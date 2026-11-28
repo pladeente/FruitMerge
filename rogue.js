@@ -319,7 +319,7 @@ const BOSS={
  glut:{n:'The Glutton',d:'A caterpillar eats one of your fruits every 3 drops.',d2:'It eats every 2 drops.',min:1},
  sticky:{n:'The Syrup',d:'Every 3rd fruit is Sticky and stays where it lands.',d2:'Every 2nd fruit is Sticky.',min:1},
  lock:{n:'The Padlock',d:'Tools are locked.',d2:'Every tool loses all its charge.',min:1},
- mirror:{n:'The Mirror',d:'Your aim is flipped left to right.',d2:'The Next box is hidden too.',min:1},
+ mirror:{n:'The Mirror',d:'Your aim is flipped left to right, and every 6 drops a clown swaps two fruits across the jar.',d2:'The Next box is hidden too, and he swaps every 4 drops.',min:1},
  hour:{n:'The Hourglass',d:'6 fewer drops.',d2:'2 more drops are taken away.',min:2},
  swarm:{n:'The Swarm',d:'Only the two smallest fruits drop, whatever your Orchard says.',d2:'Only the smallest fruit drops.',min:2,q:.6},
  rot:{n:'The Rot',d:'Fruit of size 6 or smaller that rest on the floor for 12 seconds go mouldy and stop merging.',d2:'Mould sets in twice as fast, after 6 seconds.',min:2},
