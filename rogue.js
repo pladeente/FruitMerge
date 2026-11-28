@@ -334,7 +334,7 @@ const BOSS={
  storm:{n:'The Storm',d:'A whirlpool hits every 6 drops.',d2:'A whirlpool hits every 4 drops.',min:3},
  thief:{n:'The Thief',d:'Your leftmost charm does nothing.',d2:'Your leftmost 2 charms do nothing.',min:3},
  tide:{n:'The Tide',d:'The line moves up and down, by up to 13% of the jar.',d2:'It swings up to 24% of the jar.',min:3},
- wilt:{n:'The Wilt',d:'Every 4 drops your biggest fruit shrinks one size.',d2:'It shrinks every 3 drops.',min:3},
+ wilt:{n:'The Wilt',d:'Every 4 drops your biggest fruit shrinks one size and is Parched for 3 drops: half as heavy.',d2:'It shrinks every 3 drops.',min:3},
  dark:{n:'The Blackout',d:'The lights go out. They come back on for a moment every 3 to 5 drops. You can still see the fruit you drop.',d2:'They come on every 4 to 6 drops, for less time.',min:3},
  collect:{n:'The Collector',d:'The jar only clears once you have also made a Pear (7).',d2:'If you have not made it yet, it must now be a Pineapple (8).',nb:'With Bite Size or Snack Pack it asks for one size smaller.',min:3}, /* nb = a note for the Almanac only. In a run the text comes from RG.bt */
  slick:{n:'The Slick',d:'Every fruit is Slippery: it slides with almost no grip. Every 5 drops it spits tar on a fruit near the top: a Tarred fruit can\'t merge for 3 drops.',d2:'It spits every 3 drops, and the jar shakes every 6 drops.',min:4},
