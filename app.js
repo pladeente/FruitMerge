@@ -117,6 +117,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.108',d:'29 Nov 2026',t:'Swarm',i:['The Swarm is now a real infestation: a cloud of gnats roams over the jar and dives after every drop, flies, wasps, moths and dragonflies zip past, and worms, centipedes, crickets, beetles, ants and spiders crawl all over the jar.','As your score climbs, the swarm spreads over the whole screen, the jar and the score panel included. It never stops moving, so you can still glimpse the jar through the gaps.','Beat it and the swarm scatters.']},
  {v:'1.107.2',d:'29 Nov 2026',t:'Simmer',i:['Slow Cook\'s animation shows again: steam rises off the fruit you hold the longer you wait.']},
  {v:'1.107.1',d:'29 Nov 2026',t:'Clear floor',i:['The drops bar sits below the jar again instead of covering its floor.']},
  {v:'1.107',d:'28 Nov 2026',t:'Step back',i:['Rogue jars are framed a little further out, so the whole jar fits with room around it. Boss jars still pull back further to show the boss.','The tool buttons are shorter, and the drops bar now sits right on the floor of the jar.','Beating a boss now plays its whole defeat before the Jar cleared screen comes up.']},
