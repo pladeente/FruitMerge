@@ -1951,18 +1951,18 @@ Object.assign(FXS,{
   top(c,g,s,t){const l=s.l;if(!l.st||!(s.ct>0)||s.dnt!=null)return;const Q=g.P;c.save();c.globalAlpha=s.p;for(let k=0;k<4;k++){const a=Math.PI*(.2+k*.2),dx=Math.cos(a)*l.hr*.8,dy=Math.sin(a)*l.hr*.8,len=1+Math.min(3,Math.floor(s.ct*3+k)%4);fxR(c,l.hx+dx,l.hy+dy-Q,Q,'Y',2,1);for(let j=0;j<len;j++)fxR(c,l.hx+dx,l.hy+dy+j*Q,Q,j===len-1?'o':'Y');}fxR(c,l.hx-l.hr*.5,l.hy-l.hr*.7,Q,'y',2,1);fxR(c,l.hx-l.hr*.2,l.hy-l.hr*.9,Q,'Y',3,1);c.restore();}},
  /* The Swarm (v1.108, the user's design: just a swarm, no face or body): insects of every kind (gnats, flies, wasps, mosquitoes, moths, dragonflies, locusts, beetles) in a cloud that roams over the jar as the old gnat cloud did; a few carry the fruit in your hand and a stream dives after every drop. The score is its health: as it climbs, the swarm spreads out from the cloud over the whole screen, HUD and held fruit included, up to about 75% cover near the end. Never still: specks churn every frame step and gaps drift through, so you glimpse the jar between them. Beetles crawl over the glass and the HUD. Phase 2: the cloud swells, more wasps, red glints. Beaten: it scatters, a clearing blasting outward from the cloud */
  B_swarm:{tick(s,g,dt){bossT(s,dt);const l=s.l,Q=fxBP(g),p2=s.p2t!=null,dn=s.dnt,K=g.K;s.h=s.h==null?0:fxA(s.h,Math.min(1,l.hp||0),dt*.3);const H=s.hd=swHd(g,s,l);
-   const n=dn!=null?(s.g?s.g.length:0):Math.min(150,Math.round(16+s.h*96+(p2?24:0)));s.g=s.g||[];while(s.g.length<n){const a=Math.random()*6.283,f=Math.sqrt(Math.random());s.g.push({x:H.x+Math.cos(a)*H.hw*1.3,y:H.y+Math.sin(a)*H.hh*1.2,vx:0,vy:0,ph:Math.random()*9,a,f,k:(p2?SWK2:SWK)[(Math.random()*SWK.length)|0],e:s.g.length<5,dv:0});}if(s.g.length>n+12)s.g.length=n;if(dn!=null&&!s.bu){s.bu=1;const sw=g.sw||((x,y)=>[x,y]),X0=sw(0,0)[0],X1=sw(g.W,0)[0],Y0=sw(0,0)[1];for(let i=0;i<160;i++){const x=X0+Math.random()*(X1-X0),y=Y0+Math.random()*(g.bot-Y0);if(Math.hypot(x-H.x,y-H.y)>H.hw*1.3+s.h*(g.bot-H.y))continue;s.g.push({x,y,vx:0,vy:0,ph:Math.random()*9,a:0,f:1,k:i%5?'gn':SWK[(Math.random()*SWK.length)|0],dv:0});}}if(dn==null)s.bu=0;
+   const n=dn!=null?(s.g?s.g.length:0):Math.min(150,Math.round(16+s.h*96+(p2?24:0)));s.g=s.g||[];while(s.g.length<n){const a=Math.random()*6.283,f=Math.sqrt(Math.random());s.g.push({x:H.x+Math.cos(a)*H.hw*1.3,y:H.y+Math.sin(a)*H.hh*1.2,vx:0,vy:0,ph:Math.random()*9,a,f,k:'gn',e:s.g.length<5,dv:0});}if(s.g.length>n+12)s.g.length=n;if(dn!=null&&!s.bu){s.bu=1;const sw=g.sw||((x,y)=>[x,y]),X0=sw(0,0)[0],X1=sw(g.W,0)[0],Y0=sw(0,0)[1];for(let i=0;i<160;i++){const x=X0+Math.random()*(X1-X0),y=Y0+Math.random()*(g.bot-Y0);if(Math.hypot(x-H.x,y-H.y)>H.hw*1.3+s.h*(g.bot-H.y))continue;s.g.push({x,y,vx:0,vy:0,ph:Math.random()*9,a:0,f:1,k:'gn',dv:0});}}if(dn==null)s.bu=0;
    const Rs=Math.max(H.hw*1.3,s.h*Math.hypot(g.R-g.L,g.bot-H.y)*1.1);for(const q of s.g){if(q.dv>0)q.dv-=dt;const jt=SWJ[q.k]||900;let tx,ty,sp=6;q.a+=dt*.35/(.35+q.f);
     if(dn!=null){const dx=q.x-H.x,dy=q.y-H.y,d=Math.hypot(dx,dy)||1;q.vx+=dx/d*(1300+q.ph*120)*K*dt;q.vy+=dy/d*(1300+q.ph*120)*K*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;continue;}
     if(q.dv>0){tx=q.dx;ty=q.dy;sp=9;}else if(q.e&&l.can){const a=q.ph+s.age*3;tx=l.hx+Math.cos(a)*(l.hr+6*g.P);ty=l.hy-l.hr*.4+Math.sin(a)*l.hr*.7;}else{tx=H.x+Math.cos(q.a)*q.f*Rs;ty=H.y+Math.sin(q.a)*q.f*Rs*.85;}
     q.vx+=((tx-q.x)*sp-q.vx*2.4)*dt+(Math.random()-.5)*jt*dt;q.vy+=((ty-q.y)*sp-q.vy*2.4)*dt+(Math.random()-.5)*jt*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.vx>25)q.r=1;else if(q.vx<-25)q.r=0;}
-   const sw=g.sw||((x,y)=>[x,y]),X0=sw(0,0)[0],X1=sw(g.W,0)[0],Y0=sw(0,0)[1],nc=dn!=null?0:Math.round(Math.max(0,s.h-.25)*9);s.cr=s.cr||[];while(s.cr.length<nc)s.cr.push({x:X0+Math.random()*(X1-X0),y:Y0+Math.random()*(g.H-Y0),d:(Math.random()*4)|0,tm:Math.random()*2,w:Math.random()*9});if(dn!=null&&dn>.4)s.cr.length=0;
-   for(const b of s.cr){b.tm-=dt;b.w+=dt;if(b.tm<0){b.tm=.6+Math.random()*1.6;b.d=(b.d+(Math.random()<.5?1:3))%4;}const v=26*K*dt,dx=[0,1,0,-1][b.d],dy=[-1,0,1,0][b.d];b.x+=dx*v;b.y+=dy*v;if(b.x<X0+8||b.x>X1-8||b.y<Y0+8||b.y>g.H-8){b.d=(b.d+2)%4;b.x=Math.max(X0+8,Math.min(X1-8,b.x));b.y=Math.max(Y0+8,Math.min(g.H-8,b.y));}}},
-  back(c,g,s,t){if(!s.h)return;const u=s.p*.3*s.h*(s.dnt!=null?Math.max(0,1-s.dnt/1.8):1);if(u<=0)return;c.save();c.globalAlpha=u;c.fillStyle='#140c1c';c.fillRect(-g.W,-400,3*g.W,g.H+800);c.restore();},
+   swCr(g,s,dt);swFp(g,s,dt);},
+  back(c,g,s,t){const u=s.p*.3*(s.h||0)*(s.dnt!=null?Math.max(0,1-s.dnt/1.8):1);if(u>0){c.save();c.globalAlpha=u;c.fillStyle='#140c1c';c.fillRect(-g.W,-400,3*g.W,g.H+800);c.restore();}},
+  front(c,g,s,t){swCrD(c,g,s,t);},
   top(c,g,s,t){if(!s.g||!s.hd)return;const Q=fxBP(g),dn=s.dnt,fa=s.p*(dn!=null?Math.max(0,1-Math.max(0,dn-.9)/.5):1);if(fa<=0)return;const st=RMO?0:Math.floor(t*12);if(s.fs!==st||!s.fc){s.fs=st;swField(g,s,t);}
    c.save();c.globalAlpha=fa;const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(s.fc,0,0,s.fw,s.fh,s.fx,s.fy,s.fw*g.P,s.fh*g.P);
-   const fw=fst(t,16),gP=g.P;c.fillStyle=FXP.k;for(const q of s.g)if(q.k==='gn')c.fillRect(fq(q.x,gP),fq(q.y,gP),2*gP,gP);c.fillStyle=FXP.j;for(const q of s.g)if(q.k==='gn')c.fillRect(fq(q.x,gP)+(fw%2?0:gP),fq(q.y,gP)-gP,gP,gP);for(const q of s.g){if(q.k==='gn')continue;const im=swIm(q.k+((fw+(q.ph*3|0))%2?'A':'B'),!q.r),w=im.width*Q,h=im.height*Q;c.drawImage(im,fq(q.x-w/2,Q),fq(q.y-h/2,Q),w,h);}
-   for(const b of s.cr||[])fxS(c,'swbt'+(fst(b.w,8)%2?'A':'B'),b.x,b.y,Q,{r:b.d,ay:.5});c.imageSmoothingEnabled=sm;c.restore();},
+   const fw=fst(t,16),gP=g.P;c.fillStyle=FXP.k;for(const q of s.g)if(q.k==='gn')c.fillRect(fq(q.x,gP),fq(q.y,gP),2*gP,gP);c.fillStyle=FXP.j;for(const q of s.g)if(q.k==='gn')c.fillRect(fq(q.x,gP)+(fw%2?0:gP),fq(q.y,gP)-gP,gP,gP);for(const q of s.fp||[]){const im=swIm(q.k+((fw+(q.ph*3|0))%2?'A':'B'),q.d<0),w=im.width*Q,h=im.height*Q;c.drawImage(im,fq(q.x-w/2,Q),fq(q.yy-h/2,Q),w,h);}
+   c.imageSmoothingEnabled=sm;c.restore();},
   ev(s,n,o,A,g){if(n!=='drop'||!s.g||s.dnt!=null)return;let k=0;for(const q of s.g){if(k>=8)break;if(q.e)continue;q.dv=.55;q.dx=o.x+(Math.random()-.5)*30;q.dy=g.top+40*g.K+Math.random()*30;k++;}}},
  /* The Rot (v1.89, the user's ask: a real leap across the jar, a swamp in the jar): a hulking fungus frog-ogre on the rim, mottled green with a pale belly, bruises and pustules, toadstools on its head, glowing eyes under a heavy brow and a fanged maw that breathes spores into the jar. The jar itself turns to murky swamp water with rubbish sunk in it (cans, a boot, a fish skeleton, a bottle, a tyre), scum on top, bubbles rising, mould creeping over the floor; every fruit that goes mouldy sprouts a mushroom. Every few seconds it crouches (thighs bunched, arms braced, eyes narrowed), leaps right over the jar to the other side of the rim (body stretched, arms thrown up, legs trailing, mouth open, slime dripping, its shadow sliding along the rim) and lands in a splat (arms slammed flat, legs splayed): the jar shakes (only the picture, no fruit moves), mud and spores fly. Phase 2: it swells, more toadstools, red eyes, it leaps and breathes more often and the water darkens. Beaten: it slumps and rots away */
  B_rot:{sx(g,sd){return fq(g.L+(g.R-g.L)*(sd?.8:.2),fxBP(g));},
@@ -2994,7 +2994,59 @@ k.btBBBk.k
 .kktBBBkk
 k.ktBBBk.k
 .k.kBBk.k.
-...kkk...`}); /* The Swarm (v1.108): fly, wasp, mosquito, moth, dragonfly and locust side-on facing right (frames A wings up, B down), beetle top-down facing up */
+...kkk...`,swckA:`
+k.........k
+.k.......k.
+..k.....k..
+...k...k...
+....kkk....
+...kNNNk...
+..k.knk.k..
+...kNnNk...
+.kkknNnkkk.
+kEEkNnNkEEk
+.kEkNnNkEk.
+..kEkNkEk..
+...kk.kk...
+..k.....k..
+.k.......k.`,swckB:`
+k.........k
+.k.......k.
+..k.....k..
+...k...k...
+....kkk....
+...kNNNk...
+..k.knk.k..
+...kNnNk...
+...knNnk...
+.kkkNnNkkk.
+.kEkNnNkEk.
+.kEkkNkkEk.
+.kEk...kEk.
+..k.....k..
+..k.....k..`,swspA:`
+.k.......k.
+k.k..k..k.k
+...k.k.k...
+k...kkk...k
+.kkkDDDkkk.
+...kDrDk...
+.kkkDDDkkk.
+k..kDrDk..k
+...kDDDk...
+..k.kkk.k..
+.k.......k.`,swspB:`
+k.........k
+.k...k...k.
+..k..k..k..
+.k..kkk..k.
+k.kkDDDkk.k
+...kDrDk...
+k.kkDDDkk.k
+.k.kDrDk.k.
+...kDDDk...
+.k..kkk..k.
+k.........k`}); /* The Swarm (v1.108): fly, wasp, mosquito, moth, dragonfly and locust side-on facing right (frames A wings up, B down), beetle, cricket and spider top-down facing up */
 /* The Swarm (v1.108): kinds (k = sprite key after 'sw', 'gn' a two-cell gnat), their jitter, the noise table and the field of specks */
 const SWK=['gn','gn','gn','gn','fl','fl','fl','ws','ws','mq','mq','mo','mo','lc','dr'],SWK2=['gn','gn','gn','fl','fl','ws','ws','ws','ws','mq','mo','mo','lc','lc','dr'],SWJ={gn:1400,fl:1100,ws:900,mq:1000,mo:1300,lc:700,dr:500},SWN=(()=>{const a=new Float32Array(4096);for(let i=0;i<4096;i++)a[i]=Math.random();return a;})();
 function swN(x,y){const xi=Math.floor(x),yi=Math.floor(y);let u=x-xi,v=y-yi;u=u*u*(3-2*u);v=v*v*(3-2*v);const i0=xi&63,i1=(xi+1)&63,j0=(yi&63)<<6,j1=((yi+1)&63)<<6,a=SWN[j0+i0],b=SWN[j0+i1],c=SWN[j1+i0],d=SWN[j1+i1];return a+(b-a)*u+(c-a+(a-b-c+d)*u)*v;}
@@ -3013,3 +3065,30 @@ function swField(g,s,t){const P=g.P,K=g.K,sw=g.sw||((x,y)=>[x,y]),oy=typeof G!==
  for(let j=0;j<h;j++){const wy=y0+j*P,inJ=wy>g.top&&wy<g.bot,rw=(j>>1)*bw;for(let i=0;i<w;i++){const wx=x0+i*P,ij=inJ&&wx>g.L&&wx<g.R,k=rw+(i>>1),rc=RB[k];let d=DB[k],col=0;
    if(kk>=0){if(rc<kk){d=0;col=0;}else if(rc<kk+.14)d=Math.min(1,d*1.5+.3);}if(col>0){D[j*W2+i]=col;continue;}if(col<0)d=1;if(ij)jt++;if(d<=0)continue;const hs=Math.imul(i*73856093^j*19349663^st*83492791,2654435761)>>>0;if((hs&1023)<d*1024){D[j*W2+i]=(hs>>>12)%50===0?(p2?SWC.rd:SWC.am):SWC.b[(hs>>>16)%5];if(ij)jn++;if(j>0&&((hs>>>20)&3)<2&&!D[(j-1)*W2+i])D[(j-1)*W2+i]=SWC.wg;}}}
 s.cov=jt?jn/jt:0;s.fc.getContext('2d').putImageData(s.fd,0,0);}
+/* The Swarm (v1.108, the user's ask: the big bugs only fly past, and worms, centipedes, crickets and other bugs crawl in the jar, like the Leech's babies): fly-past kinds, speeds, wobble */
+const SWF=['fl','fl','ws','mq','mo','lc','dr'],SWF2=['fl','ws','ws','ws','mo','lc','dr'],SWV={fl:150,ws:130,mq:90,mo:70,lc:110,dr:220},SWA={fl:8,ws:6,mq:10,mo:14,lc:18,dr:4},SWCK=['worm','cent','crk','btl','ant','worm','spd','crk','cent','btl','worm','ant','crk','cent','btl','worm','spd'];
+/* big bugs cross the screen once, side to side with a wobble, more often as the score climbs */
+function swFp(g,s,dt){const K=g.K,sw=g.sw||((x,y)=>[x,y]),X0=sw(0,0)[0],X1=sw(g.W,0)[0],Y0=sw(0,84*K)[1],p2=s.p2t!=null;s.fp=s.fp||[];if(s.dnt==null){s.ft=(s.ft==null?.8:s.ft)-dt;if(s.ft<=0){s.ft=(.35+Math.random()*(2.4-2*(s.h||0)))*(p2?.7:1);const L=p2?SWF2:SWF,k=L[(Math.random()*L.length)|0],d=Math.random()<.5?1:-1;s.fp.push({k,d,x:d>0?X0-40:X1+40,y:Y0+Math.random()*(g.bot-Y0-30*K),v:SWV[k]*(.8+Math.random()*.4)*K,ph:Math.random()*9,am:SWA[k]*K});}}
+ for(const q of s.fp){q.x+=q.d*q.v*dt*(s.dnt!=null?2.5:1);q.ph+=dt;q.yy=q.y+Math.sin(q.ph*(q.k==='mo'?7:3))*q.am;}s.fp=s.fp.filter(q=>q.d>0?q.x<X1+50:q.x>X0-50);}
+/* crawlers in the jar, over the fruit and the glass (under the swarm's specks): worms inching, centipedes, crickets that hop, beetles, a line of ants, spiders on a thread from the rim; they come in from the walls and floor, more with the score, and flee and fade when it is beaten */
+function swCr(g,s,dt){const P=fxBP(g),K=g.K,dn=s.dnt,p2=s.p2t!=null,rim=fxRim(g),x0=g.L+5*P,x1=g.R-5*P,y0=rim+8*P,y1=g.bot-4*P,n=dn!=null?0:Math.min(SWCK.length,Math.round(4+(s.h||0)*10+(p2?3:0)));s.cw=s.cw||[];
+ if(dn==null&&s.cw.length<n){s.cs=(s.cs||0)-dt;if(s.cs<=0){s.cs=.6;const k=SWCK[s.cw.length],e=Math.random()*3|0,o={k,ph:Math.random()*9,tr:[],al:0};if(k==='spd'){o.x=x0+Math.random()*(x1-x0);o.y=rim;}else{o.x=e===0?g.L-2*P:e===1?g.R+2*P:x0+Math.random()*(x1-x0);o.y=e===2?g.bot+2*P:y0+(y1-y0)*(.3+Math.random()*.7);o.a=e===0?0:e===1?Math.PI:-Math.PI/2+(Math.random()-.5);}s.cw.push(o);}}
+ for(const o of s.cw){o.al=dn!=null?Math.max(0,o.al-dt/.6):Math.min(1,o.al+dt*2);const fl=dn!=null?3:1;
+  if(o.k==='spd'){o.t=(o.t||0)+dt;const L=(y1-rim)*(.2+.22*(1-Math.cos(o.t*.55+o.ph)));o.y=rim+(dn!=null?L*Math.max(0,1-dn*1.6):L);continue;}
+  if(o.k==='crk'){if(o.hp>0){o.hp-=dt*fl;const u=Math.min(1,1-o.hp/.28);o.x=o.hx0+(o.hx1-o.hx0)*u;o.y=o.hy0+(o.hy1-o.hy0)*u;o.z=Math.sin(u*Math.PI);if(o.hp<=0)o.z=0;continue;}
+   o.hc=(o.hc==null?Math.random()*1.5:o.hc)-dt*fl;if(o.hc<=0){o.hc=1.1+Math.random()*2;o.hp=.28;o.hx0=o.x;o.hy0=o.y;const cx=(x0+x1)/2,cy=(y0+y1)/2,out=o.x<x0||o.x>x1||o.y<y0||o.y>y1,a=out?Math.atan2(cy-o.y,cx-o.x):Math.random()*6.283,d=(22+Math.random()*30)*K;o.hx1=Math.max(g.L+2*P,Math.min(g.R-2*P,o.x+Math.cos(a)*d));o.hy1=Math.max(rim+4*P,Math.min(g.bot-2*P,o.y+Math.sin(a)*d));o.a=Math.atan2(o.hy1-o.y,o.hx1-o.x);}continue;}
+  const sp=(o.k==='worm'?10*(.25+.75*Math.max(0,Math.sin(s.age*4+o.ph))):o.k==='cent'?24:o.k==='ant'?22:14)*K*fl;o.a+=(Math.sin(s.age*1.3+o.ph*3)+Math.sin(s.age*.7+o.ph))*dt*.9;
+  if(o.x<x0||o.x>x1||o.y<y0||o.y>y1){let d=Math.atan2((y0+y1)/2-o.y,(x0+x1)/2-o.x)-o.a;d=Math.atan2(Math.sin(d),Math.cos(d));o.a+=d*Math.min(1,dt*2.5);}
+  o.x+=Math.cos(o.a)*sp*dt;o.y+=Math.sin(o.a)*sp*dt;const h=o.tr[0];if(!h||Math.abs(o.x-h.x)+Math.abs(o.y-h.y)>P*.5){o.tr.unshift({x:o.x,y:o.y});if(o.tr.length>90)o.tr.length=90;}}
+ if(dn!=null&&dn>.7)s.cw.length=0;}
+/* a point d along a crawler's trail (points about half a cell apart), and the direction there */
+function swTP(o,d,P){const T=o.tr;if(!T.length)return{x:o.x,y:o.y,tx:Math.cos(o.a||0),ty:Math.sin(o.a||0)};const i=Math.min(T.length-1,Math.round(d/(P*.5))),p=T[i],q=T[Math.max(0,i-2)],r=T[Math.min(T.length-1,i+2)];let tx=q.x-r.x,ty=q.y-r.y;const m=Math.hypot(tx,ty);if(m<.01){tx=Math.cos(o.a||0);ty=Math.sin(o.a||0);}else{tx/=m;ty/=m;}return{x:p.x,y:p.y,tx,ty};}
+function swCrD(c,g,s,t){if(!s.cw||!s.cw.length)return;const P=fxBP(g),rim=fxRim(g),R=(x,y,col,w=1,h=1)=>fxR(c,x,y,P,col,w,h),qt=a=>((Math.round((a+Math.PI/2)/(Math.PI/2))%4)+4)%4,lf=fst(t,12);c.save();c.beginPath();c.rect(g.L,rim-30*P,g.R-g.L,g.bot-rim+30*P);c.clip();
+ for(const o of s.cw){const al=Math.ceil(o.al*3)/3*s.p;if(al<=0)continue;c.globalAlpha=al;
+  if(o.k==='worm'){const pts=[];let d=0;for(let i=0;i<11;i++){pts.push(swTP(o,d,P));d+=P*1.3*(1+.3*Math.sin(t*4+o.ph-i*.7));}for(const p of pts)R(p.x-2*P,p.y-2*P,'k',4,4);pts.forEach((p,i)=>{R(p.x-P,p.y-P,i===0?'#f2a7aa':i===3||i===4?'#b8405a':i%2?'#e48b93':'#d4707b',2,2);if(i!==3&&i!==4)R(p.x-P,p.y-P,'#ffc9c9');});}
+  else if(o.k==='cent'){const pts=[];for(let i=0;i<13;i++)pts.push(swTP(o,i*P*1.6,P));pts.forEach((p,i)=>{if(!i)return;const nx=-p.ty,ny=p.tx,sw=((lf+i)%2?1:-1)*.9*P;for(const sd of[-1,1]){R(p.x+nx*sd*2.4*P+p.tx*sw*sd,p.y+ny*sd*2.4*P+p.ty*sw*sd,'k');R(p.x+nx*sd*3.3*P+p.tx*sw*sd*1.4,p.y+ny*sd*3.3*P+p.ty*sw*sd*1.4,'#f0a04b');}});const h=pts[0];for(const sd of[-1,1]){R(h.x+h.tx*2.2*P-h.ty*sd*1.2*P,h.y+h.ty*2.2*P+h.tx*sd*1.2*P,'k');R(h.x+h.tx*3.4*P-h.ty*sd*2.2*P,h.y+h.ty*3.4*P+h.tx*sd*2.2*P,'k');}for(const p of pts)R(p.x-2*P,p.y-2*P,'k',4,4);pts.forEach((p,i)=>{R(p.x-P,p.y-P,i===0?'#4a160c':'#8a3418',2,2);R(p.x-P,p.y-P,i===0?'#7a2a16':'#c4582a');});}
+  else if(o.k==='ant'){for(let j=0;j<5;j++){const p=swTP(o,j*P*6,P),nx=-p.ty,ny=p.tx,sw=((lf+j)%2?1:-1)*.7*P;for(const sd of[-1,1])R(p.x+nx*sd*1.6*P+p.tx*sw*sd,p.y+ny*sd*1.6*P+p.ty*sw*sd,'k');R(p.x-p.tx*1.6*P-P,p.y-p.ty*1.6*P-P,'k',2,2);R(p.x-p.tx*1.6*P-P,p.y-p.ty*1.6*P-P,'#6e3a22');R(p.x,p.y,'k');R(p.x+p.tx*1.3*P,p.y+p.ty*1.3*P,'k');}}
+  else if(o.k==='btl')fxS(c,'swbt'+(lf%2?'A':'B'),o.x,o.y,P,{r:qt(o.a||0),ay:.5});
+  else if(o.k==='crk'){const z=(o.z||0)*6*P;if(z>0){c.globalAlpha=al*.35;R(o.x-2*P,o.y,'k',4,1);c.globalAlpha=al;}fxS(c,'swck'+(o.hp>0?'B':'A'),o.x,o.y-z,P,{r:qt(o.a||0),ay:.5});}
+  else if(o.k==='spd'){c.fillStyle='#ece8f4';c.fillRect(fq(o.x,P)-.5,rim,1.5,o.y-rim);fxS(c,'swsp'+(fst(t+o.ph,5)%2?'A':'B'),o.x,o.y,P,{ay:.15});}}
+ c.restore();}
