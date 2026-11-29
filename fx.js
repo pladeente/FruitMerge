@@ -329,7 +329,7 @@ function fxNew(){const S={},pp=[];let t=0;
  const A={pp,S,g:null,F:[],SD:{},rim:{},fr:0,hf:{},fq:[],pops:[],get t(){return t},
   add(q){q.t=0;q.vx=q.vx||0;q.vy=q.vy||0;q.ly=q.ly==null?1:q.ly;pp.push(q);return q;},
   burst(x,y,cols,n,o={}){for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=(o.v||120)*(.4+Math.random()*.8);A.add({k:'sq',x:x+(Math.random()-.5)*(o.w||0),y,vx:Math.cos(a)*v+(o.vx||0),vy:Math.sin(a)*v+(o.vy||0),g:o.g==null?300:o.g,T:o.T||(.5+Math.random()*.4),col:cols[k%cols.length],s:o.s||1,ly:o.ly,dr:o.dr});}},
-  tick(dt,g,lv){A.g=g;A.F=lv._f||[];A.SD=lv._sd||{};if(A.aqs&&A.aqs.length){for(const q of A.aqs)fxAura(A,q.o.x,q.o.y,q.o.r||20,q.ids);A.aqs=[];A.aq=null;}t+=dt;FXC=A;A.fr++;if(A.fq.length){const q0=A.fq;A.fq=[];for(const q of q0){if(A.hf[q.id]!=null&&A.hf[q.id]>=q.t)continue;const p=q.at?q.at(q.id):{x:g.W/2,y:g.top-60};fxPop(A,q.id,p.x,p.y);}}for(const id in FXS){const sc=FXS[id],s=S[id]||(S[id]={p:0,o:0,on:false,ton:9}),l=lv[id]||{},on=!!(l.p&&l.on);s.l=l;if(on!==s.on){s.on=on;s.ton=0;}else s.ton+=dt;s.p=fxA(s.p,l.p?1:0,dt*4);s.o=fxA(s.o,on?1:0,dt*(on?5:3));if(sc.tick&&(s.p>0||l.p))sc.tick(s,g,dt,A);}fxRimSolve(A,g,dt);
+  tick(dt,g,lv){A.g=g;A.F=lv._f||[];A.SD=lv._sd||{};if(A.aqs&&A.aqs.length){for(const q of A.aqs)fxAura(A,q.o.x,q.o.y,q.o.r||20,q.ids,q.o.f);A.aqs=[];A.aq=null;}t+=dt;FXC=A;A.fr++;if(A.fq.length){const q0=A.fq;A.fq=[];for(const q of q0){if(A.hf[q.id]!=null&&A.hf[q.id]>=q.t)continue;const p=q.at?q.at(q.id):{x:g.W/2,y:g.top-60};fxPop(A,q.id,p.x,p.y);}}for(const id in FXS){const sc=FXS[id],s=S[id]||(S[id]={p:0,o:0,on:false,ton:9}),l=lv[id]||{},on=!!(l.p&&l.on);s.l=l;if(on!==s.on){s.on=on;s.ton=0;}else s.ton+=dt;s.p=fxA(s.p,l.p?1:0,dt*4);s.o=fxA(s.o,on?1:0,dt*(on?5:3));if(sc.tick&&(s.p>0||l.p))sc.tick(s,g,dt,A);}fxRimSolve(A,g,dt);
    for(let i=pp.length-1;i>=0;i--){const q=pp[i];q.t+=dt;if(q.dl&&q.t<q.dl)continue;if(q.t>=q.T){pp.splice(i,1);if(q.end)q.end(A,g,q);continue;}const d=dt;q.vy+=(q.g||0)*d;q.x+=q.vx*d;q.y+=q.vy*d;if(q.dr){q.vx*=1-q.dr*d;q.vy*=1-q.dr*d;}if(q.fy!=null&&q.y>q.fy){q.y=q.fy;q.vy=-q.vy*(q.bo||0);q.vx*=.6;}}},
   arena(c,g){FXC=A;const id=fxArPick(S);if(id)fxArena(c,g,A,id,S[id],t);for(const k in FXS){const s=S[k];if(s&&s.p>0&&FXS[k].bg)FXS[k].bg(c,g,s,t,A);}}, /* bg (v1.92): a scene's part behind the jar (The Blackout's beast) */
   jsh(){if(!(A.jsT>0)||RMO)return null;const a=A.jsA*A.jsT/.5,k=Math.floor(t*30);A.jsT-=1/60;return[Math.round((fhs(k,1)-.5)*2*a),Math.round((fhs(k,2)-.5)*2*a*.6)];},shakeJar(a,d=.5){A.jsA=A.jsT>0?Math.max(A.jsA||0,a):a;A.jsT=d;},
@@ -1605,11 +1605,12 @@ Object.assign(FXS,{
    c.restore();},
   /* a Parched fruit: bleached, a sun-dried rim, cracks that close up as it recovers */
   dry(c,g,d,t){const P=g.P,o=d.o||d,r=d.r,n=Math.ceil(r/P),k=Math.max(1,Math.min(3,d.t||1)),sd=o._wk||(o._wk=1+Math.random()*900),cs=[];
-   for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const dd=Math.hypot(i,j)*P/r;if(dd<=.9)cs.push([i,j,dd]);}
-   c.save();c.globalAlpha=[0,.22,.36,.5][k];for(const[i,j,dd]of cs)fxR(c,d.x+i*P,d.y+j*P,P,dd>.72?'#9a6a3c':(i+j<-n*.6?'#fff4d8':'#f2d9a4'));c.restore(); /* bleached, a sun-dried rim */
-   for(const[i,j,dd]of cs)if(dd>.6&&fhs(i+Math.round(sd),j)>(k>2?.86:k>1?.92:.97))fxR(c,d.x+i*P,d.y+j*P,P,'#7a4a24'); /* wrinkles */
+   for(let j=-n;j<=n;j++)for(let i=-n;i<=n;i++){const dd=Math.hypot(i,j)*P/r;if(dd<=.98)cs.push([i,j,dd]);}
+   c.save();c.globalAlpha=[0,.5,.7,.86][k];for(const[i,j,dd]of cs)fxR(c,d.x+i*P,d.y+j*P,P,dd>.88?'#8f6d48':dd>.74?'#a8875e':i+j<-n*.55?'#ecd8b6':(i-j*.3>n*.35?'#c9a77a':'#dcbf94'));c.restore(); /* the user's ask: the colour of a dried-out gourd, tan with a paler shine and a shaded rim */
+   c.save();c.globalAlpha=[0,.55,.75,.9][k];for(const[i,j,dd]of cs){const h=fhs(i+Math.round(sd),j+3);if(dd<.82&&h>(k>2?.93:k>1?.95:.975))fxR(c,d.x+i*P,d.y+j*P,P,'#6e5640');} /* speckles */
+   const mx=Math.cos(sd*1.7)*.35,my=.25+Math.sin(sd)*.15;for(const[i,j,dd]of cs){const u=Math.hypot(i*P/r-mx,j*P/r-my);if(u<.32&&fhs(i*3+Math.round(sd),j)>.55)fxR(c,d.x+i*P,d.y+j*P,P,fhs(i,j*7)>.5?'#7d776c':'#a39d90');}c.restore(); /* a mottled grey patch, like the gourd's mould */
    for(let q=0;q<1+k;q++){const a=sd+q*2.399,j1=(fhs(sd,q)-.5)*.7,j2=(fhs(q,sd)-.5)*.7,p0=[d.x+Math.cos(a)*r*.86,d.y+Math.sin(a)*r*.86],p1=[d.x+Math.cos(a+j1)*r*.52,d.y+Math.sin(a+j1)*r*.52],p2=[d.x+Math.cos(a+j1+j2)*r*.24,d.y+Math.sin(a+j1+j2)*r*.24],p3=[p1[0]+Math.cos(a+1.6)*r*.22,p1[1]+Math.sin(a+1.6)*r*.22];
-    for(const[A2,B2]of k>1?[[p0,p1],[p1,p2],[p1,p3]]:[[p0,p1]]){fxLn(c,A2[0]+P,A2[1]+P,B2[0]+P,B2[1]+P,P,'#fff4d8');fxLn(c,A2[0],A2[1],B2[0],B2[1],P,'#5a3418');}}},
+    for(const[A2,B2]of k>1?[[p0,p1],[p1,p2],[p1,p3]]:[[p0,p1]]){fxLn(c,A2[0]+P,A2[1]+P,B2[0]+P,B2[1]+P,P,'#f0dfc2');fxLn(c,A2[0],A2[1],B2[0],B2[1],P,'#8a6a46');}}}, /* shrivel creases */
   /* its twin heat beams */
   beam(c,x0,y0,x1,y1,P,w,t){const dx=x1-x0,dy=y1-y0,n=Math.max(1,Math.ceil(Math.hypot(dx,dy)/(P*.6)));for(const[ww,col]of[[w+2,fst(t,20)%2?'#f03e3e':'#ff922b'],[w,'#ffe066'],[Math.max(1,w-2),'#ffffff']]){c.fillStyle=col;const h=ww*P/2;for(let k=0;k<=n;k++){const x=x0+dx*k/n,y=y0+dy*k/n;c.fillRect(fq(x-h,P),fq(y-h,P),ww*P,ww*P);}}},
   front(c,g,s,t,A){const W=FXS.B_wilt,l=s.l,P=g.P,dead=s.dnt!=null;c.save();
@@ -2922,10 +2923,10 @@ Object.assign(FXS,{
    own colour (fxAura), and Honey Pot glazes the fruit with drips. Cards are left for moments: a chance coming good, a payout, a count landing. */
 const FXJFX=new Set(['bull','sharp','lucky','fourleaf','snake','zest','marm','picker','jam','pit','cider','mill','medley','tiki','crit','heavy','mania','wall','ivy','low','still','sprout','chain','wildfire','encore','headline','tidy','trick','clutch','early','wire','cresc','bonfire','brink']);
 const FXQ=new Set(['honey','hoard','snack','wallet','ribbon','pack','alpha','sky','skyscr','nurs','play','orch','graft','abacus','poly','bowl','dbag','pcount','hcomb','vintage','keep','heir','spender','cint','hfund','gstd','compost','volcano','pip','crumbs','bite','zen','ftree','hall','foot','wfed','feast','smoothie','juicer']);
-function fxAura(A,x,y,r,ids){if(ids.includes('honey')||ids.includes('smoothie'))fxHoney(A,x,y,r);for(const id of ids)if(FXM[id])FXM[id](A,x,y,r);}
+function fxAura(A,x,y,r,ids,f){if(ids.includes('honey')||ids.includes('smoothie'))fxHoney(A,x,y,r,f);for(const id of ids)if(FXM[id])FXM[id](A,x,y,r);}
 /* Honey Pot (v1.82.3): honey pours over the top of the new fruit, oozes down its sides in thick drips with round bulbs, and one drop falls and splats */
-function fxHoney(A,x,y,r){const T1=1.7,R0=Math.max(5,Math.round(r/A.g.P)),nd=R0<8?2:3,DR=nd===2?[[-.35,.7,0],[.3,.45,.12]]:[[-.45,.55,0],[.05,.9,.1],[.45,.42,.2]];
- A.add({k:'fn',x,y,T:T1,fa:.8,d:(c,q,g)=>{const P=g.P,t=q.t,R=Math.round(r/P),pour=Math.min(1,Math.max(0,(t-.12)/.3)),cy=Math.round(-R+pour*R*.85),cells=new Map(),fl=t<.45;
+function fxHoney(A,x,y,r,f){const fw=q=>{if(q.f&&!q.f.dead&&!q.f.merged){q.x=q.f.x;q.y=q.f.y;}return[q.x,q.y];}; /* v1.110.1: the honey sticks to its fruit as it rolls (the user's report) */const T1=1.7,R0=Math.max(5,Math.round(r/A.g.P)),nd=R0<8?2:3,DR=nd===2?[[-.35,.7,0],[.3,.45,.12]]:[[-.45,.55,0],[.05,.9,.1],[.45,.42,.2]];
+ A.add({k:'fn',x,y,f,T:T1,fa:.8,d:(c,q,g)=>{const[x,y]=fw(q),P=g.P,t=q.t,R=Math.round(r/P),pour=Math.min(1,Math.max(0,(t-.12)/.3)),cy=Math.round(-R+pour*R*.85),cells=new Map(),fl=t<.45;
    if(t<.42){const sy=-R-14,ey=t<.12?-R-14+Math.round(t/.12*14):cy;for(let j=sy;j<=ey;j++){cells.set('0,'+j,4);if(j>sy+4)cells.set('1,'+j,4);}}
    for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){if(i*i+j*j>R*R)continue;const edge=cy+Math.round(Math.sin(i*.7+t*2)*1.1+(Math.abs(i)<R*.3?1:0));if(j<=edge&&pour>0)cells.set(i+','+j,1);}
    if(pour>=1)DR.forEach(([dx,L,d0],k)=>{const i0=Math.round(dx*R),top=cy+Math.round(Math.sin(i0*.7+t*2)*1.1)+1,u=Math.min(1,Math.max(0,(t-.42-d0)/.75)),len=Math.round(u*u*(3-2*u)*L*R)+1,sw=Math.round(Math.sin(t*3+k)*.6);
@@ -2933,7 +2934,7 @@ function fxHoney(A,x,y,r){const T1=1.7,R0=Math.max(5,Math.round(r/A.g.P)),nd=R0<
    c.save();c.globalAlpha=t>T1-.3?Math.ceil((T1-t)/.1)/3:1;for(const[k2,v]of cells){const[i,j]=k2.split(',').map(Number);const od=v===1?[[0,1]]:v===3||v===5?[[1,0],[-1,0],[0,1]]:[];for(const[a,b]of od)if(!cells.has((i+a)+','+(j+b)))fxR(c,x+(i+a)*P,y+(j+b)*P,P,'N');}
    c.globalAlpha*=.92;for(const[k2,v]of cells){const[i,j]=k2.split(',').map(Number),dn=!cells.has(i+','+(j+1));const lf=!cells.has((i-1)+','+j);fxR(c,x+i*P,y+j*P,P,v===4?'Y':v===5?'h':v===3?'o':v===2?(lf?'y':'Y'):dn?'o':j<cy-R*.5?'y':'Y');}
    c.globalAlpha=t>T1-.3?Math.ceil((T1-t)/.1)/3:1;if(pour>.5){const hx=Math.round(-R*.5),hy=Math.round(cy-R*.45);for(const[a,b]of[[0,0],[1,-1],[2,-1],[3,-2]])fxR(c,x+(hx+a)*P,y+(hy+b)*P,P,'h');fxR(c,x+Math.round(R*.35)*P,y+(cy-1)*P,P,'h');}c.restore();}});
- const k=nd===2?0:1,[dx,L,d0]=DR[k],T2=.5,dl=1.25+d0;A.add({k:'fn',x,y,T:T2,dl,fa:.75,d:(c,q,g)=>{const P=g.P,R=Math.round(r/P),u=(q.t-dl)/T2,x0=x+Math.round(dx*R)*P,y0=y+(Math.round(-R*.15)+Math.round(L*R)+2)*P,yy=y0+u*u*110*g.K;if(u<.8)fxSpD(c,x0,yy,P,FXSP.drop);else for(const kk of[-2,-1,0,1,2])fxR(c,x0+kk*P,yy+(Math.abs(kk)===1?0:P),P,Math.abs(kk)===2?'o':'Y');}});}
+ const k=nd===2?0:1,[dx,L,d0]=DR[k],T2=.5,dl=1.25+d0;A.add({k:'fn',x,y,f,T:T2,dl,fa:.75,d:(c,q,g)=>{const[x,y]=fw(q),P=g.P,R=Math.round(r/P),u=(q.t-dl)/T2,x0=x+Math.round(dx*R)*P,y0=y+(Math.round(-R*.15)+Math.round(L*R)+2)*P,yy=y0+u*u*110*g.K;if(u<.8)fxSpD(c,x0,yy,P,FXSP.drop);else for(const kk of[-2,-1,0,1,2])fxR(c,x0+kk*P,yy+(Math.abs(kk)===1?0:P),P,Math.abs(kk)===2?'o':'Y');}});}
 
 
 Object.assign(FXS,{
