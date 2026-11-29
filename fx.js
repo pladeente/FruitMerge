@@ -324,7 +324,7 @@ function fxStar(c,x,y,P,n,col='h'){x=fq(x,P);y=fq(y,P);c.fillStyle=FXP.w;c.fillR
 /* particles: k 'sq' (a square of col, s cells), 'spr' (sprite sp, spin = quarter turns a second), 'fn' (q.d draws it); ly 0 = behind the fruit, 1 = over them */
 function fxPP(c,g,pp,t,ly){const P=g.P;for(const q of pp){if((q.ly==null?1:q.ly)!==ly||(q.dl&&q.t<q.dl))continue;const u=q.t/q.T,fa=q.fa==null?.6:q.fa,a=u<fa?1:Math.max(0,Math.ceil((1-(u-fa)/(1-fa))*3)/3);c.save();c.globalAlpha*=a;const x=q.x+(q.sw?Math.sin(q.t*(q.sf||3)+(q.ph||0))*q.sw:0);
  if(q.k==='sq'){c.fillStyle=FXP[q.col]||q.col;const s=(q.s||1)*P;c.fillRect(fq(x,P),fq(q.y,P),s,s);}else if(q.k==='spr')fxS(c,q.sp,x,q.y,q.P||P,{ay:.5,r:q.spin?Math.floor(q.t*q.spin)%4:q.r||0,fl:q.fl});else if(q.k==='star')fxStar(c,x,q.y,P,[0,1,2,3,2,1,0][Math.min(6,Math.floor(u*7))],q.col);else if(q.d)q.d(c,q,g,t,x);c.restore();}}
-const FXBD0=2.7,FXBD={melon:2.9,mirror:3.2,wilt:3.6,collect:5,glut:3.7,hour:3.7,twins:3.3,storm:3.7,reaper:3.3,clock:3,tax:3.1,audit:3.3}; /* v1.107, the user's ask: how long each boss's defeat plays (s.dnt), measured in the game: the arena fades over 2.6 s, these run longer (The Collector's moths, The Glutton's fall...). A new or reworked boss with a longer defeat needs an entry */
+const FXBD0=2.7,FXBD={miser:3,melon:2.9,mirror:3.2,wilt:3.6,collect:5,glut:3.7,hour:3.7,twins:3.3,storm:3.7,reaper:3.3,clock:3,tax:3.1,audit:3.3}; /* v1.107, the user's ask: how long each boss's defeat plays (s.dnt), measured in the game: the arena fades over 2.6 s, these run longer (The Collector's moths, The Glutton's fall...). A new or reworked boss with a longer defeat needs an entry */
 function fxNew(){const S={},pp=[];let t=0;
  const A={pp,S,g:null,F:[],SD:{},rim:{},fr:0,hf:{},fq:[],pops:[],get t(){return t},
   add(q){q.t=0;q.vx=q.vx||0;q.vy=q.vy||0;q.ly=q.ly==null?1:q.ly;pp.push(q);return q;},
@@ -759,7 +759,7 @@ const ARENA={
  B_lock:{sky:['#33363f','#5a5d68'],gr:'#2e3038',sc:'hall',sk:['#4a4d58','#2c2e36'],o:{bars:1},wx:'dust',wn:.5,wc:['#8f8a99','#c9c3d4'],dk:.2,jar:['#4a4d58',.12],vg:.5},
  B_gamble:{sky:['#22093a','#55185a'],gr:'#1c0a2a',sc:'city',sk:['#3a1450','#1e0a2e'],o:{win:['#ff4d8d','#35c2b4','#ffd43b','#4cc9f0'],neon:1},st:1,wx:'coins',wn:.7,dk:.12,jar:['#55185a',.08],vg:.4},
  B_twins:{sky:['#2b0a1e','#b8475a'],gr:'#2a0f1d',sc:'trees',sk:['#5a1d35','#36102a'],o:{k:'cherry'},cl:{n:6,v:-24,c:['#4a1a32','#2e0d1f'],y:[.05,.4],s:1.3},wx:'petals',wn:.9,wc:['#ff8fab','#e63946','#a3202c'],sun:['#ff8f8f',.8,.34,13],dk:.14,jar:['#5a1d35',.07],vg:.4},
- B_miser:{sky:['#24190f','#47341f'],gr:'#1f160c',sc:'city',sk:['#3a2a18','#20160c'],o:{win:['#fb8500','#ffd43b'],chim:1},st:1,wx:'dust',wn:.5,wc:['#e09600','#c48a52'],dk:.28,jar:['#3a2c1a',.12],vg:.75},
+ B_miser:{sky:['#170c1e','#5a2a1c'],gr:'#1a1012',sc:'mounts',sk:['#3a2030','#1e1018'],st:1,cl:{n:5,v:-22,c:['#3a1e2a','#24121c'],y:[.02,.35],s:1.3},wx:'sparks',wn:.7,wc:['#fb8500','#ffd43b'],dk:.2,jar:['#4a3828',.12],vg:.6},
  B_stone:{sky:['#c49a72','#ead0b0'],gr:'#a8845e',sc:'mounts',sk:['#a37a56','#77573c'],wx:'pebbles',wn:.6,wc:['#8f8a99','#5f5a6b'],cl:{n:3,v:-14,c:['#e0c6a6','#c8a886'],y:[.05,.3],s:1.1},jar:['#c9a27d',.08]},
  B_mirror:{sky:['#1a0d26','#3a1d4a'],gr:'#2a1438',wx:'sparkle',wn:.5,wc:['#ffffff','#c9b3ff','#ff8fab'],dk:.08,jar:['#c9b3ff',.08],vg:.5}, /* v1.110: the funhouse; its hall of mirrors is drawn by the scene's bg */
  B_glut:{sky:['#2a1636','#b0543a'],gr:'#1a2410',sc:'leaf',sk:['#3a6a2a','#1e3a16'],sun:['#ff8a3c',.2,.5,7],cl:{n:3,v:-10,c:['#7a3a4a','#5a2a3e'],y:[.05,.3],s:1.1},wx:'leaves',wn:.5,dk:.1,jar:['#4a6a2a',.06],vg:.5},
@@ -1902,13 +1902,199 @@ Object.assign(FXS,{
   ev(s,n,o,A,g){if(n!=='twins'||!s.l.p||s.dnt!=null||!s.h)return;const Q=fxBP(g),x=FXS.B_twins.x(g),rim=fxRim(g);let d=o.x>x?1:0;const bz=h=>h.st==='spit'||h.st==='rec';if(bz(s.h[d])&&!bz(s.h[1-d]))d=1-d;const h=s.h[d],sd=d?1:-1;h.st='spit';h.tm=0;h.tx=o.x;s.snt=null;
    const lean=Math.sign(o.x-(x+sd*11*Q))||sd,R0=10+(s.p2t!=null?1:0),mx=x+(sd*11+lean*2)*Q,my=rim-(R0-3)*Q;A.burst(mx,my,['r','q','w','R'],9,{v:130,vy:-20,T:.4});
    const T1=.28,G=1500,tx=o.x,ty=g.top+4;A.add({k:'fn',x:mx,y:my,vx:(tx-mx)/T1,vy:(ty-my-.5*G*T1*T1)/T1,g:G,T:T1,fa:1,d:(c,q,g)=>drawEvil(c,q.x,q.y,g.P*3.4,q.t),end:(A)=>A.burst(tx,ty,['R','r','k'],6,{v:90,T:.35})});}},
- /* The Miser: a hunched old man in a nightcap shuffles onto the rim clutching a glass jar. Every time your tools would charge, a spark of it flies up out of the tool bar into his jar instead. Phase 2: he hugs the jar and takes every spark. Beaten: the jar smashes and the sparks fly home */
- B_miser:{x(g){return fq(fxRX('B_miser',.79,64,g)+18*g.K,fxBP(g));},
-  tick(s,g,dt,A){bossT(s,dt);const home=FXS.B_miser.x(g);if(s.age<.05||s.x==null){s.x=fxSE(g)+50;s.n=0;}if(s.dnt!=null){if(!s.br){s.br=1;const P=fxBP(g),jx=s.x-7*P,jy=fxRim(g)-5*P;A.burst(jx,jy,['i','w','b'],12,{v:150,T:.6,s:1});for(let k=0;k<Math.min(14,4+s.n);k++)A.add({k:'sq',x:jx,y:jy,vx:(Math.random()-.5)*160,vy:100+Math.random()*200,g:500,T:1.1,col:k%2?'t':'w',dl:k*.03});}if(s.dnt>.6)s.x+=dt*120;}else if(s.x>home)s.x=Math.max(home,s.x-dt*60);if(s.gl>0)s.gl-=dt;},
-  front(c,g,s,t){const P=fxBP(g),rim=fxRim(g),home=FXS.B_miser.x(g),x=s.x,walk=s.x!==home,p2=s.p2t!=null,dead=s.dnt!=null;c.save();c.globalAlpha=s.p;const fr=walk?(fst(t,4)%2?'msW':'msS'):'msS';fxS(c,fr,x,rim,P,{fl:dead&&s.dnt>.6});
-   if(!dead){const hug=p2?2:0,jx=x-(7-hug)*P,jy=rim-5*P,lv=Math.min(5,Math.floor(s.n/2));for(let j=0;j<7;j++)for(let i=-2;i<=2;i++){const e=Math.abs(i)===2||j===6;fxR(c,jx+i*P,jy-3*P+j*P,P,e?'k':(6-j)<=lv?(fst(t+j*.1,6)%3===0?'w':'t'):'i');}fxR(c,jx-2*P,jy-4*P,P,'k',5,1);fxR(c,jx-P,jy-5*P,P,'N',3,1);if(s.gl>0){c.globalAlpha=s.p*.5;fxR(c,jx-3*P,jy-4*P,P,'t',7,1);fxR(c,jx-3*P,jy+4*P,P,'t',7,1);c.globalAlpha=s.p;}fxR(c,jx+2*P,jy,P,'f',2,1);
-    if(p2&&fst(t,3)%2)fxR(c,x-3*P,rim-12*P,P,'y');}c.restore();},
-  ev(s,n,o,A,g){if(n!=='charge'||!s.l.p||s.dnt!=null)return;const P=fxBP(g),take=s.p2t!=null?2:1;for(let k=0;k<2;k++){const x0=g.L+(g.R-g.L)*(.2+Math.random()*.6),y0=g.H+6,mine=k<take,T1=.7;A.add({k:'fn',x:x0,y:y0,T:T1,dl:k*.08,fa:1,mine,d:(c,q,g)=>{const u=Math.max(0,q.t-(q.dl||0))/T1,jx=s.x-((s.p2t!=null)?5:7)*P,jy=fxRim(g)-9*P,ex=q.mine?jx:x0+(k?40:-40),ey=q.mine?jy:g.H-60,x=x0+(ex-x0)*u+Math.sin(u*Math.PI)*(k?-30:30),y=y0+(ey-y0)*u;fxR(c,x,y,g.P,'t');fxR(c,x,y-g.P,g.P,'w');c.globalAlpha*=.5;fxR(c,x,y+g.P,g.P,'t');},end:k<take?()=>{s.n++;s.gl=.25;}:null});}}},
+ /* The Miser (v1.114, the user's design: a goblin horde, one big goblin in the middle and lots of others around): a fat goblin chief sits on his sacks of loot behind the jar in a crude crown, hugging a glass jar of stolen sparks; his eyes follow your fruit. Goblins stand on the rim: every time your tools would charge, a spark flies up out of the tool bar, a goblin leaps to catch it and tosses it into the chief's jar. Every 6 drops (4 in phase 2) a goblin runs off the rim, comes back with one of your coins and throws it to the chief, who bites it and cackles. A goblin army waits on the horizon with torches and spears. The jar becomes their cave. Phase 2: the chief roars, slams an iron lid with a padlock on his jar, more goblins pour in and the horde goes into a frenzy with red eyes. Beaten: the jar smashes and the sparks fly home, the goblins flee in every direction and the chief sinks behind the jar */
+ B_miser:{
+  /* the goblins: 13x15 letter grids (S stand, W walk, J jump, C carry), recoloured per goblin */
+  GB:{S:`
+k...........k
+kk.........kk
+kpk.kkkkk.kpk
+.kpkglllgkpk.
+..kgllgggGk..
+..kgyygyyGk..
+..kgkyNkyGk..
+..kggNNNgGk..
+..kGwkwkwGk..
+...kGGGGGk...
+..knnnnnnnk..
+.kgknnnnnkgk.
+.kkknnnnnkkk.
+...kgk.kgk...
+...kkk.kkk...`,W:`
+k...........k
+kk.........kk
+kpk.kkkkk.kpk
+.kpkglllgkpk.
+..kgllgggGk..
+..kgyygyyGk..
+..kgkyNkyGk..
+..kggNNNgGk..
+..kGwkwkwGk..
+...kGGGGGk...
+..knnnnnnnk..
+.kgknnnnnkgk.
+.kkknnnnnkkk.
+..kgk...kgk..
+..kkk...kkk..`,J:`
+k...........k
+kk.........kk
+kpk.kkkkk.kpk
+.kpkglllgkpk.
+..kgllgggGk..
+..kgyygyyGk..
+..kgkyNkyGk..
+..kggNNNgGk..
+..kGwRRRwGk..
+k..kGGGGGk..k
+gk.knnnnnk.kg
+kgknnnnnnnkgk
+.kknnnnnnnkk.
+...kgggggk...
+....kkkkk....`,C:`
+k...........k
+kk.........kk
+kpk.kkkkk.kpk
+.kpkglllgkpk.
+..kgllgggGk..
+..kgyygyyGk..
+..kgkyNkyGk..
+..kggNNNgGk..
+..kGwkwkwGk..
+...kGGGGGk...
+..kngkkkgnk..
+..kknnnnnkk..
+...knnnnnk...
+...kgk.kgk...
+...kkk.kkk...`},
+  GV:[['#6abf3a','#9be05a','#3d7a24','#7a4a24','#4a2c14'],['#8fa83a','#bccc5c','#5a6a20','#8a2c2c','#561818'],['#4fae7a','#86d8a4','#2e6e4c','#5a3a7a','#36224a'],['#7cb83a','#a8dc6a','#4a7a20','#6a5a3a','#3e3420']],
+  gbI(k,v,red){const C=FXS.B_miser,key=k+v+(red?'r':''),H=C.gc||(C.gc={});if(!H[key]){const q=C.GV[v];H[key]=fxGrid(C.GB[k],Object.assign({},FXP,{g:q[0],l:q[1],G:q[2],n:q[3],N:'#3d7a24',y:red?'#ff3030':'#ffe14a',p:'#e8838f',R:'#a3202c',w:'#f4ecd0'}));
+    const cv=H[key],x=cv.getContext('2d'),rows=C.GB[k].replace(/^\n/,'').split('\n');
+    /* the tunic's dark trim: n cells on the edge of the tunic take the dark tunic colour */for(let j=0;j<rows.length;j++)for(let i=0;i<rows[j].length;i++)if(rows[j][i]==='n'&&(rows[j][i-1]==='k'||rows[j][i+1]==='k'||(rows[j+1]||'')[i]==='k')){x.fillStyle=q[4];x.fillRect(i,j,1,1);}}return H[key];},
+  gbD(c,b,x,y,P,red,t){const C=FXS.B_miser,k=b.fr||'S',im=C.gbI(k,b.v,red),w=im.width*P,h=im.height*P;c.save();c.imageSmoothingEnabled=false;if(b.a!=null)c.globalAlpha*=b.a;c.translate(fq(x,P),fq(y,P));if(b.fl)c.scale(-1,1);c.drawImage(im,-fq(w/2,P),-h,w,h);
+   /* a dagger in one hand */if(b.dg&&k!=='C'){const hx=k==='J'?-6:-5,hy=k==='J'?-5:-4;c.fillStyle='#2a1a3a';c.fillRect((hx-1)*P-fq(w/2,P)+6*P,(hy-6)*P,3*P,7*P);c.fillStyle='#c9c3d4';c.fillRect((hx)*P-fq(w/2,P)+6*P,(hy-5)*P,P,4*P);c.fillStyle='#ffffff';c.fillRect((hx)*P-fq(w/2,P)+6*P,(hy-5)*P,P,P);c.fillStyle='#6e4420';c.fillRect((hx)*P-fq(w/2,P)+6*P,(hy-1)*P,P,P);}
+   c.restore();},
+  pal(p2,t){return{G:'#6abf3a',L:'#9be05a',D:'#3d7a24',d:'#24501a',X:'#4f8f2a',P:'#e8838f',W:'#f4ecd0',w:'#ffffff',y:'#ffd43b',Y:'#e09600',Z:'#fff3a0',E:p2?'#ff3030':'#ffe14a',e:p2?'#a3202c':'#e09600',I:'#1d1020',N:'#6e4420',n:'#9a6232',B:'#4a2c14',S:'#b8864a',s:'#7a5226',T:'#dcb070',R:'#a3202c',r:'#5a0e18',J:'#bfefff',j:'#7fc8e0',c:'#35c2b4',C:'#b8fff4',i:'#5f5a6b',h:'#8f8a99',H:'#c9c3d4'};},
+  /* where the chief is this frame, in cells from the jar centre on the rim (j up) */
+  pose(s,g,t){const Q=fxBP(g),x0=fq(g.L+(g.R-g.L)*.5,Q),rim=fq(fxRim(g),Q),l=s.l,dead=s.dnt!=null,dn=dead?s.dnt:0,p2=s.p2t!=null&&!dead,ea=v=>v<=0?0:v>=1?1:v*v*(3-2*v),
+    rs=s.rs||0,sk=dead&&dn>1.1?Math.min(1,(dn-1.1)/1.5):0,dy=Math.round(Math.pow(1-rs,2)*52+sk*sk*58),roar=p2&&s.p2t<1.3,ck=!dead&&s.ck>0,bt=!dead&&s.bt!=null&&s.bt>=0?s.bt:-1,
+    bob=RMO||dead?0:ck?fst(t,8)%2:fst(t,1.3)%2,so=bob+(roar?1:0),shk=((roar&&s.p2t>.15&&s.p2t<.9)||(dead&&dn<.4))&&!RMO?(fst(t,12)%2?1:-1):0,hc=26,
+    tw=l.hx!=null?l.hx:g.W/2,look=dead?0:Math.max(-1,Math.min(1,Math.round((tw-x0)/Q/12)));
+   let LH=[-17,4+(RMO?0:fst(t,2)%2)];const Hc=[-16,11],Hm=[-4,hc-7];
+   if(s.cw>0)LH=[LH[0]+(Hc[0]-LH[0])*ea(1-s.cw/.3),LH[1]+(Hc[1]-LH[1])*ea(1-s.cw/.3)];
+   if(bt>=0){LH=bt<.3?[Hc[0]+(Hm[0]-Hc[0])*ea(bt/.3),Hc[1]+(Hm[1]-Hc[1])*ea(bt/.3)]:bt<.7?Hm:[Hm[0]+(LH[0]-Hm[0])*ea((bt-.7)/.4),Hm[1]+(LH[1]-Hm[1])*ea((bt-.7)/.4)];}
+   if(roar)LH=[-19,14];if(dead){const a=ea(dn/.3);LH=[LH[0]+(-20-LH[0])*a,LH[1]+(22-LH[1])*a];}
+   const RH=dead?[20,22]:[10,5+(roar&&s.p2t>.4&&s.p2t<.6?2:0)];
+   const mo=dead&&dn<1.6?'shock':roar?'roar':bt>=.25&&bt<.7?'bite':ck?'cackle':'grin';
+   return{Q,x0,rim,dead,dn,p2,dy,so,shk,hc,look,LH,RH,mo,sk,hot:p2||(dead&&dn<.3&&s.p2t!=null),coin:bt>=0&&bt<.55||(s.cw>0)};},
+  /* the goblin army on the horizon: two rows of silhouettes with yellow eyes, spears and torches, cached in two frames */
+  horde(c,g,s,t){const P=fxBP(g),W=g.W,w=Math.ceil(1.7*W/P),key=w+','+P;if(s.hk!==key){s.hk=key;s.hcv=[0,1].map(f=>{const cv=document.createElement('canvas');cv.width=w;cv.height=24;const x=cv.getContext('2d'),R=(a,b,ww,hh,col)=>{x.fillStyle=col;x.fillRect(a,b,ww,hh);};
+     for(const[row,step,sz,col,ey]of[[0,7,6,'#4a2c52','#d8a828'],[1,9,8,'#24142c','#ffe14a']]){for(let i=2+row*3;i<w-6;i+=step+Math.floor(fhs(i,row+3)*3)){const b=f&&((i/step|0)%2)?1:0,h=sz+Math.floor(fhs(i,7)*2),y0=24-h-(row?0:5)-b,e=sz>5?2:1;
+       R(i,y0+2,sz,h-2,col);R(i+1,y0+1,sz-2,1,col);R(i-e,y0+1,e,1,col);R(i+sz,y0+1,e,1,col);R(i-e-1,y0,1,1,col);R(i+sz+e,y0,1,1,col);
+       if(!(f&&fhs(i,9)>.75)){R(i+1,y0+2+(row?1:0),1,1,ey);R(i+sz-2,y0+2+(row?1:0),1,1,ey);}
+       const it=fhs(i,11);if(it>.72){R(i+sz,y0-6,1,h+4,'#5a3a24');R(i+sz,y0-8,1,2,'#c9c3d4');}else if(it<.12&&row){R(i-1,y0-3,1,h+1,'#5a3a24');}}}return cv;});}
+   const hz=fq(fxRim(g)+6,fxBP(g)),f=RMO?0:fst(t,3)%2,x0=-.35*W;c.save();c.imageSmoothingEnabled=false;c.drawImage(s.hcv[f],x0,hz-24*P,w*P,24*P);
+   /* torch flames, live */for(let i=2+3;i<w-6;i+=8+Math.floor(fhs(i,4)*3)){if(fhs(i,11)>=.12)continue;const fx2=x0+(i-1)*P,fy=hz-24*P+(24-7-Math.floor(fhs(i,7)*2)-3)*P,fl=fst(t+fhs(i,2),8)%3;fxR(c,fx2-P,fy-P,P,'k',3,3);fxR(c,fx2,fy-(fl===1?2:1)*P,P,'o',1,2+(fl===1?1:0));fxR(c,fx2,fy,P,'y');}
+   c.restore();},
+  /* the chief and his sacks, behind the jar (fx.arena calls bg before the jar is drawn): only what is above the rim shows */
+  bg(c,g,s,t){if(!(s.p>0))return;const F=FXS.B_miser,u=fxArU(s);if(u>0){c.save();c.globalAlpha=Math.ceil(u*3)/3;F.horde(c,g,s,t);c.restore();}
+   if(!(s.rs>.02))return;const P0=F.pose(s,g,t),{Q,x0,rim,dy,so,shk,hc,look,dead,dn,mo,p2}=P0,pl=F.pal(P0.hot,t),m=new Map(),
+    setT=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j-dy)),r),set=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j+so-dy)),r),hx=shk;
+   /* the body: a fat belly, an open leather vest, a belt with a gold buckle */
+   for(let j=-3;j<=18;j++){const w=Math.round(Math.max(j>=12?12.5:0,15.2*Math.sqrt(Math.max(0,1-((j-6)/12.5)**2)))),op=4+(17-j)*.28;for(let i=-w;i<=w;i++){const a=Math.abs(i);let r;
+     if(j>=0&&j<=1)r=a<=2?(a===0&&j===0?'Y':'y'):a===3?'Y':'B';
+     else if(a>op+1)r=i===-w||i===-w+1?'n':i>=w-1?'B':(i*3+j*7+99)%11===0?'B':'N';else if(a>op)r=j%2?'n':'B';
+     else r=(i+3)*(i+3)+(j-10)*(j-10)<14?'L':i>op-2.2||(j<4&&i>0)?'D':(i===0&&j===4)?'d':'G';set(i,j,r);}}
+   /* the arms' shoulders (the arms themselves are drawn over the jar) */for(const sd of[-1,1])for(let j=13;j<=17;j++)for(let i=11;i<=14;i++)set(sd*i,j,j===17||i===14?'D':'G');
+   /* the head: a wide jowly goblin head, long ears, a crude crown */
+   for(let dj=-10;dj<=9;dj++){const rx=dj<0?11.5-Math.max(0,-dj-6)*.9:10.5*Math.sqrt(Math.max(0,1-(dj/9.6)**2)),rw=dj<0?rx*Math.sqrt(Math.max(0,1-(dj/10.6)**2))*1.04:rx;for(let i=-12;i<=12;i++){if(Math.abs(i)>rw+.45)continue;
+     let r=i>=rw-1.3?'D':i<=-rw+1.4&&dj>-4?'L':'G';if((i+4)*(i+4)+(dj-5)*(dj-5)<=6)r='L';if(dj<-6&&i>-4)r='D';if((i===-7&&dj===-2)||(i===8&&dj===4))r='X';set(i+hx,hc+dj,r);}}
+   for(const sd of[-1,1]){const tip=[sd*25,hc+7],b0=[sd*9,hc+4],b1=[sd*9,hc-2];for(let k=0;k<=16;k++){const v=k/16,cx=b0[0]+(tip[0]-b0[0])*v,top=b0[1]+(tip[1]-b0[1])*v,bot=b1[1]+(tip[1]-1-b1[1])*v+Math.sin(v*Math.PI)*1.2;for(let j=Math.round(bot);j<=Math.round(top);j++){const e=j===Math.round(top)||j===Math.round(bot);set(cx+hx,j,e?'D':(j<top-1&&j>bot+1&&v<.8)?'P':'G');}}
+    if(sd<0){for(const[i,j]of[[-14,hc-2],[-14,hc-3],[-13,hc-4],[-12,hc-3],[-12,hc-2]])set(i+hx,j,'y');set(-13,hc-3,'Y');}}
+   const E=(i,j,r)=>set(i+hx,hc+j,r);
+   /* the face: heavy brows angled down, slit-pupil eyes, a big hooked nose, a wide grin of jagged teeth and one gold tooth */
+   for(const sd of[-1,1]){const ex=sd*4;if(mo==='shock'){for(let a=2;a<=6;a++)for(let j=-1;j<=2;j++)E(sd*a,j,'W');E(ex,0,'I');E(ex,1,'I');for(let a=1;a<=6;a++)E(sd*a,5,'d');}
+    else if(mo==='cackle'){for(let a=2;a<=6;a++)E(sd*a,a===2||a===6?0:1,'d');for(let a=1;a<=7;a++)E(sd*a,3+(a>4?1:0),'d');}
+    else{for(let a=2;a<=6;a++){E(sd*a,0,'E');E(sd*a,1,a===2||a===6?'D':'E');}const pc=ex+look;E(pc,0,'I');E(pc,1,'I');if(P0.p2){E(pc,2,'e');}E(sd*6,0,'e');
+     for(let a=1;a<=7;a++)E(sd*a,2+Math.round((a-1)*.4)+(mo==='roar'?0:0),'d');for(let a=2;a<=6;a++)E(sd*a,3+Math.round((a-1)*.4),'D');}}
+   for(const[i,j,r]of[[0,1,'D'],[0,0,'G'],[1,0,'D'],[-1,-1,'G'],[0,-1,'G'],[1,-1,'D'],[-2,-2,'G'],[-1,-2,'L'],[0,-2,'G'],[1,-2,'G'],[2,-2,'D'],[-2,-3,'D'],[-1,-3,'d'],[0,-3,'G'],[1,-3,'d'],[2,-3,'D'],[-1,-4,'D'],[0,-4,'D'],[1,-4,'D']])E(i,j,r);
+   if(mo==='shock'){for(let i=-2;i<=2;i++)for(let j=-9;j<=-6;j++)E(i,j,Math.abs(i)===2||j===-6||j===-9?'r':'R');E(0,-8,'r');}
+   else if(mo==='roar'||mo==='cackle'){const h=mo==='roar'?5:3,hw=mo==='roar'?8:7;for(let i=-hw;i<=hw;i++){const top=-5-(Math.abs(i)>hw-2?0:0),bot=-5-Math.round(h*Math.sqrt(Math.max(0,1-(i/(hw+.5))**2)));for(let j=bot;j<=top;j++)E(i,j,j===top?((i+40)%2?'W':'d'):j===bot?((i+41)%2&&Math.abs(i)<hw-1?'W':'d'):j<bot+2?'r':'R');}E(2,-5,'y');if(mo==='roar')for(const i of[-5,5]){E(i,-6,'W');E(i,-7,'W');}}
+   else if(mo==='bite'){for(let i=-3;i<=3;i++)for(let j=-8;j<=-5;j++)E(i,j,Math.abs(i)===3||j===-8?'r':j===-5?'W':'R');E(2,-5,'y');}
+   else{for(let i=-8;i<=8;i++){const a=Math.abs(i),y=-6+(a>=6?(a-5):0);E(i,y+1,'d');if(a<7){E(i,y,a%2===0?'W':(a===1&&i>0?'y':'W'));E(i,y-1,a%3===0?'d':'W');}E(i,y-2,'d');}E(2,-6,'y');E(2,-7,'Y');E(-8,-4,'d');E(8,-4,'d');}
+   /* the crown: a dented band, uneven spikes, a cracked red gem */
+   for(let i=-7;i<=7;i++){E(i,9,'Y');E(i,10,(i+40)%3===0?'Y':'y');E(i,11,i<0?'Z':'y');}E(0,10,'R');E(0,11,'R');
+   for(const[p,h]of[[-6,4],[-3,6],[1,5],[5,3]]){for(let k=1;k<=h;k++){const w=k<h-1?1:0;for(let q=-w;q<=w;q++)E(p+q+(p===5&&k>2?1:0),11+k,q<0?'Z':q>0?'Y':'y');}}
+   /* the loot: lumpy sacks tied at the neck, gold heaped between them */
+   const sack=(cx,cj,rx,ry)=>{for(let j=-Math.ceil(ry);j<=Math.ceil(ry)+2;j++)for(let i=-Math.ceil(rx);i<=Math.ceil(rx);i++){const d=(i/rx)**2+((j-.5)/ry)**2;if(j>ry-1){if(Math.abs(i)<=(j>ry+1?1:0.6)+(j===Math.ceil(ry)+2?1:0))setT(cx+i,cj+j,j===Math.ceil(ry)?'B':'T');continue;}if(d>1)continue;setT(cx+i,cj+j,d>.72&&i>0?'s':(i-1+j*2+40)%7===0?'s':i<-rx*.4&&j>0?'T':'S');}};
+   for(const sd of[-1,1]){sack(sd*20,2,6,5.5);sack(sd*28,0,5,4.5);for(let j=-2;j<=3;j++)for(let i=11;i<=16;i++){const d=((i-13.5)/3)**2+((j+1)/4.5)**2;if(d<=1)setT(sd*i,j,(i+j*2+20)%3===0?'Y':(i+j)%4===0?'Z':'y');}}
+   const o=new Map();for(const[k,v]of m){if(+k.split(',')[1]>2)continue;o.set(k,pl[v]||v);}
+   c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,s.age/.9)*(P0.sk>0?Math.max(0,1-P0.sk*1.15):1)),s.cvb=s.cvb||{});c.restore();},
+  /* the jar becomes the goblins' cave: rough stone, scratched tallies and a goblin face, a heap of coins and bones on the floor */
+  back(c,g,s,t){const u=fxArU(s);if(u<=0)return;const P=g.P,w=Math.ceil((g.R-g.L)/P),h=Math.ceil((g.bot-g.top)/P),key=w+','+h;
+   if(s.lk!==key){s.lk=key;const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d'),R=(a,b,ww,hh,col)=>{x.fillStyle=col;x.fillRect(a,b,ww,hh);};R(0,0,w,h,'#6a5a48');
+    for(let j=0;j<h;j+=5)for(let i=(j/5%2)*4;i<w;i+=9){const ww=6+Math.floor(fhs(i,j)*3),hh=4;R(i,j,ww,hh,fhs(i+1,j)>.5?'#7a6a56':'#5e4f3e');R(i,j+hh,ww,1,'#46392c');}
+    for(let k=0;k<4;k++){const tx=6+k*3;for(let q=0;q<5;q++)R(tx+(q===4?-2:0)+(q===4?q:0),8+(q===4?2:0),q===4?5:1,q===4?1:5,'#2a2018');}
+    const fx2=Math.floor(w*.7),fy=Math.floor(h*.22);for(const[a,b]of[[0,0],[6,0],[1,1],[5,1],[-1,-2],[7,-2],[0,4],[1,5],[2,5],[3,5],[4,5],[5,5],[6,4],[2,1],[4,1]])R(fx2+a,fy+b,1,1,'#2a2018');
+    for(let i=0;i<w;i++){const hh=Math.max(0,Math.round(5-Math.abs(i-w*.5)/(w*.12))+(fhs(i,3)>.6?1:0));for(let j=0;j<hh;j++)R(i,h-1-j,1,1,(i+j)%3===0?'#e09600':(i*7+j)%5===0?'#fff3a0':'#ffd43b');}
+    for(const bx of[Math.floor(w*.15),Math.floor(w*.84)]){R(bx,h-3,6,1,'#efe6d0');R(bx-1,h-4,2,3,'#efe6d0');R(bx+5,h-4,2,3,'#efe6d0');}
+    s.tcv=cv;}
+   c.save();c.globalAlpha=Math.ceil(u*3)/3*.32;c.imageSmoothingEnabled=false;c.drawImage(s.tcv,g.L,g.top,w*P,h*P);c.restore();},
+  /* the spark jar and the chief's arms over the rim, then the goblins */
+  front(c,g,s,t){const F=FXS.B_miser,P=g.P,rim0=fxRim(g),red=s.p2t!=null&&s.dnt==null;
+   if(s.rs>.5){const P0=F.pose(s,g,t),{Q,x0,rim,dy,so,LH,RH,dead,dn,sk}=P0,pl=F.pal(P0.hot,t),m=new Map(),set=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j+so-dy)),r),
+     disc=(cx,cj,r,f)=>{const ri=Math.ceil(r);for(let jj=-ri;jj<=ri;jj++)for(let ii=-ri;ii<=ri;ii++)if(ii*ii+jj*jj<=r*r+.3)set(cx+ii,cj+jj,typeof f==='function'?f(ii,jj):f);},
+     seg=(a,b2,r,f)=>{const n=Math.max(2,Math.round(Math.hypot(b2[0]-a[0],b2[1]-a[1])*1.5));for(let k=0;k<=n;k++)disc(a[0]+(b2[0]-a[0])*k/n,a[1]+(b2[1]-a[1])*k/n,r,f);},
+     ik=(S,Hh,L1)=>{let dx=Hh[0]-S[0],dz=Hh[1]-S[1],d=Math.hypot(dx,dz)||1;if(d>2*L1-.3){const k=(2*L1-.3)/d;dx*=k;dz*=k;d=2*L1-.3;}const a=d/2,h=Math.sqrt(Math.max(0,L1*L1-a*a)),nx=-dz/d,ny=dx/d,E1=[S[0]+dx/2+nx*h,S[1]+dz/2+ny*h],E2=[S[0]+dx/2-nx*h,S[1]+dz/2-ny*h];return[(Math.abs(E1[0])>Math.abs(E2[0]))!==!!ik.inw?E1:E2,[S[0]+dx,S[1]+dz]];},
+     skin=(ii,jj)=>jj>.7?'L':jj<-.7?'D':'G',arm=(S,Hh)=>{const[E,H2]=ik(S,Hh,9.5),Wr=[H2[0]-(H2[0]-E[0])*.3,H2[1]-(H2[1]-E[1])*.3],Wb=[H2[0]-(H2[0]-E[0])*.5,H2[1]-(H2[1]-E[1])*.5];seg(S,E,2.6,'d');seg(E,H2,2.1,'d');seg(S,E,1.8,skin);seg(E,Wr,1.4,skin);disc(E[0],E[1],1.6,skin);seg(Wb,Wr,1.5,(ii,jj)=>jj>.5?'n':(ii+jj+9)%3===0?'B':'N');return[H2,E];},
+     claw=(H2,up)=>{disc(H2[0],H2[1],1.6,skin);for(const f of[-1.5,0,1.5]){set(H2[0]+f,H2[1]+(up?2:-2),'G');set(H2[0]+f,H2[1]+(up?3:-3),'W');}set(H2[0]+(up?2.3:-2.3),H2[1]+(up?.5:-.5),'G');};
+    /* the spark jar: glass, a glowing heap of your sparks rising with what he has stolen, a cork (an iron lid and a padlock in phase 2) */
+    if(!dead||dn<.12){const jc=17,j0=-1,j1=12,lv=Math.min(10,3+Math.floor((s.n||0)/2)),gl=s.jg>0,lid=s.lid||0;for(let j=j0;j<=j1+1;j++){const hw=j>=j1?3:j===j1-1?4:j===j0?4:6;for(let i=-hw;i<=hw;i++){const a=Math.abs(i),fill=j-j0<lv&&j<j1-1;let r=a===hw||j===j0?'j':fill?((i*3+j*5+fst(t,8)+40)%7===0?'w':(i+j+fst(t,6))%4===0?'C':'c'):i===-hw+1&&j>j0+1?'w':i===-hw+2&&j>j0+2&&j<j1-1?'C':'J';if(gl&&!fill&&a<hw)r='C';set(jc+i,j,r);}}
+     if(lid<1){for(let i=-2;i<=2;i++){set(jc+i,j1+2,i<0?'n':'N');set(jc+i,j1+3,'N');}}
+     if(lid>0){const ly=Math.round((1-lid)*8);for(let i=-4;i<=4;i++){set(jc+i,j1+2+ly,i<-2?'H':'h');set(jc+i,j1+3+ly,Math.abs(i)===4?'i':'h');}set(jc,j1+4+ly,'i');set(jc-1,j1+4+ly,'i');set(jc+1,j1+4+ly,'i');
+      if(lid>=1){for(const[i,j,r]of[[-1,j1,'i'],[1,j1,'i'],[-1,j1-1,'i'],[1,j1-1,'i'],[-2,j1-2,'y'],[-1,j1-2,'y'],[0,j1-2,'Y'],[1,j1-2,'y'],[2,j1-2,'Y'],[-2,j1-3,'y'],[-1,j1-3,'y'],[0,j1-3,'I'],[1,j1-3,'y'],[2,j1-3,'Y'],[-2,j1-4,'Y'],[-1,j1-4,'Y'],[0,j1-4,'Y'],[1,j1-4,'Y'],[2,j1-4,'Y']])set(jc+i,j,r);}}}
+    ik.inw=!dead;const[RH2]=arm([12,15],RH);ik.inw=0;claw(RH2,0);
+    const[LH2]=arm([-12,15],LH);claw(LH2,1);if(P0.coin)disc(LH2[0],LH2[1]+3.4,1.6,(ii,jj)=>ii<0&&jj>0?'Z':ii>0||jj<0?'Y':'y');
+    const o=new Map();for(const[k,v]of m){if((dead||s.rs<1)&&+k.split(',')[1]>2)continue;o.set(k,pl[v]||v);}
+    c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,s.age/.9)*(sk>0?Math.max(0,1-sk*1.4):1)),s.cvf=s.cvf||{});c.restore();
+    s.jm=[x0+17*Q,rim-(14+so-dy)*Q];s.lh=[x0+LH2[0]*Q,rim-(LH2[1]+so-dy)*Q];}
+   /* the goblins, back to front by x */
+   if(s.gb){const GP=fxBP(g);c.save();c.globalAlpha=s.p;for(const b of s.gb){if(b.st==='gone')continue;F.gbD(c,b,b.x,rim0-(b.j||0)-(b.up||0)*GP,GP,red||b.red,t);
+     if(b.it&&b.it!=='wait'){const P=GP,ix=b.x,iy=rim0-(b.j||0)-(b.fr==='C'?6:16)*P;F.tok(c,ix,iy,P,b.it==='coin'?'coin':'spark',t);}}c.restore();}},
+  /* a spark or a coin in flight */
+  fly(A,x,y,tx,ty,T,k,end,dl){const G=900;A.add({k:'fn',x,y,vx:(tx-x)/T,vy:(ty-y-.5*G*T*T)/T,g:G,T,fa:1,dl:dl||0,d:(c,q,g)=>FXS.B_miser.tok(c,q.x,q.y,fxBP(g),k,q.t,q.vx,q.vy),end});},
+  tok(c,x,y,P,k,t,vx,vy){x=fq(x,P);y=fq(y,P);if(k==='coin'){fxR(c,x-2*P,y-2*P,P,'k',5,5);fxR(c,x-P,y-P,P,'y',3,3);fxR(c,x+P,y,P,'Y',1,2);fxR(c,x,y+P,P,'Y',2,1);fxR(c,x-P,y-P,P,'w');return;}
+   if(vx!=null){c.save();c.globalAlpha*=.45;fxR(c,fq(x-vx*.03,P),fq(y-vy*.03,P),P,'t');c.globalAlpha*=.6;fxR(c,fq(x-vx*.06,P),fq(y-vy*.06,P),P,'t');c.restore();}const f=fst(t||0,12)%2;fxR(c,x-2*P,y-P,P,'k',5,3);fxR(c,x-P,y-2*P,P,'k',3,5);fxR(c,x-P,y,P,'t',3,1);fxR(c,x,y-P,P,'t',1,3);fxR(c,x,y,P,f?'w':'b');},
+  tick(s,g,dt,A){bossT(s,dt);const F=FXS.B_miser,l=s.l,dead=s.dnt!=null,P=g.P,rim=fxRim(g),p2=s.p2t!=null&&!dead,W=g.R-g.L;
+   if(s.a0==null||s.age<s.a0){s.rs=0;s.n=0;s.jg=0;s.lid=0;s.ck=0;s.cw=0;s.bt=-1;s.pk=null;s.ff={};s.hf=0;s.fl=0;
+    s.gb=[.05,.14,.23,.8,.885,.97].map((h,k)=>({h,x:g.L+W*h+(k<3?-1:1)*W*.6,side:k<3?-1:1,st:'run',v:k%4,dg:k===1||k===4,fr:'S',fl:k>=3?false:true,j:0,t:Math.random()*3,a:1}));}s.a0=s.age;
+   s.rs=fxA(s.rs,1,dt/1.3);if(s.jg>0)s.jg-=dt;if(s.ck>0){s.ck-=dt;s.hf-=dt;if(s.hf<=0&&!RMO){s.hf=.3;const P0=F.pose(s,g,A.t),hp=[P0.x0+(Math.random()<.5?-8:8)*P0.Q,P0.rim-(P0.hc+4+P0.so-P0.dy)*P0.Q];A.add({k:'fn',x:hp[0],y:hp[1],vx:(Math.random()-.5)*40,vy:-50,T:.9,fa:.4,ly:1,d:(c,q)=>{T(c,'HEH',q.x+1,q.y+1,16,'#2a1a3a','center',FD);T(c,'HEH',q.x,q.y,16,'#7cd65a','center',FD);}});}}
+   if(s.cw>0)s.cw-=dt;if(s.bt>=0){s.bt+=dt;if(s.bt>=.45&&!s.bit){s.bit=1;if(s.lh)A.burst(s.lh[0],s.lh[1],['y','Y','w'],8,{v:110,T:.4});}if(s.bt>1.1){s.bt=-1;s.ck=1.3;}}
+   if(p2)s.lid=fxA(s.lid,s.p2t>.5?1:0,dt*4);
+   const sx=fxSE(g),sl=g.sw?g.sw(0,0)[0]:0;
+   /* phase 2: four more goblins pour in from the screen edges, the lid slams */
+   if(p2&&!s.ff.p2){s.ff.p2=1;for(const[h,sd,v]of[[.1,-1,1],[.19,-1,3],[.84,1,0],[.93,1,2]])s.gb.push({h,x:sd<0?sl-30:sx+30,side:sd,st:'run',v,fr:'S',fl:sd<0,j:0,t:Math.random(),a:1,dg:v===3,up:7,ex:1});s.gb.sort((a,b)=>(b.up||0)-(a.up||0));}
+   if(p2&&s.lid>=1&&!s.ff.sl){s.ff.sl=1;if(!RMO){A.jsA=3*g.K;A.jsT=.35;}if(s.jm)A.burst(s.jm[0],s.jm[1],['h','i','w'],12,{v:150,T:.5});}
+   /* beaten: the jar smashes and your sparks fly home, gold bursts from the sacks */
+   if(dead&&!s.ff.br){s.ff.br=1;const jm=s.jm||[g.L+W*.62,rim-60],z=fxTgT('z',g)||[g.W*.62,g.H+40];A.burst(jm[0],jm[1],['#bfefff','#7fc8e0','#ffffff','#35c2b4'],20,{v:220,T:.7});if(!RMO){A.jsA=2*g.K;A.jsT=.3;}for(let k=0;k<Math.min(12,3+s.n);k++)F.fly(A,jm[0],jm[1],z[0]+(Math.random()-.5)*80,z[1],.7+Math.random()*.3,'spark',null,k*.05);
+    const P0=F.pose(s,g,A.t);for(const sd of[-1,1]){const sp=[P0.x0+sd*20*P0.Q,P0.rim-6*P0.Q];A.burst(sp[0],sp[1],['y','Y','w'],10,{v:160,vy:-120,T:.7});}}
+   /* the goblins */
+   for(const b of s.gb){b.t+=dt;const home=g.L+W*b.h;
+    if(dead){if(b.st!=='flee'&&b.st!=='gone'){b.st='flee';b.t=-Math.random()*.4;b.vx=(b.x<g.L+W/2?-1:1)*(200+Math.random()*90);b.jmp=Math.random()<.4;b.vy=b.jmp?-260:0;}
+     if(b.st==='flee'&&b.t>0){b.x+=b.vx*dt;b.fl=b.vx>0;b.fr=fst(b.t,12)%2?'W':'J';if(b.jmp){b.vy+=900*dt;b.j-=b.vy*dt;if(b.j<-140)b.st='gone';}if(b.x<sl-40||b.x>sx+40)b.st='gone';}continue;}
+    if(b.st==='run'){const d=(b.tx!=null?b.tx:home)-b.x;b.fl=d>0;if(Math.abs(d)<2){b.x=b.tx!=null?b.tx:home;b.st=b.nx||'idle';b.nx=null;b.tx=null;b.t=0;b.fr='S';}else{b.x+=Math.sign(d)*Math.min(Math.abs(d),dt*(p2?210:160));b.fr=fst(b.t,10)%2?'W':'S';b.j=(fst(b.t,10)%2)*P;}}
+    else if(b.st==='idle'){b.j=0;b.fr='S';b.fl=(l.hx!=null?l.hx:g.W/2)>b.x;const per=p2?.7:3.2+fhs(b.h*100,1)*2;if(((b.t+fhs(b.h*50,2)*per)%per)<.36&&!RMO){const v=((b.t+fhs(b.h*50,2)*per)%per)/.36;b.j=Math.round(Math.sin(v*Math.PI)*(p2?16:10)*g.K);b.fr='J';}}
+    else if(b.st==='catch'){const v=Math.min(1,b.t/.3);b.j=Math.round(Math.sin(v*Math.PI)*16*g.K);b.fr='J';if(b.t>=.18&&b.it==='spark'){b.it=null;F.fly(A,b.x,rim-b.j-14*fxBP(g),s.jm?s.jm[0]:g.L+W*.62,s.jm?s.jm[1]:rim-60,.4,'spark',()=>{s.n++;s.jg=.25;});}if(b.t>=.3){b.st='idle';b.t=0;}}
+    else if(b.st==='leap'){const v=Math.min(1,b.t/.35);b.x=b.lx+(-30*g.K)*v;b.j=Math.round(-Math.pow(v,2)*90*g.K+Math.sin(v*Math.PI)*14*g.K);b.fr='J';b.a=1-Math.max(0,(v-.6)/.4);if(v>=1){b.st='away';b.t=0;b.a=0;}}
+    else if(b.st==='away'){if(b.t>=.4){b.st='back';b.t=0;b.it='coin';b.a=1;}}
+    else if(b.st==='back'){const v=Math.min(1,b.t/.35);b.x=b.lx-30*g.K*(1-v);b.j=Math.round(-Math.pow(1-v,2)*90*g.K+Math.sin(v*Math.PI)*14*g.K);b.fr='C';b.fl=true;b.a=Math.min(1,v/.3);if(v>=1){b.st='toss';b.t=0;b.j=0;}}
+    else if(b.st==='toss'){b.fr=b.t<.15?'C':'J';b.j=Math.round(Math.sin(Math.min(1,b.t/.3)*Math.PI)*10*g.K);if(b.t>=.15&&b.it==='coin'){b.it=null;const tx=s.lh?s.lh[0]:g.L+W*.3,ty=s.lh?s.lh[1]:rim-40;s.cw=.45;F.fly(A,b.x,rim-b.j-8*fxBP(g),tx,ty-3*P,.45,'coin',()=>{s.bt=0;s.bit=0;});}if(b.t>=.35){b.st='run';b.t=0;b.tx=null;}}}
+   /* a pickpocket run: the leftmost free goblin runs to the corner, leaps off and comes back with your coin */
+   if(s.pk&&!dead){const b=s.pk;if(b.st==='idle'&&b.pq){b.pq=0;b.st='run';b.tx=g.L+2*P;b.nx='lp';}if(b.st==='lp'){b.st='leap';b.t=0;b.lx=b.x;}if(b.st==='idle'&&!b.pq)s.pk=null;}},
+  ev(s,n,o,A,g){if(!s.l.p||s.dnt!=null||!s.gb)return;const F=FXS.B_miser,P=g.P,rim=fxRim(g);
+   if(n==='charge'){const z=fxTgT('z',g)||[g.W*.62,g.H+40],free=s.gb.filter(b=>b.st==='idle'&&b.side>0&&!b.it);if(free.length&&!RMO){const b=free[Math.floor(Math.random()*free.length)];b.it='wait';F.fly(A,z[0],z[1],b.x,rim-19*fxBP(g),.45,'spark',()=>{b.st='catch';b.t=0;b.it='spark';});}
+    else F.fly(A,z[0],z[1],s.jm?s.jm[0]:g.L+(g.R-g.L)*.62,s.jm?s.jm[1]:rim-60,.6,'spark',()=>{s.n++;s.jg=.25;});}
+   if(n==='pick'){const b=s.gb.filter(b=>b.side<0&&b.st==='idle').sort((a,b)=>a.x-b.x)[0];if(b){b.pq=1;s.pk=b;}else{const tx=s.lh?s.lh[0]:g.L+(g.R-g.L)*.3,ty=s.lh?s.lh[1]:rim-40;F.fly(A,g.L,rim+60,tx,ty,.5,'coin',()=>{s.bt=0;s.bit=0;});}}},
+  },
  /* The Quarry: a miner pushes a cart of rocks along rails on the rim. When a rock is next, he wheels it over; when it reaches your hand he tips it in. Phase 2: the cart is heaped and his lamp flashes red. Beaten: the cart tips over and he waves goodbye */
  B_stone:{park(g){return fq(fxRX('B_stone',.8,84,g)-16*g.K,fxBP(g));},
   tick(s,g,dt,A){bossT(s,dt);const l=s.l,park=FXS.B_stone.park(g),P=fxBP(g);if(s.cx==null){s.cx=fxSE(g)+60;s.tip=0;}
