@@ -37,4 +37,6 @@ function syncDr(){if(!RUN||pw.hidden)return;const d=G.g&&G.g.dr(),pl=G.state==='
  const[dl,dm,fr,dn,ck]=d,q=ck?dl/2.5:dl,lo=q<=5&&!fr&&!dn;db.style.setProperty('--p',(100*clampN(dl/dm,0,1)).toFixed(1)+'%');db.style.setProperty('--c',q<=5?'#e63946':q<=8?'#fb8500':'#1f9c90');db.classList.toggle('lo',lo);db.querySelector('span').textContent=(ck?dl+'s left':dl===1?'1 drop':dl+' drops')+(fr?' +'+fr+' free':'');}
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();PF.save();cloudPush(1);}else beat();});
 window.addEventListener('pagehide',()=>PF.save());
+if(window.ResizeObserver){let rw=0,rh=0;new ResizeObserver(es=>{const r=es[0].contentRect;if(Math.abs(r.width-rw)<1&&Math.abs(r.height-rh)<1)return;rw=r.width;rh=r.height;fit();}).observe(document.documentElement);} /* v1.112.1: refit whenever the page's size changes, even with no resize event (a PWA resuming) */
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(()=>fit());});window.addEventListener('pageshow',()=>fit());
 window.addEventListener('resize',()=>{fit();if(G.state==='menu'&&$('#ui .top .rogue'))menu()}) /* only the main menu redraws: Options, forms and other menu screens stay, or a phone keyboard opening would close them */;

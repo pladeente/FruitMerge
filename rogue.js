@@ -638,8 +638,10 @@ const RG={
  learn(R,o,id){const T=PTR[PLK[o.id]];if(!T||RG.pp(o)<1||RG.skl(o,id))return false;const b=T.br.find(b=>b.id===id[0]),n=+id.slice(1);if(!b||!b.nd[n-1]||(n>1&&!RG.skl(o,id[0]+(n-1))))return false;(o.sk=o.sk||[]).push(id);return true;},
  look(o){const T=o&&PTR[PLK[o.id]];if(!T||!o.sk||!o.sk.length)return '';const top=T.br.find(b=>o.sk.includes(b.id+'3'));if(top)return top.lk; /* a branch's last skill sets the look */let best='',bn=0;for(const b of T.br){const n=o.sk.filter(s=>s[0]===b.id).length;if(n>bn||(n===bn&&n&&o.sk.lastIndexOf(o.sk.filter(s=>s[0]===b.id).pop())>o.sk.lastIndexOf(o.sk.filter(s=>s[0]===(T.br.find(x=>x.lk===best)||{}).id).pop()))){best=b.lk;bn=n;}}return best;}, /* the branch with the most picks (a tie goes to the one picked last) */
  plv:o=>o?PLX.filter(t=>(o.x||0)>=t).length:1, /* its level */
+ plt:L=>L<=5?PLX[L-1]:14+5*(L-5)+(L-5)*(L-4)/2, /* XP for level L; past 5 each level needs one more XP than the last (v1.112.1) */
+ pld:o=>{if(!o)return 1;let L=RG.plv(o);if(L<5)return L;const x=o.x||0;while(x>=RG.plt(L+1))L++;return L;}, /* the level shown (v1.112.1, the user's ask): keeps counting past 5 to show how long the pet has been held; the perks stop at 5 (plv) */
  pl:(R,k)=>RG.plv(RG.pob(R,k)),
- pxp(R,o,n){if(!o||!PLK[o.id])return;const a=RG.plv(o);o.x=(o.x||0)+n*(RG.has(R,'alpha')?3:RG.has(R,'collar')?2:1);const b=RG.plv(o);if(b>a)(R.lvq=R.lvq||[]).push({id:o.id,lv:b});}, /* add XP, queue a level-up for the engine to show */
+ pxp(R,o,n){if(!o||!PLK[o.id])return;const a=RG.pld(o);o.x=(o.x||0)+n*(RG.has(R,'alpha')?3:RG.has(R,'collar')?2:1);const b=RG.pld(o);if(b>a)(R.lvq=R.lvq||[]).push({id:o.id,lv:b});}, /* add XP, queue a level-up for the engine to show */
  fuK(f){const k=[f.k==='tl'?'tl':'ch'];if(SDF.includes(f.id))k.push('sd');return k;}, /* the shop crates that offer this fusion (v1.43): Charm Crate a charm fusion, Tool Crate a tool fusion, Seed Crate one with a seed half */
  fusable(R){const o=[],hasT=id=>R.tl.some(t=>t.id===id);for(const id in CH){const f=CH[id].fu;if(f&&!PF.lk('fu.'+id)&&RG.has(R,f[0])&&RG.has(R,f[1]))o.push({id,k:'ch',a:CH[f[0]].n,b:CH[f[1]].n});}
   for(const id in TL){const f=TL[id].fu;if(f&&!PF.lk('fu.'+id)&&hasT(f[0])&&RG.has(R,f[1]))o.push({id,k:'tl',a:TL[f[0]].n,b:CH[f[1]].n});}return o;},
