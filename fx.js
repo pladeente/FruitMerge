@@ -324,7 +324,7 @@ function fxStar(c,x,y,P,n,col='h'){x=fq(x,P);y=fq(y,P);c.fillStyle=FXP.w;c.fillR
 /* particles: k 'sq' (a square of col, s cells), 'spr' (sprite sp, spin = quarter turns a second), 'fn' (q.d draws it); ly 0 = behind the fruit, 1 = over them */
 function fxPP(c,g,pp,t,ly){const P=g.P;for(const q of pp){if((q.ly==null?1:q.ly)!==ly||(q.dl&&q.t<q.dl))continue;const u=q.t/q.T,fa=q.fa==null?.6:q.fa,a=u<fa?1:Math.max(0,Math.ceil((1-(u-fa)/(1-fa))*3)/3);c.save();c.globalAlpha*=a;const x=q.x+(q.sw?Math.sin(q.t*(q.sf||3)+(q.ph||0))*q.sw:0);
  if(q.k==='sq'){c.fillStyle=FXP[q.col]||q.col;const s=(q.s||1)*P;c.fillRect(fq(x,P),fq(q.y,P),s,s);}else if(q.k==='spr')fxS(c,q.sp,x,q.y,q.P||P,{ay:.5,r:q.spin?Math.floor(q.t*q.spin)%4:q.r||0,fl:q.fl});else if(q.k==='star')fxStar(c,x,q.y,P,[0,1,2,3,2,1,0][Math.min(6,Math.floor(u*7))],q.col);else if(q.d)q.d(c,q,g,t,x);c.restore();}}
-const FXBD0=2.7,FXBD={mirror:3.2,wilt:3.6,collect:5,glut:3.7,hour:3.7,twins:3.3,storm:3.3,reaper:3.3,clock:3,tax:3.1}; /* v1.107, the user's ask: how long each boss's defeat plays (s.dnt), measured in the game: the arena fades over 2.6 s, these run longer (The Collector's moths, The Glutton's fall...). A new or reworked boss with a longer defeat needs an entry */
+const FXBD0=2.7,FXBD={mirror:3.2,wilt:3.6,collect:5,glut:3.7,hour:3.7,twins:3.3,storm:3.3,reaper:3.3,clock:3,tax:3.1,audit:3.3}; /* v1.107, the user's ask: how long each boss's defeat plays (s.dnt), measured in the game: the arena fades over 2.6 s, these run longer (The Collector's moths, The Glutton's fall...). A new or reworked boss with a longer defeat needs an entry */
 function fxNew(){const S={},pp=[];let t=0;
  const A={pp,S,g:null,F:[],SD:{},rim:{},fr:0,hf:{},fq:[],pops:[],get t(){return t},
   add(q){q.t=0;q.vx=q.vx||0;q.vy=q.vy||0;q.ly=q.ly==null?1:q.ly;pp.push(q);return q;},
@@ -2586,14 +2586,108 @@ Object.assign(FXS,{
    for(let j=-hh;j<=hh;j++)for(let i=-w;i<=w;i++){const d=(i/(w+.5))**2+(j/(hh+.5))**2;if(d>1)continue;if(j<-hh+lid||j>hh-lid){R(i,j,j<0?C[3]:C[1]);if(j===-hh+lid-1||j===hh-lid+1)R(i,j,C[0]);continue;}
     const pxo=Math.round(eo*(w-2)),ir=hh,di=(i-pxo)**2+(j*1.15)**2;R(i,j,di<=ir*ir+.5?(i===pxo&&Math.abs(j)<hh?FXP.k:di<=(ir-1)*(ir-1)+.5?gc[1]:gc[0]):red?'#f2c0b8':'#ece0b0');if(i===pxo-1&&j===-1&&op>.6)R(i,j,gc[2]);}
    if(op>.5&&red&&!RMO){c.globalAlpha=.35*(.6+.4*Math.sin(t*7));for(let j=-hh-3;j<=hh+3;j++)for(let i=-w-3;i<=w+3;i++){const d=(i/(w+2.5))**2+(j/(hh+2.5))**2;if(d>1.15&&d<=1.7&&FBY[((i+64)&3)*4+((j+64)&3)]<8)R(i,j,gc[0]);}c.globalAlpha=1;}}},
- /* The Auditor: a stern auditor stands on the rim with her clipboard, tapping her pen. Every merge whose Mult she cuts gets a red AUDITED stamp with the Mult struck through. Phase 2: she turns red in the face and her glasses flash. Beaten: she shuts the clipboard and walks off */
- B_audit:{x(g){return fq(fxRX('B_audit',.82,52,g),fxBP(g));},
-  tick(s,g,dt){bossT(s,dt);if(s.st>0)s.st-=dt;if(s.dnt!=null)s.wo=(s.wo||0)+dt*60*g.K;},
-  front(c,g,s,t){const P=fxBP(g),x=FXS.B_audit.x(g)+(s.wo||0),rim=fxRim(g),y0=rim+fxDrop(s,P),dead=s.dnt!=null,p2=s.p2t!=null,R=fxPt(c,x,y0,P);if(x>g.W+60)return;c.save();c.globalAlpha=s.p;
-   const fr=s.st>0||(p2&&fst(t,2)%3===0)?'auA':'auS',wk=dead&&s.dnt>.5?(fst(t,6)%2?-P:0):0;fxS(c,fr,x,y0+wk,P);if(p2&&!dead){c.globalAlpha=s.p*.45;R(-3,-11,'r',2,1);R(2,-11,'r',2,1);c.globalAlpha=s.p;}
-   const sh=dead?1:0;R(-7,-9,'k',5,7);R(-6,-8,sh?'n':'c',3,5);if(!sh){R(-6,-7,'d',3,1);R(-6,-5,'d',3,1);}R(-5,-9,'s');
-   const tap=s.st>0?-4:fst(t,3)%2?-1:0;R(4,-8+tap,'k',2,3);R(4,-8+tap,'f');R(5,-11+tap,'k',1,3);R(5,-11+tap,'r',1,2);if(s.st>0){R(3,-15,'k',4,3);R(4,-14,'r',2,1);}c.restore();},
-  ev(s,n,o,A,g){if(n!=='audit'||!s.l.p||s.dnt!=null)return;s.st=.5;const m0=o.m0,m=o.m,P=g.P;A.add({k:'fn',x:o.x,y:o.y-(o.r||20)-14,vy:-18,T:1.5,fa:.65,d:(c,q,g)=>{const z=(q.t<.08?1.6:q.t<.14?.9:1)*1.45,w=60*z,h=34*z,x0=q.x-w/2,y0=q.y-h/2;c.save();c.translate(q.x,q.y);c.rotate(-.12);c.translate(-q.x,-q.y);c.strokeStyle='#e63946';c.lineWidth=3;c.strokeRect(fq(x0,P),fq(y0,P),fq(w,P),fq(h,P));T(c,'AUDITED',q.x,y0+9*z,10*z,'#e63946','center',FD);const a='×'+(m0<10?m0.toFixed(1):Math.round(m0)),b='×'+(m<10?m.toFixed(1):Math.round(m));T(c,a,q.x-12*z,y0+24*z,11*z,'#3b2346','center',FD);c.fillStyle='#e63946';c.fillRect(q.x-24*z,y0+23*z,24*z,2);T(c,b,q.x+14*z,y0+24*z,12*z,'#e63946','center',FD);c.restore();}});}},
+ /* The Auditor (v1.111, the user's pick of four): a towering auditor rises behind the jar, peering over half-moon glasses on a bead chain, a steel-grey bun with two pencils through it, a grey suit with shoulder pads, a brooch and a lanyard badge. One hand holds her clipboard ledger over the rim, the other a red pen she taps on the rim, and her eyes follow your held fruit. Every merge whose Mult she cuts: she jabs the pen at it (the AUDITED stamp pops there), a red pen stroke crosses out the Mult in the HUD, then she writes a red cross on her ledger (4 to a page, then the sheet flips over). The jar becomes a ledger page. Phase 2: she slams the clipboard on the rim and draws herself up, face flushed red, brows down, huffing steam from her ears with her glasses flashing. Beaten: she throws up her hands, the clipboard bursts into a storm of paper, her glasses and pen fly off, and she sinks behind the jar */
+ B_audit:{
+  pal(p2){return{J:'#4b5670',j:'#333b4f',U:'#6f7c99',W:'#f3f0e8',w:'#c4bfb4',S:p2?'#ee947c':'#ebba96',s:p2?'#c25848':'#c78c69',Z:p2?'#f9b39c':'#f8d8be',R:'#e0584e',H:'#9ca2ac',h:'#686e7a',Y:'#d3d7dd',B:'#3b3f49',E:p2?'#ffe0d8':'#fbfbf4',I:'#1d2130',G:'#7a2c24',L:'#cfe6f2',l:'#93bdd8',Q:'#ffffff',q:'#ff6a6a',M:'#a82444',m:'#5a1020',O:'#f6f2fa',o:'#a9a2b8',C:'#e0b040',c:'#9a7020',P:'#f2c230',p:'#c8941a',X:'#f08aa0',T:'#3a2a1a',V:'#e8c79a',N:'#d8283a',n:'#8a1424',D:'#2a2e38',K:'#a8743a',b:'#6e4520',A:'#c8955a',F:'#fbf8ee',f:'#dcd6c4',r:'#a6c6e4',e:'#e8838f',g:'#c0c6ce',d:'#7e8590',i:'#56607c'};},
+  /* where everything is this frame, in cells from the jar centre on the rim (j up; set() adds the bob and the rise) */
+  pose(s,g,t){const Q=fxBP(g),x0=fq(g.L+(g.R-g.L)*.5,Q),rim=fq(fxRim(g),Q),l=s.l,dead=s.dnt!=null,dn=dead?s.dnt:0,p2=s.p2t!=null&&!dead,sl=p2&&s.p2t<1.4?s.p2t:-1,ea=v=>v<=0?0:v>=1?1:v*v*(3-2*v),
+    rs=s.rs||0,sk=dead&&dn>1?Math.min(1,(dn-1)/1.6):0,dy=Math.round(Math.pow(1-rs,2)*52+sk*sk*50),bob=RMO||dead||sl>=0?0:fst(t,1.2)%2,up=p2?Math.round(Math.min(1,s.p2t/.4)*3):0,so=bob+up,
+    rg=(sl>=.28&&sl<1.4)||(p2&&s.hz>0),shk=(rg||(dead&&dn<1))&&!RMO?(fst(t,12)%2?1:-1):0,
+    lift=sl<0?0:sl<.28?Math.round(ea(sl/.28)*7):sl<.36?-1:0,cy=lift,hc=27,SR=[13,12],tap=RMO?0:(fst(t,3)%3===0?1:0),Hi=[2,6+tap],
+    jt=s.st==='jab'?s.ct:-1,ja=jt<0?0:jt<.16?ea(jt/.16):jt<.32?1:1-ea((jt-.32)/.23);
+   let Hj=Hi,u=[-.82,-.57];
+   if(s.tx!=null){const ti=(s.tx-x0)/Q,tj=(rim-s.ty)/Q+dy-so,v=[ti-SR[0],tj-SR[1]],d=Math.hypot(v[0],v[1])||1,k=Math.min(1,19/d);Hj=[SR[0]+v[0]*k,SR[1]+v[1]*k];if(ja>0)u=[u[0]+(v[0]/d-u[0])*ja,u[1]+(v[1]/d-u[1])*ja];}
+   const row=Math.max(0,Math.min(3,(s.na||0)-4*(s.pg||0))),wq=s.wq||0,scr=RMO?0:fst(t,10)%3-1,Hw=[-9.3+scr*.6,10-row*3+cy+3.9+(RMO?0:fst(t,7)%2)],uw=[-.8,-.6];
+   let H=[Hi[0]+(Hj[0]-Hi[0])*ja,Hi[1]+(Hj[1]-Hi[1])*ja];H=[H[0]+(Hw[0]-H[0])*wq,H[1]+(Hw[1]-H[1])*wq+lift];u=[u[0]+(uw[0]-u[0])*wq,u[1]+(uw[1]-u[1])*wq];
+   if(dead){const a=ea(dn/.25);H=[H[0]+(19-H[0])*a,H[1]+(26-H[1])*a];u=[.3,.95];}
+   const un=Math.hypot(u[0],u[1])||1;u=[u[0]/un,u[1]/un];
+   const tw=ja>.3&&s.tx!=null?s.tx:l.hx!=null?l.hx:g.W/2,look=dead?0:wq>.5?-1:Math.max(-1,Math.min(1,Math.round((tw-x0)/Q/12)));
+   return{Q,x0,rim,l,dead,dn,p2,sl,dy,so,rg,shk,cy,hc,SR,H,u,row,wq,look,sk,fl:p2||(dead&&dn<1&&s.p2t!=null)};},
+  /* her body, behind the jar (fx.arena calls bg before the jar is drawn): only what is above the rim shows */
+  bg(c,g,s,t){if(!(s.rs>.02))return;const F=FXS.B_audit,P0=F.pose(s,g,t),{Q,x0,rim,dy,so,shk,hc,look,dead,dn,rg,p2,sl}=P0,pl=F.pal(P0.fl),m=new Map(),set=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j+so-dy)),r),hx=shk;
+   /* the suit: square shoulder pads, lapels with a notch, a white blouse, a brooch, a lanyard with her badge */
+   for(let j=-3;j<=16;j++){const w=j>=13?(j>=16?15:17):Math.min(16,13+Math.floor((j+3)/4)),v=(j-5)*.55;for(let i=-w;i<=w;i++){const a=Math.abs(i);let r;
+     if(j>=5&&a<=v)r=i===0&&j%2===0?'w':i>0&&a>=v-1?'w':'W';else if(j>=5&&a<=v+2.2)r=i<0?'U':'J';else if(j>=5&&a<=v+3.2)r='j';
+     else r=i<=-w+1||(j>=15&&i<0)?'U':i>=w-1?'j':a===w-4&&j<13?'j':'J';set(i,j,r);}}
+   for(const sd of[-1,1]){set(sd*7,13,'D');set(sd*8,13,'j');}
+   for(const[j,a0,a1]of[[16,0,6],[17,3,5],[18,3,4]])for(let a=a0;a<=a1;a++)for(const sd of[-1,1])set(sd*a,j,a===a1||(sd>0&&a>a0+1)?'w':'W');
+   set(9,11,'C');set(8,10,'C');set(10,10,'C');set(9,10,'N');set(9,9,'c');
+   for(let k=0;k<=9;k++){const v=k/9;set(-3+2*v,15-9*v,'N');set(3-2*v,15-9*v,'N');}set(0,6,'g');
+   for(let j=1;j<=5;j++)for(let i=-2;i<=2;i++)set(i,j,j===5?'N':'O');set(-1,4,'H');set(-1,3,'S');set(-1,2,'J');set(1,3,'o');set(2,3,'o');set(1,2,'o');
+   for(let j=16;j<=19;j++)for(let i=-2;i<=2;i++)set(i+(j>17?hx:0),j,j===19||i===2?'s':'S');
+   /* the head: a long jaw, steel-grey hair scraped back */
+   for(let j=hc-8;j<=hc+8;j++){const dj=j-hc,rx=7*(dj<-3?1-(-3-dj)*.075:1),rw=rx*Math.sqrt(Math.max(0,1-(dj/8.3)**2));for(let i=-8;i<=8;i++){const a=Math.abs(i);if(a>rw+.5){if(dj>=1&&a<=Math.floor(rw)+1.5)set(i+hx,j,'h');continue;}
+     const hl=dj>=5-(a>3?(a-3)*1.15:0);let r;if(hl)r=i===0&&dj>=6?'h':i<-2&&dj>=6?'Y':a>=rw-1.2?'h':(i*2+dj+40)%5===0?'h':'H';else r=i>=rw-1.6?'s':i<=-rw+1.6&&dj>-2?'Z':'S';set(i+hx,j,r);}}
+   for(let i=-3;i<=3;i++)set(i+hx,hc+9,'H');
+   for(const sd of[-1,1]){set(sd*8+hx,hc,'S');set(sd*8+hx,hc-1,sd>0?'s':'S');set(sd*8+hx,hc-2,'s');set(sd*8+hx,hc-3,'O');}
+   /* the bun, two pencils through it */
+   const by=hc+11,bd=(i,j)=>Math.hypot(i,j-by);{const A0=[6.5,by-2.5],B0=[-6.5,by+3.5];for(let k=0;k<=13;k++){const v=k/13,i=A0[0]+(B0[0]-A0[0])*v,j=A0[1]+(B0[1]-A0[1])*v;if(bd(i,j)<4.2)continue;const r=k===0?'T':k===1?'V':k===13?'X':k===12?'C':'P';set(i+hx,j,r);if(k>1&&k<12)set(i+hx,j-1,'p');}}
+   for(let jj=-4;jj<=4;jj++)for(let ii=-4;ii<=4;ii++){const d=Math.hypot(ii,jj);if(d>3.9)continue;set(ii+hx,by+jj,d>2.9&&jj<0?'h':d>1.5&&d<2.4&&ii>=-jj?'h':ii<0&&jj>0&&d>1.8?'Y':'H');}
+   /* the face: stern lids, brows, half-moon glasses low on the nose, a pursed frown */
+   const E=(i,j,r)=>set(i+hx,hc+j,r),shock=dead&&dn<1.8,ag=p2||rg,gl=!dead||dn<.15,gli=s.gt>0?3+Math.floor((.35-s.gt)/.35*3.99):-9;
+   for(const sd of[-1,1]){const p0=sd<0?-5:2;for(let a=2;a<=5;a++){E(sd*a,0,'E');E(sd*a,1,'E');E(sd*a,2,shock?'E':'s');}
+    if(shock){E(sd*3,1,'I');}else{const st=p0+1+look;for(const q of[st,st+1]){E(q,0,'I');E(q,1,'I');}}
+    for(let a=1;a<=6;a++){const rw=shock?(a===1||a===6?4:5)+(a>1&&a<6?0:0):3+(a>=3?1:0)+(a>=5?(ag?1:0):0)-(a<=2&&ag?1:0);E(sd*a,shock?rw+1:rw,'B');if(!shock&&a>=3&&a<=5&&!ag)E(sd*a,rw+1,'h');}
+    if(gl){for(let a=2;a<=6;a++)E(sd*a,-1,'G');E(sd*2,-2,'G');E(sd*6,-2,'G');for(let a=3;a<=5;a++){E(sd*a,-2,s.hz>0&&p2?'q':a===gli?'Q':a===5?'l':'L');E(sd*a,-3,'G');}E(sd*7,-1,'G');
+     for(const[a,b2,r]of[[7,-3,'C'],[8,-4,'c'],[8,-5,'C'],[8,-6,'c'],[8,-7,'C'],[7,-8,'c'],[6,-9,'C'],[5,-10,'c'],[4,-11,'C']])E(sd*a,b2,r);}
+    E(sd*3,-5,'s');if(p2){E(sd*5,-4,'R');E(sd*6,-4,'R');}}
+   if(gl)for(let i=-1;i<=1;i++)E(i,-1,'G');
+   E(0,-2,'S');E(0,-3,'Z');E(1,-2,'s');E(1,-3,'s');E(1,-4,'s');E(0,-4,'S');E(-1,-4,'s');E(0,-5,'s');
+   if(shock){for(const[i,j]of[[-1,-6],[0,-6],[1,-6],[-1,-7],[1,-7],[-1,-8],[0,-8],[1,-8]])E(i,j,'m');E(0,-7,'D');}
+   else if(ag){for(let i=-3;i<=3;i++){E(i,-6,'M');E(i,-7,Math.abs(i)<3?'W':'m');}for(let i=-2;i<=2;i++)E(i,-8,'m');}
+   else{for(let i=-2;i<=2;i++)E(i,-6,'M');E(0,-7,'s');E(-3,-7,'m');E(3,-7,'m');}
+   const o=new Map();for(const[k,v]of m){if(+k.split(',')[1]>2)continue;o.set(k,pl[v]||v);}
+   c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,s.age/.9)),s.cvb=s.cvb||{});c.restore();},
+  /* the jar becomes a ledger page: blue rules, a red double margin, columns of faint figures */
+  back(c,g,s,t){const u=fxArU(s);if(u<=0)return;const P=g.P,w=Math.ceil((g.R-g.L)/P),h=Math.ceil((g.bot-g.top)/P),key=w+','+h;
+   if(s.lk!==key){s.lk=key;const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');x.fillStyle='#f6f0dc';x.fillRect(0,0,w,h);x.fillStyle='#8fb4dc';for(let j=6;j<h;j+=6)x.fillRect(0,j,w,1);x.fillStyle='#e0707c';x.fillRect(7,0,1,h);x.fillRect(9,0,1,h);
+    x.fillStyle='#6a7a98';for(let j=6;j<h;j+=6)for(const c0 of[12,Math.floor(w*.45),Math.floor(w*.72)]){const n=2+Math.floor(fhs(j,c0)*5);for(let q=0;q<n;q++)x.fillRect(c0+q*2,j-3,1,2);}s.lcv=cv;}
+   c.save();c.globalAlpha=Math.ceil(u*3)/3*.24;c.imageSmoothingEnabled=false;c.drawImage(s.lcv,g.L,g.top,w*P,h*P);c.restore();},
+  /* the arms, the clipboard and the pen, over the jar */
+  front(c,g,s,t){if(!(s.rs>.55))return;const F=FXS.B_audit,P0=F.pose(s,g,t),{Q,x0,rim,dy,so,cy,SR,H,u,row,dead,dn,sk}=P0,pl=F.pal(P0.fl),m=new Map(),set=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j+so-dy)),r),
+    disc=(cx,cj,r,f)=>{const ri=Math.ceil(r);for(let jj=-ri;jj<=ri;jj++)for(let ii=-ri;ii<=ri;ii++)if(ii*ii+jj*jj<=r*r+.3)set(cx+ii,cj+jj,typeof f==='function'?f(ii,jj):f);},
+    seg=(a,b2,r,f)=>{const n=Math.max(2,Math.round(Math.hypot(b2[0]-a[0],b2[1]-a[1])*1.5));for(let k=0;k<=n;k++)disc(a[0]+(b2[0]-a[0])*k/n,a[1]+(b2[1]-a[1])*k/n,r,f);},
+    ik=(S,Hh,L1,sd)=>{let dx=Hh[0]-S[0],dz=Hh[1]-S[1],d=Math.hypot(dx,dz)||1;if(d>2*L1-.3){const k=(2*L1-.3)/d;dx*=k;dz*=k;d=2*L1-.3;}const a=d/2,h=Math.sqrt(Math.max(0,L1*L1-a*a)),nx=-dz/d,ny=dx/d,E1=[S[0]+dx/2+nx*h,S[1]+dz/2+ny*h],E2=[S[0]+dx/2-nx*h,S[1]+dz/2-ny*h];return[E1[1]<E2[1]?E1:E2,[S[0]+dx,S[1]+dz]];},
+    sleeve=(ii,jj)=>jj>.9?'U':jj<-.9?'j':'J',arm=(S,Hh,sd)=>{const[E,H2]=ik(S,Hh,11,sd),Wr=[H2[0]-(H2[0]-E[0])*.17,H2[1]-(H2[1]-E[1])*.17];seg(S,E,2,sleeve);seg(E,Wr,1.6,sleeve);disc(E[0],E[1],1.8,sleeve);disc(Wr[0],Wr[1],1.3,(ii,jj)=>jj<0?'w':'W');return H2;};
+   /* the ledger: 5 rows, a red cross for every Mult she cut */
+   if(!dead){const b0=-26,b1=-11,j0=-3+cy,j1=14+cy,fp=s.fp>0?1-s.fp/.45:-1,cur=Math.min(4,(s.na||0)-4*(s.pg||0)),wr=s.st==='note'&&!(s.fp>0)?Math.min(1,Math.max(0,(s.ct-.15)/.5)):0,XO=[[-1,1],[0,0],[1,-1],[1,1],[-1,-1]];
+    for(let j=j0;j<=j1;j++)for(let i=b0;i<=b1;i++)set(i,j,i===b0||j===j1?'A':i===b1||j===j0?'b':'K');
+    const sheet=(n,jc,pg)=>{for(let j=-1+cy;j<=12+cy;j++){if(j<jc)continue;for(let i=-24;i<=-13;i++){const rj=j-cy;set(i,j,i===-13||rj===-1?'f':rj%3===0&&rj<=9?'r':i===-18?'e':'F');}}
+     for(let k=0;k<4;k++){const ej=10-3*k+cy;if(ej<jc)continue;const ln=2+Math.floor(fhs(k+pg*5,7)*3);for(let q=0;q<ln;q++)set(-23+q,ej+1,'i');set(-21,ej,'i');set(-20,ej,'i');if(fhs(k+pg*5,3)>.5)set(-22,ej,'i');
+      const nx=k<n?5:k===n?Math.floor(wr*5.99):0;for(let q=0;q<nx;q++)if(ej+XO[q][1]>=jc)set(-15+XO[q][0],ej+XO[q][1],'N');}};
+    if(fp>=0){sheet(0,-99,(s.pg||0)+1);const jc=Math.round(-1+cy+fp*14);sheet(4,jc,s.pg||0);if(jc<=12+cy)for(let i=-24;i<=-13;i++){set(i,jc,'f');set(i,jc-1,'o');}}else sheet(cur,-99,s.pg||0);
+    for(const[j,a0,a1,r]of[[j1+2,-20,-17,'g'],[j1+1,-21,-16,'g'],[j1,-21,-16,'d'],[j1-1,-20,-17,'d']])for(let i=a0;i<=a1;i++)set(i,j,r);set(-19,j1+2,'d');set(-18,j1+2,'d');
+    for(let k=0;k<4;k++)set(-10,4+k+cy,k%2?'s':'S');set(-13,6+cy,'S');set(-12,6+cy,'S');set(-12,7+cy,'Z');set(-13,7+cy,'S');set(-12,5+cy,'s');}
+   else{const H2=arm([-13,12],[-19,26],-1);disc(H2[0],H2[1],1.7,(ii,jj)=>jj<0?'s':'S');for(let f=-1;f<=1;f++)set(H2[0]+f*1.2,H2[1]+2.4,f?'S':'s');}
+   /* the pen arm, then the pen through her fist */
+   const H2=arm(SR,H,1);if(!dead){const nr=[-u[1],u[0]];for(let k=-3;k<=7;k++){const px=H2[0]+u[0]*k,py=H2[1]+u[1]*k,r=k>=7?'D':k===6?'C':k<=-2?'C':'N';set(px,py,r);if(k>-3&&k<6)set(px+nr[0]*.9,py+nr[1]*.9,'n');}}
+   disc(H2[0],H2[1],1.5,(ii,jj)=>jj<0?'s':'S');if(dead)for(let f=-1;f<=1;f++)set(H2[0]+f*1.2,H2[1]+2.4,f?'S':'s');
+   const o=new Map();for(const[k,v]of m){if((dead||s.rs<1)&&+k.split(',')[1]>2)continue;o.set(k,pl[v]||v);}
+   c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,s.age/.9)*(sk>0?Math.max(0,1-sk*1.4):1)),s.cvf=s.cvf||{});c.restore();},
+  /* the red pen crosses out your Mult in the HUD */
+  top(c,g,s,t){if(!(s.hs>0)||s.dnt!=null)return;const z=g.z||1,P=Math.max(2,Math.round(2*g.K/z)),el=1.1-s.hs,a=s.hs>.4?1:Math.ceil(s.hs/.4*3)/3,mp=(x,y)=>g.sw?g.sw(x,y):[x,y],W=g.W;c.save();c.globalAlpha*=a;
+   for(const[x1,y1,x2,y2,t0]of[[W-82,22,W-14,13,0],[W-20,20,W-76,25,.12]]){const u=Math.min(1,Math.max(0,(el-t0)/.12));if(u<=0)continue;const a0=mp(x1,y1),a1=mp(x2,y2),n=Math.max(2,Math.round(Math.hypot(a1[0]-a0[0],a1[1]-a0[1])/P*u));
+    for(let k=0;k<=n;k++){const v=k/n*u,x=a0[0]+(a1[0]-a0[0])*v,y=a0[1]+(a1[1]-a0[1])*v+Math.sin(v*7+t0*20)*P*.7;fxR(c,x,y,P,'#e8283c');fxR(c,x,y+P,P,'#7a1020');}}
+   c.restore();},
+  /* the pieces she loses when beaten */
+  cbd(c,q,g){const P=fxBP(g),r=Math.floor(q.t*9)%2,w=r?10:9,h=r?9:10,x=fq(q.x-w*P/2,P),y=fq(q.y-h*P/2,P);c.fillStyle='#1d1020';c.fillRect(x-P,y-P,(w+2)*P,(h+2)*P);c.fillStyle='#a8743a';c.fillRect(x,y,w*P,h*P);c.fillStyle='#fbf8ee';c.fillRect(x+P,y+P,(w-2)*P,(h-2)*P);c.fillStyle='#a6c6e4';for(let k=3;k<h-1;k+=2)c.fillRect(x+P,y+k*P,(w-2)*P,P);c.fillStyle='#c0c6ce';c.fillRect(x+(r?0:3)*P,y+(r?3:0)*P,(r?1:3)*P,(r?3:1)*P);},
+  tick(s,g,dt,A){bossT(s,dt);const l=s.l,dead=s.dnt!=null,F=FXS.B_audit;
+   if(s.a0==null||s.age<s.a0){s.na=0;s.pg=0;s.q=0;s.st='idle';s.ct=0;s.rs=0;s.wq=0;s.fp=0;s.hs=0;s.hz=0;s.hf=1.2;s.gt=0;s.gn=1.5;s.tx=null;s.sm=0;s.ff={};}s.a0=s.age;
+   s.rs=fxA(s.rs,1,dt/1.3);s.ct+=dt;if(s.hs>0)s.hs-=dt;if(s.hz>0)s.hz-=dt;if(s.gt>0)s.gt-=dt;s.gn-=dt;if(s.gn<=0){s.gn=2.6+Math.random()*2;s.gt=.35;}
+   const pz=()=>F.pose(s,g,A.t),wp=(P0,i,j)=>[P0.x0+i*P0.Q,P0.rim-(j+P0.so-P0.dy)*P0.Q];
+   if(!dead){if(s.st==='idle'){if(s.q>0&&s.rs>=1){s.q--;s.st='jab';s.ct=0;s.jh=0;}}
+    else if(s.st==='jab'){if(s.ct>=.16&&!s.jh){s.jh=1;s.hs=1.1;const P0=pz(),tp=wp(P0,P0.H[0]+P0.u[0]*7,P0.H[1]+P0.u[1]*7);A.burst(tp[0],tp[1],['#e8283c','#9a1426','#1d1020'],8,{v:120,T:.4});}if(s.ct>=.55){s.st='note';s.ct=0;if(s.na-4*s.pg>=4)s.fp=.45;}}
+    else if(s.st==='note'){if(s.fp>0){s.fp-=dt;s.ct=0;if(s.fp<=0){s.fp=0;s.pg++;}}else if(s.ct>=.8){s.na++;s.st=s.q>0?'jab':'idle';s.ct=0;s.jh=0;}}}
+   s.wq=fxA(s.wq,s.st==='note'&&!dead?1:0,dt*5);
+   /* phase 2: the slam, then a huff of steam every few seconds */
+   if(s.p2t!=null&&!dead){if(!s.sm&&s.p2t>=.3){s.sm=1;if(!RMO){A.jsA=3*g.K;A.jsT=.35;}const P0=pz(),b=wp(P0,-17,-3+P0.cy);A.burst(b[0],b[1],['#f3f0e8','#dcd6c4','#9ca2ac'],16,{v:180,vy:-80,T:.6,w:60});}
+    s.hf-=dt;if(s.p2t>.5&&s.hf<=0){s.hf=2.2+Math.random()*1.2;s.hz=.55;const P0=pz();for(const sd of[-1,1]){const e=wp(P0,sd*9,P0.hc);for(let k=0;k<6;k++)A.add({k:'sq',x:e[0],y:e[1],vx:sd*(40+Math.random()*60),vy:-50-Math.random()*70,g:-40,T:.6+Math.random()*.4,col:k%2?'#ffffff':'#d8dde3',s:2,dl:k*.05,fa:.5});}}}
+   if(dead){const dn=s.dnt;
+    if(!s.ff.go){s.ff.go=1;const P0=pz(),cb=wp(P0,-17,5+P0.cy),gl=wp(P0,P0.shk,P0.hc-2),pt=wp(P0,P0.H[0],P0.H[1]);
+     A.add({k:'fn',x:cb[0],y:cb[1],vx:-40,vy:-300,g:700,T:.6,fa:.98,d:(c,q,g2)=>F.cbd(c,q,g2),end:(A2,g2,q)=>{const P=fxBP(g2);A2.burst(q.x,q.y,['#fbf8ee','#dcd6c4','#a6c6e4','#a8743a'],16,{v:220,T:.5});for(let k=0;k<34;k++)A2.add({k:'fn',x:q.x+(Math.random()-.5)*14*P,y:q.y+(Math.random()-.5)*12*P,vx:(Math.random()-.5)*300,vy:-60-Math.random()*240,g:260,dr:1.6,T:2.2+Math.random()*1.2,fa:.75,sw:6+Math.random()*10,sf:3+Math.random()*3,ph:Math.random()*6,d:(c2,q2,g3,t2,x)=>{const P2=Math.max(2,Math.round(g3.P*.67)),f=Math.floor(q2.t*7+q2.ph)%4,w=[4,3,1,3][f],X0=fq(x-w*P2/2,P2),Y0=fq(q2.y,P2);c2.fillStyle='#6a6478';c2.fillRect(X0-P2,Y0,(w+2)*P2,5*P2);c2.fillRect(X0,Y0-P2,w*P2,7*P2);c2.fillStyle=f===2?'#dcd6c4':f===1?'#efe9d8':'#fbf8ee';c2.fillRect(X0,Y0,w*P2,5*P2);if(w>1){c2.fillStyle='#a6c6e4';c2.fillRect(X0,Y0+P2,w*P2,P2);c2.fillStyle=k%3?'#a6c6e4':'#e8283c';c2.fillRect(X0,Y0+3*P2,w*P2,P2);}}});}});
+     A.add({k:'fn',x:gl[0],y:gl[1],vx:80,vy:-240,g:800,T:1.5,fa:.7,d:(c,q,g2)=>{const P=fxBP(g2),f=Math.floor(q.t*8)%2,y=fq(q.y,P);for(const sd of[-1,1]){const x=fq(q.x+sd*4*P,P);c.fillStyle='#7a2c24';c.fillRect(x-2*P,y,5*P,P);c.fillRect(x-P,y+(f?-P:P),3*P,P);c.fillStyle='#cfe6f2';c.fillRect(x-P,y+(f?0:P)*0,3*P,P);}}});
+     A.add({k:'fn',x:pt[0],y:pt[1],vx:120,vy:-200,g:800,T:1.4,fa:.7,d:(c,q,g2)=>{const P=fxBP(g2),f=Math.floor(q.t*10)%4,dx=[1,1,0,-1][f],dz=[0,1,1,1][f];for(let k=-3;k<=3;k++){fxR(c,q.x+k*dx*P,q.y+k*dz*P,P,k===3?'#2a2e38':k===-3?'#e0b040':'#d8283a');}}});}}},
+  ev(s,n,o,A,g){if(n!=='audit'||!s.l.p||s.dnt!=null)return;s.q=Math.min(3,(s.q||0)+1);s.tx=o.x;s.ty=o.y;const m0=o.m0,m=o.m,P=g.P;A.add({k:'fn',x:o.x,y:o.y-(o.r||20)-14,vy:-18,T:1.5,fa:.65,d:(c,q,g)=>{const z=(q.t<.08?1.6:q.t<.14?.9:1)*1.45,w=60*z,h=34*z,x0=q.x-w/2,y0=q.y-h/2;c.save();c.translate(q.x,q.y);c.rotate(-.12);c.translate(-q.x,-q.y);c.strokeStyle='#e63946';c.lineWidth=3;c.strokeRect(fq(x0,P),fq(y0,P),fq(w,P),fq(h,P));T(c,'AUDITED',q.x,y0+9*z,10*z,'#e63946','center',FD);const a='×'+(m0<10?m0.toFixed(1):Math.round(m0)),b='×'+(m<10?m.toFixed(1):Math.round(m));T(c,a,q.x-12*z,y0+24*z,11*z,'#3b2346','center',FD);c.fillStyle='#e63946';c.fillRect(q.x-24*z,y0+23*z,24*z,2);T(c,b,q.x+14*z,y0+24*z,12*z,'#e63946','center',FD);c.restore();}});}},
  /* The Vise: steel jaws line both walls and a handwheel stands on each corner of the rim; every time the walls close in the wheels turn a notch and red arrows squeeze inward. Opening them (size 6+) spins the wheels back, sparks fly and teal arrows push out. Phase 2: the jaw teeth glow red-hot. Beaten: the wheels drop off */
  B_vise:{tick(s,g,dt,A){bossT(s,dt);const v=s.l.vz||0;if(s.v0!=null&&v>s.v0+1e-4){s.cr=(s.cr||0)+1;s.ar=.5;}s.v0=v;if(s.sp>0)s.sp-=dt;if(s.ar>0)s.ar-=dt;s.wl=fxRX('viseL',.02,34,g,1);s.wr=fxRX('viseR',.98,34,g,1);},
   back(c,g,s,t){const P=g.P,p2=s.p2t!=null,dead=s.dnt!=null,a=dead?Math.max(0,1-s.dnt/1):Math.min(1,s.age/.5);if(a<=0)return;c.save();c.globalAlpha=s.p*a;
@@ -2711,7 +2805,7 @@ Object.assign(FXS,{
    for(let k=0;k<4;k++)A.add({k:'sq',x:o.x,y:o.y,vx:(Math.random()-.5)*120,vy:-60-Math.random()*60,g:240,T:.9,col:k%2?'g':'G',s:2,sw:5,sf:6,dl:.15});}},
  /* The Orchard Queen (v1.81.1, a character now): the queen herself floats high over the jar in an apple-red gown and a purple cape trimmed with ermine, sceptre in hand, while her two rules play their own scenes below. Every time one of her rules strikes she raises the sceptre and its golden apple flares. She moves aside for a boss that needs the sky (The Lid, The Storm, The Blackout). Phase 2: her eyes glow and a dark aura gathers round her. Beaten: her crown tumbles into the jar and she bursts into blossom */
  B_queen:{EVS:['tax','storm','freeze','wilt','cuckoo','twins','charge','mrock','glut','mould','viseo','reap','slick','prune','audit','drop'],
-  tick(s,g,dt,A){bossT(s,dt);if(s.cm>0)s.cm-=dt;const S=A.S,on=k=>S[k]&&S[k].p>0,px=on('B_lid')||on('B_storm')||on('B_dark')||on('B_hour')||on('B_wilt')?(on('B_mirror')||on('B_ice')?.84:.17):.5;s.qx=s.qx==null?px:fxA(s.qx,px,dt*.6);
+  tick(s,g,dt,A){bossT(s,dt);if(s.cm>0)s.cm-=dt;const S=A.S,on=k=>S[k]&&S[k].p>0,px=on('B_lid')||on('B_storm')||on('B_dark')||on('B_hour')||on('B_wilt')||on('B_audit')?(on('B_mirror')||on('B_ice')?.84:.17):.5;s.qx=s.qx==null?px:fxA(s.qx,px,dt*.6);
    if(s.dnt!=null&&!s.cr){const P=fxBP(g),x=g.L+(g.R-g.L)*s.qx,y=fxRim(g)-100*g.K-19*P;s.cr={x,y,vx:90,vy:-120,r:0};for(let k=0;k<26;k++){const a=Math.random()*Math.PI*2,v=60+Math.random()*120;A.add({k:'sq',x:x+(Math.random()-.5)*16*P,y:y+Math.random()*20*P,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,g:140,T:1.2+Math.random()*.6,col:['p','w','m','p'][k%4],s:2,sw:5,sf:4,ph:k,fa:.5});}}
    if(s.cr){const q=s.cr;q.vy+=900*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.r+=dt*6;if(q.y>g.bot-6*g.P){q.y=g.bot-6*g.P;q.vy*=-.45;q.vx*=.7;}}},
   front(c,g,s,t){const P=fxBP(g),x=fq(g.L+(g.R-g.L)*(s.qx==null?.5:s.qx),P),u=Math.min(1,s.age/1.2),dead=s.dnt!=null,p2=s.p2t!=null,bob=fst(t,1.5)%2?-1:0,yb=fq(fxRim(g)-100*g.K-Math.round((1-u)*(1-u)*50)*P+bob*P,P);c.save();c.globalAlpha=s.p;
