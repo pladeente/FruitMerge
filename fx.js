@@ -324,7 +324,7 @@ function fxStar(c,x,y,P,n,col='h'){x=fq(x,P);y=fq(y,P);c.fillStyle=FXP.w;c.fillR
 /* particles: k 'sq' (a square of col, s cells), 'spr' (sprite sp, spin = quarter turns a second), 'fn' (q.d draws it); ly 0 = behind the fruit, 1 = over them */
 function fxPP(c,g,pp,t,ly){const P=g.P;for(const q of pp){if((q.ly==null?1:q.ly)!==ly||(q.dl&&q.t<q.dl))continue;const u=q.t/q.T,fa=q.fa==null?.6:q.fa,a=u<fa?1:Math.max(0,Math.ceil((1-(u-fa)/(1-fa))*3)/3);c.save();c.globalAlpha*=a;const x=q.x+(q.sw?Math.sin(q.t*(q.sf||3)+(q.ph||0))*q.sw:0);
  if(q.k==='sq'){c.fillStyle=FXP[q.col]||q.col;const s=(q.s||1)*P;c.fillRect(fq(x,P),fq(q.y,P),s,s);}else if(q.k==='spr')fxS(c,q.sp,x,q.y,q.P||P,{ay:.5,r:q.spin?Math.floor(q.t*q.spin)%4:q.r||0,fl:q.fl});else if(q.k==='star')fxStar(c,x,q.y,P,[0,1,2,3,2,1,0][Math.min(6,Math.floor(u*7))],q.col);else if(q.d)q.d(c,q,g,t,x);c.restore();}}
-const FXBD0=2.7,FXBD={mirror:3.2,wilt:3.6,collect:5,glut:3.7,hour:3.7,twins:3.3,storm:3.7,reaper:3.3,clock:3,tax:3.1,audit:3.3}; /* v1.107, the user's ask: how long each boss's defeat plays (s.dnt), measured in the game: the arena fades over 2.6 s, these run longer (The Collector's moths, The Glutton's fall...). A new or reworked boss with a longer defeat needs an entry */
+const FXBD0=2.7,FXBD={melon:2.9,mirror:3.2,wilt:3.6,collect:5,glut:3.7,hour:3.7,twins:3.3,storm:3.7,reaper:3.3,clock:3,tax:3.1,audit:3.3}; /* v1.107, the user's ask: how long each boss's defeat plays (s.dnt), measured in the game: the arena fades over 2.6 s, these run longer (The Collector's moths, The Glutton's fall...). A new or reworked boss with a longer defeat needs an entry */
 function fxNew(){const S={},pp=[];let t=0;
  const A={pp,S,g:null,F:[],SD:{},rim:{},fr:0,hf:{},fq:[],pops:[],get t(){return t},
   add(q){q.t=0;q.vx=q.vx||0;q.vy=q.vy||0;q.ly=q.ly==null?1:q.ly;pp.push(q);return q;},
@@ -1291,18 +1291,108 @@ Object.assign(FXS,{
    fxS(c,fr,x,y,P,{fl});if(s.st==='jump'&&s.vy<0&&!RMO){c.globalAlpha=s.p*.5;for(let k=1;k<4;k++)fxR(c,x+(k%2?-3:3)*P,y+k*5*P,P,'s',1,3);}c.restore();
    if(s.st==='jump'&&s.y<-rim+10){c.save();for(let k=0;k<3;k++)fxStar(c,x+(k-1)*14,6+(k%2)*8,g.P,[1,2,3,2][fst(t,12)%4],'y');c.restore();}},
   ev(){}},
- /* The Melon Queen: royal pennants unfurl from the rim corners, a crown comes down onto her Watermelon, an ermine-trimmed cape spreads behind her and a sceptre stands at her side (v1.81.1). Phase 2: the crown glows red-hot, the sceptre's orb burns and she hurls her rock. Beaten: her crown pops off and rolls away, the sceptre topples and the cape slips away */
- B_melon:{tick(s,g,dt,A){bossT(s,dt);const q=s.l.q;if(q){s.qx=q.x;s.qy=q.y;s.qr=q.r;}if(s.dnt!=null&&!s.cr){s.cr={x:s.qx,y:s.qy-(s.qr||60)*.9,vx:150,vy:-260,r:0};A.burst(s.qx,s.qy-(s.qr||60),['y','Y','w'],12,{v:180,T:.6});}if(s.cr){const c=s.cr;c.vy+=900*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;if(c.y>g.bot-8*g.P){c.y=g.bot-8*g.P;c.vy=-c.vy*.35;c.vx*=.85;}if(c.x>g.R-8*g.P){c.x=g.R-8*g.P;c.vx=-c.vx*.6;}c.r+=c.vx*dt/14;}if(s.cf>0)s.cf-=dt;if(s.age<.05)for(let k=0;k<20;k++)A.add({k:'sq',x:g.L+Math.random()*(g.R-g.L),y:fxRim(g)-60-Math.random()*60,vx:(Math.random()-.5)*60,vy:40+Math.random()*60,T:2+Math.random(),col:['y','r','m','b','g'][k%5],sw:6,sf:3,ph:k,fa:.7,dl:.6+Math.random()*.6});},
-  back(c,g,s,t){if(s.qx==null)return;const Q=2*g.P,r=Math.round((s.qr||60)/Q),u=Math.min(1,s.age/1.4),cx=fq(s.qx,Q),cy=fq(s.qy,Q),dn=s.dnt!=null?Math.min(1,s.dnt/.6):0,R2=r+3,fl=fst(t,4)%2;if(dn>=1)return;c.save();c.beginPath();c.rect(g.L,g.top-200,g.R-g.L,g.bot-g.top+200);c.clip();c.globalAlpha=s.p*Math.ceil((1-dn)*3)/3;
-   for(let j=-R2;j<=r;j++){if(j<-R2+Math.round((1-u)*R2*2))continue;const hw=j<=0?Math.round(Math.sqrt(Math.max(0,R2*R2-j*j))):R2+(fl&&j>r-3?1:0);for(let i=-hw;i<=hw;i++){const d=i*i+j*j;if(d<(r-1)*(r-1))continue;const e=i===-hw||i===hw||(j<=0&&(i*i+(j-1)*(j-1)>R2*R2))||j===r,trim=!e&&(Math.abs(i)>=hw-1||(j<=0&&(Math.abs(i)+1)*(Math.abs(i)+1)+(j-1)*(j-1)>R2*R2));fxR(c,cx+i*Q,cy+j*Q,Q,e?'k':trim?((i*3+j)%4===0?'k':'w'):(i<0&&j<-r*.3?'P':'V'));}}c.restore();},
-  front(c,g,s,t){const P=g.P,rim=fxRim(g),u=Math.min(1,s.age/1.2);c.save();c.globalAlpha=s.p;
-   if(s.qx!=null){const Q=2*P,r=(s.qr||60),dn=s.dnt!=null?s.dnt:0,ang=dn>0?Math.min(1.45,dn*2.4):0,bx=s.qx+r*1.02,by=s.qy+r*.55,L2=Math.round(r*1.5/Q),hot=s.p2t!=null&&!dn,cs=Math.cos(ang),sn=Math.sin(ang);if(u>.4){for(let k=0;k<L2;k++){const xx=bx+Math.round(sn*k)*Q,yy=by-Math.round(cs*k)*Q;fxR(c,xx-Q,yy,Q,'k',3,1);fxR(c,xx,yy,Q,k%4===0?'Y':'y');}
-     const ox=bx+Math.round(sn*L2)*Q,oy=by-Math.round(cs*L2)*Q;fxEl(c,fq(ox,Q),fq(oy-Q,Q),Q,2,2,(i,j,e)=>e?'k':i<0&&j<0?'h':hot&&fst(t,6)%2?'o':'y');fxR(c,ox,oy-4*Q,Q,'k');fxR(c,ox,oy-5*Q,Q,hot?'r':'m');if(hot&&!RMO)for(let k=0;k<2;k++){const q=(t*1.8+k/2)%1;fxR(c,ox+(k?Q:-Q),oy-(6+q*6)*Q,Q,q<.5?'o':'r');}}}
-   for(const sd of[-1,1]){const px=sd<0?g.L-2:g.R+2,len=Math.round(14*Math.min(1,s.age/.9)*(s.dnt!=null?Math.max(0,1-s.dnt):1));fxR(c,px-P,rim-24*P,P,'k',3,24);fxR(c,px,rim-24*P,P,'Y',1,24);fxR(c,px-P,rim-26*P,P,'y',3,2);for(let i=0;i<len;i++){const w=Math.round(8*(1-i/16)),dy=Math.round(Math.sin(i*.5-fst(t,6)*.9)*1);for(let j=0;j<w;j++){const x=px-sd*(i+2)*P,y=rim-22*P+(j+dy)*P;fxR(c,x,y,P,j===0||j===w-1||i===len-1?'k':(j<w/2?'r':'R'));}if(i%4===1)fxR(c,px-sd*(i+2)*P,rim-22*P+(Math.round(w/2)+dy)*P,P,'y');}}
-   if(s.qx!=null&&!s.cr){const cy=s.qy-(s.qr||60)*.86-Math.round((1-u)*(1-u)*120)*P,hot=s.p2t!=null;if(hot&&!RMO){for(let k=0;k<3;k++){const q=(t*2+k/3)%1;fxR(c,s.qx+(k-1)*4*P,cy-(10+q*8)*P,P,q<.5?'o':'r');}}fxS(c,'crown',s.qx,cy,2*P);if(hot&&fst(t,6)%2){c.globalCompositeOperation='lighter';c.globalAlpha=s.p*.5;fxS(c,'crown',s.qx,cy,2*P);}
-    if(u<1){c.globalAlpha=s.p;fxStar(c,s.qx,cy-10*P,P,[0,1,2,3,2,1][Math.floor(u*6)],'y');}}
-   if(s.cr){c.globalAlpha=s.p;fxS(c,'crown',s.cr.x,s.cr.y,2*P,{ay:.5,r:Math.floor(s.cr.r)%4});}c.restore();},
-  ev(s,n,o,A,g){if(n!=='mrock'||!s.l.p||s.qx==null)return;const P=g.P,x0=s.qx,y0=s.qy-(s.qr||60),T=.5;A.add({k:'fn',x:x0,y:y0,vx:(o.x-x0)/T,vy:(o.y-y0-.5*1300*T*T)/T,g:1300,T,fa:1,d:(c,q,g)=>{if(typeof drawStone==='function')drawStone(c,q.x,q.y,(o.r||20));},end:A2=>A2.burst(o.x,o.y,['d','D','s'],10,{v:150,T:.5,s:2})});}}});
+  /* The Melon Queen (v1.113, the user's pick of four: a queen on a throne behind the jar, no rule change): a towering watermelon-headed queen sits on a tufted gold throne, a lace fan collar behind her head, an ermine stole on a rind-green gown with a watermelon stomacher, a jewelled crown; her eyes follow your fruit. Over the rim she holds a ruby sceptre in one gloved hand and points the other at her Watermelon as it drops in, trailing gold. The jar becomes her throne room (banners, a red carpet). Phase 2: her rind splits into a seed-toothed maw, her eyes burn, the crown and the orb glow red-hot, the jar shakes and she hurls her rock. Beaten: the crown pops off and rolls into the jar, the sceptre drops, her head cracks open in a burst of seeds and she sinks behind the jar with her throne */
+  B_melon:{
+  pal(hot,t){const f=hot&&!RMO&&fst(t,6)%2;return{G:hot?(f?'#ff9a2e':'#ffb84a'):'#f2c230',g:hot?'#c2410c':'#b8860b',Y:hot?'#ffe08a':'#fff0a0',V:'#b3203a',v:'#7a1028',M:'#7cd65a',m:'#3fa03a',D:'#1f6a2a',H:'#c4f59a',x:'#2c7a2e',F:'#ff4d6a',f:'#a8182e',S:'#1d1020',W:'#ffffff',w:'#d9d4e4',E:'#f8f6f0',L:'#fdf6e6',l:'#d8c8a8',I:'#1d1020',q:'#ff3030',P:'#ff8fab',R:'#e63946',r:'#8a1424',J:hot?(f?'#ff5a1f':'#ff3030'):'#e63946',B:'#4cc9f0',N:'#40c057',T:'#24713a',t:'#164a26',U:'#3c9a4e',p:'#e8f5c8',y:'#ffe066',A:'#f2c230',a:'#b8860b',Z:'#fff0a0'};},
+  /* where everything is this frame, in cells from the jar centre on the rim (j up; dy = the rise and the sink, so = her bob) */
+  pose(s,g,t){const Q=fxBP(g),x0=fq(g.L+(g.R-g.L)*.5,Q),rim=fq(fxRim(g),Q),l=s.l,dead=s.dnt!=null,dn=dead?s.dnt:0,p2=s.p2t!=null&&!dead,ea=v=>v<=0?0:v>=1?1:v*v*(3-2*v),
+    rs=s.rs||0,sk=dead&&dn>1.1?Math.min(1,(dn-1.1)/1.6):0,dy=Math.round(Math.pow(1-rs,2)*52+sk*sk*56),bob=RMO||dead?0:fst(t,1.1)%2,so=bob,
+    th=s.th!=null&&s.th>=0?s.th:-1,rg=(p2&&s.p2t<1.2)||th>=0,shk=((p2&&s.p2t<.5)||(dead&&dn>.9&&dn<1.3))&&!RMO?(fst(t,12)%2?1:-1):0,hc=24,LS=[-12,12],RS=[12,12],
+    tw=l.hx!=null?l.hx:g.W/2,look=dead?0:Math.max(-1,Math.min(1,Math.round((tw-x0)/Q/12))),toC=(x,y)=>[(x-x0)/Q,(rim-y)/Q+dy-so];
+   let RH=[16,3+(RMO?0:fst(t,2.5)%3===0?1:0)];
+   if(s.qx!=null&&s.pt>0){const tc=toC(s.qx,s.qy),v=[tc[0]-RS[0],tc[1]-RS[1]],d=Math.hypot(v[0],v[1])||1,k=Math.min(1,18/d),Hp=[RS[0]+v[0]*k,RS[1]+v[1]*k],a=ea(s.pt);RH=[RH[0]+(Hp[0]-RH[0])*a,RH[1]+(Hp[1]-RH[1])*a];}
+   if(th>=0&&s.tx!=null){const tc=toC(s.tx,s.ty),v=[tc[0]-RS[0],tc[1]-RS[1]],d=Math.hypot(v[0],v[1])||1,Hf=[RS[0]+v[0]/d*18,RS[1]+v[1]/d*18],Hu=[17,23];
+    RH=th<.12?[RH[0]+(Hu[0]-RH[0])*ea(th/.12),RH[1]+(Hu[1]-RH[1])*ea(th/.12)]:th<.26?[Hu[0]+(Hf[0]-Hu[0])*ea((th-.12)/.14),Hu[1]+(Hf[1]-Hu[1])*ea((th-.12)/.14)]:[Hf[0]+(RH[0]-Hf[0])*ea((th-.26)/.5),Hf[1]+(RH[1]-Hf[1])*ea((th-.26)/.5)];}
+   if(dead){const a=ea(dn/.3);RH=[RH[0]+(19-RH[0])*a,RH[1]+(24-RH[1])*a];}
+   const LH=dead?[-19+0,24*ea(dn/.3)+3*(1-ea(dn/.3))]:[-16,3+(RMO?0:(fst(t,1.1)%2))];
+   return{Q,x0,rim,l,dead,dn,p2,dy,so,shk,hc,look,LS,RS,LH,RH,sk,rg,ag:p2||rg,shock:dead&&dn<2.2,crk:dead&&dn>.9,hot:p2||(dead&&dn<.3&&s.p2t!=null),toC};},
+  /* the throne and her body, behind the jar (fx.arena calls bg before the jar is drawn): only what is above the rim shows */
+  bg(c,g,s,t){if(!(s.rs>.02))return;const F=FXS.B_melon,P0=F.pose(s,g,t),{Q,x0,rim,dy,so,shk,hc,look,dead,dn,ag,shock,crk,p2}=P0,pl=F.pal(P0.hot,t),m=new Map(),
+    setT=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j-dy)),r),set=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j+so-dy)),r),hx=shk;
+   /* the throne: a tufted velvet back in an arched gold frame, posts with ball finials */
+   for(let i=-22;i<=22;i++){const a=Math.abs(i);if(a>=20){for(let j=-3;j<=33;j++)setT(i,j,a===22?'a':a===20?(i<0?'Z':'a'):j%6===0?'a':'A');for(let jj=-2;jj<=2;jj++)for(let ii=-2;ii<=2;ii++)if(ii*ii+jj*jj<=4.3)setT(Math.sign(i)*21+ii,36+jj,ii<0&&jj>0?'Z':ii>0||jj<-1?'a':'A');setT(Math.sign(i)*21,39,'A');continue;}
+    const top=Math.round(36+4*Math.cos(i/19*Math.PI/2));for(let j=-3;j<=top;j++){const u=i+60,v=j+60,c1=(u+v)%6===0,c2=(u-v+120)%6===0;let r;
+     if(top-j<2||a>=18)r=top-j===0||a===19?'a':a===18||top-j===1?(i<0?'Z':'A'):'A';else r=c1&&c2?'A':c1||c2?'v':'V';setT(i,j,r);}}
+   for(let k=-1;k<=1;k++)setT(k,41,'A');setT(0,42,'V');
+   /* the lace fan collar behind her head */
+   for(let j=15;j<=hc+5;j++)for(let i=-15;i<=15;i++){const d=Math.hypot(i,j-(hc-7));if(d>14.5)continue;const an=Math.atan2(j-(hc-7),i),rb=Math.abs(((an*180/Math.PI)%14+14)%14-7)<1.2;set(i+hx*.5,j,d>13.5?(Math.round(an*9)%2?'G':'g'):rb?'l':(i+j)%3===0&&d>9?'l':'L');}
+   /* the gown: rind green with wavy stripes, an ermine stole, a watermelon stomacher with seeds, a gold necklace with a ruby */
+   for(let j=-3;j<=15;j++){const w=j>=13?(j>=15?13:15):Math.min(16,12+Math.floor((j+3)/4)),v=1+(j+3)*.3;for(let i=-w;i<=w;i++){const a=Math.abs(i);let r;
+     if(a<=v&&j<=12)r=a>v-1?'f':((i*7+j*3+77)%9===0)?'S':'F';else if(a<=v+1&&j<=12)r='G';
+     else if(j>=9&&a>=7)r=((i*3+j*5+99)%7===0)&&j<14?'S':i>=w-1?'w':'E';
+     else r=i<=-w+1?'U':i>=w-1?'t':((i+Math.round(Math.sin(j*.6)*1.3)+60)%5===0)?'t':'T';set(i,j,r);}}
+   for(let i=-6;i<=6;i++){const a=Math.abs(i);set(i,12-Math.round(a<=5?(5-a)*.5:0)+(a>5?0:0),a%2?'G':'Y');}for(const[i,j,r]of[[0,9,'J'],[-1,9,'g'],[1,9,'g'],[0,8,'J'],[0,7,'g']])set(i,j,r);
+   for(let j=14;j<=17;j++)for(let i=-2;i<=2;i++)set(i+(j>15?hx:0),j,i===2?'x':'m');
+   /* the head: a watermelon, stripes along its meridians, a highlight top left */
+   for(let dj=-10;dj<=10;dj++){const rw=10.4*Math.sqrt(Math.max(0,1-(dj/10.6)**2));for(let i=-11;i<=11;i++){if(Math.abs(i)>rw+.45)continue;const u=Math.asin(Math.max(-1,Math.min(1,i/(rw+.6))))/(Math.PI/2),sp=u*2.1+Math.sin(dj*.75)*.07+.5,st=((sp%1)+1)%1<.3,fc=(i/7.8)**2+((dj+2)/7.6)**2<1;
+     let r=st?(fc?'m':'D'):'M';if(!st&&(i+5)*(i+5)+(dj-6)*(dj-6)<=4)r='H';if(i>=rw-1.2)r=st?'D':'m';if(i>=rw-.4)r='x';set(i+hx,hc+dj,r);}}
+   /* the face */
+   const E=(i,j,r)=>set(i+hx,hc+j,r);
+   for(const sd of[-1,1]){const st=(sd<0?-5:2)+1+look;
+    if(shock){for(let a=2;a<=6;a++)for(let j=-1;j<=2;j++)E(sd*a,j,'W');E(st,0,'I');E(st+1,0,'I');E(st,1,'I');E(st+1,1,'I');for(let a=1;a<=6;a++)E(sd*a,a===1||a===6?5:6,'I');}
+    else{const sq=(sd<0?-5:3)+look;for(let a=2;a<=6;a++){E(sd*a,-1,p2?'y':'W');E(sd*a,0,p2?'y':'W');E(sd*a,1,'x');E(sd*a,2,'I');}for(const q of[sq,sq+1]){E(q,-1,p2?'r':'I');E(q,0,p2?'q':'I');}if(!p2)E(sq,0,'W');E(sd*7,2,'I');E(sd*7,3,'I');E(sd*8,3,'I');E(sd*1,1,'I');
+     for(let a=1;a<=7;a++)E(sd*a,ag?4+Math.round((a-1)*.55):a<=1?5:a<=5?6:5,'I');}
+    E(sd*7,-3,'P');E(sd*8,-3,'P');E(sd*7,-4,'P');E(sd*8,-4,'P');}
+   E(0,-2,'x');E(1,-2,'x');E(1,-3,'x');E(0,-3,'D');E(5,-5,'S');
+   if(shock){for(const[i,j]of[[-1,-5],[0,-5],[1,-5],[-2,-6],[2,-6],[-2,-7],[2,-7],[-1,-8],[0,-8],[1,-8]])E(i,j,'r');for(const[i,j]of[[-1,-6],[0,-6],[1,-6],[-1,-7],[0,-7],[1,-7]])E(i,j,'S');}
+   else if(p2){for(let i=-7;i<=7;i++){const h=Math.round(2.8*Math.sqrt(Math.max(0,1-(i/7.6)**2)));for(let j=-6-h;j<=-6+h;j++){const e=j===-6-h||j===-6+h||Math.abs(i)===7;E(i,j,e?'p':Math.abs(j+6)<=1&&Math.abs(i)<5?'f':'F');}
+     if(i%2===0&&h>0){E(i,-6+h-1,'S');}else if(h>1)E(i,-6-h+1,'S');}}
+   else{for(let i=-3;i<=2;i++)E(i,-6,'R');E(3,-5,'R');E(4,-4,'r');E(-4,-6,'r');for(let i=-2;i<=1;i++)E(i,-7,'r');for(let i=-2;i<=1;i++)E(i,-8,'R');E(-1,-7,'P');E(0,-6,'r');}
+   if(crk){const o2=Math.min(2,(dn-.9)*3);for(let dj=-10;dj<=10;dj++){const ci=Math.round(Math.sin(dj*1.3)*1.4);for(let w=0;w<=o2;w++){E(ci-w,dj,w===Math.floor(o2)?'p':'F');E(ci+w,dj,w===Math.floor(o2)?'p':'F');}E(ci,dj,'f');if(dj%3===0)E(ci+1,dj,'S');}}
+   /* the crown: a velvet cap, five points with pearls, a band of jewels (off once she is beaten) */
+   if(!dead){const cb=hc+9;for(let i=-5;i<=5;i++)for(let j=cb+3;j<=cb+5-Math.floor(Math.abs(i)/3);j++)E(i-hx+hx,j-hc,'V');
+    const PT=[[-6,4],[-3,5],[0,6],[3,5],[6,4]];for(let i=-7;i<=7;i++){let h=0;for(const[p,hp]of PT)h=Math.max(h,hp-Math.abs(i-p)*1.7);h=Math.round(h);for(let j=cb+3;j<=cb+2+h;j++)E(i,j-hc,i===-7||i<0&&j===cb+3?'Y':i===7?'g':'G');}
+    for(const[p,hp]of PT)E(p,cb+3+hp-hc,'W');E(0,cb+10-hc,'J');
+    for(let i=-7;i<=7;i++){E(i,cb-hc,'g');E(i,cb+1-hc,i%5===0?['J','B','N'][((i/5)+1)|0]:Math.abs(i)%5===3?'W':'G');E(i,cb+2-hc,i<0?'Y':'G');}}
+   const o=new Map();for(const[k,v]of m){if(+k.split(',')[1]>2)continue;o.set(k,pl[v]||v);}
+   c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,s.age/.9)*(P0.sk>0?Math.max(0,1-P0.sk*1.15):1)),s.cvb=s.cvb||{});c.restore();},
+  /* the jar becomes her throne room: a stone wall, two banners with her melon, a red carpet up the floor */
+  back(c,g,s,t){const u=fxArU(s);if(u<=0)return;const P=g.P,w=Math.ceil((g.R-g.L)/P),h=Math.ceil((g.bot-g.top)/P),key=w+','+h;
+   if(s.lk!==key){s.lk=key;const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d'),R=(c0,y0,ww,hh,col)=>{x.fillStyle=col;x.fillRect(c0,y0,ww,hh);};R(0,0,w,h,'#f0e0c8');
+    for(let j=0;j<h;j+=7){R(0,j,w,1,'#d8c0a0');for(let i=((j/7)%2)*6;i<w;i+=12)R(i,j,1,7,'#d8c0a0');}
+    const bw=Math.max(10,Math.floor(w*.17)),bh=Math.floor(h*.36);for(const sd of[0,1]){const b0=sd?w-6-bw:6;R(b0-2,2,bw+4,2,'#b8860b');for(let j=4;j<4+bh;j++){const cut=j>4+bh-Math.floor(bw/2)?j-(4+bh-Math.floor(bw/2)):0;for(let i=0;i<bw;i++){if(Math.abs(i-(bw-1)/2)<cut)continue;const e=i<2||i>=bw-2||j>=4+bh-1-0;R(b0+i,j,1,1,e?'#f2c230':i===2||i===bw-3?'#7a1028':'#b3203a');}}
+     const ex=b0+bw/2,ey=4+bh*.42,er=bw*.3;for(let jj=-Math.ceil(er);jj<=er;jj++)for(let ii=-Math.ceil(er);ii<=er;ii++){const d=Math.hypot(ii,jj);if(d>er||jj<0)continue;R(Math.round(ex+ii-.5),Math.round(ey+jj),1,1,d>er-1.2?'#2f8a3a':d>er-2?'#e8f5c8':(ii*3+jj*5)%7===0?'#1d1020':'#ff4d6a');}}
+    const ch=Math.floor(h*.2);for(let j=0;j<ch;j++){const hw=Math.round(w*(.15+.12*j/ch));R(Math.floor(w/2)-hw,h-ch+j,hw*2,1,'#b3203a');R(Math.floor(w/2)-hw,h-ch+j,2,1,'#f2c230');R(Math.floor(w/2)+hw-2,h-ch+j,2,1,'#f2c230');}
+    s.tcv=cv;}
+   c.save();c.globalAlpha=Math.ceil(u*3)/3*.3;c.imageSmoothingEnabled=false;c.drawImage(s.tcv,g.L,g.top,w*P,h*P);c.restore();},
+  /* the arms, the sceptre and the pointing hand, over the jar; pennants on the rim corners; the crown once it pops off */
+  front(c,g,s,t){const P=g.P,rim0=fxRim(g),F=FXS.B_melon;c.save();c.globalAlpha=s.p;
+   for(const sd of[-1,1]){const px=sd<0?g.L-2:g.R+2,len=Math.round(14*Math.min(1,s.age/.9)*(s.dnt!=null?Math.max(0,1-s.dnt):1));fxR(c,px-P,rim0-24*P,P,'k',3,24);fxR(c,px,rim0-24*P,P,'Y',1,24);fxR(c,px-P,rim0-26*P,P,'y',3,2);for(let i=0;i<len;i++){const w=Math.round(8*(1-i/16)),dy=Math.round(Math.sin(i*.5-fst(t,6)*.9)*1);for(let j=0;j<w;j++){const x=px-sd*(i+2)*P,y=rim0-22*P+(j+dy)*P;fxR(c,x,y,P,j===0||j===w-1||i===len-1?'k':(j<w/2?'r':'R'));}if(i%4===1)fxR(c,px-sd*(i+2)*P,rim0-22*P+(Math.round(w/2)+dy)*P,P,'y');}}
+   if(s.cr)fxS(c,'crown',s.cr.x,s.cr.y,2*P,{ay:.5,r:Math.floor(s.cr.r)%4});c.restore();
+   if(!(s.rs>.5))return;const P0=F.pose(s,g,t),{Q,x0,rim,dy,so,LS,RS,LH,RH,dead,dn,sk}=P0,pl=F.pal(P0.hot,t),m=new Map(),set=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j+so-dy)),r),
+    disc=(cx,cj,r,f)=>{const ri=Math.ceil(r);for(let jj=-ri;jj<=ri;jj++)for(let ii=-ri;ii<=ri;ii++)if(ii*ii+jj*jj<=r*r+.3)set(cx+ii,cj+jj,typeof f==='function'?f(ii,jj):f);},
+    seg=(a,b2,r,f)=>{const n=Math.max(2,Math.round(Math.hypot(b2[0]-a[0],b2[1]-a[1])*1.5));for(let k=0;k<=n;k++)disc(a[0]+(b2[0]-a[0])*k/n,a[1]+(b2[1]-a[1])*k/n,r,f);},
+    ik=(S,Hh,L1)=>{let dx=Hh[0]-S[0],dz=Hh[1]-S[1],d=Math.hypot(dx,dz)||1;if(d>2*L1-.3){const k=(2*L1-.3)/d;dx*=k;dz*=k;d=2*L1-.3;}const a=d/2,h=Math.sqrt(Math.max(0,L1*L1-a*a)),nx=-dz/d,ny=dx/d,E1=[S[0]+dx/2+nx*h,S[1]+dz/2+ny*h],E2=[S[0]+dx/2-nx*h,S[1]+dz/2-ny*h];return[E1[1]<E2[1]?E1:E2,[S[0]+dx,S[1]+dz]];},
+    sleeve=(ii,jj)=>jj>.9?'U':jj<-.9?'t':'T',glove=(ii,jj)=>jj<0||ii>0?'w':'W',
+    arm=(S,Hh)=>{const[E,H2]=ik(S,Hh,11),Wr=[H2[0]-(H2[0]-E[0])*.2,H2[1]-(H2[1]-E[1])*.2];disc(S[0],S[1]+.5,3,(ii,jj)=>(ii+jj+40)%3===0?'t':jj>1?'U':'T');seg(S,E,2,sleeve);seg(E,Wr,1.6,sleeve);disc(E[0],E[1],1.8,sleeve);disc(Wr[0],Wr[1],1.9,(ii,jj)=>(ii*2+jj+40)%4===0?'S':'E');return[H2,E];};
+   /* the sceptre arm: a gold rod with a ruby orb and a cross, held upright */
+   const[LH2]=arm(LS,LH);if(!dead){const sx=LH2[0],b=LH2[1];for(let j=-5;j<=17;j++){set(sx,b+j,j%5===0?'Y':'G');set(sx+1,b+j,'g');}for(const j of[-5,9,16])for(const i of[-1,2])set(sx+i,b+j,'g');
+    disc(sx+.5,b+20,2.3,(ii,jj)=>ii<0&&jj>0?'W':ii>0||jj<-1?'f':'J');for(let i=-1;i<=2;i++)set(sx+i,b+18,'G');set(sx,b+23,'G');set(sx+1,b+23,'G');set(sx,b+24,'G');set(sx+1,b+24,'g');set(sx-1,b+23,'G');set(sx+2,b+23,'g');}
+   disc(LH2[0]+.5,LH2[1],1.6,glove);
+   /* the pointing arm: a gloved hand, the forefinger out toward her melon or her rock */
+   const[RH2,RE]=arm(RS,RH);disc(RH2[0],RH2[1],1.6,glove);if(!dead&&(s.pt>.3||(s.th!=null&&s.th>=.12&&s.th<.5))){const v=[RH2[0]-RE[0],RH2[1]-RE[1]],d=Math.hypot(v[0],v[1])||1;for(let k=1;k<=3;k++)set(RH2[0]+v[0]/d*(1.2+k),RH2[1]+v[1]/d*(1.2+k),k===3?'w':'W');}
+   if(s.th!=null&&s.th>=0&&s.th<.2){const o2=Math.min(1,s.th/.12);s.rkh=[x0+RH2[0]*Q,rim-(RH2[1]+so-dy)*Q];if(typeof drawStone==='function'){c.save();c.globalAlpha=s.p;drawStone(c,s.rkh[0],s.rkh[1]-3*Q,(s.tr||20)*(.4+.4*o2));c.restore();}}
+   else s.rkh=[x0+RH2[0]*Q,rim-(RH2[1]+so-dy)*Q];
+   const o=new Map();for(const[k,v]of m){if((dead||s.rs<1)&&+k.split(',')[1]>2)continue;o.set(k,pl[v]||v);}
+   c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,s.age/.9)*(sk>0?Math.max(0,1-sk*1.4):1)),s.cvf=s.cvf||{});c.restore();
+   /* the gold trail from her fingertip to the melon while it drops in */
+   if(!dead&&s.pt>.5&&s.qx!=null&&!RMO){const a=[x0+RH2[0]*Q,rim-(RH2[1]+so-dy)*Q],n=Math.max(2,Math.round(Math.hypot(s.qx-a[0],s.qy-a[1])/(3*P)));c.save();c.globalAlpha=s.p*Math.ceil((s.pt-.5)*2*3)/3*.8;for(let k=1;k<n;k++){if((k+fst(t,14))%3)continue;fxR(c,a[0]+(s.qx-a[0])*k/n,a[1]+(s.qy-a[1])*k/n,P,k%2?'y':'Y');}c.restore();}},
+  tick(s,g,dt,A){bossT(s,dt);const l=s.l,q=l.q,dead=s.dnt!=null,F=FXS.B_melon;
+   if(s.a0==null||s.age<s.a0){s.rs=0;s.pt=0;s.th=-1;s.cr=null;s.ff={};s.sm=0;s.sp=0;s.qx=null;s.tx=null;}s.a0=s.age;
+   if(q){s.qx=q.x;s.qy=q.y;s.qr=q.r;}s.rs=fxA(s.rs,1,dt/1.3);s.pt=fxA(s.pt,!dead&&q&&s.age<2.4?1:0,dt*4);
+   const pz=()=>F.pose(s,g,A.t),wp=(P0,i,j)=>[P0.x0+i*P0.Q,P0.rim-(j+P0.so-P0.dy)*P0.Q];
+   /* gold sparkles round her melon as it drops in */
+   if(q&&!dead&&s.age<2.2&&!RMO){s.sp-=dt;if(s.sp<=0){s.sp=.05;A.add({k:'sq',x:q.x+(Math.random()-.5)*q.r*1.7,y:q.y+(Math.random()-.5)*q.r*1.7,vx:0,vy:-30,T:.5,col:Math.random()<.5?'y':'Y',s:2,fa:.6});}}
+   /* the rock: she raises it, then hurls it into the gap */
+   if(s.th>=0){s.th+=dt;if(s.th>=.2&&!s.thr&&s.tx!=null){s.thr=1;const h=s.rkh||[g.W/2,fxRim(g)-80],T=.3,tx=s.tx,ty=s.ty,tr=s.tr||20;A.add({k:'fn',x:h[0],y:h[1],vx:(tx-h[0])/T,vy:(ty-h[1]-.5*1300*T*T)/T,g:1300,T,fa:1,d:(c,q2)=>{if(typeof drawStone==='function')drawStone(c,q2.x,q2.y,tr);},end:A2=>A2.burst(tx,ty,['d','D','s'],12,{v:160,T:.5,s:2})});}if(s.th>.8)s.th=-1;}
+   /* phase 2: her rind splits, the jar shakes, seeds fly from her maw */
+   if(s.p2t!=null&&!dead&&!s.sm){s.sm=1;if(!RMO){A.jsA=3*g.K;A.jsT=.45;}const P0=pz(),mo=wp(P0,0,P0.hc-6);A.burst(mo[0],mo[1],['#1d1020','#ff4d6a','#a8182e'],16,{v:200,T:.6});}
+   if(dead){const dn=s.dnt;if(!s.ff.go){s.ff.go=1;const P0=pz(),cw=wp(P0,P0.shk,P0.hc+10),sc=wp(P0,P0.LH[0],P0.LH[1]+10);s.cr={x:cw[0],y:cw[1],vx:120,vy:-320,r:0};A.burst(cw[0],cw[1],['y','Y','w'],14,{v:200,T:.6});
+     A.add({k:'fn',x:sc[0],y:sc[1],vx:-30,vy:-120,g:900,T:1.2,fa:.8,d:(c,q2,g2)=>{const P=fxBP(g2),f=Math.floor(q2.t*8)%4,dx=[0,1,1,1][f],dz=[1,1,0,-1][f];for(let k=-6;k<=6;k++)fxR(c,q2.x+k*dx*P,q2.y+k*dz*P,P,k===6?'r':k===5?'r':'y');}});}
+    if(dn>.9&&!s.ff.ck){s.ff.ck=1;const P0=pz(),hp=wp(P0,0,P0.hc);if(!RMO){A.jsA=2*g.K;A.jsT=.3;}A.burst(hp[0],hp[1],['#1d1020','#ff4d6a','#a8182e','#e8f5c8'],24,{v:240,T:.8});}}
+   if(s.cr){const c=s.cr;c.vy+=900*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;if(c.y>g.bot-8*g.P){c.y=g.bot-8*g.P;c.vy=-c.vy*.35;c.vx*=.85;}if(c.x>g.R-8*g.P){c.x=g.R-8*g.P;c.vx=-c.vx*.6;}c.r+=c.vx*dt/14;}
+   if(s.age<.05)for(let k=0;k<20;k++)A.add({k:'sq',x:g.L+Math.random()*(g.R-g.L),y:fxRim(g)-60-Math.random()*60,vx:(Math.random()-.5)*60,vy:40+Math.random()*60,T:2+Math.random(),col:['y','r','m','b','g'][k%5],sw:6,sf:3,ph:k,fa:.7,dl:.6+Math.random()*.6});},
+  ev(s,n,o,A,g){if(n!=='mrock'||!s.l.p||s.dnt!=null)return;s.th=0;s.thr=0;s.tx=o.x;s.ty=o.y;s.tr=o.r;}}});
 const fxBP=g=>Math.round(g.P*4/3); /* boss characters: a 4px grid, a third chunkier than the charm scenes */
 function fxIcon(c,id,x,y,P){const k=typeof icn==='function'?icn(id):id;if(!PXD[k])return;const key='ic_'+k;if(!FXI[key])FXI[key]=fxGrid(PXD[k],PXP);const im=FXI[key];c.save();c.imageSmoothingEnabled=false;c.fillStyle=FXP.k;c.fillRect(fq(x-7*P/1.5,P),fq(y-7*P/1.5,P),Math.round(14*P/1.5),Math.round(14*P/1.5));c.drawImage(im,fq(x-6*P/1.5,P),fq(y-6*P/1.5,P),Math.round(12*P/1.5),Math.round(12*P/1.5));c.restore();}
 /* ---------- bosses, batch 2 (v1.79) ---------- */
