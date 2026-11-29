@@ -324,7 +324,7 @@ function fxStar(c,x,y,P,n,col='h'){x=fq(x,P);y=fq(y,P);c.fillStyle=FXP.w;c.fillR
 /* particles: k 'sq' (a square of col, s cells), 'spr' (sprite sp, spin = quarter turns a second), 'fn' (q.d draws it); ly 0 = behind the fruit, 1 = over them */
 function fxPP(c,g,pp,t,ly){const P=g.P;for(const q of pp){if((q.ly==null?1:q.ly)!==ly||(q.dl&&q.t<q.dl))continue;const u=q.t/q.T,fa=q.fa==null?.6:q.fa,a=u<fa?1:Math.max(0,Math.ceil((1-(u-fa)/(1-fa))*3)/3);c.save();c.globalAlpha*=a;const x=q.x+(q.sw?Math.sin(q.t*(q.sf||3)+(q.ph||0))*q.sw:0);
  if(q.k==='sq'){c.fillStyle=FXP[q.col]||q.col;const s=(q.s||1)*P;c.fillRect(fq(x,P),fq(q.y,P),s,s);}else if(q.k==='spr')fxS(c,q.sp,x,q.y,q.P||P,{ay:.5,r:q.spin?Math.floor(q.t*q.spin)%4:q.r||0,fl:q.fl});else if(q.k==='star')fxStar(c,x,q.y,P,[0,1,2,3,2,1,0][Math.min(6,Math.floor(u*7))],q.col);else if(q.d)q.d(c,q,g,t,x);c.restore();}}
-const FXBD0=2.7,FXBD={stone:3.2,queen:3,miser:3,melon:2.9,mirror:3.2,wilt:3.6,collect:5,glut:3.7,hour:3.7,twins:3.3,storm:3.7,reaper:3.3,clock:3,tax:3.1,audit:3.3}; /* v1.107, the user's ask: how long each boss's defeat plays (s.dnt), measured in the game: the arena fades over 2.6 s, these run longer (The Collector's moths, The Glutton's fall...). A new or reworked boss with a longer defeat needs an entry */
+const FXBD0=2.7,FXBD={thief:3.1,stone:3.2,queen:3,miser:3,melon:2.9,mirror:3.2,wilt:3.6,collect:5,glut:3.7,hour:3.7,twins:3.3,storm:3.7,reaper:3.3,clock:3,tax:3.1,audit:3.3}; /* v1.107, the user's ask: how long each boss's defeat plays (s.dnt), measured in the game: the arena fades over 2.6 s, these run longer (The Collector's moths, The Glutton's fall...). A new or reworked boss with a longer defeat needs an entry */
 function fxNew(){const S={},pp=[];let t=0;
  const A={pp,S,g:null,F:[],SD:{},rim:{},fr:0,hf:{},fq:[],pops:[],get t(){return t},
   add(q){q.t=0;q.vx=q.vx||0;q.vy=q.vy||0;q.ly=q.ly==null?1:q.ly;pp.push(q);return q;},
@@ -1277,12 +1277,55 @@ Object.assign(FXS,{
  /* The Thief: tiptoes in along the rim with his sack on his back, then crouches and leaps up out of sight to swipe your leftmost charm (it goes dark up in the header) and drops back with a fatter sack.
     He glances about while he waits. Phase 2: another leap for a second charm. Beaten: he drops the sack, it bursts in sparkles as your charms come back, and he runs */
  B_thief:{home(g){return fq(fxRX('B_thief',.28,60,g),fxBP(g));},
-  tick(s,g,dt,A){bossT(s,dt);const P=fxBP(g),home=FXS.B_thief.home(g),rim=fxRim(g),want=(s.l.ids||[]).length;if(s.age<.05||s.x==null){s.x=-50;s.got=0;s.st='in';s.y=0;s.bag=3;s.dir=1;}
+  /* the Den (v1.117, the user's ask: keep the Thief, give him a backdrop like the ATO): a crooked brick tenement looms behind the jar, a pawn shop on its ground floor. A black bandit mask is tied across its top floor, its two round windows are shifty eyes that dart about, watch the Thief and look up when he leaps for your charm; its pawn shop window is a sly smirk with barred teeth and one gold tooth. A neon PAWN sign flickers over it, three gold balls hang from a bracket, a fire escape zigzags down one side, a water tower shaped like a loot sack (with a $) stands on the roof, washing sways on a line to the chimney. Police searchlights sweep the sky behind it. When the Thief lands with your charm it snickers: the smirk chatters open, the eyes squeeze shut, the windows flicker, it shakes. Phase 2: red and blue police lights flash across its face, its eyes glint red, an alarm bell rings on its wall. Beaten: the searchlights lock onto it, the mask slips off to show frightened eyes, the sign shorts out, the windows go dark and it sinks behind the jar */
+  denX(g){return fq(g.L+(g.R-g.L)*.68,fxBP(g));},
+  dpal(fl,fc){const o={B:'#5a3242',b:'#4a2838',m:'#2e1a28',h:'#74445a',S:'#3a2434',s:'#6a5a6e',W:'#1e1a30',w:'#ffd43b',y:'#fff2a8',K:'#141018',k:'#2a1a3a',E:'#fff6c8',e:'#d8c060',P:'#ff4d8d',p:'#7a2848',G:'#ffd43b',g:'#c09020',T:'#e8e0d0',t:'#9a8a90',M:'#120a14',R:'#c8323c',r:'#7a1a24',X:'#8a8a9a',x:'#4a4a5a',C:'#4cc9f0',c:'#e63946',n:'#6e4420',N:'#9a6232',q:'#ffffff',Z:'#ff3030'};if(fl>0&&fc){for(const q in o)if(q!=='k'&&q!=='K'&&q!=='M')o[q]=fxHx(o[q],fc,fl);}return o;},
+  /* the police searchlights behind it: two dithered beams sweeping from below the horizon, locking onto it when it is beaten */
+  beams(c,g,s,t,x0,rim,Q,dead,dn){const hz=fq(rim+8*Q,Q),L0=g.sw?g.sw(0,0)[0]:0,R0=g.sw?g.sw(g.W,0)[0]:g.W;
+   for(const[n,bx]of[[0,L0+(R0-L0)*.12],[1,L0+(R0-L0)*.94]]){let a=-Math.PI/2+Math.sin(t*.45+n*2.1)*.55;if(dead){const ta=Math.atan2(rim-32*Q-hz,x0-bx),u=Math.min(1,dn/.6);a=a+(ta-a)*u;}
+    c.fillStyle=n?'#e8f4ff':'#fff6d8';for(let k=4;k<90;k+=1){const w=1+Math.floor(k*.11),x=bx+Math.cos(a)*k*Q,y=hz+Math.sin(a)*k*Q;if(y<-g.H*.4)break;for(let q=-w;q<=w;q++){const qx=x-Math.sin(a)*q*Q,qy=y+Math.cos(a)*q*Q,ii=Math.round(qx/Q),jj=Math.round(qy/Q);if(FBY[((ii+64)&3)*4+((jj+64)&3)]/16>.42-k*.003)continue;c.fillRect(ii*Q,jj*Q,Q,Q);}}}},
+  bg(c,g,s,t){const F=FXS.B_thief,Q=fxBP(g),x0=F.denX(g),rim=fq(fxRim(g),Q),dead=s.dnt!=null,dn=dead?s.dnt:0,p2=s.p2t!=null&&!dead,rs=s.ars||0;if(rs<.02||!(s.p>0))return;
+   const u=fxArU(s);if(u>0){c.save();c.globalAlpha=s.p*Math.ceil(Math.min(1,u)*3)/3*.22;F.beams(c,g,s,t,x0,rim,Q,dead,dn);c.restore();}
+   const pf=(p2||(dead&&dn<1.6))&&!RMO,fc=pf?(fst(t,4)%2?'#ff2a3a':'#2a6aff'):null,fl=pf?.32:0,pl=F.dpal(fl,fc),
+    dy=-2+Math.round(Math.pow(1-rs,2)*47)+(dead&&dn>1.3?Math.round((dn-1.3)*20):0),snk=s.snk>0&&!dead,jit=snk&&!RMO?(fst(t,12)%2?1:-1):0,
+    m=new Map(),lean=j=>Math.round(Math.max(0,j)/15),set=(i,j,r)=>m.set(Math.round(i+lean(j)+jit)+','+(-Math.round(j-dy)),r),on=(i,j)=>!dead||fhs(i,j)>Math.min(1,dn*1.3);
+   /* the brick walls, a dark left edge and a lit right edge, a stone cornice */
+   for(let j=-3;j<=38;j++)for(let i=-20;i<=20;i++){const row=Math.floor((j+3)/2),br=((i+(row%2)*2)%4+4)%4===0||(j+3)%2===1&&(i+row)%7===0;let r=(j+3)%2===0&&false?'m':br?'m':((i*7+j*3)%11===0?'h':'B');if(i<=-19)r='b';if(i>=19)r='h';if(j>=37)r=j===38?'s':'S';set(i,j,r);}
+   /* the roof: a chimney, the water tower shaped like a loot sack with a $, a washing line between them */
+   for(let j=39;j<=46;j++)for(let i=-15;i<=-12;i++)set(i,j,j===46?'S':((i+j)%3?'B':'m'));for(let i=-16;i<=-11;i++)set(i,47,'S');
+   for(const lx of[7,15])for(let j=39;j<=43;j++){set(lx,j,'x');if(j===41)for(let i=7;i<=15;i++)set(i,j,'x');}
+   const sackB=44;for(let dj=0;dj<=9;dj++){const w=dj<7?Math.round(6*Math.sqrt(Math.max(0,1-((dj-3.2)/4.6)**2)))+1:dj===7?1:dj===8?2:3;for(let i=-w;i<=w;i++){let r=i<=-w+1&&dj<7?'N':i>=w-1?'n':'N';if(dj===7)r='n';set(11+i,sackB+dj,r);}}
+   ['.###.','#.#..','.###.','..#.#','.###.'].forEach((row,r)=>{for(let q=0;q<5;q++)if(row[q]==='#')set(9+q,sackB+5-r,'G');});set(11,sackB+6,'G');set(11,sackB,'G');
+   const sw=RMO?0:Math.round(Math.sin(t*1.8)*1);for(let i=-11;i<=5;i++){const v=(i+11)/16,y=46-Math.round(Math.sin(Math.PI*v)*3)+(Math.abs(v-.5)<.3?sw:0);set(i,y,'t');if(i===-7||i===-6){set(i,y-1,'R');set(i,y-2,'R');set(i,y-3,'q');}if(i===-2){for(let a=-1;a<=1;a++)for(let b=1;b<=3;b++)set(i+a,y-b,b===2?'q':'C');}if(i===2||i===3){set(i,y-1,'y');set(i,y-2,'y');}}
+   /* the fire escape down the right side */for(let j=4;j<=34;j++){const f=Math.floor(j/6);set(20+1,j,'k');if(j%6===0)for(let i=15;i<=21;i++)set(i,j,'k');const zi=f%2?16+(j%6):21-(j%6);if(j%6)set(zi,j,'x');}
+   /* the bandit mask over the top floor, its ties fluttering off the left side; the eyes: round lit windows with shifty pupils */
+   const lk=s.dlk||[-1,0],mdrop=dead?Math.min(8,Math.max(0,(dn-.35)/.5)*8):0,squint=snk&&s.snk>.2;
+   for(let i=-19;i<=19;i++){const ai=Math.abs(i),top=35-(ai<5?1:0)+Math.round(ai/9),bot=27+(ai<4?2:0);for(let j=bot;j<=top;j++)set(i,j-mdrop,j===top||j===bot?'k':'K');}
+   for(const[n,yy]of[[0,32],[1,29]]){for(let k=1;k<=7;k++){const w=RMO?0:Math.round(Math.sin(t*7+k*.8+n*1.4)*1.2);set(-19-k,yy-mdrop+w+Math.round(k*.3*(n?-1:1)),'K');set(-19-k,yy-mdrop+w+1+Math.round(k*.3*(n?-1:1)),'K');}}
+   for(const sd of[-1,1]){const cx=sd*8,cy=31;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const d=i*i+j*j;if(d>18.5)continue;let r=d>13?'k':j>1?'e':'E';if(squint&&!dead){r=j<-1||j>1?'K':(j===0?'k':'K');}if(dead&&j>-3&&d<=13)r=j>1?'e':'E';set(cx+i,cy+j,r);}
+    if(!squint){const big=dead,pr=big?0:1,px=cx+(big?0:lk[0]*2),py=cy+(big?0:lk[1]*2);for(let a=-pr;a<=pr+(big?0:0);a++)for(let b=-pr;b<=pr;b++)set(px+a,py+b,'k');if(!big)set(px-sd,py+1,'q');if(p2&&!big){set(px,py,'Z');}if(big)set(px,py,'k');}
+    if(!dead)for(let k=0;k<=5;k++)set(cx+sd*(k-2),36-mdrop+Math.round((sd>0?5-k:k)*.4),'k');} /* angled brows on the mask: a sly look */
+   /* the middle floors: windows, lit at random, flickering as it snickers */
+   for(let j=16;j<=21;j+=5)for(let i0=-17;i0<=13;i0+=5){const lit=on(i0,j)&&(fhs(i0+3,j+Math.floor(t*.35))>.42)!==(snk&&fst(t,10)%2&&fhs(i0,j)>.5);for(let a=0;a<3;a++)for(let b=0;b<3;b++)set(i0+a,j+b,a===1?'m':lit?(b===2?'w':'y'):'W');set(i0-1,j-1,'S');set(i0+3,j-1,'S');for(let a=-1;a<=3;a++)set(i0+a,j-1,'S');}
+   /* the PAWN sign: pink neon letters on a dark board, flickering, shorting out when beaten */
+   const sOn=dead?(dn<.8&&fst(t,14)%3===0):!(fst(t+.3,9)%23===0),ltr={P:['###','#.#','###','#..','#..'],A:['.#.','#.#','###','#.#','#.#'],W:['#...#','#...#','#.#.#','#.#.#','.#.#.'],N:['#..#','##.#','#.##','#..#','#..#']};
+   for(let j=7;j<=13;j++)for(let i=-10;i<=10;i++)set(i,j,j===7||j===13||Math.abs(i)===10?'k':'M');['P','A','W','N'].forEach((ch,n)=>{const gl=ltr[ch],ox=[-9,-5,-1,5][n];for(let r=0;r<5;r++)for(let q=0;q<gl[r].length;q++)if(gl[r][q]==='#')set(ox+q,12-r,sOn&&!(n===2&&fst(t,7)%11===0)?'P':'p');});
+   /* the three gold balls of a pawnbroker on a bracket */for(let i=20;i<=25;i++)set(i,24,'x');set(24,23,'x');for(const[bi,bj]of[[22,20],[26,20],[24,17]])for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++)set(bi+a-2,bj+b+1,a<0&&b>0?'y':a>0&&b<0?'g':'G');
+   /* the alarm bell, ringing in phase 2 */if(s.p2t!=null&&!(dead&&dn>1.5)){const rg=pf&&fst(t,16)%2?1:0;for(let a=-2;a<=2;a++)for(let b=-2;b<=1;b++)if(a*a+(b+.5)*(b+.5)<=5)set(-17+a+rg,6+b,b===-2?'r':'R');set(-17+rg,4,'G');}
+   /* the smirk: the pawn shop window, barred teeth, one gold tooth; it opens and chatters as it snickers, flips to a frown when beaten */
+   const fr=dead&&dn>.25,open=snk?(fst(t,12)%2?3:2):p2?1:0;for(let i=-16;i<=15;i++){const v=(i+16)/31,top=fr?5-Math.round(Math.sin(Math.PI*v)*3):5-Math.round(Math.sin(Math.PI*v)*2)+Math.round(v*2),bot=fr?2-Math.round(Math.sin(Math.PI*v)*3):top-2-Math.round(Math.sin(Math.PI*v)*(1+open));
+    for(let j=bot;j<=top;j++){let r='M';if(j===top||j===bot)r='k';else if(j===top-1)r=i%2?'T':(i===5?'G':'t');else if(j===bot+1&&top-bot>3)r=i%2?'T':'t';set(i,j,r);}set(i,top+1,'S');}
+   for(let i=-3;i<=3;i++)set(i,-2,'n');for(let j=-3;j<=0;j++){set(-3,j,'n');set(3,j,'n');for(let i=-2;i<=2;i++)set(i,j,j===-1&&i===1?'G':'N');} /* the shop door under it */
+   const o=new Map();for(const[k,v]of m){if(+k.split(',')[1]>2)continue;o.set(k,pl[v]||v);}
+   c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,s.age/1.2)*(dead&&dn>2.3?Math.max(0,1-(dn-2.3)/.7):1)),s.dcv=s.dcv||{});
+   /* the eyes and the sign glow */if(!dead&&s.age>1.2){c.globalAlpha=s.p*(p2?.34:.22);for(const sd of[-1,1])for(let a=0;a<6.28;a+=.4)fxR(c,x0+Math.round(sd*8+lean(31)+jit+Math.cos(a)*6)*Q,rim-Math.round(31-dy+Math.sin(a)*6)*Q,Q,p2?'#ff3030':'#fff2a8');if(sOn){c.globalAlpha=s.p*.18;for(let i=-11;i<=11;i+=1){fxR(c,x0+(i+lean(10)+jit)*Q,rim-(14-dy)*Q,Q,'#ff4d8d');fxR(c,x0+(i+lean(10)+jit)*Q,rim-(6-dy)*Q,Q,'#ff4d8d');}}}
+   c.restore();},
+  tick(s,g,dt,A){bossT(s,dt);const P=fxBP(g),home=FXS.B_thief.home(g),rim=fxRim(g),want=(s.l.ids||[]).length;s.ars=fxA(s.ars||0,1,dt/1.5);if(s.snk>0)s.snk-=dt;{const k=Math.floor((s.age||0)/.9)%5;s.dlk=s.st==='jump'||s.st==='crouch'?[-1,1]:k===3?[1,0]:k===4?[0,-1]:[-1,0];}if(s.age<.05||s.x==null){s.x=-50;s.got=0;s.st='in';s.y=0;s.bag=3;s.dir=1;}
    if(s.dnt!=null&&s.st!=='run'){s.st='run';s.dir=-1;s.sx=s.x-5*P;A.burst(s.sx,rim-10*P,['y','w','h','b'],16,{v:150,vy:-80,T:.7});for(let k=0;k<4;k++)A.add({k:'star',x:s.sx+(Math.random()-.5)*30,y:rim-12*P-Math.random()*40,T:.6,dl:k*.08,col:'y'});}
    if(s.st==='in'){s.x+=dt*80;if(s.x>=home){s.x=home;s.st='idle';s.w=.5;}}
    else if(s.st==='idle'){s.w-=dt;if(s.w<=0&&s.got<want){s.st='crouch';s.w=.28;}}
    else if(s.st==='crouch'){s.w-=dt;if(s.w<=0){s.st='jump';s.vy=-1250;}}
-   else if(s.st==='jump'){s.vy+=1900*dt;s.y+=s.vy*dt;if(s.y<-rim-40&&!s.sw){s.sw=1;s.got++;}if(s.vy>0&&s.y>=0){s.y=0;s.sw=0;s.st='land';s.w=.18;s.bag+=1.2;A.burst(s.x,rim,['s','d','c'],8,{v:90,vy:-30,T:.4,s:1});}}
+   else if(s.st==='jump'){s.vy+=1900*dt;s.y+=s.vy*dt;if(s.y<-rim-40&&!s.sw){s.sw=1;s.got++;}if(s.vy>0&&s.y>=0){s.y=0;s.sw=0;s.st='land';s.w=.18;s.bag+=1.2;s.snk=1.1;A.burst(s.x,rim,['s','d','c'],8,{v:90,vy:-30,T:.4,s:1});}}
    else if(s.st==='land'){s.w-=dt;if(s.w<=0){s.st='idle';s.w=.7;}}
    else if(s.st==='run'){s.x-=dt*230;}},
   front(c,g,s,t){if(s.x==null)return;const P=fxBP(g),rim=fxRim(g),x=s.x,y=rim+Math.round(s.y/P)*P;c.save();c.globalAlpha=s.p;
