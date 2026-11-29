@@ -331,7 +331,7 @@ const BOSS={
  ice:{n:'Cold Snap',d:'Every 4th fruit is Frozen: when it lands it freezes up to 4 fruit it touches for 3 seconds, then shatters. Each frozen fruit shrinks one size when it thaws, and a Cherry vanishes.',d2:'Every 3rd fruit is Frozen.',min:3},
  stone:{n:'The Quarry',d:'Every 5th drop is a rock that never merges.',d2:'Every 3rd drop is a rock.',min:3},
  prune:{n:'The Pruner',d:'Merges that make a size 4 fruit or smaller score nothing.',d2:'Oranges (5) score nothing either.',min:3},
- storm:{n:'The Storm',d:'A whirlpool hits every 6 drops.',d2:'A whirlpool hits every 4 drops.',min:3},
+ storm:{n:'The Storm',d:'Rain raises the water every drop and the fruit float on it. A whirlpool every 6 drops drains it.',d2:'Heavier rain. A whirlpool every 4 drops.',min:3},
  thief:{n:'The Thief',d:'Your leftmost charm does nothing.',d2:'Your leftmost 2 charms do nothing.',min:3},
  tide:{n:'The Tide',d:'The line moves up and down, by up to 13% of the jar.',d2:'It swings up to 24% of the jar.',min:3},
  wilt:{n:'The Wilt',d:'Every 4 drops your biggest fruit shrinks one size and is Parched for 3 drops: half as heavy.',d2:'It shrinks every 3 drops.',min:3},
