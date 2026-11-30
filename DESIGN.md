@@ -1001,7 +1001,7 @@ Jars, Ripeness 1 (Classic and Tool Kit 100 runs):
 - Blender is well above Classic past depth 1, so `GBQ` from depth 3 on (a guess) is too low.
 - Hourglass is far below: the neck stops the bot's pile from settling. It may be easier for a human who aims round it.
 - Greenhouse and Kennel undersell here: the bot values Orchard items flatly and does nothing to help pets.
-- Not changed yet: these are the user's calls.
+- Fixed in v1.129 (the user's go-ahead): Clockwork 1.8 s a drop (was 2.5): depth 6.7 at one drop every 1.2 s (was 7.2), still 8.0 for the 0.64 s bot, so fast play keeps its edge, which is the jar's point. Blender `GBQ` [3.5, 3.2, 3, 2.8, 2.6, 2.4, 2.2, 2.1] (was [3.5, 2.8, 2.2, 1.8, 1.5, 1.35, 1.25, 1.2]): depth 6.2, 2% wins. Hourglass +3 drops a jar: depth 4.7, 2% wins, still under Classic; +5 is the next step if players find it too hard.
 
 Jar tilt themes (v1.124): Tool Kit tool charms, Seesaw position, Clockwork speed and combo, Giant big fruit, Moon throwing, Hourglass small fruit. Classic and Crate have none. The throwing charms need the Slingshot (`req`), so on the Moon Jar they are about 9% of the shelf against 2% on Classic.
 
