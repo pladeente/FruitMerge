@@ -34,7 +34,6 @@ const CH={
  lucky:{n:'Lucky Clover',r:0,c:5,d:'1 in 4 merges get ×3 Mult.',x:c=>c.l<0||c.nr?1:Math.random()<.25*c.luck?3:miss(c)},
  scratch:{n:'Scratch Card',r:0,c:4,d:'1 in 6 merges pays 1 coin.'},
  lode:{n:'Lodestone',r:0,c:4,o:1,rv:'Every 5th drop is a rock.',d:'Every 5th drop is a Magnet that pulls its matches in.'},
- piggy:{n:'Piggy Bank',r:0,c:4,d:'+3 coins every time you clear a jar.'},
  bag:{n:'Big Basket',r:0,c:5,d:'+5 drops in every jar.'},
  juggle:{n:'Juggler',r:0,c:5,d:'When you use a tool, your other tools each gain 1 charge. A tool can only do this once per drop.'},
  spark:{n:'Spark Plug',r:0,c:5,d:'Every tool starts each jar fully charged.'},
@@ -300,9 +299,6 @@ const STAKES=['The normal game.','Every jar pays 1 coin less.','Every target is 
 /* Starting jars. Each is a loadout with a twist. All but the first are opened by awards (jar.id in LOCK). The twists are read by id in RG. */
 const JARS={
  classic:{n:'Classic Jar',d:'Swap, Shake and 4 coins. No twist.'},
- piggy:{n:'Piggy Jar',d:'Start with 12 coins. Interest can pay 2 more coins per jar. Every jar pays 1 coin less. Money charms turn up more often.'},
- tall:{n:'Deep Jar',d:'+4 drops in every jar. Charms that grow through a jar turn up more often.'},
- wide:{n:'Charm Jar',d:'+1 charm slot. You start with Swap only and hold 1 tool fewer. Charms that count your charms turn up more often.'},
  kit:{n:'Tool Kit',d:'Start with 3 tools and 3 tool slots. 1 charm slot fewer. Tool charms turn up more often.'},
  bare:{n:'Crate Jar',d:'The shop sells no charms. Every jar you clear drops a wooden crate.'},
  /* v1.55: jars that change how a jar plays. The engine reads the jar from cfg.jk (JK) */
@@ -313,7 +309,7 @@ const JARS={
  hour:{n:'Hourglass Jar',d:'The walls pinch in halfway down. A Pineapple (8) or bigger can not fit through the neck. +1 Orchard slot. Small fruit charms turn up more often.'}
 };
 /* v1.124: jar tilt. Charms and Orchard items in a jar's theme weigh JTW within their rarity in the shop and crates (RG.fwW). Steering towards a fusion's missing half is capped at FWC. GJQ = the Giant Jar's target multiplier */
-const JTW=1.5,FWC=4,GJQ=1.5,JT={piggy:['scratch','piggy','coupon','wallet','bank','gold','pdirt','tjar','lchange','cint','spender','truffle','tpunch','mtree'],tall:['hot','crumbs','hoard','demo','droll','rfire','zest','pit','medley','hall'],wide:['ribbon','crew','graft','root'],kit:['juggle','spark','show','drive','crowd','encore','battery','dynamo','recyc','tsmith','jstart','tremor','linger','fright','kindl','csq','sbush'],see:['wall','low','cstage','fshow','balc','wire','ball'],clock:['quick','rfire','chain','metro','cresc','knock','fin','droll','dom','glade'],giant:['heavy','oak','fever','bbrk','ball','sky','lslide','gold','cider','tiki','tpunch','tbrz','gourd','hothouse'],moon:['trick','ricochet','curve','pinball','lob','bull','wsock','rubber'],hour:['fry','pip','bite','crumbs','nurs','psq','gberry','kindl','orch','picker','bbowl','corch','srain','berry']};
+const JTW=1.5,FWC=4,GJQ=1.5,JT={kit:['juggle','spark','show','drive','crowd','encore','battery','dynamo','recyc','tsmith','jstart','tremor','linger','fright','kindl','csq','sbush'],see:['wall','low','cstage','fshow','balc','wire','ball'],clock:['quick','rfire','chain','metro','cresc','knock','fin','droll','dom','glade'],giant:['heavy','oak','fever','bbrk','ball','sky','lslide','gold','cider','tiki','tpunch','tbrz','gourd','hothouse'],moon:['trick','ricochet','curve','pinball','lob','bull','wsock','rubber'],hour:['fry','pip','bite','crumbs','nurs','psq','gberry','kindl','orch','picker','bbowl','corch','srain','berry']};
 /* Bosses. d = the rule, d2 = what phase 2 adds (at half the target), min = first depth it can show up at, q = score target multiplier,
    fin = a final boss, only met at depth 8 and every 8th depth after. Every rule is a flag in makeGame's B, worth 1 in phase 1 and 2 in phase 2. */
 const BOSS={
@@ -520,13 +516,13 @@ const RG={
  /* nd = how many depths (v1.73: 4 for the short daily run, R.nd; missing = DEPTHS). RG.ed = the normal depth a depth counts as for boss min depths and the shop's seed sizes */
  nd:R=>R.nd||DEPTHS,ed:(R,d=R.depth)=>R.nd?d*2:d,
  new(jar='classic',stake=1,nd=0){const pool=Object.keys(BOSS).filter(k=>!BOSS[k].fin),bs=[];for(let d=1;d<(nd||DEPTHS);d++){const c=pool.filter(k=>BOSS[k].min<=(nd?d*2:d)&&!bs.includes(k));bs.push(c[rint(c.length)]);}bs.push(RG.fin());
-  const tl=[RG.tool('swap')];if(jar!=='wide')tl.push(RG.tool(jar==='moon'?'sling':'shake'));if(jar==='kit'){const k=Object.keys(TL).filter(k=>!TL[k].fu&&!PF.lk('tl.'+k)&&k!=='swap'&&k!=='shake');tl.push(RG.tool(k[rint(k.length)]));}tl.forEach(t=>t.s=1); /* s = a starting tool: it never steers the shop towards its fusion (v1.124) */
-  return{v:RV,jarId:jar,stake,depth:1,jar:0,coins:(jar==='piggy'?12:4)*(nd?2:1),...(nd?{nd}:{}),total:0,ch:[],or:[],tl,up:Object.fromEntries(Object.keys(UPG).map(k=>[k,0])),sd:Array(11).fill(0),bs,ms:{},bq:{},bx:{},off:0,shop:null,crate:null,ct:null,sk:null,tg:{},fw:{},pile:[],at:'hub',won:0,st:{},jst:{}};},
+  const tl=[RG.tool('swap')];tl.push(RG.tool(jar==='moon'?'sling':'shake'));if(jar==='kit'){const k=Object.keys(TL).filter(k=>!TL[k].fu&&!PF.lk('tl.'+k)&&k!=='swap'&&k!=='shake');tl.push(RG.tool(k[rint(k.length)]));}tl.forEach(t=>t.s=1); /* s = a starting tool: it never steers the shop towards its fusion (v1.124) */
+  return{v:RV,jarId:jar,stake,depth:1,jar:0,coins:4*(nd?2:1),...(nd?{nd}:{}),total:0,ch:[],or:[],tl,up:Object.fromEntries(Object.keys(UPG).map(k=>[k,0])),sd:Array(11).fill(0),bs,ms:{},bq:{},bx:{},off:0,shop:null,crate:null,ct:null,sk:null,tg:{},fw:{},pile:[],at:'hub',won:0,st:{},jst:{}};},
  /* the highest stake the player may pick: one above the best they have won on, with any jar */
  stakeMax:(jar='classic')=>Math.min(STAKES.length,1+((PF.d||PF.load()).stakes[jar]||0)), /* per jar: one above the best Ripeness won with that jar */
  fin(){const f=Object.keys(BOSS).filter(k=>BOSS[k].fin);return f[rint(f.length)];},
  /* a saved run that this version can load, or null */
- saved(){const sv=store.get('run',null);if(sv&&sv.v===9){sv.ct=null;sv.sk=null;sv.tg={};sv.v=10;} /* v9 to v10: contracts and skip rewards, nothing else moved */
+ saved(){const sv=store.get('run',null);if(sv&&{piggy:1,tall:1,wide:1}[sv.jarId])sv.jarId='classic'; /* v1.124: the Piggy, Deep and Charm jars are gone, their runs carry on as Classic */if(sv&&sv.v===9){sv.ct=null;sv.sk=null;sv.tg={};sv.v=10;} /* v9 to v10: contracts and skip rewards, nothing else moved */
   if(sv&&sv.v===10){sv.or=[];sv.ch=sv.ch.filter(c=>{if(!CH[c.id]||!CH[c.id].o)return true;if(sv.or.length<OS0)sv.or.push(c);else sv.coins+=Math.max(1,Math.floor(CH[c.id].c/2));return false;});sv.v=11;} /* v10 to v11: the Orchard row. Lodestone, Rich Soil and Prospector move from the charm slots to it, any past its 2 slots are sold */
   if(sv&&sv.v===11){const i=sv.ch.findIndex(c=>c.id==='sling');if(i>=0){sv.ch.splice(i,1);if(sv.tl.length<RG.ts(sv))sv.tl.push({id:'sling',c:TL.sling.ch});else sv.coins+=3;}sv.v=12;} /* v11 to v12: Slingshot became a tool. With no free tool slot it is sold */
   if(sv&&!sv.fw)sv.fw={}; /* v1.35: the fusion weight counters, filled in place */
@@ -539,9 +535,9 @@ const RG={
  os:R=>OS0+R.up.bed+(R.ch.some(c=>c.id==='stow')?1:0)+(R.jarId==='hour'?1:0), /* Orchard slots: Stowaway brings one */
  /* tools: {id, c} where c is the charge held. New tools arrive charged */
  tool:(id,R)=>({id,c:R?RG.need(R,id):TL[id].ch}),
- tsMax:R=>TSLOTS-(R.jarId==='wide'?1:0),
- ts:R=>Math.max(1,Math.min(RG.tsMax(R),TS0+R.up.belt+(R.jarId==='kit'?1:0)-(R.jarId==='wide'?1:0))),
- slots:R=>Math.max(2,SLOTS+R.up.pouch+(R.jarId==='wide'?1:0)-(R.jarId==='kit'?1:0)-(R.stake>=7?1:0))+R.ch.filter(c=>NSL.includes(c.id)).length, /* Stowaway and Phoenix take no slot: they brings its own */
+ tsMax:R=>TSLOTS,
+ ts:R=>Math.max(1,Math.min(RG.tsMax(R),TS0+R.up.belt+(R.jarId==='kit'?1:0))),
+ slots:R=>Math.max(2,SLOTS+R.up.pouch-(R.jarId==='kit'?1:0)-(R.stake>=7?1:0))+R.ch.filter(c=>NSL.includes(c.id)).length, /* Stowaway and Phoenix take no slot: they brings its own */
  need:(R,id)=>Math.max(Math.min(2,TL[id].ch),TL[id].ch-R.up.whet-(TL[id].tg&&(RG.has(R,'tsmith')||RG.has(R,'wshop'))?2:0)),
  /* req: an item that needs one of these charms (an id or a list) before it is offered */
  rq:(R,q)=>!q||[].concat(q).some(id=>RG.has(R,id)||R.tl.some(t=>t.id===id)), /* a charm or a tool (Slingshot) */
@@ -573,10 +569,10 @@ const RG={
  cs:R=>RG.has(R,'bite')||RG.has(R,'snack')?1:0,
  bt:(R,b,k)=>b==='collect'&&RG.cs(R)?(k==='d'?`The jar only clears once you have also made ${fna(6-RG.cs(R))}.`:`If you have not made it yet, it must now be ${fna(7-RG.cs(R))}.`):BOSS[b][k],
  jarCfg(R,j=R.jar){const d=R.depth,b=j===2?RG.boss(R):j===1?RG.mid(R,d):null,bd=b&&BOSS[b],rules=b?RG.rules(R,b,d):[],sc=R.nd?(d<=R.nd?RSCH[d-1]:RSCH[R.nd-1]*Math.pow(RSCX*RSCX,d-R.nd)):d<=DEPTHS?RSC[d-1]:RSC[DEPTHS-1]*Math.pow(RSCX,d-DEPTHS),J=R.jarId,now=j===R.jar,ct=now&&!b&&R.ct&&R.ct.on?CT[R.ct.id]:null; /* ct = the contract signed for this jar */
-  const fl=RG.has(R,'flag'),quota=nice(RQ[j]*sc*RG.bq(b,rules)*(b&&fl?CH.flag.q:1)*(R.stake>=3?1.25:1)*(J==='giant'?GJQ:1)*(ct&&ct.q||1));let drops=RDROPS+R.up.can*2+(RG.has(R,'bag')?5:0)-(rules.includes('hour')?6:0)+(J==='tall'?4:J==='see'?3:0)-(R.stake>=4?3:0)-(ct&&ct.dr||0)+(now&&R.tg.drops?6:0);if(b==='reaper')drops=Math.ceil(drops/2);drops=Math.max(8,drops);if(ct&&ct.r)rules.push(ct.r);
+  const fl=RG.has(R,'flag'),quota=nice(RQ[j]*sc*RG.bq(b,rules)*(b&&fl?CH.flag.q:1)*(R.stake>=3?1.25:1)*(J==='giant'?GJQ:1)*(ct&&ct.q||1));let drops=RDROPS+R.up.can*2+(RG.has(R,'bag')?5:0)-(rules.includes('hour')?6:0)+(J==='see'?3:0)-(R.stake>=4?3:0)-(ct&&ct.dr||0)+(now&&R.tg.drops?6:0);if(b==='reaper')drops=Math.ceil(drops/2);drops=Math.max(8,drops);if(ct&&ct.r)rules.push(ct.r);
   const cr0=j===2?(d%(R.nd?2:4)===0?'melon':'gold'):b||J==='bare'?'wood':'',cs=j===2&&!fl?RG.curse(R,d):null; /* White Flag: no curses */
   const p2=j===2&&!RG.has(R,'flag'); /* White Flag: no phase 2 */
-  return{quota,drops,boss:b,rules,en:cs?cs[0]:ct&&ct.cu||'',de:cs?cs[1]:'',fam:cs?cs[2]:ct&&R.ct.f!=null?R.ct.f:'',ct:ct?R.ct.id:'',fz:ct&&ct.fz||0,p2,p2s:p2&&R.stake>=8,crate:ct&&ct.pay[0]==='cr'?(cr0?'gold':'wood'):cr0,pay:Math.max(1,RPAY[j]+(b&&j<2?2:0)-(R.stake>=2?1:0)-(J==='piggy'?1:0)),tag:`D${d} · ${bd?bd.n:'Jar '+(j+1)+'/3'}`,name:bd?bd.n:`Depth ${d} · Jar ${j+1}`,ic:b?icn(b):null,
+  return{quota,drops,boss:b,rules,en:cs?cs[0]:ct&&ct.cu||'',de:cs?cs[1]:'',fam:cs?cs[2]:ct&&R.ct.f!=null?R.ct.f:'',ct:ct?R.ct.id:'',fz:ct&&ct.fz||0,p2,p2s:p2&&R.stake>=8,crate:ct&&ct.pay[0]==='cr'?(cr0?'gold':'wood'):cr0,pay:Math.max(1,RPAY[j]+(b&&j<2?2:0)-(R.stake>=2?1:0)),tag:`D${d} · ${bd?bd.n:'Jar '+(j+1)+'/3'}`,name:bd?bd.n:`Depth ${d} · Jar ${j+1}`,ic:b?icn(b):null,
    rule:(b?RG.bossD(R,b,d)+' ':'')+(ct?`Contract: ${ct.cu?RG.curD(ct.cu,R.ct.f):ct.d} `:'')+`Score ${quota} in ${drops} drops.`,rule2:b?RG.bossD(R,b,d,1):''};},
  /* points for a scoring event, plus which charms took part (hit) so the screen can flash them */
  score(R,base,c){let chips=base,a=1+R.up.sauce*.25,x=1;const hit=[],ct=[],ft=c.l>0&&RG.has(R,'ftree')&&R.sd[RG.sib(c.l)]||0,sd=c.l>0?R.sd[c.l]+ft/2:0;if(ft)hit.push('ftree');c.coins=R.coins;c.sdn=R.sd.filter(v=>v>0).length;c.spt=R.sp||0;c.tf=R.tl.length>0&&R.tl.every(t=>t.c>=RG.need(R,t.id));c.nc=R.ch.length;c.npt=R.ch.filter(o=>PLK[o.id]).length;c.nor=R.or.filter(o=>RG.has(R,o.id)).length;c.gco=R.st&&R.st.goldc||0;c.intc=R.st&&R.st.intc||0;if(c.l>=0)c.sdv=R.sd[c.l]||0;c.luck=RG.luck(R);c.sdl=R.sd.reduce((a,b)=>a+b,0);c.full=R.ch.length>=RG.slots(R);c.nfu=R.ch.filter(x=>CH[x.id].fu).length+R.or.filter(x=>CH[x.id].fu).length+R.tl.filter(x=>TL[x.id].fu).length;if(c.l>=0)chips+=R.up.fert*2;if(c.l>=6)chips+=R.up.trellis*30;const sp=sd&&c.first?(RG.has(R,'svault')?3:RG.has(R,'sprout')?2:1):1;if(sd){chips+=sd*sp*sdP(c.l);a+=sd*sp*SDM;}if(sp>1)hit.push(sp>2?'svault':'sprout');
@@ -613,7 +609,7 @@ const RG={
  rrCost:R=>R.tg.roll?0:RG.rrBase(R), /* Free Rolls (a skip reward) covers the rerolls that would cost coins */
  /* draw the contract for the jar that is up next: none on depth 1, none on a boss or mini boss jar */
  offer(R){R.ct=null;if(R.depth<2||R.jar>1||(R.jar===1&&RG.mid(R)))return;const k=Object.keys(CT).filter(k=>!CT[k].r||BOSS[CT[k].r].min<=R.depth),id=k[rint(k.length)],c={id,on:0};if(CT[id].cu==='blight')c.f=rint(3);if(CT[id].pay[0]==='sd'){const a=RG.sizes(R);c.sd=a[rint(a.length)];}R.ct=c;},
- payout(R,cfg,left){const rows=[['Jar cleared',cfg.pay]],ct=cfg.ct&&CT[cfg.ct],u=Math.min(3+R.up.ot*2,Math.floor(left/4)),i=Math.min((RG.has(R,'goose')?10:RG.has(R,'bank')?8:4)+R.up.vault*2+(R.jarId==='piggy'?2:0),Math.floor(R.coins/RG.intN(R)));R.lint=i; /* Compound Interest counts it in advance */
+ payout(R,cfg,left){const rows=[['Jar cleared',cfg.pay]],ct=cfg.ct&&CT[cfg.ct],u=Math.min(3+R.up.ot*2,Math.floor(left/4)),i=Math.min((RG.has(R,'goose')?10:RG.has(R,'bank')?8:4)+R.up.vault*2,Math.floor(R.coins/RG.intN(R)));R.lint=i; /* Compound Interest counts it in advance */
   if(R.tg.pay)rows.push(['Double Pay (skip reward)',cfg.pay]);if(ct&&ct.pay[0]==='coin')rows.push(['Contract: '+ct.n,ct.pay[1]]);if(ct&&R.up.sign)rows.push(['Signing Bonus',R.up.sign*2]);if(u)rows.push([`Unused drops (${left})`,u]);if(i)rows.push([`Interest (1 per ${RG.intN(R)} coins held)`,i]);if(RG.has(R,'piggy'))rows.push(['Piggy Bank',3]);if(RG.has(R,'goose'))rows.push(['Golden Goose',4]);if(R.up.lunch)rows.push(['Packed Lunch',R.up.lunch]);return R.nd?rows.map(([n,v])=>[n,v*2]):rows;}, /* the short daily run pays double */
  /* bank the payout and move on to the next jar. Returns true when the last depth has just been beaten */
  advance(R,sum){R.coins+=sum;if(R.lint){R.st.intc=(R.st.intc||0)+R.lint;R.lint=0;}const wf=R.cfg&&R.cfg.boss&&RG.has(R,'flag');if(wf)wf.v=+((wf.v||0)+CH.flag.g).toFixed(2);const v=RG.has(R,'keep')||RG.has(R,'vintage'),hl=RG.has(R,'heir');if(v)v.v=+((v.v||0)+(v.id==='keep'?.12:.08)).toFixed(2);if(hl)hl.v=+((hl.v||0)+CH.heir.g).toFixed(2);let win=false;delete R.tg.pay;delete R.tg.drops;if(++R.jar>2){R.jar=0;if(R.depth===RG.nd(R)&&!R.won){R.won=1;win=true;}R.depth++;}RG.offer(R);R.sp=0;R.shop=RG.stock(R);R.at='shop';return win;},
@@ -797,7 +793,7 @@ const ACH={
  toolspam:{n:'Busy Hands',d:'Use tools 10 times in one jar.',ti:'Tinkerer',tr:1,on:'tool',t:R=>R.jst.tools>=10,un:'ch.dynamo'},
  alltools:{n:'Handyman',d:'Use 4 different tools in one jar.',ti:'Jack of All Trades',tr:1,on:'tool',t:R=>Object.keys(R.jst).filter(k=>k.startsWith('tool.')).length>=4,un:'ch.drive'},
  nohands:{n:'No Hands',d:'Beat a boss at depth 2 or deeper without using a tool in that jar.',ti:'Purist',tr:1,on:'jar',t:(R,d)=>d.boss&&d.jar===2&&d.depth>=2&&!R.jst.tools,un:'tl.rewind'},
- speed:{n:'Early Finish',d:'Beat a boss at depth 3 or deeper with 8 or more drops left.',ti:'Speedrunner',tr:2,on:'jar',t:(R,d)=>d.jar===2&&d.depth>=3&&d.left>=8,un:'jar.tall'},
+ speed:{n:'Early Finish',d:'Beat a boss at depth 3 or deeper with 8 or more drops left.',ti:'Speedrunner',tr:2,on:'jar',t:(R,d)=>d.jar===2&&d.depth>=3&&d.left>=8},
  minimal:{n:'Travelling Light',d:'Beat the depth 4 boss, or a deeper one, holding 3 charms or fewer.',ti:'Minimalist',tr:2,on:'jar',t:(R,d)=>d.jar===2&&d.depth>=4&&R.ch.length<=3,un:'up.whet'},
  skipper:{n:'Shortcut',d:'Skip both jars of a depth, then beat its boss.',ti:'Corner Cutter',tr:1,on:'jar',t:(R,d)=>d.jar===2&&(R.dsk||0)>=2,un:'tl.midas'},
  fullkit:{n:'Fully Loaded',d:'Hold 5 charms and 4 tools at once.',ti:'Packrat',tr:1,on:'buy take fuse up',t:R=>R.ch.length>=5&&R.tl.length>=4,un:'ch.crew'},
@@ -822,8 +818,8 @@ const ACH={
  seeds15:{n:'Orchard',d:'Hold 15 seed levels at once.',ti:'Head Gardener',tr:2,on:'seed take grow',t:R=>R.sd.reduce((a,b)=>a+b,0)>=15,un:'fu.svault'},
  dark:{un:'pf.owl',n:'Night Owl',d:'Beat The Blackout.',ti:'Night Owl',tr:1,on:'jar',t:(R,d)=>d.boss==='dark'},
  bank:{n:'Bank Shot',d:'Score a Trick Shot.',ti:'Hotshot',tr:1,on:'merge',t:(R,d)=>d.trick,secret:1},
- win:{n:'To the Bottom',d:'Win a run.',ti:'Champion',tr:2,on:'jar',t:(R,d)=>d.win,un:'jar.piggy'},
- endless:{n:'Still Going',d:'Beat the depth 10 boss.',ti:'Deep Diver',tr:2,on:'jar',t:(R,d)=>d.jar===2&&d.depth>=10,un:'jar.wide'},
+ win:{n:'To the Bottom',d:'Win a run.',ti:'Champion',tr:2,on:'jar',t:(R,d)=>d.win},
+ endless:{n:'Still Going',d:'Beat the depth 10 boss.',ti:'Deep Diver',tr:2,on:'jar',t:(R,d)=>d.jar===2&&d.depth>=10},
  slayer:{n:'Giant Slayer',d:'Beat 15 different bosses.',ti:'Giant Slayer',tr:3,on:'jar',t:(R,d,S)=>Object.keys(S).filter(k=>/^boss\..*\.win$/.test(k)).length>=15,un:'jar.kit'},
  almanac:{n:'Know-It-All',d:'Meet every boss.',ti:'Boss Hunter',tr:3,on:'start jar',t:()=>Object.keys(BOSS).every(k=>PF.d.seen['boss.'+k])},
  stake4:{n:'Seasoned',d:'Win a run on Ripeness 4 or higher.',ti:'Veteran',tr:3,on:'jar',t:(R,d)=>d.win&&(R.stake||1)>=4,un:'jk.gold'},

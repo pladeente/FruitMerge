@@ -959,7 +959,9 @@ Order of work, one step at a time, the bot after each:
 4. 10 to 15 new charms on verbs the pool lacks: retrigger (a merge scores twice), a looser merge rule (sizes one apart merge), growth carried on the fruit itself, destroy a neighbouring charm to grow, a different score formula. Each with its scene.
 5. Rework the plain number commons over time (not cut: the overlap is on purpose).
 
-Jar tilt themes (v1.124): Piggy money, Deep charms that grow through a jar, Charm Jar charms that count charms, Tool Kit tool charms, Seesaw position, Clockwork speed and combo, Giant big fruit, Moon throwing, Hourglass small fruit. Classic and Crate have none. The throwing charms need the Slingshot (`req`), so on the Moon Jar they are about 9% of the shelf against 2% on Classic.
+Jars removed (v1.124, the user's go-ahead: only Classic was being played): Piggy, Deep and the Charm Jar, plain stat or slot trades. Their awards keep their titles; when the new jars land, To the Bottom (win a run) is meant to open Market, Still Going (depth 10 boss) Graft, Early Finish (boss with 8+ drops left) Relay, so players who earned them get the jar through `PF.heal`. The user picked all eight new jars (Greenhouse, Kennel, Quarry, Jester, Relay, Market, Graft, Blender), so step 2 is eight jars, after redoing the Hourglass and Seesaw art to the jar art rule in `CLAUDE.md`.
+
+Jar tilt themes (v1.124): Tool Kit tool charms, Seesaw position, Clockwork speed and combo, Giant big fruit, Moon throwing, Hourglass small fruit. Classic and Crate have none. The throwing charms need the Slingshot (`req`), so on the Moon Jar they are about 9% of the shelf against 2% on Classic.
 
 
 ## Slingshot pull-back (v1.55.2 and v1.55.3)
