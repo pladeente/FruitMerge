@@ -201,6 +201,51 @@ function drawJar(c,L,Rw,line,bot,t){if(RMO)t=1.2;const j=LK.jk,x=L-6,y=line-10,w
  if(j&&j.k==='prism'){const jw=Rw-L,jh=bot-line,a=((t*.2)%2)-.3;c.save();c.beginPath();c.rect(L,line,jw,jh);c.clip();for(const[o,b2,al]of[[0,.08,.55],[.13,.03,.4]]){c.fillStyle=`hsla(${(hue+180)%360},90%,92%,${al})`;c.beginPath();c.moveTo(L+jw*(a+o),line);c.lineTo(L+jw*(a+o+b2),line);c.lineTo(L+jw*(a+o+b2)-jh*.35,bot);c.lineTo(L+jw*(a+o)-jh*.35,bot);c.fill();}c.restore();} /* a band of light crosses the crystal */
  if(j&&j.k==='shine'){const jw=Rw-L,jh=bot-line;c.save();c.beginPath();c.rect(L,line,jw,jh);c.clip();c.fillStyle='#ffffff8c';for(const[a,b]of[[.3,.07],[.42,.03]]){c.beginPath();c.moveTo(L+jw*a,line);c.lineTo(L+jw*(a+b),line);c.lineTo(L+jw*(a+b)-jh*.35,bot);c.lineTo(L+jw*a-jh*.35,bot);c.fill();}c.restore();}}
 /* the Black and White fruit skin plays like old film: scratches and dust flick over the inside of the jar, 10 frames a second */
+/* v1.125 jar art (the user's rule: a jar's shape is part of its art, never shapes added on). JA = materials: wood, brass, stone, sand, darkest first.
+   jaF/jaE = the worn skin's frame and edge colours, so the Hourglass Jar's pinched glass matches the rest of the jar. */
+const JA={o:'#3b2346',w:['#5a3220','#8a4f2b','#b5703d','#d9985a','#f0c08a'],b:['#5c3d0e','#a87318','#d9a536','#f5d77a','#fff4c2'],s:['#3b3542','#6b6476','#8f889b','#b4afbb','#d6d2dc'],d:['#a8742e','#d9a64e','#f0cd82']},
+ jaF=t=>{const j=LK.jk;if(RMO)t=1.2;return j?(j.k==='prism'?`hsl(${(t*40)%360},85%,84%)`:j.f):'#f6dcc0';},jaE=t=>{const j=LK.jk;if(RMO)t=1.2;return j?(j.k==='prism'?`hsl(${(t*40+50)%360},70%,58%)`:j.e):'#c4935f';};
+/* a turned wooden post from y0 to y1 centred on x, w wide, with beads at bs (y, width scale) and brass finial and foot */
+function jaPost(c,x,y0,y1,w,bs,u){const W=JA.w,B=JA.b,o=JA.o,h=w/2;c.fillStyle=o;rr(c,x-h-1.5*u,y0-1.5*u,w+3*u,y1-y0+3*u,h);c.fill();c.fillStyle=W[2];c.fillRect(x-h,y0,w,y1-y0);c.fillStyle=W[3];c.fillRect(x-h+w*.18,y0,w*.22,y1-y0);c.fillStyle=W[1];c.fillRect(x+h-w*.28,y0,w*.28,y1-y0);
+ for(const[y,s]of bs){const bw=w*s,bh=Math.max(4*u,w*.9*s/1.5);c.fillStyle=o;c.beginPath();c.ellipse(x,y,bw/2+1.5*u,bh/2+1.5*u,0,0,7);c.fill();c.fillStyle=W[2];c.beginPath();c.ellipse(x,y,bw/2,bh/2,0,0,7);c.fill();c.fillStyle=W[1];c.beginPath();c.ellipse(x+bw*.12,y+bh*.12,bw*.38,bh*.38,0,-.6,2.2);c.fill();c.fillStyle=W[3];c.beginPath();c.ellipse(x-bw*.18,y-bh*.14,bw*.2,bh*.22,0,0,7);c.fill();c.fillStyle=W[4];c.fillRect(x-bw*.26,y-bh*.22,Math.max(1,bw*.1),Math.max(1,bh*.2));}
+ const cap=(y,r)=>{c.fillStyle=o;c.beginPath();c.arc(x,y,r+1.5*u,0,7);c.fill();c.fillStyle=B[2];c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle=B[1];c.beginPath();c.arc(x+r*.25,y+r*.25,r*.65,-.3,2.0);c.fill();c.fillStyle=B[4];c.beginPath();c.arc(x-r*.35,y-r*.35,r*.28,0,7);c.fill();};
+ const band=(y,hh)=>{c.fillStyle=o;c.fillRect(x-h-2.5*u,y-hh/2-1.5*u,w+5*u,hh+3*u);c.fillStyle=B[2];c.fillRect(x-h-1*u,y-hh/2,w+2*u,hh);c.fillStyle=B[3];c.fillRect(x-h-1*u,y-hh/2,w+2*u,Math.max(1,hh*.35));c.fillStyle=B[1];c.fillRect(x-h-1*u,y+hh/2-Math.max(1,hh*.3),w+2*u,Math.max(1,hh*.3));};
+ band(y0+2*u,4*u);cap(y0-w*.55,w*.62);band(y1-2*u,4*u);}
+/* The Hourglass Jar, behind the jar: two posts and the base board. hY = the neck's height */
+function jaHgBack(c,L,Rw,line,bot,hY,u){const pw=7*u,xl=L-6-3*u-pw/2,xr=Rw+6+3*u+pw/2,y0=line-10-2*u,y1=bot+5,m=(a,b)=>(a+b)/2,bs=[[y0+9*u,1.5],[m(y0,hY),1.25],[hY,2],[m(hY,y1),1.25],[y1-9*u,1.5]];
+ const bx=xl-pw/2-6*u,bw=xr+pw/2+6*u-bx,by=bot+5,bh=6*u,W=JA.w;c.fillStyle=JA.o;rr(c,bx-1.5*u,by-1.5*u,bw+3*u,bh+3*u,3*u);c.fill();c.fillStyle=W[2];rr(c,bx,by,bw,bh,2*u);c.fill();c.fillStyle=W[3];c.fillRect(bx+2*u,by+1*u,bw-4*u,1.5*u);c.fillStyle=W[1];c.fillRect(bx+2*u,by+bh-2*u,bw-4*u,1.5*u);
+ for(const x of[xl,xr])jaPost(c,x,y0,y1,pw,bs,u);}
+/* the evenodd clip that leaves the glass out of the neck: everything but the two discs inside the pinched glass */
+function jaHgClip(c,L,Rw,hY,pr,H){c.beginPath();c.rect(-H,-H,4*H,4*H);for(const x of[L,Rw]){c.moveTo(x+pr,hY);c.arc(x,hY,pr,0,7);}c.clip('evenodd');}
+/* the pinched glass: a frame band round each disc (pr = the disc the fruit stop at, b = band width), filleted into the walls with radius rf, then glass shine and a sand trickle */
+function jaHgGlass(c,L,Rw,hY,pr,rf,b,t,u,bot){const F=jaF(t),E=jaE(t),j=LK.jk;c.fillStyle=F;
+ for(const s of[-1,1]){const x=s<0?L:Rw,a0=s<0?-Math.PI/2:Math.PI/2,a1=a0+Math.PI;c.beginPath();c.arc(x,hY,pr,a0,a1);c.arc(x,hY,pr-b,a1,a0,true);c.closePath();c.fill();
+  for(const v of[-1,1]){const yc=hY+v*Math.sqrt(pr*pr+2*pr*rf),fx=x-s*rf,dx=x-fx,dy=hY-yc,dd=Math.hypot(dx,dy),bx=x-dx/dd*pr,by=hY-dy/dd*pr,aT=v<0?-Math.PI/2:Math.PI/2,aB=Math.atan2(by-hY,bx-x),fB=Math.atan2(by-yc,bx-fx),fA=s<0?Math.PI:0;
+   c.beginPath();c.moveTo(x,yc);c.lineTo(x,hY+v*pr);c.arc(x,hY,pr,aT,aB,(s<0)!==(v<0));c.arc(fx,yc,rf,fB,fA,(s<0)===(v>0));c.closePath();c.fill();}}
+ c.strokeStyle=E;for(const s of[-1,1]){const x=s<0?L:Rw,a0=s<0?-Math.PI/2:Math.PI/2;c.lineWidth=Math.max(2,2*u);c.beginPath();c.arc(x,hY,pr-b+1,a0,a0+Math.PI);c.stroke();c.lineWidth=1;c.globalAlpha=.55;c.beginPath();c.arc(x,hY,pr-.5,a0,a0+Math.PI);c.stroke();c.globalAlpha=1;}
+ c.strokeStyle='#ffffffb0';c.lineWidth=Math.max(1.5,2*u);c.lineCap='round';for(const s of[-1,1]){const x=s<0?L:Rw,m=s<0?0:Math.PI;c.beginPath();c.arc(x,hY,pr-b*.5,m-s*1.05,m-s*.55,s<0);c.stroke();c.beginPath();c.arc(x,hY,pr-b*.5,m+s*.35,m+s*.5,s<0);c.stroke();}c.lineCap='butt';
+ /* sand: a trickle falls from the neck to a small heap on the floor, behind the fruit */
+ const D=JA.d,cx=(L+Rw)/2,top=hY,len=bot-top,g=Math.max(2,2*u),T=RMO?0:t;for(let i=0;i<14;i++){const p=((T*1.6+i/14)%1),y=top+p*len,wb=Math.sin(i*2.3+T*9)*u*.8;c.fillStyle=i%3?D[1]:D[2];c.fillRect(Math.round(cx-g/2+wb),Math.round(y),g,g);}
+ const hw=26*u,hh=7*u;c.fillStyle=D[0];c.beginPath();c.ellipse(cx,bot,hw+1,hh+1,0,Math.PI,0);c.fill();c.fillStyle=D[1];c.beginPath();c.ellipse(cx,bot,hw,hh,0,Math.PI,0);c.fill();c.fillStyle=D[2];c.beginPath();c.ellipse(cx-3*u,bot-1*u,hw*.55,hh*.6,0,Math.PI,0);c.fill();}
+/* The Seesaw Jar's see-saw, under the jar: a stone fulcrum, a wooden beam that tips by o (-1 left heavy .. 1 right heavy) and a brass spirit level the jar rests on */
+function jaSs(c,L,Rw,bot,H,o,t,u){const cx=(L+Rw)/2,vh=8*u,bt=8*u,py=bot+6+vh+bt,gy=H,O=JA.o,W=JA.w,S=JA.s,B=JA.b,a=o*.05,bl=(Rw-L)+44*u,ph=gy-py,pb=ph*.95;
+ /* fulcrum: a chiselled stone wedge on a slab */
+ c.fillStyle=O;c.beginPath();c.moveTo(cx,py-3*u);c.lineTo(cx+pb+3*u,gy+1);c.lineTo(cx-pb-3*u,gy+1);c.closePath();c.fill();c.fillStyle=S[3];c.beginPath();c.moveTo(cx,py);c.lineTo(cx,gy);c.lineTo(cx-pb,gy);c.closePath();c.fill();c.fillStyle=S[1];c.beginPath();c.moveTo(cx,py);c.lineTo(cx+pb,gy);c.lineTo(cx,gy);c.closePath();c.fill();
+ c.fillStyle=S[2];c.beginPath();c.moveTo(cx,py);c.lineTo(cx+pb*.45,gy);c.lineTo(cx,gy);c.closePath();c.fill();c.fillStyle=S[4];c.beginPath();c.moveTo(cx-1*u,py+3*u);c.lineTo(cx-pb*.35,gy-2*u);c.lineTo(cx-pb*.25,gy-2*u);c.closePath();c.fill();
+ c.fillStyle=S[0];for(const[fx,fy]of[[-.5,.55],[.4,.7],[-.2,.85]])c.fillRect(cx+fx*pb,py+fy*ph,3*u,1.2*u);
+ /* the beam, tipped about the fulcrum's point */
+ c.save();c.translate(cx,py);c.rotate(a);const h=bl/2;c.fillStyle=O;rr(c,-h-1.5*u,-bt-1.5*u,bl+3*u,bt+3*u,3*u);c.fill();c.fillStyle=W[2];c.fillRect(-h,-bt,bl,bt);c.fillStyle=W[3];c.fillRect(-h,-bt,bl,2*u);c.fillStyle=W[1];c.fillRect(-h,-2*u,bl,2*u);
+ c.fillStyle=W[1];for(let k=-h+14*u,i=0;k<h-10*u;k+=31*u,i++)c.fillRect(k,-bt+3.2*u+(i%2)*1.6*u,10*u+(i%3)*5*u,1*u);
+ for(const s of[-1,1]){const ex=s*(h-6*u);c.fillStyle=O;c.fillRect(ex-3*u,-bt-12*u,6*u,12*u);c.fillRect(ex-7.5*u,-bt-15.5*u,15*u,5*u);c.fillStyle=W[2];c.fillRect(ex-1.5*u,-bt-11*u,3*u,11*u);c.fillStyle=B[2];c.fillRect(ex-6*u,-bt-14*u,12*u,2.5*u);c.fillStyle=B[4];c.fillRect(ex-5*u,-bt-14*u,4*u,1*u);
+  c.fillStyle=O;c.beginPath();c.arc(ex,-bt/2,2*u,0,7);c.fill();c.fillStyle=B[3];c.beginPath();c.arc(ex,-bt/2,1.2*u,0,7);c.fill();}
+ c.restore();
+ /* axle bolt at the fulcrum */
+ c.fillStyle=O;c.beginPath();c.arc(cx,py-bt/2,3.2*u,0,7);c.fill();c.fillStyle=B[2];c.beginPath();c.arc(cx,py-bt/2,2.2*u,0,7);c.fill();c.fillStyle=B[4];c.fillRect(cx-1.5*u,py-bt/2-1.5*u,1.2*u,1.2*u);
+ /* spirit level the jar sits on: green when level (merges ×1.5), amber, then red */
+ const lw=Math.min(64*u,(Rw-L)*.3),lx=cx-lw/2,ly=bot+6,lv=Math.abs(o)<.15,liq=lv?'#7ee081':Math.abs(o)<.4?'#ffc857':'#ff6b6b';c.fillStyle=O;rr(c,lx-1.5*u,ly-1*u,lw+3*u,vh+2.5*u,3*u);c.fill();c.fillStyle=B[2];rr(c,lx,ly,lw,vh,2*u);c.fill();c.fillStyle=B[3];c.fillRect(lx+2*u,ly+.5*u,lw-4*u,1.2*u);c.fillStyle=B[1];c.fillRect(lx+2*u,ly+vh-1.6*u,lw-4*u,1.2*u);
+ const tw=lw-10*u,tx=cx-tw/2,ty=ly+2*u,th=vh-4*u;c.fillStyle=O;rr(c,tx-1*u,ty-1*u,tw+2*u,th+2*u,th/2+1*u);c.fill();c.fillStyle=liq;rr(c,tx,ty,tw,th,th/2);c.fill();
+ if(lv&&!RMO){c.globalAlpha=.35+.25*Math.sin(t*6);c.fillStyle='#d8ffd0';rr(c,tx,ty,tw,th*.5,th/4);c.fill();c.globalAlpha=1;}
+ c.fillStyle=O;c.fillRect(cx-7*u,ty,1*u,th);c.fillRect(cx+6*u,ty,1*u,th);const bxp=cx+Math.max(-1,Math.min(1,o))*(tw/2-th*1.1);c.fillStyle='#ffffff';c.beginPath();c.ellipse(bxp,ty+th/2,th*1.05,th*.42,0,0,7);c.fill();c.fillStyle='#ffffff80';c.fillRect(bxp-th*.6,ty+th*.2,th*.5,Math.max(1,th*.18));}
 function skinFx(c,L,Rw,line,bot,t){if(RMO||!LK.fs||LK.fs.k!=='film')return;const n=Math.floor(t*10),w=Rw-L,h=bot-line;c.strokeStyle='#16101f2e';c.lineWidth=1;c.beginPath();for(let i=0;i<2;i++)if(hsh(n*3+i)<.45){const x=L+hsh(n*7+i)*w;c.moveTo(x,line);c.lineTo(x+(hsh(n+i)-.5)*6,bot);}c.stroke();
  for(let i=0;i<5;i++)dot(c,L+hsh(n*11+i)*w,line+hsh(n*13+i)*h,.8+hsh(n+i*5)*1.6,i%2?'#16101f40':'#ffffff90');if(hsh(n*17)<.12){c.fillStyle='#ffffff14';c.fillRect(L,line,w,h);}}
 /* fruit skins: every sprite recoloured through the skin's ramp by brightness, at the sprite's own size, then scaled up like SPR. FSK = the skinned sprites, FSC = the same ramp for the drawn fruit */
