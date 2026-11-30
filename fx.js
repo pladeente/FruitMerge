@@ -1889,62 +1889,103 @@ Object.assign(FXS,{
 /* ---------- bosses, batch 3 (v1.80) ---------- */
 Object.assign(FXS,{
  /* The Gambler (v1.97, the user's pick of four: the bandit machine): a hulking slot machine come alive behind the jar. A red enamel cabinet with chrome trim, an arched marquee of chasing bulbs round a lit 777, two amber lamp eyes under slanted chrome brows that follow your fruit, and a grin that is its reel window, chrome fangs top and bottom; the middle reel lands on your Next fruit. Its right arm is its own lever: each time you are dealt a fruit, a white-gloved hand yanks the red-knobbed lever down and the reels spin. Its left arm is a crane claw gripping the rim. Its payout tray juts out like a jaw heaped with coins, and coins drool off it into the jar. The jar is lined with casino felt. Phase 2: it overheats, red bulbs and eyes, steam from its vents, it rattles as it spins. Beaten: TILT, its eyes cross out, the reels spin wild, then it jackpots itself to pieces in a shower of coins */
- B_gamble:{gq(g){return Math.max(fxBP(g)*2,Math.round(fxBP(g)*2));}, /* v1.121 (the user's ask): twice the boss grid, on its own sky (BSKYB.gamble) */ /* v1.118 (the user's ask: enlarge it now the boss sky has room): drawn on a grid 1.45 times the boss grid */
+ B_gamble:{gq(g){return fxBP(g);}, /* v1.122 (the user's ask: redraw it now it has room): drawn on the boss grid itself with twice the cells, so the 2x size from v1.121 now carries detail; on its own sky (BSKYB.gamble) */
   cx(g){return fq(g.L+(g.R-g.L)*.45,FXS.B_gamble.gq(g));},
-  pal(p2,md){return{C:'#c41e3a',c:'#7a1424',h:'#ff5c6c',S:'#e6e9f0',s:'#a4abba',Z:'#6b7385',w:'#fff8ec',v:'#f0c8c8',T:'#fff2d8',t:'#c9c3d4',Y:'#ffd43b',y:'#e09600',o:'#a96f16',B:md==='bad'?'#ff4040':md==='good'?'#ffe14a':p2?'#ff6b6b':'#fff6b8',b:p2||md==='bad'?'#5a1414':'#7a5a20',E:p2?'#ff3030':'#ffb000',e:p2?'#8a0f0f':'#a35a00',M:'#1b1029',R:'#e63946',r:'#a3202c',G:'#ffffff',g:'#c9c3d4',D:'#3b3f4c',k:'#2a1a3a'};},
-  pose(s,g,t){const Q=FXS.B_gamble.gq(g),x0=FXS.B_gamble.cx(g),rim=fq(fxRim(g),Q),dead=s.dnt!=null,dn=dead?s.dnt:0,p2=s.p2t!=null,rs=s.rs||0,dy=Math.round(Math.pow(1-rs,2)*34),sp=s.sp>0?s.sp:0,jit=!RMO&&((p2&&sp>0)||(dead&&dn<.7))?(fst(t,14)%2?1:-1):0,hx=s.l.hx!=null?s.l.hx:g.W/2,look=Math.max(-1,Math.min(1,Math.round((hx-x0)/(70*g.K))));
+  pal(p2,md){return{C:'#c41e3a',c:'#8a1628',h:'#e8404f',H:'#ff8f9a',S:'#eef1f7',s:'#b4bac8',Z:'#767e92',D:'#474d5e',w:'#fff8ec',v:'#efc6c6',V:'#e0606e',T:'#fff2d8',t:'#e6d8bf',g:'#b8a9a0',Y:'#ffd43b',u:'#fff09a',y:'#e0a800',o:'#a96f16',B:md==='bad'?'#ff4040':md==='good'?'#ffe14a':p2?'#ff6b6b':'#fff6b8',b:p2||md==='bad'?'#5a1414':'#6e5524',E:p2?'#ff3030':'#ffb000',e:p2?'#8a0f0f':'#b45f00',I:p2?'#ff8a6a':'#ffd36a',M:'#1b1029',m:'#2c1844',R:'#e63946',r:'#a3202c',q:'#5c0f1c',n:'#120a1c',G:'#ffffff',k:'#2a1a3a'};},
+  pose(s,g,t){const Q=FXS.B_gamble.gq(g),x0=FXS.B_gamble.cx(g),rim=fq(fxRim(g),Q),dead=s.dnt!=null,dn=dead?s.dnt:0,p2=s.p2t!=null,rs=s.rs||0,dy=Math.round(Math.pow(1-rs,2)*68),sp=s.sp>0?s.sp:0,jit=!RMO&&((p2&&sp>0)||(dead&&dn<.7))?(fst(t,14)%2?1:-1):0,hx=s.l.hx!=null?s.l.hx:g.W/2,look=Math.max(-1,Math.min(1,Math.round((hx-x0)/(70*g.K))));
    const ss=s.ss&&s.ss.t<3?s.ss:null,md=ss&&ss.t>=1.25?(ss.bad?'bad':'good'):'',lg=md==='bad'&&ss.t<2.6&&!RMO,jit2=lg?(fst(t,10)%2?1:-1):jit;
    const yk=s.yk>0?s.yk:0,v=.55-yk,f=yk<=0?0:v<.14?v/.14:Math.max(0,1-(v-.14)/.41),a=-.3+f*2.05;return{Q,x0,rim,dead,dn,p2,dy,sp:ss?(ss.t<1.25?.8:0):sp,jit:jit2,look,a,ss,md};},
   /* v1.121 slot symbols (9x9): skull, bomb (Bust), lemon and cherry use the fruit art, 777 */
   SY:{skull:['.kkkkkkk.','kwwwwwwwk','kwwwwwwwk','kwkkwkkwk','kwkkwkkwk','kwwwkwwwk','.kwwwwwk.','..kwkwk..','..kkkkk..'],bust:['......Yo.','.....k...','...kkk...','..kDDDk..','.kDGDDDk.','.kDGDDDk.','.kDDDDDk.','..kDDDk..','...kkk...'],seven:['kkkkkkkkk','kYYYYYYYk','kkkkkkYok','.....kYok','....kYok.','...kYok..','...kYok..','..kYok...','..kkkk...']},
   SYK:['skull','bust','lemon','cherry','seven'],
-  sym(c,k,cx,cy,Q,pl){if(k==='lemon'||k==='cherry'){drawFruit(c,cx,cy,Q*1.6,k==='lemon'?3:0);return;}const G=FXS.B_gamble.SY[k],q=Math.max(1,Math.round(Q*.4)),x0=Math.round(cx-4.5*q),y0=Math.round(cy-4.5*q);G.forEach((row,j)=>{for(let i=0;i<9;i++){const ch=row[i];if(ch==='.')continue;c.fillStyle=pl[ch]||ch;c.fillRect(x0+i*q,y0+j*q,q,q);}});},
+  sym(c,k,cx,cy,Q,pl){if(k==='lemon'||k==='cherry'){drawFruit(c,cx,cy,Q*3.2,k==='lemon'?3:0);return;}const G=FXS.B_gamble.SY[k],q=Math.max(1,Math.round(Q*.8)),x0=Math.round(cx-4.5*q),y0=Math.round(cy-4.5*q);G.forEach((row,j)=>{for(let i=0;i<9;i++){const ch=row[i];if(ch==='.')continue;c.fillStyle=pl[ch]||ch;c.fillRect(x0+i*q,y0+j*q,q,q);}});},
+  /* v1.122 the cabinet in cells (j up from the rim), built once: B = the body, T = what sits over the reels (gums, fangs, the coin heap) */
+  T2(i){return 24+Math.round(i*i/200);},B2(i){return 6+Math.round(i*i/120);},RC:[-18,0,18],
+  cab(){const F=FXS.B_gamble,B=new Map(),Tp=new Map(),sb=(i,j,r)=>B.set(i+','+(-j),r),st=(i,j,r)=>Tp.set(i+','+(-j),r),T2=F.T2,B2=F.B2,by=(i,j)=>FBY[((i+64)&3)*4+((j+64)&3)]/16;
+   /* body: red enamel lit from the left, dithered into shadow on the right, chrome pillars with ribs, a chrome band on top, a gold pinstripe */
+   for(let j=-4;j<=46;j++){const cr=j>43?[0,1,3][j-44]:0;for(let i=-36+cr;i<=36-cr;i++){const a=Math.abs(i);let r;
+     if(a>=34&&j<44){r=i<0?(a===36?'S':a===35?'s':'Z'):(a===34?'s':a===35?'Z':'D');if((j+40)%5===0)r=i<0?'Z':'D';}
+     else if(j>=44)r=j===46?'S':j===45?'s':'Z';
+     else if((a===32&&j>=5&&j<=43)||(j===43&&a<=32))r='y';
+     else{r='C';if(i<-29)r=i===-33?'H':'h';else if(by(i,j)<(i-12)/18)r='c';if(i===-27&&j>8&&j<41&&(j%9)!==0)r='h';if(i===-26&&j>12&&j<36&&(j%9)>3)r='H';}
+     sb(i,j,r);}}
+   for(const[i,j]of[[-31,41],[30,41],[-31,3],[30,3]]){sb(i,j,'w');sb(i+1,j,'S');sb(i,j-1,'S');sb(i+1,j-1,'Z');}
+   /* a coin slot on the left cheek, vents on the right */
+   for(let j=25;j<=37;j++)for(let i=-31;i<=-27;i++){const e=i===-31||i===-27||j===25||j===37;sb(i,j,e?(j===37||i===-31?'S':'Z'):(i===-29&&j>=27&&j<=35?'n':i===-30?'S':'s'));}
+   for(const[i,j]of[[-29,23],[-30,24],[-29,24],[-28,24]])sb(i,j,'Y');
+   for(const j of[27,30,33,36])for(let i=27;i<=31;i++){sb(i,j,'n');sb(i,j-1,'H');sb(i,j+1,'c');}
+   /* the marquee: a chrome arch round a dark sunburst */
+   for(let j=46;j<=63;j++){const aw=Math.sqrt(Math.max(0,784-Math.pow((j-47)*1.75,2))),w=Math.floor(aw);for(let i=-w;i<=w;i++){const q=Math.hypot(i/28,(j-47)/16),an=Math.atan2(j-47,i);let r;
+     if(q>.93)r=an>1.9?'S':an>1?'s':'Z';else if(q>.78)r='D';else if(j<=47)r='Z';else r=Math.floor(an/(Math.PI/16))%2?'m':'M';sb(i,j,r);}}
+   /* the eye sockets: chrome frames, the top edge slanting down to the inside; the brows above */
+   for(const sd of[-1,1]){const ex=sd*16,ey=34;for(let dj=-8;dj<=9;dj++)for(let di=-10;di<=10;di++){const u=-sd*di,tj=7-Math.round((u+10)*.25);if(dj>tj+1)continue;let r=dj>=tj?'S':(Math.abs(di)===10||dj===-8)?(dj===-8?'S':'Z'):'k';sb(ex+di,ey+dj,r);}
+    for(let k=0;k<=24;k++){const x=sd*(3+k),y=37+Math.round(k*.36),th=k<3?3:k>20?3:5;for(let q=0;q<th;q++)sb(x,y-q+2,q===0?'S':q===1?'Z':q===th-1?'k':'D');}}
+   /* the mouth: chrome lips round three reels, curved like cylinders, with chrome dividers */
+   for(let i=-27;i<=27;i++){const t=T2(i),b=B2(i),a=Math.abs(i),jc=(t+b)/2;for(let j=b;j<=t;j++){let r;if(a===27||j===t||j===b)r=j===t?'S':j===b?'D':'Z';else if(j===t-1||j===b+1)r='s';else if(a===9)r='Z';else if(a===10||a===8)r='D';else{const dj=Math.abs(j-jc)/((t-b)/2);r=dj<.42?'T':dj<.7?'t':'g';if(j===Math.round(jc)+2&&dj<.42&&(i+40)%5===0)r='w';}sb(i,j,r);}}
+   /* the payout tray under the chin */
+   for(let j=-4;j<=4;j++){const w=j>=2?24:22;for(let i=-w;i<=w;i++){let r;if(j===4)r='S';else if(j===3)r='s';else if(j===2)r='Z';else r=Math.abs(i)===w||j===-4?'D':j===1?'S':(i+40)%8===0?'Z':'s';sb(i,j,r);}}
+   /* over the reels: the gums and chrome fangs, top hanging down, bottom pointing up, and the heap of coins in the tray */
+   for(let i=-26;i<=26;i++){st(i,T2(i)-2,'q');st(i,B2(i)+2,'q');if(fhs(i,1)>.5){st(i,T2(i)-3,'q');}}
+   const tooth=(ci,L,up)=>{const hw=L>5?3:2;for(let dx=-hw;dx<=hw;dx++){const x=ci+dx,n=L-Math.round(Math.abs(dx)*L/(hw+1.2));if(Math.abs(x)>26)continue;for(let d=0;d<n;d++){const y=up?B2(x)+3+d:T2(x)-3-d;st(x,y,d===n-1&&dx===0?'Z':dx>0?'Z':dx<0?'S':'s');}}};
+   for(const ci of[-24,-9,9,24])tooth(ci,Math.abs(ci)===9?7:5,0);for(const ci of[-15,-3,3,15])tooth(ci,3,0);
+   for(const ci of[-21,-12,0,12,21])tooth(ci,3,1);
+   for(let i=-20;i<=20;i++){const h=Math.round(3*Math.cos(i/21*Math.PI/2)+fhs(i,3)*1.3);for(let j=5;j<5+h;j++){const top=j===4+h;st(i,j,top&&fhs(i,j)>.7?'u':(i*2+j*3+40)%5===0?'o':(j+i+40)%3===0?'y':'Y');}}
+   return{B,T:Tp};},
+  /* the eyes, drawn each frame into O: a spinning reel, or a slit-pupilled amber eyeball that follows your fruit (wide on a good spin, a smug half lid on a bad one, crossed out when beaten), with a glint on the glass */
+  eye(O,sd,stop,look,md,dead){const ex=sd*16,ey=34,o=(i,j,r)=>O.set((ex+i)+','+(-(ey+j)),r);for(let dj=-7;dj<=7;dj++)for(let di=-9;di<=9;di++){const u=-sd*di,tj=7-Math.round((u+10)*.25);if(dj>tj-1)continue;let r;
+    if(!stop){const a=Math.abs(dj+.5);r=a<2.5?'T':a<5?'t':'g';}
+    else{const ix=di-look*3,iy=dj+1;if(md==='good'){const d=Math.hypot(ix,iy);r=d<=1.2?'k':d<=2.7?'E':(dj>=tj-2?'v':'w');}
+     else{const d=Math.hypot(ix,iy*.92);if(d<=5.6){r=d>4.6?'e':(iy<-1?'E':'I');if(iy>=1&&d<4.6)r='E';if((Math.abs(ix)<1&&Math.abs(iy)<=4.4)||(Math.abs(ix)<=1&&Math.abs(iy)<=2))r='k';if((ix===-2&&iy===2)||(ix===-1&&iy===3))r='G';}
+      else{r=dj>=tj-2?'v':'w';if(fhs(di*3+sd+7,dj+9)>.9&&(Math.abs(di)>6||dj<-4))r='V';}}
+     if(md==='bad'){const ly=-1+Math.round(-sd*di*.12);if(dj>=ly)r=dj===ly?'k':dj===ly+1?'c':'C';}
+     if(dead){const a=Math.abs(di),b=Math.abs(dj+1);if(Math.abs(a-b)<=.5&&a<=5)r='R';}}
+    o(di,dj,r);}
+   for(let k=0;k<3;k++){const di=-7+k,u=-sd*di,tj=7-Math.round((u+10)*.25);if(tj-2-k>-7)o(di,tj-2-k,'G');}o(-8,-5,'G');},
   /* the slot: the lever, the reels, the result */
-  ev(s,n,o,A,g){const F=FXS.B_gamble;if(s.dnt!=null||!g)return;const P0=F.pose(s,g,s.age||0),{Q,x0,rim,dy}=P0,mx=x0,my=rim-(6.5-dy)*Q,K=g.K;
+  ev(s,n,o,A,g){const F=FXS.B_gamble;if(s.dnt!=null||!g)return;const P0=F.pose(s,g,s.age||0),{Q,x0,rim,dy}=P0,mx=x0,my=rim-(15-dy)*Q,K=g.K;
    if(n==='slot'){s.ss={t:0,k:o.k,bad:o.k==='skull'||o.k==='bust'||o.k==='lemon'};s.yk=.55;s.sp=0;return;}
-   if(n==='sour'){const lx=x0+(-4+((s.l.sh||0))*4)*Q,ly=rim-(3.2-dy)*Q;A.burst(lx,ly,['y','Y','w'],10,{v:150,vy:-90,g:500,T:.6});return;}
+   if(n==='sour'){const lx=x0+(-8+((s.l.sh||0))*8)*Q,ly=rim-(8-dy)*Q;A.burst(lx,ly,['y','Y','w'],10,{v:150,vy:-90,g:500,T:.6});return;}
    if(n!=='slotd')return;const k=o.k,bad=k==='skull'||k==='bust'||k==='lemon';
-   if(bad)for(let i=0;i<3;i++)A.add({k:'fn',x:mx,y:my,T:.9,dl:i*.28,fa:.6,ph:i,d:(c,q,g2)=>{const sd=q.ph%2?1:-1;T(c,'HA!',q.x+sd*(12+q.t*14)*Q*.5,q.y-Q*4-q.t*40*K,Q*3.6,'#ff4d6d','center',FD);}});
+   if(bad)for(let i=0;i<3;i++)A.add({k:'fn',x:mx,y:my,T:.9,dl:i*.28,fa:.6,ph:i,d:(c,q,g2)=>{const sd=q.ph%2?1:-1;T(c,'HA!',q.x+sd*(12+q.t*14)*Q,q.y-Q*8-q.t*40*K,Q*7.2,'#ff4d6d','center',FD);}});
    if(k==='skull'){A.burst(mx,my,['k','s','w'],12,{v:140,vy:-60,g:400,T:.5});A.add({k:'fn',x:mx,y:my,T:.42,d:(c,q,g2)=>{const u=Math.min(1,q.t/.4),x=mx+(o.x-mx)*u,y=my+(o.y-my)*u-Math.sin(Math.PI*u)*50*K;if(typeof drawStone==='function')drawStone(c,x,y,o.r*(.55+.45*u));}});A.add({k:'fn',x:o.x,y:o.y,T:.9,dl:.4,fa:.3,d:(c,q,g2)=>{const P=g2.P,r=2+Math.floor(q.t*6);for(const sd of[-1,1])for(let k2=0;k2<3;k2++)fxR(c,q.x+sd*(o.r+(r+k2*2)*P),q.y+o.r-k2*P,P,k2?'s':'w');}});}
    else if(k==='bust'){const d0=fxTgT('d',g);for(let i=0;i<2;i++)A.add({k:'fn',x:d0[0],y:d0[1],T:.6,dl:i*.15,d:(c,q,g2)=>{const u=Math.min(1,q.t/.55),e=u*u,x=q.x+(mx-q.x)*e,y=q.y+(my-q.y)*e-Math.sin(Math.PI*u)*60*K,P=g2.P;['..b..','.bbb.','bbwbb','bbbbb','.bbb.'].forEach((row,j)=>{for(let i2=0;i2<5;i2++)if(row[i2]!=='.')fxR(c,x+(i2-2)*P,y+(j-2)*P,P,row[i2]==='w'?'w':'j');});}});A.add({k:'fn',x:mx,y:my,T:.7,d:()=>{},end:A2=>A2.burst(mx,my,['j','b','w'],10,{v:110,vy:-40,g:300,T:.5})});}
    else if(k==='lemon')A.burst(mx,my,['y','Y','g'],16,{v:180,vy:-70,g:420,T:.7});
    else if(k==='cherry'){const hx=s.l.hx!=null?s.l.hx:g.W/2,hy=s.l.hy!=null?s.l.hy:g.top-20*K;A.add({k:'fn',x:mx,y:my,T:.55,d:(c,q,g2)=>{const u=Math.min(1,q.t/.5);for(let k2=0;k2<4;k2++){const v=Math.max(0,u-k2*.06);fxStar(c,mx+(hx-mx)*v,my+(hy-my)*v-Math.sin(Math.PI*v)*40*K,g2.P,k2?1:2,'y');}}});A.add({k:'fn',x:hx,y:hy,T:.5,d:()=>{},end:A2=>A2.burst(hx,hy,['y','Y','w'],14,{v:130,vy:-60,g:300,T:.6})});}
-   else{const ty=rim-(1-dy)*Q;for(let i=0;i<26;i++)A.add({k:'fn',x:x0+(Math.random()-.5)*18*Q,y:ty,vx:(Math.random()-.5)*300,vy:-180-Math.random()*280,g:900,T:1.5,dl:i*.02,fa:.7,d:(c,q,g2)=>fxCoin(c,q.x,q.y,fxBP(g2)*.5,[3,2,1,2][fst(q.t,14)%4],0,3)});const cT=fxTgT('c',g);for(let i=0;i<3;i++)A.add({k:'fn',x:mx,y:my,T:.8,dl:.2+i*.12,d:(c,q,g2)=>{const u=Math.min(1,q.t/.75),e=u*u;fxCoin(c,q.x+(cT[0]-q.x)*e,q.y+(cT[1]-q.y)*e-Math.sin(Math.PI*u)*70*K,fxBP(g2)*.6,[3,2,1,2][fst(q.t,14)%4],0,3);}});A.burst(mx,rim-24*Q,['y','w','h'],20,{v:240,vy:-140,g:500,T:.9});}},
+   else{const ty=rim-(2-dy)*Q;for(let i=0;i<26;i++)A.add({k:'fn',x:x0+(Math.random()-.5)*36*Q,y:ty,vx:(Math.random()-.5)*300,vy:-180-Math.random()*280,g:900,T:1.5,dl:i*.02,fa:.7,d:(c,q,g2)=>fxCoin(c,q.x,q.y,fxBP(g2)*.5,[3,2,1,2][fst(q.t,14)%4],0,3)});const cT=fxTgT('c',g);for(let i=0;i<3;i++)A.add({k:'fn',x:mx,y:my,T:.8,dl:.2+i*.12,d:(c,q,g2)=>{const u=Math.min(1,q.t/.75),e=u*u;fxCoin(c,q.x+(cT[0]-q.x)*e,q.y+(cT[1]-q.y)*e-Math.sin(Math.PI*u)*70*K,fxBP(g2)*.6,[3,2,1,2][fst(q.t,14)%4],0,3);}});A.burst(mx,rim-48*Q,['y','w','h'],20,{v:240,vy:-140,g:500,T:.9});}},
   /* beaten: the machine flies apart from its middle, top first */
-  burst(m,dn){if(dn<.7)return m;const o=new Map(),u0=(dn-.7)/1;for(const[k,v]of m){const p=k.indexOf(','),i=+k.slice(0,p),j=+k.slice(p+1),u=Math.min(1.3,u0+(fhs(i,j)-.5)*.3);if(FBY[((i+64)&3)*4+((j+64)&3)]/16<u*1.1-.1)continue;const d=Math.hypot(i,j+12)||1,e=u*u*18;o.set(Math.round(i+i/d*e)+','+Math.round(j+(j+12)/d*e+u*u*6),v);}return o;},
+  burst(m,dn){if(dn<.7)return m;const o=new Map(),u0=(dn-.7)/1;for(const[k,v]of m){const p=k.indexOf(','),i=+k.slice(0,p),j=+k.slice(p+1),u=Math.min(1.3,u0+(fhs(i>>1,j>>1)-.5)*.3);if(FBY[((i+64)&3)*4+((j+64)&3)]/16<u*1.1-.1)continue;const d=Math.hypot(i,j+24)||1,e=u*u*36;o.set(Math.round(i+i/d*e)+','+Math.round(j+(j+24)/d*e+u*u*12),v);}return o;},
   tick(s,g,dt,A){bossT(s,dt);const l=s.l,Q=FXS.B_gamble.gq(g),x0=FXS.B_gamble.cx(g),rim=fxRim(g),p2=s.p2t!=null,dead=s.dnt!=null;if(s.rs==null)s.rs=0;s.rs=fxA(s.rs,1,dt/1.3);
    if(s.jd==null)s.jd=l.jd;if(l.jd!==s.jd){s.jd=l.jd;s.sp=.8;s.yk=.55;s.side=[Math.floor(Math.random()*6),Math.floor(Math.random()*6)];}if(s.sp>0)s.sp-=dt;if(s.yk>0)s.yk-=dt;if(s.ss){s.ss.t+=dt;if(s.ss.t>3.2)s.ss=null;}
    /* coins drool off the tray into the jar */
-   if(!dead&&s.rs>.9&&!RMO){s.dr=(s.dr==null?.6:s.dr)-dt;if(s.dr<=0){s.dr=(p2?.35:.7)+Math.random()*.5;const cx=x0+(Math.random()-.5)*16*Q,fall=60+Math.random()*(g.bot-rim-80);A.add({k:'fn',x:cx,y:rim+Q,vx:(Math.random()-.5)*20,vy:20,g:500,T:Math.sqrt(2*fall/500)+.5,fa:.75,ly:0,ph:Math.random()*4,d:(c,q,g2)=>fxCoin(c,q.x,Math.min(q.y,rim+fall),fxBP(g2)*.5,[3,2,1,2][Math.floor(q.t*12+q.ph)%4],0,3)});}}
-   if(p2&&!dead&&!RMO&&Math.random()<dt*3)for(const sd of[-1,1])A.add({k:'fn',x:x0+sd*15*Q,y:rim-23*Q,vx:sd*10,vy:-30,T:1.1,fa:.3,ph:Math.random()*6,d:(c,q,g2)=>{const P=fxBP(g2),r=1+Math.floor(q.t/q.T*2.5);for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r&&FBY[((i+8)&3)*4+((j+8)&3)]/16<.75-q.t/q.T*.6)fxR(c,q.x+i*P,q.y+j*P,P,j<0?'w':'s');}});
-   if(dead&&!s.pay&&s.dnt>.7){s.pay=1;const y=rim-12*Q;for(let k=0;k<34;k++)A.add({k:'fn',x:x0+(Math.random()-.5)*20*Q,y,vx:(Math.random()-.5)*340,vy:-160-Math.random()*300,g:900,T:1.6,dl:k*.015,fa:.7,d:(c,q,g2)=>fxCoin(c,q.x,q.y,fxBP(g2)*.5,[3,2,1,2][fst(q.t,14)%4],0,3)});A.burst(x0,y,['y','w','o','r'],24,{v:260,vy:-120,g:600,T:.9});A.burst(x0,rim-24*Q,['h','y','w'],12,{v:200,vy:-160,g:500,T:.8});for(let k=0;k<6;k++)A.add({k:'fn',x:x0+(Math.random()-.5)*16*Q,y:y-Math.random()*10*Q,vx:(Math.random()-.5)*40,vy:-30-Math.random()*30,T:1.3,fa:.4,ph:k,d:(c,q,g2)=>{const P=fxBP(g2),r=1+Math.floor(q.t/q.T*3);for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r&&FBY[((i+8)&3)*4+((j+8)&3)]/16<.8-q.t/q.T*.6)fxR(c,q.x+i*P,q.y+j*P,P,j<0?'s':'D');}});if(!RMO){A.jsA=3*g.K;A.jsT=.35;}}},
-  /* the cabinet, behind the jar: only what is above the rim shows */
-  bg(c,g,s,t){if(!(s.rs>.02))return;const F=FXS.B_gamble,P0=F.pose(s,g,t),{Q,x0,rim,dead,dn,p2,dy,sp,jit,look,ss,md}=P0,pl=F.pal(p2,md),m=new Map(),set=(i,j,r)=>m.set(Math.round(i+jit)+','+(-Math.round(j-dy)),r);
-   for(let j=-3;j<=22;j++){const hw=j<=19?18:j===20?17:j===21?16:14;for(let i=-hw;i<=hw;i++)set(i,j,(j===12||j===2)?(i<-14?'S':'s'):i<-15?'h':i>14?'c':(i+j*0)%9===0&&j<12&&j>2&&Math.abs(i)>13?'c':'C');}
-   for(const sd of[-1,1])for(const vx of[14,16])for(let j=20;j<=22;j++)set(sd*vx,j,'Z');
-   /* the marquee: an arch of chasing bulbs round a lit 777 */
-   const ch=RMO?0:fst(t,p2?12:6);for(let j=22;j<=30;j++){const aw=Math.sqrt(Math.max(0,196-Math.pow((j-22)*1.75,2)));for(let i=-Math.floor(aw);i<=Math.floor(aw);i++){const ed=Math.abs(i)>aw-2||j>=29;let r=ed?'S':'M';if(ed&&(Math.abs(i)>aw-1||j===30))r=(md?fst(t,8)%2===0:((i+j+ch)%2===0))&&!(dead&&dn>.3&&fst(t,10)%3)?'B':'b';set(i,j,r);}}
-   const SV=['###','..#','.#.','.#.','.#.'];if(!(dead&&dn>.5&&fst(t,12)%2))for(let n=0;n<3;n++)SV.forEach((row,r)=>{for(let q=0;q<3;q++)if(row[q]==='#'){set(-6+n*5+q,28-r,'Y');if(!(SV[r+1]&&SV[r+1][q+1]==='#'))set(-5+n*5+q,27-r,'o');}});
-   /* the eyes: two reel windows under slanted chrome brows; they spin with the reels and stop on glaring eyeballs that follow your fruit (red in phase 2, crossed out when beaten) */
-   const ER=[];for(const sd of[-1,1]){const ex=sd*8,ey=16,stop=!(dead&&dn<.7)&&sp<=(sd<0?.45:.3)&&!(ss&&ss.t<1.25);for(let j=-4;j<=4;j++)for(let i=-5;i<=5;i++){const u=-sd*i,tj=4-Math.round((u+5)*.25);if(j>tj+1)continue;let r=j>tj?'S':(Math.abs(i)===5||j===-4||j===tj)?'Z':'w';if(r==='w'&&stop&&!dead){const ix=i-Math.round(look*1.5),iy=j;if(md==='good'){r=Math.abs(ix)===0&&(iy===0||iy===-1)?'k':'w';}else if(Math.abs(ix)<=2&&iy>=-3&&iy<=2&&!(Math.abs(ix)===2&&(iy===-3||iy===2))){r=Math.abs(ix)===0&&iy>=-2&&iy<=1?'k':(Math.abs(ix)===2||iy===-3)?'e':(ix===-1&&iy===1)?'B':'E';}else r=j<=-3&&Math.abs(i)<4?'v':'w';if(md==='bad'&&j>=0)r=j===0?'c':'C';}if(r==='w'&&dead&&stop)r='w';set(ex+i,ey+j,r);}
-    if(dead&&dn>.2)for(let k=-2;k<=2;k++){set(ex+k,ey+k,'R');set(ex+k,ey-k,'R');}
-    for(let k=0;k<=11;k++){const x=sd*(2+k),y=21+Math.round(k*.28);set(x,y,'S');set(x,y-1,'Z');}
-    if(!stop||dead&&dn<.2)ER.push([ex,ey]);}
-   /* the mouth: a wide reel window between chrome lips and fangs; the middle reel lands on your Next fruit */
-   for(let i=-13;i<=13;i++){const T2=11+Math.round(i*i/70),B2=2+Math.round(i*i/45),fp=(i+40)%3;for(let j=B2;j<=T2;j++){let r='w';if(Math.abs(i)===13||j===T2||j===B2)r=j===T2?'S':'Z';else if(j===T2-1)r=fp?'T':'M';else if(j===T2-2)r=fp===1?'t':'M';else if(j===B2+1)r=fp?'T':'M';else if(j===B2+2)r=fp===1?'t':'M';else if(Math.abs(i)===4)r='Z';set(i,j,r);}}
-   /* the payout tray under its chin, heaped with coins */
-   for(let j=-1;j<=2;j++){const w=j<1?11:10;for(let i=-w;i<=w;i++)set(i,j,j<=0?(i<-8?'S':'s'):(Math.abs(i)===w?'Z':'M'));}for(let i=-8;i<=8;i++){const hh=1+((i+40)%3===0?1:0);for(let j=1;j<1+hh&&j<=2;j++)set(i,j,j===hh?'Y':(i+j)%2?'y':'o');}
-   const o=new Map();for(const[k,v]of F.burst(m,dn)){if(+k.split(',')[1]>2)continue;o.set(k,pl[v]||v);}c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,s.age/1)),s.cvb=s.cvb||{},dead&&dn>.7);
+   if(!dead&&s.rs>.9&&!RMO){s.dr=(s.dr==null?.6:s.dr)-dt;if(s.dr<=0){s.dr=(p2?.35:.7)+Math.random()*.5;const cx=x0+(Math.random()-.5)*32*Q,fall=60+Math.random()*(g.bot-rim-80);A.add({k:'fn',x:cx,y:rim+2*Q,vx:(Math.random()-.5)*20,vy:20,g:500,T:Math.sqrt(2*fall/500)+.5,fa:.75,ly:0,ph:Math.random()*4,d:(c,q,g2)=>fxCoin(c,q.x,Math.min(q.y,rim+fall),fxBP(g2)*.5,[3,2,1,2][Math.floor(q.t*12+q.ph)%4],0,3)});}}
+   /* phase 2: it overheats, steam from the vents and the top corners */
+   if(p2&&!dead&&!RMO&&Math.random()<dt*3.5){const sd=Math.random()<.5?-1:1,vt=sd>0&&Math.random()<.5,sx=vt?x0+33*Q:x0+sd*30*Q,sy=vt?rim-(31-(s.dy||0))*Q:rim-(46-(s.dy||0))*Q;A.add({k:'fn',x:sx,y:sy,vx:sd*(vt?40:10),vy:-30,T:1.1,fa:.3,ph:Math.random()*6,d:(c,q,g2)=>{const P=fxBP(g2),r=1+Math.floor(q.t/q.T*2.5);for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r&&FBY[((i+8)&3)*4+((j+8)&3)]/16<.75-q.t/q.T*.6)fxR(c,q.x+i*P,q.y+j*P,P,j<0?'w':'s');}});}
+   if(dead&&!s.pay&&s.dnt>.7){s.pay=1;const y=rim-24*Q;for(let k=0;k<34;k++)A.add({k:'fn',x:x0+(Math.random()-.5)*40*Q,y,vx:(Math.random()-.5)*340,vy:-160-Math.random()*300,g:900,T:1.6,dl:k*.015,fa:.7,d:(c,q,g2)=>fxCoin(c,q.x,q.y,fxBP(g2)*.5,[3,2,1,2][fst(q.t,14)%4],0,3)});A.burst(x0,y,['y','w','o','r'],24,{v:260,vy:-120,g:600,T:.9});A.burst(x0,rim-48*Q,['h','y','w'],12,{v:200,vy:-160,g:500,T:.8});for(let k=0;k<6;k++)A.add({k:'fn',x:x0+(Math.random()-.5)*32*Q,y:y-Math.random()*20*Q,vx:(Math.random()-.5)*40,vy:-30-Math.random()*30,T:1.3,fa:.4,ph:k,d:(c,q,g2)=>{const P=fxBP(g2),r=1+Math.floor(q.t/q.T*3);for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r&&FBY[((i+8)&3)*4+((j+8)&3)]/16<.8-q.t/q.T*.6)fxR(c,q.x+i*P,q.y+j*P,P,j<0?'s':'D');}});if(!RMO){A.jsA=3*g.K;A.jsT=.35;}}},
+  /* the cabinet, behind the jar: only what is above the rim shows. The body and the fangs are baked once (FXS.B_vise.bake); the bulbs, the 777 and the eyes are drawn over them each frame; while it fades in or bursts, everything goes through one cell map */
+  bg(c,g,s,t){if(!(s.rs>.02))return;const F=FXS.B_gamble,P0=F.pose(s,g,t),{Q,x0,rim,dead,dn,p2,dy,sp,jit,look,ss,md}=P0,pl=F.pal(p2,md);s.dy=dy;
+   const ck=p2?1:0;if(!s.gk||s.gk.k!==ck){const cb=F.cab(),pb=F.pal(p2,''),cv=m=>{const o=new Map();for(const[k,v]of m)o.set(k,pb[v]||v);return o;};const Bm=cv(cb.B),Tm=cv(cb.T);s.gk={k:ck,B:Bm,T:Tm,bB:FXS.B_vise.bake(Bm),bT:FXS.B_vise.bake(Tm)};}
+   const GK=s.gk,O=new Map(),ov=(i,j,r)=>O.set(i+','+(-j),r);
+   /* chasing bulbs round the arch, and the lit 777 */
+   const ch=RMO?0:fst(t,p2?12:6);for(let k=0;k<=14;k++){const th=k*Math.PI/14,bx=Math.round(.855*28*Math.cos(th)),by2=47+Math.round(.855*16*Math.sin(th)),on=(md?fst(t,8)%2===0:(k+ch)%3===0)&&!(dead&&dn>.3&&fst(t,10)%3);for(const[a,b2]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]])ov(bx+a,by2+b2,on?(a||b2?'B':'G'):'b');}
+   const SV=['YYYYYYY','uuuuuYY','....YY.','....YY.','...YY..','...YY..','..YY...','..YY...','..YY...'];if(!(dead&&dn>.5&&fst(t,12)%2))for(let n=0;n<3;n++)SV.forEach((row,r)=>{for(let q=0;q<7;q++)if(row[q]!=='.'){const x=-12+n*9+q,y=58-r;ov(x,y,row[q]==='u'&&q<5?'Y':row[q]);if(!(SV[r+1]&&SV[r+1][q+1]&&SV[r+1][q+1]!=='.')&&!O.has((x+1)+','+(-(y-1))))ov(x+1,y-1,'o');}});
+   for(let n=0;n<3;n++)ov(-12+n*9,58,'u');
+   /* the eyes spin with the reels, then stop on eyeballs */
+   const ER=[];for(const sd of[-1,1]){const stop=!(dead&&dn<.7)&&sp<=(sd<0?.45:.3)&&!(ss&&ss.t<1.25);F.eye(O,sd,stop,look,md,dead&&dn>.2);if(!stop||(dead&&dn<.2))ER.push(sd*16);}
+   const ox=x0+jit*Q,oy=rim+dy*Q,brk=dead&&dn>.7,fade=s.age<1;c.save();c.beginPath();c.rect(-g.W,-4000,3*g.W,oy-dy*Q+4*Q+4000);c.clip();c.globalAlpha=s.p;
+   const Oc=new Map();for(const[k,v]of O)Oc.set(k,pl[v]||v);
+   if(brk||fade){const M=new Map(GK.B);for(const[k,v]of Oc)M.set(k,v);const u=Math.min(1,s.age/1);fxBlobI(c,ox,oy,Q,fxFade(F.burst(M,dn),u),s.cvb=s.cvb||{},brk);if(!brk)fxBlobI(c,ox,oy,Q,fxFade(GK.T,u),s.cvt=s.cvt||{});}
+   else{const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;const b=GK.bB;c.drawImage(b.cv,ox+b.ox*Q,oy+b.oy*Q,b.cv.width*Q,b.cv.height*Q);c.imageSmoothingEnabled=sm;fxBlobI(c,ox,oy,Q,Oc,s.cvo=s.cvo||{},1);}
    /* the reels: spinning blurs, then the side ones random and the middle one on your Next fruit */
-   if(!(dead&&dn>.7)){for(let k=0;k<3;k++){const cx=x0+(-8+k*8+jit)*Q+Q/2,cy=rim-(6.5-dy)*Q+Q/2,stop=!(dead&&dn<.7)&&sp<=[.3,.18,.08][k],r=Q*1.6;
-     if(ss&&!dead){if(ss.t>=[.75,1,1.25][k])F.sym(c,ss.k,cx,cy,Q,pl);else{F.sym(c,F.SYK[fst(t+k*.13,16)%5],cx,cy+(fst(t,16)%2?-Q*.5:Q*.5),Q,pl);c.globalAlpha=s.p*.55;c.fillStyle=FXP.s;c.fillRect(cx-2*Q,cy-2*Q,4*Q,Q*.5);c.fillRect(cx-2*Q,cy+1.5*Q,4*Q,Q*.5);c.globalAlpha=s.p;}}
-     else if(!stop){const f=fst(t+k*.13,dead?24:16)%6;drawFruit(c,cx,cy+(fst(t,16)%2?-Q*.5:Q*.5),r,f);c.globalAlpha=s.p*.55;c.fillStyle=FXP.s;c.fillRect(cx-2*Q,cy-2*Q,4*Q,Q*.5);c.fillRect(cx-2*Q,cy+1.5*Q,4*Q,Q*.5);c.globalAlpha=s.p;}
-     else if(k===1){if(s.l.hid)T(c,'?',cx,cy+Q*.5,Q*4,'#3b2346','center',FD);else if(s.l.ns==='stone'&&typeof drawStone==='function')drawStone(c,cx,cy,r);else drawFruit(c,cx,cy,r,s.l.nx||0);}
+   if(!brk){for(let k=0;k<3;k++){const ic=F.RC[k],jc=(F.T2(ic)+F.B2(ic))/2,cx=ox+ic*Q+Q/2,cy=oy-jc*Q+Q/2,stop=!(dead&&dn<.7)&&sp<=[.3,.18,.08][k],r=Q*3.8,bl=()=>{c.globalAlpha=s.p*.55;c.fillStyle=FXP.s;c.fillRect(cx-7*Q,cy-4.5*Q,14*Q,Q);c.fillRect(cx-7*Q,cy+3.5*Q,14*Q,Q);c.globalAlpha=s.p;},jg=fst(t,16)%2?-Q:Q;
+     if(ss&&!dead){if(ss.t>=[.75,1,1.25][k])F.sym(c,ss.k,cx,cy,Q,pl);else{F.sym(c,F.SYK[fst(t+k*.13,16)%5],cx,cy+jg,Q,pl);bl();}}
+     else if(!stop){drawFruit(c,cx,cy+jg,r,fst(t+k*.13,dead?24:16)%6);bl();}
+     else if(k===1){if(s.l.hid)T(c,'?',cx,cy+Q,Q*8,'#3b2346','center',FD);else if(s.l.ns==='stone'&&typeof drawStone==='function')drawStone(c,cx,cy,r);else drawFruit(c,cx,cy,r,s.l.nx||0);}
      else drawFruit(c,cx,cy,r,(s.side||[0,0])[k?1:0]);}
-    if(dead&&dn>.25&&fst(t,8)%2)T(c,'TILT',x0+jit*Q,rim-(6.5-dy)*Q,Q*4,'#e63946','center',FD);}
-   for(const[ex,ey]of ER){const cx=x0+(ex+jit)*Q+Q/2,cy=rim-(ey-dy)*Q+Q/2,f=fst(t+ex*.01,dead?24:16)%6;if(ss&&!dead)F.sym(c,F.SYK[f%5],cx,cy+(fst(t,16)%2?-Q*.5:Q*.5),Q,pl);else drawFruit(c,cx,cy+(fst(t,16)%2?-Q*.5:Q*.5),Q*1.6,f);c.globalAlpha=s.p*.55;c.fillStyle=FXP.s;c.fillRect(cx-2*Q,cy-2.5*Q,4*Q,Q*.5);c.fillRect(cx-2*Q,cy+2*Q,4*Q,Q*.5);c.globalAlpha=s.p;}
+    if(!fade){const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;const b=GK.bT;c.drawImage(b.cv,ox+b.ox*Q,oy+b.oy*Q,b.cv.width*Q,b.cv.height*Q);c.imageSmoothingEnabled=sm;}
+    if(dead&&dn>.25&&fst(t,8)%2)T(c,'TILT',ox,oy-15*Q,Q*8,'#e63946','center',FD);}
+   for(const ex of ER){const cx=ox+ex*Q+Q/2,cy=oy-33*Q+Q/2,f=fst(t+ex*.01,dead?24:16)%6,jg=fst(t,16)%2?-Q:Q;if(ss&&!dead)F.sym(c,F.SYK[f%5],cx,cy+jg,Q,pl);else drawFruit(c,cx,cy+jg,Q*3.4,f);c.globalAlpha=s.p*.55;c.fillStyle=FXP.s;c.fillRect(cx-8*Q,cy-5.5*Q,16*Q,Q);c.fillRect(cx-8*Q,cy+4.5*Q,16*Q,Q);c.globalAlpha=s.p;}
    /* eye glow */
-   if(!dead&&s.age>1&&ER.length<2){c.globalAlpha=s.p*(p2?.38:.22);for(const sd of[-1,1])for(let a=0;a<6.28;a+=.4)fxR(c,x0+Math.round(sd*8+jit+Math.cos(a)*6.5)*Q,rim-Math.round(16-dy+Math.sin(a)*5)*Q,Q,pl.E);}
+   if(!dead&&s.age>1&&ER.length<2){c.globalAlpha=s.p*(p2?.38:.22);for(const sd of[-1,1])for(let a=0;a<6.28;a+=.22)fxR(c,ox+Math.round(sd*16+Math.cos(a)*12.5)*Q,oy-Math.round(34+Math.sin(a)*10)*Q,Q,pl.E);}
    c.restore();},
   /* the jar lined with casino felt: green baize with a gold rule and faint card suits */
   back(c,g,s,t){const u=fxArU(s);if(u<=0)return;const P=g.P,w=Math.ceil((g.R-g.L)/P),h=Math.ceil((g.bot-g.top)/P),key=w+','+h;
@@ -1952,17 +1993,22 @@ Object.assign(FXS,{
     const SU=[['.#.','###','.#.'],['#.#','###','.#.'],['.#.','###','###'],['###','.#.','.#.']],SC=['#2c8558','#a8323e','#a8323e','#2c8558'];for(let j=6,n=0;j<h-4;j+=12,n++)for(let i=(n%2)*8+5;i<w-4;i+=16){const k=(Math.floor(i/16)+n)%4;SU[k].forEach((row,r)=>{for(let q=0;q<3;q++)if(row[q]==='#')cl(i+q,j+r,SC[k]);});}
     for(let i=2;i<w-2;i++){cl(i,2,'#c9a227');cl(i,h-3,'#c9a227');}for(let j=2;j<h-2;j++){cl(2,j,'#c9a227');cl(w-3,j,'#c9a227');}s.fcv=cv;}
    c.save();c.globalAlpha=Math.ceil(u*3)/3*.2;c.imageSmoothingEnabled=false;c.drawImage(s.fcv,g.L,g.top,w*P,h*P);c.restore();},
-  /* the arms, over the rim: the crane claw gripping the rim, and the lever it yanks with a white-gloved hand */
-  front(c,g,s,t){if(!(s.rs>.5))return;const F=FXS.B_gamble,P0=F.pose(s,g,t),{Q,x0,rim,dead,dn,dy,jit,a}=P0,pl=F.pal(P0.p2),m=new Map(),set=(i,j,r)=>m.set(Math.round(i+jit)+','+(-Math.round(j-dy)),r),disc=(cx,cy,r,f)=>{const ri=Math.ceil(r);for(let jj=-ri;jj<=ri;jj++)for(let ii=-ri;ii<=ri;ii++)if(ii*ii+jj*jj<=r*r+.3)set(cx+ii,cy+jj,f(ii,jj));},ln=(p,q,r,f)=>{const n=Math.max(2,Math.round(Math.hypot(q[0]-p[0],q[1]-p[1])));for(let k=0;k<=n;k++)disc(p[0]+(q[0]-p[0])*k/n,p[1]+(q[1]-p[1])*k/n,r,f);};
-   const chrome=(ii,jj)=>jj>0?'S':jj<0?'Z':'s';
-   /* the claw: shoulder, elbow, three prongs over the rim */
-   {const S=[-18,11],E=[-25,9],H=[-26,2];ln(S,E,1.4,chrome);ln(E,H,1.1,chrome);disc(S[0],S[1],1.8,(ii,jj)=>ii===0&&jj===0?'k':chrome(ii,jj));disc(E[0],E[1],1.5,(ii,jj)=>ii===0&&jj===0?'k':chrome(ii,jj));for(const dx of[-2,0,2]){for(let k=0;k<=2;k++)set(H[0]+dx,H[1]-k,k===2?'Z':'s');set(H[0]+dx+(dx<0?-1:dx>0?1:0),H[1]-3,'Z');}disc(H[0],H[1]+1,1.3,chrome);}
-   /* the lever: a chrome rod on a pivot, the red knob; the gloved hand yanks it down on each deal */
-   const pv=[19,9],Lr=14,kb=[pv[0]+Math.sin(a)*Lr,pv[1]+Math.cos(a)*Lr];ln(pv,kb,.8,(ii,jj)=>ii<0?'S':'s');disc(pv[0],pv[1],2,(ii,jj)=>ii===0&&jj===0?'k':chrome(ii,jj));disc(kb[0],kb[1],2.2,(ii,jj)=>ii<0&&jj>0?'h':ii+jj<-1?'r':'R');
-   const gh=[pv[0]+Math.sin(a)*(Lr-3.5),pv[1]+Math.cos(a)*(Lr-3.5)],sh=[17,15],dx=gh[0]-sh[0],dy2=gh[1]-sh[1],d=Math.hypot(dx,dy2)||1,L2=13,hh=d<L2?Math.sqrt((L2/2)**2-(d/2)**2):0,el=[sh[0]+dx/2-dy2/d*hh*(dy2>0?-1:1),sh[1]+dy2/2+dx/d*hh*(dy2>0?-1:1)];
-   ln(sh,el,1.3,chrome);ln(el,gh,1.1,chrome);disc(sh[0],sh[1],1.6,chrome);disc(el[0],el[1],1.3,(ii,jj)=>ii===0&&jj===0?'k':chrome(ii,jj));disc(gh[0],gh[1],1.9,(ii,jj)=>jj<-1?'g':'G');set(gh[0]-1,gh[1]+1,'g');set(gh[0]+1,gh[1]-1,'g');
-   const o=new Map();for(const[k,v]of F.burst(m,dn))o.set(k,pl[v]||v);c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,(s.age-.5)/.6)),s.cvf=s.cvf||{},dead&&dn>.7);
-   if(!dead){const sh=s.l.sh||0;for(let k=0;k<sh;k++){const b=RMO?0:fst(t+k*.2,4)%2;drawFruit(c,x0+(-4+k*4+jit)*Q+Q/2,rim-(3.2-dy+b*.3)*Q,Q*1.15,3);}
+  /* the arms, over the rim: the crane claw gripping the rim (a piston on the upper arm, bolted joints, three hooked prongs), and the lever on its chrome housing, yanked by a white-gloved hand */
+  front(c,g,s,t){if(!(s.rs>.5))return;const F=FXS.B_gamble,P0=F.pose(s,g,t),{Q,x0,rim,dead,dn,dy,jit,a}=P0,pl=F.pal(P0.p2),m=new Map(),set=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j)),r),disc=(cx,cy,r,f)=>{const ri=Math.ceil(r);for(let jj=-ri;jj<=ri;jj++)for(let ii=-ri;ii<=ri;ii++)if(ii*ii+jj*jj<=r*r+.3)set(cx+ii,cy+jj,f(ii,jj,r));},ln=(p,q,r,f)=>{const n=Math.max(2,Math.round(Math.hypot(q[0]-p[0],q[1]-p[1])*1.5));for(let k=0;k<=n;k++)disc(p[0]+(q[0]-p[0])*k/n,p[1]+(q[1]-p[1])*k/n,r,f);};
+   const chrome=(ii,jj,r)=>{const v=jj*.8-ii*.35;return v>r*.45?'S':v<-r*.4?'Z':'s';},bolt=(ii,jj,r)=>{const d=Math.hypot(ii,jj);return d<.8?'k':d<1.6?(ii+jj<0?'D':'S'):d>r-.9?'Z':chrome(ii,jj,r);};
+   /* the claw */
+   {const S=[-35,25],E=[-50,20],H=[-53,7];ln(S,E,2.6,chrome);ln(E,H,2.2,chrome);ln([S[0]-1,S[1]+4],[E[0]+3,E[1]+4],.6,()=>'D');ln([S[0]-2,S[1]+4],[S[0]-7,S[1]+2.4],.6,()=>'S');disc(S[0],S[1],3.4,bolt);disc(E[0],E[1],3.2,bolt);
+    for(const dx of[-5,0,5]){const p=[[H[0]+dx*.4,H[1]-1],[H[0]+dx,H[1]-5],[H[0]+dx*1.05,H[1]-8],[H[0]+dx*.55,H[1]-10]];for(let k=0;k<3;k++)ln(p[k],p[k+1],k===2?.6:1,(ii,jj)=>k===2?'Z':chrome(ii,jj,1));}disc(H[0],H[1],3,bolt);}
+   /* the lever housing, rod and knob */
+   const pv=[40,18],Lr=28,kb=[pv[0]+Math.sin(a)*Lr,pv[1]+Math.cos(a)*Lr];for(let j=11;j<=25;j++)for(let i=36;i<=43;i++)set(i,j,i===43||j===11?'D':i===36||j===25?'S':(j===13||j===23)&&(i===38||i===41)?'k':'s');
+   ln(pv,kb,1.4,(ii,jj)=>ii<-.3?'S':ii>.6?'Z':'s');disc(pv[0],pv[1],3.6,bolt);disc(kb[0],kb[1],4.6,(ii,jj)=>{const d=Math.hypot(ii+1.6,jj-1.6);return d<1.2?'G':d<2.4?'h':ii+jj<-2.5?'r':'R';});
+   /* the gloved arm */
+   const gh=[pv[0]+Math.sin(a)*(Lr-7),pv[1]+Math.cos(a)*(Lr-7)],sh=[35,32],dx=gh[0]-sh[0],dy2=gh[1]-sh[1],d=Math.hypot(dx,dy2)||1,L2=26,hh=d<L2?Math.sqrt((L2/2)**2-(d/2)**2):0,el=[sh[0]+dx/2-dy2/d*hh*(dy2>0?-1:1),sh[1]+dy2/2+dx/d*hh*(dy2>0?-1:1)];
+   ln(sh,el,2.4,chrome);ln(el,gh,2,chrome);disc(sh[0],sh[1],3,bolt);disc(el[0],el[1],2.8,bolt);
+   const cu=[gh[0]+(el[0]-gh[0])/(Math.hypot(el[0]-gh[0],el[1]-gh[1])||1)*3.4,gh[1]+(el[1]-gh[1])/(Math.hypot(el[0]-gh[0],el[1]-gh[1])||1)*3.4];disc(cu[0],cu[1],2.6,(ii,jj)=>jj<-1?'r':'R');
+   disc(gh[0],gh[1],3.8,(ii,jj)=>{const v=jj*.7-ii*.5;return v<-2?'g':'G';});for(const o of[-1.3,0,1.3])set(gh[0]+1+o,gh[1]-1.6+o*.3,'g');set(gh[0]-2.4,gh[1]+2.4,'g');
+   const o=new Map();for(const[k,v]of F.burst(m,dn))o.set(k,pl[v]||v);c.save();c.globalAlpha=s.p;fxBlobI(c,x0+jit*Q,rim+dy*Q,Q,fxFade(o,Math.min(1,(s.age-.5)/.6)),s.cvf=s.cvf||{},dead&&dn>.7);
+   if(!dead){const sh2=s.l.sh||0;for(let k=0;k<sh2;k++){const b=RMO?0:fst(t+k*.2,4)%2;drawFruit(c,x0+(-8+k*8+jit)*Q+Q/2,rim-(8-dy+b*.6)*Q,Q*2.3,3);}
     if(s.l.sg>0&&s.l.hx!=null){const P=g.P,R2=(s.l.hr||12*g.K)*1.3;for(let k=0;k<4;k++){const an=(RMO?0:fst(t,8)*.4)+k*1.571;fxStar(c,s.l.hx+Math.cos(an)*R2,s.l.hy+Math.sin(an)*R2,P,1+(fst(t+k*.3,5)%2),'y');}}}
    c.restore();}},
  /* The Twins (v1.90, the user's pick: conjoined cherry ogres): one huge two-headed cherry monster squats on the rim, two glossy cherry heads joined by thick twisted stems that knot into one woody crown with leaves, gnarled thorny vine arms clawing the rim and roots trailing over it. The left head is a brute (heavy brows, fangs, tusks), the right a grinner (one big eye, one squint and a scar, a split grin of little teeth, a lolling tongue); their eyes follow your fruit and every few seconds they turn and snarl at each other. It lands with a thud that shakes the jar. Every Cherry the rule drops, the nearer head lurches out and spits it into the jar (stretched, mouth wide, juice spraying), snaps back squashed and chews up the next. Brambles creep down the glass with cherries hanging off them. Phase 2: both heads swell, veins show, the eyes burn white, the stems crack and bleed juice, the leaves wither, the hanging cherries drip, they snarl more often. Beaten: they turn on each other and bite, juice bursts, and both shrivel to dry husks, eyes crossed out, and dissolve */
