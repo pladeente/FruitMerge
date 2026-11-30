@@ -963,6 +963,46 @@ Jars removed (v1.124, the user's go-ahead: only Classic was being played): Piggy
 
 Step 2 as built (v1.128, overnight while the user slept): all eight jars, rules as listed above with these choices: Quarry's rocks score +25 each when a merge touching them breaks them, and count as destroyed (so the destruction charms pair with it); Relay halves a merge more than 2 s after the last; Graft's "first fusion takes no slot" is +1 charm slot while any charm fusion is held; Market's rerolls cost 1 (Loaded Dice keeps its free first reroll). Blender: the blended score (P+M)²/4 is never below P×M, so the jar is always generous; the depth 1 bot with no items scored 896 against Classic's 181, so targets are ×3.5 at depth 1 easing to ×1.2 from depth 8 (`GBQ`), a guess past depth 1 that needs a bot with items. Bot, depth 1, no items, 25 jars: Classic 181, Quarry 226, Relay 201, Jester 208. Awards: Green Fingers (4 Orchard items held, Green Thumb, Rare), Best in Show (a pet at level 6, Top Dog, Rare), Rock Solid (beat a boss with Gargoyle, Pebble Polish or Geode, Quarryman, Uncommon), Full Motley (5 Wildcard merges in a jar, Court Jester, Epic), Mixologist (3 Watermelons in a run, Rare); Early Finish, To the Bottom and Still Going now open Relay, Market and Graft.
 
+Step 3, batch 1 as built (v1.129): Four-Leaf Clover (a miss makes the next merge's chances certain), Grand Finale (a combo of 3+ replays its merges at half), Still Water (no rolling in the bottom third), Melon Mania (the first Watermelon stays for 3 ×2 merges), Smoothie (blends in the smallest touching fruit of size 3 or less), Wildfire (burning fruit keep the combo going), Jam (Strawberry + Grape make a Lemon), Cider Mill (a falling Apple or Pear crushes a Cherry or Strawberry). The user's call with it: less leaning towards fusions, so the missing half weighs 1.25 + 0.25 per shop missed up to ×2 (was 2 + 1 per shop up to ×4) and shop crates no longer offer a ready fusion first (boss crates and the Graft Jar still do).
+
+### Run bot measurement (v1.129, 30 Nov)
+
+A new whole-run bot (kept out of the repo): drops on the highest fruit of the held size, else the lowest of 12 columns, one drop every 40 frames (0.64 s); buys the charm that most raises a typical merge of sizes 2 to 8 per coin (×Mult charms ×1.3, nothing under +3%), Orchard items at a flat value, seeds by the same test; takes the first crate pick it can, fuses whenever it can, never uses tools, never sells, never skips. Ripeness 1, 50 runs a setup (depth ±0.2, wins ±4 points). It is weaker than the v1.47 bot (Classic about 3% wins, depth 5.5), so read the numbers against each other, not as win rates.
+
+Fusions given at the start, the same bot on main before v1.129 (old) and on v1.129 (new). No item: old depth 5.31, new 5.77.
+
+| Fusion | Old depth (wins) | New depth (wins) |
+|---|---|---|
+| Four-Leaf Clover | 6.54 (8%) | 7.14 (4%) |
+| Grand Finale | 7.01 (8%) | 6.91 (6%) |
+| Still Water | 6.81 (4%) | 6.88 (12%) |
+| Melon Mania | 6.14 (8%) | 6.69 (16%) |
+| Smoothie | 6.58 (4%) | 6.55 (0%) |
+| Wildfire | 6.76 (8%) | 6.94 (10%) |
+| Jam | 6.58 (4%) | 6.42 (0%) |
+| Cider Mill | 6.12 (2%) | 5.78 (4%) |
+
+No bend broke a fusion. Four-Leaf Clover and Melon Mania gained about half a depth (2 to 3 standard errors), the rest moved within noise. Cider Mill may have lost a little: the bot never aims an Apple at a Cherry, and every crush is one small merge fewer.
+
+Jars, Ripeness 1 (Classic and Tool Kit 100 runs):
+
+| Jar | Depth | Wins | Jar | Depth | Wins |
+|---|---|---|---|---|---|
+| Clockwork | 7.84 | 24% | Moon | 5.72 | 4% |
+| Blender | 7.76 | 20% | Graft | 5.58 | 4% |
+| Seesaw | 6.52 | 10% | Giant | 5.57 | 0% |
+| Jester | 5.78 | 4% | Classic | 5.37 | 2% |
+| Relay | 5.35 | 0% | Market | 5.34 | 0% |
+| Kennel | 5.00 | 2% | Tool Kit | 4.99 | 3% |
+| Quarry | 4.96 | 0% | Greenhouse | 4.91 | 0% |
+| Bare | 4.23 | 4% | Hourglass | 3.77 | 0% |
+
+- Clockwork is the outlier, and not only because the bot is fast: at one drop every 1.2 s it still reached depth 7.2 (12% wins) against Classic's 5.4 (0%). 2.5 s a drop gives about two drops for every one at a human pace.
+- Blender is well above Classic past depth 1, so `GBQ` from depth 3 on (a guess) is too low.
+- Hourglass is far below: the neck stops the bot's pile from settling. It may be easier for a human who aims round it.
+- Greenhouse and Kennel undersell here: the bot values Orchard items flatly and does nothing to help pets.
+- Not changed yet: these are the user's calls.
+
 Jar tilt themes (v1.124): Tool Kit tool charms, Seesaw position, Clockwork speed and combo, Giant big fruit, Moon throwing, Hourglass small fruit. Classic and Crate have none. The throwing charms need the Slingshot (`req`), so on the Moon Jar they are about 9% of the shelf against 2% on Classic.
 
 
