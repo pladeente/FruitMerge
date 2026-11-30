@@ -325,7 +325,7 @@ const BOSS={
  rot:{n:'The Rot',d:'Fruit of size 6 or smaller that rest on the floor for 12 seconds go mouldy and stop merging.',d2:'Mould sets in twice as fast, after 6 seconds.',min:2},
  tax:{n:'The Taxman',d:'Takes a coin every 4 drops.',d2:'Takes a coin every 2 drops.',min:2},
  clock:{n:'The Clock',d:'Your fruit drops by itself after 3 seconds.',d2:'It drops after 2 seconds.',min:2},
- gamble:{n:'The Gambler',d:'Every fruit is a random size from 1 to 6, whatever your Orchard says.',d2:'Sizes go up to 7.',min:2},
+ gamble:{n:'The Gambler',d:'Every fruit is a random size from 1 to 6, whatever your Orchard says. Every 5 drops it spins its reels: Skulls drop a rock in, Bust takes 2 drops, Lemons halve your next 3 merges, Cherries make the next fruit gold, 777 pays 3 coins and 2 gold fruit.',d2:'Sizes go up to 7 and it spins every 4 drops.',min:2},
  twins:{n:'The Twins',d:'Every merge that makes a size 3 fruit or bigger drops an Evil Cherry into the jar: a rock the size of a Cherry that never merges.',d2:'It drops 2 of them.',min:2},
  miser:{n:'The Miser',d:'Tools charge at half speed. Every 6 drops his goblins steal a coin.',d2:'Tools stop charging. They steal a coin every 4 drops.',min:2},
  ice:{n:'Cold Snap',d:'Every 4th fruit is Frozen: when it lands it freezes up to 4 fruit it touches for 3 seconds, then shatters. Each frozen fruit shrinks one size when it thaws, and a Cherry vanishes.',d2:'Every 3rd fruit is Frozen. An avalanche sweeps the jar now and every 6 drops: every fruit it hits gets Frostbite for 4 drops, and a frostbitten fruit hit hard by a fruit or rock it can not merge with shatters.',min:3},
