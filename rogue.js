@@ -22,7 +22,7 @@ const RPAY=[3,4,6],RAR=['Common','Uncommon','Rare','Fused','Legendary'];
    Rarity 4 = Legendary: never in the shop, only out of a bought Charm Crate (CRL per charm inside) or a melon crate (CRT.melon.lg). x0 = where a growing × starts, when not ×1. */
 /* pet groups for req: CAT = brings the caterpillar, EAT = a pet that eats fruit, PETS = any pet */
 /* a chance charm missed: counted for Rabbit's Foot (c.mis is only there on a real merge, never in the score table) */
-const miss=c=>{if(c.mis)c.mis.n++;return 1;};
+const miss=c=>{if(c.mis){c.mis.n++;if(c.fl)c.mis.s=1;}return 1;}; /* Four-Leaf Clover (v1.129): a miss makes the next merge's chances certain (c.sure) */
 const CAT=['pet','frenzy'],EAT=['pet','frenzy','mole','zoo','hog'],PETS=['pet','frenzy','mole','zoo','bee','bfly','nectar','hog','lady','magpie','hunter'],BEE=['bee','bfly','nectar'],MOLE=['mole','zoo'],BOMB=['boom','volcano','cbomb','gtree'],WILD=['joker','fdeck','vine'];
 const CH={
  juicer:{n:'Juicer',r:0,c:5,d:'+1 Mult.',add:()=>1},
@@ -31,7 +31,7 @@ const CH={
  bull:{n:'Bullseye',r:0,c:5,d:'A dropped fruit that merges before it touches anything else gets ×2 Mult.',x:c=>c.bull?2:1},
  early:{n:'Early Bird',r:0,c:4,d:'×2 Mult for your first 6 drops of each jar.',x:c=>c.jd<=6?2:1},
  clutch:{n:'Photo Finish',r:0,c:4,d:'×2.5 Mult for your last 5 drops of each jar.',x:c=>c.dl<5?2.5:1},
- lucky:{n:'Lucky Clover',r:0,c:5,d:'1 in 4 merges get ×3 Mult.',x:c=>c.l<0||c.nr?1:Math.random()<.25*c.luck?3:miss(c)},
+ lucky:{n:'Lucky Clover',r:0,c:5,d:'1 in 4 merges get ×3 Mult.',x:c=>c.l<0||c.nr?1:(c.sure||Math.random()<.25*c.luck)?3:miss(c)},
  scratch:{n:'Scratch Card',r:0,c:4,d:'1 in 6 merges pays 1 coin.'},
  lode:{n:'Lodestone',r:0,c:4,o:1,rv:'Every 5th drop is a rock.',d:'Every 5th drop is a Magnet that pulls its matches in.'},
  bag:{n:'Big Basket',r:0,c:5,d:'+5 drops in every jar.'},
@@ -59,7 +59,7 @@ const CH={
  bank:{n:'Savings Account',r:1,c:6,d:'Interest can pay up to 8 coins per jar instead of 4.'},
  gold:{n:'Golden Touch',r:1,c:6,d:'Earn 1 coin whenever you make a size 6 fruit or bigger.'},
  dynamo:{n:'Dynamo',r:2,c:8,d:'Every drop gives each tool 1 charge.'},
- snake:{n:'Snake Eyes',r:0,c:5,d:'1 in 6 merges get ×4 Mult.',x:c=>c.l<0||c.nr?1:Math.random()<c.luck/6?4:miss(c)},
+ snake:{n:'Snake Eyes',r:0,c:5,d:'1 in 6 merges get ×4 Mult.',x:c=>c.l<0||c.nr?1:(c.sure||Math.random()<c.luck/6)?4:miss(c)},
  magpie:{n:'Magpie',r:1,c:6,d:'A pet. +1 Mult for every gold fruit in the jar. Every 8 drops it flies off and brings back something shiny: a fruit of size 3 or less turns gold.',add:c=>c.gold||0},
  ash:{n:'Ashes',r:1,c:6,d:'Every fruit that is destroyed (removed without merging) scores 15 points.'},
  crit:{n:'Sweet Spot',r:2,c:8,d:'Every 5th merge of a jar gets ×5 Mult.',x:c=>c.l>=0&&c.jm>0&&c.jm%5===0?5:1},
@@ -162,7 +162,7 @@ const CH={
  tjar:{n:'Tip Jar',r:0,c:4,d:'Every 10th merge of a jar pays 1 coin.'},
  lchange:{n:'Loose Change',r:0,c:4,d:'Selling a charm gives 2 more coins.'},
  cint:{n:'Compound Interest',r:1,c:7,d:'+0.05 Mult for every coin of interest you have earned this run (up to +5).',add:c=>Math.min(5,(c.intc||0)*.05)},
- dnoth:{n:'Double or Nothing',r:1,c:6,d:'Every merge has a 1 in 2 chance of ×2 Mult. Otherwise it gets ×0.75.',x:c=>c.l<0||c.nr?1:Math.random()<Math.min(.75,.5*c.luck)?2:(miss(c),.75)},
+ dnoth:{n:'Double or Nothing',r:1,c:6,d:'Every merge has a 1 in 2 chance of ×2 Mult. Otherwise it gets ×0.75.',x:c=>c.l<0||c.nr?1:(c.sure||Math.random()<Math.min(.75,.5*c.luck))?2:(miss(c),.75)},
  /* throwing */
  lob:{n:'Lob',r:0,c:4,req:'sling',d:'Slingshot throws are 30% faster.'},
  /* Orchard expansion (v1.47): 20 Orchard items, most of them uncommon, each feeding a new build from the side. rv = what Sour Graft makes it do */
@@ -217,14 +217,14 @@ const CH={
  foot:{n:"Rabbit's Foot",r:0,c:5,req:['lucky','snake','fourleaf'],d:'Every time Lucky Clover, Snake Eyes or Four-Leaf Clover fails to trigger on a merge, +0.15 Mult until the jar ends.',add:c=>(c.ms0||0)*.15},
  brink:{n:'Brinkmanship',r:2,c:9,d:'Merges made while the pile is over the line get ×3 Mult.',x:c=>c.ov&&c.l>=0?3:1},
  ftree:{n:'Family Tree',r:1,c:6,d:'Fruit in the same family share seeds: each also gets half the other\'s seed levels (Lemon and Orange, Strawberry and Grape, Apple and Pear, Melon and Watermelon). Peach and Pineapple get nothing.'},
- fourleaf:{n:'Four-Leaf Clover',r:3,c:12,fu:['lucky','shoe'],d:'1 in 2 merges get ×3 Mult. Your other "1 in" chances happen twice as often.',x:c=>c.l<0||c.nr?1:Math.random()<.5?3:miss(c)},
+ fourleaf:{n:'Four-Leaf Clover',r:3,c:12,fu:['lucky','shoe'],d:'1 in 2 merges get ×3 Mult. Your other "1 in" chances happen twice as often. When a "1 in" Mult chance misses, the next merge\'s chances are certain.',x:c=>c.l<0||c.nr?1:(c.sure||Math.random()<.5)?3:miss(c)},
  goose:{n:'Golden Goose',r:3,c:12,fu:['piggy','bank'],d:'+4 coins every time you clear a jar. Interest can pay up to 10 coins per jar.'},
  volcano:{n:'Volcano',r:3,c:12,fu:['boom','compost'],d:'Every 5th drop is a Boom fruit. Each fruit it blows up scores 40 points. Gains +0.1 Mult every time a fruit is destroyed (removed without merging).',add:c=>c.ch.v||0,live:1},
  headline:{n:'Headliner',r:3,c:12,fu:['show','encore'],d:'Every tool use gives +0.5 Mult until the jar ends, and gives your next merge ×3 Mult.',add:c=>c.tu*.5,x:c=>c.enc&&c.l>=0?3:1},
- smoothie:{n:'Smoothie',r:3,c:12,fu:['juicer','honey'],d:'+1.5 Mult. Every merge scores +12 points.',add:()=>1.5,chip:()=>12},
+ smoothie:{n:'Smoothie',r:3,c:12,fu:['juicer','honey'],d:'+1.5 Mult. Every merge scores +12 points. Each merge blends in the smallest fruit touching it, if it is size 3 or less: it adds twice its points and counts as destroyed.',add:()=>1.5,chip:()=>12},
  marathon:{n:'Marathon',r:3,c:12,fu:['early','clutch'],d:'×3 Mult for your first 7 and last 6 drops of each jar.',x:c=>c.jd<=7||c.dl<6?3:1},
- wildfire:{n:'Wildfire',r:3,c:12,fu:['hot','chain'],d:'+0.3 Mult for every merge you have made this jar. In a combo (merges less than 1 second apart), the 2nd merge gets +1 Mult, the 3rd +2, and so on (up to +8).',add:c=>c.jm*.3+Math.min(8,c.combo)},
- mania:{n:'Melon Mania',r:3,c:14,fu:['heavy','fever'],d:'Merges that make a size 6 fruit or bigger get ×3 Mult. Gains +2 Mult every time you make a size 8 fruit or bigger.',add:c=>c.ch.v||0,x:c=>c.l>=5?3:1,live:1},
+ wildfire:{n:'Wildfire',r:3,c:12,fu:['hot','chain'],d:'+0.3 Mult for every merge you have made this jar. In a combo (merges less than 1 second apart), the 2nd merge gets +1 Mult, the 3rd +2, and so on (up to +8). From the 3rd merge of a combo the new fruit burns for 3 seconds, and a merge with a burning fruit keeps the combo going whatever the time.',add:c=>c.jm*.3+Math.min(8,c.combo)},
+ mania:{n:'Melon Mania',r:3,c:14,fu:['heavy','fever'],d:'Merges that make a size 6 fruit or bigger get ×3 Mult. Gains +2 Mult every time you make a size 8 fruit or bigger. Your first Watermelon each jar is not harvested: merges touching it get ×2 Mult, and it pops after 3.',add:c=>c.ch.v||0,x:c=>c.l>=5?3:1,live:1},
  mint:{n:'The Mint',r:3,c:12,fu:['scratch','gold'],d:'1 in 4 merges pays 1 coin. Earn 2 coins whenever you make a size 6 fruit or bigger.'},
  snack:{n:'Snack Pack',r:3,c:12,fu:['bite','hoard'],d:'Fruit you drop are never bigger than size 3. +0.25 Mult for every fruit in the jar. Every merge scores +6 points.',add:c=>c.n*.25,chip:()=>6},
  svault:{n:'Seed Vault',r:3,c:12,fu:['sprout','packet'],d:'Seeds cost 2 coins less. The first time you make each fruit size in a jar, that merge gets its seed bonus three times.'},
@@ -238,7 +238,7 @@ const CH={
  frenzy:{n:'Feeding Frenzy',r:3,c:12,fu:['fry','pet'],d:'Merges that make a size 4 fruit or smaller get ×3 Mult. Every 4 drops a caterpillar eats a small fruit (size 3 or less) for 90 points.',x:c=>c.l>=1&&c.l<=3?3:1},
  green:{n:'Greenhouse',r:3,c:12,fu:['gard','abacus'],d:'Every boss you beat (mini bosses too) gives +1 level to the seeds of 2 random fruit sizes. +0.75 Mult for every seed level you hold.',add:c=>c.sdl*.75},
  hunter:{n:'Treasure Hunter',r:3,c:12,fu:['prosp','magpie'],d:'1 in 6 fruit you drop is gold. +1.5 Mult for every gold fruit in the jar. Its magpie turns a fruit of size 3 or less gold every 6 drops.',add:c=>(c.gold||0)*1.5},
- still:{n:'Still Water',r:3,c:12,fu:['low','tidy'],d:'Merges in the bottom third of the jar get ×2.5 Mult. ×2 more while the jar holds 8 fruit or fewer.',x:c=>(c.low?2.5:1)*(c.n<=8&&!c.idle?2:1)},
+ still:{n:'Still Water',r:3,c:12,fu:['low','tidy'],d:'Merges in the bottom third of the jar get ×2.5 Mult. ×2 more while the jar holds 8 fruit or fewer. Fruit in the bottom third do not roll.',x:c=>(c.low?2.5:1)*(c.n<=8&&!c.idle?2:1)},
  ivy:{n:'Climbing Ivy',r:3,c:12,fu:['wall','wire'],d:'Merges touching a wall score +30 points and get ×1.5 Mult. ×3 Mult while the pile reaches the gold line near the top of the jar.',chip:c=>c.wall?30:0,x:c=>(c.wall?1.5:1)*(c.high?3:1)},
  /* rv = what it does while The Sour Graft has it working backwards (v1.37) */
  /* the Orchard row (v1.34): o = an Orchard item. It sits in R.or, not a charm slot, and only changes what drops and the state a drop arrives in. Lodestone, Rich Soil and Prospector moved here (o:1 above) */
@@ -267,8 +267,8 @@ const CH={
  root:{n:'Rootstock',r:0,c:5,d:'Making a fusion gives +2 levels to the seed of a random fruit size.'},
  /* Orchard fusions: an Orchard item and a charm make a charm (it takes the charm's slot and frees the Orchard one), two Orchard items make an Orchard item */
  marm:{n:'Marmalade',r:3,c:12,fu:['zest','citrus'],d:'Lemons (4) drop twice as often. +0.5 Mult for every Citrus merge this jar.',add:c=>(c.fm&&c.fm.ci||0)*.5},
- jam:{n:'Jam',r:3,c:12,fu:['picker','berry'],d:'Strawberries (2) and Grapes (3) drop twice as often. Berry merges score +25 points and get ×1.5 Mult.',chip:c=>(c.fa==='be'||c.wf)?25:0,x:c=>(c.fa==='be'||c.wf)?1.5:1},
- mill:{n:'Cider Mill',r:3,c:12,fu:['cider','hothouse'],d:'1 in 12 fruit you drop is an Apple (6). Pome merges get ×4 Mult.',x:c=>(c.fa==='po'||c.wf)?4:1},
+ jam:{n:'Jam',r:3,c:12,fu:['picker','berry'],d:'Strawberries (2) and Grapes (3) drop twice as often. Berry merges score +25 points and get ×1.5 Mult. A Strawberry and a Grape that touch merge into a Lemon (4).',chip:c=>(c.fa==='be'||c.wf)?25:0,x:c=>(c.fa==='be'||c.wf)?1.5:1},
+ mill:{n:'Cider Mill',r:3,c:12,fu:['cider','hothouse'],d:'1 in 12 fruit you drop is an Apple (6). Pome merges get ×4 Mult. An Apple or Pear that lands on a Cherry or Strawberry crushes it: it scores its points and counts as destroyed.',x:c=>(c.fa==='po'||c.wf)?4:1},
  zen:{n:'Zen Garden',r:3,c:12,fu:['garg','rgard'],d:'Every 6th fruit is a rock. Rocks never count as over the line. Starts at ×1 Mult, +0.25 for every rock in the jar.',x:c=>1+.25*(c.rk||0)},
  alpha:{n:'Alpha',r:3,c:12,fu:['pack','collar'],d:'Starts at ×1 Mult, +0.35 for every pet you hold. Your pets gain levels three times as fast.',x:c=>1+.35*(c.npt||0)},
  feast:{n:'Feast',r:3,c:12,fu:['wfed','dbag'],d:'+0.15 Mult for every fruit your pets have eaten this jar. Once they have eaten 3, ×2.5 Mult for the rest of the jar.',add:c=>(c.ml||0)*.15,x:c=>(c.ml||0)>=3?2.5:1},
@@ -281,7 +281,7 @@ const CH={
  play:{n:'Playground',r:3,c:12,fu:['nurs','kindl'],d:'+0.3 Mult for every Cherry and Strawberry in the jar. Two Cherries merging get ×2 Mult. Merges that make a Strawberry or Grape give every tool +1 charge, once per drop.',add:c=>(c.ncs||0)*.3,x:c=>c.l===1?2:1},
  skyscr:{n:'Skyscraper',r:3,c:12,fu:['sky','bbrk'],d:'Starts at ×1 Mult, +0.35 for every different size from 6 up in the jar. The first merge of each jar that makes a size 7 fruit or bigger gets ×4 Mult.',x:c=>(1+.35*(c.sk6||0))*(c.bb1?4:1)},
  aval:{n:'Avalanche',r:3,c:12,fu:['dom','droll'],d:'The 4th merge of a combo gives 1 drop back. The 3rd merge of every combo gives +0.3 Mult for the rest of the jar.',add:c=>(c.drn||0)*.3},
- gfin:{n:'Grand Finale',r:3,c:12,fu:['fin','cresc'],d:'In a combo, the 2nd merge and every merge after it get ×2 Mult. When a combo of 2 or more ends, it scores +30 points for every merge in it.',x:c=>c.combo>=1?2:1},
+ gfin:{n:'Grand Finale',r:3,c:12,fu:['fin','cresc'],d:'In a combo, the 2nd merge and every merge after it get ×2 Mult. When a combo of 2 or more ends, it scores +30 points for every merge in it. A combo of 3 or more then scores every merge in it again at half.',x:c=>c.combo>=1?2:1},
  bigbang:{n:'Big Bang',r:3,c:12,fu:['bbomb','lslide'],d:'Boom fruit grow the fruit they hit one size instead of destroying them, at full points. Making or growing a size 8 fruit or bigger settles the pile and gives +2 Mult for the rest of the jar.',add:c=>(c.ls||0)*2},
  fknox:{n:'Fort Knox',r:3,c:12,fu:['gplate','gstd'],d:'Gold fruit never count as over the line. +0.15 Mult for every coin gold fruit have paid you this run (up to +7).',add:c=>Math.min(7,(c.gco||0)*.15)},
  gdig:{n:'Gold Digger',r:3,c:12,fu:['truffle','pdirt'],d:'Every fruit your Mole eats pays 2 coins and turns a fruit next to it gold. The first gold merge of each jar pays 3 more coins.'},
@@ -290,7 +290,7 @@ const CH={
  amph:{n:'Amphitheatre',r:3,c:12,fu:['cstage','fshow'],d:'Merges in the middle third of the jar get ×2.5 Mult. Merges touching the floor score +25 points.',x:c=>c.mid?2.5:1,chip:c=>c.floor?25:0},
  ccave:{n:'Crystal Cave',r:3,c:12,fu:['geode','ppol'],d:'A rock touched by 2 merges cracks open into a gold fruit of its size. Every rock touching a merge adds +20 points to it.',chip:c=>(c.rkt||0)*20},
  hfund:{n:'Hedge Fund',r:3,c:12,fu:['cint','tjar'],d:'+0.08 Mult for every coin of interest you have earned this run (up to +7). Every 8th merge of a jar pays 1 coin.',add:c=>Math.min(7,(c.intc||0)*.08)},
- allin:{n:'All In',r:3,c:12,fu:['dnoth','lucky'],d:'Every merge has a 1 in 2 chance of ×2.5 Mult, with no downside.',x:c=>c.l<0||c.nr?1:Math.random()<Math.min(.75,.5*c.luck)?2.5:miss(c)},
+ allin:{n:'All In',r:3,c:12,fu:['dnoth','lucky'],d:'Every merge has a 1 in 2 chance of ×2.5 Mult, with no downside.',x:c=>c.l<0||c.nr?1:(c.sure||Math.random()<Math.min(.75,.5*c.luck))?2.5:miss(c)},
  cpult:{n:'Catapult',r:3,c:12,fu:['lob','curve'],d:'Slingshot throws are 30% faster and curve towards the nearest fruit of their size.'},
  fortune:{n:'Fortune Teller',r:3,c:12,o:1,rv:'The Next box is hidden. Every 4th fruit is never the same as the one before it.',fu:['fore','second'],d:'Shows the 3 fruit that come after Next. Every 4th fruit is the same as the one before it.'}
 };
@@ -317,7 +317,7 @@ const JARS={
  blend:{n:'Blender Jar',d:'Points and Mult are blended before they multiply: each merge scores the square of their average. Targets are higher, most of all early on: ×3.5 at depth 1, down to ×1.2 from depth 8. Flat points charms turn up more often.'},
 };
 /* v1.124: jar tilt. Charms and Orchard items in a jar's theme weigh JTW within their rarity in the shop and crates (RG.fwW). Steering towards a fusion's missing half is capped at FWC. GJQ = the Giant Jar's target multiplier, GBQ the Blender Jar's by depth (v1.128: its blended score is about 5 times Classic's on an early jar with no items, and close to it once Mult matches points) */
-const JTW=1.5,FWC=4,GJQ=1.5,GBQ=[3.5,2.8,2.2,1.8,1.5,1.35,1.25,1.2],JT={green:['orch','zest','picker','pit','cider','medley','tiki'],kennel:['pet','bee','mole','hog','lady','bowl','treats','chrys','appetite','collar','dbag','pcount','truffle','wfed','pack','xpol','treat','hive'],quarry:['garg','ppol','geode','rgard','boom','compost','ash','bonfire','demo'],jester:['joker','wcard','masq','fsalad','medley','zest','picker','pit','cider','vine'],relay:['chain','metro','cresc','knock','fin','droll','dom','fsalad','rfire','glade','bbowl'],market:['scratch','piggy','coupon','wallet','bank','gold','pdirt','tjar','lchange','cint','spender','truffle','tpunch','mtree'],graft:['graft','root'],blend:['honey','crumbs','crowd','ash','wall','fshow','balc','ppol','picker','bbowl','stooth','fin','demo','treats','smaple'],kit:['juggle','spark','show','drive','crowd','encore','battery','dynamo','recyc','tsmith','jstart','tremor','linger','fright','kindl','csq','sbush'],see:['wall','low','cstage','fshow','balc','wire','ball'],clock:['quick','rfire','chain','metro','cresc','knock','fin','droll','dom','glade'],giant:['heavy','oak','fever','bbrk','ball','sky','lslide','gold','cider','tiki','tpunch','tbrz','gourd','hothouse'],moon:['trick','ricochet','curve','pinball','lob','bull','wsock','rubber'],hour:['fry','pip','bite','crumbs','nurs','psq','gberry','kindl','orch','picker','bbowl','corch','srain','berry']};
+const JTW=1.5,FWC=2,GJQ=1.5,GBQ=[3.5,2.8,2.2,1.8,1.5,1.35,1.25,1.2],JT={green:['orch','zest','picker','pit','cider','medley','tiki'],kennel:['pet','bee','mole','hog','lady','bowl','treats','chrys','appetite','collar','dbag','pcount','truffle','wfed','pack','xpol','treat','hive'],quarry:['garg','ppol','geode','rgard','boom','compost','ash','bonfire','demo'],jester:['joker','wcard','masq','fsalad','medley','zest','picker','pit','cider','vine'],relay:['chain','metro','cresc','knock','fin','droll','dom','fsalad','rfire','glade','bbowl'],market:['scratch','piggy','coupon','wallet','bank','gold','pdirt','tjar','lchange','cint','spender','truffle','tpunch','mtree'],graft:['graft','root'],blend:['honey','crumbs','crowd','ash','wall','fshow','balc','ppol','picker','bbowl','stooth','fin','demo','treats','smaple'],kit:['juggle','spark','show','drive','crowd','encore','battery','dynamo','recyc','tsmith','jstart','tremor','linger','fright','kindl','csq','sbush'],see:['wall','low','cstage','fshow','balc','wire','ball'],clock:['quick','rfire','chain','metro','cresc','knock','fin','droll','dom','glade'],giant:['heavy','oak','fever','bbrk','ball','sky','lslide','gold','cider','tiki','tpunch','tbrz','gourd','hothouse'],moon:['trick','ricochet','curve','pinball','lob','bull','wsock','rubber'],hour:['fry','pip','bite','crumbs','nurs','psq','gberry','kindl','orch','picker','bbowl','corch','srain','berry']};
 /* Bosses. d = the rule, d2 = what phase 2 adds (at half the target), min = first depth it can show up at, q = score target multiplier,
    fin = a final boss, only met at depth 8 and every 8th depth after. Every rule is a flag in makeGame's B, worth 1 in phase 1 and 2 in phase 2. */
 const BOSS={
@@ -583,7 +583,7 @@ const RG={
   return{quota,drops,boss:b,rules,en:cs?cs[0]:ct&&ct.cu||'',de:cs?cs[1]:'',fam:cs?cs[2]:ct&&R.ct.f!=null?R.ct.f:'',ct:ct?R.ct.id:'',fz:ct&&ct.fz||0,p2,p2s:p2&&R.stake>=8,crate:ct&&ct.pay[0]==='cr'?(cr0?'gold':'wood'):cr0,pay:Math.max(1,RPAY[j]+(b&&j<2?2:0)-(R.stake>=2?1:0)),tag:`D${d} · ${bd?bd.n:'Jar '+(j+1)+'/3'}`,name:bd?bd.n:`Depth ${d} · Jar ${j+1}`,ic:b?icn(b):null,
    rule:(b?RG.bossD(R,b,d)+' ':'')+(ct?`Contract: ${ct.cu?RG.curD(ct.cu,R.ct.f):ct.d} `:'')+`Score ${quota} in ${drops} drops.`,rule2:b?RG.bossD(R,b,d,1):''};},
  /* points for a scoring event, plus which charms took part (hit) so the screen can flash them */
- score(R,base,c){let chips=base,a=1+R.up.sauce*.25,x=1;const hit=[],ct=[],ft=c.l>0&&RG.has(R,'ftree')&&R.sd[RG.sib(c.l)]||0,sd=c.l>0?R.sd[c.l]+ft/2:0;if(ft)hit.push('ftree');c.coins=R.coins;c.sdn=R.sd.filter(v=>v>0).length;c.spt=R.sp||0;c.tf=R.tl.length>0&&R.tl.every(t=>t.c>=RG.need(R,t.id));c.nc=R.ch.length;c.npt=R.ch.filter(o=>PLK[o.id]).length;c.nor=R.or.filter(o=>RG.has(R,o.id)).length;c.gco=R.st&&R.st.goldc||0;c.intc=R.st&&R.st.intc||0;if(c.l>=0)c.sdv=R.sd[c.l]||0;c.luck=RG.luck(R);c.sdl=R.sd.reduce((a,b)=>a+b,0);c.full=R.ch.length>=RG.slots(R);c.nfu=R.ch.filter(x=>CH[x.id].fu).length+R.or.filter(x=>CH[x.id].fu).length+R.tl.filter(x=>TL[x.id].fu).length;if(c.l>=0)chips+=R.up.fert*2;if(c.l>=6)chips+=R.up.trellis*30;if(R.jarId==='quarry')chips+=25*(c.rkt||0);const sp=sd&&c.first?(RG.has(R,'svault')?3:RG.has(R,'sprout')?2:1):1;if(sd){chips+=sd*sp*sdP(c.l);a+=sd*sp*SDM;}if(sp>1)hit.push(sp>2?'svault':'sprout');
+ score(R,base,c){let chips=base,a=1+R.up.sauce*.25,x=1;const hit=[],ct=[],ft=c.l>0&&RG.has(R,'ftree')&&R.sd[RG.sib(c.l)]||0,sd=c.l>0?R.sd[c.l]+ft/2:0;if(ft)hit.push('ftree');c.coins=R.coins;c.sdn=R.sd.filter(v=>v>0).length;c.spt=R.sp||0;c.tf=R.tl.length>0&&R.tl.every(t=>t.c>=RG.need(R,t.id));c.nc=R.ch.length;c.npt=R.ch.filter(o=>PLK[o.id]).length;c.nor=R.or.filter(o=>RG.has(R,o.id)).length;c.gco=R.st&&R.st.goldc||0;c.intc=R.st&&R.st.intc||0;if(c.l>=0)c.sdv=R.sd[c.l]||0;c.luck=RG.luck(R);c.fl=c.l>=0&&!c.nr&&RG.has(R,'fourleaf');c.sure=c.fl&&c.mis&&c.mis.s;if(c.sure){c.mis.s=0;hit.push('fourleaf');}c.sdl=R.sd.reduce((a,b)=>a+b,0);c.full=R.ch.length>=RG.slots(R);c.nfu=R.ch.filter(x=>CH[x.id].fu).length+R.or.filter(x=>CH[x.id].fu).length+R.tl.filter(x=>TL[x.id].fu).length;if(c.l>=0)chips+=R.up.fert*2;if(c.l>=6)chips+=R.up.trellis*30;if(R.jarId==='quarry')chips+=25*(c.rkt||0);const sp=sd&&c.first?(RG.has(R,'svault')?3:RG.has(R,'sprout')?2:1):1;if(sd){chips+=sd*sp*sdP(c.l);a+=sd*sp*SDM;}if(sp>1)hit.push(sp>2?'svault':'sprout');
   for(let i=R.off||0;i<R.ch.length;i++){const ch=R.ch[i],d=CH[ch.id];let on=0,v;c.ch=ch;if(d.chip&&c.l>=0&&(v=d.chip(c))>0){chips+=v;on=1;ct.push([i,'p',v]);}if(d.add&&(v=d.add(c))>0){a+=v;on=1;ct.push([i,'a',v]);}if(d.x&&(v=d.x(c))>1){x*=v;on=1;ct.push([i,'x',v]);}if(on)hit.push(ch.id);} /* ct (v1.73.2): what each charm added, [slot, p|a|x, value], shown under its header slot */
   if(RG.has(R,'stow'))for(let i=R.ch.length-1;i>=(R.off||0);i--){const ch=R.ch[i],d=CH[ch.id];if(ch.id==='stow')continue;let on=0,v;c.ch=ch;const si=R.ch.findIndex(o=>o.id==='stow');if(d.chip&&c.l>=0&&(v=d.chip(c))>0){chips+=v;on=1;ct.push([si,'p',v]);}if(d.add&&(v=d.add(c))>0){a+=v;on=1;ct.push([si,'a',v]);}if(d.x&&(v=d.x(c))>1){x*=v;on=1;ct.push([si,'x',v]);}if(on)hit.push('stow');break;} /* Stowaway: the rightmost other working charm scores twice */
   if(c.trick&&R.tl.some(t=>t.id==='hibachi'))x*=3; /* Hibachi keeps Trick Shot's ×3 */
@@ -628,7 +628,7 @@ const RG={
  miss(R){const m=new Set(),hasT=id=>R.tl.some(t=>t.id===id&&!t.s),hold=id=>CH[id]?(o=>!!o&&!o.s)(RG.has(R,id)):hasT(id);for(const D of[CH,TL])for(const id in D){const f=D[id].fu;if(!f||PF.lk('fu.'+id)||hold(id))continue;const a=hold(f[0]),b=hold(f[1]);if(a!==b)m.add(a?f[1]:f[0]);}return m;},
  /* halves of the fusions the run holds: never offered again (v1.58.2), so a fused piece can not be held twice. v1.58.3: a half comes back while it would make another fusion (the run holds that fusion's other half, not the fusion) */
  fz(R){const z=new Set(),hold=id=>CH[id]?!!RG.has(R,id):R.tl.some(t=>t.id===id);for(const o of[...R.ch,...R.or])for(const h of CH[o.id].fu||[])z.add(h);for(const t of R.tl)for(const h of TL[t.id].fu||[])z.add(h);for(const D of[CH,TL])for(const id in D){const f=D[id].fu;if(!f||PF.lk('fu.'+id)||hold(id))continue;if(z.has(f[0])&&hold(f[1]))z.delete(f[0]);if(z.has(f[1])&&hold(f[0]))z.delete(f[1]);}return z;},
- fwW:(R,m)=>k=>(m.has(k)?Math.min(FWC,2+((R.fw||{})[k]||0)):1)*((JT[R.jarId]||[]).includes(k)||R.jarId==='graft'&&(RG.fuH||(RG.fuH=new Set([...Object.values(CH),...Object.values(TL)].flatMap(o=>o.fu||[])))).has(k)?JTW:1), /* steering capped at FWC, times the jar's tilt */
+ fwW:(R,m)=>k=>(m.has(k)?Math.min(FWC,1.25+.25*((R.fw||{})[k]||0)):1)*((JT[R.jarId]||[]).includes(k)||R.jarId==='graft'&&(RG.fuH||(RG.fuH=new Set([...Object.values(CH),...Object.values(TL)].flatMap(o=>o.fu||[])))).has(k)?JTW:1), /* steering capped at FWC, times the jar's tilt */
  /* n Orchard items the run does not hold, rarity rolled like the charms (70/26/4, Good Taste shifts it) */
  orPick(R,n,not=[],w=()=>1){const o=[],tt=R.up.taste,fz=RG.fz(R);for(let i=0;i<n;i++){const left=Object.keys(CH).filter(k=>CH[k].o&&!CH[k].fu&&!CH[k].dev&&!PF.lk('ch.'+k)&&!RG.has(R,k)&&!fz.has(k)&&!o.includes(k)&&!not.includes(k));if(!left.length)break;const r=Math.random(),rar=r<.55-.075*tt?0:r<.96-.03*tt?1:2,c=left.filter(k=>CH[k].r===rar),from=c.length?c:left;o.push(RG.pickW(from,1,w)[0]);}return o;},
  pick(a,n){const o=[];while(o.length<n&&a.length)o.push(a.splice(rint(a.length),1)[0]);return o;},
@@ -656,7 +656,7 @@ const RG={
   if(t&&t.fu){const i=R.tl.findIndex(x=>x.id===t.fu[0]),j=R.ch.findIndex(x=>x.id===t.fu[1]);if(i<0||j<0)return false;const e=edB(R.tl[i].e,R.ch[j].e);R.tl[i]=RG.tool(id,R);if(e)R.tl[i].e=e;R.ch.splice(j,1);return true;}return false;},
  /* ---- crates ---- */
  /* opts: {k:'ch'|'tl'|'sd'|'coin'|'fu', id, n}. kind = a shop crate of one kind. then = the screen that follows (shop or hub) */
- crate(R,tier,then,kind,lgAll){const w=RG.fwW(R,RG.miss(R)),lg=lgAll?1:kind==='ch'?CRL:kind?0:T0(tier),big=!kind&&tier!=='wood'&&R.tg.boss?2:0,T=CRT[tier],n=3+R.up.crowbar+big,o=[],fu=tier==='wood'&&!kind&&R.jarId!=='graft'?[]:RG.fusable(R).filter(f=>!kind||RG.fuK(f).includes(kind));if(fu.length)o.push({k:'fu',id:fu[rint(fu.length)].id});
+ crate(R,tier,then,kind,lgAll){const w=RG.fwW(R,RG.miss(R)),lg=lgAll?1:kind==='ch'?CRL:kind?0:T0(tier),big=!kind&&tier!=='wood'&&R.tg.boss?2:0,T=CRT[tier],n=3+R.up.crowbar+big,o=[],fu=(kind||tier==='wood')&&R.jarId!=='graft'?[]:RG.fusable(R).filter(f=>!kind||RG.fuK(f).includes(kind));if(fu.length)o.push({k:'fu',id:fu[rint(fu.length)].id});
   const fz=RG.fz(R),all=Object.keys(CH).filter(k=>!CH[k].fu&&!fz.has(k)&&!CH[k].o&&!CH[k].dev&&!PF.lk('ch.'+k)&&!R.ch.some(c=>c.id===k)&&RG.rq(R,CH[k].req)),chs=all.filter(k=>CH[k].r<3),lgs=all.filter(k=>CH[k].r===4),tls=Object.keys(TL).filter(k=>!TL[k].fu&&!fz.has(k)&&!PF.lk('tl.'+k)&&!R.tl.some(t=>t.id===k)&&RG.rq(R,TL[k].req)),sds=RG.sizes(R);let coin=0;
   for(let g=0;o.length<n&&g<60;g++){const r=Math.random(),k=kind||(r<.4?'ch':r<.6?'tl':r<.9?'sd':'coin');
    if(k==='ch'&&lgs.length&&lg&&!o.some(x=>x.lg)&&Math.random()<lg)o.push({k,id:lgs[rint(lgs.length)],lg:1});
