@@ -248,13 +248,13 @@ function thaw(f){f.frz=0;if(f.sp==='ice'){f.dead=1;burst(f.x,f.y,'#bfefff',16,38
   /* The Gambler's slot (v1.121, the user's ask: an actual slot machine, 80% bad): every 5th drop (4th in phase 2) it pulls its lever; the reels stop 1.25 s later and the result lands */
   const SLW=[['skull',30],['bust',25],['lemon',25],['cherry',14],['seven',6]];
   function slGo(){let u=Math.random()*100,k='skull';for(const[id,w]of SLW){if(u<w){k=id;break;}u-=w;}slS={t:1.25,k};slN++;slK=k;snd('roll');if(fx)fx.ev('slot',{k});}
-  function slDo(){const k=slS.k,slS0=slS;slS=null;if(done||over)return;const y=line+40*K;
+  function slDo(){const k=slS.k,slS0=slS;slS=null;if(done||over)return;const y=line+(bot-line)*.3;
    if(k==='rock'){add({x:slS0.x,y:line+slS0.r+4,vx:0,vy:120*K,l:4,age:0,a:0,sp:'stone',lit:1,safe:1});grace=Math.max(grace,2.5);snd('land',10);return;} /* the rock it spat lands 0.4 s after the reels stop */
-   if(k==='skull'){const r=rad(4);let bx=W/2,bh=1e9;for(let i=0;i<13;i++){const x=L+r+(Rw-L-2*r)*i/12;let h=bot;for(const f of fr)if(!f.dead&&Math.abs(f.x-x)<rad(f.l)+r*.8)h=Math.min(h,f.y-rad(f.l));if(bot-h<bh){bh=bot-h;bx=x;}}slS={t:.4,k:'rock',x:bx,r};floatTxt('Skulls! A rock',W/2,y,'#8f8a99',20);snd('boom');if(fx)fx.ev('slotd',{k,x:bx,y:line+r+4,r});return;}
-   if(k==='bust'){dl=Math.max(1,dl-2);floatTxt('Bust! 2 drops lost',W/2,y,'#e63946',20);snd('nope');}
-   else if(k==='lemon'){slH=3;floatTxt('Lemons! 3 merges score half',W/2,y,'#c9a200',20);snd('nope');}
-   else if(k==='cherry'){slG=Math.max(slG,1);floatTxt('Cherries! Next fruit gold',W/2,y,'#e09600',20);snd('coin');}
-   else{slG=Math.max(slG,2);ro.coins+=3;floatTxt('Jackpot! +3 coins, 2 gold fruit',W/2,y,'#e09600',22);snd('coin');snd('legend');}
+   if(k==='skull'){const r=rad(4);let bx=W/2,bh=1e9;for(let i=0;i<13;i++){const x=L+r+(Rw-L-2*r)*i/12;let h=bot;for(const f of fr)if(!f.dead&&Math.abs(f.x-x)<rad(f.l)+r*.8)h=Math.min(h,f.y-rad(f.l));if(bot-h<bh){bh=bot-h;bx=x;}}slS={t:.4,k:'rock',x:bx,r};slotPop(W/2,y,'Rock!','A rock drops in');snd('boom');if(fx)fx.ev('slotd',{k,x:bx,y:line+r+4,r});return;}
+   if(k==='bust'){dl=Math.max(1,dl-2);slotPop(W/2,y,'Bust!','-2 drops');snd('nope');}
+   else if(k==='lemon'){slH=3;slotPop(W/2,y,'Lemons!','Next 3 merges score half');snd('nope');}
+   else if(k==='cherry'){slG=Math.max(slG,1);slotPop(W/2,y,'Cherries!','Next fruit is gold',1);snd('coin');}
+   else{slG=Math.max(slG,2);ro.coins+=3;slotPop(W/2,y,'Jackpot!','+3 coins and 2 gold fruit',1);snd('coin');snd('legend');}
    if(fx)fx.ev('slotd',{k});}
   function tarGo(){const el=fr.filter(trOk).sort((a,b)=>a.y-b.y).slice(0,4);if(!el.length)return;const f=el[rint(el.length)];tarS={t:.9,f,x:f.x,y:f.y};snd('slip');if(fx)fx.ev('tar',{x:f.x,y:f.y,r:rad(f.l),f});}
   /* The Mirror's swap (v1.110, the user's pick: a clown dashes across laughing and swaps two fruits on opposite sides, like mirror images): every 6th drop (4th in phase 2) on a boss jar it picks a left and a right fruit close to mirror places and within 3 sizes of each other, the scene's clown runs over them and 0.62 s later they trade places; a contract's Looking Glass only flips the aim */

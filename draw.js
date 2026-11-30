@@ -70,6 +70,7 @@ const FLOAT=[];
 function floatTxt(s,x,y,col='#ffffff',sz=18){FLOAT.push({s,x,y,t:1.1,T:1.1,sc:sz/9,top:lerpC(col,'#ffffff',.6),bot:col,out:'#2a1a3a',up:36});}
 /* Level Up! (v1.43): a pet levelled. Pops in with an overshoot, wobbles 15 degrees side to side, then zooms out. Green with a black outline, the pet and level under it */
 function lvlUp(x,y,sub){FLOAT.push({s:'Level Up!',x,y,t:1.8,T:1.8,sc:4.2,top:'#d8ffb0',bot:'#3fae2a',out:'#000000',up:0,lu:1,sub});}
+function slotPop(x,y,s,sub,good){const a=good?['#fff6b8','#e09600']:['#ffd6d6','#c41e3a'];FLOAT.push({s,x,y:Math.max(40,y),t:1.6,T:1.6,sc:3.4,top:a[0],bot:a[1],out:'#000000',up:0,lu:1,sub,st:a[0],sb:a[1]});} /* The Gambler's slot (v1.123, the user's ask): the result pops mid jar like Level Up, red for bad, gold for good */
 function shotPop(x,y,s,sub){FLOAT.push({s,x,y:Math.max(40,y),t:1.4,T:1.4,sc:3.2,top:'#d6fff9',bot:'#1f9c90',out:'#000000',up:0,lu:1,sub,st:'#d6fff9',sb:'#1f9c90'});} /* Slingshot shots (v1.72): the Level Up pop in teal, mid jar, clear of the merge's points */
 /* points, damage-number style. tier 0 to 2 picks size and colour, sub is a smaller line underneath (the Mult) */
 /* overkill flames (v1.73.1): pixel columns ps wide on baseline y across w, for r = how far past the target (0.5 = 50% over). Height grows with r (cap at r 4), colour bands red, orange, yellow, then a white core from r 1 and a blue-white core from r 3, embers from r 0.25, a slow wave from r 1. Flicker steps at 10 fps, still under reduced motion */
