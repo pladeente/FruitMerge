@@ -300,18 +300,20 @@ const STAKES=['The normal game.','Every jar pays 1 coin less.','Every target is 
 /* Starting jars. Each is a loadout with a twist. All but the first are opened by awards (jar.id in LOCK). The twists are read by id in RG. */
 const JARS={
  classic:{n:'Classic Jar',d:'Swap, Shake and 4 coins. No twist.'},
- piggy:{n:'Piggy Jar',d:'Start with 12 coins. Interest can pay 2 more coins per jar. Every jar pays 1 coin less.'},
- tall:{n:'Deep Jar',d:'+4 drops in every jar. Every target is 15% higher.'},
- wide:{n:'Charm Jar',d:'+1 charm slot. You start with Swap only and hold 1 tool fewer.'},
- kit:{n:'Tool Kit',d:'Start with 3 tools and 3 tool slots. 1 charm slot fewer.'},
+ piggy:{n:'Piggy Jar',d:'Start with 12 coins. Interest can pay 2 more coins per jar. Every jar pays 1 coin less. Money charms turn up more often.'},
+ tall:{n:'Deep Jar',d:'+4 drops in every jar. Charms that grow through a jar turn up more often.'},
+ wide:{n:'Charm Jar',d:'+1 charm slot. You start with Swap only and hold 1 tool fewer. Charms that count your charms turn up more often.'},
+ kit:{n:'Tool Kit',d:'Start with 3 tools and 3 tool slots. 1 charm slot fewer. Tool charms turn up more often.'},
  bare:{n:'Crate Jar',d:'The shop sells no charms. Every jar you clear drops a wooden crate.'},
  /* v1.55: jars that change how a jar plays. The engine reads the jar from cfg.jk (JK) */
- see:{n:'Seesaw Jar',d:'The jar leans towards its heavier side and every fruit slides that way. +3 drops in every jar. Merges made while it is level score ×1.5.'},
- clock:{n:'Clockwork Jar',d:'No drop count: each jar runs on a clock, 2.5 seconds for every drop it would have had (60 seconds for 24). The held fruit drops by itself after 2 seconds. Time left pays like unused drops.'},
- giant:{n:'Giant Jar',d:'Drops are Grapes, Lemons and Oranges, never Cherries or Strawberries. The jar is 25% wider. Every target is 50% higher.'},
- moon:{n:'Moon Jar',d:'Half gravity: fruit fall slowly and bounce higher. You start with Swap and Slingshot.'},
- hour:{n:'Hourglass Jar',d:'The walls pinch in halfway down. A Pineapple (8) or bigger can not fit through the neck. +1 Orchard slot.'}
+ see:{n:'Seesaw Jar',d:'The jar leans towards its heavier side and every fruit slides that way. +3 drops in every jar. Merges made while it is level score ×1.5. Position charms turn up more often.'},
+ clock:{n:'Clockwork Jar',d:'No drop count: each jar runs on a clock, 2.5 seconds for every drop it would have had (60 seconds for 24). The held fruit drops by itself after 2 seconds. Time left pays like unused drops. Speed and combo charms turn up more often.'},
+ giant:{n:'Giant Jar',d:'Drops are Grapes, Lemons and Oranges, never Cherries or Strawberries. The jar is 25% wider. Every target is 50% higher. Big fruit charms turn up more often.'},
+ moon:{n:'Moon Jar',d:'Half gravity: fruit fall slowly and bounce higher. You start with Swap and Slingshot. Throwing charms turn up more often.'},
+ hour:{n:'Hourglass Jar',d:'The walls pinch in halfway down. A Pineapple (8) or bigger can not fit through the neck. +1 Orchard slot. Small fruit charms turn up more often.'}
 };
+/* v1.124: jar tilt. Charms and Orchard items in a jar's theme weigh JTW within their rarity in the shop and crates (RG.fwW). Steering towards a fusion's missing half is capped at FWC. GJQ = the Giant Jar's target multiplier */
+const JTW=1.5,FWC=4,GJQ=1.5,JT={piggy:['scratch','piggy','coupon','wallet','bank','gold','pdirt','tjar','lchange','cint','spender','truffle','tpunch','mtree'],tall:['hot','crumbs','hoard','demo','droll','rfire','zest','pit','medley','hall'],wide:['ribbon','crew','graft','root'],kit:['juggle','spark','show','drive','crowd','encore','battery','dynamo','recyc','tsmith','jstart','tremor','linger','fright','kindl','csq','sbush'],see:['wall','low','cstage','fshow','balc','wire','ball'],clock:['quick','rfire','chain','metro','cresc','knock','fin','droll','dom','glade'],giant:['heavy','oak','fever','bbrk','ball','sky','lslide','gold','cider','tiki','tpunch','tbrz','gourd','hothouse'],moon:['trick','ricochet','curve','pinball','lob','bull','wsock','rubber'],hour:['fry','pip','bite','crumbs','nurs','psq','gberry','kindl','orch','picker','bbowl','corch','srain','berry']};
 /* Bosses. d = the rule, d2 = what phase 2 adds (at half the target), min = first depth it can show up at, q = score target multiplier,
    fin = a final boss, only met at depth 8 and every 8th depth after. Every rule is a flag in makeGame's B, worth 1 in phase 1 and 2 in phase 2. */
 const BOSS={
@@ -518,7 +520,7 @@ const RG={
  /* nd = how many depths (v1.73: 4 for the short daily run, R.nd; missing = DEPTHS). RG.ed = the normal depth a depth counts as for boss min depths and the shop's seed sizes */
  nd:R=>R.nd||DEPTHS,ed:(R,d=R.depth)=>R.nd?d*2:d,
  new(jar='classic',stake=1,nd=0){const pool=Object.keys(BOSS).filter(k=>!BOSS[k].fin),bs=[];for(let d=1;d<(nd||DEPTHS);d++){const c=pool.filter(k=>BOSS[k].min<=(nd?d*2:d)&&!bs.includes(k));bs.push(c[rint(c.length)]);}bs.push(RG.fin());
-  const tl=[RG.tool('swap')];if(jar!=='wide')tl.push(RG.tool(jar==='moon'?'sling':'shake'));if(jar==='kit'){const k=Object.keys(TL).filter(k=>!TL[k].fu&&!PF.lk('tl.'+k)&&k!=='swap'&&k!=='shake');tl.push(RG.tool(k[rint(k.length)]));}
+  const tl=[RG.tool('swap')];if(jar!=='wide')tl.push(RG.tool(jar==='moon'?'sling':'shake'));if(jar==='kit'){const k=Object.keys(TL).filter(k=>!TL[k].fu&&!PF.lk('tl.'+k)&&k!=='swap'&&k!=='shake');tl.push(RG.tool(k[rint(k.length)]));}tl.forEach(t=>t.s=1); /* s = a starting tool: it never steers the shop towards its fusion (v1.124) */
   return{v:RV,jarId:jar,stake,depth:1,jar:0,coins:(jar==='piggy'?12:4)*(nd?2:1),...(nd?{nd}:{}),total:0,ch:[],or:[],tl,up:Object.fromEntries(Object.keys(UPG).map(k=>[k,0])),sd:Array(11).fill(0),bs,ms:{},bq:{},bx:{},off:0,shop:null,crate:null,ct:null,sk:null,tg:{},fw:{},pile:[],at:'hub',won:0,st:{},jst:{}};},
  /* the highest stake the player may pick: one above the best they have won on, with any jar */
  stakeMax:(jar='classic')=>Math.min(STAKES.length,1+((PF.d||PF.load()).stakes[jar]||0)), /* per jar: one above the best Ripeness won with that jar */
@@ -571,7 +573,7 @@ const RG={
  cs:R=>RG.has(R,'bite')||RG.has(R,'snack')?1:0,
  bt:(R,b,k)=>b==='collect'&&RG.cs(R)?(k==='d'?`The jar only clears once you have also made ${fna(6-RG.cs(R))}.`:`If you have not made it yet, it must now be ${fna(7-RG.cs(R))}.`):BOSS[b][k],
  jarCfg(R,j=R.jar){const d=R.depth,b=j===2?RG.boss(R):j===1?RG.mid(R,d):null,bd=b&&BOSS[b],rules=b?RG.rules(R,b,d):[],sc=R.nd?(d<=R.nd?RSCH[d-1]:RSCH[R.nd-1]*Math.pow(RSCX*RSCX,d-R.nd)):d<=DEPTHS?RSC[d-1]:RSC[DEPTHS-1]*Math.pow(RSCX,d-DEPTHS),J=R.jarId,now=j===R.jar,ct=now&&!b&&R.ct&&R.ct.on?CT[R.ct.id]:null; /* ct = the contract signed for this jar */
-  const fl=RG.has(R,'flag'),quota=nice(RQ[j]*sc*RG.bq(b,rules)*(b&&fl?CH.flag.q:1)*(R.stake>=3?1.25:1)*(J==='tall'?1.15:J==='giant'?1.5:1)*(ct&&ct.q||1));let drops=RDROPS+R.up.can*2+(RG.has(R,'bag')?5:0)-(rules.includes('hour')?6:0)+(J==='tall'?4:J==='see'?3:0)-(R.stake>=4?3:0)-(ct&&ct.dr||0)+(now&&R.tg.drops?6:0);if(b==='reaper')drops=Math.ceil(drops/2);drops=Math.max(8,drops);if(ct&&ct.r)rules.push(ct.r);
+  const fl=RG.has(R,'flag'),quota=nice(RQ[j]*sc*RG.bq(b,rules)*(b&&fl?CH.flag.q:1)*(R.stake>=3?1.25:1)*(J==='giant'?GJQ:1)*(ct&&ct.q||1));let drops=RDROPS+R.up.can*2+(RG.has(R,'bag')?5:0)-(rules.includes('hour')?6:0)+(J==='tall'?4:J==='see'?3:0)-(R.stake>=4?3:0)-(ct&&ct.dr||0)+(now&&R.tg.drops?6:0);if(b==='reaper')drops=Math.ceil(drops/2);drops=Math.max(8,drops);if(ct&&ct.r)rules.push(ct.r);
   const cr0=j===2?(d%(R.nd?2:4)===0?'melon':'gold'):b||J==='bare'?'wood':'',cs=j===2&&!fl?RG.curse(R,d):null; /* White Flag: no curses */
   const p2=j===2&&!RG.has(R,'flag'); /* White Flag: no phase 2 */
   return{quota,drops,boss:b,rules,en:cs?cs[0]:ct&&ct.cu||'',de:cs?cs[1]:'',fam:cs?cs[2]:ct&&R.ct.f!=null?R.ct.f:'',ct:ct?R.ct.id:'',fz:ct&&ct.fz||0,p2,p2s:p2&&R.stake>=8,crate:ct&&ct.pay[0]==='cr'?(cr0?'gold':'wood'):cr0,pay:Math.max(1,RPAY[j]+(b&&j<2?2:0)-(R.stake>=2?1:0)-(J==='piggy'?1:0)),tag:`D${d} · ${bd?bd.n:'Jar '+(j+1)+'/3'}`,name:bd?bd.n:`Depth ${d} · Jar ${j+1}`,ic:b?icn(b):null,
@@ -619,10 +621,10 @@ const RG={
   const take=RG.pick,sizes=RG.sizes(R);
   const S={ch,or:RG.orPick(R,1,[],w),cr:Object.keys(CRP)[rint(3)],tl:RG.pickW(Object.keys(TL).filter(k=>!TL[k].fu&&!fz.has(k)&&!PF.lk('tl.'+k)&&!R.tl.some(o=>o.id===k)&&RG.rq(R,TL[k].req)),2,w),up:RG.pickW(Object.keys(UPG).filter(k=>RG.upOk(R,k)),2+R.up.cata,k=>UPW[UPG[k].r||0]),sd:take(sizes,2+R.up.seedbag),rr:0,ed:{}};for(const k of ['ch','or','tl'])(S[k]||[]).forEach((id,i)=>{const e=id&&edR();if(e)S.ed[k+i]=e;});if(!R.fw)R.fw={};for(const k in R.fw)if(!m.has(k))delete R.fw[k];for(const k of m)R.fw[k]=S.ch.includes(k)||S.or.includes(k)||S.tl.includes(k)?0:(R.fw[k]||0)+1;return S;},
  /* steering to fusions (v1.35): while the run holds one half of a fusion, the missing half weighs 2 in the shop and in crates, +1 for every shop that has not shown it (R.fw), back to 2 once it shows. Rarity is rolled first, so it only wins within its rarity */
- miss(R){const m=new Set(),hasT=id=>R.tl.some(t=>t.id===id),hold=id=>CH[id]?!!RG.has(R,id):hasT(id);for(const D of[CH,TL])for(const id in D){const f=D[id].fu;if(!f||PF.lk('fu.'+id)||hold(id))continue;const a=hold(f[0]),b=hold(f[1]);if(a!==b)m.add(a?f[1]:f[0]);}return m;},
+ miss(R){const m=new Set(),hasT=id=>R.tl.some(t=>t.id===id&&!t.s),hold=id=>CH[id]?!!RG.has(R,id):hasT(id);for(const D of[CH,TL])for(const id in D){const f=D[id].fu;if(!f||PF.lk('fu.'+id)||hold(id))continue;const a=hold(f[0]),b=hold(f[1]);if(a!==b)m.add(a?f[1]:f[0]);}return m;},
  /* halves of the fusions the run holds: never offered again (v1.58.2), so a fused piece can not be held twice. v1.58.3: a half comes back while it would make another fusion (the run holds that fusion's other half, not the fusion) */
  fz(R){const z=new Set(),hold=id=>CH[id]?!!RG.has(R,id):R.tl.some(t=>t.id===id);for(const o of[...R.ch,...R.or])for(const h of CH[o.id].fu||[])z.add(h);for(const t of R.tl)for(const h of TL[t.id].fu||[])z.add(h);for(const D of[CH,TL])for(const id in D){const f=D[id].fu;if(!f||PF.lk('fu.'+id)||hold(id))continue;if(z.has(f[0])&&hold(f[1]))z.delete(f[0]);if(z.has(f[1])&&hold(f[0]))z.delete(f[1]);}return z;},
- fwW:(R,m)=>k=>m.has(k)?2+((R.fw||{})[k]||0):1,
+ fwW:(R,m)=>k=>(m.has(k)?Math.min(FWC,2+((R.fw||{})[k]||0)):1)*((JT[R.jarId]||[]).includes(k)?JTW:1), /* steering capped at FWC, times the jar's tilt */
  /* n Orchard items the run does not hold, rarity rolled like the charms (70/26/4, Good Taste shifts it) */
  orPick(R,n,not=[],w=()=>1){const o=[],tt=R.up.taste,fz=RG.fz(R);for(let i=0;i<n;i++){const left=Object.keys(CH).filter(k=>CH[k].o&&!CH[k].fu&&!CH[k].dev&&!PF.lk('ch.'+k)&&!RG.has(R,k)&&!fz.has(k)&&!o.includes(k)&&!not.includes(k));if(!left.length)break;const r=Math.random(),rar=r<.55-.075*tt?0:r<.96-.03*tt?1:2,c=left.filter(k=>CH[k].r===rar),from=c.length?c:left;o.push(RG.pickW(from,1,w)[0]);}return o;},
  pick(a,n){const o=[];while(o.length<n&&a.length)o.push(a.splice(rint(a.length),1)[0]);return o;},

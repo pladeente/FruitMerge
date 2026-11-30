@@ -759,7 +759,7 @@ Built: the hidden weight as below (rarity is rolled first, the weight only acts 
 Bot, buyer B (now also buying Grafter and Rootstock), Ripeness 1, 400 runs: v1.34 23.0% wins, depth 7.22, 0.69 fusions made a run; v1.35 27.0% wins, depth 7.13, 1.01 fusions a run. The win rate moved within noise, the fusion count by about half.
 
 Goal: stop "drop this for a rare". Recipes stay hidden until both halves are held.
-- Hidden weight (user accepted it on 15 Nov, was turned down before): while one half is held, the missing half's shop and crate weight starts at ×2 and gains +1 per shop it fails to show, resetting when it shows. Soft pity in place of a hard guarantee.
+- Hidden weight (user accepted it on 15 Nov, was turned down before): while one half is held, the missing half's shop and crate weight starts at ×2 and gains +1 per shop it fails to show, resetting when it shows. Soft pity in place of a hard guarantee. Since v1.124 it is capped at ×4 and starting tools never count as a held half (see Rules, jars and fusions plan).
 - Fusions should beat any rare on the power budget, so holding a half is a real bet.
 - Found recipes stay in the Almanac. In later runs their halves carry a small mark in the shop. Undiscovered ones stay hidden.
 - Fusion payoff charms: Grafter (+3 Mult per fusion held), Rootstock (making a fusion gives a random seed level).
@@ -937,6 +937,29 @@ The user's ask: jars that genuinely change how a jar plays, with a challenge, op
 Builds: Seesaw favours placement and position charms (Wallflower, Low Tide, Centre Stage). Clockwork favours combo and Rapid Fire, and hurts Slow Cook. Giant kills the small-fruit build and feeds big fruit (Trellis, Old Oak, Skyline). Moon is the throwing jar (Trick Shot, Ricochet, Pinball, Curveball). Hourglass splits the jar in two rooms, so the Hedgehog and the over-the-line tools (Harvest, Phoenix) matter more.
 
 Not measured: the upsides are first guesses. Run the bot on each before judging them; Giant's ×1.5 targets are the likeliest to be off.
+
+Measured (v1.124, bot aiming each fruit at the highest match, depth 1, no items, 40 jars each): Classic 191 against a target of 100, Giant 318 against 150, Deep (with no target penalty) 227 against 100. Giant's bigger fruit score 1.66 times as much, so its ×1.5 target is a little generous, not a penalty: kept. Deep's old ×1.15 made it even with Classic; without it Deep is about 19% easier per jar, the starter-deck pattern (a plain upside), the user's call to remove jar penalties.
+
+## Rules, jars and fusions plan (agreed 30 Nov, v1.124 on)
+
+The user's read: the game still feels dry, the same items seem to keep turning up, and jars only make a run harder where Balatro's decks change how you play.
+
+Findings: the shop is uniform within a rarity (70% common, 56 commons), so the repetition is mostly in kind, not in id: about 115 of the 155 charms are "condition, then points or Mult", and most of the 49 fusions are their halves with bigger numbers (about 10 add a behaviour: Fondue, Big Bang, Cluster Bomb, Sharpshooter's Magnet, Zen Garden, Gold Digger...). Steering did repeat items: starting tools counted as halves, so Classic's Swap pushed Juggler (Sleight of Hand) at nearly every run, and a fusion is never sold, so the run was funnelled the same way every time.
+
+Decisions (the user's picks):
+- Steering only for halves the player chose (bought or picked from a crate). Starting tools carry `s:1` and never steer. The steering weight is capped at `FWC`=4. Crates still offer a ready fusion first.
+- Jars are trade-offs, never a difficulty step (Ripeness is the difficulty). Each jar has one rule bend that points at builds without forcing them.
+- Jar tilt: the items in a jar's theme (`JT`) weigh `JTW`=1.5 within their rarity in the shop and crates. Mild on purpose: every run still sees the whole pool.
+- Every new or reworked charm and fusion gets a scene in the jar to the animation standard in `CLAUDE.md` (the user's rule: like the rest).
+
+Order of work, one step at a time, the bot after each:
+1. (v1.124, done) Remove the jar target penalties (Deep), steering on chosen halves only with a cap, the jar tilt for all 11 jars.
+2. Four new jars, each a rule bend. Candidates: Greenhouse (start with 2 Orchard items, +2 Orchard slots, 1 charm slot fewer), Kennel (start with a level 3 pet, pets level twice as fast, 1 charm slot fewer), Quarry (every 6th drop a rock, rocks score when cleared), Jester (every 8th fruit a full-points Wildcard, Next hidden), Relay (combos last 2 s, merges outside a combo score half), Market (2 more charm slots in the shop, rerolls cost 1, no unused-drops pay), Graft (crates always offer a fusion, the first fusion each run takes no slot), Blender (points and Mult are averaged before they multiply). Each needs an award to open it, a title, a jar tilt and a look in the jar.
+3. Fusions get rule bends, about 8 a batch: each keeps its halves' effect and adds one behaviour only the pair justifies (Grand Finale: the merges of a combo that ends score again at half; Four-Leaf Clover: a failed chance makes the next one certain; Still Water: fruit in the bottom third do not roll; Melon Mania: the first Watermelon each jar stays until merges touching it have scored ×2...). Each gets its own fused scene.
+4. 10 to 15 new charms on verbs the pool lacks: retrigger (a merge scores twice), a looser merge rule (sizes one apart merge), growth carried on the fruit itself, destroy a neighbouring charm to grow, a different score formula. Each with its scene.
+5. Rework the plain number commons over time (not cut: the overlap is on purpose).
+
+Jar tilt themes (v1.124): Piggy money, Deep charms that grow through a jar, Charm Jar charms that count charms, Tool Kit tool charms, Seesaw position, Clockwork speed and combo, Giant big fruit, Moon throwing, Hourglass small fruit. Classic and Crate have none. The throwing charms need the Slingshot (`req`), so on the Moon Jar they are about 9% of the shelf against 2% on Classic.
 
 
 ## Slingshot pull-back (v1.55.2 and v1.55.3)
