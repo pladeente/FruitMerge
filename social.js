@@ -58,7 +58,7 @@ function pruH(u,hd='Current run'){if(!u||typeof u!=='object')return '';const J=J
 /* a friend's item ({id, e, v} from pItP) as a card: name, kind, rarity, edition, text with its grown value */
 const itC=o=>(CH[o.id]?'r'+CH[o.id].r:TL[o.id].fu?'r3':'tl')+edc(o);
 function itH(o){const c=CH[o.id],d=c||TL[o.id];if(!d)return '';const k=c?(c.o?orC+' ':'')+chip(c.r):d.fu?chip(3):'<small class="chip">Tool</small>',lv=c&&c.live?(c.live==='x'?` <b>Now ×${num((c.x0||1)+o.v)}.</b>`:` <b>Now +${num(o.v)}.</b>`):'';
- return `<div class="th">${tile(o.id,itC(o))}<div><b>${d.n}</b><br>${k}${edT(o.e)}</div></div><p>${d.d}${lv}${edD(o.e)}</p>`;}
+ return `<div class="th">${tile(o.id,itC(o))}<div><b>${d.n}</b><br>${k}${edT(o.e)}</div></div><p>${kwH(d.d)}${lv}${edD(o.e)}</p>`;}
 /* Friends (v1.57.3): who is online and their Rogue runs, from the i screen in a jar (tab fr) or the Friends button on Run info between jars (sofr, Back = sofb). Items open itH cards (sopx). beat() refreshes the list while it is up */
 function frTab(){if(!soOk())return rgInfo();const m=show(`${iOn()?iHead():bOn()?bHead():'<button class="xb" data-a="sofb" aria-label="Close">×</button>'}<h3>Friends</h3><ul class="it frl frx" id="frx"><li><div>Loading…</div></li></ul><p class="tg">Tap an item to see what it does. Add friends from Profile on the main menu.</p>${iOn()?iFoot():bOn()?bFoot:'<button class="go alt" data-a="sofb">Back</button>'}`);frFill(m,1);}
 function frFill(m,fresh){frGet(fresh).then(L=>{const l=m.querySelector('#frx');if(!l||!l.isConnected)return;const A=[...L].sort((a,b)=>onl(b.p)-onl(a.p)||((b.p&&b.p.on)||0)-((a.p&&a.p.on)||0));

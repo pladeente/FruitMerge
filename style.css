@@ -306,3 +306,4 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 #hd .slot.e{background:#ffffff24;box-shadow:inset 0 0 0 2px #6b5a85}
 /* v1.107, the user's ask: shorter tool buttons, and the drops bar sits flush on the jar's floor (v1.107.1, the user's correction: the drops bar row starts where the stage ends, the top of the dark band, and never covers the jar: margin-top -8px cancels the flex gap; fit() reads it from #pw) */
 .tlb{padding:3px 2px;gap:0}.tlb b .px{width:24px;height:24px}
+.kw{color:var(--k);text-decoration:none} /* v1.136.1 item keywords in colour (the user: underlines looked messy) */
