@@ -98,7 +98,7 @@ Rogue mode is a full roguelite: charms, tools, fusions, seeds, crates, bosses wi
 - Charm animations: `rgPulse(ids)` plays the charm's entry in `ANIM` (a CSS move `m-<name>` on the header icon, plus particles from `slotFx`). In the jar, `jfx(ids, merge)` in `makeGame` plays spot effects using `ring()` and `spray()`. Every new charm needs an `ANIM` entry.
 - Sounds are synthesised in `SFX`, played with `snd('name')`.
 - Font is Jersey 15, embedded as base64 in `font.css`. Never open that file.
-- In-game text is short, plain and literal. A description must say exactly what the item does, with numbers.
+- In-game text is short, plain and literal. A description must say exactly what the item does, with numbers. Never say what an item adds to or stacks with ("Adds to Hothouse", "Stacks with Berry Patch"): the player decides what to combine (the user, 1 Dec). No algebra either ("N").
 
 ## Architecture
 
