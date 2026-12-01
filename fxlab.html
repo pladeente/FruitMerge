@@ -233,6 +233,13 @@ D.push({id:'gsharp',ch:'sharp',tx:'<b>Sharpshooter</b>: every 4th drop is a Magn
  {id:'gcarn',ch:'carnival',tx:'<b>Carnival</b>: a Wildcard merge counts as every family; the merge that brings a combo to 3 families gets ×4. A big top and a Ferris wheel; fireworks on the ×4.',pile:()=>pile(45,MID),dur:6,x:'',lv:t=>({gcarn:{p:1,on:1}}),ev:[[3,c=>mg(c,.5,.75,'carnival')]]},
  {id:'gvolc',ch:'volcano',tx:'<b>Volcano</b> rebuilt: a towering volcano behind the jar, lava running further down its flanks towards every 5th drop\'s Boom, smoking more as its Mult grows; it erupts on a Boom.',pile:()=>pile(46,MID),dur:6,x:'',lv:t=>({volcano:{p:1,on:1,v:.4,sq:Math.floor(t/.8)}}),ev:[[4,c=>c.fx.ev('boom',{})]]});
 for(const id of['gsharp','ggdig','gfondue','gbang','gclus','gdeck','gcarn','gvolc'])META[id]=['fusion','1.131'];
+D.push({id:'gcit',ch:'citblast',tx:'<b>Citrus Blast</b>: a crate of lemon and orange grenades with a blast shield; a Boom sprays juice.',pile:()=>pile(47,MID),dur:5,x:'',lv:t=>({gcit:{p:1,on:1}}),ev:[[2,c=>c.fx.ev('boom',{})]]},
+ {id:'gknox',ch:'fknox',tx:'<b>Fort Knox</b>: a columned vault; gold bars stack on its steps with the gold fruit in the jar.',pile:()=>pile(48,MID),dur:5,x:'',lv:t=>({gknox:{p:1,on:1,g:Math.floor(t)}}),ev:[]},
+ {id:'gwshop',ch:'wshop',tx:'<b>Workshop</b>: a workbench and pegboard of tools, the grindstone throwing sparks.',pile:()=>pile(49,MID),dur:4,x:'',lv:t=>({gwshop:{p:1,on:1}}),ev:[]},
+ {id:'gccave',ch:'ccave',tx:'<b>Crystal Cave</b>: crystals glow brighter with every rock in the jar and flash when one cracks.',pile:()=>pile(50,MID),dur:5,x:'',lv:t=>({gccave:{p:1,on:1,r:Math.floor(t)}}),ev:[[3,c=>mg(c,.5,.75,'ccave')]]},
+ {id:'gcpult',ch:'cpult',tx:'<b>Catapult</b>: a wooden catapult on the rim swings its arm when a throw scores.',pile:()=>pile(51,MID),dur:4,x:'',lv:t=>({gcpult:{p:1,on:1}}),ev:[[2,c=>mg(c,.5,.75,'cpult')]]},
+ {id:'gfort',ch:'fortune',tx:'<b>Fortune Teller</b>: a booth with a crystal ball swirling with the fruit to come.',pile:()=>pile(52,MID),dur:4,x:'',lv:t=>({gfort:{p:1,on:1}}),ev:[]});
+for(const id of['gcit','gknox','gwshop','gccave','gcpult','gfort'])META[id]=['fusion','1.131'];
 for(const id of['fzsnack','fzbfly','fzzoo','fzfrenzy','fzhunter','fzmarm','fzghand'])META[id]=['fusion','1.131'];
 
 for(const id of['fzgoose','fzmint','fzhead','fzmar','fzivy','fzsky','fzplay','fzaval'])META[id]=['fusion','1.130'];

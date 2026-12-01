@@ -4803,3 +4803,50 @@ Object.assign(FXS,{
     return o.m;});c.restore();}}
 });
 Object.assign(FXH,{sharp:['gsharp'],gdig:['ggdig'],fondue:['gfondue'],bigbang:['gbang'],cluster:['gclus'],fdeck:['gdeck'],carnival:['gcarn']});
+Object.assign(FXS,{
+ /* Citrus Blast: a crate of lemon and orange grenades, pins out, with a striped blast shield; a Boom sprays juice and peel */
+ gcit:{x(g){return fxBX('gcit',.12,26,g);},
+  ev(s,n,o,A,g){if(n!=='boom'||s.p<=0)return;const Q=fxBP(g),x=FXS.gcit.x(g),y=fxRim(g)-10*Q;A.burst(x,y,['#ffd43b','#fb8500','#fff6b8','#7bc950'],22,{v:180,g:380,T:.9,ly:1,w:10*Q});fxWd(A,x,y-10*Q,'ZEST!','#e09600',{sz:20,T:.8});},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.gcit.x(g),y=fq(fxRim(g),Q),fz=RMO?0:fst(t,8)%2;c.save();c.globalAlpha=s.p;
+   fzC(c,'CT'+fz,x,y,Q,()=>{const o=gpN(),Wd=GPR.wood;o.r(-11,-6,23,6,(i,j)=>j===-6?Wd[3]:(i+11)%4===0?Wd[0]:Wd[2]);o.r(-6,-4,13,2,(i,j)=>'#fff6e0');o.s(-4,-3,'#e8590c').s(-2,-3,'#ffd43b').s(0,-3,'#e8590c').s(2,-3,'#ffd43b');
+    for(const[cx,cy,cl]of[[-7,-9,['#fff6b8','#ffd43b','#e09600']],[-2,-9,['#ffc08a','#fb8500','#c25a10']],[3,-9,['#fff6b8','#ffd43b','#e09600']],[8,-9,['#ffc08a','#fb8500','#c25a10']],[-4,-13,['#ffc08a','#fb8500','#c25a10']],[1,-13,['#fff6b8','#ffd43b','#e09600']],[6,-13,['#ffc08a','#fb8500','#c25a10']]]){o.e(cx,cy,2.3,2.1,(i,j)=>(i-cx+j-cy)<-1?cl[0]:(i-cx+j-cy)>1?cl[2]:cl[1]);o.s(cx,cy-3,'#5c5468');}
+    o.l(1,-16,3,-19,'#d9a066');o.s(4,-20,fz?'#ffd43b':'#fb8500');for(let j=-1;j>=-16;j--)o.s(13,j,(j>>1)%2?'#e63946':'#ffffff').s(14,j,(j>>1)%2?'#a3202c':'#d6d2dc');
+    return o.m;});c.restore();}},
+ /* Fort Knox: a vault with a columned facade and a bronze door; gold bars stack on its steps with every gold fruit in the jar */
+ gknox:{x(g){return fxBX('gknox',.32,32,g);},
+  hit(s,o,A,g){if(s.p<=0)return;const Q=fxBP(g),x=FXS.gknox.x(g),y=fxRim(g)-20*Q;fxStar(c0=null,0,0,1,0);},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.gknox.x(g),y=fq(fxRim(g),Q),gn=Math.min(6,s.l.g||0);c.save();c.globalAlpha=s.p;
+   fzC(c,'FK'+gn,x,y,Q,()=>{const o=gpN(),S=['#8f889b','#b4afbb','#d6d2dc','#ece8f2'],G=GPR.gold;o.r(-15,-3,31,3,(i,j)=>j===-3?S[3]:S[1]);o.r(-13,-5,27,2,S[2]);for(let k=0;k<5;k++){const i=-12+k*6;o.r(i,-18,2,13,(a,b)=>a===i?S[3]:S[1]);}o.r(-14,-20,29,2,S[2]);for(let k=0;k<=6;k++){const hw=15-k*2;o.r(-hw,-21-k,hw*2+1,1,k%2?S[2]:S[3]);}o.e(0,-24,2,1.5,G[2]);
+    o.r(-3,-15,7,10,(i,j)=>i===-3||i===3||j===-15?'#7a4a00':'#c98a00');o.e(0,-10,1.6,1.6,'#7a4a00');
+    for(let q=0;q<gn;q++){const i=-14+(q%3)*3+(q>2?20:0),j=-6-Math.floor((q%3)/3);o.r(i,-7-(q>=3?0:0),3,2,(a,b)=>b===-7?G[3]:G[2]);}
+    return o.m;});c.restore();}},
+ /* Workshop: a workbench under a pegboard of tools, a grindstone spinning sparks; every third tool use is free */
+ gwshop:{x(g){return fxBX('gwshop',.48,30,g);},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.gwshop.x(g),y=fq(fxRim(g),Q),gr=RMO?0:fst(t,10)%3;c.save();c.globalAlpha=s.p;
+   fzC(c,'WS'+gr,x,y,Q,()=>{const o=gpN(),Wd=GPR.wood,I=GPR.iron;o.r(-13,-8,27,2,(i,j)=>j===-8?Wd[3]:Wd[2]);for(const i of[-12,12])o.r(i,-6,2,6,Wd[1]);o.r(-12,-22,25,13,(i,j)=>(i+j)%3===0?'#c48a52':'#d9a066');for(let j=-21;j<=-10;j+=2)for(let i=-11;i<=11;i+=2)o.s(i,j,'#a9713a');
+    o.l(-9,-20,-9,-12,Wd[0]);o.r(-11,-21,5,2,I[2]);o.l(-3,-20,1,-12,I[2]);for(let j=-19;j<=-13;j+=2)o.s(-1+((j+19)>>1),j,I[3]);o.r(4,-20,2,7,I[1]);o.e(5,-21,2,1.5,I[2]);o.l(8,-20,10,-12,'#e63946');o.r(8,-20,3,2,I[2]);
+    o.e(8,-11,3,3,(i,j)=>Math.hypot(i-8,j+11)>2.2?I[3]:(Math.atan2(j+11,i-8)*2+gr)%2>1?I[1]:I[2]);o.r(7,-8,3,1,Wd[0]);
+    return o.m;});if(!RMO)for(let k=0;k<3;k++){const u=(t*2+k*.33)%1;fxR(c,x+(11+u*6)*Q,y-(11+u*u*4)*Q,Q,k%2?'#ffd43b':'#fb8500');}c.restore();}},
+ /* Crystal Cave: a cave mouth bristling with glowing crystals that brighten with every rock in the jar; a cracked rock makes them flash */
+ gccave:{x(g){return fxBX('gccave',.68,30,g);},
+  tick(s,g,dt){if(s.fl>0)s.fl-=dt;},hit(s){s.fl=.5;},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.gccave.x(g),y=fq(fxRim(g),Q),r=Math.min(4,s.l.r||0),fl=s.fl>0?1:0,tw=RMO?0:fst(t,3)%3;c.save();c.globalAlpha=s.p;
+   fzC(c,'CC'+r+'|'+fl+'|'+tw,x,y,Q,()=>{const o=gpN(),S=['#3b3542','#5c5468','#8f889b'];o.e(0,0,15,15,(i,j)=>j>0?null:(i*5+j*3+60)%9===0?S[0]:(i+j)%6===0?S[2]:S[1]);o.e(0,0,7,9,(i,j)=>j>0?null:'#1a1424');
+    const CR=[['#e3d4ff','#b388eb','#6b3fb0'],['#a9e4ff','#4cc9f0','#1f7fb0'],['#ffd6e0','#ff8fab','#c9184a']];for(const[cx,h,k]of[[-11,6,0],[-8,9,1],[-4,5,2],[5,7,0],[9,10,1],[12,5,2],[-2,4,1],[2,6,0]]){const cl=CR[k],lit=fl||((cx+tw)%3===0)||r>(k+1);for(let j=0;j<h;j++){const w=j<h-2?1:0;for(let i=-w;i<=w;i++)o.s(cx+i,-j,lit&&j===h-1?'#ffffff':i<0?cl[0]:i>0?cl[2]:cl[1]);}}
+    return o.m;});c.restore();}},
+ /* Catapult: a wooden catapult on the rim, its arm cocked with a fruit in the cup; it swings when a throw scores */
+ gcpult:{x(g){return fxBX('gcpult',.2,30,g);},
+  tick(s,g,dt){if(s.sw!=null){s.sw+=dt;if(s.sw>1)s.sw=null;}},hit(s){s.sw=0;},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.gcpult.x(g),y=fq(fxRim(g),Q),st=s.sw==null?0:s.sw<.15?2:s.sw<.6?1:0;c.save();c.globalAlpha=s.p;
+   fzC(c,'CP'+st,x,y,Q,()=>{const o=gpN(),Wd=GPR.wood,I=GPR.iron;o.r(-12,-4,25,2,(i,j)=>j===-4?Wd[3]:Wd[1]);for(const i of[-9,9])o.e(i,-1,2.5,2.5,(a,b)=>Math.hypot(a-i,b+1)>1.6?I[2]:Wd[2]);o.l(-4,-4,0,-12,Wd[2]);o.l(4,-4,0,-12,Wd[1]);o.e(0,-12,1.2,1.2,I[2]);
+    const an=[-.4,-1.35,-2.3][st],ex=Math.round(Math.cos(an)*13),ey=-12+Math.round(Math.sin(an)*13),bx=Math.round(-Math.cos(an)*4),by=-12-Math.round(Math.sin(an)*4);o.l(bx,by,ex,ey,Wd[3]);o.l(bx+1,by,ex+1,ey,Wd[1]);o.e(ex,ey,2,1.5,Wd[0]);if(st<2)o.e(ex,ey-2,1.6,1.6,'#e63946');o.r(bx-2,by,4,3,I[1]);
+    return o.m;});c.restore();}},
+ /* Fortune Teller: a fortune teller's booth, velvet drapes and a crystal ball swirling with the colours of the fruit to come */
+ gfort:{x(g){return fxBX('gfort',.9,24,g);},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.gfort.x(g),y=fq(fxRim(g),Q),sw=RMO?0:fst(t,5)%6;c.save();c.globalAlpha=s.p;
+   fzC(c,'FT'+sw,x,y,Q,()=>{const o=gpN(),G=GPR.gold;o.r(-10,-24,21,24,(i,j)=>'#2a1a3a');for(const sd of[-1,1])for(let j=-24;j<=-1;j++){const w=Math.round(4+Math.sin(j*.4)*1+(j>-8?2:0));for(let q=0;q<w;q++)o.s(sd<0?-10+q:10-q,j,q%2?'#6b3fb0':'#9b6be0');}o.r(-11,-26,23,3,(i,j)=>j===-26?G[3]:(i%3===0?'#ffd43b':'#9b6be0'));for(let i=-10;i<=10;i+=4)o.s(i,-23,'#ffd43b');
+    o.r(-6,-5,13,5,(i,j)=>j===-5?'#c9184a':'#9d0b3a');o.r(-2,-7,5,2,G[1]);const CL=['#e63946','#ff8fab','#ffd43b','#4cc9f0','#7bc950','#b388eb'];o.e(0,-11,4,4,(i,j)=>{const an=Math.atan2(j+11,i),d=Math.hypot(i,j+11);if(d<1.2)return '#ffffff';return (i+j+11)<-4?'#ffffff':CL[(Math.floor((an+Math.PI)/(Math.PI/3)+sw+d))%6];});
+    for(const[i,j]of[[-5,-18],[5,-20],[0,-21]])o.s(i,j,'#fff6b8');return o.m;});c.restore();}}
+});
+FXS.gknox.hit=function(){};
+Object.assign(FXH,{citblast:['gcit'],fknox:['gknox'],wshop:['gwshop'],ccave:['gccave'],cpult:['gcpult'],fortune:['gfort']});
