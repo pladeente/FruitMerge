@@ -326,10 +326,10 @@ function fxPP(c,g,pp,t,ly){const P=g.P;for(const q of pp){if((q.ly==null?1:q.ly)
  if(q.k==='sq'){c.fillStyle=FXP[q.col]||q.col;const s=(q.s||1)*P;c.fillRect(fq(x,P),fq(q.y,P),s,s);}else if(q.k==='spr')fxS(c,q.sp,x,q.y,q.P||P,{ay:.5,r:q.spin?Math.floor(q.t*q.spin)%4:q.r||0,fl:q.fl});else if(q.k==='star')fxStar(c,x,q.y,P,[0,1,2,3,2,1,0][Math.min(6,Math.floor(u*7))],q.col);else if(q.d)q.d(c,q,g,t,x);c.restore();}}
 const FXBD0=2.7,FXBD={ice:3.3,thief:3.1,stone:3.2,queen:3,miser:3,melon:2.9,mirror:3.2,wilt:3.6,collect:5,glut:3.7,hour:3.7,twins:3.3,storm:3.7,reaper:3.4,clock:3,tax:3.1,audit:3.3}; /* v1.107, the user's ask: how long each boss's defeat plays (s.dnt), measured in the game: the arena fades over 2.6 s, these run longer (The Collector's moths, The Glutton's fall...). A new or reworked boss with a longer defeat needs an entry */
 function fxNew(){const S={},pp=[];let t=0;
- const A={pp,S,g:null,F:[],SD:{},rim:{},fr:0,hf:{},fq:[],pops:[],get t(){return t},
+ const A={pp,S,g:null,F:[],SD:{},rim:{},bk:{},fr:0,hf:{},fq:[],pops:[],get t(){return t},
   add(q){q.t=0;q.vx=q.vx||0;q.vy=q.vy||0;q.ly=q.ly==null?1:q.ly;pp.push(q);return q;},
   burst(x,y,cols,n,o={}){for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=(o.v||120)*(.4+Math.random()*.8);A.add({k:'sq',x:x+(Math.random()-.5)*(o.w||0),y,vx:Math.cos(a)*v+(o.vx||0),vy:Math.sin(a)*v+(o.vy||0),g:o.g==null?300:o.g,T:o.T||(.5+Math.random()*.4),col:cols[k%cols.length],s:o.s||1,ly:o.ly,dr:o.dr});}},
-  tick(dt,g,lv){A.g=g;A.F=lv._f||[];A.SD=lv._sd||{};if(A.aqs&&A.aqs.length){for(const q of A.aqs)fxAura(A,q.o.x,q.o.y,q.o.r||20,q.ids,q.o.f);A.aqs=[];A.aq=null;}t+=dt;FXC=A;A.fr++;if(A.fq.length){const q0=A.fq;A.fq=[];for(const q of q0){if(A.hf[q.id]!=null&&A.hf[q.id]>=q.t)continue;const p=q.at?q.at(q.id):{x:g.W/2,y:g.top-60};fxPop(A,q.id,p.x,p.y);}}for(const id in FXS){const sc=FXS[id],s=S[id]||(S[id]={p:0,o:0,on:false,ton:9}),l=lv[id]||{},on=!!(l.p&&l.on);s.l=l;if(on!==s.on){s.on=on;s.ton=0;}else s.ton+=dt;s.p=fxA(s.p,l.p?1:0,dt*4);s.o=fxA(s.o,on?1:0,dt*(on?5:3));if(sc.tick&&(s.p>0||l.p)){const a=PERF&&performance.now();sc.tick(s,g,dt,A);if(PERF)fxPT(id,a);}}fxRimSolve(A,g,dt);
+  tick(dt,g,lv){A.g=g;A.F=lv._f||[];A.SD=lv._sd||{};if(A.aqs&&A.aqs.length){for(const q of A.aqs)fxAura(A,q.o.x,q.o.y,q.o.r||20,q.ids,q.o.f);A.aqs=[];A.aq=null;}t+=dt;FXC=A;A.fr++;if(A.fq.length){const q0=A.fq;A.fq=[];for(const q of q0){if(A.hf[q.id]!=null&&A.hf[q.id]>=q.t)continue;const p=q.at?q.at(q.id):{x:g.W/2,y:g.top-60};fxPop(A,q.id,p.x,p.y);}}for(const id in FXS){const sc=FXS[id],s=S[id]||(S[id]={p:0,o:0,on:false,ton:9}),l=lv[id]||{},on=!!(l.p&&l.on);s.l=l;if(on!==s.on){s.on=on;s.ton=0;}else s.ton+=dt;s.p=fxA(s.p,l.p?1:0,dt*4);s.o=fxA(s.o,on?1:0,dt*(on?5:3));if(sc.tick&&(s.p>0||l.p)){const a=PERF&&performance.now();sc.tick(s,g,dt,A);if(PERF)fxPT(id,a);}}fxRimSolve(A,g,dt);fxBkSolve(A,g,dt);
    for(let i=pp.length-1;i>=0;i--){const q=pp[i];q.t+=dt;if(q.dl&&q.t<q.dl)continue;if(q.t>=q.T){pp.splice(i,1);if(q.end)q.end(A,g,q);continue;}const d=dt;q.vy+=(q.g||0)*d;q.x+=q.vx*d;q.y+=q.vy*d;if(q.dr){q.vx*=1-q.dr*d;q.vy*=1-q.dr*d;}if(q.fy!=null&&q.y>q.fy){q.y=q.fy;q.vy=-q.vy*(q.bo||0);q.vx*=.6;}}},
   arena(c,g){FXC=A;const id=fxArPick(S);if(id)fxArena(c,g,A,id,S[id],t);for(const k in FXS){const s=S[k];if(s&&s.p>0&&FXS[k].bg0)FXS[k].bg0(c,g,s,t,A);}for(const k in FXS){const s=S[k];if(s&&s.p>0&&FXS[k].bg){const a=PERF&&performance.now();FXS[k].bg(c,g,s,t,A);if(PERF)fxPT(k,a);}}}, /* bg (v1.92): a scene's part behind the jar (The Blackout's beast) */
   jsh(){if(!(A.jsT>0)||RMO)return null;const a=A.jsA*A.jsT/.5,k=Math.floor(t*30);A.jsT-=1/60;return[Math.round((fhs(k,1)-.5)*2*a),Math.round((fhs(k,2)-.5)*2*a*.6)];},shakeJar(a,d=.5){A.jsA=A.jsT>0?Math.max(A.jsA||0,a):a;A.jsT=d;},
@@ -637,7 +637,7 @@ Object.assign(FXS,{
    if(s.st>0)for(let k=-1;k<=1;k++){const u=1-s.st/.8,yy=y-(10+u*10)*Q;fxR(c,x+(k*3+Math.round(Math.sin(u*9+k)*1))*Q,fq(yy,Q),Q,k?'u':'s');fxR(c,x+(k*3+Math.round(Math.sin(u*9+k+1)*1))*Q,fq(yy,Q)-Q,Q,'s');}
    c.restore();}},
  /* Volcano (Fireworks + Compost): a big volcano stands in the background behind everything else on the rim, smoking all the time (more as its Mult grows); lava rivers run further down its sides as the next Boom fruit comes round (every 5th drop), and it erupts when a Boom goes off */
- volcano:{x(g){return fq(g.L+(g.R-g.L)*.56,fxBP(g));},
+ volcano:{x(g){return fxBX('volcano',.56,37,g);},
   tick(s,g,dt,A){if(s.er>0)s.er-=dt;if(s.p<=0||RMO)return;const Q=fxBP(g),x=FXS.volcano.x(g),top=fxRim(g)-17*Q;
    if(Math.random()<dt*(2+Math.min(4,(s.l.v||0)*3)))A.add({k:'fn',ly:0,x:x+(Math.random()-.5)*3*Q,y:top-2*Q,vy:-24,vx:6,T:2.2,fa:.45,ph:Math.random()*6,d:(c,q,g2)=>{const P=fxBP(g2),u=q.t/2.2,r=1+Math.floor(u*3.6),cx=q.x+Math.sin(q.ph+u*3)*8;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r&&FBY[((i+8)&3)*4+((j+8)&3)]/16<.8-u*.6)fxR(c,cx+i*P,q.y+j*P,P,u<.2?'x':j<0?'s':'d');}});
    if(Math.random()<dt*2)A.add({k:'sq',ly:0,x:x+(Math.random()-.5)*3*Q,y:top,vx:(Math.random()-.5)*30,vy:-50-Math.random()*40,g:30,T:1.1,col:Math.random()<.5?'o':'y'});},
@@ -4273,3 +4273,56 @@ Object.assign(FXS,{
    fzC(c,'av'+cap,x+tr*Q,y,Q,()=>{const m=new Map();for(let j=0;j<10;j++){const w=Math.round(j*.75);for(let i=-w;i<=w;i++){const yy=-10+j,snow=j<cap;m.set(i+','+yy,snow?(i<0?'w':'i'):(i<-w+2||(i+j)%4===0?'d':'D'));}}for(let i=-7;i<=7;i++)m.set(i+','+0,'D');return m;});c.restore();}}
 });
 Object.assign(FXH,{goose:'fgoose',mint:'fmint',headline:['enc','fhead'],ivy:['wire','wall','fivy'],skyscr:'fsky',play:'fplay',aval:'faval'});
+
+/* v1.131 grand fusion set pieces (the user, 1 Dec: fusions are hard to get, so their scenes must show their power; TIME, EFFORT AND CARE IN EVERYTHING). Each is a big piece on the boss grid (Q = fxBP) standing behind the rim objects in the back layer, placed by fxBX (packed like the rim spots, allowed to overlap by a third), with its own moving parts and a big moment when its rule fires */
+function fxBX(id,pref,w,g){const A=FXC,x0=g.L+(g.R-g.L)*pref;if(!A)return fq(x0,fxBP(g));const o=A.bk[id]||(A.bk[id]={nw:1});o.pref=pref;o.w=w*fxBP(g);o.f=A.fr;return fq(o.x==null?x0:o.x,fxBP(g));}
+function fxBkSolve(A,g,dt){const R=A.bk,it=[];for(const id in R){const o=R[id];if(o.f<A.fr-1){delete R[id];continue;}o.tx=g.L+(g.R-g.L)*o.pref;it.push(o);}if(!it.length)return;it.sort((a,b)=>a.tx-b.tx);
+ for(let n=0;n<30;n++){for(let i=1;i<it.length;i++){const a=it[i-1],b=it[i],need=(a.w+b.w)/2*.67-(b.tx-a.tx);if(need>0){a.tx-=need/2;b.tx+=need/2;}}for(const o of it)o.tx=Math.max(g.L+o.w*.42,Math.min(g.R-o.w*.42,o.tx));}
+ for(const o of it){if(o.nw||o.x==null){o.x=o.tx;o.nw=0;}else{const d=o.tx-o.x;o.x+=Math.sign(d)*Math.min(Math.abs(d),dt*140);}}}
+/* a cell map builder: s cell, r rect, e ellipse, l line (colour or fn(i,j) per cell), o the map */
+const gpN=()=>{const m=new Map(),f=(c,i,j)=>typeof c==='function'?c(i,j):c,o={m,s(i,j,c){if(c)m.set(i+','+j,c);return o;},g(i,j){return m.get(i+','+j);},d(i,j){m.delete(i+','+j);return o;},
+ r(x,y,w,h,c){for(let j=y;j<y+h;j++)for(let i=x;i<x+w;i++)o.s(i,j,f(c,i,j));return o;},e(cx,cy,rx,ry,c){for(let j=Math.floor(cy-ry);j<=Math.ceil(cy+ry);j++)for(let i=Math.floor(cx-rx);i<=Math.ceil(cx+rx);i++)if(((i-cx)/rx)**2+((j-cy)/ry)**2<=1)o.s(i,j,f(c,i,j));return o;},
+ l(x0,y0,x1,y1,c){const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0),1);for(let k=0;k<=n;k++){const i=Math.round(x0+(x1-x0)*k/n),j=Math.round(y0+(y1-y0)*k/n);o.s(i,j,f(c,i,j));}return o;}};return o;},
+ /* a shaded ramp for a sphere or a lump: light from the top left */
+ gpSh=(cx,cy,rx,ry,ramp)=>(i,j)=>{const u=((i-cx)/rx+(j-cy)/ry)/2,d=((i-cx)/rx)**2+((j-cy)/ry)**2;return u<-.45&&d<.55?ramp[3]:u<-.1?ramp[2]:u<.35?ramp[1]:ramp[0];};
+
+Object.assign(FXS,{
+ /* Greenhouse (Gardener + Abacus): a Wardian case on an abacus stand. Inside, a pot for every fruit size from 2 to 11 (front shelf the small ones, back shelf the big ones); each sprout grows with that size's seed level: leaves, a bud in the fruit's colour from level 3, a little fruit from level 5, gold from level 8. The abacus counts every seed level you hold (its +0.75 Mult each): red beads, then gold. Each merge it scores ripples the beads and puffs pollen from the vents. Beat a boss: the roof vents swing open, sunlight pours in and the case glows; when the seeds come in, those pots shoot up */
+ fgreen:{x(g){return fxBX('fgreen',.5,34,g);},
+  tick(s,g,dt,A){const L=s.l,sd=(A.SD.sd||[]),Q=fxBP(g);if(!s.sd)s.sd=sd.slice();s.gw=s.gw||{};
+   for(let l=1;l<=10;l++){const a=s.sd[l]||0,b=sd[l]||0;if(b>a){s.gw[l]={t:0,a};s.sd[l]=b;const[px,py]=FXS.fgreen.pot(l);A.burst(FXS.fgreen.x(g)+px*Q,fxRim(g)+(py-4)*Q,['y','g','l','h'],16,{v:130,g:90,T:.8,ly:1});}else if(b<a)s.sd[l]=b;}
+   for(const l in s.gw){s.gw[l].t+=dt;if(s.gw[l].t>1.4)delete s.gw[l];}
+   if(L.bt&&!s.bt0)s.sun=0;s.bt0=L.bt;if(s.sun!=null){s.sun+=dt;if(s.sun>4.5)s.sun=null;else if(!RMO&&Math.random()<dt*14){const x=FXS.fgreen.x(g)+(Math.random()<.5?-8:8)*Q+(Math.random()-.5)*5*Q;A.add({k:'sq',ly:1,x,y:fxRim(g)-26*Q,vx:(Math.random()-.5)*30,vy:-40-Math.random()*50,g:-10,T:1.6,col:Math.random()<.5?'y':'h'});}}
+   if(s.rp!=null){s.rp+=dt;if(s.rp>.9)s.rp=null;}if(s.dr==null||s.dr>3.2)s.dr=(s.dr||0)>3.2?0:Math.random()*3;s.dr+=dt;},
+  pot(l){return l<=5?[-12+(l-1)*6,-11]:[-12+(l-6)*6,-17];}, /* a pot's rim cell for a tier */
+  hit(s,o,A,g){if(s.p<=0)return;s.rp=0;if(RMO)return;const Q=fxBP(g),x=FXS.fgreen.x(g),y=fxRim(g);for(let k=0;k<5;k++)fxAd(A,{k:'sq',ly:1,dl:k*.06,x:x+(k%2?8:-8)*Q+(Math.random()-.5)*3*Q,y:y-25*Q,vx:(Math.random()-.5)*40,vy:-60-Math.random()*40,g:20,T:.9,col:k%2?'l':'h'});},
+  sprout(o,px,py,v,h,col,sw){if(v<=0)return;for(let k=1;k<=h;k++)o.s(px+(k>2?sw:0),py-k,k%2?'G':'g');for(let k=2;k<=h;k+=2){const sd=(k/2)%2?1:-1,yy=py-k+1,xx=px+(k>2?sw:0);o.s(xx+sd,yy,'g').s(xx+sd*2,yy,'g').s(xx+sd*2,yy-1,'l').s(xx+sd*3,yy-1,'l');if(v>=2)o.s(xx-sd,yy-1,'g').s(xx-sd*2,yy-1,'l').s(xx-sd,yy,'G');}const tx=px+(h>2?sw:0),ty=py-h-1;
+   if(v>=5){o.s(tx,ty,col).s(tx+1,ty,fzSh(col,-.3)).s(tx,ty-1,fzSh(col,.4)).s(tx+1,ty-1,col).s(tx,ty-2,'G');if(v>=8)o.s(tx-1,ty-2,'y');}else if(v>=3){o.s(tx,ty,col).s(tx,ty-1,fzSh(col,.35));}else o.s(tx,ty,'l');},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.fgreen.x(g),y=fq(fxRim(g),Q),sd=s.sd||[],sun=s.sun,op=sun==null?0:Math.min(1,sun/.5,(4.5-sun)/.6),vo=Math.round(op*3),sw=RMO?0:fst(t,2)%2,tot=sd.reduce((a,b)=>a+(b||0),0),nb=Math.min(16,tot);
+   const hs=[];for(let l=1;l<=10;l++){const v=sd[l]||0,gw=s.gw&&s.gw[l],cap=l<=5?4:6,hf=k=>Math.min(cap,Math.ceil(k/2)+(k>0?1:0));let h=hf(v);if(gw){const u=Math.min(1,gw.t/.8);h=Math.round(hf(gw.a)+(h-hf(gw.a))*u);}hs.push(v+'.'+h);}
+   c.save();c.globalAlpha=s.p;
+   fzC(c,'gh'+hs.join()+'|'+nb+'|'+vo+'|'+sw+'|'+(tot>16?1:0),x,y,Q,()=>{const o=gpN(),W2=15,glass=(i,j)=>{const d=((i-j)%9+9)%9;return d===0?'#ffffffc8':d===1&&(i+j)%2===0?'#ffffff90':j<-18?'#d6f3facc':'#b9e4efaa';};
+    /* the abacus stand */
+    for(const i of[-14,-13,13,14])o.s(i,-1,i<0?'e':'N').s(i,-2,i<0?'E':'n');o.r(-W2,-3,2*W2+1,1,'e').r(-W2,-8,2*W2+1,1,'E');for(const i of[-W2,W2])o.r(i,-7,1,4,i<0?'E':'e');
+    for(const[j,cs,k0]of[[-5,['R','r','#ff9b9b'],0],[-7,['Y','y','h'],8]]){for(let i=-W2+1;i<W2;i++)o.s(i,j+1,'D').s(i,j,'#3a2a46');const nr=Math.max(0,Math.min(8,nb-k0));for(let k=0;k<8;k++){const on=k>=8-nr,bx=on?W2-1-(8-k)*3+1:-W2+1+k*3,dm=on?0:-.4,sh=q=>fzSh(FXP[q]||q,dm);o.s(bx,j,sh(cs[2])).s(bx+1,j,sh(cs[1])).s(bx,j+1,sh(cs[1])).s(bx+1,j+1,sh(cs[0]));}}
+    if(tot>16)o.s(0,-8,'h').s(-1,-8,'y').s(1,-8,'y');
+    /* the case: a brass plinth, glass walls on brass posts, two wooden shelves, a gable roof with vents, cresting and a finial */
+    o.r(-W2-1,-9,2*W2+3,1,'Y').r(-W2,-10,2*W2+1,1,'y');for(let j=-22;j<=-10;j++){o.s(-W2,j,'y').s(W2,j,'Y');}o.r(-W2,-23,2*W2+1,1,'Y').r(-W2-1,-22,2*W2+3,1,'y');
+    for(let j=-21;j<=-11;j++)for(let i=-W2+1;i<W2;i++)o.s(i,j,glass(i,j));o.r(-W2+1,-16,2*W2-1,1,'E').r(-W2+1,-15,2*W2-1,1,'e');for(const i of[-W2+1,W2-1])o.s(i,-14,'e');
+    o.r(13,-21,1,6,'#f4f1ea').s(13,-16,'r').s(13,-15,'R');for(let j=-19;j<=-17;j++)o.s(13,j,'r'); /* a brass thermometer */
+    for(let k=1;k<=6;k++){const hw=Math.round(W2+1-k*2.6),j=-23-k;for(let i=-hw;i<=hw;i++)o.s(i,j,Math.abs(i)>=hw-0?(i<0?'y':'Y'):glass(i,j));}o.r(-1,-29,3,1,'Y').s(0,-30,'Y').s(-1,-31,'y').s(0,-31,'h').s(1,-31,'Y').s(0,-32,'y').s(0,-33,'Y');
+    for(const i of[-9,-5,5,9])o.s(i,-30+Math.round(Math.abs(i)/2.6),'Y'); /* cresting */
+    for(const sd2 of[-1,1]){const x0=sd2<0?-11:6;if(vo===0){for(let i=x0;i<x0+5;i++){const j=-24-Math.round((W2-Math.abs(i+(sd2<0?0:0)))/2.6)+2;o.s(i,-25,'Y');o.s(i,-24,'#a9d6e3cc');}}else{for(let i=x0;i<x0+5;i++){o.s(i,-25,'#3a2a1a');o.s(i,-24,'#5b4a2a');}for(let k=0;k<5;k++){const ii=(sd2<0?x0+4:x0)+(sd2<0?-1:1)*Math.round(k*(3-vo)/3),jj=-25-Math.round(k*vo/3);o.s(ii,jj,'Y');if(vo<3)o.s(ii,jj+1,'#a9d6e3cc');}}}
+    /* pots and sprouts */
+    for(let l=1;l<=10;l++){const[px,py]=FXS.fgreen.pot(l),v=sd[l]||0,h=+hs[l-1].split('.')[1];o.s(px-1,py,'#e8956a').s(px,py,'#e8956a').s(px+1,py,'#c8643c').s(px-1,py+1,'#c8643c').s(px,py+1,'#c8643c').s(px+1,py+1,'#8f3f22');o.s(px,py-0,v>0?'#5a3a20':'#e8956a');FXS.fgreen.sprout(o,px,py,v,h,fxFC(l),l%2?sw:-sw);}
+    /* condensation on the glass */
+    for(const[i,j]of[[-13,-20],[-12,-12],[-3,-21],[2,-19],[8,-13],[11,-20],[-7,-19],[4,-14]])if(o.g(i,j)&&o.g(i,j)[0]==='#'&&o.g(i,j).length>7)o.s(i,j,'#ffffffcc');
+    return o.m;});
+   /* live: bead ripple, a drip, the sun */
+   if(s.rp!=null&&nb){const k0=s.rp/.9*(nb+2);for(let k=0;k<nb;k++)if(Math.abs(k-k0)<1){const r=k<8?0:1,kk=k%8;fxR(c,x+(14-(kk+1)*3+1)*Q,y+(r?-7:-5)*Q,Q,'w');}}
+   if(!RMO&&s.dr<1.2){const dx=[-10,6,-2][Math.floor(t/3.2)%3],dy=-21+Math.floor(s.dr/1.2*8);fxR(c,x+dx*Q,y+dy*Q,Q,'#ffffffdd');}
+   if(op>0){c.globalAlpha=s.p*op*.7;for(let b=0;b<4;b++){const bx=x+(-22+b*9)*Q;for(let j=-44;j<-1;j++){const xx=bx+(j+44)*Q*.4;c.fillStyle=(j+b)%3?'#fff6b8':'#ffffff';c.fillRect(fq(xx,Q),y+j*Q,(b%2?3:2)*Q,Q);}}
+    c.globalAlpha=s.p*op;const sh=fst(t,10)%30;for(let j=-22;j<=-10;j++){if(Math.abs(j+22-sh/1.5)<1.5){fxR(c,x-15*Q,y+j*Q,Q,'h');fxR(c,x+15*Q,y+j*Q,Q,'h');}}for(let i=-16;i<=16;i++)if(Math.abs(i+16-sh)<2){fxR(c,x+i*Q,y-23*Q,Q,'h');fxR(c,x+i*Q,y-9*Q,Q,'h');}}
+   c.restore();}}
+});
+FXH.green='fgreen';
