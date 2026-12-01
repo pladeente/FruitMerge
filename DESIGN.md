@@ -1003,6 +1003,23 @@ Jars, Ripeness 1 (Classic and Tool Kit 100 runs):
 - Greenhouse and Kennel undersell here: the bot values Orchard items flatly and does nothing to help pets.
 - Fixed in v1.129 (the user's go-ahead): Clockwork 1.8 s a drop (was 2.5): depth 6.7 at one drop every 1.2 s (was 7.2), still 8.0 for the 0.64 s bot, so fast play keeps its edge, which is the jar's point. Blender `GBQ` [3.5, 3.2, 3, 2.8, 2.6, 2.4, 2.2, 2.1] (was [3.5, 2.8, 2.2, 1.8, 1.5, 1.35, 1.25, 1.2]): depth 6.2, 2% wins. Hourglass +3 drops a jar: depth 4.7, 2% wins, still under Classic; +5 is the next step if players find it too hard.
 
+Step 3, batch 2 as built (v1.130): Golden Goose (every 10th fruit a golden egg, paying half the new size in coins), The Mint (a size 6+ merge stamps the smallest fruit touching it into a coin fruit), Headliner (the first tool use each jar fires again, or an aimed, toggled or timed tool gets its charge back), Marathon (in the last 6 drops a size 5+ merge gives a drop back, 3 a jar), Climbing Ivy (fruit touching a wall never count as over the line), Skyscraper (the line rises 3% per different size 6+, up to 4), Playground (dropped Cherries and Strawberries bounce 4 times), Avalanche (the 5th merge of a combo shakes the jar).
+
+Run bot, the same as batch 1 (50 runs a setup, Ripeness 1, depth ±0.2), main before v1.130 (old) against v1.130 (new). No item: old 5.15, new 5.07.
+
+| Fusion | Old depth (wins) | New depth (wins) |
+|---|---|---|
+| Golden Goose | 5.89 (2%) | 6.34 (10%) |
+| The Mint | 6.34 (8%) | 6.18 (2%) |
+| Headliner | 5.14 (2%) | 5.21 (2%) |
+| Marathon | 6.37 (0%) | 6.75 (12%) |
+| Climbing Ivy | 6.59 (2%) | 6.47 (8%) |
+| Skyscraper | 6.09 (4%) | 6.02 (4%) |
+| Playground | 5.88 (0%) | 5.96 (2%) |
+| Avalanche | 5.98 (2%) | 5.75 (2%) |
+
+No bend broke a fusion. Golden Goose and Marathon gained about 0.4 depth (2 standard errors): the eggs' coins buy more, and the drops back stretch the last jar. Both stay inside the range batch 1's fusions sit in (6 to 7). The rest moved within noise. Headliner shows nothing here because the bot never uses tools; Climbing Ivy and Skyscraper help near the line, where this bot rarely plays.
+
 Jar tilt themes (v1.124): Tool Kit tool charms, Seesaw position, Clockwork speed and combo, Giant big fruit, Moon throwing, Hourglass small fruit. Classic and Crate have none. The throwing charms need the Slingshot (`req`), so on the Moon Jar they are about 9% of the shelf against 2% on Classic.
 
 
