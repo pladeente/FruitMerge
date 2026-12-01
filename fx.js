@@ -4851,7 +4851,7 @@ FXS.gknox.hit=function(){};
 Object.assign(FXH,{citblast:['gcit'],fknox:['gknox'],wshop:['gwshop'],ccave:['gccave'],cpult:['gcpult'],fortune:['gfort']});
 /* v1.133 the Orchard diorama (the user's pick, 1 Dec: Orchard items change how the inside of the jar looks, not the rim). While the run holds an Orchard item, the jar's back wall is an orchard landscape: a soft sky with drifting clouds, far hills, a horizon at 42% of the jar and ploughed ground below it (orBase, cached per jar box, season and terraces). Every Orchard item with a piece adds it to the one landscape: pieces stand on the horizon in slots packed by orLay (ORP: preferred place, width in cells), Windfall's branch reaches in over the top, Terraces steps the ground itself, Monoculture plants the field, Four Seasons recolours the whole landscape. Drawn by orDio from A.back, before every other scene, so boss jars (the Tide's sea, the Rot's swamp) still draw over it; pastel and at .8 so the fruit read in front. Cells on orQ = 1.5 times the boss grid */
 let ORK=1;const orQ=g=>Math.max(3,Math.round(fxBP(g)*1.5*ORK)),orNx=g=>g.sw(g.W-28,41),
- orHY=g=>{const Q=orQ(g);return fq(g.top+(g.bot-g.top)*.42,Q);},
+ orHY=g=>{const Q=orQ(g);return fq(g.top+(g.bot-g.top)*.3,Q);},
  orTS=(A)=>A.S.terr&&A.S.terr.p>.5,
  orGY=(g,x,A)=>{const Q=orQ(g),hy=orHY(g);if(!orTS(A))return hy;const w=(g.R-g.L)/3,i=x<g.L+w?0:x>g.R-w?2:1;return hy+[5,0,-5][i]*Q;},
  ORP={seasons:[.3,17],pyo:[.8,22],cellar:[.12,19],drill:[.56,25],bump:[.7,18],comp:[.45,13],mono:[.52,9],dand:[.92,9]},
@@ -4876,7 +4876,7 @@ let ORK=1;const orQ=g=>Math.max(3,Math.round(fxBP(g)*1.5*ORK)),orNx=g=>g.sw(g.W-
 function orDio(c,g,A,t){const S=A.S,ids=Object.keys(ORP).concat(['wfall','terr']).filter(id=>S[id]&&S[id].p>0);if(!ids.length&&!(A.SD.or>0))return;const p=Math.max(ids.length?Math.max(...ids.map(id=>S[id].p)):0,A.SD.or>0?1:0),Q=orQ(g),sn=S.seasons&&S.seasons.p>.5?(S.seasons.l.sn||0):-1;
  c.save();c.beginPath();rr(c,g.L+2,g.top-9,g.R-g.L-4,g.bot-g.top+7,9);c.clip();c.globalAlpha=p*.8;orBase(c,g,A,sn);
  const ct=RMO?0:t;for(const[k,sp,yy,w]of[[0,4,.06,9],[1,2.6,.17,6]]){const W2=g.R-g.L+w*Q*2,x=g.L-w*Q+((ct*sp+k*170)%W2+W2)%W2;orCld(c,fq(x,Q),fq(g.top+(orHY(g)-g.top)*yy+6*Q,Q),Q,w,sn===3?'#ffffff':'#fbfdff',sn===2?'#f1dcc0':'#d7e8f5');}
- for(const id of['terr','mono','seasons','espal','lterr','vineyd','bhedge','haunt','cplum','ggraft','tstem','runner','scrump','valen','oblos','brom','pyo','cellar','drill','bvine','podt','bump','lateh','mulch','comp','dand','wfall'])if(S[id]&&S[id].p>0&&FXS[id].dio){const[x,y]=orPos(A,g,id);c.globalAlpha=S[id].p*.82;FXS[id].dio.call(FXS[id],c,g,S[id],t,fq(x,Q),fq(y,Q),Q,A);}
+ for(const id of['terr','mono','seasons','espal','lterr','vineyd','holly','krose','sunf','bhedge','haunt','cplum','ggraft','tstem','runner','scrump','valen','oblos','brom','wisp','dfield','sglass','ftrap','squash','pyo','cellar','drill','bvine','podt','bump','lateh','mulch','comp','dand','wfall'])if(S[id]&&S[id].p>0&&FXS[id].dio){const[x,y]=orPos(A,g,id);c.globalAlpha=S[id].p*.82;FXS[id].dio.call(FXS[id],c,g,S[id],t,fq(x,Q),fq(y,Q),Q,A);}
  {const j=LK.jk;c.globalAlpha=p*ORW;c.fillStyle=j?j.i:'#fffaf3';c.fillRect(g.L,g.top-10,g.R-g.L,g.bot-g.top+10);} /* v1.135 (the user: the colours mingled with the fruit): a wash of the jar's own colour pushes the whole orchard back */
  c.restore();}
 const ORW=.55;
@@ -5086,3 +5086,46 @@ Object.assign(FXS,{
     if(wm){o.r(-3,-4-wm,1,wm+1,'#ff8fab');o.s(-3,-5-wm,'#ff6b9a');o.s(-2,-5-wm,'#ff8fab');}return o.m;});
    if(!RMO){c.save();c.globalAlpha*=.45;for(let k=0;k<3;k++){const u=(t*.5+k/3)%1,i=-2+k*2+Math.round(Math.sin(t*2+k*2)),j=-5-Math.round(u*7);if(u<.85)fxR(c,x+i*Q,y+j*Q,Q,'#ffffff');}c.restore();}}}
 });
+/* v1.135 the second variant sources (batch 3): smaller pieces of the Orchard diorama, each reacting like its Uncommon partner */
+const ORWS=['..b..','.bwb.','bwwwb','bwkwb','.bwb.'],ORWS2=['.b...','..bb.','bwwwb','bwkwb','.bwb.'];
+Object.assign(ORP,{wisp:[.1,12],dfield:[.26,13],krose:[.36,14],sglass:[.47,9],ftrap:[.55,10],holly:[.65,14],sunf:[.77,15],squash:[.9,14]});
+Object.assign(FXS,{
+ /* Will-o'-Wisp: a marsh pool in the reeds with a wisp of blue-green fire bobbing over it. A Ghost dropped: the wisp flies into it; turning solid, a ring */
+ wisp:{tick(s,g,dt){if(s.go>0)s.go-=dt;},ev(s,n,o,A,g){if(!(s.p>0))return;const Q=orQ(g),[x,y0]=orPos(A,g,'wisp');if(n==='vdrop'&&o.sp==='ghost'){s.go=.7;orGo(A,x,y0-9*Q,o.x,o.y,.6,(c,X,Y,u)=>{c.globalAlpha*=1-u*.3;orSpr(c,X,Y,Q,fst(u*6,2)%2?ORWS:ORWS2,{b:'#35c2b4',w:'#e8fff8',k:'#1f7fb0'},'#14606a');},{h:30});}else if(n==='vghost')orRing(A,o.x,o.y,o.r,o.r*1.7,.4,'#7fe8d8');},
+  dio(c,g,s,t,x,y,Q){fzC(c,'WS',x,y,Q,()=>{const o=gpN();o.r(-5,0,11,1,(i)=>i<-1?'#b8f0e8':i>2?'#1f7f8a':'#4fb8b0');o.r(-4,1,9,1,(i)=>i<-2?'#7fe8d8':'#2a8f9a');o.s(-1,0,'#ffffff');for(const[i,h]of[[-6,8],[-3,6],[6,7]]){o.r(i,-h+2,1,h-2,(a,b)=>(a+b)%3?'#5a8f29':'#38862a');o.r(i,-h,1,2,'#6e4420');}o.s(-7,-3,'#7bc950');o.s(7,-2,'#7bc950');o.s(2,0,'#38862a');o.s(3,0,'#7bc950');return o.m;});
+   if(!(s.go>0)){const b=RMO?0:Math.round(Math.sin(t*2.4)*1.5),sx=RMO?0:Math.round(Math.sin(t*.9)*2);orSpr(c,x+sx*Q,y-(9+b)*Q,Q,fst(t,6)%2?ORWS:ORWS2,{b:'#35c2b4',w:'#e8fff8',k:'#1f7fb0'},'#14606a');}}},
+ /* Dandelion Field: three dandelion clocks, seeds drifting off them. A Balloon dropped: a puff of seeds flies to it; it pops, a burst of fluff */
+ dfield:{tick(s,g,dt){},ev(s,n,o,A,g){if(!(s.p>0))return;const Q=orQ(g),[x,y0]=orPos(A,g,'dfield');if(n==='vdrop'&&o.sp==='balloon'){for(let k=0;k<4;k++)orGo(A,x+(k-1.5)*3*Q,y0-9*Q,o.x+(k-1.5)*6,o.y-o.r,.7,(c,X,Y,u)=>{c.globalAlpha*=1-u*.5;fxR(c,fq(X,Q),fq(Y,Q),Q,'#ffffff');fxR(c,fq(X,Q),fq(Y,Q)+Q,Q,'#8f8a99');},{h:24,dl:k*.06});}else if(n==='vpop')for(let k=0;k<8;k++){const a=k/8*6.283;A.add({k:'sq',x:o.x,y:o.y,vx:Math.cos(a)*70,vy:Math.sin(a)*70-30,g:40,T:.9,col:'#ffffff',s:1,ly:1});}},
+  dio(c,g,s,t,x,y,Q){fzC(c,'DF',x,y,Q,()=>{const o=gpN();for(const[i,h]of[[-4,8],[1,11],[5,7]]){o.r(i,-h+2,1,h-2,'#5a8f29');o.e(i,-h,2.3,2.3,(a,b)=>((a-i)**2+(b+h)**2>3.2)?((a+b)%2?'#ffffff':'#e3f3ff'):'#c9c3d4');o.s(i,-h,'#8f8a99');}o.e(-1,-1,2,1,'#38862a');o.e(4,-1,2,1,'#7bc950');o.s(-2,-4,'#ffd43b');o.s(-1,-5,'#e09600');return o.m;});
+   if(!RMO){c.save();c.globalAlpha*=.8;for(let k=0;k<3;k++){const u=(t*.25+k/3)%1,X=x+Math.round((u*10+k*2-3))*Q,Y=y-Math.round(10+u*6+Math.sin(t*3+k)*1)*Q;fxR(c,X,Y,Q,'#ffffff');}c.restore();}}},
+ /* Sugar Glass Pear: a pear blown in glass on a little plinth, a glint sliding over it. A Glass fruit dropped: it rings; one shatters, the pear flashes */
+ sglass:{tick(s,g,dt){if(s.fl>0)s.fl-=dt;},ev(s,n,o,A,g){if(!(s.p>0))return;if(n==='vglass'){s.fl=.5;orRing(A,o.x,o.y,o.r*.5,o.r*1.4,.35,'#b8ecff');}else if(n==='vdrop'&&o.sp==='glass')s.fl=.25;},
+  dio(c,g,s,t,x,y,Q){const gl=RMO?-1:fst(t,6)%12-4,fl=s.fl>0?1:0;
+   fzC(c,'SG'+gl+fl,x,y,Q,()=>{const o=gpN();o.r(-3,-2,7,2,(i,j)=>j===-2?'#e3e0ea':'#8f8a99');o.r(-2,-3,5,1,'#c9c3d4');
+    o.e(0,-6,3,2.6,(i,j)=>fl?'#ffffff':i<0&&j<-6?'#e8fbff':i>1?'#4cc9f0':'#8fd8ff');o.e(0,-9,1.8,1.8,(i,j)=>fl?'#ffffff':i<0?'#e8fbff':'#8fd8ff');o.s(0,-11,'#6e4420');o.s(1,-12,'#7bc950');
+    for(let j=-11;j<=-4;j++){const i=j-gl-(-8);if(o.g(i,j)&&o.g(i,j)!=='#6e4420')o.s(i,j,'#ffffff');}return o.m;});}},
+ /* Fruit Fly Trap: a jam jar of sweet bait hung on a post, flies circling it. An Overripe fruit dropped: the flies buzz harder; one ripens, a fly zips to it */
+ ftrap:{tick(s,g,dt){if(s.bz>0)s.bz-=dt;},ev(s,n,o,A,g){if(!(s.p>0))return;const Q=orQ(g),[x,y0]=orPos(A,g,'ftrap');if(n==='vdrop'&&o.sp==='ovr')s.bz=1.2;else if(n==='vripe'){s.bz=.8;orGo(A,x,y0-11*Q,o.x,o.y-o.r,.5,(c,X,Y)=>{fxR(c,fq(X,Q),fq(Y,Q),Q,'#2a1608');fxR(c,fq(X,Q)+(fst(t0(),16)%2?Q:-Q),fq(Y,Q)-Q,Q,'#e8f4ff');},{h:20});}},
+  dio(c,g,s,t,x,y,Q){fzC(c,'FT',x,y,Q,()=>{const o=gpN();o.r(0,-14,1,14,(i)=>'#6e4420');o.r(-3,-15,7,1,'#a9713a');o.l(-2,-14,-2,-12,'#8f8a99');
+    o.r(-4,-11,4,1,'#8f8a99');o.r(-4,-10,4,4,(i,j)=>j>=-8?(i===-4?'#ff6b9a':'#e63946'):i===-4?'#ffffff':'#e3f3ff');o.r(-4,-6,4,1,'#c9c3d4');return o.m;});
+   const N=s.bz>0?4:2;for(let k=0;k<N;k++){const a=(RMO?0:t)*(4+k)+k*2.1,X=x+Math.round(-2+Math.cos(a)*3.5)*Q,Y=y-Math.round(9+Math.sin(a*1.5)*2.5)*Q;fxR(c,X,Y,Q,'#2a1608');fxR(c,X+(RMO||fst(t,14+k)%2?-Q:Q),Y-Q,Q,'#e8f4ff');}}},
+ /* Kaleidoscope Rose: a rose bush whose blooms cycle through every colour. A Chameleon dropped: the blooms spin faster; it settles, a burst of petals in its colour */
+ krose:{tick(s,g,dt){if(s.sp>0)s.sp-=dt;},ev(s,n,o,A,g){if(!(s.p>0))return;if(n==='vdrop'&&o.sp==='cham')s.sp=1;else if(n==='vcham'){for(let k=0;k<8;k++){const a=k/8*6.283;A.add({k:'sq',x:o.x,y:o.y,vx:Math.cos(a)*90,vy:Math.sin(a)*90-40,g:200,T:.7,col:['#e63946','#fb8500','#ffd43b','#7bc950','#4cc9f0','#b388eb','#ff4d8d','#ffffff'][k],s:1.2,ly:1});}}},
+  dio(c,g,s,t,x,y,Q){const H=[['#a3202c','#e63946','#ff8fa0'],['#c05600','#fb8500','#ffc078'],['#c98a00','#ffd43b','#fff6b8'],['#1f7fb0','#4cc9f0','#b8ecff'],['#6b3fb0','#b388eb','#e0ccff'],['#c0396a','#ff4d8d','#ffc0d8']],hk=RMO?0:fst(t,s.sp>0?6:1.2)%6;
+   fzC(c,'KR'+hk,x,y,Q,()=>{const o=gpN();o.e(0,-4,6,4,gpSh(-2,-6,6,4,ORL));o.r(-1,-1,3,1,'#38862a');for(const[i,j,k]of[[-4,-6,0],[0,-8,1],[4,-5,2],[-1,-4,3],[3,-8,4]]){const R=H[(hk+k)%6];o.e(i,j,1.6,1.6,(a,b)=>a<i&&b<j?R[2]:a>i||b>j?R[0]:R[1]);o.s(i,j,R[0]);}return o.m;});}},
+ /* Holly Bush: a dark spiky holly with clusters of red berries. A Thorny fruit dropped: the leaves bristle; one pops a fruit, a holly leaf spins to the spot */
+ holly:{tick(s,g,dt){if(s.br>0)s.br-=dt;},ev(s,n,o,A,g){if(!(s.p>0))return;const Q=orQ(g),[x,y0]=orPos(A,g,'holly');if(n==='vdrop'&&o.sp==='thorn')s.br=.5;else if(n==='vthorn'){s.br=.5;orGo(A,x,y0-7*Q,o.tx,o.ty,.45,(c,X,Y,u)=>{const r=fst(u*8,1)%2;orSpr(c,X,Y,Q,r?['g.g','ggg','g.g']:['.g.','ggg','.g.'],{g:'#38862a'});},{h:26});A.add({k:'star',x:o.tx,y:o.ty,T:.4,col:'r'});}},
+  dio(c,g,s,t,x,y,Q){const br=s.br>0&&!RMO?1:0;
+   fzC(c,'HL'+br,x,y,Q,()=>{const o=gpN();o.e(0,-5,6.5,5,(i,j)=>((i*3+j*5)%7===0)?'#14512a':gpSh(-2,-7,6.5,5,['#0f3d1f','#1f6b2a','#38862a','#5aa83a'])(i,j));for(const[i,j]of[[-6,-6],[6,-5],[-3,-10],[3,-10],[0,-11],[-7,-3],[7,-2]])o.s(i+(br?Math.sign(i):0),j-(br?1:0),'#1f6b2a');
+    for(const[i,j]of[[-2,-6],[3,-4],[0,-9],[-4,-3]]){o.s(i,j,'#e63946');o.s(i+1,j,'#a3202c');o.s(i,j-1,'#ff8fa0');o.s(i+1,j-1,'#e63946');}o.r(-1,0,3,1,'#6e4420');return o.m;});}},
+ /* Sunflower Row: three sunflowers, their heads following the sun across the sky. A Seedpod merges: seeds fly from a head to the Cherry */
+ sunf:{tick(s,g,dt){},ev(s,n,o,A,g){if(!(s.p>0))return;const Q=orQ(g),[x,y0]=orPos(A,g,'sunf');if(n==='vpod')for(let k=0;k<3;k++)orGo(A,x+(k-1)*5*Q,y0-13*Q,o.tx,o.y,.55,(c,X,Y)=>{fxR(c,fq(X,Q),fq(Y,Q),Q,'#2a1608');fxR(c,fq(X,Q),fq(Y,Q)-Q,Q,'#f2e8d0');},{h:28,dl:k*.08});else if(n==='vdrop'&&o.sp==='pod')A.add({k:'star',x:o.x,y:o.y-o.r,T:.4,col:'y'});},
+  dio(c,g,s,t,x,y,Q){const lk=RMO?0:fst(t,.4)%3-1;
+   fzC(c,'SF'+lk,x,y,Q,()=>{const o=gpN();for(const[i,h]of[[-5,11],[0,14],[5,10]]){o.r(i,-h+2,1,h-2,(a)=>'#5a8f29');o.e(i+1,-h+6,1.4,.7,'#7bc950');const cx=i+lk;o.e(cx,-h,3,3,(a,b)=>Math.abs(a-cx)+Math.abs(b+h)<=2?((a+b)%2?'#6e4420':'#4a2c14'):((a+b)%2?'#ffd43b':'#e09600'));}return o.m;});}},
+ /* Siamese Squash: two squashes grown joined at the side, on a curling vine with a big leaf. A Double Yolk merges: they wobble and a gold thread winds round them */
+ squash:{tick(s,g,dt){if(s.wb>0)s.wb-=dt;},ev(s,n,o,A,g){if(!(s.p>0))return;if(n==='vyolk'){s.wb=.6;A.add({k:'star',x:o.x,y:o.y-o.r,T:.5,col:'y'});}else if(n==='vdrop'&&o.sp==='yolk')s.wb=.3;},
+  dio(c,g,s,t,x,y,Q){const wb=s.wb>0&&!RMO?(fst(s.wb,12)%2?1:-1):0;
+   fzC(c,'SQ'+wb,x,y,Q,()=>{const o=gpN();for(let i=-7;i<=7;i++)o.s(i,-1-(i%4===0?1:0),i%2?'#38862a':'#5a8f29');o.e(-5,-5,2.6,1.8,gpSh(-6,-6,2.6,1.8,ORL));
+    o.e(-1+wb,-3,2.6,2.6,gpSh(-2+wb,-4,2.6,2.6,['#c05600','#fb8500','#ffa94d','#ffe0b8']));o.e(3+wb,-3,2.6,2.6,gpSh(2+wb,-4,2.6,2.6,['#c98a00','#e09600','#ffd43b','#fff6b8']));o.r(1+wb,-5,1,4,'#c05600');o.s(-1+wb,-6,'#38862a');o.s(3+wb,-6,'#38862a');o.s(1+wb,-7,'#5a8f29');return o.m;});}}
+});
+const t0=()=>performance.now()/1000;

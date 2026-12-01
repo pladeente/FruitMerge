@@ -1183,3 +1183,20 @@ The user: people stack items to raise the chance of the fruit they want. Nine Or
 Measured (1500 drops each, no luck items): no items 23/23/25/26/4% for sizes 1 to 5; Hothouse 8.1% Apples, with Rich Mulch 12.5%, with Scrumping too 23%; Orange Blossom 15% Oranges; Pear Espalier 6.4% Pears; Bromeliad Bed 5.3% Pineapples; Citrus Grove + Lemon Terrace + Rich Mulch 67% Lemons. Run bot not run yet (after batch 3).
 
 Scenes: each is a piece of the Orchard diorama (end of `fx.js`) that shows its fruit and reacts when one is dropped (the engine's `drop` event carries `l`, `y`, `r`; `orHit`): strawberry plant with runners (berries glint), vineyard posts and wire with three bunches (they swing), stone terraces with lemon trees (lemons glint), an orange tree in white blossom with drifting petals (a puff of petals at the fruit), a round orange tree (an orange falls and bounces, `orDrop`), an apple tree behind a dry-stone wall with a ladder and a sack (the sack wriggles, an apple falls), a pear tree trained flat on a brick wall (a pear falls), a raised bed of bromeliads with a pineapple (the hearts flush), a steaming mulch heap with a fork and a worm. v1.134.1 put the whole diorama behind a wash of the jar's inside colour (`ORW` .55) after the user found its colours mingling with the fruit; `orLay` now keeps every piece inside the jar.
+
+## Second variant sources (v1.135, batch 3 of the user's go of 1 Dec)
+
+Eight Common Orchard items (4 coins), one for each fruit variant, at 1 in 14. They sit in `VSP` beside the Uncommon source, so holding both adds the chances (Haunted Orchard 1 in 9 plus Will-o'-Wisp 1 in 14 = about 18% of fruit are Ghosts). Sour Graft makes each a rock 1 in 14 (`vsp`).
+
+| Item | Variant | Partner | Scene (diorama piece) |
+|---|---|---|---|
+| Will-o'-Wisp `wisp` | Ghost | Haunted Orchard | a marsh pool in the reeds, a wisp of blue-green fire bobbing over it; it flies into each Ghost dropped |
+| Dandelion Field `dfield` | Balloon | Balloon Vine | three dandelion clocks shedding seeds; a puff of seeds flies to each Balloon, fluff bursts when one pops |
+| Sugar Glass Pear `sglass` | Glass | Glasshouse Graft | a glass pear on a plinth with a sliding glint; it flashes when a Glass fruit shatters |
+| Fruit Fly Trap `ftrap` | Overripe | Late Harvest | a bait jar on a post with flies; they buzz harder at an Overripe drop, one zips to a ripening fruit |
+| Kaleidoscope Rose `krose` | Chameleon | Chameleon Plum | a rose bush whose blooms cycle colour, faster at a Chameleon drop; a rainbow of petals when it settles |
+| Holly Bush `holly` | Thorny | Bramble Hedge | a dark holly with berries; its leaves bristle, a leaf spins to each popped fruit |
+| Sunflower Row `sunf` | Seedpod | Seedpod Tree | three sunflowers turning with the sun; seeds fly to the Cherry a Seedpod drops |
+| Siamese Squash `squash` | Double Yolk | Twin Stem | two squashes joined at the side on a vine; they wobble when a Double Yolk merges |
+
+The diorama's horizon moved up to 30% of the jar (was 42%, the user's ask: push the orchard towards the top), so the pieces stand clear of the pile for longer.
