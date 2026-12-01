@@ -1,3 +1,28 @@
+# START HERE (every new session reads this first and keeps it current)
+
+The user works across many context windows. A new window must never lose information or drop the standard. So:
+
+1. **Find the latest work before doing anything.** `git fetch origin`, then `git branch -r --sort=-committerdate | head` and `git log --oneline origin/main -3`. Any `ccr-` branch newer than main may hold unmerged work: read its last commits and its CLAUDE.md "Now" block below. If two branches disagree, ask the user which is current. (1 Dec: two sessions built two different batch 3s because one started from main and never looked.)
+2. **Read "Now" below**: the branch to continue, what waits on the user, the ordered queue.
+3. **The standard is the bosses.** TIME, EFFORT AND CARE IN EVERYTHING (checklist under "Animation standard and handover"). Fusions get set pieces, not rim props. Every item, Orchard item and fruit variant gets a scene; icons get boss-level care. Check every piece zoomed in, in fxlab and in the real game.
+4. **"Bends" means Balatro-style rule bending**: an item that changes how the game works (what merges, what counts as what, scores twice, changes over time, changes the physics) and makes the game more fun, never just bigger numbers. New items go list first (name, what it does, its scene), build after the user's go, then the run bot old against new.
+5. **Before the window fills up** (or when the user says handover): update "Now", commit, push, and tell the user the branch name.
+
+## Now (update this every session)
+
+- **Branch:** `ccr-72964537-0z2fyh`, version v1.131, not merged to main (main is v1.130). It already contains the other v1.131 branch `ccr-31cd371e-cle6mk` (merged, this branch's content kept, see "Check for other sessions' branches first" below).
+- **Waiting on the user:** merge v1.131 to main; review the v1.131 set pieces (fxlab cards `fz...`, `g...`, `s4...`).
+- **Done in v1.131:** the Greenhouse Jar redone in pixel art; fusion bends for every number-only fusion (batches 3 and 4, Harvest Festival, Sleight of Hand; Treasure Hunter and Carnival from the other branch); five fusions with two forms chosen at the crate (`FUV`); the Greenhouse fusion nerfed to +0.3 per seed level up to +8; nine new charms on new verbs (step 4); 30 fusion scenes rebuilt or added as set pieces; 29 icons drawn or redrawn.
+- **Queue, in order (the user's asks of 1 Dec):**
+  1. **Orchard items that bend the rules**, many more of them (the Orchard is the deck: what drops and how). List first, then build.
+  2. **New fruit variants** like the bouncy, Boom, Wildcard, Sticky and coin fruit (a special state a fruit drops with, each with its own look and rule). List first, then build.
+  3. **More upgrades**, rule bends too: the pool leans too much on charms (32 upgrades against 164 charms). List first, then build.
+  4. **Scenes for the Orchard items**: 36 of the 37 have none in the jar (only Fortune Teller, from v1.131). Each needs one to the standard, showing what it does to the drops.
+  5. **Audit every fusion scene against the bosses** and lift the weakest: Playground, Big Bang, Full Deck, Honeycomb, Butterfly Garden's butterflies, the Wildfire brazier, the Still Water pond; set pieces still missing for Zen Garden, Hedge Fund, Amphitheatre, Nectar and the tool fusions Bloom, Fine Mesh, Hibachi, Medusa; Amphitheatre is the last fusion with no bend.
+  6. Cache the heavy old scenes behind the user's lag (Doggy Bag `dbag`, Climbing Ivy's `wire` and `wall`).
+  7. The run bot over everything new in v1.131 (both forms of each two-form fusion, the Greenhouse nerf, the nine charms).
+  8. The rest of the icon pass, then the other v1.128 jars' art in the Greenhouse's pixel style.
+
 # Overripe
 
 A drop-and-merge physics game (drop fruit, matching pairs merge one size up, 11 sizes, the last is a watermelon). Static site, no build step, no dependencies, installable as a PWA. Hosted from the repo root (GitHub Pages style).
