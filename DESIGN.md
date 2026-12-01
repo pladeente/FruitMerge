@@ -1143,3 +1143,21 @@ Queue item 1 of the 1 Dec handover: Orchard items that bend how drops work, not 
 | Dandelion Clock `dand` | Uncommon 6 | Every 7th drop gets `dn`: a quarter of the gravity, a fall speed cap of 150·K and a pull towards the aim `cx` until it lands. | Aiming skill, Balcony, position builds |
 
 Size items join `SZO` (greyed out on The Swarm's and The Gambler's jars, where they do nothing). Scenes: the Orchard diorama (the user's pick, 1 Dec, after rim props crowded the rim): while an Orchard item is held, the jar's back wall is an orchard landscape and each item adds its piece to it (`orDio` in `fx.js`, cards in fxlab under the Orchard filter). The older 37 Orchard items are due pieces of their own. Not yet measured by the run bot (queue item 7 runs it over these too).
+
+
+## Fruit variants (v1.134, batch 1 of the user's go of 1 Dec)
+
+Queue item 2: a special form a fruit drops in, each with its own look (drawn on the fruit sprite's pixel grid by `drawVar` in `draw.js`) and one rule. Each comes from an Orchard item rolled per fruit in `vsp()` (`VSP` in `engine.js`: `[item, 1 in n, variant]`, Horseshoe's luck applies); sources of the same variant add their chances, which is what batch 3's second sources will stack on. Variants are `sp` values (names in `SPN`, colours in `SPC`, set `VSPS`), so they never stack with another special, and `snap` drops them (a carried pile loses them, like tar). Sour Graft: each source makes a rock 1 in n. All Uncommon, 6 coins.
+
+| Variant (item) | Chance | Rule (engine) | Feeds |
+|---|---|---|---|
+| Ghost (Haunted Orchard `haunt`) | 1 in 9 | The collision loop skips any pair with an unlit ghost unless the sizes match; meeting its size (merge or not) or the floor (`trigger`) lights it (`ghS`); `gs` fades its push-out over 0.4 s, then it is a plain fruit. Event `vghost`. | Delivering a fruit to its match under the pile, small fruit, combos |
+| Balloon (Balloon Vine `bvine`) | 1 in 10 | `bl`=5 drops; once landed its gravity is reversed at 0.3 (capped 170·K up), clamped just under the line, mass ×0.3, never over the line in `ovl`. `vDrop` counts it down, `bPop` at 0. Event `vpop`. | Keeping a match at the top, safety near the line |
+| Glass (Glasshouse Graft `ggraft`) | 1 in 8 | A falling (not yet landed) bigger fruit touching it: `glX` breaks it into two of a size smaller (`glQ`, added after the collision loop) that may not merge with each other until the next drop (`gh`/`ghj` in `canM`); a Cherry just breaks (`died`). Event `vglass`. | Small fruit, destruction (a Cherry), Bonfire |
+| Overripe (Late Harvest `lateh`) | 1 in 8 | `ov`=4, counted down per drop once landed; at 0 `ripeF` grows it a size (to a Pear at most). Event `vripe`. | Big fruit, growth without merges |
+| Chameleon (Chameleon Plum `cplum`) | 1 in 9 | While falling `vTick` sets its size to base +0, +1, +0, -1 every 0.2 s; the first touch of anything (`trigger`) keeps it (`chL`). Event `vcham`. | Aiming and timing skill |
+| Thorny (Bramble Hedge `bhedge`) | 1 in 10 | Its first fruit contact that is not a merge: `thX` pops the smallest touching fruit (not rocks, pets, gold, anchored, harvesting), `died(1)`, no points. Event `vthorn`. | Destruction: Bonfire, Windfall, Compost, Demolition |
+| Seedpod (Seedpod Tree `podt`) | 1 in 10 | A merge with it (`m.sps`) adds a Cherry beside the new fruit (`podX`). Event `vpod`. | Small fruit, Crumbs, Nursery |
+| Double Yolk (Twin Stem `tstem`) | 1 in 12 | A merge with it: `ykGo` finds the nearest fruit of the new size; both get `yk` (stuck, no collisions), it slides in over 0.4 s (`ykTick`) and they merge again through `merge`. Event `vyolk`. | Combos, big fruit |
+
+Scenes: each source is a piece of the Orchard diorama (`ORP` slot and `dio`, `fx.js` after `orTuft`): a haunted tree with a lantern and a drifting ghost, a vine arch with three balloons, a glass cloche over a graft, a tipped crate of overripe fruit with flies, a plum tree with a colour-changing chameleon, a long bramble hedge, a seedpod tree dropping winged seeds, twin stems over a nest with a gold-seamed egg. Each reacts to `vdrop` (a variant dropped) and its own event. Balance not measured by the bot yet.

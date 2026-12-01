@@ -135,6 +135,34 @@ function drawBrit(c,f,x,y,r,t){const l=f.l!=null?f.l:3,sp=ART&&SPR[l],q=sp?r*(AR
   const T0=f.seed?.5:((t+(f.x||0)*.013)%2.6),up=T0<.25?T0/.25:T0<1.4?1:T0<1.65?1-(T0-1.4)/.25:0;if(up>0){const g=Math.max(P,r/9),H=Math.round(up*3)/3,cx=ox+(hi+m+1)*P,cy=oy+(hj+m+.5)*P-H*4*g,an=Math.floor(t*6)%2&&!f.seed;
    const G=['k...k','.k.k.',an?'..k..':'.kk..','.kpk.','kphpk','kpppk'];c.save();c.beginPath();c.rect(cx-4*g,cy-6*g,8*g,6*g+H*4*g+.5*g);c.clip();G.forEach((row,j)=>{for(let i=0;i<5;i++){const ch=row[i];if(ch==='.')continue;c.fillStyle=ch==='k'?'#2a1608':ch==='h'?'#a0521e':'#f2deb0';c.fillRect(Math.round(cx+(i-2.5)*g),Math.round(cy+(j-2)*g),Math.ceil(g),Math.ceil(g));}});c.restore();}}
  c.restore();}
+/* v1.134 fruit variant looks, drawn on the fruit sprite's own pixel grid (cells of P, centred on the fruit). Held fruit come with seed 1 and no x */
+const VGC=new Map(),VLOOK={ghost:1,balloon:1,glass:1,ovr:1,cham:1,thorn:1,pod:1,yolk:1};
+function drawVar(c,f,x,y,r,t){const sp=f.sp,l=f.l!=null?f.l:3,sa=ART&&SPR[l],q=sa?r*(ARS[l]||1):r,P0=sa?2*q/ARW[l]:Math.max(2,r/8),P=P0*Math.max(1,Math.round(r/P0/9)),R=r/P,Ri=Math.round(R),ht=f.x==null,
+ C=(i,j,col)=>{const a=Math.round(x+(i-.5)*P),b=Math.round(y+(j-.5)*P),a2=Math.round(x+(i+.5)*P),b2=Math.round(y+(j+.5)*P);c.fillStyle=col;c.fillRect(a,b,Math.max(1,a2-a),Math.max(1,b2-b));},
+ ins=(i,j)=>i*i+j*j<=(R-.6)*(R-.6),rim=(i,j)=>ins(i,j)&&!(ins(i+1,j)&&ins(i-1,j)&&ins(i,j+1)&&ins(i,j-1)),st=fps=>RMO?0:Math.floor(t*fps),ph=(f.seed||0)*7;
+ c.save();
+ if(sp==='ghost'){const k=f.lit?1-(f.gs||0):1;c.globalAlpha*=k;for(let j=-Ri;j<=Ri;j++)for(let i=-Ri;i<=Ri;i++){if(!ins(i,j))continue;if(rim(i,j))C(i,j,(i+j+st(8))%5?'#efeaffcc':'#ffffffee');else if(ht&&FBY[((i&3)+(j&3)*4)]<7)C(i,j,'#e9e4ff66');}
+  if(!f.lit){const w=st(6);for(let n=-1;n<=1;n++){const ln=3+((n+2+w)%3);for(let k=1;k<=ln;k++){const i=n*Math.max(1,Math.round(R*.45))+((k+w+n)%2?1:0),j=-Ri-k;C(i,j,k>ln-1?'#efeaff55':k>1?'#d9d2ffaa':'#efeaffdd');}}}
+}
+ else if(sp==='balloon'){const bl=f.bl==null?5:f.bl,blink=bl<=1&&st(4)%2,kn=Ri;C(0,kn,'#7a0f1a');C(-1,kn+1,'#7a0f1a');C(0,kn+1,'#e63946');C(1,kn+1,'#7a0f1a');C(0,kn+2,'#7a0f1a');
+  const sw=RMO?0:Math.sin(t*3+ph),n=2+bl*2;if(!blink)for(let k=0;k<n;k++){const i=Math.round(Math.sin(k*.7+t*4+ph)*Math.min(2,k*.4)*(.5+.5*sw));C(i,kn+3+k,k%2?'#5f5a6b':'#8f8a99');}
+  const hi=Math.round(R*.42);C(-hi,-hi,'#ffffffee');C(-hi+1,-hi,'#ffffffaa');C(-hi,-hi+1,'#ffffffaa');C(-hi-1,-hi+2,'#ffffff66');
+  for(let j=-Ri;j<=Ri;j++)for(let i=-Ri;i<=Ri;i++)if(rim(i,j)&&(i+j)%2===0&&j>0)C(i,j,'#e6394688');}
+ else if(sp==='glass'){const sw=RMO?-99:((t*.8+ph*.1)%2.5)/1.2*R*2-R*1.5,X=Math.round(x),Y=Math.round(y),key=Ri+'|'+P.toFixed(2)+'|'+R.toFixed(2);let im=VGC.get(key);
+   if(!im){if(VGC.size>60)VGC.delete(VGC.keys().next().value);const S=Math.ceil((2*Ri+3)*P);im=document.createElement('canvas');im.width=im.height=S;const k=im.getContext('2d'),o=S/2,CC=(i,j,col)=>{const a=Math.round(o+(i-.5)*P),b=Math.round(o+(j-.5)*P),a2=Math.round(o+(i+.5)*P),b2=Math.round(o+(j+.5)*P);k.fillStyle=col;k.fillRect(a,b,Math.max(1,a2-a),Math.max(1,b2-b));};
+    for(let j=-Ri;j<=Ri;j++)for(let i=-Ri;i<=Ri;i++){if(!ins(i,j))continue;CC(i,j,rim(i,j)?(i+j<0?'#f2fcffee':'#2a8fd0dd'):(i*3+j*5)%7?'#bfefff55':'#e8fbff77');}const cr=Math.round(R*.5);CC(cr,-cr+1,'#2a8fd099');CC(cr+1,-cr+2,'#2a8fd099');VGC.set(key,im);} /* the glass itself is cached per size; only the shine sweep is drawn live */
+   c.drawImage(im,X-im.width/2,Y-im.height/2);for(let j=-Ri;j<=Ri;j++){for(const[dd,col]of[[0,'#ffffffcc'],[3,'#ffffff77']]){const i=Math.round(sw+dd-j);if(ins(i,j)&&!rim(i,j)){const a=Math.round(X+(i-.5)*P),b=Math.round(Y+(j-.5)*P);c.fillStyle=col;c.fillRect(a,b,Math.max(1,Math.round(X+(i+.5)*P)-a),Math.max(1,Math.round(Y+(j+.5)*P)-b));}}}}
+ else if(sp==='ovr'){const ov=f.ov==null?4:f.ov,n=Math.min(6,2+(4-ov)),S=[[.35,.2],[-.4,.35],[.1,.55],[-.2,-.3],[.5,-.25],[-.55,-.05]];for(let k=0;k<n;k++){const i=Math.round(S[k][0]*R),j=Math.round(S[k][1]*R);if(!ins(i,j))continue;C(i,j,'#4a1f3acc');if(ins(i+1,j))C(i+1,j,'#6e2f57aa');if(ins(i,j+1))C(i,j+1,'#6e2f57aa');if(ov<=1&&ins(i+1,j+1))C(i+1,j+1,'#4a1f3a99');}
+  for(let j=Math.round(R*.2);j<=Ri;j++)for(let i=-Ri;i<=Ri;i++)if(ins(i,j)&&FBY[((i&3)+(j&3)*4)]<(ov<=1?9:6))C(i,j,'#5a2a4a44');
+  {const w=RMO?0:t;for(let k=0;k<2;k++){const a=w*(2.6+k*.7)+k*3+ph,i=Math.round(Math.cos(a)*(R+2)),j=Math.round(-R*.75+Math.sin(a*1.3)*2)-1,wg=st(14+k*3)%2?'#e8f4ffee':'#9fb4c8cc';C(i,j,'#2a1608');C(i-1,j-1,wg);C(i+1,j-1,wg);}}}
+ else if(sp==='cham'){const H=['#2fa84f','#7bc950','#ffd43b','#fb8500','#e63946','#8e44ec','#1592c4'],o=ht?0:st(8);for(let j=-Ri;j<=Ri;j++)for(let i=-Ri;i<=Ri;i++){if(!ins(i,j))continue;if(rim(i,j))C(i,j,H[((i+j+o)%7+7)%7]+'ee');else if((i+((j>>1)&1)*2)%4===0&&(j&1)===0)C(i,j,H[((j+o)%7+7)%7]+'55');}
+}
+ else if(sp==='thorn'){const N=Math.max(6,Math.min(10,Math.round(R*1.1))),sp0=(f.seed||0);for(let k=0;k<N;k++){const a=k/N*6.283+sp0,ca=Math.cos(a),sa2=Math.sin(a),pts=[];for(let u=0;u<=2;u++)pts.push([Math.round(ca*(R-.3+u)),Math.round(sa2*(R-.3+u))]);
+   for(const[i,j]of pts)for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]])C(i+di,j+dj,'#1d2a0c');pts.forEach(([i,j],u)=>C(i,j,u===2?'#d8e8a0':u===1?'#6f9a2c':'#3f6a16'));}}
+ else if(sp==='pod'){const h=Math.round(R*.78);for(let j=-h;j<=h;j++){const w=Math.round(Math.cos(j/h*1.45)*R*.13);for(let i=-w-1;i<=w+1;i++){if(!ins(i,j))continue;const e=Math.abs(i)===w+1;C(i,j,e?(i<0?'#7bc950':'#38862a'):'#3a200c');}if(w>=1&&Math.abs(j)<h-1&&(j%3+3)%3===0){C(0,j,'#f2deb0');if(w>=2){C(-1,j+1,'#c9a86a');C(1,j+1,'#f2deb0');}}}C(0,-h-1,'#4f7a1f');C(1,-h-2,'#4f7a1f');C(2,-h-2,'#7bc950');}
+ else if(sp==='yolk'){const top=-Ri;for(const d of[-1,1]){for(let k=0;k<3;k++)C(d*(1+Math.floor(k/2)),top-k,k?'#6e4420':'#3a200c');C(d*3,top-3,'#7bc950');C(d*3,top-2,'#38862a');}
+  const sk=RMO?99:Math.round(((t*1.2+ph)%2)*R*2-R);for(let j=-Ri+1;j<Ri;j++){if(!ins(0,j))continue;C(0,j,j===sk?'#ffffff':(j&1)?'#e09600ee':'#ffd43bee');if(ins(1,j))C(1,j,j===sk?'#fff6b8':'#e0960099');if(ins(-1,j))C(-1,j,'#fff1a866');}}
+ c.restore();}
 function drawSp(c,f,x,y,r,t){const sp=f.sp;c.lineCap='round';
  if(sp==='sticky'){c.strokeStyle='#e8a317';c.lineWidth=3;c.beginPath();c.arc(x,y,r+1,0,7);c.stroke();c.fillStyle='#f4b400d8';dot(c,x-r*.35,y+r*.98,r*.13+1);dot(c,x+r*.22,y+r*1.02,r*.1+1);c.beginPath();c.ellipse(x-r*.35,y+r*1.14,r*.08+1,r*.15+1,0,0,7);c.fill();}
  else if(sp==='wild'){const h=(t*140)%360;c.lineWidth=3;c.strokeStyle=`hsl(${h},90%,58%)`;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.strokeStyle=`hsl(${(h+180)%360},95%,70%)`;c.setLineDash([4,7]);c.lineDashOffset=-t*30;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.setLineDash([]);c.lineDashOffset=0;for(let q=0;q<3;q++){const a=t*1.6+q*2.09;dot(c,x+Math.cos(a)*(r+6),y+Math.sin(a)*(r+6),r*.08+1.5,`hsl(${(h+q*120)%360},95%,65%)`);}}
@@ -147,6 +175,7 @@ else if(sp==='glow'){const g=.35+.25*Math.sin(t*4);c.fillStyle=`rgba(255,230,90,
 else if(sp==='slip'){c.strokeStyle='#4cc9f0';c.lineWidth=2.5;c.setLineDash([6,5]);c.lineDashOffset=-t*40;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.setLineDash([]);c.lineDashOffset=0;dot(c,x+r*1.1,y-r*.2,r*.1+1,'#4cc9f0');dot(c,x-r*1.12,y+r*.25,r*.08+1,'#4cc9f0');}
  else if(sp==='magnet'){const p=(t*1.2)%1;c.strokeStyle=`rgba(142,68,236,${(1-p)*.7})`;c.lineWidth=2;c.beginPath();c.arc(x,y,r*(1+p*1.6),0,7);c.stroke();const m=r*.3+2,my=y-r-m*.5;c.lineCap='butt';c.lineWidth=m*.6;c.strokeStyle='#e63946';c.beginPath();c.arc(x,my,m,Math.PI,0);c.stroke();c.strokeStyle='#d8d8e0';c.beginPath();c.moveTo(x-m,my);c.lineTo(x-m,my+m*.65);c.moveTo(x+m,my);c.lineTo(x+m,my+m*.65);c.stroke();c.lineCap='round';}
  else if(sp==='bomb'){const lit=f.fuse!=null,fx=x+r*.55,fy=y-r*1.18;c.strokeStyle='#3b2346';c.lineWidth=Math.max(2,r*.1);c.beginPath();c.moveTo(x+r*.15,y-r*.9);c.quadraticCurveTo(x+r*.15,y-r*1.25,fx,fy);c.stroke();const fl=lit?(Math.sin(t*40)>0?1:.6):.55;dot(c,fx,fy,r*.17*fl+2,lit?'#ffb703':'#ff8c42');if(lit)dot(c,fx,fy,r*.08+1,'#fff');const pul=lit?(.55+.45*Math.sin(t*28)):(.35+.2*Math.sin(t*5));c.strokeStyle=`rgba(230,57,70,${pul})`;c.lineWidth=3;c.beginPath();c.arc(x,y,r+2,0,7);c.stroke();}
+ else if(VLOOK[sp])drawVar(c,f,x,y,r,t);
  if(sp==='ice'||f.frz>0)drawIce(c,x,y,r,f);}
 
 /* ---------- looks: jar skins, backgrounds, fruit skins and sound sets (COS in rogue.js). Cosmetic only ---------- */
