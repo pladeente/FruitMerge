@@ -1209,3 +1209,33 @@ The user: the older Orchard items had no art in the orchard backdrop; items that
 - Pieces (28, `ORP` slots, back-to-front order `ORD0`): each reacts when its kind of fruit drops (`orRx` on the engine's `drop` event, which now carries `sp`, `g` gold, `pol`, `rot`, `hv`, `bn`, `fz`, `free`): Lodestone (a magnet on a boulder, filings spark at a Magnet), Prospector (a gold pan and pick, nuggets flash at a gold fruit), Maple Tap (a tapped maple and bucket, sap dripping), Sugar Maple (a red maple shedding leaves, a candy at its foot), Cherry Orchard, Mushroom Ring (spores puff at a mouldy fruit), Grafting Vine (an arch whose fruit cycle colour), Gunpowder Tree (bombs on fuses, one fizzes), Treat Tree, Double Blossom, Spark Bush, Money Tree, Volunteer Seedlings, Termite Mound (termites troop out), Sinkhole (a hole and a warning sign), Gourd Vine, Golden Apple Tree, Citrus Grove, Berry Patch, Rubber Tree (a ball bouncing, higher at a bouncy fruit), Forecast (a weathervane that swings at every drop), Rock Garden, Weeding (a hoe and a basket of weeds), Hothouse (a lean-to with steamy panes), Second Helping (a table with two matching bowls), Beehive (a skep, a bee flies to each pollinated fruit), Hot Bed (a steaming frame), Fortune Teller (a striped tent with a crystal ball). fxlab cards `od<id>` under the Orchard filter.
 
 Speed (v1.136): drawn straight onto the jar, three or more Orchard items cost about 5 ms a frame headless (two cost 0.3 ms; the jump came from the number of items, whatever their art, and was already there in v1.133 to v1.135). `orDio` now draws the whole diorama (`orDio0`) into one offscreen canvas at one pixel per grid cell (`ORDC`, about 70 by 100 pixels), refreshed 12 times a second and on any change of box, grid, fade or jar skin, and scales it up with one `drawImage` a frame (smoothing off). Every set measured since: under 1 ms a frame (seven pieces 0.43, five with weather 0.37, Crop Rotation and Rich Soil 0.88). Anything new in the diorama must stay on the `Q` grid (`fq`, `fxR`, `fzC`), or it blurs when scaled.
+
+### Run bot over the v1.133 to v1.136 Orchard items (1 Dec)
+
+The v1.129 bot rebuilt (drops on the highest fruit of its size else the lowest of 12 columns, every 40 frames; buys the charm or seed that most raises a typical merge per coin, Orchard items when affordable; takes the first crate pick it can; fuses; no tools, sells or skips). Ripeness 1, the item held from the start. Depth reached (a win counts as 9); 150 runs for the baselines, 50 for the v1.133 items, 30 for the rest (±0.2 to ±0.35).
+
+| Setup | Depth | Wins | Setup | Depth | Wins |
+|---|---|---|---|---|---|
+| No item, main v1.132 | 5.13 | 2% | No item, v1.136 | 5.42 | 6% |
+| Valencia Grove | 5.67 | 3% | Windfall | 5.64 | 4% |
+| Companion Planting | 5.50 | 0% | Bumper Crop | 5.50 | 6% |
+| Glasshouse Graft | 5.50 | 3% | Root Cellar | 5.48 | 0% |
+| Lemon Terrace | 5.47 | 0% | Pick Your Own | 5.38 | 2% |
+| Sugar Glass Pear | 5.33 | 3% | Late Harvest | 5.30 | 3% |
+| Orange Blossom | 5.30 | 0% | Siamese Squash | 5.30 | 0% |
+| Haunted Orchard | 5.27 | 0% | Rich Mulch | 5.23 | 0% |
+| Dandelion Field | 5.17 | 0% | Sunflower Row | 5.13 | 0% |
+| Holly Bush | 5.07 | 3% | Monoculture | 5.06 | 0% |
+| Will-o'-Wisp | 5.03 | 0% | Seedpod Tree | 5.03 | 3% |
+| Four Seasons | 5.02 | 2% | Pear Espalier | 5.00 | 0% |
+| Balloon Vine | 4.97 | 3% | Vineyard | 4.97 | 3% |
+| Scrumping | 4.97 | 0% | Fruit Fly Trap | 4.93 | 0% |
+| Chameleon Plum | 4.83 | 0% | Terraces | 4.82 | 2% |
+| Dandelion Clock | 4.73 | 0% | Twin Stem | 4.70 | 3% |
+| Seed Drill | 4.67 | 1% | Bramble Hedge | 4.63 | 0% |
+| Kaleidoscope Rose | 4.63 | 0% | Bromeliad Bed | 4.60 | 0% |
+| Strawberry Runners | 4.43 | 0% | | | |
+
+- Nothing is too strong: no item beats the no-item baseline by more than its noise (Valencia Grove and Windfall +0.2).
+- The baseline moved +0.3 from v1.132 to v1.136 with no item held (2 standard errors, probably noise: no-item play did not change).
+- Below the baseline by 0.6 to 1.0 (2 to 3 standard errors): Strawberry Runners (a flood of small fruit fills the jar), Bromeliad Bed and Pear Espalier (big fruit the bot cannot place), Bramble Hedge, Kaleidoscope Rose and Chameleon Plum (random pops and sizes break the bot's matching), Twin Stem, Seed Drill, Dandelion Clock, Terraces. The bot never aims for a variant or plays round a rule, so a human should do better with these; they are the ones to watch in run summaries. Root Cellar and Pick Your Own show nothing because the bot never taps Next.
