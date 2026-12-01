@@ -4395,12 +4395,11 @@ Object.assign(FXS,{
     const m=gpN();m.s(0,0,cl[0]).s(dir,0,cl[0]).s(dir*2,0,cl[1]).s(0,-1,cl[1]).s(dir,-1,cl[0]).s(0,1,cl[0]).s(-dir,0,cl[0]).s(-dir*2,-1,cl[0]).s(-dir*2,1,cl[0]).s(-dir*2,0,cl[1]).s(dir*2,-1,'k');fxBlob(c,fq(fx2,Q),fq(fy2,Q),Q,m.m);}
    if(!RMO){for(let k=0;k<(fz!=null?8:3);k++){const u=((t*(fz!=null?2:.6)+k*.37)%1),bx=x+(-3+(k%3)*2+(fz!=null?Math.sin(t*20+k)*6:0))*Q,by=y-(8+u*11)*Q;fxR(c,bx,by,Q,'#ffffffcc');}if(fz!=null)for(let i=-13;i<=13;i+=2)fxR(c,x+i*Q,y-(19+fst(t+i,12)%2)*Q,Q,'#ffffff');}
    c.restore();}},
- /* Treasure Hunter: an iron-banded chest with its lid ajar on a heap of gold that grows with the gold fruit in the jar, a pick and a shovel beside it. Two gold fruit merging blow the lid open: a jewel flies into the new fruit and five coins fly to your purse */
+ /* Treasure Hunter: an iron-banded chest with its lid ajar on a heap of gold that grows with the gold fruit in the jar, a pick and a shovel beside it. Two gold fruit merging (they skip a size) blow the lid open: a jewel flies into the new fruit and coins burst out */
  fhunter:{x(g){return fxBX('fhunter',.22,34,g);},
   tick(s,g,dt,A){if(s.jw!=null){s.jw+=dt;if(s.jw>1.8)s.jw=null;}},
-  ev(s,n,o,A,g){if(n!=='jewel'||s.p<=0)return;s.jw=0;s.gi=((s.gi||0)+1)%3;const Q=fxBP(g),x=FXS.fhunter.x(g),y=fxRim(g)-14*Q,gc=[['#e63946','#ff8a70','#a3202c'],['#38862a','#7bc950','#1d4a24'],['#1f7fb0','#43a9e0','#0e3a5c']][s.gi];fxWd(A,x,y-10*Q,'TREASURE!','#e09600',{sz:22,T:1.2});
+  ev(s,n,o,A,g){if(n!=='jewel'||s.p<=0)return;s.jw=0;s.gi=((s.gi||0)+1)%3;const Q=fxBP(g),x=FXS.fhunter.x(g),y=fxRim(g)-14*Q,gc=[['#e63946','#ff8a70','#a3202c'],['#38862a','#7bc950','#1d4a24'],['#1f7fb0','#43a9e0','#0e3a5c']][s.gi];fxWd(A,x,y-10*Q,'TWO SIZES UP!','#e09600',{sz:20,T:1.2});
    fxAd(A,{k:'fn',x,y,T:.75,dl:.15,fa:1,ly:1,d:(c,q,g2)=>{const u=Math.min(1,(q.t-.15)/.75),bx=x+(o.x-x)*u,by=y+(o.y-y)*u-Math.sin(u*Math.PI)*90*g2.K,P=fxBP(g2);fxBlob(c,fq(bx,P),fq(by,P),P,new Map([['0,-2',gc[1]],['-1,-1',gc[1]],['0,-1','#ffffff'],['1,-1',gc[0]],['-2,0',gc[0]],['-1,0',gc[0]],['0,0',gc[0]],['1,0',gc[0]],['2,0',gc[2]],['-1,1',gc[2]],['0,1',gc[0]],['1,1',gc[2]],['0,2',gc[2]]]));if(fst(q.t,8)%2)fxStar(c,bx+3*P,by-3*P,g2.P,1,'w');},end:()=>{A.burst(o.x,o.y,[gc[0],gc[1],'#ffffff','y'],16,{v:150,g:200,T:.7,ly:1});}});
-   const tg=fxTgT('c',g)||[g.L,g.H];for(let k=0;k<5;k++)fxAd(A,{k:'fn',x,y,T:.9,dl:.25+k*.08,fa:1,ly:1,d:(c,q,g2)=>{const u=Math.min(1,(q.t-.25-k*.08)/.9),e=u*u,bx=x+(tg[0]-x)*e+Math.sin(u*Math.PI)*(k-2)*20*g2.K,by=y+(tg[1]-y)*e-Math.sin(u*Math.PI)*110*g2.K,P=g2.P;fxBlob(c,fq(bx,P),fq(by,P),P,new Map([['0,0','y'],['1,0','Y'],['0,1','Y'],['1,1','Y'],['0,-1','h'],['-1,0','h'],['-1,1','y'],['2,0','Y'],['1,-1','y'],['1,2','Y'],['0,2','Y']]));}});
    A.burst(x,y-2*Q,['y','Y','h'],26,{v:200,g:420,T:1,ly:1,w:12*Q});},
   back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.fhunter.x(g),y=fq(fxRim(g),Q),gn=Math.min(6,s.l.g||0),jw=s.jw,op=jw==null?0:jw<.2?Math.ceil(jw/.07):jw<1.2?3:jw<1.4?2:0;c.save();c.globalAlpha=s.p;
    fzC(c,'th'+gn+'|'+op,x,y,Q,()=>{const o=gpN(),Wd=GPR.wood,I=GPR.iron,G=GPR.gold;
@@ -4794,7 +4793,7 @@ Object.assign(FXS,{
     o.r(-3,-24,7,10,(i,j)=>(i===-3||i===3||j===-24||j===-15)?'#e8dcc4':'#ffffff');o.e(0,-20,2,2,'#b388eb');o.s(-1,-22,'#e63946').s(1,-22,'#ffd43b').s(0,-23,'#4cc9f0');o.s(-2,-17,'#ff8fab').s(2,-17,'#7bc950');
     for(let q=0;q<7;q++)o.s(-6+q*2,-27,q<k?'#ffd43b':'#5c5468');return o.m;});c.restore();}},
  /* Carnival: a striped big top with pennants and a Ferris wheel turning beside it; a merge that brings a combo to three families sets off fireworks over the tent */
- gcarn:{x(g){return fxBX('gcarn',.75,38,g);},
+ gcarn:{x(g){return fxBX('gcarn',.75,38,g);},ev(s,n,o,A,g){if(n!=='carn'||s.p<=0)return;const Q=fxBP(g);fxWd(A,FXS.gcarn.x(g)-6*Q,fxRim(g)-34*Q,'WILDCARD NEXT!','#ff4d8d',{sz:16,T:1});},
   hit(s,o,A,g){if(s.p<=0)return;const Q=fxBP(g),x=FXS.gcarn.x(g)-6*Q,y=fxRim(g)-30*Q;fxWd(A,x,y,'×4!','#ff4d8d',{sz:22,T:.9});for(let b=0;b<3;b++){const bx=x+(b-1)*10*Q,by=y-b%2*4*Q;for(let k=0;k<14;k++){const a=k/14*Math.PI*2;fxAd(A,{k:'sq',x:bx,y:by,vx:Math.cos(a)*120,vy:Math.sin(a)*120,g:90,T:.8,dl:b*.15,col:['r','y','b','p','g'][(k+b)%5],ly:1});}}},
   back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.gcarn.x(g),y=fq(fxRim(g),Q),wr=RMO?0:fst(t,3)%8;c.save();c.globalAlpha=s.p;
    fzC(c,'CV'+wr,x,y,Q,()=>{const o=gpN(),Wd=GPR.wood;
