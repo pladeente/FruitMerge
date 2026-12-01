@@ -4877,7 +4877,9 @@ function orDio(c,g,A,t){const S=A.S,ids=Object.keys(ORP).concat(['wfall','terr']
  c.save();c.beginPath();rr(c,g.L+2,g.top-9,g.R-g.L-4,g.bot-g.top+7,9);c.clip();c.globalAlpha=p*.8;orBase(c,g,A,sn);
  const ct=RMO?0:t;for(const[k,sp,yy,w]of[[0,4,.06,9],[1,2.6,.17,6]]){const W2=g.R-g.L+w*Q*2,x=g.L-w*Q+((ct*sp+k*170)%W2+W2)%W2;orCld(c,fq(x,Q),fq(g.top+(orHY(g)-g.top)*yy+6*Q,Q),Q,w,sn===3?'#ffffff':'#fbfdff',sn===2?'#f1dcc0':'#d7e8f5');}
  for(const id of['terr','mono','seasons','bhedge','haunt','cplum','ggraft','tstem','pyo','cellar','drill','bvine','podt','bump','lateh','comp','dand','wfall'])if(S[id]&&S[id].p>0&&FXS[id].dio){const[x,y]=orPos(A,g,id);c.globalAlpha=S[id].p*.82;FXS[id].dio.call(FXS[id],c,g,S[id],t,fq(x,Q),fq(y,Q),Q,A);}
+ {const j=LK.jk;c.globalAlpha=p*ORW;c.fillStyle=j?j.i:'#fffaf3';c.fillRect(g.L,g.top-10,g.R-g.L,g.bot-g.top+10);} /* v1.135 (the user: the colours mingled with the fruit): a wash of the jar's own colour pushes the whole orchard back */
  c.restore();}
+const ORW=.55;
 Object.assign(FXS,{
  /* Root Cellar: a cellar door dug into the hillside. Shut while it is empty; holding a fruit, it stands open on a lantern-lit cellar with the fruit inside. A tap on Next swings it, and the fruit flies between the Next box and the cellar */
  cellar:{tick(s,g,dt){s.op=fxA(s.op||0,s.l.l>=0||s.sw>0?1:0,dt*5);if(s.sw>0)s.sw-=dt;if(s.thd>0)s.thd-=dt;},
