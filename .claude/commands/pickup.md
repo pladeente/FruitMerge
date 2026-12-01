@@ -1,0 +1,23 @@
+---
+description: Pick up exactly where the last session left off (latest branch merged in, the Now block, the standard, the queue)
+argument-hint: "[optional focus, e.g. 'orchard list']"
+allowed-tools: Bash(git fetch:*), Bash(git branch:*), Bash(git log:*), Bash(git status:*), Bash(git rev-parse:*), Bash(git merge:*), Bash(git merge-base:*), Bash(git push:*)
+---
+## State gathered for you
+
+- This session's branch: !`git rev-parse --abbrev-ref HEAD`
+- Fetch: !`git fetch -q origin 2>&1 | tail -2; echo fetched`
+- main: !`git log --oneline -1 origin/main`
+- Newest session branches (newest first): !`git branch -r --sort=-committerdate --format='%(refname:short) | %(committerdate:relative) | %(subject)' | grep 'origin/ccr-' | head -6`
+- Uncommitted here: !`git status --short | head -5`
+
+## Your job
+
+You are continuing the user's work from an earlier context window. Be on the same page as that window, at the same standard, with no re-explaining.
+
+1. **Bring in the latest work.** Take the newest `origin/ccr-*` branch above that has commits `origin/main` lacks (skip this session's own branch). Merge it into this session's branch: `git merge --no-edit origin/<that branch>` (a fast-forward when this branch is still at main). If the two newest such branches each have commits the other lacks, do not merge: ask the user which one is current, naming both with their last commit.
+2. **Read the handover.** Read `CLAUDE.md` from the top through the end of the "Now" block (START HERE and Now) in full. Read further sections only as the task needs them; grep for them.
+3. **Update "Now".** Change its branch line to this session's branch, commit ("CLAUDE.md: pick up on <branch>") and push this branch (`git push -u origin <branch>`).
+4. **Brief the user in at most 10 lines:** the branch you merged and its version, what waits on the user, the first queue item and exactly how you will start it.
+5. **Start the first queue item** (or the focus in `$ARGUMENTS` if given). New items go list first (name, what it does, its scene) and wait for the user's go; everything else, just do it. Hold the standard in START HERE points 3 and 4.
+6. **Before this window fills up**, update "Now" (done, waiting, queue), commit and push, and tell the user to start the next window with `/pickup`.

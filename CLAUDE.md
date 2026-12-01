@@ -1,12 +1,12 @@
 # START HERE (every new session reads this first and keeps it current)
 
-The user works across many context windows. A new window must never lose information or drop the standard. So:
+The user works across many context windows. A new window must never lose information or drop the standard. **The user starts every new window with `/pickup`** (`.claude/commands/pickup.md`): it fetches, merges the newest session branch into the new branch, reads this block and "Now", updates "Now" and starts the queue. Keep that command working, and keep "Now" accurate, since it is all the next window gets. The steps it follows:
 
 1. **Find the latest work before doing anything.** `git fetch origin`, then `git branch -r --sort=-committerdate | head` and `git log --oneline origin/main -3`. Any `ccr-` branch newer than main may hold unmerged work: read its last commits and its CLAUDE.md "Now" block below. If two branches disagree, ask the user which is current. (1 Dec: two sessions built two different batch 3s because one started from main and never looked.)
 2. **Read "Now" below**: the branch to continue, what waits on the user, the ordered queue.
 3. **The standard is the bosses.** TIME, EFFORT AND CARE IN EVERYTHING (checklist under "Animation standard and handover"). Fusions get set pieces, not rim props. Every item, Orchard item and fruit variant gets a scene; icons get boss-level care. Check every piece zoomed in, in fxlab and in the real game.
 4. **"Bends" means Balatro-style rule bending**: an item that changes how the game works (what merges, what counts as what, scores twice, changes over time, changes the physics) and makes the game more fun, never just bigger numbers. New items go list first (name, what it does, its scene), build after the user's go, then the run bot old against new.
-5. **Before the window fills up** (or when the user says handover): update "Now", commit, push, and tell the user the branch name.
+5. **Before the window fills up** (or when the user says handover): update "Now", commit, push, and tell the user to open the next window with `/pickup`.
 
 ## Now (update this every session)
 
