@@ -307,3 +307,4 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 /* v1.107, the user's ask: shorter tool buttons, and the drops bar sits flush on the jar's floor (v1.107.1, the user's correction: the drops bar row starts where the stage ends, the top of the dark band, and never covers the jar: margin-top -8px cancels the flex gap; fit() reads it from #pw) */
 .tlb{padding:3px 2px;gap:0}.tlb b .px{width:24px;height:24px}
 .kw{color:var(--k);text-decoration:none} /* v1.136.1 item keywords in colour (the user: underlines looked messy) */
+.lay{background:#3b2a55;border:2px solid #8a7aa8;color:#ffd8a8;border-radius:8px;padding:0 8px;margin-left:4px;font:inherit;font-size:.9em;cursor:pointer}.chip.sale{background:#e63946;color:#fff} /* v1.137 Layaway Keep button, Sale Rack chip */
