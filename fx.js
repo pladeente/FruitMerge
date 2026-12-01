@@ -4574,3 +4574,64 @@ Object.assign(FXS,{
     return o.m;});c.restore();}}
 });
 Object.assign(FXH,{hfest:['fhfest'],sleight:['fsleight']});
+/* v1.131 step 4 charm scenes: rim objects on the boss grid that keep the charm's state, and in-jar moments */
+Object.assign(FXS,{
+ /* Echo: a brass bell in a wooden frame with five notches, lit one per merge towards the echo; the 5th merge swings the bell and the score rings out twice from the fruit */
+ s4echo:{x(g){return fq(fxRX('s4echo',.12,22,g),fxBP(g));},
+  tick(s,g,dt){if(s.sw!=null){s.sw+=dt;if(s.sw>1.2)s.sw=null;}},
+  ev(s,n,o,A,g){if(n!=='echo'||s.p<=0)return;s.sw=0;for(let k=0;k<2;k++)fxAd(A,{k:'fn',x:o.x,y:o.y,T:.7,dl:k*.28,fa:.3,ly:1,d:(c,q,g2)=>{const u=(q.t-k*.28)/.7,r=Math.round((o.r+u*50*g2.K)/g2.P),P=g2.P;for(let a=0;a<48;a++){const an=a/48*Math.PI*2;fxR(c,o.x+Math.round(Math.cos(an)*r)*P,o.y+Math.round(Math.sin(an)*r)*P,P,k?'b':'B');}}});const Q=fxBP(g),x=FXS.s4echo.x(g);fxWd(A,x,fxRim(g)-20*Q,'×2','#1f7fb0',{sz:20,T:.8});},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.s4echo.x(g),y=fq(fxRim(g),Q),k=s.l.k||0,sw=s.sw!=null&&!RMO?[0,1,0,-1][fst(s.sw,10)%4]:0;c.save();c.globalAlpha=s.p;
+   fzC(c,'ec'+k+'|'+sw,x,y,Q,()=>{const o=gpN(),Wd=GPR.wood,G=GPR.gold;o.r(-7,-15,1,15,Wd[2]).r(7,-15,1,15,Wd[1]).r(-8,-16,17,2,(i,j)=>j===-16?Wd[3]:Wd[1]);o.r(-9,-1,4,1,Wd[0]).r(6,-1,4,1,Wd[0]);
+    o.s(sw,-14,'D');for(let j=-13;j<=-6;j++){const w=j<-11?2:j<-8?3:4;for(let i=-w;i<=w;i++)o.s(i+sw,j,i<-w+2?G[3]:i>w-2?G[0]:G[2]);}o.r(-5+sw,-5,11,1,G[1]);o.s(sw,-4,'D').s(sw,-3,G[0]);
+    for(let q=0;q<5;q++)o.s(-4+q*2,-17,q<k?'b':'#8f8a99');return o.m;});c.restore();}},
+ /* Double Take: a camera on a tripod with the last fruit made in its viewfinder; making the same size again flashes it and a photo of the fruit shoots out onto it */
+ s4dt:{x(g){return fq(fxRX('s4dt',.9,20,g),fxBP(g));},
+  tick(s,g,dt){if(s.fl!=null){s.fl+=dt;if(s.fl>.6)s.fl=null;}},
+  ev(s,n,o,A,g){if(n!=='dtake'||s.p<=0)return;s.fl=0;const Q=fxBP(g),x=FXS.s4dt.x(g),y=fxRim(g)-14*Q,cl=fxFC(o.l);fxAd(A,{k:'fn',x,y,T:.6,fa:.8,ly:1,d:(c,q,g2)=>{const u=Math.min(1,q.t/.6),bx=x+(o.x-x)*u,by=y+(o.y-o.r-y)*u-Math.sin(u*Math.PI)*50*g2.K,P=fxBP(g2),m=gpN();m.r(-3,-3,7,8,(i,j)=>j>2?'#ffffff':(i===-3||i===3||j===-3)?'#ffffff':'#6bb8d6').e(0,0,1.5,1.5,cl);fxBlob(c,fq(bx,P),fq(by,P),P,m.m);}});fxWd(A,o.x,o.y-o.r-24*g.K,'×2','#6b3fb0',{sz:20,T:.8});},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.s4dt.x(g),y=fq(fxRim(g),Q),l=s.l.l,fl=s.fl!=null&&s.fl<.25;c.save();c.globalAlpha=s.p;
+   fzC(c,'dt'+l+'|'+(fl?1:0),x,y,Q,()=>{const o=gpN(),I=GPR.iron;o.l(0,-8,-4,-1,'#5c5468');o.l(0,-8,4,-1,'#3b3542');o.l(0,-8,0,-1,'#5c5468');o.r(-5,-14,11,6,(i,j)=>j===-14?I[3]:i===5?I[0]:I[1]);o.r(-3,-16,3,2,I[2]);o.e(1,-11,2.5,2.5,(i,j)=>Math.hypot(i-1,j+11)>1.8?I[3]:'#2a1a3a');o.s(0,-12,'#ffffff');if(l>=0){o.r(-4,-13,2,2,fxFC(l));}o.s(4,-16,fl?'#ffffff':'#ffd43b');if(fl)o.s(3,-17,'#fff6b8').s(5,-17,'#fff6b8').s(4,-18,'#fff6b8');return o.m;});
+   if(fl){c.globalAlpha=s.p*.5;for(let a=0;a<12;a++){const an=a/12*Math.PI*2;for(let r=3;r<8;r++)fxR(c,x+4*Q+Math.cos(an)*r*Q,y-16*Q+Math.sin(an)*r*Q,Q,'#ffffff');}}c.restore();}},
+ /* Close Enough: a tape measure on the rim; when a fruit merges with one a size apart, the tape shoots out to the pair, a "close enough" shrug floats up and the tape snaps back */
+ s4close:{x(g){return fq(fxRX('s4close',.65,14,g),fxBP(g));},
+  ev(s,n,o,A,g){if(n!=='close'||s.p<=0)return;const Q=fxBP(g),x=FXS.s4close.x(g)+5*Q,y=fxRim(g)-5*Q;fxAd(A,{k:'fn',x,y,T:.8,fa:.7,ly:1,d:(c,q,g2)=>{const u=q.t<.25?q.t/.25:q.t<.55?1:1-(q.t-.55)/.25,P=g2.P,n=Math.round(Math.hypot(o.x-x,o.y-y)/P*u);for(let k=0;k<=n;k++){const f=k/Math.max(1,Math.round(Math.hypot(o.x-x,o.y-y)/P));const bx=x+(o.x-x)*f,by=y+(o.y-y)*f;fxR(c,bx,by,P,k%4===0?'k':'y');}}});},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.s4close.x(g),y=fq(fxRim(g),Q);c.save();c.globalAlpha=s.p;
+   fzC(c,'cl',x,y,Q,()=>{const o=gpN(),G=GPR.gold;o.e(0,-5,4.5,4.5,(i,j)=>(i+j+5)<-3?G[3]:(i+j+5)>3?G[0]:G[2]);o.e(0,-5,2,2,(i,j)=>'#3b3542');o.s(0,-5,'#d6d2dc');o.r(4,-2,3,2,G[1]);o.s(6,-2,'#2a1a3a');for(let i=-3;i<=3;i+=2)o.s(i,-10,'#2a1a3a');return o.m;});c.restore();}},
+ /* Hat Trick: a little goal on the rim; when three fruit of a size merge as one, three balls fly into the net, it bulges and three stars light over the crossbar */
+ s4hat:{x(g){return fq(fxRX('s4hat',.4,22,g),fxBP(g));},
+  tick(s,g,dt){if(s.gl!=null){s.gl+=dt;if(s.gl>1.4)s.gl=null;}},
+  ev(s,n,o,A,g){if(n!=='htrick'||s.p<=0)return;s.gl=0;const Q=fxBP(g),x=FXS.s4hat.x(g),y=fxRim(g)-6*Q;fxWd(A,x,y-14*Q,'HAT TRICK!','#e63946',{sz:20,T:1.1});const ps=[{x:o.x,y:o.y},o.o||{x:o.x-20,y:o.y},{x:o.x+20*g.K,y:o.y-10*g.K}];ps.forEach((p0,k)=>fxAd(A,{k:'fn',x:p0.x,y:p0.y,T:.55,dl:k*.12,fa:1,ly:1,d:(c,q,g2)=>{const u=Math.min(1,(q.t-k*.12)/.55),bx=p0.x+(x-p0.x)*u,by=p0.y+(y-p0.y)*u-Math.sin(u*Math.PI)*70*g2.K,P=fxBP(g2);fxBlob(c,fq(bx,P),fq(by,P),P,new Map([['0,0','w'],['1,0','k'],['0,1','k'],['1,1','w'],['-1,0','w'],['0,-1','w']]));}}));},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.s4hat.x(g),y=fq(fxRim(g),Q),gl=s.gl,bg=gl!=null&&gl>.6&&gl<1?1:0,st=gl==null?0:Math.min(3,Math.floor(gl/.25));c.save();c.globalAlpha=s.p;
+   fzC(c,'ht'+bg+'|'+st,x,y,Q,()=>{const o=gpN(),W=GPR.white;o.r(-9,-10,1,10,W[3]).r(9,-10,1,10,W[1]).r(-9,-11,19,1,W[2]);for(let j=-10;j<=-1;j++)for(let i=-8;i<=8;i++)if((i+j)%2===0)o.s(i-(bg&&j>-6?1:0),j+(bg?1:0)*0,'#d6d2dc88');for(let q=0;q<3;q++)o.s(-4+q*4,-13,q<st?'y':'#8f8a99').s(-4+q*4,-14,q<st?'#fff6b8':'#b4afbb');return o.m;});c.restore();}},
+ /* Ripening: a sun dial on the rim; every fruit that has ripened shows gold pips round its top, one for every 6 points it will add to its merge */
+ s4ripe:{x(g){return fq(fxRX('s4ripe',.5,14,g),fxBP(g));},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),P=g.P,x=FXS.s4ripe.x(g),y=fq(fxRim(g),Q),ra=RMO?0:fst(t,3)%2;c.save();c.globalAlpha=s.p;
+   fzC(c,'rp'+ra,x,y,Q,()=>{const o=gpN(),G=GPR.gold,S=['#5c5468','#8f889b','#b4afbb'];o.r(-2,-5,5,5,(i,j)=>i===-2?S[2]:i===2?S[0]:S[1]);o.r(-4,-6,9,1,S[2]);o.e(0,-11,3,3,(i,j)=>(i+j+11)<-1?'#fff6b8':(i+j+11)>1?'#e09600':'#ffd43b');for(let a=0;a<8;a++){const an=a/8*Math.PI*2+(ra?Math.PI/8:0);o.s(Math.round(Math.cos(an)*5),-11+Math.round(Math.sin(an)*5),'o');}return o.m;});
+   for(const f of(s.l.f||[])){const n=Math.min(5,Math.ceil(f.v/6));for(let k=0;k<n;k++){const an=-Math.PI/2+(k-(n-1)/2)*.42;fxR(c,f.x+Math.cos(an)*(f.r+2*P),f.y+Math.sin(an)*(f.r+2*P),P,k===n-1&&f.v>=30?'w':'y');}}c.restore();}},
+ /* Fertile Ground: shoots grow out of the floor under every fruit resting there, taller each drop; at 5 drops the fruit grows a size in a burst of leaves. A seed tray sits on the rim */
+ s4fert:{x(g){return fq(fxRX('s4fert',.3,16,g),fxBP(g));},
+  ev(s,n,o,A,g){if(n!=='fgrow'||s.p<=0)return;A.burst(o.x,o.y+o.r*.6,['g','l','G','y'],18,{v:140,g:220,T:.8,ly:1});fxAd(A,{k:'fn',x:o.x,y:o.y,T:.6,fa:.3,ly:1,d:(c,q,g2)=>{const u=q.t/.6,r=Math.round((o.r+u*24*g2.K)/g2.P),P=g2.P;for(let a=0;a<40;a++){const an=a/40*Math.PI*2;fxR(c,o.x+Math.round(Math.cos(an)*r)*P,o.y+Math.round(Math.sin(an)*r)*P,P,a%2?'g':'l');}}});},
+  back(c,g,s,t){if(s.p<=0)return;const P=g.P;c.save();c.globalAlpha=s.p;for(const f of(s.l.f||[])){const h=f.v,by=fq(f.y+f.r,P);for(let k=-1;k<=1;k++){const bx=fq(f.x+k*f.r*.45,P);for(let j=1;j<=h+(k===0?1:0);j++)fxR(c,bx,by-j*P,P,j===h?'l':'G');fxR(c,bx-P,by-h*P,P,'g');fxR(c,bx+P,by-(h-1)*P,P,'g');}}c.restore();},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.s4fert.x(g),y=fq(fxRim(g),Q),sw=RMO?0:fst(t,2)%2;c.save();c.globalAlpha=s.p;
+   fzC(c,'fg'+sw,x,y,Q,()=>{const o=gpN(),Wd=GPR.wood;o.r(-7,-3,15,3,(i,j)=>j===-3?Wd[3]:i===-7||i===7?Wd[0]:Wd[2]);o.r(-6,-4,13,1,'#5a3a20');for(let q=0;q<4;q++){const i=-5+q*3+(q%2?sw:0),h=2+q%2;for(let j=0;j<h;j++)o.s(i,-5-j,'G');o.s(i-1,-5-h,'g').s(i+1,-4-h,'l');}return o.m;});c.restore();}},
+ /* Gobbler: a purple critter on the rim whose belly grows with everything it has eaten (its Mult); it chomps idly, watches your fruit and licks its lips when it scores */
+ s4gob:{x(g){return fq(fxRX('s4gob',.75,20,g),fxBP(g));},
+  tick(s,g,dt){if(s.lk!=null){s.lk+=dt;if(s.lk>.5)s.lk=null;}},
+  hit(s){s.lk=0;},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.s4gob.x(g),y=fq(fxRim(g),Q),b=Math.min(4,Math.floor((s.l.v||0)/1)),ch=RMO?0:fst(t,3)%2,lk=s.lk!=null?1:0;c.save();c.globalAlpha=s.p;
+   fzC(c,'gb'+b+'|'+ch+'|'+lk,x,y,Q,()=>{const o=gpN(),V=['#3a1f66','#6b3fb0','#9b6be0','#c9a8f5'],rw=5+b,rh=5+Math.ceil(b/2);o.e(0,-rh,rw,rh,(i,j)=>{const u=(i/rw+(j+rh)/rh);return u<-.6?V[3]:u<.1?V[2]:u<.7?V[1]:V[0];});o.e(0,-rh+1,rw-2,rh-2,(i,j)=>(Math.abs(i)+Math.abs(j+rh-1))%3===0?V[2]:null);
+    const hy=-2*rh-1;o.e(0,hy,4,3,(i,j)=>(i+j-hy)<-2?V[3]:V[2]);o.s(-2,hy-1,'#ffffff').s(-1,hy-1,'#2a1a3a').s(2,hy-1,'#ffffff').s(1,hy-1,'#2a1a3a');for(let i=-2;i<=2;i++)o.s(i,hy+1,ch?'#2a1a3a':(i%2?'#ffffff':'#2a1a3a'));if(lk)o.s(1,hy+2,'#ff8fab').s(2,hy+2,'#ff8fab');o.s(-3,hy-3,V[1]).s(3,hy-3,V[1]).s(-4,hy-4,V[2]).s(4,hy-4,V[2]);o.r(-3,-1,2,1,V[0]).r(2,-1,2,1,V[0]);return o.m;});c.restore();}},
+ /* Momentum: a flywheel on the rim that spins faster as the jar score climbs towards the target; every merge it adds to throws a spark to the fruit */
+ s4mom:{x(g){return fq(fxRX('s4mom',.85,16,g),fxBP(g));},
+  ev(s,n,o,A,g){if(n!=='moment'||s.p<=0)return;const Q=fxBP(g),x=FXS.s4mom.x(g),y=fxRim(g)-8*Q;fxAd(A,{k:'fn',x,y,T:.45,fa:.8,ly:1,d:(c,q,g2)=>{const u=q.t/.45;fxStar(c,x+(o.x-x)*u,y+(o.y-y)*u-Math.sin(u*Math.PI)*30*g2.K,g2.P,1,'y');}});},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.s4mom.x(g),y=fq(fxRim(g),Q),sp=Math.min(1.5,(s.l.s||0)/Math.max(1,s.l.q||1)),f=RMO?0:Math.floor(t*(2+sp*16))%4;c.save();c.globalAlpha=s.p;
+   fzC(c,'mo'+f,x,y,Q,()=>{const o=gpN(),I=GPR.iron;o.r(-1,-4,3,4,I[1]);o.r(-4,-1,9,1,I[0]);o.e(0,-8,5.5,5.5,(i,j)=>{const d=Math.hypot(i,j+8);if(d>4.7)return I[3];if(d<1.5)return '#e09600';const an=Math.atan2(j+8,i)+f*Math.PI/8;return (Math.floor((an+Math.PI)/(Math.PI/2))%2)?I[2]:null;});return o.m;});
+   if(sp>.4&&!RMO){c.globalAlpha=s.p*.7;for(let k=0;k<3;k++)fxR(c,x+(7+k*2)*Q,y-(5+((fst(t,12)+k)%5))*Q,Q,'#ffffff');}c.restore();}},
+ /* Glass Blade: a crystal sword in a stone on the rim, glinting. While the pile is over the line it trembles and cracks; then it bursts into shards and only the hilt is left */
+ s4glass:{x(g){return fq(fxRX('s4glass',.22,10,g),fxBP(g));},
+  ev(s,n,o,A,g){if(n!=='shatter'||s.p<=0)return;const Q=fxBP(g),x=FXS.s4glass.x(g),y=fxRim(g)-12*Q;A.burst(x,y,['b','#a9e4ff','w','B'],30,{v:220,g:500,T:1,ly:1,w:6*Q});fxWd(A,x,y-10*Q,'SHATTER!','#1f7fb0',{sz:18,T:1});},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),L=s.l,x=FXS.s4glass.x(g)+(L.ov&&!L.brk&&!RMO?(fst(t,20)%2?Q:0):0),y=fq(fxRim(g),Q),gl=RMO?0:fst(t,1.5)%4;c.save();c.globalAlpha=s.p;
+   fzC(c,'gs'+(L.brk?1:0)+'|'+(L.ov?1:0)+'|'+gl,x,y,Q,()=>{const o=gpN(),S=['#5c5468','#8f889b','#b4afbb'];o.e(0,-2,5,2.5,(i,j)=>(i+j+2)<-2?S[2]:(i+j+2)>2?S[0]:S[1]);o.r(-3,-6,7,1,'#7a4a24').r(-1,-5,3,1,'#7a4a24').r(-1,-8,3,2,'#c98a00');o.s(0,-9,'#e63946');
+    if(!L.brk){for(let j=-20;j<=-10;j++){o.s(-1,j,'#a9e4ff').s(0,j,j<-18?'#ffffff':'#4cc9f0').s(1,j,'#1f7fb0');}o.s(0,-21,'#ffffff');if(L.ov){o.s(0,-14,'#2a1a3a').s(-1,-15,'#2a1a3a').s(1,-17,'#2a1a3a');}if(gl===0)o.s(-1,-19,'#ffffff').s(-2,-19,'#ffffff');}else{o.s(-1,-10,'#a9e4ff').s(0,-10,'#4cc9f0').s(0,-11,'#1f7fb0');}
+    o.r(-3,-7,7,1,'#e09600');return o.m;});c.restore();}}
+});
+Object.assign(FXH,{echo:'s4echo',dtake:'s4dt',close:'s4close',htrick:'s4hat',ripe:'s4ripe',fertile:'s4fert',gobble:'s4gob',moment:'s4mom',glass:'s4glass'});
