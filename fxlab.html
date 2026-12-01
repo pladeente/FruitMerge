@@ -211,6 +211,9 @@ D.push({id:'fzsvault',ch:'svault',tx:'<b>Seed Vault</b>: once a jar, the first m
  {id:'fzcyc',ch:'cyclone',tx:'<b>Cyclone</b>: swirl the pile, ×2 for 6 seconds, and while it lasts every merge keeps the combo going. A twister drops out of the storm cloud behind the jar.',pile:()=>pile(47,MID),dur:8,x:'',lv:t=>({fcyc:{p:1,on:t>2&&t<6.5}}),ev:[]},
  {id:'fzphil',ch:'phil',tx:'<b>Philosopher\'s Stone</b>: a merge with a gold fruit turns the rocks touching it into gold fruit. The stone blazes and a golden bolt leaps to the rock.',pile:()=>pile(48,MID),dur:6,x:'',lv:t=>({fphil:{p:1,on:1}}),ev:[[2,c=>{const f=nr(c,.6,.75);c.fx.ev('trans',{x:f.x,y:f.y,r:f.r});}]]});
 for(const id of['fzsvault','fzkeep','fzalpha','fzfeast','fzhcomb','fzallin','fzcyc','fzphil'])META[id]=['fusion','1.131'];
+D.push({id:'fzhfest',ch:'hfest',tx:'<b>Harvest Festival</b>: the first merge each jar of a size whose seed is level 3 or higher gets ×3 and pays 1 coin. A lantern lights over the hay cart for each, with a firework.',pile:()=>pile(42,MID),dur:7,x:'',lv:t=>({fhfest:{p:1,on:1,n:t<2?1:t<4?2:3}}),ev:[[2,c=>{const f=nr(c,.5,.75);c.fx.ev('hfest',{x:f.x,y:f.y,r:f.r,l:f.l,n:2});}],[4,c=>{const f=nr(c,.3,.75);c.fx.ev('hfest',{x:f.x,y:f.y,r:f.r,l:f.l,n:3});}]]},
+ {id:'fzsleight',ch:'sleight',tx:'<b>Sleight of Hand</b>: swap the held fruit with the next; 1 in 3 swaps turn it into a Wildcard. The cards shuffle round the top hat, and on a Wildcard a rabbit pops out.',pile:()=>pile(43,MID),dur:6,x:'',lv:t=>({fsleight:{p:1,on:1}}),ev:[[1,c=>c.fx.ev('shuf',{})],[2.5,c=>c.fx.ev('tada',{x:W/2,y:TOP-30})]]});
+META.fzhfest=['fusion','1.131'];META.fzsleight=['fusion','1.131'];
 for(const id of['fzsnack','fzbfly','fzzoo','fzfrenzy','fzhunter','fzmarm','fzghand'])META[id]=['fusion','1.131'];
 
 for(const id of['fzgoose','fzmint','fzhead','fzmar','fzivy','fzsky','fzplay','fzaval'])META[id]=['fusion','1.130'];

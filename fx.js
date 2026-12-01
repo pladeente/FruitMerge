@@ -4548,3 +4548,29 @@ Object.assign(FXS,{
     return o.m;});c.restore();}}
 });
 Object.assign(FXH,{svault:['fsvault'],keep:['fkeep'],alpha:['falpha'],feast:['ffeast'],hcomb:['fhcomb'],allin:['fallin'],cyclone:['fcyc'],phil:['fphil']});
+Object.assign(FXS,{
+ /* Harvest Festival: a hay cart heaped with pumpkins and corn under a string of paper lanterns; a lantern lights for each size whose first merge this jar got the ×3 (and paid its coin), with a firework */
+ fhfest:{x(g){return fxBX('fhfest',.35,38,g);},
+  ev(s,n,o,A,g){if(n!=='hfest'||s.p<=0)return;const Q=fxBP(g),x=FXS.fhfest.x(g)+(-15+((o.n-1)%8)*4.3)*Q,y=fxRim(g)-21*Q;fxWd(A,FXS.fhfest.x(g),y-8*Q,'FESTIVAL!','#e8590c',{sz:18,T:1});for(let k=0;k<16;k++){const a=k/16*Math.PI*2;fxAd(A,{k:'sq',x,y:y-10*Q,vx:Math.cos(a)*120,vy:Math.sin(a)*120,g:120,T:.8,dl:.25,col:['y','r','o','p'][k%4],ly:1});}fxAd(A,{k:'fn',x,y,T:.3,fa:1,ly:1,d:(c,q,g2)=>{fxR(c,x,y-q.t/.3*10*fxBP(g2),fxBP(g2),'y');}});},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.fhfest.x(g),y=fq(fxRim(g),Q),n=Math.min(8,s.l.n||0),fl=RMO?0:fst(t,4)%2;c.save();c.globalAlpha=s.p;
+   fzC(c,'hf'+n+'|'+fl,x,y,Q,()=>{const o=gpN(),Wd=GPR.wood;
+    /* two poles and the lantern string */for(const i of[-18,18])o.r(i,-29,1,29,Wd[1]);for(let i=-18;i<=18;i++)o.s(i,-28+Math.round(Math.sin((i+18)/36*Math.PI)*3),'#5a3220');
+    for(let k=0;k<8;k++){const i=-15+Math.round(k*4.3),j=-27+Math.round(Math.sin((i+18)/36*Math.PI)*3),lit=k<n,cl=lit?['#ff6b6b','#ffd43b','#fb8500','#ff8fab'][k%4]:'#e8dcc4';o.s(i,j,'#5a3220');o.r(i-1,j+1,3,1,'#3a2414');o.r(i-1,j+2,3,3,(a,b)=>lit?(a===i-1?'#fff6b8':a===i+1?fzSh(cl,-.25):cl):(a===i+1?'#c9bca0':cl));o.r(i-1,j+5,3,1,'#3a2414');o.s(i,j+6,lit?'#fb8500':'#8f6a4a');if(lit&&fl)o.s(i,j+3,'#ffffff');}
+    /* the hay cart: wooden sides, two wheels, a heap of pumpkins, corn and apples */o.r(-14,-9,26,5,(i,j)=>j===-9?Wd[3]:i===-14||i===11?Wd[0]:j%2?Wd[2]:Wd[1]);o.l(12,-6,17,-3,Wd[1]);for(const cx of[-9,6]){o.e(cx,-3,3,3,(i,j)=>Math.hypot(i-cx,j+3)>2.2?Wd[0]:(i===cx||j===-3)?Wd[1]:'#3a2414');o.s(cx,-3,Wd[3]);}
+    for(let i=-13;i<=10;i++){const h=2+Math.round(Math.sin(i*.5)*1.5+1.5);for(let j=1;j<=h;j++)o.s(i,-9-j,(i+j)%3===0?'#f5d77a':'#d9a536');}
+    for(const[cx,cy,r]of[[-8,-13,2.6],[0,-14,3],[6,-12,2.2]])o.e(cx,cy,r,r*.85,(i,j)=>(i-cx)<-r*.4?'#ffa94d':(i-cx)>r*.4?'#c25a10':Math.abs(i-cx)%2?'#fb8500':'#e8590c');o.s(0,-17,'G').s(-8,-16,'G').s(6,-15,'G');
+    for(const[i,j]of[[-4,-12],[3,-11],[-11,-11]])o.s(i,j,'r').s(i+1,j,'R').s(i,j-1,'#ff8a70');o.r(9,-15,2,5,(i,j)=>i===9?'#ffd43b':'#e09600');o.s(10,-16,'G').s(11,-17,'g');
+    return o.m;});c.restore();}},
+ /* Sleight of Hand: a magician's top hat on the rim with a wand, cards fanning round it; every swap shuffles the cards, and 1 time in 3 a white rabbit pops out of the hat, the cards burst into a fountain and the held fruit becomes a Wildcard */
+ fsleight:{x(g){return fxBX('fsleight',.6,24,g);},
+  tick(s,g,dt){if(s.td!=null){s.td+=dt;if(s.td>1.6)s.td=null;}if(s.sh!=null){s.sh+=dt;if(s.sh>.5)s.sh=null;}},
+  ev(s,n,o,A,g){if(s.p<=0)return;if(n==='shuf'){s.sh=0;return;}if(n!=='tada')return;s.td=0;const Q=fxBP(g),x=FXS.fsleight.x(g),y=fxRim(g)-14*Q;fxWd(A,x,y-14*Q,'TA-DA!','#6b3fb0',{sz:22,T:1.2});for(let k=0;k<12;k++){const a=-Math.PI/2+(k-5.5)*.22,v=220+(k%3)*40;fxAd(A,{k:'fn',x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:520,T:1.1,dl:.1,fa:.7,ly:1,d:(c,q,g2)=>{const P=g2.P,m=gpN(),r=fst(q.t,8)%2;m.r(0,0,r?3:2,r?2:3,'#ffffff').s(1,1,k%2?'r':'k');fxBlob(c,fq(q.x,P),fq(q.y,P),P,m.m);}});}fxAd(A,{k:'fn',x:o.x,y:o.y,T:.8,dl:.3,fa:.5,ly:1,d:(c,q,g2)=>{const u=(q.t-.3)/.8,P=g2.P;for(let a=0;a<12;a++){const an=a/12*Math.PI*2+u*3;fxR(c,o.x+Math.cos(an)*(10+u*30)*g2.K,o.y+Math.sin(an)*(10+u*30)*g2.K,P,['r','y','g','b','P','p'][a%6]);}}});},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.fsleight.x(g),y=fq(fxRim(g),Q),td=s.td,rb=td==null?0:td<.15?1:td<1.3?2:1,sh=s.sh!=null?fst(s.sh,12)%3:0,wv=RMO?0:fst(t,2)%2;c.save();c.globalAlpha=s.p;
+   fzC(c,'sl'+rb+'|'+sh+'|'+wv,x,y,Q,()=>{const o=gpN();
+    /* fanned cards behind the hat */for(let k=0;k<5;k++){const a=-2.6+k*.32+(sh?(k%2?.12:-.12):0),cx=Math.round(Math.cos(a)*9),cy=-6+Math.round(Math.sin(a)*9);o.r(cx-1,cy-2,3,4,(i,j)=>(i===cx-1||j===cy-2)?'#ffffff':'#e8dcc4');o.s(cx,cy-1,k%2?'r':'#2a1a3a').s(cx,cy,k%2?'r':'#2a1a3a');}
+    /* the rabbit popping out */if(rb){const up=rb===2?7:3;o.e(0,-10-up,3,2.5,(i,j)=>i<0?'#ffffff':'#ece8f2');for(const sd of[-1,1]){for(let j=0;j<5;j++)o.s(sd*1,-13-up-j,j<4&&j>0?'#ffb3c7':'#ffffff').s(sd*2,-13-up-j,'#ece8f2');}o.s(-1,-10-up,'#2a1a3a').s(1,-10-up,'#2a1a3a').s(0,-9-up,'#ff8fab');}
+    /* the top hat: a tall crown with a red band, a wide brim */o.r(-5,-14,11,9,(i,j)=>i===-5?'#4a3a5a':i>=4?'#16101f':j===-8||j===-7?'#c0392b':'#2a1a3a');o.r(-5,-15,11,1,'#4a3a5a');o.r(-8,-5,17,2,(i,j)=>j===-5?'#4a3a5a':'#16101f');if(rb){for(let i=-4;i<=4;i++)o.s(i,-15,'#16101f');}
+    /* the wand leaning on the brim */o.l(7,-4,12,-14-wv,'#2a1a3a');o.s(12,-15-wv,'#ffffff').s(12,-14-wv,'#ffffff');if(wv)o.s(13,-16,'y').s(11,-16,'y');
+    return o.m;});c.restore();}}
+});
+Object.assign(FXH,{hfest:['fhfest'],sleight:['fsleight']});
