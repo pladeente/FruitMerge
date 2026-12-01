@@ -1124,3 +1124,22 @@ Changes: Social ×1.2 to ×1.1 per pet, Rich Pollen ×4 to ×3.5, Honey Rush +0.
 Every branch is now within about 25% of the old perks. The plain-power branch of each pet (the one ending in ×1.25) sits 5 to 17% above, the rule-bend branches up to about 25% below, which is the price of their utility (pile control, coins, seeds, safety). Glutton and Guard were left below on purpose: they are missing exactly the ×1.25 they do not carry, and what they give (pile control, safety) the bot can not see. Next check with human run data.
 
 Hedgehog rework (v1.74.2, the user's call: the pile hardly ever reaches the gold line, so the hedgehog barely acted and the caterpillar was the better buy). It now also comes every 7 drops and eats the highest fruit it can; the gold line still calls it. Alert became 1 drop sooner, Sniffer comes at the gold line with no wait. Every 6 drops at 50 points measured 1173 with the old perks (25% over the caterpillar at the same price); every 7 drops, 40 points and Apple Carrier ×2 measured: old 1032, Guard 899, Spiky 964, Forager 965 (caterpillar, same run: old 942, branches 752 to 1081).
+
+## Orchard bends (v1.133, the user's go of 1 Dec)
+
+Queue item 1 of the 1 Dec handover: Orchard items that bend how drops work, not only what drops. Before this, all 37 were "every Nth fruit is X" or "size X twice as often". Each still never scores (the Orchard rule). Sour Graft turns each into a rock every 8th fruit (9th for Seed Drill and Dandelion Clock; `OSR` in the engine).
+
+| Item | Rarity, price | Rule (engine) | Feeds |
+|---|---|---|---|
+| Root Cellar `cellar` | Rare 9 | A tap on the Next panel (`hud(x,y)`, raw unzoomed coordinates, called from the app's pointerdown) stores Next in `cel` and deals a new one; a second tap swaps them. Cleared each jar. | Control; Bumper Crop (set up pairs), family and size builds |
+| Pick Your Own `pyo` | Uncommon 6 | Every 5th deal (`pyN`) also draws `alt`; a tap on the Next panel swaps Next and `alt`. Shown in a row under Next ("Or tap"). | Control, any size build |
+| Terraces `terr` | Rare 9 | `terrT()` each frame: the held fruit's base size `curB` (1 to 4, no special) is -1 over the left third, +1 over the right third, up to an Orange. | Aiming skill, small or mid fruit builds |
+| Four Seasons `seasons` | Uncommon 6 | By the fruit dealt, 8 each: spring 35% Cherry or Strawberry, summer every fruit +1 (to an Apple), autumn 1 in 4 an Apple; by the drop, winter freezes every 3rd (`fzq`). | Changes over time; Frost and Ice Sculptor, Pome |
+| Windfall `wfall` | Common 5 | `died(n)` queues the sizes of the fruit just destroyed (not merged: merges set `mg`) in `wfQ` (3 at most, capped at an Orange); `deal()` serves them first. | Destruction (Boom, pets, Termite Mound, Spiky Ball, crushes) |
+| Companion Planting `comp` | Uncommon 6 | Every 4th fruit dealt is the size of the highest landed fruit (`topL`), up to an Orange. | Stacking on the pile, combos |
+| Bumper Crop `bump` | Uncommon 6 | `bumpC()` after every deal, cellar or pick: the held fruit and Next, the same size up to a Lemon and no specials, join into one a size bigger and a new Next is dealt. | Root Cellar, Pick Your Own, Second Helping, Seed Rain |
+| Monoculture `mono` | Common 5 | The jar's first merge sets `monoT` (its size, up to an Orange); after that 30% of fruit dealt are that size (about twice as often). | Size builds, Cherry Pit, Berry Picker |
+| Seed Drill `drill` | Uncommon 6 | The jar's first 5 fruit (`gN`, no specials) are the row `drl`; after them every 3rd fruit dealt repeats it in order (`drK`). | Morning Dew (a row of Cherries), Rich Soil, Crop Rotation |
+| Dandelion Clock `dand` | Uncommon 6 | Every 7th drop gets `dn`: a quarter of the gravity, a fall speed cap of 150·K and a pull towards the aim `cx` until it lands. | Aiming skill, Balcony, position builds |
+
+Size items join `SZO` (greyed out on The Swarm's and The Gambler's jars, where they do nothing). Scenes in `fx.js` after the v1.131 set pieces (cards in fxlab under the new Orchard filter). Not yet measured by the run bot (queue item 7 runs it over these too).
