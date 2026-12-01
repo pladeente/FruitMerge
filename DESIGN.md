@@ -1020,6 +1020,22 @@ Run bot, the same as batch 1 (50 runs a setup, Ripeness 1, depth ±0.2), main be
 
 No bend broke a fusion. Golden Goose and Marathon gained about 0.4 depth (2 standard errors): the eggs' coins buy more, and the drops back stretch the last jar. Both stay inside the range batch 1's fusions sit in (6 to 7). The rest moved within noise. Headliner shows nothing here because the bot never uses tools; Climbing Ivy and Skyscraper help near the line, where this bot rarely plays.
 
+Step 3, batch 3 as built (v1.131): Marmalade (a Lemon and an Orange merge into an Apple), Keepsake (+10 points per merge in the chain behind a merge), All In (each hit in a row adds ×0.5 to the next, up to ×5), Feast (after 3 pet meals each meal gives a drop, 3 a jar), Carnival (a 3-family combo makes Next a Wildcard), Greenhouse (every 8th merge of a seeded size levels that seed), Treasure Hunter (two gold fruit skip a size), Golden Hand (its gold carries through 2 merges). The user's note with it: fusions may sit a little above other items, since they are harder to get.
+
+Run bot as before (50 runs a setup, Ripeness 1, depth ±0.2), main before v1.131 (old) against v1.131 (new). No item: old 5.40, new 5.40. Feast was given with the Pet Caterpillar; Golden Hand was not run (the bot never uses tools).
+
+| Fusion | Old depth (wins) | New depth (wins) |
+|---|---|---|
+| Marmalade | 6.28 (6%) | 6.71 (6%) |
+| Keepsake | 6.79 (6%) | 7.00 (12%) |
+| All In | 6.56 (4%) | 6.34 (4%) |
+| Feast (with a caterpillar) | 6.00 (2%) | 6.08 (4%) |
+| Carnival | 5.58 (0%) | 5.65 (2%) |
+| Greenhouse | 8.19 (70%) | 8.21 (72%) |
+| Treasure Hunter | 7.08 (10%) | 7.13 (12%) |
+
+No bend moved its fusion beyond noise but Marmalade (+0.4). Greenhouse is far ahead of everything, before and after its bend: +0.75 Mult per seed level held, and this bot buys seeds whenever they are the best value, so by depth 5 it holds 15 to 20 levels (+11 to +15 Mult). Left for the user to decide.
+
 Jar tilt themes (v1.124): Tool Kit tool charms, Seesaw position, Clockwork speed and combo, Giant big fruit, Moon throwing, Hourglass small fruit. Classic and Crate have none. The throwing charms need the Slingshot (`req`), so on the Moon Jar they are about 9% of the shelf against 2% on Classic.
 
 
