@@ -320,6 +320,8 @@ Foundations (rules in `rogue.js`, profile, `rgEv`, dev panel), Tools, Upgrades a
 
 ## Working rules
 
+- **Lock good items behind hard awards (the user, 1 Dec).** New items can be locked behind an award (`ACH` with `un`, `LOCK`, `PF.lk`; see Awards under Architecture). The better the item, the harder the award should be. When proposing new items, say which should be locked and propose the award that opens each. Awards can also open profile pictures (`pf`), titles (`ti`), frames and backgrounds (`bg`) in `COS`. Profile frames do not exist yet as a look kind: ask before adding one. Every award still needs a title. Still unlocked and worth proposing awards for: the nine v1.131 step 4 charms (Echo, Double Take, Close Enough, Hat Trick, Ripening, Fertile Ground, Gobbler, Momentum, Glass Blade) and the v1.133 to v1.136 Orchard items (the Rare ones first: Root Cellar, Terraces, Pear Espalier, Bromeliad Bed, Rich Mulch).
+
 - New or reworked items need a visible effect or a rule bend (see Design intent, "Items should be felt").
 - Ask before starting anything under "Later". The seven stages above were each started on the user's go-ahead.
 - Keep `README.md` and this file current when rules or tables change. Keep `DESIGN.md` current when items are added, removed or change build.
