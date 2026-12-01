@@ -4857,7 +4857,7 @@ let ORK=1;const orQ=g=>Math.max(3,Math.round(fxBP(g)*1.5*ORK)),orNx=g=>g.sw(g.W-
  ORP={seasons:[.3,17],pyo:[.8,22],cellar:[.12,19],drill:[.56,25],bump:[.7,18],comp:[.45,13],mono:[.52,9],dand:[.92,9]},
  orPos=(A,g,id)=>{const o=A.dio&&A.dio[id],x=o?o.x:g.L+(g.R-g.L)*((ORP[id]||[.5])[0]);return[x,orGY(g,x,A)];},
  orLay=(A,g,dt)=>{const D=A.dio||(A.dio={}),it=[];{let n=0;for(const id in ORP){const s=A.S[id];if(s&&s.p>0)n+=ORP[id][1];}ORK=Math.min(1,(g.R-g.L)/(fxBP(g)*1.5)/Math.max(1,n*.95));} /* v1.134: more pieces than fit, and the whole diorama is drawn on a smaller grid */const Q=orQ(g);for(const id in ORP){const s=A.S[id];if(!(s&&s.p>0)){delete D[id];continue;}const o=D[id]||(D[id]={nw:1});o.tx=g.L+(g.R-g.L)*ORP[id][0];o.w=ORP[id][1]*Q;it.push(o);}it.sort((a,b)=>a.tx-b.tx);
-  for(let n=0;n<20;n++){for(let i=1;i<it.length;i++){const a=it[i-1],b=it[i],need=(a.w+b.w)/2*.9-(b.tx-a.tx);if(need>0){a.tx-=need/2;b.tx+=need/2;}}for(const o of it)o.tx=Math.max(g.L+o.w*.4,Math.min(g.R-o.w*.4,o.tx));}
+  for(let n=0;n<20;n++){for(let i=1;i<it.length;i++){const a=it[i-1],b=it[i],need=(a.w+b.w)/2*.9-(b.tx-a.tx);if(need>0){a.tx-=need/2;b.tx+=need/2;}}for(const o of it)o.tx=Math.max(g.L+o.w*.5,Math.min(g.R-o.w*.5,o.tx));}
   for(const o of it){if(o.nw||o.x==null){o.x=o.tx;o.nw=0;}else{const d=o.tx-o.x;o.x+=Math.sign(d)*Math.min(Math.abs(d),dt*120);}}},
  ORB=new Map(),
  /* the landscape's colours: default, then by season (spring, summer, autumn, winter) */
@@ -4876,7 +4876,7 @@ let ORK=1;const orQ=g=>Math.max(3,Math.round(fxBP(g)*1.5*ORK)),orNx=g=>g.sw(g.W-
 function orDio(c,g,A,t){const S=A.S,ids=Object.keys(ORP).concat(['wfall','terr']).filter(id=>S[id]&&S[id].p>0);if(!ids.length&&!(A.SD.or>0))return;const p=Math.max(ids.length?Math.max(...ids.map(id=>S[id].p)):0,A.SD.or>0?1:0),Q=orQ(g),sn=S.seasons&&S.seasons.p>.5?(S.seasons.l.sn||0):-1;
  c.save();c.beginPath();rr(c,g.L+2,g.top-9,g.R-g.L-4,g.bot-g.top+7,9);c.clip();c.globalAlpha=p*.8;orBase(c,g,A,sn);
  const ct=RMO?0:t;for(const[k,sp,yy,w]of[[0,4,.06,9],[1,2.6,.17,6]]){const W2=g.R-g.L+w*Q*2,x=g.L-w*Q+((ct*sp+k*170)%W2+W2)%W2;orCld(c,fq(x,Q),fq(g.top+(orHY(g)-g.top)*yy+6*Q,Q),Q,w,sn===3?'#ffffff':'#fbfdff',sn===2?'#f1dcc0':'#d7e8f5');}
- for(const id of['terr','mono','seasons','bhedge','haunt','cplum','ggraft','tstem','pyo','cellar','drill','bvine','podt','bump','lateh','comp','dand','wfall'])if(S[id]&&S[id].p>0&&FXS[id].dio){const[x,y]=orPos(A,g,id);c.globalAlpha=S[id].p*.82;FXS[id].dio.call(FXS[id],c,g,S[id],t,fq(x,Q),fq(y,Q),Q,A);}
+ for(const id of['terr','mono','seasons','espal','lterr','vineyd','bhedge','haunt','cplum','ggraft','tstem','runner','scrump','valen','oblos','brom','pyo','cellar','drill','bvine','podt','bump','lateh','mulch','comp','dand','wfall'])if(S[id]&&S[id].p>0&&FXS[id].dio){const[x,y]=orPos(A,g,id);c.globalAlpha=S[id].p*.82;FXS[id].dio.call(FXS[id],c,g,S[id],t,fq(x,Q),fq(y,Q),Q,A);}
  {const j=LK.jk;c.globalAlpha=p*ORW;c.fillStyle=j?j.i:'#fffaf3';c.fillRect(g.L,g.top-10,g.R-g.L,g.bot-g.top+10);} /* v1.135 (the user: the colours mingled with the fruit): a wash of the jar's own colour pushes the whole orchard back */
  c.restore();}
 const ORW=.55;
@@ -5023,4 +5023,66 @@ Object.assign(FXS,{
     o.l(6,0,8,-11,'#a9713a');o.r(6,-13,5,1,'#8f8a99');for(const i of[6,8,10])o.r(i,-15,1,2,'#c9c3d4');return o.m;});
    for(const[i,j,l,k]of[[-5,-7,4,0],[-1,-6,2,1],[3,-2,5,2],[-7,-8,1,3],[1,-8,3,4]]){const X=x+i*Q,Y=y+j*Q,r=2*Q;drawFruit(c,X,Y,r,l);drawSp(c,{sp:'ovr',l,x:X,y:Y,ov:1,seed:k*.2},X,Y,r,t);}
    const N=s.bz>0?4:2;for(let k=0;k<N;k++){const a=(RMO?0:t)*(3+k)+k*2,X=x+Math.round(Math.cos(a)*5-1)*Q,Y=y-Math.round(9+Math.sin(a*1.6)*2)*Q;fxR(c,X,Y,Q,'#2a1608');fxR(c,X+(RMO||fst(t,14+k)%2?-Q:Q),Y-Q,Q,'#e8f4ff');}}}
+});
+/* v1.135 the size boosters (batch 2): pieces of the Orchard diorama. Each shows the fruit it makes drop more often, and reacts when that fruit is dropped (the engine's drop event carries l) */
+const ORL=['#1f6b2a','#38862a','#7bc950','#b6e36a'],ORR=['#a3202c','#e63946','#ff6b6b','#ffd0d0'],ORPu=['#3b1a52','#6b3fb0','#8e44ec','#c77dff'],ORY=['#c98a00','#e09600','#ffd43b','#fff6b8'],ORO=['#c05600','#fb8500','#ffa94d','#ffe0b8'],ORPe=['#5a8f29','#a8c94a','#d4e86a','#f2f9c0'],
+ orBo=(s,dt)=>{if(s.bo>0)s.bo-=dt;},
+ orHit=(l0,col)=>function(s,n,o,A,g){if(!(s.p>0)||n!=='drop'||o.l!==l0||o.y==null)return;s.bo=.5;A.add({k:'star',x:o.x,y:o.y-o.r,T:.45,col});if(this.fall)this.fall(s,o,A,g);},
+ /* a fruit falling off a piece's tree to the ground and bouncing once: the cells at (i,j) from the piece's foot */
+ orDrop=(A,id,g,i,j,ramp,T=.7)=>{const Q=orQ(g);A.add({x:0,y:0,T,ly:0,d:(c,q,g2)=>{const[x,y]=orPos(A,g2,id),u=Math.min(1,q.t/T),k=u<.6?u/.6:1,b=u<.6?0:Math.sin((u-.6)/.4*Math.PI)*2,Y=fq(y+(j+(-1-j)*k*k)*Q-b*Q,Q),X=fq(x+(i+(u>.6?(u-.6)*5:0))*Q,Q);c.globalAlpha*=.8;fxR(c,X,Y,Q,ramp[1]);fxR(c,X+Q,Y,Q,ramp[1]);fxR(c,X,Y-Q,Q,ramp[2]);fxR(c,X+Q,Y-Q,Q,ramp[1]);fxR(c,X,Y-Q,Q,ramp[3]);}});};
+Object.assign(ORP,{espal:[.12,19],runner:[.24,23],lterr:[.36,21],scrump:[.42,20],mulch:[.5,13],oblos:[.6,17],vineyd:[.68,21],valen:[.84,17],brom:[.9,17]});
+Object.assign(FXS,{
+ /* Strawberry Runners: a strawberry plant with berries hanging, runners arching out to a baby plant each side. A Strawberry dropped: the plant bobs and the berries glint */
+ runner:{tick(s,g,dt){orBo(s,dt);},ev:orHit(1,'r'),
+  dio(c,g,s,t,x,y,Q){const bo=s.bo>0?1:0,sw=RMO?0:fst(t,2)%2;
+   fzC(c,'RN'+bo+sw,x,y,Q,()=>{const o=gpN();for(const d of[-1,1]){for(let k=0;k<=7;k++)o.s(d*(3+k),-1-Math.round(Math.sin(k/7*Math.PI)*3),k%2?'#5a8f29':'#7bc950');o.e(d*10,-2,1.8,1.3,gpSh(d*10-.5,-2.5,1.8,1.3,ORL));o.s(d*10,-4,'#7bc950');}
+    o.e(0,-5-bo,3.4,2.4,gpSh(-1,-6,3.4,2.4,ORL));o.e(-2+sw,-7-bo,2,1.6,gpSh(-3,-8,2,1.6,ORL));o.e(2,-8-bo,2,1.6,gpSh(1,-9,2,1.6,ORL));o.r(-1,-3,3,3,'#38862a');
+    for(const[i,j]of[[-4,-3],[2,-2],[-1,-1]]){o.s(i+1,j-1,'#38862a');o.r(i,j,3,2,(a,b)=>b===j&&a===i?(bo?'#ffffff':ORR[2]):a===i+2?ORR[0]:ORR[1]);o.s(i+1,j+2,ORR[0]);o.s(i+1,j+1,'#ffd43b');}return o.m;});}},
+ /* Vineyard: two posts and a wire, the vine along it, three bunches of grapes hanging. A Grape dropped: the bunches swing */
+ vineyd:{tick(s,g,dt){orBo(s,dt);},ev:orHit(2,'P'),
+  dio(c,g,s,t,x,y,Q){const sw=s.bo>0&&!RMO?(fst(s.bo,10)%2?1:-1):0;
+   fzC(c,'VY'+sw,x,y,Q,()=>{const o=gpN();for(const px of[-9,9]){o.r(px,-11,2,11,(i)=>i===px?'#a9713a':'#6e4420');o.r(px-1,-12,4,1,'#6e4420');}o.r(-8,-10,17,1,'#8f8a99');
+    for(let i=-8;i<=8;i++){o.s(i,-11+(i%3===0?-1:0),i%2?'#38862a':'#5a8f29');if(i%4===0)o.e(i,-12,1.4,1,gpSh(i-.5,-12.5,1.4,1,ORL));}
+    for(const bx of[-5,0,5]){const X=bx+sw,rows=[3,3,2,1];o.s(bx,-9,'#5a8f29');rows.forEach((w,r)=>{for(let k=0;k<w;k++){const i=X-1+k+(w<3?(w===1?1:0):0)+(r===2?0:0),j=-8+r;o.s(i,j,(k+r)%2?ORPu[1]:ORPu[2]);}});o.s(X-1,-8,ORPu[3]);o.s(X+1,-7,ORPu[0]);}return o.m;});}},
+ /* Lemon Terrace: three stone terraces climbing to the right, a lemon tree on the upper two. A Lemon dropped: the lemons glint */
+ lterr:{tick(s,g,dt){orBo(s,dt);},ev:orHit(3,'y'),
+  dio(c,g,s,t,x,y,Q){const bo=s.bo>0?1:0;
+   fzC(c,'LT'+bo,x,y,Q,()=>{const o=gpN(),st=[[-10,-3,2],[-3,3,5],[4,10,8]];for(const[a,b,h]of st){o.r(a,-h,b-a+1,h,(i,j)=>j===-h?'#7bc950':j===-h+1?'#5a8f29':((j+h)%3===2||(i+(Math.floor((j+h)/3)%2)*2)%4===0)?'#a8977a':'#c9b79c');}
+    for(const[tx,h]of[[0,5],[7,8]]){o.r(tx,-h-4,1,4,'#6e4420');o.e(tx,-h-6,3,2.2,gpSh(tx-1,-h-7,3,2.2,ORL));for(const[i,j]of[[-2,-5],[1,-6],[2,-4]]){o.s(tx+i,-h+j,ORY[2]);o.s(tx+i,-h+j+1,ORY[1]);if(bo)o.s(tx+i,-h+j,'#ffffff');}}
+    o.r(-8,-4,1,2,'#6e4420');o.e(-8,-5,1.6,1.2,gpSh(-8.5,-5.5,1.6,1.2,ORL));return o.m;});}},
+ /* Orange Blossom: an orange tree white with blossom, two oranges, petals drifting down. An Orange dropped: a puff of petals at the fruit */
+ oblos:{tick(s,g,dt){orBo(s,dt);},ev(s,n,o,A,g){if(!(s.p>0)||n!=='drop'||o.l!==4||o.y==null)return;s.bo=.5;for(let k=0;k<8;k++){const a=k/8*6.283,v=50+Math.random()*50;A.add({k:'sq',x:o.x,y:o.y-o.r*.6,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,g:90,T:.9,col:k%2?'#ffffff':'#ffd0dc',s:1,dr:1.5,ly:1});}},
+  dio(c,g,s,t,x,y,Q){const bo=s.bo>0?1:0;
+   fzC(c,'OB'+bo,x,y,Q,()=>{const o=gpN();o.r(-1,-7,2,7,(i)=>i===-1?'#a9713a':'#6e4420');o.l(0,-5,-3,-8,'#6e4420');o.l(0,-6,3,-9,'#6e4420');o.e(0,-11,6,4.4,gpSh(-2,-13,6,4.4,ORL));
+    for(let k=0;k<22;k++){const i=Math.round((fhs(k,7)-.5)*11),j=-11+Math.round((fhs(k,9)-.5)*8);if(o.g(i,j))o.s(i,j,k%3?'#ffffff':'#ffd0dc');}for(const[i,j]of[[-3,-9],[3,-10]]){o.s(i,j,ORO[1]);o.s(i+1,j,ORO[0]);o.s(i,j-1,bo?'#ffffff':ORO[2]);o.s(i+1,j-1,ORO[1]);}return o.m;});
+   if(!RMO){c.save();c.globalAlpha*=.8;for(let k=0;k<3;k++){const u=((t*.35+k/3)%1),i=Math.round((fhs(k,3)-.5)*10+Math.sin(t*2+k)*1.5),j=-8+Math.round(u*8);fxR(c,x+i*Q,y+j*Q,Q,k%2?'#ffffff':'#ffd0dc');}c.restore();}}},
+ /* Valencia Grove: a round orange tree heavy with oranges. An Orange dropped: one falls off the tree and bounces */
+ valen:{tick(s,g,dt){orBo(s,dt);},ev:orHit(4,'y'),fall(s,o,A,g){orDrop(A,'valen',g,Math.round((Math.random()-.5)*8),-11,ORO);},
+  dio(c,g,s,t,x,y,Q){fzC(c,'VG',x,y,Q,()=>{const o=gpN();o.r(-1,-8,3,8,(i)=>i===-1?'#a9713a':i===1?'#4a2c14':'#6e4420');o.r(-2,-1,5,1,'#6e4420');o.e(0,-12,6.5,5,gpSh(-2,-14,6.5,5,['#14512a','#1f6b2a','#38862a','#7bc950']));
+    for(const[i,j]of[[-4,-13],[-1,-15],[3,-14],[4,-11],[-3,-10],[1,-11],[-5,-11],[2,-9]]){o.s(i,j,ORO[1]);o.s(i+1,j,ORO[0]);o.s(i,j-1,ORO[2]);o.s(i+1,j-1,ORO[1]);}return o.m;});}},
+ /* Scrumping: an apple tree behind a dry-stone wall, a ladder leaning on it and a sack of apples on this side. An Apple dropped: the sack wriggles and an apple falls */
+ scrump:{tick(s,g,dt){orBo(s,dt);},ev:orHit(5,'r'),fall(s,o,A,g){orDrop(A,'scrump',g,-3+Math.round(Math.random()*4),-12,ORR);},
+  dio(c,g,s,t,x,y,Q){const wg=s.bo>0&&!RMO?(fst(s.bo,12)%2?1:-1):0;
+   fzC(c,'SC'+wg,x,y,Q,()=>{const o=gpN();o.r(-3,-9,2,9,(i)=>i===-3?'#a9713a':'#6e4420');o.e(-2,-12,5.5,4,gpSh(-4,-14,5.5,4,ORL));for(const[i,j]of[[-5,-12],[-1,-14],[1,-11],[-3,-10],[2,-13]]){o.s(i,j,ORR[1]);o.s(i,j-1,ORR[2]);o.s(i+1,j,ORR[0]);}
+    o.l(3,-1,6,-12,'#a9713a');o.l(5,-1,8,-12,'#6e4420');for(let k=2;k<11;k+=3)o.r(4+Math.round(k*.27),-k,2,1,'#c98a50');
+    o.r(-9,-3,15,3,(i,j)=>(i+(j+3)*2)%4===0?'#8f8a99':j===-3?'#e3e0ea':'#c9c3d4');
+    const sx=8+wg;o.e(sx,-2,2.4,2.2,gpSh(sx-1,-3,2.4,2.2,['#6e4420','#a9713a','#c98a50','#e8c48a']));o.r(sx-1,-5,3,1,'#6e4420');o.s(sx,-6,ORR[1]);o.s(sx+1,-6,ORR[0]);o.s(sx,-7,ORR[2]);return o.m;});}},
+ /* Pear Espalier: a pear tree trained flat on a brick wall, its arms in tiers, pears hanging from them. A Pear dropped: a pear falls off the wall */
+ espal:{tick(s,g,dt){orBo(s,dt);},ev:orHit(6,'g'),fall(s,o,A,g){orDrop(A,'espal',g,[-5,4,-3][Math.floor(Math.random()*3)],-9,ORPe);},
+  dio(c,g,s,t,x,y,Q){const bo=s.bo>0?1:0;
+   fzC(c,'ES'+bo,x,y,Q,()=>{const o=gpN();o.r(-8,-15,17,15,(i,j)=>{const r=j+15,m=r%3===2||((i+8+(Math.floor(r/3)%2)*2)%4===3);return m?'#e8d3c0':(i+j)%5===0?'#c0504a':'#d97a6c';});o.r(-9,-16,19,1,'#8f8a99');o.r(-9,-17,19,1,'#c9c3d4');
+    o.r(0,-14,1,14,'#6e4420');for(const j of[-4,-8,-12]){o.r(-6,j,13,1,'#6e4420');o.s(-7,j-1,'#6e4420');o.s(7,j-1,'#6e4420');for(let i=-6;i<=6;i+=3){o.s(i,j-1,'#7bc950');o.s(i+1,j-1,'#38862a');}}
+    for(const[i,j]of[[-5,-7],[4,-7],[-3,-3],[3,-11],[-4,-11]]){o.s(i,j,ORPe[2]);o.r(i-1,j+1,2,1,ORPe[1]);o.s(i+1,j+1,ORPe[0]);o.s(i,j-1,'#6e4420');if(bo)o.s(i,j,'#ffffff');}return o.m;});}},
+ /* Bromeliad Bed: a raised bed of spiky bromeliads with pink hearts and a pineapple growing in the middle. A Pineapple dropped: the hearts flush and the crown glints */
+ brom:{tick(s,g,dt){orBo(s,dt);},ev:orHit(7,'y'),
+  dio(c,g,s,t,x,y,Q){const bo=s.bo>0?1:0;
+   fzC(c,'BR'+bo,x,y,Q,()=>{const o=gpN();for(const bx of[-5,5]){for(const[a,b,cl]of[[-3,-6,ORL[1]],[3,-6,ORL[1]],[-4,-4,ORL[2]],[4,-4,ORL[2]],[0,-7,ORL[3]],[-2,-7,ORL[2]],[2,-7,ORL[2]]])o.l(bx,-3,bx+a,-3+b+3,cl);o.s(bx,-4,bo?'#ffffff':'#ff4d8d');o.s(bx,-3,'#ff8fab');}
+    o.e(0,-6,2.4,3,(i,j)=>(i+j)%2?ORY[1]:j<-7&&i<0?ORY[3]:ORY[2]);for(const[a,b]of[[0,-12],[-2,-11],[2,-11],[-1,-12],[1,-12]])o.l(0,-9,a,b,a?ORL[1]:ORL[2]);if(bo)o.s(0,-12,'#ffffff');
+    o.r(-8,-2,17,2,(i,j)=>j===-2?'#a9713a':'#6e4420');o.s(-8,-3,'#6e4420');o.s(8,-3,'#6e4420');return o.m;});}},
+ /* Rich Mulch: a steaming heap of dark mulch with a fork stuck in it and a worm poking its head out */
+ mulch:{tick(s,g,dt){orBo(s,dt);},
+  dio(c,g,s,t,x,y,Q){const wm=RMO?1:fst(t,1.2)%3;
+   fzC(c,'ML'+wm,x,y,Q,()=>{const o=gpN();o.e(0,-1,6,3.6,(i,j)=>j>0?0:fhs(i,j)<.18?'#8a5a32':j<-3?'#6e4420':i<-2?'#5a3a20':'#3a2414');o.l(3,-11,2,-4,'#a9713a');o.r(1,-12,4,1,'#8f8a99');for(const i of[1,3,5])o.r(i,-14,1,2,'#c9c3d4');
+    if(wm){o.r(-3,-4-wm,1,wm+1,'#ff8fab');o.s(-3,-5-wm,'#ff6b9a');o.s(-2,-5-wm,'#ff8fab');}return o.m;});
+   if(!RMO){c.save();c.globalAlpha*=.45;for(let k=0;k<3;k++){const u=(t*.5+k/3)%1,i=-2+k*2+Math.round(Math.sin(t*2+k*2)),j=-5-Math.round(u*7);if(u<.85)fxR(c,x+i*Q,y+j*Q,Q,'#ffffff');}c.restore();}}}
 });

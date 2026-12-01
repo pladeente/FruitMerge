@@ -1161,3 +1161,25 @@ Queue item 2: a special form a fruit drops in, each with its own look (drawn on 
 | Double Yolk (Twin Stem `tstem`) | 1 in 12 | A merge with it: `ykGo` finds the nearest fruit of the new size; both get `yk` (stuck, no collisions), it slides in over 0.4 s (`ykTick`) and they merge again through `merge`. Event `vyolk`. | Combos, big fruit |
 
 Scenes: each source is a piece of the Orchard diorama (`ORP` slot and `dio`, `fx.js` after `orTuft`): a haunted tree with a lantern and a drifting ghost, a vine arch with three balloons, a glass cloche over a graft, a tipped crate of overripe fruit with flies, a plum tree with a colour-changing chameleon, a long bramble hedge, a seedpod tree dropping winged seeds, twin stems over a nest with a gold-seamed egg. Each reacts to `vdrop` (a variant dropped) and its own event. Balance not measured by the bot yet.
+
+## Size boosters (v1.135, batch 2 of the user's go of 1 Dec)
+
+The user: people stack items to raise the chance of the fruit they want. Nine Orchard items that push one size, built to stack with the old ones (Berry Patch, Citrus Grove, Hothouse, Gourd Vine, Tropical Breeze). In-game text stays plain (the user: no algebra).
+
+| Item | Rarity, price | Rule (engine `genT`, `chR`) | Stacks with |
+|---|---|---|---|
+| Strawberry Runners `runner` | Common, 4 | Strawberry weight ×2 | Berry Patch (×2 × ×2 = ×4: Strawberries go from 23% to 49% of drops) |
+| Vineyard `vineyd` | Common, 4 | Grape weight ×2 | Berry Patch |
+| Lemon Terrace `lterr` | Common, 4 | Lemon weight ×2 | Citrus Grove, Marmalade |
+| Orange Blossom `oblos` | Common, 4 | The base 5% Orange becomes 15% | Valencia Grove |
+| Valencia Grove `valen` | Uncommon, 6 | 1 in 10 an Orange | Orange Blossom |
+| Scrumping `scrump` | Uncommon, 6 | 1 in 14 an Apple | Hothouse, Cider Mill (the chances add: 1 in 12 + 1 in 14 = about 15%) |
+| Pear Espalier `espal` | Rare, 8 | 1 in 15 a Pear | Gourd Vine (every 15th) |
+| Bromeliad Bed `brom` | Rare, 8 | 1 in 18 a Pineapple | Tropical Breeze (every 20th) |
+| Rich Mulch `mulch` | Rare, 8 | Every other drop-more-often item 50% stronger (`muK` 1.5): a doubling becomes ×2.5 (`mk`), Orange Blossom ×3 becomes ×4, a "1 in n" chance ×1.5, an "every nth" item every n/1.5th (`muN`: Gourd 10th, Tropical Breeze 13th, Golden Apple Tree 8th, Seed Rain 4th, Volunteer Seedlings 5th), Morning Dew's first 6 become 9, Monoculture 30% becomes 45%. Its card names an example from the run's own Orchard (`mulEx`, `MLX` in `rogue.js`), else Hothouse 1 in 12 becomes 1 in 8. | everything above |
+
+`chR` makes one roll per fruit over every "1 in" size item (Hothouse and Cider Mill 1 in 12 Apple, Scrumping, Valencia, Espalier, Bromeliad), each × luck × Rich Mulch, so items for the same fruit add. It runs after Morning Dew and before Crop Rotation, as Hothouse did. Sour Graft: the doublers halve their fruit, Orange Blossom cuts Oranges to a third, each "1 in" item makes a Cherry 1 in n, Rich Mulch makes the others half as strong. All nine are in `SZO` (greyed on Swarm and Gambler jars).
+
+Measured (1500 drops each, no luck items): no items 23/23/25/26/4% for sizes 1 to 5; Hothouse 8.1% Apples, with Rich Mulch 12.5%, with Scrumping too 23%; Orange Blossom 15% Oranges; Pear Espalier 6.4% Pears; Bromeliad Bed 5.3% Pineapples; Citrus Grove + Lemon Terrace + Rich Mulch 67% Lemons. Run bot not run yet (after batch 3).
+
+Scenes: each is a piece of the Orchard diorama (end of `fx.js`) that shows its fruit and reacts when one is dropped (the engine's `drop` event carries `l`, `y`, `r`; `orHit`): strawberry plant with runners (berries glint), vineyard posts and wire with three bunches (they swing), stone terraces with lemon trees (lemons glint), an orange tree in white blossom with drifting petals (a puff of petals at the fruit), a round orange tree (an orange falls and bounces, `orDrop`), an apple tree behind a dry-stone wall with a ladder and a sack (the sack wriggles, an apple falls), a pear tree trained flat on a brick wall (a pear falls), a raised bed of bromeliads with a pineapple (the hearts flush), a steaming mulch heap with a fork and a worm. v1.134.1 put the whole diorama behind a wash of the jar's inside colour (`ORW` .55) after the user found its colours mingling with the fruit; `orLay` now keeps every piece inside the jar.
