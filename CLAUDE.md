@@ -10,7 +10,7 @@ The user works across many context windows. A new window must never lose informa
 
 ## Now (update this every session)
 
-- **Branch:** `ccr-72964537-0z2fyh`, version v1.131, merged to main (the user's call, 1 Dec). It contains the other v1.131 branch `ccr-31cd371e-cle6mk` (this branch's content kept, see "Check for other sessions' branches first" below).
+- **Branch:** `ccr-5ebef491-47uqyy` (picked up 1 Dec; v1.131 came from `ccr-72964537-0z2fyh`, merged to main, the user's call). It contains the other v1.131 branch `ccr-31cd371e-cle6mk` (this branch's content kept, see "Check for other sessions' branches first" below).
 - **Waiting on the user:** review the v1.131 set pieces (fxlab cards `fz...`, `g...`, `s4...`) and the two-form fusions in play.
 - **Done in v1.131:** the Greenhouse Jar redone in pixel art; fusion bends for every number-only fusion (batches 3 and 4, Harvest Festival, Sleight of Hand; Treasure Hunter and Carnival from the other branch); five fusions with two forms chosen at the crate (`FUV`); the Greenhouse fusion nerfed to +0.3 per seed level up to +8; nine new charms on new verbs (step 4); 30 fusion scenes rebuilt or added as set pieces; 29 icons drawn or redrawn.
 - **Queue, in order (the user's asks of 1 Dec):**
