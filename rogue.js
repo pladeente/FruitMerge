@@ -229,15 +229,15 @@ const CH={
  snack:{n:'Snack Pack',r:3,c:12,fu:['bite','hoard'],d:'Fruit you drop are never bigger than size 3. +0.25 Mult for every fruit in the jar. Every merge scores +6 points.',add:c=>c.n*.25,chip:()=>6},
  svault:{n:'Seed Vault',r:3,c:12,fu:['sprout','packet'],d:'Seeds cost 2 coins less. The first time you make each fruit size in a jar, that merge gets its seed bonus three times.'},
  phil:{n:"Philosopher's Stone",r:3,c:12,fu:['leaf','alch'],d:'The first 2 fruit you drop in each jar are gold. 1 in 2 times a gold fruit merges, the fruit it makes is gold too (Horseshoe does not change this).'},
- keep:{n:'Keepsake',r:3,c:12,fu:['pip','vintage'],d:'Gains +0.04 Mult every time you make a size 3 fruit or smaller, and +0.12 every time you clear a jar.',add:c=>c.ch.v||0,live:1},
+ keep:{n:'Keepsake',r:3,c:12,fu:['pip','vintage'],d:'Gains +0.04 Mult every time you make a size 3 fruit or smaller, and +0.12 every time you clear a jar. Fruit remember their history: a merge scores +10 points for every merge in the longest chain behind it.',add:c=>c.ch.v||0,chip:c=>c.l>=0?10*(c.km||0):0,live:1},
  bfly:{n:'Butterfly Garden',r:3,c:12,fu:['chrys','bee'],d:'Every 3rd fruit your caterpillar eats, it turns into a butterfly: +0.5 Mult for the rest of the run. Every 3 drops a bee pollinates a fruit, and pollinated fruit score ×4 when they merge.',add:c=>c.ch.v||0,live:1},
  nectar:{n:'Nectar',r:3,c:12,fu:['bee','treats'],d:'Every 4 drops a bee pollinates a fruit (up to 3 at a time). A pollinated fruit scores ×3 when it merges. Pets eat pollinated fruit first, and a pollinated meal scores ×3 too. Every fruit your pets eat scores 30 more points.'},
  zoo:{n:'Menagerie',r:3,c:12,fu:['bowl','mole'],d:'+0.5 Mult for every fruit your pets have eaten this jar. Every 5 drops a mole eats a fruit on the floor (size 4 or less) for 60 points.',add:c=>(c.ml||0)*.5},
  sharp:{n:'Sharpshooter',r:3,c:12,fu:['bull','lode'],d:'Every 4th drop is a Magnet. A dropped fruit that merges before it touches anything else gets ×4 Mult.',x:c=>c.bull?4:1},
  /* fusions for the thin-build charms (DESIGN.md) */
  frenzy:{n:'Feeding Frenzy',r:3,c:12,fu:['fry','pet'],d:'Merges that make a size 4 fruit or smaller get ×3 Mult. Every 4 drops a caterpillar eats a small fruit (size 3 or less) for 90 points.',x:c=>c.l>=1&&c.l<=3?3:1},
- green:{n:'Greenhouse',r:3,c:12,fu:['gard','abacus'],d:'Every boss you beat (mini bosses too) gives +1 level to the seeds of 2 random fruit sizes. +0.75 Mult for every seed level you hold.',add:c=>c.sdl*.75},
- hunter:{n:'Treasure Hunter',r:3,c:12,fu:['prosp','magpie'],d:'1 in 6 fruit you drop is gold. +1.5 Mult for every gold fruit in the jar. Its magpie turns a fruit of size 3 or less gold every 6 drops.',add:c=>(c.gold||0)*1.5},
+ green:{n:'Greenhouse',r:3,c:12,fu:['gard','abacus'],d:'Every boss you beat (mini bosses too) gives +1 level to the seeds of 2 random fruit sizes. +0.75 Mult for every seed level you hold. Every 8th merge in a jar that makes a seeded size gives that seed +1 level.',add:c=>c.sdl*.75},
+ hunter:{n:'Treasure Hunter',r:3,c:12,fu:['prosp','magpie'],d:'1 in 6 fruit you drop is gold. +1.5 Mult for every gold fruit in the jar. Its magpie turns a fruit of size 3 or less gold every 6 drops. Two gold fruit that merge skip a size: they make a gold fruit two sizes up.',add:c=>(c.gold||0)*1.5},
  still:{n:'Still Water',r:3,c:12,fu:['low','tidy'],d:'Merges in the bottom third of the jar get ×2.5 Mult. ×2 more while the jar holds 8 fruit or fewer. Fruit in the bottom third do not roll.',x:c=>(c.low?2.5:1)*(c.n<=8&&!c.idle?2:1)},
  ivy:{n:'Climbing Ivy',r:3,c:12,fu:['wall','wire'],d:'Merges touching a wall score +30 points and get ×1.5 Mult. ×3 Mult while the pile reaches the gold line near the top of the jar. Fruit touching a wall never count as over the line.',chip:c=>c.wall?30:0,x:c=>(c.wall?1.5:1)*(c.high?3:1)},
  /* rv = what it does while The Sour Graft has it working backwards (v1.37) */
@@ -266,16 +266,16 @@ const CH={
  graft:{n:'Grafter',r:1,c:7,d:'+2 Mult for every fusion you hold.',add:c=>2*(c.nfu||0)},
  root:{n:'Rootstock',r:0,c:5,d:'Making a fusion gives +2 levels to the seed of a random fruit size.'},
  /* Orchard fusions: an Orchard item and a charm make a charm (it takes the charm's slot and frees the Orchard one), two Orchard items make an Orchard item */
- marm:{n:'Marmalade',r:3,c:12,fu:['zest','citrus'],d:'Lemons (4) drop twice as often. +0.5 Mult for every Citrus merge this jar.',add:c=>(c.fm&&c.fm.ci||0)*.5},
+ marm:{n:'Marmalade',r:3,c:12,fu:['zest','citrus'],d:'Lemons (4) drop twice as often. +0.5 Mult for every Citrus merge this jar. A Lemon and an Orange that touch merge into an Apple (6).',add:c=>(c.fm&&c.fm.ci||0)*.5},
  jam:{n:'Jam',r:3,c:12,fu:['picker','berry'],d:'Strawberries (2) and Grapes (3) drop twice as often. Berry merges score +25 points and get ×1.5 Mult. A Strawberry and a Grape that touch merge into a Lemon (4).',chip:c=>(c.fa==='be'||c.wf)?25:0,x:c=>(c.fa==='be'||c.wf)?1.5:1},
  mill:{n:'Cider Mill',r:3,c:12,fu:['cider','hothouse'],d:'1 in 12 fruit you drop is an Apple (6). Pome merges get ×4 Mult. An Apple or Pear that lands on a Cherry or Strawberry crushes it: it scores its points and counts as destroyed.',x:c=>(c.fa==='po'||c.wf)?4:1},
  zen:{n:'Zen Garden',r:3,c:12,fu:['garg','rgard'],d:'Every 6th fruit is a rock. Rocks never count as over the line. Starts at ×1 Mult, +0.25 for every rock in the jar.',x:c=>1+.25*(c.rk||0)},
  alpha:{n:'Alpha',r:3,c:12,fu:['pack','collar'],d:'Starts at ×1 Mult, +0.35 for every pet you hold. Your pets gain levels three times as fast.',x:c=>1+.35*(c.npt||0)},
- feast:{n:'Feast',r:3,c:12,fu:['wfed','dbag'],d:'+0.15 Mult for every fruit your pets have eaten this jar. Once they have eaten 3, ×2.5 Mult for the rest of the jar.',add:c=>(c.ml||0)*.15,x:c=>(c.ml||0)>=3?2.5:1},
+ feast:{n:'Feast',r:3,c:12,fu:['wfed','dbag'],d:'+0.15 Mult for every fruit your pets have eaten this jar. Once they have eaten 3, ×2.5 Mult for the rest of the jar, and every meal after that gives 1 drop back (up to 3 per jar).',add:c=>(c.ml||0)*.15,x:c=>(c.ml||0)>=3?2.5:1},
  hcomb:{n:'Honeycomb',r:3,c:12,fu:['pcount','xpol'],d:'+0.6 Mult for every pollinated fruit in the jar. The first 2 pollinated merges of each jar give the seed of the size they make +1 level.',add:c=>(c.pn||0)*.6},
  cluster:{n:'Cluster Bomb',r:3,c:12,fu:['shrap','cblast'],d:'Boom blasts reach 50% further and hit up to 5 fruit. Every fruit a Boom destroys explodes too, and scores +20 points.'},
  fdeck:{n:'Full Deck',r:3,c:12,fu:['joker','wcard'],d:'Every 7th fruit is a Wildcard. Wildcard merges score full points and get ×1.5 Mult.',x:c=>c.wd?1.5:1},
- carnival:{n:'Carnival',r:3,c:12,fu:['masq','fsalad'],d:'A merge with a Wildcard counts as every family. In a combo, the merge that brings it to 3 different families gets ×4 Mult.',x:c=>c.fs3?4:1},
+ carnival:{n:'Carnival',r:3,c:12,fu:['masq','fsalad'],d:'A merge with a Wildcard counts as every family. In a combo, the merge that brings it to 3 different families gets ×4 Mult and makes your Next fruit a Wildcard.',x:c=>c.fs3?4:1},
  citblast:{n:'Citrus Blast',r:3,c:12,fu:['zbomb','csq'],d:'Boom fruit only hit Citrus, up to 3 anywhere in the blast. Every Citrus destroyed gives +0.4 Mult for the rest of the jar and every tool +1 charge. Citrus merges give every tool +1 charge.',add:c=>(c.zb||0)*.4},
  fondue:{n:'Fondue',r:3,c:12,fu:['bcheese','isculpt'],d:'Mouldy and frozen fruit can merge with any fruit of their size. Those merges, and the next merge of a fruit that has been frozen, get ×2 Mult.',x:c=>c.mo||c.fzm||c.wz?2:1},
  play:{n:'Playground',r:3,c:12,fu:['nurs','kindl'],d:'+0.3 Mult for every Cherry and Strawberry in the jar. Two Cherries merging get ×2 Mult. Merges that make a Strawberry or Grape give every tool +1 charge, once per drop. Cherries and Strawberries you drop bounce off what they land on (4 bounces).',add:c=>(c.ncs||0)*.3,x:c=>c.l===1?2:1},
@@ -290,7 +290,7 @@ const CH={
  amph:{n:'Amphitheatre',r:3,c:12,fu:['cstage','fshow'],d:'Merges in the middle third of the jar get ×2.5 Mult. Merges touching the floor score +25 points.',x:c=>c.mid?2.5:1,chip:c=>c.floor?25:0},
  ccave:{n:'Crystal Cave',r:3,c:12,fu:['geode','ppol'],d:'A rock touched by 2 merges cracks open into a gold fruit of its size. Every rock touching a merge adds +20 points to it.',chip:c=>(c.rkt||0)*20},
  hfund:{n:'Hedge Fund',r:3,c:12,fu:['cint','tjar'],d:'+0.08 Mult for every coin of interest you have earned this run (up to +7). Every 8th merge of a jar pays 1 coin.',add:c=>Math.min(7,(c.intc||0)*.08)},
- allin:{n:'All In',r:3,c:12,fu:['dnoth','lucky'],d:'Every merge has a 1 in 2 chance of ×2.5 Mult, with no downside.',x:c=>c.l<0||c.nr?1:(c.sure||Math.random()<Math.min(.75,.5*c.luck))?2.5:miss(c)},
+ allin:{n:'All In',r:3,c:12,fu:['dnoth','lucky'],d:'Every merge has a 1 in 2 chance of ×2.5 Mult, with no downside. Let it ride: each hit in a row adds ×0.5 to the next one (up to ×5), and a miss starts it again.',x:c=>{if(c.l<0||c.nr)return 1;if(c.sure||Math.random()<Math.min(.75,.5*c.luck)){const s=c.mis&&c.mis.ai||0;if(c.mis)c.mis.ai=Math.min(5,s+1);return 2.5+.5*s;}if(c.mis)c.mis.ai=0;return miss(c);}},
  cpult:{n:'Catapult',r:3,c:12,fu:['lob','curve'],d:'Slingshot throws are 30% faster and curve towards the nearest fruit of their size.'},
  fortune:{n:'Fortune Teller',r:3,c:12,o:1,rv:'The Next box is hidden. Every 4th fruit is never the same as the one before it.',fu:['fore','second'],d:'Shows the 3 fruit that come after Next. Every 4th fruit is the same as the one before it.'}
 };
@@ -432,7 +432,7 @@ const TL={
  hibachi:{n:'Hibachi',c:12,ch:7,fu:['knife','trick'],d:'Tap to ready it, then swipe through a fruit that is falling or flying (size 2 or bigger) to split it into two fruit one size smaller. A full charge gives 3 swipes, and a fast swipe that misses uses one. A half that merges before your next drop scores ×3. A thrown fruit that bounces off a wall and merges before touching anything else gets ×3 Mult. Cut a thrown fruit and both halves count as bounced: a half that merges before touching anything scores ×9.'}, /* v1.68, the user's pick: Paring Knife + Trick Shot */
  medusa:{n:'Medusa',c:12,ch:8,tg:1,fu:['petrify','wire'],d:'Tap a fruit. It and every fruit touching it turn to stone: they can not move or merge, and never count as over the line. They crumble away when the next jar starts.'},
  whistle:{n:'Whistle',c:5,ch:6,tg:1,req:CAT,d:'Tap a fruit (size 3 or less). Your caterpillar comes out now and eats it.'},
- ghand:{n:'Golden Hand',s:'Gold Hand',c:12,ch:8,tg:1,fu:['midas','wallet'],d:'Tap a fruit. It turns gold. When it merges it scores ×3 and pays 4 coins.'}
+ ghand:{n:'Golden Hand',s:'Gold Hand',c:12,ch:8,tg:1,fu:['midas','wallet'],d:'Tap a fruit. It turns gold. When it merges it scores ×3 and pays 4 coins. Its gold carries on to the fruit it makes, for 2 merges in a row.'}
 };
 /* Crates: pick one thing out of a few, for free. r = charm rarity odds, sd = seed levels in one pick, coin = the coin pick, out = coins for leaving it.
    Bosses drop gold (melon every 4th depth), skipping a jar gives wood, the shop sells wood crates of one kind (CRP = price). */
