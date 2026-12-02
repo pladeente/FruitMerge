@@ -48,9 +48,9 @@ const KNP={k:'#2a1a2a',E:'#5c321a',e:'#8a5028',t:'#c98444',T:'#eab06e',w:'#fff6e
    jaCM(k,g.X,g.Y,g.Q,M,JA.o);
 });
   /* a red lead on a brass hook on the wall, swaying (the wall steps aside on a boss jar) */
-  if(!JAS.bj){const sw=RMO?0:Math.round(Math.sin(T*1.7)),M=new Map(),hi=m+17,hj=-26;M.set(hi+','+hj,JA.b[3]);M.set((hi+1)+','+hj,JA.b[2]);for(let b=1;b<10;b++){const x=hi+Math.round(Math.sin(b/10*Math.PI)*(1.5+sw*.8));M.set(x+','+(hj+b),b%3?jaRd[2]:jaRd[1]);}for(let a=-2;a<=2;a++)M.set((hi+sw+a)+','+(hj+10),jaRd[2]);M.set((hi+sw-2)+','+(hj+11),jaRd[1]);M.set((hi+sw+2)+','+(hj+11),jaRd[1]);for(let a=-1;a<=1;a++)M.set((hi+sw+a)+','+(hj+12),jaRd[1]);jaD(c,g,M);}
+  {const _a=jaBA();if(_a>0){c.save();c.globalAlpha=_a;}if(_a>0){const sw=RMO?0:Math.round(Math.sin(T*1.7)),M=new Map(),hi=m+17,hj=-26;M.set(hi+','+hj,JA.b[3]);M.set((hi+1)+','+hj,JA.b[2]);for(let b=1;b<10;b++){const x=hi+Math.round(Math.sin(b/10*Math.PI)*(1.5+sw*.8));M.set(x+','+(hj+b),b%3?jaRd[2]:jaRd[1]);}for(let a=-2;a<=2;a++)M.set((hi+sw+a)+','+(hj+10),jaRd[2]);M.set((hi+sw-2)+','+(hj+11),jaRd[1]);M.set((hi+sw+2)+','+(hj+11),jaRd[1]);for(let a=-1;a<=1;a++)M.set((hi+sw+a)+','+(hj+12),jaRd[1]);jaD(c,g,M);c.restore();}}
   /* a tennis ball on the rim that bounces at every merge */
-  const ba=jaAg('merge'),bh=ba<.9?Math.round(Math.sin(ba/.9*Math.PI)*(JAS.e.merge&&JAS.e.merge.l>=6?12:6)):0,B=new Map(),bi=n-34;jD(B,bi,-3-bh,2.6,['#6f9a12','#a6d41c','#d4f04a','#f4ffb0']);for(const[a,b]of[[-2,-1],[-1,0],[0,0],[1,0],[2,-1]])B.set((bi+a)+','+(-3-bh+b+ (a===0?1:0)),'#ffffff');jaD(c,g,B);};
+  const ba=jaAg('merge'),bh=ba<1.1?Math.round(Math.abs(Math.sin(ba/1.1*Math.PI*2))*(1-ba/2.2)*(JAS.e.merge&&JAS.e.merge.l>=6?18:11)):0,B=new Map(),bi=n-34;jD(B,bi,-4-bh,3.3,['#6f9a12','#a6d41c','#d4f04a','#f4ffb0']);for(const[a,b]of[[-2,-1],[-1,0],[0,0],[1,0],[2,-1]])B.set((bi+a)+','+(-4-bh+b+ (a===0?1:0)),'#ffffff');jaD(c,g,B);};
 JAB.kennel=knBack;JAF.kennel=knFront;
 
 /* ---------- Quarry: a cliff of banded rock behind the jar with gems that glint, a timber headframe whose pulley wheel turns at each drop and lowers a bucket, a lantern on its beam, a mine cart of rocks on the rim that jolts when a merge breaks rocks; timber props down both sides ---------- */
@@ -78,7 +78,7 @@ const QRS=['#5a3a26','#7a4a2a','#9c6233','#c08040','#d9a35c','#e8c48a'],QRG=['#3
   jaD(c,g,M);
   /* the lantern on the beam, its flame flickering */
   const fl=RMO?1:Math.floor(T*9)%3,Ln=new Map(),li=hi-5,lj=-12;Ln.set(li+','+lj,QRG[2]);for(let a=-1;a<=1;a++){Ln.set((li+a)+','+(lj+1),JA.b[1]);Ln.set((li+a)+','+(lj+5),JA.b[1]);}for(const a of[-1,1])for(let b=2;b<5;b++)Ln.set((li+a)+','+(lj+b),JA.b[2]);for(let b=2;b<5;b++)Ln.set(li+','+(lj+b),b===2&&fl?'#fff6b8':b===3?'#ffd43b':'#fb8500');jaD(c,g,Ln);
-  if(!RMO){c.globalAlpha=.16+.06*fl;c.fillStyle='#ffd43b';const G2=new Map();for(let a=-4;a<=4;a++)for(let b=-3;b<=5;b++)if(Math.hypot(a,b-1.5)<4.6&&Math.abs(a)>1)G2.set((li+a)+','+(lj+2+b),'#ffd43b');jaCM(c,g.X,g.Y,g.Q,G2,null);c.globalAlpha=1;}},
+  if(!RMO){const _ga=c.globalAlpha;c.globalAlpha=_ga*(.16+.06*fl);c.fillStyle='#ffd43b';const G2=new Map();for(let a=-4;a<=4;a++)for(let b=-3;b<=5;b++)if(Math.hypot(a,b-1.5)<4.6&&Math.abs(a)>1)G2.set((li+a)+','+(lj+2+b),'#ffd43b');jaCM(c,g.X,g.Y,g.Q,G2,null);c.globalAlpha=_ga;}},
  qrFront=(c,L,Rw,line,bot,H,t,u)=>{const g=jaG(L,Rw,line,bot,H,u),{n}=g,T=RMO?0:t,W=JA.w,ra=jaAg('rock'),sh=ra<.6&&!RMO?(Math.floor(ra*20)%2?1:-1):0,ci=n-30;
   jaK(c,g,'qrf',ci-6,-3,30,3,k=>{const M=new Map();for(let i=ci-5;i<=ci+22;i++){M.set(i+',-2',QRG[2]);if((i-ci)%4===0)M.set(i+',-1',W[1]);}jaCM(k,g.X,g.Y,g.Q,M,JA.o);});
   /* the mine cart full of rocks, jolting and spilling a rock when a merge breaks rocks */
@@ -87,7 +87,7 @@ const QRS=['#5a3a26','#7a4a2a','#9c6233','#c08040','#d9a35c','#e8c48a'],QRG=['#3
   if(ra<1.2&&!RMO){const f=ra/1.2,px=x+16+Math.round(f*6),py=-12+Math.round(f*f*14-f*6);if(py<-2)jD(M,px,py,1.2,QRG);}
   jaD(c,g,M);
   /* dust where a merge broke rocks, drifting up the cliff */
-  if(ra<1.4&&JAS.e.rock&&!RMO){const D=new Map(),f=ra/1.4,e=JAS.e.rock,di=Math.round((e.x-g.X)/g.Q),dj=Math.round((e.y-g.Y)/g.Q);for(let q=0;q<18;q++){const a=q*2.4,r=3+f*10*hsh(q),i=Math.round(di+Math.cos(a)*r),j=Math.round(dj+Math.sin(a)*r*.6-f*8);D.set(i+','+j,q%3?'#d9c8b2':'#b4afbb');}c.globalAlpha=(1-f)*.8;jaCM(c,g.X,g.Y,g.Q,D,null);c.globalAlpha=1;}};
+  if(ra<1.4&&JAS.e.rock&&!RMO){const D=new Map(),f=ra/1.4,e=JAS.e.rock,di=Math.round((e.x-g.X)/g.Q),dj=Math.round((e.y-g.Y)/g.Q);for(let q=0;q<18;q++){const a=q*2.4,r=3+f*10*hsh(q),i=Math.round(di+Math.cos(a)*r),j=Math.round(dj+Math.sin(a)*r*.6-f*8);D.set(i+','+j,q%3?'#d9c8b2':'#b4afbb');}const _ga=c.globalAlpha;c.globalAlpha=_ga*((1-f)*.8);jaCM(c,g.X,g.Y,g.Q,D,null);c.globalAlpha=_ga;}};
 JAB.quarry=qrBack;JAF.quarry=qrFront;
 
 /* ---------- Jester: a jester's cap rises over a harlequin valance hung across the jar; eight bells under the valance light one per drop and all ring when the Wildcard comes up; a comedy mask in the middle laughs at a Wildcard merge; harlequin pillars down the sides ---------- */
@@ -119,6 +119,7 @@ JAB.jester=jsBack;JAF.jester=()=>{};
 
 /* ---------- Relay: a grandstand full of fans behind the jar under a striped roof, a scoreboard over it counting the combo with the combo window draining under it, chequered flags; the crowd stands and cheers as a combo grows, a finish tape across the rim snaps at a combo of 4 ---------- */
 const RLT=['#1b2a4a','#2b3f6b','#3f5a94'],RLS=[['#f0c08a','#d9985a'],['#c98444','#a86a32'],['#8a5a3a','#6e4420'],['#ffe0bd','#f0c08a']],RLC=['#e63946','#ffd43b','#26a69a','#7b3fb0','#3f8fdc','#fb8500','#ffffff','#5fb84a'],
+ a2c=sk=>sk[0],shd=c=>'#'+c.slice(1).match(/../g).map(x=>Math.round(parseInt(x,16)*.7).toString(16).padStart(2,'0')).join(''),
  rlSt=(g,k)=>Math.round(k*4*g.n/133),
  rlTx2=(M,i,j,s,c,d)=>{for(const ch of s){const f=JFD[ch];if(f)f.forEach((r,b)=>{for(let a=0;a<3;a++)if(r[a]==='1')for(const[p,q]of[[0,0],[1,0],[0,1],[1,1]])M.set((i+a*2+p)+','+(j+b*2+q),(q===1&&d)?d:c);});i+=8;}},
  rlBack=(c,L,Rw,line,bot,H,t,u)=>{const g=jaG(L,Rw,line,bot,H,u),{n,m,nh}=g,T=RMO?0:t,S=JA.s,cb=JAS.cb||0;
@@ -135,7 +136,9 @@ const RLT=['#1b2a4a','#2b3f6b','#3f5a94'],RLS=[['#f0c08a','#d9985a'],['#c98444',
    for(const s of[-1,1]){const i0=s<0?-5:n+1;jR(M,i0,-2,4,nh+3,['#8f1d2c','#c0392b','#e8604e'],(a,b)=>(b%10<2)?(a===3?'#c9c2b6':'#ffffff'):a===0?'#e8604e':a===3?'#8f1d2c':'#c0392b');}
    jaCM(k,g.X,g.Y,g.Q,M,JA.o);});
   /* the crowd: a fan per 3 columns on each tier, standing and waving as the combo grows */
-  const F=new Map(),hot=Math.min(1,cb/5);for(let k2=0;k2<3;k2++){const a0=-6+rlSt(g,k2),a1=n+6-rlSt(g,k2),top=-9-k2*7;for(let i=a0+2;i<=a1-3;i+=4){const h=hsh(i*1.7+k2*31),up=!RMO&&(hsh(i*.3+k2)<hot||(cb===0&&hsh(i*.9+k2+Math.floor(T*.7))<.05)),jump=up&&Math.floor(T*6+h*6)%2,y=top+5-(jump?1:0),sk=RLS[Math.floor(h*4)],sh=RLC[Math.floor(hsh(i*5.1+k2)*8)],hr=['#3b2346','#8a5028','#ffd43b','#c0392b','#1a1020'][Math.floor(hsh(i*2.9+k2)*5)];for(let a=0;a<3;a++){F.set((i+a)+','+(y-3),hr);F.set((i+a)+','+(y-2),a===2?sk[1]:sk[0]);F.set((i+a)+','+(y-1),sh);F.set((i+a)+','+y,sh);}F.set(i+','+(y-2),hr);if(up){F.set((i-1)+','+(y-3-(jump?1:0)),sk[0]);F.set((i-1)+','+(y-2),sh);F.set((i+3)+','+(y-3-(jump?0:1)),sk[0]);F.set((i+3)+','+(y-2),sh);}}}
+  const F=new Map(),hot=Math.min(1,cb/5);for(let k2=0;k2<3;k2++){const a0=-6+rlSt(g,k2),a1=n+6-rlSt(g,k2),top=-9-k2*7;for(let i=a0+2+(k2%2)*3;i<=a1-5;i+=6){const h=hsh(i*1.7+k2*31),up=!RMO&&(hsh(i*.3+k2)<hot||(cb===0&&hsh(i*.9+k2+Math.floor(T*.7))<.05)),jump=up&&Math.floor(T*6+h*6)%2,y=top+5-(jump?1:0),sk=RLS[Math.floor(h*4)],sh=RLC[Math.floor(hsh(i*5.1+k2)*8)],hr=['#3b2346','#8a5028','#ffd43b','#c0392b','#1a1020'][Math.floor(hsh(i*2.9+k2)*5)];
+   for(let a=0;a<3;a++){F.set((i+1+a)+','+(y-5),hr);F.set((i+1+a)+','+(y-4),a===2?sk[1]:sk[0]);F.set((i+1+a)+','+(y-3),a===2?sk[1]:sk[0]);}F.set((i+1)+','+(y-4),hr);F.set((i+2)+','+(y-3),'#2a1a3a');F.set((i+3+(h<.5?0:0))+','+(y-3),a2c(sk));for(let a=0;a<5;a++){F.set((i+a)+','+(y-2),sh);F.set((i+a)+','+(y-1),a===4?shd(sh):sh);F.set((i+a)+','+y,shd(sh));}
+   if(up){F.set((i-1)+','+(y-4-(jump?1:0)),sk[0]);F.set((i-1)+','+(y-3-(jump?1:0)),sh);F.set((i-1)+','+(y-2),sh);F.set((i+5)+','+(y-4-(jump?0:1)),sk[0]);F.set((i+5)+','+(y-3-(jump?0:1)),sh);F.set((i+5)+','+(y-2),sh);}}}
   jaCM(c,g.X,g.Y,g.Q,F,null);
   /* the scoreboard: COMBO and its count, the combo window draining under it */
   const sx=m-17,D=new Map(),win=JAS.cw||1,left=cb>0?Math.max(0,1-((JAS.now||0)-(JAS.lm||0))/win):0;if(cb>0){rlTx2(D,sx+8,-53,'x'+Math.min(99,cb+1),cb>=3?'#ffd43b':'#ff9f1c',cb>=3?'#e09600':'#c96a00');for(let a=0;a<Math.round(29*left);a++)D.set((sx+3+a)+',-42',left<.35?'#e63946':'#26a69a');}else{for(let a=0;a<3;a++)for(const q of[0,1])D.set((sx+12+a*4)+','+(-49+q),'#3a3a52');}
@@ -171,11 +174,11 @@ const MKF=[['#a34a00','#fb8500','#ffb35c'],['#8f1d2c','#e63946','#ff8b96'],['#a8
   for(let i=-3;i<=n+3;i+=5){const on=RMO||Math.floor(T*3+i*.37)%3>0;V.set(i+',-31','#3b2346');V.set(i+',-32',on?['#ffd43b','#ff6b8a','#4dd8e8','#9bdc5a'][(i/5|0)%4]:'#6e6478');}
   jaD(c,g,V);
   /* the brass scale: dips at each merge, one pan heavier */
-  const am=jaAg('merge'),tp=RMO?0:am<1.4?Math.round(Math.sin(am*9)*(1-am/1.4)*3):Math.round(Math.sin(T*.9)*.5),S=new Map(),B=JA.b,si=n-22;for(let j=-27;j<=-22;j++)S.set(si+','+j,B[1]);for(let a=-8;a<=8;a++)S.set((si+a)+','+(-21+Math.round(a/8*tp)),B[2]);S.set(si+',-21',B[3]);
+  const am=jaAg('merge'),tp=RMO?0:am<1.4?Math.round(Math.sin(am*9)*(1-am/1.4)*4):Math.round(Math.sin(T*.9)*.5),S=new Map(),B=JA.b,si=n-22;for(let j=-27;j<=-22;j++)S.set(si+','+j,B[1]);for(let a=-8;a<=8;a++)S.set((si+a)+','+(-21+Math.round(a/8*tp)),B[2]);S.set(si+',-21',B[3]);
   for(const s of[-1,1]){const px=si+s*8,py=-21+s*tp;for(let b=1;b<5;b++)S.set((px+(b<3?-s:0))+','+(py+b),B[1]);for(let a=-3;a<=3;a++)S.set((px+a)+','+(py+5),a<0?B[3]:B[2]);for(let a=-2;a<=2;a++)S.set((px+a)+','+(py+6),B[1]);}
   mkFr(S,si-9,-17+(-tp),MKF[1]);mkFr(S,si+7,-17+tp,MKF[2]);mkFr(S,si+9,-17+tp,MKF[0]);jaD(c,g,S);
   /* a coin flips up out of the stall at a gold merge */
-  const me=JAS.e.merge;if(me&&me.g&&am<1.1&&!RMO){const f=am/1.1,C=new Map(),ci=m+Math.round((me.x-(L+Rw)/2)/g.Q*.3),cj=-6-Math.round(Math.sin(f*Math.PI)*22),w=[2,1,0,1][Math.floor(am*16)%4];for(let a=-w;a<=w;a++)for(let b=-2;b<=2;b++)C.set((ci+a)+','+(cj+b),a===-w?B[4]:a===w&&w?B[1]:B[2]);if(!w)for(let b=-2;b<=2;b++)C.set(ci+','+(cj+b),B[2]);jaD(c,g,C);}};
+  const me=JAS.e.merge;if(me&&me.g&&am<1.1&&!RMO){const f=am/1.1,C=new Map(),ci=m+Math.round((me.x-(L+Rw)/2)/g.Q*.3),cj=-8-Math.round(Math.sin(f*Math.PI)*24),w=[4,2,0,2][Math.floor(am*14)%4];for(let a=-w;a<=w;a++)for(let b=-4;b<=4;b++){if(Math.abs(a)===w&&w>1&&Math.abs(b)>2)continue;if(Math.abs(b)===4&&Math.abs(a)>=w-1&&w>1)continue;C.set((ci+a)+','+(cj+b),a===-w?B[4]:a===w&&w?B[1]:Math.abs(b)===4?B[1]:(w>2&&Math.abs(a)<2&&Math.abs(b)<3)?B[3]:B[2]);}if(!w)for(let b=-4;b<=4;b++)C.set(ci+','+(cj+b),B[2]);jaD(c,g,C);const Sp=new Map();for(let q=0;q<6;q++){const an=q*1.047+am*4,r=6+f*6;if(Math.floor(am*10+q)%2)Sp.set(Math.round(ci+Math.cos(an)*r)+','+Math.round(cj+Math.sin(an)*r),q%2?'#fff6b8':'#ffd43b');}jaCM(c,g.X,g.Y,g.Q,Sp,null);}};
 JAB.market=mkBack;JAF.market=()=>{};
 
 /* ---------- Graft: an apple tree and a cherry tree stand either side of the jar and their boughs arch over it to meet in a graft bound with raffia; apple blossom and an apple on the left, cherry blossom and cherries on the right, both at the union; leaves rustle, petals drift, a merge shakes petals loose from the graft ---------- */
@@ -210,10 +213,9 @@ JAB.graft=gfBack;JAF.graft=()=>{};
 const BLR=['#5e1714','#a3241d','#d9483b','#f07a6a'],BLS=['#3b3542','#6b6476','#9a93a5','#c9c3d1','#ecebf0'],
  blBack=(c,L,Rw,line,bot,H,t,u)=>{const g=jaG(L,Rw,line,bot,H,u),{n,m,nb,nh}=g,T=RMO?0:t,W=JA.w;
   jaK(c,g,'blb',-8,-44,n+16,nh+44,k=>{const M=new Map();
-   /* the tiled wall: subway tiles, mint and white, grout lines */
-   for(let i=-6;i<=n+6;i++)for(let j=-30;j<=-1;j++){const r=Math.floor((j+440)/4),o=r%2?3:0,tx=(i+o+600)%6,ty=(j+440)%4;M.set(i+','+j,tx===0||ty===0?'#9ccfc4':(r+Math.floor((i+o+600)/6))%5===0?'#c7f0e6':ty===1&&tx<3?'#ffffff':'#e6f7f2');}
-   /* wall cupboards along the top: panelled doors with knobs, a crown moulding */
-   for(let i=-6;i<=n+6;i++)for(let j=-42;j<=-29;j++){const dw=Math.round((n+12)/8),di=Math.floor((i+6)/dw),x=(i+6)-di*dw,y=j+42;M.set(i+','+j,j===-29?W[0]:j===-30?W[1]:y<2?(y===0?W[4]:W[3]):x===0?W[1]:x===dw-1?W[1]:(x===2||x===dw-3)&&y>3&&y<11?W[1]:(y===4||y===10)&&x>2&&x<dw-3?W[1]:(x===3||y===5)&&x>2&&x<dw-3&&y>4&&y<10?W[3]:W[2]);if(x===(di%2?4:dw-5)&&j===-35){M.set(i+','+j,JA.b[3]);M.set(i+','+(j+1),JA.b[1]);}}
+   /* an arched alcove of subway tiles, mint and white, in a white painted arch */
+   const a0=Math.round(n*.06),a1=n-a0,at=i=>-13-Math.round(25*Math.sqrt(Math.max(0,1-((i-m)/(m-a0+.5))**2)));
+   for(let i=a0-2;i<=a1+2;i++){const tp=at(Math.max(a0,Math.min(a1,i)));for(let j=tp-2;j<=-1;j++){const inn=i>=a0&&i<=a1&&j>=tp;if(inn){const r=Math.floor((j+440)/4),o=r%2?3:0,tx=(i+o+600)%6,ty=(j+440)%4;M.set(i+','+j,tx===0||ty===0?'#9ccfc4':(r+Math.floor((i+o+600)/6))%5===0?'#c7f0e6':ty===1&&tx<3?'#ffffff':'#e6f7f2');}else M.set(i+','+j,j<tp-1||i<a0-1?'#ffffff':'#d9d2e0');}}
    /* the shelf and what stands on it */
    const sj=-12;for(let i=4;i<=n-4;i++){M.set(i+','+sj,W[3]);M.set(i+','+(sj+1),W[1]);}for(const bi of[10,n-10])for(let b=2;b<5;b++)M.set(bi+','+(sj+b-(b>3?1:0)),W[1]);
    {const x=14;for(let a=0;a<6;a++)for(let b=1;b<=9;b++)M.set((x+a)+','+(sj-b),a===0||a===5?'#c9eef7':b>6?'#ffd1dc':b>2?'#ff8fab':'#ff6b96');for(let a=1;a<5;a++)M.set((x+a)+','+(sj-9),'#fff1f5');jL(M,x+4,sj-9,x+6,sj-14,'#ffffff');jL(M,x+5,sj-9,x+7,sj-14,'#4dd8e8');}
@@ -225,10 +227,10 @@ const BLR=['#5e1714','#a3241d','#d9483b','#f07a6a'],BLS=['#3b3542','#6b6476','#9
    /* the motor base under the jug: red, rounded, a steel band, feet */
    const b0=nb+1;for(let j=b0;j<=nh;j++){const d=j-b0,ins=Math.min(d,3),a0=-3+ins,a1=n+3-ins;for(let i=a0;i<=a1;i++)M.set(i+','+j,j===b0?BLS[3]:j===b0+1?BLS[2]:i<=a0+1?BLR[3]:i>=a1-1?BLR[0]:d===2?BLR[3]:d===3&&i%9<5?BLR[3]:BLR[2]);}for(const fi of[2,n-6])for(let a=0;a<5;a++){M.set((fi+a)+','+(nh+1),'#2a1a2a');}
    /* the handle on the right: a loop in the jug's frame colours */
-   const hf=jaF(1),he=jaE(1),h0=Math.round(nb*.18),h1=Math.round(nb*.62);for(let j=h0;j<=h1;j++){const e=j<h0+2||j>h1-2;for(let a=1;a<=6;a++){if(!e&&a<4)continue;M.set((n+a)+','+j,a===6||j===h1?he:a===4&&!e?he:hf);}}
+   const hf=jaF(1),he=jaE(1),h0=Math.round(nb*.14),h1=Math.round(nb*.6);for(let j=h0;j<=h1;j++){const e=j<h0+3||j>h1-3;for(let a=1;a<=6;a++){if(!e&&a<3)continue;const ed=a===6||j===h1||(!e&&a===3);M.set((n+a)+','+j,ed?he:(!e&&a===4)||j===h0?'#ffffff':(!e&&a===5&&(j-h0)%4===0)?he:hf);}}
    jaCM(k,g.X,g.Y,g.Q,M,JA.o);});
   /* utensils on the rail, swinging */
-  const U=new Map(),sw=RMO?0:Math.round(Math.sin(T*1.3)*1.2);let q=0;for(const ui of[Math.round(n*.42),Math.round(n*.48),Math.round(n*.54)]){const s2=q%2?-sw:sw;U.set(ui+',-28',BLS[1]);for(let b=1;b<=6;b++)U.set((ui+Math.round(s2*b/9))+','+(-28+b),q===1?W[2]:BLS[3]);const ex=ui+s2,ey=-21;if(q===0){for(const[a,b]of[[-1,0],[1,0],[-2,1],[2,1],[-2,2],[2,2],[-1,3],[1,3],[0,4],[0,1],[0,2],[0,3]])U.set((ex+a)+','+(ey+b),BLS[(a+b)%2?2:3]);}else if(q===1){for(let a=-2;a<=2;a++)for(let b=0;b<4;b++)U.set((ex+a)+','+(ey+b),b===0?W[3]:a===2?W[1]:W[2]);}else{for(let a=-2;a<=2;a++)for(let b=0;b<3;b++)if(!(b===2&&Math.abs(a)===2))U.set((ex+a)+','+(ey+b),a<0?BLS[4]:BLS[2]);}q++;}jaD(c,g,U);
+  const U=new Map(),sw=RMO?0:Math.round(Math.sin(T*1.3)*1.2);let q=0;for(const ui of[Math.round(n*.42),Math.round(n*.48),Math.round(n*.54)]){const s2=q%2?-sw:sw;U.set(ui+',-30',BLS[1]);for(let b=1;b<=8;b++)U.set((ui+Math.round(s2*b/9))+','+(-30+b),q===1?W[2]:BLS[3]);const ex=ui+s2,ey=-21;U.set((ui-1)+',-31',BLS[2]);U.set((ui+1)+',-31',BLS[2]);if(q===0){for(const[a,b]of[[-1,0],[1,0],[-2,1],[2,1],[-2,2],[2,2],[-1,3],[1,3],[0,4],[0,1],[0,2],[0,3]])U.set((ex+a)+','+(ey+b),BLS[(a+b)%2?2:3]);}else if(q===1){for(let a=-2;a<=2;a++)for(let b=0;b<4;b++)U.set((ex+a)+','+(ey+b),b===0?W[3]:a===2?W[1]:W[2]);}else{for(let a=-2;a<=2;a++)for(let b=0;b<3;b++)if(!(b===2&&Math.abs(a)===2))U.set((ex+a)+','+(ey+b),a<0?BLS[4]:BLS[2]);}q++;}jaD(c,g,U);
   /* the base's face: three buttons (the lit one moves at each merge), a speed dial, buzzing at a merge */
   const am=jaAg('merge'),bz=am<.7&&!RMO?(Math.floor(am*30)%2):0,b0=nb+1,P=new Map(),lit=((JAS.e.merge?Math.round(JAS.e.merge.t*7):0)%3+3)%3;for(let q2=0;q2<3;q2++){const bi=m-20+q2*8+bz,bj=b0+4;for(let a=0;a<6;a++)for(let b=0;b<4;b++)P.set((bi+a)+','+(bj+b),q2===lit?(b===0?'#fff6b8':'#ffd43b'):(b===0?BLS[3]:BLS[2]));}
   {const di=m+14+bz,dj=b0+6,an=(am<1?am*12:0)+(RMO?0:T*.4);jD(P,di,dj,3.6,BLS);for(const r of[1,2,3])P.set(Math.round(di+Math.cos(an)*r)+','+Math.round(dj+Math.sin(an)*r),'#2a1a3a');for(let q3=0;q3<5;q3++){const a2=Math.PI*(.8+q3*.35);P.set(Math.round(di+Math.cos(a2)*5)+','+Math.round(dj+Math.sin(a2)*5),q3<=Math.min(4,(JAS.cb||0))?'#ffd43b':BLS[1]);}}
@@ -239,37 +241,37 @@ const BLR=['#5e1714','#a3241d','#d9483b','#f07a6a'],BLS=['#3b3542','#6b6476','#9
   /* the blades turning at the floor, faster after a merge */
   const sp=RMO?0:T*(am<1.2?14:4),B=new Map(),hj=nb-3;for(let b=0;b<3;b++)B.set(m+','+(hj+b),BLS[1]);for(const o of[0,Math.PI/2]){const e=Math.cos(sp+o),len=Math.round(Math.abs(e)*9);for(let a=1;a<=len;a++)B.set((m+Math.sign(e)*a)+','+(hj+(Math.sin(sp+o)>0?(a>5?-1:0):(a>5?1:0))),a===len?BLS[2]:BLS[3]);}jD(B,m,hj,1.4,BLS);jaD(c,g,B);
   /* juice splashing up the glass from a merge */
-  if(me&&am<1.2&&!RMO){const S=new Map(),f=am/1.2,ci=Math.round((me.x-g.X)/g.Q),cj=Math.round((me.y-g.Y)/g.Q),R=MKF[[1,1,3,3,2,0,0,4,4,2,1][me.l]||0];for(let q=0;q<14;q++){const a=-Math.PI/2+(hsh(q*2.7)-.5)*2.2,v=8+hsh(q*1.9)*10,x=ci+Math.cos(a)*v*f,y=cj+Math.sin(a)*v*f+f*f*16;S.set(Math.round(x)+','+Math.round(y),q%3?R[1]:R[2]);}c.globalAlpha=1-f*.6;jaCM(c,g.X,g.Y,g.Q,S,null);c.globalAlpha=1;}};
+  if(me&&am<1.2&&!RMO){const S=new Map(),f=am/1.2,ci=Math.round((me.x-g.X)/g.Q),cj=Math.round((me.y-g.Y)/g.Q),R=MKF[[1,1,3,3,2,0,0,4,4,2,1][me.l]||0];for(let q=0;q<14;q++){const a=-Math.PI/2+(hsh(q*2.7)-.5)*2.2,v=8+hsh(q*1.9)*10,x=ci+Math.cos(a)*v*f,y=cj+Math.sin(a)*v*f+f*f*16;S.set(Math.round(x)+','+Math.round(y),q%3?R[1]:R[2]);}const _ga=c.globalAlpha;c.globalAlpha=_ga*(1-f*.6);jaCM(c,g.X,g.Y,g.Q,S,null);c.globalAlpha=_ga;}};
 JAB.blend=blBack;JAF.blend=blFront;
 
 /* ---------- Seesaw: the jar rides a wooden see-saw plank (tipped by the lean, red seats, steel handles, a spirit level that goes green while level) on a blue steel A-frame in a sandpit; behind the jar a park: a hill and hedge, an oak on the left, a lamp post on the right, and a sparrow that hops to the high end ---------- */
 const SSB=['#173a6b','#2456a0','#3f7fd0','#7fb3f0'],SSG=['#2f6a22','#4a8f2e','#6db33f','#9bd46a'],
- ssBack=(c,L,Rw,line,bot,H,t,u)=>{const g=jaG(L,Rw,line,bot,H,u),{n,m}=g,T=RMO?0:t;
-  jaK(c,g,'ssb',-8,-56,n+16,58,k=>{const M=new Map();
-   /* a hill, a clipped hedge along it */
-   for(let i=-6;i<=n+6;i++){const h=Math.round(10+5*Math.sin(i*.035+.6)+2*Math.sin(i*.11));for(let j=-h;j<=-1;j++){const d=j+h;M.set(i+','+j,d===0?SSG[3]:d<3?SSG[2]:(i+j*2)%7===0?SSG[1]:SSG[2]);}for(let j=-h+1;j<=-h+5&&j<0;j++){}}
-   for(let i=-6;i<=n+6;i++)for(let j=-6;j<=-1;j++){const tp=-6+(Math.floor(i/4)%2?0:0);M.set(i+','+j,j===-6?MKG[3]:(i*3+j)%5===0?MKG[0]:j<-4?MKG[2]:MKG[1]);}
-   /* the oak on the left: trunk and a big round canopy */
-   const oi=Math.round(n*.12);for(let j=-22;j<=-5;j++)for(let a=-2;a<=2;a++)M.set((oi+a)+','+j,a===-2?GFB[0][3]:a===2?GFB[0][0]:(j%4===0&&a===0)?GFB[0][1]:GFB[0][2]);jL(M,oi,-14,oi+8,-20,GFB[0][1]);jL(M,oi,-16,oi-7,-22,GFB[0][1]);
-   for(const[cx,cy,r]of[[oi-8,-25,6.5],[oi+7,-25,7],[oi,-31,7.5],[oi-2,-21,5.5],[oi+10,-19,5]])for(let a=-9;a<=9;a++)for(let b=-9;b<=9;b++){const d=Math.hypot(a,b);if(d>r+(hsh(a*2.1+b*5.7+cx)<.3?.7:0))continue;const l=(-a*.5-b*.85)/r;M.set((cx+a)+','+(cy+b),l>.5?SSG[3]:l>.05?SSG[2]:l>-.45?SSG[1]:SSG[0]);}
-   for(const[a,b]of[[-6,-27],[4,-31],[9,-22],[-1,-24],[-9,-21]]){M.set((oi+a)+','+b,'#e63946');M.set((oi+a)+','+(b-1),'#ff8b96');}
-   /* the lamp post on the right */
-   const li=n-Math.round(n*.12);for(let j=-28;j<=-6;j++){M.set(li+','+j,'#3b3542');M.set((li+1)+','+j,'#6b6476');}for(let a=-2;a<=3;a++)M.set((li+a)+',-7','#3b3542');jR(M,li-2,-35,6,6,['#3b3542','#ffd86b','#fff6b8']);for(let a=-3;a<=4;a++)M.set((li+a)+',-36','#3b3542');M.set(li+',-37','#3b3542');M.set((li+1)+',-37','#3b3542');
-   /* a few clouds */
-   for(const[cx,cy]of[[Math.round(n*.42),-36],[Math.round(n*.66),-30]])for(let a=-8;a<=8;a++)for(let b=-3;b<=2;b++){if(Math.hypot(a*.45,b)>2.6+(a%3===0?.4:0))continue;M.set((cx+a)+','+(cy+b),b>0?'#d6e4f0':'#ffffff');}
+ ssBack=(c,L,Rw,line,bot,H,t,u)=>{const g=jaG(L,Rw,line,bot,H,u),{n,m}=g,T=RMO?0:t,B=JA.b,o=Math.max(-1,Math.min(1,JAS.ss||0)),lv=Math.abs(o)<.15,py=-30;
+  /* the stand: a brass column on a stepped stone plinth on the rim, a crest on top */
+  jaK(c,g,'ssb2',m-14,-36,29,36,k=>{const M=new Map(),S=JA.s;for(let j=-6;j<=-1;j++){const w=j>-3?11:j>-5?8:6;for(let a=-w;a<=w;a++)M.set((m+a)+','+j,j===-6||j===-4||j===-2?S[4]:a===w?S[1]:a<-w+2?S[3]:S[2]);}
+   for(let j=py+3;j<=-7;j++){const w=(j-py)%9===0?3:2;for(let a=-w;a<=w;a++)M.set((m+a)+','+j,a===-w?B[4]:a===w?B[1]:a<0?B[3]:B[2]);}
+   for(let a=-3;a<=3;a++)for(let b=0;b<3;b++)M.set((m+a)+','+(py+b),b===0?B[4]:a===3?B[1]:B[2]);
    jaCM(k,g.X,g.Y,g.Q,M,JA.o);});
-  /* the sparrow: sits on the high corner of the rim, hops across when the lean changes side */
-  const o=JAS.ss||0,side=o>.08?-1:o<-.08?1:0,S=JA.s;if(!jaBd)jaBd={x:m,s:0,t:0};if(side!==jaBd.s&&side!==0){jaBd.s=side;jaBd.f=jaBd.x;jaBd.t=T;}const tx=jaBd.s<0?8:jaBd.s>0?n-8:m,f=Math.min(1,(T-jaBd.t)/.7),x=Math.round((jaBd.f===undefined?tx:jaBd.f)+(tx-(jaBd.f===undefined?tx:jaBd.f))*f);jaBd.x=x;const fly=f<1,y=-3-(fly?Math.round(Math.sin(f*Math.PI)*12):0),dir=jaBd.s>0?1:-1,wing=fly&&!RMO?Math.floor(T*14)%2:0,peck=!fly&&!RMO&&Math.floor(T*.8)%5===0,P=new Map();
-  jS(P,x-3,y-4+(peck?1:0),wing?['...BB..','.bBBbb.','bbbbbbk','.bwwbb.','..ww...']:['...bb..','..bbbk.','.Bbbbbo','BBbwwb.','..w.w..'],{b:'#a0623a',B:'#6e4020',w:'#f0d6b0',k:'#1a1020',o:'#ffb000'},dir<0);jaD(c,g,P);};
-let jaBd=null;
+  /* the beam tips with the jar's lean; pans hang plumb on chains, the heavy one carries the bigger heap */
+  const P=new Map(),bw=46,ang=o*.16,ex=s2=>[Math.round(m+s2*Math.cos(ang)*bw),Math.round(py-1+s2*Math.sin(ang)*bw)];
+  for(let q=-bw;q<=bw;q++){const x=Math.round(m+Math.cos(ang)*q),y=Math.round(py-1+Math.sin(ang)*q),tap=1+Math.round((1-Math.abs(q)/bw)*1);for(let b=-tap;b<=tap-1;b++)P.set(x+','+(y+b),b===-tap?B[4]:b===tap-1?B[1]:B[2]);}
+  for(const s2 of[-1,1]){const[x,y]=ex(s2);jD(P,x,y,1.6,[B[0],B[1],B[3],B[4]]);for(let q=2;q<=12;q++)for(const sd of[-1,1])P.set((x+sd*Math.round(8*q/12))+','+(y+q),q%2?'#8f889b':'#5f5a6b');
+   const pj=y+13;for(let a=-9;a<=9;a++){M2(P,x+a,pj,a<-5?B[4]:a>5?B[1]:B[3]);if(Math.abs(a)<8)M2(P,x+a,pj+1,a>3?B[0]:B[1]);if(Math.abs(a)<5)M2(P,x+a,pj+2,B[0]);}
+   const heavy=s2*o>.08,hn=heavy?3:s2*o<-.08?1:2,FR=[MKF[1],MKF[0],MKF[2],MKF[3]];for(let q=0;q<hn;q++){const fx=x+(q-(hn-1)/2)*6,fy=pj-3-(q===1&&hn===3?4:0);jD(P,Math.round(fx),fy,2.8,['#3b2346'].concat(FR[(q+(s2>0?1:0))%4]));}}
+  jaD(c,g,P);
+  /* the dial at the pivot: a green middle band, a needle that follows the lean, sparkles while level */
+  const D=new Map(),dj=py+12;for(let a=-7;a<=7;a++)for(let b=-7;b<=0;b++){const d=Math.hypot(a,b);if(d>7.3)continue;const an=Math.atan2(-b,a);D.set((m+a)+','+(dj+b),d>6.2?B[2]:Math.abs(an-Math.PI/2)<.32?'#7ee081':Math.abs(an-Math.PI/2)<.9?'#ffe07a':'#ff8b96');}for(let a=-7;a<=7;a++)D.set((m+a)+','+(dj+1),B[1]);
+  const na=Math.PI/2-o*1.3;for(let r=0;r<=6;r+=.5)D.set(Math.round(m+Math.cos(na)*r)+','+Math.round(dj-Math.sin(na)*r),'#2a1a3a');D.set(m+','+dj,B[4]);jaD(c,g,D);
+  if(lv&&!RMO){const Z=new Map(),ph=Math.floor(T*6)%4;for(const[a,b]of[[-10,-4],[10,-5],[-8,-9],[8,-10]]){if((a+b+ph)%2)continue;Z.set((m+a)+','+(dj+b),'#ffffff');Z.set((m+a+1)+','+(dj+b),'#c8ffd4');Z.set((m+a-1)+','+(dj+b),'#c8ffd4');Z.set((m+a)+','+(dj+b-1),'#c8ffd4');Z.set((m+a)+','+(dj+b+1),'#c8ffd4');}jaCM(c,g.X,g.Y,g.Q,Z,null);}};
+const M2=(M,i,j,c)=>M.set(i+','+j,c);
 JAB.see=ssBack;
 /* the see-saw itself, under the jar (the engine lifts this jar by JY to make room) */
-function jaSs(c,L,Rw,bot,H,o,t,u){const g=jaG(L,Rw,bot-40,bot,H,u),Q=g.Q,X=L-6,n=Math.round((Rw-L+12)/Q),m=Math.round(n/2),Y=bot+6,nh=Math.round((H-Y)/Q)+1,T=RMO?0:t,W=JA.w,lv=Math.abs(o)<.15,M=new Map(),tl=j=>Math.round(-o*3*j/m);
+function jaSs(c,L,Rw,bot,H,o,t,u){const g=jaG(L,Rw,bot-40,bot,H,u),Q=g.Q,X=L-6,n=Math.round((Rw-L+12)/Q),m=Math.round(n/2),Y=bot+6,nh=Math.round((H-Y)/Q)+1,T=RMO?0:t,W=JA.w,lv=Math.abs(o)<.15,M=new Map(),tl=j=>Math.round(-Math.max(-1,Math.min(1,o))*3*j/m);
  /* the sandpit and the A-frame */
  for(let i=-10;i<=n+10;i++)for(let j=nh-1;j<=nh+1;j++)M.set(i+','+j,j===nh-1?'#f5dca0':(i+j)%4===0?'#c9a46a':'#e8c88a');
  for(let j=4;j<=nh-1;j++){const w=Math.round((j-4)*1.3)+2;for(let a=-w;a<=w;a++){const e=Math.abs(a)>=w-2;if(!e&&j!==nh-4)continue;M.set((m+a)+','+j,j===nh-4&&!e?SSB[1]:a<0?(Math.abs(a)===w?SSB[3]:SSB[2]):(Math.abs(a)===w?SSB[0]:SSB[1]));}}for(let a=-3;a<=3;a++){M.set((m+a)+',3',SSB[2]);M.set((m+a)+',4',SSB[1]);}
  /* the plank, tipped by the lean, with bolts, red seats and steel handles at the ends */
- for(let i=-8;i<=n+8;i++){const d=tl(i-m);for(let b=0;b<4;b++)M.set(i+','+(d+b),b===0?W[4]:b===3?W[0]:(i%12===0?W[1]:b===1?W[3]:W[2]));if(i%16===4)M.set(i+','+(1+d),JA.s[3]);}
+ for(let i=-8;i<=n+8;i++){const d=tl(i-m);for(let b=0;b<5;b++)M.set(i+','+(d+b),b===0?W[4]:b===4?W[0]:b===3?W[1]:(i%14===0?W[1]:b===1?W[3]:W[2]));if(i%14===7)M.set(i+','+(2+d),JA.s[3]);}
  for(const s of[-1,1]){const ei=s<0?-6:n+6,d=tl(ei-m);for(let a=-4;a<=4;a++){M.set((ei+a)+','+(d-1),jaRd[2]);M.set((ei+a)+','+(d-2),a===-4||a===4?jaRd[1]:jaRd[3]);}const hi=ei-s*7;for(let b=1;b<=7;b++){M.set(hi+','+(tl(hi-m)-b),JA.s[2]);M.set((hi+s)+','+(tl(hi-m)-b),JA.s[1]);}for(let a=-1;a<=3;a++)M.set((hi+s*a)+','+(tl(hi-m)-7),JA.s[3]);}
  /* the pivot bolt and the spirit level */
  jD(M,m,2+tl(0),1.8,[JA.b[1],JA.b[2],JA.b[3],JA.b[4]]);const sl=m-24,sd=tl(sl+5-m)-2;for(let a=0;a<11;a++){M.set((sl+a)+','+(sd),JA.b[3]);M.set((sl+a)+','+(sd+1),a===0||a===10?JA.b[1]:'#c4ec8a');M.set((sl+a)+','+(sd+2),JA.b[1]);}const bx=sl+5+Math.round(Math.max(-1,Math.min(1,o*2))*4);M.set(bx+','+(sd+1),lv?'#4cd964':Math.abs(o)<.4?'#ffd43b':'#e63946');M.set((bx+(o>0?-1:1))+','+(sd+1),lv?'#c8ffd4':'#fff6b8');
@@ -280,7 +282,7 @@ function jaSs(c,L,Rw,bot,H,o,t,u){const g=jaG(L,Rw,bot-40,bot,H,u),Q=g.Q,X=L-6,n
 const HGB=['#5c3d0e','#8a5a12','#c08a24','#e8b94a','#fff0b0'],
  hgCrest=(M,m)=>{const B=HGB,cy=-28;
   /* wings: three rows of feathers fanning out and down from the glass */
-  for(const s of[-1,1]){for(let r=0;r<3;r++){const nf=[6,5,4][r],len=[40,29,18][r];for(let f=0;f<nf;f++){const a=(-.5+f*(1/(nf-1)))*.75-.2,L2=len-f*(r?2:3.2)+(r===0?0:0),x0=m+s*9,y0=cy-4+r*3,dx=Math.cos(a),dy=Math.sin(a);for(let q=0;q<L2;q+=.5){const i=Math.round(x0+s*dx*q),j=Math.round(y0+dy*q*.55+q*q*.004*(f+1)+f*1.8);for(const w of[0,1,2]){const k2=i+','+(j+w);if(w===2&&M.has(k2))continue;M.set(k2,q>L2-1.5?B[1]:w===2?B[0]:w===1?(f%2?B[2]:B[1]):(r===2?B[4]:f%2?B[3]:B[2]));}}M.set(Math.round(x0+s*dx*L2)+','+Math.round(y0+dy*L2*.55+L2*L2*.004*(f+1)+f*1.8),B[1]);}}}
+  for(const s of[-1,1]){for(let r=0;r<3;r++){const nf=[6,5,4][r],len=[40,29,18][r];for(let f=0;f<nf;f++){const a=(-.5+f*(1/(nf-1)))*.75-.2,L2=len-f*(r?2:3.2)+(r===0?0:0),x0=m+s*9,y0=cy-4+r*3,dx=Math.cos(a),dy=Math.sin(a);for(let q=0;q<L2;q+=.5){const i=Math.round(x0+s*dx*q),j=Math.round(y0+dy*q*.55+q*q*.004*(f+1)+f*1.3),tp=L2-q;for(const w of[0,1,2,3]){if(tp<1.2&&(w===0||w===3))continue;if(tp<2.4&&w===3)continue;const k2=i+','+(j+w);if(w===3&&M.has(k2))continue;M.set(k2,w===3?B[0]:w===2?(f%2?B[2]:B[1]):w===1?(r===2?B[3]:f%2?B[3]:B[2]):(r===2?B[4]:B[3]));}}}}}
   /* the hourglass: two bars, two posts, the glass */
   for(let a=-8;a<=8;a++){for(const j of[-43,-42,-15,-14])M.set((m+a)+','+j,j===-43||j===-15?B[3]:B[1]);}for(const j of[-44,-13])for(let a=-6;a<=6;a++)M.set((m+a)+','+j,B[2]);
   for(const s of[-1,1])for(let j=-41;j<=-16;j++){M.set((m+s*7)+','+j,s<0?B[3]:B[1]);M.set((m+s*6)+','+j,B[2]);if((j+41)%6===3){M.set((m+s*7)+','+j,B[4]);M.set((m+s*8)+','+j,B[2]);}}
@@ -297,11 +299,11 @@ function jaHgBack(c,L,Rw,line,bot,hY,u){const g=jaG(L,Rw,line,bot,bot+12,u),{n,m
   /* the top board across the posts, a brass inlay */
   for(let i=-7;i<=n+7;i++)for(let j=-5;j<=-1;j++)M.set(i+','+j,j===-5?W[4]:j===-1?W[0]:j===-3?((i%6)?JA.b[2]:JA.b[3]):W[2]);
   jaCM(k,g.X,g.Y,g.Q,M,JA.o);});
- if(JAS.bj)return; /* on a boss jar the boss brings its own place: the crest steps aside */
- jaK(c,g,'hgc',m-48,-48,97,44,k=>{const C0=new Map();hgCrest(C0,m);HGC.k=[...C0.keys()];jaCM(k,g.X,g.Y,g.Q,C0,JA.o);});
+ const ja=jaBA();if(ja<=0)return; /* on a boss jar the boss brings its own place: the crest fades away */
+ c.save();c.globalAlpha=ja;jaK(c,g,'hgc',m-48,-48,97,44,k=>{const C0=new Map();hgCrest(C0,m);HGC.k=[...C0.keys()];jaCM(k,g.X,g.Y,g.Q,C0,JA.o);});
  const S=new Map();hgSand(S,m,T);jaCM(c,g.X,g.Y,g.Q,S,null);
  /* a glint that sweeps the wings every 6 s */
- const ph=(T%6)/1.2;if(ph<1&&!RMO&&HGC.k){const G2=new Map(),x0=m-46+ph*92;for(const k2 of HGC.k){const p2=k2.indexOf(','),i=+k2.slice(0,p2),j=+k2.slice(p2+1),d=i-(x0+(j+24)*.4);if(d>=0&&d<2)G2.set(k2,d<1?'#fff6d0':'#fff6d080');}jaCM(c,g.X,g.Y,g.Q,G2,null);}};
+ const ph=(T%6)/1.2;if(ph<1&&!RMO&&HGC.k){const G2=new Map(),x0=m-46+ph*92;for(const k2 of HGC.k){const p2=k2.indexOf(','),i=+k2.slice(0,p2),j=+k2.slice(p2+1),d=i-(x0+(j+24)*.4);if(d>=0&&d<2)G2.set(k2,d<1?'#fff6d0':'#fff6d080');}jaCM(c,g.X,g.Y,g.Q,G2,null);}c.restore();};
 const HGC={};
 
 /* ---------- Clockwork: an alarm clock over the jar whose face is the jar's clock (the minute hand counts down the seconds left, red under 10 s, its hammer rattles the bells at 10 and 5 s), brass gears turning behind it and at the rim corners, riveted brass pillars down the sides ---------- */
@@ -355,7 +357,7 @@ const GTG=['#1d5a1f','#2f7a2a','#4f9e3a','#86cc5a','#c4ec8a'],GTC=['#9fb4d6','#c
   const cw=n+40,off=RMO?0:Math.floor(T*1.5)%40;jaK(c,g,'gtcl',-20,-16,cw+40,17,k=>{const M=new Map();for(let q=0;q<Math.ceil((cw+40)/13)+1;q++){const ci=-20+q*13+((q*7)%5),r=5+((q*5)%4)*1.7,cy2=((q*3)%2)?0:1;for(let a=-12;a<=12;a++)for(let b=-11;b<=1;b++){const d=Math.hypot(a*.62,b);if(d>r||b>0)continue;const lt=(-a*.35-b*.95)/r;M.set((ci+a)+','+(cy2+b),lt>.6?GTC[3]:lt>.2?GTC[2]:GTC[1]);}}jaCM(k,g.X,g.Y,g.Q,M,'#7d8fb8');});
   c.save();c.beginPath();c.rect(g.X-6*g.Q,g.Y-60*g.Q,(n+12)*g.Q,(nh+60)*g.Q);c.clip();c.translate(-off*g.Q,0);jaK(c,g,'gtcl',-20,-16,cw+40,17,()=>{});c.restore();
   c.save();c.translate(sh*g.Q,0);jaK(c,g,'gtb'+fr,-10,-60,n+20,nh+60,k=>gtBld(k,g,fr));c.restore();
-  if(big&&!RMO){const P=new Map(),f=am/.8;for(const s of[-1,1])for(let q=0;q<10;q++){const i=Math.round((s<0?6:n-6)+s*f*(4+q*1.5)),j=Math.round(-3-f*3-(q%3));P.set(i+','+j,q%2?GTC[2]:GTC[3]);}c.globalAlpha=1-f;jaCM(c,g.X,g.Y,g.Q,P,null);c.globalAlpha=1;}};
+  if(big&&!RMO){const P=new Map(),f=am/.8;for(const s of[-1,1])for(let q=0;q<10;q++){const i=Math.round((s<0?6:n-6)+s*f*(4+q*1.5)),j=Math.round(-3-f*3-(q%3));P.set(i+','+j,q%2?GTC[2]:GTC[3]);}const _ga=c.globalAlpha;c.globalAlpha=_ga*(1-f);jaCM(c,g.X,g.Y,g.Q,P,null);c.globalAlpha=_ga;}};
 JAB.giant=gtBack;
 
 /* ---------- Moon: the jar is a moon base module. A riveted hull band along the rim with a big porthole looking out on space (stars twinkling, the Earth over the lunar horizon, a satellite crossing), antennas with blinking lights, a flag planted on the rim, and an astronaut drifting on a tether who waves at every merge ---------- */
@@ -383,9 +385,9 @@ const MNS=['#2f3340','#4a5060','#6e7688','#9aa2b4','#c9cfdc'],
   const bl=RMO||Math.floor(T*1.5)%2;P.set('10,-31',bl?'#ff4d5e':'#6a1a24');P.set((n-10)+',-37',bl?'#6a1a24':'#4cd964');jaCM(c,g.X,g.Y,g.Q,P,null);
   /* the astronaut on a tether, drifting, waving after a merge */
   const am=jaAg('merge'),wv=am<1.5&&!RMO,ax=Math.round(m+28+(RMO?0:Math.sin(T*.4)*5)),ay=Math.round(-34+(RMO?0:Math.sin(T*.55)*3)),A=new Map();for(let q=1;q<10;q++){const f=q/10,x=Math.round(m+pr+2+(ax-m-pr-2)*f),y=Math.round(-20+(ay+3+20)*f+Math.sin(f*Math.PI)*3);A.set(x+','+y,'#c9cfdc');}
-  jS(A,ax-3,ay-4,['..WWW..','.WVVVW.','.WVvVW.','..WWW..',wv&&Math.floor(T*6)%2?'WWWWW.W':'WWWWWW.','W.WWW.W','..W.W..','..W.W..'],{W:'#f4f6fb',V:'#3f8fdc',v:'#bfe8ff'},ax>m+30);jaD(c,g,A);
+  const wf=wv&&Math.floor(T*6)%2;jS(A,ax-5,ay-7+(wv&&!wf?-1:0),[wf?'.........WW':'...........',wv?'...WWWWW..W':'...WWWWW...',wv?'..WVVVVVW.W':'..WVVVVVW..',wv?'..WVvVVVW.W':'..WVvVVVW..',wv?'..WVVVVVW.W':'..WVVVVVW..','...WWWWW.W.',wv?'.WWWWWWWWW.':'WWWWWWWWWW.',wv?'W.WWsWWW...':'W.WWsWWW.W.','W.WWWWWW.W.','..WWWWWW...','..WW..WW...','.WWW..WWW..'],{W:'#f4f6fb',V:'#3f8fdc',v:'#bfe8ff',s:'#e63946'},ax>m+30);if(wv&&wf){const Hb=new Map();for(const[a,b]of[[0,0],[2,0],[-1,1],[0,1],[1,1],[2,1],[3,1],[0,2],[1,2],[2,2],[1,3]])Hb.set((ax+6+a)+','+(ay-12+b),'#ff6b8a');jaCM(c,g.X,g.Y,g.Q,Hb,JA.o);}jaD(c,g,A);
   /* moon dust drifting up */
-  if(!RMO){const D=new Map();for(let q=0;q<8;q++){const ph=(T*.05+hsh(q*2.9))%1,i=Math.round(hsh(q*6.3)*n+Math.sin(T*.5+q)*2),j=Math.round(-2-ph*30);D.set(i+','+j,'#b8b2c6');}c.globalAlpha=.7;jaCM(c,g.X,g.Y,g.Q,D,null);c.globalAlpha=1;}};
+  if(!RMO){const D=new Map();for(let q=0;q<8;q++){const ph=(T*.05+hsh(q*2.9))%1,i=Math.round(hsh(q*6.3)*n+Math.sin(T*.5+q)*2),j=Math.round(-2-ph*30);D.set(i+','+j,'#b8b2c6');}const _ga=c.globalAlpha;c.globalAlpha=_ga*(.7);jaCM(c,g.X,g.Y,g.Q,D,null);c.globalAlpha=_ga;}};
 JAB.moon=mnBack;
 
 /* ---------- Tool Kit: a workshop pegboard over the jar with tools hung on pegs (hammer, spanner, screwdriver, saw, pliers), an angled work lamp clamped on top lighting it, a tape measure down the left post and C-clamps holding the frame; using a tool makes one on the board swing and spark ---------- */
@@ -414,7 +416,7 @@ const TKP={S:'#e6e9f0',s:'#9aa2b4',k:'#5c6070',W:'#d9985a',w:'#8a4f2b',R:'#e6394
   if(hit>=0&&ta<.6&&!RMO){const Z=new Map(),pi=Math.round(p0+(p1-p0)*xs[hit]),f=ta/.6;for(let q=0;q<8;q++){const an=q*.785,r=3+f*7;Z.set(Math.round(pi+Math.cos(an)*r)+','+Math.round(pt+12+Math.sin(an)*r*.7),q%2?'#ffd43b':'#fff6b8');}jaCM(c,g.X,g.Y,g.Q,Z,null);}
   /* the work lamp clamped to the top right of the board, its light pooling on the board */
   const Lp=new Map(),li=p1-10,lj=pt;for(let j=lj-6;j<=lj;j++)Lp.set((li+6)+','+j,TKP.s);jL(Lp,li+6,lj-6,li-2,lj-12,'#3f8fdc');jL(Lp,li+5,lj-6,li-3,lj-12,'#1f5fa8');for(let a=-4;a<=3;a++)for(let b=0;b<4;b++){if(b<2&&Math.abs(a+1)>2)continue;Lp.set((li-4+a)+','+(lj-12+b),b===3?'#fff6b8':a<-1?'#7fd1ff':'#3f8fdc');}for(let a=-2;a<=2;a++)Lp.set((li+6+a)+','+(lj+1),'#3b3542');jaD(c,g,Lp);
-  const fl=RMO?1:.85+.15*Math.sin(T*3);c.globalAlpha=.13*fl;const Lg=new Map();for(let j=lj+1;j<=lj+22;j++){const w=Math.round((j-lj)*.7)+2;for(let a=-w;a<=w;a++)Lg.set((li-5+a-Math.round((j-lj)*.5))+','+j,'#fff6b8');}jaCM(c,g.X,g.Y,g.Q,Lg,null);c.globalAlpha=1;};
+  const fl=RMO?1:.85+.15*Math.sin(T*3);const _ga=c.globalAlpha;c.globalAlpha=_ga*(.13*fl);const Lg=new Map();for(let j=lj+1;j<=lj+22;j++){const w=Math.round((j-lj)*.7)+2;for(let a=-w;a<=w;a++)Lg.set((li-5+a-Math.round((j-lj)*.5))+','+j,'#fff6b8');}jaCM(c,g.X,g.Y,g.Q,Lg,null);c.globalAlpha=_ga;};
 JAB.kit=tkBack;
 
 /* ---------- Crate Jar: a stack of shipping crates behind the jar (planks, braces, stencilled fruit and This Way Up arrows, straw poking out of an open one), a crane hook lowering a crate on chains that swings at a big merge, a crowbar leaning on the stack, iron corner brackets on the rim ---------- */
