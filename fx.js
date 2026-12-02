@@ -5504,11 +5504,31 @@ FXS.fmed={x(g){return fxBX('fmed',.4,36,g);},
    return o.m;});c.restore();}};
 
 /* Cyclone (the user, 1 Dec: its twister behind the jar could not be seen). Now, when it is used, CYCLONE! and a gust ring, and for its 6 seconds a whirlwind circles the jar in front of the pile: wind streaks and leaves orbiting, thinning as the time runs out, a ring of six pips on the rim counting the seconds left */
-{const C=FXS.fcyc;C.x=g=>fxBX('fcyc',.5,24,g);C.ev=function(s,n,o,A,g){if(n!=='cyc'||s.p<=0)return;const cx=(g.L+g.R)/2,cy=(g.top+g.bot)/2;for(let k=0;k<24;k++){const a=k/24*Math.PI*2;A.add({k:'sq',x:cx+Math.cos(a)*30,y:cy+Math.sin(a)*30,vx:Math.cos(a+1.4)*260,vy:Math.sin(a+1.4)*260,g:0,T:.6,col:k%3?'#c9c3d4':'#7bc950',ly:1,s:2});}};
+/* v1.143.4 (the user's ask: the storm cloud over the middle of the sky hid the boss): Cyclone is a storm in a bottle on the right of the rim. A brass and walnut plinth with six
+   lamps, a glass bell jar, a little storm cloud inside it and a twister that grows down out of the cloud as the tool charges (the lamps count the charge in amber). Ready: the twister
+   touches the floor, kicks up leaves, lightning flickers in the cloud and the bottle rattles. Used: the lid pops up, the bottle is empty and the twister is loose in the jar
+   (the whirlwind below), the lamps count its seconds in purple */
+{const C=FXS.fcyc;C.x=g=>fxBX('fcyc',.88,15,g);
+ C.back=function(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=C.x(g),y=fq(fxRim(g),Q),l=s.l||{},cy=l.cy||0,on=cy>0,ch=on?0:Math.min(1,l.c||0),rd=ch>=1,lv=Math.round(ch*8),fr=RMO?0:fst(t,rd?12:6)%4,fl=rd&&!RMO&&fst(t,12)%7<2?1:0,sh=rd&&!RMO?[0,1,0,-1][fst(t,10)%4]:0,pl=on?Math.ceil(cy):Math.round(ch*6),lid=on?(RMO?3:3+fst(t,4)%2):0;
+  c.save();c.globalAlpha=s.p;
+  fzC(c,'cyb'+[fr,lv,rd?1:0,fl,on?1:0,pl,sh,lid].join('.'),x,y,Q,()=>{const o=gpN(),Gd=GPR.gold,W=GPR.wood,HW=[2,3,4,4,5,5,5,5,5,5,5,5,5],dk=on?0:ch,
+    sky=dk<.3?'#cfe8f2':dk<.6?'#a9bccb':dk<.99?'#8a8aa0':'#5c5468',sky2=dk<.3?'#e3f3ff':dk<.6?'#c3d3de':dk<.99?'#a09fb3':'#6e6680',gl='#5fa8c8',gl2='#9fd4e8';
+   /* the plinth: a brass top moulding, a walnut block with six lamps, a dark foot */
+   o.r(-6,-4,13,1,i=>i<-3?Gd[3]:i<3?Gd[2]:Gd[1]);o.r(-6,-3,13,2,(i,j)=>i===-6?W[2]:i===6?W[0]:W[1]);o.r(-7,-1,15,1,(i)=>i<-4?W[2]:W[0]);
+   for(let q=0;q<6;q++){const i=-5+q*2;o.s(i,-2,q<pl?(on?'#b388eb':'#ffd43b'):'#2a1a3a');if(q<pl)o.s(i,-3,on?'#e0c3ff':'#fff6b8');}
+   /* the bell jar, rows -17 (top) to -5; the edges glass blue, the inside the storm's air */
+   for(let r=0;r<13;r++){const j=-17+r,hw=HW[r];for(let i=-hw;i<=hw;i++){const e=i===-hw||i===hw||r===0;o.s(i+sh,j,e?(i<0||r===0?gl2:gl):(i===-hw+1&&r>2&&r<11?'#ffffff':(i===hw-1&&r>3?sky2:sky)));}}
+   if(!on){o.r(sh-1,-18,3,1,Gd[1]);o.s(sh,-19,Gd[3]);}else{o.r(sh-1,-18-lid,3,1,Gd[1]);o.s(sh,-19-lid,Gd[3]);for(let k=0;k<lid-1;k++)o.s(sh+(k%2?1:-1),-18-k,'#e3f3ff');}
+   if(!on){/* the storm cloud, up under the lid */const CL=rd?['#241c2e','#3b3542','#5c5468']:['#5c5468','#8f889b','#c9c3d4'],cf=(i,j)=>j>=-13?CL[0]:j>=-14?CL[1]:CL[2];o.e(sh-1.6,-13.6,1.7,1.1,cf);o.e(sh+1.6,-13.9,1.8,1.2,cf);o.e(sh,-14.8,1.6,1.1,cf);
+    /* the twister, down from the cloud as far as the charge goes */const L=Math.round(ch*7);for(let r=1;r<=L;r++){const j=-13+r,ox=Math.round(Math.sin(r*.8+fr*1.57)*(r/4)),w=r<3?2:r<5?1:0;for(let i=-w;i<=w;i++){const b=((i+r+fr)%3+3)%3;o.s(sh+ox+i,j,i===-w&&w?'#5c5468':['#ece8f2','#c9c3d4','#8f889b'][b]);}}
+    if(rd){for(let k=0;k<4;k++){const i=sh+[-3,-2,2,3][k]+((fr+k)%2),j=-6-((fr+k)%3);o.s(i,j,['#7bc950','#fb8500','#38862a','#e63946'][k]);}}
+    if(fl){o.s(sh-1,-12,'#fff6b8').s(sh-2,-11,'#ffd43b').s(sh-1,-10,'#ffd43b').s(sh-2,-9,'#fff6b8');}}
+   else{/* empty after the twister got out: a few leaves still turning */for(let k=0;k<3;k++)o.s(sh+[-2,1,3][k],-7-((fr+k)%5),['#7bc950','#fb8500','#38862a'][k]);}
+   return o.m;});c.restore();};C.ev=function(s,n,o,A,g){if(n!=='cyc'||s.p<=0)return;const cx=(g.L+g.R)/2,cy=(g.top+g.bot)/2;for(let k=0;k<24;k++){const a=k/24*Math.PI*2;A.add({k:'sq',x:cx+Math.cos(a)*30,y:cy+Math.sin(a)*30,vx:Math.cos(a+1.4)*260,vy:Math.sin(a+1.4)*260,g:0,T:.6,col:k%3?'#c9c3d4':'#7bc950',ly:1,s:2});}};
  C.front=function(c,g,s,t){const cy=s.l.cy||0;if(s.p<=0||cy<=0)return;const P=g.P,k=Math.min(1,cy/1.2,(6-cy)/.3),cx=(g.L+g.R)/2,my=(g.top+g.bot)/2+20*g.K,rx=(g.R-g.L)*.44,ry=(g.bot-g.top)*.36,sp=RMO?0:t*3.2;c.save();
   c.globalAlpha=s.p*k*.9;for(let b=0;b<6;b++){const a0=sp+b*Math.PI/3,rr=.7+(b%3)*.15,L=16,m=new Map(),x0=fq(cx,P),y0=fq(my,P);for(let q=0;q<L;q++){const a=a0-q*.065,i=Math.round((Math.cos(a)*rx*rr)/P),j=Math.round((Math.sin(a)*ry*rr-(b-2.5)*14*g.K)/P);m.set(i+','+j,q<2?'#ffffff':q<7?'#e3f3ff':'#c9c3d4');if(q<L-5)m.set(i+','+(j+1),q<5?'#c9c3d4':'#8f889b');}fxBlob(c,x0,y0,P,m);}
   for(let q=0;q<10;q++){const a=sp*1.3+q*.63,rr=.5+(q%4)*.15,x=cx+Math.cos(a)*rx*rr,y=my+Math.sin(a)*ry*rr+((q%5)-2)*18*g.K;c.globalAlpha=s.p*k;const col=['#7bc950','#fb8500','#38862a','#e63946','#ffd43b'][q%5];fxR(c,fq(x,P),fq(y,P),P,col);fxR(c,fq(x,P)+P,fq(y,P),P,fzSh(col,-.3));}
-  c.globalAlpha=s.p;const n=Math.ceil(cy);for(let q=0;q<6;q++){const x=fq(cx+(q-2.5)*5*P,P),y=fq(g.top-4*P,P);fxR(c,x,y,P,'k',2,2);fxR(c,x,y,P,q<n?'#b388eb':'#3d2a52');}c.restore();};}
+  c.restore();};}
 
 /* The Fog (the user, 1 Dec: the fruit should be behind the clouds): its ground mist is drawn over the fruit now, still see-through, so the bottom of the jar is shrouded */
 {const B=FXS.B_fog;B.mistD=B.back;delete B.back;const f0=B.front;B.front=function(c,g,s,t,A){B.mistD.call(B,c,g,s,t,A);f0.call(B,c,g,s,t,A);};}
