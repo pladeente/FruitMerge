@@ -126,6 +126,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.143.4',d:'2 Dec 2026',t:'Shop crash fixed',i:['Selling a charm while holding Trade-In crashed the shop, and the run then would not open. Fixed, and a run stuck like that opens again. Trade-In now really gives its free reroll (shown as Free Rolls).']},
  {v:'1.143.3',d:'2 Dec 2026',t:'Error screen',i:['If a run can not open its screen on Continue, the game now shows what went wrong instead of an empty jar. Please screenshot it and send it in.']},
  {v:'1.143.2',d:'2 Dec 2026',t:'Shop and Continue fix',i:['Fixed a bug where the shop offered Swap for a charm with a slot still free, and after closing the game Continue showed the jar with no screen. A run stuck like that loads again now.']},
  {v:'1.143.1',d:'2 Dec 2026',t:'Fusions in shop crates',i:['When you hold both halves of a fusion, a crate from the shop (Charm Crate for charm fusions, Tool Crate for tool fusions) offers the fusion first again, as the shop says.']},
