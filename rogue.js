@@ -582,7 +582,7 @@ const SKR={
  drops:{n:'Extra Drops',d:'+6 drops in the next jar you play.',u:1},
  detour:{n:'Detour',d:'This depth\'s boss is drawn again, with new curses.',u:0}
 };
-const ICN={sk_detour:'bribe',worms:'mould',frost:'ice',sk_roll:'dice',sk_pay:'wallet',sk_boss:'crate_gold',sk_drops:'bag',lode:'magnet',boom:'bomb',pet:'cat',glut:'cat',rot:'mould',stone:'rock',storm:'whirl',slick:'drop',melon:'king',gamble:'dice',twins:'twin'}; /* things that share another icon (icons.js) */
+const ICN={sk_detour:'bribe',worms:'mould',frost:'ice',sk_roll:'dice',sk_pay:'wallet',sk_boss:'crate_gold',sk_drops:'bag',lode:'magnet',boom:'bomb',pet:'cat',rot:'mould',stone:'rock',storm:'whirl',melon:'king',gamble:'dice',twins:'twin'}; /* things that share another icon (icons.js) */
 const icn=id=>ICN[id]||id,T0=t=>CRT[t].lg||0;
 /* boss rules that may not share a jar (The Orchard Queen's pair, the second rule on Ripeness 8): The Swarm drops only tiny fruit, so it can not sit with a rule that needs or only pays for bigger fruit */
 const CLASH=[['swarm','gamble'],['swarm','prune'],['swarm','collect']],clash=(a,b)=>a!==b&&CLASH.some(p=>p.includes(a)&&p.includes(b));
