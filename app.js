@@ -126,6 +126,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.144.4',d:'3 Dec 2026',t:'Profile pictures and runs on friend cards',i:['If the server turns down part of your profile, only that part is left out, so friends still see your picture and your current run. Options shows what was left out.']},
  {v:'1.144.3',d:'2 Dec 2026',t:'Friends load faster',i:['Your friends list shows straight away from the last time it loaded, then updates. A slow connection no longer leaves it stuck on Loading: after a few seconds it shows what it has or says it could not connect.']},
  {v:'1.144.2',d:'2 Dec 2026',t:'Updates arrive straight away',i:['The game now always checks for a new version when it opens or comes back on screen, so updates no longer wait behind your phone\'s saved copy.']},
  {v:'1.144.1',d:'2 Dec 2026',t:'More room on smaller phones',i:['On shorter or narrower phones the jar now zooms out a little, so there is the same open sky under the score panel as on a big phone. Big held fruit no longer cover the score bar.']},
