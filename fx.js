@@ -340,7 +340,7 @@ function fxNew(){const S={},pp=[];let t=0;
   tok(k,x,y,id){if(A.tkc&&A.tkc[id]&&t-A.tkc[id]<.25)return;(A.tkc=A.tkc||{})[id]=t;if(A.g)fxToks(A,[k],x,y);},
   fire(ids,at){for(const id of ids)if(id&&!FXSKIP.has(id)&&!FXH[id]&&!FXS[id]&&!FXJFX.has(id)&&!FXQ.has(id)&&id!=='marathon')A.fq.push({id,at,t});},
   bdn(){for(const id in S){const s=S[id];if(id.slice(0,2)==='B_'&&s&&s.dnt!=null&&s.dnt<(FXBD[id.slice(2)]||FXBD0))return false;}return true;}, /* v1.107: every beaten boss has played its defeat out (the engine holds Jar cleared until then) */
-  ev(n,o={}){if(n==='jar')A.jn=(A.jn||0)+1;if(!A.g)return;FXC=A;for(const id in FXS){const s=S[id];if(s&&FXS[id].ev)FXS[id].ev(s,n,o,A,A.g);}}};
+  ev(n,o={}){jaEv(n,o);if(n==='jar')A.jn=(A.jn||0)+1;if(!A.g)return;FXC=A;for(const id in FXS){const s=S[id];if(s&&FXS[id].ev)FXS[id].ev(s,n,o,A,A.g);}}};
  return A;}
 /* which scenes a charm's merge plays: fusions play both halves' scenes, each scene checks o.src to play only when its half applies */
 /* rim layout (v1.81): everything that stands on the jar rim books a spot, fxRX(id, pref, w, g, fix) = the centre x it gets (pref = share of the jar, w = width at K 1).
