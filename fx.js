@@ -331,11 +331,12 @@ function fxNew(){const S={},pp=[];let t=0;
   burst(x,y,cols,n,o={}){for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=(o.v||120)*(.4+Math.random()*.8);A.add({k:'sq',x:x+(Math.random()-.5)*(o.w||0),y,vx:Math.cos(a)*v+(o.vx||0),vy:Math.sin(a)*v+(o.vy||0),g:o.g==null?300:o.g,T:o.T||(.5+Math.random()*.4),col:cols[k%cols.length],s:o.s||1,ly:o.ly,dr:o.dr});}},
   tick(dt,g,lv){A.g=g;A.F=lv._f||[];A.SD=lv._sd||{};if(A.aqs&&A.aqs.length){for(const q of A.aqs)fxAura(A,q.o.x,q.o.y,q.o.r||20,q.ids,q.o.f);A.aqs=[];A.aq=null;}t+=dt;FXC=A;A.fr++;if(A.fq.length){const q0=A.fq;A.fq=[];for(const q of q0){if(A.hf[q.id]!=null&&A.hf[q.id]>=q.t)continue;const p=q.at?q.at(q.id):{x:g.W/2,y:g.top-60};fxPop(A,q.id,p.x,p.y);}}for(const id in FXS){const sc=FXS[id],s=S[id]||(S[id]={p:0,o:0,on:false,ton:9}),l=lv[id]||{},on=!!(l.p&&l.on);s.l=l;if(on!==s.on){s.on=on;s.ton=0;}else s.ton+=dt;s.p=fxA(s.p,l.p?1:0,dt*4);s.o=fxA(s.o,on?1:0,dt*(on?5:3));if(sc.tick&&(s.p>0||l.p)){const a=PERF&&performance.now();sc.tick(s,g,dt,A);if(PERF)fxPT(id,a);}}fxRimSolve(A,g,dt);fxBkSolve(A,g,dt);
    for(let i=pp.length-1;i>=0;i--){const q=pp[i];q.t+=dt;if(q.dl&&q.t<q.dl)continue;if(q.t>=q.T){pp.splice(i,1);if(q.end)q.end(A,g,q);continue;}const d=dt;q.vy+=(q.g||0)*d;q.x+=q.vx*d;q.y+=q.vy*d;if(q.dr){q.vx*=1-q.dr*d;q.vy*=1-q.dr*d;}if(q.fy!=null&&q.y>q.fy){q.y=q.fy;q.vy=-q.vy*(q.bo||0);q.vx*=.6;}}},
-  arena(c,g){FXC=A;const id=fxArPick(S);if(id)fxArena(c,g,A,id,S[id],t);for(const k in FXS){const s=S[k];if(s&&s.p>0&&FXS[k].bg0)FXS[k].bg0(c,g,s,t,A);}for(const k in FXS){const s=S[k];if(s&&s.p>0&&FXS[k].bg){const a=PERF&&performance.now();FXS[k].bg(c,g,s,t,A);if(PERF)fxPT(k,a);}}}, /* bg (v1.92): a scene's part behind the jar (The Blackout's beast) */
+  arena(c,g){FXC=A;const id=fxArPick(S),b0=[],b1=[];for(const k in FXS){const s=S[k];if(s&&s.p>0){if(FXS[k].bg0)b0.push(k);if(FXS[k].bg)b1.push(k);}}if(!id&&!b0.length&&!b1.length)return;
+   const dr=x=>{if(id)fxArena(x,g,A,id,S[id],t);for(const h of['bg0','bg'])for(const k of(h==='bg0'?b0:b1)){const a=PERF&&performance.now();FXS[k][h](x,g,S[k],t,A);if(PERF)fxPT(k,a);}};if(FXLC)fxLC(A,c,'ar',t,[id+':'+b0+':'+b1],x=>dr(x));else dr(c);}, /* v1.143: the arena and every scene's bg0 and bg (only bosses have them) as one 15 fps cached layer */ /* bg (v1.92): a scene's part behind the jar (The Blackout's beast) */
   jsh(){if(!(A.jsT>0)||RMO)return null;const a=A.jsA*A.jsT/.5,k=Math.floor(t*30);A.jsT-=1/60;return[Math.round((fhs(k,1)-.5)*2*a),Math.round((fhs(k,2)-.5)*2*a*.6)];},shakeJar(a,d=.5){A.jsA=A.jsT>0?Math.max(A.jsA||0,a):a;A.jsT=d;},
-  back(c,g){FXC=A;{const aid=fxArPick(S);if(aid)fxArJar(c,g,A,aid,S[aid],t);}orLay(A,g,1/60);orDio(c,g,A,t); /* v1.133 the Orchard diorama, behind every other scene */for(const id in FXS){const s=S[id];if(s&&s.p>0&&FXS[id].back){const a=PERF&&performance.now();FXS[id].back(c,g,s,t,A);if(PERF)fxPT(id,a);}}fxPP(c,g,pp,t,0);},
-  front(c,g){FXC=A;for(const id in FXS){const s=S[id];if(s&&s.p>0&&FXS[id].front){const a=PERF&&performance.now();FXS[id].front(c,g,s,t,A);if(PERF)fxPT(id,a);}}fxPP(c,g,pp,t,1);},
-  top(c,g){FXC=A;for(const id in FXS){const s=S[id];if(s&&s.p>0&&FXS[id].top){const a=PERF&&performance.now();FXS[id].top(c,g,s,t,A);if(PERF)fxPT(id,a);}}}, /* over the HUD (The Fog hides the Next box) */
+  back(c,g){FXC=A;{const aid=fxArPick(S);if(aid)fxArJar(c,g,A,aid,S[aid],t);}orLay(A,g,1/60);orDio(c,g,A,t); /* v1.133 the Orchard diorama, behind every other scene */fxPass(A,c,g,'back','b',t);fxPP(c,g,pp,t,0);},
+  front(c,g){FXC=A;fxPass(A,c,g,'front','f',t);fxPP(c,g,pp,t,1);},
+  top(c,g){FXC=A;fxPass(A,c,g,'top','t',t);}, /* over the HUD (The Fog hides the Next box) */
   hit(id,o={}){FXC=A;A.hf[id]=t;if(S.shoe&&S.shoe.p>0&&FXCHN.has(id))S.shoe.gl=.6;if(id==='marathon'){if(S.early&&S.early.st==='sit')A.hit('early',o);if(S.clutch&&S.clutch.on)A.hit('clutch',o);return;}const ks=[].concat(FXH[id]||id),q=Object.assign({src:id},o);if(!ks.some(k=>FXS[k])){if(FXJFX.has(id)||o.x==null)return;if(FXQ.has(id)){const k2=Math.round(o.x)+','+Math.round(o.y);if(!A.aq||A.aq.t!==t||A.aq.k!==k2){A.aq={t,k:k2,ids:[],o};A.aqs=(A.aqs||[]);A.aqs.push(A.aq);}A.aq.ids.push(id);return;}fxPop(A,id,o.x,o.y-(o.r||0)*.4);return;}for(const k of ks){const s=S[k];if(s&&s.p>0&&FXS[k]&&FXS[k].hit&&A.g)FXS[k].hit(s,q,A,A.g);}},
   tok(k,x,y,id){if(A.tkc&&A.tkc[id]&&t-A.tkc[id]<.25)return;(A.tkc=A.tkc||{})[id]=t;if(A.g)fxToks(A,[k],x,y);},
   fire(ids,at){for(const id of ids)if(id&&!FXSKIP.has(id)&&!FXH[id]&&!FXS[id]&&!FXJFX.has(id)&&!FXQ.has(id)&&id!=='marathon')A.fq.push({id,at,t});},
@@ -348,7 +349,7 @@ function fxNew(){const S={},pp=[];let t=0;
    fix = never moves (Centre Stage's lamps). A spot not booked for a frame is freed; when spots change, the others slide over. FXC = the fx instance drawing now. */
 let FXC=null;
 function fxRX(id,pref,w,g,fix){const A=FXC,x0=g.L+(g.R-g.L)*pref;if(!A)return x0;const o=A.rim[id]||(A.rim[id]={nw:1});o.pref=pref;o.w=w*(g.K||1);o.fix=fix;o.f=A.fr;return o.x==null?x0:o.x;}
-function fxRimSolve(A,g,dt){const R=A.rim,L0=g.L+2,R0=g.R-2,it=[];for(const id in R){const o=R[id];if(o.f<A.fr-1){delete R[id];continue;}o.tx=g.L+(g.R-g.L)*o.pref;it.push(o);}if(!it.length)return;it.sort((a,b)=>a.tx-b.tx);
+function fxRimSolve(A,g,dt){const R=A.rim,L0=g.L+2,R0=g.R-2,it=[];for(const id in R){const o=R[id];if(o.f<A.fr-8){delete R[id];continue;}o.tx=g.L+(g.R-g.L)*o.pref;it.push(o);}if(!it.length)return;it.sort((a,b)=>a.tx-b.tx);
  for(let n=0;n<30;n++){for(let i=1;i<it.length;i++){const a=it[i-1],b=it[i],need=(a.w+b.w)/2+3-(b.tx-a.tx);if(need>0&&!(a.fix&&b.fix)){const ka=a.fix?0:b.fix?1:.5;a.tx-=need*ka;b.tx+=need*(1-ka);}}for(const o of it)if(!o.fix)o.tx=Math.max(L0+o.w/2,Math.min(R0-o.w/2,o.tx));}
  for(const o of it){if(o.nw||o.x==null){o.x=o.tx;o.nw=0;}else{const d=o.tx-o.x;o.x+=Math.sign(d)*Math.min(Math.abs(d),dt*140);}}}
 const FXH={ivy:['wire','wall'],still:['tidy','low'],encore:'enc',headline:'enc',bonfire:'bon',cresc:'comic',chain:'comic',gfin:'comic',knock:'comic',wildfire:['hot','comic'],smoothie:'juicer',frenzy:'fry',zoo:'bowl',feast:['wfed','dbag'],hfund:'cint',mania:'heavy',allin:'dnoth',amph:['cstage','fshow'],hunter:'magpie'};
@@ -4291,7 +4292,7 @@ Object.assign(FXH,{goose:'fgoose',mint:'fmint',headline:['enc','fhead'],ivy:['wi
 
 /* v1.131 grand fusion set pieces (the user, 1 Dec: fusions are hard to get, so their scenes must show their power; TIME, EFFORT AND CARE IN EVERYTHING). Each is a big piece on the boss grid (Q = fxBP) standing behind the rim objects in the back layer, placed by fxBX (packed like the rim spots, allowed to overlap by a third), with its own moving parts and a big moment when its rule fires */
 function fxBX(id,pref,w,g){const A=FXC,x0=g.L+(g.R-g.L)*pref;if(!A)return fq(x0,fxBP(g));const o=A.bk[id]||(A.bk[id]={nw:1});o.pref=pref;o.w=w*fxBP(g);o.f=A.fr;return fq(o.x==null?x0:o.x,fxBP(g));}
-function fxBkSolve(A,g,dt){const R=A.bk,it=[];for(const id in R){const o=R[id];if(o.f<A.fr-1){delete R[id];continue;}o.tx=g.L+(g.R-g.L)*o.pref;it.push(o);}if(!it.length)return;it.sort((a,b)=>a.tx-b.tx);
+function fxBkSolve(A,g,dt){const R=A.bk,it=[];for(const id in R){const o=R[id];if(o.f<A.fr-8){delete R[id];continue;}o.tx=g.L+(g.R-g.L)*o.pref;it.push(o);}if(!it.length)return;it.sort((a,b)=>a.tx-b.tx);
  for(let n=0;n<30;n++){for(let i=1;i<it.length;i++){const a=it[i-1],b=it[i],need=(a.w+b.w)/2*.86-(b.tx-a.tx);if(need>0){a.tx-=need/2;b.tx+=need/2;}}for(const o of it)o.tx=Math.max(g.L+o.w*.42,Math.min(g.R-o.w*.42,o.tx));}
  for(const o of it){if(o.nw||o.x==null){o.x=o.tx;o.nw=0;}else{const d=o.tx-o.x;o.x+=Math.sign(d)*Math.min(Math.abs(d),dt*140);}}}
 /* a cell map builder: s cell, r rect, e ellipse, l line (colour or fn(i,j) per cell), o the map */
@@ -5638,3 +5639,16 @@ Object.assign(FXS,{
   front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.M_stone.x(g),y=fq(fxRim(g),Q),l=s.l,pose=l.nxr&&s.thr==null?'h':'s',k=((s.mt||0)%1.4),f=RMO?0:k<.8?0:k<1?1:k<1.05?2:k<1.25?2:0;
    mnD(c,s,'mmn'+pose+f,x,y,Q,()=>FXS.M_stone.mk(pose,f));}}
 });
+
+/* Boss layer cache (v1.143, the user's ask: bosses dropped the frame rate on their phone): every boss scene (B_...) draws its layers (arena bg0 and bg, back, front, top)
+   into an offscreen canvas the size of the main one, at most FXLCT times a second, with the main canvas's transform; the frames in between copy that image. Pixel parts
+   step at 6 to 12 fps anyway, so this changes nothing to the eye. A new transform (zoom, shake, resize) or a different set of bosses redraws at once. Bosses with no
+   per-frame drawing cost are cached too; the rim solvers keep a spot booked for 8 frames so cached bosses keep theirs. fxPass draws one pass: other scenes as before,
+   the bosses as one cached block where the first of them would have drawn */
+const FXLCT=1/15;let FXLC=1;
+function fxPass(A,c,g,h,lay,t){const S=A.S,bs=[];for(const id in FXS){const s=S[id];if(s&&s.p>0&&FXS[id][h]&&id[0]==='B'&&id[1]==='_')bs.push(id);}let bd=0;
+ for(const id in FXS){const s=S[id];if(!(s&&s.p>0&&FXS[id][h]))continue;if(FXLC&&id[0]==='B'&&id[1]==='_'){if(!bd){bd=1;fxLC(A,c,lay,t,bs,(x,i)=>{const a=PERF&&performance.now();FXS[i][h](x,g,S[i],t,A);if(PERF)fxPT(i,a);});}continue;}const a=PERF&&performance.now();FXS[id][h](c,g,s,t,A);if(PERF)fxPT(id,a);}}
+function fxLC(A,c,lay,t,ids,fn){const cv=c.canvas;if(!cv||!c.getTransform){for(const id of ids)fn(c,id);return;}const m=c.getTransform(),k=[m.a,m.b,m.c,m.d,m.e,m.f,cv.width,cv.height,ids.join()].join('|'),LC=A.lc||(A.lc={}),L=LC[lay]||(LC[lay]={});
+ if(L.k!==k||!(t-L.t<FXLCT)||t<L.t){if(!L.cv){L.cv=document.createElement('canvas');L.x=L.cv.getContext('2d');}if(L.cv.width!==cv.width||L.cv.height!==cv.height){L.cv.width=cv.width;L.cv.height=cv.height;}const x=L.x;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,cv.width,cv.height);x.setTransform(m);x.imageSmoothingEnabled=false;
+  for(const id of ids){x.save();try{fn(x,id);}catch(e){if(typeof errLog==='function')errLog(e);else console.error(e);}x.restore();x.setTransform(m);}L.k=k;L.t=t;}
+ c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.imageSmoothingEnabled=false;c.drawImage(L.cv,0,0);c.restore();}

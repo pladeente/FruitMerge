@@ -250,7 +250,7 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  ripe:{n:'Ripening',r:0,c:4,d:'Every fruit gains +2 points each drop it stays in the jar (up to +30). A merge scores the points of both fruit.'},
  fertile:{n:'Fertile Ground',r:1,c:6,d:'A fruit resting on the jar floor for 5 drops grows one size (once each, up to size 9).'},
  gobble:{n:'Gobbler',r:2,c:8,d:'When you sell another charm, Gobbler eats it: no coins, but +0.25 Mult for every coin it was worth.',add:c=>c.ch.v||0,live:1},
- moment:{n:'Momentum',r:1,c:6,d:'Every merge also scores 1% of your jar score so far.'},
+ moment:{n:'Momentum',r:1,c:6,d:'Every merge also scores 0.5% of your jar score so far.'},
  glass:{n:'Glass Blade',r:1,c:7,d:'×3 Mult. It shatters (and is gone after the jar) the moment your pile goes over the line.',x:c=>c.ch.brk?1:3},
  knock:{n:'Knockout',r:1,c:6,d:'In a combo (merges less than 1 second apart), every merge from the 3rd is a Knockout: ×2 Mult, and it punches the fruit touching it away.',x:c=>c.combo>=2&&c.l>=0?2:1}, /* v1.77: the punch is in the engine (knockF), the comic hit in fx.js */
  bonfire:{n:'Bonfire',r:1,c:6,d:'After a fruit is destroyed (removed without merging), your next 3 merges get ×2 Mult.',x:c=>c.bf&&c.l>=0?2:1},
@@ -280,7 +280,7 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  sharp:{n:'Sharpshooter',r:3,c:12,fu:['bull','lode'],d:'Every 4th drop is a Magnet. A dropped fruit that merges before it touches anything else gets ×4 Mult.',x:c=>c.bull?4:1},
  /* fusions for the thin-build charms (DESIGN.md) */
  frenzy:{n:'Feeding Frenzy',r:3,c:12,fu:['fry','pet'],d:'Merges that make a size 4 fruit or smaller get ×3 Mult. Every 4 drops a caterpillar eats a small fruit (size 3 or less) for 90 points, and up to 2 small fruit touching it for 90 each.',x:c=>c.l>=1&&c.l<=3?3:1},
- green:{n:'Greenhouse',r:3,c:12,fu:['gard','abacus'],d:'Every boss you beat (mini bosses too) gives +1 level to the seeds of 2 random fruit sizes. +0.3 Mult for every seed level you hold (up to +8).',add:c=>Math.min(8,c.sdl*.3)},
+ green:{n:'Greenhouse',r:3,c:12,fu:['gard','abacus'],d:'Every boss you beat (mini bosses too) gives +1 level to the seeds of 2 random fruit sizes. +0.2 Mult for every seed level you hold (up to +5).',add:c=>Math.min(5,c.sdl*.2)},
  hunter:{n:'Treasure Hunter',r:3,c:12,fu:['prosp','magpie'],d:'1 in 6 fruit you drop is gold. +1.5 Mult for every gold fruit in the jar. Its magpie turns a fruit of size 3 or less gold every 6 drops.',add:c=>(c.gold||0)*1.5},
  still:{n:'Still Water',r:3,c:12,fu:['low','tidy'],d:'Merges in the bottom third of the jar get ×2.5 Mult. ×2 more while the jar holds 8 fruit or fewer. Fruit in the bottom third do not roll.',x:c=>(c.low?2.5:1)*(c.n<=8&&!c.idle?2:1)},
  ivy:{n:'Climbing Ivy',r:3,c:12,fu:['wall','wire'],d:'Merges touching a wall score +30 points and get ×1.5 Mult. ×3 Mult while the pile reaches the gold line near the top of the jar. Fruit touching a wall never count as over the line.',chip:c=>c.wall?30:0,x:c=>(c.wall?1.5:1)*(c.high?3:1)},
@@ -531,7 +531,7 @@ const PTR={
 /* v1.131 fusion forms (the user's ask: keep both sessions' rule bends and let the player choose): a crate offers these fusions twice, one pick per form; the item keeps fv ('a' or 'b'); RG.ro's fv(id) tells the engine. Form A is this session's bend, B the other session's (Treasure Hunter the other way round) */
 const FUV={keep:{a:'Frame',b:'Chain',ad:'Form Frame: the first fruit you drop each jar is framed: it never counts as over the line, and every merge it is part of adds +0.12 (the new fruit stays framed).',bd:'Form Chain: fruit remember their history: a merge scores +10 points for every merge in the longest chain behind it.'},
  feast:{a:'Leftovers',b:'Seconds',ad:'Form Leftovers: when a pet eats a fruit, the smallest fruit that was touching it grows one size.',bd:'Form Seconds: once your pets have eaten 3 in a jar, every meal after that gives 1 drop back (up to 3 a jar).'},
- green:{a:'Prize Bloom',b:'Hothouse',ad:'Form Prize Bloom: once a jar, making your best seeded size grows its seed 1 level.',bd:'Form Hothouse: every 8th merge in a jar that makes a seeded size gives that seed +1 level.'},
+ green:{a:'Prize Bloom',b:'Hothouse',ad:'Form Prize Bloom: on every boss jar (mini bosses too), the first time you make your best seeded size, its seed grows 1 level.',bd:'Form Hothouse: every 12th merge in a jar that makes a seeded size gives that seed +1 level.'},
  hunter:{a:'Jackpot',b:'Hoard',ad:'Form Jackpot: two gold fruit that merge skip a size: they make a gold fruit two sizes up.',bd:'Form Hoard: two gold fruit that merge make a gold fruit and pay 5 coins.'},
  ghand:{a:'Midas Touch',b:'Gold Rush',ad:'Form Midas Touch: the first fruit it touches turns gold too.',bd:'Form Gold Rush: its gold carries on to the fruit it makes, for 2 merges in a row.'}},
  fvD=(id,v)=>{const d=(CH[id]||TL[id]).d,f=FUV[id];return kwH(id==='mulch'?d+' '+mulEx():f?d+' '+(v?f[v+'d']:f.ad+' '+f.bd):d);};

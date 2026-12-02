@@ -1270,7 +1270,7 @@ The v1.129 run bot rebuilt once more (scratch only): drops on the highest fruit 
 - Seed Vault, Keepsake (both forms) and Treasure Hunter's Hoard sit at the top of the fusion range (7.0 to 7.2), not above it. Treasure Hunter's Jackpot form is about a depth weaker than Hoard (6.1 against 7.1).
 - Feast (both forms), Alpha, Honeycomb and Menagerie gain little or nothing: they need pets, and the bot never buys round them. Feast sits under the baseline because it takes a charm slot and does nothing until a pet is held.
 - Hat Trick, Close Enough, Gobbler and Fertile Ground read low because the bot does not play for them (no three-fruit skill shots, no aiming a size apart, no selling, no keeping fruit on the floor). Read these in run summaries, not here.
-- Nothing was changed: the Greenhouse and Momentum numbers are the user's call.
+- **Nerfed in v1.143 (the user's call):** Momentum 0.5% of the jar score (was 1%): 5.87 depth, 7% wins (was 7.02, 30%). Greenhouse: +0.2 Mult a seed level up to +5 (was +0.3 up to +8), Prize Bloom grows its seed only on boss and mini boss jars (was every jar), Hothouse every 12th merge (was 8th): Prize Bloom 7.15 depth, 17% wins (was 7.66, 52%), Hothouse 7.40, 17% (was 7.64, 32%), level with Seed Vault, Keepsake and Treasure Hunter's Hoard. Cutting only the Mult barely moved it (7.30, 25%): its power is the free seed levels. 60 runs each.
 
 ## Upgrades with rarity (v1.137, the user's go of 1 Dec)
 
