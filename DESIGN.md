@@ -1240,6 +1240,38 @@ The v1.129 bot rebuilt (drops on the highest fruit of its size else the lowest o
 - The baseline moved +0.3 from v1.132 to v1.136 with no item held (2 standard errors, probably noise: no-item play did not change).
 - Below the baseline by 0.6 to 1.0 (2 to 3 standard errors): Strawberry Runners (a flood of small fruit fills the jar), Bromeliad Bed and Pear Espalier (big fruit the bot cannot place), Bramble Hedge, Kaleidoscope Rose and Chameleon Plum (random pops and sizes break the bot's matching), Twin Stem, Seed Drill, Dandelion Clock, Terraces. The bot never aims for a variant or plays round a rule, so a human should do better with these; they are the ones to watch in run summaries. Root Cellar and Pick Your Own show nothing because the bot never taps Next.
 
+## Run bot over v1.131 (queue item 7, 2 Dec)
+
+The v1.129 run bot rebuilt once more (scratch only): drops on the highest fruit of its size, else the lowest of 12 columns, every 40 frames; buys the charm or seed that most raises a typical merge per coin (×Mult ×1.3, nothing under +3%), Orchard items when affordable; takes the first crate pick it can; fuses (a random form for the two-form fusions); never sells or skips. New: it uses the tool being measured (a targeted tool on the biggest fruit, as soon as it is charged). Ripeness 1, the item held from the start, 50 runs a setup (depth ±0.2 to ±0.3), 150 for the baseline. Depth reached, a win counts as 9.
+
+| Setup | Depth | Wins | Setup | Depth | Wins |
+|---|---|---|---|---|---|
+| **No item** | **5.49** | **9%** | | | |
+| Greenhouse, Prize Bloom | 7.66 | 52% | Greenhouse, Hothouse | 7.64 | 32% |
+| Seed Vault | 7.24 | 30% | Keepsake, Chain | 7.14 | 20% |
+| Treasure Hunter, Hoard | 7.06 | 22% | Keepsake, Frame | 7.02 | 30% |
+| Momentum (charm) | 7.02 | 30% | Glass Blade (charm) | 6.68 | 8% |
+| Feeding Frenzy | 6.58 | 10% | Marmalade | 6.32 | 6% |
+| Cyclone (tool used) | 6.32 | 6% | All In | 6.22 | 6% |
+| Philosopher's Stone | 6.22 | 6% | Golden Hand, Gold Rush (used) | 6.16 | 8% |
+| Treasure Hunter, Jackpot | 6.14 | 8% | Menagerie | 6.12 | 2% |
+| Golden Hand, Midas Touch (used) | 6.06 | 6% | Butterfly Garden | 6.02 | 6% |
+| Ripening (charm) | 5.90 | 4% | Harvest Festival | 5.88 | 8% |
+| Snack Pack | 5.82 | 6% | Double Take (charm) | 5.64 | 4% |
+| Alpha | 5.62 | 0% | Echo (charm) | 5.54 | 8% |
+| Carnival | 5.50 | 4% | Honeycomb | 5.24 | 2% |
+| Close Enough (charm) | 5.24 | 4% | Sleight of Hand (used) | 5.14 | 8% |
+| Fertile Ground (charm) | 5.12 | 0% | Feast, Leftovers | 4.96 | 0% |
+| Feast, Seconds | 4.94 | 2% | Gobbler (charm) | 4.92 | 2% |
+| Hat Trick (charm) | 4.72 | 0% | | | |
+
+- **Greenhouse is still the strongest fusion after the v1.131 nerf** (7.65 depth, 32 to 52% wins, against 6 to 7 for batches 1 and 2). Prize Bloom (the seed grows) is the stronger form. Candidates: lower its +0.3 a seed level, or its cap of +8.
+- **Momentum is strong for an Uncommon charm** (7.0, 30% wins: as good as a fusion). It scores 1% of the jar score so far on every merge, so late merges in a big jar get a lot. Candidates: 0.5%, or Rare.
+- Seed Vault, Keepsake (both forms) and Treasure Hunter's Hoard sit at the top of the fusion range (7.0 to 7.2), not above it. Treasure Hunter's Jackpot form is about a depth weaker than Hoard (6.1 against 7.1).
+- Feast (both forms), Alpha, Honeycomb and Menagerie gain little or nothing: they need pets, and the bot never buys round them. Feast sits under the baseline because it takes a charm slot and does nothing until a pet is held.
+- Hat Trick, Close Enough, Gobbler and Fertile Ground read low because the bot does not play for them (no three-fruit skill shots, no aiming a size apart, no selling, no keeping fruit on the floor). Read these in run summaries, not here.
+- Nothing was changed: the Greenhouse and Momentum numbers are the user's call.
+
 ## Upgrades with rarity (v1.137, the user's go of 1 Dec)
 
 The user: more upgrades, with rarity; Good Taste was too strong because it all landed at once. Upgrades now roll by rarity like charms (`UPW` [1, .4, .12] for Common, Uncommon, Rare; the shelf picks through `RG.pickW`).

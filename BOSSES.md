@@ -23,6 +23,23 @@ Written 27 Nov 2026 (v1.88) so that a new context window can find and adjust any
 - **Defeat length** (v1.107): Jar cleared waits until every beaten boss scene's `s.dnt` passes `FXBD[rule]` in `fx.js` (default `FXBD0`=2.7 s, the arena's fade; longer for collect 5, glut and hour 3.7, twins, storm and reaper 3.3, tax 3.1, clock 3), at most 6 s. Give a boss an entry when its defeat runs longer than 2.7 s.
 - **Testing**: every boss has a card in `fxlab.html` under the Bosses filter (`b<flag>`: it plays arrival, phase 1 with its events, phase 2 and beaten on a loop). Render frames with a Playwright script that steps `frame(c,1/60)` (see `CLAUDE.md`, Making animations), then play the boss in the game with `?dev` (set the boss for the jar) and check the console.
 
+## Draw order (v1.142)
+
+`fx.front` draws every other scene first, then the boss scenes (`B_...`), so bosses stand in front of the charm and fusion scenes (the user's ask). A boss with `ovb:1` draws its `bg` there too, not in the arena pass behind the jar (The Collector).
+
+## Contract minions (v1.142)
+
+A contract that borrows a boss rule (`CT[id].r`: sticky, lock, fog, mirror, clock, lid, prune, stone) no longer plays the boss scene and its arena: the engine's `mnLv` (wrapping `fxLv` at both `fx.tick` calls) moves the live state `B_<rule>` to `M_<rule>` and gives the boss scene `{p:0}`. No zoom either (contract jars never had it: `zTgt` reads `J.boss`). The rule itself is the engine's, unchanged. Each minion books a rim spot through `fxRX`, is drawn on `fxBP` (12 to 26 cells), drops in (`fxDrop`), acts out its rule and puffs away when the jar is cleared (`mnT`, `mnD` dissolves it with `fxFade`). Code at the end of `fx.js` (`Contract minions`), fxlab cards `m<rule>` (filter boss, 1.142).
+
+- `M_sticky` The Syrup's imp: a goo imp rising out of a syrup bottle, eyes on your fruit (`mnLk`); `nx` (next is Sticky) raises it with a glob, `st` (Sticky in your hand) flings the glob onto it (`mnLob`).
+- `M_lock` The Padlock's gremlin: twirls a brass key, sticks its tongue out; the padlock over the tool bar still shows (`fxLockSync` reads `M_lock` when `B_lock` is off).
+- `M_fog` The Fog's wisp: a hooded mist wisp with a lantern, breathing mist at the Next box every 3.4 s (through `g.sw`).
+- `M_mirror` The Mirror's clown: a hand mirror showing the held fruit; `mswap` makes it leap and laugh and rings both fruit with a sparkle arc until `mswapd` puffs them.
+- `M_clock` The Clock's cuckoo clock: its hand follows `ck` (red past 72%), `cuckoo` opens the door.
+- `M_lid` The Lid's hand: a broken-off stone hand that scuttles on its fingertips and drums them; it presses down (dust, a small jar shake) while `k` (the line's drop) rises.
+- `M_prune` The Pruner's secateurs: on `prune` they leap to the merge, snip and hop back.
+- `M_stone` The Quarry's miner: chips a rock pile; `nxr` hoists a rock, `rock` lobs it into your hand.
+
 ## Arenas (v1.88)
 
 Every boss brings a place of its own (the user's ask: like stumbling on a boss in Elden Ring). All of it is data in `ARENA` in `fx.js` (search `const ARENA=`), keyed by scene id, read by `fxArena` (behind the jar) and `fxArJar` (the tint and weather over the glass):
@@ -183,7 +200,8 @@ Each entry: the rule, what the scene shows, its arena, and where to look.
 - **Scene (v1.94):** a gaunt six-armed curator behind the jar (drawn in `bg`, only what is above the rim shows): a moth-eaten green tailcoat with shoulders hunched up past a short neck, white shirt and red cravat, a narrow grey skull with white tufts, a hooked nose, a needle-toothed grin, one glowing slit eye and one huge eye behind a brass monocle on a chain. Arms (in `front`): two bare bony arms grip the rim with drumming fingers (they slap down on arrival with a small jar shake), a sleeved arm holds up a bell jar on a stand with a brass plaque giving the size (the wanted fruit as a black silhouette, `sil`, cached in `FXSIL`), a bare arm holds an open ledger (lines fill up as it writes, `s.wr`), a bare arm holds a quill, a sleeved arm holds a magnifying glass on brass lazy tongs. Cycle (`s.cy`): peer (the lens in front of its eye: a giant veined eye that blinks and follows the target), reach, inspect (the tongs shoot out over your biggest fruit, the lens draws it magnified ×1.45, a ? or ! over it, the head leans in), back, write (the quill crosses to the ledger and scribbles). Made it: it cackles (head back, jaw chattering), the fruit flies from the pile into the bell jar, sparkles, a rosette on the stand; from then on the lens inspects the prize in the bell jar. Phase 2: it rears up and roars (jar shake), two spidery arms unfold from its back holding specimen pins, red eyes, a cracked monocle, hair on end, more moth holes; if not made yet the silhouette flips to the bigger fruit. Beaten: it throws up all its hands, the monocle pops out and falls, the bell jar shatters, and it dissolves from the head down into a cloud of moths (`cut`).
 - **Jar:** lined with tufted burgundy velvet with brass buttons (`back`, cached as `s.vcv`, drawn at 30%).
 - **Arena:** scenery `hall`, weather `dust`, darkness .1.
-- **Sizing:** fitted to the real game's sky (about 27 boss cells between the HUD and the rim): the face sits at 20 cells, the shoulders at about 10, so the HUD's boss tag line only covers the hair. fxlab's mock sky is taller, so the scene looks low there.
+- **v1.142 (the user's ask: bigger, and over the charm scenes; it also dropped frames on the user's phone):** drawn on its own grid `fxCQ` (1.3 times `fxBP`) with its own sky `BSKYB.collect` .88. `ovb:1` moves its body (`bg`) out of the arena pass into `fx.front`'s boss pass, after every charm scene (the body's cells stop 2 cells under the rim, so it still looks to stand behind the jar). `pose` steps at 15 fps (`s.poC`, the real work is in `pose0`); `bg` and `front` rebuild their cell maps only when the pose changes (`s.bgO`/`s.bgP`, `s.frO`/`s.frP`) and otherwise redraw `fxBlobI`'s kept image (`keep:1`); the eye glow is `glow`. Cost about 3 ms a frame headless before (1.7 to 2.7 during the defeat), 0.3 to 0.9 after.
+- **Sizing (before v1.142):** fitted to the real game's sky (about 27 boss cells between the HUD and the rim): the face sits at 20 cells, the shoulders at about 10, so the HUD's boss tag line only covers the hair. fxlab's mock sky is taller, so the scene looks low there.
 - **Code:** `fx.js` `B_collect:{` (`pose` holds every position, `tick` the cycle, `bg` the body, `front` the arms and props, `back` the velvet; both layers draw through `fxBlobI`), `ARENA.B_collect` (arena); `engine.js` `B_collect:{p:` (live state: `done`, `l`, `got`, `big` {x, y, r, l}, plus `hx`, `hy`, `hr`); preview card `bcollect`.
 
 ### The Slick
