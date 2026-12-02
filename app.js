@@ -126,6 +126,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.144.2',d:'2 Dec 2026',t:'Updates arrive straight away',i:['The game now always checks for a new version when it opens or comes back on screen, so updates no longer wait behind your phone\'s saved copy.']},
  {v:'1.144.1',d:'2 Dec 2026',t:'More room on smaller phones',i:['On shorter or narrower phones the jar now zooms out a little, so there is the same open sky under the score panel as on a big phone. Big held fruit no longer cover the score bar.']},
  {v:'1.144',d:'2 Dec 2026',t:'Room for the bosses',i:['On boss and mini boss jars the big fusion scenes now stand smaller at the sides, so the boss in the middle of the sky is never hidden.','Cyclone is now a storm in a bottle on the rim: the twister inside grows as the tool charges and rattles the glass when it is ready, and when you use it the lid pops and the twister gets loose in the jar.']},
  {v:'1.143.4',d:'2 Dec 2026',t:'Shop crash fixed',i:['Selling a charm while holding Trade-In crashed the shop, and the run then would not open. Fixed, and a run stuck like that opens again. Trade-In now really gives its free reroll (shown as Free Rolls).']},
