@@ -24,7 +24,7 @@ lastName=nameClean(lastName);if(nameBad(lastName))lastName=''; /* a name saved b
 /* ---------- world leaderboard (Firebase Realtime Database over REST, setup in README) ---------- */
 const LB_URL='https://fruitmerge-cd4d4-default-rtdb.firebaseio.com'; /* e.g. 'https://fruit-merge-1234-default-rtdb.firebaseio.com'. Empty = local scores only */
 const LB=LB_URL.replace(/\/+$/,''),LBC={};
-function lbReq(path,opt={}){const ab=new AbortController(),to=setTimeout(()=>ab.abort(),7000);return fetch(LB+path,{...opt,signal:ab.signal}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).finally(()=>clearTimeout(to));}
+function lbReq(path,opt={}){const ab=new AbortController(),to=setTimeout(()=>ab.abort(),opt.to||7000);return fetch(LB+path,{...opt,signal:ab.signal}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).finally(()=>clearTimeout(to));}
 function lbTop(m,fresh){const c=LBC[m];if(!fresh&&c&&Date.now()-c.at<20000)return Promise.resolve(c.list);
  return lbReq(`/scores/${m}.json?orderBy=%22s%22&limitToLast=${m==='rogue'?500:100}`).then(o=>{const by={};for(const r of Object.values(o||{})){if(!r||typeof r.s!=='number'||typeof r.n!=='string')continue;const k=r.n.toLowerCase()+(m==='rogue'?'|'+(+r.k||1):'');if(!by[k]||r.s>by[k].s)by[k]={n:r.n,s:r.s,t:r.t||0,k:r.k,ti:typeof r.ti==='string'?r.ti.slice(0,16):''};}
   const list=scKeep(m,Object.values(by));LBC[m]={at:Date.now(),list};return list;});}
@@ -72,8 +72,9 @@ const AERR={PWSAME:'The two passwords do not match.',EMAIL_EXISTS:'That email al
 const aerr=e=>AERR[String(e&&e.message||e).split(/[ :]/)[0]]||'Something went wrong. Check your connection and try again.';
 function authReq(ep,body){return fetch(IDT+ep+'?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.error&&j.error.message||'ERROR');return j;}));}
 function authSet(j){const uid=j.localId||j.user_id;AU={uid,email:j.email||(AU&&AU.email)||'',name:AU&&AU.uid===uid?AU.name:'',rt:j.refreshToken||j.refresh_token,it:j.idToken||j.id_token,exp:Date.now()+((+(j.expiresIn||j.expires_in)||3600)-120)*1000};store.set('auth',AU);}
-function idTok(){if(!AU)return Promise.reject(new Error('OUT'));if(AU.it&&Date.now()<AU.exp)return Promise.resolve(AU.it);
- return fetch('https://securetoken.googleapis.com/v1/token?key='+FB_KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AU.rt)}).then(r=>r.json().then(j=>{if(!r.ok||!j.id_token){if(r.status===400)authOut();throw new Error('TOKEN');}authSet(j);return AU.it;}));}
+let idP=null;function idTok(){if(!AU)return Promise.reject(new Error('OUT'));if(AU.it&&Date.now()<AU.exp)return Promise.resolve(AU.it);if(idP)return idP;
+ /* v1.144.3: one refresh at a time (every caller shares idP), given up after 8 s: a stalled refresh left every online screen loading for ever */
+ const ab=new AbortController(),to=setTimeout(()=>ab.abort(),8000),p=fetch('https://securetoken.googleapis.com/v1/token?key='+FB_KEY,{method:'POST',signal:ab.signal,headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(AU.rt)}).then(r=>r.json().then(j=>{if(!r.ok||!j.id_token){if(r.status===400)authOut();throw new Error('TOKEN');}authSet(j);return AU.it;})).finally(()=>{clearTimeout(to);if(idP===p)idP=null;});return idP=p;}
 function authOut(){AU=null;store.set('auth',null);clearTimeout(cpT);}
 const unKey=n=>nameClean(n).toLowerCase(),unOk=n=>{n=nameClean(n);if(n.length<3)throw new Error('SHORT');if(nameBad(n))throw new Error('NAME');return n;};
 function unFree(n){return lbReq(`/usernames/${encodeURIComponent(unKey(n))}.json`).then(v=>{if(v&&(!AU||v!==AU.uid))throw new Error('TAKEN');});}
