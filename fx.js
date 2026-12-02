@@ -1511,7 +1511,7 @@ Object.assign(FXS,{
    if(s.cr){const c=s.cr;c.vy+=900*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;if(c.y>g.bot-8*g.P){c.y=g.bot-8*g.P;c.vy=-c.vy*.35;c.vx*=.85;}if(c.x>g.R-8*g.P){c.x=g.R-8*g.P;c.vx=-c.vx*.6;}c.r+=c.vx*dt/14;}
    if(s.age<.05)for(let k=0;k<20;k++)A.add({k:'sq',x:g.L+Math.random()*(g.R-g.L),y:fxRim(g)-60-Math.random()*60,vx:(Math.random()-.5)*60,vy:40+Math.random()*60,T:2+Math.random(),col:['y','r','m','b','g'][k%5],sw:6,sf:3,ph:k,fa:.7,dl:.6+Math.random()*.6});},
   ev(s,n,o,A,g){if(n!=='mrock'||!s.l.p||s.dnt!=null)return;s.th=0;s.thr=0;s.tx=o.x;s.ty=o.y;s.tr=o.r;}}});
-const fxBP=g=>Math.round(g.P*4/3),fxCQ=g=>Math.round(fxBP(g)*1.6); /* fxCQ (v1.142, the user's ask): The Collector's own grid, 1.6 times the boss grid, so it towers over the charm scenes on the rim */ /* boss characters: a 4px grid, a third chunkier than the charm scenes */
+const fxBP=g=>g._bp||Math.round(g.P*4/3),fxCQ=g=>Math.round(fxBP(g)*1.6); /* fxCQ (v1.142, the user's ask): The Collector's own grid, 1.6 times the boss grid, so it towers over the charm scenes on the rim */ /* boss characters: a 4px grid, a third chunkier than the charm scenes */
 function fxIcon(c,id,x,y,P){const k=typeof icn==='function'?icn(id):id;if(!PXD[k])return;const key='ic_'+k;if(!FXI[key])FXI[key]=fxGrid(PXD[k],PXP);const im=FXI[key];c.save();c.imageSmoothingEnabled=false;c.fillStyle=FXP.k;c.fillRect(fq(x-7*P/1.5,P),fq(y-7*P/1.5,P),Math.round(14*P/1.5),Math.round(14*P/1.5));c.drawImage(im,fq(x-6*P/1.5,P),fq(y-6*P/1.5,P),Math.round(12*P/1.5),Math.round(12*P/1.5));c.restore();}
 /* ---------- bosses, batch 2 (v1.79) ---------- */
 Object.assign(FXD,{
@@ -4291,9 +4291,13 @@ Object.assign(FXS,{
 Object.assign(FXH,{goose:'fgoose',mint:'fmint',headline:['enc','fhead'],ivy:['wire','wall','fivy'],skyscr:'fsky',play:'fplay',aval:'faval'});
 
 /* v1.131 grand fusion set pieces (the user, 1 Dec: fusions are hard to get, so their scenes must show their power; TIME, EFFORT AND CARE IN EVERYTHING). Each is a big piece on the boss grid (Q = fxBP) standing behind the rim objects in the back layer, placed by fxBX (packed like the rim spots, allowed to overlap by a third), with its own moving parts and a big moment when its rule fires */
-function fxBX(id,pref,w,g){const A=FXC,x0=g.L+(g.R-g.L)*pref;if(!A)return fq(x0,fxBP(g));const o=A.bk[id]||(A.bk[id]={nw:1});o.pref=pref;o.w=w*fxBP(g);o.f=A.fr;return fq(o.x==null?x0:o.x,fxBP(g));}
-function fxBkSolve(A,g,dt){const R=A.bk,it=[];for(const id in R){const o=R[id];if(o.f<A.fr-8){delete R[id];continue;}o.tx=g.L+(g.R-g.L)*o.pref;it.push(o);}if(!it.length)return;it.sort((a,b)=>a.tx-b.tx);
- for(let n=0;n<30;n++){for(let i=1;i<it.length;i++){const a=it[i-1],b=it[i],need=(a.w+b.w)/2*.86-(b.tx-a.tx);if(need>0){a.tx-=need/2;b.tx+=need/2;}}for(const o of it)o.tx=Math.max(g.L+o.w*.42,Math.min(g.R-o.w*.42,o.tx));}
+/* v1.143.3 (the user's ask: the fusion set pieces hid the boss): on boss and mini boss jars (A.bsJ, set by fxBkSolve while any boss scene shows) a set piece stands in the outer thirds
+   (pref .5 and under to the left third, over .5 to the right; .5 itself by its id) and its back layer draws on a boss grid about 72% the size (fxBG sets g._bp, read by fxBP; the charm grid g.P is untouched, so in-jar drawing is unchanged), so the middle of the sky is the boss's */
+const fxBQs=g=>Math.max(2,Math.round(fxBP(g)*.72)),fxBPr=p=>p<.5?p*.6:p>.5?.7+(p-.5)*.6:.5;
+function fxBG(A,g){if(A.bgs&&A.bgs.g0===g&&A.bgs.f===A.fr)return A.bgs.v;const v=Object.create(g);v._bp=fxBQs(g);v._g0=g;A.bgs={g0:g,f:A.fr,v};return v;}
+function fxBX(id,pref,w,g){const A=FXC,g0=g._g0||g;if(A&&A.bsJ)pref=pref===.5?(id.charCodeAt(1)%2?.18:.82):fxBPr(pref);const x0=g.L+(g.R-g.L)*pref;if(!A)return fq(x0,fxBP(g));const o=A.bk[id]||(A.bk[id]={nw:1});o.pref=pref;o.w=w*(A.bsJ?fxBQs(g0):fxBP(g0));o.f=A.fr;return fq(o.x==null?x0:o.x,fxBP(g));}
+function fxBkSolve(A,g,dt){A.bsJ=0;for(const k in A.S)if(k[0]==='B'&&k[1]==='_'&&A.S[k].p>0){A.bsJ=1;break;}const R=A.bk,it=[];for(const id in R){const o=R[id];if(o.f<A.fr-8){delete R[id];continue;}o.tx=g.L+(g.R-g.L)*o.pref;it.push(o);}if(!it.length)return;it.sort((a,b)=>a.tx-b.tx);
+ for(let n=0;n<30;n++){for(let i=1;i<it.length;i++){const a=it[i-1],b=it[i],need=(a.w+b.w)/2*(A.bsJ?.62:.86)-(b.tx-a.tx);if(need>0){a.tx-=need/2;b.tx+=need/2;}}for(const o of it)o.tx=Math.max(g.L+o.w*.42,Math.min(g.R-o.w*.42,o.tx));}
  for(const o of it){if(o.nw||o.x==null){o.x=o.tx;o.nw=0;}else{const d=o.tx-o.x;o.x+=Math.sign(d)*Math.min(Math.abs(d),dt*140);}}}
 /* a cell map builder: s cell, r rect, e ellipse, l line (colour or fn(i,j) per cell), o the map */
 const gpN=()=>{const m=new Map(),f=(c,i,j)=>typeof c==='function'?c(i,j):c,o={m,s(i,j,c){if(c)m.set(i+','+j,c);return o;},g(i,j){return m.get(i+','+j);},d(i,j){m.delete(i+','+j);return o;},
@@ -5647,7 +5651,7 @@ Object.assign(FXS,{
    the bosses as one cached block where the first of them would have drawn */
 const FXLCT=1/15;let FXLC=1;
 function fxPass(A,c,g,h,lay,t){const S=A.S,bs=[];for(const id in FXS){const s=S[id];if(s&&s.p>0&&FXS[id][h]&&id[0]==='B'&&id[1]==='_')bs.push(id);}let bd=0;
- for(const id in FXS){const s=S[id];if(!(s&&s.p>0&&FXS[id][h]))continue;if(FXLC&&id[0]==='B'&&id[1]==='_'){if(!bd){bd=1;fxLC(A,c,lay,t,bs,(x,i)=>{const a=PERF&&performance.now();FXS[i][h](x,g,S[i],t,A);if(PERF)fxPT(i,a);});}continue;}const a=PERF&&performance.now();FXS[id][h](c,g,s,t,A);if(PERF)fxPT(id,a);}}
+ for(const id in FXS){const s=S[id];if(!(s&&s.p>0&&FXS[id][h]))continue;if(FXLC&&id[0]==='B'&&id[1]==='_'){if(!bd){bd=1;fxLC(A,c,lay,t,bs,(x,i)=>{const a=PERF&&performance.now();FXS[i][h](x,g,S[i],t,A);if(PERF)fxPT(i,a);});}continue;}const a=PERF&&performance.now();FXS[id][h](c,h==='back'&&A.bsJ&&A.bk[id]?fxBG(A,g):g,s,t,A);if(PERF)fxPT(id,a);}}
 function fxLC(A,c,lay,t,ids,fn){const cv=c.canvas;if(!cv||!c.getTransform){for(const id of ids)fn(c,id);return;}const m=c.getTransform(),k=[m.a,m.b,m.c,m.d,m.e,m.f,cv.width,cv.height,ids.join()].join('|'),LC=A.lc||(A.lc={}),L=LC[lay]||(LC[lay]={});
  if(L.k!==k||!(t-L.t<FXLCT)||t<L.t){if(!L.cv){L.cv=document.createElement('canvas');L.x=L.cv.getContext('2d');}if(L.cv.width!==cv.width||L.cv.height!==cv.height){L.cv.width=cv.width;L.cv.height=cv.height;}const x=L.x;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,cv.width,cv.height);x.setTransform(m);x.imageSmoothingEnabled=false;
   for(const id of ids){x.save();try{fn(x,id);}catch(e){if(typeof errLog==='function')errLog(e);else console.error(e);}x.restore();x.setTransform(m);}L.k=k;L.t=t;}
