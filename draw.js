@@ -308,7 +308,7 @@ const jaCM=(c,X,Y,Q,m,ol)=>{const by={};if(ol){for(const k of m.keys()){const p=
 JAB.green=ghBack;JAF.green=ghFront;
 /* v1.141 what the jar art reacts to: the engine stamps JAS each frame (now, seq, cb combo, lm last merge, ss seesaw, ck clock seconds) and jaEv(name, data) keeps the last of each event (drop, merge, rock, tool, jar, boom...) with its time */
 const JAS={e:{}},jaEv=(n,o)=>{if(n==='jar'){JAS.e={};JAS.ck0=0;}JAS.e[n]={...o,t:JAS.now||0};},jaAg=n=>{const e=JAS.e[n];return e?(JAS.now||0)-e.t:99;},
- jaBA=()=>{if(!JAS.bj){JAS.bt=0;return 1;}if(!JAS.bt)JAS.bt=JAS.now||0;return RMO?0:Math.max(0,1-((JAS.now||0)-JAS.bt)/.7);}; /* v1.141 how much of the jar art behind the jar still shows: it fades out over 0.7 s as a boss jar starts */
+ jaBA=()=>{if(!JAS.bj){JAS.bt=0;return 1;}if(!JAS.bt)JAS.bt=JAS.now||0;return RMO?0:Math.max(0,1-((JAS.now||0)-JAS.bt)/.7);}; /* v1.141 how much of the Greenhouse's glass house still shows on a boss jar: it fades out over 0.7 s as the jar starts (the other jars only trim their frame and stay) */
 function skinFx(c,L,Rw,line,bot,t){if(RMO||!LK.fs||LK.fs.k!=='film')return;const n=Math.floor(t*10),w=Rw-L,h=bot-line;c.strokeStyle='#16101f2e';c.lineWidth=1;c.beginPath();for(let i=0;i<2;i++)if(hsh(n*3+i)<.45){const x=L+hsh(n*7+i)*w;c.moveTo(x,line);c.lineTo(x+(hsh(n+i)-.5)*6,bot);}c.stroke();
  for(let i=0;i<5;i++)dot(c,L+hsh(n*11+i)*w,line+hsh(n*13+i)*h,.8+hsh(n+i*5)*1.6,i%2?'#16101f40':'#ffffff90');if(hsh(n*17)<.12){c.fillStyle='#ffffff14';c.fillRect(L,line,w,h);}}
 /* fruit skins: every sprite recoloured through the skin's ramp by brightness, at the sprite's own size, then scaled up like SPR. FSK = the skinned sprites, FSC = the same ramp for the drawn fruit */
