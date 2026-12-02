@@ -40,3 +40,5 @@ window.addEventListener('pagehide',()=>PF.save());
 if(window.ResizeObserver){let rw=0,rh=0;new ResizeObserver(es=>{const r=es[0].contentRect;if(Math.abs(r.width-rw)<1&&Math.abs(r.height-rh)<1)return;rw=r.width;rh=r.height;fit();}).observe(document.documentElement);} /* v1.112.1: refit whenever the page's size changes, even with no resize event (a PWA resuming) */
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){requestAnimationFrame(()=>fit());if(typeof fxFlush==='function')try{fxFlush();}catch(e){}}}); /* v1.138: drop the canvas caches a background tab may have hibernated */window.addEventListener('pageshow',()=>fit());
 window.addEventListener('resize',()=>{fit();if(G.state==='menu'&&$('#ui .top .rogue'))menu()}) /* only the main menu redraws: Options, forms and other menu screens stay, or a phone keyboard opening would close them */;
+/* v1.143.2: an error outside the game loop (a screen, a button) is kept for Options too, so a player can screenshot it */
+addEventListener('error',e=>{try{errLog(e.error||e.message);}catch(_){}});

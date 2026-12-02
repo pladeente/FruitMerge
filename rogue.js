@@ -602,7 +602,9 @@ const RG={
   if(sv&&sv.v===11){const i=sv.ch.findIndex(c=>c.id==='sling');if(i>=0){sv.ch.splice(i,1);if(sv.tl.length<RG.ts(sv))sv.tl.push({id:'sling',c:TL.sling.ch});else sv.coins+=3;}sv.v=12;} /* v11 to v12: Slingshot became a tool. With no free tool slot it is sold */
   if(sv&&!sv.fw)sv.fw={}; /* v1.35: the fusion weight counters, filled in place */
   if(sv&&sv.up)for(const k in UPG)if(sv.up[k]==null)sv.up[k]=0; /* upgrades added since the run was saved start at 0, no version bump needed for those */
-  if(sv&&sv.v!==RV){store.set('run',null);return null;}return sv;},
+  if(sv&&sv.v!==RV){store.set('run',null);return null;}if(sv)RG.heal(sv);return sv;},
+ /* v1.143.2: drops empty or unknown entries from the charm, Orchard and tool rows (a hole in R.ch counted as a slot, so the shop offered Swap with a slot free, and once saved it became null and Continue showed no screen) */
+ heal(R){const ok=(L,D)=>Array.isArray(L)?L.filter(c=>c&&typeof c==='object'&&D[c.id]):[];R.ch=ok(R.ch,CH);R.or=ok(R.or,CH);R.tl=ok(R.tl,TL);return R;},
  /* the run's copy of a charm, if it holds one that is working (The Thief switches off the first R.off charms) */
  has:(R,id)=>{const i=R.ch.findIndex(c=>c.id===id);if(i>=(R.off||0))return R.ch[i];if(!R.or)return;const j=R.or.findIndex(c=>c.id===id);if(j<0||R.oc&&(R.oc!=='pest'||j===0))return;return R.or[j];},
  /* R.oc = the Orchard curse running in this jar (uproot, pest, sour), set by the engine at phase 2, 0 otherwise. rev = an Orchard item working backwards */
