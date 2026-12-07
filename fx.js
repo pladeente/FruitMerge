@@ -5669,7 +5669,7 @@ Object.assign(FXS,{
    step at 6 to 12 fps anyway, so this changes nothing to the eye. A new transform (zoom, shake, resize) or a different set of bosses redraws at once. Bosses with no
    per-frame drawing cost are cached too; the rim solvers keep a spot booked for 8 frames so cached bosses keep theirs. fxPass draws one pass: other scenes as before,
    the bosses as one cached block where the first of them would have drawn */
-const FXLCT=1/15;let FXLC=1;
+const FXLCT=1/15;let FXLC=0; // off since v1.144.4 (the user: the smooth movement looked much better than 15 fps)
 function fxPass(A,c,g,h,lay,t){const S=A.S,bs=[];for(const id in FXS){const s=S[id];if(s&&s.p>0&&FXS[id][h]&&id[0]==='B'&&id[1]==='_')bs.push(id);}let bd=0;
  for(const id in FXS){const s=S[id];if(!(s&&s.p>0&&FXS[id][h]))continue;if(FXLC&&id[0]==='B'&&id[1]==='_'){if(!bd){bd=1;fxLC(A,c,lay,t,bs,(x,i)=>{const a=PERF&&performance.now();FXS[i][h](x,g,S[i],t,A);if(PERF)fxPT(i,a);});}continue;}const a=PERF&&performance.now();FXS[id][h](c,h==='back'&&A.bsJ&&A.bk[id]?fxBG(A,g):g,s,t,A);if(PERF)fxPT(id,a);}}
 function fxLC(A,c,lay,t,ids,fn){const cv=c.canvas;if(!cv||!c.getTransform){for(const id of ids)fn(c,id);return;}const m=c.getTransform(),k=[m.a,m.b,m.c,m.d,m.e,m.f,cv.width,cv.height,ids.join()].join('|'),LC=A.lc||(A.lc={}),L=LC[lay]||(LC[lay]={});
