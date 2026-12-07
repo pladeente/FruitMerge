@@ -621,6 +621,28 @@ Object.assign(FXS,{
    fxBlob(c,x,y,Q,cs);
    if(ln){const rc=new Map(),fl=s.hb>0?fst(s.hb,12)%2:0;for(let j=0;j<ln;j++){const dx=5+(fl&&j>ln/2?1:0)+(j>ln-3?Math.round(Math.sin(t*3+j))*0:0);rc.set(dx+','+(-7+j),'w');rc.set((dx+1)+','+(-7+j),j%2?'s':'w');}rc.set((5+(fl?1:0))+','+(-7+ln),'s');fxBlob(c,x,y,Q,rc);}
    if(sp>=20)fxStar(c,x-5*Q,y-9*Q,Q,fst(t,3)%2?1:2,'y');c.restore();}},
+ /* v1.147 Truant's Note: a folded note on the rim and a pile of torn teal skip stubs beside it, one for every jar skipped this run (its ×Mult, up to 10 drawn). The first jar after a skip, the new stub flutters down onto the pile; a merge it scores on lights the stubs one after another */
+ tnote:{x(g){return fq(fxRX('tnote',.22,120,g),fxBP(g));},
+  SL:[[-12,0],[-6,0],[0,0],[6,0],[-9,-3],[-3,-3],[3,-3],[-6,-6],[0,-6],[-3,-9]],JX:[0,1,-1,0,1,0,-1,1,0,0],
+  tick(s,g,dt){const n=Math.min(10,Math.round(((s.l&&s.l.v)||0)/CH.tnote.g));if(s.n==null||n<s.n){s.n=n;s.sh=n;}if(n>s.n){s.n=n;s.fl=1.1;}if(s.fl>0){s.fl-=dt;if(s.fl<=0)s.sh=s.n;}if(s.hb>0)s.hb-=dt;},
+  hit(s){s.hb=.7;},
+  stub(m,i0,j0,lit){for(let i=0;i<6;i++){const e=i===0;m.set((i0+i)+','+(j0-2),lit?(e?'h':'y'):e?'c':'b');m.set((i0+i)+','+(j0-1),lit?(e?'h':i===3?'w':'y'):e?'s':i===3?'y':'t');m.set((i0+i)+','+j0,lit?(e?'y':'Y'):e?'s':'B');}},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),F=FXS.tnote,x=F.x(g),y=fq(fxRim(g),Q),n=s.sh||0,lk=s.hb>0?Math.floor((.7-s.hb)/.7*(n+1)):-9;c.save();c.globalAlpha=s.p;
+   const m=new Map();for(let j=0;j<=8;j++)for(let i=-19;i<=-14;i++){if(i>=-15&&j>=7&&i-j>=-22)continue;m.set(i+','+(-j),i===-14||j===0?'s':(j===2||j===4||j===6)&&i>-19&&i<-14?(j===6&&i>-17?'r':'d'):'c');}m.set('-15,-7','s');m.set('-14,-6','s');m.set('-18,-8','w');
+   for(let k=0;k<n;k++){const[i,j]=F.SL[k];F.stub(m,i+F.JX[k],j,k===lk);}fxBlob(c,x,y,Q,m);
+   if(s.fl>0&&s.n>s.sh){const k=Math.min(9,s.sh),[i,j]=F.SL[k],u=s.fl/1.1,fm=new Map();F.stub(fm,i+F.JX[k],j,0);fxBlob(c,x+Math.round(Math.sin(u*10)*3*u)*Q,y-Math.round(u*u*24)*Q,Q,fm);}
+   if(s.hb>0&&n)fxStar(c,x,y-(n>7?13:n>4?10:7)*Q,Q,fst(s.hb,10)%3,'y');c.restore();}},
+ /* v1.147 Hall Pass: a post on the rim with a hall pass hanging from its arm on a red cord, swinging a little; one hole is punched in it for every jar skipped this run (8 drawn). The first jar after a skip, the pass jolts, the new hole is punched and the paper dot falls out */
+ hpass:{x(g){return fq(fxRX('hpass',.8,52,g),fxBP(g));},
+  tick(s,g,dt,A){const n=(A.SD&&A.SD.skn)||0;if(s.n==null||n<s.n)s.n=n;if(n>s.n){s.n=n;s.pu=.9;s.pz=1;}if(s.pu>0){s.pu-=dt;if(s.pz&&s.pu<.55){s.pz=0;const Q=fxBP(g),x=FXS.hpass.x(g),h=Math.min(7,s.n-1);A.burst(x+(4+(h%4)*2)*Q,fxRim(g)-(h<4?8:6)*Q,['c','w'],4,{v:30,vy:20,g:200,T:.6});}}},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.hpass.x(g),y=fq(fxRim(g),Q),n=s.n||0,pz=s.pu>.55,pn=pz?n-1:n,a=RMO?0:Math.sin(t*1.7)*.12+(s.pu>0?Math.sin(s.pu*22)*.2*s.pu:0),dx=Math.round(Math.sin(a)*4),jo=pz&&fst(s.pu,12)%2?1:0;c.save();c.globalAlpha=s.p;
+   const pm=new Map();for(let j=0;j<=17;j++)pm.set('0,'+(-j),j>15?'N':'n');pm.set('-1,0','N');pm.set('1,0','N');for(let i=1;i<=7;i++)pm.set(i+',-17',i===7?'N':'n');pm.set('7,-16','d');fxBlob(c,x,y,Q,pm);
+   for(let k=1;k<=2;k++)fxR(c,x+(7+Math.round(dx*k/3))*Q,y+(-16+k)*Q,Q,k===2?'R':'r');
+   const i0=3+dx,cm=new Map();for(let jj=0;jj<=10;jj++)for(let i=0;i<=8;i++){const j=-13+jj;cm.set((i0+i)+','+j,jj===0?'b':jj<3?(i===8?'B':'t'):i===8||jj===10?'s':'c');}
+   cm.set((i0+4)+',-13','k');cm.set((i0+4)+',-12','y');
+   for(let h=0;h<8;h++){const i=i0+1+(h%4)*2,j=h<4?-8:-6;cm.set(i+','+j,h<pn?'k':h===pn&&pz?(fst(s.pu,12)%2?'r':'k'):'d');}
+   for(let i=1;i<=4;i++)cm.set((i0+i)+',-4','d');if(n>0){cm.set((i0+6)+',-4','r');cm.set((i0+7)+',-4','R');}
+   fxBlob(c,x,y+jo*Q,Q,cm);if(n>8)fxStar(c,x+(i0+8)*Q,y-13*Q,Q,fst(t,3)%3,'y');c.restore();}},
  /* Rabbit's Foot: a lucky rabbit's foot hangs from a hook on the rim beside a slate; every miss of a chance charm this jar swings it and chalks a tally mark (its +Mult), and a merge it scores on makes it glint */
  foot:{x(g){return fq(fxRX('foot',.3,96,g),fxBP(g));},
   tick(s,g,dt,A){const n=A.SD.ms||0;if(s.n==null||n<s.n){s.n=n;s.sh=n;}if(n>s.n){s.sw=1.4;s.n=n;s.ch=.35;}if(s.ch>0){s.ch-=dt;if(s.ch<=0){s.sh=s.n;const Q=fxBP(g),x=FXS.foot.x(g);A.burst(x+5*Q,fxRim(g)-6*Q,['w','s'],5,{v:40,vy:-20,g:120,T:.4});}}if(s.sw>0)s.sw-=dt;if(s.gl>0)s.gl-=dt;},

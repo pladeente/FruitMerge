@@ -353,3 +353,4 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 .chip.tkq{background:#9be3d4;color:#0f4a44;box-shadow:inset 0 0 0 2px #0f4a44;animation:tkq .4s steps(4) both}.chip.tkq .px{width:12px;height:12px;margin:0 3px 0 0;vertical-align:-2px}
 @keyframes tkq{0%{transform:translateY(-8px) rotate(-10deg);opacity:0}60%{transform:translateY(1px) rotate(3deg);opacity:1}}
 @media (prefers-reduced-motion:reduce){.tk *,.tkc,.tkc *,.chip.tkq{animation:none!important}}
+.tkb2{display:flex;align-items:center;gap:6px;margin:8px auto 0}.tkb2 .px{width:24px;height:24px;margin:0}

@@ -580,9 +580,9 @@ Run bot (scratch, rebuilt): drops on the highest fruit of its size, else the low
 
 Old skipping cost about half a depth; new skipping costs about a sixth, within the noise, for a bot that cannot use Fine Goods or Rare Find well (it buys by rarity, not by build). A player who skips to chase a build should come out ahead; skipping every jar is not free. If the user wants skipping stronger still, raise Double Up's cap or Fine Goods to Rare-or-better odds before adding pay to the skip itself.
 
-Skip charm (the user's ask: a charm that buffs skipping, opened by one of the skip awards). Not built, waiting for the user's go:
+Skip charms (the user's ask: a charm that buffs skipping, opened by one of the skip awards). Both built in v1.147 on the user's go (Truant's Note opened by Truant, Hall Pass by Express Lane, the harder award for the better item). Measured (the skip bot above, skipping every jar 1, the charm held from the start, 150 runs): skipping alone 3.44; Vintage as an Uncommon reference 3.87 ±0.14; Truant's Note at ×0.25 a skip 4.95 ±0.13, far over the Uncommon budget, cut to ×0.12: 4.16 ±0.14; Hall Pass 3.69 ±0.13 (the bot cannot pick well, a player gains more). The proposal as it was:
 - **Hall Pass** (Rare, opened by Truant: skip 5 jars in one run): when you skip a jar you take both tickets. A rule bend on skipping itself. Scene: a hall pass on a lanyard hanging from the jar's rim post, one punched hole per jar skipped this run (its state), a red stamp thumps onto it on the first merge of a jar after a skip.
-- Alternative, **Truant's Note** (Uncommon): ×0.25 Mult for every jar skipped this run. Plainer, but it turns skipping into score. Scene: a pile of torn teal ticket stubs by the jar, one per skip, each flashing in turn on a scoring merge.
+- Alternative, **Truant's Note** (Uncommon): ×0.25 Mult for every jar skipped this run (built at ×0.12). Plainer, but it turns skipping into score. Scene: a pile of torn teal ticket stubs by the jar, one per skip, each flashing in turn on a scoring merge.
 
 ## Stone (built)
 
