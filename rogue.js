@@ -34,6 +34,7 @@ const CH={
  lucky:{n:'Lucky Clover',r:0,c:5,d:'1 in 4 merges get ×3 Mult.',x:c=>c.l<0||c.nr?1:(c.sure||Math.random()<.25*c.luck)?3:miss(c)},
  scratch:{n:'Scratch Card',r:0,c:4,d:'1 in 6 merges pays 1 coin.'},
  lode:{n:'Lodestone',r:0,c:4,o:1,rv:'Every 5th drop is a rock.',d:'Every 5th drop is a Magnet that pulls its matches in.'},
+ piggy:{n:'Piggy Bank',r:0,c:4,d:'+3 coins every time you clear a jar.'}, /* v1.144.8: restored, v1.124 deleted it by mistake with the Piggy Jar (Golden Goose needs it) */
  bag:{n:'Big Basket',r:0,c:5,d:'+5 drops in every jar.'},
  juggle:{n:'Juggler',r:0,c:5,d:'When you use a tool, your other tools each gain 1 charge. A tool can only do this once per drop.'},
  spark:{n:'Spark Plug',r:0,c:5,d:'Every tool starts each jar fully charged.'},
