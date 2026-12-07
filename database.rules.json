@@ -271,6 +271,45 @@
             ".validate": false
           }
         },
+        "lr": {
+          ".validate": "newData.hasChildren(['j', 'k', 'd', 'a', 's'])",
+          "j": {
+            ".validate": "newData.isString() && newData.val().length <= 8"
+          },
+          "k": {
+            ".validate": "newData.isNumber()"
+          },
+          "d": {
+            ".validate": "newData.isNumber()"
+          },
+          "a": {
+            ".validate": "newData.isNumber()"
+          },
+          "s": {
+            ".validate": "newData.isNumber()"
+          },
+          "ch": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "or": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "tl": {
+            ".validate": "newData.isString() && newData.val().length <= 300"
+          },
+          "y": {
+            ".validate": "newData.isNumber()"
+          },
+          "w": {
+            ".validate": "newData.isString() && newData.val().length <= 6"
+          },
+          "at": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
         "$other": {
           ".validate": false
         }
