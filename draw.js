@@ -59,7 +59,6 @@ const FD="'Jersey 15','Trebuchet MS',sans-serif",FB="'Jersey 15',Arial,sans-seri
 function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function dot(c,x,y,r,f){if(f)c.fillStyle=f;c.beginPath();c.arc(x,y,Math.max(0,r),0,Math.PI*2);c.fill();}
 function T(c,s,x,y,sz,col,al='center',fam=FB,w=800){c.font=`${w} ${sz*FS}px ${fam}`;c.fillStyle=col;c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y);}
-function cface(c,x,y,r,mood){c.fillStyle='#3b2346';const e=r*.3;if(mood==='x'){c.strokeStyle='#3b2346';c.lineWidth=Math.max(1.5,r*.08);c.lineCap='round';c.beginPath();c.moveTo(x-e-r*.08,y-r*.16);c.lineTo(x-e+r*.08,y);c.moveTo(x-e+r*.08,y-r*.16);c.lineTo(x-e-r*.08,y);c.moveTo(x+e-r*.08,y-r*.16);c.lineTo(x+e+r*.08,y);c.moveTo(x+e+r*.08,y-r*.16);c.lineTo(x+e-r*.08,y);c.stroke();}else{dot(c,x-e,y-r*.08,r*.1);dot(c,x+e,y-r*.08,r*.1);dot(c,x-e+r*.03,y-r*.12,r*.035,'#fff');dot(c,x+e+r*.03,y-r*.12,r*.035,'#fff');}const mouth=()=>{c.beginPath();if(mood==='x')c.arc(x,y+r*.3,r*.16,1.15*Math.PI,1.85*Math.PI);else c.arc(x,y+r*.1,r*.16,.15*Math.PI,.85*Math.PI);};c.lineCap='round';c.strokeStyle='#3b2346';c.lineWidth=Math.max(1.2,r*.07);mouth();c.stroke();c.fillStyle='#ff8fab88';dot(c,x-r*.5,y+r*.14,r*.13);dot(c,x+r*.5,y+r*.14,r*.13);}
 /* score pop-ups: pixel text (glyphs in icons.js) drawn once into a small sprite, then scaled up with hard edges */
 const lerpC=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('');};
 const bold=r=>{let o='';for(let i=0;i<=r.length;i++)o+=r[i]==='#'||r[i-1]==='#'?'#':'.';return o;};
@@ -90,19 +89,11 @@ function drawFloats(c,dt,W){c.imageSmoothingEnabled=false;for(let i=FLOAT.length
 
 /* ---------- fruit art (second value = radius as a fraction of jar width) ---------- */
 const FRUIT=[['#ff4d6d',.047],['#ff8fab',.062],['#b388eb',.079],['#ffb703',.097],['#fb8500',.117],['#e63946',.138],['#ffd6a5',.158],['#f9e076',.18],['#ffafcc',.19],['#b5e48c',.215],['#38b000',.25]];
-function drawMelon(c,x,y,r){c.save();c.beginPath();c.arc(x,y,r,0,7);c.clip();c.fillStyle='#7fcf4e';c.fillRect(x-r,y-r,r*2,r*2);
- c.fillStyle='#24711c';for(let k=-3;k<=3;k++){const th=k*.5,cx=Math.sin(th)*r,w=r*(.05+.065*Math.cos(th)),L=[],R=[];
-  for(let i=0;i<=28;i++){const t=-1+i/14,q=Math.sqrt(Math.max(0,1-t*t)),hw=w*(.35+.65*q)*(1+.32*Math.sin(t*15+k*1.7)),px=x+cx*q,py=y+t*r;L.push([px-hw,py]);R.push([px+hw,py]);}
-  c.beginPath();L.forEach(([u,v],i)=>i?c.lineTo(u,v):c.moveTo(u,v));R.reverse().forEach(([u,v])=>c.lineTo(u,v));c.closePath();c.fill();}
- const g=c.createRadialGradient(x-r*.35,y-r*.4,r*.05,x,y,r*1.02);g.addColorStop(0,'rgba(255,255,230,.35)');g.addColorStop(.45,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,40,0,.4)');c.fillStyle=g;c.fillRect(x-r,y-r,r*2,r*2);c.restore();
- c.strokeStyle='#1d5c17';c.lineWidth=Math.max(1.5,r*.035);c.beginPath();c.arc(x,y,r,0,7);c.stroke();
- c.strokeStyle='#7a5530';c.lineWidth=Math.max(2,r*.07);c.lineCap='round';c.beginPath();c.moveTo(x,y-r*.94);c.quadraticCurveTo(x+r*.02,y-r*1.1,x+r*.13,y-r*1.13);c.stroke();
- c.fillStyle='#4caf2a';c.beginPath();c.ellipse(x-r*.13,y-r*1.06,r*.16,r*.07,.5,0,7);c.fill();}
-/* Pixel fruit art, the default (Options, store key art; off = the original drawn fruit): fruits.png is one strip of 11 square sprites plus the rock, widths in ARW. Each is scaled up 8x without smoothing once, so it stays sharp when it rotates. SPR fills in when the image loads */
+/* Pixel fruit art (the drawn fruit and the Options toggle were deleted in v1.145): fruits.png is one strip of 11 square sprites plus the rock, widths in ARW. Each is scaled up 8x without smoothing once, so it stays sharp when it rotates. SPR fills in when the image loads */
 let TZ=+store.get('tz',1)||1;const TZS=[[.85,'Small'],[1,'Normal'],[1.15,'Large']],tzSet=()=>document.documentElement.style.setProperty('--tz',TZ),tzB=f=>`<button class="go alt sm" data-a="tz"${f?' data-f="pause"':''}>Text size: ${(TZS.find(z=>z[0]===TZ)||TZS[1])[1]}</button>`;tzSet(); /* text size of menus and cards, store key tz */
-let ART=store.get('art',true),artIm=null;
+let artIm=null;
 /* the caterpillar (v1.74.3, v1.74.4 sheet; the user's art caterpillar.png): 4x4 cells of 32x32, every circle centred at (16,16). CATF: heads per look [open eyes, eating, eyes shut] ('' plain, gard with its hat, glut with chubby cheeks), b = big body [light, dark] (radius 12), s = small body [light, dark] (radius 10.5). The art faces left. catS draws cell f=[col,row] with its circle centred on x,y at radius r (ar = the art's radius), fl mirrors it */
-const CATI=new Image();CATI.src='caterpillar.png';const catOk=()=>ART&&CATI.complete&&CATI.naturalWidth>0;
+const CATI=new Image();CATI.src='caterpillar.png';const catOk=()=>CATI.complete&&CATI.naturalWidth>0;
 const CATF={h:{'':[[3,0],[0,1],[1,1]],gard:[[0,0],[1,0],[2,0]],glut:[[2,1],[3,1],[0,2]]},b:[[1,2],[3,2]],s:[[2,2],[0,3]]};
 /* v1.112.1: each 32x32 cell is cut into its own canvas with a clear border, so a scaled draw never picks up the edge row of the cell next to it (the Glutton's chin showed as a line over the body) */
 const CATC=new WeakMap();function catCell(im,cx,cy){let m=CATC.get(im);if(!m)CATC.set(im,m={});const id=cx+','+cy;if(m[id])return m[id];if(im instanceof HTMLImageElement&&!(im.complete&&im.naturalWidth))return null;const o=document.createElement('canvas');o.width=o.height=34;o.getContext('2d').drawImage(im,cx*32,cy*32,32,32,1,1,32,32);return m[id]=o;}
@@ -111,22 +102,22 @@ function catS(c,f,x,y,r,fl,ar=12,im=CATI){const k=r/ar,cv=catCell(im,f[0],f[1]);
 let CATR=null;function catRd(){if(CATR)return CATR;if(!catOk())return CATI;try{const cv=document.createElement('canvas');cv.width=CATI.naturalWidth;cv.height=CATI.naturalHeight;const x=cv.getContext('2d');x.drawImage(CATI,0,0);const d=x.getImageData(0,0,cv.width,cv.height),a=d.data;for(let i=0;i<a.length;i+=4){const r=a[i],g=a[i+1],b=a[i+2];if(a[i+3]&&g>r+12&&g>b){a[i]=Math.min(255,g+10);a[i+1]=Math.round(r*.26);a[i+2]=Math.round(b*.4+g*.08);}}x.putImageData(d,0,0);CATR=cv;}catch(e){CATR=CATI;}return CATR;}
 const ARW=[12,16,20,24,28,34,38,44,46,52,60,60],SPR=[],ARS=[]; /* ARS = draw scale per sprite: the pixel art falls a little short of its square's edge, so it is drawn that much bigger to touch its neighbours */
 function artFit(x,n){try{const d=x.getImageData(0,0,n,n).data,R=n/2;let s=0;for(let k=0;k<32;k++){const a=k*Math.PI/16;let e=0;for(let t=0;t<R;t+=2){const i=(Math.floor(R+Math.sin(a)*t)*n+Math.floor(R+Math.cos(a)*t))*4;if(d[i+3]>128)e=t;}s+=e/R;}return Math.min(1.12,32/s);}catch(e){return 1.04;}}
-function artLoad(){if(!ART||artIm)return;artIm=new Image();artIm.onload=()=>{let o=0;ARW.forEach((w,l)=>{const cv=document.createElement('canvas');cv.width=cv.height=w*8;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(artIm,o,0,w,w,0,0,w*8,w*8);SPR[l]=cv;o+=w;ARS[l]=artFit(x,w*8);});skinBuild();frIcons();cosIcons();const ch=document.getElementById('chain');if(ch)chain(ch.parentNode);};artIm.src='fruits.png';}
+function artLoad(){if(artIm)return;artIm=new Image();artIm.onload=()=>{let o=0;ARW.forEach((w,l)=>{const cv=document.createElement('canvas');cv.width=cv.height=w*8;const x=cv.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(artIm,o,0,w,w,0,0,w*8,w*8);SPR[l]=cv;o+=w;ARS[l]=artFit(x,w*8);});skinBuild();frIcons();cosIcons();const ch=document.getElementById('chain');if(ch)chain(ch.parentNode,1);};artIm.src='fruits.png';}
 function spores(c,f,r,t){const n=1+Math.ceil(f.mold*3);for(let i=0;i<n;i++){const p=(t*.45+i/n+f.seed)%1,a=f.seed*7+i*2.3;dot(c,f.x+Math.sin(a)*r*.55+Math.sin(p*6.3+a)*r*.12,f.y-r*.2-p*r*1.2,Math.max(1.2,r*.07)*(1-p*.5),`rgba(150,190,70,${((1-p)*.75*Math.min(1,f.mold*1.5)).toFixed(2)})`);}}
-function drawFruit(c,x,y,r,l,mood){if(!(l>=0&&(l<=10||SPR[l])))l=Math.max(0,Math.min(10,l|0)); /* v1.112.1: a bad size never throws (it hid the held fruit and the Next box) */if(ART&&SPR[l]){const q=r*(ARS[l]||1);c.drawImage(FSK&&FSK[l]||SPR[l],x-q,y-q,q*2,q*2);return;}if(l===10&&!FSC)drawMelon(c,x,y,r);else{c.fillStyle=FSC?FSC[l]:FRUIT[l][0];dot(c,x,y,r);}c.strokeStyle='#00000022';c.lineWidth=2;c.beginPath();c.arc(x,y,r,0,7);c.stroke();dot(c,x-r*.38,y-r*.42,r*.16,'#ffffff77');if(l<3||l===5){c.fillStyle='#38b000';c.beginPath();c.ellipse(x+r*.2,y-r*.95,r*.28,r*.12,-.4,0,7);c.fill();}cface(c,x,y+r*.05,r,mood);if(l===10){c.fillStyle='#ff9db5d8';dot(c,x-r*.5,y+r*.19,r*.12);dot(c,x+r*.5,y+r*.19,r*.12);}}
+function drawFruit(c,x,y,r,l,mood){if(!(l>=0&&(l<=10||SPR[l])))l=Math.max(0,Math.min(10,l|0)); /* v1.112.1: a bad size never throws (it hid the held fruit and the Next box) */if(SPR[l]){const q=r*(ARS[l]||1);c.drawImage(FSK&&FSK[l]||SPR[l],x-q,y-q,q*2,q*2);return;}dot(c,x,y,r,FRUIT[l][0]);} /* before fruits.png loads: a plain disc */
 /* The Evil Cherry (v1.91, the user's ask: The Twins' cherries are rocks): a 12x12 sprite on the Cherry's grid, glowing eyes under angry brows and fangs; the eyes flicker orange now and then. Built once at 8x like SPR. */
 const EVG=[".....kG.....","...kkrgGk...","..kcqrrGrk..",".kcqrrrrrRk.",".kqKrrrrKRk.","kqryKrrKyRRk","krryyrryyRRk",".krrrrrrrRk.",".krKwKKwKRk.","..kKKwwKKk..","...kkRRkk...",".....kk....."],EVP={K:'#2a1a3a',k:'#4a0b1a',r:'#b0202f',R:'#7a1426',q:'#ff4d6d',c:'#ffffff',w:'#fff2d8',y:'#ffd43b',o:'#fb8500',g:'#38b000',G:'#1d471f'},EVS=[];
 function evBuild(){[EVG,EVG.map(r=>r.replace('kqryKrrKyRRk','kqroKrrKoRRk').replace('krryyrryyRRk','krroyrryoRRk'))].forEach((G,n)=>{const cv=document.createElement('canvas');cv.width=cv.height=96;const x=cv.getContext('2d');G.forEach((row,j)=>[...row].forEach((ch,i)=>{if(ch==='.')return;x.fillStyle=EVP[ch];x.fillRect(i*8,j*8,8,8);}));EVS[n]=cv;});}
 function drawEvil(c,x,y,r,t){if(!EVS.length)evBuild();const q=r*(ARS[0]||1.08),f=!RMO&&t!=null&&((t*1.3)%3.1)<.25?1:0;c.drawImage(EVS[f],x-q,y-q,q*2,q*2);}
-function drawStone(c,x,y,r){if(ART&&SPR[11]){const q=r*(ARS[11]||1);c.drawImage(SPR[11],x-q,y-q,q*2,q*2);return;}dot(c,x,y,r,'#8f8a99');c.strokeStyle='#5f5a6b';c.lineWidth=2;c.beginPath();c.arc(x,y,r,0,7);c.stroke();dot(c,x-r*.3,y+r*.25,r*.2,'#7a7585');dot(c,x+r*.35,y-r*.1,r*.14,'#7a7585');dot(c,x+r*.05,y+r*.5,r*.1,'#7a7585');dot(c,x-r*.38,y-r*.42,r*.16,'#ffffff55');}
+function drawStone(c,x,y,r){if(SPR[11]){const q=r*(ARS[11]||1);c.drawImage(SPR[11],x-q,y-q,q*2,q*2);return;}dot(c,x,y,r,'#8f8a99');}
 function wrapL(c,s,sz,mw){c.font=`800 ${sz*FS}px ${FB}`;const ls=[];let l='';for(const w of s.split(' ')){const t=l?l+' '+w:w;if(l&&c.measureText(t).width>mw){ls.push(l);l=w;}else l=t;}ls.push(l);return ls;}
-function drawMold(c,r,f){if(!f.mold)return;if(ART&&SPR[0]){dot(c,0,0,r,`rgba(100,175,30,${(f.rot?.6:.5*f.mold).toFixed(2)})`);return;}const n=Math.ceil(f.mold*8);for(let i=0;i<n;i++){const a=f.seed+i*2.39,dd=r*(.2+.6*(((i*53+Math.floor(f.seed*10))%10)/10)),sx=Math.cos(a)*dd,sy=Math.sin(a)*dd,sr=r*(.1+.12*f.mold);dot(c,sx,sy,sr,'#6f8f33cc');dot(c,sx-sr*.3,sy-sr*.3,sr*.45,'#b9d470cc');}if(f.rot){c.fillStyle='rgba(70,80,30,.3)';dot(c,0,0,r);}}
+function drawMold(c,r,f){if(f.mold)dot(c,0,0,r,`rgba(100,175,30,${(f.rot?.6:.5*f.mold).toFixed(2)})`);}
 function drawIce(c,x,y,r,f){c.fillStyle='rgba(200,240,255,.55)';rr(c,x-r*1.04,y-r*1.04,r*2.08,r*2.08,r*.38);c.fill();c.strokeStyle='#ffffffcc';c.lineWidth=2;c.stroke();c.strokeStyle='#ffffffb0';c.lineWidth=2.5;c.lineCap='round';c.beginPath();c.moveTo(x-r*.75,y-r*.35);c.lineTo(x-r*.4,y-r*.78);c.stroke();
  if(f.frz>0){const k=1-f.frz/3,n=Math.floor(k*7);c.strokeStyle='#ffffff';c.lineWidth=1.6;for(let i=0;i<n;i++){const a=f.seed+i*2.1,len=r*(.6+.3*(i%3)/2);let px=x,py=y;c.beginPath();c.moveTo(px,py);for(let s=1;s<=3;s++){const aa=a+(s%2?.35:-.3);px+=Math.cos(aa)*len/3;py+=Math.sin(aa)*len/3;c.lineTo(px,py);}c.stroke();}}}
 /* Termite Mound's brittle fruit (v1.112.1, redrawn: thin smooth lines read as a glitch on the pixel fruit): on the sprite's own pixel grid, a crack in from the rim at the top right and
    one at the left (clear of the face), bored holes low down, and a pale termite that pokes its head out of a hole now and then, outlined so it reads on any fruit */
 const BRC=[[[.62,-.55],[.42,-.38],[.38,-.22],[.22,-.12]],[[.42,-.38],[.25,-.48]],[[-.82,-.05],[-.6,.05],[-.55,.18]]],BRH=[[-.3,.55],[-.05,.7]];
-function drawBrit(c,f,x,y,r,t){const l=f.l!=null?f.l:3,sp=ART&&SPR[l],q=sp?r*(ARS[l]||1):r,P=sp?2*q/ARW[l]:Math.max(2,r/8),n=Math.round(2*q/P),ox=x-q,oy=y-q,m=(n-1)/2,
+function drawBrit(c,f,x,y,r,t){const l=f.l!=null?f.l:3,sp=SPR[l],q=sp?r*(ARS[l]||1):r,P=sp?2*q/ARW[l]:Math.max(2,r/8),n=Math.round(2*q/P),ox=x-q,oy=y-q,m=(n-1)/2,
  cell=(i,j,col)=>{const a=Math.round(ox+(i+m+.5)*P-P/2),b=Math.round(oy+(j+m+.5)*P-P/2),a2=Math.round(ox+(i+m+1.5)*P-P/2),b2=Math.round(oy+(j+m+1.5)*P-P/2);c.fillStyle=col;c.fillRect(a,b,Math.max(1,a2-a),Math.max(1,b2-b));},R=n/2,cl=new Set();
  for(const ln of BRC)for(let k=0;k<ln.length-1;k++){let i=Math.round(ln[k][0]*R),j=Math.round(ln[k][1]*R);const i2=Math.round(ln[k+1][0]*R),j2=Math.round(ln[k+1][1]*R),di=Math.abs(i2-i),dj=Math.abs(j2-j),si=i<i2?1:-1,sj=j<j2?1:-1;let e=di-dj;for(;;){cl.add(i+','+j);if(i===i2&&j===j2)break;const e2=2*e;if(e2>-dj){e-=dj;i+=si;}if(e2<di){e+=di;j+=sj;}}}
  const ins=(i,j)=>(i*i+j*j)<=(R-.5)*(R-.5);c.save();for(const k of cl){const[i,j]=k.split(',').map(Number);if(ins(i,j)&&ins(i,j+1)&&!cl.has(i+','+(j+1)))cell(i,j+1,'#fff1c899');}for(const k of cl){const[i,j]=k.split(',').map(Number);if(ins(i,j))cell(i,j,'#3a200c');}
@@ -137,7 +128,7 @@ function drawBrit(c,f,x,y,r,t){const l=f.l!=null?f.l:3,sp=ART&&SPR[l],q=sp?r*(AR
  c.restore();}
 /* v1.134 fruit variant looks, drawn on the fruit sprite's own pixel grid (cells of P, centred on the fruit). Held fruit come with seed 1 and no x */
 const VGC=new Map(),VLOOK={ghost:1,balloon:1,glass:1,ovr:1,cham:1,thorn:1,pod:1,yolk:1};
-function drawVar(c,f,x,y,r,t){const sp=f.sp,l=f.l!=null?f.l:3,sa=ART&&SPR[l],q=sa?r*(ARS[l]||1):r,P0=sa?2*q/ARW[l]:Math.max(2,r/8),P=P0*Math.max(1,Math.round(r/P0/9)),R=r/P,Ri=Math.round(R),ht=f.x==null,
+function drawVar(c,f,x,y,r,t){const sp=f.sp,l=f.l!=null?f.l:3,sa=SPR[l],q=sa?r*(ARS[l]||1):r,P0=sa?2*q/ARW[l]:Math.max(2,r/8),P=P0*Math.max(1,Math.round(r/P0/9)),R=r/P,Ri=Math.round(R),ht=f.x==null,
  C=(i,j,col)=>{const a=Math.round(x+(i-.5)*P),b=Math.round(y+(j-.5)*P),a2=Math.round(x+(i+.5)*P),b2=Math.round(y+(j+.5)*P);c.fillStyle=col;c.fillRect(a,b,Math.max(1,a2-a),Math.max(1,b2-b));},
  ins=(i,j)=>i*i+j*j<=(R-.6)*(R-.6),rim=(i,j)=>ins(i,j)&&!(ins(i+1,j)&&ins(i-1,j)&&ins(i,j+1)&&ins(i,j-1)),st=fps=>RMO?0:Math.floor(t*fps),ph=(f.seed||0)*7;
  c.save();
@@ -180,7 +171,7 @@ else if(sp==='slip'){c.strokeStyle='#4cc9f0';c.lineWidth=2.5;c.setLineDash([6,5]
 
 /* ---------- looks: jar skins, backgrounds, fruit skins and sound sets (COS in rogue.js). Cosmetic only ---------- */
 /* LOOK = what is worn (store key look = {jk,bg,fs,ss}, a device preference). LK = the worn entry of each kind, undefined for the default look */
-let LOOK=store.get('look',{}),FSK=null,FSC=null;const LK={};
+let LOOK=store.get('look',{}),FSK=null;const LK={};
 function lookSync(){const was=LK.fs;for(const k in COS){const id=LOOK[k];LK[k]=id&&COS[k][id]&&!PF.lk(k+'.'+id)?COS[k][id]:undefined;}if(LK.fs!==was){skinBuild();frIcons();}}
 const hsh=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x);},RMO=matchMedia('(prefers-reduced-motion:reduce)').matches; /* RMO: looks hold still */
 /* the backdrop behind the jar. ly = the height of the jar's line, t = seconds (clouds, stars and bubbles move), u = pattern scale */
@@ -311,10 +302,10 @@ const JAS={e:{}},jaEv=(n,o)=>{if(n==='jar'){JAS.e={};JAS.ck0=0;}JAS.e[n]={...o,t
  jaBA=()=>{if(!JAS.bj){JAS.bt=0;return 1;}if(!JAS.bt)JAS.bt=JAS.now||0;return RMO?0:Math.max(0,1-((JAS.now||0)-JAS.bt)/.7);}; /* v1.141 how much of the jar art still shows on a boss or mini boss jar: all of it fades out over 0.7 s as the jar starts (the user's call) */
 function skinFx(c,L,Rw,line,bot,t){if(RMO||!LK.fs||LK.fs.k!=='film')return;const n=Math.floor(t*10),w=Rw-L,h=bot-line;c.strokeStyle='#16101f2e';c.lineWidth=1;c.beginPath();for(let i=0;i<2;i++)if(hsh(n*3+i)<.45){const x=L+hsh(n*7+i)*w;c.moveTo(x,line);c.lineTo(x+(hsh(n+i)-.5)*6,bot);}c.stroke();
  for(let i=0;i<5;i++)dot(c,L+hsh(n*11+i)*w,line+hsh(n*13+i)*h,.8+hsh(n+i*5)*1.6,i%2?'#16101f40':'#ffffff90');if(hsh(n*17)<.12){c.fillStyle='#ffffff14';c.fillRect(L,line,w,h);}}
-/* fruit skins: every sprite recoloured through the skin's ramp by brightness, at the sprite's own size, then scaled up like SPR. FSK = the skinned sprites, FSC = the same ramp for the drawn fruit */
-function skinBuild(){const s=LK.fs;FSK=FSC=null;if(!s)return;const hx=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),R=s.r.map(hx),lut=[],lum=(r,g,b)=>Math.round(.299*r+.587*g+.114*b);
+/* fruit skins: every sprite recoloured through the skin's ramp by brightness, at the sprite's own size, then scaled up like SPR. FSK = the skinned sprites */
+function skinBuild(){const s=LK.fs;FSK=null;if(!s)return;const hx=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),R=s.r.map(hx),lut=[],lum=(r,g,b)=>Math.round(.299*r+.587*g+.114*b);
  for(let v=0;v<256;v++){const q=v/255*(R.length-1),i=Math.min(R.length-2,Math.floor(q)),f=q-i;lut.push(R[i].map((a,k)=>Math.round(a+(R[i+1][k]-a)*f)));}
- FSC=FRUIT.map(f=>'rgb('+lut[lum(...hx(f[0]))].join()+')');if(!artIm||!artIm.complete||!SPR[0])return;const K=[];let o=0;
+ if(!artIm||!artIm.complete||!SPR[0])return;const K=[];let o=0;
  try{ARW.forEach((w,l)=>{if(l<11){const a=document.createElement('canvas');a.width=a.height=w;const x=a.getContext('2d');x.drawImage(artIm,o,0,w,w,0,0,w,w);const d=x.getImageData(0,0,w,w),p=d.data;for(let i=0;i<p.length;i+=4){const q=lut[lum(p[i],p[i+1],p[i+2])];p[i]=q[0];p[i+1]=q[1];p[i+2]=q[2];}x.putImageData(d,0,0);
    const cv=document.createElement('canvas');cv.width=cv.height=w*8;const z=cv.getContext('2d');z.imageSmoothingEnabled=false;z.drawImage(a,0,0,w*8,w*8);K[l]=cv;}o+=w;});FSK=K;}catch(e){}}
 
