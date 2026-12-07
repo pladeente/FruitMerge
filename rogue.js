@@ -831,7 +831,7 @@ function rgEv(R,n,d={}){if(!R||R.dev)return;if(!PF.d)PF.load();const rs=R.st||(R
  else if(n==='net')inc('nets');
  else if(n==='gold'){inc('golds');if(d.c)inc('goldc',d.c);}
  else if(n==='melons')inc('melons2');
- else if(n==='jar'){inc('jars');for(const c of R.ch)if(PLK[c.id])RG.pxp(R,c,1);top('bestDepth',d.depth);top('bestJar',d.score);if(d.boss){inc('bosses');PF.inc('boss.'+d.boss+'.win');}if(d.win){PF.inc('wins');const j=R.jarId||'classic';PF.d.stakes[j]=Math.max(PF.d.stakes[j]||0,R.stake||1);PF.dirty=1;}}
+ else if(n==='jar'){inc('jars');for(const c of R.ch)if(PLK[c.id])RG.pxp(R,c,1);for(const c of [...R.ch,...(R.or||[]),...R.tl])if(c&&c.id)PF.inc('hj.'+c.id); /* v1.146: jars cleared holding each item, for the Almanac's Stats tab */top('bestDepth',d.depth);top('bestJar',d.score);if(d.boss){inc('bosses');PF.inc('boss.'+d.boss+'.win');}if(d.win){PF.inc('wins');const j=R.jarId||'classic';PF.d.stakes[j]=Math.max(PF.d.stakes[j]||0,R.stake||1);PF.dirty=1;}}
  else if(n==='end'){PF.inc('end.'+d.why);if(d.why!=='win'&&d.why!=='quit'&&d.boss)PF.inc('boss.'+d.boss+'.loss');PF.max('bestScore',R.total);top('bestCoins',R.coins);}
  else if(n==='buy'){inc('buys');PF.inc((d.k||'ch')+'.'+d.id+'.buy');}
  else if(n==='sell'){inc('sells');if(R.jst&&(d.k||'ch')==='ch')R.jst['sold.'+d.id]=1;}
