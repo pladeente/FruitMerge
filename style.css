@@ -328,3 +328,44 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 .ttp{display:inline-flex;align-items:center;gap:5px;padding:3px 8px;border-radius:8px;font:800 13px/1.1 var(--body)}.ttp small{font-size:9px;letter-spacing:1px;text-transform:uppercase;opacity:.75}.ttp.tr0{background:#ffffff1f;color:var(--cream)}.ttp.tr1{background:#35c2b440;color:#8ff0e6}.ttp.tr2{background:#f4bb4a40;color:var(--brass)}.ttp.tr3{background:#b388eb45;color:#dcc7ff}.ttp.tr4{background:linear-gradient(90deg,#ff4d8d,#ffd43b,#4cc9f0);color:#2a1a3a}.ttp.tr5,.ttp.tr6{background:linear-gradient(90deg,#ff4d8d,#ffc2d9,#ff4d8d);color:#3a0a1f}.aw.un .ttp{opacity:.7}
 .alm .stamp{width:40px;height:40px;font-size:10px;align-self:center}.alm .stamp .px{width:14px;height:14px}
 .sgr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sgr div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:10px;background:#ffffff0d;box-shadow:inset 0 0 0 2px #ffffff12}.sgr b{font:800 20px var(--body);color:var(--brass)}.sgr small{font-size:12px;color:var(--muted);text-align:center;line-height:1.1}.alm .sec h5{margin:4px 2px 6px} /* v1.146.1 Almanac layout: icon tab grid, count strip, search + sort, segmented filter, award cards with unlock pills and title chips */
+.awb{display:flex;gap:6px;align-items:center;margin:4px 0 2px}.awb input{flex:1;min-width:0;padding:7px 10px;border-radius:10px;border:2px solid var(--line);background:var(--ink);color:var(--cream);font:700 17px var(--body);-webkit-user-select:text;user-select:text}.awb .go.sm{flex:none;margin:0;white-space:nowrap}.tabs.awf button{padding:5px 11px;font-size:16px}.it li[hidden]{display:none}.it .awv{margin:6px 0 0;padding:4px 12px;font-size:15px} body .tabs.al button{padding:5px 7px}.sgr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.sgr div{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:10px;background:#ffffff14}.sgr b{font:800 20px var(--body);color:var(--brass)}.sgr small{font-size:13px;color:var(--muted);text-align:center;line-height:1.1} /* v1.146 Awards tab: search, sort, filter, View */
+/* v1.147 skip tickets: teal ticket stock in the contract's pixel style (stepped corners, inset ink frames), a perforated stub that tears off */
+.tk{position:relative;margin:12px auto 8px;max-width:280px;color:#0f4a44;text-align:center;font-size:14px;line-height:1.15;filter:drop-shadow(0 4px 0 #0b2f2b)}
+.tkm{padding:12px 14px 10px;background:#9be3d4;box-shadow:inset 0 0 0 3px #0f4a44,inset 0 0 0 6px #9be3d4,inset 0 0 0 8px #4fb3a3;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 6px),calc(100% - 6px) calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,6px calc(100% - 6px),0 calc(100% - 6px))}
+.tkh{display:block;font:700 26px/1 var(--display);letter-spacing:3px;text-transform:uppercase;color:#0f4a44;padding:2px 0 4px;margin:0 10px;border-bottom:3px solid #0f4a44;box-shadow:0 3px 0 #9be3d4,0 5px 0 #4fb3a3}
+.msg p.tkd{margin:8px 0 4px;color:#1d6b62;font-size:13px}
+.tko{display:flex;align-items:center;gap:8px;padding:4px 2px;text-align:left}
+.tki{flex:none;display:grid;place-items:center;width:40px;height:40px;background:#c8f2e8;box-shadow:inset 0 0 0 3px #0f4a44,inset 0 0 0 5px #4fb3a3}.tki .px{width:28px;height:28px;margin:0}
+.tko b,.tkc b{display:block;font:700 18px/1 var(--display);text-transform:uppercase;letter-spacing:1px;color:#0f4a44}.tko small,.tkc small{display:block;color:#1d6b62;font-size:12px}
+.tkor{display:block;margin:1px 0;font:700 13px/1 var(--display);font-style:normal;letter-spacing:3px;text-transform:uppercase;color:#4fb3a3}
+.tks{position:relative;display:block;width:100%;padding:11px 10px 10px;border:0;background:#4fb3a3;color:#0b2f2b;font:700 17px/1 var(--display);letter-spacing:2px;text-transform:uppercase;cursor:pointer;box-shadow:inset 3px 0 0 #0f4a44,inset -3px 0 0 #0f4a44,inset 0 -3px 0 #0f4a44,inset 0 -6px 0 #2a8577;clip-path:polygon(6px 0,calc(100% - 6px) 0,calc(100% - 6px) 6px,100% 6px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px),0 6px,6px 6px)}
+.tks::before,.tkx::before{content:'';position:absolute;left:8px;right:8px;top:0;height:3px;background:repeating-linear-gradient(90deg,#0f4a44 0 6px,transparent 6px 10px)}
+.tk:not(.sure) .tks{animation:tkb 1.4s steps(2) infinite}
+@keyframes tkb{50%{background:#74d3c2}}
+.tk.sure .tks{background:#ff9f43;box-shadow:inset 3px 0 0 #0f4a44,inset -3px 0 0 #0f4a44,inset 0 -3px 0 #0f4a44,inset 0 -6px 0 #c76a1a;transform:translate(3px,3px) rotate(2deg);animation:tkj .2s steps(2)}
+@keyframes tkj{from{transform:none}}
+.tk.torn .tks{animation:tkt .38s steps(4) forwards}.tk.torn .tkm{animation:tkm .38s steps(3) forwards}
+@keyframes tkt{to{transform:translate(22px,46px) rotate(18deg);opacity:0}}
+@keyframes tkm{50%{transform:translateY(-5px)}to{transform:translateY(-2px)}}
+/* the reward screen: two tickets side by side */
+.tkp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0 4px}
+.tkc{position:relative;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 9px 40px;border:0;background:#9be3d4;color:#0f4a44;font:inherit;font-size:12px;line-height:1.15;text-align:center;cursor:pointer;box-shadow:inset 0 0 0 3px #0f4a44,inset 0 0 0 6px #9be3d4,inset 0 0 0 8px #4fb3a3;clip-path:polygon(0 4px,4px 4px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 4px) calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 4px),0 calc(100% - 4px));filter:drop-shadow(0 3px 0 #0b2f2b)}
+.tkc .tkh{align-self:stretch;margin:0 4px 2px;font-size:20px}.tkc .tki{width:52px;height:52px}.tkc .tki .px{width:36px;height:36px}
+.tkx{position:absolute;left:0;right:0;bottom:0;height:30px;display:grid;place-items:center;background:#4fb3a3;box-shadow:inset 3px 0 0 #0f4a44,inset -3px 0 0 #0f4a44,inset 0 -3px 0 #0f4a44,inset 0 -6px 0 #2a8577;font:700 16px/1 var(--display);letter-spacing:3px;text-transform:uppercase;color:#0b2f2b}.tkx i{font-style:normal}
+.tkc:not(.taken):not(.gone) .tkx{animation:tkb 1.4s steps(2) infinite}
+.tkc::before,.tkm::before{content:'';position:absolute;top:12px;left:12px;right:12px;height:6px;background:linear-gradient(90deg,#0f4a44 0 6px,transparent 6px calc(100% - 6px),#0f4a44 calc(100% - 6px))}.tkm{position:relative}
+.tkn{display:block;margin-top:2px;font:700 11px/1 var(--display);letter-spacing:2px;color:#4fb3a3}
+.tkc.taken::after{content:'Taken';position:absolute;left:50%;top:44%;padding:2px 6px;font:700 22px/1 var(--display);letter-spacing:2px;text-transform:uppercase;color:#a3202c;box-shadow:inset 0 0 0 3px #a3202c;transform:translate(-50%,-50%) rotate(-12deg);animation:tkst .25s steps(3) both}
+@keyframes tkst{from{transform:translate(-50%,-50%) rotate(-12deg) scale(1.8);opacity:0}}
+.tkc.taken .tkx{animation:tkt .4s steps(4) .12s forwards}
+.tkc.gone{animation:tkg .4s steps(4) forwards}
+@keyframes tkg{to{opacity:.3;transform:translateY(8px) rotate(-3deg)}}
+/* held skip rewards: ticket stubs with notched sides */
+.tgs{display:flex;flex-direction:column;gap:6px;max-width:300px;margin:8px auto}
+.tgb{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;background:#9be3d4;color:#0f4a44;text-align:left;font-size:12px;line-height:1.15;box-shadow:inset 0 0 0 2px #0f4a44,inset 0 0 0 4px #4fb3a3;clip-path:polygon(0 0,100% 0,100% calc(50% - 4px),calc(100% - 4px) calc(50% - 4px),calc(100% - 4px) calc(50% + 4px),100% calc(50% + 4px),100% 100%,0 100%,0 calc(50% + 4px),4px calc(50% + 4px),4px calc(50% - 4px),0 calc(50% - 4px))}
+.tgb .px{flex:none;width:24px;height:24px;margin:0}.tgb b{font:700 16px/1 var(--display);text-transform:uppercase;letter-spacing:1px}.tgb em{font-style:normal;font-weight:700;color:#a3202c}.tgb small{display:block;color:#1d6b62}
+.tgf{margin:0 0 8px}
+.chip.tkq{background:#9be3d4;color:#0f4a44;box-shadow:inset 0 0 0 2px #0f4a44;animation:tkq .4s steps(4) both}.chip.tkq .px{width:12px;height:12px;margin:0 3px 0 0;vertical-align:-2px}
+@keyframes tkq{0%{transform:translateY(-8px) rotate(-10deg);opacity:0}60%{transform:translateY(1px) rotate(3deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){.tk *,.tkc,.tkc *,.chip.tkq{animation:none!important}}
+.tkb2{display:flex;align-items:center;gap:6px;margin:8px auto 0}.tkb2 .px{width:24px;height:24px;margin:0}

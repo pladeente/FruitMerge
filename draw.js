@@ -29,6 +29,7 @@ const SFX={
  cat(){tone(880,.07,{type:'square',vol:.05});tone(1175,.09,{type:'square',vol:.05,at:.08});tone(988,.1,{type:'square',vol:.05,at:.17})},
  fly(){[784,988,1175,1568,1976].forEach((f,i)=>tone(f,.3,{vol:.1,at:i*.06}))},
  coin(){tone(988,.07,{type:'square',vol:.06});tone(1319,.28,{type:'square',vol:.06,at:.07})},
+ tear(){[0,.06,.11,.15].forEach((t,i)=>noise(.05+.02*(i%2),{vol:.22-.03*i,type:'bandpass',f:[3200,2300,4100,2800][i],q:1.3,at:t}));tone(620,.06,{type:'square',vol:.03,slide:-.5,at:.17})}, /* v1.147 a skip ticket is torn off: four quick paper rips */
  nope(){tone(140,.16,{type:'square',vol:.07,slide:.8})},
  tool(){tone(660,.09,{type:'triangle',vol:.16});tone(990,.16,{type:'triangle',vol:.14,at:.07,slide:1.2})},
  ready(){tone(784,.07,{vol:.1});tone(1175,.14,{vol:.1,at:.06})},
