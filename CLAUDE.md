@@ -11,7 +11,7 @@ This file is loaded into every message, so every line costs tokens all session. 
 
 ## Now
 
-- **Branch:** `ccr-6d266b13-ft0znw` (7 Dec, from main at v1.144.5). Old "Now" entries are in `HISTORY.md`.
+- **Branch:** `ccr-74ac6eeb-e97935` (7 Dec, from main at v1.144.5). Old "Now" entries are in `HISTORY.md`.
 - **Next:** whatever the user picks. They keep their own notes (bugs, ideas, pet update, jars, bosses) and paste what they want done.
 - **Pinned, not started (the user's call):**
   - World leaderboard refuses Rogue scores of 1 billion or more: `database.rules.json` line 11 caps `s` at `1000000000` for `rogue`. Raise to `9000000000000000`; the user pastes the rules into the Firebase console by hand. Friends boards read `pub/` and have no cap.
