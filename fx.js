@@ -1492,7 +1492,7 @@ Object.assign(FXS,{
    if(s.th!=null&&s.th>=0&&s.th<.2){const o2=Math.min(1,s.th/.12);s.rkh=[x0+RH2[0]*Q,rim-(RH2[1]+so-dy)*Q];if(typeof drawStone==='function'){c.save();c.globalAlpha=s.p;drawStone(c,s.rkh[0],s.rkh[1]-3*Q,(s.tr||20)*(.4+.4*o2));c.restore();}}
    else s.rkh=[x0+RH2[0]*Q,rim-(RH2[1]+so-dy)*Q];
    const o=new Map();for(const[k,v]of m){if((dead||s.rs<1)&&+k.split(',')[1]>2)continue;o.set(k,pl[v]||v);}
-   c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,s.fo=fxFade(o,Math.min(1,s.age/.9)*(sk>0?Math.max(0,1-sk*1.4):1)),s.cvf=s.cvf||{keep:1});s.fP=[x0,rim,Q];c.restore();
+   c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,s.age/.9)*(sk>0?Math.max(0,1-sk*1.4):1)),s.cvf=s.cvf||{});c.restore();
    /* the gold trail from her fingertip to the melon while it drops in */
    if(!dead&&s.pt>.5&&s.qx!=null&&!RMO){const a=[x0+RH2[0]*Q,rim-(RH2[1]+so-dy)*Q],n=Math.max(2,Math.round(Math.hypot(s.qx-a[0],s.qy-a[1])/(3*P)));c.save();c.globalAlpha=s.p*Math.ceil((s.pt-.5)*2*3)/3*.8;for(let k=1;k<n;k++){if((k+fst(t,14))%3)continue;fxR(c,a[0]+(s.qx-a[0])*k/n,a[1]+(s.qy-a[1])*k/n,P,k%2?'y':'Y');}c.restore();}},
   tick(s,g,dt,A){bossT(s,dt);const l=s.l,q=l.q,dead=s.dnt!=null,F=FXS.B_melon;
@@ -2256,7 +2256,7 @@ kgkknnnnnnk..
     ik.inw=!dead;const[RH2]=arm([12,15],RH);ik.inw=0;claw(RH2,0);
     const[LH2]=arm([-12,15],LH);claw(LH2,1);if(P0.coin)disc(LH2[0],LH2[1]+3.4,1.6,(ii,jj)=>ii<0&&jj>0?'Z':ii>0||jj<0?'Y':'y');
     const o=new Map();for(const[k,v]of m){if((dead||s.rs<1)&&+k.split(',')[1]>2)continue;o.set(k,pl[v]||v);}
-    c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,s.age/.9)*(sk>0?Math.max(0,1-sk*1.4):1)),s.cvf=s.cvf||{});c.restore();
+    c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,s.fo=fxFade(o,Math.min(1,s.age/.9)*(sk>0?Math.max(0,1-sk*1.4):1)),s.cvf=s.cvf||{keep:1});s.fP=[x0,rim,Q];c.restore();
     s.jm=[x0+17*Q,rim-(14+so-dy)*Q];s.lh=[x0+LH2[0]*Q,rim-(LH2[1]+so-dy)*Q];}
    /* the goblins, back to front by x */
    if(s.gb){const GP=fxBP(g);c.save();c.globalAlpha=s.p;for(const b of s.gb.filter(b=>!b.rn).concat(s.gb.filter(b=>b.rn))){if(b.st==='gone')continue;F.gbD(c,b,b.x,rim0-(b.j||0)-(b.up||0)*GP,GP,red||b.red,t);
