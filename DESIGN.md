@@ -565,6 +565,25 @@ Aim: jars 1 and 2 of a depth all played the same. Contracts give each one a choi
 - Skip rewards: the crate is always one of the two, so skipping is never worse than before. The other four are tempo (Extra Drops, Free Rolls) or greed (Double Pay, Bigger Haul).
 - Ideas not built: a second contract to choose between, contracts on boss jars for a better crate, contracts in the Almanac.
 
+## Skip rework (v1.147)
+
+The user (7 Dec): skipping did not feel powerful enough to be worth it, was easy to overlook, and its UI lacked the contracts' art. Rewards from the user's notes (guaranteed Ambrosia, double coins, free seeds, guaranteed Juiced, a Rare or Legendary, a shelf of Uncommon or better), numbers set here and agreed: Double Up capped at +20 (uncapped it breaks interest), Rare Find's Legendary at 1 in 10 for the whole pick (the user: 1 in 5 was close to a guarantee), the crate moved into the pool, Free Rolls (kept for Trade-In), Double Pay and Extra Drops cut. Rules in `RULES.md`, Skip.
+
+Run bot (scratch, rebuilt): drops on the highest fruit of its size, else the lowest of 12 columns, every 40 frames; buys charms by rarity and edition, then seeds with coins above 5; takes the first crate pick; no tools. Skipping policy: skip every jar 1 that can be skipped, pick by a fixed order (Rare Find, Ambrosia, Double Up, Double Pay, Juice, Fine, Seed, crate, Bigger Haul, Extra Drops, Free Rolls, Detour). 200 runs each, Ripeness 1, depth reached (a win counts 9):
+
+| Setup | Depth | Skips a run |
+|---|---|---|
+| v1.146, never skips | 3.63 ±0.10 | 0 |
+| v1.146, skips jar 1 | 3.15 ±0.10 | 3.1 |
+| v1.147, never skips | 3.60 ±0.12 | 0 |
+| v1.147, skips jar 1 | 3.44 ±0.11 | 3.4 |
+
+Old skipping cost about half a depth; new skipping costs about a sixth, within the noise, for a bot that cannot use Fine Goods or Rare Find well (it buys by rarity, not by build). A player who skips to chase a build should come out ahead; skipping every jar is not free. If the user wants skipping stronger still, raise Double Up's cap or Fine Goods to Rare-or-better odds before adding pay to the skip itself.
+
+Skip charm (the user's ask: a charm that buffs skipping, opened by one of the skip awards). Not built, waiting for the user's go:
+- **Hall Pass** (Rare, opened by Truant: skip 5 jars in one run): when you skip a jar you take both tickets. A rule bend on skipping itself. Scene: a hall pass on a lanyard hanging from the jar's rim post, one punched hole per jar skipped this run (its state), a red stamp thumps onto it on the first merge of a jar after a skip.
+- Alternative, **Truant's Note** (Uncommon): ×0.25 Mult for every jar skipped this run. Plainer, but it turns skipping into score. Scene: a pile of torn teal ticket stubs by the jar, one per skip, each flashing in turn on a scoring merge.
+
 ## Stone (built)
 
 For the play-near-the-top build (High Wire, Climbing Ivy), which had nothing to make it safer.
