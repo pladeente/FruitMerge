@@ -13,12 +13,8 @@ This file is loaded into every message, so every line costs tokens all session. 
 
 - **Branch:** `ccr-74ac6eeb-e97935` (7 Dec, from main at v1.144.5). Old "Now" entries are in `HISTORY.md`.
 - **Next:** whatever the user picks. They keep their own notes (bugs, ideas, pet update, jars, bosses) and paste what they want done.
-- **Pinned, not started (the user's call):**
-  - World leaderboard refuses Rogue scores of 1 billion or more: `database.rules.json` line 11 caps `s` at `1000000000` for `rogue`. Raise to `9000000000000000`; the user pastes the rules into the Firebase console by hand. Friends boards read `pub/` and have no cap.
-  - Orchard fusion halves (e.g. Hothouse for Cider Mill) turn up about 2% of shops even with steering (`RG.orPick` over about 36 Uncommons, steering cap `FWC`=2). Proposed: a stronger cap (×4 to ×6) for Orchard halves only.
-  - v1.144.5 added pub field `lr` (a friend's last finished run): its rule in `database.rules.json` must be published in the Firebase console. Ask for the friend's Options error line (`Profile published without ...`) after they update.
-  - The Mult in the HUD runs off the panel at big values (×2365969): needs a short form like `shortN`.
-- **Waiting on the user's review (older):** contract minions and the Collector in play (v1.142), boss set pieces on the outer thirds and the Cyclone bottle (v1.144), the jar art page, the v1.131 to v1.138 scenes.
+- **Pinned (the user's hands):** paste `database.rules.json` into the Firebase console (v1.144.6 raised the Rogue world cap, `runs/s` and `daily/s` to 9e15; it also holds the v1.144.5 `pub/lr` rule). Then ask for a friend's Options error line (`Profile published without ...`) if friend cards still lack the last run.
+- **v1.144.6 to judge:** Orchard fusion halves now steer at `2 + R.fw`, capped at `FWO`=5. Measured: 4 to 6% of shops (was about 2%). Rarity is rolled first, so the weight cannot lift it much further.
 - **Do not:** turn the boss layer cache back on (`FXLC=0`, the user prefers smooth motion); change how items are offered (crates, shop, steering) without being asked.
 
 ## Where things are documented
