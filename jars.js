@@ -207,6 +207,46 @@ JAB.bare=(c,L,Rw,line,bot,H,t,u)=>{const g=jaG(L,Rw,line,bot,H,u),{n,nh}=g,T=RMO
  const am=jaAg('merge'),me=JAS.e.merge,pf=me&&me.l>=5&&am<.7&&!RMO,S=new Map();for(const s of[-1,1])for(let q=0;q<7;q++){const i=(s<0?2:n-2)+s*(q-3),h=1+Math.round(1.5+Math.sin(q*1.9)*1.2)+(pf?Math.round(Math.sin(am/.7*Math.PI)*3*(q%2)):0);for(let b=1;b<=h;b++)S.set(i+','+(-5-b),hsh(q*3+b+s)<.4?'#e8c050':hsh(q+b*7)<.5?'#f5dc80':'#c9a030');}jaD(c,g,S,'#7a5a10');
  if(pf){const P=new Map(),f=am/.7;for(let q=0;q<10;q++){const s=q%2?1:-1,i=Math.round((s<0?2:n-2)+s*f*(2+q)),j=Math.round(-9-f*6+f*f*8);P.set(i+','+j,'#f5dc80');}jaCM(c,g.X,g.Y,g.Q,P,null);}};
 
+/* ---------- Hardcore (v1.154, start with nothing): cracked black stone posts bound with iron and gold rivets, a black iron band along the rim with a gold inlay; an iron brazier on the left corner whose stepped flame flares and throws sparks at a big merge, a skull on a spike on the right corner whose eyes glint at each drop and burn red at a big merge ---------- */
+const HCS=['#16121c','#2a2433','#3e3648','#575062','#746c80'],HCG=['#6b4a0c','#a87318','#e0b23a','#ffe48a'],HCK=['.WWWWW.','WwwwwwW','wkkwkkW','wkkwkkW','.wwkwW.','.wkwkW.'];
+JAB.hard=(c,L,Rw,line,bot,H,t,u)=>{const g=jaG(L,Rw,line,bot,H,u),{n,nh}=g,T=RMO?0:t,S=HCS,Gd=HCG,ki=n-7;
+ jaKB(c,g,'hcb',k=>{const M=new Map();
+  for(const s of[-1,1]){const i0=s<0?-5:n+2;jaPo(M,i0,-5,nh,S,(a,j)=>{const r=(j+600)%12;return r===3||r===4?(a===1&&r===3?Gd[3]:a===2&&r===3?Gd[2]:r===3?S[4]:S[0]):hsh(a*5.1+j*3.7+s)<.07?S[0]:a===0?S[3]:a===3?S[1]:S[2];});for(let j=2;j<nh;j+=17){M.set((i0+1)+','+j,S[0]);M.set((i0+2)+','+(j+1),S[0]);M.set((i0+2)+','+(j+2),S[1]);M.set((i0+1)+','+(j+3),S[0]);}}
+  jaBand(M,g,-5,-1,(i,j)=>{const r=(i+600)%8;return j===-5?S[4]:j===-4?(r===0?Gd[3]:Gd[2]):j===-1?S[0]:(r===4&&j===-2)?Gd[3]:(r===4&&j===-3)?Gd[1]:hsh(i*2.3+j)<.06?S[1]:S[2];});
+  /* the brazier: three iron legs, a bowl with a gold lip, coals */
+  jL(M,4,-10,3,-6,S[2]);jL(M,8,-10,9,-6,S[2]);jL(M,6,-10,6,-6,S[3]);
+  for(let a=2;a<=10;a++)M.set(a+',-13',a<4?Gd[3]:a>8?Gd[1]:Gd[2]);for(let a=3;a<=9;a++)M.set(a+',-12',a<5?S[4]:a>7?S[1]:S[3]);for(let a=4;a<=8;a++)M.set(a+',-11',a<6?S[3]:S[1]);
+  for(let a=3;a<=9;a++)M.set(a+',-14',(a%2)?'#8f1d2c':'#c0392b');
+  /* the skull on its spike */
+  for(let j=-12;j<=-6;j++){M.set(ki+','+j,j<-10?S[4]:S[3]);M.set((ki+1)+','+j,S[1]);}M.set((ki-1)+',-6',S[2]);M.set((ki+2)+',-6',S[1]);
+  jS(M,ki-3,-18,HCK,{w:'#e8e2d0',W:'#b8b0a0',k:'#1a1020'});
+  jaCM(k,g.X,g.Y,g.Q,M,JA.o);});
+ const am=jaAg('merge'),me=JAS.e.merge,big=me&&me.l>=6&&am<1.2,ad=jaAg('drop'),F=new Map(),fr=RMO?0:Math.floor(T*8),h=big?8:5;
+ for(let a=-3;a<=3;a++){const hh=Math.max(0,Math.round(h-Math.abs(a)*1.3+(RMO?0:(hsh(a*3.3+fr)-.5)*2)));for(let b=0;b<hh;b++){const q=b/(hh||1);F.set((6+a)+','+(-15-b),Math.abs(a)>=2||q>.75?'#e63946':Math.abs(a)===1||q>.45?'#fb8500':q>.2?'#ffd43b':'#fff6b8');}}
+ if(big&&!RMO){const f=am/1.2;for(let q=0;q<8;q++){const i=Math.round(6+(hsh(q*2.7)-.5)*10*f),j=Math.round(-16-f*(8+hsh(q*1.3)*10));F.set(i+','+j,q%2?'#ffd43b':'#fb8500');}}
+ jaCM(c,g.X,g.Y,g.Q,F,'#5e1714');
+ const E=new Map(),ec=big?(fr%2?'#ff3b3b':'#ff8b6a'):ad<.45?'#ffd43b':null;if(ec)for(const[a,b]of[[1,2],[2,2],[4,2],[5,2],[1,3],[4,3]])E.set((ki-3+a)+','+(-18+b),b===3?'#a3202c':ec);if(E.size)jaCM(c,g.X,g.Y,g.Q,E,null);};
+
+/* ---------- Random (v1.154, a random start): posts of stacked dice, red and white, a rainbow band along the rim; a big die on the left corner that tumbles to a new face at every drop, a prize wheel on a brass stand on the right corner that spins at each merge and ticks to a stop under its pointer ---------- */
+const RDC=[['#a3202c','#e63946','#ff8b96'],['#a85a00','#fb8500','#ffb35c'],['#a87318','#ffd43b','#fff6b8'],['#2f7a2a','#7bc950','#c4ec8a'],['#1f7fb0','#4cc9f0','#b8ecfa'],['#6b3fb0','#b388eb','#e0ccff']],RDP={1:[[0,0]],2:[[-2,-2],[2,2]],3:[[-2,-2],[0,0],[2,2]],4:[[-2,-2],[2,-2],[-2,2],[2,2]],5:[[-2,-2],[2,-2],[-2,2],[2,2],[0,0]],6:[[-2,-2],[2,-2],[-2,2],[2,2],[-2,0],[2,0]]};
+JAB.rand=(c,L,Rw,line,bot,H,t,u)=>{const g=jaG(L,Rw,line,bot,H,u),{n,nh}=g,T=RMO?0:t,wi=n-7,B=JA.b;
+ jaKB(c,g,'rdb',k=>{const M=new Map();
+  for(const s of[-1,1])jaPo(M,s<0?-5:n+2,-5,nh,null,(a,j)=>{const q=Math.floor((j+600)/5)+(s>0?1:0),b=(j+600)%5,rd=q%2,P=rd?['#a3202c','#e63946','#ff6b6b']:['#8f889b','#d6d2dc','#ffffff'];if(b===4)return '#3b2346';const pp=[[[1,1],[2,2]],[[1,2],[2,1]],[[1,1],[2,1],[1,2],[2,2]]][q%3];if(a>0&&a<3&&b>0&&b<3&&pp.some(([x,y])=>x===a&&y===b))return rd?'#ffffff':'#2a1a3a';return a===0||b===0?P[2]:a===3||b===3?P[0]:P[1];});
+  jaBand(M,g,-5,-1,(i,j)=>{const C=RDC[Math.floor((i+600)/6)%6];return j===-5?C[2]:j===-1?C[0]:C[1];});
+  /* the wheel's brass stand and its red pointer */
+  jL(M,wi-3,-6,wi,-9,B[1]);jL(M,wi+3,-6,wi,-9,B[2]);jL(M,wi-2,-6,wi,-8,B[3]);
+  for(let a=-1;a<=1;a++)M.set((wi+a)+',-21','#a3202c');M.set(wi+',-20','#e63946');
+  jaCM(k,g.X,g.Y,g.Q,M,JA.o);});
+ /* the die: a new face for each drop, a tumble as it lands */
+ const dr=JAS.e.drop,ad=jaAg('drop'),D=new Map(),v=dr?1+Math.floor(hsh(Math.floor(dr.t*997))*6):5,tf=RMO||ad>.42?-1:Math.floor(ad*12),hop=tf<0?0:[2,4,4,2,1][tf]||0,dj=-11-hop;
+ if(tf>=0&&tf%2===0){for(let a=-5;a<=5;a++)for(let b=-5;b<=5;b++){const d=Math.abs(a)+Math.abs(b);if(d>5)continue;D.set((6+a)+','+(dj+b),a+b<-2?'#ffffff':a+b>2?'#b4afbb':'#f4f1f8');}D.set('6,'+dj,'#2a1a3a');}
+ else{for(let a=-3;a<=3;a++)for(let b=-3;b<=3;b++)D.set((6+a)+','+(dj+b),a===-3||b===-3?'#ffffff':a===3||b===3?'#b4afbb':'#f4f1f8');for(const[a,b]of RDP[tf>=0?1+((tf+v)%6):v])D.set((6+a)+','+(dj+b),v===1&&tf<0?'#e63946':'#2a1a3a');}
+ jaD(c,g,D);
+ /* the wheel: six coloured wedges and a gold rim; it spins at a merge and eases to a stop, ticking round in steps */
+ const me=JAS.e.merge,am=jaAg('merge'),sd=me?hsh(Math.floor(me.t*613)):0,tot=me?Math.PI*4+sd*Math.PI*2:0,f=me&&!RMO?Math.min(1,Math.floor(am*12)/12/1.6):1,ang=tot*(1-Math.pow(1-f,3)),W=new Map(),r=5.6;
+ for(let a=-6;a<=6;a++)for(let b=-6;b<=6;b++){const d=Math.hypot(a,b);if(d>r)continue;const th=((Math.atan2(b,a)-ang)%(Math.PI*2)+Math.PI*4)%(Math.PI*2),C=RDC[Math.floor(th/(Math.PI/3))%6];W.set((wi+a)+','+(-14+b),d>r-1?((a+b)<0?B[3]:B[1]):d<1.2?'#ffffff':(-a-b)>2?C[2]:(a+b)>3?C[0]:C[1]);}
+ jaD(c,g,W);};
+
 /* v1.141 round 3 (the user: they liked round 1's backgrounds, but with less going on, only as background, more transparent and bigger, so the charm scenes in front read clearly, since charms are what change play). Round 1's scenes are kept here as backdrops: each is drawn once, frozen (no animation, no reactions), 18% bigger about the rim's centre, cached, and laid behind the jar and every scene at 42% (JBA). The frame trim above (round 2) stays crisp on top. R1 is round 1's code unchanged but for its cache keys. */
 const R1=(()=>{const JAB={},JAF={};
 /* v1.141 the jar art pass (the user, 2 Dec: every jar gets the Greenhouse's effort, each crafted with its own look). Pixel art on the charm grid (ghQ), drawn with jaCM: JAB[jar] stands behind the jar (the sky band over the rim and the strips beside it), JAF[jar] over the frame and before the fruit. Static parts go through jaCache; moving parts are small cell maps drawn each frame. They react to play through JAS and jaEv (draw.js). Classic stays plain on purpose (the jar skins show as they are).
