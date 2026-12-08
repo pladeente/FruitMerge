@@ -207,6 +207,11 @@ cplum:{n:'Chameleon Plum',r:1,c:6,o:1,rv:'1 in 9 fruit is a rock.',d:'1 in 9 fru
 bhedge:{n:'Bramble Hedge',r:1,c:6,o:1,rv:'1 in 10 fruit is a rock.',d:'1 in 10 fruit is Thorny: when it first lands on fruit, it pops the smallest fruit it touches (counts as destroyed).'},
 podt:{n:'Seedpod Tree',r:1,c:6,o:1,rv:'1 in 10 fruit is a rock.',d:'1 in 10 fruit is a Seedpod: when it merges, a Cherry (1) drops out beside the new fruit.'},
 mutag:{n:'Mutagen',r:1,c:6,o:1,rv:'Every 10th fruit is a rock.',d:'Every 10th fruit is a random fruit variant, any of the 8.'},
+ /* v1.149 the double-variant fusions (the user's, 8 Dec): each keeps both halves' variants and adds a double, a fruit that is one variant, then the other */
+ hglass:{n:'Haunted Glasshouse',r:3,c:12,o:1,fu:['haunt','ggraft'],rv:'About 1 in 4 fruit is a rock.',d:'1 in 9 fruit is a Ghost, 1 in 8 is Glass and 1 in 12 is a Wraithglass: it sinks like a Ghost, then turns to Glass when it turns solid.'},
+ pufv:{n:'Puffball Vine',r:3,c:12,o:1,fu:['bvine','podt'],rv:'1 in 5 fruit is a rock.',d:'1 in 10 fruit is a Balloon, 1 in 10 is a Seedpod and 1 in 12 is a Puffball: it floats up like a Balloon, then pops into a Seedpod. It drops a Cherry when it merges, popped or not.'},
+ hhen:{n:'Old Henhouse',r:3,c:12,o:1,fu:['lateh','tstem'],rv:'1 in 5 fruit is a rock.',d:'1 in 8 fruit is Overripe, 1 in 12 is a Double Yolk and 1 in 12 is a Rotten Egg: it grows by itself like an Overripe fruit, then turns into a Double Yolk. It pulls in a fruit when it merges, grown or not.'},
+ lthick:{n:'Lizard Thicket',r:3,c:12,o:1,fu:['bhedge','cplum'],rv:'1 in 5 fruit is a rock.',d:'1 in 9 fruit is a Chameleon, 1 in 10 is Thorny and 1 in 12 is a Bramble Lizard: it shifts size as it falls like a Chameleon, then turns Thorny and pops the first fruit it touches.'},
 tstem:{n:'Twin Stem',r:1,c:6,o:1,rv:'1 in 12 fruit is a rock.',d:'1 in 12 fruit is a Double Yolk: when it merges, the new fruit pulls in the nearest fruit of its size in the jar and merges again.'},
 wisp:{n:"Will-o'-Wisp",r:0,c:4,o:1,rv:'1 in 14 fruit is a rock.',d:'1 in 14 fruit is a Ghost (it sinks through other sizes until it meets its own).'},
 dfield:{n:"Dandelion Field",r:0,c:4,o:1,rv:'1 in 14 fruit is a rock.',d:'1 in 14 fruit is a Balloon (it floats up under the line for 5 drops, then pops).'},
@@ -269,6 +274,7 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  /* v1.148 variant payoffs, each opened by a Variety award: Specimen Board (+Mult per variant kind this jar, c.vn), Chimera (a merge with a variant makes a variant) */
  spec:{n:'Specimen Board',r:0,c:4,d:'+0.5 Mult for each different fruit variant dropped in this jar.',add:c=>(c.vn||0)*.5},
  chim:{n:'Chimera',r:4,c:15,d:'When a fruit variant merges, the fruit it makes is a variant too: one your Orchard makes.'},
+ splice:{n:'The Splice',r:4,c:15,d:'1 in 4 fruit variants come as a double: a Ghost or Glass as a Wraithglass, a Balloon or Seedpod as a Puffball, Overripe or a Double Yolk as a Rotten Egg, a Chameleon or Thorny as a Bramble Lizard. Doubles from your Orchard come twice as often.'} /* v1.149 */,
  /* v1.148 variant bends, batch 1: each needs a source of its variant (or Mutagen) and is opened by tier 2 of that variant's award ladder */
  seance:{n:'Séance',r:2,c:8,req:['haunt','wisp','mutag'],d:'A Ghost that sinks to the floor without meeting its size rises to the nearest fruit of its size and merges with it.'},
  popper:{n:'Party Popper',r:1,c:6,req:['bvine','dfield','mutag'],d:'When a Balloon pops, every fruit touching it grows one size.'},
@@ -827,7 +833,7 @@ const COS={
  fs:{mutant:{n:'Mutant',r:['#0f2a12','#2f8a1f','#8fe04a','#efffc0']},gold:{n:'Solid Gold',r:['#3d2400','#b87400','#ffc61a','#fff8d0']},rot:{n:'Past It',r:['#241a12','#6b5230','#b59a62','#efe2b8']},mono:{n:'Black and White',r:['#16101f','#6b6572','#c9c3d4','#ffffff'],k:'film',a:1}},
  ss:{chip:{n:'Chiptune'},mar:{n:'Marimba'},wood:{n:'Wood Block'}},
  /* v1.60 profile pictures: art in AVD (icons.js), shown on profile cards and friends lists, published as pub.av */
- pf:{scroll:{n:'Contract'},pear:{n:'Sad Pear'},rock:{n:'Grumpy Rock'},crown:{n:'Crown'},owl:{n:'Night Owl',a:1},fly:{n:'Fruit Fly',a:1},bfly:{n:'Butterfly',a:1},moon:{n:'Blue Moon',a:1},ghost:{n:'Ghost',a:1},gmel:{n:'Golden Melon',a:1},oni:{n:'Oni Mask',a:1},rstar:{n:'Rock Star',a:1},ticket:{n:'Skip Ticket',a:1},balloon:{n:'Balloon'},glass:{n:'Glass Fruit'},ovr:{n:'Overripe'},cham:{n:'Chameleon'},thorn:{n:'Bramble'},pod:{n:'Seedpod'},yolk:{n:'Double Yolk'}}
+ pf:{scroll:{n:'Contract'},pear:{n:'Sad Pear'},rock:{n:'Grumpy Rock'},crown:{n:'Crown'},owl:{n:'Night Owl',a:1},fly:{n:'Fruit Fly',a:1},bfly:{n:'Butterfly',a:1},moon:{n:'Blue Moon',a:1},ghost:{n:'Ghost',a:1},gmel:{n:'Golden Melon',a:1},oni:{n:'Oni Mask',a:1},rstar:{n:'Rock Star',a:1},ticket:{n:'Skip Ticket',a:1},balloon:{n:'Balloon'},wgl:{n:'Wraithglass'},puf:{n:'Puffball'},regg:{n:'Rotten Egg'},blz:{n:'Bramble Lizard'},glass:{n:'Glass Fruit'},ovr:{n:'Overripe'},cham:{n:'Chameleon'},thorn:{n:'Bramble'},pod:{n:'Seedpod'},yolk:{n:'Double Yolk'}}
 };
 const COSK={jk:'jar skin',bg:'background',fs:'fruit skin',ss:'sound set',pf:'profile picture'};for(const k in COS)for(const id in COS[k])COS[k][id].id=id;
 
@@ -865,7 +871,7 @@ function mergeProfile(a,b){a=PF.fix(a);b=PF.fix(b);const o=PF.blank(),first=(x,y
 function rgEv(R,n,d={}){if(!R||R.dev)return;if(!PF.d)PF.load();const rs=R.st||(R.st={}),inc=(k,v=1)=>{PF.inc(k,v);rs[k]=(rs[k]||0)+v;if(R.jst)R.jst[k]=(R.jst[k]||0)+v;},top=(k,v)=>{PF.max(k,v);if(!(rs[k]>=v))rs[k]=v;};
  if(n==='run')PF.inc('runs');
  else if(n==='start'){R.jst={};}
- else if(n==='drop'){inc('drops');if(d.rt)inc('rdrops');if(VSPS.has(d.sp)){inc('vdrops');inc('vd.'+d.sp);}} /* v1.148 variant drops, per variant (lifetime, run and jar), for the variant awards */
+ else if(n==='drop'){inc('drops');if(d.rt)inc('rdrops');if(VSPS.has(d.sp)){inc('vdrops');inc('vd.'+d.sp);}else if(DVP[d.sp]){inc('vdrops');inc('dvd');inc('dv.'+d.sp);for(const q of DVP[d.sp])inc('vd.'+q);}} /* v1.149 a double counts as a drop of each of its two variants too */ /* v1.148 variant drops, per variant (lifetime, run and jar), for the variant awards */
  else if(n==='merge'){inc('merges');if(d.trick)inc('tricks');if(d.wd)inc('wilds');inc('made.'+d.l);if(d.l>0)inc('fam.'+FAM[d.l-1]);if(d.bull)inc('bulls');top('bestMerge',d.p);top('bestMult',+d.m.toFixed(2));top('bestFruit',d.l);top('bestCombo',d.combo);if(R.jst){if(!(R.jst.bm>=d.p))R.jst.bm=d.p;if(!(R.jst.bc>=d.combo))R.jst.bc=d.combo;}}
  else if(n==='tool'){inc('tools');inc('tool.'+d.id);}
  else if(n==='kill')inc('kills',d.n);
@@ -1100,6 +1106,19 @@ const ACH={
  bloom:{n:'Full Bloom',d:'Hold Hybrid Vigour IV.',ti:'In Full Bloom',tr:3,on:'buy take',t:R=>!!RG.has(R,'hvig4')},
  pure:{n:'Pure Strain',d:'Clear a jar of 15 drops or more where 90% of the fruit you dropped were one variant.',ti:'Purist',tr:4,on:'jar',t:R=>{const J=R.jst||{},n=J.drops||0;return n>=15&&Object.keys(J).some(k=>k.slice(0,3)==='vd.'&&J[k]>=n*.9);},un:'jk.spec'},
  terra4:{n:'Under Glass',d:'Win a run with the Terrarium Jar on Ripeness 4 or higher.',ti:'Glasshouse Keeper',tr:4,on:'jar',t:(R,d)=>d.win&&R.jarId==='terra'&&(R.stake||1)>=4,un:'bg.canopy'},
+ /* v1.149 double variants: one award opens each pair's Orchard fusion (both variants in one jar), a ladder per double opens its profile picture, and the grind opens The Splice */
+ dvwg:{n:'Glass Ghost',d:'Drop 6 Ghost and 6 Glass fruit in one jar.',ti:'Medium',tr:3,on:'drop',t:R=>{const J=R.jst||{};return (J['vd.ghost']||0)>=6&&(J['vd.glass']||0)>=6;},un:'fu.hglass'},
+ dvpf:{n:'Up and Away',d:'Drop 6 Balloon and 6 Seedpod fruit in one jar.',ti:'Dandelion Puffer',tr:3,on:'drop',t:R=>{const J=R.jst||{};return (J['vd.balloon']||0)>=6&&(J['vd.pod']||0)>=6;},un:'fu.pufv'},
+ dvre:{n:'Bad Eggs',d:'Drop 6 Overripe and 6 Double Yolk fruit in one jar.',ti:'Henkeeper',tr:3,on:'drop',t:R=>{const J=R.jst||{};return (J['vd.ovr']||0)>=6&&(J['vd.yolk']||0)>=6;},un:'fu.hhen'},
+ dvbl:{n:'Spiky Customer',d:'Drop 6 Chameleon and 6 Thorny fruit in one jar.',ti:'Herpetologist',tr:3,on:'drop',t:R=>{const J=R.jst||{};return (J['vd.cham']||0)>=6&&(J['vd.thorn']||0)>=6;},un:'fu.lthick'},
+ dv1:{n:'Double Trouble',d:'Drop a double variant.',ti:'Hybridist',tr:1,on:'drop',t:R=>(R.st.dvd||0)>=1},
+ dv3:{n:'Strange Hybrids',d:'Drop 2 different double variants in one jar.',ti:'Splicer',tr:3,on:'drop',t:R=>Object.keys(R.jst||{}).filter(k=>k.slice(0,3)==='dv.').length>=2},
+ dv4:{n:'Menagerie',d:'Drop all 4 double variants in one run.',ti:'Zookeeper',tr:4,on:'drop',t:R=>Object.keys(R.st||{}).filter(k=>k.slice(0,3)==='dv.').length>=4},
+ dvlg:{n:'Spliced',d:'Drop 250 double variants (over all your runs).',ti:'Gene Splicer',tr:3,lh:1,of:250,pg:S=>S.dvd||0,on:'drop',t:(R,d,S)=>(S.dvd||0)>=250,un:'ch.splice'},
+ dvw2:{n:'Through the Looking Glass',d:'Drop 100 Wraithglass fruit (over all your runs).',ti:'Glass Medium',tr:3,lh:1,of:100,pg:S=>S['dv.wgl']||0,on:'drop',t:(R,d,S)=>(S['dv.wgl']||0)>=100,un:'pf.wgl'},
+ dvp2:{n:'Puff Piece',d:'Drop 100 Puffball fruit (over all your runs).',ti:'Puffball',tr:3,lh:1,of:100,pg:S=>S['dv.puf']||0,on:'drop',t:(R,d,S)=>(S['dv.puf']||0)>=100,un:'pf.puf'},
+ dvr2:{n:'Rotten to the Core',d:'Drop 100 Rotten Egg fruit (over all your runs).',ti:'Bad Egg',tr:3,lh:1,of:100,pg:S=>S['dv.regg']||0,on:'drop',t:(R,d,S)=>(S['dv.regg']||0)>=100,un:'pf.regg'},
+ dvb2:{n:'Thorny Devil',d:'Drop 100 Bramble Lizard fruit (over all your runs).',ti:'Lizard King',tr:3,lh:1,of:100,pg:S=>S['dv.blz']||0,on:'drop',t:(R,d,S)=>(S['dv.blz']||0)>=100,un:'pf.blz'},
 };
 function unL(a){return[].concat(a.un||[]);} /* the keys an award opens (un is one key or a list) */
 const LOCK={};for(const id in ACH)for(const k of unL(ACH[id]))LOCK[k]=id;

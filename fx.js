@@ -5781,3 +5781,90 @@ Object.assign(FXS,{
    [[-4,0],[-1,0],[2,1]].forEach(([i0,k0],k)=>{const last=k===2,open=last&&cr>=2;for(const[a,b]of[[0,-3],[1,-3],[-1,-4],[0,-4],[1,-4],[2,-4],[0,-5],[1,-5]]){if(open&&b<=-4)continue;R(i0+a,b,b===-5?'k':a===2?'s':'w');}R(i0-1,-3,'k');R(i0+2,-3,'k');R(i0-2,-4,'k');R(i0+3,-4,'k');R(i0-1,-5,'k');R(i0+2,-5,'k');
     if(last&&cr===1){R(i0,-4,'k');R(i0+1,-5,'k');}if(open){R(i0,-4,'y');R(i0+1,-4,'Y');R(i0-1,-4,'k');R(i0+2,-4,'k');if(cr>=3)for(let j=0;j<Math.min(4,Math.floor((2.6-s.go)*4));j++)R(i0+2,-3+j,j%2?'Y':'y');}});c.restore();}}
 });
+/* v1.149 the double-variant fusions' set pieces (boss grid, booked with the rim scenes, cached per frame) and The Splice. Each reacts to its double: a drop wakes it, the turn from the first variant to the second sets it off */
+const dvMx=(a,b,u)=>{const p=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*u).toString(16).padStart(2,'0')).join('');},
+ DVLR=['#2fa84f','#7bc950','#e0b000','#fb8500','#e63946','#8e44ec','#1592c4'].map(h=>[dvMx(h,'#000000',.6),dvMx(h,'#000000',.3),h,dvMx(h,'#ffffff',.45)]);
+Object.assign(FXS,{
+ /* Haunted Glasshouse: a Victorian glasshouse on a brick plinth, a ghost drifting behind the iron ribs. A Wraithglass drop lights its eyes and lifts it to the roof; when one turns to Glass every pane flashes white and another pane cracks (up to 3 in a jar) */
+ ghgl:{x(g){return fxBX('ghgl',.14,27,g);},tick(s,g,dt){if(s.fl>0)s.fl-=dt;if(s.gh>0)s.gh-=dt;},
+  ev(s,n,o,A){if(n==='jar')s.ck=0;if(!(s.p>0))return;if(n==='vdrop'&&o.dv==='wgl')s.gh=1;else if(n==='dvx'&&o.dv==='wgl'){s.fl=.5;s.ck=Math.min(3,(s.ck||0)+1);A.add({k:'star',x:o.x,y:o.y-o.r,T:.45,col:'b'});}},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.ghgl.x(g),y=fq(fxRim(g),Q),sw=RMO?0:fst(t,6)%12,fl=s.fl>0?1:0,ck=s.ck||0,I=GPR.iron,G=GPR.gold,Rd=GPR.red;c.save();c.globalAlpha=s.p;
+   const hw=j=>Math.round(12*(j+27)/11),bar=(i,j)=>j<=-16?(Math.abs(i)>=hw(j)||i===0||Math.abs(i)===6||j===-21||j===-16):(Math.abs(i)===11||Math.abs(i)===6||j===-15||j===-9||j===-4||(Math.abs(i)===3&&j>-10)),
+    ins=(i,j)=>j<=-16?j>=-27&&Math.abs(i)<=hw(j):j<=-4&&Math.abs(i)<=11;
+   fzC(c,'HGL'+sw+fl+ck,x,y,Q,()=>{const o=gpN();
+    for(let j=-3;j<=-1;j++)o.r(-13,j,27,1,(i)=>(i+13+(j%2?2:0))%4===0?Rd[0]:j===-3?Rd[2]:Rd[1]);
+    for(let j=-27;j<=-4;j++)for(let i=-12;i<=12;i++){if(!ins(i,j))continue;if(bar(i,j)){o.s(i,j,(i<0||j===-16)?I[2]:I[1]);continue;}
+     if(Math.abs(i)<=2&&j>-9){o.s(i,j,(i+j)%3?'#2f5a4a':'#3f7a5f');continue;}
+     const d=(((i-j)-sw*3)%36+36)%36;o.s(i,j,fl?((i+j)%4?'#ffffff':'#d4f2ff'):d<2?'#ffffff':d===2?'#e8f8ff':(i*3+j)%5===0?'#d4f2ff':j>-9?'#bfe8d8':'#a9e4ff');}
+    o.s(1,-6,G[2]);o.r(-1,-30,3,1,I[2]);o.s(0,-31,G[2]);o.s(0,-28,I[1]);o.s(0,-29,I[2]);
+    for(const[a,b]of[[-9,-5],[8,-5]]){o.s(a,b,GPR.cop[2]);o.s(a+1,b,GPR.cop[1]);o.s(a,b-1,'#38862a');o.s(a+1,b-2,'#7bc950');o.s(a+1,b-1,'#38862a');o.s(a,b-2,'#7bc950');}
+    const CK=[[[-10,-14],[-9,-12],[-7,-11]],[[8,-14],[9,-12],[10,-10]],[[-4,-22],[-2,-19],[-3,-17]]];for(let k=0;k<ck;k++){const L=CK[k];for(let q=0;q<L.length-1;q++)o.l(L[q][0],L[q][1],L[q+1][0],L[q+1][1],'#2a3a5a');}
+    return o.m;});
+   const gx=RMO?0:Math.round(Math.sin(fst(t,3)/3*.7)*7),gy=-12-(s.gh>0?Math.round(Math.min(1,(1-s.gh)*4)*5):0)+(fst(t,2)%2),ey=s.gh>0?'#ffd43b':'#3b2a6a',
+    GH=['.www.','wwwww','wkwkw','wwwww','wwwww','w.w.w'];c.globalAlpha=s.p*.75;
+   GH.forEach((row,dj)=>{for(let di=0;di<5;di++){const ch=row[di];if(ch==='.')continue;const i=gx+di-2,j=gy+dj-2;if(!ins(i,j)||bar(i,j))continue;fxR(c,x+i*Q,y+j*Q,Q,ch==='k'?ey:di===4||dj===5?'#c9c3d4':'#efeaff');}});
+   c.restore();}},
+ /* Puffball Vine: a staked vine of dandelion clocks with a red balloon tied to the top, a seedpod down its middle. Seeds drift off the clocks. When a Puffball pops, the balloon bursts into a hanging seedpod and grows back */
+ gpuf:{x(g){return fxBX('gpuf',.36,21,g);},tick(s,g,dt){if(s.fl>0)s.fl-=dt;if(s.go>0)s.go-=dt;},
+  ev(s,n,o,A){if(!(s.p>0))return;if(n==='vdrop'&&o.dv==='puf')s.go=.6;else if(n==='dvx'&&o.dv==='puf'){s.fl=1.2;A.add({k:'star',x:o.x,y:o.y-o.r,T:.45,col:'r'});}},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.gpuf.x(g),y=fq(fxRim(g),Q),sw=RMO?0:fst(t,s.go>0?8:3)%4,bx=[0,1,0,-1][sw],pp=s.fl>0?1:0,W=GPR.wood;c.save();c.globalAlpha=s.p;
+   fzC(c,'PUF'+sw+pp,x,y,Q,()=>{const o=gpN();[[5,-3],[8,-2],[9,-1]].forEach(([w,j])=>o.r(-w,j,2*w+1,1,(i)=>j===-3?'#7bc950':(i*5+j)%7===0?'#7bc950':'#38862a'));
+    o.r(-1,-19,2,16,(i)=>i<0?W[3]:W[1]);o.r(-2,-20,4,1,W[0]);
+    for(let j=-4;j>=-19;j--){const i=Math.round(Math.sin(j*.7)*2.2);o.s(i,j,'#38862a');if(j%4===0){const d=i>=0?1:-1;o.s(i+d,j,'#7bc950');o.s(i+2*d,j-1,'#7bc950');o.s(i+d,j-1,'#38862a');}}
+    for(const[cx,cy,sx]of[[-6,-9,-1],[6,-13,2],[-5,-16,0]]){o.l(cx,cy+2,sx,cy+4,'#38862a');o.e(cx,cy,2.2,2.2,(i,j)=>(i+j)%2?'#ffffff':i<cx||j<cy?'#ffffff':'#c9c3d4');}
+    const mx=Math.round(bx/2);o.l(0,-20,mx,-23,'#8f8a99');o.l(mx,-23,bx,-25,'#8f8a99');
+    if(!pp){o.e(bx,-31,5,6,gpSh(bx,-31,5,6,['#7a0f1a','#a3202c','#e63946','#ff8a8a']));for(let j=-36;j<=-26;j++){o.s(bx,j,j%3===0?'#f2deb0':j%2?'#6e4420':'#a9713a');}o.s(bx-3,-34,'#ffffff');o.s(bx-2,-35,'#ffffff');o.s(bx-3,-33,'#ffd6e0');o.s(bx,-25,'#7a0f1a');o.r(bx-1,-24,3,1,'#a3202c');}
+    else{o.e(bx,-29,2,4,(i,j)=>i===bx&&(j%2===0)?'#f2deb0':i<bx?'#a9713a':'#6e4420');o.s(bx,-34,'#38862a');o.s(bx+1,-35,'#7bc950');for(const[a,b]of[[-4,-33],[4,-31],[-3,-27],[3,-36],[5,-28]]){o.s(bx+a,b,'#e63946');o.s(bx+a+(a>0?1:-1),b+1,'#a3202c');}}
+    return o.m;});
+   for(let k=0;k<4;k++){const u=((RMO?0:fst(t,6)/6*.22)+k/4)%1,px=x+Math.round(-6+u*16+Math.sin(u*9+k)*1.5)*Q,py=y+Math.round(-11-u*26)*Q;c.globalAlpha=s.p*(1-u);fxR(c,px,py,Q,'w');fxR(c,px,py+Q,Q,'d');}
+   c.restore();}},
+ /* Old Henhouse: a leaning wooden coop on stilts under a rusty tin roof, a hen pecking in the doorway, a rotten egg in the nest outside with stink rising and two flies. When a Rotten Egg turns into a Double Yolk, the egg cracks open on its yolk and the hen squawks */
+ ghen:{x(g){return fxBX('ghen',.84,30,g);},tick(s,g,dt){if(s.fl>0)s.fl-=dt;},
+  ev(s,n,o,A){if(!(s.p>0))return;if(n==='dvx'&&o.dv==='regg'){s.fl=1.2;A.add({k:'star',x:o.x,y:o.y-o.r,T:.45,col:'y'});}},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.ghen.x(g),y=fq(fxRim(g),Q),fl=s.fl>0?1:0,hb=RMO?0:fl?0:(fst(t,3)%4===3?1:0),W=GPR.wood,I=GPR.iron,C=GPR.cop,G=GPR.gold;c.save();c.globalAlpha=s.p;
+   fzC(c,'HEN'+hb+fl,x,y,Q,()=>{const o=gpN();o.r(-10,-8,2,8,W[0]);o.r(8,-8,2,8,W[0]);o.s(-9,-8,W[1]);o.s(9,-8,W[1]);o.l(-15,-1,-11,-9,W[1]);o.l(-15,0,-11,-8,W[0]);for(const q of[-3,-6])o.s(-15+Math.round((q+1)*-4/8),q,W[3]);
+    o.r(-12,-21,24,13,(i,j)=>{const p=(i+12)%3;if(i>=3&&i<=5)return p===0?'#5f5a6b':'#8f8a99';return p===0?W[0]:p===1?W[2]:W[1];});
+    o.l(5,-10,10,-19,W[3]);o.s(-11,-20,'#c9c3d4');o.s(9,-11,'#c9c3d4');
+    o.r(-7,-17,6,9,(i,j)=>j===-17&&(i===-7||i===-2)?null:'#2a1a3a');
+    for(let i=-14;i<=13;i++){const jt=-22-Math.round((13-i)*5/27);o.s(i,jt,(i*7)%11===0?C[1]:i%2?I[3]:I[2]);o.s(i,jt+1,(i*5+3)%13===0?C[0]:I[1]);}
+    const hx=-3,hy=-15+hb;o.e(hx,hy,2,2,(i,j)=>i>hx||j>hy?'#ece8f2':'#ffffff');o.s(hx-1,hy-3,'#e63946');o.s(hx,hy-3,'#e63946');o.s(hx+1,hy-2,'#e63946');o.s(hx+1,hy-1,'#2a1a3a');
+    if(fl){o.s(hx+3,hy-1,'#ffb703');o.s(hx+4,hy-2,'#ffb703');o.s(hx+3,hy+1,'#ffb703');o.s(hx+4,hy+2,'#e09600');}else{o.s(hx+3,hy,'#ffb703');o.s(hx+4,hy,'#e09600');}o.s(hx+2,hy+1,'#e63946');
+    o.r(-6,-2,13,2,(i,j)=>(i+j)%2?G[1]:G[2]);o.s(-7,-2,G[2]);o.s(7,-3,G[1]);o.s(-5,-3,G[1]);o.s(6,-2,G[0]);
+    const ex=1,ey=-5;o.e(ex,ey,2.6,3.4,(i,j)=>fl&&j<=ey-1?null:gpSh(ex,ey,2.6,3.4,['#a89670','#d8c8a0','#f0e4c4','#ffffff'])(i,j));
+    for(const[a,b]of[[-1,1],[1,2],[-1,-2],[2,-1]])if(!(fl&&b<=-1))o.s(ex+a,ey+b,b>0?'#6b2a5a':'#8a4a7a');
+    if(fl){o.r(ex-2,ey,5,1,'#ffd43b');o.s(ex,ey,'#ffb703');o.s(ex-3,ey,'#3a200c');o.s(ex+3,ey,'#3a200c');o.l(ex+4,ey-4,ex+5,ey-2,'#f0e4c4');o.s(ex+5,ey-4,'#ffffff');}
+    else{o.l(ex-2,ey-1,ex-1,ey,'#3a200c');o.l(ex-1,ey,ex+1,ey-2,'#3a200c');o.l(ex+1,ey-2,ex+2,ey-1,'#3a200c');}
+    return o.m;});
+   const ex=x+Q,ey=y-5*Q;for(let k=0;k<3;k++){const u=((RMO?0:fst(t,6)/6*.35)+k/3)%1;c.globalAlpha=s.p*(1-u)*.8;const px=ex+Math.round(6+Math.sin(u*6+k*2)*2)*Q,py=ey-Math.round(u*9)*Q;fxR(c,px,py,Q,k%2?'#9bbf4a':'#7a9a3a');fxR(c,px+Q,py-Q,Q,'#b6d36a');}
+   c.globalAlpha=s.p;for(let k=0;k<2;k++){const a=(RMO?0:fst(t,12)/12)*(5+k)+k*3,px=ex+Math.round(Math.cos(a)*5)*Q,py=ey+Math.round(-1+Math.sin(a*1.4)*2)*Q;fxR(c,px,py,Q,'k');fxR(c,px,py-Q,Q,(fst(t,16)+k)%2?'i':'j');}
+   c.restore();}},
+ /* Lizard Thicket: a bramble mound full of thorns and blackberries, a chameleon on top with a thorny back, its colour cycling through seven hues and its turret eye swivelling. A Bramble Lizard drop stops its eye on the jar; when one turns Thorny, its tongue flicks out */
+ glzd:{x(g){return fxBX('glzd',.6,30,g);},tick(s,g,dt){if(s.fl>0)s.fl-=dt;if(s.lk>0)s.lk-=dt;},
+  ev(s,n,o,A){if(!(s.p>0))return;if(n==='vdrop'&&o.dv==='blz')s.lk=.8;else if(n==='dvx'&&o.dv==='blz'){s.fl=.5;A.add({k:'star',x:o.x,y:o.y-o.r,T:.45,col:'g'});}},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.glzd.x(g),y=fq(fxRim(g),Q),hk=RMO?0:fst(t,1.5)%7,e=s.lk>0||s.fl>0?1:RMO?0:fst(t,2)%4,fl=s.fl>0?1:0,H=DVLR[hk];c.save();c.globalAlpha=s.p;
+   fzC(c,'LZD'+hk+e+fl,x,y,Q,()=>{const o=gpN(),M=['#1d2a0c','#2f4a1f','#3f6a16','#6f9a2c'];o.e(0,0,14,8,(i,j)=>j>=0?null:gpSh(0,-4,14,8,M)(i,j));
+    for(const[a,b,c2,d]of[[-12,-2,-7,-7],[-7,-7,-2,-3],[1,-7,7,-2],[7,-2,11,-5],[-4,-8,2,-6]])o.l(a,b,c2,d,'#8a3b4b');
+    for(let i=-13;i<=13;i+=3){const jt=-Math.round(8*Math.sqrt(Math.max(0,1-(i/14)**2)));o.s(i,jt-1,'#d8e8a0');o.s(i+1,jt-1,'#6f9a2c');}
+    for(const[a,b]of[[-8,-5],[-7,-4],[-8,-4],[6,-6],[10,-3],[11,-3],[-2,-2]]){o.s(a,b,'#3d2a52');}o.s(-8,-5,'#8e44ec');o.s(6,-6,'#8e44ec');o.s(10,-3,'#8e44ec');
+    o.e(1,-11,7,3,(i,j)=>j>=-9?H[1]:gpSh(1,-11,7,3,H)(i,j));
+    for(const[a,b]of[[-3,-8],[-4,-7],[5,-8],[6,-7]])o.s(a,b,H[0]);o.s(-5,-7,H[1]);o.s(7,-7,H[1]);
+    for(const[a,b]of[[8,-11],[9,-11],[10,-10],[11,-9],[11,-8],[10,-7],[9,-7],[8,-8],[9,-9]])o.s(a,b,b===-9?H[1]:H[2]);
+    o.e(-7,-12,3,2.5,gpSh(-7,-12,3,2.5,H));o.s(-6,-15,H[0]);o.s(-5,-15,H[1]);o.s(-4,-14,H[1]);o.l(-10,-11,-7,-11,H[0]);
+    o.e(-7,-13,1.5,1.5,(i,j)=>'#ffd43b');const P=[[-1,0],[0,-1],[1,0],[0,1]][e];o.s(-7+(fl?-1:P[0]),-13+(fl?0:P[1]),'#2a1a3a');
+    for(let i=-4;i<=7;i+=2){o.s(i,-15,H[0]);o.s(i,-16,'#d8e8a0');}
+    if(fl){o.l(-10,-11,-16,-12,'#ff4d8d');o.e(-17,-12,1,1,'#ff4d8d');o.s(-17,-13,'#ffd6e0');}
+    return o.m;});c.restore();}},
+ /* The Splice: two vines, gold and violet, twisting up a stake from a terracotta pot as a double helix with white rungs, a cut gem on top. It turns slowly; when it splices a variant into a double it spins fast and a twin beam twists down to the fruit */
+ splice:{tick(s,g,dt){if(s.rr>0)s.rr-=dt;},
+  ev(s,n,o,A,g){if(!(s.p>0)||n!=='vdrop'||!o.pg||s.hx==null)return;s.rr=.7;const x0=s.hx,y0=s.hy;A.add({k:'fn',x:x0,y:y0,T:.6,fa:.9,d:(c,q,g)=>{const u=Math.min(1,q.t/.45),P=g.P;for(let k=0;k<9;k++){const v=Math.max(0,u-k*.045);if(v<=0)continue;const px=x0+(o.x-x0)*v,py=y0+(o.y-y0)*v-Math.sin(v*Math.PI)*36,w=Math.round(Math.sin(v*14)*2)*P;fxR(c,px+w,py,P,'y');fxR(c,px-w,py,P,'V');}if(u>=1)fxStar(c,o.x,o.y-o.r,P,2,'y');}});},
+  back(c,g,s,t){const P=g.P,x=fq(fxRX('splice',.5,36,g),P),y=fq(fxRim(g),P),R=fxPt(c,x,y,P),go=s.rr>0,ph=RMO?0:fst(t,go?16:5)*.42;s.hx=x;s.hy=y-28*P;c.save();c.globalAlpha=s.p;
+   for(let j=-5;j<=-1;j++){const w=j===-5?5:j===-1?3:4;for(let i=-w;i<=w;i++)R(i,j,j===-5?(i%2?'F':'f'):i<=-w+1?'f':i===w?'z':j===-3?'z':'F');R(-w-1,j,'k');R(w+1,j,'k');}for(let i=-4;i<=4;i++)R(i,0,'k');for(let i=-6;i<=6;i++)R(i,-6,i===-6||i===6?'k':i%2?'N':'e');for(let i=-5;i<=5;i++)R(i,-7,'k');
+   const S=[];for(let j=-25;j<=-8;j++){const a=j*.5+ph,i=Math.round(Math.sin(a)*4),fr=Math.cos(a)>0;S.push([j,i,fr]);}
+   for(const[j,i,fr]of S){if(!fr){R(i,j,'Y');R(i+(i>0?1:-1),j,'k');}else{R(-i,j,'V');R(-i+(i>0?-1:1),j,'k');}}for(const[j,i]of S)if(j%3===0&&Math.abs(i)>1)for(let q=-Math.abs(i)+1;q<Math.abs(i);q++)R(q,j,q%2?'s':'w');
+   for(let j=-26;j<=-8;j++)if(!S.some(([jj,i])=>jj===j&&Math.abs(i)<1))R(0,j,j%2?'n':'N');
+   for(const[j,i,fr]of S){if(fr){R(i,j,'y');R(i+(i>0?1:-1),j,'k');if(j%4===0)R(i+(i>0?1:-1)*2,j-1,'g');}else{R(-i,j,'P');R(-i+(i>0?-1:1),j,'k');}}
+   const gy=-28;R(0,gy-3,'k');for(const d of[-1,1]){R(d,gy-2,'k');R(2*d,gy-1,'k');R(3*d,gy,'k');R(2*d,gy+1,'k');R(d,gy+2,'k');}R(0,gy+3,'k');R(0,gy-2,'w');R(-1,gy-1,'w');R(0,gy-1,'b');R(1,gy-1,'b');R(-2,gy,'b');R(-1,gy,'b');R(0,gy,go?'w':'b');R(1,gy,'B');R(2,gy,'B');R(-1,gy+1,'b');R(0,gy+1,'B');R(1,gy+1,'B');R(0,gy+2,'B');
+   for(const d of[-1,1]){R(4*d,gy+1,'Y');R(3*d,gy+2,'y');R(2*d,gy+3,'Y');}
+   if(go||fst(t,4)%14===0)fxStar(c,x+3*P,y+(gy-3)*P,P,go?2:1,'y');c.restore();}}
+});
+Object.assign(FXH,{hglass:['ghgl'],pufv:['gpuf'],hhen:['ghen'],lthick:['glzd']});

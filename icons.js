@@ -4617,6 +4617,72 @@ mutag:`
 .kgggggGGGk.
 ..kkkkkkkk..
 ............`,
+/* v1.149 the double-variant fusions and The Splice */
+hglass:`
+.....kk.....
+....kwbk....
+...kwbbBk...
+..kwbbbbBk..
+.kkkkkkkkkk.
+.kbbwwwbbBk.
+.kbwwwwwbBk.
+.kbwkwkwbBk.
+.kbwwwwwbBk.
+.kbwwkwwbBk.
+.kbwswswbBk.
+.kkkkkkkkkk.`,
+pufv:`
+...kkkkk....
+..krrrrrk...
+.krwrNrrRk..
+.krwrcrrRk..
+.krrrNrrRk..
+.krrrcrRRk..
+..kRrNRRk...
+...kRRRk....
+....kRk.....
+.....k...g..
+....k...gGg.
+..GGGGGGGG..`,
+hhen:`
+.....kk.....
+....kcck....
+...kcVcck...
+..kccccVck..
+..kcVcccsk..
+.kkcckkkskk.
+.kyYykyyYyk.
+.kccyycccsk.
+.kcVcccVcsk.
+..kccccssk..
+...kssssk...
+....kkkk....`,
+lthick:`
+............
+..k.k.k.....
+.kGkGkGk....
+kgggggggkk..
+kgwkgggggGk.
+kggggggggGGk
+.kkrkggggGGk
+...kgGkkgGk.
+...kGk.kGkk.
+...kk..kgk..
+........kgk.
+.........kk.`,
+splice:`
+.kk......kk.
+.kykwwwwkVk.
+..kyk..kVk..
+...kykkVk...
+....kVyk....
+...kVkkyk...
+..kVkwwkyk..
+..kVk..kyk..
+...kVkkyk...
+....kyVk....
+...kykkVk...
+..kykwwkVk..`,
 chim:`
 .c........g.
 .cc..kkk.gg.
@@ -6168,6 +6234,15 @@ const PXFB={M:'##...##/###.###/#######/##.#.##/##...##/##...##/##...##',W:'##...
    '0' is the default everyone has, the rest are opened by awards (COS.pf in rogue.js, LOCK keys pf.id). Built into animated CSS strips by avBuild in index.html. */
 const AVD={
  /* v1.148 the variant profile pictures (tier 3 of each variant's award ladder) */
+ /* v1.149 the double-variant profile pictures (each double's 100 drops award) */
+ wgl:{bg:'#1b2a4a',g:[
+'................','.....kkkkkk.....','....kwwbbbbk....','...kwwbbbbbBk...','..kwwbbbbbbbBk..','..kwbkkbbkkbBk..','..kwbkkbbkkbBk..','..kbbbbbbbbbBk..','..kbbwbbbbbbBk..','..kbbbbkkbbBBk..','..kbwbbbbbbBBk..','..kbbbbbwbbBBk..','..kbBbbBbbBBBk..','..kbkBBkBBkBBk..','..k.kk.kk.kk.k..','................']},
+ puf:{bg:'#9fdcff',g:[
+'.......kk.......','.....kkrrkk.....','....kwwrNrrk....','...kwwrrcrrRk...','..kwwrrrNrrrRk..','..kwrrrrcrrrRk..','..krrrrrNrrRRk..','..krrrrrcrRRRk..','..krrrrrNRRRRk..','...krrrrcRRRk...','....krrRNRRk....','.....kkkRkk.....','.......kk.....c.','..c.....k.......','.......k....c...','......k.........']},
+ regg:{bg:'#e8d0a0',g:[
+'................','......kkkk......','.....kcccck.....','....kcVccccks...','...kcccccVcck...','...kcVccccccsk..','..kkcckkkccsskk.','..kyykYyykkyYyk.','..kyyyYyyyyyyk..','..kcccyycccVsk..','..kcVccccccssk..','...kccccVcssk...','...kccccccssk...','....kssssssk....','.....kkkkkk.....','................']},
+ blz:{bg:'#2f4a1f',g:[
+'................','...k.k.k.k......','..kGkGkGkGk.....','.kgggggggggkk...','kggwwkggggggGk..','kggwkkggggggGGk.','kggggggggggGGGk.','kkggggggggGGGGk.','.krkkkggggGGGk..','.krr.kgggGGGk...','..k..kGGGGGk....','.....kGkkGGk....','....kGk..kGk....','....kk....kgk...','...........kgk..','............kk..']},
  balloon:{bg:'#9fdcff',g:[
 '.......kk.......','.....kkwrkk.....','....kwwrrrrk....','...kwwrrrrrrk...','..kwwrrrrrrrrk..','..kwrrrrrrrrRk..','..krrrrrrrrRRk..','..krrrrrrrRRRk..',
 '..krrrrrrRRRRk..','...krrrrRRRRk...','....krrRRRRk....','.....kkkRkk.....','.......kk.......','........k.......','.......k........','......k.........']},

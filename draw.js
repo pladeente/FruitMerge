@@ -127,9 +127,13 @@ function drawBrit(c,f,x,y,r,t){const l=f.l!=null?f.l:3,sp=SPR[l],q=sp?r*(ARS[l]|
   const T0=f.seed?.5:((t+(f.x||0)*.013)%2.6),up=T0<.25?T0/.25:T0<1.4?1:T0<1.65?1-(T0-1.4)/.25:0;if(up>0){const g=Math.max(P,r/9),H=Math.round(up*3)/3,cx=ox+(hi+m+1)*P,cy=oy+(hj+m+.5)*P-H*4*g,an=Math.floor(t*6)%2&&!f.seed;
    const G=['k...k','.k.k.',an?'..k..':'.kk..','.kpk.','kphpk','kpppk'];c.save();c.beginPath();c.rect(cx-4*g,cy-6*g,8*g,6*g+H*4*g+.5*g);c.clip();G.forEach((row,j)=>{for(let i=0;i<5;i++){const ch=row[i];if(ch==='.')continue;c.fillStyle=ch==='k'?'#2a1608':ch==='h'?'#a0521e':'#f2deb0';c.fillRect(Math.round(cx+(i-2.5)*g),Math.round(cy+(j-2)*g),Math.ceil(g),Math.ceil(g));}});c.restore();}}
  c.restore();}
+/* v1.149 the double-variant mark: two linked gems in the two variants' colours over the fruit's shoulder; the first goes hollow once it is used up (s2 null) */
+function dvMark(c,x,y,r,t,dv,s2){const V=DVP[dv];if(!V)return;const g=Math.max(2,Math.round(r/10)),b=RMO?0:Math.floor(t*4)%4===0?-1:0,X=Math.round(x+r*.62),Y=Math.round(y-r*.95)+b*g,K='#2a1a3a',dn=s2===null,
+ gem=(cx,col,ho)=>{const P=(i,j,k)=>{c.fillStyle=k;c.fillRect(cx+i*g,Y+j*g,g,g);};for(const[i,j]of[[0,-2],[-1,-1],[1,-1],[-2,0],[2,0],[-1,1],[1,1],[0,2]])P(i,j,K);for(const[i,j]of[[0,-1],[-1,0],[0,0],[1,0],[0,1]])P(i,j,ho?(i||j?'#5f5a6b':K):(i<0||j<0?'#ffffff':col));};
+ c.save();c.fillStyle=K;c.fillRect(X-g,Y,2*g,g);gem(X-3*g,SPC[V[0]],dn);gem(X+3*g,SPC[V[1]],0);c.restore();}
 /* v1.134 fruit variant looks, drawn on the fruit sprite's own pixel grid (cells of P, centred on the fruit). Held fruit come with seed 1 and no x */
 const VGC=new Map(),VLOOK={ghost:1,balloon:1,glass:1,ovr:1,cham:1,thorn:1,pod:1,yolk:1};
-function drawVar(c,f,x,y,r,t){const sp=f.sp,l=f.l!=null?f.l:3,sa=SPR[l],q=sa?r*(ARS[l]||1):r,P0=sa?2*q/ARW[l]:Math.max(2,r/8),P=P0*Math.max(1,Math.round(r/P0/9)),R=r/P,Ri=Math.round(R),ht=f.x==null,
+function drawVar(c,f,x,y,r,t,v){const sp=v||f.sp,l=f.l!=null?f.l:3,sa=SPR[l],q=sa?r*(ARS[l]||1):r,P0=sa?2*q/ARW[l]:Math.max(2,r/8),P=P0*Math.max(1,Math.round(r/P0/9)),R=r/P,Ri=Math.round(R),ht=f.x==null,
  C=(i,j,col)=>{const a=Math.round(x+(i-.5)*P),b=Math.round(y+(j-.5)*P),a2=Math.round(x+(i+.5)*P),b2=Math.round(y+(j+.5)*P);c.fillStyle=col;c.fillRect(a,b,Math.max(1,a2-a),Math.max(1,b2-b));},
  ins=(i,j)=>i*i+j*j<=(R-.6)*(R-.6),rim=(i,j)=>ins(i,j)&&!(ins(i+1,j)&&ins(i-1,j)&&ins(i,j+1)&&ins(i,j-1)),st=fps=>RMO?0:Math.floor(t*fps),ph=(f.seed||0)*7;
  c.save();
@@ -167,7 +171,8 @@ else if(sp==='glow'){const g=.35+.25*Math.sin(t*4);c.fillStyle=`rgba(255,230,90,
 else if(sp==='slip'){c.strokeStyle='#4cc9f0';c.lineWidth=2.5;c.setLineDash([6,5]);c.lineDashOffset=-t*40;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.setLineDash([]);c.lineDashOffset=0;dot(c,x+r*1.1,y-r*.2,r*.1+1,'#4cc9f0');dot(c,x-r*1.12,y+r*.25,r*.08+1,'#4cc9f0');}
  else if(sp==='magnet'){const p=(t*1.2)%1;c.strokeStyle=`rgba(142,68,236,${(1-p)*.7})`;c.lineWidth=2;c.beginPath();c.arc(x,y,r*(1+p*1.6),0,7);c.stroke();const m=r*.3+2,my=y-r-m*.5;c.lineCap='butt';c.lineWidth=m*.6;c.strokeStyle='#e63946';c.beginPath();c.arc(x,my,m,Math.PI,0);c.stroke();c.strokeStyle='#d8d8e0';c.beginPath();c.moveTo(x-m,my);c.lineTo(x-m,my+m*.65);c.moveTo(x+m,my);c.lineTo(x+m,my+m*.65);c.stroke();c.lineCap='round';}
  else if(sp==='bomb'){const lit=f.fuse!=null,fx=x+r*.55,fy=y-r*1.18;c.strokeStyle='#3b2346';c.lineWidth=Math.max(2,r*.1);c.beginPath();c.moveTo(x+r*.15,y-r*.9);c.quadraticCurveTo(x+r*.15,y-r*1.25,fx,fy);c.stroke();const fl=lit?(Math.sin(t*40)>0?1:.6):.55;dot(c,fx,fy,r*.17*fl+2,lit?'#ffb703':'#ff8c42');if(lit)dot(c,fx,fy,r*.08+1,'#fff');const pul=lit?(.55+.45*Math.sin(t*28)):(.35+.2*Math.sin(t*5));c.strokeStyle=`rgba(230,57,70,${pul})`;c.lineWidth=3;c.beginPath();c.arc(x,y,r+2,0,7);c.stroke();}
- else if(VLOOK[sp])drawVar(c,f,x,y,r,t);
+ else if(typeof DVP!=='undefined'&&DVP[sp]){drawVar(c,f,x,y,r,t,DVP[sp][1]);drawVar(c,f,x,y,r,t,DVP[sp][0]);dvMark(c,x,y,r,t,sp);} /* v1.149 a double variant in Next or the hand: both looks */
+ else if(VLOOK[sp]){if(f.sp2)drawVar(c,f,x,y,r,t,f.sp2);drawVar(c,f,x,y,r,t);if(f.dv)dvMark(c,x,y,r,t,f.dv,f.sp2);}
  if(sp==='ice'||f.frz>0)drawIce(c,x,y,r,f);}
 
 /* ---------- looks: jar skins, backgrounds, fruit skins and sound sets (COS in rogue.js). Cosmetic only ---------- */
