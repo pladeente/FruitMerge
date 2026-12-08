@@ -42,7 +42,7 @@ A contract that borrows a boss rule (`CT[id].r`: sticky, lock, fog, mirror, cloc
 - `M_prune` The Pruner's secateurs: on `prune` they leap to the merge, snip and hop back.
 - `M_stone` The Quarry's miner: chips a rock pile; `nxr` hoists a rock, `rock` lobs it into your hand.
 - `M_dark` The Blackout's imp (v1.155, for Lights Out): a shadow beast with bone horns dangling a bulb; in the dark a near-black hide with a violet rim light, slit eyes and glowing teeth, under the light grey-violet, shielding its eyes; it yanks the cord as the lights go out.
-- **Cursed charms (v1.155):** a held Cursed charm's rule comes through `J.mn` like a contract's, so its minion plays; `s.l.cu` names the charm and the minion stands in purple-black hellfire (`cuAura`, behind and a low band in front). Tarot Deck's wisp fans tarot cards instead of its lantern (`cuCards`) and flips one face up on `tarot`. Heart of Stone has its own scene (`hstone`). Minions now book their real width on the rim (`MNW`): they booked pixels while drawing boss cells, which piled several up. fxlab cards `ccmir`, `cipact`, `clout`, `ctarot`, `cpcook`, `chstone`.
+- **Cursed charms (v1.155):** a held Cursed charm's rule comes through `J.mn` like a contract's, so its minion plays; `s.l.cu` names the charm (the minion is drawn as usual; the hellfire `cuAura` is kept unused, the user: the flames belong on the shop item). Tarot Deck's wisp fans tarot cards instead of its lantern (`cuCards`) and flips one face up on `tarot`. Heart of Stone has its own scene (`hstone`). Minions now book their real width on the rim (`MNW`): they booked pixels while drawing boss cells, which piled several up. fxlab cards `ccmir`, `cipact`, `clout`, `ctarot`, `cpcook`, `chstone`.
 
 ## Arenas (v1.88)
 

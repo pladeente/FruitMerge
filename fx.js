@@ -5870,8 +5870,8 @@ Object.assign(FXS,{
 });
 Object.assign(FXH,{hglass:['ghgl'],pufv:['gpuf'],hhen:['ghen'],lthick:['glzd']});
 
-/* v1.155 Cursed charms (step 12): a Cursed charm's curse is a boss rule, so that boss's minion above acts it out on the rim (engine mnLv sets s.l.cu to the charm). Held through a Cursed charm the minion
-   stands in purple-black hellfire (cuAura: stepped tongues, highest in the middle, embers rising). Tarot Deck's wisp holds a fan of tarot cards instead of its lantern and flips the middle one face up,
+/* v1.155 Cursed charms (step 12): a Cursed charm's curse is a boss rule, so that boss's minion above acts it out on the rim (engine mnLv sets s.l.cu to the charm). The hellfire (cuAura: stepped
+   tongues, embers rising) is kept for later, unused. Tarot Deck's wisp holds a fan of tarot cards instead of its lantern and flips the middle one face up,
    a red star on cream, when a Wildcard is dealt (cuCards, ev 'tarot'). Lights Out brings The Blackout's imp (M_dark). Heart of Stone has its own scene (hstone). */
 const CUF=['#2a0a3d','#5a1a8c','#8f3fe0','#c890ff'];
 function cuAura(c,s,x,y,Q,w,t,fr){if(s.p<=0)return;const f=RMO?0:fst(t,8),u=s.dnt!=null?Math.max(0,1-s.dnt/.45):1;if(u<=0)return;c.save();c.globalAlpha=s.p*u; /* fr: the low band drawn in front of the minion */
@@ -5881,7 +5881,7 @@ function cuAura(c,s,x,y,Q,w,t,fr){if(s.p<=0)return;const f=RMO?0:fst(t,8),u=s.dn
 function cuCards(o,hx,hy,b,tc){const M=MNQM;o.l(hx-3,hy+4,-6,b-7,M[1]);for(let k=0;k<3;k++){const x0=-10+k*2,y0=b-12+(k===1?-1:0)-(tc===2&&k===1?3:0),fc=tc===2&&k===1;
   for(let j=0;j<5;j++)for(let i=0;i<3;i++){const ed=i===2||j===4;o.s(x0+i,y0+j,fc?((i===1&&(j===1||j===3))||(j===2)?'#e63946':ed?'#d8c8a8':'#fff2d8'):(i===1&&j===2?'#ffd43b':i===0||j===0?'#c890ff':ed?'#4a1a7a':'#7b2fbf'));}}
  o.r(-8,b-7,3,1,M[1]).s(-9,b-8,M[2]);}
-for(const k of['M_sticky','M_lock','M_fog','M_mirror','M_clock','M_lid','M_prune','M_stone']){const S=FXS[k],f0=S&&S.front;if(!f0)continue;S.front=function(c,g,s,t){const cu=s.p>0&&s.l&&s.l.cu,Q=fxBP(g);if(cu)cuAura(c,s,S.x(g),fq(fxRim(g),Q),Q,13,t);const r=f0.call(this,c,g,s,t);if(cu)cuAura(c,s,S.x(g),fq(fxRim(g),Q),Q,9,t,1);return r;};}
+/* cuAura is not used for now (the user, 8 Dec: the flames belong on the shop item, not the scene; keep it for something else) */
 /* minions booked their rim spot in pixels while drawing on the boss grid (about 4 times wider), harmless with one contract minion; with several Cursed charms they piled up, so each books its real width in cells */
 const MNW={M_sticky:[.22,14],M_lock:[.5,14],M_fog:[.82,16],M_mirror:[.65,15],M_clock:[.35,14],M_lid:[.12,18],M_prune:[.78,12],M_stone:[.6,17]};for(const k in MNW){const[pf,w]=MNW[k];if(FXS[k])FXS[k].x=g=>fq(fxRX(k,pf,w*fxBP(g)/(g.K||1),g),fxBP(g));}
 const CUHT=['.XXX...XXX.','XXXXX.XXXXX','XXXXXXXXXXX','XXXXXXXXXXX','.XXXXXXXXX.','..XXXXXXX..','...XXXXX...','....XXX....','.....X.....'],CUHS=[[[5,1],[5,2],[4,3],[5,4]],[[5,5],[6,6],[5,7]],[[2,1],[3,2],[3,3]],[[8,1],[7,2],[8,3]],[[1,3],[2,4],[3,5]],[[9,3],[8,4],[7,5]]];
@@ -5900,12 +5900,12 @@ Object.assign(FXS,{
    return o.m;},
   tick(s,g,dt,A){mnT(s,g,dt,A,'M_dark',CUF);const lit=(s.l.dk==null?1:s.l.dk)>.5;if(s.lt0===1&&!lit&&s.dnt==null){s.yk=0;const Q=fxBP(g),x=FXS.M_dark.x(g),y=fxRim(g);A.burst(x+7*Q,y-6*Q,CUF,8,{v:80,vy:-50,g:100,T:.5});}s.lt0=lit?1:0;if(s.yk!=null){s.yk+=dt;if(s.yk>1.4)s.yk=null;}},
   front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.M_dark.x(g),y=fq(fxRim(g),Q),lit=(s.l.dk==null?1:s.l.dk)>.5?1:0,yk=s.yk!=null&&s.yk<.35?1:0,bob=RMO?0:[0,0,1,1][fst(t,3)%4],sw=RMO||s.yk==null?0:[1,0,-1,0][fst(s.yk,8)%4];
-   if(s.l.cu)cuAura(c,s,x,y,Q,13,t);mnD(c,s,'mdk'+lit+yk+bob+sw,x,y,Q,()=>FXS.M_dark.mk(lit,yk,bob,sw));if(s.l.cu)cuAura(c,s,x,y,Q,9,t,1);}},
- /* Heart of Stone: a stone heart on a plinth, beating, with six cracks; one crack glows red for each rock in the jar (lit from the middle out), and the lit ones flare on each beat. It beats faster with more rocks. Stands in hellfire */
+   mnD(c,s,'mdk'+lit+yk+bob+sw,x,y,Q,()=>FXS.M_dark.mk(lit,yk,bob,sw));}},
+ /* Heart of Stone: a stone heart on a plinth, beating, with six cracks; one crack glows red for each rock in the jar (lit from the middle out), and the lit ones flare on each beat. It beats faster with more rocks */
  hstone:{x(g){return fq(fxRX('hstone',.4,12*fxBP(g)/(g.K||1),g),fxBP(g));},
   mk(n,bt){const o=gpN(),S=MNQS;o.r(-4,-2,9,2,(i,j)=>j===-2?S[2]:S[1]).s(-4,-1,S[0]).s(4,-1,S[0]);
    for(let j=0;j<9;j++)for(let i=0;i<11;i++)if(CUHT[j][i]==='X'){const u=(i-5)/5.5+(j-4)/4.5;o.s(i-5,j-12,u<-.6?S[3]:u<0?S[2]:u<.6?S[1]:S[0]);}
    CUHS.forEach((sm,k)=>{for(const[i,j]of sm)o.s(i-5,j-12,k<n?(bt?'#ff6b6b':'#e63946'):'#3d3a44');});if(bt&&n)o.s(-3,-11,'#ffffff');return o.m;},
   tick(s,g,dt){const n=Math.min(6,s.l.rk||0);s.bt=(s.bt||0)+dt;const per=1.6-.15*n;if(s.bt>per)s.bt=0;},
-  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.hstone.x(g),y=fq(fxRim(g),Q),n=Math.min(6,s.l.rk||0),bt=!RMO&&(s.bt||0)<.16?1:0;cuAura(c,s,x,y,Q,9,t);c.save();c.globalAlpha=s.p;fzC(c,'hst'+n+bt,x,y,Q,()=>FXS.hstone.mk(n,bt));c.restore();cuAura(c,s,x,y,Q,7,t,1);}}
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.hstone.x(g),y=fq(fxRim(g),Q),n=Math.min(6,s.l.rk||0),bt=!RMO&&(s.bt||0)<.16?1:0;c.save();c.globalAlpha=s.p;fzC(c,'hst'+n+bt,x,y,Q,()=>FXS.hstone.mk(n,bt));c.restore();}}
 });

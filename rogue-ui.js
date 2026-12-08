@@ -473,15 +473,20 @@ function pspr2(c,k,lk,T,s,px,ell,blk){const bob=Math.round(Math.sin(T*3));
   for(const x of[19,24,30,35])px(x,32,'k');
   if(lk==='clover'){for(const [dx,dy] of[[-2,0],[2,0],[0,-2],[0,2]])ell(27+dx,y0-12+dy,1.6,1.6,()=> 'g',1);px(27,y0-9,'G');px(28,y0-8,'G');}
   else if(lk==='flower'){for(const [dx,dy] of[[-2,0],[2,0],[0,-2],[0,2]])ell(40+dx,y0-6+dy,1.4,1.4,()=> 'p',1);px(40,y0-6,'y');}return;}}
-/* v1.155 Cursed frame: purple and black hellfire licking round a Cursed charm's tile and slot, with two red horns on top. Drawn once at startup as 4 frames of a 22x22 cell sprite (the tile is the middle 16x16),
-   set as --cuf on the page and played by .tile.r5::before / .slot.r5::before at 8 fps (CSS steps). Tongues run up the sides and flicker on top; the bottom smoulders low. */
-function cuFire(){const N=22,F=4,cv=document.createElement('canvas');cv.width=N*F;cv.height=N;const c=cv.getContext('2d'),h=(a,b)=>{let x=(a*374761393+b*668265263)|0;x=(x^(x>>>13))*1274126177|0;return((x^(x>>>16))>>>0)%997/997;},
- FC=['#2a0a3d','#5a1a8c','#8f3fe0','#c890ff','#f2dcff'],px=(f,x,y,col)=>{if(x<0||y<0||x>=N||y>=N)return;c.fillStyle=col;c.fillRect(f*N+x,y,1,1);};
- for(let f=0;f<F;f++){const L=3,Rr=18; /* the tile box spans cells 3..18 */
-  for(let i=L;i<=Rr;i++){ /* top: tall tongues straight up */const ht=1+Math.floor(h(i,f*7+1)*3)+(h(i+1,f*7+1)>.7?1:0);for(let d=1;d<=ht;d++)px(f,i,L-d,FC[Math.min(4,d===ht?(ht>2?3:2):d===1?1:2)]);
-   /* bottom: a low smoulder */if(h(i,f*5+9)>.45)px(f,i,Rr+1,FC[h(i,f+3)>.6?2:1]);if(h(i,f*3+11)>.8)px(f,i,Rr+2,FC[0]);
-   /* sides: tongues leaning out, the pattern climbing a cell a frame */const y=i,sl=1+Math.floor(h(y+f,3)*2.6),sr=1+Math.floor(h(y+f,5)*2.6);for(let d=1;d<=sl;d++)px(f,L-d,y,FC[d===sl?(sl>2?3:2):1]);for(let d=1;d<=sr;d++)px(f,Rr+d,y,FC[d===sr?(sr>2?3:2):1]);
-   /* the ring itself, near-black with purple embers inside */px(f,i,L,FC[0]);px(f,i,Rr,FC[0]);px(f,L,i,FC[0]);px(f,Rr,i,FC[0]);if(h(i,f*11+2)>.82)px(f,i,L+1,FC[2]);if(h(i,f*13+4)>.86)px(f,L+1,i,FC[2]);if(h(i,f*17+6)>.86)px(f,Rr-1,i,FC[2]);}
-  /* sparks above */for(let k=0;k<3;k++){const sx=L+Math.floor(h(k,f+40)*16),sy=Math.floor(h(k,f+50)*2);px(f,sx,sy,FC[4]);}
-  /* horns: curved, dark red with a bright edge, outlined */for(const sd of[-1,1]){const bx=sd<0?L+2:Rr-2,o=[[0,0],[0,-1],[-1,-2],[-1,-3],[-2,-4]];for(const[a,b]of o){px(f,bx+a*sd-sd,L+b,'#2a0a3d');px(f,bx+a*sd+sd,L+b,'#2a0a3d');}for(const[a,b]of o)px(f,bx+a*sd,L+b,b<-2?'#ff6b6b':'#a3202c');px(f,bx-2*sd,L-5,'#2a0a3d');}}
+/* v1.155 Cursed frame (the user: the item in the shop wears black and purple flames): tongues of violet fire licking up the sides and over the top of the tile, bright at the root and darkening to the tips,
+   every flame outlined in black, embers smouldering under it, two red horns and a few sparks. Drawn once at startup: 4 frames of a 22x25 cell sprite (the tile is the 16x16 at cells 3..18, 7..22),
+   set as --cuf and played by .tile.r5::before / .slot.r5::before at 8 fps (CSS steps). The side tongues climb a cell a frame; the top ones flicker. */
+function cuFire(){const NW=22,NH=25,F=4,X0=3,X1=18,Y0=7,Y1=22,cv=document.createElement('canvas');cv.width=NW*F;cv.height=NH;const c=cv.getContext('2d'),h=(a,b)=>{let x=(a*374761393+b*668265263)|0;x=(x^(x>>>13))*1274126177|0;return((x^(x>>>16))>>>0)%997/997;},
+ FC=['#e3c2ff','#b65cff','#7b2fbf','#4a167a','#2a0a45'],K='#0d0414',inT=(x,y)=>x>=X0&&x<=X1&&y>=Y0&&y<=Y1;
+ for(let f=0;f<F;f++){const g=[...Array(NH)].map(()=>Array(NW).fill(null)),put=(x,y,v)=>{if(x>=0&&y>=1&&x<NW&&y<NH&&!inT(x,y)&&(g[y][x]==null||g[y][x]>v))g[y][x]=v;};
+  /* top: pointed tongues, 3 cells apart, 2 to 5 tall, one cell wide at the tip */const tg=(cx,ht,ln)=>{for(let d=0;d<ht;d++){const u=d/ht,y=Y0-1-d,w=u<.5&&ht>3?1:0,xc=cx+(u>=.6?ln:0);for(let x=xc-w;x<=xc+w;x++)put(x,y,u);}},TT=[[6,3,5],[4,6,3],[5,4,6],[3,5,4]][f];
+  /* top: three tongues between the horns and a lick outside each, heights shuffling every frame, tips leaning */tg(7,TT[0],f%2?1:-1);tg(10,Math.min(3,TT[1]),f%2?-1:1);tg(13,TT[2],f%3?1:-1);tg(2,2+(f%2),-1);tg(19,3-(f%2),1);
+  /* sides: a thin sheet of fire up each wall with diagonal licks rising out of it, climbing a cell a frame */for(const sd of[-1,1])for(let y=Y0;y<=Y1;y++){const x0=sd<0?X0-1:X1+1,q=(y+f+(sd>0?2:0))%4;put(x0,y,.2);if(q<2)put(x0+sd,y,.5);if(q===0){put(x0+2*sd,y-1,.8);}}
+  /* bottom: a low smoulder */for(let x=X0;x<=X1;x++)if(h(x,f*5+9)>.45)put(x,Y1+1,.7);
+  for(let y=0;y<NH;y++)for(let x=0;x<NW;x++){const v=g[y][x];if(v==null)continue;c.fillStyle=FC[Math.min(4,1+Math.floor(v*3.2))];c.fillRect(f*NW+x,y,1,1);}
+  /* black outline round every flame */for(let y=0;y<NH;y++)for(let x=0;x<NW;x++){if(g[y][x]!=null||inT(x,y))continue;if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>g[y+b]&&g[y+b][x+a]!=null)){c.fillStyle=K;c.fillRect(f*NW+x,y,1,1);}}
+  /* the ring, embers inside it */for(let i=X0;i<=X1;i++){c.fillStyle=K;c.fillRect(f*NW+i,Y0,1,1);c.fillRect(f*NW+i,Y1,1,1);}for(let i=Y0;i<=Y1;i++){c.fillStyle=K;c.fillRect(f*NW+X0,i,1,1);c.fillRect(f*NW+X1,i,1,1);}
+  for(let i=1;i<15;i++){if(h(i,f*11+2)>.8){c.fillStyle=FC[1];c.fillRect(f*NW+X0+i,Y0+1,1,1);}if(h(i,f*13+4)>.85){c.fillStyle=FC[2];c.fillRect(f*NW+X0+1,Y0+i,1,1);}if(h(i,f*17+6)>.85){c.fillStyle=FC[2];c.fillRect(f*NW+X1-1,Y0+i,1,1);}}
+  /* a spark */c.fillStyle=FC[0];c.fillRect(f*NW+X0+2+Math.floor(h(f,40)*12),Math.floor(h(f,50)*2),1,1);
+  /* horns, in front of the fire */for(const sd of[-1,1]){const bx=sd<0?X0+2:X1-2,o=[[0,0],[0,-1],[-1,-2],[-1,-3],[-2,-4]];c.fillStyle=K;for(const[a,b]of o)c.fillRect(f*NW+bx+a*sd-1,Y0+b,3,1);c.fillRect(f*NW+bx-2*sd,Y0-5,1,1);for(const[a,b]of o){c.fillStyle=b<-2?'#ff6b6b':'#c0303c';c.fillRect(f*NW+bx+a*sd,Y0+b,1,1);}}}
  document.documentElement.style.setProperty('--cuf',`url(${cv.toDataURL()})`);}

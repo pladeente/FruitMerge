@@ -1356,11 +1356,11 @@ Kept word for word in meaning so later windows need not ask again. Items and sys
 
 ## Cursed charms (v1.155, step 12, the user's go of 8 Dec)
 
-The user: legendary rarity but sold in the shop as "Cursed Item", powerful enough to tempt, and the curse makes you build around it. Bought at a Rare's price (10), sold for nothing. Odds: 1% a shop charm slot, one a visit, so about 5% of shop visits (about one a run). The user's notes: a scene per charm based on its boss without the background (the contract minions in hellfire), icons in a ghostly purple-black fire frame with red text. Curses need not stay boss rules.
+The user: legendary rarity but sold in the shop as "Cursed Item", powerful enough to tempt, and the curse makes you build around it. Bought at a Rare's price (10), sold for nothing. Odds: 1% a shop charm slot, one a visit, so about 5% of shop visits (about one a run). The user's notes: a scene per charm based on its boss without the background (the contract minions), and the item in the shop wears black and purple flames with red text. The hellfire around the scenes was cut (kept as `cuAura` for later, the user liked it). Curses need not stay boss rules.
 
 | Charm | Bend | Curse (boss rule) | Scene |
 |---|---|---|---|
-| Cracked Mirror | every merge scores twice | The Mirror (aim flipped, clown swaps) | the clown minion |
+| Cracked Mirror | every merge scores twice | The Mirror (aim flipped, clown swaps) | the clown minion (small, swapping fruit) |
 | Iron Pact | ×1.5 per tool held | The Padlock (tools locked) | the gremlin minion and padlock |
 | Lights Out | ×3 while the lights are out | The Blackout | the Blackout's imp (new) |
 | Tarot Deck | 1 in 4 fruit a Wildcard | The Fog (Next hidden) | the wisp holding tarot cards |
