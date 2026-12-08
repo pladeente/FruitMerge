@@ -225,7 +225,7 @@ scrump:{n:'Scrumping',r:1,c:6,o:1,rv:'1 in 14 fruit you drop is a Cherry (1).',d
 espal:{n:'Pear Espalier',r:2,c:8,o:1,rv:'1 in 15 fruit you drop is a Cherry (1).',d:'1 in 15 fruit you drop is a Pear (7).'},
 brom:{n:'Bromeliad Bed',r:2,c:8,o:1,rv:'1 in 18 fruit you drop is a Cherry (1).',d:'1 in 18 fruit you drop is a Pineapple (8).'},
 mulch:{n:'Rich Mulch',r:2,c:8,o:1,rv:'Your other Orchard items that make a fruit drop more often are half as strong.',d:'Your other Orchard items that make a fruit drop more often are 50% stronger.'},
-gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).',d:'Every 12th fruit is a gold Apple (6).'},
+gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).',d:'Every 12th fruit is a gold Apple (6). It scores ×3 and pays 4 coins when it merges.'},
  /* legendaries: each one breaks a rule, or grows ×Mult over the run. Phoenix (no slot, grows on a save) and Cornucopia in makeGame, White Flag in RG.jarCfg and RG.advance, Stowaway in RG.slots, RG.os and RG.score, Heirloom grows in RG.advance (g = growth). NSL = the ones that take no slot */
  phoenix:{n:'Phoenix',r:4,c:15,d:'Takes no charm slot. If the pile overflows, the top half of the jar is cleared instead, once in every jar: each fruit cleared scores twice its size\'s base points and Phoenix gains ×0.5 Mult. Starts at ×1.',x:c=>1+(c.ch.v||0),live:'x'},
  horn:{n:'Cornucopia',r:4,c:15,d:'×1.5 Mult. Every merge that makes an Orange (5) or bigger gives 1 drop back.',x:()=>1.5}, /* v1.41: growth per drop left and drops from a Lemon measured 80 to 88% with the bot, cut */
