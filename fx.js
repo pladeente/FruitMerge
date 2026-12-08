@@ -3783,6 +3783,19 @@ Object.assign(FXS,{
   front(c,g,s,t){const P=fxBP(g),x=FXS.garg.x(g),rim=fxRim(g),n=s.l.n||0,fl=s.fl>0;c.save();c.globalAlpha=s.p;fxS(c,'garg',x,rim-(fl?P:0),P,{fl:1});const ey=rim-(fl?P:0)-9*P,lit=n>0,bl=(t%3.4)<.12;for(const ex of[-3,2]){fxR(c,x+ex*P,ey,P,bl?'d':lit?(fst(t,3)%2||fl?'r':'R'):'D');}if(lit&&!RMO&&fst(t,2)%2){c.globalAlpha=s.p*.4;fxR(c,x-4*P,ey,P,'q');fxR(c,x+3*P,ey,P,'q');}c.restore();},
   hit(s,o,A,g){s.fl=.3;const x=FXS.garg.x(g),y=fxRim(g)-6*fxBP(g);A.burst(x,y,['d','D','s'],8,{v:120,T:.5});}},
  /* Horseshoe: a lucky horseshoe hangs on a nail in the top corner of the glass; every time one of your chance charms comes good it flashes gold */
+ /* v1.148 Hybrid Vigour: a grafted sapling on the rim, one cream bandage wrap round the graft for each level, beside a glass gauge: green fills it to the share of this jar's drops that were variants, a gold tick marks the ceiling. A variant drop sends a bubble up and pops a leaf; at the ceiling the top of the fill flashes */
+ hvig:{tick(s,g,dt){if(s.fl>0)s.fl-=dt;},ev(s,n,o){if(n==='drop'&&VSPS.has(o.sp))s.fl=.5;},
+  back(c,g,s,t){const P=g.P,x=fq(fxRX('hvig',.2,60,g),P),y=fq(fxRim(g),P),R=fxPt(c,x,y,P),L=s.l||{},lv=L.lv||1,H=14,cp=Math.max(1,Math.round((L.cap||.3)*H)),f=Math.min(H,Math.round(Math.min(1,L.sh||0)*H)),top=f>=cp,fr=fst(t,6),fl=s.fl>0;c.save();c.globalAlpha=s.p;
+   for(let j=-11;j<0;j++){R(-9,j,'k');R(-5,j,'k');R(-8,j,'N');R(-7,j,j%3?'n':'E');R(-6,j,'N');}R(-10,-1,'k');R(-4,-1,'k');R(-10,-2,'N');R(-4,-2,'N');
+   for(let k=0;k<lv;k++){const j=-4-k*2;R(-9,j,'k');R(-5,j,'k');R(-8,j,'c');R(-7,j,'c');R(-6,j,'s');}
+   const CN=new Set();for(let j=-21;j<=-11;j++)for(let i=-14;i<=0;i++){const dx=(i+7.5)/5.6,dy=(j+16)/4.6,w=Math.sin(i*1.7+j)*.08;if(dx*dx+dy*dy<=1+w)CN.add(i+','+j);}for(const q of CN){const[i,j]=q.split(',').map(Number);for(const[a2,b2]of[[1,0],[-1,0],[0,1],[0,-1]])if(!CN.has((i+a2)+','+(j+b2)))R(i+a2,j+b2,'k');}for(const q of CN){const[i,j]=q.split(',').map(Number),d=(i+7)+(j+16)*1.3;R(i,j,d<-5?'l':d<3?((i*3+j*5)%7===0?'l':'g'):((i+j)%3===0?'g':'G'));}
+   const fc=[['P','V'],['r','R'],['b','B'],['m','V']];for(let k=0;k<Math.min(4,lv);k++){const[i,j]=[[-10,-14],[-4,-15],[-7,-18],[-12,-17]][k];R(i,j,'k');R(i+1,j,'k');R(i,j+1,fc[k][0]);R(i+1,j+1,fc[k][1]);R(i,j+2,fc[k][1]);R(i+1,j+2,fc[k][1]);}
+   if(fl){const u=1-s.fl/.5,j=-21-Math.round(u*3);R(-3+Math.round(u*2),j,'l');R(-2+Math.round(u*2),j,'g');}
+   for(let j=-H-1;j<0;j++){R(0,j,'k');R(3,j,'k');}R(1,-H-2,'k');R(2,-H-2,'k');R(-1,-1,'k');R(4,-1,'k');R(0,0,'D',4,1);
+   for(let j=1;j<=H;j++){const on=j<=f,tp=j===f;R(1,-j-1,on?(tp?(top&&fr%2?'w':'l'):'l'):'x');R(2,-j-1,on?(tp&&top&&fr%2?'w':'g'):(j===H?'i':'x'));}
+   R(-1,-cp-1,'Y');R(4,-cp-1,'Y');R(5,-cp-1,'y');if(cp>f){R(1,-cp-1,'Y');R(2,-cp-1,'Y');}
+   if(fl&&f>0){const u=1-s.fl/.5,j=Math.max(1,Math.round(u*f));R(1+(j%2),-j-1,'w');}
+   if(top&&(t%2.2)<.25)fxStar(c,x+1.5*P,y-(H+3)*P,P,[1,2,1][Math.min(2,Math.floor((t%2.2)/.09))],'y');c.restore();}},
  shoe:{tick(s,g,dt){if(s.gl>0)s.gl-=dt;},
   back(c,g,s,t){const P=g.P,x=fq(g.L+8*P,P),y=fq(g.top+8*P,P),G=s.gl>0,R=fxPt(c,x,y,P);c.save();c.globalAlpha=s.p;R(0,-6,'d');R(0,-7,'k');
    const pts=[];for(let a=0;a<=Math.PI;a+=.18)pts.push([Math.round(Math.cos(a)*5),Math.round(Math.sin(a)*5)]);const S2=new Set();for(let w=0;w<2;w++)for(const[i,j]of pts)S2.add(i+','+(j+w));for(const k2 of S2){const[i,j]=k2.split(',').map(Number);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(!S2.has((i+a)+','+(j+b)))R(i+a,j+b-2,'k');}for(let j=-3;j<0;j++){for(const sd of[-5,4]){R(sd,j-2,'k');R(sd+1,j-2,'k');}}for(const k2 of S2){const[i,j]=k2.split(',').map(Number);R(i,j-2,G?(j>3?'y':'h'):(j>3?'d':'s'));}for(const sd of[-5,4])for(let j=-3;j<0;j++)R(sd+(sd<0?0:1),j-2,G?'y':'s');for(const[i,j]of[[-4,1],[4,1],[-2,3],[2,3]])R(i,j-2,'k');if(G)fxStar(c,x+5*P,y-4*P,P,2,'y');c.restore();}},
