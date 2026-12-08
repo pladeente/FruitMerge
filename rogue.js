@@ -1111,7 +1111,7 @@ const ACH={
  /* v1.158 Toolshed awards (the user's names and titles) */
  monkey:{n:'Back to Monkey',d:'Win a run after selling a Toolshed locked all your tools.',ti:'Garn Munky Mode',tr:3,on:'jar',t:(R,d)=>d.win&&!!R.tlk},
  illegal:{n:"That's Illegal!",d:'Hold 4 of the same tool.',ti:'Clone',tr:2,on:'buy take',t:R=>R.tl.some(t=>R.tl.filter(o=>o.id===t.id).length>=4),un:'bg.pegs'},
- cream:{n:'C.R.E.A.M',d:'Use Cash Out 4 times between two drops.',ti:'Cash Rules',tr:3,on:'cream',t:()=>true,un:['pf.cream','ss.boom']},
+ cream:{n:'C.R.E.A.M',d:'Use Cash Out 4 times between two drops.',ti:'For the Children',tr:3,on:'cream',t:()=>true,un:['pf.cream','ss.boom']},
  cu3:{n:'Haunted',d:'Clear a jar holding 3 Cursed charms.',ti:'Haunted',tr:3,on:'jar',t:R=>R.ch.filter(c=>CH[c.id].r===5).length>=3},
  cuwin:{n:'Deal with the Devil',d:'Win a run holding a Cursed charm.',ti:'Warlock',tr:3,on:'jar',t:(R,d)=>!!d.win&&R.ch.some(c=>CH[c.id].r===5)},
  cumir:{n:'Seven Years\' Bad Luck',d:'Clear 7 jars in one run holding Cracked Mirror.',ti:'Unlucky',tr:2,on:'jar',t:R=>(R.st.cmirj||0)>=7},
