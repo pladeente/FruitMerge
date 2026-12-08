@@ -3318,6 +3318,19 @@ crate_wood:`
 .NNNNNNNNNN.
 ............`,
 /* v1.147 skip rewards: Rare Find crate, Ambrosia Ticket, Juice Box, Double Up, Seed Sale, Fine Goods */
+crate_curse:`
+.kkkkkkkkkk.
+kPVVVVVVVVPk
+kVVVkkkkVVVk
+kVVkskkdkVVk
+kVVkskkdkVVk
+kVkkkkkkkkVk
+kVkssdddDkVk
+kVksskrdDkVk
+kVksddRdDkVk
+kVkkkkkkkkVk
+kPVVVVVVVVPk
+.kkkkkkkkkk.`,
 crate_rare:`
 .kkkkkkkkkk.
 kyynnnnnnyyk
@@ -6404,6 +6417,11 @@ const AVD={
 '................','..kkk......kkk..','.kbwbk....kbwbk.','.kbbwbk..kbwbbk.','..kbbbkkkkbbbk..','...kkkrkkrkkk...','....krrkkrrk....','.....kDDDDk.....',
 '....kDyDDyDk....','....kDDDDDDk....','....kyDDDDyk....','.....kDDDDk.....','......kkkk......','................','................','................'],
   fr:[{dy:1},{dy:1,o:{1:'................',2:'..kkk......kkk..',3:'.kbwbk....kbwbk.',4:'.kbbbkkkkkkbbbk.'}},{dy:2},{dy:1,o:{1:'................',2:'..kkk......kkk..',3:'.kbwbk....kbwbk.',4:'.kbbbkkkkkkbbbk.'}}]},
+ hexeye:{bg:'#1a0a26',t:180,g:[
+'..V..........P..','..........V.....','.P..............','.....kkkkkk.....','...kkPPPPPPkk...','..kPPPVVVVPPPk..','.kPPPVVkkVVPPPk.','kPPPVVwkkVVVPPPk',
+'kPPPVVVkkVVVPPPk','.kPPPVVkkVVPPPk.','..kPPPVVVVPPPk..','...kkPPPPPPkk...','.....kkkkkk.....','.............V..','...P............','..........k.....'],
+  fr:[{},{o:{0:'.........V......',1:'..P..........V..',2:'......k.........',13:'...V............',14:'.........P......',15:'.k..............'}},{o:{0:'.....P..........',1:'.V..........k...',2:'...........P....',13:'.......V........',14:'.P...........k..',15:'............V...'}},{o:{5:'..kPPPPPPPPPPk..',6:'.kPPPPPPPPPPPPk.',7:'kkkkkkkkkkkkkkkk',8:'kPPPPPPPPPPPPPPk',9:'.kPPPPPPPPPPPPk.',10:'..kPPPPPPPPPPk..'}}]},
+ /* v1.156 Hex Eye: a violet eye in drifting purple and black motes (Full Coven) */
  ghost:{bg:'#2a1a3a',t:220,g:[
 '................','.....kkkkkk.....','....kwwwwwwk....','...kwwwwwwwwk...','..kwwwwwwwwwwk..','..kwwkkwwkkwwk..','..kwwkkwwkkwwk..','..kwwwwwwwwwwk..',
 '..kwwppwwwppwk..','..kwwwwkkwwwwk..','..kwwwwwwwwwwk..','..kwwwwwwwwwwk..','..kwwwwwwwwwwk..','..kwkwwkwwkwwk..','..k.kk.kk.kk.k..','................'],

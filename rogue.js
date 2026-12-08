@@ -536,7 +536,7 @@ const TL={
 };
 /* Crates: pick one thing out of a few, for free. r = charm rarity odds, sd = seed levels in one pick, coin = the coin pick, out = coins for leaving it.
    Bosses drop gold (melon every 4th depth), skipping a jar gives wood, the shop sells wood crates of one kind (CRP = price). */
-const CRT={wood:{n:'Wooden crate',r:[.7,.26,.04],sd:1,coin:5,out:2},rare:{n:'Rare Find',r:[0,0,1],sd:1,coin:5,out:2,sk:1},gold:{n:'Gold crate',r:[.45,.45,.1],sd:2,coin:9,out:3},melon:{n:'Melon crate',r:[0,.65,.3],lg:.05,sd:3,coin:14,out:4}};
+const CRT={wood:{n:'Wooden crate',r:[.7,.26,.04],sd:1,coin:5,out:2},rare:{n:'Rare Find',r:[0,0,1],sd:1,coin:5,out:2,sk:1},curse:{n:'Cursed Crate',r:[0,0,0],sd:1,coin:5,out:2,sk:1},gold:{n:'Gold crate',r:[.45,.45,.1],sd:2,coin:9,out:3},melon:{n:'Melon crate',r:[0,.65,.3],lg:.05,sd:3,coin:14,out:4}};
 const NSL=['stow','phoenix'],CRL=.04,CRO=.2,SHN=5; /* SHN: charms on the shop shelf (v1.43, was 3). The rare chance per slot went from 4% to 2.4% (+1.8% per Good Taste), and to 1.5% (+0.6%) with one rare a visit in v1.150 (the user: rares did not feel rare) */ /* a bought Charm Crate: the chance that a charm inside is a Legendary. lg on a tier is the same chance for that tier's crates. At most one Legendary in a crate */
 /* Editions (v1.43, the user's idea after Balatro's foil and holographic): any charm, Orchard item or tool can come Candied or Juiced, rolled on shop and crate offers.
    The bonus counts on every merge while the item is held and working. p = points, m = Mult, $ = added to the price (and so to the sell value), w = chance per offer */
@@ -632,12 +632,13 @@ const SKR={
  dbl:{n:'Double Up',d:'Doubles your coins right now, up to 20 more.',u:0,w:2},
  seed:{n:'Seed Sale',d:'Your next 3 seeds from the shop are free.',u:3,w:2},
  rare:{n:'Rare Find',d:'Pick 1 of 3 Rare charms right now. 1 in 10 holds a Legendary.',u:0,w:1},
+ curse:{n:'Cursed Crate',d:'Pick 1 of 3 Cursed charms right now.',u:0,w:.5}, /* v1.156 the user: a rare skip reward */
  fine:{n:'Fine Goods',d:'Every charm in the next shop is Uncommon or better, rerolls too.',u:1,w:2},
  boss:{n:'Bigger Haul',d:'The next boss crate offers 2 more choices.',u:1,w:1.5},
  detour:{n:'Detour',d:'This depth\'s boss is drawn again, with new curses.',u:0,w:1.5},
  roll:{n:'Free Rolls',d:'Free shop rerolls.',u:3,x:1}
 },SKT=['amb','juice','fine'],SKL=.1; /* SKT: the shop tickets. SKL: Rare Find's chance of one Legendary in the whole pick */
-const ICN={sk_detour:'bribe',sk_rare:'crate_rare',worms:'mould',frost:'ice',sk_roll:'dice',sk_boss:'crate_gold',sk_drops:'bag',lode:'magnet',boom:'bomb',pet:'cat',rot:'mould',stone:'rock',storm:'whirl',melon:'king',gamble:'dice',twins:'twin'}; /* things that share another icon (icons.js) */
+const ICN={sk_detour:'bribe',sk_rare:'crate_rare',sk_curse:'crate_curse',worms:'mould',frost:'ice',sk_roll:'dice',sk_boss:'crate_gold',sk_drops:'bag',lode:'magnet',boom:'bomb',pet:'cat',rot:'mould',stone:'rock',storm:'whirl',melon:'king',gamble:'dice',twins:'twin'}; /* things that share another icon (icons.js) */
 const icn=id=>ICN[id]||id,skIc=k=>k==='crate'?'crate_wood':icn('sk_'+k),T0=t=>CRT[t].lg||0,T0s=t=>CRT[t].sk||0;
 /* boss rules that may not share a jar (The Orchard Queen's pair, the second rule on Ripeness 8): The Swarm drops only tiny fruit, so it can not sit with a rule that needs or only pays for bigger fruit */
 const CLASH=[['swarm','gamble'],['swarm','prune'],['swarm','collect']],clash=(a,b)=>a!==b&&CLASH.some(p=>p.includes(a)&&p.includes(b));
@@ -815,14 +816,15 @@ const RG={
  /* the skip rewards on offer, drawn ahead per depth so the map can show them (v1.38): R.sr[depth] = [jar 1's pair, jar 2's pair], by weight SKR.w */
  skP:()=>Object.keys(SKR).filter(k=>!SKR[k].x),
  srw(R,d=R.depth){if(!R.sr)R.sr={};if(!Array.isArray((R.sr[d]||[])[0])){const pk=ex=>{const a=RG.skP().filter(k=>!ex.includes(k)),t=a.reduce((n,k)=>n+SKR[k].w,0);let q=rint(1000)/1000*t;for(const k of a)if((q-=SKR[k].w)<0)return k;return a[0];},one=()=>{const a=pk([]);return[a,pk([a])];};R.sr[d]=[one(),one()];}return R.sr[d];},
- skH:(R,k)=>SKR[k].u>0&&R.tg[k]>0, /* held already: a pick that would only refill it is swapped for the next one along */
+ skH:(R,k)=>k==='curse'?!Object.keys(CH).some(id=>CH[id].r===5&&!PF.lk('ch.'+id)&&!R.ch.some(c=>c.id===id)):SKR[k].u>0&&R.tg[k]>0, /* v1.156 a Cursed Crate with nothing left to offer is swapped too */ /* held already: a pick that would only refill it is swapped for the next one along */
  skO(R){const P=RG.skP(),o=[];for(const pre of RG.srw(R)[R.jar]||[]){const i=P.indexOf(pre);for(let n=0;n<P.length;n++){const x=P[(i+n)%P.length];if(!RG.skH(R,x)&&!o.includes(x)){o.push(x);break;}}}return o.length?o:['crate'];}, /* what skipping the current jar offers: the drawn pair, a held one swapped for the next along, so the map and the hub can name them */
  skip(R){if(R.jar>1||RG.jarCfg(R).boss)return false;R.sk=RG.skO(R);R.jar++;R.skn=(R.skn||0)+1;const tn=RG.has(R,'tnote');if(tn)tn.v=+((tn.v||0)+CH.tnote.g).toFixed(2);R.coins+=R.up.road*3;RG.offer(R);R.at='skip';return true;},
  rareC(R){const w=RG.fwW(R,RG.miss(R)),fz=RG.fz(R),ok=k=>!CH[k].fu&&!fz.has(k)&&!CH[k].o&&!CH[k].dev&&!PF.lk('ch.'+k)&&!R.ch.some(c=>c.id===k)&&RG.rq(R,CH[k].req),rs=Object.keys(CH).filter(k=>ok(k)&&CH[k].r===2),lgs=Object.keys(CH).filter(k=>ok(k)&&CH[k].r===4),o=[];
   for(const id of RG.pickW(rs.slice(),Math.min(rs.length,3+R.up.crowbar),w))o.push({k:'ch',id});for(const x of o){const e=edR(R.up.mintc?2:1);if(e)x.e=e;}if(lgs.length&&Math.random()<SKL){const x={k:'ch',id:lgs[rint(lgs.length)],lg:1};if(o.length)o[rint(o.length)]=x;else o.push(x);}return{tier:'rare',then:'hub',kind:null,opts:o};}, /* Rare Find: Rare charms only, one chance (SKL) that one of them is a Legendary */
  skA(R,id){if(id==='detour')RG.bribe(R);else if(id==='dbl')R.coins+=Math.min(20,Math.max(0,R.coins));else R.tg[id]=(R.tg[id]||0)+SKR[id].u;}, /* a skip reward that is not a crate, applied */
- skCr:(R,t)=>t==='rare'?RG.rareC(R):RG.crate(R,'wood','hub'),
- skipTake(R,id){const both=id==='both';if(!R.sk||(both?!RG.has(R,'hpass'):!R.sk.includes(id)))return false;const a=both?R.sk.slice():[id],cr=[];R.sk=null;R.at='hub';for(const k of a){if(k==='crate')cr.push('wood');else if(k==='rare')cr.push('rare');else RG.skA(R,k);}if(cr.length){R.crate=RG.skCr(R,cr[0]);R.crq=cr[1]||null;R.at='crate';}return true;}, /* v1.147 Hall Pass: 'both' takes every ticket; a second crate waits in R.crq and opens when the first is closed */
+ curC(R){const ok=k=>CH[k].r===5&&!PF.lk('ch.'+k)&&!R.ch.some(c=>c.id===k),cs=Object.keys(CH).filter(ok),o=[];for(const id of RG.pickW(cs.slice(),Math.min(cs.length,3+R.up.crowbar),()=>1))o.push({k:'ch',id});return{tier:'curse',then:'hub',kind:null,opts:o};}, /* v1.156 Cursed Crate: 3 Cursed charms you do not hold */
+ skCr:(R,t)=>t==='rare'?RG.rareC(R):t==='curse'?RG.curC(R):RG.crate(R,'wood','hub'),
+ skipTake(R,id){const both=id==='both';if(!R.sk||(both?!RG.has(R,'hpass'):!R.sk.includes(id)))return false;const a=both?R.sk.slice():[id],cr=[];R.sk=null;R.at='hub';for(const k of a){if(k==='crate')cr.push('wood');else if(k==='rare'||k==='curse')cr.push(k);else RG.skA(R,k);}if(cr.length){R.crate=RG.skCr(R,cr[0]);R.crq=cr[1]||null;R.at='crate';}return true;}, /* v1.147 Hall Pass: 'both' takes every ticket; a second crate waits in R.crq and opens when the first is closed */
  sv:(R,o,tl)=>{const c=(tl?TL:CH)[o.id].c+ed$(o.e),v=tl?RG.sellV(R,c):RG.sellV(R,c,CH[o.id].r);return o.pd!=null&&v>Math.floor(c/2)?Math.max(Math.floor(c/2),Math.min(v,o.pd)):v;}, /* sell value of an owned item, edition included. v1.144.7: a full-price sell (Haggler, Legendary) never pays more than the item cost (o.pd), so a Sale Rack or Coupon buy cannot be sold at a profit */
  se:(R,k,i)=>R.shop&&R.shop.ed&&R.shop.ed[k+i]||'', /* the edition of shop offer k (ch, or, tl) at i */
  pr:(R,k,i)=>{const id=R.shop[k][i],S=R.shop;if(R.wwA)return 0;if(S.lp&&S.lp.key===k+i)return S.lp.p;const p=RG.cost(R,(k==='tl'?TL:CH)[id].c+(S.fe&&S.fe[k+i]?0:ed$(RG.se(R,k,i))));return S.sale===k+i?Math.ceil(p/2):p;}, /* v1.137: Wishing Well armed, Layaway's held price, Sale Rack's half price */
@@ -858,7 +860,7 @@ const COS={
  fs:{mutant:{n:'Mutant',r:['#0f2a12','#2f8a1f','#8fe04a','#efffc0']},gold:{n:'Solid Gold',r:['#3d2400','#b87400','#ffc61a','#fff8d0']},rot:{n:'Past It',r:['#241a12','#6b5230','#b59a62','#efe2b8']},mono:{n:'Black and White',r:['#16101f','#6b6572','#c9c3d4','#ffffff'],k:'film',a:1}},
  ss:{chip:{n:'Chiptune'},mar:{n:'Marimba'},wood:{n:'Wood Block'}},
  /* v1.60 profile pictures: art in AVD (icons.js), shown on profile cards and friends lists, published as pub.av */
- pf:{scroll:{n:'Contract'},pear:{n:'Sad Pear'},rock:{n:'Grumpy Rock'},crown:{n:'Crown'},owl:{n:'Night Owl',a:1},fly:{n:'Fruit Fly',a:1},bfly:{n:'Butterfly',a:1},moon:{n:'Blue Moon',a:1},ghost:{n:'Ghost',a:1},gmel:{n:'Golden Melon',a:1},oni:{n:'Oni Mask',a:1},rstar:{n:'Rock Star',a:1},ticket:{n:'Skip Ticket',a:1},balloon:{n:'Balloon'},wgl:{n:'Wraithglass'},puf:{n:'Puffball'},regg:{n:'Rotten Egg'},blz:{n:'Bramble Lizard'},glass:{n:'Glass Fruit'},ovr:{n:'Overripe'},cham:{n:'Chameleon'},thorn:{n:'Bramble'},pod:{n:'Seedpod'},yolk:{n:'Double Yolk'}}
+ pf:{scroll:{n:'Contract'},pear:{n:'Sad Pear'},rock:{n:'Grumpy Rock'},crown:{n:'Crown'},owl:{n:'Night Owl',a:1},fly:{n:'Fruit Fly',a:1},bfly:{n:'Butterfly',a:1},moon:{n:'Blue Moon',a:1},ghost:{n:'Ghost',a:1},gmel:{n:'Golden Melon',a:1},hexeye:{n:'Hex Eye',a:1},oni:{n:'Oni Mask',a:1},rstar:{n:'Rock Star',a:1},ticket:{n:'Skip Ticket',a:1},balloon:{n:'Balloon'},wgl:{n:'Wraithglass'},puf:{n:'Puffball'},regg:{n:'Rotten Egg'},blz:{n:'Bramble Lizard'},glass:{n:'Glass Fruit'},ovr:{n:'Overripe'},cham:{n:'Chameleon'},thorn:{n:'Bramble'},pod:{n:'Seedpod'},yolk:{n:'Double Yolk'}}
 };
 const COSK={jk:'jar skin',bg:'background',fs:'fruit skin',ss:'sound set',pf:'profile picture'};for(const k in COS)for(const id in COS[k])COS[k][id].id=id;
 
@@ -897,13 +899,13 @@ function rgEv(R,n,d={}){if(!R||R.dev)return;if(!PF.d)PF.load();const rs=R.st||(R
  if(n==='run')PF.inc('runs');
  else if(n==='start'){R.jst={};}
  else if(n==='drop'){inc('drops');if(d.rt)inc('rdrops');if(VSPS.has(d.sp)){inc('vdrops');inc('vd.'+d.sp);}else if(DVP[d.sp]){inc('vdrops');inc('dvd');inc('dv.'+d.sp);for(const q of DVP[d.sp])inc('vd.'+q);}} /* v1.149 a double counts as a drop of each of its two variants too */ /* v1.148 variant drops, per variant (lifetime, run and jar), for the variant awards */
- else if(n==='merge'){inc('merges');if(d.trick)inc('tricks');if(d.wd)inc('wilds');inc('made.'+d.l);if(d.l>0)inc('fam.'+FAM[d.l-1]);if(d.bull)inc('bulls');top('bestMerge',d.p);top('bestMult',+d.m.toFixed(2));top('bestFruit',d.l);top('bestCombo',d.combo);if(R.jst){if(!(R.jst.bm>=d.p))R.jst.bm=d.p;if(!(R.jst.bc>=d.combo))R.jst.bc=d.combo;}}
+ else if(n==='merge'){inc('merges');if(d.dk)inc('dkm');if(d.th)inc('thm');if(d.trick)inc('tricks');if(d.wd)inc('wilds');inc('made.'+d.l);if(d.l>0)inc('fam.'+FAM[d.l-1]);if(d.bull)inc('bulls');top('bestMerge',d.p);top('bestMult',+d.m.toFixed(2));top('bestFruit',d.l);top('bestCombo',d.combo);if(R.jst){if(!(R.jst.bm>=d.p))R.jst.bm=d.p;if(!(R.jst.bc>=d.combo))R.jst.bc=d.combo;}}
  else if(n==='tool'){inc('tools');inc('tool.'+d.id);}
  else if(n==='kill')inc('kills',d.n);
  else if(n==='net')inc('nets');
  else if(n==='gold'){inc('golds');if(d.c)inc('goldc',d.c);}
  else if(n==='melons')inc('melons2');
- else if(n==='jar'){inc('jars');for(const c of R.ch)if(PLK[c.id])RG.pxp(R,c,1);for(const c of [...R.ch,...(R.or||[]),...R.tl])if(c&&c.id)PF.inc('hj.'+c.id); /* v1.146: jars cleared holding each item, for the Almanac's Stats tab */top('bestDepth',d.depth);top('bestJar',d.score);if(d.boss){inc('bosses');PF.inc('boss.'+d.boss+'.win');}if(d.win){PF.inc('wins');const j=R.jarId||'classic';PF.d.stakes[j]=Math.max(PF.d.stakes[j]||0,R.stake||1);PF.dirty=1;}}
+ else if(n==='jar'){inc('jars');if(RG.has(R,'cmir'))inc('cmirj');for(const c of R.ch)if(PLK[c.id])RG.pxp(R,c,1);for(const c of [...R.ch,...(R.or||[]),...R.tl])if(c&&c.id)PF.inc('hj.'+c.id); /* v1.146: jars cleared holding each item, for the Almanac's Stats tab */top('bestDepth',d.depth);top('bestJar',d.score);if(d.boss){inc('bosses');PF.inc('boss.'+d.boss+'.win');}if(d.win){PF.inc('wins');const j=R.jarId||'classic';PF.d.stakes[j]=Math.max(PF.d.stakes[j]||0,R.stake||1);PF.dirty=1;}}
  else if(n==='end'){PF.inc('end.'+d.why);if(d.why!=='win'&&d.why!=='quit'&&d.boss)PF.inc('boss.'+d.boss+'.loss');PF.max('bestScore',R.total);top('bestCoins',R.coins);}
  else if(n==='buy'){inc('buys');PF.inc((d.k||'ch')+'.'+d.id+'.buy');}
  else if(n==='sell'){inc('sells');if(R.jst&&(d.k||'ch')==='ch')R.jst['sold.'+d.id]=1;}
@@ -1098,6 +1100,18 @@ const ACH={
  skhold:{n:'Pocketful',d:'Hold 3 skip rewards at once.',ti:'Pack Rat',tr:2,on:'tag',t:R=>Object.keys(R.tg).filter(k=>SKR[k]&&!SKR[k].x).length>=3},
  sk5:{n:'Truant',d:'Skip 5 jars in one run.',ti:'Truant',tr:2,on:'skip',t:R=>(R.st.skips||0)>=5,un:'ch.tnote'},
  sklg:{n:'Lucky Find',d:'Take a Legendary from a Rare Find.',ti:'Fortune Seeker',tr:3,on:'take',t:(R,d)=>!!(d.lg&&d.tier==='rare')},
+ /* v1.156 Cursed charm awards (the user's go of 8 Dec; the charms stay open) */
+ cu1:{n:'Hexed',d:'Buy a Cursed charm.',ti:'Hexed',tr:1,on:'buy',t:(R,d)=>!!(CH[d.id]&&CH[d.id].r===5)},
+ cucr:{n:'Bad Omen',d:'Take a charm from a Cursed Crate.',ti:'Omen',tr:2,on:'take',t:(R,d)=>d.tier==='curse'&&d.k==='ch'},
+ cu3:{n:'Haunted',d:'Clear a jar holding 3 Cursed charms.',ti:'Haunted',tr:3,on:'jar',t:R=>R.ch.filter(c=>CH[c.id].r===5).length>=3},
+ cuwin:{n:'Deal with the Devil',d:'Win a run holding a Cursed charm.',ti:'Warlock',tr:3,on:'jar',t:(R,d)=>!!d.win&&R.ch.some(c=>CH[c.id].r===5)},
+ cumir:{n:'Seven Years\' Bad Luck',d:'Clear 7 jars in one run holding Cracked Mirror.',ti:'Unlucky',tr:2,on:'jar',t:R=>(R.st.cmirj||0)>=7},
+ cupact:{n:'Ironclad',d:'Clear a jar holding Iron Pact and 4 tools.',ti:'Ironclad',tr:2,on:'jar',t:R=>!!RG.has(R,'ipact')&&R.tl.length>=4},
+ cudark:{n:'Night Vision',d:'Make 20 merges in the dark in one jar holding Lights Out.',ti:'Nocturnal',tr:2,on:'merge',t:R=>!!RG.has(R,'lout')&&(R.jst.dkm||0)>=20},
+ cufool:{n:'The Fool',d:'Merge 5 Wildcards in one jar holding Tarot Deck.',ti:'The Fool',tr:2,on:'merge',t:R=>!!RG.has(R,'tarot')&&(R.jst.wilds||0)>=5},
+ cucook:{n:'Boiling Point',d:'Make 10 merges in the top half of the jar in one jar holding Pressure Cooker.',ti:'Hothead',tr:2,on:'merge',t:R=>!!RG.has(R,'pcook')&&(R.jst.thm||0)>=10},
+ custone:{n:'Stone Cold',d:'Have 8 rocks in the jar at once holding Heart of Stone.',ti:'Stone Cold',tr:2,on:'merge',t:(R,d)=>!!RG.has(R,'hstone')&&(d.rk||0)>=8},
+ cuall:{n:'Full Coven',d:'Clear a jar holding each Cursed charm (over all your runs).',ti:'Coven',tr:3,on:'jar',t:(R,d,S)=>['cmir','ipact','lout','tarot','pcook','hstone'].every(k=>(S['hj.'+k]||0)>0),un:'pf.hexeye'},
  skall:{n:'Ticket Collector',d:'Take every skip reward at least once (over all your runs).',ti:'Ticket Collector',tr:2,of:9,pg:S=>RG.skP().filter(k=>S['tag.'+k]>0).length,on:'run tag',t:(R,d,S)=>RG.skP().every(k=>S['tag.'+k]>0)},
  sk50:{n:'Playing Hooky',d:'Skip 50 jars (over all your runs).',ti:'Hooky Player',tr:2,lh:1,of:50,pg:S=>S.skips||0,on:'run skip',t:(R,d,S)=>(S.skips||0)>=50},
  sk250:{n:'Absent Without Leave',d:'Skip 250 jars (over all your runs).',ti:'Absentee',tr:3,lh:1,of:250,pg:S=>S.skips||0,on:'run skip',t:(R,d,S)=>(S.skips||0)>=250},

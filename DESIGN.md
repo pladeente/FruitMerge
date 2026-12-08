@@ -1367,4 +1367,4 @@ The user: legendary rarity but sold in the shop as "Cursed Item", powerful enoug
 | Pressure Cooker | ×3 in the top half | The Lid (line 14% lower) | the stone hand minion |
 | Heart of Stone | ×1.2 per rock in the jar | The Quarry (every 5th drop a rock) | a stone heart lit per rock, and the miner |
 
-Replaced in the list: Honey Trap (Syrup, the user: not punishing enough) by Lights Out. Renamed: Geode (an Uncommon already) to Heart of Stone, Hot Air (an award) to Pressure Cooker. Not measured with the run bot yet (it never buys rarity 5).
+Replaced in the list: Honey Trap (Syrup, the user: not punishing enough) by Lights Out. Renamed: Geode (an Uncommon already) to Heart of Stone, Hot Air (an award) to Pressure Cooker. Not measured with the run bot yet (it never buys rarity 5). v1.156: the Cursed Crate skip reward (3 Cursed charms) and 11 awards with titles (Hexed, Omen, Haunted, Warlock, Unlucky, Ironclad, Nocturnal, The Fool, Hothead, Stone Cold, Coven) and the Hex Eye picture; the charms stay open (the user: rerolls make them commoner than 1 in 20 shops, and a dry run is fine).
