@@ -23,7 +23,7 @@ if(/[?&]dev\b/.test(location.search))(function(){
   if(a==='runs'){if(G.state!=='menu')return say('From the menu only.');teleView();return say('Run data loaded from /runs.');}if(a==='code'){if(G.state!=='menu')return say('From the menu only.');codeMk();return say('Make a code: title, rarity, uses.');}
   if(a==='pfx'){PF.d=PF.blank();PF.dirty=1;PF.save();lookSync();return say('Profile reset.');}
   if(a==='pfu'){for(const k in LOCK)PF.d.unlocked[k]=PF.d.unlocked[k]||Date.now();PF.dirty=1;PF.save();return say('Everything unlocked. Awards are not marked as earned.');}
-  if(a==='new'){const R=RG.new(v('#dvA'),clampN(+v('#dvK2')||1,1,8));R.dev=1;rgStart(R);return say('Dev run started.');}
+  if(a==='new'){{const f=RG.free();if(f>=0)RSL=f;}const R=RG.new(v('#dvA'),clampN(+v('#dvK2')||1,1,8));R.dev=1;rgStart(R);return say('Dev run started.');}
   if(!RUN)return say('Start a Rogue run first.');
   if(a==='win'){if(G.state!=='play')return say('Only while a jar is being played.');RUN.dev=1;G.g.cheat();return say('Target filled.');}
   if(a==='coins'){RUN.dev=1;RUN.coins+=20;if(idle)redraw();return say('+20 coins.');}

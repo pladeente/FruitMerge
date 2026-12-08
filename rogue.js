@@ -643,13 +643,17 @@ const RG={
  stakeMax:(jar='classic')=>Math.min(STAKES.length,1+((PF.d||PF.load()).stakes[jar]||0)), /* per jar: one above the best Ripeness won with that jar */
  fin(){const f=Object.keys(BOSS).filter(k=>BOSS[k].fin);return f[rint(f.length)];},
  /* a saved run that this version can load, or null */
- saved(){const sv=store.get('run',null);if(sv&&{piggy:1,tall:1,wide:1}[sv.jarId])sv.jarId='classic'; /* v1.124: the Piggy, Deep and Charm jars are gone, their runs carry on as Classic */if(sv&&sv.v===9){sv.ct=null;sv.sk=null;sv.tg={};sv.v=10;} /* v9 to v10: contracts and skip rewards, nothing else moved */
+ slk:s=>s==='d'?'rund':s?'run'+s:'run', /* v1.153 run slots: 0 to 3 are the four run slots (0 keeps the old 'run' key), 'd' the daily run. RSL (rogue-ui.js) is the slot being played, a daily run always saves to 'd' */
+ mig(){if(store.get('rsm',0))return;const r=store.get('run',null);if(r&&r.dly&&!store.get('rund',null)){store.set('rund',r);store.set('run',null);}store.set('rsm',1);}, /* a daily run saved before slots moves to its own slot */
+ last(d){let b=-1,bt=-1;for(const i of d?[0,1,2,3,'d']:[0,1,2,3]){const r=store.get(RG.slk(i),null);if(r&&(r.lt||0)>bt){bt=r.lt||0;b=i;}}return b===-1?0:b;}, /* the slot played most recently (lt, set on every save) */
+ free(){for(let i=0;i<4;i++)if(!RG.saved(i))return i;return -1;},
+ saved(s){RG.mig();if(s==null)s=RG.last();const K=RG.slk(s),sv=store.get(K,null);if(sv&&{piggy:1,tall:1,wide:1}[sv.jarId])sv.jarId='classic'; /* v1.124: the Piggy, Deep and Charm jars are gone, their runs carry on as Classic */if(sv&&sv.v===9){sv.ct=null;sv.sk=null;sv.tg={};sv.v=10;} /* v9 to v10: contracts and skip rewards, nothing else moved */
   if(sv&&sv.v===10){sv.or=[];sv.ch=sv.ch.filter(c=>{if(!CH[c.id]||!CH[c.id].o)return true;if(sv.or.length<OS0)sv.or.push(c);else sv.coins+=Math.max(1,Math.floor(CH[c.id].c/2));return false;});sv.v=11;} /* v10 to v11: the Orchard row. Lodestone, Rich Soil and Prospector move from the charm slots to it, any past its 2 slots are sold */
   if(sv&&sv.v===11){const i=sv.ch.findIndex(c=>c.id==='sling');if(i>=0){sv.ch.splice(i,1);if(sv.tl.length<RG.ts(sv))sv.tl.push({id:'sling',c:TL.sling.ch});else sv.coins+=3;}sv.v=12;} /* v11 to v12: Slingshot became a tool. With no free tool slot it is sold */
   if(sv&&sv.v===12){const T=sv.tg||{};for(const k of['pay','drops'])if(T[k]){sv.coins+=3;delete T[k];}sv.sr={};if(sv.sk){sv.sk=sv.sk.filter(k=>SKR[k]&&!SKR[k].x);if(!sv.sk.length)sv.sk=['crate'];}sv.v=13;} /* v12 to v13: skip rewards reworked. Double Pay and Extra Drops held are paid out as 3 coins each, the drawn pairs are drawn again */
   if(sv&&!sv.fw)sv.fw={}; /* v1.35: the fusion weight counters, filled in place */
   if(sv&&sv.up)for(const k in UPG)if(sv.up[k]==null)sv.up[k]=0; /* upgrades added since the run was saved start at 0, no version bump needed for those */
-  if(sv&&sv.v!==RV){store.set('run',null);return null;}if(sv)RG.heal(sv);return sv;},
+  if(sv&&sv.v!==RV){store.set(K,null);return null;}if(sv)RG.heal(sv);return sv;},
  /* v1.143.2: drops empty or unknown entries from the charm, Orchard and tool rows (a hole in R.ch counted as a slot, so the shop offered Swap with a slot free, and once saved it became null and Continue showed no screen) */
  heal(R){const ok=(L,D)=>Array.isArray(L)?L.filter(c=>c&&typeof c==='object'&&D[c.id]):[];R.ch=ok(R.ch,CH);R.or=ok(R.or,CH);R.tl=ok(R.tl,TL);const T=R.tg=R.tg&&typeof R.tg==='object'?R.tg:{};if(T.r){T.roll=(T.roll||0)+T.r;}for(const k in T)if(!SKR[k]||!(T[k]>0||SKR[k].u===0))delete T[k];return R;},
  /* the run's copy of a charm, if it holds one that is working (The Thief switches off the first R.off charms) */

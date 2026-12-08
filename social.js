@@ -18,7 +18,7 @@ const ONW=150000,TS={'.sv':'timestamp'},nowS=()=>Date.now()+(G.sto||0),pMode=()=
  pItP=s=>String(s||'').split(',').map(x=>{const [id,e,v]=x.split('|');return {id,e:ED[e]?e:'',v:+v||0};}).filter(o=>CH[o.id]||TL[o.id]);
 /* pRun: a run as it is published; lr (v1.144.5) = the last finished run, kept in store lrun by rgEnd with w (win, over, drops, quit) and at, published only for the account that played it */
 function pRun(R){const o={j:String(R.jarId).slice(0,8),k:R.stake||1,d:R.depth||1,a:R.jar||0,s:Math.round(R.total||0),ch:pIds(R.ch),or:pIds(R.or),tl:pIds(R.tl)};if(R.dly)o.y=R.dly;return o;}
-function pubRun(){const R=store.get('run',null);return !R||R.dev||!R.jarId?null:pRun(R);}
+function pubRun(){const R=store.get(RG.slk(RG.last(1)),null);return !R||R.dev||!R.jarId?null:pRun(R);}
 function pubLr(){const l=store.get('lrun',null);if(!l||!AU||l.u!==AU.uid||!l.r)return null;return {...l.r,w:String(l.w||'').slice(0,6),at:+l.at||0};}
 function pubV(){const S=(PF.d||PF.load()).stats,st=pstSel(),ti=curTitle(),o={n:AU.name,st:st.join(','),v:Object.fromEntries(st.map(k=>[k,PST[k][1](S)])),b:{c:scB('classic'),w:scB('wild'),r:scBR()},t:TS,on:TS,m:pMode()},r=pubRun();if(ti)o.ti=ti;if(r)o.run=r;const l=pubLr();if(l)o.lr=l;if(LK.pf)o.av=LK.pf.id;return o;}
 /* a refused PUT (database rules older than on, m, run) falls back to the v1.53 fields */
