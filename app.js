@@ -130,6 +130,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.157.2',d:'8 Dec 2026',t:'Picking popup',i:['Pick Your Own now always opens its popup the moment you get a choice. Tapping the Pick box opens it too.','The Pick Your Own setting is gone.']},
  {v:'1.157.1',d:'8 Dec 2026',t:'Picking fix',i:['Pick Your Own no longer opens its popup after your last drop of a jar.']},
  {v:'1.157',d:'8 Dec 2026',t:'Glowing fruit',i:['Glowing fruit now glow in the dark.']},
  {v:'1.156',d:'8 Dec 2026',t:'Cursed Crate',i:['A new skip reward, very rare: the Cursed Crate.','11 new awards for Cursed charms, with new titles and a new profile picture.']},
