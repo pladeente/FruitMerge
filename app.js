@@ -130,6 +130,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.157',d:'8 Dec 2026',t:'Glowing fruit',i:['Glowing fruit now glow in the dark.']},
  {v:'1.156',d:'8 Dec 2026',t:'Cursed Crate',i:['A new skip reward, very rare: the Cursed Crate.','11 new awards for Cursed charms, with new titles and a new profile picture.']},
  {v:'1.155',d:'8 Dec 2026',t:'Cursed charms',i:['A new kind of charm turns up in the shop, very rarely: Cursed. Six of them: Cracked Mirror, Iron Pact, Lights Out, Tarot Deck, Pressure Cooker and Heart of Stone.','Each one is strong and carries a curse. They sell for nothing.','A boss\'s servants no longer crowd each other on the rim.']},
  {v:'1.154',d:'8 Dec 2026',t:'Two new jars',i:['New jars: the Hardcore Jar and the Random Jar. Each one opens with an award.','6 new awards.']},
