@@ -127,10 +127,7 @@ function drawBrit(c,f,x,y,r,t){const l=f.l!=null?f.l:3,sp=SPR[l],q=sp?r*(ARS[l]|
   const T0=f.seed?.5:((t+(f.x||0)*.013)%2.6),up=T0<.25?T0/.25:T0<1.4?1:T0<1.65?1-(T0-1.4)/.25:0;if(up>0){const g=Math.max(P,r/9),H=Math.round(up*3)/3,cx=ox+(hi+m+1)*P,cy=oy+(hj+m+.5)*P-H*4*g,an=Math.floor(t*6)%2&&!f.seed;
    const G=['k...k','.k.k.',an?'..k..':'.kk..','.kpk.','kphpk','kpppk'];c.save();c.beginPath();c.rect(cx-4*g,cy-6*g,8*g,6*g+H*4*g+.5*g);c.clip();G.forEach((row,j)=>{for(let i=0;i<5;i++){const ch=row[i];if(ch==='.')continue;c.fillStyle=ch==='k'?'#2a1608':ch==='h'?'#a0521e':'#f2deb0';c.fillRect(Math.round(cx+(i-2.5)*g),Math.round(cy+(j-2)*g),Math.ceil(g),Math.ceil(g));}});c.restore();}}
  c.restore();}
-/* v1.149 the double-variant mark: two linked gems in the two variants' colours over the fruit's shoulder; the first goes hollow once it is used up (s2 null) */
-function dvMark(c,x,y,r,t,dv,s2){const V=DVP[dv];if(!V)return;const g=Math.max(2,Math.round(r/10)),b=RMO?0:Math.floor(t*4)%4===0?-1:0,X=Math.round(x+r*.62),Y=Math.round(y-r*.95)+b*g,K='#2a1a3a',dn=s2===null,
- gem=(cx,col,ho)=>{const P=(i,j,k)=>{c.fillStyle=k;c.fillRect(cx+i*g,Y+j*g,g,g);};for(const[i,j]of[[0,-2],[-1,-1],[1,-1],[-2,0],[2,0],[-1,1],[1,1],[0,2]])P(i,j,K);for(const[i,j]of[[0,-1],[-1,0],[0,0],[1,0],[0,1]])P(i,j,ho?(i||j?'#5f5a6b':K):(i<0||j<0?'#ffffff':col));};
- c.save();c.fillStyle=K;c.fillRect(X-g,Y,2*g,g);gem(X-3*g,SPC[V[0]],dn);gem(X+3*g,SPC[V[1]],0);c.restore();}
+const vMx=(a,b,u)=>{const p=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),A=p(a),B=p(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*u).toString(16).padStart(2,'0')).join('');}; /* v1.149 mixes two #rrggbb colours (looks drawn in the fruit's own colours) */
 /* v1.134 fruit variant looks, drawn on the fruit sprite's own pixel grid (cells of P, centred on the fruit). Held fruit come with seed 1 and no x */
 const VGC=new Map(),VLOOK={ghost:1,balloon:1,glass:1,ovr:1,cham:1,thorn:1,pod:1,yolk:1};
 function drawVar(c,f,x,y,r,t,v){const sp=v||f.sp,l=f.l!=null?f.l:3,sa=SPR[l],q=sa?r*(ARS[l]||1):r,P0=sa?2*q/ARW[l]:Math.max(2,r/8),P=P0*Math.max(1,Math.round(r/P0/9)),R=r/P,Ri=Math.round(R),ht=f.x==null,
@@ -155,7 +152,10 @@ function drawVar(c,f,x,y,r,t,v){const sp=v||f.sp,l=f.l!=null?f.l:3,sa=SPR[l],q=s
 }
  else if(sp==='thorn'){const N=Math.max(6,Math.min(10,Math.round(R*1.1))),sp0=(f.seed||0);for(let k=0;k<N;k++){const a=k/N*6.283+sp0,ca=Math.cos(a),sa2=Math.sin(a),pts=[];for(let u=0;u<=2;u++)pts.push([Math.round(ca*(R-.3+u)),Math.round(sa2*(R-.3+u))]);
    for(const[i,j]of pts)for(const[di,dj]of[[1,0],[-1,0],[0,1],[0,-1]])C(i+di,j+dj,'#1d2a0c');pts.forEach(([i,j],u)=>C(i,j,u===2?'#d8e8a0':u===1?'#6f9a2c':'#3f6a16'));}}
- else if(sp==='pod'){const h=Math.round(R*.78);for(let j=-h;j<=h;j++){const w=Math.round(Math.cos(j/h*1.45)*R*.13);for(let i=-w-1;i<=w+1;i++){if(!ins(i,j))continue;const e=Math.abs(i)===w+1;C(i,j,e?(i<0?'#7bc950':'#38862a'):'#3a200c');}if(w>=1&&Math.abs(j)<h-1&&(j%3+3)%3===0){C(0,j,'#f2deb0');if(w>=2){C(-1,j+1,'#c9a86a');C(1,j+1,'#f2deb0');}}}C(0,-h-1,'#4f7a1f');C(1,-h-2,'#4f7a1f');C(2,-h-2,'#7bc950');}
+ else if(sp==='pod'){const Q=P0,Rq=r/Q,iq=(i,j)=>i*i+j*j<=(Rq-.8)*(Rq-.8),D=(i,j,col)=>{if(!iq(i,j))return;const a=Math.round(x+(i-.5)*Q),b=Math.round(y+(j-.5)*Q),a2=Math.round(x+(i+.5)*Q),b2=Math.round(y+(j+.5)*Q);c.fillStyle=col;c.fillRect(a,b,Math.max(1,a2-a),Math.max(1,b2-b));}, /* v1.149 (the user: it looked pasted on) drawn on the fruit sprite's own grid: the fruit's skin splits along a seam that curves round it like a meridian, in the fruit's own colours, open in the middle on a row of seeds */
+  fc=f.gold?'#ffd43b':(FRUIT[l]||FRUIT[3])[0],dk=vMx(fc,'#2a1608',.62),md=vMx(fc,'#2a1608',.34),sh=vMx(fc,'#2a1608',.16),lt=vMx(fc,'#ffffff',.5),h=Math.round(Rq*.8),op=Math.max(2,Math.round(h*.62)),wm=Math.max(1,Math.round(Rq*.11)),sx=j=>Math.round(Math.sqrt(Math.max(0,Rq*Rq-j*j))*.3),ww=a=>a<op?Math.max(1,Math.round(wm*Math.sqrt(1-(a/op)**2)+.3)):0;
+  for(let j=-h;j<=h;j++){const i0=sx(j),w=ww(Math.abs(j));if(!w){D(i0,j,dk);D(i0+1,j,sh);continue;}D(i0-w-1,j,lt);D(i0+w+1,j,md);D(i0+w+2,j,sh);for(let q=-w;q<=w;q++)D(i0+q,j,q===-w?dk:'#3a200c');}
+  for(let j=-op+2;j<=op-2;j+=Math.max(3,2*wm+1)){const i0=sx(j),w=ww(Math.abs(j))-1;if(w<2){D(i0,j,'#fff6d0');D(i0,j+1,'#e8d8a0');D(i0+(w?1:0),j+1,'#c9a86a');if(w)D(i0+1,j,'#f2e6b8');continue;}for(let k=-w;k<=w;k++)for(let q=-w;q<=w;q++)if(q*q+k*k<=(w+.3)*(w+.3))D(i0+q,j+k,q+k<-w*.6?'#fff6d0':q+k>w*.6?'#c9a86a':'#f2e6b8');}}
  else if(sp==='yolk'){const top=-Ri;for(const d of[-1,1]){for(let k=0;k<3;k++)C(d*(1+Math.floor(k/2)),top-k,k?'#6e4420':'#3a200c');C(d*3,top-3,'#7bc950');C(d*3,top-2,'#38862a');}
   const sk=RMO?99:Math.round(((t*1.2+ph)%2)*R*2-R);for(let j=-Ri+1;j<Ri;j++){if(!ins(0,j))continue;C(0,j,j===sk?'#ffffff':(j&1)?'#e09600ee':'#ffd43bee');if(ins(1,j))C(1,j,j===sk?'#fff6b8':'#e0960099');if(ins(-1,j))C(-1,j,'#fff1a866');}}
  c.restore();}
@@ -171,8 +171,8 @@ else if(sp==='glow'){const g=.35+.25*Math.sin(t*4);c.fillStyle=`rgba(255,230,90,
 else if(sp==='slip'){c.strokeStyle='#4cc9f0';c.lineWidth=2.5;c.setLineDash([6,5]);c.lineDashOffset=-t*40;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.setLineDash([]);c.lineDashOffset=0;dot(c,x+r*1.1,y-r*.2,r*.1+1,'#4cc9f0');dot(c,x-r*1.12,y+r*.25,r*.08+1,'#4cc9f0');}
  else if(sp==='magnet'){const p=(t*1.2)%1;c.strokeStyle=`rgba(142,68,236,${(1-p)*.7})`;c.lineWidth=2;c.beginPath();c.arc(x,y,r*(1+p*1.6),0,7);c.stroke();const m=r*.3+2,my=y-r-m*.5;c.lineCap='butt';c.lineWidth=m*.6;c.strokeStyle='#e63946';c.beginPath();c.arc(x,my,m,Math.PI,0);c.stroke();c.strokeStyle='#d8d8e0';c.beginPath();c.moveTo(x-m,my);c.lineTo(x-m,my+m*.65);c.moveTo(x+m,my);c.lineTo(x+m,my+m*.65);c.stroke();c.lineCap='round';}
  else if(sp==='bomb'){const lit=f.fuse!=null,fx=x+r*.55,fy=y-r*1.18;c.strokeStyle='#3b2346';c.lineWidth=Math.max(2,r*.1);c.beginPath();c.moveTo(x+r*.15,y-r*.9);c.quadraticCurveTo(x+r*.15,y-r*1.25,fx,fy);c.stroke();const fl=lit?(Math.sin(t*40)>0?1:.6):.55;dot(c,fx,fy,r*.17*fl+2,lit?'#ffb703':'#ff8c42');if(lit)dot(c,fx,fy,r*.08+1,'#fff');const pul=lit?(.55+.45*Math.sin(t*28)):(.35+.2*Math.sin(t*5));c.strokeStyle=`rgba(230,57,70,${pul})`;c.lineWidth=3;c.beginPath();c.arc(x,y,r+2,0,7);c.stroke();}
- else if(typeof DVP!=='undefined'&&DVP[sp]){drawVar(c,f,x,y,r,t,DVP[sp][1]);drawVar(c,f,x,y,r,t,DVP[sp][0]);dvMark(c,x,y,r,t,sp);} /* v1.149 a double variant in Next or the hand: both looks */
- else if(VLOOK[sp]){if(f.sp2)drawVar(c,f,x,y,r,t,f.sp2);drawVar(c,f,x,y,r,t);if(f.dv)dvMark(c,x,y,r,t,f.dv,f.sp2);}
+ else if(typeof DVP!=='undefined'&&DVP[sp]){drawVar(c,f,x,y,r,t,DVP[sp][1]);drawVar(c,f,x,y,r,t,DVP[sp][0]);} /* v1.149 a double variant in Next or the hand: both looks */
+ else if(VLOOK[sp]){if(f.sp2)drawVar(c,f,x,y,r,t,f.sp2);drawVar(c,f,x,y,r,t);}
  if(sp==='ice'||f.frz>0)drawIce(c,x,y,r,f);}
 
 /* ---------- looks: jar skins, backgrounds, fruit skins and sound sets (COS in rogue.js). Cosmetic only ---------- */
