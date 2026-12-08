@@ -130,6 +130,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.158.1',d:'8 Dec 2026',t:'Run report',i:['A run report for balance testing, on the testing account only.']},
  {v:'1.158',d:'8 Dec 2026',t:'Toolshed',i:['New charms: Toolshed, Toolshed II and Toolshed III.','3 new awards, a new background, a new profile picture and a new sound set to earn.']},
  {v:'1.157.3',d:'8 Dec 2026',t:'Picking fix',i:['Pick Your Own now picks the fruit you are about to drop, not the one after it.','Pick Your Own never offers two of the same fruit.','Skill trees fit on one screen.']},
  {v:'1.157.2',d:'8 Dec 2026',t:'Picking popup',i:['Pick Your Own now always opens its popup the moment you get a choice. Tapping the Pick box opens it too.','The Pick Your Own setting is gone.']},
