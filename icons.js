@@ -4723,6 +4723,45 @@ hvig:`
 ....kNnk....
 ...kNNnNk...
 ..kkkkkkkk..`,
+tsh:`
+.....kk.....
+....krRk....
+...krrRRk...
+..krrrRRRk..
+.krrrrRRRRk.
+kkkkkkkkkkkk
+.knDDDDDDnk.
+.knDsDsDDnk.
+.knDsssDDnk.
+.knDDsDDDnk.
+.knDDsDDDnk.
+kkkkkkkkkkkk`,
+tsh2:`
+.....kk.....
+....kgGk....
+...kggGGk...
+..kgggGGGk..
+.kggggGGGGk.
+kkkkkkkkkkkk
+.knDDDDDDnk.
+.knsDsssDnk.
+.knsssDnDnk.
+.knDsDDnDnk.
+.knDsDDnDnk.
+kkkkkkkkkkkk`,
+tsh3:`
+....kyyk....
+...kPYYVk...
+..kPPPVVVk..
+.kPPPPVVVVk.
+kPPPPPVVVVVk
+kkkkkkkkkkkk
+.knDDDDDDnk.
+.knsDsssDnk.
+.knsssDyDnk.
+.knDsDDyDnk.
+.knDsDDyDnk.
+kkkkkkkkkkkk`,
 hvig2:`
 ....kkkk....
 ..kkgglgkk..
@@ -6447,6 +6486,9 @@ const AVD={
 '................','................','................','..k....kk....k..','.kyk..kyyk..kyk.','.kyyk.kyyk.kyyk.','.kyyykkyykkyyyk.','.kyyyyyyyyyyyyk.',
 '.kyryyybyyyryyk.','.kyyyyyyyyyyyyk.','.kYYYYYYYYYYYYk.','..kkkkkkkkkkkk..','................','................','................','................']},
  /* v1.147 Skip Ticket (Express Lane): a teal ticket with a fast-forward mark and a torn stub, a shine sweeps across it */
+ cream:{bg:'#4a2d6e',t:140,g:[
+'................','.....kkkkkk.....','....kwyyYYYk....','kk.kwykkkkYYk.kk','kykkykyyYYYYkkYk','kyykykyyYYYYkYYk','.kykyykkkkYYkYk.','..kkkyyyYYYkkk..','.....kkkkkk.....','....kkkkkkkkkk..','....kggGcgGggk..','..kkkkkkkkkkkk..','..kggGcgGggk....','..kkkkkkkkkkk...','...kggGcgGggk...','...kkkkkkkkkk...'],
+  fr:[{},{},{},{o:{2:'....kywyYYYk....'}},{},{o:{0:'.............y..'}},{o:{0:'............yYy.'}},{o:{0:'.............y..'}},{},{}]}, /* v1.158 Cash Rules (C.R.E.A.M): a winged gold C over a stack of bills, an original emblem */
  ticket:{bg:'#173c48',t:120,g:[
 '................','................','................','.kkkkkkkkkkkkkk.','kbbbbbbbbbkwwwwk','ktytttytttdcccck','ktyyttyyttkcrcck','.kyyytyyytdcrrk.',
 '.kYYYtYYYtkcrRk.','ktYYttYYttdccRck','ktYtttYtttkcccck','kBBBBBBBBBdssssk','.kkkkkkkkkkkkkk.','................','................','................'],

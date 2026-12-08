@@ -3784,6 +3784,27 @@ Object.assign(FXS,{
   hit(s,o,A,g){s.fl=.3;const x=FXS.garg.x(g),y=fxRim(g)-6*fxBP(g);A.burst(x,y,['d','D','s'],8,{v:120,T:.5});}},
  /* Horseshoe: a lucky horseshoe hangs on a nail in the top corner of the glass; every time one of your chance charms comes good it flashes gold */
  /* v1.148 Hybrid Vigour: a grafted sapling on the rim, one cream bandage wrap round the graft for each level, beside a glass gauge: green fills it to the share of this jar's drops that were variants, a gold tick marks the ceiling. A variant drop sends a bubble up and pops a leaf; at the ceiling the top of the fill flashes */
+ /* v1.158 Toolshed: a plank shed on the rim, front open on a pegboard with one hook for each copy you may hold (2, 3 or 4), the shed wider each tier, a gold weathervane on Toolshed III. Copies of your most-copied tool hang on the hooks in that tool's colour; empty hooks wait. A tool use bangs the door and swings its tool on the hook */
+ tsh:{tick(s,g,dt){if(s.fl>0)s.fl-=dt;},ev(s,n,o){if(n==='tool'){s.fl=.5;s.id=o.id;}},
+  back(c,g,s,t){const P=g.P,L=s.l||{},cap=L.cap||2,lv=L.lv||1,tl=L.tl||[],Wd=cap*4+5,x=fq(fxRX('tsh',.78,(Wd+4)*3,g),P),y=fq(fxRim(g),P),R=fxPt(c,x,y,P),i0=-Math.floor(Wd/2),fl=s.fl>0,fr=fst(t,10);c.save();c.globalAlpha=s.p;
+   const cn={};for(const id of tl)cn[id]=(cn[id]||0)+1;let top=null,tn=0;for(const id in cn)if(cn[id]>tn||cn[id]===tn&&id===s.id){top=id;tn=cn[id];}
+   const [rc,rC]=lv>=3?['P','V']:lv===2?['g','G']:['r','R'],H=10,ex=fl&&top===s.id?(fr%2?1:-1):0,dor=fl?[4,1,3,1,2][Math.min(4,Math.floor((.5-s.fl)*10))]:2;
+   R(i0-1,-1,'k',Wd+2,1);R(i0,-2,'N',Wd,1);
+   for(let j=-H-2;j<-2;j++){R(i0,j,'k');R(i0+Wd-1,j,'k');R(i0+1,j,(j+H)%4===0?'N':'n');R(i0+Wd-2,j,(j+H)%4===0?'N':'n');}
+   for(let j=-H-2;j<-2;j++)for(let i=i0+2;i<i0+Wd-2;i++)R(i,j,(i-i0)%2===0&&((j+H)%3===1)?'e':'E');
+   for(let i=i0+2;i<i0+Wd-2;i++)R(i,-H-2,'e');
+   const col=id=>{const q=typeof PXD!=='undefined'&&PXD[typeof icn==='function'?icn(id):id];if(!q)return 's';const m={};for(const ch of q)if('kwc.\n '.indexOf(ch)<0)m[ch]=(m[ch]||0)+1;let b='s',bn=0;for(const k in m)if(m[k]>bn){b=k;bn=m[k];}return b;},DK={r:'R',b:'B',g:'G',y:'Y',p:'m',P:'V',s:'d',n:'N',t:'B',o:'R',u:'U',m:'R',d:'D',l:'G'};
+   const SH=[['1.1','111','.1.','.1.','.1.','.2.'],['222','212','.n.','.n.','.n.','.N.'],['.1.','111','111','111','.n.','.N.'],['.12','112','112','12.','n..','N..']];
+   const cT=top&&col(top),cD=cT&&(DK[cT]||'D'),sh=top?SH[[...top].reduce((a,ch)=>a+ch.charCodeAt(0),0)%4]:null;
+   for(let h=0;h<cap;h++){const hx=i0+4+h*4,on=h<tn,sw=on&&ex?ex:0;R(hx,-H,'k');R(hx,-H+1,'s');
+    const cells=[],gs=sh||SH[h%4];gs.forEach((row,r)=>[...row].forEach((ch,q)=>{if(ch!=='.')cells.push([hx-1+q+(r>1?sw:0),-H+2+r,ch]);}));const has=new Set(cells.map(([a,b])=>a+','+b));
+    for(const[a,b]of cells)for(const[da,db]of[[1,0],[-1,0],[0,1],[0,-1]])if(!has.has((a+da)+','+(b+db))&&(on||(a+da+b+db)%2===0))R(a+da,b+db,on?'k':'N');
+    if(on)for(const[a,b,ch]of cells)R(a,b,ch==='1'?cT:ch==='2'?cD:ch);} /* an empty hook shows a dotted outline of the tool it waits for */
+   const rH=i=>Math.floor(Math.min(i,Wd-1-i)/2)+1;R(i0-1,-H-3,'k',Wd+2,1);for(let i=0;i<Wd;i++){const h=rH(i);for(let k=1;k<=h;k++)R(i0+i,-H-3-k,k===h?'k':i<Wd/2?rc:rC);if(i===0||i===Wd-1)R(i0+i,-H-4,'k');}
+   const dx=i0+Wd;for(let j=-H-2;j<-2;j++)for(let k=0;k<dor;k++)R(dx+k,j,k===dor-1?'k':(j%4===0?'N':'n'));R(dx,-H-3,'k',dor,1);if(dor>1)R(dx+dor-2,-H/2-3,'y');
+   if(fl&&s.fl>.2){const u=Math.floor((.5-s.fl)*10);R(dx+dor+u,-3-u,'d');R(dx+dor+1+u,-4,'s');R(i0-2-u,-3-u,'d');R(i0-3-u,-4,'s');}
+   if(lv>=3){const px=i0+Math.floor(Wd/2),pt=-H-4-rH(Math.floor(Wd/2)),d=Math.floor(t/2)%2?1:-1;R(px,pt,'k');R(px,pt-1,'k');R(px,pt-2,'Y');R(px+d,pt-2,'y');R(px+2*d,pt-2,'y');R(px-d,pt-2,'Y');R(px+2*d,pt-3,'y');R(px,pt-3,'y');}
+   c.restore();}},
  hvig:{tick(s,g,dt){if(s.fl>0)s.fl-=dt;},ev(s,n,o){if(n==='drop'&&typeof VSPS!=='undefined'&&VSPS.has(o.sp))s.fl=.5;},
   back(c,g,s,t){const P=g.P,x=fq(fxRX('hvig',.2,60,g),P),y=fq(fxRim(g),P),R=fxPt(c,x,y,P),L=s.l||{},lv=L.lv||1,H=14,cp=Math.max(1,Math.round((L.cap||.3)*H)),f=Math.min(H,Math.round(Math.min(1,L.sh||0)*H)),top=f>=cp,fr=fst(t,6),fl=s.fl>0;c.save();c.globalAlpha=s.p;
    for(let j=-11;j<0;j++){R(-9,j,'k');R(-5,j,'k');R(-8,j,'N');R(-7,j,j%3?'n':'E');R(-6,j,'N');}R(-10,-1,'k');R(-4,-1,'k');R(-10,-2,'N');R(-4,-2,'N');
