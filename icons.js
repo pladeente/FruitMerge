@@ -6167,6 +6167,28 @@ const PXFB={M:'##...##/###.###/#######/##.#.##/##...##/##...##/##...##',W:'##...
 /* Profile pictures (v1.60): 16x16 grids in PXP letters. bg = tile colour, t = ms per frame, fr = frames: o = rows replaced {row: string}, sx = width scale, dy = pixels down.
    '0' is the default everyone has, the rest are opened by awards (COS.pf in rogue.js, LOCK keys pf.id). Built into animated CSS strips by avBuild in index.html. */
 const AVD={
+ /* v1.148 the variant profile pictures (tier 3 of each variant's award ladder) */
+ balloon:{bg:'#9fdcff',g:[
+'.......kk.......','.....kkwrkk.....','....kwwrrrrk....','...kwwrrrrrrk...','..kwwrrrrrrrrk..','..kwrrrrrrrrRk..','..krrrrrrrrRRk..','..krrrrrrrRRRk..',
+'..krrrrrrRRRRk..','...krrrrRRRRk...','....krrRRRRk....','.....kkkRkk.....','.......kk.......','........k.......','.......k........','......k.........']},
+ glass:{bg:'#2a3a5a',g:[
+'................','.......GG.......','.....kkGkkk.....','...kkwwbbbbkk...','..kwwwbbbbbbbk..','..kwwwbbbbbbbk..','.kwwwbbbbBbbbBk.','.kwbbbbbbbBbBBk.',
+'.kbbbbbbbbbBBBk.','.kbbbbbbbbBBBBk.','.kbbbbbbBBBBBBk.','..kbbbbBBBBBBk..','..kbbbbBBBBBBk..','...kkbBBBBBkk...','.....kkBBkk.....','.......kk.......']},
+ ovr:{bg:'#e8d0a0',g:[
+'................','..ww............','..k.....N...ww..','....w.kNNGG.k...','....kknNNNkk....','...knnNNNNNNkkw.','..knnNNNNNNNNk..','..knNNNNNNDNNk..',
+'..kNNDNNNNNNk...','.kNNNNNNNNNkkk..','..kNNNNNNDkkk...','..kNNNNNNkkkk...','..kNNNNDkkkkk...','...kNNNkkkkk....','....kkkkkk......','................']},
+ cham:{bg:'#ffd6e0',g:[
+'................','........k.......','.....kkkgkkk....','....kwwgggggk...','...kwwgggggggk..','..kwwgPgggggggk.','..kwgPggggwwggk.','..kgggggggwkgGk.',
+'.kggggggggggGGGk','..kgyggggggGGGk.','..kggyggggGGmmk.','..kgggyygGGGGGm.','...kggggGGGGGk..','....kggGGGGGk...','.....kkkGkkk....','........k.......']},
+ thorn:{bg:'#2f4a1f',g:[
+'................','................','.....kkkkkk.....','.....kgGGGk.....','..k.kgGGGGGk.k..','...kgGGGGGGGk...','..kgGGrGGGGGGk..','..kGGGGGGGGGk...',
+'.kkGGGGGGGGkk.k.','..kGGGGGGrkkk...','..kGGrGGGkkkk...','...kGGGGkkkk....','..k.kGGkkkk..k..','.....kkkkk......','.....k....k.....','................']},
+ pod:{bg:'#f6e7c8',g:[
+'.........N......','........N.......','......kkk.......','.....kGGGk......','.....kGGGk......','....kGggGGk.....','....kGGGGGk.....','....kGggGGk.....',
+'....kGGGGGk.....','....kGggGGk.....','....kGGGGGk.....','.....kggGk......','.....kGGGk......','......kkk.......','................','................']},
+ yolk:{bg:'#ffb347',g:[
+'................','.....kkkkkk.....','....kccwwwwk....','...kccwwwwwwk...','..kccwwwwwwwwk..','.kccwYYwwwwwwwk.','.kcwYwyYwwwwwwk.','.kwwYyyYwwwwwsk.',
+'kwwwwYYwwYYwsssk','.kwwwwwwYwyYssk.','.kwwwwwwYyyYssk.','.kwwwwwwwYYsssk.','..kwwwwwsssssk..','...kwwwsssssk...','....kwsssssk....','.....kkkkkk.....']},
  '0':{bg:'#ffd6e0',g:[
 '..........kk....','.........kGGk...','........kk......','.......k..k.....','......k....k....','.....k......k...','..kkkk....kkkk..','.krrrrk..krrrrk.',
 'krwrrrrkkrwrrrrk','krrrrrrkkrrrrrrk','krrrrrRkkrrrrrRk','kRrrrRRkkRrrrRRk','.kRRRRk..kRRRRk.','..kkkk....kkkk..','................','................']},
