@@ -417,6 +417,8 @@ const UPG={
  seedbag:{n:'Seed Bag',c:4,max:1,d:'The shop offers 1 more seed.'},
  cata:{n:'Catalogue',c:5,max:1,d:'The shop offers 1 more upgrade.'},
  dice:{n:'Loaded Dice',c:5,max:1,d:'The first reroll in every shop is free.'},
+ yin:{n:'Yin',c:6,max:1,r:1,d:'1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.'},
+ tang:{n:'Tang',c:6,max:1,r:1,d:'1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.'},
  taste:{n:'Good Taste',c:8,max:2,r:1,d:'Rarer charms turn up in the shop a little more often each shop after you buy it. After 6 shops, Common, Uncommon and Rare odds go from 70/27.6/2.4 to 62.5/33.3/4.2 (55/39/6 with two).'},
  haggle:{n:'Haggler',c:4,max:1,d:'Charms and tools sell for their full price.'},
  vault:{n:'Vault',c:5,max:2,d:'Interest can pay 2 more coins per jar.'},
@@ -738,6 +740,7 @@ const RG={
  /* opts: {k:'ch'|'tl'|'sd'|'coin'|'fu', id, n}. kind = a shop crate of one kind. then = the screen that follows (shop or hub) */
  crate(R,tier,then,kind,lgAll){const w=RG.fwW(R,RG.miss(R)),lg=lgAll?1:kind==='ch'?CRL:kind?0:T0(tier),big=!kind&&tier!=='wood'&&!T0s(tier)&&R.tg.boss?2:0,T=CRT[tier],n=3+R.up.crowbar+big,o=[],fu=tier==='wood'&&!kind&&R.jarId!=='graft'?[]:RG.fusable(R).filter(f=>!kind||RG.fuK(f).includes(kind));if(fu.length){const fid=fu[rint(fu.length)].id;if(FUV[fid])o.push({k:'fu',id:fid,fv:'a'},{k:'fu',id:fid,fv:'b'});else o.push({k:'fu',id:fid});}
   const fz=RG.fz(R),all=Object.keys(CH).filter(k=>!CH[k].fu&&!fz.has(k)&&!CH[k].o&&!CH[k].dev&&!PF.lk('ch.'+k)&&!R.ch.some(c=>c.id===k)&&RG.rq(R,CH[k].req)),chs=all.filter(k=>CH[k].r<3),lgs=all.filter(k=>CH[k].r===4),tls=Object.keys(TL).filter(k=>!TL[k].fu&&!fz.has(k)&&!PF.lk('tl.'+k)&&!R.tl.some(t=>t.id===k)&&RG.rq(R,TL[k].req)),sds=RG.sizes(R);let coin=0;
+  if(!o.length&&(R.up.yin||R.up.tang)&&Math.random()<(R.up.yin?.5:0)+(R.up.tang?.5:0)){const yt=[...RG.miss(R)].filter(k=>CH[k]?!fz.has(k)&&!CH[k].dev&&!PF.lk('ch.'+k)&&!RG.has(R,k)&&(!kind||kind==='ch'):TL[k]&&!fz.has(k)&&!PF.lk('tl.'+k)&&!R.tl.some(t=>t.id===k)&&(!kind||kind==='tl'));if(yt.length){const id=yt[rint(yt.length)];o.push({k:CH[id]?(CH[id].o?'or':'ch'):'tl',id,yt:R.up.yin&&R.up.tang?1:0});for(const L of[chs,lgs,tls]){const i=L.indexOf(id);if(i>=0)L.splice(i,1);}}} /* v1.148 Yin and Tang: 1 in 2 each (both: always), when no ready fusion leads, the first pick is the missing half of a fusion you hold half of (RG.miss, discovered or not); yt marks it for the badge, shown only with both */
   for(let g=0;o.length<n&&g<60;g++){const r=Math.random(),k=kind||(r<.4?'ch':r<.6?'tl':r<.9?'sd':'coin');
    if(k==='ch'&&lgs.length&&lg&&!o.some(x=>x.lg)&&Math.random()<lg)o.push({k,id:lgs[rint(lgs.length)],lg:1});
    else if(k==='ch'&&Math.random()<CRO){const id=RG.orPick(R,1,o.filter(x=>x.k==='or').map(x=>x.id),w)[0];if(id)o.push({k:'or',id});}

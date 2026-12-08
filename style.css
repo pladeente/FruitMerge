@@ -369,3 +369,5 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 @keyframes tkq{0%{transform:translateY(-8px) rotate(-10deg);opacity:0}60%{transform:translateY(1px) rotate(3deg);opacity:1}}
 @media (prefers-reduced-motion:reduce){.tk *,.tkc,.tkc *,.chip.tkq{animation:none!important}}
 .tkb2{display:flex;align-items:center;gap:6px;margin:8px auto 0}.tkb2 .px{width:24px;height:24px;margin:0}
+
+.tile:has(.yty){position:relative}.yty{position:absolute;left:-8px;top:-8px;z-index:3;font-style:normal;animation:ytIn .32s steps(3) both,ytS 1.2s steps(1) .32s infinite;pointer-events:none}@keyframes ytIn{from{transform:scale(0)}to{transform:scale(1)}}@keyframes ytS{0%{transform:rotate(0)}25%{transform:rotate(90deg)}50%{transform:rotate(180deg)}75%{transform:rotate(270deg)}}
