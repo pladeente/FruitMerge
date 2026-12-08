@@ -3725,7 +3725,7 @@ const FXFL={honey:['s','drop',5,{a:Math.PI/2,v:40,g:260,T:1}],lucky:['x',['s','l
  picker:['s','berry',3,{a:-Math.PI/2,v:170}],bbowl:['s','berry',3,{a:-Math.PI/2,v:170}],jam:['s','berry',4,{a:-Math.PI/2,v:180}],pit:['s','chip',4,{v:150}],
  fin:['w','FINISH!','#fb8500'],gfin:['w','GRAND FINALE!','#fb8500',{sz:16}],dom:['s','tile',4,{a:-Math.PI/2,v:160,g:420}],aval:['s','tile',5,{a:-Math.PI/2,v:170,g:420}],
  ash:['b',['s','d','D'],12,{vy:-60,g:-40}],demo:['b',['s','d','o'],12,{vy:-40}],crowd:['b',['r','y','b','g','m'],18,{vy:-80}],show:['b',['y','h','w'],12],drive:['s','bolt',2,{a:-Math.PI/2,v:150}],
- fever:['s','flame',4,{a:-Math.PI/2,v:110,g:-60}],mania:['s','flame',5,{a:-Math.PI/2,v:120,g:-60}],kindl:['s','flame',2,{a:-Math.PI/2,v:90,g:-50}],play:['x',['s','flame',2,{a:-Math.PI/2,v:90,g:-50}],['s','heart',2,{a:-Math.PI/2,v:100,g:-30}]],
+ fever:['s','flame',4,{a:-Math.PI/2,v:110,g:-60}],cmir:['b',['P','w','b','V'],10,{vy:-70}],ipact:['b',['s','d','y'],9,{vy:-60}],lout:['b',['V','P','k'],9,{vy:-50,g:-30}],tarot:['b',['V','y','P'],8,{vy:-70}],pcook:['b',['w','s','c'],12,{vy:-90,g:-40}],hstone:['b',['R','r','d'],9,{vy:-60}], /* v1.155 Cursed */mania:['s','flame',5,{a:-Math.PI/2,v:120,g:-60}],kindl:['s','flame',2,{a:-Math.PI/2,v:90,g:-50}],play:['x',['s','flame',2,{a:-Math.PI/2,v:90,g:-50}],['s','heart',2,{a:-Math.PI/2,v:100,g:-30}]],
  gard:['s','seed',3,{a:-Math.PI/2,v:110}],green:['s','seed',4,{a:-Math.PI/2,v:120}],root:['s','seed',3,{a:-Math.PI/2,v:110}],xpol:['s','seed',2,{a:-Math.PI/2,v:100}],hcomb:['s','seed',2,{a:-Math.PI/2,v:100}],sprout:['s','seed',2,{a:-Math.PI/2,v:90}],svault:['s','seed',3,{a:-Math.PI/2,v:100}],abacus:['s','seed',2,{a:-Math.PI/2,v:90}],poly:['s','seed',2,{a:-Math.PI/2,v:90}],hmoon:['x',['s','seed',2,{a:-Math.PI/2,v:90}],['w','HARVEST MOON','#7a2fe0',{sz:14}]],hfest:['s','seed',4,{a:-Math.PI/2,v:110}],ftree:['s','seed',2,{a:-Math.PI/2,v:90}],
  geode:['s','crys',5,{v:170}],ccave:['s','crys',6,{v:180}],ppol:['b',['w','i','b'],10],isculpt:['s','ice',4,{v:140}],fondue:['x',['s','ice',3,{v:130}],['s','cheese',2,{v:120}]],bcheese:['s','cheese',3,{a:-Math.PI/2,v:150}],stooth:['s','candy',3,{a:-Math.PI/2,v:150}],
  psq:['w','squeak!','#ff4d8d',{sz:14}],nurs:['s','heart',3,{a:-Math.PI/2,v:110,g:-40}],bbrk:['w','BIG BREAK ×3','#e63946',{sz:16}],skyscr:['w','BIG BREAK','#e63946',{sz:16}],sky:['b',['b','B','w'],10],lslide:['b',['d','D','s'],16,{vy:20}],bigbang:['x',['b',['d','D','y'],16],['w','BIG BANG','#fb8500',{sz:16}]],
@@ -3784,7 +3784,7 @@ Object.assign(FXS,{
   hit(s,o,A,g){s.fl=.3;const x=FXS.garg.x(g),y=fxRim(g)-6*fxBP(g);A.burst(x,y,['d','D','s'],8,{v:120,T:.5});}},
  /* Horseshoe: a lucky horseshoe hangs on a nail in the top corner of the glass; every time one of your chance charms comes good it flashes gold */
  /* v1.148 Hybrid Vigour: a grafted sapling on the rim, one cream bandage wrap round the graft for each level, beside a glass gauge: green fills it to the share of this jar's drops that were variants, a gold tick marks the ceiling. A variant drop sends a bubble up and pops a leaf; at the ceiling the top of the fill flashes */
- hvig:{tick(s,g,dt){if(s.fl>0)s.fl-=dt;},ev(s,n,o){if(n==='drop'&&VSPS.has(o.sp))s.fl=.5;},
+ hvig:{tick(s,g,dt){if(s.fl>0)s.fl-=dt;},ev(s,n,o){if(n==='drop'&&typeof VSPS!=='undefined'&&VSPS.has(o.sp))s.fl=.5;},
   back(c,g,s,t){const P=g.P,x=fq(fxRX('hvig',.2,60,g),P),y=fq(fxRim(g),P),R=fxPt(c,x,y,P),L=s.l||{},lv=L.lv||1,H=14,cp=Math.max(1,Math.round((L.cap||.3)*H)),f=Math.min(H,Math.round(Math.min(1,L.sh||0)*H)),top=f>=cp,fr=fst(t,6),fl=s.fl>0;c.save();c.globalAlpha=s.p;
    for(let j=-11;j<0;j++){R(-9,j,'k');R(-5,j,'k');R(-8,j,'N');R(-7,j,j%3?'n':'E');R(-6,j,'N');}R(-10,-1,'k');R(-4,-1,'k');R(-10,-2,'N');R(-4,-2,'N');
    for(let k=0;k<lv;k++){const j=-4-k*2;R(-9,j,'k');R(-5,j,'k');R(-8,j,'c');R(-7,j,'c');R(-6,j,'s');}
@@ -5618,15 +5618,16 @@ Object.assign(FXS,{
   tick(s,g,dt,A){mnT(s,g,dt,A,'M_lock',['y','Y','g']);}},
  /* The Fog's wisp: a small hooded wisp of mist floating over the rim with a lantern. Every few seconds it breathes a stream of mist up at the hidden Next box */
  M_fog:{x(g){return fq(fxRX('M_fog',.82,14,g),fxBP(g));},
-  mk(bob,br,fl,sw){const o=gpN(),M=MNQM,b=-3-bob;
+  mk(bob,br,fl,sw,tc){const o=gpN(),M=MNQM,b=-3-bob;
    for(let j=0;j<9;j++){const w=Math.max(0,3-Math.floor(j/2.5)),cx=j>5?sw*(j-5)/3:0;for(let i=-w;i<=w;i++)o.s(Math.round(cx+i),b-j,i<=-w+1?M[3]:i>=w?M[0]:M[1+(j%2&&i>0?0:1)]);}
    const hy=b-13,hx=br?1:0;o.e(hx,hy,4,4.2,gpSh(hx,hy,4,4.2,M));o.e(hx+.5,hy+1,2.4,2.4,'x');o.s(hx-1,hy+1,'b').s(hx+2,hy+1,'b');if(br)o.r(hx+1,hy+3,2,1,'x');
-   o.l(hx-3,hy+4,-6,b-7,M[1]);o.s(-6,b-6,'D').r(-7,b-5,3,1,'D');o.r(-7,b-4,3,3,(i,j)=>i===-6&&j===b-3?(fl?'h':'y'):(i===-6||j===b-3)?'o':'Y');o.r(-7,b-1,3,1,'D');return o.m;},
+   if(tc){cuCards(o,hx,hy,b,tc);return o.m;}o.l(hx-3,hy+4,-6,b-7,M[1]);o.s(-6,b-6,'D').r(-7,b-5,3,1,'D');o.r(-7,b-4,3,3,(i,j)=>i===-6&&j===b-3?(fl?'h':'y'):(i===-6||j===b-3)?'o':'Y');o.r(-7,b-1,3,1,'D');return o.m;},
   tick(s,g,dt,A){mnT(s,g,dt,A,'M_fog',MNQM);if(s.dnt!=null||RMO)return;s.bt=(s.bt||0)+dt;if(s.bt>3.4){s.bt=0;s.brt=0;const Q=fxBP(g),x=FXS.M_fog.x(g),y=fxRim(g),hx=x+2*Q,hy=y-17*Q,[tx,ty]=g.sw?g.sw(g.W-46,38):[g.W-46,38];
     for(let k=0;k<9;k++)fxAd(A,{k:'fn',x:hx,y:hy,T:1.3,dl:k*.07,fa:.5,ly:1,d:(c,q,g2)=>{const u=Math.min(1,(q.t-k*.07)/1.3),P=g2.P,e=u*u*(3-2*u),bx=hx+(tx-hx)*e+Math.sin(u*9+k)*6*g2.K,by=hy+(ty-hy)*e-Math.sin(u*Math.PI)*20*g2.K,r=2+Math.round(u*3);c.globalAlpha*=1-u*.6;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r&&FBY[((i+64)&3)*4+((j+64)&3)]/16<.55)fxR(c,fq(bx,P)+i*P,fq(by,P)+j*P,P,i+j<0?MNQM[3]:MNQM[2]);}});}
-   if(s.brt!=null){s.brt+=dt;if(s.brt>1)s.brt=null;}},
+   if(s.brt!=null){s.brt+=dt;if(s.brt>1)s.brt=null;}if(s.tf!=null){s.tf+=dt;if(s.tf>1.1)s.tf=null;}},
+  ev(s,n,o,A,g){if(n!=='tarot'||s.p<=0||!s.l||s.l.cu!=='tarot')return;s.tf=0;const Q=fxBP(g),x=FXS.M_fog.x(g),y=fxRim(g);A.burst(x-7*Q,y-16*Q,CUF,10,{v:90,vy:-70,g:60,T:.7});fxWd(A,x-7*Q,y-24*Q,'Wildcard!','#c890ff',{sz:14,T:.9});},
   front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.M_fog.x(g),y=fq(fxRim(g),Q),bob=RMO?1:[0,1,2,1][fst(t,3)%4],br=s.brt!=null&&s.brt<.8?1:0,fl=!RMO&&fst(t,7)%3===0?1:0,sw=RMO?0:[0,1,0,-1][fst(t,4)%4];
-   mnD(c,s,'mfg'+bob+br+fl+sw,x,y,Q,()=>FXS.M_fog.mk(bob,br,fl,sw));}},
+   const tc=s.l&&s.l.cu==='tarot'?(s.tf!=null&&s.tf<.9?2:1):0;mnD(c,s,'mfg'+bob+br+fl+sw+tc,x,y,Q,()=>FXS.M_fog.mk(bob,br,fl,sw,tc));}},
  /* The Mirror's clown: the clown from the hall of mirrors, alone on the rim with a hand mirror that shows your fruit back to front. When it swaps two fruits it rings them both, leaps and laughs */
  M_mirror:{x(g){return fq(fxRX('M_mirror',.65,16,g),fxBP(g));},
   mk(pose,bob,l){const o=gpN(),up=pose==='j'?3:bob;
@@ -5868,3 +5869,43 @@ Object.assign(FXS,{
    if(go||fst(t,4)%14===0)fxStar(c,x+3*P,y+(gy-3)*P,P,go?2:1,'y');c.restore();}}
 });
 Object.assign(FXH,{hglass:['ghgl'],pufv:['gpuf'],hhen:['ghen'],lthick:['glzd']});
+
+/* v1.155 Cursed charms (step 12): a Cursed charm's curse is a boss rule, so that boss's minion above acts it out on the rim (engine mnLv sets s.l.cu to the charm). Held through a Cursed charm the minion
+   stands in purple-black hellfire (cuAura: stepped tongues, highest in the middle, embers rising). Tarot Deck's wisp holds a fan of tarot cards instead of its lantern and flips the middle one face up,
+   a red star on cream, when a Wildcard is dealt (cuCards, ev 'tarot'). Lights Out brings The Blackout's imp (M_dark). Heart of Stone has its own scene (hstone). */
+const CUF=['#2a0a3d','#5a1a8c','#8f3fe0','#c890ff'];
+function cuAura(c,s,x,y,Q,w,t,fr){if(s.p<=0)return;const f=RMO?0:fst(t,8),u=s.dnt!=null?Math.max(0,1-s.dnt/.45):1;if(u<=0)return;c.save();c.globalAlpha=s.p*u; /* fr: the low band drawn in front of the minion */
+ for(let i=-w;i<=w;i++){const e=Math.abs(i)/w,m=fr?1.6:2.5+6.5*Math.sin(Math.min(1,e*1.15)*Math.PI*.92),hh=Math.max(fr?0:1,Math.round(m*(.45+.55*fhs(i*7+f*13,3))));for(let j=0;j<hh;j++)fxR(c,x+i*Q,y-(j+1)*Q,Q,CUF[j===hh-1&&hh>1?(hh>3?3:2):j<(fr?1:2)?0:1]);}
+ if(fr){c.restore();return;}
+ if(!RMO)for(let k=0;k<4;k++){const ph=(t*.7+k*.29)%1,ex=x+Math.round((fhs(k,9)-.5)*w*1.8)*Q,ey=y-Math.round(4+ph*12)*Q;if(ph<.85)fxR(c,ex,ey,Q,ph<.45?CUF[3]:CUF[2]);}c.restore();}
+function cuCards(o,hx,hy,b,tc){const M=MNQM;o.l(hx-3,hy+4,-6,b-7,M[1]);for(let k=0;k<3;k++){const x0=-10+k*2,y0=b-12+(k===1?-1:0)-(tc===2&&k===1?3:0),fc=tc===2&&k===1;
+  for(let j=0;j<5;j++)for(let i=0;i<3;i++){const ed=i===2||j===4;o.s(x0+i,y0+j,fc?((i===1&&(j===1||j===3))||(j===2)?'#e63946':ed?'#d8c8a8':'#fff2d8'):(i===1&&j===2?'#ffd43b':i===0||j===0?'#c890ff':ed?'#4a1a7a':'#7b2fbf'));}}
+ o.r(-8,b-7,3,1,M[1]).s(-9,b-8,M[2]);}
+for(const k of['M_sticky','M_lock','M_fog','M_mirror','M_clock','M_lid','M_prune','M_stone']){const S=FXS[k],f0=S&&S.front;if(!f0)continue;S.front=function(c,g,s,t){const cu=s.p>0&&s.l&&s.l.cu,Q=fxBP(g);if(cu)cuAura(c,s,S.x(g),fq(fxRim(g),Q),Q,13,t);const r=f0.call(this,c,g,s,t);if(cu)cuAura(c,s,S.x(g),fq(fxRim(g),Q),Q,9,t,1);return r;};}
+/* minions booked their rim spot in pixels while drawing on the boss grid (about 4 times wider), harmless with one contract minion; with several Cursed charms they piled up, so each books its real width in cells */
+const MNW={M_sticky:[.22,14],M_lock:[.5,14],M_fog:[.82,16],M_mirror:[.65,15],M_clock:[.35,14],M_lid:[.12,18],M_prune:[.78,12],M_stone:[.6,17]};for(const k in MNW){const[pf,w]=MNW[k];if(FXS[k])FXS[k].x=g=>fq(fxRX(k,pf,w*fxBP(g)/(g.K||1),g),fxBP(g));}
+const CUHT=['.XXX...XXX.','XXXXX.XXXXX','XXXXXXXXXXX','XXXXXXXXXXX','.XXXXXXXXX.','..XXXXXXX..','...XXXXX...','....XXX....','.....X.....'],CUHS=[[[5,1],[5,2],[4,3],[5,4]],[[5,5],[6,6],[5,7]],[[2,1],[3,2],[3,3]],[[8,1],[7,2],[8,3]],[[1,3],[2,4],[3,5]],[[9,3],[8,4],[7,5]]];
+Object.assign(FXS,{
+ /* The Blackout's imp: a little shadow beast with bone horns crouched on the rim, dangling a bulb on a cord. In the dark it is a near-black hide with a violet rim light, glowing slit eyes and a grin of
+    glowing teeth; when the lights come back on the bulb burns yellow, its hide goes grey-violet and it shields its eyes with a claw. Each time the lights go out it yanks the cord and the bulb swings */
+ M_dark:{x(g){return fq(fxRX('M_dark',.3,17*fxBP(g)/(g.K||1),g),fxBP(g));},
+  mk(lit,yk,bob,sw){const o=gpN(),H=lit?['#3d3350','#5f4f78','#7d6b98','#a596bf']:['#08050d','#120c1c','#1e1530','#2e2245'],b=-bob,hn=lit?['#a596bf','#d8cfe8']:['#2e2245','#8f3fe0'];
+   o.e(0,b-5,5,4.5,gpSh(0,b-5,5,4.5,H));o.e(0,b-11,4,3.4,gpSh(0,b-11,4,3.4,H));
+   if(!lit){for(let i=-3;i<=3;i++)o.s(i,Math.round(b-11-3.4*Math.sqrt(1-(i/4)**2)),'#8f3fe0');for(const i of[-5,-4,4,5])o.s(i,Math.round(b-5-4.5*Math.sqrt(Math.max(0,1-(i/5.2)**2))),'#5a1a8c');}
+   for(const d of[-1,1]){o.l(2*d,b-14,4*d,b-17,hn[0]);o.s(5*d,b-18,hn[1]);}
+   if(lit){o.r(-3,b-12,2,1,'#1e1530').r(1,b-12,2,1,'#1e1530');o.s(0,b-9,'#1e1530');}else{o.r(-3,b-12,2,1,'#ffe066').r(1,b-12,2,1,'#ffe066').s(-2,b-12,'#fff8d0').s(2,b-12,'#fff8d0');o.r(-2,b-9,5,1,'#08050d').s(-2,b-9,'#e8e0ff').s(0,b-9,'#e8e0ff').s(2,b-9,'#e8e0ff');}
+   const cy=yk?b-13:b-11;o.l(4,b-6,7,cy+1,H[1]);o.s(7,cy,H[2]).s(8,cy,H[2]);const by=cy+(yk?5:6);o.l(7,cy+1,7+sw,by-2,'#8f8a99');o.s(7+sw,by-1,'#8f8a99');
+   o.e(7+sw,by+1,1.6,1.8,gpSh(7+sw,by+1,1.6,1.8,lit?['#e09600','#ffd43b','#fff2a8','#ffffff']:['#5f5b68','#8a8594','#b7b2c0','#ecebf5']));if(!lit)o.s(7+sw,by+1,'#3d3a44');
+   if(lit){o.l(-4,b-6,-2,b-10,H[1]);o.s(-3,b-12,H[2]).s(-2,b-12,H[3]).s(-1,b-11,H[2]);}else o.l(-4,b-6,-6,b-2,H[1]).s(-6,b-1,H[2]).s(-7,b-1,H[2]);
+   return o.m;},
+  tick(s,g,dt,A){mnT(s,g,dt,A,'M_dark',CUF);const lit=(s.l.dk==null?1:s.l.dk)>.5;if(s.lt0===1&&!lit&&s.dnt==null){s.yk=0;const Q=fxBP(g),x=FXS.M_dark.x(g),y=fxRim(g);A.burst(x+7*Q,y-6*Q,CUF,8,{v:80,vy:-50,g:100,T:.5});}s.lt0=lit?1:0;if(s.yk!=null){s.yk+=dt;if(s.yk>1.4)s.yk=null;}},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.M_dark.x(g),y=fq(fxRim(g),Q),lit=(s.l.dk==null?1:s.l.dk)>.5?1:0,yk=s.yk!=null&&s.yk<.35?1:0,bob=RMO?0:[0,0,1,1][fst(t,3)%4],sw=RMO||s.yk==null?0:[1,0,-1,0][fst(s.yk,8)%4];
+   if(s.l.cu)cuAura(c,s,x,y,Q,13,t);mnD(c,s,'mdk'+lit+yk+bob+sw,x,y,Q,()=>FXS.M_dark.mk(lit,yk,bob,sw));if(s.l.cu)cuAura(c,s,x,y,Q,9,t,1);}},
+ /* Heart of Stone: a stone heart on a plinth, beating, with six cracks; one crack glows red for each rock in the jar (lit from the middle out), and the lit ones flare on each beat. It beats faster with more rocks. Stands in hellfire */
+ hstone:{x(g){return fq(fxRX('hstone',.4,12*fxBP(g)/(g.K||1),g),fxBP(g));},
+  mk(n,bt){const o=gpN(),S=MNQS;o.r(-4,-2,9,2,(i,j)=>j===-2?S[2]:S[1]).s(-4,-1,S[0]).s(4,-1,S[0]);
+   for(let j=0;j<9;j++)for(let i=0;i<11;i++)if(CUHT[j][i]==='X'){const u=(i-5)/5.5+(j-4)/4.5;o.s(i-5,j-12,u<-.6?S[3]:u<0?S[2]:u<.6?S[1]:S[0]);}
+   CUHS.forEach((sm,k)=>{for(const[i,j]of sm)o.s(i-5,j-12,k<n?(bt?'#ff6b6b':'#e63946'):'#3d3a44');});if(bt&&n)o.s(-3,-11,'#ffffff');return o.m;},
+  tick(s,g,dt){const n=Math.min(6,s.l.rk||0);s.bt=(s.bt||0)+dt;const per=1.6-.15*n;if(s.bt>per)s.bt=0;},
+  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.hstone.x(g),y=fq(fxRim(g),Q),n=Math.min(6,s.l.rk||0),bt=!RMO&&(s.bt||0)<.16?1:0;cuAura(c,s,x,y,Q,9,t);c.save();c.globalAlpha=s.p;fzC(c,'hst'+n+bt,x,y,Q,()=>FXS.hstone.mk(n,bt));c.restore();cuAura(c,s,x,y,Q,7,t,1);}}
+});

@@ -1353,3 +1353,18 @@ Kept word for word in meaning so later windows need not ask again. Items and sys
 **Step 15, social.** Friends-online icon on the game screen. Send friends an emoji that pops up as "[title] [name]: (emoji)" using game art (charm icons, boss faces); maybe once a run it fully recharges their tools. Profile backgrounds. A scrollable feed of friends' runs (wins and items held). Cooler titles: more variety in the glow or animation of rare and legendary titles.
 
 **Step 16, endgame.** Expand Endless for score chasers. Legendary charms for small-fruit and large-fruit builds. Hardcore mode with much harder bosses (a different idea from the Hardcore Jar).
+
+## Cursed charms (v1.155, step 12, the user's go of 8 Dec)
+
+The user: legendary rarity but sold in the shop as "Cursed Item", powerful enough to tempt, and the curse makes you build around it. Bought at a Rare's price (10), sold for nothing. Odds: 1% a shop charm slot, one a visit, so about 5% of shop visits (about one a run). The user's notes: a scene per charm based on its boss without the background (the contract minions in hellfire), icons in a ghostly purple-black fire frame with red text. Curses need not stay boss rules.
+
+| Charm | Bend | Curse (boss rule) | Scene |
+|---|---|---|---|
+| Cracked Mirror | every merge scores twice | The Mirror (aim flipped, clown swaps) | the clown minion |
+| Iron Pact | ×1.5 per tool held | The Padlock (tools locked) | the gremlin minion and padlock |
+| Lights Out | ×3 while the lights are out | The Blackout | the Blackout's imp (new) |
+| Tarot Deck | 1 in 4 fruit a Wildcard | The Fog (Next hidden) | the wisp holding tarot cards |
+| Pressure Cooker | ×3 in the top half | The Lid (line 14% lower) | the stone hand minion |
+| Heart of Stone | ×1.2 per rock in the jar | The Quarry (every 5th drop a rock) | a stone heart lit per rock, and the miner |
+
+Replaced in the list: Honey Trap (Syrup, the user: not punishing enough) by Lights Out. Renamed: Geode (an Uncommon already) to Heart of Stone, Hot Air (an award) to Pressure Cooker. Not measured with the run bot yet (it never buys rarity 5).
