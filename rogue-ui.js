@@ -473,20 +473,13 @@ function pspr2(c,k,lk,T,s,px,ell,blk){const bob=Math.round(Math.sin(T*3));
   for(const x of[19,24,30,35])px(x,32,'k');
   if(lk==='clover'){for(const [dx,dy] of[[-2,0],[2,0],[0,-2],[0,2]])ell(27+dx,y0-12+dy,1.6,1.6,()=> 'g',1);px(27,y0-9,'G');px(28,y0-8,'G');}
   else if(lk==='flower'){for(const [dx,dy] of[[-2,0],[2,0],[0,-2],[0,2]])ell(40+dx,y0-6+dy,1.4,1.4,()=> 'p',1);px(40,y0-6,'y');}return;}}
-/* v1.155 Cursed frame (the user: the item in the shop wears black and purple flames): tongues of violet fire licking up the sides and over the top of the tile, bright at the root and darkening to the tips,
-   every flame outlined in black, embers smouldering under it, two red horns and a few sparks. Drawn once at startup: 4 frames of a 22x25 cell sprite (the tile is the 16x16 at cells 3..18, 7..22),
-   set as --cuf and played by .tile.r5::before / .slot.r5::before at 8 fps (CSS steps). The side tongues climb a cell a frame; the top ones flicker. */
-function cuFire(){const NW=22,NH=25,F=4,X0=3,X1=18,Y0=7,Y1=22,cv=document.createElement('canvas');cv.width=NW*F;cv.height=NH;const c=cv.getContext('2d'),h=(a,b)=>{let x=(a*374761393+b*668265263)|0;x=(x^(x>>>13))*1274126177|0;return((x^(x>>>16))>>>0)%997/997;},
- FC=['#e3c2ff','#b65cff','#7b2fbf','#4a167a','#2a0a45'],K='#0d0414',inT=(x,y)=>x>=X0&&x<=X1&&y>=Y0&&y<=Y1;
- for(let f=0;f<F;f++){const g=[...Array(NH)].map(()=>Array(NW).fill(null)),put=(x,y,v)=>{if(x>=0&&y>=1&&x<NW&&y<NH&&!inT(x,y)&&(g[y][x]==null||g[y][x]>v))g[y][x]=v;};
-  /* top: pointed tongues, 3 cells apart, 2 to 5 tall, one cell wide at the tip */const tg=(cx,ht,ln)=>{for(let d=0;d<ht;d++){const u=d/ht,y=Y0-1-d,w=u<.5&&ht>3?1:0,xc=cx+(u>=.6?ln:0);for(let x=xc-w;x<=xc+w;x++)put(x,y,u);}},TT=[[6,3,5],[4,6,3],[5,4,6],[3,5,4]][f];
-  /* top: three tongues between the horns and a lick outside each, heights shuffling every frame, tips leaning */tg(7,TT[0],f%2?1:-1);tg(10,Math.min(3,TT[1]),f%2?-1:1);tg(13,TT[2],f%3?1:-1);tg(2,2+(f%2),-1);tg(19,3-(f%2),1);
-  /* sides: a thin sheet of fire up each wall with diagonal licks rising out of it, climbing a cell a frame */for(const sd of[-1,1])for(let y=Y0;y<=Y1;y++){const x0=sd<0?X0-1:X1+1,q=(y+f+(sd>0?2:0))%4;put(x0,y,.2);if(q<2)put(x0+sd,y,.5);if(q===0){put(x0+2*sd,y-1,.8);}}
-  /* bottom: a low smoulder */for(let x=X0;x<=X1;x++)if(h(x,f*5+9)>.45)put(x,Y1+1,.7);
-  for(let y=0;y<NH;y++)for(let x=0;x<NW;x++){const v=g[y][x];if(v==null)continue;c.fillStyle=FC[Math.min(4,1+Math.floor(v*3.2))];c.fillRect(f*NW+x,y,1,1);}
-  /* black outline round every flame */for(let y=0;y<NH;y++)for(let x=0;x<NW;x++){if(g[y][x]!=null||inT(x,y))continue;if([[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>g[y+b]&&g[y+b][x+a]!=null)){c.fillStyle=K;c.fillRect(f*NW+x,y,1,1);}}
-  /* the ring, embers inside it */for(let i=X0;i<=X1;i++){c.fillStyle=K;c.fillRect(f*NW+i,Y0,1,1);c.fillRect(f*NW+i,Y1,1,1);}for(let i=Y0;i<=Y1;i++){c.fillStyle=K;c.fillRect(f*NW+X0,i,1,1);c.fillRect(f*NW+X1,i,1,1);}
-  for(let i=1;i<15;i++){if(h(i,f*11+2)>.8){c.fillStyle=FC[1];c.fillRect(f*NW+X0+i,Y0+1,1,1);}if(h(i,f*13+4)>.85){c.fillStyle=FC[2];c.fillRect(f*NW+X0+1,Y0+i,1,1);}if(h(i,f*17+6)>.85){c.fillStyle=FC[2];c.fillRect(f*NW+X1-1,Y0+i,1,1);}}
-  /* a spark */c.fillStyle=FC[0];c.fillRect(f*NW+X0+2+Math.floor(h(f,40)*12),Math.floor(h(f,50)*2),1,1);
-  /* horns, in front of the fire */for(const sd of[-1,1]){const bx=sd<0?X0+2:X1-2,o=[[0,0],[0,-1],[-1,-2],[-1,-3],[-2,-4]];c.fillStyle=K;for(const[a,b]of o)c.fillRect(f*NW+bx+a*sd-1,Y0+b,3,1);c.fillRect(f*NW+bx-2*sd,Y0-5,1,1);for(const[a,b]of o){c.fillStyle=b<-2?'#ff6b6b':'#c0303c';c.fillRect(f*NW+bx+a*sd,Y0+b,1,1);}}}
+/* v1.155 Cursed aura (the user: no flames, purple noise that moves, particles in purple, dark purple and black): motes drift up and out from all round the tile, each living 12 frames, bright purple
+   when born, dark purple, then black, then gone; their phases are staggered so the cloud never thins. A few start as 2x2 specks. Drawn once at startup: 12 frames of a 22x22 cell sprite (the tile is
+   the middle 16x16, cells 3..18), set as --cuf and played by .tile.r5::before / .slot.r5::before at 8 fps (CSS steps), a seamless 1.5 second loop. */
+function cuFire(){const N=22,F=12,X0=3,X1=18,cv=document.createElement('canvas');cv.width=N*F;cv.height=N;const c=cv.getContext('2d'),h=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v);},
+ C=['#a35cff','#7b2fbf','#4a167a','#24093a','#0d0414'];
+ for(let k=0;k<42;k++){const t=h(k,1)*4,sd=Math.floor(t),e=t-sd,o=h(k,2)*2.2-.6,bx=sd===0?X0+e*(X1-X0):sd===1?X1+o:sd===2?X1-e*(X1-X0):X0-o,by=sd===0?X0-o:sd===1?X0+e*(X1-X0):sd===2?X1+o:X1-e*(X1-X0),
+  nx=sd===1?1:sd===3?-1:0,ny=sd===0?-1:sd===2?1:0,ph=h(k,3),sz=h(k,4)>.8?2:1,wb=h(k,5)*6.28;
+  for(let f=0;f<F;f++){const u=(f/F+ph)%1,x=Math.round(bx+nx*u*3+Math.sin(wb+u*6.28)*.9),y=Math.round(by+ny*u*3-u*2.5),ci=u<.22?0:u<.42?1:u<.6?2:u<.78?3:u<.9?4:-1;if(ci<0)continue;
+   const s2=u<.3?sz:1;if(x<0||y<0||x+s2>N||y+s2>N)continue;if(x>X0&&x<X1&&y>X0&&y<X1)continue;c.fillStyle=C[ci];c.fillRect(f*N+x,y,s2,s2);}}
  document.documentElement.style.setProperty('--cuf',`url(${cv.toDataURL()})`);}
