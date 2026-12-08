@@ -1305,3 +1305,17 @@ The user: more upgrades, with rarity; Good Taste was too strong because it all l
 
 - **Amphitheatre** was the last fusion with no bend. Now a merge in the middle third of the jar that also touches the floor gets a standing ovation and scores twice (a one-off ×2 in the merge's `xm`, merge flag `ovt`, engine event `ovat`). Both halves' effects (×2.5 in the middle, +25 points on the floor) still apply, so an ovation merge gets all three. Not measured by the run bot: the overlap zone is small (the middle third of the floor), so it should matter mostly to a player who aims for it. Easy to revert: the `ovt=m.ovt=...` term and `*(m.ovt?2:1)` in `engine.js`.
 - Set pieces rebuilt or added in v1.138 (all on `fxBP`, in the back layer through `fxBX`, cells cached through `fzC`): Playground, Wildfire, Still Water, Big Bang, Full Deck, Honeycomb, Butterfly Garden's butterflies, Zen Garden, Hedge Fund (`fhedge`), Amphitheatre (`famph`), Nectar (`fnect`, engine event `nect` from `nectX`), and the tool fusions Bloom (`fbloom`, event `bloom`), Fine Mesh (`fmesh`, `mesh`), Hibachi (`fhib`, `kcut`), Medusa (`fmed`, `medusa`). Cyclone gained a front-layer whirlwind while it runs (event `cyc`, live `cy`).
+
+## Variant ceiling and payoffs (v1.148, step 9 of the 7 Dec queue, the user's go of 8 Dec)
+
+The user: variants should be able to reach near 100%, but only with effort, like Balatro's late decks. Each variant is capped at `RG.vcap` (30%); Hybrid Vigour levels it up (40/55/70/90%, Common to Legendary, one slot, IV locked behind Hybrid); the Terrarium Jar (opened by Hybrid Strain) is the grind: 95% and every source ×2, targets ×1.5. No Epic rarity was added (the user asked; Fused already sits between Rare and Legendary and a new tier touches every odds table).
+
+| Item | Rarity | Rule | Opened by | Scene |
+|---|---|---|---|---|
+| Hybrid Vigour I to IV `hvig`..`hvig4` | C, U, R, L | variant ceiling 40/55/70/90% | IV: Hybrid | grafted sapling, a wrap per level, a gauge of the jar's variant share and the ceiling |
+| Specimen Board `spec` | C | +0.5 Mult per variant kind dropped this jar (`c.vn`) | Mixed Bag | cork board, a pinned specimen per kind |
+| Mutagen `mutag` (Orchard) | U | every 10th fruit (`muN`) a random variant of all 8; Sour Graft: a rock | Botanical Garden | bubbling flask in the diorama, a green spark to the fruit |
+| Chimera `chim` | L | a merge with a variant in it makes a variant (from your sources, else any) | Full Catalogue | lion, goat and snake on the rim, roars and throws a seam of stitches |
+
+Awards (33): per variant 25/200/1,000 drops (`vd.<v>`, progress bars), Variety 3/5/8 kinds in a jar, Hybrid 15/25/40% of a won run's drops (min 40 drops), Full Bloom (hold IV), Pure Strain (90% one variant in a jar of 15+ drops), Under Glass (Terrarium win on Ripeness 4+).
+Yin and Tang (Uncommon upgrades): see `RULES.md` crates. Still to build (agreed list): eight variant bends opened by tier 2 of each ladder (Séance, Party Popper, Kintsugi, Compote, Mimic, Briar Patch, Pea Shooter, Triple Yolk) and looks (7 variant profile pictures at tier 3, Mutant fruit look at Hybrid Swarm, Specimen jar look at Pure Strain, Rainforest Canopy background at Under Glass).
