@@ -190,7 +190,7 @@ const CH={
  srain:{n:'Seed Rain',r:1,c:5,o:1,rv:'Every 6th fruit is a Lemon (4).',d:'Every 6th fruit is a Cherry (1) or a Strawberry (2).'},
  gourd:{n:'Gourd Vine',r:2,c:8,o:1,rv:'Every 15th fruit is a Cherry (1).',d:'Every 15th fruit is a Pear (7).'},
  cellar:{n:'Root Cellar',r:2,c:9,o:1,rv:'Every 8th fruit is a rock.',d:'Adds a Hold box under Next. Tap it to put your Next fruit in the box. Tap it again to swap Next with the fruit in the box. The box empties at the end of each jar.'},
-pyo:{n:'Pick Your Own',r:1,c:6,o:1,rv:'Every 8th fruit is a rock.',d:'Every 5th Next comes with a second fruit, shown beside it under Next. Tap it to drop that one instead.'},
+pyo:{n:'Pick Your Own',r:1,c:6,o:1,rv:'Every 8th fruit is a rock.',d:'Every 5th fruit comes with a second one. Pick which to drop.'},
 terr:{n:'Terraces',r:2,c:9,o:1,rv:'Every 8th fruit is a rock.',d:'The fruit you hold (sizes 1 to 4) is a size smaller over the left third of the jar and a size bigger over the right third (up to an Orange (5)).'},
 seasons:{n:'Four Seasons',r:1,c:6,o:1,rv:'Every 8th fruit is a rock.',d:'The season turns every 8 fruit. Spring: more Cherries and Strawberries. Summer: every fruit a size bigger. Autumn: 1 in 4 an Apple (6). Winter: every 3rd fruit freezes where it lands.'},
 wfall:{n:'Windfall',r:0,c:5,o:1,rv:'Every 8th fruit is a rock.',d:'A fruit that is destroyed comes back as the fruit after Next (up to an Orange (5), 3 waiting at most).'},

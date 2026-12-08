@@ -1151,7 +1151,7 @@ Queue item 1 of the 1 Dec handover: Orchard items that bend how drops work, not 
 | Item | Rarity, price | Rule (engine) | Feeds |
 |---|---|---|---|
 | Root Cellar `cellar` | Rare 9 | A tap on the Next panel (`hud(x,y)`, raw unzoomed coordinates, called from the app's pointerdown) stores Next in `cel` and deals a new one; a second tap swaps them. Cleared each jar. | Control; Bumper Crop (set up pairs), family and size builds |
-| Pick Your Own `pyo` | Uncommon 6 | Every 5th deal (`pyN`) also draws `alt`; a tap on the Next panel swaps Next and `alt`. Shown in a row under Next ("Or tap"). | Control, any size build |
+| Pick Your Own `pyo` | Uncommon 6 | Every 5th deal (`pyN`) also draws `alt` for the fruit in hand (`cur`, since v1.157.3; it was Next), never the same size (rerolled 6 times, then a size down). A popup picks between them. | Control, any size build |
 | Terraces `terr` | Rare 9 | `terrT()` each frame: the held fruit's base size `curB` (1 to 4, no special) is -1 over the left third, +1 over the right third, up to an Orange. | Aiming skill, small or mid fruit builds |
 | Four Seasons `seasons` | Uncommon 6 | By the fruit dealt, 8 each: spring 35% Cherry or Strawberry, summer every fruit +1 (to an Apple), autumn 1 in 4 an Apple; by the drop, winter freezes every 3rd (`fzq`). | Changes over time; Frost and Ice Sculptor, Pome |
 | Windfall `wfall` | Common 5 | `died(n)` queues the sizes of the fruit just destroyed (not merged: merges set `mg`) in `wfQ` (3 at most, capped at an Orange); `deal()` serves them first. | Destruction (Boom, pets, Termite Mound, Spiky Ball, crushes) |
