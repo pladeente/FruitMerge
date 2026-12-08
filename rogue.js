@@ -269,6 +269,11 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  /* v1.148 variant payoffs, each opened by a Variety award: Specimen Board (+Mult per variant kind this jar, c.vn), Chimera (a merge with a variant makes a variant) */
  spec:{n:'Specimen Board',r:0,c:4,d:'+0.5 Mult for each different fruit variant dropped in this jar.',add:c=>(c.vn||0)*.5},
  chim:{n:'Chimera',r:4,c:15,d:'When a fruit variant merges, the fruit it makes is a variant too: one your Orchard makes.'},
+ /* v1.148 variant bends, batch 1: each needs a source of its variant (or Mutagen) and is opened by tier 2 of that variant's award ladder */
+ seance:{n:'Séance',r:2,c:8,req:['haunt','wisp','mutag'],d:'A Ghost that sinks to the floor without meeting its size rises to the nearest fruit of its size and merges with it.'},
+ popper:{n:'Party Popper',r:1,c:6,req:['bvine','dfield','mutag'],d:'When a Balloon pops, every fruit touching it grows one size.'},
+ kintsugi:{n:'Kintsugi',r:2,c:8,req:['ggraft','sglass','mutag'],d:'Fruit broken by Glass come back as two gold halves.'},
+ compote:{n:'Compote',r:1,c:6,req:['lateh','ftrap','mutag'],d:'An Overripe fruit that grows by itself scores as a merge and keeps your combo going.'},
  /* v1.148 Hybrid Vigour: one charm that levels up in its slot (lvp), each level a rarity higher; it raises the variant ceiling (RG.vcap) */
  hvig:{n:'Hybrid Vigour',r:0,c:4,req:['!hvig2','!hvig3','!hvig4'],d:'Each fruit variant can be up to 40% of your drops, not 30%.'},
  hvig2:{n:'Hybrid Vigour II',r:1,c:6,req:'hvig',lvp:'hvig',d:'Takes the place of Hybrid Vigour. Each fruit variant can be up to 55% of your drops.'},
@@ -1058,16 +1063,16 @@ const ACH={
  sknone:{n:'No Show',d:'Win a run on Ripeness 4 or higher without playing a jar you could have skipped.',ti:'No Show',tr:4,on:'jar',t:(R,d)=>d.win&&(R.stake||1)>=4&&!R.st.pl12},
 /* v1.148 variant awards: a ladder per fruit variant (drops over all your runs, vd.<variant>), Variety (different variants in one jar), Hybrid (a won run's share of variant drops), Full Bloom, Pure Strain, Under Glass. Hybrid opens Hybrid Vigour IV and the Terrarium Jar */
  vghost1:{n:'Spooked',d:'Drop 25 Ghost fruit (over all your runs).',ti:'Ghost Spotter',tr:1,lh:1,of:25,pg:S=>S['vd.ghost']||0,on:'drop',t:(R,d,S)=>(S['vd.ghost']||0)>=25},
- vghost2:{n:'Haunted',d:'Drop 200 Ghost fruit (over all your runs).',ti:'Ghost Hunter',tr:2,lh:1,of:200,pg:S=>S['vd.ghost']||0,on:'drop',t:(R,d,S)=>(S['vd.ghost']||0)>=200},
+ vghost2:{n:'Haunted',d:'Drop 200 Ghost fruit (over all your runs).',ti:'Ghost Hunter',tr:2,lh:1,of:200,pg:S=>S['vd.ghost']||0,on:'drop',t:(R,d,S)=>(S['vd.ghost']||0)>=200,un:'ch.seance'},
  vghost3:{n:'Poltergeist',d:'Drop 1,000 Ghost fruit (over all your runs).',ti:'Exorcist',tr:3,lh:1,of:1000,pg:S=>S['vd.ghost']||0,on:'drop',t:(R,d,S)=>(S['vd.ghost']||0)>=1000},
  vballoon1:{n:'Hot Air',d:'Drop 25 Balloon fruit (over all your runs).',ti:'Party Guest',tr:1,lh:1,of:25,pg:S=>S['vd.balloon']||0,on:'drop',t:(R,d,S)=>(S['vd.balloon']||0)>=25},
- vballoon2:{n:"Up, Up and Away",d:'Drop 200 Balloon fruit (over all your runs).',ti:'Balloonist',tr:2,lh:1,of:200,pg:S=>S['vd.balloon']||0,on:'drop',t:(R,d,S)=>(S['vd.balloon']||0)>=200},
+ vballoon2:{n:"Up, Up and Away",d:'Drop 200 Balloon fruit (over all your runs).',ti:'Balloonist',tr:2,lh:1,of:200,pg:S=>S['vd.balloon']||0,on:'drop',t:(R,d,S)=>(S['vd.balloon']||0)>=200,un:'ch.popper'},
  vballoon3:{n:'Zeppelin',d:'Drop 1,000 Balloon fruit (over all your runs).',ti:'Aeronaut',tr:3,lh:1,of:1000,pg:S=>S['vd.balloon']||0,on:'drop',t:(R,d,S)=>(S['vd.balloon']||0)>=1000},
  vglass1:{n:'Fragile',d:'Drop 25 Glass fruit (over all your runs).',ti:'Window Shopper',tr:1,lh:1,of:25,pg:S=>S['vd.glass']||0,on:'drop',t:(R,d,S)=>(S['vd.glass']||0)>=25},
- vglass2:{n:'Glass Act',d:'Drop 200 Glass fruit (over all your runs).',ti:'Glassblower',tr:2,lh:1,of:200,pg:S=>S['vd.glass']||0,on:'drop',t:(R,d,S)=>(S['vd.glass']||0)>=200},
+ vglass2:{n:'Glass Act',d:'Drop 200 Glass fruit (over all your runs).',ti:'Glassblower',tr:2,lh:1,of:200,pg:S=>S['vd.glass']||0,on:'drop',t:(R,d,S)=>(S['vd.glass']||0)>=200,un:'ch.kintsugi'},
  vglass3:{n:'Hall of Mirrors',d:'Drop 1,000 Glass fruit (over all your runs).',ti:'Glazier',tr:3,lh:1,of:1000,pg:S=>S['vd.glass']||0,on:'drop',t:(R,d,S)=>(S['vd.glass']||0)>=1000},
  vovr1:{n:'Past Its Best',d:'Drop 25 Overripe fruit (over all your runs).',ti:'Bargain Hunter',tr:1,lh:1,of:25,pg:S=>S['vd.ovr']||0,on:'drop',t:(R,d,S)=>(S['vd.ovr']||0)>=25},
- vovr2:{n:'Fermenting',d:'Drop 200 Overripe fruit (over all your runs).',ti:'Brewer',tr:2,lh:1,of:200,pg:S=>S['vd.ovr']||0,on:'drop',t:(R,d,S)=>(S['vd.ovr']||0)>=200},
+ vovr2:{n:'Fermenting',d:'Drop 200 Overripe fruit (over all your runs).',ti:'Brewer',tr:2,lh:1,of:200,pg:S=>S['vd.ovr']||0,on:'drop',t:(R,d,S)=>(S['vd.ovr']||0)>=200,un:'ch.compote'},
  vovr3:{n:'Compost Heap',d:'Drop 1,000 Overripe fruit (over all your runs).',ti:'Vintner',tr:3,lh:1,of:1000,pg:S=>S['vd.ovr']||0,on:'drop',t:(R,d,S)=>(S['vd.ovr']||0)>=1000},
  vcham1:{n:'Now You See Me',d:'Drop 25 Chameleon fruit (over all your runs).',ti:'Lizard Spotter',tr:1,lh:1,of:25,pg:S=>S['vd.cham']||0,on:'drop',t:(R,d,S)=>(S['vd.cham']||0)>=25},
  vcham2:{n:'Shapeshifter',d:'Drop 200 Chameleon fruit (over all your runs).',ti:'Changeling',tr:2,lh:1,of:200,pg:S=>S['vd.cham']||0,on:'drop',t:(R,d,S)=>(S['vd.cham']||0)>=200},
