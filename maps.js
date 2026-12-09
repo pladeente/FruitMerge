@@ -280,6 +280,72 @@ MAPS.wilt={bg(b,P){
    p.push(mB(0,0,90,64,(x,y)=>{const d=Math.hypot(x+.5-cx,y+.5-cy);return d<=34?(d>31?'c':d>26?'b':'a'):'';},{a:['#fff6b8','#ffe066','#ffb020'],b:['#ffd43b','#fb8500','#c45a00'],c:'#c45a00'},{d2:1,ol:1}));
    for(const s of[-1,1]){p.push(mB(0,0,90,64,(x,y)=>{const dx=(x+.5-(cx+s*13))*s,dy=y+.5-38;return Math.abs(dy+dx*.25)<2.2&&Math.abs(dx)<7?'a':'';},{a:'#7a2a00'},{no:1}));if(!bl)p.push(mB(0,0,90,64,(x,y)=>{const dx=(x+.5-(cx+s*13))*s,dy=y+.5-38;return Math.abs(dy+dx*.25)<1&&Math.abs(dx)<5?'a':'';},{a:'#ffffff'},{no:1}));}}});
   for(let i=0;i<6;i++){const u=((t*.5+i/6)%1),x=Math.round(14+i*14+Math.sin(u*8+i)*1.5),y=Math.round(150-u*50);if(u<.8)b.push({k:'hw'+(i%2),x,y,w:1,h:3,fn:p=>p.push(mDot(0,0,'#ffe8b0',i%2?['a','.','a']:['a','a']))});}}};
+/* The Padlock: a round vault door in a stone wall on the floor, chains crossed over it and a huge padlock hanging at the cross */
+MAPS.lock={bg(b,P){const St=['#9a9cae','#6a6c80','#3a3c4e'],Ir=['#cfd6dd','#8f8a99','#4a4656'];
+ b.push(mB(32,100,62,42,(x,y)=>{const u=(x+.5-63)/31,v=(y+.5-142)/42;if(u*u+v*v>1)return '';const r=Math.floor((y-100)/6);return (y-100)%6===5||((x+(r%2)*5)%10===0)?'b':'a';},{a:St,b:'#2a2c3e'},{d2:1,ol:1}));
+ b.push(mO(62,123,30,30,Ir));b.push(mO(62,123,24,24,['#b8bcc8','#7a7a8a','#3a3a4a']));for(let k=0;k<12;k++){const a=k/12*Math.PI*2;b.push(mO(62+Math.cos(a)*13.5,123+Math.sin(a)*13.5,3,3,['#fff6e0','#cfd6dd','#5f5a6b'],{d2:0}));}
+ b.push(mO(62,123,9,9,['#cfd6dd','#8f8a99','#4a4656']));for(let k=0;k<4;k++){const a=k/4*Math.PI*2+.4;b.push(mSeg([[62,123,62+Math.cos(a)*7,123+Math.sin(a)*7,1.4]],'a',{a:['#cfd6dd','#8f8a99','#4a4656']},{ol:1}));}
+ for(const[x0,y0,x1,y1]of[[40,104,84,140],[84,104,40,140]]){const n=14;for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,y=y0+(y1-y0)*k/n;b.push({g:k%2?['aaa','a.a','aaa']:['.a.','a.a','a.a','.a.'],L:{a:['#e8e0d0','#a8a0a0','#5a5050']},x:Math.round(x-1),y:Math.round(y-1),ol:1});}}
+ for(const[x,y]of[[8,48],[84,48],[50,84],[8,94]])b.push({g:MPR.rk2,L:{a:St},x,y,d2:1,ol:1});},
+ fx(b,t,P){const f=mFr(t),sw=[0,1,0,-1][Math.floor(t*2)%4];
+  b.push({k:'pl'+sw,x:52,y:112,w:22,h:26,fn:p=>{p.push(mB(0,0,22,26,(x,y)=>{const d=Math.hypot(x+.5-11-sw*.5,y+.5-9);return d<=7&&d>=4.2&&y<10?'a':(y>=6&&y<12&&(Math.abs(x+.5-11+7-sw*.5)<1.5||Math.abs(x+.5-11-7-sw*.5)<1.5)?'a':'');},{a:['#e8ecf0','#a8b0b8','#5f5a6b']},{d2:1,ol:1}));
+   p.push(mB(0,0,22,26,(x,y)=>y>=11&&y<25&&Math.abs(x+.5-11-sw)<9?'a':'',{a:['#ffe08a','#e0a83a','#8a5a10']},{d2:1,ol:1}));p.push(mDot(10+sw,15,'#2a1a3a',['.aa.','aaaa','.aa.','.aa.','.aa.']));p.push(mDot(4+sw,12,'#fff6b8',['a','a']));}});
+  if(f%36<4)b.push({k:'gl'+(f%36),x:60,y:124,w:5,h:5,fn:p=>p.push(mDot(0,0,'w',f%36<2?['..a..','.aaa.','..a..']:['a...a','..a..','a...a']))});}};
+/* The Gambler: the living slot machine on the floor, red enamel and chrome, a marquee of chasing bulbs round 777, reel windows for eyes that spin, a lever it pulls; coins and dice spill round it */
+MAPS.gamble={bg(b,P){const R=['#ff6b6b','#e63946','#7a1424'],C=['#ffffff','#cfd6dd','#6a7584'];
+ b.push(mB(40,108,40,34,(x,y)=>(x-40)%9===0&&y>130?'b':'a',{a:R,b:'#7a1424'},{d2:1,ol:1}));b.push(mB(38,104,44,5,()=>'a',{a:C},{ol:1}));
+ b.push(mB(42,92,36,13,(x,y)=>{const u=(x+.5-60)/18,v=(y+.5-105)/13;return u*u+v*v<=1?'a':'';},{a:['#ffe08a','#e0a83a','#8a5a10']},{d2:1,ol:1}));b.push(mB(46,95,28,10,(x,y)=>{const u=(x+.5-60)/14,v=(y+.5-105)/10;return u*u+v*v<=1?'a':'';},{a:'#2a0a1e'},{no:1}));
+ for(const x of[52,58,64])b.push(mDot(x,97,'#ff3a4a',['aaaa','...a','..a.','..a.','.a..']));
+ b.push(mB(43,124,34,6,(x,y)=>y===124||y===129?'a':((x-43)%4===2?'b':'c'),{a:C[1],b:'#2a1a3a',c:'#140c1e'},{ol:1}));for(let x=45;x<76;x+=4)b.push(mDot(x,124,'c',['aa']));
+ b.push(mSeg([[80,118,86,118,2],[86,118,86,104,1.6]],'a',{a:C},{ol:1}));
+ for(const[x,y]of[[34,138],[86,136],[90,140],[38,142]])b.push(mO(x,y,4,3,['#fff6b8','#ffd43b','#e09600']));
+ for(const[x,y,n]of[[10,46,5],[84,50,3],[50,86,6],[8,96,2]])b.push({g:['aaaaa','abaab','aaaaa','abaab','aaaaa'].map((r,j)=>n%2||j!==2?r:'aabaa'),L:{a:['#ffffff','#e3e0ea','#9a96a8'],b:'#e63946'},x,y,d2:1,ol:1});},
+ fx(b,t,P){const f=mFr(t),sp=Math.floor(t*10)%3,pull=(t%3)<.5,syms=['ch','le','sk'];
+  for(const[i,x]of[[0,45],[1,62]])b.push({k:'rl'+i+(pull?sp:2)+(f%50>47),x,y:109,w:14,h:13,fn:p=>{p.push(mB(0,0,14,13,()=>'a',{a:['#fff6e0','#e8e0d0','#a8a0a0']},{ol:1}));const s=syms[pull?(sp+i)%3:2];
+   if(s==='ch')p.push(mO(5,8,5,5,['#ff6b6b','#e63946','#7a1424']),mO(9,8,5,5,['#ff6b6b','#e63946','#7a1424']),mSeg([[5,6,8,2,1],[9,6,8,2,1]],'a',{a:'G'},{no:1}));else if(s==='le')p.push(mO(7,7,9,7,['#fff6b8','#ffd43b','#e09600']));else{p.push(mO(7,6,8,8,['#ffffff','#e3e0ea','#9a96a8']));p.push(mDot(4,5,'k',['aa.aa','aa.aa']));p.push(mDot(5,9,'k',['a.a.']));}
+   p.push(mB(0,0,14,4,(x,y)=>{const d=(i?x:13-x);return y<2+d*.25&&y<4?'a':'';},{a:['#ffffff','#cfd6dd','#6a7584']},{no:1}));}});
+  for(let k=0;k<20;k++){const a=k/20,x=a<.5?42+a*72:42+(1-a)*72,y=a<.5?92+Math.abs(a-.25)*0:92;if(((k+(f>>1))%4)===0)b.push({k:'mb',x:Math.round(43+((k*7)%34)),y:k%2?92:93,w:1,h:1,fn:p=>p.push(mDot(0,0,'h'))});}
+  b.push({k:'lv'+(pull?1:0),x:83,y:pull?110:98,w:6,h:6,fn:p=>p.push(mO(3,3,5,5,['#ff6b6b','#e63946','#7a1424']))});
+  if(pull&&f%4<2)b.push({k:'cj',x:50,y:132,w:20,h:6,fn:p=>{for(let i=0;i<4;i++)p.push(mO(3+i*4.5,3-(i%2),4,3,['#fff6b8','#ffd43b','#e09600']));}});}};
+/* The Twins: the two-headed cherry ogre on the floor, joined at the stalk, angry brows and fangs, glowing eyes, thorny arms and roots; Evil Cherries scattered on the ledges */
+MAPS.twins={bg(b,P){for(const[x,y]of[[8,46],[84,50],[48,86],[8,94],[88,96]]){b.push(mO(x+3,y+3,7,7,['#5a1d35','#36102a','#1a0614']));b.push(mDot(x+1,y+2,'#ff3a4a',['a.a']));b.push(mSeg([[x+3,y,x+4,y-3,1]],'a',{a:'G'},{no:1}));}
+ for(const[x0,x1]of[[44,34],[72,84]])b.push(mSeg([[x0,138,x1,144,2],[x1,144,x1+(x1>50?4:-4),146,1]],'a',{a:['#7a4a2a','#4a2a14','#2a1408']},{ol:1}));},
+ fx(b,t,P){const f=mFr(t),ph=Math.floor(t*4)%4,bl=f%44>41;
+  b.push({k:'tw'+ph+bl,x:30,y:86,w:60,h:56,fn:p=>{const R=['#ff6b6b','#c41e3a','#5a0a18'];
+   p.push(mSeg([[30,6,20,16,2],[30,6,40,16,2]],'a',{a:['#7bc950','#38862a','#1e4a16']},{ol:1}));p.push({g:['..aaa..','.aaaaaa','aaaaaa.','.aa....'],L:{a:['#7bc950','#38862a','#1e4a16']},x:29,y:1,ol:1});
+   for(const s of[-1,1]){const bob=(ph+(s>0?2:0))%4<2?0:1,cx=30+s*11,cy=30+bob;
+    p.push(mSeg([[cx+s*8,cy+6,cx+s*16,cy+12,3],[cx+s*16,cy+12,cx+s*14,cy+20,2]],'a',{a:['#7bc950','#38862a','#1e4a16']},{ol:1}));for(const k of[0,1,2])p.push(mDot(cx+s*(10+k*2),cy+7+k*2-1,'c',['a']));
+    p.push(mO(cx,cy,20,20,R));p.push(mO(cx-4,cy-5,5,4,'#ff9a9a',{ol:0,d2:0}));
+    p.push(mDot(cx-6,cy-3,'#1a0614',s<0?['aaa....aaa','..aa..aa..']:['aaa....aaa','..aa..aa..']));if(!bl)for(const dx of[-4,3])p.push(mDot(cx+dx,cy,'#ffd43b',['aa']));
+    p.push(mO(cx,cy+6,10,4,'#1a0614',{ol:0}));p.push(mDot(cx-4,cy+5,'c',['a......a']));p.push(mDot(cx-2,cy+6,'c',['a..a']));}
+   for(const x of[22,30,38])p.push(mSeg([[x,48,x+(x-30)*.4,54,1.6]],'a',{a:['#7a4a2a','#4a2a14','#2a1408']},{ol:1}));}});}};
+/* The Miser: the goblin chief sits on his heap of gold, long ears with a gold hoop, a crown, jowls and slit eyes; his goblins run off with coins */
+MAPS.miser={bg(b,P){const Gd=['#fff6b8','#ffd43b','#c47a00'];
+ b.push(mB(28,118,64,26,(x,y)=>{const u=(x+.5-60)/31,v=(y+.5-144)/24;return u*u+v*v<=1?(((x*3+y*5)%7===0)?'b':'a'):'';},{a:Gd,b:'#c47a00'},{d2:1,ol:1}));
+ for(const[x,y]of[[34,136],[46,128],[78,130],[86,138],[66,124],[40,140]])b.push(mO(x,y,4,3,Gd));
+ b.push(mB(80,130,12,9,(x,y)=>y===130||y===133?'b':'a',{a:['#c88a4a','#8a5a2a','#4a2a10'],b:['#ffd43b','#e09600','#7a4a00']},{d2:1,ol:1}));
+ for(const[x,y]of[[8,48],[84,48],[50,86],[8,94]])b.push({g:MPR.rock,L:{a:P.rock},x,y,d2:1,ol:1});},
+ fx(b,t,P){const f=mFr(t),br=Math.floor(t*2)%2,bl=f%40>37;const G=['#a8d860','#5a9a2a','#24400e'];
+  b.push({k:'gc'+br+bl,x:30,y:82,w:60,h:46,fn:p=>{
+   p.push(mO(30,34+br,34,22,['#8a3ac8','#5a1a8a','#2a0a4a']));p.push(mO(30,36+br,22,14,G,{ol:0}));
+   for(const s of[-1,1]){p.push(mB(0,0,60,46,(x,y)=>{const dx=(x+.5-30)*s;return dx>10&&dx<28&&Math.abs(y+.5-16-(dx-10)*-.35)<(28-dx)*.22+1?'a':'';},{a:G},{d2:1,ol:1}));p.push(mB(0,0,60,46,(x,y)=>{const dx=(x+.5-30)*s;return dx>13&&dx<24&&Math.abs(y+.5-16-(dx-10)*-.35)<(24-dx)*.12?'a':'';},{a:'#ff8fab'},{no:1}));p.push(mO(30+s*19,17,3,4,['#fff6b8','#ffd43b','#c47a00'],{d2:0}));}
+   p.push(mO(30,19,22,20,G));p.push(mO(30,26,18,8,G));for(const s of[-1,1]){p.push(mDot(30+s*5-(s<0?3:0),13,'#24400e',s<0?['aaaa.','..aaa']:['.aaaa','aaa..']));if(!bl)p.push(mDot(30+s*5-(s<0?2:0),15,'#ffd43b',['aa']));}
+   p.push(mO(30,20,5,4,['#a8d860','#5a9a2a','#24400e']));p.push(mDot(25,25,'#24400e',['aaaaaaaaaa']));p.push(mDot(26,26,'c',['a......a']));
+   p.push({g:['a.a.a.a','aaaaaaa','aaaaaaa'],L:{a:['#fff6b8','#ffd43b','#c47a00']},x:27,y:6,ol:1});p.push(mDot(29,8,'#e63946',['a.a']));
+   for(const s of[-1,1])p.push(mO(30+s*16,40+br,7,6,G));}});
+  for(let i=0;i<3;i++){const u=((t*.15+i/3)%1),go=u<.5,x=Math.round(go?10+u*2*70:80-(u-.5)*2*70),y=[100,88,146][i]-(i===2?0:0),st=Math.floor(t*8)%2;
+   b.push({k:'gb'+st+(go?1:0),x,y:y-8,w:9,h:9,fn:p=>{const g=['a.....a','aaaaaaa','.ayaya.','..aaa..','.bbbbo.','.b.b...',st?'.a..a..':'a....a.'];p.push({g:go?g:pkR(g),L:{a:['#a8d860','#5a9a2a','#24400e'],y:'#ffd43b',b:'#5a3a1c',o:['#fff6b8','#ffd43b','#c47a00']},x:1,y:1,ol:1});}});}}};
+/* The Quarry: a cliff of layered rock on the floor with a timbered mine entrance, a lantern swinging in the dark, rails out to a mine cart that rolls back and forth with its load */
+MAPS.stone={bg(b,P){const R1=['#c8946a','#9a6a4a','#5a3a2a'],R2=['#a87a5a','#7a5242','#4a2a20'];
+ b.push(mB(34,96,62,46,(x,y)=>{const top=98+Math.round(Math.sin(x*.3)*2+Math.sin(x*.11)*2);if(y<top)return '';const band=Math.floor((y-top+Math.sin(x*.15)*1.5)/5);return band%2?'b':'a';},{a:R1,b:R2},{d2:1,ol:1}));b.push(mSeg([[40,104,44,112,1],[44,112,42,118,1],[86,102,82,110,1],[88,120,92,128,1]],'a',{a:'#4a2a20'},{no:1}));
+ b.push(mB(54,114,20,20,(x,y)=>{const u=(x+.5-64)/9,v=(y+.5-122)/8;return y<122?(u*u+v*v<=1?'a':''):(Math.abs(x+.5-64)<9?'a':'');},{a:'#140c0e'},{ol:1}));
+ b.push(mSeg([[54,134,54,116,2.4],[74,134,74,116,2.4],[52,114,76,114,2.6]],'a',{a:['#c88a4a','#8a5a2a','#4a2a10']},{ol:1}));
+ b.push(mB(30,138,62,4,(x,y)=>y===139?((x%4===0)?'t':'.'):y===140?'r':'',{r:'#8f8a99',t:'#5a3a1c'},{ol:1}));
+ for(const[x,y]of[[8,48],[84,50],[50,86],[86,94],[38,132]])b.push({g:MPR.rock,L:{a:R1},x,y,d2:1,ol:1});b.push(mSeg([[12,98,18,92,1.2]],'a',{a:['#c88a4a','#8a5a2a','#4a2a10']},{ol:1}));b.push({g:['aaaa.','...aa'],L:{a:['#cfd6dd','#8f8a99','#4a4656']},x:16,y:90,ol:1});},
+ fx(b,t,P){const f=mFr(t),sw=[0,1,1,0,-1,-1][Math.floor(t*4)%6],u=(t*.12)%1,cx=Math.round(36+(u<.5?u*2:2-u*2)*40),wh=f%2;
+  b.push({k:'ln'+sw,x:60,y:116,w:9,h:10,fn:p=>{p.push(mSeg([[4,0,4+sw,4,.8]],'a',{a:'D'},{no:1}));p.push(mO(4+sw,7,5,5,['#fff6b8','#ffd43b','#e09600']));}});
+  b.push({k:'ct'+wh,x:cx,y:128,w:16,h:12,fn:p=>{p.push({g:['.aaa.a.aa..','aaaaaaaaaa.'],L:{a:['#c8946a','#9a6a4a','#5a3a2a']},x:2,y:0,ol:1});p.push(mB(0,0,16,12,(x,y)=>y>=2&&y<8&&x>=1&&x<14?'a':'',{a:['#8f8a99','#5f5a6b','#2a2a3a']},{d2:1,ol:1}));for(const x of[4,11])p.push(mO(x,9,4,4,['#5f5a6b','#3a3646','#14121a'])),p.push(mDot(x-.5+(wh?0:0),8.5,'s'));}});
+  if(f%30<6)b.push({k:'du'+(f%30>>1),x:Math.round(cx+6),y:122-(f%30>>1),w:3,h:2,fn:p=>p.push(mDot(0,0,'#c8946a',['a.a']))});}};
 /* clouds and weather from the arena, the same on every map */
 function mpFx(b,t,P){const cl=P.cl,tq=Math.floor(t*6)/6;for(let i=0;i<3;i++){const sp=1.2+i*.5,x=Math.round(((tq*sp+i*41)%(MW+30))-24),y=3+i*5;b.push({k:'cl'+i,x,y,w:17,h:6,fn:p=>p.push({g:i===1?['....aaaa......','..aaaaaaaaa...','aaaaaaaaaaaaaa','.bbbbbbbbbbbb.']:['...aaaaa.......','.aaaaaaaaaaa...','aaaaaaaaaaaaaaa','..bbbbbbbbbbb..'],L:{a:cl[0],b:cl[1]||cl[0]},x:1,y:1,no:1})});}
  const f=mFr(t);if(P.st)for(let i=0;i<5;i++)if((f+i*9)%30<4){const x=Math.floor(mh(i,3)*94),y=Math.floor(mh(i,4)*15);b.push({k:'tw',x,y,w:3,h:3,fn:p=>p.push({g:['.a.','aaa','.a.'],L:{a:'#fff6d8'},x:0,y:0,no:1})});}

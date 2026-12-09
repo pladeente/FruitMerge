@@ -393,3 +393,4 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 .mpb b{font-size:14px}.mpb small{font-size:10px;opacity:.8;line-height:1.1}.mpb.on{box-shadow:inset 0 0 0 2px #7bc950,0 3px 0 #1b1029}.mpb.on small{color:#b6e36a;opacity:1}.mpb.mgo{background:#b388eb;color:#2a1a3a;box-shadow:0 4px 0 #6b3fb0}.mpb.mgo small{opacity:.85}
 .mpbk{margin-top:6px}
 .mpb .px{width:30px;height:30px;margin:0}
+.tko{position:relative}.tko .tkv{inset:-2px 0}.tko.tkno{filter:grayscale(.6) brightness(.9)}
