@@ -75,6 +75,8 @@ function mpWorld(b,P){const sk=P.sky;
 /* the stop signs: a wooden sign for a jar, a pennant with a mini boss, a banner with the boss beside a lair with no set piece */
 const MDG={1:['.a.','aa.','.a.','.a.','aaa'],2:['aa.','..a','.a.','a..','aaa'],ck:['....aa','...aa.','aa.aa.','.aaa..','..a...']};
 const mIcon=(id,x,y)=>{const s=typeof PXD!=='undefined'&&PXD[icn(id)];if(!s)return null;const g=s.trim().split('\n').map(r=>r.trim()),L={};for(const r of g)for(const ch of r)if(ch!=='.')L[ch]=ch;return{g,L,x,y,no:1};};
+/* the sign that is up next blinks a gold outline (a tinted copy drawn one cell out each way) */
+function mpGlow(k,sg){return MPC['g|'+k]||(MPC['g|'+k]=(()=>{const c=document.createElement('canvas');c.width=sg.cv.width;c.height=sg.cv.height;const x=c.getContext('2d');x.drawImage(sg.cv,0,0);x.globalCompositeOperation='source-in';x.fillStyle='#ffd43b';x.fillRect(0,0,c.width,c.height);return c;})());}
 function mpSign(k){return MPC['s|'+k]||(MPC['s|'+k]=(()=>{const[ty,id,dn]=k.split(':'),b=[],wd={a:['E','n','N']},pl={a:['n','N','N']};let w=16,h=18;
  if(ty==='j'){b.push({g:Array(9).fill('aa'),L:pl,x:7,y:9,ol:1});b.push({g:Array(7).fill('aaaaaaaaaaaa'),L:wd,x:2,y:2,d2:1,ol:1});
   if(dn)b.push({g:MDG.ck,L:{a:['l','g','G']},x:5,y:3,ol:1});else b.push({g:MDG[id],L:{a:'c'},x:6,y:3,no:1});}
@@ -299,7 +301,7 @@ MAPS.gamble={bg(b,P){const R=['#ff6b6b','#e63946','#7a1424'],C=['#ffffff','#cfd6
  b.push(mB(43,124,34,6,(x,y)=>y===124||y===129?'a':((x-43)%4===2?'b':'c'),{a:C[1],b:'#2a1a3a',c:'#140c1e'},{ol:1}));for(let x=45;x<76;x+=4)b.push(mDot(x,124,'c',['aa']));
  b.push(mSeg([[80,118,86,118,2],[86,118,86,104,1.6]],'a',{a:C},{ol:1}));
  for(const[x,y]of[[34,138],[86,136],[90,140],[38,142]])b.push(mO(x,y,4,3,['#fff6b8','#ffd43b','#e09600']));
- for(const[x,y,n]of[[10,46,5],[84,50,3],[50,86,6],[8,96,2]])b.push({g:['aaaaa','abaab','aaaaa','abaab','aaaaa'].map((r,j)=>n%2||j!==2?r:'aabaa'),L:{a:['#ffffff','#e3e0ea','#9a96a8'],b:'#e63946'},x,y,d2:1,ol:1});},
+ const DF={5:['b...b','.....','..b..','.....','b...b'],3:['b....','.....','..b..','.....','....b'],6:['b...b','.....','b...b','.....','b...b'],2:['b....','.....','.....','.....','....b']};for(const[x,y,n]of[[10,46,5],[84,50,3],[50,86,6],[8,96,2]])b.push({g:['.ttttt..','tttttts.',...DF[n].map(r=>'a'+r.replace(/\./g,'a')+'as'),'aaaaaas.'],L:{a:'#ffffff',t:'#cfd6dd',s:'#8a8698',b:'#14121a'},x,y:y-2,ol:1});},
  fx(b,t,P){const f=mFr(t),sp=Math.floor(t*10)%3,pull=(t%3)<.5,syms=['ch','le','sk'];
   for(const[i,x]of[[0,45],[1,62]])b.push({k:'rl'+i+(pull?sp:2)+(f%50>47),x,y:109,w:14,h:13,fn:p=>{p.push(mB(0,0,14,13,()=>'a',{a:['#fff6e0','#e8e0d0','#a8a0a0']},{ol:1}));const s=syms[pull?(sp+i)%3:2];
    if(s==='ch')p.push(mO(5,8,5,5,['#ff6b6b','#e63946','#7a1424']),mO(9,8,5,5,['#ff6b6b','#e63946','#7a1424']),mSeg([[5,6,8,2,1],[9,6,8,2,1]],'a',{a:'G'},{no:1}));else if(s==='le')p.push(mO(7,7,9,7,['#fff6b8','#ffd43b','#e09600']));else{p.push(mO(7,6,8,8,['#ffffff','#e3e0ea','#9a96a8']));p.push(mDot(4,5,'k',['aa.aa','aa.aa']));p.push(mDot(5,9,'k',['a.a.']));}
@@ -548,8 +550,8 @@ function mpFx(b,t,P){const cl=P.cl,tq=Math.floor(t*6)/6;for(let i=0;i<3;i++){con
 function mpBg(id){const k='bg|'+id;if(!MPC[k]){mpPath();const P=mpPal(id),b=[];try{mpWorld(b,P);if(!MAPS[id])mDress(b,P);(MAPS[id]||mLair0).bg(b,P);}catch(e){console.error(e);if(typeof errLog!=='undefined')errLog.e=e;}MPC[k]=pkRen(b,MW,MH);MPC['pal|'+id]=P;}return MPC[k];}
 function mpDraw(c,s,st){const id=st.id,M=MAPS[id]||mLair0,bg=mpBg(id),P=MPC['pal|'+id],t=st.t;c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);c.drawImage(bg,0,0,MW*s,MH*s);
  const sp=[];try{mpFx(sp,t,P);M.fx(sp,t,P);}catch(e){console.error(e);}for(const o of sp){const cv=mS(id+'|'+o.k,o.w,o.h,o.fn);c.drawImage(cv,o.x*s,o.y*s,o.w*s,o.h*s);}
- for(let j=0;j<3;j++){if(j===2&&!M.bn)continue;const[x,y]=j===2?M.bn:MPP[MPI[j]],sg=mpSign(st.sg[j]),X=j===2?x:Math.round(x)+3,Y=Math.round(y)+2-sg.h;c.drawImage(sg.cv,X*s,Y*s,sg.w*s,sg.h*s);}
- const[px,py]=MPP[st.idx],fr=mFr(t),bob=st.walk?(fr>>1)%2:0,ch=mpCh(st.walk?1+(fr>>1)%2:0,!st.walk&&fr%48<2?1:0);c.drawImage(ch,(Math.round(px)-6)*s,(Math.round(py)-16-bob)*s,12*s,17*s);
+ const fr=mFr(t);for(let j=0;j<3;j++){if(j===2&&!M.bn)continue;const[x,y]=j===2?M.bn:MPP[MPI[j]],sg=mpSign(st.sg[j]),X=j===2?x:Math.round(x)+3,Y=Math.round(y)+2-sg.h;if(j===st.cur&&!st.walk&&!st.open&&(fr>>3)%2===0){const gl=mpGlow(st.sg[j],sg);for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]])c.drawImage(gl,(X+dx)*s,(Y+dy)*s,sg.w*s,sg.h*s);}c.drawImage(sg.cv,X*s,Y*s,sg.w*s,sg.h*s);}
+ const[px,py]=MPP[st.idx],bob=st.walk?(fr>>1)%2:0,ch=mpCh(st.walk?1+(fr>>1)%2:0,!st.walk&&fr%48<2?1:0);c.drawImage(ch,(Math.round(px)-6)*s,(Math.round(py)-16-bob)*s,12*s,17*s);
  if(!st.walk&&!st.open){const[ax,ay]=MPP[MPI[st.cur]],d=(fr>>2)%2;c.drawImage(mpArr(),(Math.round(ax)-4)*s,(Math.round(ay)-27-d)*s,9*s,8*s);}}
 /* the hub's map: on arrival the cherry walks to the stop that is up next (in from the top on a new depth); a tap on a sign opens its sheet (rgAct 'rmst') */
 function mpMount(m){const cv=m.querySelector('.mpc');if(!cv||!RUN)return;mpPath();const id=RG.boss(RUN),key=RUN.depth+'.'+RUN.jar,last=G.mpK;G.mpK=key;

@@ -131,6 +131,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.165.2',d:'10 Dec 2026',t:'Map fixes',i:['A gold button on the map opens the jar that is up next, and its sign blinks.','The Gambler\'s dice look like dice.']},
  {v:'1.165.1',d:'9 Dec 2026',t:'Every boss on the map',i:['All 30 bosses now have their own place on the depth map, and they move.','The skip ticket shows which reward is void before you tear it.']},
  {v:'1.165',d:'9 Dec 2026',t:'The depth map',i:['After the shop, Continue opens a map of the depth: walk down to the boss\'s lair.','Tap a sign for its jar: sign a contract, skip it or start it. The shop now only sells.','Each boss has its own place on the map.']},
  {v:'1.164.1',d:'9 Dec 2026',t:'Fixes',i:['Fixed: a High Shot on your last drop ended the jar before it came down.','The new pets\' profile pictures now match their portraits.']},

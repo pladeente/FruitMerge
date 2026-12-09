@@ -394,3 +394,9 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 .mpbk{margin-top:6px}
 .mpb .px{width:30px;height:30px;margin:0}
 .tko{position:relative}.tko .tkv{inset:-2px 0}.tko.tkno{filter:grayscale(.6) brightness(.9)}
+
+.mpgo{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 22px 7px;border:0;border-radius:12px;background:var(--brass);color:var(--ink);font:inherit;box-shadow:0 4px 0 var(--brass-d),0 0 0 3px #120a1c;cursor:pointer;white-space:nowrap;animation:mpgo 1s steps(1) infinite}
+.mpgo b{font:700 19px var(--display)}
+.mpgo small{font-size:11px;opacity:.85}
+.mpv:has(.mpsh.on) .mpgo{display:none}
+@keyframes mpgo{0%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-3px)}}
