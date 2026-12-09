@@ -9,7 +9,13 @@ const PZR={
  clw:['#ffffff','#fff2d8','#e3cfa6','#b8a07a','#86704f'],
  drt:['#d9a066','#b07a45','#8a5a2e','#6e4420','#4a2d14'],
  dkd:['#6e4420','#5a3519','#4a2d14','#3a2210','#2a180a'],
- stn:['#e9e3d6','#bfb6a5','#948a79','#6c6354','#4b4439']};
+ stn:['#e9e3d6','#bfb6a5','#948a79','#6c6354','#4b4439'],
+ lim:['#efffb8','#b4f24e','#7bd62c','#4a9e22','#2c6e1a'],lef:['#c8f08a','#7bc950','#4fa33a','#38862a','#1f5a1c'],
+ yel:['#fff6c2','#ffd43b','#f2b21e','#c47a0c','#8a5208'],bkf:['#6a6680','#45405a','#2f2b3e','#221f2e','#16131e'],wng:['#ffffff','#effaff','#cdeaf7','#9fcbe0','#78a6bf'],
+ red:['#ffc0b8','#ff5a4a','#e63946','#a3202c','#6e1420'],mgk:['#8a9ee0','#46528a','#2a2f50','#1d2038','#121426'],wht:['#ffffff','#f6f3fb','#dcd7ea','#b3acc8','#8780a2'],
+ spn:['#ecd3a6','#bf9459','#906634','#62441e','#3e2a10'],crm:['#fff4dc','#f3dcb4','#dcbd8e','#b8956a','#8a6a45'],brk:['#b89070','#8f6a4a','#6c4c34','#523826','#382618'],
+ wod:['#e8b070','#c27f40','#955a2b','#6e4420','#4a2d14'],lth:['#c98a5a','#a0643a','#7a4626','#5a3018','#3a1e0c'],rbr:['#ff9aa0','#ff4d5a','#d42838','#9a1828','#640e1a'],
+ chr:['#ffffff','#e4ebf2','#b6c3cf','#8494a5','#5a6576'],gld:['#fffbe0','#ffe066','#f7b928','#c98612','#8e5a0a'],gry:['#d4d0dc','#a9a4b4','#827c90','#5f5a6b','#433e4e']};
 const PZL=[-.56,-.66,.5].map((v,_,a)=>v/Math.hypot(...a)),pzH=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=(h^(h>>>13))*1274126177|0;return((h^(h>>>16))>>>0)/4294967296;};
 /* parts: o = {r:ramp, n:'name', on:'name' clip to a part, us:1 shade like the part under it, gl:1 highlight, nl:1 no inner line, no:1 no outline, t:tone shift, fl:fixed light, tx:speckle 0..1} */
 const pzE=(x,y,rx,ry,o={},rt=0)=>({k:'e',x,y,rx,ry,rt,...o}),pzC=(x1,y1,x2,y2,r1,r2,o={})=>({k:'c',x1,y1,x2,y2,r1,r2:r2==null?r1:r2,...o}),pzP=(pts,o={})=>({k:'p',pts,...o}),pzD=(x,y,rows,map,o={})=>({k:'d',x,y,rows,map,...o});
@@ -75,4 +81,95 @@ mole:{L:4,f(b,t){const gy=47,G=pzG(32,gy,1.3),Rd=Math.round,
  /* clods flicked off by the scrape, crumbs shed on the pop-up */
  if(t>1.7&&t<2.7)for(let q=0;q<4;q++){const u=((t-1.7)*1.4+q*.27)%1;b.push(qE(G,16+u*14,-6-u*12+u*u*16,1.1,1,{r:q%2?'drt':'dkd',gl:1}));}
  if(t>3.55)for(let q=0;q<5;q++){const u=Math.min(1,(t-3.55)/.45),x=-8+q*4;b.push(qE(G,x+(q%2?1:-1)*u*2,-22+u*14+(q%3),.8,.8,{r:'drt',nl:1}));}
+}},
+/* Hedgehog: in a grass patch with fallen leaves; a dome of spines (spikes drawn as a fringe), a cream face, a black button nose. 4 s: breathes and sniffs, bristles its spines and hunches, shuffles a step forward and back, blinks */
+hog:{L:4,f(b,t){const G=pzG(32,44,1.25),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.push(qC(...a)),pp=(...a)=>b.push(qP(...a)),d=(...a)=>b.push(qD(...a)),Rd=Math.round,
+ br=pzK(t,[[1.5,0],[1.7,1],[2.3,1],[2.5,0]]),sh=pzK(t,[[2.6,0],[2.85,-2],[3.1,-2],[3.35,0]]),hop=t>2.6&&t<3.35?Math.abs(pzS((t-2.6)/.375*Math.PI))*1.2:0,snf=(t>.4&&t<1.2)?Rd(pzS(t*pzT*3)):0,brt=pzS(t/2*pzT)*.4,
+ M=pzJ(G,0,0,0,sh,-hop+br*.5-brt,1+br*.04,1-br*.06),H=pzJ(M,-11,-8,snf*.06-br*.12,br*1,br*.5);
+ e(G,0,4,30,6,{r:'lef',tx:.25,n:'grs'});for(let q=0;q<9;q++){const x=-26+q*6.5+(q%2)*2,h=3+(q*7)%4;pp(G,[[x-1.5,1],[x+(q%3-1),-h],[x+1.5,1]],{r:'lef',gl:1});}
+ for(const[x,y,r,k]of[[-22,1,3,'red'],[20,0,2.6,'yel'],[25,2,2.2,'drt']])e(G,x,y,r,r*.55,{r:k,gl:1},.3);
+ for(const sd of[-1,1])e(M,sd*6+2,-1.5,2.6,1.6,{r:'drt'});
+ const N=17,sp=1+br*.25;for(let q=0;q<N;q++){const a=Math.PI*(1.02+q/(N-1)*.98),ca=Math.cos(a),sa=Math.sin(a),rx=15,ry=11,L=(4.5+(q%2)*1.5)*sp,bx=3+ca*rx*.9,by=-9+sa*ry*.9;
+  pp(M,[[bx-sa*2.2,by+ca*2.2*.7],[bx+ca*L,by+sa*L],[bx+sa*2.2,by-ca*2.2*.7]],{r:'spn',tx:.2,n:'sp'});}
+ e(M,3,-9,15,11,{r:'spn',tx:.45,n:'dome'});
+ for(let q=0;q<11;q++){const a=Math.PI*(1.15+q/10*.75),bx=3+Math.cos(a)*9,by=-9+Math.sin(a)*7,L=3.5*sp;pp(M,[[bx-1.4,by+.6],[bx+Math.cos(a)*L,by+Math.sin(a)*L],[bx+1.4,by-.6]],{r:'spn',t:-1,tx:.2});}
+ e(M,-4,-3,9,5,{r:'crm',n:'belly'});
+ e(H,-11,-8,7,6,{r:'crm',tx:.12,n:'face'});c(H,-14,-7,-21,-5,3.4,1.6,{r:'crm',n:'face',nl:1});
+ e(H,-22+snf*.3,-5.2,1.9,1.7,{r:'bkf',gl:1});e(H,-8,-14,2.4,2.2,{r:'crm'});e(H,-8,-13.6,1.2,1.1,{r:'drt',on:'#'+(b.length-1),nl:1});
+ d(H,-14,-11,t>3.55&&t<3.68?['kk']:['kw','kk'],{k:PZO,w:'#ffffff'});d(H,-16,-3,['kk.','..k'],{k:'crm4'},{nl:1});
+}},
+/* Busy Bee: hovers by a daisy, fuzzy striped body, wings a blur of three poses, pollen sacks on its legs. 3 s: hovers, dips into the flower (it nods, pollen puffs), rises with full sacks */
+bee:{L:3,f(b,t){const G=pzG(32,46,1.2),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.push(qC(...a)),pp=(...a)=>b.push(qP(...a)),d=(...a)=>b.push(qD(...a)),fr=Math.floor(t*12),
+ dip=pzK(t,[[1.1,0],[1.5,1],[2.1,1],[2.5,0]]),hx=-6+dip*11+pzS(t/1.5*pzT)*1.5,hy=-24+dip*5+Math.round(pzS(t*pzT*2)),nod=pzK(t,[[1.4,0],[1.55,.18],[1.8,.06],[2.1,0]]);
+ /* the daisy */
+ const F=pzJ(G,14,0,nod+pzS(t/3*pzT)*.04,0,0);e(G,0,3,28,5,{r:'lef',tx:.25});c(F,14,2,15,-16,1.1,1,{r:'lef'});e(F,10,-6,4,1.8,{r:'lef',gl:1},-.5);e(F,19,-9,4,1.8,{r:'lef',gl:1},.5);
+ for(let q=0;q<9;q++){const a=q/9*pzT;e(F,16+Math.cos(a)*5.2,-19+Math.sin(a)*3,3.2,1.6,{r:'wht',gl:1,n:'pet'},a);}e(F,16,-19,3.6,2.4,{r:'yel',tx:.35,gl:1});
+ if(dip>.8)for(let q=0;q<5;q++){const u=((t-1.5)*1.8+q*.2)%1;e(G,16+(q-2)*2.5*u*2,-22-u*7,.8,.8,{r:'yel',nl:1});}
+ /* the bee, body tilted, flying left to right */
+ const B=pzJ(G,hx,hy,-.15,0,0),w=fr%3;
+ for(const[sx,a0]of[[1,-.9],[-1,-1.3]]){const a=a0+[0,.5,1][w]*sx*.5;e(B,hx+sx*1.5-1,hy-6,5.5,2.6,{r:'wng',gl:1,oc:'#5a7d96'},a);}
+ for(const sd of[0,1])c(B,hx-2+sd*3,hy+3,hx-3+sd*3.5,hy+7,.7,.6,{r:'bkf'});if(dip>.5||t>2.1){e(B,hx-3,hy+7.5,1.6,1.4,{r:'yel',gl:1});e(B,hx+.5,hy+7.5,1.6,1.4,{r:'yel',gl:1});}
+ e(B,hx+6,hy+1,7.5,5.8,{r:'yel',tx:.25,gl:1,n:'abd'},.25);for(const x of[3,7.5])c(B,hx+x,hy-5,hx+x+1.5,hy+7,1.3,1.3,{r:'bkf',on:'abd',us:1,t:1,nl:1});pp(B,[[hx+13,hy+2],[hx+16.5,hy+3.5],[hx+12.5,hy+4.5]],{r:'bkf'});
+ e(B,hx-1,hy-.5,4.6,4.4,{r:'yel',tx:.5,t:1});e(B,hx-6,hy,3.8,3.6,{r:'bkf',gl:1});e(B,hx-7,hy-.8,1.9,2,{r:'bkf',t:-2,gl:1,nl:1});
+ c(B,hx-6,hy-3,hx-10,hy-7.5,.5,.5,{r:'bkf'});c(B,hx-5,hy-3,hx-6,hy-8.5,.5,.5,{r:'bkf'});
+}},
+/* Ladybird: walks along a leaf; a glossy red dome with black spots, black head with white cheeks. 4 s: walks, stops and twitches its antennae, lifts its shell and buzzes its wings, closes up, blinks */
+lady:{L:4,f(b,t){const G=pzG(32,44,1.3),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.push(qC(...a)),pp=(...a)=>b.push(qP(...a)),d=(...a)=>b.push(qD(...a)),fr=Math.floor(t*12),
+ wk=t<1.2,op=pzK(t,[[1.9,0],[2.15,1],[2.9,1],[3.15,0]]),bob=wk?Math.round(pzS(t*pzT*3))*.5:0,tw=t>1.3&&t<1.8?pzS(t*pzT*4)*.25:0,M=pzJ(G,0,0,0,wk?pzS(t/1.2*Math.PI)*-2:0,bob);
+ pp(G,[[-31,4],[-12,-2],[14,-3],[31,1],[31,6],[-31,6]],{r:'lef',tx:.15,n:'leaf'});c(G,-30,3,30,-0.5,.6,.6,{r:'lef',on:'leaf',t:-1,nl:1});for(const x of[-18,-4,10,22])c(G,x,1.5-x*.04,x+5,-1.5-x*.04,.5,.5,{r:'lef',on:'leaf',t:1,nl:1});
+ for(let q=0;q<3;q++)for(const sd of[0,1]){const lx=-6+q*6,ph=wk?pzS(t*pzT*3+q*2+sd*Math.PI)*1.2:0;c(M,lx+sd*1.5,-3,lx-2+ph+sd*1.5,1.5,.6,.5,{r:'bkf'});}
+  e(M,2,-8,13,8,{r:'bkf',n:'under'});
+ if(op>.05){const fl=fr%2;for(const sd of[0,1])e(M,13+sd*4,-15-op*5-sd*2,12*op,(fl?3.2:5)*op+.5,{r:'wng',gl:1,oc:'#5a7d96'},-.55-sd*.4-(fl?.2:0));}
+ const S=pzJ(M,-7,-10,-op*.55,0,-op*1.5);e(S,3,-10,13,9.5,{r:'red',gl:1,n:'shell'});for(const[x,y,r]of[[-3,-13,2.6],[5,-15,2.4],[10,-9,2.3],[1,-7,2.2],[-7,-8,1.8],[12,-14,1.4]])e(S,x,y,r,r*.9,{r:'bkf',on:'shell',us:1,t:2,nl:1});
+ c(S,-8,-11,13,-5,.5,.5,{r:'red',on:'shell',t:2,nl:1});
+ const H=pzJ(M,-10,-6,tw*.3,0,0);e(H,-11,-6,5.2,4.6,{r:'bkf',gl:1});e(H,-13.5,-5,1.6,1.4,{r:'wht',gl:1,nl:1});e(H,-9,-3.5,1.5,1.2,{r:'wht',gl:1,nl:1});
+ d(H,-15,-8,t>3.5&&t<3.62?['ww']:['w','w'],{w:'#ffffff'});c(H,-13,-10,-17,-14+tw*4,.5,.5,{r:'bkf'});c(H,-11,-10.5,-12,-15-tw*4,.5,.5,{r:'bkf'});e(H,-17,-14+tw*4,.9,.9,{r:'bkf'});e(H,-12,-15-tw*4,.9,.9,{r:'bkf'});
+}},
+/* Magpie: perched on a branch beside a gold coin; black with a blue sheen, white shoulder and belly, a long tail. 4 s: tilts its head at the coin, flicks its tail, hops along, pecks the coin (it glints), flicks again, blinks */
+mag:{L:4,f(b,t){const G=pzG(32,40,1.25),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.push(qC(...a)),pp=(...a)=>b.push(qP(...a)),d=(...a)=>b.push(qD(...a)),fr=Math.floor(t*12),
+ hp=t>1.2&&t<1.75?Math.sin((t-1.2)/.55*Math.PI)*4:0,hx=pzK(t,[[1.2,0],[1.75,-4],[3.4,-4],[3.9,0]]),tl=pzK(t,[[.5,0],[.6,-.35],[.8,0],[3,0],[3.1,-.35],[3.3,0]]),pk=pzK(t,[[2,0],[2.2,1],[2.35,.6],[2.5,1],[2.7,0]]),tilt=pzK(t,[[.2,0],[.5,.25],[1,.25],[1.2,0]]);
+ c(G,-30,2,30,0,2.2,1.8,{r:'brk',tx:.2});c(G,14,1,22,-6,1.2,.8,{r:'brk'});e(G,23,-7,3,1.6,{r:'lef',gl:1},-.6);e(G,-24,3,3,1.6,{r:'lef',gl:1},.5);
+ e(G,-16,-2,3.2,2.4,{r:'gld',gl:1});d(G,-17,-3,['ww','w.'],{w:'#fffbe0'},{nl:1});if(pk>.9&&fr%2)d(G,-21,-8,['..w..','.....','w.w.w','.....','..w..'],{w:'#ffffff'},{nl:1});
+ const M=pzJ(G,0,0,0,hx,-hp),T=pzJ(M,7,-10,tl,0,0),H=pzJ(M,-5,-14,-tilt-pk*.7,0,pk*3);
+ pp(T,[[6,-12],[24,-2],[25,1],[22,1],[5,-7]],{r:'mgk',gl:1,tx:.1});
+ for(const sd of[0,1])c(M,-1+sd*3,-4,-2+sd*3,0,.6,.5,{r:'gry'});
+ e(M,1,-10,8.5,6.5,{r:'mgk',gl:1,n:'bd'},-.2);e(M,-1,-7,5.5,3.6,{r:'wht',on:'bd',us:1,nl:1},-.2);e(M,4,-12,5,2.4,{r:'wht',gl:1},-.35);
+ e(H,-6,-17,4.6,4.3,{r:'mgk',gl:1});pp(H,[[-9.5,-18],[-15,-16.2],[-9.5,-15.4]],{r:'gry',gl:1});d(H,-8,-19,t>3.6&&t<3.72?['kk']:['kw','kk'],{k:PZO,w:'#ffffff'});
+}},
+/* Caterpillar: on a bitten leaf, lime green segments, red-tipped antennae, a cheerful face. 4 s: inches forward (an arch runs tail to head), munches the leaf edge (crumbs), looks up and smiles, blinks */
+cat:{L:4,f(b,t){const G=pzG(30,40,1.45),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.push(qC(...a)),pp=(...a)=>b.push(qP(...a)),d=(...a)=>b.push(qD(...a)),fr=Math.floor(t*12),
+ inch=t<1.6?t/1.6:1,mu=t>1.8&&t<2.8?Math.round(pzS((t-1.8)*pzT*3)):0,lk=pzK(t,[[2.9,0],[3.1,1],[3.6,1],[3.8,0]]),bl=t>3.65&&t<3.77;
+ pp(G,[[-31,6],[-24,-1],[-6,-3],[10,-3],[22,-2],[24,-5],[27,-4],[26,-1],[30,0],[31,6]],{r:'lef',tx:.12,n:'leaf'});c(G,-30,4,30,1,.6,.6,{r:'lef',on:'leaf',t:-1,nl:1});for(const x of[-20,-6,8])c(G,x,3,x+6,-1,.5,.5,{r:'lef',on:'leaf',t:1,nl:1});
+ const n=6,R=[4.6,4.4,4.2,4,3.7,3.4];let x=-13+inch*2;const P=[];for(let q=0;q<n;q++){const wv=t<1.6?Math.max(0,pzS((inch*1.6-q*.18)*Math.PI*1.4))*2.5:0;P.push([x+q*5.6,-5-wv-(q===0?lk*1.5:0)]);}
+ for(let q=n-1;q>=1;q--){const[sx,sy]=P[q];for(const sd of[-1,1])c(G,sx+sd*1.2,sy+3,sx+sd*1.4,sy+5.2,.7,.6,{r:'lim',t:2});e(G,sx,sy,R[q],R[q]*.92,{r:'lim',gl:1,tx:.08});e(G,sx+.5,sy+2.4,R[q]*.55,R[q]*.3,{r:'lim',on:'#'+(b.length-1),us:1,t:-1,nl:1});}
+ const[hx,hy]=P[0],H=pzJ(G,hx,hy,-lk*.15,0,mu>0?1:0);
+ c(H,hx-1,hy-4,hx-4,hy-9,.5,.5,{r:'bkf'});c(H,hx+2,hy-4,hx+3,hy-9.5,.5,.5,{r:'bkf'});e(H,hx-4,hy-9,1.2,1.2,{r:'red',gl:1});e(H,hx+3,hy-9.5,1.2,1.2,{r:'red',gl:1});
+ e(H,hx,hy,R[0]+.6,R[0]+.3,{r:'lim',gl:1,tx:.06,n:'hd'});
+ d(H,hx-4,hy-2,bl?['kk..kk']:lk>.5?['.k..k.','kwk.kw','.k..k.']:['kk..kk','kw..kw'],{k:PZO,w:'#ffffff'});d(H,hx-5,hy+1,['rr....rr'],{r:'red1'},{nl:1});
+ d(H,hx-2,hy+2,mu>0?['kkkk','krrk','.kk.']:lk>.5?['k..k','.kk.']:['.kk.'],{k:PZO,r:'red2'});
+ if(t>1.9&&t<2.9)for(let q=0;q<3;q++){const u=((t-1.9)*2+q*.33)%1;e(G,hx-6-u*4,hy+4+u*8,.8,.8,{r:'lef',nl:1});}
+}},
+/* Slingshot: a wooden fork in a grass tuft, red bands to a leather pouch with a cherry. 3 s: pulls back (bands stretch, it trembles), lets go (the cherry flies off up left with speed lines), bands wobble, a new cherry drops into the pouch */
+sling:{L:3,f(b,t){const G=pzG(30,46,1.25),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.push(qC(...a)),pp=(...a)=>b.push(qP(...a)),d=(...a)=>b.push(qD(...a)),fr=Math.floor(t*12),
+ pull=pzK(t,[[.2,0],[1,1],[1.4,1],[1.45,-.35],[1.6,.2],[1.75,-.1],[1.9,0]]),tr=t>1&&t<1.4?(fr%2?.4:-.4):0,has=t<1.42||t>2.6,drop=t>2.3&&t<2.6?(2.6-t)/.3:0;
+ e(G,0,3,24,5,{r:'lef',tx:.25});for(let q=0;q<7;q++){const x=-14+q*4.6,h=4+(q*5)%4;pp(G,[[x-1.6,1],[x+(q%3-1)*1.2,-h],[x+1.6,1]],{r:'lef',gl:1});}
+ const tl=[-9,-27],tr2=[9,-27];c(G,0,0,0,-14,2.4,2.2,{r:'wod',tx:.15});c(G,-.5,-5,-.5,-10,2.6,2.6,{r:'lth',tx:.2});for(const y of[-6,-8,-10])c(G,-3,y,2.5,y+.8,.4,.4,{r:'lth',t:2,nl:1});
+ c(G,0,-14,tl[0],tl[1],2.2,1.6,{r:'wod',tx:.15});c(G,0,-14,tr2[0],tr2[1],2.2,1.6,{r:'wod',tx:.15});e(G,0,-14.5,2.8,2.4,{r:'wod',gl:1});
+ const px=tr+pull*12,py=-24+pull*7+tr;c(G,tl[0],tl[1],px-2,py,.8,.8,{r:'rbr'});
+ e(G,px,py,3,2.4,{r:'lth',gl:1,n:'pch'});if(has){const cy=drop?py-3-drop*14:py-3;e(G,px,cy,2.6,2.6,{r:'red',gl:1});c(G,px+.5,cy-2.5,px+2,cy-5,.4,.4,{r:'lef'});e(G,px+2.8,cy-5.2,1.3,.7,{r:'lef',gl:1},-.4);}
+ c(G,tr2[0],tr2[1],px+2,py,.8,.8,{r:'rbr'});
+ if(t>=1.42&&t<1.95){const u=(t-1.42)/.53,cx=px-u*40,cy=py-3-u*32;e(G,cx,cy,2.6,2.6,{r:'red',gl:1});for(let q=1;q<4;q++)c(G,cx+q*3,cy+q*2.4,cx+q*3+1.6,cy+q*2.4+1.2,.4,.4,{r:'wht',fl:.6,no:1,nl:1});}
+}},
+/* Stopwatch: a chrome stopwatch on a cushion, crown and side button, white face with ticks, a red second hand that steps, a small lap dial. 4 s: ticks round, the crown is pressed (it clicks down, the face flashes, the hand snaps back to 12 and the watch jumps), ticks on */
+stopw:{L:4,f(b,t){const G=pzG(32,46,1.04),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.push(qC(...a)),pp=(...a)=>b.push(qP(...a)),d=(...a)=>b.push(qD(...a)),fr=Math.floor(t*12),
+ pr=pzK(t,[[2,0],[2.08,1],[2.3,1],[2.4,0]]),jp=t>2.05&&t<2.35?Math.sin((t-2.05)/.3*Math.PI)*2.5:0,fl=t>2.05&&t<2.2,tk=Math.floor(t*4),ha=(t<2.08?tk:Math.max(0,tk-8))/32*pzT,M=pzJ(G,0,0,0,0,-jp);
+ e(G,0,0,20,5,{r:'red',tx:.15,gl:1,n:'cush'});c(G,-19,0,19,0,.6,.6,{r:'gld',on:'cush',nl:1});for(const sd of[-1,1])e(G,sd*19,-1,2,2,{r:'gld',gl:1});
+ const cx=0,cy=-19;c(M,cx,cy-15,cx,cy-17-(1-pr)*1.2,2,2,{r:'chr',gl:1});e(M,cx,cy-19.5+pr*1.2,3.6,1.8,{r:'chr',gl:1});
+ c(M,cx-3.5,cy-17.5,cx+3.5,cy-17.5,1.6,1.6,{r:'chr',gl:1,n:'ring',nl:1});c(M,cx+10,cy-10,cx+12.5,cy-12.5,1.6,1.6,{r:'chr',gl:1});
+ e(M,cx,cy,15,15,{r:'chr',gl:1,n:'case'});e(M,cx,cy,12.3,12.3,{r:fl?'yel':'wht',fl:.75,n:'face'});
+ for(let q=0;q<12;q++){const a=q/12*pzT,r1=q%3?10.6:9.6;c(M,cx+Math.sin(a)*r1,cy-Math.cos(a)*r1,cx+Math.sin(a)*11.5,cy-Math.cos(a)*11.5,.45,.45,{r:'gry',on:'face',t:q%3?0:2,nl:1});}
+ e(M,cx,cy+5,3.2,3.2,{r:'wht',on:'face',fl:.2,nl:1});c(M,cx,cy+5,cx+Math.sin(tk/4)*2.4,cy+5-Math.cos(tk/4)*2.4,.4,.4,{r:'gry',t:2,on:'face',nl:1});
+ c(M,cx-Math.sin(ha)*2.5,cy+Math.cos(ha)*2.5,cx+Math.sin(ha)*10,cy-Math.cos(ha)*10,.55,.55,{r:'red',fl:.4,nl:1});e(M,cx,cy,1.4,1.4,{r:'red',gl:1,nl:1});
+ const sw=(t*.5)%1;if(sw<.25){const q=sw/.25*26-13;c(M,cx+q-3,cy-12,cx+q-9,cy+12,.9,.9,{r:'wht',fl:1.2,on:'face',nl:1,gl:1});}
+ if(fl)for(let q=0;q<8;q++){const a=q/8*pzT;c(G,cx+Math.cos(a)*18,cy+Math.sin(a)*18-jp,cx+Math.cos(a)*21,cy+Math.sin(a)*21-jp,.5,.5,{r:'yel',fl:.8,no:1,nl:1});}
 }}};

@@ -377,63 +377,8 @@ ui.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retur
  else if(a==='reset'){const m=G.tab||G.mode;if(b.dataset.sure){SC[m]=[];store.set(SKEY[m],[]);setBest();showScores(m)}else{b.dataset.sure=1;b.textContent='Tap again to clear '+MNAME[m]+' scores'}}});
 $('#pauseB').onclick=pause;$('#bossB').onclick=$('#cuB').onclick=()=>{if(G.state!=='play')return;snd('ui');G.state='pause';$('#pauseB').hidden=true;bossMsg();}; /* the curse icons open the same card */
 
-/* ---------- pet skill trees (v1.74): rgPet(i) is the screen for the pet in charm slot i (layout from the user's sketch: name, sprite, scrolling tree, points). pspr draws the placeholder portrait (until the user's sprites land) on a 56x34 pixel grid in the PXP palette, by look: '' plain, glut, gard, fly. Spent between jars only ---------- */
-function pspr(c,lk,t,s,k='cat'){const P=PXP,T=RMO?0:t,px=(x,y,k)=>{c.fillStyle=P[k]||k;c.fillRect(Math.round(x)*s,Math.round(y)*s,s,s);},blk=(T%3.4)>3.22,
- ell=(cx,cy,rx,ry,f,ol)=>{cx=Math.round(cx);cy=Math.round(cy);for(let y=-ry-1;y<=ry+1;y++)for(let x=-Math.ceil(rx)-1;x<=Math.ceil(rx)+1;x++){const d=(x*x)/(rx*rx||.01)+(y*y)/(ry*ry);if(d<=1.05)px(cx+x,cy+y,f(x,y));else if(ol&&(x*x)/((rx+1)*(rx+1))+(y*y)/((ry+1)*(ry+1))<=1.05)px(cx+x,cy+y,'k');}};
- c.clearRect(0,0,56*s,34*s);if(k!=='cat')return pspr2(c,k,lk,T,s,px,ell,blk);
- if(catOk()&&lk!=='fly'){const h=s/2,hl=lk==='gard'||lk==='glut'?lk:'',HR=12*h*(lk==='glut'?1.17:1),rs=[HR],xs=[0];for(let i=1;i<=6;i++){rs[i]=12*h*.72*(lk==='glut'?1.2:1.1)*(1-(i-1)*.09);xs[i]=xs[i-1]+(rs[i-1]+rs[i])*.62;} /* head, then a body at 72% of a plain head shrinking 9% a segment to the tail (v1.74.4); big frames for 1 to 3, small for 4 to 6, light and dark in turn */
-  const x0=Math.round((56*s-(xs[6]+rs[6]+HR))/2+HR),y0=Math.round(22*s);for(let i=6;i>=1;i--){const bob=Math.round(Math.sin(T*5-i*.9))*h,sm=i>3;catS(c,CATF[sm?'s':'b'][i%2?0:1],Math.round(x0+xs[i]),Math.round(y0+bob+(HR-rs[i])*.45),rs[i],0,sm?10.5:12);}
-  const hf=lk==='glut'?(RMO?1:Math.floor(T*4)%2?1:2):blk?2:0;catS(c,CATF.h[hl][hf],x0,y0-2*h+Math.round(Math.sin(T*5))*h,HR,0,12);return;} /* the user's sprite (v1.74.3), drawn at s/2 so its pixels stay whole */
- if(lk==='fly'){const bob=Math.round(Math.sin(T*3)),fl=RMO?1:[1,.75,.45,.75][Math.floor(T*8)%4];
-  for(const sd of[-1,1]){ell(28+sd*(2+7*fl),11+bob,7*fl+.6,6,(x,y)=>x*x/(25*fl*fl+.3)+y*y/12<1?'p':(y>2&&Math.abs(x)<3?'w':'m'),1);ell(28+sd*(2+4*fl),21+bob,4*fl+.6,4,()=> 'P',1);px(28+sd*(2+7*fl),9+bob,'w');}
-  for(let y=7;y<=23;y++){px(27,y+bob,'k');px(28,y+bob,y%3?'V':'P');px(29,y+bob,'k');}ell(28,6+bob,2,2,()=> 'V',1);px(27,5+bob,'w');px(29,5+bob,'w');
-  for(let i=1;i<=3;i++){px(27-i,4-i+bob,'k');px(29+i,4-i+bob,'k');}px(23,0+bob,'y');px(33,0+bob,'y');return;}
- const g=lk==='glut',r=g?5:4,st=g?7:6,n=5,hr=r+2,tw=n*st+hr+2,x0=Math.round((56-tw)/2)+r,gy=31;
- for(let i=0;i<n;i++){const cx=x0+i*st,b=Math.round(Math.sin(T*5-i*.9)*1.1),cy=gy-r-1+b;px(cx-1,gy,'N');px(cx+1,gy,b>0?'N':'D');ell(cx,cy,r,r,(x,y)=>y>=Math.ceil(r/3)?'G':(x===-1&&y===-r+1)?'c':'g',1);if(lk==='gard'&&i===0){const sw=Math.round(Math.sin(T*2));px(cx,cy-r-2,'G');px(cx,cy-r-3,'G');px(cx-1+sw,cy-r-4,'g');px(cx+1+sw,cy-r-4,'g');px(cx-2+sw,cy-r-5,'g');px(cx+2+sw,cy-r-5,'g');}}
- const hx=x0+n*st-2,hb=Math.round(Math.sin(T*5-n*.9)*1.1),hy=gy-hr-3+hb;ell(hx,hy,hr,hr,(x,y)=>y>=Math.ceil(hr/2)?'G':'g',1);
- if(blk){px(hx+1,hy-1,'k');px(hx+2,hy-1,'k');px(hx+4,hy-1,'k');}else{px(hx+1,hy-2,'k');px(hx+1,hy-1,'k');px(hx+4,hy-2,'k');px(hx+4,hy-1,'k');px(hx+1,hy-3,'w');px(hx+4,hy-3,'w');}
- px(hx+5,hy+1,'p');px(hx-2,hy+1,'p');
- if(g){const op=RMO||Math.floor(T*4)%2;if(op){for(let x=1;x<=4;x++)for(let y=1;y<=3;y++)px(hx+x-1,hy+y,'k');px(hx,hy+3,'r');px(hx+1,hy+3,'r');px(hx,hy+1,'w');px(hx+2,hy+1,'w');}else for(let x=0;x<4;x++)px(hx+x,hy+2,'k');if(!RMO){const f=(T*6)%6;px(hx+1,hy+4+f,'y');px(hx+3,hy+5+((f+3)%6),'n');}}
- else{px(hx+1,hy+2,'k');px(hx+2,hy+3,'k');px(hx+3,hy+3,'k');px(hx+4,hy+2,'k');}
- if(lk==='gard'){const ty=hy-hr-1;for(let x=-hr-3;x<=hr+3;x++)px(hx+x,ty,Math.abs(x)===hr+3?'k':'Y');for(let y=1;y<=3;y++)for(let x=-hr+y;x<=hr-y;x++)px(hx+x,ty-y,y===1?'n':Math.abs(x)===hr-y?'k':'y');for(let x=-2;x<=2;x++)px(hx+x,ty-4,'k');}
- else{const ay=hy-hr;for(let i=1;i<=3;i++){px(hx-1-Math.floor(i/2),ay-i,'k');px(hx+2+Math.floor(i/2),ay-i,'k');}px(hx-3,ay-4,'r');px(hx+4,ay-4,'r');}}
-/* v1.150 the Slingshot's portrait on its skill tree (56x34 cells like the pets): a wooden fork pulls back and fires a cherry, 10 fps. The look follows the branch: bank = off a brick wall into its match, sky = up off the top and down onto a target, ground = fired down into the dirt, the cherries beside it hop */
-function slSpr(c,lk,t,s){const P=PXP,T=RMO?1.6:Math.floor(t*10)/10,px=(x,y,k)=>{c.fillStyle=P[k]||k;c.fillRect(Math.round(x)*s,Math.round(y)*s,s,s);},ln=(x0,y0,x1,y1,k)=>{const n=Math.max(1,Math.ceil(Math.max(Math.abs(x1-x0),Math.abs(y1-y0))));for(let i=0;i<=n;i++)px(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n,k);},
- fru=(x,y,hop=0)=>{x=Math.round(x);y=Math.round(y-hop);for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const d=dx*dx+dy*dy;if(d<=5)px(x+dx,y+dy,dx+dy>1?'R':'r');else if(d<=9)px(x+dx,y+dy,'k');}px(x-1,y-1,'w');px(x,y-4,'G');px(x+1,y-5,'g');px(x+2,y-5,'G');},
- pf=(x,y,n)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2;px(x+Math.cos(a)*(2+n*.4),y+Math.sin(a)*(1+n*.25),i%2?'y':'w');}};
- c.clearRect(0,0,56*s,34*s);
- for(let x=0;x<56;x++){px(x,30,(x*7)%5?'g':'G');px(x,31,'G');px(x,32,x%3?'n':'N');px(x,33,'N');} /* turf */
- const cy=T%2.6,pb=cy<1?Math.floor(cy*5)/5:0,fl=cy>=1.1?cy-1.1:-1,up=lk==='sky',dn=lk==='ground',bk=lk==='bank';
- /* the fork: a handle and two arms, outlined, three shades of wood */
- const fx=13,ty=up?10:dn?16:12;ln(fx-1,20,fx-1,29,'k');ln(fx+2,20,fx+2,29,'k');ln(fx,20,fx,29,'n');ln(fx+1,20,fx+1,29,'N');
- ln(fx,20,fx-5,ty,'k');ln(fx+1,20,fx+6,ty,'k');ln(fx,19,fx-4,ty,'n');ln(fx+1,19,fx+5,ty,'N');px(fx-5,ty-1,'k');px(fx+6,ty-1,'k');px(fx-4,ty-1,'Y');px(fx+5,ty-1,'Y');
- const pxo=up?0:dn?0:-pb*8,pyo=up?pb*6:dn?-pb*5:pb*2,qx=fx+.5+pxo,qy=ty+1+pyo,band=bk?'t':up?'V':dn?'D':'N';
- ln(fx-4,ty,qx,qy,band);ln(fx+5,ty,qx,qy,band);
- if(fl<0)fru(qx,qy-1);
- if(bk){for(let y=6;y<30;y++)for(let x=50;x<56;x++)px(x,y,x===50?'k':((y+(Math.floor(y/3)%2?0:3))%6===0||y%3===0)?'D':x===51?'s':'d'); /* the brick wall */
-  fru(30,26);if(fl>=0){const u=Math.min(1,fl/.6);if(fl<.6)fru(qx+(47-qx)*u,qy-8*Math.sin(u*Math.PI));else if(fl<1.1){const v=(fl-.6)/.5;fru(47-17*v,qy-2+(19-qy+2)*v);}else pf(30,24,Math.floor((fl-1.1)*30)%7+3);}}
- else if(up){const tx=38,k2=Math.floor(T*8)%2;fru(tx,26);for(const[sx,sy]of[[-1,-1],[1,-1],[-1,1],[1,1]]){px(tx+sx*(6+k2),18+sy*4,'V');px(tx+sx*(5+k2),18+sy*4,'P');px(tx+sx*(6+k2),18+sy*3,'P');}
-  if(fl>=0){if(fl<.5)fru(qx,qy-fl*60);else if(fl<1.2){const v=(fl-.5)/.7;fru(tx,-6+v*24);for(let i=1;i<5;i++)if(i%2||v>.5)px(tx,-6+v*24-3-i*2,i<3?'w':'P');}else pf(tx,24,Math.floor((fl-1.2)*30)%7+3);}}
- else if(dn){const hp=fl>=.35&&fl<.8?Math.round(Math.sin((fl-.35)/.45*Math.PI)*4):0;fru(34,26,hp);fru(42,26,hp);
-  if(fl>=0){if(fl<.35){const v=fl/.35;fru(qx+v*12,qy+v*(25-qy));for(let i=1;i<4;i++)px(qx+v*12-i*1.5,qy+v*(25-qy)-i*2,i<2?'s':'d');}else{fru(qx+12,26);if(fl<.9){const n=Math.floor((fl-.35)*20);for(let i=0;i<6;i++)px(qx+12+(i-2.5)*(2+n),29-(i%2),i%2?'d':'s');}}}}
- else if(fl>=0&&fl<1)fru(qx+fl*50,qy-14*Math.sin(Math.min(1,fl*1.2)*Math.PI*.6));
-}
-/* v1.151 the Stopwatch's portrait (56x34 like the pets): a big watch on a wooden shelf, its hand stepping, beside cherries dropping and merging in a combo that fills a row of pips; the face flashes on each merge. The look follows the branch: tempo = speed lines on the falling fruit, chain = the pips linked, clock = a gear turning under the watch */
-function swSpr(c,lk,t,s){const P=PXP,T=RMO?.9:Math.floor(t*10)/10,px=(x,y,k)=>{c.fillStyle=P[k]||k;c.fillRect(Math.round(x)*s,Math.round(y)*s,s,s);},
- fru=(x,y)=>{x=Math.round(x);y=Math.round(y);for(let dy=-3;dy<=3;dy++)for(let dx=-3;dx<=3;dx++){const d=dx*dx+dy*dy;if(d<=5)px(x+dx,y+dy,dx+dy>1?'R':'r');else if(d<=9)px(x+dx,y+dy,'k');}px(x-1,y-1,'w');px(x,y-4,'G');px(x+1,y-5,'g');};
- c.clearRect(0,0,56*s,34*s);for(let x=0;x<56;x++){px(x,30,x%9?'n':'N');px(x,31,'N');px(x,32,'k');} /* the shelf */
- const cy=T%2.4,mg=[.5,1,1.5].filter(v=>cy>=v).length,fl=[.5,1,1.5].some(v=>cy>=v&&cy<v+.15),cx=15,cz=16,R=12;
- if(lk==='clock'){const g=Math.floor(T*6)%2;for(let a=0;a<8;a++){const an=a/8*Math.PI*2+g*Math.PI/8;px(cx+10+Math.cos(an)*4,27+Math.sin(an)*3,'d');}px(cx+10,27,'k');px(cx+9,27,'s');px(cx+11,27,'s');}
- for(let y=-R-1;y<=R+1;y++)for(let x=-R-1;x<=R+1;x++){const d=Math.hypot(x,y);if(d<=R+.5){px(cx+x,cz+y,d>R-.6?'k':d>R-2.2?(x+y<0?'s':'d'):fl?'y':x+y>8?'c':'w');}}
- px(cx,cz-R-2,'k');px(cx-1,cz-R-3,'k');px(cx,cz-R-3,'y');px(cx+1,cz-R-3,'k');px(cx-1,cz-R-4,'k');px(cx,cz-R-4,'k');px(cx+1,cz-R-4,'k');px(cx+R-1,cz-R+2,'k');px(cx+R,cz-R+1,'k');px(cx+R-1,cz-R+1,'s');
- for(let i=0;i<12;i++){const an=i/12*Math.PI*2;px(cx+Math.sin(an)*(R-3.5),cz-Math.cos(an)*(R-3.5),i%3?'d':'k');}
- const ha=Math.floor(T*8)/8*Math.PI*2/4*(RMO?0:1);for(let n=1;n<=7;n++)px(cx+Math.sin(ha)*n,cz-Math.cos(ha)*n,'k');for(let n=1;n<=4;n++)px(cx+Math.sin(ha/12)*n,cz-Math.cos(ha/12)*n,'D');px(cx,cz,'r');
- /* the combo: cherries fall in turn at x 40 and merge, pips fill */
- const fx0=42;if(cy<.5){const v=cy/.5;fru(fx0,6+v*20);if(lk==='tempo')for(let i=1;i<4;i++)px(fx0+(i%2?-1:1),6+v*20-4-i*2,'b');}
- for(let i=0;i<4;i++){const on=i<mg+1&&cy>=.5,x=34+i*5;px(x,4,'k');px(x+1,4,'k');px(x,5,'k');px(x+1,5,'k');if(on){px(x,4,'y');px(x+1,4,'Y');}if(lk==='chain'&&i<3){px(x+2,4,i<mg?'d':'D');px(x+3,4,i<mg?'s':'D');}}
- if(cy>=.5){const n=mg;fru(fx0,26-Math.min(n,2));if(fl)for(let a=0;a<8;a++){const an=a/8*Math.PI*2;px(fx0+Math.cos(an)*6,24+Math.sin(an)*4,a%2?'y':'w');}if(cy<1.9&&cy%.5>.2){const v=(cy%.5-.2)/.3;fru(fx0+(n%2?-1:1)*6,6+v*16);if(lk==='tempo')px(fx0+(n%2?-1:1)*6,6+v*16-5,'b');}}
-}
-function petGo(){document.querySelectorAll('canvas.psc:not([data-on])').forEach(cv=>{cv.dataset.on=1;const lk=cv.dataset.lk||'',dp=Math.min(2,devicePixelRatio||1),s=Math.max(1,Math.round(4*dp));cv.width=56*s;cv.height=34*s;const k=cv.dataset.k||'cat',sp=PZB[k];if(sp){cv.width=PZW*s;cv.height=PZH*s;cv.classList.add('spx');} /* v1.163 the new portraits (pets.js) */const c=cv.getContext('2d'),f=()=>{if(!cv.isConnected)return;const t=performance.now()/1000;sp?pzDraw(c,k,t,s):(k==='sling'?slSpr:k==='stopw'?swSpr:pspr)(c,lk,t,s,k);if(!RMO)requestAnimationFrame(f);};f();});}
+/* ---------- pet skill trees (v1.74): rgPet(i) is the screen for the pet in charm slot i or a levelling tool (layout from the user's sketch: name, portrait, scrolling tree, points). The portraits are in pets.js (v1.163). Spent between jars only ---------- */
+function petGo(){document.querySelectorAll('canvas.psc:not([data-on])').forEach(cv=>{cv.dataset.on=1;const k=cv.dataset.k,dp=Math.min(2,devicePixelRatio||1),s=Math.max(1,Math.round(3*dp));if(!PZB[k])return;cv.width=PZW*s;cv.height=PZH*s;const c=cv.getContext('2d'),f=()=>{if(!cv.isConnected)return;pzDraw(c,k,performance.now()/1000,s);if(!RMO)requestAnimationFrame(f);};f();});}
 const tshW=c=>/^tsh/.test(c.id)&&RG.tdpl(RUN)?'<p class="tg" style="color:#ff6b6b">Your tools will lock.</p>':''; /* v1.158 selling Toolshed while holding a copy */
 const TLI={sling:-1,stopw:-2};function ptO(i){return i<0?RUN.tl.find(t=>TLI[t.id]===i):RUN.ch[i];} /* v1.150: negative indexes are the levelling tools' trees (TLI) */
 function rgPet(i,keep){const c=ptO(i);if(!c||!PTR[RG.tk(c)])return RUN.at==='shop'?rgShop():rgHub();const k=RG.tk(c),T=PTR[k],sg=!!TLT[k],L=sg?RG.slv(c):RG.plv(c),pts=RG.pp(c),sel=G.pnS&&G.pnS[0]===i?G.pnS[1]:null,old=ui.querySelector('.ptb'),sy=keep&&old?old.scrollTop:0,om=ui.querySelector('.msg'),osy=keep&&om?om.scrollTop:0,lk=RG.look(c);
@@ -444,43 +389,6 @@ function rgPet(i,keep){const c=ptO(i);if(!c||!PTR[RG.tk(c)])return RUN.at==='sho
 /* the Jar cleared line for a pet with points to spend (G.ptL = levels at the start of the jar, set by rgGo) */
 function ptMsg(){return RUN.tl.filter(t=>TLT[t.id]).map(sg=>{const sp=RG.pp(sg),n=TL[sg.id].n;return sp?`<div class="ptm">${tile(sg.id,'tl pt')}<div><b>${G.ptL&&RG.slv(sg)>(G.ptL[sg.id]||99)?n+' levelled up!':n+' has '+sp+' ability point'+(sp>1?'s':'')+'.'}</b> Spend your ability points.</div><button class="go sm" data-a="rpt" data-i="${TLI[sg.id]}">Skill tree</button></div>`:'';}).join('')+RUN.ch.map((c,i)=>{const T=PTR[PLK[c.id]],p=T&&RG.pp(c);if(!p)return '';const up=G.ptL&&RG.plv(c)>(G.ptL[c.id]||9);return `<div class="ptm">${tile(c.id,'r'+CH[c.id].r+' pt')}<div><b>${up?T.n+' levelled up!':T.n+' has '+p+' ability point'+(p>1?'s':'')+'.'}</b> Spend your ability points.</div><button class="go sm" data-a="rpt" data-i="${i}">Skill tree</button></div>`;}).join('');}
 
-/* placeholder portraits for the other pets (v1.74), same grid and palette as the caterpillar's */
-function pspr2(c,k,lk,T,s,px,ell,blk){const bob=Math.round(Math.sin(T*3));
- if(k==='bee'){const fl=RMO?1:[1,.55][Math.floor(T*14)%2],y0=16+bob;
-  ell(25,y0-8,4,Math.max(1,3*fl),()=> 'w',1);ell(31,y0-8,4,Math.max(1,3*fl),()=> 'w',1);
-  ell(27,y0,10,7,(x,y)=>(x>=-5&&x<=-3)||(x>=1&&x<=3)?'k':y>=3?'Y':'y',1);px(16,y0,'k');px(15,y0,'k');
-  ell(39,y0-1,4,4,()=> 'k',1);if(!blk){px(40,y0-2,'w');px(41,y0-2,'w');}px(41,y0+1,'p');for(let i=1;i<=3;i++){px(38+i,y0-5-i,'k');}px(42,y0-9,'y');
-  if(lk==='queen'){for(let x=-3;x<=3;x++)px(39+x,y0-6,'Y');for(const x of[-3,0,3]){px(39+x,y0-7,'y');px(39+x,y0-8,'y');}px(39,y0-7,'r');}
-  else if(lk==='swarm'){for(let q=0;q<2;q++){const a=T*3+q*3.14,x=Math.round(27+Math.cos(a)*21),y=Math.round(16+Math.sin(a)*11);ell(x,y,2,1.5,(u)=>u===0?'k':'y',1);px(x,y-3,'w');px(x+1,y-3,'w');}}
-  else if(lk==='honey'){const d=Math.floor((T*6)%8);px(16,y0+1+d,'Y');px(16,y0+2+d,'o');for(let x=10;x<=20;x++)px(x,32,x%3?'Y':'o');}return;}
- if(k==='mole'){const dy=Math.round(Math.sin(T*2)),y0=21+dy;
-  ell(28,22+dy,8,8,(x,y)=>y>=3&&Math.abs(x)<4?'d':'D',1);ell(28,33,17,5,(x,y)=>y<-2?'n':'N',1);
-  if(blk){px(25,y0-2,'k');px(31,y0-2,'k');}else{px(25,y0-3,'k');px(25,y0-2,'k');px(31,y0-3,'k');px(31,y0-2,'k');}ell(28,y0+2,2,1,()=> 'p',1);
-  for(const sx of[-1,1])ell(28+sx*10,28,2,2,()=> 'p',1);
-  if(lk==='goggle'){for(let x=-6;x<=6;x++)px(28+x,y0-2,'k');for(const sx of[-3,3]){ell(28+sx,y0-2,1.5,1.5,(x,y)=>x===0&&y===0?'w':'b',1);}}
-  else if(lk==='miner'){for(let y=0;y<4;y++)for(let x=-6+y;x<=6-y;x++)px(28+x,y0-6-y,y===0?'Y':'y');ell(28,y0-10,1,1,()=> 'w',1);if(!RMO&&Math.floor(T*2)%2){for(let i=1;i<6;i++)px(28+i*2,y0-11-i,'y');}}
-  else if(lk==='rumble'){for(const [x,y] of[[9,27],[12,24],[45,26],[48,29],[42,22]])ell(x,y+(RMO?0:Math.round(Math.sin(T*9+x)*.6)),1,1,()=> 's',1);for(let i=0;i<5;i++){px(14+i,30-i%2,'k');px(42-i,30-i%2,'k');}}return;}
- if(k==='hog'){const y0=25,sp=lk==='spike';
-  for(let x=-11;x<=9;x+=2){const h=sp?5:3,top=y0-Math.round(7*Math.sqrt(Math.max(0,1-(x*x)/144)));for(let i=1;i<=h;i++)px(27+x+(i>h-2?1:0),top-i+(i===1?1:0),sp&&i>=h-1?'r':'N');}
-  ell(27,y0,12,7,(x,y)=>y<1?'N':'n',1);ell(38,y0+2,5,4,()=> 'c',1);px(43,y0+2,'k');px(44,y0+2,'k');if(!blk){px(39,y0,'k');px(39,y0-1,'k');}px(40,y0+3,'p');
-  for(const x of[20,25,32,36])px(x,32,'N');
-  if(lk==='helm'){for(let y=0;y<4;y++)for(let x=-5+y;x<=5-y;x++)px(37+x,y0-3-y,y===0?'D':'d');px(35,y0-5,'s');for(let i=1;i<=3;i++)px(37,y0-7-i,'r');}
-  else if(lk==='apple'){ell(26,y0-11,3,3,(x,y)=>x===-1&&y===-1?'w':'r',1);px(26,y0-15,'N');px(27,y0-16,'g');px(28,y0-16,'g');}return;}
- if(k==='mag'){const y0=20+bob,fl=RMO?0:Math.floor(T*2.5)%2;
-  for(let i=0;i<14;i++){const tx=19-i,ty=y0+2-Math.round(i*.55);px(tx,ty-1,'k');px(tx,ty,i%4===1?'B':'x');px(tx,ty+1,i>10?'k':'x');px(tx,ty+2,'k');}
-  ell(26,y0+2,8,5,(x,y)=>y>=0&&x>-3?'w':'x',1);ell(25,y0+1,6,3,(x,y)=>y<=-2?'w':y<=-1&&x<3?'b':'B',1);
-  ell(35,y0-4,4,4,()=> 'x',1);if(!blk){px(36,y0-5,'w');px(37,y0-5,'k');}else{px(36,y0-5,'k');px(37,y0-5,'k');}px(40,y0-4,'D');px(41,y0-4,'D');px(42,y0-4,'D');px(40,y0-3,'D');
-  for(const x of[25,29]){px(x,y0+8,'D');px(x,y0+9,'D');px(x-1,y0+10,'D');px(x+1,y0+10,'D');}
-  if(lk==='crown'){for(let x=-2;x<=2;x++)px(35+x,y0-9,'y');for(const x of[-2,0,2])px(35+x,y0-10,'y');px(35,y0-9,'r');}
-  else if(lk==='mask'){for(let x=-3;x<=3;x++)px(34+x,y0-1,'r');px(30,y0,'r');px(29,y0+1,'R');ell(44,y0-4,1.5,1.5,()=> 'y',1);}
-  else if(lk==='flock'){const a=T*2,x=Math.round(13+Math.cos(a)*4),y=Math.round(7+Math.sin(a*1.3)*2);ell(x,y,3,2,()=> 'x',1);px(x+3,y-1,'x');px(x+4,y-1,'D');px(x,y-2+(fl?0:-1),'w');px(x-1,y-2+(fl?0:-1),'w');}return;}
- if(k==='lady'){const wg=lk==='wings',y0=24-(wg?Math.abs(bob):0);
-  if(wg){const fl=RMO?1:[1,.6][Math.floor(T*12)%2];ell(18,y0-6,7*fl,3,()=> 'w',1);ell(38,y0-6,7*fl,3,()=> 's',1);}
-  const spt=[[-6,-3],[5,-3],[-4,2],[4,2],[-8,1],[8,1]];ell(27,y0,11,8,(x,y)=>x===0||spt.some(([a,b])=>Math.abs(x-a)+Math.abs(y-b)<=1)?'k':y>=4?'R':'r',1);
-  ell(39,y0+2,4,4,()=> 'k',1);if(!blk){px(40,y0+1,'w');px(42,y0+1,'w');}for(let i=1;i<=3;i++){px(39+i,y0-2-i,'k');}px(43,y0-6,'k');
-  for(const x of[19,24,30,35])px(x,32,'k');
-  if(lk==='clover'){for(const [dx,dy] of[[-2,0],[2,0],[0,-2],[0,2]])ell(27+dx,y0-12+dy,1.6,1.6,()=> 'g',1);px(27,y0-9,'G');px(28,y0-8,'G');}
-  else if(lk==='flower'){for(const [dx,dy] of[[-2,0],[2,0],[0,-2],[0,2]])ell(40+dx,y0-6+dy,1.4,1.4,()=> 'p',1);px(40,y0-6,'y');}return;}}
 /* v1.155 Cursed aura (the user: no flames, purple noise that moves, particles in purple, dark purple and black): motes drift up and out from all round the tile, each living 12 frames, bright purple
    when born, dark purple, then black, then gone; their phases are staggered so the cloud never thins. A few start as 2x2 specks. Drawn once at startup: 12 frames of a 22x22 cell sprite (the tile is
    the middle 16x16, cells 3..18), set as --cuf and played by .tile.r5::before / .slot.r5::before at 8 fps (CSS steps), a seamless 1.5 second loop. */
