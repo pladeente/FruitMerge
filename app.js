@@ -131,6 +131,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.162.1',d:'9 Dec 2026',t:'Skip tickets',i:['A skip shows two tickets, but the second is void.']},
  {v:'1.162',d:'9 Dec 2026',t:'Balance',i:['Upgrades show their rarity colours like charms.','Run info: Odds at the top, Score table at the bottom.','The Almanac tabs in a run are a row again.','Stopwatch: a Lap holds 8 drops, the wait between drops is a little longer, and only Lap combos give it XP.','With Fault Line, a Bomb Spike from the Slingshot goes off on impact.','Cursed charms are much rarer.','A skip offers one ticket.','Slingshot and Moon Boots stay on into the next jar while they have charge.','Strong skip rewards turn up less often.']},
  {v:'1.161',d:'9 Dec 2026',t:'Monstera',i:['New Orchard item: Monstera.','New award: Jungle Floor.']},
  {v:'1.160',d:'9 Dec 2026',t:'Growing things',i:['Melon Fever, Melon Mania and Snowball have new scenes.']},
