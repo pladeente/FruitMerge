@@ -768,6 +768,191 @@ Object.assign(FXS,{
  dnoth:{hit(s,o,A,g){const tl=!!o.tails,y0=o.y-(o.r||16);A.add({k:'fn',x:o.x,y:y0,vy:-340,g:1100,T:1,fa:.8,fy:y0,bo:0,end:null,land:0,d:(c,q,g)=>{const P=g.P,up=q.t<.6;if(!up&&!q.land){q.land=1;if(tl)A.burst(q.x,q.y,['s','d','D'],8,{v:60,vy:-30,g:-20,T:.5,s:2});else for(let k=0;k<5;k++){const a=k*Math.PI*2/5;A.add({k:'star',x:q.x+Math.cos(a)*24,y:q.y+Math.sin(a)*24,T:.45,dl:k*.04,col:o.src==='allin'?'g':'y'});}}const w=up?[5,3,1,3][Math.floor(q.t*16)%4]:5;fxCoin(c,q.x,q.y,P,w,!up&&tl);}});}}});
 
 /* Magpie (and Treasure Hunter): a magpie perches on a gold fruit and every few seconds flies to the next one, riding along as the fruit moves. With no gold fruit it waits on the rim. A merge it scores on: it pecks and steals a glint */
+Object.assign(FXD,{gbH:`
+....k.k....
+....kDk....
+...kVVVk...
+..kVPPPVk..
+.kVPPPPPVk.
+.kVPsssPVk.
+.kVPsssPVk.
+.kVPsssPVk.
+..kVsssVk..
+..kswwwsk..
+.kswpppwsk.
+.kwkkwkkwk.
+.kwkkwkkwk.
+kPkswwwskPk
+kPPk.k.kPPk
+.kk.....kk.`,
+gbF0:`
+.k......k...k......k.
+kPk....kPk.kPk....kPk
+kPPk...kPPkPPk...kPPk
+kPPVk..ksssssk..kVPPk
+kPPPVk.kkwskwk.kVPPPk
+.kPPPVkkssssskkVPPPk.
+..kPPVk.kspsk.kVPPk..
+...kkkk..kkk..kkkk...`,
+gbF1:`
+........k...k........
+.......kPk.kPk.......
+.......kPPkPPk.......
+.kkk...ksssssk...kkk.
+kPPPkk.kkwskwk.kkPPPk
+kPPPPVkkssssskkVPPPPk
+.kPPPVk.kspsk.kVPPPk.
+..kkkk...kkk...kkkk..`,
+ffH:`
+....k.k....
+....kNk....
+...kxxxk...
+..kxDDDxk..
+.kxDDxDDxk.
+.kxDDxDDxk.
+.kxDxxxDxk.
+.kxDDxDDxk.
+..kxoooxk..
+..koYoYok..
+.kdsddsdk..
+.kdkwdkwdk.
+.kddkddkdk.
+..kddpddk..
+...kdkdk...
+..kk...kk..
+..k.....k..`,
+ffF0:`
+.k.................k.
+kxk...............kxk
+kxxk....k...k....kxxk
+kDxxk..kdk.kdk..kxxDk
+kDDxxk.kdddddk.kxxDDk
+kDDDxxkkkwdkwkkxxDDDk
+.kDDDxkkdddddkkxDDDk.
+..kDDDk.kdpdk.kDDDk..
+...kkDkkooYookkDkk...
+.....kk.kxDxk.kk.....
+.........kkk.........`,
+ffF1:`
+.....................
+.....................
+........k...k........
+.......kdk.kdk.......
+.kkk...kdddddk...kkk.
+kxxxkk.kkwdkwk.kkxxxk
+kDDxxxkkdddddkkxxxDDk
+kDDDDxk.kdpdk.kxDDDDk
+.kDDDDkkooYookkDDDDk.
+..kkkk..kxDxk..kkkk..
+.........kkk.........`,
+bpS:`
+..k...k.......
+.kpk.kpk......
+.kdskdsk......
+.kdsssdk...kk.
+kdwkskwdk.kDDk
+kdkkskkdk.kDDk
+kdssssssdkDDk.
+.kspppsskDDk..
+..kswwwsdDk...
+..kswwwssdk...
+..kdsddsdk....
+...kk..kk.....`,
+bpC0:`
+...k...k.........
+..kpk.kpk.....kk.
+..kdskdsk....kDDk
+..kdsssdk...kDDDk
+.kdwkskwdk.kDDDk.
+.kdkkskkdkkdDDk..
+.kdssssssdddsk...
+..kspppsssssssk..
+...kkswwssddsdk..
+....kddk.kddk.k..
+.....kk...kk.....`,
+bpC1:`
+...k...k.........
+..kpk.kpk........
+..kdskdsk.....kk.
+..kdsssdk....kDDk
+.kdwkskwdk..kDDDk
+.kdkkskkdk.kdDDk.
+.kdssssssdddsDk..
+..kspppsssssssk..
+...kkswwssddsdk..
+...kddk.....kddk.
+....kk.......kk..`,
+rpS:`
+..kk..kk........
+.kEnkkEnk.......
+.knEEEEnk.......
+kEwkEEkwEk..kkk.
+kEkkEEkkEk.kwwk.
+kEEEEEEEEk.kek..
+.kEpppEEk..kek..
+..kcccEEekkek...
+..kcccEEeeek....
+..keEeeEkkk.....
+...kk..kk.......`,
+rpC0:`
+...kk..kk........
+..kEnkkEnk....kk.
+..knEEEEnk...kwwk
+.kEwkEEkwEk..kek.
+.kEkkEEkkEk.kek..
+.kEEEEEEEEkkek...
+..kEpppEEEEek....
+...kccEEEEEEek...
+....kkcEEeeEEk...
+....keEk.keEk....
+.....kk...kk.....`,
+rpC1:`
+...kk..kk........
+..kEnkkEnk.......
+..knEEEEnk....kk.
+.kEwkEEkwEk..kwwk
+.kEkkEEkkEk.kek..
+.kEEEEEEEEkkek...
+..kEpppEEEEek....
+...kccEEEEEEek...
+....kkcEEeeEEk...
+...keEk.....keEk.
+....kk.......kk..`});
+/* v1.164 the Australian pets, batch 1. The Ghost Bat and the Flying Fox hang upside down from the jar's top corners, outside the walls (bat right, fox left); a visit (events 'gbat'/'ffox') sends them flapping up to the Next box, where the bat leaves ghost wisps and the fox licks drips of sap onto it, then back to the roost. When their merge bonus scores they flap on the roost. Full Moon puts a moon behind the bat, Big Wings makes the fox bigger. The possums sit on the rim (brushtail left, ringtail right); event 'pos' sends one leaping onto the fruit the engine lifted out, it carries it over its head to the twin and lets go on 'posd', then climbs back. Top Dog gives the brushtail a crown, Ringleader the ringtail a second white tail ring */
+const fxNB=g=>g.sw?g.sw(g.W-46,64):[g.W-46,64]; /* the Next box, in the world */
+function fxBatT(s,g,dt,A,id){const P=g.P,L=s.l,rx=fxRX(id,id==='gbat'?.8:.2,16,g),ry=fxRim(g)-20*P;s.rx=rx;s.ry=ry;s.ft=(s.ft||0)+dt;for(const k of['fl','bl'])if(s[k]>0)s[k]-=dt;if(s.bt==null)s.bt=2+Math.random()*2;if((s.bt-=dt)<=0){s.bl=.15;s.bt=2.5+Math.random()*2.5;}
+ if(s.st==='fly'){const u=Math.min(1,s.ft/1.5),[nx,ny]=fxNB(g),e=u<.5?u*2:2-u*2,ez=e*e*(3-2*e);s.x=rx+(nx-rx)*ez+Math.sin(u*Math.PI*2)*18*P*(id==='gbat'?1:-1)*.4;s.y=ry+(ny+10*P-ry)*ez-Math.sin(u*Math.PI)*8*P;s.dir=u<.5?(nx>rx?1:-1):(nx>rx?-1:1);
+  if(!s.dn&&u>=.45){s.dn=1;if(id==='gbat'){for(let k=0;k<7;k++)A.add({k:'sq',x:nx+(Math.random()-.5)*14*P,y:ny+(Math.random()-.5)*10*P,vx:(Math.random()-.5)*30,vy:-30-Math.random()*40,T:.9+Math.random()*.5,col:['P','s','w'][k%3],s:2,ly:2});A.add({k:'fn',x:nx,y:ny,T:.8,fa:.4,ly:2,d:(c,q,g)=>{const u=q.t/q.T,P=g.P,r=(6+u*8)*P;for(let k=0;k<8;k++){const a=k*.785+u*1.5;fxR(c,q.x+Math.cos(a)*r,q.y+Math.sin(a)*r*.7,P,k%2?'P':'s',2,2);}}});}
+   else{for(let k=0;k<5;k++)A.add({k:'sq',x:nx+(k-2)*3*P,y:ny+4*P,vx:0,vy:20+k*6,g:260,T:.8,col:k%2?'o':'Y',s:2,ly:2});A.add({k:'fn',x:nx,y:ny,T:.7,fa:.3,ly:2,d:(c,q,g)=>{const P=g.P,n=Math.floor(q.t*10)%2;for(const[i,j]of[[-3,-3],[2,-4],[4,1],[-4,2],[0,4]])fxR(c,q.x+i*P*2,q.y+j*P*2+(n?P:0),P,'Y',2,2);}});}}
+  if(u>=1){s.st='hang';s.dn=0;}}
+ else{s.st='hang';s.x=rx;s.y=ry;}}
+function fxBatD(c,g,s,t,id,top){if(s.x==null||s.rx==null)return;const fly=s.st==='fly';if(top&&!fly)return;const P=g.P*(id==='ffox'&&s.l.x3?1.25:1),a=s.p,pf=id==='gbat'?'gb':'ff';
+ if(top){const fr=fst(t,10)%2?pf+'F0':pf+'F1';fxS(c,fr,s.x,s.y,P,{a,ay:.5,fl:s.dir<0});return;}
+ if(id==='gbat'&&s.l.x3){const mx=s.rx-7*g.P,my=s.ry-6*g.P;for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const d=i*i+j*j;if(d<=38)fxR(c,mx+i*g.P,my+j*g.P,g.P,d>30?'k':d>22?'Y':(i*3+j*5)%7===0?'Y':'h');}}
+ {const Q=g.P,sd=id==='gbat'?1:-1,px=s.rx+sd*6*Q,ry=s.ry,rb=fxRim(g),c1=id==='gbat'?'D':'N',c2=id==='gbat'?'d':'n';c.save();c.globalAlpha*=a;for(let y=ry-2*Q;y<rb;y+=Q){fxR(c,px-Q,y,Q,'k',3);fxR(c,px,y,Q,(y/Q|0)%5?c1:c2);}for(let i=-1;i<=7;i++){const x=px-sd*i*Q;fxR(c,x,ry-3*Q,Q,'k');fxR(c,x,ry-2*Q,Q,i%3?c2:c1);fxR(c,x,ry-Q,Q,c1);fxR(c,x,ry,Q,'k');}
+  if(id==='ffox')for(const[i,j]of[[1,1],[3,2],[6,1]]){const x=px-sd*i*Q,y=ry+j*Q,sw=fst(t+i*.3,2)%2?Q:0;fxR(c,x+sw,y,Q,'k',2,4);fxR(c,x+sw,y+Q,Q,'g',1,2);fxR(c,x+sw+Q,y+Q,Q,'G',1,2);}
+  else for(const[i,j]of[[0,-4],[-1,-5],[5,-4],[6,-5]])fxR(c,px-sd*i*Q,ry+j*Q,Q,'D');c.restore();}
+ if(fly)return;
+ const fl=s.fl>0,ox=fl&&fst(t,12)%2?P:0;fxS(c,pf+'H',s.x+ox,s.y,P,{a,ay:0});
+ if(s.bl>0){const ey=id==='gbat'?11:11,ex=id==='gbat'?[3,4,6,7]:[3,7];for(const i of ex)fxR(c,s.x+ox+(i-5.5)*P,s.y+ey*P,P,id==='gbat'?'w':'d');}
+ if(fl&&fst(t,8)%2){fxR(c,s.x-6*P,s.y+5*P,P,id==='gbat'?'P':'x',1,4);fxR(c,s.x+5*P,s.y+5*P,P,id==='gbat'?'P':'x',1,4);}}
+FXS.gbat={tick(s,g,dt,A){fxBatT(s,g,dt,A,'gbat');},front(c,g,s,t){fxBatD(c,g,s,t,'gbat');},top(c,g,s,t){fxBatD(c,g,s,t,'gbat',1);},ev(s,n,o){if(n!=='gbat'||!s.l.p)return;s.st='fly';s.ft=0;s.dn=0;},hit(s,o,A,g){s.fl=.6;if(s.x!=null)A.add({k:'star',x:s.x,y:s.y+8*g.P,T:.45,col:'w'});}};
+FXS.ffox={tick(s,g,dt,A){fxBatT(s,g,dt,A,'ffox');},front(c,g,s,t){fxBatD(c,g,s,t,'ffox');},top(c,g,s,t){fxBatD(c,g,s,t,'ffox',1);},ev(s,n,o){if(n!=='ffox'||!s.l.p)return;s.st='fly';s.ft=0;s.dn=0;},hit(s,o,A,g){s.fl=.6;if(s.x!=null)A.add({k:'star',x:s.x,y:s.y+8*g.P,T:.45,col:'w'});}};
+function fxPosT(s,g,dt,A,w){const P=g.P,id=w==='b'?'bpos':'rpos',hx=fxRX(id,w==='b'?.04:.96,14,g),hy=fxRim(g);s.ft=(s.ft||0)+dt;if(s.st==null)s.st='sit';
+ if(s.st==='leap'){const u=Math.min(1,s.ft/.3),c=s.cr;s.x=s.x0+(c.x0-s.x0)*u;s.y=s.y0+(c.y0-c.r-s.y0)*u-Math.sin(u*Math.PI)*12*P;if(u>=1){s.st='carry';s.ft=0;s.x1=s.x;s.y1=s.y;}}
+ else if(s.st==='carry'){const c=s.cr,b=c.b,u=Math.min(1,s.ft/.9),tx=b&&!b.dead?b.x:s.tx||s.x,ty=b&&!b.dead?b.y-c.r*1.4:s.ty||s.y;s.tx=tx;s.ty=ty;s.x=s.x1+(tx-s.x1)*u;s.y=s.y1+(ty-s.y1)*u-Math.sin(u*Math.PI)*Math.min(30*P,10*P+Math.abs(tx-s.x1)*.3);s.dir=tx>=s.x1?1:-1;}
+ else if(s.st==='back'){const u=Math.min(1,s.ft/.55);s.x=s.x0+(hx-s.x0)*u;s.y=s.y0+(hy-s.y0)*u-Math.sin(u*Math.PI)*16*P;s.dir=hx>=s.x0?1:-1;if(u>=1)s.st='sit';}
+ else{s.x=hx;s.y=hy;s.dir=w==='b'?1:-1;}}
+function fxPosD(c,g,s,t,w){if(s.x==null)return;const P=g.P,pf=w==='b'?'bp':'rp',a=s.p,mv=s.st==='leap'||s.st==='carry'||s.st==='back',fr=mv?pf+(fst(t,10)%2?'C0':'C1'):pf+'S',fl=s.dir<0,cr=s.cr;
+ if(cr&&(s.st==='leap')){drawFruit(c,cr.x0,cr.y0,cr.r,cr.l);}
+ fxS(c,fr,s.x,s.y,P,{a,fl});
+ const cx=(col)=>s.x+((fl?(mv?16:13)-col:col)-(mv?8.5:7))*P,top=s.y-(mv?11:11)*P;
+ if(w==='b'&&s.l.x3){for(const[i,j,k]of[[3,-1,'k'],[4,-1,'y'],[5,-1,'Y'],[6,-1,'y'],[7,-1,'k'],[3,-2,'y'],[5,-2,'y'],[7,-2,'y']])fxR(c,cx(i+(mv?1:0)),top+j*P,P,k);}
+ if(w==='r'&&s.l.x3&&!mv){fxR(c,cx(12),top+6*P,P,'w');}
+ if(cr&&s.st==='carry'){drawFruit(c,s.x,s.y-10*P-cr.r,cr.r,cr.l);}}
+FXS.bpos={tick(s,g,dt,A){fxPosT(s,g,dt,A,'b');},front(c,g,s,t){fxPosD(c,g,s,t,'b');},ev(s,n,o){fxPosE(s,n,o,'b');},hit(s,o,A,g){if(s.x!=null)A.add({k:'star',x:s.x,y:s.y-13*g.P,T:.45,col:'p'});}};
+FXS.rpos={tick(s,g,dt,A){fxPosT(s,g,dt,A,'r');},front(c,g,s,t){fxPosD(c,g,s,t,'r');},ev(s,n,o){fxPosE(s,n,o,'r');},hit(s,o,A,g){if(s.x!=null)A.add({k:'star',x:s.x,y:s.y-13*g.P,T:.45,col:'p'});}};
+function fxPosE(s,n,o,w){if(!s.l.p||o.w!==w)return;if(n==='pos'){s.cr=o;s.st='leap';s.ft=0;s.x0=s.x;s.y0=s.y;}else if(n==='posd'){s.st='back';s.ft=0;s.x0=s.x;s.y0=s.y;s.cr=null;}}
 FXS.magpie={pick(s,gl){const o=gl.filter(q=>!s.tg||q.f!==s.tg.f);return o.length?o[Math.floor(Math.random()*o.length)]:gl[0]||null;},
  perch(s,g){if(s.tg)return[s.tg.f.x,s.tg.f.y-s.tg.r*.82];return[fxRX('magpie',.56,50,g),fxRim(g)];},
  tick(s,g,dt,A){const gl=(s.l.g||[]).filter(q=>q.f&&!q.f.dead&&q.f.gold);s.ft=(s.ft||0)+dt;s.st=s.st||'gone';for(const k of['pk','cw','vis'])if(s[k]>0)s[k]-=dt;

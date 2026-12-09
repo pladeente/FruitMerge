@@ -3841,6 +3841,58 @@ krrrrrrkrRk.
 ..kwwwwwk...
 ..kwwwwwk...
 ..kkkkkkk...`,
+gbat:`
+............
+..kk....kk..
+.kPPk..kPPk.
+.kPskkkksPk.
+k.kssssssk.k
+PkswkssswkkP
+PPkkkssskkPP
+VPPkspppkPPV
+kVPPksskPPVk
+.kkVPkkPVkk.
+...kkk.kk...
+............`,
+ffox:`
+............
+...k....k...
+..kdk..kdk..
+..kddkkddk..
+.kdkwddkwdk.
+.kddddddddk.
+..kddppddk..
+..koYooYok..
+.kDDkddkDDk.
+kDDDkddkDDDk
+kkkk.kk.kkkk
+............`,
+bpos:`
+.k....k.....
+kpk..kpk....
+kdsk.ksdk...
+kdsskssdk...
+kdwksskwdk..
+kddsssddk.kk
+.kdpppdk.kDk
+..kswsskkDDk
+..ksssssdDk.
+..kdsdsdkk..
+...kk.kk....
+............`,
+rpos:`
+............
+.kk...kk....
+knnk.knnk...
+.knnnnnk.kk.
+knwknkwnkkwk
+knkknkknk.nk
+knnnnnnnkknk
+.knpppnnknk.
+..kccnnnnk..
+..knnnnnnk..
+...kk.kk....
+............`,
 magpie:`
 ............
 ...kkk......
@@ -6415,6 +6467,15 @@ const PXFB={M:'##...##/###.###/#######/##.#.##/##...##/##...##/##...##',W:'##...
 /* Profile pictures (v1.60): 16x16 grids in PXP letters. bg = tile colour, t = ms per frame, fr = frames: o = rows replaced {row: string}, sx = width scale, dy = pixels down.
    '0' is the default everyone has, the rest are opened by awards (COS.pf in rogue.js, LOCK keys pf.id). Built into animated CSS strips by avBuild in index.html. */
 const AVD={
+ /* v1.164 the Australian pets' profile pictures (each pet's level 5 award) */
+ gbat:{bg:'#2a2350',g:[
+'................','.kk..........kk.','kwsk........ksdk','kwpsk.kkkk.kspdk','kwppskwwwwkspddk','.kwpswwwwwwspdk.','..kswwwwwwwwsk..','..kwkkwwwwkksk..','..kwkkwwwwkksk..','.kpwwwwppwwwwpk.','kPkswwkppkwssPk.','kPPkswkwwkwskPPk','kVPPkssssssPPPVk','.kVPPkkkkkkPPVk.','..kkVPPPPPPVkk..','....kkkkkkkk....']},
+ ffox:{bg:'#1f3a2a',g:[
+'................','...kk......kk...','..kdsk....ksdk..','..kdssk..kssDk..','...kdsskkssDk...','...kssssssssk...','..kswkkssskkwk..','..kssksssssksk..','..kpsssccsssDpk.','...kssckkcssDk..','....kssccsssk...','...kooYooYooYk..','..kkDDkookDDkk..','.kkDDDDkkDDDDkk.','.kkDDDDDDDDDDkk.','..kkkkkkkkkkkk..']},
+ bpos:{bg:'#3a4a6a',g:[
+'................','.kk..........kk.','kppk........kppk','kpdsk.kkkk.ksdpk','.kdsskssssksssk.','..kssssssssssk..','..kswkkssskkwk..','..ksskksssksksk.','.kpssssccsssspk.','..ksssccppcsssk.','...kssccppcssk..','....kssccccsk...','.....kkssssk....','..kk..kccck.kk..','.kDDkkkcccckDDk.','kDDDDDkkkkkDDDDk']},
+ rpos:{bg:'#4a3a2a',g:[
+'................','..kk........kk..','.knnk......knnk.','.knpnk.kk.knpnk.','..knnnknnknnnk..','..knnnnnnnnnnk..','.knnwkknnkwknnk.','.knnkkknnkkknnk.','.knccnnnnnnccnk.','.kpnnnnppnnnnpk.','..knnnnppnnnnk..','...knnkkkknnk...','....kncccckk.kk.','...kkcccccknnwk.','..knnkccckknnk..','..kkkkkkkkkkkk..']},
  /* v1.148 the variant profile pictures (tier 3 of each variant's award ladder) */
  /* v1.149 the double-variant profile pictures (each double's 100 drops award) */
  wgl:{bg:'#1b2a4a',g:[

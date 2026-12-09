@@ -142,6 +142,8 @@ Chain Reaction retuned: +0.5 Mult per combo step up to +4 (was +1 up to +8), Wil
 
 ## Pets (built)
 
+Australian pets, batch 1 (built v1.164, the user's go 9 Dec): Ghost Bat (Next fruit a Ghost every 6 drops, Ghost and Glow merges ×1.5), Flying Fox (Next fruit Sticky every 6, Sticky merges ×2), Brushtail Possum (carries a size 6+ fruit to its twin every 8, ×1.5), Ringtail Possum (size 5 or less every 5, +30 points). Trees and code: `RULES.md`. Not measured with the run bot (not rebuilt this session). Batches 2 (birds) and 3 (Quokka, items, fusions, awards) wait on the open questions in the queue notes.
+
 Magpie (built v1.82, the user's idea): a pet now. Keeps +1 Mult per gold fruit and every 8 drops (6 with Treasure Hunter) turns a fruit of size 3 or less gold. Tree: Hoarder (sooner, one size bigger, 2 fruit a visit), Thief (coins, +0.3 Mult per gilding this jar, ×1.25), Flock (XP to other pets, tool charge, ×1.1 per pet). Stronger than the old Magpie (it now makes its own gold); not measured by the bot, watch it in the run data.
 
 Creatures that live in the jar and act every few drops, plus charms that pay off for them. Pet combos only turn up once a pet that fits is held (`req` lists in `rogue.js`: `CAT` caterpillar, `EAT` pets that eat), so they are never dead picks and do not dilute runs without pets.
