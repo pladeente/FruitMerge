@@ -42,9 +42,9 @@ function pzRen(b){const W=PZW,H=PZH,N=W*H,id=new Int16Array(N).fill(-1),col=new 
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const j=y*W+x;if(id[j]>=0)continue;let best=-1;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;const q=id[Y*W+X];if(q>best&&!b[q].no)best=q;}if(best>=0)out[j]=b[best].oc||PZO;}
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');for(let j=0;j<N;j++)if(out[j]){c.fillStyle=out[j];c.fillRect(j%W,Math.floor(j/W),1,1);}return cv;}
 /* draw subject k at time t onto context c, s device pixels a cell */
-function pzDraw(c,k,t,s){const S=PZB[k],n=Math.round(S.L*12),fr=RMO?0:Math.floor(t*12)%n,key=k+'|'+fr;let cv=PZC[key];
- if(!cv){const b=[];try{S.f(b,fr/12);}catch(e){if(typeof errLog!=='undefined')errLog.e=e;}cv=PZC[key]=pzRen(b);}
- c.imageSmoothingEnabled=false;c.clearRect(0,0,PZW*s,PZH*s);c.drawImage(cv,0,0,PZW*s,PZH*s);}
+function pzDraw(c,k,t,s){const S=PZB[k],n=Math.round(S.L*12),fr=RMO?0:Math.floor(t*12)%n,key=k+'|'+fr,W=S.v?PKW:PZW,H=S.v?PKH:PZH;let cv=PZC[key];
+ if(!cv){const b=[];try{S.f(b,fr/12);}catch(e){if(typeof errLog!=='undefined')errLog.e=e;}cv=PZC[key]=S.v?pkRen(b):pzRen(b);}
+ c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);c.drawImage(cv,0,0,c.canvas.width,c.canvas.height);}
 const pzS=Math.sin,pzT=Math.PI*2;
 /* keyframes: pzK(t,[[t0,v0],[t1,v1],...]) eases between keys, holds outside them */
 function pzK(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=k[i][0]){const[a,u]=k[i-1],[z,v]=k[i],q=(t-a)/(z-a||1),e=q*q*(3-2*q);return u+(v-u)*e;}return k[k.length-1][1];}
@@ -52,35 +52,44 @@ function pzK(t,k){if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<=
 const pzG=(x,y,s)=>({s,a:0,sx:1,sy:1,p:(u,v)=>[x+u*s,y+v*s]}),pzJ=(g,px,py,a=0,dx=0,dy=0,sx=1,sy=1)=>{const c=Math.cos(a),n=Math.sin(a);return{s:g.s,a:g.a+a,sx:g.sx*sx,sy:g.sy*sy,p:(x,y)=>{const u=(x-px)*sx,v=(y-py)*sy;return g.p(px+u*c-v*n+dx,py+u*n+v*c+dy);}};},
  qE=(g,x,y,rx,ry,o,rt=0)=>{const[a,b]=g.p(x,y);return pzE(a,b,rx*g.s*g.sx,ry*g.s*g.sy,o,rt+g.a);},qC=(g,x1,y1,x2,y2,r1,r2,o)=>{const[a,b]=g.p(x1,y1),[c,d]=g.p(x2,y2);return pzC(a,b,c,d,r1*g.s,(r2==null?r1:r2)*g.s,o);},
  qP=(g,pts,o)=>pzP(pts.map(q=>g.p(q[0],q[1])),o),qD=(g,x,y,rows,map,o)=>{const[a,b]=g.p(x,y);return pzD(Math.round(a),Math.round(b),rows,map,o);};
+/* v1.163.1 hand-drawn portraits (the user: the built ones were noisy and out of place; real effort and care, like the bosses, and cuter). 48x36 cells, 4 CSS px a cell like the bosses' grid, colours from the game palette FXP only. A portrait is a list of parts {g:rows, L:legend, x, y, ol:1 outline it over the parts under it, no:1 no outline}. A legend maps a character to an FXP letter (flat) or to [light, mid, dark] (a material: a one-cell light edge top left, a dark edge bottom right, d2:1 on the part doubles the dark edge at the bottom). The whole picture gets the game's dark outline (k). pkM mirrors a left half into a symmetric grid. */
+const PKW=48,PKH=36;
+const pkM=(rows,odd=0)=>rows.map(r=>r+[...r].reverse().join('').slice(odd?1:0));
+function pkRen(parts){const W=PKW,H=PKH,N=W*H,col=new Array(N).fill(null),own=new Int16Array(N).fill(-1);
+ parts.forEach((p,pi)=>{const R=p.g,L=p.L,X=Math.round(p.x),Y=Math.round(p.y),mine=[];
+  for(let j=0;j<R.length;j++){const r=R[j];for(let i=0;i<r.length;i++){const ch=r[i],v=L[ch];if(v==null)continue;const x=X+i,y=Y+j;if(x<0||y<0||x>=W||y>=H)continue;let c=v;
+   if(Array.isArray(v)){const S=(a,b)=>{const q=R[j+b];return!!q&&q[i+a]===ch;};c=(!S(0,1)||!S(1,0)||(p.d2&&!S(0,2)))?v[2]:(!S(0,-1)||!S(-1,0))?v[0]:v[1];}
+   col[y*W+x]=c;own[y*W+x]=pi;mine.push(y*W+x);}}
+  if(p.ol)for(const k of mine){const x=k%W,y=(k-x)/W;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X2=x+a,Y2=y+b;if(X2<0||Y2<0||X2>=W||Y2>=H)continue;const q=Y2*W+X2;if(own[q]>=0&&own[q]<pi&&!parts[own[q]].no)col[q]='k';}}});
+ const out=col.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(own[k]>=0)continue;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X2=x+a,Y2=y+b;if(X2<0||Y2<0||X2>=W||Y2>=H)continue;const q=own[Y2*W+X2];if(q>=0&&!parts[q].no){out[k]='k';break;}}}
+ const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');for(let k=0;k<N;k++){const v=out[k];if(!v)continue;c.fillStyle=v[0]==='#'?v:FXP[v]||'#f0f';c.fillRect(k%W,(k-k%W)/W,1,1);}return cv;}
 const PZB={
-/* Mole: pops out of its molehill, velvet body speckled, a tapered snout with a small pink nose pad, pinprick eyes, big pink spade hands with pale claws on the dirt. 4 s: breathes and sniffs, scrapes dirt off the hill with its right hand, sniffs again, ducks into the hole and pops back up shedding crumbs */
-mole:{L:4,f(b,t){const gy=47,G=pzG(32,gy,1.3),Rd=Math.round,
- duck=pzK(t,[[3.05,0],[3.25,5],[3.45,5],[3.6,-1],[3.7,0]]),brt=Rd(pzS(t/2*pzT)*.6),snf=(t>.5&&t<1.3)||(t>2.6&&t<3)?Rd(pzS(t*pzT*3.5)):0,
- scr=t>1.6&&t<2.5?pzS((t-1.6)/.3*Math.PI):0,M=pzJ(G,0,-8,0,0,duck+brt*.5),H=pzJ(M,-3,-18,snf*.05+(duck>2?.1:0),0,0);
- /* the hill: back slope, the dark hole */
- b.push(qE(G,0,3,24,13,{r:'drt',tx:.18,n:'hill'}));
- for(const[x,y,r]of[[-17,-4,2],[14,-6,1.6],[19,-1,2.2],[-21,0,1.5],[6,-9,1.4]])b.push(qE(G,x,y,r,r*.8,{r:'drt',gl:1}));
- b.push(qE(G,0,-8.5,11,3.4,{r:'dkd',fl:-1,nl:1,n:'hole'}));
- /* the body coming up out of the hole */
- b.push(qE(M,1,-12,11,10,{r:'vel',tx:.14,n:'body',gl:1}));
- b.push(qE(M,-1,-20,10,8.5,{r:'vel',tx:.14,n:'body',nl:1,gl:1}));
- /* snout: a cone tapering left and down, a flat pink pad at the tip, nostril, whiskers */
- b.push(qC(H,-6,-18,-11.5,-16.2,4.4,2.6,{r:'vel',tx:.1,n:'snout'}));
- b.push(qE(H,-12.8,-16,2.3,1.7,{r:'pnk',gl:1}));b.push(qD(H,-14,-16,['k.k'],{k:'pnk4'}));
- b.push(qD(H,-18,-17.5,snf>0?['ww..','..ww']:['wwww'],{w:'vel1'},{nl:1,no:1}));b.push(qD(H,-18,-13.5,snf<0?['..ww','ww..']:['wwww'],{w:'vel1'},{nl:1,no:1}));
- b.push(qD(H,-11,-14,['k..k','.kk.'],{k:'vel4'},{nl:1}));b.push(qD(H,-4,-18,['pp'],{p:'pnk2'},{nl:1}));
- /* pinprick eye with a glint */
- for(const[ex,ey]of[[-5,-24],[-9,-23.5]])b.push(qD(H,ex,ey,t>3.5&&t<3.62?['..','..','kk']:['kw','kk','kk'],{k:PZO,w:'#ffffff'}));
- /* the front lip of the hole, over the body's base */
- b.push(qE(G,0,-4.5,14,4.2,{r:'drt',tx:.2,n:'lip'}));
- /* spade hands on the lip, palms out, five claws each; the right one scrapes */
- for(const sd of[-1,1]){const a=sd>0?-scr*.5:0,A=pzJ(M,sd*8,-10,a,0,sd>0?-scr*2:0),hx=sd*14,hy=-6;
-  b.push(qC(A,sd*7,-11,hx-sd*2,hy-1,3.4,2.8,{r:'vel',tx:.12}));
-  b.push(qE(A,hx,hy,4.6,4.4,{r:'pnk',gl:1},sd*.3));b.push(qE(A,hx-sd*.8,hy-.6,2.6,2.6,{r:'pnk',on:'#'+(b.length-1),us:1,t:-1,nl:1},sd*.45));b.push(qD(A,hx-1,hy-1,sd>0?['..k','.k.','...','.k.']:['k..','.k.','...','.k.'],{k:'pnk4'},{nl:1}));
-  for(let c=0;c<4;c++){const an=-.55+c*.45,ca=Math.cos(an),sa=Math.sin(an),bx=hx+sd*ca*3.6,by=hy+sa*3.8;b.push(qC(A,bx,by,bx+sd*ca*4.6,by+sa*3+1.8,1.35,.5,{r:'clw',gl:1}));}}
- /* clods flicked off by the scrape, crumbs shed on the pop-up */
- if(t>1.7&&t<2.7)for(let q=0;q<4;q++){const u=((t-1.7)*1.4+q*.27)%1;b.push(qE(G,16+u*14,-6-u*12+u*u*16,1.1,1,{r:q%2?'drt':'dkd',gl:1}));}
- if(t>3.55)for(let q=0;q<5;q++){const u=Math.min(1,(t-3.55)/.45),x=-8+q*4;b.push(qE(G,x+(q%2?1:-1)*u*2,-22+u*14+(q%3),.8,.8,{r:'drt',nl:1}));}
+/* Mole (hand-drawn, v1.163.1): a round grey bean popping out of its molehill, big shiny eyes, a round pink nose, pink mitten hands with cream claws on the dirt. 4 s: breathes and sniffs, scrapes dirt off the hill with its right hand, ducks into the hill and pops back up with happy eyes, blinks */
+mole:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),br=fr%12<6?0:1,duck=t>2.8&&t<3.3?Math.min(6,Math.round((t-2.8)*30)):0,pop=t>=3.3&&t<3.75,snf=t>.6&&t<1.2&&fr%2,scr=t>1.6&&t<2.4?(fr%4<2?1:2):0,bl=t>=3.85;
+ const V={v:['s','d','D']},bx=12,by=7+br+duck;
+ b.push({g:pkM(['....NNNNNNNNNN','..NNNNNNNNNNNN','NNNNNNNNNNNNNN']),L:{N:'N'},x:10,y:22});
+ b.push({g:pkM(['........vvvv','.....vvvvvvv','...vvvvvvvvv','..vvvvvvvvvv','.vvvvvvvvvvv','.vvvvvvvvvvv','vvvvvvvvvvvv','vvvvvvvvvvvv','vvvvvvvvvvvv','vvvvvvvvvvvv','vvvvvvvvvvvv','vvvvvvvvvvvv','vvvvvvvvvvvv','vvvvvvvvvvvv','vvvvvvvvvvvv','.vvvvvvvvvvv','.vvvvvvvvvvv','.vvvvvvvvvvv','..vvvvvvvvvv','..vvvvvvvvvv']),L:V,x:bx,y:by,d2:1});
+ /* sheen on the head */
+ b.push({g:['.ww','w..'],L:{w:'s'},x:bx+6,y:by+2,no:1});
+ /* eyes: shiny ovals, happy arcs after the pop, a line when blinking */
+ const E=pop?['.k.','k.k']:bl?['...','...','kk.']:['wk','kk','kk'];for(const ex of[7,15])b.push({g:E,L:{k:'k',w:'w'},x:bx+ex,y:by+6+(pop?1:0),no:1});
+ b.push({g:['qq'],L:{q:'q'},x:bx+4,y:by+11,no:1});b.push({g:['qq'],L:{q:'q'},x:bx+18,y:by+11,no:1});
+ /* nose and smile */
+ b.push({g:['.pp.','pppp','.mm.'],L:{p:'p',m:'m'},x:bx+10,y:by+9-(snf?1:0),ol:1});b.push({g:['w'],L:{w:'w'},x:bx+11,y:by+9-(snf?1:0),no:1});
+ b.push({g:['k..k','.kk.'],L:{k:'k'},x:bx+10,y:by+13,no:1});
+ /* the hill, in front of the body */
+ const hill=[];for(let j=0;j<13;j++){let r='';for(let i=0;i<48;i++){const u=(i+.5-24)/25,v=(j+23.5-36)/12.6;r+=u*u+v*v<=1?'h':'.';}hill.push(r);}
+ b.push({g:hill,L:{h:['E','n','N']},x:0,y:24,d2:1,ol:1});
+ b.push({g:['..e.......N...........e........N','.......e.......N.....................e','N.............................N','..........e.........'],L:{e:'e',N:'N'},x:9,y:28,no:1});
+ for(const[x,y,g]of[[2,32,['.l.','gl.','g.g']],[43,31,['.l','lg','gg']],[38,33,['l.','gl']],[6,30,['.l','gg']]])b.push({g,L:{l:'l',g:'g'},x,y});
+ b.push({g:['.s.','sdd','.D.'],L:{s:'s',d:'d',D:'D'},x:30,y:28});b.push({g:['ss','dD'],L:{s:'s',d:'d',D:'D'},x:15,y:31});
+ /* the hands on the lip; the right one scrapes */
+ const H0=['.c.c.c...','.c.c.c...','ppppppp..','pppppppp.','pppppppp.','.pppppp..','..pppp...'],H1=['c..c..c..','.c.c.c...','..ppppp..','.ppppppp.','pppppppp.','.pppppp..','..pppp...'],HL={c:'c',p:['p','p','m']};
+ b.push({g:H0,L:HL,x:6,y:24+(duck?1:0),ol:1});
+ const hr=scr?H1:H0;b.push({g:hr.map(r=>[...r].reverse().join('')),L:HL,x:33,y:24-(scr===1?3:scr===2?1:0)+(duck?1:0),ol:1});
+ /* clods off the scrape, crumbs on the pop */
+ if(t>1.65&&t<2.6)for(let q=0;q<3;q++){const u=((t-1.65)*1.5+q*.33)%1;b.push({g:[q%2?'ee':'e'],L:{e:q%2?'e':'N'},x:38+u*9,y:21-u*12+u*u*14});}
+ if(t>=3.3&&t<3.8){const u=(t-3.3)/.5;for(let q=0;q<4;q++)b.push({g:['e'],L:{e:q%2?'e':'E'},x:14+q*6+(q%2?u*2:-u*2),y:5+u*10+(q%3)});}
 }},
 /* Hedgehog: in a grass patch with fallen leaves; a dome of spines (spikes drawn as a fringe), a cream face, a black button nose. 4 s: breathes and sniffs, bristles its spines and hunches, shuffles a step forward and back, blinks */
 hog:{L:4,f(b,t){const G=pzG(32,44,1.25),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.push(qC(...a)),pp=(...a)=>b.push(qP(...a)),d=(...a)=>b.push(qD(...a)),Rd=Math.round,
