@@ -131,6 +131,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.167',d:'10 Dec 2026',t:'More players',i:['15 more Players for the depth map: Pineapple Punk, Peach, Grumpy Rock, Ghost Cherry, Bee Cherry, Cherry in a Box, Speedster, Munky, MC Cherry, Deep Diver, Little Devil, Usurper, Tiny Reaper, Golden Cherry and The Watermelon.','A new award: Costume Party.']},
  {v:'1.166',d:'10 Dec 2026',t:'Players',i:['New look: Players. Pick who walks the depth map in Looks.','Cool Cherry, Orange, Sour Lemon, Strawberry Kid and Grape Gang, each opened by an award. You may have some already.']},
  {v:'1.165.5',d:'10 Dec 2026',t:'Map fixes',i:['Jar 2 on the depth map stands clear of the boss.','Signs move to a clear spot so you can always find your jar.']},
  {v:'1.165.2',d:'10 Dec 2026',t:'Map fixes',i:['A gold button on the map opens the jar that is up next, and its sign blinks.','The Gambler\'s dice look like dice.']},

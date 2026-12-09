@@ -89,10 +89,10 @@ function mpSign(k){return MPC['s|'+k]||(MPC['s|'+k]=(()=>{const[ty,id,dn]=k.spli
   b.push({g:[...Array(18).fill('a'.repeat(14)),'aaaaaa..aaaaaa','aaaaa....aaaaa','aaaa......aaaa'],L:{a:['m','r','z']},x:4,y:4,d2:1,ol:1});const I=mIcon(id,5,6);if(I)b.push(I);
   for(const x of[0,17])b.push({g:['.a.','aaa','.a.'],L:{a:['h','y','Y']},x,y:0,ol:1});}
  return{cv:pkRen(b,w,h),w,h};})());}
-/* the player who walks the path (v1.166: a look, COS.pl, opened by awards; '' is the cherry). PLS[id] = {w, h, L the idle loop in frames at 12 fps, nb:1 no bob on the steps, f(b,s,i)}: push the parts for step s (0 stand, 1 and 2 the two steps) and idle frame i (0 to L-1). Feet at the bottom middle. plFt the two feet, plEy two eyes (shut when bl), plCh the cherry's stalk and body */
+/* the player who walks the path (v1.166: a look, COS.pl, opened by awards; '' is the cherry). PLS[id] = {w, h, L the idle loop in frames at 12 fps, nb:1 no bob on the steps, q:1 walks twice as fast, wi:1 gets the frame while walking too (the Watermelon's roll), f(b,s,i)}: push the parts for step s (0 stand, 1 and 2 the two steps) and idle frame i (0 to L-1). Feet at the bottom middle. plFt the two feet, plEy two eyes (shut when bl), plCh the cherry's stalk and body */
 const plFt=(b,s,x0,x1,y,c='N')=>{const fy=s?(s===1?[y-1,y]:[y,y-1]):[y,y];b.push({g:['aa'],L:{a:c},x:x0,y:fy[0],ol:1});b.push({g:['aa'],L:{a:c},x:x1,y:fy[1],ol:1});},
  plEy=(b,x0,x1,y,bl)=>{for(const x of[x0,x1])b.push(bl?{g:['k'],L:{k:'k'},x,y:y+1,no:1}:{g:['w','k'],L:{w:'w',k:'k'},x,y,no:1});},
- plCh=(b,fl)=>{const G={a:['l','g','G']};b.push({g:['.a..','..a.','..a.','...a','...a'],L:G,x:5,y:0,ol:1});b.push({g:fl?['aaaa.','.aaaa','...aa']:['.aaa.','aaaaa','..aaa'],L:G,x:7,y:0,ol:1});b.push({g:pkO(10,10,'a'),L:{a:['p','r','R']},x:1,y:4,d2:1,ol:1});};
+ plCh=(b,fl,ox=0,oy=0)=>{const G={a:['l','g','G']};b.push({g:['.a..','..a.','..a.','...a','...a'],L:G,x:5+ox,y:oy,ol:1});b.push({g:fl?['aaaa.','.aaaa','...aa']:['.aaa.','aaaaa','..aaa'],L:G,x:7+ox,y:oy,ol:1});b.push({g:pkO(10,10,'a'),L:{a:['p','r','R']},x:1+ox,y:4+oy,d2:1,ol:1});};
 const PLS={
  '':{w:12,h:17,L:48,f(b,s,i){plCh(b);b.push({g:['aa','a.'],L:{a:'w'},x:3,y:6,no:1});plFt(b,s,3,7,15);plEy(b,4,7,8,!s&&i<2);b.push({g:['kk'],L:{k:'R'},x:5,y:11,no:1});}},
  /* Cool Cherry: sunnies with a glint that sweeps across, a smirk, the leaf flicks on the second step; it lifts the shades and winks */
@@ -128,9 +128,114 @@ const PLS={
   gr(6,3+tb+jo,0,{g:['kk'],L:{k:'k'},x:8,y:7+tb+jo,no:1});gr(3,8,0,{g:['k'],L:{k:'k'},x:5,y:12,no:1});
   if(wd>1)b.push({g:['a'.repeat(wd)],L:{a:'G'},x:11,y:8,no:1});const lk=wd===3&&i>=44&&i<52?(i<48?-1:1):0;
   gr(9+wd,8,lk,{g:['kk','.a'],L:{k:'k',a:'q'},x:11+wd,y:12,no:1});plFt(b,s,4,11,15);}},
+ /* Pineapple Punk: a crown worn as a mohawk, a diamond rind, angry brows; it headbangs, eyes shut and yelling */
+ pine:{w:12,h:18,L:72,f(b,s,i){const hb=!s&&i>=40&&i<58,d=hb&&(i>>1)%2?1:0,cx=hb?((i>>1)%2?1:-1):0;
+  const O=pkO(10,11,'a'),in_=(x,y)=>O[y-1]&&O[y+1]&&O[y-1][x]==='a'&&O[y+1][x]==='a'&&O[y][x-1]==='a'&&O[y][x+1]==='a';b.push({g:O,L:{a:['h','y','Y']},x:1,y:5+d,d2:1,ol:1});b.push({g:O.map((r,y)=>[...r].map((c,x)=>in_(x,y)&&((x+y)%4===1||(x-y+40)%4===1)?'a':'.').join('')),L:{a:'E'},x:1,y:5+d,no:1});
+  b.push({g:pkM(['..a.','a.aa','.aaa','..aa','...a']),L:{a:['l','g','G']},x:2+cx,y:0+d,ol:1});
+  if(hb)b.push({g:['kk'],L:{k:'k'},x:3,y:10+d,no:1},{g:['kk'],L:{k:'k'},x:7,y:10+d,no:1},{g:['kk','kk'],L:{k:'k'},x:5,y:12+d,no:1});
+  else{plEy(b,4,7,9,!s&&i<2);b.push({g:['k.','.k'],L:{k:'k'},x:3,y:7,no:1},{g:['.k','k.'],L:{k:'k'},x:7,y:7,no:1},{g:['kk'],L:{k:'k'},x:5,y:12,no:1});}plFt(b,s,3,7,17);}},
+ /* Peach: soft, blushing, a crease and a leaf, fuzz that shimmers; a fly lands on its head, it looks up and shakes it off */
+ peach:{w:16,h:17,L:84,f(b,s,i){const fp=s?null:i>=30&&i<42?[15-Math.round((i-30)*5/11),Math.round((i-30)*3/11)+((i>>1)%2)]:i>=42&&i<56?[10,3]:i>=56&&i<66?[10-(i-56),3-Math.round((i-56)*3/10)]:null,sh=!s&&i>=52&&i<56?(i%2?1:-1):0,up=!s&&i>=42&&i<52;
+  const B=pkO(12,11,'a').map((r,y)=>[...r].map((c,x)=>c!=='a'?c:x>8||(x>6&&(x+y)%2)?'b':c).join(''));b.push({g:B,L:{a:['c','f','F'],b:['p','p','q']},x:2+sh,y:4,d2:1,ol:1});
+  b.push({g:['a','a','.a'],L:{a:'F'},x:7+sh,y:4,no:1});b.push({g:['a','a'],L:{a:'N'},x:8+sh,y:2,ol:1});b.push({g:['.aa','aaa','a..'],L:{a:['l','g','G']},x:9+sh,y:1,ol:1});
+  const fz=(i>>2)%4;[[4,6],[11,7],[5,12],[10,11]].forEach(([x,y],k)=>{if(k===fz)b.push({g:['a'],L:{a:'w'},x:x+sh,y,no:1});});
+  if(up)for(const x of[6,9])b.push({g:['k','w'],L:{w:'w',k:'k'},x:x+sh,y:8,no:1});else plEy(b,6+sh,9+sh,8,!s&&i<2);b.push({g:['k..k','.kk.'],L:{k:'k'},x:6+sh,y:11,no:1});plFt(b,s,5,9,16);
+  if(fp)b.push({g:[(i%2?'a':'.'),'k'],L:{a:'i',k:'k'},x:fp[0],y:fp[1]-1,no:1});}},
+ /* Grumpy Rock: no legs, so it hops; heavy brows, a frown, cracks and moss; a pebble crumbles off and it scowls harder */
+ rock:{w:16,h:16,L:72,nb:1,f(b,s,i){const oy=s===1?-2:s===2?-1:0,y0=6+oy,pb=!s&&i>=40&&i<58,mad=!s&&i>=46&&i<60;
+  b.push({g:['...aaaaa....','..aaaaaaaa..','.aaaaaaaaaa.','aaaaaaaaaaa.','aaaaaaaaaaaa','aaaaaaaaaaaa','aaaaaaaaaaaa','.aaaaaaaaaaa','.aaaaaaaaaa.','..aaaaaaaa..'],L:{a:['s','d','D']},x:1,y:y0,d2:1,ol:1});
+  b.push({g:['a.','.a','.a'],L:{a:'D'},x:2,y:y0+5,no:1},{g:['.a','a.'],L:{a:'D'},x:10,y:y0+6,no:1},{g:['.aa.','aaaa'],L:{a:['l','g','G']},x:4,y:y0-1,ol:1});
+  const by=mad?1:0;b.push({g:['kk.','..k'],L:{k:'k'},x:3,y:y0+2+by,no:1},{g:['.kk','k..'],L:{k:'k'},x:8,y:y0+2+by,no:1});plEy(b,4,9,y0+4,(!s&&i<2)||mad);
+  b.push({g:['.kk.','k..k'],L:{k:'k'},x:5,y:y0+7,no:1});
+  if(pb){const py=[0,1,3,5,7,8,8,8,8][Math.min(8,(i-40)>>1)];b.push({g:['aa','aa'],L:{a:['s','d','D']},x:13,y:y0+3+py-(i>=48&&i<50?1:0),ol:1});if(i>=48&&i<52)b.push({g:['a..a'],L:{a:'d'},x:12,y:y0+9,no:1});}}},
+ /* Ghost Cherry: a sheet with eye holes and a waving hem, its stalk poking through; it floats, then throws up its arms: boo! */
+ ghost:{w:14,h:18,L:72,nb:1,f(b,s,i){const boo=!s&&i>=44&&i<58,dy=s?(s===1?-1:0):boo?-2:[0,-1,-1,0][(i>>3)%4],p=(i>>2)%4,x0=1,y0=5+dy;
+  b.push({g:['.a..','..a.','..a.','...a'],L:{a:['l','g','G']},x:5,y:y0-4,ol:1});b.push({g:['.aaa.','aaaaa','..aaa'],L:{a:['l','g','G']},x:7,y:y0-4,ol:1});
+  if(boo)b.push({g:['a.','aa','aa'],L:{a:['w','i','j']},x:0,y:y0+3,ol:1},{g:['.a','aa','aa'],L:{a:['w','i','j']},x:12,y:y0+3,ol:1});
+  const fr=[0,1].map(r=>[...Array(12)].map((_,x)=>r?((x+p)%4===1?'a':'.'):((x+p)%4===3?'.':'a')).join(''));
+  b.push({g:['....aaaa....','..aaaaaaaa..','.aaaaaaaaaa.','.aaaaaaaaaa.','aaaaaaaaaaaa','aaaaaaaaaaaa','aaaaaaaaaaaa','aaaaaaaaaaaa','aaaaaaaaaaaa','aaaaaaaaaaaa',...fr],L:{a:['w','i','j']},x:x0,y:y0,d2:1,ol:1});
+  b.push({g:['k','k'],L:{k:'k'},x:x0+3,y:y0+3,no:1},{g:['k','k'],L:{k:'k'},x:x0+8,y:y0+3,no:1});if(!s&&i<2&&!boo)b.push({g:['j','j'],L:{j:'j'},x:x0+3,y:y0+3,no:1},{g:['j','j'],L:{j:'j'},x:x0+8,y:y0+3,no:1});
+  b.push(boo?{g:['.kk.','kkkk','.kk.'],L:{k:'k'},x:x0+4,y:y0+6,no:1}:{g:['kk'],L:{k:'k'},x:x0+5,y:y0+6,no:1});if(boo&&i%4<2)b.push({g:['a..','.a.'],L:{a:'d'},x:0,y:y0-2,no:1},{g:['..a','.a.'],L:{a:'d'},x:11,y:y0-2,no:1});}},
+ /* Bee Cherry: stripes, antennae and buzzing wings; it hovers along and loops the loop */
+ bee:{w:18,h:17,L:72,nb:1,f(b,s,i){const lp=!s&&i>=40&&i<58,a=lp?(i-40)/18*Math.PI*2:0,ox=lp?Math.round(Math.sin(a)*3):0,oy=(lp?Math.round(-Math.sin(a/2)*3):0)+(s?(s===1?-1:0):(i>>3)%2?-1:0),x=4+ox,y=5+oy,up=i%2||s===1;
+  for(const wx of[x-2,x+9])b.push({g:up?['.aaa.','aaaaa','aaaaa','.aaa.']:['aaaa','.aa.'],L:{a:['w','i','j']},x:wx+(up?-1:wx<x?0:0),y:up?y-3:y,ol:1});
+  b.push({g:pkO(10,10,'a').map((r,j)=>j===6||j===8?r.replace(/a/g,'b'):r),L:{a:['h','y','Y'],b:'x'},x,y,d2:1,ol:1});
+  b.push({g:['.k','k.','k.'],L:{k:'k'},x:x+2,y:y-3,no:1},{g:['k.','.k','.k'],L:{k:'k'},x:x+6,y:y-3,no:1});b.push({g:['aa','a.'],L:{a:'w'},x:x+2,y:y+1,no:1});
+  plEy(b,x+3,x+6,y+2,!s&&i<2);b.push({g:['kk'],L:{k:'R'},x:x+4,y:y+4,no:1},{g:['k'],L:{k:'k'},x:x+5,y:y+10,no:1});}},
+ /* Cherry in a Box: a box with feet and a this-way-up arrow; the flaps open, the cherry peeks out, looks around and ducks back */
+ box:{w:16,h:21,L:84,f(b,s,i){const op=!s&&i>=36&&i<62,pk=!s?(i<40?0:i<42?1:i<44?3:i<56?5:i<58?3:i<60?1:0):0,lk=i>=46&&i<50?-1:i>=50&&i<54?1:0;
+  if(op){b.push({g:['aaaaaaaaaaaa'],L:{a:'x'},x:2,y:5,no:1});if(pk){const cy=6-pk;plCh(b,0,2,cy-4);if(pk>=3){b.push({g:['aa','a.'],L:{a:'w'},x:5,y:cy+2,no:1});plEy(b,6+(lk<0?-1:0),9+(lk>0?1:0),cy+2,0);}}}
+  b.push({g:Array(10).fill('a'.repeat(12)),L:{a:['E','n','N']},x:2,y:6,d2:1,ol:1});b.push({g:['..a..','.aaa.','a.a.a','..a..','..a..'],L:{a:'N'},x:6,y:9,no:1});b.push({g:['aa','aa'],L:{a:'c'},x:3,y:7,no:1});
+  if(op)b.push({g:['..a','.aa','aa.'],L:{a:['E','E','n']},x:0,y:3,ol:1},{g:['a..','aa.','.aa'],L:{a:['E','E','n']},x:13,y:3,ol:1});else b.push({g:['.'+'a'.repeat(10)+'.','a'.repeat(12)],L:{a:['f','E','n']},x:2,y:4,ol:1},{g:['a','a'],L:{a:'n'},x:7,y:4,no:1});
+  plFt(b,s,5,9,17);for(const p of b)p.y+=3;}},
+ /* Speedster: a sweatband with tails that stream behind, motion lines; it walks the map twice as fast and jogs on the spot */
+ speed:{w:16,h:17,L:72,q:1,f(b,s,i){const jg=!s&&i>=36&&i<60,js=jg?1+((i>>1)%2):s,d=jg&&(i>>1)%2?1:0,w=(i>>1)%2||s===2;
+  plCh(b,s===2,3,d);b.push({g:[pkO(10,10,'a')[2].replace(/a/g,'b')],L:{b:['w','w','s']},x:4,y:6+d,no:1});
+  b.push({g:w?['aaaa','..aa','.a..','a...']:['.aa.','a.aa','.aa.','a...'],L:{a:'w'},x:0,y:5+d,ol:1});
+  b.push({g:['aa','a.'],L:{a:'w'},x:6,y:7+d,no:1});plEy(b,7,10,8+d,!s&&i<2);b.push({g:['k..k','.kk.'],L:{k:'k'},x:7,y:11+d,no:1});
+  if(s)b.push({g:['aaa'],L:{a:'d'},x:0,y:10,no:1},{g:['aa'],L:{a:'d'},x:1,y:13,no:1});if(jg){const sy=5+((i-36)>>2)%4;b.push({g:['a','a'],L:{a:['i','b','B']},x:14,y:sy,ol:1});}plFt(b,js,6,10,15);}},
+ /* Munky: the cherry in a monkey suit, ears, a tail, long arms that swing; it scratches its head, then eats a banana */
+ munky:{w:16,h:17,L:96,f(b,s,i){const sc=!s&&i>=28&&i<44,bn=!s&&i>=48&&i<80,bt=bn?Math.min(3,(i-48)>>3):0,ch=bn&&(i>>1)%2,E={a:['E','n','N']};
+  b.push({g:['..a','.a.','a..','a..','.a.'],L:{a:['n','n','N']},x:13,y:8,ol:1});b.push({g:['.a..','..a.','..a.','...a'],L:{a:['l','g','G']},x:7,y:1,ol:1},{g:['.aaa.','aaaaa'],L:{a:['l','g','G']},x:9,y:1,ol:1});
+  b.push({g:pkO(3,3,'a'),L:E,x:1,y:7,ol:1},{g:pkO(3,3,'a'),L:E,x:12,y:7,ol:1},{g:['a'],L:{a:'f'},x:2,y:8,no:1},{g:['a'],L:{a:'f'},x:13,y:8,no:1});
+  b.push({g:pkO(10,10,'a'),L:E,x:3,y:4,d2:1,ol:1});b.push({g:['.aaaaaa.','aaaaaaaa','aaaaaaaa','.aaaaaa.'],L:{a:['c','f','F']},x:4,y:8,no:1});
+  plEy(b,6,9,8,sc||(!s&&i<2));b.push(ch?{g:['.kk.','.kk.'],L:{k:'k'},x:6,y:10,no:1}:{g:['k..k','.kk.'],L:{k:'k'},x:6,y:10,no:1});
+  const la=s===1?-1:0,ra=s===2?-1:0;b.push({g:['a','a','a','b'],L:{a:'N',b:'f'},x:2,y:11+la,ol:1});
+  if(sc){const hx=(i>>1)%2;b.push({g:['b.','a.','a.','.a','.a'],L:{a:'N',b:'f'},x:11+hx,y:2,ol:1});}else b.push({g:['a','a','a','b'],L:{a:'N',b:'f'},x:13,y:11+ra,ol:1});
+  if(bn)b.push({g:[['..a','.aa','aa.','a..'],['..a','.aa','aa.','b..'],['...','.aa','ab.','b..'],['...','...','bb.','b..']][bt],L:{a:['h','y','Y'],b:'Y'},x:3,y:8,ol:1});plFt(b,s,5,9,15);}},
+ /* MC Cherry: a cap on backwards, a gold chain, half-shut eyes; it nods to the beat while notes float up */
+ mc:{w:14,h:17,L:72,f(b,s,i){const d=!s&&i%12<3?1:0;plCh(b,0,1,1+d);
+  b.push({g:['..aaaaa..','.aaaaaaa.','aaaaaaaaa'],L:{a:['b','b','B']},x:2,y:3+d,ol:1},{g:['aaaa'],L:{a:'B'},x:0,y:5+d,ol:1},{g:['a'],L:{a:'h'},x:6,y:3+d,no:1});
+  b.push({g:['k','k'],L:{k:'R'},x:5,y:9+d,no:1},{g:['k','k'],L:{k:'R'},x:8,y:9+d,no:1},{g:['k'],L:{k:'k'},x:5,y:10+d,no:1},{g:['k'],L:{k:'k'},x:8,y:10+d,no:1},{g:['..k','kk.'],L:{k:'R'},x:6,y:11+d,no:1});
+  b.push({g:['a......a','.b....b.','..abab..'],L:{a:'y',b:'Y'},x:2,y:11+d,no:1},{g:['aa','ab'],L:{a:'h',b:'y'},x:5,y:14+d,ol:1});plFt(b,s,4,8,16);
+  if(!s)for(const o of[0,6]){const t=(i+o)%12;if(t<9)b.push({g:['.a','.a','aa'],L:{a:'w'},x:12,y:7-t+(o?2:0),ol:1});}}},
+ /* Deep Diver: a brass helmet with a round window, the cherry's face inside, bolts, boots; bubbles rise from the valve, then a big burst */
+ diver:{w:14,h:20,L:72,f(b,s,i){const bu=!s&&i>=44&&i<62;
+  b.push({g:['aa','aa'],L:{a:['s','d','D']},x:6,y:2,ol:1});b.push({g:Array(4).fill('a'.repeat(10)),L:{a:['f','F','e']},x:2,y:14,ol:1});b.push({g:pkO(12,12,'a'),L:{a:['h','Y','N']},x:1,y:4,d2:1,ol:1});
+  b.push({g:pkO(10,9,'a'),L:{a:['s','d','D']},x:2,y:6,ol:1});b.push({g:pkO(8,7,'a'),L:{a:['p','r','R']},x:3,y:7,no:1});
+  for(const[x,y]of[[2,10],[11,10],[6,6],[6,14]])b.push({g:['a'],L:{a:'D'},x:x+(y===6||y===14?0.5:0),y,no:1});
+  plEy(b,5,8,9,!s&&i<2);b.push(bu?{g:['kk','kk'],L:{k:'k'},x:6,y:11,no:1}:{g:['kk'],L:{k:'R'},x:6,y:12,no:1});b.push({g:['aa','a.'],L:{a:'i'},x:4,y:8,no:1});
+  const ft=s?(s===1?[17,18]:[18,17]):[18,18];b.push({g:['aaa','aaa'],L:{a:['d','D','k']},x:2,y:ft[0],ol:1},{g:['aaa','aaa'],L:{a:['d','D','k']},x:8,y:ft[1],ol:1});
+  for(const o of bu?[0,2,4,7]:[0,6]){const t=(i+o*2)%12;if(t<6)b.push({g:[bu&&o%4===0?'aa':'a'],L:{a:'i'},x:7+((t>>1)%2?1:-1)+(o>3?2:0),y:3-Math.floor(t/2),ol:1});}}},
+ /* Little Devil: horns, a pitchfork, a pointed tail that flicks, a fanged grin; it cackles while the fork's prongs flame */
+ devil:{w:16,h:17,L:72,f(b,s,i){const ck=!s&&i>=40&&i<58,d=ck&&(i>>1)%2?1:0,fl=(i>>3)%2;
+  b.push({g:fl?['...a','..aa','.a..','a...']:['..aa','..a.','.a..','a...'],L:{a:['r','R','z']},x:12,y:9,ol:1});
+  b.push({g:['a.a','aaa'],L:{a:['s','d','D']},x:0,y:2+d,ol:1},{g:Array(12).fill('a'),L:{a:['n','n','N']},x:1,y:4+d,ol:1});if(ck&&i%4<2)b.push({g:['a.a'],L:{a:'o'},x:0,y:1+d,no:1});
+  b.push({g:pkO(10,10,'a'),L:{a:['p','r','R']},x:3,y:4+d,d2:1,ol:1});b.push({g:['a'],L:{a:'R'},x:2,y:10+d,ol:1});
+  b.push({g:['a.','aa'],L:{a:['c','s','d']},x:3,y:2+d,ol:1},{g:['.a','aa'],L:{a:['c','s','d']},x:11,y:2+d,ol:1});b.push({g:['aa','a.'],L:{a:'w'},x:5,y:6+d,no:1});
+  if(ck)b.push({g:['kk'],L:{k:'k'},x:5,y:9+d,no:1},{g:['kk'],L:{k:'k'},x:9,y:9+d,no:1},{g:['kkkk','kwwk','.kk.'],L:{k:'k',w:'q'},x:6,y:11+d,no:1});
+  else{b.push({g:['k.','.k'],L:{k:'k'},x:5,y:7,no:1},{g:['.k','k.'],L:{k:'k'},x:9,y:7,no:1});plEy(b,6,9,8,!s&&i<2);b.push({g:['k....k','.kkkk.','.w....'],L:{k:'k',w:'w'},x:5,y:11,no:1});}plFt(b,s,5,9,15);}},
+ /* Usurper: the Melon Queen's crown, too big and wonky, and a cape with an ermine collar; the crown slips over its eyes and it shoves it back */
+ crown:{w:16,h:19,L:72,f(b,s,i){const sl=!s&&i>=40&&i<56,cy=sl?(i<42?1:i<52?3:-1):0;
+  const hm=s===1?'aaa.aaaaaa.aa.':s===2?'.aa.aaaaaa.aaa':'.aaaaaaaaaaaa.';b.push({g:[...Array(7).fill('.'+'a'.repeat(12)+'.'),...Array(2).fill('a'.repeat(14)),hm],L:{a:['P','V','x']},x:1,y:8,ol:1});
+  b.push({g:['aaaaaaaaaaaaaa'],L:{a:'w'},x:1,y:9,ol:1},{g:['..k...k....k..'],L:{k:'k'},x:1,y:9,no:1});
+  b.push({g:pkO(10,10,'a'),L:{a:['p','r','R']},x:3,y:7,d2:1,ol:1});b.push({g:['aa','a.'],L:{a:'w'},x:5,y:9,no:1});if(!(sl&&cy===3))plEy(b,6,9,11,!s&&i<2);b.push({g:['k..k','.kk.'],L:{k:'k'},x:6,y:14,no:1});
+  const C=['a....a....a','aa..aaa..aa','aaaaaaaaaaa','abaacacaaba','aaaaaaaaaaa'],T=[...Array(6)].map(()=>Array(11).fill('.'));C.forEach((r,y)=>[...r].forEach((c,x)=>{const yy=y+(x>6?1:0);if(c!=='.')T[yy][x]=c;}));
+  b.push({g:T.map(r=>r.join('')),L:{a:['h','y','Y'],b:'r',c:'b'},x:2,y:2+cy,ol:1});plFt(b,s,5,9,18);}},
+ /* Tiny Reaper: a hooded cloak with the cherry's red face glowing eyes in the dark, a scythe; a glint runs along the blade as its eyes flare */
+ reaper:{w:18,h:19,L:72,f(b,s,i){const sp=!s&&i>=40&&i<58,p=(i>>2)%4+(s||0),fla=sp&&i>=50;
+  b.push({g:Array(17).fill('a'),L:{a:['E','n','N']},x:16,y:1,ol:1});
+  const bl=[[16,1],[15,1],[14,1],[13,1],[12,1],[11,1],[10,2],[9,2],[8,3],[7,4]],gi=sp?(i-40)>>1:-9,BG=[...Array(5)].map(()=>Array(11).fill('.'));
+  for(const[x,y]of[[11,0],[12,0],[13,0],[14,0],[15,0],[16,0],[9,1],[10,1],[8,2],[7,3],[6,4]])BG[y][x-6]='s';bl.forEach(([x,y],k)=>BG[y][x-6]=k===gi||k===gi-1?'w':'d');
+  b.push({g:BG.map(r=>r.join('')),L:{s:'s',d:'d',w:'w'},x:6,y:0,ol:1});
+  const hem=[...Array(12)].map((_,x)=>(x+p)%4===0?'.':'a').join('');
+  b.push({g:['....aaaa....','..aaaaaaaa..','.aaaaaaaaaa.','.aaaaaaaaaa.',...Array(10).fill('a'.repeat(12)),'a'.repeat(12),hem],L:{a:['V','x','k']},x:2,y:3,d2:1,ol:1});
+  b.push({g:pkO(6,5,'a'),L:{a:'z'},x:5,y:6,no:1});const ey=fla?'h':(i>>2)%6?'y':'h';b.push({g:['a'],L:{a:ey},x:6,y:8,no:1},{g:['a'],L:{a:ey},x:9,y:8,no:1});
+  b.push({g:['aaa'],L:{a:'V'},x:13,y:11,ol:1});if(sp&&i>=54)b.push({g:['.a.','aaa','.a.'],L:{a:'w'},x:6,y:2,no:1});}},
+ /* Golden Cherry: solid gold, a shine that sweeps across, sparkles around it and at its feet as it walks */
+ gold:{w:14,h:17,L:72,f(b,s,i){const G={a:['h','Y','N']};b.push({g:['.a..','..a.','..a.','...a','...a'],L:G,x:6,y:0,ol:1});b.push({g:['.aaa.','aaaaa','..aaa'],L:{a:['h','y','Y']},x:8,y:0,ol:1});
+  const B=pkO(10,10,'a'),p=!s&&i>=30&&i<46?i-34:-99;b.push({g:B.map((r,y)=>[...r].map((c,x)=>c!=='a'?c:x-y===p?'w':x-y===p-1||x-y===p+1?'b':c).join('')),L:{a:['h','y','Y'],b:'h'},x:2,y:4,d2:1,ol:1});
+  b.push({g:['aa','a.'],L:{a:'w'},x:4,y:6,no:1});plEy(b,5,8,8,!s&&i<2);b.push({g:['kk'],L:{k:'N'},x:6,y:11,no:1});plFt(b,s,4,8,15,'Y');
+  const st=(x,y,k)=>b.push(k?{g:['.a.','aaa','.a.'],L:{a:'w'},x:x-1,y:y-1,no:1}:{g:['a'],L:{a:'h'},x,y,no:1});const q=(i>>2)%6;
+  if(q<2)st(12,3,q);else if(q===3||q===4)st(1,7,q-3);if(s)st(s===1?1:12,15,1);}},
+ /* The Watermelon: the biggest, stripes that turn as it rolls down the path; it bounces and lands with a squash */
+ melon:{w:20,h:17,L:72,nb:1,wi:1,f(b,s,i){const ph=s?i:0,bo=!s&&i>=40&&i<52?i-40:-1,[W,H,X,Y]=bo<0?[18,14,1,3]:bo<2?[20,12,0,5]:bo<6?[16,15,2,0]:bo<8?[16,15,2,1]:bo<10?[20,11,0,6]:[19,13,0,4];
+  const B=pkO(W,H,'a').map((r,y)=>[...r].map((c,x)=>{if(c!=='a')return c;const q=((x-(W>>1)+Math.round(ph*2)+[0,1,1,0][y%4])%5+5)%5;return q<2?'b':c;}).join(''));
+  b.push({g:B,L:{a:['l','g','G'],b:'G'},x:X,y:Y,d2:1,ol:1});const cx=X+(W>>1),fy=Y+Math.round(H*.4);b.push({g:['aa','a.'],L:{a:'w'},x:X+3,y:Y+2,no:1});
+  const sh=(!s&&i<2)||(bo>=0&&bo<2)||(bo>=8&&bo<10);for(const ex of[cx-4,cx+2])b.push(sh?{g:['kk'],L:{k:'k'},x:ex,y:fy+1,ol:1}:{g:['ww','kk'],L:{w:'w',k:'k'},x:ex,y:fy,ol:1});b.push({g:['k....k','.kkkk.'],L:{k:'k'},x:cx-3,y:fy+3,no:1});if(bo>=8&&bo<10)b.push({g:['a.a','...'],L:{a:'d'},x:X-1,y:Y+H-1,no:1},{g:['a.a'],L:{a:'d'},x:X+W-2,y:Y+H-1,no:1});}},
 };
 function mpPl(){const id=LK.pl?LK.pl.id:'';return[id,PLS[id]||PLS['']];}
-function mpCh(s,i,id){const P=PLS[id]||PLS[''];i=s?0:i%P.L;const k='c|'+id+'|'+s+'|'+i;return MPC[k]||(MPC[k]=(()=>{const b=[];try{P.f(b,s,i);}catch(e){console.error(e);}return pkRen(b,P.w,P.h);})());}
+function mpCh(s,i,id){const P=PLS[id]||PLS[''];i=s&&!P.wi?0:i%P.L;const k='c|'+id+'|'+s+'|'+i;return MPC[k]||(MPC[k]=(()=>{const b=[];try{P.f(b,s,i);}catch(e){console.error(e);}return pkRen(b,P.w,P.h);})());}
 /* the pointer over the stop that is up next */
 const mpArr=()=>MPC['arr']||(MPC['arr']=pkRen([{g:['.aaaaa.','.aaaaa.','aaaaaaa','.aaaaa.','..aaa..','...a...'],L:{a:['h','y','Y']},x:1,y:1,d2:1,ol:1}],9,8));
 /* a sprite from parts, cached under k */
@@ -589,11 +694,11 @@ function mpBg(id){const k='bg|'+id;if(!MPC[k]){mpPath();const P=mpPal(id),b=[],q
 /* v1.165.4 (the user: move the sign too, in case the cherry is lost behind the boss): a sign on stop 1 or 2 stands where the set piece leaves it clear. The still art and its moving sprites over six moments are painted once into a mask; of eight spots round the stop (right, left, a step up or down, further out) the one with the fewest covered pixels wins, the usual spot on a tie; where no spot is clear (The Orchard Queen's canopy) the sign draws in front of the boss */
 function mpSP(id,j,w,h){const k='sp|'+id+'|'+j+'|'+w+'x'+h;if(MPC[k])return MPC[k];const M=MAPS[id]||mLair0;let mk=MPC['mk|'+id];if(!mk){const cv=document.createElement('canvas');cv.width=MW;cv.height=MH;const c=cv.getContext('2d');mpBg(id);const bq=MPC['bq|'+id];if(bq)c.drawImage(bq,0,0);for(const t of[.2,.9,1.6,2.3,3,3.7]){const sm=[];try{M.fx(sm,t,MPC['pal|'+id]);}catch(e){}for(const o of sm)c.drawImage(mS(id+'|'+o.k,o.w,o.h,o.fn),o.x,o.y);}const d=c.getImageData(0,0,MW,MH).data;mk=new Uint8Array(MW*MH);for(let i=0;i<MW*MH;i++)mk[i]=d[i*4+3]>40?1:0;MPC['mk|'+id]=mk;}
  const[x,y]=MPP[MPI[j]],rx=Math.round(x),ry=Math.round(y)+2-h;let best=null,bn=1e9;for(const[dx,dy]of[[3,0],[-7-w,0],[3,-8],[-7-w,-8],[3,6],[-7-w,6],[10,0],[-14-w,0]]){const X=rx+dx,Y=ry+dy;if(X<1||X+w>MW-1||Y<1)continue;let n=0;for(let yy=Y;yy<Y+h;yy++)for(let xx=X;xx<X+w;xx++)n+=mk[yy*MW+xx]||0;if(n<bn){bn=n;best=[X,Y];}}best=best||[rx+3,ry];best[2]=bn>w*h*.08?1:0;return MPC[k]=best;}
-/* draw order (v1.165.3, the user: the cherry and the signs sit under the boss): the world, sky effects, the signs of stops 1 and 2 and the cherry while it is up on the ledges, then the set piece (still art, then its moving sprites) over them, then the boss sign and the cherry once it is down on the floor in front of the lair, then the pointer */
+/* draw order (v1.165.3, the user: the cherry and the signs sit under the boss; v1.166: a player wider than the cherry stands at a stop with the edge nearest its sign where the cherry's edge is, so it covers no more of the sign): the world, sky effects, the signs of stops 1 and 2 and the cherry while it is up on the ledges, then the set piece (still art, then its moving sprites) over them, then the boss sign and the cherry once it is down on the floor in front of the lair, then the pointer */
 function mpDraw(c,s,st){const id=st.id,M=MAPS[id]||mLair0,bg=mpBg(id),bq=MPC['bq|'+id],P=MPC['pal|'+id],t=st.t,fr=mFr(t);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);c.drawImage(bg,0,0,MW*s,MH*s);
  const spr=o=>{const cv=mS(id+'|'+o.k,o.w,o.h,o.fn);c.drawImage(cv,o.x*s,o.y*s,o.w*s,o.h*s);},sa=[],sm=[];try{mpFx(sa,t,P);}catch(e){console.error(e);}try{M.fx(sm,t,P);}catch(e){console.error(e);}for(const o of sa)spr(o);
  const sign=(j,fr2)=>{if(j===2&&!M.bn)return;const[x,y]=j===2?M.bn:MPP[MPI[j]],sg=mpSign(st.sg[j]),[X,Y,F]=j===2?[x,y+2-sg.h,1]:mpSP(id,j,sg.w,sg.h);if(!!F!==!!fr2)return;if(j===st.cur&&!st.walk&&!st.open&&(fr>>3)%2===0){const gl=mpGlow(st.sg[j],sg);for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]])c.drawImage(gl,(X+dx)*s,(Y+dy)*s,sg.w*s,sg.h*s);}c.drawImage(sg.cv,X*s,Y*s,sg.w*s,sg.h*s);};
- const[px,py]=MPP[st.idx],front=py>=138,chr=()=>{const[pid,P]=mpPl(),bob=st.walk&&!P.nb?(fr>>1)%2:0,ch=mpCh(st.walk?1+(fr>>1)%2:0,st.walk?0:fr,pid);c.drawImage(ch,(Math.round(px)-(P.w>>1))*s,(Math.round(py)-P.h+1-bob)*s,P.w*s,P.h*s);};
+ const[px,py]=MPP[st.idx],front=py>=138,chr=()=>{const[pid,P]=mpPl(),sf=P.q?fr:fr>>1,bob=st.walk&&!P.nb?sf%2:0,ch=mpCh(st.walk?1+sf%2:0,fr,pid);let ax=Math.round(px)-(P.w>>1);if(P.w>12&&!st.walk&&st.cur<2&&st.idx===MPI[st.cur]){const sg=mpSign(st.sg[st.cur]),[X]=mpSP(id,st.cur,sg.w,sg.h);ax=X+sg.w/2>px?Math.round(px)+6-P.w:Math.round(px)-6;}c.drawImage(ch,ax*s,(Math.round(py)-P.h+1-bob)*s,P.w*s,P.h*s);};
  sign(0);sign(1);if(!front)chr();if(bq)c.drawImage(bq,0,0,MW*s,MH*s);for(const o of sm)spr(o);sign(0,1);sign(1,1);sign(2,1);if(front)chr();
  if(!st.walk&&!st.open){const[ax,ay]=MPP[MPI[st.cur]],d=(fr>>2)%2;c.drawImage(mpArr(),(Math.round(ax)-4)*s,(Math.round(ay)-27-d)*s,9*s,8*s);}}
 /* the hub's map: on arrival the cherry walks to the stop that is up next (in from the top on a new depth); a tap on a sign opens its sheet (rgAct 'rmst') */
@@ -602,7 +707,7 @@ function mpMount(m){const cv=m.querySelector('.mpc');if(!cv||!RUN)return;mpPath(
  const box=m.querySelector('.mpv'),dpr=Math.min(3,window.devicePixelRatio||1),tz=parseFloat(getComputedStyle(m).zoom)||1,aw=Math.min(ui.clientWidth*.96,520)/tz-6,ah=ui.clientHeight*.96/tz-6,s=Math.max(1,Math.min(Math.floor(aw*dpr/MW),Math.floor(ah*dpr/MH)));cv.width=MW*s;cv.height=MH*s;const W=MW*s/dpr+'px',H=MH*s/dpr+'px';cv.style.width=W;cv.style.height=H;box.style.width=W;box.style.height=H;
  const M=MAPS[id]||mLair0;m.querySelectorAll('.mps').forEach(e=>{const j=+e.dataset.j,bn=j===2&&M.bn,[x,y]=bn?M.bn:MPP[MPI[j]],x0=bn?x-2:j===2?18:x-8,y0=j===2&&!bn?92:y-(bn?32:24),w=bn?26:j===2?70:30,h=bn?36:j===2?60:28;let X0=x0,Y0=y0,X1=x0+w,Y1=y0+h;if(j<2){const sg=mpSign((()=>{const c=RG.jarCfg(RUN,j),dn=j<RUN.jar?1:'';return c.boss?'m:'+c.boss+':'+dn:'j:'+(j+1)+':'+dn;})()),[sx,sy]=mpSP(id,j,sg.w,sg.h);X0=Math.min(x-8,sx-1);Y0=Math.min(y-24,sy-1);X1=Math.max(x+8,sx+sg.w+1);Y1=Math.max(y+4,sy+sg.h+1);}Object.assign(e.style,{left:X0/MW*100+'%',top:Y0/MH*100+'%',width:(X1-X0)/MW*100+'%',height:(Y1-Y0)/MH*100+'%'});});
  const sg=[0,1,2].map(j=>{const c=RG.jarCfg(RUN,j),dn=j<RUN.jar?1:'';return j===2?'b:'+id+':'+dn:c.boss?'m:'+c.boss+':'+dn:'j:'+(j+1)+':'+dn;}),J=Math.min(RUN.jar,2);
- const[ld]=last?last.split('.').map(Number):[0],from=last===key||RMO?J:!last||ld!==RUN.depth?-1:Math.max(0,J-1),a0=from<0?0:MPI[from],a1=MPI[J],dW=from===J?0:Math.min(2.6,.5+(a1-a0)/45);
+ const[ld]=last?last.split('.').map(Number):[0],from=last===key||RMO?J:!last||ld!==RUN.depth?-1:Math.max(0,J-1),a0=from<0?0:MPI[from],a1=MPI[J],dW=from===J?0:Math.min(2.6,.5+(a1-a0)/45)*(mpPl()[1].q?.5:1);
  const c=cv.getContext('2d'),t0=performance.now()/1000;let lf=-1;
  const fr=()=>{if(!cv.isConnected)return;const T=performance.now()/1000,t=T-t0,F=Math.floor(T*12);if(F!==lf){lf=F;let idx=a1,walk=0;if(dW&&t<dW+.3){const u=Math.max(0,Math.min(1,(t-.3)/dW)),e=u*u*(3-2*u);idx=Math.round(a0+(a1-a0)*e);walk=u>0&&u<1;}
   try{mpDraw(c,s,{id,t:T,idx,walk,sg,cur:J,open:!!m.querySelector('.mpsh.on')});}catch(e){console.error(e);if(typeof errLog!=='undefined')errLog.e=e;}}if(!RMO)requestAnimationFrame(fr);};fr();if(RMO)setTimeout(fr,200);}

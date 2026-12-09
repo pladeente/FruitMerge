@@ -884,7 +884,7 @@ const COS={
  bg:{canopy:{n:'Rainforest Canopy',c:['#0e3322','#1c5c34','#2f7a3a'],k:'canopy',a:1},throne:{n:'Throne Room',c:['#1d4d2b','#12331c'],k:'diamond'},orchard:{n:'Orchard Sky',c:['#9fdcff','#e3f7c9'],k:'cloud'},night:{n:'Midnight',c:['#1b1029','#3a2358'],k:'stars'},deep:{n:'The Deep',c:['#06283d','#0f5a6e'],k:'bubbles',a:1},patch:{n:'Melon Patch',c:['#8fd85e','#6fc043'],k:'stripe'},note:{n:'Notebook',c:['#fdfaf0','#fdfaf0'],k:'lines'},sunset:{n:'Sunset',c:['#6b3fb0','#ff8f6b','#ffd1a3'],k:'sun',a:1},wave:{n:'Great Wave',c:['#f3e6c6','#e6d09c'],k:'wave',a:1},rock:{n:'Rock Concert',c:['#140b22','#2b1640'],k:'rock',a:1},pegs:{n:'Pegboard',c:['#c48a52','#a9713a'],k:'pegs',a:1}},
  fs:{mutant:{n:'Mutant',r:['#0f2a12','#2f8a1f','#8fe04a','#efffc0']},gold:{n:'Solid Gold',r:['#3d2400','#b87400','#ffc61a','#fff8d0']},rot:{n:'Past It',r:['#241a12','#6b5230','#b59a62','#efe2b8']},mono:{n:'Black and White',r:['#16101f','#6b6572','#c9c3d4','#ffffff'],k:'film',a:1}},
  /* v1.166 player sprites: the one who walks the depth map (PLS in maps.js) */
- pl:{cool:{n:'Cool Cherry',a:1},orange:{n:'Orange',a:1},lemon:{n:'Sour Lemon',a:1},straw:{n:'Strawberry Kid',a:1},grape:{n:'Grape Gang',a:1}},
+ pl:{cool:{n:'Cool Cherry',a:1},orange:{n:'Orange',a:1},lemon:{n:'Sour Lemon',a:1},straw:{n:'Strawberry Kid',a:1},grape:{n:'Grape Gang',a:1},pine:{n:'Pineapple Punk',a:1},peach:{n:'Peach',a:1},rock:{n:'Grumpy Rock',a:1},ghost:{n:'Ghost Cherry',a:1},bee:{n:'Bee Cherry',a:1},box:{n:'Cherry in a Box',a:1},speed:{n:'Speedster',a:1},munky:{n:'Munky',a:1},mc:{n:'MC Cherry',a:1},diver:{n:'Deep Diver',a:1},devil:{n:'Little Devil',a:1},crown:{n:'Usurper',a:1},reaper:{n:'Tiny Reaper',a:1},gold:{n:'Golden Cherry',a:1},melon:{n:'The Watermelon',a:1}},
  ss:{chip:{n:'Chiptune'},mar:{n:'Marimba'},wood:{n:'Wood Block'},boom:{n:'Boom Bap'}},
  /* v1.60 profile pictures: art in AVD (icons.js), shown on profile cards and friends lists, published as pub.av */
  pf:{scroll:{n:'Contract'},pear:{n:'Sad Pear'},rock:{n:'Grumpy Rock'},crown:{n:'Crown'},owl:{n:'Night Owl',a:1},fly:{n:'Fruit Fly',a:1},bfly:{n:'Butterfly',a:1},moon:{n:'Blue Moon',a:1},ghost:{n:'Ghost',a:1},gmel:{n:'Golden Melon',a:1},hexeye:{n:'Hex Eye',a:1},oni:{n:'Oni Mask',a:1},rstar:{n:'Rock Star',a:1},ticket:{n:'Skip Ticket',a:1},balloon:{n:'Balloon'},wgl:{n:'Wraithglass'},puf:{n:'Puffball'},regg:{n:'Rotten Egg'},blz:{n:'Bramble Lizard'},glass:{n:'Glass Fruit'},ovr:{n:'Overripe'},cham:{n:'Chameleon'},thorn:{n:'Bramble'},pod:{n:'Seedpod'},yolk:{n:'Double Yolk'},cream:{n:'Cash Rules',a:1},gbat:{n:'Ghost Bat'},ffox:{n:'Flying Fox'},bpos:{n:'Brushtail Possum'},rpos:{n:'Ringtail Possum'}}
@@ -976,7 +976,7 @@ const ACH={
  toolspam:{n:'Busy Hands',d:'Use tools 10 times in one jar.',ti:'Tinkerer',tr:1,on:'tool',t:R=>R.jst.tools>=10,un:'ch.dynamo'},
  alltools:{n:'Handyman',d:'Use 4 different tools in one jar.',ti:'Jack of All Trades',tr:1,on:'tool',t:R=>Object.keys(R.jst).filter(k=>k.startsWith('tool.')).length>=4,un:'ch.drive'},
  nohands:{n:'No Hands',d:'Beat a boss at depth 2 or deeper without using a tool in that jar.',ti:'Purist',tr:1,on:'jar',t:(R,d)=>d.boss&&d.jar===2&&d.depth>=2&&!R.jst.tools,un:'tl.rewind'},
- speed:{n:'Early Finish',d:'Beat a boss at depth 3 or deeper with 8 or more drops left.',ti:'Speedrunner',tr:2,on:'jar',t:(R,d)=>d.jar===2&&d.depth>=3&&d.left>=8,un:'jar.relay'},
+ speed:{n:'Early Finish',d:'Beat a boss at depth 3 or deeper with 8 or more drops left.',ti:'Speedrunner',tr:2,on:'jar',t:(R,d)=>d.jar===2&&d.depth>=3&&d.left>=8,un:['jar.relay','pl.speed']},
  minimal:{n:'Travelling Light',d:'Beat the depth 4 boss, or a deeper one, holding 3 charms or fewer.',ti:'Minimalist',tr:2,on:'jar',t:(R,d)=>d.jar===2&&d.depth>=4&&R.ch.length<=3,un:'up.whet'},
  skipper:{n:'Shortcut',d:'Skip both jars of a depth, then beat its boss.',ti:'Corner Cutter',tr:1,on:'jar',t:(R,d)=>d.jar===2&&(R.dsk||0)>=2,un:'tl.midas'},
  fullkit:{n:'Fully Loaded',d:'Hold 5 charms and 4 tools at once.',ti:'Packrat',tr:1,on:'buy take fuse up',t:R=>R.ch.length>=5&&R.tl.length>=4,un:'ch.crew'},
@@ -992,9 +992,9 @@ const ACH={
  quickdraw:{n:'Quick Draw',d:'Beat a boss at depth 2 or deeper using 12 drops or fewer.',ti:'Quick Draw',tr:2,on:'jar',t:(R,d)=>d.jar===2&&d.depth>=2&&(R.jst.drops||0)<=12,un:'jar.clock'},
  bigleague:{n:'Big Leagues',d:'Clear a jar with 10 or more merges without making a Strawberry (2) or a Grape (3).',ti:'Big Leagues',tr:2,on:'jar',t:R=>(R.jst.merges||0)>=10&&!R.jst['made.1']&&!R.jst['made.2'],un:'jar.giant'},
  liftoff:{n:'Lift-off',d:'Score 3 Trick Shots in one run.',ti:'Moonwalker',tr:2,on:'merge',t:R=>(R.st.tricks||0)>=3,un:'jar.moon'},
- pineexp:{n:'Pineapple Express',d:'Make 3 Pineapples (8) in one run.',ti:'Pineapple Express',tr:2,on:'merge',t:R=>(R.st['made.7']||0)>=3,un:'jar.hour'},
+ pineexp:{n:'Pineapple Express',d:'Make 3 Pineapples (8) in one run.',ti:'Pineapple Express',tr:2,on:'merge',t:R=>(R.st['made.7']||0)>=3,un:['jar.hour','pl.pine']},
  pets40:{n:'Picky Eaters',d:'Your pets eat 40 fruit (over all your runs).',ti:'Animal Friend',tr:0,on:'pet',t:(R,d,S)=>(S['pet.cat']||0)+(S['pet.mole']||0)+(S['pet.hog']||0)>=40,un:'ch.appetite'},
- pollen:{n:'Pollinator',d:'Your bees pollinate 30 fruit (over all your runs).',ti:'Beekeeper',tr:1,on:'pet',t:(R,d,S)=>(S['pet.bee']||0)>=30,un:'fu.bfly'},
+ pollen:{n:'Pollinator',d:'Your bees pollinate 30 fruit (over all your runs).',ti:'Beekeeper',tr:1,on:'pet',t:(R,d,S)=>(S['pet.bee']||0)>=30,un:['fu.bfly','pl.bee']},
  zoo3:{n:'Petting Zoo',d:'Hold 3 pets at once.',ti:'Zookeeper',tr:1,on:'buy take fuse',t:R=>PETS.filter(id=>RG.has(R,id)).length>=3,un:'fu.zoo'},
  gold6:{n:'Treasure Trove',d:'Merge 6 gold fruit in one jar.',ti:'Goldsmith',tr:2,on:'gold',t:R=>R.jst.golds>=6,un:'fu.phil'},
  small15:{n:'Small Wonders',d:'Make 15 Strawberries (2) or Grapes (3) in one jar.',ti:'Small Wonder',tr:1,on:'merge',t:R=>(R.jst['made.1']||0)+(R.jst['made.2']||0)>=15,un:['fu.snack','pl.straw']},
@@ -1044,11 +1044,11 @@ const ACH={
  hard4:{n:'Iron Stomach',d:'Win a run with the Hardcore Jar on Ripeness 4 or higher.',ti:'Iron Stomach',tr:4,on:'jar',t:(R,d)=>d.win&&R.jarId==='hard'&&(R.stake||1)>=4},
  jwrand:{n:'Pot Luck',d:'Win a run with the Random Jar.',ti:'Lucky Dip',tr:3,on:'run jar',t:()=>PF.d.stakes.rand>=1},
  rand4:{n:'Loaded Dice',d:'Win a run with the Random Jar on Ripeness 4 or higher.',ti:'Dice Roller',tr:4,on:'jar',t:(R,d)=>d.win&&R.jarId==='rand'&&(R.stake||1)>=4}, /* v1.154 the Hardcore and Random Jars: two awards open them, four more for winning with them */
- jwbare:{n:'Unboxed',d:'Win a run with the Crate Jar.',ti:'Unboxer',tr:3,on:'run jar',t:()=>PF.d.stakes.bare>=1,un:'jk.bare'},
- king:{n:'Regicide',d:'Beat The Melon Queen.',ti:'Queenslayer',tr:2,on:'run jar',t:(R,d,S)=>S['boss.melon.win']>=1,un:'bg.throne'},
+ jwbare:{n:'Unboxed',d:'Win a run with the Crate Jar.',ti:'Unboxer',tr:3,on:'run jar',t:()=>PF.d.stakes.bare>=1,un:['jk.bare','pl.box']},
+ king:{n:'Regicide',d:'Beat The Melon Queen.',ti:'Queenslayer',tr:2,on:'run jar',t:(R,d,S)=>S['boss.melon.win']>=1,un:['bg.throne','pl.crown']},
  queen:{n:'Windfall',d:'Beat The Orchard Queen.',ti:'Usurper',tr:2,on:'run jar',t:(R,d,S)=>S['boss.queen.win']>=1,un:'bg.orchard'},
- reap:{n:'Cheat Death',d:'Beat The Reaper.',ti:'Deathless',tr:3,on:'run jar',t:(R,d,S)=>S['boss.reaper.win']>=1,un:'bg.night'},
- deep12:{n:'Pressure',d:'Beat the depth 12 boss.',ti:'Abyssal',tr:3,on:'run jar',t:(R,d,S)=>S.bestDepth>=13||(d.jar===2&&d.depth>=12),un:'bg.deep'},
+ reap:{n:'Cheat Death',d:'Beat The Reaper.',ti:'Deathless',tr:3,on:'run jar',t:(R,d,S)=>S['boss.reaper.win']>=1,un:['bg.night','pl.reaper']},
+ deep12:{n:'Pressure',d:'Beat the depth 12 boss.',ti:'Abyssal',tr:3,on:'run jar',t:(R,d,S)=>S.bestDepth>=13||(d.jar===2&&d.depth>=12),un:['bg.deep','pl.diver']},
  melons:{n:'Melon Farmer',d:'Make 10 Watermelons (over all your runs).',ti:'Melon Farmer',tr:2,on:'run merge',t:(R,d,S)=>S['made.10']>=10,un:'bg.patch'},
  wins10:{n:'Old Hand',d:'Win 10 runs.',ti:'Old Hand',tr:3,on:'run jar',t:(R,d,S)=>S.wins>=10,un:'bg.sunset'},
  gold200:{n:'Gilded',d:'Merge 200 gold fruit (over all your runs).',ti:'Bullion',tr:3,on:'run gold',t:(R,d,S)=>S.golds>=200,un:'fs.gold'},
@@ -1098,7 +1098,7 @@ const ACH={
  mel50:{n:'Melon Patch',d:'Make 50 Watermelons (over all your runs).',ti:'Melon Tycoon',tr:2,lh:1,of:50,pg:S=>S['made.10']||0,on:'run merge',t:(R,d,S)=>(S['made.10']||0)>=50},
  mel150:{n:'Melon Empire',d:'Make 150 Watermelons (over all your runs).',ti:'Melon Mogul',tr:3,lh:1,of:150,pg:S=>S['made.10']||0,on:'run merge',t:(R,d,S)=>(S['made.10']||0)>=150},
  mel500:{n:'Melon Legend',d:'Make 500 Watermelons (over all your runs).',ti:'Watermelon Royalty',tr:4,lh:1,of:500,pg:S=>S['made.10']||0,on:'run merge',t:(R,d,S)=>(S['made.10']||0)>=500},
- g500:{n:'Gold Reserve',d:'Merge 500 gold fruit (over all your runs).',ti:'Gold Hoarder',tr:3,lh:1,of:500,pg:S=>S.golds||0,on:'run gold',t:(R,d,S)=>(S.golds||0)>=500},
+ g500:{n:'Gold Reserve',d:'Merge 500 gold fruit (over all your runs).',ti:'Gold Hoarder',tr:3,lh:1,of:500,pg:S=>S.golds||0,on:'run gold',t:(R,d,S)=>(S.golds||0)>=500,un:'pl.gold'},
  g1500:{n:'El Dorado',d:'Merge 1,500 gold fruit (over all your runs).',ti:'El Dorado',tr:4,lh:1,of:1500,pg:S=>S.golds||0,on:'run gold',t:(R,d,S)=>(S.golds||0)>=1500},
  cr150:{n:'Crate Collector',d:'Get 150 crates (over all your runs).',ti:'Quartermaster',tr:2,lh:1,of:150,pg:S=>S.crates||0,on:'run crate',t:(R,d,S)=>(S.crates||0)>=150},
  cr400:{n:'Warehouse',d:'Get 400 crates (over all your runs).',ti:'Warehouse Keeper',tr:3,lh:1,of:400,pg:S=>S.crates||0,on:'run crate',t:(R,d,S)=>(S.crates||0)>=400},
@@ -1115,7 +1115,7 @@ const ACH={
  /* v1.59, the user's idea: un can be a list, every key in it opens */
  teppan:{n:'Teppanyaki',d:'Win a run holding the Paring Knife (or Hibachi) and the Slingshot.',ti:'Teppan Chef',tr:3,on:'jar',t:(R,d)=>d.win&&R.tl.some(t=>t.id==='knife'||t.id==='hibachi')&&R.tl.some(t=>t.id==='sling'),un:['bg.wave','jk.oni','pf.oni']},
  /* v1.65, the user's idea: win holding 5 rock items (rkN: a fusion counts once per rock item in it, so fusing never lowers the count) */
- rock1:{n:'You Rock!',d:'Win a run holding 5 rock items: Rock Garden, Gargoyle, Pebble Polish, Geode, Petrify, Shatter. A fusion counts once for each of them in it.',ti:'Stonemason',tr:2,on:'jar',t:(R,d)=>d.win&&rkN(R)>=5,un:'jk.cobble'},
+ rock1:{n:'You Rock!',d:'Win a run holding 5 rock items: Rock Garden, Gargoyle, Pebble Polish, Geode, Petrify, Shatter. A fusion counts once for each of them in it.',ti:'Stonemason',tr:2,on:'jar',t:(R,d)=>d.win&&rkN(R)>=5,un:['jk.cobble','pl.rock']},
  rock4:{n:'Rock and/or Roll!',d:'Win a run on Ripeness 4 or higher holding 5 rock items (as in You Rock!).',ti:'Rolling Stone',tr:3,on:'jar',t:(R,d)=>d.win&&(R.stake||1)>=4&&rkN(R)>=5,un:'bg.rock'},
  rock8:{n:'Rock and Roll Hall of Fame, you!',d:'Win a run on Ripeness 8 holding 5 rock items (as in You Rock!).',ti:'Rock Star',tr:4,on:'jar',t:(R,d)=>d.win&&(R.stake||1)>=8&&rkN(R)>=5,un:'pf.rstar'},
  /* v1.147 skip awards (the user's ask with the skip rework). R.st.skips = jars skipped this run, R.st['tag.'+id] = skip rewards taken, R.st.pl12 = jar 1s and 2s played (mini bosses left out), R.shop.tkb = ticket charms bought, R.shop.fsd = free seeds bought */
@@ -1132,12 +1132,12 @@ const ACH={
  cu1:{n:'Hexed',d:'Buy a Cursed charm.',ti:'Hexed',tr:1,on:'buy',t:(R,d)=>!!(CH[d.id]&&CH[d.id].r===5)},
  cucr:{n:'Bad Omen',d:'Take a charm from a Cursed Crate.',ti:'Omen',tr:2,on:'take',t:(R,d)=>d.tier==='curse'&&d.k==='ch'},
  /* v1.158 Toolshed awards (the user's names and titles) */
- monkey:{n:'Back to Monkey',d:'Win a run after selling a Toolshed locked all your tools.',ti:'Garn Munky Mode',tr:3,on:'jar',t:(R,d)=>d.win&&!!R.tlk},
+ monkey:{n:'Back to Monkey',d:'Win a run after selling a Toolshed locked all your tools.',ti:'Garn Munky Mode',tr:3,on:'jar',t:(R,d)=>d.win&&!!R.tlk,un:'pl.munky'},
  illegal:{n:"That's Illegal!",d:'Hold 4 of the same tool.',ti:'Clone',tr:2,on:'buy take',t:R=>R.tl.some(t=>R.tl.filter(o=>o.id===t.id).length>=4),un:'bg.pegs'},
- monst:{n:'Jungle Floor',d:'Grow an Overripe fruit into a Peach (9).',ti:'Canopy',tr:2,on:'ovpeach',t:()=>true},
- cream:{n:'C.R.E.A.M',d:'Use Cash Out 4 times between two drops.',ti:'For the Children',tr:3,on:'cream',t:()=>true,un:['pf.cream','ss.boom']},
+ monst:{n:'Jungle Floor',d:'Grow an Overripe fruit into a Peach (9).',ti:'Canopy',tr:2,on:'ovpeach',t:()=>true,un:'pl.peach'},
+ cream:{n:'C.R.E.A.M',d:'Use Cash Out 4 times between two drops.',ti:'For the Children',tr:3,on:'cream',t:()=>true,un:['pf.cream','ss.boom','pl.mc']},
  cu3:{n:'Haunted',d:'Clear a jar holding 3 Cursed charms.',ti:'Haunted',tr:3,on:'jar',t:R=>R.ch.filter(c=>CH[c.id].r===5).length>=3},
- cuwin:{n:'Deal with the Devil',d:'Win a run holding a Cursed charm.',ti:'Warlock',tr:3,on:'jar',t:(R,d)=>!!d.win&&R.ch.some(c=>CH[c.id].r===5)},
+ cuwin:{n:'Deal with the Devil',d:'Win a run holding a Cursed charm.',ti:'Warlock',tr:3,on:'jar',t:(R,d)=>!!d.win&&R.ch.some(c=>CH[c.id].r===5),un:'pl.devil'},
  cumir:{n:'Seven Years\' Bad Luck',d:'Clear 7 jars in one run holding Cracked Mirror.',ti:'Unlucky',tr:2,on:'jar',t:R=>(R.st.cmirj||0)>=7},
  cupact:{n:'Ironclad',d:'Clear a jar holding Iron Pact and 4 tools.',ti:'Ironclad',tr:2,on:'jar',t:R=>!!RG.has(R,'ipact')&&R.tl.length>=4},
  cudark:{n:'Night Vision',d:'Make 20 merges in the dark in one jar holding Lights Out.',ti:'Nocturnal',tr:2,on:'merge',t:R=>!!RG.has(R,'lout')&&(R.jst.dkm||0)>=20},
@@ -1152,7 +1152,7 @@ const ACH={
  sknone:{n:'No Show',d:'Win a run on Ripeness 4 or higher without playing a jar you could have skipped.',ti:'No Show',tr:4,on:'jar',t:(R,d)=>d.win&&(R.stake||1)>=4&&!R.st.pl12},
 /* v1.148 variant awards: a ladder per fruit variant (drops over all your runs, vd.<variant>), Variety (different variants in one jar), Hybrid (a won run's share of variant drops), Full Bloom, Pure Strain, Under Glass. Hybrid opens Hybrid Vigour IV and the Terrarium Jar */
  vghost1:{n:'Spooked',d:'Drop 25 Ghost fruit (over all your runs).',ti:'Ghost Spotter',tr:1,lh:1,of:25,pg:S=>S['vd.ghost']||0,on:'drop',t:(R,d,S)=>(S['vd.ghost']||0)>=25},
- vghost2:{n:'Haunted',d:'Drop 200 Ghost fruit (over all your runs).',ti:'Ghost Hunter',tr:2,lh:1,of:200,pg:S=>S['vd.ghost']||0,on:'drop',t:(R,d,S)=>(S['vd.ghost']||0)>=200,un:'ch.seance'},
+ vghost2:{n:'Haunted',d:'Drop 200 Ghost fruit (over all your runs).',ti:'Ghost Hunter',tr:2,lh:1,of:200,pg:S=>S['vd.ghost']||0,on:'drop',t:(R,d,S)=>(S['vd.ghost']||0)>=200,un:['ch.seance','pl.ghost']},
  vghost3:{n:'Poltergeist',d:'Drop 1,000 Ghost fruit (over all your runs).',ti:'Exorcist',tr:3,lh:1,of:1000,pg:S=>S['vd.ghost']||0,on:'drop',t:(R,d,S)=>(S['vd.ghost']||0)>=1000},
  vballoon1:{n:'Hot Air',d:'Drop 25 Balloon fruit (over all your runs).',ti:'Party Guest',tr:1,lh:1,of:25,pg:S=>S['vd.balloon']||0,on:'drop',t:(R,d,S)=>(S['vd.balloon']||0)>=25},
  vballoon2:{n:"Up, Up and Away",d:'Drop 200 Balloon fruit (over all your runs).',ti:'Balloonist',tr:2,lh:1,of:200,pg:S=>S['vd.balloon']||0,on:'drop',t:(R,d,S)=>(S['vd.balloon']||0)>=200,un:'ch.popper'},
@@ -1197,8 +1197,10 @@ const ACH={
  dvp2:{n:'Puff Piece',d:'Drop 100 Puffball fruit (over all your runs).',ti:'Puffball',tr:3,lh:1,of:100,pg:S=>S['dv.puf']||0,on:'drop',t:(R,d,S)=>(S['dv.puf']||0)>=100,un:'pf.puf'},
  dvr2:{n:'Rotten to the Core',d:'Drop 100 Rotten Egg fruit (over all your runs).',ti:'Bad Egg',tr:3,lh:1,of:100,pg:S=>S['dv.regg']||0,on:'drop',t:(R,d,S)=>(S['dv.regg']||0)>=100,un:'pf.regg'},
  dvb2:{n:'Thorny Devil',d:'Drop 100 Bramble Lizard fruit (over all your runs).',ti:'Lizard King',tr:3,lh:1,of:100,pg:S=>S['dv.blz']||0,on:'drop',t:(R,d,S)=>(S['dv.blz']||0)>=100,un:'pf.blz'},
+ wardrobe:{n:'Costume Party',d:'Unlock 12 players (not counting this one).',ti:'Quick Change',tr:3,of:12,pg:()=>plN(),on:'run start jar',t:()=>plN()>=12,un:'pl.melon'},
 };
 function unL(a){return[].concat(a.un||[]);} /* the keys an award opens (un is one key or a list) */
+const plN=()=>Object.keys(COS.pl).filter(k=>k!=='melon'&&!PF.lk('pl.'+k)).length; /* players unlocked, for Costume Party */
 const LOCK={};for(const id in ACH)for(const k of unL(ACH[id]))LOCK[k]=id;
 const ACHQ=[]; /* awards earned and not yet shown */
 function achCheck(R,n,d){for(const id in ACH){const a=ACH[id];if(PF.d.ach[id]||!a.on.split(' ').includes(n))continue;let hit=false;try{hit=!!a.t(R,d,PF.d.stats);}catch(e){}if(!hit)continue;
