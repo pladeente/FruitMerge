@@ -405,6 +405,85 @@ MAPS.collect={bg(b,P){const Wd=['#c88a4a','#8a5a2a','#4a2a10'];
    p.push(mB(0,0,62,48,(x,y)=>y>=16&&y<46&&Math.abs(x+.5-cx)<9+(y-16)*.15?'a':'',{a:C},{d2:1,ol:1}));p.push(mB(0,0,62,48,(x,y)=>y>=16&&y<34&&Math.abs(x+.5-cx)<3?'a':'',{a:['#ffffff','#e3e0ea','#9a96a8']},{ol:1}));p.push(mDot(cx-1,18,'#c41e3a',['aa','aa']));
    p.push(mO(cx,8,12,14,['#cfd6dd','#8f8a99','#4a4656']));p.push(mDot(cx-5,0,'w',['a.......a','aa.....aa']));p.push(mDot(cx-4,6,'#14121a',['aaa']));p.push(mDot(cx-3,6,'#ffd43b',['a']));
    p.push(mO(cx+3,7,8,8,['#fff6e0','#ffd43b','#8a5a10']));p.push(mO(cx+3,7,6,6,'w',{d2:0}));p.push(mDot(cx+2+lk,6,'k',['aa','aa']));p.push(mDot(cx-2,12,'#14121a',['aaaaa']));p.push(mDot(cx-1,12,'w',['a.a.']));}});}};
+/* The Syrup: a pancake stack on the ledge, syrup pooling and dripping off the ledges; on the floor the big bottle with the creature living in the syrup, glaring out through the glass, bubbles rising, a goo tendril curling out of the neck and flinging globs */
+MAPS.sticky={bg(b,P){const AM=['#8a4a0a','#e8961e','#ffd27a'],PC=['#f8d898','#d09040','#6a3a10'];
+ for(let k=0;k<3;k++)b.push(mO(13,48-k*3,16,5,PC));b.push(mDot(10,38,'#fff0a0',['aaaa','aaaa']));b.push(mDot(10,40,'#b8620e',['.aaaaaa.','aaaaaaaa','a......a','a.......','a.......']));
+ mPool(b,76,47,8,2,AM);mPool(b,14,92,7,2,AM);mPool(b,66,141,20,3,AM);
+ b.push({g:MPR.rock,L:{a:P.rock},x:86,y:92,d2:1,ol:1});b.push({g:MPR.tuft,L:{a:P.tuft||['#9ad06a','#5a9a3a','#2a5a1a']},x:4,y:96,ol:1});},
+ fx(b,t,P){const f=mFr(t),ph=Math.floor(t*6)%12,lk=[0,-1,-1,0,1,1][Math.floor(t*.8)%6],bl=f%44>41;
+  b.push({k:'bt'+ph+lk+bl,x:48,y:86,w:36,h:56,fn:p=>{const G='#2a3a4a',ins=(x,y)=>{if(y>=4&&y<15)return Math.abs(x+.5-18)<4;if(y>=15&&y<21)return Math.abs(x+.5-18)<4+(y-15)*2.2;if(y>=21&&y<54){const cr=y>49?(y-49)*1.2:0;return x>=2+cr&&x<34-cr;}return 0;};
+   p.push(mB(0,0,36,56,(x,y)=>ins(x,y)?(y<24?(x===6||x===7)&&y>17?'h':'g':'s'):'',{g:['#e8f6fa','#b8dce6','#6a98a8'],h:'#ffffff',s:['#ffc04a','#e08a14','#7a3a06']},{d2:1,ol:1}));
+   p.push(mB(0,0,36,56,(x,y)=>ins(x,y)&&y===24?'a':'',{a:'#ffe08a'},{no:1}));
+   p.push(mO(18,40+(ph%6<3?0:1),22,18,['#d0781a','#a0500a','#5a2604']));
+   for(const s of[-1,1]){const ex=18+s*5;p.push(mO(ex,36,6,5,bl?'#5a2604':['#fff6d0','#ffe08a','#a0500a'],{d2:0}));if(!bl)p.push(mDot(ex-1+lk,36,'#1a0a04',['a','a']));p.push(mSeg([[ex-3*s,32,ex+2*s,34,1]],'a',{a:'#3a1602'},{no:1}));}
+   p.push(mB(0,0,36,56,(x,y)=>Math.abs(x+.5-18)<6-(y-43)*1.5&&y>=43&&y<46?'a':'',{a:'#2a0e02'},{no:1}));for(let k=-2;k<=2;k++)p.push(mDot(18+k*2-1,43,'#fff6d0',['aa','.a']));
+   for(let i=0;i<4;i++){const u=((ph/12)+i*.27)%1,x=Math.round(6+i*7+Math.sin(u*9+i)*1.5),y=Math.round(52-u*27);p.push(mDot(x,y,'#ffe8a0',u<.5?['.a.','a.a','.a.']:['aa','aa']));}
+   for(let y=27;y<50;y+=1)if(y%7<4)p.push(mDot(6,y,'#ffffff',['a']));p.push(mDot(29,27,'#ffffff',['a','a','.']));
+   p.push(mB(0,0,36,56,(x,y)=>y>=0&&y<4&&Math.abs(x+.5-18)<5?'a':'',{a:['#e8b878','#a87038','#5a3410']},{ol:1}));}});
+  const tp=Math.floor(t*8)%16,pts=[];for(let i=0;i<=10;i++){const a=i/10,sw=Math.sin(tp/16*Math.PI*2+a*3)*a*4;pts.push([66-a*16+sw,88-a*14+a*a*10+Math.cos(tp/16*Math.PI*2+a*2)*a*2]);}
+  b.push({k:'tn'+tp,x:44,y:70,w:26,h:22,fn:p=>{const S=[];for(let i=0;i<10;i++)S.push([pts[i][0]-44,pts[i][1]-70,pts[i+1][0]-44,pts[i+1][1]-70,3.4-i*.22]);p.push(mSeg(S,'a',{a:['#ffc04a','#e08a14','#7a3a06']},{d2:1,ol:1}));p.push(mO(pts[10][0]-44,pts[10][1]-70,5,5,['#ffd27a','#e8961e','#8a4a0a']));p.push(mDot(Math.round(pts[3][0]-45),Math.round(pts[3][1]-71),'#fff6d0',['a']));}});
+  const gu=(t%2.6)/2.6;if(gu<.5){const v=gu/.5,x=Math.round(pts[10][0]-v*14),y=Math.round(pts[10][1]+v*v*36-Math.sin(v*Math.PI)*8);b.push({k:'gl',x:x-2,y:y-2,w:4,h:4,fn:p=>p.push(mO(2,2,4,4,['#ffd27a','#e8961e','#8a4a0a']))});}
+  for(const[x,y,o]of[[83,49,0],[20,94,.5],[9,51,.25]]){const u=(t*.5+o)%1,dy=Math.round(u*u*10);if(u<.85)b.push({k:'dp'+(dy>2),x,y:y+dy,w:2,h:3,fn:p=>p.push(mDot(0,0,'#e8961e',dy>2?['aa','aa','.a']:['aa','aa']))});}}};
+/* The Swarm: no face, no body, just the swarm. It pours out of a hollow dead stump on the floor and churns in a cloud; big bugs fly past across the depth, a centipede crawls the ground, crickets hop, a beetle trundles */
+MAPS.swarm={bg(b,P){const BK=['#8a6a4a','#5a3e26','#2a1a0e'];
+ b.push(mB(56,104,32,38,(x,y)=>{const d=x+.5-72,hw=9+(y>128?(y-128)*.7:0)+(y>134?Math.max(0,3-Math.abs(Math.abs(d)-8))*1.2:0);const top=104+[0,3,1,5,2,0,4,1,3,0,2][(x+11)%11];return Math.abs(d)<hw&&y>=top&&y<141?(((x*3+(y>>3)*2)%7===0&&y%9>1)?'b':'a'):'';},{a:BK,b:'#3a2614'},{d2:1,ol:1}));
+ b.push(mO(72,121,10,13,['#2a1a10','#140a06','#060302'],{d2:0}));b.push(mB(56,100,32,10,(x,y)=>{const top=104+[0,3,1,5,2,0,4,1,3,0,2][(x+11)%11];return Math.abs(x+.5-72)<8&&y>=top&&y<top+2?'a':'';},{a:['#c8a070','#a07a4a','#5a3e26']},{no:1}));
+ for(const[x,y,c]of[[62,138,'r'],[82,139,'r'],[86,133,'#e8d8b0']])b.push(mDot(x,y,c==='r'?'#c41e3a':c,['.aaa.','aaaaa','..a..','..a..']));
+ b.push(mB(38,82,22,6,(x,y)=>{const yy=y-82;return yy>=0&&yy<5&&Math.abs(x+.5-49)<10-(yy===0||yy===4?1:0)?(x%4===0?'b':'a'):'';},{a:BK,b:'#3a2614'},{d2:1,ol:1}));b.push(mO(39,84,4,5,['#2a1a10','#140a06','#060302'],{d2:0}));
+ b.push(mB(6,36,14,8,(x,y)=>y>=44-Math.max(0,6-Math.abs(x+.5-13)*.8)?((x+y)%3===0?'b':'a'):'',{a:['#c8a070','#a07a4a','#5a3e26'],b:'#5a3e26'},{ol:1}));b.push(mDot(12,38,'#2a1a10',['aa']));},
+ fx(b,t,P){const f=mFr(t),tq=Math.floor(t*12)/12,cx=68+Math.sin(tq*.7)*9,cy=96+Math.cos(tq*.9)*6;
+  for(let i=0;i<54;i++){const r=4+mh(i,1)*17,a=tq*(1.2+mh(i,2)*1.6)*(i%3?1:-1)+i*2.4,x=Math.round(cx+Math.cos(a)*r*1.5),y=Math.round(cy+Math.sin(a)*r*.75+Math.sin(tq*3+i)*1.5),w=(f+i)%2;b.push({k:'fl'+w+(i%5===0),x,y,w:3,h:2,fn:p=>{p.push(mDot(1,1,i%5===0?'#3a2a14':'#14101a',['a']));if(w)p.push(mDot(0,0,'#c8d4e0',i%5===0?['a.a']:['a']));}});}
+  for(let i=0;i<10;i++){const u=(tq*.6+i/10)%1,a=u*7+i,r=u*14,x=Math.round(72+(cx-72)*u+Math.cos(a)*r*.6),y=Math.round(120+(cy-120)*u+Math.sin(a)*r*.4);b.push({k:'fo'+((f+i)%2),x,y,w:2,h:2,fn:p=>p.push(mDot(0,0,'#14101a',(f+i)%2?['a.','.a']:['a']))});}
+  const du=(t*.09)%1;if(du<.6){const v=du/.6,x=Math.round(-10+v*116),y=Math.round(28+Math.sin(v*9)*4),w=f%2;b.push({k:'df'+w,x,y,w:12,h:7,fn:p=>{p.push(mSeg([[1,4,8,4,1.6]],'a',{a:['#7ae0f0','#2a9ab0','#0e4a5a']},{ol:1}));p.push(mO(9.5,4,3,3,['#7ae0f0','#2a9ab0','#0e4a5a']));p.push(mDot(4,w?1:5,'#e3f3ff',w?['aaaa.','.aaaa']:['.aaaa','aaaa.']));}});}
+  const bu=(t*.07+.5)%1;if(bu<.55){const v=bu/.55,x=Math.round(102-v*112),y=Math.round(68+Math.cos(v*7)*3),w=f%2;b.push({k:'bb'+w,x,y,w:9,h:7,fn:p=>{if(w)p.push(mDot(1,0,'#e3f3ff',['.aa.aa.','aaa.aaa']));else p.push(mDot(1,1,'#e3f3ff',['aa...aa']));p.push(mO(4.5,4.5,7,5,['#7ad06a','#2a8a3a','#0e3a1a']));p.push(mDot(0,4,'#0e3a1a',['aa']));}});}
+  const cu=(t*.05)%1,hx=-6+cu*110;b.push({k:'cp'+(f>>1)%2,x:Math.round(hx)-14,y:mEA(Math.round(Math.max(0,Math.min(95,hx))))+MFH+1,w:16,h:4,fn:p=>{for(let k=0;k<7;k++){const x=k*2,lg=((f>>1)+k)%2;p.push(mDot(x,1,k===6?'#5a1a0e':'#a83a1a',['aa','aa']));p.push(mDot(x,lg?3:0,'#5a1a0e',['a']));}p.push(mDot(14,0,'#5a1a0e',['.a','a.']));}});
+  for(let i=0;i<2;i++){const ci=((t*.6+i*.5)%1),hop=ci<.3,x=[16,44][i]+Math.floor(t*.6+i*.5)%3*4,y=mEB(x)+MFH+2-(hop?Math.round(Math.sin(ci/.3*Math.PI)*5):0);b.push({k:'ck'+hop,x,y:y-3,w:6,h:4,fn:p=>{p.push(mDot(0,1,'#5a8a2a',['.aaaa','aaaa.']));p.push(mDot(1,hop?3:3,'#2a4a14',hop?['a...a']:['.a.a.']));p.push(mDot(4,0,'#2a4a14',['.a']));}});}}};
+/* The Slick: the floor is an oil spill with a drifting rainbow sheen; the tar leviathan, a hunched living mound, rises out of it with a crown of drooping tendrils and one burning slit eye; tar drips, bubbles swell and pop; rusty barrels leak on the ledges */
+MAPS.slick={bg(b,P){const OI=(x,y)=>{const u=(x+.5-62)/34,v=(y+.5-134)/9;return u*u+v*v<1&&mpd(x,y)>3;};
+ b.push(mB(26,124,72,20,(x,y)=>OI(x,y)?(!OI(x,y-1)?'b':'a'):(OI(x,y-2)||OI(x-2,y)||OI(x+2,y))&&mdz(x,y)?'a':'',{a:'#0a0a12',b:'#3a3a52'},{no:1}));
+ for(const[x,y,r]of[[6,38,0],[84,86,1],[16,84,0]]){b.push(mB(x,y,8,10,(xx,yy)=>(yy-y===2||yy-y===7)?'b':'a',{a:['#c86a3a','#8a3a1a','#4a1a0a'],b:'#3a1408'},{d2:1,ol:1}));b.push(mDot(x+1,y+10,'#0a0a12',r?['aaaaaaa','.aaaaa.']:['.aaaaaaa','..aaaa..']));b.push(mDot(x+2,y-1,'#2a2a3a',['aaaa']));}},
+ fx(b,t,P){const f=mFr(t),br=Math.floor(t*3)%4===1?1:0,bl=f%52>48,ph=Math.floor(t*6)%12;
+  b.push({k:'sh'+(Math.floor(t*4)%8),x:28,y:124,w:68,h:20,fn:p=>{const o=Math.floor(t*4)%8,SH=['#ff5aa0','#ffd43b','#5ae0a0','#5aa0ff'];for(const[cx,cy,r]of[[16+o,10,9],[48-o,11,7]])p.push(mB(0,0,68,20,(x,y)=>{const u=(x+.5-cx)/r,v=(y+.5-cy)/(r*.3),d=Math.sqrt(u*u+v*v);if(d<.55||d>1.05||(x+y)%2)return '';return 'abcd'[Math.min(3,Math.floor((d-.55)/.13))];},{a:SH[0],b:SH[1],c:SH[2],d:SH[3]},{no:1}));}});
+  b.push({k:'lv'+br+bl+(ph>>1)%3,x:34,y:82,w:62,h:52,fn:p=>{const T=['#4a4a66','#1e1e2c','#08080e'],cx=31,ins=(x,y)=>{const d=x+.5-cx,hx=Math.min(1,Math.abs(d)/26),top=12+br+Math.round((1-Math.sqrt(1-hx*hx))*30+Math.sin(x*.8)*1.2);return Math.abs(d)<24+Math.max(0,y-26)*.5&&y>=top&&y<47+(x%4===0?1:0);};
+   p.push(mB(0,0,62,52,(x,y)=>ins(x,y)?'a':'',{a:T},{d2:1,ol:1}));
+   for(const[x,y,g]of[[16,22,['aa.','a..']],[22,17,['aaa']],[12,30,['a','a']],[39,20,['.a','a.']]])p.push(mDot(x,y+br,'#8a8ab0',g));
+   const sw=(ph>>1)%3-1;for(let k=0;k<6;k++){const x0=cx-17+k*6.8,hx0=(x0-cx)/26,y0=14+br+Math.round((1-Math.sqrt(1-hx0*hx0))*30),dir=k<3?-1:1,len=10+(k%2)*6;const S=[];let px=x0,py=y0;for(let i=1;i<=4;i++){const nx=x0+dir*(i===1?2:2+i*.8)+sw*(i>2?1:0),ny=y0+i*len/4-(i===1?3:0);S.push([px,py,nx,ny,2.6-i*.4]);px=nx;py=ny;}p.push(mSeg(S,'a',{a:T},{ol:1}));p.push(mDot(Math.round(px),Math.round(py)+1,'#08080e',['a']));}
+   const ey=27+br;p.push(mB(0,0,62,52,(x,y)=>{const u=(x+.5-cx)/9,v=(y+.5-ey)/3.4;return u*u+v*v<1&&mdz(x,y)?'a':'';},{a:'#8a1a0a'},{no:1}));
+   if(bl)p.push(mDot(cx-5,ey,'#ff6a1a',['aaaaaaaaaa']));else{p.push(mB(0,0,62,52,(x,y)=>{const u=(x+.5-cx)/5.5,v=(y+.5-ey)/1.8;return u*u+v*v<1?'a':'';},{a:['#fff6b8','#ffa02a','#c83a0a']},{ol:1}));p.push(mDot(cx-1,ey-1,'#2a0a04',['a','a','a']));}}});
+  for(let i=0;i<3;i++){const u=(t*.4+i*.37)%1,x=[48,70,84][i],y=132+(i%2)*3;if(u<.7)b.push({k:'bp'+Math.floor(u/.7*4),x:x-2,y:y-3,w:5,h:4,fn:p=>{const s=Math.floor(u/.7*4);p.push(s<3?mO(2.5,3-s*.5,1+s*1.3,1+s,['#5a5a7a','#1e1e2c','#08080e']):mDot(0,1,'#5a5a7a',['a...a','.a.a.']));}});}}};
+/* The Lid: a fruit jar stands on the floor; a colossal stone hand comes down out of the sky along its arm and slams its palm flat on the lid, again and again; dust bursts, the ground cracks, pebbles jump */
+MAPS.lid={bg(b,P){const GL=['#e8f6fa','#b8dce6','#6a98a8'];
+ b.push(mB(44,114,28,26,(x,y)=>{const cr=y>134?(y-134)*1.2:0;return x>=44+cr&&x<72-cr?(y===114?'b':(x===47||x===48)&&y>117&&y<132?'h':'a'):'';},{a:GL,b:'#ffffff',h:'#ffffff'},{d2:1,ol:1}));
+ for(const[x,y,c]of[[52,130,['p','r','R']],[63,131,['h','y','Y']],[57,123,['l','g','G']],[66,122,['#ffc078','o','#a3501a']]])b.push(mO(x,y,8,8,c));
+ b.push(mB(38,124,40,18,(x,y)=>{const d=Math.abs(x+.5-58);return y===140&&d>16&&d<20&&x%2||((x*3+y*5)%17===0&&d>14&&d<20&&y>136)?'a':'';},{a:'#3a2e22'},{no:1}));
+ for(const[x,y]of[[6,40],[84,40],[86,92],[4,88]])b.push({g:MPR.rk2||MPR.rock,L:{a:P.rock},x,y,d2:1,ol:1});},
+ fx(b,t,P){const u=(t%3)/3,dy=u<.55?-Math.round(Math.sin(u/.55*Math.PI/2)*10):u<.66?-10+Math.round((u-.55)/.11*10):0,hit=u>=.66&&u<.8;
+  b.push({k:'jl'+(hit?1:0),x:42,y:108,w:32,h:7,fn:p=>p.push(mB(0,0,32,7,(x,y)=>y>=1+(hit?1:0)&&y<6&&x>=1&&x<31?(y===3?'b':'a'):'',{a:['#e8c060','#b88a2a','#5a3e10'],b:'#7a5a1a'},{d2:1,ol:1}))});
+  b.push({k:'hd',x:36,y:56+dy,w:60,h:54,fn:p=>{const S=['#d8ccb4','#a0927a','#544a3c'];
+   p.push(mSeg([[46,22,64,-4,15]],'a',{a:S},{d2:1,ol:1}));p.push(mSeg([[44,25,52,13,14]],'a',{a:['#ffe08a','#d9a03a','#7a4a10']},{ol:1}));p.push(mSeg([[44,25,52,13,1]],'a',{a:'#7a4a10'},{no:1}));
+   for(let k=3;k>=0;k--){const y=36+k*3-(k===0?1:0),x0=6+k*1.5;p.push(mSeg([[x0,y,26,y-1,3.6]],'a',{a:S},{d2:1,ol:1}));p.push(mDot(Math.round(x0)+5,y-1,'#544a3c',['a']));p.push(mDot(Math.round(x0)+11,y-1,'#544a3c',['a']));}
+   p.push(mB(0,0,60,54,(x,y)=>{const u=(x+.5-36)/14,v=(y+.5-40)/9;return u*u+v*v<1?'a':'';},{a:S},{d2:1,ol:1}));
+   p.push(mSeg([[40,44,26,49,4.2],[26,49,18,48,3.4]],'a',{a:S},{d2:1,ol:1}));p.push(mDot(19,47,'#efe6d2',['aa']));
+   for(const[x,y]of[[32,34],[40,38],[44,32],[50,20]])p.push(mDot(x,y,'#544a3c',['a.','.a','.a']));p.push(mDot(34,44,'#6a9a3a',['aa.','.aa']));p.push(mDot(54,10,'#6a9a3a',['a.','aa']));}});
+  if(u>=.66&&u<.86){const v=(u-.66)/.2,r=Math.round(4+v*10);for(const s of[-1,1])b.push({k:'du'+Math.floor(v*3),x:58+s*(14+r)-3,y:132-Math.floor(v*3),w:7,h:6,fn:p=>p.push(mO(3.5,3,7-Math.floor(v*3)*1.5,6-Math.floor(v*3),['#f0e6d0','#c8bca8','#8f8370'],{d2:0}))});for(const[x,o]of[[34,0],[82,1],[40,2]])b.push({k:'pb',x,y:138-Math.round(Math.sin(v*Math.PI)*(5+o*2)),w:2,h:2,fn:p=>p.push(mDot(0,0,'#8f8370',['aa','aa']))});}}};
+/* The Auditor: her office on the floor. Filing cabinets on the ledges; she towers behind her desk, hair in a bun with a pencil through it, glasses on her nose, eyes on her ledger and then on you; her pencil ticks, her stamp comes down, papers fly */
+MAPS.audit={bg(b,P){const CB=['#b8c0cc','#7a8494','#3a4252'],WD=['#c88a4a','#8a5a2a','#4a2a10'];
+ for(const[x,y]of[[4,34],[82,34],[84,84]]){b.push(mB(x,y,10,14,(xx,yy)=>(yy-y)%5===0&&yy>y?'b':'a',{a:CB,b:'#3a4252'},{d2:1,ol:1}));for(let k=0;k<3;k++)b.push(mDot(x+4,y+2+k*5,'#e8ecf0',['aa']));}
+ b.push(mB(8,82,12,6,(x,y)=>'a',{a:['#ffffff','#e8e4d8','#a8a090']},{ol:1}));b.push(mB(9,79,10,3,(x,y)=>'a',{a:['#ffffff','#e8e4d8','#a8a090']},{ol:1}));
+ b.push(mB(34,122,60,20,(x,y)=>{if(y<124)return 'b';if(y>=138)return x<38||x>89?'a':'';return (x===62||x===63)?'c':(y===130&&((x>38&&x<58)||(x>67&&x<87)))?'c':'a';},{a:WD,b:['#ffd88a','#d9a03a','#7a4a10'],c:'#4a2a10'},{d2:1,ol:1}));
+ for(const x of[47,77])b.push(mDot(x,126,'#ffd43b',['aa']),mDot(x,133,'#ffd43b',['aa']));
+ for(let k=0;k<4;k++)b.push(mB(80,116-k*2,12,2,(x,y)=>'a',{a:['#ffffff','#e8e4d8','#a8a090']},{ol:1}));b.push(mB(38,117,12,5,(x,y)=>x===38?'b':'a',{a:['#e85a5a','#a82a2a','#5a0e0e'],b:'#ffd43b'},{ol:1}));},
+ fx(b,t,P){const f=mFr(t),cy=Math.floor(t/4)%2,lk=cy?0:1,tk=Math.floor(t*4)%4,bl=f%40>37,su=(t%2.5)/2.5,st=su<.12;
+  b.push({k:'au'+lk+bl+tk+st,x:40,y:78,w:52,h:46,fn:p=>{const SU=['#6a7aaa','#3a4674','#1a2040'],SK=['#ffe0c4','#e8a880','#8a5a3a'],HR=['#9a8a9a','#6a5a6a','#2a2030'],cx=26;
+   p.push(mB(0,0,52,46,(x,y)=>y>=30&&y<46&&Math.abs(x+.5-cx)<12+(y-30)*.9?'a':'',{a:SU},{d2:1,ol:1}));p.push(mB(0,0,52,46,(x,y)=>y>=30&&y<38&&Math.abs(x+.5-cx)<4-(y-30)*.4?'a':'',{a:['#ffffff','#e8ecf0','#a8b0b8']},{ol:1}));p.push(mDot(cx-1,36,'#c41e3a',['aa','aa','aa']));
+   p.push(mO(cx,8,10,9,HR));p.push(mSeg([[cx+4,9,cx+12,2,1.2]],'a',{a:['#ffd43b','#d9a03a','#7a4a10']},{ol:1}));p.push(mDot(cx+11,1,'#e87a9a',['aa']));
+   p.push(mO(cx,22,15,17,SK));p.push(mB(0,0,52,46,(x,y)=>{const u=(x+.5-cx)/8,v=(y+.5-18)/5;return u*u+v*v<1&&y<19?'a':'';},{a:HR},{ol:1}));
+   for(const s of[-1,1]){const ex=cx+s*4-(s<0?2:1);p.push(mDot(ex-1,21,'#2a2030',['aaaaa','a...a','aaaaa']));p.push(mDot(ex,22,'#e3f3ff',['aaa']));if(!bl)p.push(mDot(ex+1,lk?23:22,'#14121a',['a']));}p.push(mDot(cx-1,22,'#2a2030',['aa']));
+   p.push(mDot(cx-2,28,'#8a3a2a',['aaaa']));p.push(mDot(cx-6,24,'#e88a80',['a.......a']));
+   const hx=cx+12+[0,2,4,2][tk],hy=40-(tk%2);p.push(mSeg([[cx+10,34,hx,hy,3.6]],'a',{a:SU},{ol:1}));p.push(mO(hx,hy+1,4,4,SK));p.push(mSeg([[hx+1,hy+1,hx+4,hy-4,1]],'a',{a:['#ffd43b','#d9a03a','#7a4a10']},{no:1}));
+   const sy=st?40:33;p.push(mSeg([[cx-10,34,cx-14,sy,3.6]],'a',{a:SU},{ol:1}));p.push(mO(cx-14,sy,4,4,SK));p.push(mB(0,0,52,46,(x,y)=>Math.abs(x+.5-(cx-14))<3&&y>=sy+1&&y<sy+4?(y===sy+3?'b':'a'):'',{a:['#8a5a2a','#5a3a1a','#2a1a0a'],b:'#c41e3a'},{ol:1}));}});
+  if(su<.4){const v=su/.4;b.push({k:'sp'+Math.floor(v*4),x:46,y:117,w:10,h:6,fn:p=>p.push(mDot(1,1,v<.5?'#c41e3a':'#e86a6a',v<.25?['aaaaaa','aaaaaa']:['a.aa.a','.a..a.']))});}
+  const pu=(t*.22)%1;if(pu<.6){const v=pu/.6,x=Math.round(82-v*50+Math.sin(v*12)*3),y=Math.round(114-Math.sin(v*Math.PI)*20+v*14),w=(f>>1)%2;b.push({k:'pf'+w,x,y,w:5,h:4,fn:p=>p.push(mDot(0,0,'#ffffff',w?['aaaa.','aaaa.','.aaaa']:['.aaa.','aaaaa','aaaaa']))});}}};
 /* clouds and weather from the arena, the same on every map */
 function mpFx(b,t,P){const cl=P.cl,tq=Math.floor(t*6)/6;for(let i=0;i<3;i++){const sp=1.2+i*.5,x=Math.round(((tq*sp+i*41)%(MW+30))-24),y=3+i*5;b.push({k:'cl'+i,x,y,w:17,h:6,fn:p=>p.push({g:i===1?['....aaaa......','..aaaaaaaaa...','aaaaaaaaaaaaaa','.bbbbbbbbbbbb.']:['...aaaaa.......','.aaaaaaaaaaa...','aaaaaaaaaaaaaaa','..bbbbbbbbbbb..'],L:{a:cl[0],b:cl[1]||cl[0]},x:1,y:1,no:1})});}
  const f=mFr(t);if(P.st)for(let i=0;i<5;i++)if((f+i*9)%30<4){const x=Math.floor(mh(i,3)*94),y=Math.floor(mh(i,4)*15);b.push({k:'tw',x,y,w:3,h:3,fn:p=>p.push({g:['.a.','aaa','.a.'],L:{a:'#fff6d8'},x:0,y:0,no:1})});}
