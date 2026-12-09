@@ -144,7 +144,7 @@ stopw:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),pr=t>2&&t<2.25,jp=t>2.05&&t<2.35
  if((t*.5)%1<.15)b.push({g:['.w','w.','w.'],L:{w:'w'},x:X+6,y:Y+10,no:1});
  if(fl)for(let q=0;q<8;q++){const an=q/8*Math.PI*2;b.push({g:['y'],L:{y:'y'},x:cx+Math.cos(an)*15,y:cy+Math.sin(an)*15,no:1});}
 }},
-/* v1.164 the Australian pets, hand-drawn on the same grid. Ghost Bat: pale and big-eared, hanging upside down from a gum branch in front of a full moon, lavender wings wrapped round it, a pink nose leaf. 4 s: sways, stretches its wings wide, a little ghost floats past, blinks */
+/* v1.164 the Australian pets, hand-drawn on the same grid. Ghost Bat: pale and big-eared, hanging upside down from a gum branch in front of a full moon, lavender wings wrapped round it, a pink nose leaf. 4 s: sways, stretches its wings wide, blinks */
 gbat:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),sw=fr%24<12?0:1,op=t>1.3&&t<2.5,bl=t>=3.3&&t<3.45,gx=Math.round(-6+((t+1)%4)/4*58),X=16+sw,Y=4;
  b.push({g:pkO(12,12,'m'),L:{m:['h','y','Y']},x:33,y:2});b.push({g:['.Y.','YY.','...','..Y'],L:{Y:'Y'},x:37,y:5,no:1});b.push({g:['Y'],L:{Y:'Y'},x:40,y:10,no:1});
  b.push({g:['eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee','.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.'],L:{e:['E','e','N']},x:0,y:1,d2:1});
@@ -159,33 +159,33 @@ gbat:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),sw=fr%24<12?0:1,op=t>1.3&&t<2.5,b
  b.push({g:bl?['...','kk.']:['wk','kk','kk'],L:{k:'k',w:'w'},x:X+3,y:hy+3,no:1});b.push({g:bl?['...','.kk']:['wk','kk','kk'],L:{k:'k',w:'w'},x:X+11,y:hy+3,no:1});
  b.push({g:['qq'],L:{q:'q'},x:X+1,y:hy+7,no:1});b.push({g:['qq'],L:{q:'q'},x:X+13,y:hy+7,no:1});
  b.push({g:['p..p','pppp','.mm.'],L:{p:'p',m:'m'},x:X+6,y:hy+5,no:1});b.push({g:['k....k','.kwwk.'],L:{k:'k',w:'w'},x:X+5,y:hy+8+(op?0:0),no:1});
- if(t<3)b.push({g:['.ww.','wwww','wkwk','wwww','w.w.'],L:{w:'w',k:'k'},x:gx,y:28+(fr%8<4?0:1)});
  if(op&&fr%3===0)b.push({g:['w.w'],L:{w:'h'},x:X+6,y:Y-1,no:1});
 }},
-/* Flying Fox: a grey-headed flying fox clinging upright to a gum branch, dark wings folded like a cloak, a rusty orange collar, holding a fig in its thumbs. 4 s: nibbles the fig in three bites, chews, ruffles its wings, licks its lips, blinks */
-ffox:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),bt=t<.8?0:t<1.6?1:t<2.4?2:3,ch=t>.6&&t<2.6&&fr%4<2,rf=t>2.8&&t<3.3,lk=t>3.3&&t<3.6,bl=t>=3.75&&t<3.9,X=15,Y=3;
- b.push({g:['eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee','eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee','.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.'],L:{e:['E','e','N']},x:0,y:29,d2:1});
- for(const[x,y,g]of[[1,24,['..gg','.ggg','ggg.','gg..']],[42,23,['gg..','ggg.','.ggg','..gg','...g']],[7,32,['gg','.g']],[36,32,['.gg','gg.']]])b.push({g,L:{g:['l','g','G']},x,y});
- for(const[x,y]of[[4,26],[44,25]])b.push({g:['.r.','rmr','.r.'],L:{r:'r',m:'m'},x,y});
- const D={d:['d','D','x']},S={s:['s','d','D']};
- b.push({g:pkO(20,17,'d'),L:D,x:X-1+(rf?-1:0),y:Y+12,d2:1});if(rf)b.push({g:pkO(20,17,'d'),L:D,x:X+1,y:Y+12,d2:1});
- b.push({g:['d.......d','.d.....d.','..d...d..'],L:{d:'x'},x:X+5,y:Y+21,no:1});
- b.push({g:pkO(16,6,'o'),L:{o:['y','o','Y']},x:X+1,y:Y+10,ol:1});
- b.push({g:['ss........ss','sss......sss','.ss......ss.'],L:S,x:X+2,y:Y-1});
- b.push({g:pkO(14,11,'s'),L:S,x:X+2,y:Y+1,d2:1,ol:1});
- b.push({g:pkO(8,5,'c'),L:{c:['w','c','s']},x:X+5,y:Y+8+(ch?1:0),ol:1});b.push({g:['kk'],L:{k:'k'},x:X+8,y:Y+8+(ch?1:0),no:1});if(lk)b.push({g:['pp'],L:{p:'p'},x:X+8,y:Y+12,no:1});
- b.push({g:bl?['...','kkk']:['wk','kk','kk'],L:{k:'k',w:'w'},x:X+4,y:Y+5,no:1});b.push({g:bl?['...','kkk']:['wk','kk','kk'],L:{k:'k',w:'w'},x:X+10,y:Y+5,no:1});
- b.push({g:['qq'],L:{q:'q'},x:X+3,y:Y+8,no:1});b.push({g:['qq'],L:{q:'q'},x:X+11,y:Y+8,no:1});
- if(bt<3){const F=[['.gg.','ffff','ffff','ffff','.ff.'],['.gg.','ff..','fff.','ffff','.ff.'],['.gg.','....','f...','fff.','.ff.']][bt];b.push({g:F,L:{g:'G',f:['P','V','x']},x:X+6,y:Y+15,ol:1});}
- b.push({g:['cc.....cc'],L:{c:'c'},x:X+3,y:Y+18,no:1});
- if(ch&&bt<3&&fr%8<2)b.push({g:['V.','.P'],L:{V:'V',P:'P'},x:X+13,y:Y+13,no:1});
+/* Flying Fox (redrawn after the user's photo of a grey-headed flying fox): hanging upside down from a gum branch, long dark wings wrapped down its sides, a grey furry body, a rusty orange mantle round the neck, the grey head at the bottom (nose up, big dark eyes below it, small dark round ears). 4 s: sways, twitches its nose, fans its wings out and back, blinks */
+ffox:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),sw=fr%24<12?0:1,fan=t>1.5&&t<2.3?(fr%4<2?2:1):0,nt=(t>.5&&t<.8)||(t>3&&t<3.2),bl=t>=3.6&&t<3.75,X=17+sw;
+ b.push({g:['eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee','.eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.'],L:{e:['E','e','N']},x:0,y:0,d2:1});
+ for(const[x,y,g]of[[2,2,['.g','gg','gg','g.']],[9,2,['g.','gg','.g']],[38,2,['gg','gg','.g']],[44,2,['g.','gg']]])b.push({g,L:{g:['l','g','G']},x,y});
+ b.push({g:['k...k','D...D'],L:{k:'k',D:'D'},x:X+4,y:2,no:1});
+ const S={s:['s','d','D']},Wn={w:['D','x','k']};
+ b.push({g:pkO(14,23,'s'),L:S,x:X,y:3,d2:1});
+ b.push({g:['.d....d....','....d....d.','..d....d...','d....d...d.','...d....d..','.d...d....d'],L:{d:'d'},x:X+2,y:7,no:1});
+ const WG=Array.from({length:21},(_,j)=>{const w=Math.min(5,2+Math.floor(j/3))-(j>18?j-18:0);return('w'.repeat(Math.max(1,w))+'.......').slice(0,6);});
+ b.push({g:WG,L:Wn,x:X-3-fan,y:3,ol:1});b.push({g:pkR(WG),L:Wn,x:X+11+fan,y:3,ol:1});
+ if(fan){b.push({g:['k','k','k'],L:{k:'x'},x:X-4-fan,y:9,no:1});b.push({g:['k','k','k'],L:{k:'x'},x:X+17+fan,y:9,no:1});}
+ b.push({g:['c'],L:{c:'c'},x:X-2-fan,y:23,no:1});b.push({g:['c'],L:{c:'c'},x:X+15+fan,y:23,no:1});
+ b.push({g:pkO(16,7,'o'),L:{o:['o','Y','N']},x:X-1,y:19,d2:1,ol:1});
+ for(const ex of[0,11])b.push({g:['.ee','eee','ee.'].map(r=>ex?[...r].reverse().join(''):r),L:{e:['D','x','k']},x:X+ex,y:32});
+ b.push({g:pkO(14,11,'s'),L:S,x:X,y:23,d2:1,ol:1});
+ b.push({g:['.kk.','kkkk','.kk.'],L:{k:'k'},x:X+5,y:24-(nt?1:0),no:1});b.push({g:['w'],L:{w:'d'},x:X+6,y:24-(nt?1:0),no:1});
+ b.push({g:bl?['...','kk.']:['wk','kk','kk'],L:{k:'k',w:'w'},x:X+2,y:28,no:1});b.push({g:bl?['...','.kk']:['wk','kk','kk'],L:{k:'k',w:'w'},x:X+10,y:28,no:1});
+ b.push({g:['qq'],L:{q:'q'},x:X+1,y:31,no:1});b.push({g:['qq'],L:{q:'q'},x:X+11,y:31,no:1});
 }},
-/* Brushtail Possum: grey, big pink-lined ears, a pink nose, a huge black bushy tail curling up behind, sitting on a wooden fence rail with an apple it pinched. 4 s: ears twitch, it nibbles the apple, the tail swishes, it looks round, blinks */
+/* Brushtail Possum: grey, big pink-lined ears, a pink nose, a huge black bushy tail hanging down over the wooden fence rail it sits on with an apple it pinched. 4 s: ears twitch, it nibbles the apple, the tail swishes, it looks round, blinks */
 bpos:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),et=(t>.4&&t<.6)||(t>2.9&&t<3.1),nb=t>1&&t<2.2&&fr%4<2,ts=t>2.2&&t<3?(fr%6<3?1:0):0,lr=t>3.1&&t<3.6?1:0,bl=t>=3.7&&t<3.85,X=12,Y=4;
  b.push({g:['ffffffffffffffffffffffffffffffffffffffffffffffff','ffffffffffffffffffffffffffffffffffffffffffffffff','ffffffffffffffffffffffffffffffffffffffffffffffff'],L:{f:['E','e','N']},x:0,y:28,d2:1});
  for(const x of[6,24,40])b.push({g:['pp','pp','pp','pp','pp'],L:{p:['E','e','N']},x,y:31});b.push({g:['N...........N..........N'],L:{N:'N'},x:9,y:29,no:1});
  const T={t:['D','x','k']},S={s:['s','d','D']};
- b.push({g:['......tttt..','....tttttt..','...ttttttt..','..tttttttt..','..ttttttt...','..tttttt....','..ttttt.....','..ttttt.....','..tttttt....','...ttttttt..','....tttttttt','......tttttt'],L:T,x:X+17+ts,y:Y+6,d2:1});
+ b.push({g:['.tt.......','..ttt.....','...tttt...','...ttttt..','....ttttt.','....ttttt.','....tttttt','....tttttt','...ttttttt','...tttttt.','....tttt..','.....tt...'].map((r,j)=>j>5&&ts?'.'+r.slice(0,-1):r),L:T,x:X+15,y:Y+15,d2:1});
  b.push({g:pkO(17,14,'s'),L:S,x:X+1,y:Y+11,d2:1,ol:1});b.push({g:pkO(9,9,'c'),L:{c:['w','c','s']},x:X+5,y:Y+14,no:1});
  const hx=X+lr;for(const s of[0,1]){const E=et&&!s?['..s.','.sps','sspps','sppps'].map(r=>r.slice(0,4)):['.s..','sps.','spps','spps'],g=s?pkR(E):E;b.push({g,L:{s:['s','d','D'],p:'p'},x:s?hx+13:hx,y:Y-1+(et&&!s?1:0),ol:1});}
  b.push({g:pkO(17,12,'s'),L:S,x:hx,y:Y+1,d2:1,ol:1});b.push({g:pkO(7,5,'c'),L:{c:['w','c','s']},x:hx+5,y:Y+7,no:1});
@@ -195,14 +195,13 @@ bpos:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),et=(t>.4&&t<.6)||(t>2.9&&t<3.1),n
  b.push({g:['.g..','rrrr','rhrr','rrrr','.rr.'],L:{g:'G',r:['q','r','R'],h:'w'},x:X+6,y:Y+17-(nb?1:0),ol:1});if(t>1.6)b.push({g:['cc'],L:{c:'c'},x:X+8,y:Y+18-(nb?1:0),no:1});
  b.push({g:['ss...ss'],L:{s:'s'},x:X+5,y:Y+21-(nb?1:0),no:1});b.push({g:['sss....sss'],L:{s:['s','d','D']},x:X+3,y:Y+24});
 }},
-/* Ringtail Possum: rusty brown, round ears, white patches under the eyes, in the fork of a gum tree with its curly white-tipped tail wrapped round the branch below. 4 s: the tail curls tighter and loosens, it peeks round, tilts its head, blinks */
+/* Ringtail Possum: rusty brown, round ears, white patches under the eyes, in the fork of a gum tree its tail hanging down and curling round under the branch, white at the tip. 4 s: the tail curls tighter and loosens, it peeks round, tilts its head, blinks */
 rpos:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),cu=t>1&&t<2.2?1:0,tl=t>2.5&&t<3.3?1:0,bl=t>=3.5&&t<3.65,br=fr%16<8?0:1,X=14,Y=4+br;
  b.push({g:['.....nnnn.......','....nnnnn.......','....nnnnnn......','.....nnnnnn.....','......nnnnnnn...','.......nnnnnnnnn','........nnnnnnnn','.........nnnnnnn'],L:{n:['E','e','N']},x:32,y:2,d2:1});
  b.push({g:['nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn','nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn','nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn'],L:{n:['E','e','N']},x:0,y:25,d2:1});
  for(const[x,y,g]of[[2,21,['.gg','ggg','gg.','g..']],[44,21,['gg.','ggg','.gg','..g']],[40,0,['gg','.g']],[26,30,['.g.','ggg']]])b.push({g,L:{g:['l','g','G']},x,y});
  const R={n:['E','n','N']},tx=X+15;
- const TL=['....nnnn..','..nnnnnnn.','.nnn...nnn','nnn.....nn','nn..'+(cu?'ww':'..')+'..nn','nn...'+(cu?'w':'ww')+'nnn'.slice(0,5),'nn....nnn.','nnn.......','.nnn......','..nnn.....','...nnnn...','.....nnnnn'].map(r=>(r+'..........').slice(0,10));
- b.push({g:TL,L:{n:['n','e','N'],w:'w'},x:tx-3,y:Y+2,d2:1});
+ const TL=cu?['nn......','.nn.....','..nn....','..nn....','..nn....','..nn....','..nn.ww.','..nn.nw.','..nn.nn.','...nnnn.','....nn..','........']:['nn......','.nn.....','..nn....','..nn....','..nn....','..nn....','..nn..ww','..nn..nw','..nn..nn','...nn.nn','....nnn.','.....n..'];b.push({g:TL,L:{n:['n','e','N'],w:'w'},x:X+11,y:24,d2:1,ol:1});
  b.push({g:pkO(14,14,'n'),L:R,x:X+1,y:Y+8,d2:1,ol:1});b.push({g:pkO(8,9,'c'),L:{c:['w','c','s']},x:X+4,y:Y+11,no:1});
  const hx=X+(tl?1:0),hy=Y+(tl?1:0);for(const s of[0,1]){const E=['.nn.','nppn','nppn','.nn.'];b.push({g:E,L:{n:['E','n','N'],p:'p'},x:s?hx+11:hx,y:hy-2,ol:1});}
  b.push({g:pkO(15,11,'n'),L:R,x:hx,y:hy,d2:1,ol:1});
