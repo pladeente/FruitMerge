@@ -131,6 +131,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.165',d:'9 Dec 2026',t:'The depth map',i:['After the shop, Continue opens a map of the depth: walk down to the boss\'s lair.','Tap a sign for its jar: sign a contract, skip it or start it. The shop now only sells.','Each boss has its own place on the map.']},
  {v:'1.164.1',d:'9 Dec 2026',t:'Fixes',i:['Fixed: a High Shot on your last drop ended the jar before it came down.','The new pets\' profile pictures now match their portraits.']},
 {v:'1.164',d:'9 Dec 2026',t:'Australian pets',i:['New pets: the Ghost Bat, the Flying Fox, the Brushtail Possum and the Ringtail Possum, each with a skill tree.','Four new awards and four new profile pictures.']},
 {v:'1.163',d:'9 Dec 2026',t:'New portraits',i:['Every pet, the Slingshot and the Stopwatch have a new animated portrait on their skill tree.','Fixed: the skip ticket was covered by a see-through copy of itself.']},

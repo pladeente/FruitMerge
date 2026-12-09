@@ -35,7 +35,7 @@ This file is loaded into every message, so every line costs tokens all session. 
 
 A drop-and-merge physics game (drop fruit, matching pairs merge one size up, 11 sizes, the last a watermelon). Static site, no build step, no dependencies, installable PWA, hosted from the repo root (GitHub Pages). Rogue mode is the main game: a full roguelite (charms, Orchard, tools, fusions, seeds, crates, bosses with phases, awards, Ripeness, starting jars). Classic and Wild are finished: do not change them unless asked.
 
-Scripts, in load order (one global scope): `icons.js`, `rogue.js` (rules and data), `core.js`, `draw.js`, `jars.js`, `fx.js` (scenes), `engine.js` (`makeGame`), `app.js`, `social.js`, `pets.js` (skill tree portraits), `rogue-ui.js`, `glue.js`, `tutorial.js`, `dev.js`, `boot.js` (last). `index.html` is the shell, `style.css` all CSS (very long lines: grep the selector), `font.css` the base64 font (never open or grep it with output), `sw.js` the service worker, `fxlab.html` the scene preview page. Details per file: `ARCH.md`.
+Scripts, in load order (one global scope): `icons.js`, `rogue.js` (rules and data), `core.js`, `draw.js`, `jars.js`, `fx.js` (scenes), `engine.js` (`makeGame`), `app.js`, `social.js`, `pets.js` (skill tree portraits), `maps.js` (the depth map), `rogue-ui.js`, `glue.js`, `tutorial.js`, `dev.js`, `boot.js` (last). `index.html` is the shell, `style.css` all CSS (very long lines: grep the selector), `font.css` the base64 font (never open or grep it with output), `sw.js` the service worker, `fxlab.html` the scene preview page. Details per file: `ARCH.md`.
 
 ## Run and test
 
