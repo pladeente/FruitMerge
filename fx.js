@@ -380,6 +380,26 @@ function fxDrape(c,g,s,t,side){const P=g.P,jh=Math.floor((g.bot-g.top)/P),ty=Mat
   if(m>0&&j===ty+1){const x=side<0?g.L+(w-1)*P:g.R-w*P;fxR(c,x,g.top+(j+1)*P,P,'Y',1,3);fxR(c,x-P,g.top+(j+4)*P,P,'y',3,1);fxR(c,x-P,g.top+(j+5)*P,P,'Y',3,1);}}}
 function fxHB(t){const u=(RMO?0:t)%.9;return u<.08?1:u<.16?.45:u<.26?.85:.3;} /* a heartbeat: lub-dub every 0.9 s */
 const fxRim=g=>g.top-10; /* the top of the jar frame: the sky scenes stand on it */
+/* v1.160 (the user, 9 Dec): Melon Fever, Melon Mania and Snowball grow in the jar's background, faint, a step each time they grow, with no size limit. fxGrR: radius in cells for n growths; fxGrid2: a cell grid with a dark outline, one pixel a cell, drawn scaled by P (cached by fxGSp, so a big one costs one drawImage) */
+function fxGrR(n){return Math.round(4+2.6*Math.sqrt(Math.max(0,n)));}
+function fxGrid2(w,h,f){const m=[];for(let y=0;y<h;y++){const r=[];for(let x=0;x<w;x++)r.push(f(x,y)||0);m.push(r);}const cv=document.createElement('canvas');cv.width=w+2;cv.height=h+2;const c=cv.getContext('2d'),on=(x,y)=>y>=0&&y<h&&x>=0&&x<w&&m[y][x];
+ for(let y=-1;y<=h;y++)for(let x=-1;x<=w;x++){const col=on(x,y)?m[y][x]:on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1)?'k':0;if(col){c.fillStyle=FXP[col]||col;c.fillRect(x+1,y+1,1,1);}}return cv;}
+const FXGS={},FXSB={
+ mel(r){const ry=Math.max(3,Math.round(r*.8)),nS=Math.max(2,Math.round(r/3)),ck=new Set(); /* a whole watermelon lying down: wavy dark stripes on light, lit from the top left; from radius 16 the rind cracks (two cracks from 26) */
+  if(r>=16)for(let q=0;q<(r>=26?2:1);q++){const dx=q?-Math.round(r*.4):Math.round(r*.22),dr=q?-1:1;let x=r+dx,y=Math.ceil(ry*(1-Math.sqrt(Math.max(0,1-(dx/r)**2))))+1;const n=Math.round(ry*.6);for(let k=0;k<n;k++){ck.add(x+','+y);y++;if(k%3===1)x+=dr;if(k%4===3)x-=2*dr;}}
+  return fxGrid2(2*r+1,2*ry+1,(x,y)=>{const u=(x-r)/(r+.5),v=(y-ry)/(ry+.5),d=u*u+v*v;if(d>1)return 0;if(ck.has(x+','+y))return 'k';if(ck.has((x-1)+','+y))return 'R';const hx=u+.42,hy=v+.5;if(hx*hx+hy*hy<.035)return(x+y)%2?'#e8f7c4':'l';
+   const th=Math.asin(Math.max(-1,Math.min(1,u/Math.sqrt(Math.max(.05,1-v*v))))),sp=(th/Math.PI+.5)*nS*2+Math.sin(y*1.1)*.3,l=-(u*.55+v*.85)+(1-d)*.2;return Math.floor(sp)%2===0?(l>.45?'G':l<-.35?'#16481a':'#24711c'):(l>.4?'l':l<-.4?'#5aa83a':'g');});},
+ slice(r){const h=Math.round(r*1.45),sk=Math.max(1,Math.round(r/7)),cw=Math.max(1,Math.round(r/6)),f0=sk+1+cw,sd={},hw=y=>r*(1-Math.pow(y/h,1.7)),sp=Math.max(3,Math.round(r/3)); /* Melon Mania's slice, as its icon: skin and rind along the top, the flesh a wedge to a point, two rows of seeds */
+  [.3,.56].forEach((f,q)=>{const y=f0+Math.round((h-f0)*f),w=hw(y+1)-2;for(let i=-Math.floor(w)+(q?Math.floor(sp/2):0);i<=w-1;i+=sp){const x=r+i;sd[x+','+y]=r>=12?'D':'k';sd[x+','+(y+1)]='k';if(r>=8)sd[(x+1)+','+(y+1)]='k';if(r>=14)sd[x+','+(y+2)]='k';}});
+  return fxGrid2(2*r+1,h,(x,y)=>{const i=x-r,w=hw(y);if(Math.abs(i)>w+.3)return 0;if(y<sk)return Math.floor((x+y)/3)%2?'#24711c':'G';if(y===sk)return 'g';if(y<f0)return y===f0-1&&x%2?'#ffd6d6':'c';const q=sd[x+','+y];if(q)return q;
+   if(w-Math.abs(i)<1.2)return 'R';const l=-(i/r)*.6-(y/h)*.9+.45;return l>.3?'q':l<-.3?'R':'r';});},
+ snow(r){const R2=r*r+r*.6;return fxGrid2(2*r+1,2*r+1,(x,y)=>{const i=x-r,j=y-r;if(i*i+j*j>R2)return 0;const l=(i*.6+j*.8)/r;if(((x*7919)^(y*104729))%19===0&&l<.6)return 'j';return l>.75?'#7fa6c4':l>.42?'j':l>.05?'i':'w';});}};
+function fxGSp(k,r){const id=k+r;if(FXGS[id])return FXGS[id];if(Object.keys(FXGS).length>48)for(const q in FXGS)delete FXGS[q];return FXGS[id]=FXSB[k](r);}
+function fxImg(c,cv,x,y,P){c.imageSmoothingEnabled=false;c.drawImage(cv,x,y,cv.width*P,cv.height*P);}
+/* the jar's inside as a clip, for the background growers */
+function fxJClip(c,g){const rim=fxRim(g);c.beginPath();c.rect(g.L,rim,g.R-g.L,g.bot-rim);c.clip();}
+/* cells with a dark outline around them, [x,y,col] relative to R (fxPt) */
+function fxCells(R,a){const k=new Set(a.map(q=>q[0]+','+q[1]));for(const[x,y]of a)for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1]])if(!k.has((x+i)+','+(y+j)))R(x+i,y+j,'k');for(const[x,y,col]of a)R(x,y,col);}
 const FXS={
  /* High Wire (and Climbing Ivy): a golden rope is the gold line. While the pile reaches it an acrobat walks it with a balance pole, otherwise waits on a platform. A merge it scores on: a flip */
  wire:{tick(s,g,dt){const P=g.P,pl=g.L+5*P,pr=g.R-5*P;if(s.wx==null){s.wx=pl;s.wd=1;}s.mv=0;
@@ -482,16 +502,14 @@ const FXS={
    for(let i=0;i<k;i++){let y=rim-2*P-i*9*P;if(i===k-1)y-=drop;fxS(c,'tk'+(i%3),x0,y,P);}
    const ty=rim-2*P-k*9*P-(k?drop:0),fb=s.fl>0?2:0;for(const d of[-5,3]){ /* the faces span cells -6..4 of x0 (an odd width rounds left), so the torches sit at their centre -1 ± 4 */fxR(c,x0+(d-1)*P,ty-6*P,P,'k',3,6);fxR(c,x0+d*P,ty-6*P,P,'E',1,6);fxR(c,x0+(d-1)*P,ty-7*P,P,'k',3,1);if(k>0){const f=fst(t,7+Math.abs(d)/2),h=4+fb+(f%3===1?1:0),sw=f%4===1?1:f%4===3?-1:0;for(let j=0;j<h;j++){const y=ty-(8+j)*P;if(j<h-2){const dx=j>=h-3?sw:0;fxR(c,x0+(d-1+dx)*P,y,P,j===0?'r':'o');fxR(c,x0+(d+dx)*P,y,P,j===0?'o':'y');fxR(c,x0+(d+1+dx)*P,y,P,j===0?'r':'o');}else fxR(c,x0+(d+sw)*P,y,P,j===h-1?'h':'y');}if(f%5===0)fxR(c,x0+(d+(f%10?1:-1))*P,ty-(10+h)*P,P,'y');}}c.restore();},
   ev(s,n,o){if(n==='grow'&&o.id==='tiki')s.fl=.5;}},
- /* Snowball: a snowball sits on the rim, as big as the charm has grown. At the start of a jar after it grew it rolls along the rim picking up snow, and snow falls in the jar */
- snow:{sr(n){return Math.min(12,4+n*.8);},
-  tick(s,g,dt,A){const n=Math.round((s.l.v||0)/.04);s.n=n;if(s.sn==null)s.sn=n;if(s.ro>0){s.ro-=dt;const u=1-Math.max(0,s.ro)/1.6,e=1-Math.pow(1-u,2.2);s.rd=s.r0+(FXS.snow.sr(n)-s.r0)*e;if(!RMO&&Math.random()<dt*36)A.add({k:'sq',x:s.bx+s.rd*g.P*.9,y:fxRim(g)-3,vx:30+Math.random()*30,vy:-50-Math.random()*50,g:300,T:.55,col:Math.random()<.5?'w':'j'});}else s.rd=FXS.snow.sr(n);
+ /* Snowball (v1.160, the user's ask): the snowball sits faint in the middle of the jar's background, as big as the charm has grown, with no size limit. At the start of a jar after it grew it swells a step at a time, throwing off snow, and snow falls in the jar */
+ snow:{tick(s,g,dt,A){const n=Math.round((s.l.v||0)/.04),tg=fxGrR(n);s.n=n;if(s.sn==null)s.sn=n;if(s.rd==null||s.rd>tg)s.rd=tg;
+   if(s.gw){s.ac=(s.ac||0)+dt;if(s.ac>=.11){s.ac=0;if(s.rd<tg){s.rd++;if(!RMO&&s.o)for(let k=0;k<8;k++){const a=Math.random()*Math.PI*2,r=s.rd*g.P;A.add({k:'sq',ly:0,x:s.o.x+Math.cos(a)*r,y:s.o.y+Math.sin(a)*r,vx:Math.cos(a)*80,vy:Math.sin(a)*80-40,g:240,T:.6,col:k%2?'w':'j',fa:.5});}}else s.gw=0;}}
    if(s.fall>0){s.fall-=dt;if(Math.random()<dt*16)A.add({k:'sq',x:g.L+Math.random()*(g.R-g.L),y:fxRim(g)-80*Math.random(),vy:30+Math.random()*20,T:4,col:Math.random()<.6?'w':'j',sw:7,sf:1.5+Math.random(),ph:Math.random()*6,fa:.8});}s.gl=(s.gl||0)+dt;},
-  roll(s,from){s.r0=FXS.snow.sr(Math.max(0,from==null?s.n-1:from));s.ro=1.6;s.fall=2.8;},
-  front(c,g,s,t){const P=g.P,r=Math.round(s.rd||4),rest=fq(fxRX('snow',.37,(2*r+3)*P/(g.K||1),g),P),from=fq(g.R-(g.R-g.L)*.3,P),u=s.ro>0?1-s.ro/1.6:1,e=1-Math.pow(1-u,2.2),cx=fq(from+(rest-from)*e,P),cy=fq(fxRim(g)-(r+1)*P,P),ang=s.ro>0?-(from-cx)/(r*P):0;c.save();c.globalAlpha=s.p;s.bx=cx;
-   const R2=r*r+r*.6;for(let j=-r-1;j<=r+1;j++)for(let i=-r-1;i<=r+1;i++){const d=i*i+j*j;if(d>R2)continue;const edge=(i+1)**2+j*j>R2||(i-1)**2+j*j>R2||i*i+(j+1)**2>R2||i*i+(j-1)**2>R2,l=(i*.6+j*.8)/r;fxR(c,cx+i*P,cy+j*P,P,edge?'k':l>.55?'j':l>.15?'i':'w');}
-   for(let k=0;k<6;k++){const a=k*1.05+ang,rr=r*(.3+.13*(k%3));const x=Math.round(Math.cos(a)*rr),y=Math.round(Math.sin(a)*rr);if(x*x+y*y<r*r*.7)fxR(c,cx+x*P,cy+y*P,P,'j');}
-   if(!RMO&&(s.gl%3.5)<.45)fxStar(c,cx-Math.round(r*.45)*P,cy-Math.round(r*.55)*P,P,[0,1,2,1][Math.min(3,Math.floor((s.gl%3.5)/.45*4))],'b');c.restore();},
-  ev(s,n,o){if(n==='grow'&&o.id==='snow'){FXS.snow.roll(s);return;}if(n==='jar'&&s.l&&s.l.p){const m=Math.round((s.l.v||0)/.04);if(s.sn!=null&&m>s.sn)FXS.snow.roll(s,s.sn);s.sn=m;}},
+  roll(s){s.gw=1;s.ac=0;s.fall=2.8;},
+  back(c,g,s,t){const P=g.P,r=Math.max(2,s.rd|0),cv=fxGSp('snow',r),cx=fq((g.L+g.R)/2,P),x=cx-Math.floor(cv.width/2)*P,y=fq((g.top+g.bot)/2-cv.height*P/2,P);c.save();c.globalAlpha=s.p*.36;fxJClip(c,g);fxImg(c,cv,x,y,P);s.o={x:x+cv.width*P/2,y:y+cv.height*P/2};
+   if(!RMO&&(s.gl%3.5)<.45)fxStar(c,x+Math.round(r*.55+1)*P,y+Math.round(r*.45+1)*P,P,[0,1,2,1][Math.min(3,Math.floor((s.gl%3.5)/.45*4))],'b');c.restore();},
+  ev(s,n,o){if(n==='grow'&&o.id==='snow'){FXS.snow.roll(s);return;}if(n==='jar'&&s.l&&s.l.p){const m=Math.round((s.l.v||0)/.04);if(s.sn!=null&&m>s.sn)FXS.snow.roll(s);s.sn=m;}},
   }};
 /* ---------- batch 2 (v1.76): scenes that take over the jar, and merges that look different ---------- */
 /* a word in the score pop-up font (PXF, strokes thickened like the pop-ups), filled fc with a black outline and drop shadow, one cell per font pixel */
@@ -3875,10 +3893,20 @@ Object.assign(FXS,{
  piggy:{x(g){return fq(fxRX('piggy',.66,64,g),fxBP(g));},tick(s,g,dt,A){if(!s.l.done){s.dt=null;return;}if(s.dt==null){s.dt=0;s.dn=0;}s.dt+=dt;const n=s.l.n||3;if(s.dt>.5+s.dn*.32&&s.dn<n){const P=fxBP(g),x=FXS.piggy.x(g),y0=fxRim(g)-110,ty=fxRim(g)-10*P,k=s.dn++;A.add({k:'fn',x,y:y0,T:.38,fa:1,d:(c,q,g)=>{const u=q.t/.38,y=y0+(ty-y0)*u*u;fxSpD(c,x,y,g.P,FXSP.coin);},end:A2=>{s.wg=.2;A2.add({k:'star',x,y:ty,T:.3,col:'y'});}});}if(s.wg>0)s.wg-=dt;},
   front(c,g,s,t){if(!s.l.done||s.dt==null)return;const P=fxBP(g),x=FXS.piggy.x(g),u=Math.min(1,s.dt/.4),y=fxRim(g)-Math.round((1-u)*(1-u)*30)*P;c.save();c.globalAlpha=s.p;fxS(c,'pigA',x+(s.wg>0?(fst(s.wg,20)%2?P:-P):0),y,P);c.restore();}},
  /* Melon Fever and Melon Mania: a thermometer down the right wall of the jar; the red rises with every Mult it has grown and steams when a big fruit makes it jump */
- fever:{tick(s,g,dt,A){const v=s.l.v||0;if(s.v0!=null&&v>s.v0){s.st=.8;const P=g.P;for(let k=0;k<6;k++)A.add({k:'sq',x:g.R-6*P+(Math.random()-.5)*6*P,y:g.top+4*P,vy:-40-Math.random()*40,g:-30,T:1,col:k%2?'s':'w',s:2,fa:.3,ly:0});}s.v0=v;if(s.st>0)s.st-=dt;if(s.pl>0)s.pl-=dt;},
-  back(c,g,s,t){const P=g.P,x=fq(g.R-7*P,P),top=fq(g.top+6*P,P),len=Math.max(18,Math.round((g.bot-g.top)/P*.42)),fill=Math.min(1,(s.l.v||0)/18),hot=s.st>0,R=fxPt(c,x,top,P);c.save();c.globalAlpha=s.p;
-   R(-2,-1,'k',5,len+2);R(-1,0,'w',3,len);for(let j=0;j<len;j++){if(j%5===0)R(2,j,'k');}const fh=Math.round(fill*(len-2));for(let j=len-fh;j<len;j++)R(0,j,hot&&fst(t,10)%2?'o':'r');R(-1,0,'i',1,len);
-   const by=len+2,pl=s.pl>0?1:0;for(let j=-3-pl;j<=3+pl;j++)for(let i=-3-pl;i<=3+pl;i++){const d=i*i+j*j;if(d>(3+pl)*(3+pl)+1)continue;R(i,by+j,d>(2+pl)*(2+pl)+1?'k':i<0&&j<0?'q':'r');}c.restore();},
+ /* Melon Fever (v1.160, the user's idea): a watermelon in the background on a stalk out of a soil mound, faint; it grows a step every time the charm gains Mult (a green pulse runs up the stalk first), with no size limit. Melon Mania: its slice, centred */
+ fever:{tg(s){return fxGrR((s.l.v||0)/(s.l.m?2:1.5));},
+  tick(s,g,dt,A){const v=s.l.v||0,tg=FXS.fever.tg(s),m=!!s.l.m;if(s.rd==null||s.km!==m){s.rd=tg;s.km=m;}if(s.rd>tg)s.rd=tg;
+   if(s.v0!=null&&v>s.v0){s.pu=m?.12:.42;if(!RMO&&s.o){const P=g.P;for(let k=0;k<10;k++){const a=-Math.PI*(.1+.8*Math.random()),r=s.o.r;A.add({k:'sq',ly:0,x:s.o.x+Math.cos(a)*r,y:s.o.y+Math.sin(a)*r*.8,vx:Math.cos(a)*70,vy:Math.sin(a)*90-50,g:280,T:.9,col:k%3?'r':k%2?'k':'q',s:k%3?2:1,fa:.6});}}}
+   s.v0=v;if(s.pu>0)s.pu-=dt;else if(s.rd<tg){s.ac=(s.ac||0)+dt;if(s.ac>=.08){s.ac=0;s.rd++;}}if(s.pl>0)s.pl-=dt;},
+  back(c,g,s,t){const P=g.P,cx=fq((g.L+g.R)/2,P),r=Math.max(2,s.rd|0),bob=s.pl>0?-P:0;c.save();c.globalAlpha=s.p*.36;fxJClip(c,g);
+   if(s.l.m){const cv=fxGSp('slice',r),x=cx-Math.floor(cv.width/2)*P,y=fq((g.top+g.bot)/2-cv.height*P/2,P)+bob;fxImg(c,cv,x,y,P);s.o={x:cx,y:y+cv.height*P*.3,r:r*P};c.restore();return;}
+   const gy=fq(g.bot,P),R=fxPt(c,cx,gy,P),mw=Math.min(Math.round((g.R-g.L)/P/2)+1,Math.max(9,r+5)),hm=Math.max(3,Math.round(r/5)),sw=fst(t,6)%4;
+   for(let i=-mw;i<=mw;i++){const hh=Math.max(1,Math.round(hm*Math.sqrt(Math.max(0,1-(i/(mw+1))**2))));R(i,-hh-1,'k');for(let j=1;j<=hh;j++)R(i,-j,(i*3+j)%7===0?'#4a2c14':j===hh?'n':'N');if(i%6===3){const b=sw===1&&i%12===3?1:0;R(i+b,-hh-2,'G');R(i-1,-hh-2,'k');R(i+1+b,-hh-2,'k');R(i+b,-hh-3,'g');R(i+b,-hh-4,'k');}}
+   const L=5+Math.round(r/5),b0=hm+1,ox=j=>Math.round(Math.sin(j*.9+.4)),pj=s.pu>0&&!s.l.m?Math.round((1-s.pu/.42)*(L+1)):-9,st=[];
+   for(let j=0;j<=L;j++){const y=-b0-j,hot=Math.abs(j-pj)<=1;st.push([ox(j),y,hot?'#e8f7c4':'g'],[ox(j)+1,y,hot?'l':'G']);}
+   const lf=(j,d)=>{const x=ox(j)+(d<0?-1:2),y=-b0-j,tp=sw===2?-1:sw===0?1:0,a=[[x,y,'G'],[x+d,y,'g'],[x+d,y-1,'g'],[x+2*d,y-1,'g'],[x+2*d,y-2,'l'],[x+3*d,y-2+(d>0?tp:0),'g'],[x+3*d,y-1,'G']];return a;};
+   fxCells(R,st.concat(lf(Math.round(L*.25),-1),lf(Math.round(L*.6),1)));
+   const cv=fxGSp('mel',r),x=cx-Math.floor(cv.width/2)*P,y=gy-(b0+L)*P-(cv.height-3)*P+bob;fxImg(c,cv,x,y,P);s.o={x:cx,y:y+cv.height*P/2,r:r*P};c.restore();},
   hit(s){s.pl=.25;}},
  /* Cornucopia: a horn of plenty lies on the rim spilling fruit; every merge that gives you a drop back, a fruit tumbles out of it and a drop flies to your drops bar */
  horn:{x(g){return fq(fxRX('horn',.7,64,g),fxBP(g));},

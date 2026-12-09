@@ -131,6 +131,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.160',d:'9 Dec 2026',t:'Growing things',i:['Melon Fever, Melon Mania and Snowball have new scenes.']},
  {v:'1.159',d:'9 Dec 2026',t:'How to play',i:['Start goes straight to picking your jar and Ripeness.','How to play is redesigned and holds the tiles that explain each part of a run.']},
  {v:'1.158.2',d:'8 Dec 2026',t:'Award title',i:['A new award title.']},
  {v:'1.158.1',d:'8 Dec 2026',t:'Run report',i:['A run report for balance testing, on the testing account only.']},
