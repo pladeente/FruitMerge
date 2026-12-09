@@ -63,14 +63,14 @@ mole:{L:4,f(b,t){const gy=47,G=pzG(32,gy,1.3),Rd=Math.round,
  b.push(qE(G,0,-8.5,11,3.4,{r:'dkd',fl:-1,nl:1,n:'hole'}));
  /* the body coming up out of the hole */
  b.push(qE(M,1,-12,11,10,{r:'vel',tx:.14,n:'body',gl:1}));
- b.push(qE(M,0,-19,9,7.5,{r:'vel',tx:.14,n:'body',nl:1,gl:1}));
+ b.push(qE(M,-1,-20,10,8.5,{r:'vel',tx:.14,n:'body',nl:1,gl:1}));
  /* snout: a cone tapering left and down, a flat pink pad at the tip, nostril, whiskers */
- b.push(qC(H,-6,-18.5,-15,-15.5,4.2,1.7,{r:'vel',tx:.1,n:'snout'}));
- b.push(qE(H,-16,-15.2,1.4,1.7,{r:'pnk',gl:1},.4));b.push(qD(H,-17,-15,['k'],{k:'pnk4'}));
- b.push(qD(H,-20,-17.5,snf>0?['ww..','..ww']:['wwww'],{w:'vel1'},{nl:1,no:1}));b.push(qD(H,-20,-13.5,snf<0?['..ww','ww..']:['wwww'],{w:'vel1'},{nl:1,no:1}));
- b.push(qD(H,-12,-14,['..k','kk.'],{k:'vel4'},{nl:1}));
+ b.push(qC(H,-6,-18,-11.5,-16.2,4.4,2.6,{r:'vel',tx:.1,n:'snout'}));
+ b.push(qE(H,-12.8,-16,2.3,1.7,{r:'pnk',gl:1}));b.push(qD(H,-14,-16,['k.k'],{k:'pnk4'}));
+ b.push(qD(H,-18,-17.5,snf>0?['ww..','..ww']:['wwww'],{w:'vel1'},{nl:1,no:1}));b.push(qD(H,-18,-13.5,snf<0?['..ww','ww..']:['wwww'],{w:'vel1'},{nl:1,no:1}));
+ b.push(qD(H,-11,-14,['k..k','.kk.'],{k:'vel4'},{nl:1}));b.push(qD(H,-4,-18,['pp'],{p:'pnk2'},{nl:1}));
  /* pinprick eye with a glint */
- b.push(qD(H,-6,-22,t>3.5&&t<3.62?['kk']:['kw','kk'],{k:PZO,w:'#c9c3d4'}));
+ for(const[ex,ey]of[[-5,-24],[-9,-23.5]])b.push(qD(H,ex,ey,t>3.5&&t<3.62?['..','..','kk']:['kw','kk','kk'],{k:PZO,w:'#ffffff'}));
  /* the front lip of the hole, over the body's base */
  b.push(qE(G,0,-4.5,14,4.2,{r:'drt',tx:.2,n:'lip'}));
  /* spade hands on the lip, palms out, five claws each; the right one scrapes */
@@ -94,9 +94,9 @@ hog:{L:4,f(b,t){const G=pzG(32,44,1.25),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.p
  e(M,3,-9,15,11,{r:'spn',tx:.45,n:'dome'});
  for(let q=0;q<11;q++){const a=Math.PI*(1.15+q/10*.75),bx=3+Math.cos(a)*9,by=-9+Math.sin(a)*7,L=3.5*sp;pp(M,[[bx-1.4,by+.6],[bx+Math.cos(a)*L,by+Math.sin(a)*L],[bx+1.4,by-.6]],{r:'spn',t:-1,tx:.2});}
  e(M,-4,-3,9,5,{r:'crm',n:'belly'});
- e(H,-11,-8,7,6,{r:'crm',tx:.12,n:'face'});c(H,-14,-7,-21,-5,3.4,1.6,{r:'crm',n:'face',nl:1});
- e(H,-22+snf*.3,-5.2,1.9,1.7,{r:'bkf',gl:1});e(H,-8,-14,2.4,2.2,{r:'crm'});e(H,-8,-13.6,1.2,1.1,{r:'drt',on:'#'+(b.length-1),nl:1});
- d(H,-14,-11,t>3.55&&t<3.68?['kk']:['kw','kk'],{k:PZO,w:'#ffffff'});d(H,-16,-3,['kk.','..k'],{k:'crm4'},{nl:1});
+ e(H,-11,-8.5,8,7,{r:'crm',tx:.12,n:'face'});c(H,-14,-7,-19,-5.5,3.8,2.1,{r:'crm',n:'face',nl:1});
+ e(H,-20+snf*.3,-5.6,2.1,1.9,{r:'bkf',gl:1});e(H,-8,-14,2.4,2.2,{r:'crm'});e(H,-8,-13.6,1.2,1.1,{r:'drt',on:'#'+(b.length-1),nl:1});
+ d(H,-14,-12.5,t>3.55&&t<3.68?['..','..','kk']:['kw','kk','kk'],{k:PZO,w:'#ffffff'});d(H,-17,-3.5,['k..k','.kk.'],{k:'crm4'},{nl:1});d(H,-12,-8,['pp'],{p:'pnk2'},{nl:1});
 }},
 /* Busy Bee: hovers by a daisy, fuzzy striped body, wings a blur of three poses, pollen sacks on its legs. 3 s: hovers, dips into the flower (it nods, pollen puffs), rises with full sacks */
 bee:{L:3,f(b,t){const G=pzG(32,46,1.2),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.push(qC(...a)),pp=(...a)=>b.push(qP(...a)),d=(...a)=>b.push(qD(...a)),fr=Math.floor(t*12),
@@ -110,8 +110,8 @@ bee:{L:3,f(b,t){const G=pzG(32,46,1.2),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.pu
  for(const[sx,a0]of[[1,-.9],[-1,-1.3]]){const a=a0+[0,.5,1][w]*sx*.5;e(B,hx+sx*1.5-1,hy-6,5.5,2.6,{r:'wng',gl:1,oc:'#5a7d96'},a);}
  for(const sd of[0,1])c(B,hx-2+sd*3,hy+3,hx-3+sd*3.5,hy+7,.7,.6,{r:'bkf'});if(dip>.5||t>2.1){e(B,hx-3,hy+7.5,1.6,1.4,{r:'yel',gl:1});e(B,hx+.5,hy+7.5,1.6,1.4,{r:'yel',gl:1});}
  e(B,hx+6,hy+1,7.5,5.8,{r:'yel',tx:.25,gl:1,n:'abd'},.25);for(const x of[3,7.5])c(B,hx+x,hy-5,hx+x+1.5,hy+7,1.3,1.3,{r:'bkf',on:'abd',us:1,t:1,nl:1});pp(B,[[hx+13,hy+2],[hx+16.5,hy+3.5],[hx+12.5,hy+4.5]],{r:'bkf'});
- e(B,hx-1,hy-.5,4.6,4.4,{r:'yel',tx:.5,t:1});e(B,hx-6,hy,3.8,3.6,{r:'bkf',gl:1});e(B,hx-7,hy-.8,1.9,2,{r:'bkf',t:-2,gl:1,nl:1});
- c(B,hx-6,hy-3,hx-10,hy-7.5,.5,.5,{r:'bkf'});c(B,hx-5,hy-3,hx-6,hy-8.5,.5,.5,{r:'bkf'});
+ e(B,hx-1,hy-.5,4.6,4.4,{r:'yel',tx:.5,t:1});e(B,hx-6.5,hy,4.8,4.5,{r:'yel',gl:1,tx:.15});d(B,hx-9,hy-2.5,fr%40>37?['..','..','kk']:['kw','kk','kk'],{k:PZO,w:'#ffffff'});d(B,hx-10,hy+1,['p'],{p:'pnk2'},{nl:1});d(B,hx-7,hy+1.5,['k.k','.k.'],{k:'yel4'},{nl:1});
+ c(B,hx-7,hy-4,hx-11,hy-8.5,.5,.5,{r:'bkf'});c(B,hx-5,hy-4,hx-6,hy-9.5,.5,.5,{r:'bkf'});e(B,hx-11,hy-8.5,.9,.9,{r:'bkf'});e(B,hx-6,hy-9.5,.9,.9,{r:'bkf'});
 }},
 /* Ladybird: walks along a leaf; a glossy red dome with black spots, black head with white cheeks. 4 s: walks, stops and twitches its antennae, lifts its shell and buzzes its wings, closes up, blinks */
 lady:{L:4,f(b,t){const G=pzG(32,44,1.3),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.push(qC(...a)),pp=(...a)=>b.push(qP(...a)),d=(...a)=>b.push(qD(...a)),fr=Math.floor(t*12),
@@ -122,8 +122,7 @@ lady:{L:4,f(b,t){const G=pzG(32,44,1.3),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.p
  if(op>.05){const fl=fr%2;for(const sd of[0,1])e(M,13+sd*4,-15-op*5-sd*2,12*op,(fl?3.2:5)*op+.5,{r:'wng',gl:1,oc:'#5a7d96'},-.55-sd*.4-(fl?.2:0));}
  const S=pzJ(M,-7,-10,-op*.55,0,-op*1.5);e(S,3,-10,13,9.5,{r:'red',gl:1,n:'shell'});for(const[x,y,r]of[[-3,-13,2.6],[5,-15,2.4],[10,-9,2.3],[1,-7,2.2],[-7,-8,1.8],[12,-14,1.4]])e(S,x,y,r,r*.9,{r:'bkf',on:'shell',us:1,t:2,nl:1});
  c(S,-8,-11,13,-5,.5,.5,{r:'red',on:'shell',t:2,nl:1});
- const H=pzJ(M,-10,-6,tw*.3,0,0);e(H,-11,-6,5.2,4.6,{r:'bkf',gl:1});e(H,-13.5,-5,1.6,1.4,{r:'wht',gl:1,nl:1});e(H,-9,-3.5,1.5,1.2,{r:'wht',gl:1,nl:1});
- d(H,-15,-8,t>3.5&&t<3.62?['ww']:['w','w'],{w:'#ffffff'});c(H,-13,-10,-17,-14+tw*4,.5,.5,{r:'bkf'});c(H,-11,-10.5,-12,-15-tw*4,.5,.5,{r:'bkf'});e(H,-17,-14+tw*4,.9,.9,{r:'bkf'});e(H,-12,-15-tw*4,.9,.9,{r:'bkf'});
+ const H=pzJ(M,-10,-6,tw*.3,0,0);e(H,-11,-6,5.8,5.2,{r:'bkf',gl:1});const ey=t>3.5&&t<3.62?['....','....','wwww']:['.ww.','wkww','wkkw','.ww.'];d(H,-16,-9,ey,{k:PZO,w:'#ffffff'});d(H,-11.5,-9.5,ey,{k:PZO,w:'#ffffff'});d(H,-14,-4.5,['p..p','.pp.'],{p:'pnk2'},{nl:1});c(H,-13,-10,-17,-14+tw*4,.5,.5,{r:'bkf'});c(H,-11,-10.5,-12,-15-tw*4,.5,.5,{r:'bkf'});e(H,-17,-14+tw*4,.9,.9,{r:'bkf'});e(H,-12,-15-tw*4,.9,.9,{r:'bkf'});
 }},
 /* Magpie: perched on a branch beside a gold coin; black with a blue sheen, white shoulder and belly, a long tail. 4 s: tilts its head at the coin, flicks its tail, hops along, pecks the coin (it glints), flicks again, blinks */
 mag:{L:4,f(b,t){const G=pzG(32,40,1.25),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.push(qC(...a)),pp=(...a)=>b.push(qP(...a)),d=(...a)=>b.push(qD(...a)),fr=Math.floor(t*12),
@@ -134,7 +133,7 @@ mag:{L:4,f(b,t){const G=pzG(32,40,1.25),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.p
  pp(T,[[6,-12],[24,-2],[25,1],[22,1],[5,-7]],{r:'mgk',gl:1,tx:.1});
  for(const sd of[0,1])c(M,-1+sd*3,-4,-2+sd*3,0,.6,.5,{r:'gry'});
  e(M,1,-10,8.5,6.5,{r:'mgk',gl:1,n:'bd'},-.2);e(M,-1,-7,5.5,3.6,{r:'wht',on:'bd',us:1,nl:1},-.2);e(M,4,-12,5,2.4,{r:'wht',gl:1},-.35);
- e(H,-6,-17,4.6,4.3,{r:'mgk',gl:1});pp(H,[[-9.5,-18],[-15,-16.2],[-9.5,-15.4]],{r:'gry',gl:1});d(H,-8,-19,t>3.6&&t<3.72?['kk']:['kw','kk'],{k:PZO,w:'#ffffff'});
+ e(H,-6,-17.5,5.6,5.2,{r:'mgk',gl:1});pp(H,[[-10.5,-18.2],[-14,-16.6],[-10.5,-15.4]],{r:'gry',gl:1});d(H,-9,-20,t>3.6&&t<3.72?['....','....','wwww']:['.ww.','wkww','wkkw','.ww.'],{k:PZO,w:'#ffffff'});
 }},
 /* Caterpillar: on a bitten leaf, lime green segments, red-tipped antennae, a cheerful face. 4 s: inches forward (an arch runs tail to head), munches the leaf edge (crumbs), looks up and smiles, blinks */
 cat:{L:4,f(b,t){const G=pzG(30,40,1.45),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.push(qC(...a)),pp=(...a)=>b.push(qP(...a)),d=(...a)=>b.push(qD(...a)),fr=Math.floor(t*12),
@@ -145,7 +144,7 @@ cat:{L:4,f(b,t){const G=pzG(30,40,1.45),e=(...a)=>b.push(qE(...a)),c=(...a)=>b.p
  const[hx,hy]=P[0],H=pzJ(G,hx,hy,-lk*.15,0,mu>0?1:0);
  c(H,hx-1,hy-4,hx-4,hy-9,.5,.5,{r:'bkf'});c(H,hx+2,hy-4,hx+3,hy-9.5,.5,.5,{r:'bkf'});e(H,hx-4,hy-9,1.2,1.2,{r:'red',gl:1});e(H,hx+3,hy-9.5,1.2,1.2,{r:'red',gl:1});
  e(H,hx,hy,R[0]+.6,R[0]+.3,{r:'lim',gl:1,tx:.06,n:'hd'});
- d(H,hx-4,hy-2,bl?['kk..kk']:lk>.5?['.k..k.','kwk.kw','.k..k.']:['kk..kk','kw..kw'],{k:PZO,w:'#ffffff'});d(H,hx-5,hy+1,['rr....rr'],{r:'red1'},{nl:1});
+ d(H,hx-4,hy-2,bl?['kk..kk']:lk>.5?['.k..k.','kwk.kw','.k..k.']:['kw..kw','kk..kk','kk..kk'],{k:PZO,w:'#ffffff'});d(H,hx-5,hy+1,['rr....rr'],{r:'red1'},{nl:1});
  d(H,hx-2,hy+2,mu>0?['kkkk','krrk','.kk.']:lk>.5?['k..k','.kk.']:['.kk.'],{k:PZO,r:'red2'});
  if(t>1.9&&t<2.9)for(let q=0;q<3;q++){const u=((t-1.9)*2+q*.33)%1;e(G,hx-6-u*4,hy+4+u*8,.8,.8,{r:'lef',nl:1});}
 }},
