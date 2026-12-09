@@ -519,7 +519,7 @@ const TL={
  shatter:{n:'Shatter',c:4,ch:6,tg:1,d:'Tap a rock. It turns into a fruit of the same size.'},
  cash:{n:'Cash Out',c:5,ch:8,d:'Pays 2 coins.'},
  /* v1.36: tog = a toggle (tap on, tap off: switching on costs 1 charge and counts as a use, every drop while on costs 1, it goes off at 0). tm = a timed tool, lasting tm drops (t.n counts down) */
- stopw:{n:'Stopwatch',s:'Watch',c:5,ch:7,d:'Starts a 6 second Lap: the wait between drops is shorter, combos stay alive 1.5 seconds between merges and every combo merge gets +0.5 Mult. Combo merges give it XP for its skill tree.'},
+ stopw:{n:'Stopwatch',s:'Watch',c:5,ch:7,d:'Starts a Lap of 6 seconds or 8 drops: the wait between drops is shorter, combos stay alive 1.5 seconds between merges and every combo merge gets +0.5 Mult. Combo merges in a Lap give it XP for its skill tree.'},
  sling:{n:'Slingshot',s:'Sling',c:6,ch:6,tog:1,d:'Switch on or off. While on, press, pull back and let go: your fruit flies the other way, faster the further you pull. A band shows the pull and dots show the path. A bank shot (a thrown fruit that bounces off a wall and merges before it touches anything else) gets ×1.5 Mult. Thrown fruit that merge give it XP for its skill tree.'},
  moon:{n:'Moon Boots',s:'Moon',c:6,ch:8,tog:1,d:'Switch on or off. While on, fruit fall at half the gravity.'},
  reach:{n:'Long Arm',s:'Arm',c:5,ch:6,tm:3,d:'For your next 3 drops, your fruit drops from where you tap in the jar, not from the top.'}, /* a toggle until v1.40 */
@@ -555,7 +555,7 @@ const PTR={
  {id:'k',n:'Sky',lk:'sky',nd:[{n:'High Shot',d:'Pull straight down as far as it goes: the fruit flies off the top, a target marks where it will land and it falls there 1 second later. A merge as it lands gets ×2 Mult and counts as 2 wall bounces.',ic:'lob'},{n:'Homing',d:'A High Shot lands on the nearest fruit of its size within a quarter of the jar.',ic:'curve'},{n:'Hang Time',d:'A High Shot stays up 2 seconds and its target follows your finger.',ic:'moon'},{n:'Meteor',d:'A High Shot merge as it lands scores twice.',ic:'cpult'},{n:'Shooting Star',d:'A High Shot merge as it lands also takes in a fruit of the new size it touches: it goes up 2 sizes.',ic:'htrick'}]},
  {id:'g',n:'Ground',lk:'ground',nd:[{n:'Spike',d:'Pull straight up as far as it goes: the fruit fires straight down and weighs 3 times as much until it slows down.',ic:'lead'},{n:'Aftershock',d:'A Spike that hits the pile throws the fruit around it up.',ic:'shake'},{n:'Bulldozer',d:'A Spike goes straight through fruit 2 or more sizes smaller.',ic:'heavy'},{n:'Pile Driver',d:'Merges in the 2 seconds after a Spike hits get ×1.5 Mult.',ic:'ball'},{n:'Fault Line',d:'A Spike that hits the pile snaps up to 3 pairs of matching fruit near it together.',ic:'rumble'}]}]},
  stopw:{n:'Stopwatch',br:[ /* v1.151 (the user's ask: a levelling tool for quick merging). Lap = the 6 s the tool runs */
- {id:'t',n:'Tempo',lk:'tempo',nd:[{n:'Quick Release',d:'In a Lap there is no wait between drops.',ic:'quick'},{n:'Long Lap',d:'A Lap lasts 9 seconds.',ic:'metro'},{n:'Overtime',d:'Every combo merge in a Lap adds 0.5 seconds to it.',ic:'slow'},{n:'Slow Motion',d:'In a Lap, fruit move at 75% speed. The combo clock does not slow down.',ic:'moon'},{n:'Second Wind',d:'A Lap with a combo of 5 or more fills the Stopwatch when it ends.',ic:'battery'}]},
+ {id:'t',n:'Tempo',lk:'tempo',nd:[{n:'Quick Release',d:'In a Lap the wait between drops is halved.',ic:'quick'},{n:'Long Lap',d:'A Lap lasts 9 seconds or 12 drops.',ic:'metro'},{n:'Overtime',d:'Every combo merge in a Lap adds 0.5 seconds to it.',ic:'slow'},{n:'Slow Motion',d:'In a Lap, fruit move at 75% speed. The combo clock does not slow down.',ic:'moon'},{n:'Second Wind',d:'A Lap with a combo of 5 or more fills the Stopwatch when it ends.',ic:'battery'}]},
  {id:'c',n:'Chain',lk:'chain',nd:[{n:'Tight Chain',d:'Combos stay alive 1.5 seconds between merges, in a Lap or not.',ic:'chain'},{n:'Pace',d:'In a Lap, every combo merge gives +0.25 Mult until the Lap ends.',ic:'droll'},{n:'Relay',d:'Once a combo, a merge up to 2 seconds after it ends carries it on.',ic:'dom'},{n:'Photo Finish',d:'When a Lap ends, your next merge gets ×0.5 Mult for every merge made in that Lap (up to ×5).',ic:'fin'},{n:'Fever',d:'A combo of 6 in a Lap makes every merge ×2 Mult until the Lap ends.',ic:'cresc'}]},
  {id:'w',n:'Clockwork',lk:'clock',nd:[{n:'Wind-Up',d:'Every 3rd combo merge gives the Stopwatch 1 charge.',ic:'swap'},{n:'Lap Time',d:'When a Lap ends, it scores +20 points for every merge made in it.',ic:'gfin'},{n:'Rewind',d:'Once a jar, a drop in a Lap that has not merged 2 seconds later gives the drop back.',ic:'sample'},{n:'Starting Gun',d:'The first drop of every jar starts a free Lap.',ic:'rfire'},{n:'Perpetual',d:'A Lap with 8 or more merges starts the next Lap for free.',ic:'aval'}]}]},
  cat:{n:'Caterpillar',br:[
@@ -629,15 +629,15 @@ const CUR={
 };
 /* Skip rewards (reworked in v1.147, the user: skipping was not worth it): a skipped jar offers 2 of these, drawn by weight w. u = how many uses it holds (0 = used at once). x = never offered by a skip (Free Rolls stays for Trade-In).
    R.sk = the ids on offer while the pick is open, R.tg = the ones held (id -> uses left). amb, juice and fine wait for the next shop that has charms, then last that whole visit (rerolls too) as R.shop.tk */
-const SKR={
- crate:{n:'Wooden crate',d:'Pick 1 thing from a wooden crate.',w:3,u:0},
- amb:{n:'Ambrosia Ticket',d:'The first charm in the next shop is Ambrosia (×1.5 Mult), at no extra cost.',u:1,w:1},
- juice:{n:'Juice Box',d:'2 charms in the next shop are Juiced (+1.5 Mult), at no extra cost.',u:2,w:2},
- dbl:{n:'Double Up',d:'Doubles your coins right now, up to 20 more.',u:0,w:2},
- seed:{n:'Seed Sale',d:'Your next 3 seeds from the shop are free.',u:3,w:2},
- rare:{n:'Rare Find',d:'Pick 1 of 3 Rare charms right now. 1 in 10 holds a Legendary.',u:0,w:1},
+const SKR={ /* v1.162 (the user: good skip rewards came too often, skipping had no real cost): Wooden crate 3→4, Double Up and Seed Sale 2→3, Juice Box 2→1.5, Fine Goods 2→1, Ambrosia and Rare Find 1→.5; a strong ticket 39%→24% a ticket, 63%→42% of skips */
+ crate:{n:'Wooden crate',d:'Pick 1 thing from a wooden crate.',w:4,u:0},
+ amb:{n:'Ambrosia Ticket',d:'The first charm in the next shop is Ambrosia (×1.5 Mult), at no extra cost.',u:1,w:.5},
+ juice:{n:'Juice Box',d:'2 charms in the next shop are Juiced (+1.5 Mult), at no extra cost.',u:2,w:1.5},
+ dbl:{n:'Double Up',d:'Doubles your coins right now, up to 20 more.',u:0,w:3},
+ seed:{n:'Seed Sale',d:'Your next 3 seeds from the shop are free.',u:3,w:3},
+ rare:{n:'Rare Find',d:'Pick 1 of 3 Rare charms right now. 1 in 10 holds a Legendary.',u:0,w:.5},
  curse:{n:'Cursed Crate',d:'Pick 1 of 3 Cursed charms right now.',u:0,w:.5}, /* v1.156 the user: a rare skip reward */
- fine:{n:'Fine Goods',d:'Every charm in the next shop is Uncommon or better, rerolls too.',u:1,w:2},
+ fine:{n:'Fine Goods',d:'Every charm in the next shop is Uncommon or better, rerolls too.',u:1,w:1},
  boss:{n:'Bigger Haul',d:'The next boss crate offers 2 more choices.',u:1,w:1.5},
  detour:{n:'Detour',d:'This depth\'s boss is drawn again, with new curses.',u:0,w:1.5},
  roll:{n:'Free Rolls',d:'Free shop rerolls.',u:3,x:1}
