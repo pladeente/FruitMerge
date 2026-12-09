@@ -883,11 +883,13 @@ const COS={
  jk:{spec:{n:'Specimen Jar',f:'#6fa58a',i:'#eaf6e4',e:'#2f6b4a',k:'dots'},piggy:{n:'Pink Ceramic',f:'#ff9db5',i:'#fff1f5',e:'#d8607f',k:'dots'},tall:{n:'Deep Glass',f:'#3d5a80',i:'#eaf3ff',e:'#22395a',k:'shine'},wide:{n:'Velvet',f:'#6b3fb0',i:'#f6efff',e:'#f4bb4a',k:'trim'},kit:{n:'Steel',f:'#aab2bb',i:'#f3f5f7',e:'#5f6770',k:'dots'},bare:{n:'Planks',f:'#a9713a',i:'#fff6e8',e:'#6e4420',k:'planks'},gold:{n:'Golden',f:'#ffd43b',i:'#fffbe6',e:'#e09600',k:'spark',a:1},melon:{n:'Melon Rind',f:'#7fcf4e',i:'#fff0f0',e:'#24711c',k:'stripe',a:1},crystal:{n:'Crystal',f:'#bfefff',i:'#f7fdff',e:'#4cc9f0',k:'prism',a:1},oni:{n:'Oni',f:'#b3262b',i:'#fbf3e4',e:'#2a1416',k:'oni',a:1},cobble:{n:'Cobblestone',f:'#a19ca9',i:'#f4f2f6',e:'#4e4958',k:'cobble'}},
  bg:{canopy:{n:'Rainforest Canopy',c:['#0e3322','#1c5c34','#2f7a3a'],k:'canopy',a:1},throne:{n:'Throne Room',c:['#1d4d2b','#12331c'],k:'diamond'},orchard:{n:'Orchard Sky',c:['#9fdcff','#e3f7c9'],k:'cloud'},night:{n:'Midnight',c:['#1b1029','#3a2358'],k:'stars'},deep:{n:'The Deep',c:['#06283d','#0f5a6e'],k:'bubbles',a:1},patch:{n:'Melon Patch',c:['#8fd85e','#6fc043'],k:'stripe'},note:{n:'Notebook',c:['#fdfaf0','#fdfaf0'],k:'lines'},sunset:{n:'Sunset',c:['#6b3fb0','#ff8f6b','#ffd1a3'],k:'sun',a:1},wave:{n:'Great Wave',c:['#f3e6c6','#e6d09c'],k:'wave',a:1},rock:{n:'Rock Concert',c:['#140b22','#2b1640'],k:'rock',a:1},pegs:{n:'Pegboard',c:['#c48a52','#a9713a'],k:'pegs',a:1}},
  fs:{mutant:{n:'Mutant',r:['#0f2a12','#2f8a1f','#8fe04a','#efffc0']},gold:{n:'Solid Gold',r:['#3d2400','#b87400','#ffc61a','#fff8d0']},rot:{n:'Past It',r:['#241a12','#6b5230','#b59a62','#efe2b8']},mono:{n:'Black and White',r:['#16101f','#6b6572','#c9c3d4','#ffffff'],k:'film',a:1}},
+ /* v1.166 player sprites: the one who walks the depth map (PLS in maps.js) */
+ pl:{cool:{n:'Cool Cherry',a:1},orange:{n:'Orange',a:1},lemon:{n:'Sour Lemon',a:1},straw:{n:'Strawberry Kid',a:1},grape:{n:'Grape Gang',a:1}},
  ss:{chip:{n:'Chiptune'},mar:{n:'Marimba'},wood:{n:'Wood Block'},boom:{n:'Boom Bap'}},
  /* v1.60 profile pictures: art in AVD (icons.js), shown on profile cards and friends lists, published as pub.av */
  pf:{scroll:{n:'Contract'},pear:{n:'Sad Pear'},rock:{n:'Grumpy Rock'},crown:{n:'Crown'},owl:{n:'Night Owl',a:1},fly:{n:'Fruit Fly',a:1},bfly:{n:'Butterfly',a:1},moon:{n:'Blue Moon',a:1},ghost:{n:'Ghost',a:1},gmel:{n:'Golden Melon',a:1},hexeye:{n:'Hex Eye',a:1},oni:{n:'Oni Mask',a:1},rstar:{n:'Rock Star',a:1},ticket:{n:'Skip Ticket',a:1},balloon:{n:'Balloon'},wgl:{n:'Wraithglass'},puf:{n:'Puffball'},regg:{n:'Rotten Egg'},blz:{n:'Bramble Lizard'},glass:{n:'Glass Fruit'},ovr:{n:'Overripe'},cham:{n:'Chameleon'},thorn:{n:'Bramble'},pod:{n:'Seedpod'},yolk:{n:'Double Yolk'},cream:{n:'Cash Rules',a:1},gbat:{n:'Ghost Bat'},ffox:{n:'Flying Fox'},bpos:{n:'Brushtail Possum'},rpos:{n:'Ringtail Possum'}}
 };
-const COSK={jk:'jar skin',bg:'background',fs:'fruit skin',ss:'sound set',pf:'profile picture'};for(const k in COS)for(const id in COS[k])COS[k][id].id=id;
+const COSK={jk:'jar skin',bg:'background',fs:'fruit skin',ss:'sound set',pf:'profile picture',pl:'player'};for(const k in COS)for(const id in COS[k])COS[k][id].id=id;
 
 /* ---------- player profile: everything that outlives a run ---------- */
 /* One object, one storage key, so a sign-in later only has to sync this.
@@ -968,8 +970,8 @@ const ACH={
  roller:{n:'High Roller',d:'Reroll the same shop 4 times.',ti:'High Roller',tr:0,on:'roll',t:R=>R.shop.rr>=4,un:'up.crowbar'},
  fuse1:{n:'Alchemist',d:'Make a fusion.',ti:'Mixologist',tr:0,on:'fuse',t:()=>true,un:'fu.ghand'},
  seed5:{n:'Green Fingers',d:'Raise one seed to level 5.',ti:'Green Thumb',tr:0,on:'seed take grow',t:R=>Math.max(...R.sd)>=5,un:'ch.abacus'},
- salad:{n:'Fruit Salad',d:'Make every size from 2 to 8 in a single jar.',ti:'Salad Chef',tr:1,on:'merge',t:R=>[1,2,3,4,5,6,7].every(l=>R.jst['made.'+l]),un:'ch.snake'},
- combo:{n:'Chain Gang',d:'Reach a combo of 10.',ti:'Combo Artist',tr:1,on:'merge',t:(R,d)=>d.combo>=9,un:'fu.wildfire'},
+ salad:{n:'Fruit Salad',d:'Make every size from 2 to 8 in a single jar.',ti:'Salad Chef',tr:1,on:'merge',t:R=>[1,2,3,4,5,6,7].every(l=>R.jst['made.'+l]),un:['ch.snake','pl.orange']},
+ combo:{n:'Chain Gang',d:'Reach a combo of 10.',ti:'Combo Artist',tr:1,on:'merge',t:(R,d)=>d.combo>=9,un:['fu.wildfire','pl.grape']},
  bull5:{n:'Dead Eye',d:'Land 5 merges in one jar where the dropped fruit touched nothing else first.',ti:'Sniper',tr:2,on:'merge',t:R=>R.jst.bulls>=5,un:'fu.sharp'},
  toolspam:{n:'Busy Hands',d:'Use tools 10 times in one jar.',ti:'Tinkerer',tr:1,on:'tool',t:R=>R.jst.tools>=10,un:'ch.dynamo'},
  alltools:{n:'Handyman',d:'Use 4 different tools in one jar.',ti:'Jack of All Trades',tr:1,on:'tool',t:R=>Object.keys(R.jst).filter(k=>k.startsWith('tool.')).length>=4,un:'ch.drive'},
@@ -995,7 +997,7 @@ const ACH={
  pollen:{n:'Pollinator',d:'Your bees pollinate 30 fruit (over all your runs).',ti:'Beekeeper',tr:1,on:'pet',t:(R,d,S)=>(S['pet.bee']||0)>=30,un:'fu.bfly'},
  zoo3:{n:'Petting Zoo',d:'Hold 3 pets at once.',ti:'Zookeeper',tr:1,on:'buy take fuse',t:R=>PETS.filter(id=>RG.has(R,id)).length>=3,un:'fu.zoo'},
  gold6:{n:'Treasure Trove',d:'Merge 6 gold fruit in one jar.',ti:'Goldsmith',tr:2,on:'gold',t:R=>R.jst.golds>=6,un:'fu.phil'},
- small15:{n:'Small Wonders',d:'Make 15 Strawberries (2) or Grapes (3) in one jar.',ti:'Small Wonder',tr:1,on:'merge',t:R=>(R.jst['made.1']||0)+(R.jst['made.2']||0)>=15,un:'fu.snack'},
+ small15:{n:'Small Wonders',d:'Make 15 Strawberries (2) or Grapes (3) in one jar.',ti:'Small Wonder',tr:1,on:'merge',t:R=>(R.jst['made.1']||0)+(R.jst['made.2']||0)>=15,un:['fu.snack','pl.straw']},
  seeds15:{n:'Orchard',d:'Hold 15 seed levels at once.',ti:'Head Gardener',tr:2,on:'seed take grow',t:R=>R.sd.reduce((a,b)=>a+b,0)>=15,un:'fu.svault'},
  dark:{un:'pf.owl',n:'Night Owl',d:'Beat The Blackout.',ti:'Night Owl',tr:1,on:'jar',t:(R,d)=>d.boss==='dark'},
  bank:{n:'Bank Shot',d:'Score a Trick Shot.',ti:'Hotshot',tr:1,on:'merge',t:(R,d)=>d.trick,secret:1},
@@ -1017,7 +1019,7 @@ const ACH={
  rainbow:{n:'Rainbow Jar',d:'Have one of every fruit from Cherry (1) to Rockmelon (10) in the jar at once.',on:'rainbow',t:()=>true,ti:'Rainbow',tr:3},
  gmelon:{un:'pf.gmel',n:'Golden Melon',d:'Make a Watermelon (11) out of a gold Rockmelon (10).',on:'merge',t:(R,d)=>d.l===10&&d.gold,ti:'Golden',tr:4},
  exact:{n:'Exact Change',d:'Reach a jar\'s target exactly, not a point over.',on:'exact',t:()=>true,ti:'Accountant',tr:2},
- shave:{n:'Close Shave',d:'Clear a jar while the pile is over the line.',on:'shave',t:()=>true,ti:'Daredevil',tr:2},
+ shave:{n:'Close Shave',d:'Clear a jar while the pile is over the line.',on:'shave',t:()=>true,ti:'Daredevil',tr:2,un:'pl.cool'},
  south:{n:'Southpaw',d:'Clear a jar of 10 or more drops with every fruit dropped in the left half.',on:'jar',t:R=>R.jst.drops>=10&&!R.jst.rdrops,ti:'Southpaw',tr:2},
  ladder:{n:'Full Ladder',d:'Make every fruit from Strawberry (2) to Watermelon (11) in one combo.',on:'ladder',t:()=>true,ti:'Climber',tr:4},
  clean8:{n:'Clean Sheet',d:'Win a run on Ripeness 4 or higher without your pile ever going over the line.',ti:'Spotless',tr:4,on:'jar',t:(R,d)=>d.win&&(R.stake||1)>=4&&!(R.st&&R.st.overlns),un:'up.spare'},
@@ -1084,7 +1086,7 @@ const ACH={
  w25:{un:'pf.crown',n:'Winning Streak',d:'Win 25 runs.',ti:'Victor',tr:2,lh:1,of:25,pg:S=>S.wins||0,on:'run jar',t:(R,d,S)=>(S.wins||0)>=25},
  w50:{n:'Half Century',d:'Win 50 runs.',ti:'Conqueror',tr:3,lh:1,of:50,pg:S=>S.wins||0,on:'run jar',t:(R,d,S)=>(S.wins||0)>=50},
  w100:{n:'Centurion',d:'Win 100 runs.',ti:'Immortal',tr:4,lh:1,of:100,pg:S=>S.wins||0,on:'run jar',t:(R,d,S)=>(S.wins||0)>=100},
- l50:{n:'Back for More',d:'Lose 50 runs.',ti:'Persistent',tr:1,lh:1,of:50,pg:S=>(S['end.over']||0)+(S['end.drops']||0),on:'run end',t:(R,d,S)=>((S['end.over']||0)+(S['end.drops']||0))>=50},
+ l50:{n:'Back for More',d:'Lose 50 runs.',ti:'Persistent',tr:1,lh:1,of:50,pg:S=>(S['end.over']||0)+(S['end.drops']||0),on:'run end',t:(R,d,S)=>((S['end.over']||0)+(S['end.drops']||0))>=50,un:'pl.lemon'},
  l200:{n:'Glutton for Punishment',d:'Lose 200 runs.',ti:'Stubborn',tr:2,lh:1,of:200,pg:S=>(S['end.over']||0)+(S['end.drops']||0),on:'run end',t:(R,d,S)=>((S['end.over']||0)+(S['end.drops']||0))>=200},
  l500:{un:'pf.ghost',n:'Never Give Up',d:'Lose 500 runs.',ti:'Unbreakable',tr:3,lh:1,of:500,pg:S=>(S['end.over']||0)+(S['end.drops']||0),on:'run end',t:(R,d,S)=>((S['end.over']||0)+(S['end.drops']||0))>=500},
  r25:{n:'Regular',d:'Start 25 Rogue runs.',ti:'Regular',tr:0,lh:1,of:25,pg:S=>S.runs||0,on:'run',t:(R,d,S)=>(S.runs||0)>=25},
