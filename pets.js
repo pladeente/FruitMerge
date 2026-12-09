@@ -10,7 +10,7 @@ const pkM=(rows,odd=0)=>rows.map(r=>r+[...r].reverse().join('').slice(odd?1:0));
 /* pkO(w,h,ch) a filled oval w x h cells; pkLn(x0,y0,x1,y1) the cells of a line as a part grid at its own corner [rows,x,y]; pkR mirrors a grid left to right */
 const pkO=(w,h,ch='a')=>{const R=[];for(let j=0;j<h;j++){let r='';for(let i=0;i<w;i++){const u=(i+.5-w/2)/(w/2),v=(j+.5-h/2)/(h/2);r+=u*u+v*v<=1.08?ch:'.';}R.push(r);}return R;},pkR=g=>g.map(r=>[...r].reverse().join('')),
  pkLn=(x0,y0,x1,y1,ch='a')=>{x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);const X=Math.min(x0,x1),Y=Math.min(y0,y1),W=Math.abs(x1-x0)+1,H=Math.abs(y1-y0)+1,G=Array.from({length:H},()=>Array(W).fill('.')),n=Math.max(W,H)-1;for(let k=0;k<=n;k++){const x=Math.round(x0+(x1-x0)*k/(n||1)),y=Math.round(y0+(y1-y0)*k/(n||1));G[y-Y][x-X]=ch;}return[G.map(r=>r.join('')),X,Y];};
-function pkRen(parts){const W=PKW,H=PKH,N=W*H,col=new Array(N).fill(null),own=new Int16Array(N).fill(-1);
+function pkRen(parts,W=PKW,H=PKH){const N=W*H,col=new Array(N).fill(null),own=new Int16Array(N).fill(-1);
  parts.forEach((p,pi)=>{const R=p.g,L=p.L,X=Math.round(p.x),Y=Math.round(p.y),mine=[];
   for(let j=0;j<R.length;j++){const r=R[j];for(let i=0;i<r.length;i++){const ch=r[i],v=L[ch];if(v==null)continue;const x=X+i,y=Y+j;if(x<0||y<0||x>=W||y>=H)continue;let c=v;
    if(Array.isArray(v)){const S=(a,b)=>{const q=R[j+b];return!!q&&q[i+a]===ch;};c=(!S(0,1)||!S(1,0)||(p.d2&&!S(0,2)))?v[2]:(!S(0,-1)||!S(-1,0))?v[0]:v[1];}
