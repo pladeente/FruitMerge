@@ -334,7 +334,7 @@ function fxNew(){const S={},pp=[];let t=0;
   arena(c,g){FXC=A;const id=fxArPick(S),b0=[],b1=[];for(const k in FXS){const s=S[k];if(s&&s.p>0){if(FXS[k].bg0)b0.push(k);if(FXS[k].bg)b1.push(k);}}if(!id&&!b0.length&&!b1.length)return;
    const dr=x=>{if(id)fxArena(x,g,A,id,S[id],t);for(const h of['bg0','bg'])for(const k of(h==='bg0'?b0:b1)){const a=PERF&&performance.now();FXS[k][h](x,g,S[k],t,A);if(PERF)fxPT(k,a);}};if(FXLC)fxLC(A,c,'ar',t,[id+':'+b0+':'+b1],x=>dr(x));else dr(c);}, /* v1.143: the arena and every scene's bg0 and bg (only bosses have them) as one 15 fps cached layer */ /* bg (v1.92): a scene's part behind the jar (The Blackout's beast) */
   jsh(){if(!(A.jsT>0)||RMO)return null;const a=A.jsA*A.jsT/.5,k=Math.floor(t*30);A.jsT-=1/60;return[Math.round((fhs(k,1)-.5)*2*a),Math.round((fhs(k,2)-.5)*2*a*.6)];},shakeJar(a,d=.5){A.jsA=A.jsT>0?Math.max(A.jsA||0,a):a;A.jsT=d;},
-  back(c,g){FXC=A;{const aid=fxArPick(S);if(aid)fxArJar(c,g,A,aid,S[aid],t);}orLay(A,g,1/60);orDio(c,g,A,t,()=>fxPass(A,c,g,'back0','b0',t)); /* v1.160 back0: the background growers (Melon Fever, Melon Mania, Snowball) draw between the Orchard's backdrop and its props (the user) */ /* v1.133 the Orchard diorama, behind every other scene */fxPass(A,c,g,'back','b',t);fxPP(c,g,pp,t,0);},
+  back(c,g){FXC=A;{const aid=fxArPick(S);if(aid)fxArJar(c,g,A,aid,S[aid],t);}orLay(A,g,1/60);orDio(c,g,A,t); /* v1.133 the Orchard diorama, behind every other scene */fxPass(A,c,g,'back','b',t);fxPP(c,g,pp,t,0);},
   front(c,g){FXC=A;fxPass(A,c,g,'front','f',t);fxPP(c,g,pp,t,1);},
   top(c,g){FXC=A;fxPass(A,c,g,'top','t',t);}, /* over the HUD (The Fog hides the Next box) */
   hit(id,o={}){FXC=A;A.hf[id]=t;if(S.shoe&&S.shoe.p>0&&FXCHN.has(id))S.shoe.gl=.6;if(id==='marathon'){if(S.early&&S.early.st==='sit')A.hit('early',o);if(S.clutch&&S.clutch.on)A.hit('clutch',o);return;}const ks=[].concat(FXH[id]||id),q=Object.assign({src:id},o);if(!ks.some(k=>FXS[k])){if(FXJFX.has(id)||o.x==null)return;if(FXQ.has(id)){const k2=Math.round(o.x)+','+Math.round(o.y);if(!A.aq||A.aq.t!==t||A.aq.k!==k2){A.aq={t,k:k2,ids:[],o};A.aqs=(A.aqs||[]);A.aqs.push(A.aq);}A.aq.ids.push(id);return;}fxPop(A,id,o.x,o.y-(o.r||0)*.4);return;}for(const k of ks){const s=S[k];if(s&&s.p>0&&FXS[k]&&FXS[k].hit&&A.g)FXS[k].hit(s,q,A,A.g);}},
@@ -380,7 +380,7 @@ function fxDrape(c,g,s,t,side){const P=g.P,jh=Math.floor((g.bot-g.top)/P),ty=Mat
   if(m>0&&j===ty+1){const x=side<0?g.L+(w-1)*P:g.R-w*P;fxR(c,x,g.top+(j+1)*P,P,'Y',1,3);fxR(c,x-P,g.top+(j+4)*P,P,'y',3,1);fxR(c,x-P,g.top+(j+5)*P,P,'Y',3,1);}}}
 function fxHB(t){const u=(RMO?0:t)%.9;return u<.08?1:u<.16?.45:u<.26?.85:.3;} /* a heartbeat: lub-dub every 0.9 s */
 const fxRim=g=>g.top-10; /* the top of the jar frame: the sky scenes stand on it */
-/* v1.160 (the user, 9 Dec): Melon Fever, Melon Mania and Snowball grow in the jar's background, faint, a step each time they grow, with no size limit. fxGrR: radius in cells for n growths; fxGrid2: a cell grid with a dark outline, one pixel a cell, drawn scaled by P (cached by fxGSp, so a big one costs one drawImage) */
+/* v1.160 (the user, 9 Dec): Melon Fever, Melon Mania and Snowball stand on the rim and grow a step each time they grow, with no size limit. fxGrR: radius in cells for n growths; fxGrid2: a cell grid with a dark outline, one pixel a cell, drawn scaled by P (cached by fxGSp, so a big one costs one drawImage) */
 function fxGrR(n){return Math.round(4+2.6*Math.sqrt(Math.max(0,n)));}
 function fxGrid2(w,h,f){const m=[];for(let y=0;y<h;y++){const r=[];for(let x=0;x<w;x++)r.push(f(x,y)||0);m.push(r);}const cv=document.createElement('canvas');cv.width=w+2;cv.height=h+2;const c=cv.getContext('2d'),on=(x,y)=>y>=0&&y<h&&x>=0&&x<w&&m[y][x];
  for(let y=-1;y<=h;y++)for(let x=-1;x<=w;x++){const col=on(x,y)?m[y][x]:on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1)?'k':0;if(col){c.fillStyle=FXP[col]||col;c.fillRect(x+1,y+1,1,1);}}return cv;}
@@ -396,8 +396,6 @@ const FXGS={},FXSB={
  snow(r){const R2=r*r+r*.6;return fxGrid2(2*r+1,2*r+1,(x,y)=>{const i=x-r,j=y-r;if(i*i+j*j>R2)return 0;const l=(i*.6+j*.8)/r;if(((x*7919)^(y*104729))%19===0&&l<.6)return 'j';return l>.75?'#7fa6c4':l>.42?'j':l>.05?'i':'w';});}};
 function fxGSp(k,r){const id=k+r;if(FXGS[id])return FXGS[id];if(Object.keys(FXGS).length>48)for(const q in FXGS)delete FXGS[q];return FXGS[id]=FXSB[k](r);}
 function fxImg(c,cv,x,y,P){c.imageSmoothingEnabled=false;c.drawImage(cv,x,y,cv.width*P,cv.height*P);}
-/* the jar's inside as a clip, for the background growers */
-function fxJClip(c,g){const rim=fxRim(g);c.beginPath();c.rect(g.L,rim,g.R-g.L,g.bot-rim);c.clip();}
 /* cells with a dark outline around them, [x,y,col] relative to R (fxPt) */
 function fxCells(R,a){const k=new Set(a.map(q=>q[0]+','+q[1]));for(const[x,y]of a)for(const[i,j]of[[1,0],[-1,0],[0,1],[0,-1]])if(!k.has((x+i)+','+(y+j)))R(x+i,y+j,'k');for(const[x,y,col]of a)R(x,y,col);}
 const FXS={
@@ -502,12 +500,12 @@ const FXS={
    for(let i=0;i<k;i++){let y=rim-2*P-i*9*P;if(i===k-1)y-=drop;fxS(c,'tk'+(i%3),x0,y,P);}
    const ty=rim-2*P-k*9*P-(k?drop:0),fb=s.fl>0?2:0;for(const d of[-5,3]){ /* the faces span cells -6..4 of x0 (an odd width rounds left), so the torches sit at their centre -1 ± 4 */fxR(c,x0+(d-1)*P,ty-6*P,P,'k',3,6);fxR(c,x0+d*P,ty-6*P,P,'E',1,6);fxR(c,x0+(d-1)*P,ty-7*P,P,'k',3,1);if(k>0){const f=fst(t,7+Math.abs(d)/2),h=4+fb+(f%3===1?1:0),sw=f%4===1?1:f%4===3?-1:0;for(let j=0;j<h;j++){const y=ty-(8+j)*P;if(j<h-2){const dx=j>=h-3?sw:0;fxR(c,x0+(d-1+dx)*P,y,P,j===0?'r':'o');fxR(c,x0+(d+dx)*P,y,P,j===0?'o':'y');fxR(c,x0+(d+1+dx)*P,y,P,j===0?'r':'o');}else fxR(c,x0+(d+sw)*P,y,P,j===h-1?'h':'y');}if(f%5===0)fxR(c,x0+(d+(f%10?1:-1))*P,ty-(10+h)*P,P,'y');}}c.restore();},
   ev(s,n,o){if(n==='grow'&&o.id==='tiki')s.fl=.5;}},
- /* Snowball (v1.160, the user's ask): the snowball sits faint at the bottom of the jar's background, in the middle, as big as the charm has grown, with no size limit. At the start of a jar after it grew it swells a step at a time, throwing off snow, and snow falls in the jar */
+ /* Snowball (v1.160, the user's ask): the snowball sits on the rim, as big as the charm has grown, with no size limit. At the start of a jar after it grew it swells a step at a time, throwing off snow, and snow falls in the jar */
  snow:{tick(s,g,dt,A){const n=Math.round((s.l.v||0)/.04),tg=fxGrR(n);s.n=n;if(s.sn==null)s.sn=n;if(s.rd==null||s.rd>tg)s.rd=tg;
-   if(s.gw){s.ac=(s.ac||0)+dt;if(s.ac>=.11){s.ac=0;if(s.rd<tg){s.rd++;if(!RMO&&s.o)for(let k=0;k<8;k++){const a=Math.random()*Math.PI*2,r=s.rd*g.P;A.add({k:'sq',ly:0,x:s.o.x+Math.cos(a)*r,y:s.o.y+Math.sin(a)*r,vx:Math.cos(a)*80,vy:Math.sin(a)*80-40,g:240,T:.6,col:k%2?'w':'j',fa:.5});}}else s.gw=0;}}
+   if(s.gw){s.ac=(s.ac||0)+dt;if(s.ac>=.11){s.ac=0;if(s.rd<tg){s.rd++;if(!RMO&&s.o)for(let k=0;k<8;k++){const a=Math.random()*Math.PI*2,r=s.rd*g.P;A.add({k:'sq',x:s.o.x+Math.cos(a)*r,y:s.o.y+Math.sin(a)*r,vx:Math.cos(a)*80,vy:Math.sin(a)*80-40,g:240,T:.6,col:k%2?'w':'j',fa:.5});}}else s.gw=0;}}
    if(s.fall>0){s.fall-=dt;if(Math.random()<dt*16)A.add({k:'sq',x:g.L+Math.random()*(g.R-g.L),y:fxRim(g)-80*Math.random(),vy:30+Math.random()*20,T:4,col:Math.random()<.6?'w':'j',sw:7,sf:1.5+Math.random(),ph:Math.random()*6,fa:.8});}s.gl=(s.gl||0)+dt;},
   roll(s){s.gw=1;s.ac=0;s.fall=2.8;},
-  back0(c,g,s,t,A){const P=g.P,r=Math.max(2,s.rd|0),cv=fxGSp('snow',r),cx=fq((g.L+g.R)/2,P),x=cx-Math.floor(cv.width/2)*P,y=fq(g.bot,P)-(cv.height-1)*P;c.save();c.globalAlpha=s.p*(A&&A.dioOn?.62:.36);fxJClip(c,g);fxImg(c,cv,x,y,P);s.o={x:x+cv.width*P/2,y:y+cv.height*P/2};
+  front(c,g,s,t){const P=g.P,r=Math.max(2,s.rd|0),cv=fxGSp('snow',r),cx=fq(fxRX('snow',.37,cv.width*P/(g.K||1),g),P),x=cx-Math.floor(cv.width/2)*P,y=fq(fxRim(g),P)-(cv.height-1)*P;c.save();c.globalAlpha=s.p;fxImg(c,cv,x,y,P);s.o={x:x+cv.width*P/2,y:y+cv.height*P/2};
    if(!RMO&&(s.gl%3.5)<.45)fxStar(c,x+Math.round(r*.55+1)*P,y+Math.round(r*.45+1)*P,P,[0,1,2,1][Math.min(3,Math.floor((s.gl%3.5)/.45*4))],'b');c.restore();},
   ev(s,n,o){if(n==='grow'&&o.id==='snow'){FXS.snow.roll(s);return;}if(n==='jar'&&s.l&&s.l.p){const m=Math.round((s.l.v||0)/.04);if(s.sn!=null&&m>s.sn)FXS.snow.roll(s);s.sn=m;}},
   }};
@@ -3893,20 +3891,20 @@ Object.assign(FXS,{
  piggy:{x(g){return fq(fxRX('piggy',.66,64,g),fxBP(g));},tick(s,g,dt,A){if(!s.l.done){s.dt=null;return;}if(s.dt==null){s.dt=0;s.dn=0;}s.dt+=dt;const n=s.l.n||3;if(s.dt>.5+s.dn*.32&&s.dn<n){const P=fxBP(g),x=FXS.piggy.x(g),y0=fxRim(g)-110,ty=fxRim(g)-10*P,k=s.dn++;A.add({k:'fn',x,y:y0,T:.38,fa:1,d:(c,q,g)=>{const u=q.t/.38,y=y0+(ty-y0)*u*u;fxSpD(c,x,y,g.P,FXSP.coin);},end:A2=>{s.wg=.2;A2.add({k:'star',x,y:ty,T:.3,col:'y'});}});}if(s.wg>0)s.wg-=dt;},
   front(c,g,s,t){if(!s.l.done||s.dt==null)return;const P=fxBP(g),x=FXS.piggy.x(g),u=Math.min(1,s.dt/.4),y=fxRim(g)-Math.round((1-u)*(1-u)*30)*P;c.save();c.globalAlpha=s.p;fxS(c,'pigA',x+(s.wg>0?(fst(s.wg,20)%2?P:-P):0),y,P);c.restore();}},
  /* Melon Fever and Melon Mania: a thermometer down the right wall of the jar; the red rises with every Mult it has grown and steams when a big fruit makes it jump */
- /* Melon Fever (v1.160, the user's idea): a watermelon in the background on a stalk out of a soil mound, faint; it grows a step every time the charm gains Mult (a green pulse runs up the stalk first), with no size limit. Melon Mania: its slice, at the bottom of the jar in the middle */
+ /* Melon Fever (v1.160, the user's idea): a watermelon on the rim on a stalk out of a soil mound; it grows a step every time the charm gains Mult (a green pulse runs up the stalk first), with no size limit. Melon Mania: its slice, standing on its rind */
  fever:{tg(s){return fxGrR((s.l.v||0)/(s.l.m?2:1.5));},
   tick(s,g,dt,A){const v=s.l.v||0,tg=FXS.fever.tg(s),m=!!s.l.m;if(s.rd==null||s.km!==m){s.rd=tg;s.km=m;}if(s.rd>tg)s.rd=tg;
-   if(s.v0!=null&&v>s.v0){s.pu=m?.12:.42;if(!RMO&&s.o){const P=g.P;for(let k=0;k<10;k++){const a=-Math.PI*(.1+.8*Math.random()),r=s.o.r;A.add({k:'sq',ly:0,x:s.o.x+Math.cos(a)*r,y:s.o.y+Math.sin(a)*r*.8,vx:Math.cos(a)*70,vy:Math.sin(a)*90-50,g:280,T:.9,col:k%3?'r':k%2?'k':'q',s:k%3?2:1,fa:.6});}}}
+   if(s.v0!=null&&v>s.v0){s.pu=m?.12:.42;if(!RMO&&s.o){const P=g.P;for(let k=0;k<10;k++){const a=-Math.PI*(.1+.8*Math.random()),r=s.o.r;A.add({k:'sq',x:s.o.x+Math.cos(a)*r,y:s.o.y+Math.sin(a)*r*.8,vx:Math.cos(a)*70,vy:Math.sin(a)*90-50,g:280,T:.9,col:k%3?'r':k%2?'k':'q',s:k%3?2:1,fa:.6});}}}
    s.v0=v;if(s.pu>0)s.pu-=dt;else if(s.rd<tg){s.ac=(s.ac||0)+dt;if(s.ac>=.08){s.ac=0;s.rd++;}}if(s.pl>0)s.pl-=dt;},
-  back0(c,g,s,t,A){const P=g.P,cx=fq((g.L+g.R)/2,P),r=Math.max(2,s.rd|0),bob=s.pl>0?-P:0;c.save();c.globalAlpha=s.p*(A&&A.dioOn?.62:.36);fxJClip(c,g);
-   if(s.l.m){const cv=fxGSp('slice',r),x=cx-Math.floor(cv.width/2)*P,y=fq(g.bot,P)-(cv.height-1)*P+bob;fxImg(c,cv,x,y,P);s.o={x:cx,y:y+cv.height*P*.3,r:r*P};c.restore();return;}
-   const gy=fq(g.bot,P),R=fxPt(c,cx,gy,P),mw=Math.min(Math.round((g.R-g.L)/P/2)+1,Math.max(9,r+5)),hm=Math.max(3,Math.round(r/5)),sw=fst(t,6)%4;
-   for(let i=-mw;i<=mw;i++){const hh=Math.max(1,Math.round(hm*Math.sqrt(Math.max(0,1-(i/(mw+1))**2))));R(i,-hh-1,'k');for(let j=1;j<=hh;j++)R(i,-j,(i*3+j)%7===0?'#4a2c14':j===hh?'n':'N');if(i%6===3){const b=sw===1&&i%12===3?1:0;R(i+b,-hh-2,'G');R(i-1,-hh-2,'k');R(i+1+b,-hh-2,'k');R(i+b,-hh-3,'g');R(i+b,-hh-4,'k');}}
-   const L=5+Math.round(r/5),b0=hm+1,ox=j=>Math.round(Math.sin(j*.9+.4)),pj=s.pu>0&&!s.l.m?Math.round((1-s.pu/.42)*(L+1)):-9,st=[];
+  front(c,g,s,t){const P=g.P,r=Math.max(2,s.rd|0),bob=s.pl>0?-P:0,gy=fq(fxRim(g),P);c.save();c.globalAlpha=s.p;
+   if(s.l.m){const cv=fxGSp('slice',r),cx=fq(fxRX('fever',.63,cv.width*P/(g.K||1),g),P),x=cx-Math.floor(cv.width/2)*P,y=gy-(cv.height-1)*P+bob;c.translate(x,y+cv.height*P);c.scale(1,-1);fxImg(c,cv,0,0,P);s.o={x:cx,y:y+cv.height*P*.6,r:r*P};c.restore();return;} /* the slice stands on its rind */
+   const mw=Math.max(5,Math.round(r*.7)+2),hm=Math.max(2,Math.round(r/6)),cx=fq(fxRX('fever',.63,(Math.max(2*mw+1,2*r+3))*P/(g.K||1),g),P),R=fxPt(c,cx,gy,P),sw=fst(t,6)%4;
+   for(let i=-mw;i<=mw;i++){const hh=Math.max(1,Math.round(hm*Math.sqrt(Math.max(0,1-(i/(mw+1))**2))));R(i,-hh-1,'k');for(let j=1;j<=hh;j++)R(i,-j,(i*3+j)%7===0?'#4a2c14':j===hh?'n':'N');if(i%5===2&&Math.abs(i)<mw-1){const b=sw===1&&i%10===2?1:0;R(i+b,-hh-2,'G');R(i-1,-hh-2,'k');R(i+1+b,-hh-2,'k');R(i+b,-hh-3,'g');R(i+b,-hh-4,'k');}}
+   const L=4+Math.round(r/5),b0=hm+1,ox=j=>Math.round(Math.sin(j*.9+.4)),pj=s.pu>0&&!s.l.m?Math.round((1-s.pu/.42)*(L+1)):-9,st=[];
    for(let j=0;j<=L;j++){const y=-b0-j,hot=Math.abs(j-pj)<=1;st.push([ox(j),y,hot?'#e8f7c4':'g'],[ox(j)+1,y,hot?'l':'G']);}
    const lf=(j,d)=>{const x=ox(j)+(d<0?-1:2),y=-b0-j,tp=sw===2?-1:sw===0?1:0,a=[[x,y,'G'],[x+d,y,'g'],[x+d,y-1,'g'],[x+2*d,y-1,'g'],[x+2*d,y-2,'l'],[x+3*d,y-2+(d>0?tp:0),'g'],[x+3*d,y-1,'G']];return a;};
    fxCells(R,st.concat(lf(Math.round(L*.25),-1),lf(Math.round(L*.6),1)));
-   const cv=fxGSp('mel',r),x=cx-Math.floor(cv.width/2)*P,y=gy-(b0+L)*P-(cv.height-3)*P+bob;fxImg(c,cv,x,y,P);s.o={x:cx,y:y+cv.height*P/2,r:r*P};c.restore();},
+   const cv=fxGSp('mel',r),x=cx-Math.floor(cv.width/2)*P,y=gy-(b0+L)*P-(cv.height-2)*P+bob;fxImg(c,cv,x,y,P);s.o={x:cx,y:y+cv.height*P/2,r:r*P};c.restore();},
   hit(s){s.pl=.25;}},
  /* Cornucopia: a horn of plenty lies on the rim spilling fruit; every merge that gives you a drop back, a fruit tumbles out of it and a drop flies to your drops bar */
  horn:{x(g){return fq(fxRX('horn',.7,64,g),fxBP(g));},
@@ -4982,22 +4980,21 @@ let ORK=1;const orQ=g=>Math.max(3,Math.round(fxBP(g)*1.5*ORK)),orNx=g=>g.sw(g.W-
  orLeaf=(A,x,y,n,cols,o={})=>{for(let k=0;k<n;k++){const a=-Math.PI/2+(Math.random()-.5)*2.4,v=(o.v||90)*(.5+Math.random()*.7);A.add({k:'sq',x,y,dl:o.dl||0,vx:Math.cos(a)*v,vy:Math.sin(a)*v,g:o.g==null?260:o.g,T:(o.T||.9)+(o.dl||0),col:cols[k%cols.length],s:o.s||1,dr:1.2,ly:o.ly==null?1:o.ly});}};
 /* draws the diorama (called by A.back before the scenes): the landscape, then each held item's piece through its dio(c,g,s,t,x,y,Q,A) */
 /* v1.136: the diorama is pixel art on its own grid (Q), so it is drawn into one offscreen canvas at one pixel per cell, 12 times a second (its motion is stepped at 12 fps or slower anyway), and scaled up with one drawImage a frame: drawn straight onto the jar, three or more Orchard items cost about 5 ms a frame headless */
-const ORDC={cv:null,k:''},ORDC2={cv:null,k:''};
-/* v1.160: two cached layers, the backdrop (pt 0) and the props, wash and front weather (pt 1); gr draws between them (the background growers sit behind the Orchard, the user) */
-function orDio(c,g,A,t,gr){const S=A.S;let any=A.SD.or>0;if(!any)for(const id in S){const s=S[id];if(s&&s.p>0&&FXS[id]&&(FXS[id].dio||FXS[id].wx||FXS[id].wx2)){any=1;break;}}A.dioOn=any;if(!any){if(gr)gr();return;}
+const ORDC={cv:null,k:''};
+function orDio(c,g,A,t){const S=A.S;let any=A.SD.or>0;if(!any)for(const id in S){const s=S[id];if(s&&s.p>0&&FXS[id]&&(FXS[id].dio||FXS[id].wx||FXS[id].wx2)){any=1;break;}}if(!any)return;
  const Q=orQ(g),gx=fq(g.L,Q)-2*Q,gy=fq(g.top-10,Q)-2*Q,w=Math.ceil((g.R-gx)/Q)+3,h=Math.ceil((g.bot-gy)/Q)+3;
  let ps='';for(const id in S){const s=S[id];if(s&&s.p>0&&s.p<1)ps+=id+Math.round(s.p*8);}
  const k=[RMO?0:fst(t,12),gx,gy,w,h,Q,ps,LK.jk?LK.jk.i:''].join('|');
- const ly=(C,pt)=>{if(C.k!==k){if(!C.cv)C.cv=document.createElement('canvas');const cv=C.cv;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}const o=cv.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,w,h);o.setTransform(1/Q,0,0,1/Q,-gx/Q,-gy/Q);o.imageSmoothingEnabled=false;orDio0(o,g,A,t,pt);C.k=k;}
-  c.save();c.imageSmoothingEnabled=false;c.drawImage(C.cv,gx,gy,w*Q,h*Q);c.restore();};ly(ORDC,0);if(gr)gr();ly(ORDC2,1);}
-function orDio0(c,g,A,t,pt){const S=A.S,ids=Object.keys(ORP).concat(['wfall','terr'],ORWX).filter(id=>S[id]&&S[id].p>0);if(!ids.length&&!(A.SD.or>0))return;const p=Math.max(ids.length?Math.max(...ids.map(id=>S[id].p)):0,A.SD.or>0?1:0),Q=orQ(g),sn=S.seasons&&S.seasons.p>.5?(S.seasons.l.sn||0):-1;
- c.save();c.beginPath();rr(c,g.L+2,g.top-9,g.R-g.L-4,g.bot-g.top+7,9);c.clip();if(pt!==1){c.globalAlpha=p*.8;orBase(c,g,A,sn);
+ if(ORDC.k!==k){if(!ORDC.cv)ORDC.cv=document.createElement('canvas');const cv=ORDC.cv;if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h;}const o=cv.getContext('2d');o.setTransform(1,0,0,1,0,0);o.clearRect(0,0,w,h);o.setTransform(1/Q,0,0,1/Q,-gx/Q,-gy/Q);o.imageSmoothingEnabled=false;orDio0(o,g,A,t);ORDC.k=k;}
+ c.save();c.imageSmoothingEnabled=false;c.drawImage(ORDC.cv,gx,gy,w*Q,h*Q);c.restore();}
+function orDio0(c,g,A,t){const S=A.S,ids=Object.keys(ORP).concat(['wfall','terr'],ORWX).filter(id=>S[id]&&S[id].p>0);if(!ids.length&&!(A.SD.or>0))return;const p=Math.max(ids.length?Math.max(...ids.map(id=>S[id].p)):0,A.SD.or>0?1:0),Q=orQ(g),sn=S.seasons&&S.seasons.p>.5?(S.seasons.l.sn||0):-1;
+ c.save();c.beginPath();rr(c,g.L+2,g.top-9,g.R-g.L-4,g.bot-g.top+7,9);c.clip();c.globalAlpha=p*.8;orBase(c,g,A,sn);
  const ct=RMO?0:t;for(const[k,sp,yy,w]of[[0,4,.06,9],[1,2.6,.17,6]]){const W2=g.R-g.L+w*Q*2,x=g.L-w*Q+((ct*sp+k*170)%W2+W2)%W2;orCld(c,fq(x,Q),fq(g.top+(orHY(g)-g.top)*yy+6*Q,Q),Q,w,sn===3?'#ffffff':'#fbfdff',sn===2?'#f1dcc0':'#d7e8f5');}
- for(const id of ORWX)if(S[id]&&S[id].p>0&&FXS[id].wx){c.globalAlpha=S[id].p*.85;FXS[id].wx(c,g,S[id],t,Q,A);} /* v1.136: weather and land items paint the backdrop itself */}if(pt!==0){
+ for(const id of ORWX)if(S[id]&&S[id].p>0&&FXS[id].wx){c.globalAlpha=S[id].p*.85;FXS[id].wx(c,g,S[id],t,Q,A);} /* v1.136: weather and land items paint the backdrop itself */
  for(const id of ORD0.concat(['terr','mono','seasons','espal','lterr','vineyd','holly','krose','sunf','bhedge','haunt','cplum','ggraft','tstem','runner','scrump','valen','oblos','brom','wisp','dfield','sglass','ftrap','squash','pyo','cellar','drill','bvine','podt','bump','lateh','mulch','comp','dand','wfall','mutag']))if(S[id]&&S[id].p>0&&FXS[id].dio){const[x,y]=orPos(A,g,id);c.globalAlpha=S[id].p*.82;FXS[id].dio.call(FXS[id],c,g,S[id],t,fq(x,Q),fq(y,Q),Q,A);}
  {const j=LK.jk;c.globalAlpha=p*ORW;c.fillStyle=j?j.i:'#fffaf3';c.fillRect(g.L,g.top-10,g.R-g.L,g.bot-g.top+10);}
  for(const id of ORWX)if(S[id]&&S[id].p>0&&FXS[id].wx2){c.globalAlpha=S[id].p*.7;FXS[id].wx2(c,g,S[id],t,Q,A);} /* the weather in front (snow, fireflies, petals, wind) stays clear of the wash: small moving specks never read as fruit */ /* v1.135 (the user: the colours mingled with the fruit): a wash of the jar's own colour pushes the whole orchard back */
- }c.restore();}
+ c.restore();}
 const ORW=.55;
 Object.assign(FXS,{
  /* Root Cellar: a cellar door dug into the hillside. Shut while it is empty; holding a fruit, it stands open on a lantern-lit cellar with the fruit inside. A tap on Next swings it, and the fruit flies between the Next box and the cellar */
