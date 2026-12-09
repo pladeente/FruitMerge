@@ -18,6 +18,22 @@ function pkRen(parts){const W=PKW,H=PKH,N=W*H,col=new Array(N).fill(null),own=ne
   if(p.ol)for(const k of mine){const x=k%W,y=(k-x)/W;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X2=x+a,Y2=y+b;if(X2<0||Y2<0||X2>=W||Y2>=H)continue;const q=Y2*W+X2;if(own[q]>=0&&own[q]<pi&&!parts[own[q]].no)col[q]='k';}}});
  const out=col.slice();for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(own[k]>=0)continue;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X2=x+a,Y2=y+b;if(X2<0||Y2<0||X2>=W||Y2>=H)continue;const q=own[Y2*W+X2];if(q>=0&&!parts[q].no){out[k]='k';break;}}}
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');for(let k=0;k<N;k++){const v=out[k];if(!v)continue;c.fillStyle=v[0]==='#'?v:FXP[v]||'#f0f';c.fillRect(k%W,(k-k%W)/W,1,1);}return cv;}
+/* the possums (redrawn after the user's photos): crouched on all fours, side on, big head turned to us, the tail hanging down from the rump and curling at the end. pkFl mirrors a finished list of parts left to right */
+const pkFl=b=>b.map(p=>{const w=Math.max(...p.g.map(r=>r.length));return Object.assign({},p,{g:p.g.map(r=>[...(r+' '.repeat(w-r.length))].reverse().join('').replace(/ /g,'.')),x:PKW-Math.round(p.x)-w});});
+function pkPos(b,o,t){const fr=Math.floor(t*12),{B,H,T,C,ear,tail,bl,br,et,nt}=o,Y=4+br;
+ b.push({g:o.perch,L:o.pL,x:0,y:o.py,d2:1});
+ b.push({g:tail,L:T,x:35,y:13+Y,d2:1,ol:1});
+ b.push({g:pkO(22,14,'b'),L:B,x:13,y:7+Y,d2:1,ol:1});b.push({g:pkO(11,11,'b'),L:B,x:27,y:10+Y,d2:1,ol:1});
+ b.push({g:pkO(8,8,'c'),L:C,x:12,y:13+Y,no:1});
+ b.push({g:['ff.','fff'],L:{f:['f','F','N']},x:31,y:o.py-1,ol:1});
+ for(const s of[0,1])b.push({g:ear,L:o.eL,x:s?14:2,y:(s&&et?1:0)+Y-3,ol:1});
+ b.push({g:pkO(16,14,'h'),L:H,x:3,y:Y,d2:1,ol:1});
+ b.push({g:pkO(8,5,'c'),L:C,x:7,y:8+Y,no:1});
+ const E=bl?['...','kk.']:['wk','kk','kk'];b.push({g:E,L:{k:'k',w:'w'},x:6,y:5+Y,no:1});b.push({g:E,L:{k:'k',w:'w'},x:13,y:5+Y,no:1});
+ b.push({g:['qq'],L:{q:'q'},x:4,y:9+Y,no:1});b.push({g:['qq'],L:{q:'q'},x:15,y:9+Y,no:1});
+ b.push({g:['.pp.','pppp'],L:{p:'p'},x:9,y:8+Y-(nt?1:0),ol:1});b.push({g:['w'],L:{w:'w'},x:10,y:8+Y-(nt?1:0),no:1});b.push({g:['k..k','.kk.'],L:{k:'k'},x:9,y:10+Y,no:1});
+ if(o.wh)b.push({g:['dd....','..d...','......','.dd...'],L:{d:'D'},x:0,y:8+Y,no:1});
+ for(const x of[6,12])b.push({g:['.ff.','ffff','f.ff'],L:{f:['f','F','N']},x,y:o.py-2,ol:1});}
 const PZB={
 /* Mole (hand-drawn, v1.163.1): a round grey bean popping out of its molehill, big shiny eyes, a round pink nose, pink mitten hands with cream claws on the dirt. 4 s: breathes and sniffs, scrapes dirt off the hill with its right hand, ducks into the hill and pops back up with happy eyes, blinks */
 mole:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),br=fr%12<6?0:1,duck=t>2.8&&t<3.3?Math.min(6,Math.round((t-2.8)*30)):0,pop=t>=3.3&&t<3.75,snf=t>.6&&t<1.2&&fr%2,scr=t>1.6&&t<2.4?(fr%4<2?1:2):0,bl=t>=3.85;
@@ -180,35 +196,18 @@ ffox:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),sw=fr%24<12?0:1,fan=t>1.5&&t<2.3?
  b.push({g:bl?['...','kk.']:['wk','kk','kk'],L:{k:'k',w:'w'},x:X+2,y:28,no:1});b.push({g:bl?['...','.kk']:['wk','kk','kk'],L:{k:'k',w:'w'},x:X+10,y:28,no:1});
  b.push({g:['qq'],L:{q:'q'},x:X+1,y:31,no:1});b.push({g:['qq'],L:{q:'q'},x:X+11,y:31,no:1});
 }},
-/* Brushtail Possum: grey, big pink-lined ears, a pink nose, a huge black bushy tail hanging down over the wooden fence rail it sits on with an apple it pinched. 4 s: ears twitch, it nibbles the apple, the tail swishes, it looks round, blinks */
-bpos:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),et=(t>.4&&t<.6)||(t>2.9&&t<3.1),nb=t>1&&t<2.2&&fr%4<2,ts=t>2.2&&t<3?(fr%6<3?1:0):0,lr=t>3.1&&t<3.6?1:0,bl=t>=3.7&&t<3.85,X=12,Y=4;
- b.push({g:['ffffffffffffffffffffffffffffffffffffffffffffffff','ffffffffffffffffffffffffffffffffffffffffffffffff','ffffffffffffffffffffffffffffffffffffffffffffffff'],L:{f:['E','e','N']},x:0,y:28,d2:1});
- for(const x of[6,24,40])b.push({g:['pp','pp','pp','pp','pp'],L:{p:['E','e','N']},x,y:31});b.push({g:['N...........N..........N'],L:{N:'N'},x:9,y:29,no:1});
- const T={t:['D','x','k']},S={s:['s','d','D']};
- b.push({g:['.tt.......','..ttt.....','...tttt...','...ttttt..','....ttttt.','....ttttt.','....tttttt','....tttttt','...ttttttt','...tttttt.','....tttt..','.....tt...'].map((r,j)=>j>5&&ts?'.'+r.slice(0,-1):r),L:T,x:X+15,y:Y+15,d2:1});
- b.push({g:pkO(17,14,'s'),L:S,x:X+1,y:Y+11,d2:1,ol:1});b.push({g:pkO(9,9,'c'),L:{c:['w','c','s']},x:X+5,y:Y+14,no:1});
- const hx=X+lr;for(const s of[0,1]){const E=et&&!s?['..s.','.sps','sspps','sppps'].map(r=>r.slice(0,4)):['.s..','sps.','spps','spps'],g=s?pkR(E):E;b.push({g,L:{s:['s','d','D'],p:'p'},x:s?hx+13:hx,y:Y-1+(et&&!s?1:0),ol:1});}
- b.push({g:pkO(17,12,'s'),L:S,x:hx,y:Y+1,d2:1,ol:1});b.push({g:pkO(7,5,'c'),L:{c:['w','c','s']},x:hx+5,y:Y+7,no:1});
- b.push({g:bl?['...','kk.']:['wk','kk','kk'],L:{k:'k',w:'w'},x:hx+4,y:Y+4,no:1});b.push({g:bl?['...','kk.']:['wk','kk','kk'],L:{k:'k',w:'w'},x:hx+11,y:Y+4,no:1});
- b.push({g:['qq'],L:{q:'q'},x:hx+2,y:Y+8,no:1});b.push({g:['qq'],L:{q:'q'},x:hx+13,y:Y+8,no:1});
- b.push({g:['ppp','.p.'],L:{p:'p'},x:hx+7,y:Y+7+(nb?1:0),ol:1});b.push({g:['k.k','.k.'],L:{k:'k'},x:hx+7,y:Y+9+(nb?1:0),no:1});
- b.push({g:['.g..','rrrr','rhrr','rrrr','.rr.'],L:{g:'G',r:['q','r','R'],h:'w'},x:X+6,y:Y+17-(nb?1:0),ol:1});if(t>1.6)b.push({g:['cc'],L:{c:'c'},x:X+8,y:Y+18-(nb?1:0),no:1});
- b.push({g:['ss...ss'],L:{s:'s'},x:X+5,y:Y+21-(nb?1:0),no:1});b.push({g:['sss....sss'],L:{s:['s','d','D']},x:X+3,y:Y+24});
+/* Brushtail Possum: grey, tall pointed ears with orange insides, a pink nose and whiskers, crouched on a sagging power line, its long tail hanging down, grey then black and bushy, curling at the tip. 4 s: sniffs with its whiskers, the bushy tail sways, an ear twitches, blinks */
+bpos:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),ts=t>1.6&&t<2.8?(fr%6<3?1:-1):0,o={B:{b:['s','d','D']},H:{h:['s','d','D']},C:{c:['w','c','s']},T:{s:['s','d','D'],t:['D','x','k']},eL:{e:['s','d','D'],F:'F'},
+  ear:['..e..','.eee.','.eFe.','eeFee','eeFFe','eeeee'],wh:1,bl:t>=3.6&&t<3.75,br:fr%16<8?0:1,et:t>.9&&t<1.1,nt:(t>.3&&t<.7&&fr%2)||(t>3&&t<3.3&&fr%2),py:24};
+ o.tail=['..sss.......','...ssss.....','....ssss....','.....ssss...','.....ssss...','......tttt..','.....ttttt..','.....tttttt.','.....tttttt.','.....tttttt.','.....tttttt.','.....tttttt.','......tttttt','......tttttt','....tttttt..','...ttttt....','.tttttt.....','tttt........','.tt.........'].map((r,j)=>j>6&&ts?(ts>0?'.'+r.slice(0,-1):r.slice(1)+'.'):r);
+ const W=[];for(let j=0;j<6;j++){let r='';for(let x=0;x<48;x++){const y=Math.round(2*Math.sin(Math.PI*x/47));r+=j===y?'v':j===y+1?'w':'.';}W.push(r);}o.perch=W;o.pL={w:'x',v:'D'};
+ const p=[];pkPos(p,o,t);for(const q of pkFl(p))b.push(q);
 }},
-/* Ringtail Possum: rusty brown, round ears, white patches under the eyes, in the fork of a gum tree its tail hanging down and curling round under the branch, white at the tip. 4 s: the tail curls tighter and loosens, it peeks round, tilts its head, blinks */
-rpos:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),cu=t>1&&t<2.2?1:0,tl=t>2.5&&t<3.3?1:0,bl=t>=3.5&&t<3.65,br=fr%16<8?0:1,X=14,Y=4+br;
- b.push({g:['.....nnnn.......','....nnnnn.......','....nnnnnn......','.....nnnnnn.....','......nnnnnnn...','.......nnnnnnnnn','........nnnnnnnn','.........nnnnnnn'],L:{n:['E','e','N']},x:32,y:2,d2:1});
- b.push({g:['nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn','nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn','nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn'],L:{n:['E','e','N']},x:0,y:25,d2:1});
- for(const[x,y,g]of[[2,21,['.gg','ggg','gg.','g..']],[44,21,['gg.','ggg','.gg','..g']],[40,0,['gg','.g']],[26,30,['.g.','ggg']]])b.push({g,L:{g:['l','g','G']},x,y});
- const R={n:['E','n','N']},tx=X+15;
- const TL=cu?['nn......','.nn.....','..nn....','..nn....','..nn....','..nn....','..nn.ww.','..nn.nw.','..nn.nn.','...nnnn.','....nn..','........']:['nn......','.nn.....','..nn....','..nn....','..nn....','..nn....','..nn..ww','..nn..nw','..nn..nn','...nn.nn','....nnn.','.....n..'];b.push({g:TL,L:{n:['n','e','N'],w:'w'},x:X+11,y:24,d2:1,ol:1});
- b.push({g:pkO(14,14,'n'),L:R,x:X+1,y:Y+8,d2:1,ol:1});b.push({g:pkO(8,9,'c'),L:{c:['w','c','s']},x:X+4,y:Y+11,no:1});
- const hx=X+(tl?1:0),hy=Y+(tl?1:0);for(const s of[0,1]){const E=['.nn.','nppn','nppn','.nn.'];b.push({g:E,L:{n:['E','n','N'],p:'p'},x:s?hx+11:hx,y:hy-2,ol:1});}
- b.push({g:pkO(15,11,'n'),L:R,x:hx,y:hy,d2:1,ol:1});
- b.push({g:['ww','.w'],L:{w:'c'},x:hx+3,y:hy+7,no:1});b.push({g:['ww','w.'],L:{w:'c'},x:hx+10,y:hy+7,no:1});
- b.push({g:bl?['...','kk.']:['wk','kk','kk'],L:{k:'k',w:'w'},x:hx+3,y:hy+4,no:1});b.push({g:bl?['...','.kk']:['wk','kk','kk'],L:{k:'k',w:'w'},x:hx+10,y:hy+4,no:1});
- b.push({g:['qq'],L:{q:'q'},x:hx+1,y:hy+7,no:1});b.push({g:['qq'],L:{q:'q'},x:hx+12,y:hy+7,no:1});
- b.push({g:['.pp.','.pp.'],L:{p:'p'},x:hx+5,y:hy+6,ol:1});b.push({g:['k..k','.kk.'],L:{k:'k'},x:hx+5,y:hy+8,no:1});
- b.push({g:['nn....nn'],L:{n:['n','e','N']},x:X+4,y:Y+19-br});b.push({g:['nn......nn'],L:{n:['n','e','N']},x:X+2,y:23});
+/* Ringtail Possum: rusty head and arms, a darker brown body and a cream chest, round ears, big round dark eyes, crouched along a pale gum branch, its tail hanging down and curling into a white ring at the tip. 4 s: breathes, the tail ring curls tighter and opens, an ear twitches, it sniffs, blinks */
+rpos:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),cu=t>1.2&&t<2.4,o={B:{b:['n','e','N']},H:{h:['E','n','N']},C:{c:['w','c','s']},T:{n:['n','e','N'],w:['w','c','s']},eL:{e:['n','e','N'],p:'p'},
+  ear:['.eeee.','eeeeee','eppppe','eppppe','eeeeee','.eeee.'],ring:1,bl:t>=3.5&&t<3.65,br:fr%16<8?0:1,et:t>2.8&&t<3,nt:t>.4&&t<.8&&fr%2,py:24};
+ o.tail=['..nnn.......','...nnnn.....','....nnnn....','.....nnnn...','.....nnnn...','......nnnn..','......nnn...','.....nnnn...','....nnnn....','...nnnn.....','..wwww......'].concat(cu?['.ww..ww.....','ww....w.....','ww...ww.....','.wwwww......']:['.ww...ww....','ww.....ww...','ww.....ww...','ww....ww....','.wwwwww.....']);
+ const Br=[];for(let j=0;j<8;j++){let r='';for(let x=0;x<48;x++){const y=Math.round(x*3/47);r+=j>=y&&j<y+3?'s':'.';}Br.push(r);}o.perch=Br;o.pL={s:['s','d','D']};
+ pkPos(b,o,t);for(const[x,y]of[[3,25],[20,26],[40,27]])b.push({g:['d'],L:{d:'d'},x,y,no:1});b.push({g:['.g','gg','g.'],L:{g:['l','g','G']},x:44,y:23});
 }}
 };
