@@ -120,10 +120,10 @@ mag:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),hop=t>1.2&&t<1.6?(t<1.4?2:1):0,hx=
  b.push({g:['..ee','.ee.','ee..'],L:{e:['E','e','N']},x:38,y:26});b.push({g:['.gg','ggg','gg.'],L:{g:['l','g','G']},x:41,y:23});b.push({g:['gg.','ggg','.gg'],L:{g:['l','g','G']},x:2,y:26});
  for(const q of[0,8,19,30,40])b.push({g:['N.N'],L:{N:'N'},x:q+2,y:30,no:1});
  b.push({g:['.yy.','yhyy','yyYy','.YY.'],L:{y:'y',h:'h',Y:'Y'},x:7,y:25});if(pk===2&&fr%2)b.push({g:['..w..','.....','w.w.w','.....','..w..'],L:{w:'w'},x:6,y:19,no:1});
- b.push({g:['xxxx.....','xxxxxx...','.xxxxxxx.','...xxxxxx','.....xxxx'].map((r,i)=>tl?r:r),L:{x:['U','x','k']},x:X+12,y:Y+12-(tl?2:0)});b.push({g:['bb'],L:{b:'B'},x:X+16,y:Y+14-(tl?2:0),no:1});
+ b.push({g:['xxxx.....','xxxxxx...','.xxxxxxx.','...xxxxxx','.....xxxx'].map((r,i)=>tl?r:r),L:{x:['U','#3b3848','#24222d']},x:X+12,y:Y+12-(tl?2:0)});b.push({g:['bb'],L:{b:'B'},x:X+16,y:Y+14-(tl?2:0),no:1});
  b.push({g:['D.D','D.D','DDDD'],L:{D:'D'},x:X+6,y:Y+19+hop});
- b.push({g:['....xxxxxxx...','..xxxxxxxxxxx.','.xxxxxxxwwwwxx','xwwwwwxxwwwwxx','xwwwwwwxxxxxxx','xwwwwwwwxxxxxx','.wwwwwwwxxxxx.','..wwwwwwxxxx..','...wwwwxxx....'],L:{x:['U','x','k'],w:['w','w','s']},x:X+1,y:Y+11,d2:1});
- const hy=Y+3+tilt+pk*2,hxx=X-1-(pk?1:0);b.push({g:['...xxxxxx...','.xxxxxxxxxx.','xxxxxxxxxxxx','xxxxxxxxxxxx','xxxxxxxxxxxx','xxxxxxxxxxxx','xxxxxxxxxxxx','.xxxxxxxxxx.','..xxxxxxxx..'],L:{x:['U','x','k']},x:hxx,y:hy,ol:1});
+ b.push({g:['....xxxxxxx...','..xxxxxxxxxxx.','.xxxxxxxwwwwxx','xwwwwwxxwwwwxx','xwwwwwwxxxxxxx','xwwwwwwwxxxxxx','.wwwwwwwxxxxx.','..wwwwwwxxxx..','...wwwwxxx....'],L:{x:['U','#3b3848','#24222d'],w:['w','w','s']},x:X+1,y:Y+11,d2:1});
+ const hy=Y+3+tilt+pk*2,hxx=X-1-(pk?1:0);b.push({g:['...xxxxxx...','.xxxxxxxxxx.','xxxxxxxxxxxx','xxxxxxxxxxxx','xxxxxxxxxxxx','xxxxxxxxxxxx','xxxxxxxxxxxx','.xxxxxxxxxx.','..xxxxxxxx..'],L:{x:['U','#3b3848','#24222d']},x:hxx,y:hy,ol:1});
  b.push({g:['..dd','dddd','..DD'],L:{d:'d',D:'D'},x:hxx-3,y:hy+4});
  b.push({g:bl?['....','....','wwww','....']:['.ww.','wkww','wkkw','.ww.'],L:{k:'k',w:'w'},x:hxx+2,y:hy+2,no:1});
 }},
