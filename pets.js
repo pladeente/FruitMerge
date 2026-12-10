@@ -246,5 +246,10 @@ bmin:{v:2,L:4,f(b,t){const sg=t>1.4&&t<2.7,op=sg&&Math.floor(t*8)%2,hop=t>3.1&&t
  PZB.pkBr(b,27,-3);b.push({g:['N','N','N','N'],L:{N:'N'},x:42,y:0,no:1});b.push({sp:'zbmBell',x:76+(sg&&Math.floor(t*8)%2?1:0),y:7,tl:1});
  b.push({sp:op?'zbmC':'zbmS',x:32+hx0,y:52-hop});
  if(sg){const u=(t-1.4)/1.3;for(let k=0;k<2;k++){const v=(u*2+k*.5)%1,x=Math.round(10-v*4+k*2),y=Math.round(13-v*8);if(y>=0)b.push({g:['.kk','.k.','kk.','kk.'],L:{k:'k'},x,y,no:1});}}
+}},
+qok:{v:2,L:4,f(b,t){const ear=t>.6&&t<.8,bl=t>1.9&&t<2.05,ch=(t>2.8&&t<3)||(t>3.2&&t<3.4); /* v1.170 the Quokka on Rottnest sand: the profile picture's head on a pear-shaped body, ear twitch, happy blink, two chews of its grass stalk */
+ b.push({g:['f'.repeat(48),'f'.repeat(48)].concat(Array(4).fill('F'.repeat(48))),L:{f:'f',F:'F'},x:0,y:30,no:1});for(const[x,y]of[[3,33],[17,34],[29,32],[40,34],[45,31]])b.push({g:['e'],L:{e:'e'},x,y,no:1});
+ for(const x of[4,11,35,42])b.push({g:['.l.','lgl','gGg'],L:{l:'l',g:'g',G:'G'},x,y:28,no:1});
+ b.push({sp:ch?'zqoC':bl?'zqoB':ear?'zqoE':'zqoS',x:48,y:66});
 }}
 };
