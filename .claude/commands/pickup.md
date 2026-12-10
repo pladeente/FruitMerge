@@ -8,14 +8,15 @@ allowed-tools: Bash(git fetch:*), Bash(git branch:*), Bash(git log:*), Bash(git 
 - This session's branch: !`git rev-parse --abbrev-ref HEAD`
 - Fetch and main: !`git fetch -q origin 2>&1 | tail -2; git log --oneline -1 origin/main`
 - Newest session branches (newest first): !`git branch -r --sort=-committerdate --format='%(refname:short) | %(committerdate:relative) | %(subject)' | grep -E 'origin/(ccr-|claude/)' | head -6`
+- Session branches with commits main lacks (any of these may hold unmerged work, WIP included): !`git branch -r --no-merged origin/main --sort=-committerdate --format='%(refname:short) | %(committerdate:relative) | %(subject)' | grep -E 'origin/(ccr-|claude/)' | head -8`
 - Uncommitted here: !`git status --short | head -5`
 
 ## Your job
 
 You are continuing the user's work from an earlier context window. Be on the same page as that window, at the same standard, with no re-explaining.
 
-1. **Bring in the latest work.** Take the newest session branch (`origin/ccr-*` or `origin/claude/*`) above that has commits `origin/main` lacks (skip this session's own branch). Merge it into this session's branch: `git merge --no-edit origin/<that branch>` (a fast-forward when this branch is still at main). If the two newest such branches each have commits the other lacks, do not merge: ask the user which one is current, naming both with their last commit.
-2. **Read the handover.** `CLAUDE.md` is already in your context: do not read it again. For the task, open only the topic file its "Where things are documented" table names (`ARCH.md`, `RULES.md`, `ART.md`, `BOSSES.md`, `DESIGN.md`), and only the part needed: grep for it.
+1. **Bring in the latest work.** Check every branch in the "commits main lacks" list (read its last commits and its "Now"; a WIP commit is unmerged work, as on 10 Dec when a Quokka engine sat on another branch and was missed). Take the newest session branch (`origin/ccr-*` or `origin/claude/*`) above that has commits `origin/main` lacks (skip this session's own branch). Merge it into this session's branch: `git merge --no-edit origin/<that branch>` (a fast-forward when this branch is still at main). If the two newest such branches each have commits the other lacks, do not merge: ask the user which one is current, naming both with their last commit.
+2. **Read the handover.** `CLAUDE.md` is already in your context: do not read it again. For the task, open only the topic file its "Where things are documented" table names (`ARCH.md`, `RULES.md`, `ART.md`, `BOSSES.md`, `DESIGN.md`), and only the part needed: grep for it. For any art (sprites, scenes, icons, portraits, profile pictures), read `ART.md` "Sprite checklist" and "Animation standard" in full instead.
 3. **Update "Now".** Change its branch line to this session's branch, commit ("CLAUDE.md: pick up on <branch>") and push this branch (`git push -u origin <branch>`).
 4. **Name this window.** Call `set_session_title` (session id from `get_session` with no argument) with today's date and what this window covers, e.g. `8 Dec: step 9 balance (Slingshot, Rare upgrade)`.
 5. **Brief the user in at most 10 lines, before any other work:** the branch you merged and its version, what waits on the user, the first queue item and exactly how you will start it. Then stop and wait for the user's go.
