@@ -131,6 +131,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.169.5',d:'10 Dec 2026',t:'Boss in view',i:['The boss on the depth map no longer disappears after the first jar.']},
  {v:'1.169.4',d:'10 Dec 2026',t:'Bird portraits',i:['New profile pictures for the six birds. They blink, and some of them call or raise a crest.']},
  {v:'1.169.3',d:'10 Dec 2026',t:'Birds at rest',i:['The birds in the jar are back to their old look, and they turn to face you when they sit.']},
  {v:'1.169.2',d:'10 Dec 2026',t:'Birdsong',i:['The Magpie sings now.']},
