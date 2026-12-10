@@ -3957,7 +3957,7 @@ kkkkdDDDDDk.
 ....kDDDDDk.
 .....kkDkwk.
 .....D.kkwk.
-....D.D..k..`,
+....DD...k..`,
 whip:`
 ...k........
 ..kdk.......
@@ -3976,7 +3976,7 @@ bmin:`
 ............
 ....kkkk....
 ...kyyggk...
-..kkkoggGk..
+.kkkkoggGk..
 kyykyggGGk..
 .kkkyggGGGk.
 ...kgygGGGk.
