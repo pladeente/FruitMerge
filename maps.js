@@ -147,7 +147,7 @@ const PLS={
   b.push({g:['a.','.a','.a'],L:{a:'D'},x:2,y:y0+5,no:1},{g:['.a','a.'],L:{a:'D'},x:10,y:y0+6,no:1},{g:['.aa.','aaaa'],L:{a:['l','g','G']},x:4,y:y0-1,ol:1});
   const by=mad?1:0;b.push({g:['kk.','..k'],L:{k:'k'},x:3,y:y0+2+by,no:1},{g:['.kk','k..'],L:{k:'k'},x:8,y:y0+2+by,no:1});plEy(b,4,9,y0+4,(!s&&i<2)||mad);
   b.push({g:['.kk.','k..k'],L:{k:'k'},x:5,y:y0+7,no:1});
-  if(pb){const py=[0,1,3,5,7,8,8,8,8][Math.min(8,(i-40)>>1)];b.push({g:['aa','aa'],L:{a:['s','d','D']},x:13,y:y0+3+py-(i>=48&&i<50?1:0),ol:1});if(i>=48&&i<52)b.push({g:['a..a'],L:{a:'d'},x:12,y:y0+9,no:1});}}},
+  if(pb){const py=[0,1,2,4,5,5,5,5,5][Math.min(8,(i-40)>>1)];b.push({g:['aa','aa'],L:{a:['s','d','D']},x:13,y:y0+3+py-(i>=48&&i<50?1:0),ol:1});if(i>=48&&i<52)b.push({g:['a..a'],L:{a:'d'},x:12,y:y0+9,no:1});}}},
  /* Ghost Cherry: a sheet with eye holes and a waving hem, its stalk poking through; it floats, then throws up its arms: boo! */
  ghost:{w:14,h:18,L:72,nb:1,f(b,s,i){const boo=!s&&i>=44&&i<58,dy=s?(s===1?-1:0):boo?-2:[0,-1,-1,0][(i>>3)%4],p=(i>>2)%4,x0=1,y0=5+dy;
   b.push({g:['.a..','..a.','..a.','...a'],L:{a:['l','g','G']},x:5,y:y0-4,ol:1});b.push({g:['.aaa.','aaaaa','..aaa'],L:{a:['l','g','G']},x:7,y:y0-4,ol:1});
@@ -235,7 +235,8 @@ const PLS={
   const sh=(!s&&i<2)||(bo>=0&&bo<2)||(bo>=8&&bo<10);for(const ex of[cx-4,cx+2])b.push(sh?{g:['kk'],L:{k:'k'},x:ex,y:fy+1,ol:1}:{g:['ww','kk'],L:{w:'w',k:'k'},x:ex,y:fy,ol:1});b.push({g:['k....k','.kkkk.'],L:{k:'k'},x:cx-3,y:fy+3,no:1});if(bo>=8&&bo<10)b.push({g:['a.a','...'],L:{a:'d'},x:X-1,y:Y+H-1,no:1},{g:['a.a'],L:{a:'d'},x:X+W-2,y:Y+H-1,no:1});}},
 };
 function mpPl(){const id=LK.pl?LK.pl.id:'';return[id,PLS[id]||PLS['']];}
-function mpCh(s,i,id){const P=PLS[id]||PLS[''];i=s&&!P.wi?0:i%P.L;const k='c|'+id+'|'+s+'|'+i;return MPC[k]||(MPC[k]=(()=>{const b=[];try{P.f(b,s,i);}catch(e){console.error(e);}return pkRen(b,P.w,P.h);})());}
+/* v1.167.1 (the user: some got cut off): every frame is drawn with a margin of PLM cells on each side, so outlines at the edge and anything that moves past it show */
+const PLM=4;function mpCh(s,i,id){const P=PLS[id]||PLS[''];i=s&&!P.wi?0:i%P.L;const k='c|'+id+'|'+s+'|'+i;return MPC[k]||(MPC[k]=(()=>{const b=[];try{P.f(b,s,i);}catch(e){console.error(e);}return pkRen(b.map(p=>({...p,x:p.x+PLM,y:p.y+PLM})),P.w+2*PLM,P.h+2*PLM);})());}
 /* the pointer over the stop that is up next */
 const mpArr=()=>MPC['arr']||(MPC['arr']=pkRen([{g:['.aaaaa.','.aaaaa.','aaaaaaa','.aaaaa.','..aaa..','...a...'],L:{a:['h','y','Y']},x:1,y:1,d2:1,ol:1}],9,8));
 /* a sprite from parts, cached under k */
@@ -698,7 +699,7 @@ function mpSP(id,j,w,h){const k='sp|'+id+'|'+j+'|'+w+'x'+h;if(MPC[k])return MPC[
 function mpDraw(c,s,st){const id=st.id,M=MAPS[id]||mLair0,bg=mpBg(id),bq=MPC['bq|'+id],P=MPC['pal|'+id],t=st.t,fr=mFr(t);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);c.drawImage(bg,0,0,MW*s,MH*s);
  const spr=o=>{const cv=mS(id+'|'+o.k,o.w,o.h,o.fn);c.drawImage(cv,o.x*s,o.y*s,o.w*s,o.h*s);},sa=[],sm=[];try{mpFx(sa,t,P);}catch(e){console.error(e);}try{M.fx(sm,t,P);}catch(e){console.error(e);}for(const o of sa)spr(o);
  const sign=(j,fr2)=>{if(j===2&&!M.bn)return;const[x,y]=j===2?M.bn:MPP[MPI[j]],sg=mpSign(st.sg[j]),[X,Y,F]=j===2?[x,y+2-sg.h,1]:mpSP(id,j,sg.w,sg.h);if(!!F!==!!fr2)return;if(j===st.cur&&!st.walk&&!st.open&&(fr>>3)%2===0){const gl=mpGlow(st.sg[j],sg);for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]])c.drawImage(gl,(X+dx)*s,(Y+dy)*s,sg.w*s,sg.h*s);}c.drawImage(sg.cv,X*s,Y*s,sg.w*s,sg.h*s);};
- const[px,py]=MPP[st.idx],front=py>=138,chr=()=>{const[pid,P]=mpPl(),sf=P.q?fr:fr>>1,bob=st.walk&&!P.nb?sf%2:0,ch=mpCh(st.walk?1+sf%2:0,fr,pid);let ax=Math.round(px)-(P.w>>1);if(P.w>12&&!st.walk&&st.cur<2&&st.idx===MPI[st.cur]){const sg=mpSign(st.sg[st.cur]),[X]=mpSP(id,st.cur,sg.w,sg.h);ax=X+sg.w/2>px?Math.round(px)+6-P.w:Math.round(px)-6;}c.drawImage(ch,ax*s,(Math.round(py)-P.h+1-bob)*s,P.w*s,P.h*s);};
+ const[px,py]=MPP[st.idx],front=py>=138,chr=()=>{const[pid,P]=mpPl(),sf=P.q?fr:fr>>1,bob=st.walk&&!P.nb?sf%2:0,ch=mpCh(st.walk?1+sf%2:0,fr,pid);let ax=Math.round(px)-(P.w>>1);if(P.w>12&&!st.walk&&st.cur<2&&st.idx===MPI[st.cur]){const sg=mpSign(st.sg[st.cur]),[X]=mpSP(id,st.cur,sg.w,sg.h);ax=X+sg.w/2>px?Math.round(px)+6-P.w:Math.round(px)-6;}c.drawImage(ch,(ax-PLM)*s,(Math.round(py)-P.h+1-bob-PLM)*s,ch.width*s,ch.height*s);};
  sign(0);sign(1);if(!front)chr();if(bq)c.drawImage(bq,0,0,MW*s,MH*s);for(const o of sm)spr(o);sign(0,1);sign(1,1);sign(2,1);if(front)chr();
  if(!st.walk&&!st.open){const[ax,ay]=MPP[MPI[st.cur]],d=(fr>>2)%2;c.drawImage(mpArr(),(Math.round(ax)-4)*s,(Math.round(ay)-27-d)*s,9*s,8*s);}}
 /* the hub's map: on arrival the cherry walks to the stop that is up next (in from the top on a new depth); a tap on a sign opens its sheet (rgAct 'rmst') */
