@@ -10,7 +10,7 @@ function frIcons(){let css=[...Array(12).keys()].map(l=>'.px.px-fr'+l).join()+'{
 /* v1.60 profile pictures: AVD (icons.js) built once into one CSS strip per picture, animated with step keyframes; p names an FXBP palette (v1.169.4, the birds). AVC = the 16x16 frames (cosIcons previews frame 0). avH = the tag, myAv = the one worn */
 const AVC={};function avBuild(){let css='.av{display:inline-block;flex:none;width:32px;height:32px;border-radius:8px;vertical-align:middle;background-repeat:no-repeat;image-rendering:pixelated;box-shadow:inset 0 0 0 2px #0005;margin-right:6px}@media (prefers-reduced-motion:reduce){.av{animation:none!important}}';
  for(const id in AVD){const a=AVD[id],P=a.p&&FXBP[a.p],F=a.fr||[{}],n=F.length,S=4,C=18*S,cv=document.createElement('canvas');cv.width=C*n;cv.height=C;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;AVC[id]=[];
-  F.forEach((f,i)=>{const p=document.createElement('canvas');p.width=p.height=16;const q=p.getContext('2d');a.g.forEach((r0,y)=>{const r=f.o&&f.o[y]!=null?f.o[y]:r0;for(let x=0;x<16;x++)if(r[x]!=='.'){q.fillStyle=(P&&P[r[x]])||PXP[r[x]]||FXP[r[x]];q.fillRect(x,y+(f.dy||0),1,1);}});const w=16*S*(f.sx||1);c.drawImage(p,i*C+(C-w)/2,S,w,16*S);AVC[id].push(p);});
+  F.forEach((f,i)=>{const p=document.createElement('canvas'),N=a.g.length;p.width=p.height=N;const q=p.getContext('2d');a.g.forEach((r0,y)=>{const r=f.o&&f.o[y]!=null?f.o[y]:r0;for(let x=0;x<N;x++)if(r[x]!=='.'){q.fillStyle=(P&&P[r[x]])||PXP[r[x]]||FXP[r[x]];q.fillRect(x,y+(f.dy||0),1,1);}});const w=16*S*(f.sx||1);c.drawImage(p,i*C+(C-w)/2,S,w,16*S);AVC[id].push(p);});
   try{css+=`.av-${id}{background-color:${a.bg};background-image:url(${cv.toDataURL()});background-size:${n*100}% 100%${n>1?`;animation:av_${id} ${n*(a.t||200)}ms step-end infinite`:''}}`+(n>1?`@keyframes av_${id}{${F.map((f,i)=>`${(i/n*100).toFixed(3)}%{background-position:${(i/(n-1)*100).toFixed(3)}% 0}`).join('')}}`:'');}catch(e){}}
  const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);}
 avBuild();const avH=(id,sz)=>`<i class="av av-${AVD[id]?id:'0'}"${sz?` style="width:${sz}px;height:${sz}px"`:''}></i>`,myAv=()=>LK.pf?LK.pf.id:'0';
@@ -131,6 +131,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.169.6',d:'10 Dec 2026',t:'Fine detail',i:['Profile pictures can now be drawn in finer detail. The first one is waiting for a new pet.']},
  {v:'1.169.5',d:'10 Dec 2026',t:'Boss in view',i:['The boss on the depth map no longer disappears after the first jar.']},
  {v:'1.169.4',d:'10 Dec 2026',t:'Bird portraits',i:['New profile pictures for the six birds. They blink, and some of them call or raise a crest.']},
  {v:'1.169.3',d:'10 Dec 2026',t:'Birds at rest',i:['The birds in the jar are back to their old look, and they turn to face you when they sit.']},
