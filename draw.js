@@ -12,7 +12,9 @@ const BCALL={ckt(){bsw([[0,1100],[.12,1900],[.42,950]],{type:'sawtooth',vol:.09,
  curr(){bsw([[0,560],[.12,820],[.3,700]],{type:'triangle',vol:.16,vib:70,vr:22});bsw([[0,760],[.08,620],[.45,380]],{type:'triangle',vol:.16,at:.34,vib:25,vr:6});bsw([[0,1520],[.3,1300]],{vol:.03,at:.02,vib:120,vr:22});},
  whip(){bsw([[0,1400],[.6,3200],[.66,3600]],{vol:.11,vib:30,vr:9});noise(.04,{vol:.22,type:'highpass',f:3500,at:.66});bsw([[0,6000],[.05,1800]],{type:'square',vol:.07,at:.66});bsw([[0,2300],[.09,2100]],{vol:.08,at:.86});bsw([[0,2500],[.09,2300]],{vol:.08,at:.99});},
  bmin(){tone(2700,.45,{type:'sine',vol:.12});tone(5400,.25,{type:'sine',vol:.04});tone(4050,.2,{type:'triangle',vol:.03,at:.005});}};
-function bCall(k){if(!sndOn||!BCALL[k])return;try{BCALL[k]()}catch(e){}}
+const BSMP={curr:'snd/curr.mp3',whip:'snd/whip.mp3',bmin:'snd/bmin.mp3',falc:'snd/falc.mp3'},BBUF={};let BLD=0; /* v1.169.1 real recordings (CC BY-SA 4.0, credited in Options: BCRD); the cockatoo and the lorikeet have no free recording yet and stay synthesised */
+function bLoad(){if(BLD)return;BLD=1;try{const a=ac();for(const k in BSMP)fetch(BSMP[k]).then(r=>r.ok?r.arrayBuffer():null).then(b=>{if(b)a.decodeAudioData(b,d=>{BBUF[k]=d;},()=>{});}).catch(()=>{});}catch(e){}}
+function bCall(k){if(!sndOn)return;try{bLoad();const b=BBUF[k];if(b){const a=ac(),s=a.createBufferSource(),g=a.createGain();s.buffer=b;g.gain.value=.6;s.connect(g).connect(master);s.start();return;}if(BCALL[k])BCALL[k]();}catch(e){}}
 const PENTA=[262,294,330,392,440,523,587,659,784,880,1047];let BBK=0; /* v1.158 Boom Bap: merges alternate kick and snare */
 const SFX={
  ui(){tone(700,.06,{vol:.12,slide:1.3})},
