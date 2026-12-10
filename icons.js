@@ -6664,7 +6664,7 @@ bmin:{bg:'#ffd0e8',p:'bm',t:180,g:[
 '.....KKKKKKKKK..'],
  fr:[{},{},{},{},{},{},{o:{4:'....KllloooAoK..',5:'..KKaaakkkkAOpK.'}},{},{},{},{o:{6:'..KKKKAokOOOppK.',7:'.KaAAKoOOOOOplK.'}},{o:{6:'..KKKKAokOOOppK.',7:'.KaAAKoOOOOOplK.'}},{o:{6:'..KKKKAokOOOppK.',7:'.KaAAKoOOOOOplK.'}},{}]},
  /* v1.169.6 the Quokka's profile picture, 32x32 (avBuild reads the grid size), drawn from the user's photo */
- quok:{bg:'#cfe6f5',p:'qk',t:180,g:[
+ qok:{bg:'#cfe6f5',p:'qk',t:180,g:[
 '................................',
 '.......KKK............KKK.......',
 '......KhhfK..........KhhfK......',
