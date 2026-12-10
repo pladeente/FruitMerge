@@ -131,7 +131,8 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
- {v:'1.169.2',d:'10 Dec 2026',t:'Birds up close',i:['The birds in the jar are redrawn in finer detail, and they turn to face you when they sit.','The Magpie sings now.']},
+ {v:'1.169.3',d:'10 Dec 2026',t:'Birds at rest',i:['The birds in the jar are back to their old look, and they turn to face you when they sit.']},
+ {v:'1.169.2',d:'10 Dec 2026',t:'Birdsong',i:['The Magpie sings now.']},
  {v:'1.169.1',d:'10 Dec 2026',t:'Bird portraits',i:['The six new birds have new skill tree portraits, redrawn in finer detail.']},
  {v:'1.169',d:'10 Dec 2026',t:'Australian birds',i:['New pets: the Cockatoo, the Rainbow Lorikeet, the Peregrine Falcon, the Currawong, the Whipbird and the Bell Miner, each with a skill tree and its own call.','Some items can now be stacked: hold more than one copy in a single slot.','Six new awards and six new profile pictures.','Pets now take longer to level up.','The Magpie\'s Flock branch is now called Mob.']},
 {v:'1.168',d:'10 Dec 2026',t:'Fancy players',i:['Usurper, Tiny Reaper, Golden Cherry and The Watermelon are redrawn in finer detail.']},
