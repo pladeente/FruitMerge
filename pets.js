@@ -2,10 +2,16 @@
  The user: in tone with Overripe's art and the bosses, cute, real effort and care, one portrait each (Pokémon style and seven forms a skill build were turned down; a part-built version with shaded ellipses was turned down as noisy). PZB[k] = {v:2, L: loop seconds, f(b,t)}: push the parts for time t; frames at 12 fps are cached in PZC and drawn by pzDraw. ---------- */
 const PZC={};
 function pzDraw(c,k,t,s){const S=PZB[k],n=Math.round(S.L*12),fr=RMO?0:Math.floor(t*12)%n,key=k+'|'+fr;let cv=PZC[key];
- if(!cv){const b=[];try{S.f(b,fr/12);}catch(e){if(typeof errLog!=='undefined')errLog.e=e;}cv=PZC[key]=pkRen(b);}
+ if(!cv){const b=[];try{S.f(b,fr/12);}catch(e){if(typeof errLog!=='undefined')errLog.e=e;}cv=PZC[key]=b.some(p=>p.sp)?pkRen2(b):pkRen(b);}
  c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);c.drawImage(cv,0,0,c.canvas.width,c.canvas.height);}
 /* 48x36 cells, 4 CSS px a cell like the bosses' grid, colours from the game palette FXP only. A portrait is a list of parts {g:rows, L:legend, x, y, ol:1 outline it over the parts under it, no:1 no outline}. A legend maps a character to an FXP letter (flat) or to [light, mid, dark] (a material: a one-cell light edge top left, a dark edge bottom right, d2:1 on the part doubles the dark edge at the bottom). The whole picture gets the game's dark outline (k). pkM mirrors a left half into a symmetric grid. */
 const PKW=48,PKH=36;
+/* pkRen2 (v1.169.1, the birds): a portrait with sprite parts {sp, x, y, fl, tl} drawn on half cells (96x72). Grid parts between sprites render as groups through pkRen; a sprite gets a second ring of outline so its edge matches the one-cell outline of the rest. x, y is the sprite's foot anchor (FXDA), or its top left with tl:1. */
+function pkRen2(b){const cv=document.createElement('canvas');cv.width=PKW*2;cv.height=PKH*2;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;let G=[];const fl=()=>{if(G.length){c.drawImage(pkRen(G),0,0,PKW*2,PKH*2);G=[];}};
+ for(const p of b){if(!p.sp){G.push(p);continue;}fl();const im=fxI(p.sp);if(!im)continue;const w=im.width,h=im.height,t=document.createElement('canvas');t.width=w+2;t.height=h+2;const tc=t.getContext('2d');
+  for(const[a,d]of[[0,1],[2,1],[1,0],[1,2]])tc.drawImage(im,a,d);tc.globalCompositeOperation='source-in';tc.fillStyle=FXP.k;tc.fillRect(0,0,w+2,h+2);tc.globalCompositeOperation='source-over';tc.drawImage(im,1,1);
+  const A=FXDA[p.sp],ax=p.tl||!A?0:A[0]*w,ay=p.tl||!A?0:A[1]*h;c.save();c.translate(Math.round(p.x),Math.round(p.y));if(p.fl)c.scale(-1,1);c.drawImage(t,-Math.round(ax)-1,-Math.round(ay)-1);c.restore();}
+ fl();return cv;}
 const pkM=(rows,odd=0)=>rows.map(r=>r+[...r].reverse().join('').slice(odd?1:0));
 /* pkO(w,h,ch) a filled oval w x h cells; pkLn(x0,y0,x1,y1) the cells of a line as a part grid at its own corner [rows,x,y]; pkR mirrors a grid left to right */
 const pkO=(w,h,ch='a')=>{const R=[];for(let j=0;j<h;j++){let r='';for(let i=0;i<w;i++){const u=(i+.5-w/2)/(w/2),v=(j+.5-h/2)/(h/2);r+=u*u+v*v<=1.08?ch:'.';}R.push(r);}return R;},pkR=g=>g.map(r=>[...r].reverse().join('')),
@@ -212,63 +218,33 @@ rpos:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),cu=t>1.2&&t<2.4,o={B:{b:['n','e',
 }},
 /* v1.169 the birds' portraits (hand-built from ovals and small grids like the possums). pkBr: a gum branch from x0 to x1 sloping dy, with leaves. Cockatoo: on a branch, blinks, then headbangs (head up with the crest fanned, head thrown down with the crest flung forward, 6 fps) and settles. Lorikeets: two on a branch preen, then squabble (wings up, hopping, a feather drifts). Falcon: on a rock ledge, looks about, rouses its feathers and half opens its wings. Currawong: on a post, its yellow eye blinking, gives a rolling call (beak open and shut, sound arcs). Whipbird: hidden in ferns, pops up and cracks (beak open, tail flicked up, the white whip line flashes), then ducks back. Bell Miner: on a gum twig, sings notes, a little bell chimes, hops along */
 pkBr(b,y0,dy){const g=[];for(let j=0;j<4+Math.abs(dy);j++){let r='';for(let x=0;x<48;x++){const y=Math.round(x*dy/47);r+=j>=y&&j<y+3?'e':'.';}g.push(r);}b.push({g,L:{e:['E','e','N']},x:0,y:y0,d2:1});for(const[x,y,f]of[[3,-3,0],[40,dy-4,1],[44,dy-1,0]])b.push({g:f?['.gg','ggg','gg.']:['gg.','ggg','.gg'],L:{g:['l','g','G']},x,y:y0+y});},
-ckt:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),hb=t>1.4&&t<3.4,ph=hb?Math.floor(t*6)%2:0,bl=t>=1&&t<1.12,up=hb&&!ph||t>=3.4&&t<3.7,dn=hb&&ph,X=12,Y=6;
- PZB.pkBr(b,30,-2);
- b.push({g:['ss','sss','.sss','..ss','..sss','...ss'],L:{s:['w','s','d']},x:X+20,y:Y+20,ol:1});
- b.push({g:pkO(16,19,'w'),L:{w:['w','w','s']},x:X+8,y:Y+8,d2:1,ol:1});b.push({g:['.wwww','wwwwww','wwwwww','wwwwww','.wwwww','.wwwww','..wwww','..wwww','...www','...www','....ww','....ww'].map(r=>r.replace(/a/g,'w')),L:{w:['w','s','d']},x:X+15,y:Y+10,ol:1});
- for(const x of[X+11,X+16])b.push({g:['D.D','DDD'],L:{D:'D'},x,y:Y+25,no:1});
- const hx=X+1+(dn?-2:0),hy=Y+1+(dn?4:up?-1:0);
- b.push({g:up||hb?['.yy.......','yyyy..y...','..yyy.yy..','...yyyyyy.','....yyyyy.','.....yyy..']:dn?[]:[],L:{y:['h','y','Y']},x:hx+3,y:hy-5,ol:1});
- if(dn)b.push({g:['yy.......','.yyy.....','..yyyy...','...yyyyy.'],L:{y:['h','y','Y']},x:hx-4,y:hy-1,ol:1});
- if(!hb&&!up)b.push({g:['...yy','.yyy.','yyy..'],L:{y:['h','y','Y']},x:hx+7,y:hy-2,ol:1});
- b.push({g:pkO(13,12,'w'),L:{w:['w','w','s']},x:hx,y:hy,d2:1,ol:1});
- b.push({g:['jjjj','j..j','jjjj'],L:{j:'j'},x:hx+2,y:hy+3,no:1});b.push({g:bl?['..','kk']:['wk','kk'],L:{k:'k',w:'w'},x:hx+3,y:hy+4,no:1});
- b.push({g:['..DDD','.dDDDD','dDDDD.','DDDD..','.DD...','..D...'],L:{D:'D',d:'d'},x:hx-4,y:hy+5,ol:1});b.push({g:['pp'],L:{p:'p'},x:hx+5,y:hy+8,no:1});
- if(dn&&fr%2)for(const[i,j]of[[-4,-3],[-6,2],[14,-4]])b.push({g:['w'],L:{w:'h'},x:hx+i,y:hy+j,no:1});
+ckt:{v:2,L:4,f(b,t){const hb=t>1.4&&t<3.4,ph=hb?Math.floor(t*6)%2:0,k=hb?(ph?'zckG':'zckU'):t>1.1&&t<1.4||t>=3.4&&t<3.7?'zckU':'zckS';
+ PZB.pkBr(b,30,-2);b.push({sp:k,x:34,y:59+(hb&&ph?1:0)});
+ if(hb&&ph)for(const[i,j]of[[6,10],[3,16],[30,8]])b.push({g:['w'],L:{w:'h'},x:i,y:j,no:1});
 }},
-lori:{v:2,L:4,f(b,t){const sq=t>1.5&&t<3.1,fr=Math.floor(t*8),pr=t<1.2&&t>.5;PZB.pkBr(b,26,2);
- const bird=(x,y,f,wu,hop,bl)=>{const P=[];y-=hop;P.push({g:['gg','ggg','.ggg','..gg','..ggg','...gg'],L:{g:['g','G','H']},x:x+11,y:y+13,ol:1});P.push({g:pkO(11,13,'g'),L:{g:['l','g','G']},x:x+4,y:y+5,d2:1,ol:1});P.push({g:pkO(6,6,'o'),L:{o:['y','o','r']},x:x+4,y:y+9,no:1});P.push({g:['bbb','.bb'],L:{b:'b'},x:x+6,y:y+15,no:1});
-  P.push({g:wu?['..gg','.ggg','gggg','ggg.','gg..']:pkO(6,9,'g'),L:{g:['l','g','H']},x:x+(wu?10:9),y:y+(wu?0:7),ol:1});
-  P.push({g:pkO(9,8,'B'),L:{B:['b','B','V']},x:x+1,y:y,d2:1,ol:1});P.push({g:['kk','kw'].map(r=>r),L:{k:'k',w:bl?'k':'o'},x:x+3,y:y+3,no:1});P.push({g:['rr','rrr','Rr.'],L:{r:'r',R:'R'},x:x-1,y:y+4,ol:1});
-  P.push({g:['D.D'],L:{D:'D'},x:x+6,y:y+18,no:1});return f?P.map(p=>Object.assign({},p,{g:p.g.map(r=>[...r].reverse().join('')),x:2*x+15-p.x-Math.max(...p.g.map(r=>r.length))})):P;};
- const h1=sq&&fr%2?2:0,h2=sq&&fr%2===0?2:0;b.push(...bird(sq?10:8,8,1,sq&&fr%2===0,h1,t>3.5&&t<3.62));b.push(...bird(sq?22:26,10,0,sq&&fr%2,h2,t>2.2&&t<2.32&&!sq));
- if(pr)b.push({g:['k'],L:{k:'k'},x:12,y:15,no:1});if(sq){const u=(t-1.5)/1.6;b.push({g:['.g','gg','g.'],L:{g:['l','g','G']},x:20+Math.round(Math.sin(u*9)*3),y:4+Math.round(u*14),no:1});}
+lori:{v:2,L:4,f(b,t){const sq=t>1.5&&t<3.1,fr=Math.floor(t*8),bo=Math.floor(t*2)%4;PZB.pkBr(b,26,2);
+ b.push({sp:sq?(fr%2?'zloQ1':'zloQ0'):bo===1?'zloB':'zloS',x:sq?30:24,y:53,fl:1});b.push({sp:sq?(fr%2?'zloQ0':'zloQ1'):bo===3?'zloB':'zloS',x:sq?62:68,y:55});
+ if(sq){const u=(t-1.5)/1.6;b.push({g:['.g','gg','g.'],L:{g:['l','g','G']},x:23+Math.round(Math.sin(u*9)*3),y:2+Math.round(u*14),no:1});}
 }},
-falc:{v:2,L:4,f(b,t){const lk=t>.8&&t<1.8,ro=t>2.2&&t<2.9,wo=t>2.4&&t<2.8,bl=t>3.3&&t<3.42,X=13,Y=4+(ro?1:0);
+falc:{v:2,L:4,f(b,t){const ro=t>2.2&&t<2.9,bl=t>.9&&t<1.02||t>3.3&&t<3.42;
  b.push({g:['....dddddddddddddddddddddddddd....','..dddddddddddddddddddddddddddddd..','dddddddddddddddddddddddddddddddddd'].concat(Array(5).fill('d'.repeat(34))),L:{d:['s','d','D']},x:7,y:28,d2:1});
- b.push({g:['UU','UUU','.UUU','.UUU','..UU'],L:{U:['u','U','x']},x:X+15,y:Y+20,ol:1});
- b.push({g:pkO(12,19,'c'),L:{c:['c','f','F']},x:X+5,y:Y+7,d2:1,ol:1});for(let j=0;j<6;j++)b.push({g:j%2?['D.D.D']:['.D.D.'],L:{D:'D'},x:X+7,y:Y+12+j*2,no:1});
- b.push({g:wo?['..UUUU','.UUUUUU','UUUUUUUU','UUUUUUU.','UUUUUU..','.UUUU...']:['.UUU.','UUUUU','UUUUUU','UUUUUU','UUUUUU','UUUUUU','.UUUUU','.UUUUU','.UUUUU','..UUUU','..UUUU','..UUUU','...UUU','...UUU','....UU','....UU','.....U','.....U'],L:{U:['u','U','x']},x:X+(wo?14:12),y:Y+(wo?5:8),ol:1});
- for(const x of[X+8,X+12])b.push({g:['y.y','yyy'],L:{y:'y'},x,y:27,no:1});
- const hx=X+3+(lk?-1:0),hy=Y;b.push({g:pkO(12,11,'D'),L:{D:['U','D','x']},x:hx,y:hy,d2:1,ol:1});b.push({g:['ww','www','ww.'],L:{w:'w'},x:hx+2,y:hy+7,no:1});b.push({g:['xx','xx','xx','.x'],L:{x:'x'},x:hx+5,y:hy+6,no:1});
- b.push({g:['yyy','y.y','yyy'],L:{y:'y'},x:hx+2,y:hy+3,no:1});b.push({g:[bl?'k':'k'],L:{k:bl?'y':'k'},x:hx+3,y:hy+4,no:1});
- b.push({g:['.yy','yDD','.Dk'],L:{y:'y',D:'D',k:'k'},x:hx-2,y:hy+4,ol:1});
+ b.push({sp:bl?'zfaSb':'zfaS',x:50,y:57+(ro&&Math.floor(t*8)%2?1:0)});
 }},
-curr:{v:2,L:4,f(b,t){const ca=t>1.6&&t<3.2,op=ca&&Math.floor(t*8)%2,bl=t>.9&&t<1.02||t>3.6&&t<3.72,X=12,Y=4-(ca?1:0);
+curr:{v:2,L:4,f(b,t){const ca=t>1.6&&t<3.2,op=ca&&Math.floor(t*8)%2,bl=t>.9&&t<1.02||t>3.6&&t<3.72;
  b.push({g:Array(12).fill('eeeeee'),L:{e:['E','e','N']},x:21,y:24,d2:1});b.push({g:['eeeeeeeeee'],L:{e:['E','e','N']},x:19,y:23,ol:1});
- b.push({g:['xx','xxx','.xxx','.xww','..ww','..xw'],L:{x:['D','x','k'],w:'w'},x:X+18,y:Y+16,ol:1});
- b.push({g:pkO(14,17,'x'),L:{x:['D','x','k']},x:X+7,y:Y+6,d2:1,ol:1});b.push({g:pkO(8,13,'x'),L:{x:['D','x','k']},x:X+13,y:Y+8,ol:1});b.push({g:['ww','ww'],L:{w:'w'},x:X+15,y:Y+14,no:1});
- for(const x of[X+10,X+14])b.push({g:['D.D','DDD'],L:{D:'D'},x,y:21,no:1});
- const hx=X+3,hy=Y;b.push({g:pkO(12,11,'x'),L:{x:['D','x','k']},x:hx,y:hy,d2:1,ol:1});b.push({g:['yy','yk'],L:{y:'y',k:'k'},x:hx+3,y:hy+3,no:1});if(bl)b.push({g:['xx','xx'],L:{x:'x'},x:hx+3,y:hy+3,no:1});
- b.push({g:op?['...kkkk','kkkkkkk','.......','...kkkk','..kkkkk']:['....kkk','.kkkkkk','kkkkkkk','..kkkkk'],L:{k:'k'},x:hx-6,y:hy+(op?2:3),ol:1});b.push({g:['ddd'],L:{d:'D'},x:hx-3,y:hy+(op?3:4),no:1});
- if(ca){const u=(t-1.6)%.5/.5;for(let k=0;k<3;k++){const r=3+((u+k/3)%1)*12;for(let a=-2;a<=2;a++){const x=Math.round(hx-6-Math.cos(a*.35)*r),y=Math.round(hy+4+Math.sin(a*.35)*r);if(x>=0)b.push({g:['w'],L:{w:'w'},x,y,no:1});}}}
+ b.push({sp:op?'zcuC':bl?'zcuBl':'zcuS',x:48,y:46-(ca?1:0)});
+ if(ca){const u=(t-1.6)%.5/.5;for(let k=0;k<3;k++){const r=3+((u+k/3)%1)*12;for(let a=-2;a<=2;a++){const x=Math.round(15-Math.cos(a*.35)*r),y=Math.round(9+Math.sin(a*.35)*r);if(x>=0)b.push({g:['w'],L:{w:'w'},x,y,no:1});}}}
 }},
-whip:{v:2,L:4,f(b,t){const up=t>.8&&t<3.4,cr=t>1.9&&t<2.3,fr=Math.floor(t*12),Y=up?(t<1?Math.round((1-(t-.8)/.2)*8):t>3.2?Math.round((t-3.2)/.2*8):0):8,X=14;
- const fern=(x,y,f)=>{const g=['......g......','.....gG...g..','..g.gGg..gG..','..gGgG..gG...','g..gGGgGG..g.','gG..gGGG..gG.','.gGgGGGGgGG..','..gGGGGGGG...'];b.push({g:f?pkR(g):g,L:{g:'g',G:'H'},x,y,no:1});};
- fern(0,22,0);fern(34,21,1);b.push({g:['G'.repeat(48),'G'.repeat(48)].concat(Array(4).fill('H'.repeat(48))),L:{G:'G',H:'H'},x:0,y:30,no:1});
- b.push({g:cr?['........gg','......ggg.','....gggg..','..gggg....','gggg......']:['ggg.......','gggggg....','.ggggggggg','....gggggg'],L:{g:['g','G','H']},x:X+16,y:Y+(cr?5:12),ol:1});
- b.push({g:pkO(16,11,'g'),L:{g:['g','G','H']},x:X+5,y:Y+10,d2:1,ol:1});b.push({g:['.H..H.','..H..H','...H..'],L:{H:'H'},x:X+12,y:Y+14,no:1});
- const hx=X+1,hy=Y+2;b.push({g:['..x..','.xxx.','xxxxx'],L:{x:'x'},x:hx+4,y:hy-3,ol:1});b.push({g:pkO(11,10,'x'),L:{x:['D','x','k']},x:hx,y:hy,d2:1,ol:1});b.push({g:['ww','www','.ww'],L:{w:'w'},x:hx+5,y:hy+5,no:1});b.push({g:['wk','kk'],L:{w:'w',k:'k'},x:hx+3,y:hy+3,no:1});
- b.push({g:cr?['kk..','.k..','....','.k..','kk..']:['kkk.','..kk'],L:{k:'k'},x:hx-3,y:hy+(cr?3:5),ol:1});
- fern(8,24,0);fern(24,25,1);
- if(cr)for(let x=0;x<14;x++)b.push({g:['w'],L:{w:'w'},x:hx-4-x*1,y:hy+4+Math.round(Math.sin(x*1.3+fr)*2),no:1});
+whip:{v:2,L:4,f(b,t){const up=t>.8&&t<3.4,cr=t>1.9&&t<2.3,fr=Math.floor(t*12),Y=up?(t<1?Math.round((1-(t-.8)/.2)*8):t>3.2?Math.round((t-3.2)/.2*8):0):8,sw=Math.floor(t*2)%2;
+ b.push({g:['G'.repeat(48),'G'.repeat(48)].concat(Array(4).fill('H'.repeat(48))),L:{G:'G',H:'H'},x:0,y:30,no:1});
+ b.push({sp:'zwpFern1',x:-18,y:44,tl:1});
+ b.push({sp:cr?'zwpC':'zwpU',x:44,y:60+Y*2});
+ b.push({sp:sw?'zwpFern1':'zwpFern',x:40,y:47,tl:1});
+ if(cr)for(let x=0;x<13;x++)b.push({g:['w'],L:{w:'w'},x:14-x,y:15+Y+Math.round(Math.sin(x*1.3+fr)*2),no:1});
 }},
-bmin:{v:2,L:4,f(b,t){const sg=t>1.4&&t<2.7,op=sg&&Math.floor(t*8)%2,hop=t>3.1&&t<3.4?2:0,hx0=t>3.25?2:0,bl=t>.7&&t<.82,X=14+hx0,Y=8-hop;
- PZB.pkBr(b,27,-3);b.push({g:['....kk..','...kyyk.','..kyhyYk','..kyhyYk','.kyhyyyYk','.kkkkkkkk','....kYk..'],L:{k:'k',y:'y',h:'h',Y:'Y'},x:38,y:4+(sg&&Math.floor(t*8)%2?1:0),no:1});b.push({g:['N','N','N','N'],L:{N:'N'},x:42,y:0,no:1});
- b.push({g:['gg','ggg','.ggg','..gg'],L:{g:['g','G','H']},x:X+13,y:Y+12,ol:1});b.push({g:pkO(13,12,'g'),L:{g:['l','g','G']},x:X+3,y:Y+5,d2:1,ol:1});b.push({g:['aaa..','aaaa.','aaaaa','.aaaa','..aaa','...aa'].map(r=>r.replace(/a/g,'g')),L:{g:['l','g','G']},x:X+9,y:Y+7,ol:1});
- for(const x of[X+6,X+9])b.push({g:['D.D','DDD'],L:{D:'D'},x,y:Y+16,no:1});
- const hx=X,hy=Y;b.push({g:pkO(10,9,'l'),L:{l:['h','l','g']},x:hx,y:hy,d2:1,ol:1});b.push({g:['AA','A.'],L:{A:'A'},x:hx+6,y:hy+3,no:1});b.push({g:bl?['..','kk']:['wk','kk'],L:{w:'w',k:'k'},x:hx+3,y:hy+3,no:1});b.push({g:['kk'],L:{k:'k'},x:hx+1,y:hy+4,no:1});
- b.push({g:op?['yy.','...','yy.']:['yyy','.yy'],L:{y:'y'},x:hx-3,y:hy+(op?3:4),ol:1});
- if(sg){const u=(t-1.4)/1.3;for(let k=0;k<2;k++){const v=(u*2+k*.5)%1,x=Math.round(hx-4-v*4+k*2),y=Math.round(hy-1-v*8);if(y>=0)b.push({g:['.kk','.k.','kk.','kk.'],L:{k:'k'},x,y,no:1});}}
+bmin:{v:2,L:4,f(b,t){const sg=t>1.4&&t<2.7,op=sg&&Math.floor(t*8)%2,hop=t>3.1&&t<3.4?4:0,hx0=t>3.25?4:0;
+ PZB.pkBr(b,27,-3);b.push({g:['N','N','N','N'],L:{N:'N'},x:42,y:0,no:1});b.push({sp:'zbmBell',x:76+(sg&&Math.floor(t*8)%2?1:0),y:7,tl:1});
+ b.push({sp:op?'zbmC':'zbmS',x:32+hx0,y:52-hop});
+ if(sg){const u=(t-1.4)/1.3;for(let k=0;k<2;k++){const v=(u*2+k*.5)%1,x=Math.round(10-v*4+k*2),y=Math.round(13-v*8);if(y>=0)b.push({g:['.kk','.k.','kk.','kk.'],L:{k:'k'},x,y,no:1});}}
 }}
 };

@@ -6,6 +6,10 @@ Moved out of CLAUDE.md on 7 Dec 2026. Read before any scene, boss, jar art or ic
 
 Art never gets cut off to fit a grid: if a piece does not fit, make its grid bigger. The game is pixel art but does not hold to a fixed number of pixels per grid cell: a 16x16 piece can become 32x32 drawn at half size for a cooler, more extravagant look (a skin, a hard award's reward). Leave room for the outline and for anything that moves past the piece's box (bubbles, flames, bounces): the player sprites render with a margin of `PLM` cells for this. Check edges on a contact sheet: nothing may touch a canvas edge.
 
+## Bird portraits on half cells (v1.169.1, the user, 10 Dec)
+
+The user rejected the first bird portraits (ovals and small grids: shell-shaped wings, a purple currawong) and sent photos of each bird and a quokka. The skill tree portraits of the six birds are now sprites on half cells: `z`-prefixed `FXD` grids in `fx.js` with their own palettes (`FXDP`, four shades a material, photo colours) and foot anchors (`FXDA`), placed in `PZB` as `{sp, x, y, fl, tl}` parts on a 96x72 grid; `pkRen2` in `pets.js` draws grid parts (branches, rock, post, ground) through `pkRen` and gives each sprite a second outline ring so its edge matches. The sprites were built with a scratchpad tool (shapes rasterised at 4x and thresholded, per-part shading from the upper left with a dithered band, internal feather lines, a 1px outline, bezier quills for crests, tails and fanned wing feathers), checked at 8 to 10x against the photos. Rebuild the tool if a bird needs redrawing. The jar sprites were redrawn the same way but the user wanted only the portraits changed: the jar keeps the v1.169 sprites. The quokka (batch 2b) gets the same treatment from the user's photo.
+
 ## Animation standard and handover (27 Nov 2026, v1.89: read this before touching any animation)
 
 The user should never have to explain this again. Everything below is their bar, set over v1.75 to v1.89.
