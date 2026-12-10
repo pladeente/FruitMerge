@@ -1189,20 +1189,18 @@ wpP:`
 kxwxxk
 kxxxxk`,
 wpFern:`
-.......g..........
-......gG...g......
-..g..gGg..gG......
-..gG.gG..gG...g...
-...gGgG.gG...gG...
-g...gGGgG...gG..g.
-gG...gGG...gG..gG.
-.gG..gGG..gGg.gG..
-..gGGgGGgGGg.gG...
-...gGGGGGGGggG....
-....gGGGGGGGG.....
-.....kGGGGGGk.....
-......kHHHHk......
-.......kkkk.......`,
+..k.....kkkkk.....k.
+.klk...klllggk...kgk
+.kglkkklggggGkkkkgk.
+..kgllgklgggGklggGk.
+.klggggkgGGGklgggGk.
+klgggGGgkGGklggggGGk
+kggGgGGGgkGlgggggGGk
+kgGGGGHGGGGggggGGGHk
+kgGGGHHHGGGgGGGGHHHk
+.kGGHHHHHGGGGGHHHHk.
+..kHHHHHHHHHHHHHHk..
+...kkkkkkkkkkkkkk...`,
 bmS:`
 ...kkkk...
 ..klllgk..
@@ -1261,11 +1259,11 @@ ckFS:`
 .kwwwkDkwwsk.
 .kwwkDDDkwsk.
 ..kwwkDkwsk..
-..kwwwkwwssk.
-.kwwwwwwwwssk
-.kswwwwwwwssk
-.ksswwwwwsssk
-.kssswwwssssk
+..kwwwkwwsk..
+.kwwwwwwwssk.
+.kswwwwwwssk.
+.ksswwwwsssk.
+.kssswwssssk.
 ..ksssssssk..
 ...kkDkDkk...
 ....D...D....`,
@@ -1281,11 +1279,11 @@ ckFU:`
 .kwwwkDkwwsk.
 .kwwkDDDkwsk.
 ..kwwkDkwsk..
-..kwwwkwwssk.
-.kwwwwwwwwssk
-.kswwwwwwwssk
-.ksswwwwwsssk
-.kssswwwssssk
+..kwwwkwwsk..
+.kwwwwwwwssk.
+.kswwwwwwssk.
+.ksswwwwsssk.
+.kssswwssssk.
 ..ksssssssk..
 ...kkDkDkk...
 ....D...D....`,
@@ -1299,11 +1297,11 @@ ckFG:`
 ..kwwwwwwwk..
 .kwkiwwwikwk.
 .kwwwkDkwwsk.
-.kwwkDDDkwssk
+.kwwkDDDkwsk.
 kwwwwkDkwwssk
 kswwwwkwwwssk
 ksswwwwwwsssk
-.kssswwwssssk
+.ksssswwsssk.
 ..ksssssssk..
 ...kkDkDkk...
 ....D...D....`,
@@ -1361,13 +1359,13 @@ kGgglggGk
 ..kkgkk..
 ..D.g.D..`,
 wpF:`
-....k....
-...kxk...
-..kxxxk..
-.kxDxDxk.
-kwxxDxxwk
-kwwxxxwwk
-kxxxxxxxk`
+....k.....
+...kxk....
+...kxxk...
+..kxxxxk..
+.kxwxxxxk.
+kkkwwxxxGk
+.k.kwxxGGG`
 });
 /* v1.169.1 the birds skill tree portraits, redrawn on half cells from the user photos (10 Dec): z-prefixed sprites with their own palettes (FXDP) and foot anchors (FXDA), composed by pzDraw in pets.js at twice the portrait grid */
 const FXBP={ck:{"K":"#2b2440","W":"#ffffff","w":"#eceef6","v":"#c6c8dc","V":"#8f91ac","a":"#fff7a8","y":"#ffd93b","Y":"#e3a400","z":"#9c6400","b":"#7d808f","B":"#4b4d5b","n":"#2a2b35","e":"#100e18","r":"#e2f3ff","R":"#9dc6e6","f":"#a3a1ad","F":"#6f6d79","g":"#46444f","u":"#fff3c0","U":"#f0dc8a"},lo:{"K":"#1e1838","h":"#7c8cff","b":"#4a5ae6","B":"#2f3ab4","n":"#1c2278","l":"#e8ff7a","L":"#b6e02c","M":"#7da80f","y":"#ffe45c","o":"#ff9a1f","r":"#ff4a26","R":"#c2201a","q":"#86131a","g":"#8ee85a","G":"#45c23a","j":"#23922e","J":"#11611f","a":"#ff7a3a","A":"#d8361e","e":"#1a0f10","E":"#ff5a20","w":"#ffffff","f":"#9ea0b0","F":"#666878"},fa:{"K":"#1b1a2a","s":"#a9b6cc","S":"#7d8ca6","t":"#56647e","T":"#3a4560","h":"#3a3f52","H":"#24283a","w":"#ffffff","c":"#f4ecdc","C":"#ddd0b8","d":"#b8a88c","x":"#5a5466","y":"#ffe066","Y":"#e8a400","e":"#0f0d16","b":"#3c3a4a"},cu:{"K":"#08070c","a":"#5a5966","b":"#3b3a46","c":"#26252f","d":"#17161d","w":"#ffffff","W":"#d6d6e0","y":"#ffd21f","Y":"#c98a00","e":"#08070c","g":"#6c6b78","G":"#4a4955","r":"#c23a4a"},wp:{"K":"#0b0a10","a":"#4a4858","b":"#2c2b36","c":"#1b1a22","d":"#100f15","w":"#ffffff","W":"#d8dae2","o":"#a3b154","O":"#7d8c34","p":"#5d6a24","P":"#3d4716","m":"#8f9178","M":"#6c6e58","e":"#08070c","g":"#5c5b68","G":"#3c3b48","f":"#9be35a","F":"#5fbf3a","h":"#2f8a2a","H":"#1b5a1e","n":"#6e4420"},bm:{"K":"#1a1a10","l":"#d8e46a","o":"#b4c23e","O":"#8a9a26","p":"#5f6c16","P":"#3e470c","s":"#8c8e9c","S":"#62646f","t":"#454652","T":"#2c2d36","a":"#ffc23a","A":"#f08a10","e":"#0c0b10","k":"#141418","w":"#ffffff","y":"#fff3a0","Y":"#ffd23b","z":"#e09a00","Z":"#9a6000","n":"#6e4420","N":"#4a2c12"},qk:{"B":"#857670","C":"#bca282","E":"#cc8050","G":"#62902e","J":"#463c38","K":"#2a1a14","N":"#5c5868","P":"#1c1414","Q":"#382c28","S":"#584640","T":"#c25a70","b":"#a8988e","c":"#dcc4a2","d":"#664e44","e":"#f0b080","f":"#b4947a","g":"#a6d05a","h":"#d8b898","j":"#655852","k":"#100c10","m":"#8e705e","n":"#1c1820","p":"#6a5650","q":"#4e3e3a","r":"#94532e","t":"#f48ca0","w":"#ffffff","y":"#e8dc8a"}};
@@ -2673,7 +2671,7 @@ FXS.curr={tick(s,g,dt,A){const P=g.P;s.x=fxRX('curr',.88,14,g);s.y=fxRim(g)-7*P;
  hit(s,o,A,g){if(s.x!=null)A.add({k:'star',x:s.x,y:s.y-15*g.P,T:.45,col:'y'});}};
 FXS.whip={tick(s,g,dt,A){const P=g.P;s.x=fxRX('whip',.7,18,g);s.y=fxRim(g);s.ft=(s.ft||0)+dt;if(s.up>0)s.up-=dt;if(s.cr>0)s.cr-=dt;if(s.pk==null||(s.pk-=dt)<=0)s.pk=3+Math.random()*4;if((s.l.t||0)>0)s.up=Math.max(s.up||0,.1);},
  back(c,g,s,t){},
- front(c,g,s,t){if(s.x==null)return;const P=g.P,up=s.up>0,sw=fst(t,2)%2?P:0;if(up){const cr=s.cr>0&&fst(t,10)%2;fxS(c,cr?'wpC':'wpU',s.x,s.y-9*P,P,{a:s.p});}else{const pe=s.pk<1.2;if(pe)fxS(c,'wpF',s.x-2*P,s.y-10*P+(s.pk<.3||s.pk>.9?2*P:0),P,{a:s.p});}fxS(c,'wpFern',s.x,s.y,P,{a:s.p});},
+ front(c,g,s,t){if(s.x==null)return;const P=g.P,up=s.up>0,sw=fst(t,2)%2?P:0;if(up){const cr=s.cr>0&&fst(t,10)%2;fxS(c,cr?'wpC':'wpU',s.x,s.y-10*P,P,{a:s.p});}else{const pe=s.pk<1.2;if(pe)fxS(c,'wpF',s.x-2*P,s.y-12*P+(s.pk<.3||s.pk>.9?3*P:0),P,{a:s.p});}fxS(c,'wpFern',s.x,s.y,P,{a:s.p});},
  ev(s,n,o,A,g){if(n!=='whip'||!s.l.p)return;s.up=(o.t||2)+.2;s.cr=.5;const P=g.P,y0=g.top+6*P,x0=s.x||g.R,x1=g.L-6*P;A.add({k:'fn',x:x0,y:y0,T:.35,fa:.4,ly:2,d:(c,q,g)=>{const P=g.P,n=Math.ceil(Math.abs(x0-x1)/P/2);for(let i=0;i<=n;i++){const u=i/n,x=x0+(x1-x0)*u,y=y0+Math.sin(u*Math.PI*3+q.t*30)*6*P*(1-u)+(i%2?P:0);fxR(c,x,y,P,'w',2,1);if(i%5===0)fxR(c,x,y+P,P,'s');}}});for(let k=0;k<6;k++)A.add({k:'star',x:x1+Math.random()*(x0-x1),y:y0+(Math.random()-.5)*8*P,T:.35,col:'w'});},
  hit(s,o,A,g){if(s.x!=null&&s.up>0)A.add({k:'star',x:s.x,y:s.y-20*g.P,T:.4,col:'g'});}};
 FXS.bmin={pk(s){const gl=(s.l.g||[]).filter(q=>q.f&&!q.f.dead),fv=gl.filter(q=>q.fav&&(!s.tg||q.f!==s.tg.f)),o=gl.filter(q=>!s.tg||q.f!==s.tg.f),a=fv.length&&Math.random()<.7?fv:o;return a.length?a[Math.floor(Math.random()*a.length)]:null;},
@@ -2695,7 +2693,7 @@ qoF:`
 ...KhkhhfkmK....
 ...KhhhffmmK....
 ...KffnnnmdK....
-...KffKtKmdK....
+...KffdtdmdK....
 ..KfffmmmmddK...
 .KffhhhhhmmddK..
 .KfqqhhhqqmddK..
@@ -2713,7 +2711,7 @@ qoFB:`
 ...KhmhhfdmK....
 ...KhhhffmmK....
 ...KffnnnmdK....
-...KffKtKmdK....
+...KffdtdmdK....
 ..KfffmmmmddK...
 .KffhhhhhmmddK..
 .KfqqhhhqqmddK..
@@ -2746,10 +2744,10 @@ qoFG:`
 ..KheEKKKEemK...
 ..KeEhhhhfEmK...
 ...KhhhhhffK....
-...KkkkKkkkK....
-...KhhhffmmK....
+...KhwkKwkmK....
+...KhkkfkkmK....
 ...KffnnnmdK....
-...KffKtKmdK....
+...KffdtdmdK....
 ..KfffmmmmddK...
 .KffhhhhhmmddK..
 .KfqqhhhqqmddK..
@@ -2805,8 +2803,8 @@ qoSG:`
 ..............KeEK....
 ........KKK..KEhhhK...
 ......KKfffKKKhhhhfK..
-.....KffffffffKkkkffK.
-....KfffffffffmhhhfnK.
+.....KfffffffKKwkkffK.
+....KfffffffffmkkhfnK.
 ....KffffffffmmmhfdtK.
 ....KfffffffmmmmdKK...
 ...KfffffffmmmmdqK....
@@ -2991,6 +2989,7 @@ zqoC:`
 .KKKKKKKKKpqqqqqQQKBbcCCjjjKQQqqqqqpK......
 .........KKKKKKKKKK........KKKKKKKKKK......`});
 Object.assign(FXDP,{qoF:FXBP.qk,qoFB:FXBP.qk,qoFH:FXBP.qk,qoFG:FXBP.qk,qoS0:FXBP.qk,qoS1:FXBP.qk,qoSB:FXBP.qk,qoSG:FXBP.qk,zqoS:FXBP.qk,zqoE:FXBP.qk,zqoB:FXBP.qk,zqoC:FXBP.qk});
+{const o=Object.assign({},FXP,{G:'#5d6a24',g:'#8f9a3c'});Object.assign(FXDP,{wpU:o,wpC:o,wpF:o});} /* v1.170.1 the jar whipbird in olive, so it reads against its fern clump (the user: the old fern looked like kelp and cut its head) */
 Object.assign(FXDA,{zqoS:[0.5,0.98],zqoE:[0.5,0.98],zqoB:[0.5,0.98],zqoC:[0.5,0.98]});
 /* FXS.qok: the quokka hops along the jar floor to its new patch (side frames at 8 fps, a small bounce), sits front-on there, blinks, now and then turns to look about, and on 'qok' (a merge in its patch) does a happy hop with a star (a white camera flash with Selfie). back(): its patch is a warm dithered strip on the jar floor with a grass tuft at each end, brighter just after a merge */
 FXS.qok={tick(s,g,dt,A){for(const k of['hp','bl','lk'])if(s[k]>0)s[k]-=dt;if((s.bt=(s.bt==null?2:s.bt)-dt)<=0){s.bt=2.4+Math.random()*2.6;s.bl=.15;}if(!s.l.mv&&!(s.hp>0)&&(s.lt=(s.lt==null?5:s.lt)-dt)<=0){s.lt=5+Math.random()*5;s.lk=1.3;s.ld=Math.random()<.5?-1:1;}},
