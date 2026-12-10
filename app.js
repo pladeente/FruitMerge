@@ -16,7 +16,7 @@ const AVC={};function avBuild(){let css='.av{display:inline-block;flex:none;widt
 avBuild();const avH=(id,sz)=>`<i class="av av-${AVD[id]?id:'0'}"${sz?` style="width:${sz}px;height:${sz}px"`:''}></i>`,myAv=()=>LK.pf?LK.pf.id:'0';
 function cosIcons(){const keep={...LK};let css='[class*="px-cos_"]{image-rendering:auto}';
  for(const k in COS)for(const id of ['0',...Object.keys(COS[k])]){const cv=document.createElement('canvas');cv.width=cv.height=96;const c=cv.getContext('2d');LK[k]=COS[k][id];
-  if(k==='pf'){c.fillStyle=AVD[id].bg;rr(c,6,6,84,84,16);c.fill();c.imageSmoothingEnabled=false;c.drawImage(AVC[id][0],12,12,72,72);}else if(k==='jk')drawJar(c,16,80,20,86,4.9);else if(k==='bg')drawBg(c,96,96,2,60,.55);else if(k==='fs'){skinBuild();drawFruit(c,48,48,40,5);}else if(k==='pl'){const P=PLS[id==='0'?'':id]||PLS[''],z=Math.floor(84/Math.max(P.w,P.h)),cv2=mpCh(0,4,id==='0'?'':id);c.imageSmoothingEnabled=false;c.drawImage(cv2,48-cv2.width*z/2,90-(P.h+PLM)*z,cv2.width*z,cv2.height*z);}
+  if(k==='pf'){c.fillStyle=AVD[id].bg;rr(c,6,6,84,84,16);c.fill();c.imageSmoothingEnabled=false;c.drawImage(AVC[id][0],12,12,72,72);}else if(k==='jk')drawJar(c,16,80,20,86,4.9);else if(k==='bg')drawBg(c,96,96,2,60,.55);else if(k==='fs'){skinBuild();drawFruit(c,48,48,40,5);}else if(k==='pl'){const P=PLS[id==='0'?'':id]||PLS[''],z=Math.floor(84/Math.max(P.w,P.h)),cv2=mpCh(0,4,id==='0'?'':id);c.imageSmoothingEnabled=false;const zf=z/(P.z||1);c.drawImage(cv2,48-cv2.width*zf/2,90-(P.h+PLM)*z,cv2.width*zf,cv2.height*zf);}
   else{c.fillStyle=c.strokeStyle={0:'#2a1a3a',chip:'#1f9c90',mar:'#fb8500',wood:'#a9713a'}[id];c.lineWidth=7;c.lineJoin='round';c.beginPath();c.ellipse(30,70,13,10,-.3,0,7);c.ellipse(66,60,13,10,-.3,0,7);c.fill();c.beginPath();c.moveTo(40,68);c.lineTo(40,24);c.lineTo(76,16);c.lineTo(76,58);c.stroke();}
   LK[k]=keep[k];PXC['cos_'+k+'_'+id]=cv;try{css+=`.px-cos_${k}_${id}{background-image:url(${cv.toDataURL()})}`;}catch(e){}}
  skinBuild();let st=document.getElementById('coscss');if(!st){st=document.createElement('style');st.id='coscss';document.head.appendChild(st);}st.textContent=css;}
@@ -131,6 +131,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.168',d:'10 Dec 2026',t:'Fancy players',i:['Usurper, Tiny Reaper, Golden Cherry and The Watermelon are redrawn in finer detail.']},
  {v:'1.167.1',d:'10 Dec 2026',t:'Players fix',i:['Players on the depth map are no longer cut off at the edges.']},
  {v:'1.167',d:'10 Dec 2026',t:'More players',i:['15 more Players for the depth map: Pineapple Punk, Peach, Grumpy Rock, Ghost Cherry, Bee Cherry, Cherry in a Box, Speedster, Munky, MC Cherry, Deep Diver, Little Devil, Usurper, Tiny Reaper, Golden Cherry and The Watermelon.','A new award: Costume Party.']},
  {v:'1.166',d:'10 Dec 2026',t:'Players',i:['New look: Players. Pick who walks the depth map in Looks.','Cool Cherry, Orange, Sour Lemon, Strawberry Kid and Grape Gang, each opened by an award. You may have some already.']},

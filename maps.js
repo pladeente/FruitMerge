@@ -205,38 +205,53 @@ const PLS={
   b.push({g:['a.','aa'],L:{a:['c','s','d']},x:3,y:2+d,ol:1},{g:['.a','aa'],L:{a:['c','s','d']},x:11,y:2+d,ol:1});b.push({g:['aa','a.'],L:{a:'w'},x:5,y:6+d,no:1});
   if(ck)b.push({g:['kk'],L:{k:'k'},x:5,y:9+d,no:1},{g:['kk'],L:{k:'k'},x:9,y:9+d,no:1},{g:['kkkk','kwwk','.kk.'],L:{k:'k',w:'q'},x:6,y:11+d,no:1});
   else{b.push({g:['k.','.k'],L:{k:'k'},x:5,y:7,no:1},{g:['.k','k.'],L:{k:'k'},x:9,y:7,no:1});plEy(b,6,9,8,!s&&i<2);b.push({g:['k....k','.kkkk.','.w....'],L:{k:'k',w:'w'},x:5,y:11,no:1});}plFt(b,s,5,9,15);}},
- /* Usurper: the Melon Queen's crown, too big and wonky, and a cape with an ermine collar; the crown slips over its eyes and it shoves it back */
- crown:{w:16,h:19,L:72,f(b,s,i){const sl=!s&&i>=40&&i<56,cy=sl?(i<42?1:i<52?3:-1):0;
-  const hm=s===1?'aaa.aaaaaa.aa.':s===2?'.aa.aaaaaa.aaa':'.aaaaaaaaaaaa.';b.push({g:[...Array(7).fill('.'+'a'.repeat(12)+'.'),...Array(2).fill('a'.repeat(14)),hm],L:{a:['P','V','x']},x:1,y:8,ol:1});
-  b.push({g:['aaaaaaaaaaaaaa'],L:{a:'w'},x:1,y:9,ol:1},{g:['..k...k....k..'],L:{k:'k'},x:1,y:9,no:1});
-  b.push({g:pkO(10,10,'a'),L:{a:['p','r','R']},x:3,y:7,d2:1,ol:1});b.push({g:['aa','a.'],L:{a:'w'},x:5,y:9,no:1});if(!(sl&&cy===3))plEy(b,6,9,11,!s&&i<2);b.push({g:['k..k','.kk.'],L:{k:'k'},x:6,y:14,no:1});
-  const C=['a....a....a','aa..aaa..aa','aaaaaaaaaaa','abaacacaaba','aaaaaaaaaaa'],T=[...Array(6)].map(()=>Array(11).fill('.'));C.forEach((r,y)=>[...r].forEach((c,x)=>{const yy=y+(x>6?1:0);if(c!=='.')T[yy][x]=c;}));
-  b.push({g:T.map(r=>r.join('')),L:{a:['h','y','Y'],b:'r',c:'b'},x:2,y:2+cy,ol:1});plFt(b,s,5,9,18);}},
- /* Tiny Reaper: a hooded cloak with the cherry's red face glowing eyes in the dark, a scythe; a glint runs along the blade as its eyes flare */
- reaper:{w:18,h:19,L:72,f(b,s,i){const sp=!s&&i>=40&&i<58,p=(i>>2)%4+(s||0),fla=sp&&i>=50;
-  b.push({g:Array(17).fill('a'),L:{a:['E','n','N']},x:16,y:1,ol:1});
-  const bl=[[16,1],[15,1],[14,1],[13,1],[12,1],[11,1],[10,2],[9,2],[8,3],[7,4]],gi=sp?(i-40)>>1:-9,BG=[...Array(5)].map(()=>Array(11).fill('.'));
-  for(const[x,y]of[[11,0],[12,0],[13,0],[14,0],[15,0],[16,0],[9,1],[10,1],[8,2],[7,3],[6,4]])BG[y][x-6]='s';bl.forEach(([x,y],k)=>BG[y][x-6]=k===gi||k===gi-1?'w':'d');
-  b.push({g:BG.map(r=>r.join('')),L:{s:'s',d:'d',w:'w'},x:6,y:0,ol:1});
-  const hem=[...Array(12)].map((_,x)=>(x+p)%4===0?'.':'a').join('');
-  b.push({g:['....aaaa....','..aaaaaaaa..','.aaaaaaaaaa.','.aaaaaaaaaa.',...Array(10).fill('a'.repeat(12)),'a'.repeat(12),hem],L:{a:['V','x','k']},x:2,y:3,d2:1,ol:1});
-  b.push({g:pkO(6,5,'a'),L:{a:'z'},x:5,y:6,no:1});const ey=fla?'h':(i>>2)%6?'y':'h';b.push({g:['a'],L:{a:ey},x:6,y:8,no:1},{g:['a'],L:{a:ey},x:9,y:8,no:1});
-  b.push({g:['aaa'],L:{a:'V'},x:13,y:11,ol:1});if(sp&&i>=54)b.push({g:['.a.','aaa','.a.'],L:{a:'w'},x:6,y:2,no:1});}},
- /* Golden Cherry: solid gold, a shine that sweeps across, sparkles around it and at its feet as it walks */
- gold:{w:14,h:17,L:72,f(b,s,i){const G={a:['h','Y','N']};b.push({g:['.a..','..a.','..a.','...a','...a'],L:G,x:6,y:0,ol:1});b.push({g:['.aaa.','aaaaa','..aaa'],L:{a:['h','y','Y']},x:8,y:0,ol:1});
-  const B=pkO(10,10,'a'),p=!s&&i>=30&&i<46?i-34:-99;b.push({g:B.map((r,y)=>[...r].map((c,x)=>c!=='a'?c:x-y===p?'w':x-y===p-1||x-y===p+1?'b':c).join('')),L:{a:['h','y','Y'],b:'h'},x:2,y:4,d2:1,ol:1});
-  b.push({g:['aa','a.'],L:{a:'w'},x:4,y:6,no:1});plEy(b,5,8,8,!s&&i<2);b.push({g:['kk'],L:{k:'N'},x:6,y:11,no:1});plFt(b,s,4,8,15,'Y');
-  const st=(x,y,k)=>b.push(k?{g:['.a.','aaa','.a.'],L:{a:'w'},x:x-1,y:y-1,no:1}:{g:['a'],L:{a:'h'},x,y,no:1});const q=(i>>2)%6;
-  if(q<2)st(12,3,q);else if(q===3||q===4)st(1,7,q-3);if(s)st(s===1?1:12,15,1);}},
- /* The Watermelon: the biggest, stripes that turn as it rolls down the path; it bounces and lands with a squash */
- melon:{w:20,h:17,L:72,nb:1,wi:1,f(b,s,i){const ph=s?i:0,bo=!s&&i>=40&&i<52?i-40:-1,[W,H,X,Y]=bo<0?[18,14,1,3]:bo<2?[20,12,0,5]:bo<6?[16,15,2,0]:bo<8?[16,15,2,1]:bo<10?[20,11,0,6]:[19,13,0,4];
-  const B=pkO(W,H,'a').map((r,y)=>[...r].map((c,x)=>{if(c!=='a')return c;const q=((x-(W>>1)+Math.round(ph*2)+[0,1,1,0][y%4])%5+5)%5;return q<2?'b':c;}).join(''));
-  b.push({g:B,L:{a:['l','g','G'],b:'G'},x:X,y:Y,d2:1,ol:1});const cx=X+(W>>1),fy=Y+Math.round(H*.4);b.push({g:['aa','a.'],L:{a:'w'},x:X+3,y:Y+2,no:1});
-  const sh=(!s&&i<2)||(bo>=0&&bo<2)||(bo>=8&&bo<10);for(const ex of[cx-4,cx+2])b.push(sh?{g:['kk'],L:{k:'k'},x:ex,y:fy+1,ol:1}:{g:['ww','kk'],L:{w:'w',k:'k'},x:ex,y:fy,ol:1});b.push({g:['k....k','.kkkk.'],L:{k:'k'},x:cx-3,y:fy+3,no:1});if(bo>=8&&bo<10)b.push({g:['a.a','...'],L:{a:'d'},x:X-1,y:Y+H-1,no:1},{g:['a.a'],L:{a:'d'},x:X+W-2,y:Y+H-1,no:1});}},
+ /* v1.168 the four hard-award players at double resolution (z:2: parts on half cells, w and h stay in map cells; the silhouette's outline is thickened to a whole cell so it matches the others) */
+ /* Golden Cherry: a lit gold ball with a curled gold stalk and veined leaf, big shiny eyes, a shine that sweeps across, twinkles around it and at its feet */
+ gold:{w:14,h:17,z:2,L:72,f(b,s,i){b.push({g:['....aa','...aa.','..aa..','..aa..','.aa...','.aa...','.aa...','.aa...','aa....','aa....'],L:{a:['h','Y','n']},x:13,y:0,ol:1});
+  b.push({g:['.....aaaa..','...aaaaaaa.','.aabbbbbaaa','aaaaaaaaab.','..aaaaaa...','....aa.....'],L:{a:['h','y','Y'],b:'Y'},x:16,y:s===2?1:0,ol:1});
+  const p=!s&&i>=30&&i<50?(i-34)*2:-99;b.push({g:plSph(20,20).map((r,y)=>[...r].map((c,x)=>c==='.'?c:Math.abs(x-y-p)<1.5?'w':Math.abs(x-y-p)<3?'a':c).join('')),L:{a:'h',b:'y',c:'Y',d:'n',w:'w'},x:4,y:8,ol:1});
+  b.push({g:['.ww','ww.','w..'],L:{w:'w'},x:8,y:11,no:1});plE(b,9,15,!s&&i<2);plE(b,16,15,!s&&i<2);b.push({g:['o.o'],L:{o:'o'},x:6,y:20,no:1},{g:['o.o'],L:{o:'o'},x:20,y:20,no:1},{g:['k..k','.kk.'],L:{k:'N'},x:12,y:21,no:1});
+  plFt2(b,s,8,16,29,['h','Y','n']);const q=(i>>2)%6;if(q<3)plStar(b,24,6,q===1?2:1);else if(q===3||q===4)plStar(b,2,14,q===3?1:2);if(!s&&i%24<4)plStar(b,25,22,0);if(s)plStar(b,s===1?4:24,30,2);}},
+ /* Usurper: the Melon Queen's crown (velvet cap, five points with orbs, ruby, sapphire and a little watermelon gem), too big and tilted; a velvet cape with folds and an ermine collar; the crown slips over its eyes and it shoves it back */
+ crown:{w:16,h:19,z:2,L:72,f(b,s,i){const sl=!s&&i>=40&&i<56,cy=sl?(i<42?2:i<52?9:-2):0;
+  const C=[];for(let y=0;y<34;y++){let r='';for(let x=0;x<32;x++){if(y<16){r+='.';continue;}const w=12+Math.min(4,(y-16)>>2),cx=16,d=Math.abs(x+.5-cx);if(d>w){r+='.';continue;}const hm=y>=34-2&&((x+(s||0)*2)%6<2);if(hm){r+='.';continue;}
+   r+=x-cx+w<4?((x+y)%2?'a':'b'):x-cx+w<6?'a':(x%6===2&&y>22)?'c':y>=31?'c':'b';}C.push(r);}b.push({g:C,L:{a:'P',b:'V',c:'x'},x:0,y:3,ol:1});
+  b.push({g:['.'+'w'.repeat(26)+'.','w'.repeat(28),'c'.repeat(28)],L:{w:'w',c:'c'},x:2,y:17,ol:1},{g:['..k...k...k...k...k...k...k.','..k...k...k...k...k...k...k.'],L:{k:'k'},x:2,y:17,no:1});
+  b.push({g:plSph(20,20),L:{a:'p',b:'r',c:'R',d:'z'},x:6,y:13,ol:1});b.push({g:['.ww','ww.','w..'],L:{w:'w'},x:9,y:16,no:1});
+  if(!(sl&&cy>=9)){plE(b,10,21,!s&&i<2);plE(b,18,21,!s&&i<2);b.push({g:['.kk.'],L:{k:'k'},x:10,y:19,no:1},{g:['.kk.'],L:{k:'k'},x:18,y:19,no:1});}
+  b.push({g:['q.q'],L:{q:'q'},x:7,y:26,no:1},{g:['q.q'],L:{q:'q'},x:21,y:26,no:1},{g:['k....k','.kkkk.'],L:{k:'k'},x:13,y:27,no:1});
+  const P=[[2,5],[7,4],[12,6],[17,4],[22,5]],T=[...Array(17)].map(()=>Array(25).fill('.'));
+  for(let x=0;x<25;x++){const sk=Math.max(...P.map(([px,ph])=>ph-Math.abs(x-px)*1.5)),dm=4+Math.round(Math.abs(x-12)/6),sh=x>>3;for(let y=0;y<13;y++){let c='.';if(y>=8)c=y===8||y===12?'n':'y';else if(y>=7-sk)c=x%5===0||Math.abs(x-12)<1?'h':'y';else if(y>=dm)c=x<8?'P':'V';if(c!=='.')T[y+sh][x]=c;}}
+  for(const[px,ph]of P){const sh=px>>3,ty=7-ph-1+sh;T[ty][px]=T[ty][px+1]='h';if(ty-1>=0)T[ty-1][px]='w';}
+  const gm=(x,g)=>{const sh=x>>3;g.forEach((r,y)=>[...r].forEach((c,k)=>{if(c!=='.')T[9+y+sh][x+k]=c;}));};gm(3,['rw','rr','RR'].map(r=>r));gm(20,['bw','bb','BB']);gm(10,['.lGl.','GlGlG','.GGG.']);
+  b.push({g:T.map(r=>r.join('')),L:{h:'h',y:'y',n:'n',P:'P',V:'V',w:'w',r:'r',R:'R',b:'b',B:'B',l:'l',G:'G'},x:4,y:3+cy,ol:1});plFt2(b,s,10,18,33);}},
+ /* Tiny Reaper: a hooded cloak with folds and a tattered hem, the cherry's dim red face in the hood with glowing eyes, bony fingers on a wrapped wooden scythe; a glint runs along the long blade as its eyes flare */
+ reaper:{w:18,h:19,z:2,L:72,f(b,s,i){const sp=!s&&i>=40&&i<58,p=(i>>2)%4+(s||0)*2,fla=sp&&i>=50;
+  b.push({g:Array(36).fill('aa'),L:{a:['E','n','N']},x:31,y:1,ol:1});for(let y=19;y<26;y+=2)b.push({g:['aa'],L:{a:'c'},x:31,y,no:1});
+  const g=sp?(i-40)*1.6:-9,BL=[...Array(12)].map(()=>Array(25).fill('.'));for(let k=0;k<=22;k++){const xx=24-k,yc=3+Math.round(7*(k/22)**2),th=Math.max(1,Math.round(3.4*(1-k/22)))+1;for(let j=0;j<th;j++){const y=yc-j;if(y<0)continue;BL[y][xx]=j===0?'w':Math.abs(k-g)<2?'w':j===th-1?'d':'s';}}
+  b.push({g:BL.map(r=>r.join('')),L:{w:'w',s:'s',d:'d'},x:9,y:0,ol:1});
+  const C=[];for(let y=0;y<32;y++){let r='';const hw=y<8?Math.round(Math.sqrt(Math.max(0,64-(8-y)**2))*1.4):11+Math.min(3,(y-8)>>3);for(let x=0;x<28;x++){const d=x+.5-14;if(Math.abs(d)>hw||(y>=29&&(x+p)%5<2&&y-29>=(x%3?1:0))){r+='.';continue;}
+   const fd=y>13&&(Math.abs(d+4-Math.sin(y/5))<.6||Math.abs(d-4-Math.sin(y/6))<.6);r+=d+hw<3?((x+y)%2?'a':'b'):fd?'c':'b';}C.push(r);}b.push({g:C,L:{a:'V',b:'x',c:'k'},x:2,y:6,ol:1});
+  b.push({g:pkO(14,11,'a'),L:{a:'P'},x:9,y:11,no:1},{g:pkO(12,10,'a'),L:{a:'k'},x:10,y:12,no:1},{g:pkO(10,7,'a'),L:{a:'z'},x:11,y:15,no:1},{g:['RR'],L:{R:'R'},x:12,y:20,no:1},{g:['RR'],L:{R:'R'},x:18,y:20,no:1});
+  const ec=fla?'w':(i>>2)%7?'h':'w';for(const ex of[12,18])b.push({g:['.y.','yhy','.y.'],L:{y:'y',h:ec},x:ex,y:15,no:1});
+  b.push({g:['aaaaa','aaaaa','aaaaa'],L:{a:['V','x','k']},x:26,y:20,ol:1},{g:['ccc.','c.cc','ccc.'],L:{c:'c'},x:30,y:20,ol:1});if(sp&&i>=54)plStar(b,10,10,2);}},
+ /* The Watermelon: a lit, rolling melon with zigzag stripes, a shine, big eyes and a grin full of red flesh and seeds; it bounces and lands with a squash and a puff of dust */
+ melon:{w:20,h:17,z:2,L:72,nb:1,wi:1,f(b,s,i){const ph=s?i*2:0,bo=!s&&i>=40&&i<52?i-40:-1,[W,H,X,Y]=bo<0?[36,28,2,6]:bo<2?[40,24,0,10]:bo<6?[32,31,4,0]:bo<8?[32,30,4,2]:bo<10?[40,22,0,12]:[38,26,1,8];
+  const B=plSph(W,H).map((r,y)=>[...r].map((c,x)=>{if(c==='.')return c;const u=(x+.5-W/2)/(W/2),v=(y+.5-H/2)/(H/2),r=Math.sqrt(Math.max(.01,1-v*v)),t=Math.asin(Math.max(-1,Math.min(1,u/r))),q=(((t/Math.PI*22+ph*.25+[0,.5,1,.5][(y>>1)%4])%4)+4)%4;return q<1.7?{a:'c',b:'c',c:'d',d:'d'}[c]:c;}).join(''));
+  b.push({g:B,L:{a:'l',b:'g',c:'G',d:'H'},x:X,y:Y,ol:1});b.push({g:['..ww','.ww.','ww..','w...'],L:{w:'w'},x:X+6,y:Y+3,no:1});
+  const cx=X+(W>>1),fy=Y+Math.round(H*.32),sh=(!s&&i<2)||(bo>=0&&bo<2)||(bo>=8&&bo<10);plE(b,cx-8,fy,sh);plE(b,cx+4,fy,sh);
+  b.push({g:['pp.p'],L:{p:'p'},x:cx-12,y:fy+6,no:1},{g:['p.pp'],L:{p:'p'},x:cx+8,y:fy+6,no:1});b.push({g:sh?['k........k','.kkkkkkkk.']:['kkkkkkkkkk','kqqqqqqqqk','.krkrrkrk.','..kkkkkk..'],L:{k:'k',q:'q',r:'r'},x:cx-5,y:fy+7,no:1});
+  if(bo>=8&&bo<10)for(const dx of[-3,W])b.push({g:['.ss.','sdds'],L:{s:'s',d:'d'},x:X+dx,y:Y+H-2,no:1});}},
 };
 function mpPl(){const id=LK.pl?LK.pl.id:'';return[id,PLS[id]||PLS['']];}
+/* double resolution helpers (v1.168): plSph a lit ball (a b c d, light to dark, from the top left, checker dither on the band edges); plE a round eye with a glint, shut a line; plStar a twinkle 0 to 2; plFt2 big feet; plThk thickens the silhouette's outline to a whole map cell */
+const plSph=(w,h)=>pkO(w,h,'#').map((r,y)=>[...r].map((c,x)=>{if(c!=='#')return '.';const u=(x+.5-w/2)/(w/2),v=(y+.5-h/2)/(h/2),n=Math.sqrt(Math.max(0,1-u*u-v*v)),l=-.5*u-.6*v+.62*n+((x+y)%2?.05:-.05);return l>.8?'a':l>.45?'b':l>.1?'c':'d';}).join('')),
+ plE=(b,x,y,bl,c='k')=>b.push(bl?{g:['.kk.','kkkk'],L:{k:c},x,y:y+2,no:1}:{g:['.kk.','kwkk','kkkk','.kk.'],L:{k:c,w:'w'},x,y,no:1}),
+ plStar=(b,x,y,k)=>b.push(k===2?{g:['..a..','..a..','aawaa','..a..','..a..'],L:{a:'h',w:'w'},x:x-2,y:y-2,no:1}:k===1?{g:['.a.','awa','.a.'],L:{a:'h',w:'w'},x:x-1,y:y-1,no:1}:{g:['w'],L:{w:'w'},x,y,no:1}),
+ plFt2=(b,s,x0,x1,y,c=['n','N','N'])=>{const fy=s?(s===1?[y-2,y]:[y,y-2]):[y,y];[x0,x1].forEach((x,k)=>b.push({g:['.aa.','aaaa','aaaa'],L:{a:c},x,y:fy[k],ol:1}));},
+ plThk=cv=>{const c=cv.getContext('2d'),W=cv.width,H=cv.height,im=c.getImageData(0,0,W,H),d=im.data,a=new Uint8Array(W*H);for(let k=0;k<W*H;k++)a[k]=d[k*4+3]>0;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const k=y*W+x;if(a[k])continue;if((x&&a[k-1])||(x<W-1&&a[k+1])||(y&&a[k-W])||(y<H-1&&a[k+W])){d[k*4]=0x2a;d[k*4+1]=0x1a;d[k*4+2]=0x3a;d[k*4+3]=255;}}c.putImageData(im,0,0);return cv;};
 /* v1.167.1 (the user: some got cut off): every frame is drawn with a margin of PLM cells on each side, so outlines at the edge and anything that moves past it show */
-const PLM=4;function mpCh(s,i,id){const P=PLS[id]||PLS[''];i=s&&!P.wi?0:i%P.L;const k='c|'+id+'|'+s+'|'+i;return MPC[k]||(MPC[k]=(()=>{const b=[];try{P.f(b,s,i);}catch(e){console.error(e);}return pkRen(b.map(p=>({...p,x:p.x+PLM,y:p.y+PLM})),P.w+2*PLM,P.h+2*PLM);})());}
+const PLM=4;function mpCh(s,i,id){const P=PLS[id]||PLS[''],z=P.z||1,m=PLM*z;i=s&&!P.wi?0:i%P.L;const k='c|'+id+'|'+s+'|'+i;return MPC[k]||(MPC[k]=(()=>{const b=[];try{P.f(b,s,i);}catch(e){console.error(e);}const cv=pkRen(b.map(p=>({...p,x:p.x+m,y:p.y+m})),P.w*z+2*m,P.h*z+2*m);return z>1?plThk(cv):cv;})());}
 /* the pointer over the stop that is up next */
 const mpArr=()=>MPC['arr']||(MPC['arr']=pkRen([{g:['.aaaaa.','.aaaaa.','aaaaaaa','.aaaaa.','..aaa..','...a...'],L:{a:['h','y','Y']},x:1,y:1,d2:1,ol:1}],9,8));
 /* a sprite from parts, cached under k */
@@ -699,7 +714,7 @@ function mpSP(id,j,w,h){const k='sp|'+id+'|'+j+'|'+w+'x'+h;if(MPC[k])return MPC[
 function mpDraw(c,s,st){const id=st.id,M=MAPS[id]||mLair0,bg=mpBg(id),bq=MPC['bq|'+id],P=MPC['pal|'+id],t=st.t,fr=mFr(t);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);c.drawImage(bg,0,0,MW*s,MH*s);
  const spr=o=>{const cv=mS(id+'|'+o.k,o.w,o.h,o.fn);c.drawImage(cv,o.x*s,o.y*s,o.w*s,o.h*s);},sa=[],sm=[];try{mpFx(sa,t,P);}catch(e){console.error(e);}try{M.fx(sm,t,P);}catch(e){console.error(e);}for(const o of sa)spr(o);
  const sign=(j,fr2)=>{if(j===2&&!M.bn)return;const[x,y]=j===2?M.bn:MPP[MPI[j]],sg=mpSign(st.sg[j]),[X,Y,F]=j===2?[x,y+2-sg.h,1]:mpSP(id,j,sg.w,sg.h);if(!!F!==!!fr2)return;if(j===st.cur&&!st.walk&&!st.open&&(fr>>3)%2===0){const gl=mpGlow(st.sg[j],sg);for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]])c.drawImage(gl,(X+dx)*s,(Y+dy)*s,sg.w*s,sg.h*s);}c.drawImage(sg.cv,X*s,Y*s,sg.w*s,sg.h*s);};
- const[px,py]=MPP[st.idx],front=py>=138,chr=()=>{const[pid,P]=mpPl(),sf=P.q?fr:fr>>1,bob=st.walk&&!P.nb?sf%2:0,ch=mpCh(st.walk?1+sf%2:0,fr,pid);let ax=Math.round(px)-(P.w>>1);if(P.w>12&&!st.walk&&st.cur<2&&st.idx===MPI[st.cur]){const sg=mpSign(st.sg[st.cur]),[X]=mpSP(id,st.cur,sg.w,sg.h);ax=X+sg.w/2>px?Math.round(px)+6-P.w:Math.round(px)-6;}c.drawImage(ch,(ax-PLM)*s,(Math.round(py)-P.h+1-bob-PLM)*s,ch.width*s,ch.height*s);};
+ const[px,py]=MPP[st.idx],front=py>=138,chr=()=>{const[pid,P]=mpPl(),sf=P.q?fr:fr>>1,bob=st.walk&&!P.nb?sf%2:0,ch=mpCh(st.walk?1+sf%2:0,fr,pid);let ax=Math.round(px)-(P.w>>1);if(P.w>12&&!st.walk&&st.cur<2&&st.idx===MPI[st.cur]){const sg=mpSign(st.sg[st.cur]),[X]=mpSP(id,st.cur,sg.w,sg.h);ax=X+sg.w/2>px?Math.round(px)+6-P.w:Math.round(px)-6;}c.drawImage(ch,(ax-PLM)*s,(Math.round(py)-P.h+1-bob-PLM)*s,ch.width*s/(P.z||1),ch.height*s/(P.z||1));};
  sign(0);sign(1);if(!front)chr();if(bq)c.drawImage(bq,0,0,MW*s,MH*s);for(const o of sm)spr(o);sign(0,1);sign(1,1);sign(2,1);if(front)chr();
  if(!st.walk&&!st.open){const[ax,ay]=MPP[MPI[st.cur]],d=(fr>>2)%2;c.drawImage(mpArr(),(Math.round(ax)-4)*s,(Math.round(ay)-27-d)*s,9*s,8*s);}}
 /* the hub's map: on arrival the cherry walks to the stop that is up next (in from the top on a new depth); a tap on a sign opens its sheet (rgAct 'rmst') */
