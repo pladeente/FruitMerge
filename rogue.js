@@ -35,7 +35,7 @@ const CH={
  scratch:{n:'Scratch Card',r:0,c:4,st:3,d:'1 in 6 merges pays 1 coin.'},
  lode:{n:'Lodestone',r:0,c:4,o:1,rv:'Every 5th drop is a rock.',d:'Every 5th drop is a Magnet that pulls its matches in.'},
  piggy:{n:'Piggy Bank',r:0,c:4,st:3,d:'+3 coins every time you clear a jar.'}, /* v1.144.8: restored, v1.124 deleted it by mistake with the Piggy Jar (Golden Goose needs it) */
- bag:{n:'Big Basket',r:0,c:5,st:3,d:'+5 drops in every jar.'},
+ bag:{n:'Big Basket',r:0,c:5,st:3,d:'+3 drops in every jar.'} /* v1.172.1 (the user, 14 Dec: a stack of 3 gave 15 drops, too strong): 3 a copy, was 5 */,
  juggle:{n:'Juggler',r:0,c:5,d:'When you use a tool, your other tools each gain 1 charge. A tool can only do this once per drop.'},
  spark:{n:'Spark Plug',r:0,c:5,d:'Every tool starts each jar fully charged.'},
  coupon:{n:'Coupon',r:0,c:4,d:'Everything in the shop costs 1 coin less.'},
@@ -776,7 +776,7 @@ const RG={
  cs:R=>RG.has(R,'bite')||RG.has(R,'snack')?1:0,
  bt:(R,b,k)=>b==='collect'&&RG.cs(R)?(k==='d'?`The jar only clears once you have also made ${fna(6-RG.cs(R))}.`:`If you have not made it yet, it must now be ${fna(7-RG.cs(R))}.`):BOSS[b][k],
  jarCfg(R,j=R.jar){const d=R.depth,b=j===2?RG.boss(R):j===1?RG.mid(R,d):null,bd=b&&BOSS[b],rules=b?RG.rules(R,b,d):[],sc=R.nd?(d<=R.nd?RSCH[d-1]:RSCH[R.nd-1]*Math.pow(RSCX*RSCX,d-R.nd)):d<=DEPTHS?RSC[d-1]:RSC[DEPTHS-1]*Math.pow(RSCX,d-DEPTHS),J=R.jarId,now=j===R.jar,ct=now&&!b&&R.ct&&R.ct.on?CT[R.ct.id]:null; /* ct = the contract signed for this jar */
-  const fl=RG.has(R,'flag'),quota=nice(RQ[j]*sc*RG.bq(b,rules)*(b&&fl?CH.flag.q:1)*(R.stake>=3?1.25:1)*(J==='giant'||J==='terra'?GJQ:J==='blend'?GBQ[Math.min(GBQ.length,RG.ed(R,d))-1]:1)*(ct&&ct.q||1));let drops=RDROPS+R.up.can*2+(RG.has(R,'bag')?5*RG.cq(RG.has(R,'bag')):0)-(rules.includes('hour')?6:0)+(J==='see'||J==='hour'?3:0)-(R.stake>=4?3:0)-(ct&&ct.dr||0);if(b==='reaper')drops=Math.ceil(drops/2);drops=Math.max(8,drops);const mn=[];if(ct&&ct.r&&!rules.includes(ct.r)){rules.push(ct.r);mn.push(ct.r);}for(const o of R.ch){const u=CH[o.id].cu;if(u&&!rules.includes(u)){rules.push(u);mn.push(u);}} /* mn: rules from a contract or a Cursed charm, acted out by minions and never raised by phase 2 (v1.155) */
+  const fl=RG.has(R,'flag'),quota=nice(RQ[j]*sc*RG.bq(b,rules)*(b&&fl?CH.flag.q:1)*(R.stake>=3?1.25:1)*(J==='giant'||J==='terra'?GJQ:J==='blend'?GBQ[Math.min(GBQ.length,RG.ed(R,d))-1]:1)*(ct&&ct.q||1));let drops=RDROPS+R.up.can*2+(RG.has(R,'bag')?3*RG.cq(RG.has(R,'bag')):0)-(rules.includes('hour')?6:0)+(J==='see'||J==='hour'?3:0)-(R.stake>=4?3:0)-(ct&&ct.dr||0);if(b==='reaper')drops=Math.ceil(drops/2);drops=Math.max(8,drops);const mn=[];if(ct&&ct.r&&!rules.includes(ct.r)){rules.push(ct.r);mn.push(ct.r);}for(const o of R.ch){const u=CH[o.id].cu;if(u&&!rules.includes(u)){rules.push(u);mn.push(u);}} /* mn: rules from a contract or a Cursed charm, acted out by minions and never raised by phase 2 (v1.155) */
   const cr0=j===2?(d%(R.nd?2:4)===0?'melon':'gold'):b||J==='bare'?'wood':'',cs=j===2&&!fl?RG.curse(R,d):null; /* White Flag: no curses */
   const p2=j===2&&!RG.has(R,'flag'); /* White Flag: no phase 2 */
   return{quota,drops,boss:b,rules,mn,en:cs?cs[0]:ct&&ct.cu||'',de:cs?cs[1]:'',fam:cs?cs[2]:ct&&R.ct.f!=null?R.ct.f:'',ct:ct?R.ct.id:'',fz:ct&&ct.fz||0,p2,p2s:p2&&R.stake>=8,crate:ct&&ct.pay[0]==='cr'?(cr0?'gold':'wood'):cr0,pay:Math.max(1,RPAY[j]+(b&&j<2?2:0)-(R.stake>=2?1:0)),tag:`D${d} · ${bd?bd.n:'Jar '+(j+1)+'/3'}`,name:bd?bd.n:`Depth ${d} · Jar ${j+1}`,ic:b?icn(b):null,
