@@ -1401,3 +1401,27 @@ Their words, condensed. Done in v1.170.4: Ghost and Magnet combo, Twin Drop rena
 - **Cockatoo:** the flying sprite may need to be larger too (like the Lorikeet).
 - **Suggestions wanted (the user, 14 Dec):** balance suggestions on everything, from the run bot and the data (pets, cursed, rares, economy), not just the items they named.
 - **Leaderboard:** show more, maybe the run and the jar.
+
+## Pet skills that stand alone (v1.172, 14 Dec)
+
+The user's rule: a pet's tree never pays for holding other pets. The 26 replacements (list agreed 14 Dec, the user: wording easy to understand; Vandal pays the rock's size in points) are in `RULES.md` "Pets stand alone". Pet bot (the v1.74.1 method, rebuilt: one Lv5 pet with 4 points plus Juicer, 24-drop jars with an endless target, aims at the highest fruit of the held size else the lowest of 8 columns, 80 jars a setup; a branch = its 3 skills plus the first of the next). "Old" = the branch without the replaced nodes, ×1.1 for each removed ×1.1-a-pet node (one pet held). No pet: 374. Lorikeet with 3 copies. Tool charge, safety and coins show no score here.
+
+| Pet | Branches (new, [old]) |
+|---|---|
+| Caterpillar | Butterfly 1017 [1112], Gardener 755 [796], Glutton 796 [802] (Flutter and Compost are utility) |
+| Hedgehog | Forager 825, 5 coins a jar [797], Guard 756, Spiky 934 |
+| Magpie | Mob 534 [539], Hoarder 644, Thief 688 [652] |
+| Ghost Bat | Haunt 812, Moon 651 [641], Night 541 [424] (Afterlife ×1.25 added after a first pass at 433) |
+| Flying Fox | Camp 672 [432] (Camp +0.5 a Sticky merge after a first pass at +0.2 gave 539), Juicy 1055 [873], Sticky 1525 |
+| Brushtail | Night Shift 550 [533], Raider 544, Tame 534 [441], Tame with a Ringtail held 1020 |
+| Ringtail | Drey 988 [951], Family 971 [858], Family with a Brushtail 1269, Grip 1225 |
+| Cockatoo | Cheeky 1282, Crest 982 [796], Screech 890 |
+| Lorikeet (3) | Nectar 1456, Squabble 2028 [1421], Rainbow 2077 |
+| Falcon | Apex 685 [700], Stoop 804, Talons 855 |
+| Currawong | Copycat 573 [522], Duet 546 [518], Dusk 690 |
+| Whipbird | Answer 941, Crack 671, Undergrowth 816 [560] |
+| Bell Miner | Colony 953 [871], with 104 rings banked (about mid-run) 1140, Chime 720, Peal 685 |
+| Quokka | Happy 1570 [1226], Selfie 699, Wander 1391 |
+| Ladybird | Flyer 608, Garden 613 [647] (no bad fruit for the bot), Lucky 716 |
+
+Big Colony: about 9 rings a jar with Colony and Bellbird; +0.05 a ring (the list's number) gave ×6 Mult at 100 rings in the score test, +0.02 gave +38% at mid-run in the bot, so it ships at +0.01 (+20% mid-run, about +2.3 Mult by the end). For the pet review (next in the queue): the Quokka's Selfie branch (699) is far under Happy and Wander, Ghost Bat Night and Magpie Mob hold tool-charge nodes the bot cannot value, and Sticky (1525) stands well above the rest of the Flying Fox.
