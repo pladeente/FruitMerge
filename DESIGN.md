@@ -1433,3 +1433,23 @@ Built as proposed in "Batch 2b, 14 Dec" (rules in `RULES.md` "Batch 2b fusions")
 ### Whole-run bot (v1.173, rebuilt 15 Dec)
 
 Scratchpad `rbot.js`, one Playwright page per worker, 4 workers. Each run: Classic jar, Ripeness 1, real (not dev) so pets level and learn (the bot spends points down the first branch, then the next). Drops on the highest fruit of the held size, else the lowest of 12 columns, one drop every 40 frames. Shop: buys the charm that most raises a typical merge of sizes 1 to 7 per 5 coins (×Mult charms ×1.3, nothing under +3%), an Orchard item when it has 3 coins to spare, then upgrades (8 spare) and seeds (5 spare); takes the first crate pick it can, fuses whenever it can, never uses tools, sells, rerolls or skips. A setup gives a start item; `noPet` stops the bot buying pets, so the start item is the only pet. Score: depth reached (a jar is a third), wins of 30.
+
+### Balance pass (v1.173.1, 15 Dec, overnight, the user's go: "go with it all including balancing")
+
+The user's worry (14 Dec): pets are over-represented and the game leans towards "get a pet to win"; some new mechanics are too strong for what they are, stackables most of all. First pass, v1.173 as built, every setup with `noPet` (the start item is the only pet), 30 runs each:
+
+| Group | Depth (wins of 30) |
+|---|---|
+| None | 5.36 (1) |
+| Pets | rpos 6.69 (5), bmin 6.63 (1), magpie 6.33 (5), qok 6.02 (1), falc 6.01 (1), lori 5.89 (0), pet 5.78 (2), whip 5.74 (2), ckt 5.57 (1), bee(ref) 5.49 (1), curr 5.46 (2), hog 5.36 (1), ffox 5.31 (0), bpos 5.31 (0), lady 5.2 (1), mole 5.16 (0), bee 5.11 (0), gbat 4.97 (0) |
+| Charms | echo 6.2 (2), hot 6.18 (1), juicer 5.88 (0), bull 5.7 (1), crumbs 5.6 (2), cstage 5.44 (0), early 5.26 (1), heavy 4.97 (0), joker 4.92 (2), encore 4.78 (2), dtake 4.66 (0) |
+| Stacks (1 copy / 3 copies) | honey 5.93 / 6.21 (1), bag 5.56 / 6.04 (2), fshow 5.16 / 5.49 (0), tjar 4.8 / 5.49 (2), juicer 5.33 / 6.21 (0), piggy 5.48 / 6.53 (4), wall 5.52 / 6.01 (0), scratch 5.32 / 5.84 (3) |
+| Fusions | bprey 7.46 (12), bseed 7.4 (5), cring 6.98 (4), rottn 6.88 (4), circus 6.39 (0), sanct 6.36 (3), bushg 6.29 (2), mockb 6.08 (2), dawn 5.46 (0), dbomb 4.61 (0) |
+
+Noise: the same setup run twice came out 0.4 apart (the Bee 5.11 and 5.49; None 5.36 here, 4.9 in the second pass), so read only gaps of about half a depth or more. Shop share: pets are 17 of the 186 charms in the shop pool and 8.8% of charm offers, 0.44 a shop (`RG.stock`, 3000 shops); the items that need a pet or a bird (`req`) add to that once one is held.
+
+What it says: the pets average 5.68 against 5.42 for the comparable charms (Common and Uncommon, 4 to 7 coins; Encore and Double Take suffer because the bot never uses a tool, and the bot never aims for Double Take's sizes), so the pet field as a whole is only a little ahead. The pull towards pets comes from a few: Ringtail, Bell Miner and Magpie near 6.5 with up to 5 wins, against the best charms (Echo, Hot Streak) at 6.2. Among the fusions Bird of Prey (every Bullseye became a ×6 dive, and the bot drops straight onto twins) and Birdseed (+4 a bite) were far ahead; Change Ringing and Rottnest next. Three copies of a stackable gave +0.3 to +1.0 depth over one; Piggy Bank most (+9 coins a jar from the first jar).
+
+Changes made (v1.173.1, each a number, easy to put back): Bird of Prey's Bullseye uses a held dive (was free); Birdseed +2 points a bite (was +4); Rottnest's middle third ×2.5 (was ×3); Ringtail Possum every 6 drops (was 5); Bell Miner +0.4 Mult a ring (was 0.5; its Ring skill +0.6, was 0.75); Magpie +0.75 Mult a gold fruit (was 1) and every 9 drops (was 8; Treasure Hunter unchanged); Piggy Bank 3 coins, then 2 a copy (3, 5, 7; was 3 a copy); Ghost Bat, the weakest pet, Ghost and Glow merges ×1.75 (was 1.5; Poltergeist ×2.25, was 2). Second pass (bot run on the first five changes and Ghost Bat at ×2.5 Poltergeist): None 4.9; Bird of Prey 6.73 (5 wins), Birdseed 6.81, Change Ringing 7.09, Rottnest 6.34, Ringtail 5.8, Bell Miner 6.03, Magpie 6.4 (4 wins, then cut to every 9 drops, not re-run), Quokka 6.02, Ghost Bat 6.16 (then Poltergeist cut to ×2.25, not re-run), Piggy Bank ×3 5.83.
+
+Not changed, for the user to decide: (1) the pet share of offers (8.8%, 0.44 a shop) could be lowered in `RG.stock` (a weight of 0.7 on `PLK` items would make it about 6%), which changes how items are offered, so it needs the user's word; (2) Change Ringing stays the strongest fusion (7.1, every ring scores twice); (3) the stackables otherwise look fair for three purchases; (4) Dive Bomb, Dawn Chorus, Encore and Double Take need a tool-using, aiming bot to judge.

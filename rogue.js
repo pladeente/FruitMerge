@@ -64,7 +64,7 @@ const CH={
  gold:{n:'Golden Touch',r:1,c:6,d:'Earn 1 coin whenever you make a size 6 fruit or bigger.'},
  dynamo:{n:'Dynamo',r:2,c:8,d:'Every drop gives each tool 1 charge.'},
  snake:{n:'Snake Eyes',r:0,c:5,d:'1 in 6 merges get ×4 Mult.',x:c=>c.l<0||c.nr?1:(c.sure||Math.random()<c.luck/6)?4:miss(c)},
- gbat:{n:'Ghost Bat',r:1,c:6,d:'A pet. Every 6 drops a ghost bat haunts your next fruit: it drops as a Ghost. Ghost and Glow merges get ×1.75 Mult.',x:c=>c.ghm||c.glm?(RG.skl(c.ch,'h3')?2.5:1.75):1},
+ gbat:{n:'Ghost Bat',r:1,c:6,d:'A pet. Every 6 drops a ghost bat haunts your next fruit: it drops as a Ghost. Ghost and Glow merges get ×1.75 Mult.',x:c=>c.ghm||c.glm?(RG.skl(c.ch,'h3')?2.25:1.75):1},
  ffox:{n:'Flying Fox',r:1,c:6,d:'A pet. Every 6 drops a flying fox licks your next fruit: it drops Sticky. Sticky merges get ×2 Mult.',chip:c=>c.stk&&RG.skl(c.ch,'j1')?30:0,add:c=>RG.skl(c.ch,'c3')?.5*(c.jstk||0):0,x:c=>c.stk?(RG.skl(c.ch,'s3')?3:2):1},
  bpos:{n:'Brushtail Possum',r:1,c:6,d:'A pet. Every 8 drops a brushtail possum carries a fruit of size 6 or bigger to its twin and they merge, with ×1.5 Mult.',x:c=>c.pos==='b'?(RG.skl(c.ch,'t1')?2:1.5):1},
  rpos:{n:'Ringtail Possum',r:1,c:6,d:'A pet. Every 6 drops a ringtail possum carries a fruit of size 5 or less to its twin and they merge, for +30 points.',chip:c=>c.pos==='r'?30:0},
@@ -78,7 +78,7 @@ const CH={
  flock:{n:'Flock',r:1,c:6,req:BIRD,d:'When a bird acts, a flock sweeps the jar: every fruit of size 2 or less hops towards its nearest twin. Each bird you hold adds one size, up to size 6.'}, /* v1.171 batch 2b (the user, 14 Dec): grows with the birds held (each Lorikeet copy and Early Bird count), flkSw in the engine */
  bbath:{n:'Birdbath',r:1,c:6,req:BIRD,d:'Your birds come 1 drop sooner.'},
  swoop:{n:'Swoop',r:1,c:6,req:BIRD,d:'When a bird acts, your next merge gets ×2 Mult.',x:c=>c.swp?2:1},
- magpie:{n:'Magpie',r:1,c:6,d:'A pet. +0.75 Mult for every gold fruit in the jar. Every 8 drops it flies off and brings back something shiny: a fruit of size 3 or less turns gold.',add:c=>(c.gold||0)*.75,x:c=>RG.skl(c.ch,'f3')?(c.gg?3:c.gm?2:1):1},
+ magpie:{n:'Magpie',r:1,c:6,d:'A pet. +0.75 Mult for every gold fruit in the jar. Every 9 drops it flies off and brings back something shiny: a fruit of size 3 or less turns gold.',add:c=>(c.gold||0)*.75,x:c=>RG.skl(c.ch,'f3')?(c.gg?3:c.gm?2:1):1},
  ash:{n:'Ashes',r:1,c:6,d:'Every fruit that is destroyed (removed without merging) scores 15 points.'},
  crit:{n:'Sweet Spot',r:2,c:8,d:'Every 5th merge of a jar gets ×5 Mult.',x:c=>c.l>=0&&c.jm>0&&c.jm%5===0?5:1},
  abacus:{n:'Abacus',r:2,c:8,d:'+0.5 Mult for every seed level you hold.',add:c=>c.sdl*.5},
@@ -606,7 +606,7 @@ const PTR={
  {id:'t',n:'Thief',lk:'mask',nd:[{n:'Pickpocket',d:'Every 2nd visit pays 1 coin.',ic:'coin',coin:.5},{n:'Shiny Stash',d:'+0.3 Mult for every fruit it gilded this jar.',ic:'hall',am:.3},{n:'Master Thief',d:'×1.25 Mult. It wears a robber\'s mask.',ic:'thief',x:1.25}]},
  {id:'f',n:'Mob',lk:'flock',nd:[{n:'Pinch',d:'Every visit it also takes the smallest fruit in the jar, for points.',ic:'magpie'},{n:'Lucky Charm',d:'Every visit gives every tool +1 charge.',ic:'spark',chg:1},{n:'One for Joy',d:'Gold merges get ×2 Mult, ×3 when both fruit are gold. A second magpie flies with it.',ic:'gold'}]}]},
  bat:{n:'Ghost Bat',br:[
- {id:'h',n:'Haunt',lk:'haunt',nd:[{n:'Night Flight',d:'Comes 1 drop sooner.',ic:'gbat',soon:1},{n:'Colony',d:'Haunts 2 fruit every visit.',ic:'twin'},{n:'Poltergeist',d:'Ghost and Glow merges get ×2.5 Mult.',ic:'haunt'}]},
+ {id:'h',n:'Haunt',lk:'haunt',nd:[{n:'Night Flight',d:'Comes 1 drop sooner.',ic:'gbat',soon:1},{n:'Colony',d:'Haunts 2 fruit every visit.',ic:'twin'},{n:'Poltergeist',d:'Ghost and Glow merges get ×2.25 Mult.',ic:'haunt'}]},
  {id:'m',n:'Moon',lk:'moon',nd:[{n:'Moonbeam',d:'+0.3 Mult for every visit this jar.',ic:'moon',am:.3},{n:'Silver Coin',d:'Every 2nd visit pays 1 coin.',ic:'coin',coin:.5},{n:'Full Moon',d:'×1.25 Mult. A full moon rises behind it.',ic:'wisp',x:1.25}]},
  {id:'n',n:'Night',lk:'wisp',nd:[{n:'Echolocation',d:'Ghost fruit drift towards the nearest fruit of their size as they fall.',ic:'gbat'},{n:'Echo',d:'Every visit gives every tool +1 charge.',ic:'spark',chg:1},{n:'Afterlife',d:'×1.25 Mult. The fruit a Ghost merge makes is a Ghost too: it sinks through the pile to its twin or the floor.',ic:'wisp',x:1.25}]}]},
  fox:{n:'Flying Fox',br:[
