@@ -1379,30 +1379,20 @@ System: one slot, ×2 to ×5 badge, offered again while under 5 (needs the user'
 
 ## The user's notes of 10 Dec (given 14 Dec; remove each line once done)
 
-Their words, condensed. Screenshots: Whipbird with its back missing, Yin/Tang crate offering both Treasure Hunter forms, The Fog at 54 fps, the depth map with the thief and reaper drawn over the signposts.
+Their words, condensed. Done in v1.170.4: Ghost and Magnet combo, Twin Drop renamed Doubles, possum carries (mould, buffs, gold look, stuck between jars), The Wilt (Parched cannot merge), Zest Bomb rocks, one card per fusion (Yin/Tang screenshot was a two-form fusion), Slingshot XP once a shot, Stackable chips and Roman numerals, Classic/Wild off the profile, Blackout behind pets and rim items, Fog and HUD cost, startup 3.0 s to 0.8 s at 4x throttle, map: player in front of its sign, bats a drop sooner in the dark, dev run log.
 
 - **Balance:** run bot against classic jar 1, 4 and 8 with the new items.
-- **Dev run log:** on the dev account, a log of each run (Ripeness, items, all relevant data and the Run info copy-paste) to analyse in Claude.
-- **Ghost and Magnet** should be able to combo.
-- **Twin and Twins:** names too similar, one becomes "Doubles".
 - **New charm:** all fruit size 6 and below are 30% larger (name needed).
-- **Usables (new):** Picker's Choice (uncommon, x1: pick which crate the shop offers), Early Restock (uncommon: 3 crates in the shop at 20% off), Voided Voucher (common, x2: remove an item from the shop and crates for the rest of the run; stackable, one use per purchase; shown in Run info), Skip Voucher (common, stackable up to 3, one use: take both items on the skip chart... "choose between the two"). Open: a new section for usables, a bag button next to Run info, or a bag tool (risk: the bag becomes the meta). Worry: another layer for new players.
-- **Pets:** check they do not overpower the shop and that no-pet builds stay viable; do they appear too much, are they too powerful, too similar to each other? Pets stand alone: no "gives other pets XP" or "per pet you own" skills, every tree unique; owning one pet must not push you to own more, and none is fine. XP branches are not worth it at the low skill point cap. Another pet should have a rock branch. Bats more active in the Blackout (unlabelled, an "if you notice" thing).
-- **Possums:** Brushtail size 5 and larger, Ringtail size 4 and smaller (Brushtail too niche, Ringtail too strong because small fruit is the default). Ringtail got stuck between jars; merged mouldy fruit (from rot and other debuffs) without the upgrade or charm that allows it; may strip other fruit buffs; the carried fruit loses its gold look. Check every charm that carries a fruit.
-- **Whipbird:** the back is still missing in its animation.
-- **Rainbow Lorikeet:** no sign of how many you own; the flying sprite looks small for the bird; more Lorikeets should make the skill tree stronger (Squabble more than x4).
-- **Loading:** takes forever, maybe a new logo. Fruit sometimes missing when a jar loads.
+- **Usables (new):** Picker's Choice (uncommon, x1: pick which crate the shop offers), Early Restock (uncommon: 3 crates in the shop at 20% off), Voided Voucher (common, x2: remove an item from the shop and crates for the rest of the run; one use per purchase; shown in Run info), Skip Voucher (common, up to 3, one use: choose between the two items on the skip chart). Open: a section for usables, a bag button by Run info, or a bag tool (risk: the bag becomes the meta). Worry: another layer for new players.
+- **Pets:** check they do not overpower the shop and that no-pet builds stay viable; appear too much, too powerful, too similar? Pets stand alone: no "gives other pets XP" or "per pet you own" skills, every tree unique; owning one pet must not push you to own more. XP branches are not worth it at the low skill point cap. Another pet should have a rock branch.
+- **Possums:** Brushtail size 5 and larger, Ringtail size 4 and smaller (Brushtail too niche, Ringtail too strong).
+- **Whipbird:** the back is still missing in its animation (screenshot: head and tail over the bush, no back between).
+- **Rainbow Lorikeet:** the count was hidden under the visit countdown (fixed: Roman numeral top right); the flying sprite looks small for the bird; more Lorikeets should make the skill tree stronger (Squabble more than x4).
+- **Loading:** new logo? The splash itself plays 2.85 s. Fruit sometimes missing when a jar loads (need a screenshot).
 - **Passerby:** needs a buff (Ringtail makes it obsolete): maybe no charm slot, or an active ability.
-- **Map:** the thief sprite looks cheap; draw order illogical (sprites over the signposts).
-- **The Wilt:** parched fruit still merges while parched.
-- **Hybrid Vigour:** say "stackable" and show I, II, III on the icon; stackables numbered in Roman numerals on the icon.
-- **Blackout:** the miniboss has no mini sprite; the boss draws in front of the charm sprites (should be behind); its arm goes through the items on the jar rim.
-- **The Fog:** 48 to 50 fps.
-- **Cursed:** more powerful for their rarity; need a cool animation. Tarot Deck too strong for its cost (1 in 8, or size 3 and below score nothing). Pressure Cooker redone: every 5 drops +1 Mult up to x4 for the jar (starts x1.5), every 5 drops the line lowers 7.5% (max 25%); fruit over the line when it lowers counts as over. Rename the upgrade Pressure Cooker (maybe "Quick Thinking"). Spiked Collar (new cursed): pets take no charm slot and are level 3 when bought; you lose your remaining charm and Orchard slots and current charms are sold at once.
-- **Cursed award:** hold 5 cursed in one run (Legendary, secret): an animated purple title with the cursed particle effect, the purple watermelon player sprite, a profile picture border (purple particles), a purple watermelon profile picture, a purple/black slow-wisp flame jar skin.
+- **Map:** the Thief boss's map sprite looks cheap (redraw).
+- **Blackout:** the miniboss has no mini sprite (which one: need a screenshot).
+- **Cursed:** more powerful for their rarity; a cool animation. Tarot Deck too strong (1 in 8, or size 3 and below score nothing). Pressure Cooker (cursed) redone: every 5 drops +1 Mult up to x4 for the jar (starts x1.5), every 5 drops the line lowers 7.5% (max 25%), fruit over the line when it lowers counts as over; the upgrade Pressure Cooker renamed (maybe "Quick Thinking"). Spiked Collar (new cursed): pets take no charm slot and are level 3 when bought; you lose your remaining charm and Orchard slots and current charms are sold at once.
+- **Cursed award:** hold 5 cursed in one run (Legendary, secret): animated purple title with the cursed particles, the purple watermelon player sprite, a profile picture border (purple particles; profile frames are new), a purple watermelon profile picture, a purple/black slow-wisp flame jar skin.
 - **Treasure Hunter:** icon is a casket, should be magpie-based.
-- **Yin and Tang:** a fused item should not appear twice in a row; a ready fusion takes the first slot only (a second ready fusion may take the second); with none, the Yin/Tang half takes the first slot. They seem to offer fusions when they should offer halves.
-- **Zest Bomb:** also destroys citrus-sized rocks; it should not.
-- **Slingshot:** levelling too easy, one shot can level it 3 times.
 - **Leaderboard:** show more, maybe the run and the jar.
-- **Profile:** Classic and Wild scores can no longer be shown.
