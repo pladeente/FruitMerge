@@ -412,3 +412,7 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 @media (prefers-reduced-motion:reduce){.tile.r6{animation:none}}
 .chip.r6{background:#127a72;color:#ffd43b;box-shadow:inset 0 0 0 1px #ffd43b}
 .nr6,.it li:not(.un):not(.lk) b.nr6{color:#5fe0d2;text-shadow:1px 1px 0 #7a5a00}
+/* v1.173 the Crikey! title (Legendary, secret): outback ochre and gum green, bouncing a letter at a time is too much, so it jumps whole in steps like a startled roo */
+.ttl.tcr{background:linear-gradient(90deg,#c25400,#ffb703,#4c7a62,#c25400);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block;animation:t4s 4s linear infinite,tcrj 2.4s steps(1) infinite}
+@keyframes tcrj{0%,70%{transform:translateY(0)}75%{transform:translateY(-3px) rotate(-3deg)}85%{transform:translateY(-1px) rotate(2deg)}95%{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.ttl.tcr{animation:none}}
