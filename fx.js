@@ -5204,7 +5204,7 @@ Object.assign(FXS,{
    const by=fq(g.top-2*P-Math.round(amp*(1+Math.sin(5*.33-wv*.7)))*P,P),bx=fq(g.L+7*P,P),Bb=fxPt(c,bx,by,P);Bb(-2,-1,'k',5,2);Bb(-1,-1,'B',3,1);Bb(-2,-6,'k',5,5);Bb(-1,-6,'r',3,2);Bb(-1,-4,'w',3,1);Bb(-1,-3,'r',3,1);Bb(-1,-8,'k',3,2);Bb(0,-8,fst(t,1.5)%2?'y':'D');
    c.restore();}},
  /* The Blackout (v1.92, the user's first idea: something huge with glowing eyes behind the bulb): a giant shadow beast lives behind the jar. A bare bulb hangs in front of it on its cord. When the lights go out it rises behind the glass: a horned head and hunched shoulders over the rim, long arms whose clawed hands grip the rim and drum their fingers; in the dark only its rim of violet light, its glowing slit eyes (following your hand) and its glowing grin show, and every few seconds one arm lifts off the rim and reaches for your fruit, claws opening and clutching. More eyes open between the fruit in the jar. When the bulb flicks on it is caught in the light: you see its grey-violet hide, bone horns and spines; it flinches down behind the jar, throws an arm over its face and clenches its teeth until the dark comes back. Phase 2: it swells, a third eye opens on its brow, the eyes burn red, it reaches more often, the bulb cracks and stutters. Beaten: the light holds steady; it screams and burns away from the top down into ash and embers, and moths come to the bulb */
- B_dark:{cx(g){return fq(g.L+(g.R-g.L)*.42,fxBP(g));},
+ B_dark:{fb:1,cx(g){return fq(g.L+(g.R-g.L)*.42,fxBP(g));}, /* fb (v1.170.4, the user): its front pass draws before the charm scenes, so its arms pass behind the pets and items on the rim */
   tick(s,g,dt,A){bossT(s,dt);const dk=s.l.dk==null?1:s.l.dk;if(dk<.3&&!s.drk){s.drk=1;s.ey=[];const n=s.p2t!=null?8:5,y0=Math.max(g.top+20,s.l.pt||g.top);for(let k=0;k<n;k++)s.ey.push({x:g.L+(.12+.76*Math.random())*(g.R-g.L),y:y0+(.1+.8*Math.random())*(g.bot-y0),ph:Math.random()*5,d:.2+Math.random()*1.2});}if(dk>.5)s.drk=0;
    const Q=fxBP(g),dead=s.dnt!=null,p2=s.p2t!=null,lit=dk>.5;if(s.rs==null){s.rs=0;s.rch=0;s.rt=2.5;s.lt=9;s.wk=0;}
    if(lit){if(s.lt>8&&s.rs>.3&&!dead){s.lt=0;if(!RMO)A.burst(FXS.B_dark.cx(g),fxRim(g)-24*Q,['V','P','x'],10,{v:120,vy:-60,g:-20,T:.6,w:60});}s.lt+=dt;}else{s.lt=9;s.wk=1;}
@@ -5504,7 +5504,7 @@ Object.assign(FXS,{
   /* over the fruit: glints sliding off every fruit, the Tarred coats, and the gob in flight */
   front(c,g,s,t){const H=FXS.B_slick,P=g.P,Q=fxBP(g),C=H.C,dead=s.dnt!=null;c.save();c.globalAlpha=s.p;
    if(!dead)(s.l.fr||[]).forEach((f,i)=>{const ph=(t*.55+fhs(i,5))%1;if(ph>.16)return;const k=Math.floor(ph/.16*4),gx=f.x-f.r*.42,gy=f.y-f.r*.42;for(let q=-1;q<=1;q++)fxR(c,gx+(q+k-1)*P,gy-(q+k-1)*P,P,'w');if(k===2)fxStar(c,gx,gy,P,1,'b');});
-   for(const q of s.l.tr||[]){const d=H.coat(q.r,q.t,P);c.drawImage(d.c,fq(q.x,P)-d.o,fq(q.y,P)-d.o);const sx=fq(q.x-q.r*.5,P),sy=fq(q.y-q.r*.62,P);fxR(c,sx,sy,P,'#ffffff');fxR(c,sx+P,sy+P,P,H.SH[(fst(t,4)+Math.round(q.x))%5]);}
+   for(const q of s.l.tr||[]){const d=H.coat(q.r,q.t,P);c.drawImage(d.c,fq(q.x,P)-d.o,fq(q.y,P)-d.o);const sx=fq(q.x-q.r*.5,P),sy=fq(q.y-q.r*.62,P);fxR(c,sx,sy,P,'#ffffff');fxR(c,sx+P,sy+P,P,H.SH[(((fst(t,4)+Math.round(q.x))%5)+5)%5]);}
    const sp=s.sp;if(sp&&s.MP&&sp.t>=.42&&sp.t<.9&&sp.tx!=null){const v=(sp.t-.42)/.48,[mx,my]=s.MP,x=mx+(sp.tx-mx)*v,y=my+(sp.ty-sp.r*.7-my)*v-Math.sin(v*Math.PI)*28*g.K;
     if(v<.55){const n=Math.ceil(Math.hypot(x-mx,y-my)/Q);for(let k=1;k<n;k++)if(k%3||v<.3)fxR(c,mx+(x-mx)*k/n,my+(y-my)*k/n,Q,C[1]);}
     const M=fxPt(c,fq(x,Q),fq(y,Q),Q);M(-2,-1,C[0],5,3);M(-1,-2,C[0],3,5);M(-1,-1,C[2],3,3);M(-1,-1,C[4]);M(0,-1,H.SH[fst(t,8)%5]);M(-1,2,C[0],2,1);}
@@ -8078,8 +8078,9 @@ Object.assign(FXS,{
    per-frame drawing cost are cached too; the rim solvers keep a spot booked for 8 frames so cached bosses keep theirs. fxPass draws one pass: other scenes as before,
    the bosses as one cached block where the first of them would have drawn */
 const FXLCT=1/15;let FXLC=0; // off since v1.144.4 (the user: the smooth movement looked much better than 15 fps)
+let FXO=null; /* the front pass order: scenes marked fb first */
 function fxPass(A,c,g,h,lay,t){const S=A.S,bs=[];for(const id in FXS){const s=S[id];if(s&&s.p>0&&FXS[id][h]&&id[0]==='B'&&id[1]==='_')bs.push(id);}let bd=0;
- for(const id in FXS){const s=S[id];if(!(s&&s.p>0&&FXS[id][h]))continue;if(FXLC&&id[0]==='B'&&id[1]==='_'){if(!bd){bd=1;fxLC(A,c,lay,t,bs,(x,i)=>{const a=PERF&&performance.now();FXS[i][h](x,g,S[i],t,A);if(PERF)fxPT(i,a);});}continue;}const a=PERF&&performance.now();FXS[id][h](c,h==='back'&&A.bsJ&&A.bk[id]?fxBG(A,g):g,s,t,A);if(PERF)fxPT(id,a);}}
+ if(!FXO){const k=Object.keys(FXS);FXO=[...k.filter(i=>FXS[i].fb),...k.filter(i=>!FXS[i].fb)];FXO.all=k;}for(const id of h==='front'?FXO:FXO.all){const s=S[id];if(!(s&&s.p>0&&FXS[id][h]))continue;if(FXLC&&id[0]==='B'&&id[1]==='_'){if(!bd){bd=1;fxLC(A,c,lay,t,bs,(x,i)=>{const a=PERF&&performance.now();FXS[i][h](x,g,S[i],t,A);if(PERF)fxPT(i,a);});}continue;}const a=PERF&&performance.now();FXS[id][h](c,h==='back'&&A.bsJ&&A.bk[id]?fxBG(A,g):g,s,t,A);if(PERF)fxPT(id,a);}}
 function fxLC(A,c,lay,t,ids,fn){const cv=c.canvas;if(!cv||!c.getTransform){for(const id of ids)fn(c,id);return;}const m=c.getTransform(),k=[m.a,m.b,m.c,m.d,m.e,m.f,cv.width,cv.height,ids.join()].join('|'),LC=A.lc||(A.lc={}),L=LC[lay]||(LC[lay]={});
  if(L.k!==k||!(t-L.t<FXLCT)||t<L.t){if(!L.cv){L.cv=document.createElement('canvas');L.x=L.cv.getContext('2d');}if(L.cv.width!==cv.width||L.cv.height!==cv.height){L.cv.width=cv.width;L.cv.height=cv.height;}const x=L.x;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,cv.width,cv.height);x.setTransform(m);x.imageSmoothingEnabled=false;
   for(const id of ids){x.save();try{fn(x,id);}catch(e){if(typeof errLog==='function')errLog(e);else console.error(e);}x.restore();x.setTransform(m);}L.k=k;L.t=t;}
@@ -8277,3 +8278,5 @@ Object.assign(FXS,{
   tick(s,g,dt){const n=Math.min(6,s.l.rk||0);s.bt=(s.bt||0)+dt;const per=1.6-.15*n;if(s.bt>per)s.bt=0;},
   front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.hstone.x(g),y=fq(fxRim(g),Q),n=Math.min(6,s.l.rk||0),bt=!RMO&&(s.bt||0)<.16?1:0;c.save();c.globalAlpha=s.p;fzC(c,'hst'+n+bt,x,y,Q,()=>FXS.hstone.mk(n,bt));c.restore();}}
 });
+/* v1.170.4 (the user: The Fog ran at 48 to 50 fps on the A54): a heavy boss's cell-map passes (the body is rebuilt cell by cell) are kept as a 15 fps image, like Tide and Miser's cell maps (v1.144.11). Its poses are stepped already, so this changes no motion; the arena's weather and the light stay live. Not FXLC (which cached every boss layer) */
+for(const[id,hs]of[['B_fog',['bg','top']],['B_dark',['bg']]])for(const h of hs){const f=FXS[id]&&FXS[id][h];if(typeof f!=='function')continue;FXS[id][h]=function(c,g,s,t,A){if(!A||RMO)return f.call(this,c,g,s,t,A);fxLC(A,c,id+'.'+h,t,[id+(s.p>.98?1:Math.round(s.p*20))],x=>f.call(this,x,g,s,t,A));};}

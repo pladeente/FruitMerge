@@ -105,4 +105,8 @@ Moved out of CLAUDE.md on 7 Dec 2026 to cut token use. Read the part a task need
 
 ## Run report (v1.158.1)
 
+v1.170.4: every finished non-dev run on the account is also logged (`repLog`, store `replog`, the last 20, at most 1.5 MB): "Run log" next to "Run report" lists each run's summary (`repSum`: date, version, result, depth and jar, Ripeness, jar, boss, score, coins, charms with levels, forms and editions, Orchard, tools with skills, upgrades, seeds) with Copy (summary + its `OVR1:` code, `repCode`) and Copy all.
+
+Icons (v1.170.4): `PXD` icons, look previews (`cosIcons`) and profile pictures (`avE`) are built the first time they are shown: `ic()` calls `pxE(name)`, which builds the canvas (`PXL` builders, `pxC`) and adds its CSS rule; `avH` calls `avE`. Startup at 4x CPU throttle went from about 3.0 s to 0.8 s. Code that writes a `px-` class by hand must call `pxE` first.
+
 Only for the user's account (`AU.name` "Dee", `isDee` in `rogue-ui.js`): a small "Run report" link at the end of a run (`showOver`, `dlyOver`) and in the in-run Options tab. It shows a code, `OVR1:` + base64 of deflate-raw JSON (`OVR0:` + plain base64 JSON without CompressionStream) holding the version, the whole run object, `G.over` (taken in `rgEnd` as `G.over.rep`), the jar score, phase and pile in a run, and `errLog`. Decode: `python3 -c "import sys,zlib,base64,json;print(json.dumps(json.loads(zlib.decompress(base64.b64decode(sys.argv[1][5:]),-15)),indent=1))" CODE`.
