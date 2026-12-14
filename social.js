@@ -3,7 +3,7 @@
    pub/<uid> = {n, ti, st ('a,b,c', the three stats shown), v {stat: value}, b {c, w (best Classic and Wild), r {k1..k8: best Rogue per Ripeness}}, t}: any signed-in player reads it, its owner writes it (pubPush, with every cloudPush). The three stats are a device preference, store key pst.
    freq/<to>/<from> = {n, t}: a friend request. frd/<uid>/<other> = the other's username, written in pairs when a request is accepted, and the rules only allow that against a pending request. Friends boards read each friend's pub (b for Classic, Wild, Rogue) and the daily board filtered by uid */
 const PST={fav:['Favourite fruit',S=>{let b=-1,n=0;for(let l=0;l<=10;l++)if((S['made.'+l]||0)>n){n=S['made.'+l];b=l;}return b;},v=>v>=0?fnm(v):'None yet'],
- hiR:['Best Rogue score',()=>Math.max(0,...SC.rogue.map(r=>r.s)),shortN],hiC:['Best Classic score',()=>Math.max(0,...SC.classic.map(r=>r.s)),shortN],hiW:['Best Wild score',()=>Math.max(0,...SC.wild.map(r=>r.s)),shortN],
+ hiR:['Best Rogue score',()=>Math.max(0,...SC.rogue.map(r=>r.s)),shortN],
  big:['Biggest merge',S=>S.bestMerge||0,shortN],mult:['Best Mult',S=>S.bestMult||0,v=>'×'+num(v)],combo:['Best combo',S=>S.bestCombo||0,v=>'×'+v],fruit:['Biggest fruit',S=>S.bestFruit==null?-1:S.bestFruit,v=>v>=0?fnm(v):'None yet'],
  depth:['Deepest depth',S=>S.bestDepth||0,v=>v],rip:['Highest Ripeness won',()=>Math.max(0,...Object.values((PF.d||PF.load()).stakes)),v=>v||'None yet'],wins:['Rogue wins',S=>S.wins||0,shortN],runs:['Rogue runs',S=>S.runs||0,shortN],
  merges:['Merges',S=>S.merges||0,shortN],melons:['Watermelons made',S=>S['made.10']||0,shortN],golds:['Gold merges',S=>S.golds||0,shortN],kills:['Fruit destroyed',S=>S.kills||0,shortN],bosses:['Bosses beaten',S=>S.bosses||0,shortN],

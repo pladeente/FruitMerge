@@ -940,16 +940,17 @@ FXS.gbat={tick(s,g,dt,A){fxBatT(s,g,dt,A,'gbat');},front(c,g,s,t){fxBatD(c,g,s,t
 FXS.ffox={tick(s,g,dt,A){fxBatT(s,g,dt,A,'ffox');},front(c,g,s,t){fxBatD(c,g,s,t,'ffox');},top(c,g,s,t){fxBatD(c,g,s,t,'ffox',1);},ev(s,n,o){if(n!=='ffox'||!s.l.p)return;s.st='fly';s.ft=0;s.dn=0;},hit(s,o,A,g){s.fl=.6;if(s.x!=null)A.add({k:'star',x:s.x,y:s.y+8*g.P,T:.45,col:'w'});}};
 function fxPosT(s,g,dt,A,w){const P=g.P,id=w==='b'?'bpos':'rpos',hx=fxRX(id,w==='b'?.04:.96,14,g),hy=fxRim(g);s.ft=(s.ft||0)+dt;if(s.st==null)s.st='sit';
  if(s.st==='leap'){const u=Math.min(1,s.ft/.3),c=s.cr;s.x=s.x0+(c.x0-s.x0)*u;s.y=s.y0+(c.y0-c.r-s.y0)*u-Math.sin(u*Math.PI)*12*P;if(u>=1){s.st='carry';s.ft=0;s.x1=s.x;s.y1=s.y;}}
+ else if(s.st==='carry'&&s.ft>2.5){s.st='back';s.ft=0;s.x0=s.x;s.y0=s.y;s.cr=null;} /* v1.170.4: never stuck mid-carry (the user saw it caught between jars) */
  else if(s.st==='carry'){const c=s.cr,b=c.b,u=Math.min(1,s.ft/.9),tx=b&&!b.dead?b.x:s.tx||s.x,ty=b&&!b.dead?b.y-c.r*1.4:s.ty||s.y;s.tx=tx;s.ty=ty;s.x=s.x1+(tx-s.x1)*u;s.y=s.y1+(ty-s.y1)*u-Math.sin(u*Math.PI)*Math.min(30*P,10*P+Math.abs(tx-s.x1)*.3);s.dir=tx>=s.x1?1:-1;}
  else if(s.st==='back'){const u=Math.min(1,s.ft/.55);s.x=s.x0+(hx-s.x0)*u;s.y=s.y0+(hy-s.y0)*u-Math.sin(u*Math.PI)*16*P;s.dir=hx>=s.x0?1:-1;if(u>=1)s.st='sit';}
  else{s.x=hx;s.y=hy;s.dir=w==='b'?1:-1;}}
 function fxPosD(c,g,s,t,w){if(s.x==null)return;const P=g.P,pf=w==='b'?'bp':'rp',a=s.p,mv=s.st==='leap'||s.st==='carry'||s.st==='back',fr=mv?pf+(fst(t,10)%2?'C0':'C1'):pf+'S',fl=s.dir<0,cr=s.cr;
- if(cr&&(s.st==='leap')){drawFruit(c,cr.x0,cr.y0,cr.r,cr.l);}
+ if(cr&&(s.st==='leap')){if(cr.f&&g.dF)g.dF(cr.f,cr.x0,cr.y0);else drawFruit(c,cr.x0,cr.y0,cr.r,cr.l);}
  fxS(c,fr,s.x,s.y,P,{a,fl});
  const cx=(col)=>s.x+((fl?(mv?16:13)-col:col)-(mv?8.5:7))*P,top=s.y-(mv?11:11)*P;
  if(w==='b'&&s.l.x3){for(const[i,j,k]of[[3,-1,'k'],[4,-1,'y'],[5,-1,'Y'],[6,-1,'y'],[7,-1,'k'],[3,-2,'y'],[5,-2,'y'],[7,-2,'y']])fxR(c,cx(i+(mv?1:0)),top+j*P,P,k);}
  if(w==='r'&&s.l.x3&&!mv){fxR(c,cx(12),top+6*P,P,'w');}
- if(cr&&s.st==='carry'){drawFruit(c,s.x,s.y-10*P-cr.r,cr.r,cr.l);}}
+ if(cr&&s.st==='carry'){if(cr.f&&g.dF)g.dF(cr.f,s.x,s.y-10*P-cr.r);else drawFruit(c,s.x,s.y-10*P-cr.r,cr.r,cr.l);}}
 FXS.bpos={tick(s,g,dt,A){fxPosT(s,g,dt,A,'b');},front(c,g,s,t){fxPosD(c,g,s,t,'b');},ev(s,n,o){fxPosE(s,n,o,'b');},hit(s,o,A,g){if(s.x!=null)A.add({k:'star',x:s.x,y:s.y-13*g.P,T:.45,col:'p'});}};
 FXS.rpos={tick(s,g,dt,A){fxPosT(s,g,dt,A,'r');},front(c,g,s,t){fxPosD(c,g,s,t,'r');},ev(s,n,o){fxPosE(s,n,o,'r');},hit(s,o,A,g){if(s.x!=null)A.add({k:'star',x:s.x,y:s.y-13*g.P,T:.45,col:'p'});}};
 Object.assign(FXD,{
@@ -3075,7 +3076,7 @@ FXS.qok={tick(s,g,dt,A){for(const k of['hp','bl','lk'])if(s[k]>0)s[k]-=dt;if((s.
  front(c,g,s,t){const l=s.l;if(l.x==null||l.x<0)return;const P=g.P,G=l.x3;let k,fl=false,dy=0;if(l.mv){const f=fst(t,8)%2;k=f?(G?'qoS1G':'qoS1'):G?'qoSG':'qoS0';dy=f?-2*P:0;fl=l.d<0;}else if(s.hp>0){k=G?'qoFHG':'qoFH';dy=s.hp>.5?-2*P:0;}else if(s.lk>0){k=G?'qoSG':s.bl>0?'qoSB':'qoS0';fl=s.ld<0;}else k=G?'qoFG':s.bl>0?'qoFB':'qoF'; /* v1.170.3 the sunglasses stay on in every pose (a blink, the happy pose and the hop dropped them) */fxS(c,k,l.x,g.bot+dy,P,{fl,a:s.p});},
  ev(s,n,o,A,g){if(n!=='qok'||!s.l.p||s.l.x==null)return;s.hp=.9;s.lk=0;A.add({k:'star',x:s.l.x,y:g.bot-19*g.P,T:.5,col:s.l.s?'w':'y'});},
  hit(s,o,A,g){if(s.l.x!=null&&s.l.x>=0)A.add({k:'star',x:s.l.x,y:g.bot-18*g.P,T:.4,col:'y'});}};
-function fxPosE(s,n,o,w){if(!s.l.p||o.w!==w)return;if(n==='pos'){s.cr=o;s.st='leap';s.ft=0;s.x0=s.x;s.y0=s.y;}else if(n==='posd'){s.st='back';s.ft=0;s.x0=s.x;s.y0=s.y;s.cr=null;}}
+function fxPosE(s,n,o,w){if(n==='jar'){if(s.st!=='sit'){s.st='back';s.ft=0;s.x0=s.x;s.y0=s.y;s.cr=null;}return;}if(!s.l.p||o.w!==w)return;if(n==='pos'){s.cr=o;s.st='leap';s.ft=0;s.x0=s.x;s.y0=s.y;}else if(n==='posd'){s.st='back';s.ft=0;s.x0=s.x;s.y0=s.y;s.cr=null;}}
 FXS.magpie={pick(s,gl){const o=gl.filter(q=>!s.tg||q.f!==s.tg.f);return o.length?o[Math.floor(Math.random()*o.length)]:gl[0]||null;},
  perch(s,g){if(s.tg)return[s.tg.f.x,s.tg.f.y-s.tg.r*.82];return[fxRX('magpie',.56,50,g),fxRim(g)];},
  tick(s,g,dt,A){const gl=(s.l.g||[]).filter(q=>q.f&&!q.f.dead&&q.f.gold);s.ft=(s.ft||0)+dt;s.st=s.st||'gone';for(const k of['pk','cw','vis'])if(s[k]>0)s[k]-=dt;

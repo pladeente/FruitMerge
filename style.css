@@ -401,4 +401,6 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 .mpv:has(.mpsh.on) .mpgo{display:none}
 @keyframes mpgo{0%{transform:translateX(-50%)}50%{transform:translateX(-50%) translateY(-3px)}}
 .chip.stk{background:#2a1f4a;color:#c9a8ff}
-.stq{position:absolute;right:-4px;bottom:-4px;min-width:16px;height:14px;padding:0 3px;box-sizing:border-box;border-radius:7px;background:#c9a8ff;color:#2a1f4a;font:800 10px/14px var(--body);font-style:normal;text-align:center;pointer-events:none;z-index:2;box-shadow:0 0 0 1.5px #2a1f4a}
+.stq{position:absolute;right:-1px;top:-4px;min-width:16px;height:14px;padding:0 3px;box-sizing:border-box;border-radius:7px;background:#c9a8ff;color:#2a1f4a;font:800 10px/14px var(--body);font-style:normal;text-align:center;pointer-events:none;z-index:2;box-shadow:0 0 0 1.5px #2a1f4a}
+.it li.fu2 .fu2b{display:flex;flex-direction:column;gap:6px;flex:0 0 auto;align-self:center}.it li.fu2 .fu2b button{flex:0 0 auto}
+.tile{position:relative}
