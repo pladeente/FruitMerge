@@ -396,15 +396,39 @@ MAPS.tax={bg(b,P){const S=['#e8e6f0','#b8b6c8','#6a6880'],D=['#9a98ae','#6a6880'
   for(let i=0;i<2;i++){const u=((t*.7+i*.5)%1),x=Math.round(36+u*34),y=Math.round(140-Math.sin(u*Math.PI)*14);if(u<.95)b.push({k:'cn',x,y,w:3,h:3,fn:p=>p.push(mO(1.5,1.5,3,3,['h','y','Y']))});}
   for(const[x,y]of[[6,48],[88,46],[8,92],[50,84]])if((f+x)%20<16)b.push({k:'lg',x:x,y:y-10,w:5,h:2,fn:p=>p.push(mDot(0,0,'#fff6b8',['.aaa.','aaaaa']))});}};
 /* The Thief: rooftops at night. He creeps along the ridge with his sack, windows light up and go dark, a cat watches from a chimney */
+/* v1.174 the burglar on the map, redrawn after the Thief boss (the user: the old one looked cheap): purple beanie, black mask, striped shirt, loot sack over the shoulder. st: 0..3 tiptoe steps, 4 stands and looks out (front face) */
+function mThief(p,st){const SK=['#ffe0c4','#f6c79b','#c48a52'],PT=['#4a4a72','#2e2e4e','#16162a'],SA=['#d6a870','#a8763e','#6a4420'],BN=['#9a7ad8','#6a4aa0','#3a2668'],ST={k:'#1c1a2a',w:'#eeecf4',W:'#bdb8cc'};
+ const lk=st===4,bob=st===1||st===3?1:0,Y=bob;
+ /* sack behind the back, its neck up to the shoulder */
+ p.push({g:['....aa..','...aaaa.','..aaaaaa','.aaaaaaa','aaaaaaaa','aaaaaaaa','aaaaaaaa','.aaaaaa.','..aaaa..'],L:{a:SA},x:1,y:9+Y,d2:1});
+ p.push({g:['aa','aa'],L:{a:SA},x:5,y:7+Y,ol:1});p.push({g:['.y.','yyy','y..','yyy','..y','yyy','.y.'],L:{y:'#ffd43b'},x:3,y:11+Y,no:1});
+ /* legs and shoes */
+ const LG=[['...ppppppp','...ppppppp','..ppp..ppp','..pp....ppp','.pp......pp','.pp......pp'],['...ppppppp','...ppppppp','....pppppp','.....ppppp','.....pp.pp','.....pp.pp'],['...ppppppp','...ppppppp','...pp.pppp','..ppp..ppp','..pp....pp','.ppp....pp'],['...ppppppp','...ppppppp','....pppppp','....ppppp.','....pp.pp.','....pp.pp.'],['...ppppppp','...ppppppp','...ppp.ppp','...pp...pp','...pp...pp','...pp...pp']][st];
+ p.push({g:LG,L:{p:PT},x:5,y:19+Y,d2:1});
+ const SH=[[[0,24,['hh.','.hh']],[11,24,['.hh','hhh']]],[[5,24,['hhh']],[8,24,['hhh']]],[[1,24,['hhh']],[11,24,['hh.','.hh']]],[[4,24,['hhh']],[7,24,['hhh']]],[[6,24,['hhh']],[11,24,['hhh']]]][st];
+ for(const[x,y,g]of SH)p.push({g,L:{h:['#8a6a52','#5a4030','#2a1a10']},x:x+1,y:y+1-(g.length>1?1:0),ol:1});
+ /* back arm up to the sack's neck */
+ p.push({g:['kk.','wwk','.kw','..k'],L:ST,x:6,y:9+Y,no:1});p.push({g:['ss'],L:{s:SK[1]},x:5,y:8+Y,no:1});
+ /* striped shirt */
+ p.push({g:['kkkkkkk','wwwwwwW','kkkkkkk','wwwwwwW','kkkkkkk','wwwwwwW','kkkkkkk','wwwwwwW'],L:ST,x:8,y:11+Y,ol:1});
+ /* front arm: forward and up, fingers down (sneaking), swinging with the step */
+ const AR=[[['kw..','.kw.','..kw','...s'],13,11],[['kw.','kw.','.kw','.ss'],13,12],[['kw..','.kw.','..kw','...s'],13,11],[['kw.','kw.','.kw','.ss'],13,12],[['k.','w.','k.','s.'],14,11]][st];
+ p.push({g:AR[0],L:Object.assign({s:SK[1]},ST),x:AR[1]+1,y:AR[2]+1+Y,ol:1});
+ /* head */
+ if(!lk){p.push({g:['aaaaaa..','aaaaaaa.','aaaaaaaa','aaaaaaa.','.aaaaa..','..aaa...'],L:{a:SK},x:9,y:5+Y,ol:1});
+  p.push({g:['t.t','.t.'],L:{t:'#c89a84'},x:11,y:9+Y,no:1});
+  p.push({g:['mmmmmmmm','m.......','m.......'],L:{m:'#14102a'},x:8,y:6+Y,no:1});p.push({g:['m','m'],L:{m:'#14102a'},x:7,y:6+Y,no:1});p.push({g:['wm'],L:{w:'#ffffff',m:'#14102a'},x:13,y:6+Y,no:1});}
+ else{p.push({g:['.aaaaaa.','aaaaaaaa','aaaaaaaa','aaaaaaaa','.aaaaaa.','..aaaa..'],L:{a:SK},x:8,y:5+Y,ol:1});
+  p.push({g:['t.t.','.t.t'],L:{t:'#c89a84'},x:10,y:9+Y,no:1});
+  p.push({g:['mmmmmmmm'],L:{m:'#14102a'},x:8,y:6+Y,no:1});p.push({g:['wm..wm'],L:{w:'#ffffff',m:'#14102a'},x:9,y:6+Y,no:1});}
+ p.push({g:['..aaaa..','.aaaaaa.','aaaaaaaa','bbbbbbbb'],L:{a:BN,b:'#3e2868'},x:8,y:1+Y,ol:1});
+ p.push({g:['q.'],L:{q:'#c8b0f0'},x:10,y:2+Y,no:1});}
 MAPS.thief={bg(b,P){const R=['#9a7ac8','#6a4e9a','#3a2a5a'],W=['#a89ab8','#7a6a8e','#4a3e5a'];
  for(const[x,y,w,h]of[[30,112,22,30],[50,106,24,36],[72,114,24,28]]){b.push(mB(x,y+8,w,h-8,(xx,yy)=>(yy-y-8)%5===4?'b':'a',{a:W,b:W[2]},{d2:1,ol:1}));b.push(mB(x-2,y-2,w+4,12,(xx,yy)=>{const d=Math.abs(xx+.5-(x+w/2)),hh=(yy-y+2);return d<=hh*1.4+1&&yy<y+10?((yy+(xx>>1))%3===0?'b':'a'):'';},{a:R,b:R[2]},{d2:1,ol:1}));b.push(mB(x+w-7,y-6,4,8,()=>'a',{a:['#8a5a4a','#5a3a34','#2a1a18']},{ol:1}));}
  for(const[x,y]of[[34,124],[44,124],[56,118],[66,118],[56,130],[78,126],[88,126]])b.push(mB(x,y,4,5,(xx,yy)=>xx-x===1||yy-y===2?'b':'a',{a:'#14102a',b:'#2a2236'},{ol:1}));
  b.push(mB(42,132,6,10,()=>'a',{a:'#14102a'},{ol:1}));for(const[x,y]of[[8,48],[84,52],[6,94],[52,86]])b.push({g:MPR.crate,L:{a:['E','n','N'],b:'N'},x,y,d2:1,ol:1});},
- fx(b,t,P){const f=mFr(t),u=(t*.08)%1,go=u<.5,x=Math.round(52+(go?u*2:2-u*2)*16),st=Math.floor(t*5)%2;
-  b.push({k:'th'+st+(go?1:0),x:x-6,y:88,w:14,h:20,fn:p=>{const q=[];q.push(mO(9,10,9,9,['#c8b88a','#9a8a5a','#5a4a2a']));q.push(mDot(8,7,'N',['aaa']));
-   q.push(mB(0,0,14,20,(xx,yy)=>yy>=8&&yy<15&&Math.abs(xx-4.5)<3?((yy>>1)%2?'b':'a'):'',{a:['c','s','d'],b:['#2a2a44','#1a1a2a','#0a0a14']},{ol:1}));
-   q.push(mO(4.5,5,6,6,['#ffe0c4','#f6c79b','#c48a52']));q.push(mDot(2,4,'#140c1e',['aaaaa']));q.push(mDot(3,4,'w',['a.a']));q.push(mDot(2,1,'#14142a',['.aaa.','aaaaa']));
-   q.push(mDot(st?2:3,15,'#14142a',st?['a..a','a...']:['.a.a','..a.']));for(const o of q)p.push(o);if(!go)for(const o of p)o.g=o.g.map(r=>[...r].reverse().join('')),o.x=14-o.x-Math.max(...o.g.map(r=>r.length));}});
+ fx(b,t,P){const f=mFr(t),u=(t*.08)%1,go=u<.5,v=go?u:u-.5,lk=v>=.44,w=Math.min(1,v/.44),x=Math.round(46+(go?w:1-w)*28),st=lk?4:Math.floor(t*6)%4;
+  b.push({k:'th'+st+(go?1:0),x:x-11,y:78,w:22,h:30,fn:p=>{mThief(p,st);if(!go)for(const o of p)o.g=o.g.map(r=>[...r].reverse().join('')),o.x=22-o.x-Math.max(...o.g.map(r=>r.length));}});
   for(const[x,y,o]of[[34,124,0],[66,118,7],[88,126,13],[56,130,4]])if(((f>>3)+o)%5<2)b.push({k:'wn',x,y,w:4,h:5,fn:p=>p.push(mB(0,0,4,5,(xx,yy)=>xx===1||yy===2?'b':'a',{a:'#ffd43b',b:'#e09600'},{no:1}))});
   const tl=(f>>2)%4;b.push({k:'cat'+tl,x:89,y:102,w:7,h:7,fn:p=>p.push({g:['a.a....','aaa....','awa....','aaaa..b','.aaaaab','.aaaa'+(tl<2?'b.':'.b'),'.a..a..'],L:{a:'#14102a',w:'y',b:'#14102a'},x:0,y:0,ol:1})});}};
 /* The Clock: a clock tower on the floor, its hands going round, a pendulum swinging in the window; the brass clockwork owl perched on top turns its head, eyes glowing; gears turn on the ledges */
