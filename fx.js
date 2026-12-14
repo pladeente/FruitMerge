@@ -3076,6 +3076,158 @@ FXS.qok={tick(s,g,dt,A){for(const k of['hp','bl','lk'])if(s[k]>0)s[k]-=dt;if((s.
  front(c,g,s,t){const l=s.l;if(l.x==null||l.x<0)return;const P=g.P,G=l.x3;let k,fl=false,dy=0;if(l.mv){const f=fst(t,8)%2;k=f?(G?'qoS1G':'qoS1'):G?'qoSG':'qoS0';dy=f?-2*P:0;fl=l.d<0;}else if(s.hp>0){k=G?'qoFHG':'qoFH';dy=s.hp>.5?-2*P:0;}else if(s.lk>0){k=G?'qoSG':s.bl>0?'qoSB':'qoS0';fl=s.ld<0;}else k=G?'qoFG':s.bl>0?'qoFB':'qoF'; /* v1.170.3 the sunglasses stay on in every pose (a blink, the happy pose and the hop dropped them) */fxS(c,k,l.x,g.bot+dy,P,{fl,a:s.p});},
  ev(s,n,o,A,g){if(n!=='qok'||!s.l.p||s.l.x==null)return;s.hp=.9;s.lk=0;A.add({k:'star',x:s.l.x,y:g.bot-19*g.P,T:.5,col:s.l.s?'w':'y'});},
  hit(s,o,A,g){if(s.l.x!=null&&s.l.x>=0)A.add({k:'star',x:s.l.x,y:g.bot-18*g.P,T:.4,col:'y'});}};
+/* v1.171 batch 2b scenes (the user's go of 14 Dec). Flock: a bare branch on the rim with one small dark bird for each bird held (s.l.n, up to 5); on 'flock' they take off, sweep low across the jar over the fruit that hop (chevrons under each) and settle back; at rest they blink, look back and turn round. Swoop: while the ×2 waits (s.l.w) one of those dark birds circles in the sky band; on 'swoop1' it stoops onto the merge, rakes three claw marks across it and climbs away. Birdbath: a stone birdbath on the rim, its water shimmering; on 'bath' a splash, and a feather of the bird that acted drifts down and floats there (one a bath this jar, 5 at most) */
+Object.assign(FXBP,{fk:{"K": "#14121f", "a": "#2c2f45", "b": "#454a68", "c": "#6a7396", "d": "#9aa5c4", "w": "#e8ecf6", "y": "#c9a87a"},bt:{"K": "#2a1a3a", "l": "#ece6da", "m": "#c4bcae", "n": "#948b7e", "o": "#6b6358", "w": "#ffffff", "b": "#8fe3ff", "B": "#4cc9f0", "C": "#1f7fb0", "g": "#7bc950", "G": "#38862a"}});
+Object.assign(FXD,{
+fkS:`
+.......KKK...
+......KcddK..
+......KcwKdKK.
+.....KbccddyyK
+..KKKbbccdKKK.
+.KbbKabbbcdK..
+KbbKaaabbcdK..
+.KKKKaaabcK...
+....KKKKKK....
+......K.K.....`,
+fkL:`
+.......KKK...
+......KddcK..
+....KKdwKcK..
+...KyyddccbK.
+....KKbccdK..
+.KKKabbbcdK..
+KbbKaaabbcdK.
+.KKKKaaabcK..
+....KKKKKK...
+......K.K....`,
+fkF0:`
+..KK..........
+..KdKK........
+...KcdK.......
+...KbcdK......
+....KbcdK.KKK.
+.KKKKabcKKcwKK
+KbbKKbbccddyyK
+.KbbbaabbcdKK.
+..KKKaaabbK...
+.....KKKKK....`,
+fkF1:`
+..............
+..............
+..............
+..........KKK.
+.KKK..KKKKcwKK
+KbbKKKbcddddyyK
+.KbbbabcdddcKK.
+..KKKaaKcdKK..
+.....KKKcK....
+.......KK.....`,
+fkF2:`
+..............
+..........KKK.
+.KKK.....KcwKK
+KbbKKKKKKdddyyK
+.KbbbaabcddcKK.
+..KKKaKbcdcK...
+.....KKbcdK....
+......KbcK.....
+......KbK......
+.......K.......`,
+fkB:`
+.......KKK...
+......KcddK..
+......KcKKdKK.
+.....KbccddyyK
+..KKKbbccdKKK.
+.KbbKabbbcdK..
+KbbKaaabbcdK..
+.KKKKaaabcK...
+....KKKKKK....
+......K.K.....`,
+fkD:`
+KK...........
+KcKK.........
+.KccKK.......
+.KbccdKK.....
+..KbbcddK....
+.KKKabccdK...
+KbbKaabccdK..
+.KbbKaabcdKK.
+..KKKKaabcwKK
+.....KaabcddyK
+......KKbcdyyK
+........KKKKK.`,
+bbB0:`
+..KKKKKKKKKKKKK..
+.KlllllllllllllK.
+KlwbbbbBbbbbbbblK
+KmlbBbbbbbbbBbClK
+KmmllllllllllllmK
+.KnmmmmmmmmmmmnK.
+..KKonnmmmnnoKK..
+....KKonnnoKK....
+......KlmnK......
+......KlmGK......
+......KlgnK......
+.....KllmnoK.....
+...KKllmmmnoKK...
+..KlllmmmmnnnoK..
+..KKKKKKKKKKKKK..`,
+bbB1:`
+..KKKKKKKKKKKKK..
+.KlllllllllllllK.
+KlbbwbbbbbBbbbblK
+KmlbbBbbbBbbbCblK
+KmmllllllllllllmK
+.KnmmmmmmmmmmmnK.
+..KKonnmmmnnoKK..
+....KKonnnoKK....
+......KlmnK......
+......KlmGK......
+......KlgnK......
+.....KllmnoK.....
+...KKllmmmnoKK...
+..KlllmmmmnnnoK..
+..KKKKKKKKKKKKK..`});
+Object.assign(FXDP,{fkS:FXBP.fk,fkL:FXBP.fk,fkF0:FXBP.fk,fkF1:FXBP.fk,fkF2:FXBP.fk,fkB:FXBP.fk,fkD:FXBP.fk,bbB0:FXBP.bt,bbB1:FXBP.bt});
+const FXFT={ckt:['#ffffff','#ffd43b'],lori:['#4a5ae6','#7bc950','#e63946'],falc:['#5d7189','#c9c3d4'],curr:['#26252f','#e8e8f0'],whip:['#6b7a3a','#a5b84a'],mag:['#26252f','#ffffff'],bmin:['#a5b84a','#ffd43b']}; /* feather colours of the bird that bathed */
+function fxFeath(c,x,y,P,cs,fl){const a=cs[0],b=cs[1]||cs[0],e=cs[2]||b,m=new Map(),s=fl?-1:1;for(const[i,j,q]of[[0,0,e],[1,0,a],[2,0,a],[3,0,b],[1,-1,b],[2,-1,a],[4,0,'#e8e2d4']])m.set((i*s)+','+j,q);fxBlob(c,fq(x,P),fq(y,P),P,m);} /* a small floating feather, 5 cells and its quill */
+function fxCR(p,u){const n=p.length-1,f=Math.min(n-1e-6,Math.max(0,u*n)),i=Math.floor(f),v=f-i,a=p[Math.max(0,i-1)],b=p[i],c2=p[i+1],d=p[Math.min(n,i+2)],h=(k)=>.5*(2*b[k]+(-a[k]+c2[k])*v+(2*a[k]-5*b[k]+4*c2[k]-d[k])*v*v+(-a[k]+3*b[k]-3*c2[k]+d[k])*v*v*v);return[h(0),h(1)];} /* a Catmull-Rom path through points p, u 0..1 */
+const fkFly=t=>['fkF0','fkF1','fkF2','fkF1'][fst(t,12)%4];
+FXS.flock={perch(s,g,i,n){const P=g.P,x=s.x+Math.round((i-(n-1)/2)*12)*P,hw=Math.max(9,(n-1)*6+8);return[x,s.y-11*P+Math.round(Math.pow((x-s.x)/P/hw,2)*2)*P];},
+ tick(s,g,dt,A){const P=g.P,n=Math.min(5,s.l.p?s.l.n||0:0),bs=s.b||(s.b=[]);s.x=fxRX('flock',.3,30+Math.max(1,n)*36,g);s.y=fxRim(g);
+  let live=bs.filter(b=>b.st!=='out');while(live.length<n){const b={st:'in',ft:0,i:live.length,bt:1+Math.random()*2,lt:3+Math.random()*5,fl:live.length%2===1,x0:fxSE(g)+20+live.length*30,y0:s.y-140*P/3};bs.push(b);live.push(b);}
+  while(live.length>n){const b=live.pop();b.st='out';b.ft=0;b.x0=b.x;b.y0=b.y;}
+  live.forEach((b,i)=>b.i=i);
+  for(let k=bs.length-1;k>=0;k--){const b=bs[k];b.ft+=dt;for(const q of['bl','lk','tn'])if(b[q]>0)b[q]-=dt;const[px,py]=FXS.flock.perch(s,g,b.i,live.length||1);
+   if(b.st==='sit'){b.x=px;b.y=py;if((b.bt-=dt)<=0){b.bl=.14;b.bt=2+Math.random()*3;}if((b.lt-=dt)<=0){if(Math.random()<.4){b.tn=.2;b.fl=!b.fl;}else b.lk=1.1;b.lt=4+Math.random()*5;}}
+   else if(b.st==='in'||b.st==='home'){const T=b.st==='in'?1.1:.6,u=Math.min(1,b.ft/T),e=1-(1-u)*(1-u);b.x=b.x0+(px-b.x0)*e;b.y=b.y0+(py-b.y0)*e-Math.sin(u*Math.PI)*10*P;b.dx=px-b.x0;if(u>=1){b.st='sit';b.x=px;b.y=py;}}
+   else if(b.st==='fly'){if(b.ft<b.dl){b.x=px;b.y=py;continue;}const u=Math.min(1,(b.ft-b.dl)/b.T),[x,y]=fxCR(b.pts,u);b.dx=x-(b.x==null?x:b.x);b.x=x;b.y=y;if(u>=1){b.st='home';b.ft=0;b.x0=x;b.y0=y;}}
+   else if(b.st==='out'){const u=Math.min(1,b.ft/1);b.x=b.x0-u*g.W*.7;b.y=b.y0-u*u*100*P/3;b.dx=-1;if(u>=1)bs.splice(k,1);}}},
+ front(c,g,s,t){if(s.x==null)return;const P=g.P,bs=s.b||[],n=bs.filter(b=>b.st!=='out').length||1,hw=Math.round(Math.max(9,(n-1)*6+8));
+  c.save();c.globalAlpha*=s.p;fzC(c,'FKbr'+hw,s.x,s.y,P,()=>{const o=gpN(),br=['#4a2e1a','#6e4420','#9b6b3f','#c48a52'];o.r(-1,-10,2,10,(i)=>i<0?br[2]:br[1]);o.s(-2,-1,br[1]).s(1,-1,br[0]).s(-2,0,br[1]).s(2,0,br[0]);for(let i=-hw;i<=hw;i++){const j=-10+Math.round(Math.pow(i/hw,2)*2);o.s(i,j,i<0?br[2]:br[1]);o.s(i,j+1,br[0]);}for(const[i,d]of[[-hw+2,-1],[Math.round(hw*.45),-1],[-Math.round(hw*.55),1]]){const j=-10+Math.round(Math.pow(i/hw,2)*2);o.s(i,j-1,br[1]).s(i+d,j-2,br[2]);}o.s(-hw-1,-8,br[1]).s(hw+1,-8,br[1]);return o.m;});c.restore();
+  for(const b of bs){if(b.x==null)continue;const fly=b.st!=='sit',k=fly?fkFly(t+b.i*.13):b.bl>0?'fkB':b.lk>0?'fkL':'fkS',fl=fly?(b.dx||0)<0:b.fl;fxS(c,k,b.x,b.y+(fly?5*P:0),P,{fl,a:s.p});}},
+ ev(s,n,o,A,g){if(!s.l.p||s.x==null)return;if(n==='jar'){for(const b of s.b||[])if(b.st==='fly'){b.st='home';b.ft=0;b.x0=b.x;b.y0=b.y;}return;}if(n!=='flock')return;const P=g.P,bs=(s.b||[]).filter(b=>b.st!=='out'),dir=Math.random()<.5?1:-1,xa=dir>0?g.L-20*P:g.R+20*P,xb=dir>0?g.R+20*P:g.L-20*P,ym=g.top+(g.bot-g.top)*.38;
+  bs.forEach((b,i)=>{const[px,py]=FXS.flock.perch(s,g,b.i,bs.length),lo=ym+(i%3-1)*6*P;b.pts=[[px,py-6*P],[px+(xa-px)*.4,py-30*P],[xa,lo-24*P],[(xa+xb)/2,lo],[xb,lo-24*P],[px+(xb-px)*.4,py-34*P],[px,py-6*P]];b.st='fly';b.ft=0;b.dl=i*.09;b.T=1.9;b.x=px;b.y=py;});
+  for(const f of o.f||[]){A.add({k:'fn',x:f.x,y:f.y+f.r-2*g.P,T:.55,fa:.5,ly:1,d:(c,q,g2)=>{const P=g2.P,d=f.d||1,u=Math.min(1,q.t/.55);for(let k=0;k<2;k++){const m=new Map(),x0=-d*(4+k*4)-d*Math.floor(u*4);for(const[i,j]of[[0,-1],[1,0],[0,1]])m.set((x0+i*d)+','+j,'w');fxBlob(c,fq(q.x,P),fq(q.y,P),P,m);}}});A.burst(f.x-(f.d||1)*f.r*.6,f.y+f.r*.8,['s','w','d'],4,{v:60,g:200,T:.35,ly:1});}},
+ hit(s,o,A,g){}};
+FXS.swoop={tick(s,g,dt,A){const P=g.P;s.st=s.st||'gone';s.ft=(s.ft||0)+dt;const w=!!(s.l.p&&s.l.w),cx=(g.L+g.R)/2,cy=fxRim(g)-36*P,rx=(g.R-g.L)*.3,ry=7*P;
+  if(w&&s.st==='gone'){s.st='in';s.ft=0;s.x0=fxSE(g)+20;s.y0=cy-30*P;s.a=0;}
+  if(!w&&(s.st==='in'||s.st==='circ')){s.st='out';s.ft=0;s.x0=s.bx;s.y0=s.by;}
+  const ox=s.bx;
+  if(s.st==='in'){const u=Math.min(1,s.ft/1),e=1-(1-u)*(1-u),tx=cx+rx,ty=cy;s.bx=s.x0+(tx-s.x0)*e;s.by=s.y0+(ty-s.y0)*e;if(u>=1){s.st='circ';s.a=0;}}
+  else if(s.st==='circ'){s.a+=dt*1.5;s.bx=cx+Math.cos(s.a)*rx;s.by=cy+Math.sin(s.a)*ry;}
+  else if(s.st==='dive'){const u=Math.min(1,s.ft/.3),e=u*u;s.bx=s.x0+(s.tx-s.x0)*e;s.by=s.y0+(s.ty-s.y0)*e;if(u>=1){s.st='up';s.ft=0;s.x0=s.bx;s.y0=s.by;s.d=s.tx>=(s.dx0==null?s.tx:s.dx0)?1:-1;FXS.swoop.rake(A,g,s.tx,s.ty,s.d);}}
+  else if(s.st==='up'){const u=Math.min(1,s.ft/.8);s.bx=s.x0+s.d*u*(g.R-g.L)*.7;s.by=s.y0-Math.sin(u*Math.PI*.5)*(s.y0-g.top+60*P);if(u>=1)s.st='gone';}
+  else if(s.st==='out'){const u=Math.min(1,s.ft/1);s.bx=s.x0-u*g.W*.8;s.by=s.y0-u*u*40*P;if(u>=1)s.st='gone';}
+  s.vx=s.bx-(ox==null?s.bx:ox);},
+ rake(A,g,x,y,d){const P=g.P;for(let k=0;k<3;k++)A.add({k:'fn',x:x+(k-1)*5*P,y:y-Math.abs(k-1)*P,T:.6,dl:k*.05,fa:.5,ly:1,d:(c,q,g2)=>{const P=g2.P,L=11,n=Math.min(L,1+Math.floor((q.t-q.dl)/.007)),m=new Map(),x0=-Math.round(L/2)*d;for(let i=0;i<n;i++){const X=x0+i*d,Y=-Math.round(L/2)+i,w=i<2||i>L-3?1:i<4||i>L-5?2:3;for(let e=0;e<w;e++)m.set((X+e*d)+','+Y,e===1&&w===3?'#fff6d0':'w');}fxBlob(c,fq(q.x,P),fq(q.y,P),P,m);}});A.burst(x,y-4*P,['w','s','d'],8,{v:120,g:400,T:.4,ly:1});A.add({k:'star',x,y:y-2*P,T:.3,col:'w'});}, /* three claw slashes drawn in as the talons rake */
+ front(c,g,s,t){if(s.st==='gone'||s.bx==null)return;const P=g.P;if(s.st==='dive'){const fl=s.tx<s.x0;for(let k=1;k<=3;k++){const u=k*.18;fxR(c,s.bx-(s.tx-s.x0)*u*.25,s.by-(s.ty-s.y0)*u*.25-5*P,P,'w',1,3);}fxS(c,'fkD',s.bx,s.by,P,{fl,ay:.5});return;}fxS(c,fkFly(t),s.bx,s.by,P,{fl:(s.vx||0)<0,ay:.5});},
+ ev(s,n,o,A,g){if(n==='swoop1'){const P=g.P;if(s.st==='gone'||s.st==='out'||s.st==='up'){s.bx=s.st==='gone'?fxSE(g)+10:s.bx;s.by=s.st==='gone'?fxRim(g)-60*P:s.by;}s.st='dive';s.ft=0;s.x0=s.bx;s.y0=s.by;s.dx0=s.bx;s.tx=o.x;s.ty=o.y-(o.r||0)*.6;}}};
+FXS.bbath={tick(s,g,dt,A){s.x=fxRX('bbath',.62,54,g);s.y=fxRim(g);const n=s.l.n||0;if(s.n==null||n<s.n)s.fe=[];s.n=n;if(s.sp>0)s.sp-=dt;},
+ front(c,g,s,t){if(s.x==null)return;const P=g.P;fxS(c,(s.sp>0?fst(t,10):fst(t,3))%2?'bbB1':'bbB0',s.x,s.y,P,{a:s.p});c.save();c.globalAlpha*=s.p;for(const f of s.fe||[])fxFeath(c,s.x+f.ox*P,s.y-13*P-(fst(t*.7+f.ph,2)%2?P:0),P,f.cs,f.fl);c.restore();},
+ ev(s,n,o,A,g){if(n!=='bath'||!s.l.p||s.x==null)return;const P=g.P,x=s.x,y=s.y-13*P;s.sp=.5;for(let k=0;k<12;k++)A.add({k:'sq',x:x+(Math.random()-.5)*12*P,y,vx:(Math.random()-.5)*140,vy:-150-Math.random()*130,g:800,T:.6,col:k%3?'b':'w',s:1,ly:1});A.add({k:'star',x,y:y-4*P,T:.35,col:'b'});const cs=FXFT[o.k]||['#ffffff','#c9c3d4'],ox=[-4,2,-1,4,-3][(s.n||1)%5],fl=Math.random()<.5;A.add({k:'fn',x:x+ox*P,y:y-40*P,vy:70,T:.55,fa:.95,ly:1,sw:4*P,sf:9,d:(c,q,g2,t2,X)=>fxFeath(c,X,q.y,g2.P,cs,fl),end:()=>{(s.fe=s.fe||[]).push({cs,ox,ph:Math.random()*2,fl});if(s.fe.length>5)s.fe.shift();}});}};
 function fxPosE(s,n,o,w){if(n==='jar'){if(s.st!=='sit'){s.st='back';s.ft=0;s.x0=s.x;s.y0=s.y;s.cr=null;}return;}if(!s.l.p||o.w!==w)return;if(n==='pos'){s.cr=o;s.st='leap';s.ft=0;s.x0=s.x;s.y0=s.y;}else if(n==='posd'){s.st='back';s.ft=0;s.x0=s.x;s.y0=s.y;s.cr=null;}}
 FXS.magpie={pick(s,gl){const o=gl.filter(q=>!s.tg||q.f!==s.tg.f);return o.length?o[Math.floor(Math.random()*o.length)]:gl[0]||null;},
  perch(s,g){if(s.tg)return[s.tg.f.x,s.tg.f.y-s.tg.r*.82];return[fxRX('magpie',.56,50,g),fxRim(g)];},
@@ -7300,7 +7452,7 @@ function orDio0(c,g,A,t){const S=A.S,ids=Object.keys(ORP).concat(['wfall','terr'
  c.save();c.beginPath();rr(c,g.L+2,g.top-9,g.R-g.L-4,g.bot-g.top+7,9);c.clip();c.globalAlpha=p*.8;orBase(c,g,A,sn);
  const ct=RMO?0:t;for(const[k,sp,yy,w]of[[0,4,.06,9],[1,2.6,.17,6]]){const W2=g.R-g.L+w*Q*2,x=g.L-w*Q+((ct*sp+k*170)%W2+W2)%W2;orCld(c,fq(x,Q),fq(g.top+(orHY(g)-g.top)*yy+6*Q,Q),Q,w,sn===3?'#ffffff':'#fbfdff',sn===2?'#f1dcc0':'#d7e8f5');}
  for(const id of ORWX)if(S[id]&&S[id].p>0&&FXS[id].wx){c.globalAlpha=S[id].p*.85;FXS[id].wx(c,g,S[id],t,Q,A);} /* v1.136: weather and land items paint the backdrop itself */
- for(const id of ORD0.concat(['terr','mono','seasons','espal','lterr','vineyd','holly','krose','sunf','bhedge','haunt','cplum','ggraft','tstem','runner','scrump','valen','oblos','brom','wisp','dfield','sglass','ftrap','squash','pyo','cellar','drill','bvine','podt','bump','lateh','monst','mulch','comp','dand','wfall','mutag']))if(S[id]&&S[id].p>0&&FXS[id].dio){const[x,y]=orPos(A,g,id);c.globalAlpha=S[id].p*.82;FXS[id].dio.call(FXS[id],c,g,S[id],t,fq(x,Q),fq(y,Q),Q,A);}
+ for(const id of ORD0.concat(['terr','mono','seasons','espal','lterr','vineyd','holly','krose','sunf','bhedge','haunt','cplum','ggraft','tstem','runner','scrump','valen','oblos','brom','wisp','dfield','sglass','ftrap','squash','pyo','cellar','drill','bvine','podt','bump','lateh','monst','mulch','comp','dand','wfall','mutag','bbrush','gumt','school']))if(S[id]&&S[id].p>0&&FXS[id].dio){const[x,y]=orPos(A,g,id);c.globalAlpha=S[id].p*.82;FXS[id].dio.call(FXS[id],c,g,S[id],t,fq(x,Q),fq(y,Q),Q,A);}
  {const j=LK.jk;c.globalAlpha=p*ORW;c.fillStyle=j?j.i:'#fffaf3';c.fillRect(g.L,g.top-10,g.R-g.L,g.bot-g.top+10);}
  for(const id of ORWX)if(S[id]&&S[id].p>0&&FXS[id].wx2){c.globalAlpha=S[id].p*.7;FXS[id].wx2(c,g,S[id],t,Q,A);} /* the weather in front (snow, fireflies, petals, wind) stays clear of the wash: small moving specks never read as fruit */ /* v1.135 (the user: the colours mingled with the fruit): a wash of the jar's own colour pushes the whole orchard back */
  c.restore();}
@@ -7391,6 +7543,43 @@ function orSpr(c,x,y,Q,rows,pal,ol='#2a1a3a'){const h=rows.length,w=rows[0].leng
 function orGo(A,x0,y0,x1,y1,T,dr,o={}){A.add({x:x0,y:y0,T:T+(o.dl||0),fa:.95,ly:o.ly==null?1:o.ly,d:(c,q)=>{const u=Math.max(0,Math.min(1,(q.t-(o.dl||0))/T));if(q.t<(o.dl||0))return;const e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;dr(c,x0+(x1-x0)*e,y0+(y1-y0)*e-Math.sin(u*Math.PI)*(o.h==null?30:o.h),u);},end:o.end});}
 function orRing(A,x,y,r0,r1,T,col){A.add({x,y,T,ly:1,d:(c,q,g)=>{const u=Math.min(1,q.t/T),R=r0+(r1-r0)*u,Q=orQ(g),n=Math.max(12,Math.round(R*6.283/Q/1.5));c.globalAlpha*=1-u;for(let k=0;k<n;k++){const a=k/n*6.283;fxR(c,fq(x+Math.cos(a)*R,Q),fq(y+Math.sin(a)*R,Q),Q,col);}}});}
 const ORGH=['.www.','wwwww','wkwkw','wwwww','w.w.w'],ORGH2=['.www.','wwwww','wkwkw','wwwww','.w.w.'],ORBL=['.bbb.','bbhbb','bbbbb','bbbbb','.bbb.','..k..'],ORSD=[['.l.','lsl','.l.'],['l.l','.s.','l.l']];
+/* v1.171 batch 2b Orchard dioramas. Bottlebrush: a callistemon shrub, woody stems, narrow grey-green leaves and red flower spikes (bristles tipped yellow, a new green shoot past each spike); it sways, and when a bee, flying fox or lorikeet acts (fx 'pact') the spikes shake and pollen rises. Gum Tree: a tall eucalypt, a pale smooth trunk with peeling bark strips, open grey-green clumps with hanging leaves and gumnuts; when a possum, flying fox, cockatoo or lorikeet acts its canopy rustles and leaves fall. Boarding School: a one-room weatherboard school with a red iron roof and a bell in its belfry; the pet at school (s.l.k) looks out of the window, drawn from its icon on half cells; the bell swings on a swap (fx 'school') */
+const ORBB=['#3f2a1e','#6e4420','#9b6b3f'],ORBX=['#2f5a34','#4f7a3a','#78a058','#a8c88a'],ORBR=['#7a1420','#b3202c','#e63946','#ff7a7a'],ORGU=['#2e5244','#4c7a62','#78a088','#a9c8b0'],ORGT=['#6b6052','#a99c86','#d8cdb6','#f2ebdc'];
+const orIcI={},orIc=k=>orIcI[k]||(PXD[k]?orIcI[k]=fxGrid(PXD[k],PXP):null); /* a pet's icon as a canvas, for the school window */
+Object.assign(ORP,{bbrush:[.66,20],gumt:[.24,20],school:[.5,24]});
+Object.assign(FXS,{
+ bbrush:{tick(s,g,dt){if(s.vz>0)s.vz-=dt;},ev(s,n,o,A,g){if(!(s.p>0)||n!=='pact'||!NECT.includes(o.k))return;s.vz=.7;const Q=orQ(g),[x,y]=orPos(A,g,'bbrush');for(let k=0;k<7;k++)A.add({k:'sq',x:x+(Math.random()-.5)*14*Q,y:y-(8+Math.random()*8)*Q,vx:(Math.random()-.5)*20,vy:-25-Math.random()*25,T:1,col:k%2?'y':'#fff2a8',s:1,ly:0,sw:2,sf:4});},
+  dio(c,g,s,t,x,y,Q){const sw=RMO?0:fst(t,5)%4,dx=[0,1,0,-1][sw],vz=s.vz>0?fst(t,14)%2:0;
+   fzC(c,'BB'+sw+vz,x,y,Q,()=>{const o=gpN(),B=ORBB,L=ORBX,R=ORBR,sx=j=>j<-7?dx:0;
+    for(const[x0,x1,y1]of[[0,-5,-8],[0,1,-10],[0,6,-7],[-1,-8,-4],[1,8,-4]])o.l(x0,0,x1+sx(y1),y1,(i,j)=>i<0?B[2]:B[1]);o.r(-1,-1,3,2,B[1]).s(-2,0,B[0]).s(2,0,B[0]);
+    const leaf=(i,j,d,h)=>{o.l(i,j,i+d*2,j-1,h?L[3]:L[2]);o.s(i+d,j,L[1]);};
+    for(const[i,j,d]of[[-5,-8,-1],[-4,-6,1],[1,-10,-1],[1,-8,1],[6,-7,1],[5,-5,-1],[-8,-4,-1],[-7,-3,1],[8,-4,1],[7,-3,-1],[-3,-5,-1],[3,-6,1],[0,-7,-1],[4,-4,1]])leaf(i+sx(j),j,d,(i+j)%3===0);
+    const spike=(cx,top,h,v)=>{const ox=sx(top)+(vz&&v?(cx%2?1:-1):0);for(let j=0;j<h;j++){const Y=top+j;o.s(cx-1+ox,Y,j<2?R[2]:R[1]).s(cx+ox,Y,j%2?R[2]:R[3]).s(cx+1+ox,Y,R[0]);if(j>0&&j<h-1)o.s(cx+(j%2?-2:2)+ox,Y,j%3?R[2]:'#ffd43b');}o.s(cx+ox,top-1,L[2]).s(cx+ox,top-2,L[3]);};
+    spike(-5,-13,5,1);spike(1,-15,5,1);spike(6,-12,5,1);spike(-8,-9,4,0);spike(9,-8,4,0);
+    return o.m;});}},
+ gumt:{tick(s,g,dt){if(s.ru>0)s.ru-=dt;},ev(s,n,o,A,g){if(!(s.p>0)||n!=='pact'||!['bpos','rpos','fox','ckt','lori'].includes(o.k))return;s.ru=.7;const Q=orQ(g),[x,y]=orPos(A,g,'gumt');for(let k=0;k<4;k++)A.add({k:'fn',x:x+(Math.random()-.5)*16*Q,y:y-24*Q,vy:24+Math.random()*12,T:1.6,dl:k*.12,fa:.7,ly:0,sw:3*Q,sf:3+k,d:(c,q,g2,t2,X)=>{const f=fst(q.t,6)%2;fxR(c,X,q.y,Q,ORGU[2],f?2:1,f?1:2);fxR(c,X+Q,q.y+(f?0:Q),Q,ORGU[1]);}});},
+  dio(c,g,s,t,x,y,Q){const sw=RMO?0:fst(t,4)%4,dx=[0,1,0,-1][sw],ru=s.ru>0?fst(t,12)%2:0;
+   fzC(c,'GU'+sw+ru,x,y,Q,()=>{const o=gpN(),T=ORGT,U=ORGU;
+    for(let j=0;j>=-9;j--){const w=j>-2?2:1;for(let i=-w;i<=w;i++)o.s(i,j,i<=-w?T[3]:i<0?T[2]:i<w?T[1]:T[0]);}
+    for(const[i,j,h]of[[1,-3,2],[-1,-7,2],[0,-9,1]])for(let k=0;k<h;k++)o.s(i,j+k,k===h-1?'#b5704a':'#d9a07a');
+    for(const[i,j]of[[1,-5],[-1,-4],[0,-8]])o.s(i,j,'#8a5a3a');o.s(-2,-1,'#8a5a3a').s(-2,-2,'#b5704a');
+    o.l(0,-9,-5,-14,T[2]).l(0,-9,5,-15,T[1]).l(-1,-10,-8,-11,T[2]).l(1,-10,8,-12,T[1]).l(0,-11,0,-17,T[2]).s(-3,-12,T[3]).s(3,-12,T[0]);
+    const clump=(cx,cy,rx,ry)=>{cx+=(cx<0?-ru:ru)+dx;o.e(cx,cy,rx,ry,gpSh(cx,cy,rx,ry,U));for(let i=Math.round(cx-rx+1);i<=cx+rx-1;i+=2){const b=Math.round(cy+ry)+(((i+cy)%2+2)%2);o.s(i,b,U[1]).s(i,b+1,U[0]);}};
+    clump(-9,-12,2.5,1.5);clump(9,-13,2.5,1.5);clump(-5,-15,3,2);clump(5,-16,3,2);clump(0,-19,2.5,1.5);
+    for(const[i,j]of[[-6,-12],[6,-13],[-9,-10],[2,-17]])o.s(i+dx,j,'#8a6a3a');
+    return o.m;});}},
+ school:{tick(s,g,dt){if(s.bl>0)s.bl-=dt;if(s.k!==s.l.k){if(s.k!==undefined)s.bl=1.2;s.k=s.l.k;}},ev(s,n,o,A,g){if(!(s.p>0)||n!=='school')return;s.bl=1.2;const Q=orQ(g),[x,y]=orPos(A,g,'school');for(let k=0;k<3;k++)A.add({k:'fn',x:x+5*Q,y:y-24*Q,T:1,dl:k*.18,fa:.4,ly:0,d:(c,q,g2)=>{const u=Math.min(1,(q.t-q.dl)/1),R=(3+u*7)*Q;for(let a=0;a<8;a++){const an=-Math.PI*.9+a*.12;fxR(c,fq(q.x+Math.cos(an)*R,Q),fq(q.y+Math.sin(an)*R,Q),Q,'#ffd43b');}}});},
+  dio(c,g,s,t,x,y,Q){const bs=s.bl>0?[0,1,0,-1][fst(t,8)%4]:0;
+   fzC(c,'SC'+bs,x,y,Q,()=>{const o=gpN(),wb=['#b8ab90','#ddd2b8','#f2ead6'],rf=['#7a1420','#b3202c','#e63946','#ff7a7a'];
+    for(let j=-7;j<=0;j++)for(let i=-9;i<=9;i++)o.s(i,j,j===-7||j===0?wb[0]:j%2?wb[1]:i<-5?wb[2]:wb[1]);
+    for(let j=-13;j<=-8;j++){const h=j+13;for(let i=-5-h;i<=5+h;i++)o.s(i,j,j===-8?rf[0]:i===-5-h?rf[3]:i===5+h?rf[0]:(i+j)%2?rf[1]:rf[2]);}
+    o.r(-1,-16,3,3,wb[1]).s(-1,-16,rf[1]).s(1,-16,rf[1]).r(-2,-17,5,1,rf[2]).s(0,-18,rf[1]);o.s(bs,-15,'#ffd43b').s(bs-1,-14,'#e09600').s(bs,-14,'#ffd43b').s(bs+1,-14,'#e09600').s(bs,-13,'#6e4420');
+    o.r(-1,-4,3,4,'#6e4420').s(1,-2,'#ffd43b').s(-1,-4,'#9b6b3f');
+    o.r(-7,-5,4,3,'#2a1a3a').r(-6,-4,2,1,'#4cc9f0').s(-6,-4,'#e3f3ff');
+    o.r(3,-6,6,5,'#2a1a3a').r(4,-5,4,3,'#fff6e0').r(3,-1,6,1,'#9b6b3f');
+    o.r(-11,1,23,1,'#7bc950');return o.m;});
+   const k=s.l.k,im=k&&orIc(k);if(im){const h=Q/2,bob=s.bl>0&&fst(t,8)%2?-h:0;c.save();c.imageSmoothingEnabled=false;c.beginPath();c.rect(fq(x,Q)+4*Q,fq(y,Q)-5*Q,4*Q,3*Q);c.clip();c.drawImage(im,fq(x,Q)+3*Q,fq(y,Q)-6*Q+bob,12*h,12*h);c.restore();}}}
+});
 Object.assign(ORP,{haunt:[.18,15],cplum:[.28,24],ggraft:[.38,12],tstem:[.44,12],bhedge:[.5,24],bvine:[.62,13],podt:[.74,18],lateh:[.8,21],monst:[.86,33]});
 Object.assign(FXS,{
  /* Haunted Orchard: a gnarled dead tree with a hollow face and a hanging lantern; a little ghost drifts round it. When a Ghost drops, a ghost leaves the hollow and flies into it; when it turns solid, a wail ring */
