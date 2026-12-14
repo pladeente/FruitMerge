@@ -114,18 +114,12 @@ lady:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),wk=t<1.2,bob=wk&&fr%4<2?1:0,tw=t>
  const E=bl?['....','....','wwww']:['.ww.','wkww','wkkw','.ww.'];b.push({g:E,L:{w:'w',k:'k'},x:X+6,y:Y+9,no:1});b.push({g:E,L:{w:'w',k:'k'},x:X+11,y:Y+9,no:1});b.push({g:['q..q','.qq.'],L:{q:'q'},x:X+9,y:Y+13,no:1});
  b.push({g:tw?['x..','.k.','..k','..k']:['.x.','.k.','..k','..k'],L:{k:'k',x:'x'},x:X+6,y:Y+5});b.push({g:tw?['..x','.k.','k..','k..']:['.x.','.k.','k..','k..'],L:{k:'k',x:'x'},x:X+14,y:Y+5});
 }},
-/* Magpie (hand-drawn): a round black bird with a blue sheen, white belly and shoulder, a big white-ringed eye, a short grey beak and a long tail, on a branch beside a gold coin. 4 s: tilts its head, flicks its tail, hops over, pecks the coin (it glints), flicks again, blinks */
-mag:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),hop=t>1.2&&t<1.6?(t<1.4?2:1):0,hx=t>=1.4&&t<3.5?-3:0,pk=t>2&&t<2.6?(fr%3?2:1):0,tilt=t>.3&&t<1?1:0,tl=(t>.5&&t<.8)||(t>3&&t<3.3)?1:0,bl=t>=3.65&&t<3.8,X=16+hx,Y=8-hop;
- b.push({g:['eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee','eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee','eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee'],L:{e:['E','e','N']},x:0,y:29,no:1});
- b.push({g:['..ee','.ee.','ee..'],L:{e:['E','e','N']},x:38,y:26});b.push({g:['.gg','ggg','gg.'],L:{g:['l','g','G']},x:41,y:23});b.push({g:['gg.','ggg','.gg'],L:{g:['l','g','G']},x:2,y:26});
- for(const q of[0,8,19,30,40])b.push({g:['N.N'],L:{N:'N'},x:q+2,y:30,no:1});
- b.push({g:['.yy.','yhyy','yyYy','.YY.'],L:{y:'y',h:'h',Y:'Y'},x:7,y:25});if(pk===2&&fr%2)b.push({g:['..w..','.....','w.w.w','.....','..w..'],L:{w:'w'},x:6,y:19,no:1});
- b.push({g:['xxxx.....','xxxxxx...','.xxxxxxx.','...xxxxxx','.....xxxx'].map((r,i)=>tl?r:r),L:{x:['U','#3b3848','#24222d']},x:X+12,y:Y+12-(tl?2:0)});b.push({g:['bb'],L:{b:'B'},x:X+16,y:Y+14-(tl?2:0),no:1});
- b.push({g:['D.D','D.D','DDDD'],L:{D:'D'},x:X+6,y:Y+19+hop});
- b.push({g:['....xxxxxxx...','..xxxxxxxxxxx.','.xxxxxxxwwwwxx','xwwwwwxxwwwwxx','xwwwwwwxxxxxxx','xwwwwwwwxxxxxx','.wwwwwwwxxxxx.','..wwwwwwxxxx..','...wwwwxxx....'],L:{x:['U','#3b3848','#24222d'],w:['w','w','s']},x:X+1,y:Y+11,d2:1});
- const hy=Y+3+tilt+pk*2,hxx=X-1-(pk?1:0);b.push({g:['...xxxxxx...','.xxxxxxxxxx.','xxxxxxxxxxxx','xxxxxxxxxxxx','xxxxxxxxxxxx','xxxxxxxxxxxx','xxxxxxxxxxxx','.xxxxxxxxxx.','..xxxxxxxx..'],L:{x:['U','#3b3848','#24222d']},x:hxx,y:hy,ol:1});
- b.push({g:['..dd','dddd','..DD'],L:{d:'d',D:'D'},x:hxx-3,y:hy+4});
- b.push({g:bl?['....','....','wwww','....']:['.ww.','wkww','wkkw','.ww.'],L:{k:'k',w:'w'},x:hxx+2,y:hy+2,no:1});
+/* Magpie (v1.174, redrawn as an Australian magpie from the user's photos, half-cell sprites zmp* in fx.js): black with a white nape, grey mantle, white shoulder bar and rump, red eye, pale black-tipped bill, on a gum branch beside a gold coin. 4 s: blinks, carols (bill open and shut, notes rise), looks down at the coin (it glints), blinks */
+mag:{v:2,L:4,f(b,t){const ca=t>1.4&&t<2.6,op=ca&&Math.floor(t*8)%2,lk=t>2.9&&t<3.55,bl=t>.8&&t<.92||t>3.75&&t<3.87;
+ PZB.pkBr(b,30,-2);b.push({g:['.yy.','yhyy','yyYy','.YY.'],L:{y:'y',h:'h',Y:'Y'},x:8,y:26});
+ if(lk&&Math.floor(t*8)%2)b.push({g:['.w.','www','.w.'],L:{w:'w'},x:11,y:23});
+ b.push({sp:lk?'zmpP':op?'zmpC':bl?'zmpB':'zmpS',x:44,y:58});
+ if(ca){const u=(t-1.4)/1.2;for(let k=0;k<2;k++){const v=(u*2+k*.5)%1,x=Math.round(9-v*5+k*3),y=Math.round(9-v*8);if(y>=0)b.push({g:['.kk','.k.','kk.','kk.'],L:{k:'k'},x,y,no:1});}}
 }},
 /* Caterpillar (hand-drawn, after the user's lime caterpillar): a big round lime head with shiny eyes, blush, red-tipped antennae, five round segments, on a bitten leaf. 4 s: inches along (a hump runs from tail to head), munches the leaf, looks up and smiles, blinks */
 cat:{v:2,L:4,f(b,t){const fr=Math.floor(t*12),inch=t<1.6,mu=t>1.8&&t<2.8&&fr%3!==0,lk=t>2.9&&t<3.6,bl=t>=3.7&&t<3.82,X=4,Y=15;
