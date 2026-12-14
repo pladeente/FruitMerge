@@ -405,3 +405,10 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 .it li.fu2 .fu2b{display:flex;flex-direction:column;gap:6px;flex:0 0 auto;align-self:center}.it li.fu2 .fu2b button{flex:0 0 auto}
 .tile{position:relative}
 .rlog{list-style:none;padding:0;margin:8px 0;max-height:46vh;overflow:auto}.rlog li{display:flex;gap:8px;align-items:flex-start;padding:6px 0;border-top:1px solid #ffffff1a}.rlog pre{flex:1;margin:0;white-space:pre-wrap;font:600 11px/1.3 var(--body);text-align:left}
+/* v1.173 Twice Fused (Sanctuary, the first fusion of fusions; the user: teal with a gold trim) */
+.tile.r6,.slot.r6{background:linear-gradient(160deg,#127a72,#0d5550);box-shadow:inset 0 0 0 2px #ffd43b,inset 0 0 0 4px #0b3f3b,0 0 10px #2ec4b680;position:relative}
+.tile.r6{box-shadow:inset 0 0 0 3px #ffd43b,inset 0 0 0 5px #0b3f3b,0 0 12px #2ec4b6;animation:tw6 3s steps(6) infinite}
+@keyframes tw6{50%{box-shadow:inset 0 0 0 3px #fff2a8,inset 0 0 0 5px #0b3f3b,0 0 16px #ffd43b}}
+@media (prefers-reduced-motion:reduce){.tile.r6{animation:none}}
+.chip.r6{background:#127a72;color:#ffd43b;box-shadow:inset 0 0 0 1px #ffd43b}
+.nr6,.it li:not(.un):not(.lk) b.nr6{color:#5fe0d2;text-shadow:1px 1px 0 #7a5a00}
