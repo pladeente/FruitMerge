@@ -9332,3 +9332,23 @@ Object.assign(FXS,{
     return o.m;});c.restore();}}
 });
 Object.assign(FXH,{picnic:['fpicnic']});
+Object.assign(FXS,{
+ /* Orchestra (Metronome + Drumroll + Crescendo + Echo): a bandstand with a striped canopy, a bass drum, a cymbal and a ticking metronome, and a scroll of music above it. Each merge of a combo writes a note on the scroll (8 to a tune, after a crescendo mark) and the drum beats while a combo runs; the 8th: the tune plays, the notes flash and fly out, ENCORE! */
+ forchs:{x(g){return fxBX('forchs',.4,36,g);},tick(s,g,dt){if(s.fl>0)s.fl-=dt;},
+  ev(s,n,o,A,g){if(n!=='orch8'||!(s.p>0))return;s.fl=1.2;const Q=fxBP(g),x=FXS.forchs.x(g),y=fxRim(g)-33*Q;fxWd(A,x,y-10*Q,'ENCORE!','#c77dff',{sz:17,T:1.3});if(RMO)return;for(let k=0;k<8;k++){const a=-Math.PI/2+(k-3.5)*.32;fxAd(A,{k:'fn',x:x+(k-3.5)*3.6*Q,y,vx:Math.cos(a)*90,vy:Math.sin(a)*90-30,g:-10,T:1.3,fa:.6,ly:1,d:(c,q,g2)=>{const P=fxBP(g2),f=fst(q.t,6)%2;fxR(c,q.x-P,q.y-P,P,'#1b1a2a',4,4);fxR(c,q.x+P,q.y-6*P,P,'#1b1a2a',2,6);fxR(c,q.x+2*P,q.y-6*P,P,'#1b1a2a',f?2:1,f?3:2);fxR(c,q.x,q.y,P,k%2?'#c77dff':'#ffffff',2,2);fxR(c,q.x,q.y,P,k%2?'#e6c4ff':'#ffffff');}});}},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.forchs.x(g),y=fq(fxRim(g),Q),n=Math.min(8,s.l.n||0),fl=s.fl>0?(RMO?1:1+fst(t,8)%2):0,mt=RMO?1:[0,1,2,1][fst(t,4)%4],bt=n>0&&!RMO?fst(t,6)%2:0,bo=RMO?0:fst(t,2)%2;c.save();c.globalAlpha=s.p;
+   fzC(c,'OR'+n+fl+mt+bt+bo,x,y,Q,()=>{const o=gpN(),Wd=GPR.wood,Pu=['#3d1f6b','#6b3fb0','#9b6fe0','#c9a8ff'],Wh=GPR.white,Gd=GPR.gold,Pp=['#d9c8a0','#efe3c0','#fffaeb'];
+    /* the bandstand floor and steps */for(let j=-4;j<=-1;j++)for(let i=-15+(j+4);i<=15-(j+4)*0;i++)o.s(i,j,j===-4?Wd[3]:(i+j)%5===0?Wd[1]:Wd[2]);for(let i=-16;i<=16;i++)o.s(i,-1,Wd[0]);for(let j=-3;j<=-1;j++)o.s(-16,j,Wd[1]).s(16,j,Wd[1]);
+    /* the curtain at the back */for(let j=-18;j<=-5;j++)for(let i=-13;i<=13;i++)o.s(i,j,(i+40)%3===0?'#3d1f6b':'#2b1a4a');
+    /* the posts */for(const px of[-14,14])for(let j=-19;j<=-5;j++)o.s(px,j,Wh[2]).s(px+(px<0?1:-1),j,Wh[1]);
+    /* the canopy: scalloped stripes, a finial */for(let j=-26;j<=-19;j++){const hw=Math.round(9+(j+26)*1.05);for(let i=-hw;i<=hw;i++){const st=Math.floor((i+40)/3)%2;o.s(i,j,j===-19?(st?Pu[1]:Wh[1]):st?(i<0?Pu[2]:Pu[1]):(i<0?Wh[3]:Wh[2]));}}for(let i=-17;i<=17;i++){if(((i+40)%3)!==1)continue;o.s(i,-18,Math.floor((i+40)/3)%2?Pu[1]:Wh[1]);}for(let j=-30;j<=-27;j++)o.s(0,j,Gd[2]);o.s(0,-31,Gd[3]).s(-1,-30,Gd[1]).s(1,-30,Gd[1]);
+    /* the cymbal on its stand */for(let j=-13;j<=-5;j++)o.s(-9,j,Wh[0]);for(let i=-12;i<=-6;i++)o.s(i,-14,i<-9?Gd[3]:Gd[2]);o.s(-9,-15,Gd[1]);for(const[a,b]of[[-10,-5],[-8,-5],[-11,-4],[-7,-4]])o.s(a,b,Wh[0]);
+    /* the bass drum with a purple star, its sticks beating while a combo runs */for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const d=Math.hypot(i,j);if(d>6.3)continue;o.s(i,j-11,d>5.3?(i+j<0?'#ff6b6b':'#c92a2a'):d>4.6?Wh[1]:(i+j)<-3?Wh[3]:Wh[2]);}for(const[i,j]of[[0,-15],[-1,-13],[0,-13],[1,-13],[-3,-12],[-2,-12],[2,-12],[3,-12],[-1,-11],[0,-11],[1,-11],[-2,-10],[-1,-10],[1,-10],[2,-10],[-2,-9],[2,-9],[0,-14],[0,-12],[0,-10],[-1,-12],[1,-12]])o.s(i,j,Pu[2]);
+    for(const sd of[-1,1]){const up=bt?(sd<0?1:0):(sd<0?0:1),hx=sd*4,hy=-15,tx=sd*(up?6:8),ty=up?-19:-16;for(let u=0;u<=4;u++){const i=Math.round(hx+(tx-hx)*u/4),j=Math.round(hy+(ty-hy)*u/4);o.s(i,j,Wd[3]);}o.s(tx,ty,Wh[3]);}
+    /* the metronome, ticking */for(let j=-14;j<=-5;j++){const hw=Math.round((j+14)*.35);for(let i=9-hw;i<=9+hw+1;i++)o.s(i,j,i===9-hw?Wd[3]:i===9+hw+1?Wd[0]:Wd[2]);}const ma=(mt-1)*.45;for(let u=0;u<=8;u++)o.s(9+Math.round(Math.sin(ma)*u),-6-u,Gd[2]);o.s(9+Math.round(Math.sin(ma)*6),-12,Gd[3]);
+    /* the scroll of music above: a crescendo mark, 8 notes as the combo runs */const sy=-38;o.s(0,-32,Gd[2]);for(let j=sy-3;j<=sy+5;j++)for(let i=-17;i<=17;i++)o.s(i,j,j===sy-3||j===sy+5?Pp[0]:(j-sy)%2===0&&j>sy-3&&j<sy+5&&i>-16&&i<16?(fl===2?'#ffd43b':fl?'#c77dff':'#8f8a99'):Pp[2]);for(const ex of[-18,18])for(let j=sy-3;j<=sy+5;j++)o.s(ex,j,Pp[0]);o.s(-18,sy-4,Pp[1]).s(18,sy+6,Pp[1]);
+    for(let u=0;u<4;u++){o.s(-15+u,sy+1-Math.round(u*.5),Pu[0]);o.s(-15+u,sy+1+Math.round(u*.5),Pu[0]);}
+    const NH=[2,0,3,1,4,2,-1,1];for(let k=0;k<8;k++){const i=-10+k*3+(k>3?1:0),j=sy+NH[k]+(bo&&k%2?0:0);if(k<n){const C=k===n-1?Pu[2]:'#1b1a2a';o.s(i,j,C).s(i+1,j,C).s(i,j+1,C).s(i+1,j+1,C);for(let u=1;u<=4;u++)o.s(i+1,j-u,C);if(k%2===0)o.s(i+2,j-4,C).s(i+2,j-3,C);}else o.s(i,j+1,'#c9c3d4');}
+    return o.m;});c.restore();}}
+});
+Object.assign(FXH,{orchs:['forchs']});
