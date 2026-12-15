@@ -140,6 +140,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.174.3',d:'15 Dec 2026',t:'Falcon flight',i:['The Peregrine Falcon now circles side on, wings beating, and banks at the turns.','Its ready dives show as arrows under it.']},
  {v:'1.174.2',d:'15 Dec 2026',t:'Silver aura',i:['Fusions of fusions are now Fusion II: silver, with an aura.','Fusion badges now read Fusion I and Fusion II.','Roman numerals have their own lettering.']},
  {v:'1.174.1',d:'15 Dec 2026',t:'Clearer cards',i:['A fusion with two forms now shows each form in its own box with its own Take button.','Shorter, clearer text on Paring Knife, Hibachi, Slingshot, Stopwatch and many fusions.','Greenhouse\'s second form is now called Cold Frame, so it no longer shares a name with the Hothouse.']},
  {v:'1.174',d:'15 Dec 2026',t:'Fresh paint',i:['A new opening animation.','The Magpie is now an Australian magpie, with new looks in the jar, its skill tree and its icon.','A new award: Morning Carol, with a new profile picture.','Treasure Hunter has a new icon.','The Whipbird, the Lorikeet and the Cockatoo are redrawn in flight and on the bush.','The Thief on the map is redrawn.']},
