@@ -9219,3 +9219,23 @@ Object.assign(FXS,{
     return o.m;});c.restore();}}
 });
 Object.assign(FXH,{mball:['fmball']});
+Object.assign(FXS,{
+ /* Spectral Orchard (Haunted Glasshouse + Lizard Thicket): the iron ribs of a broken glasshouse on a brick plinth, a ghost tree grown up through its roof, a ghost lizard climbing the trunk. Its fruit hang in twins, one pair lit for every double variant in the jar. A single variant turns double as it drops: DOUBLE!, the lizard's eyes glow and a twin wisp splits off; a double-variant merge ×2 shakes the boughs */
+ fsporch:{x(g){return fxBX('fsporch',.36,40,g);},tick(s,g,dt){if(s.fl>0)s.fl-=dt;if(s.sk>0)s.sk-=dt;},
+  ev(s,n,o,A,g){if(n!=='sporch'||!(s.p>0))return;s.fl=.8;fxWd(A,o.x,o.y-(o.r||20)-10,'DOUBLE!','#b9b5ff',{sz:14,T:.9});if(RMO)return;for(const sd of[-1,1])fxAd(A,{k:'fn',x:o.x,y:o.y,vx:sd*40,vy:-50,g:-20,T:.9,fa:.5,ly:1,d:(c,q,g2)=>{const P=fxBP(g2),f=fst(q.t,8)%2;fxR(c,q.x-P,q.y-P,P,'#4b47a0',3,3);fxR(c,q.x-P,q.y,P,'#b9b5ff',3,1);fxR(c,q.x,q.y-P,P,'#eceaff',1,2);fxR(c,q.x-(f?P:0),q.y+2*P,P,'#7f7ad8',1,1+f);fxR(c,q.x+(f?0:P),q.y+2*P,P,'#7f7ad8',1,2-f);}});},
+  hit(s,o,A,g){if(s.p<=0)return;s.sk=.5;},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.fsporch.x(g),y=fq(fxRim(g),Q),n=Math.min(6,s.l.n||0),sw=RMO?0:s.sk>0?fst(t,10)%2*2-1:(fst(t,1.2)%2),fl=s.fl>0?1:0,wf=RMO?0:fst(t,4)%4,gl=RMO?0:fst(t,3)%2;c.save();c.globalAlpha=s.p;
+   fzC(c,'SO'+n+sw+fl+wf+gl,x,y,Q,()=>{const o=gpN(),SP=['#2e2a5a','#4b47a0','#7f7ad8','#b9b5ff','#eceaff'],Ir=['#1b1a2a','#3a3d55','#5c6080'],Gl=['#5e9ea3','#9ad1d4','#cfeef0'],Br=['#5a2a20','#8a3f2c','#b0583c'],AY=i=>-16-Math.round(9*Math.sqrt(Math.max(0,1-((i+7)/9.5)**2))),BK=(i,j)=>i>=-9&&i<=0&&j<-18+(i+9)%3-(i>-3?1:0);
+    /* the brick plinth */for(let i=-17;i<=3;i++)for(let j=-3;j<=-1;j++){const m=(j===-2?(i+1)%4===0:(i+3)%4===0);o.s(i,j,m?'#3a1a14':j===-3?Br[2]:Br[1]);}o.r(-17,-4,21,1,Br[0]);
+    /* the ghost trunk, from the glasshouse floor up through its roof */const TX=j=>Math.round(-4+Math.sin(j*.3)*1);for(let j=-5;j>=-29;j--){const i=TX(j);o.s(i-1,j,SP[3]).s(i,j,SP[2]).s(i+1,j,SP[2]).s(i+2,j,SP[1]);}
+    o.l(-3,-26,-12,-30,SP[2]).l(-3,-25,-12,-29,SP[1]).l(-2,-27,6,-31,SP[2]).l(-2,-26,6,-30,SP[1]);
+    /* the glasshouse: four posts, a mullion, an arched glass roof, smashed open where the tree broke through */for(let i=-16;i<=2;i++){for(let j=AY(i);j<=-5;j++){if(BK(i,j)||o.g(i,j)&&j<-16)continue;const p=i===-16||i===2||i===-10||i===-4&&j>=-16||j===-10||j===-16||j===-5,r=((i*2+j)%9+9)%9;if(!p&&i>=-9&&i<=-1&&j>=-15&&j<=-11&&(i+j)%4!==0)continue;o.s(i,j,p?(i===2||j===-5?Ir[0]:Ir[1]):r===0?Gl[2]:r<3&&j<-16?Gl[2]:Gl[1]);}o.s(i,AY(i),BK(i,AY(i))?null:Ir[2]);}
+    for(const[i,j]of[[-9,-15],[-8,-14],[-3,-15],[-2,-13],[-1,-15],[-9,-19],[-1,-19],[0,-18],[-10,-20]])o.s(i,j,Gl[2]);/* jagged shards */for(const[i,j]of[[-11,-21],[-10,-22],[1,-19]])o.s(i,j,Ir[2]);
+    /* the canopy above the roof, its crown fraying into wisps */const L=[[-4,-34,10,5],[-14,-31,7,4],[7,-31,7,4],[-7,-39+sw,7,3],[2,-38+sw,7,3]];fzPuff(o.m,L,SP,2);
+    for(const[i,j0]of[[-9,-43],[-3,-44],[3,-42]])for(let u=0;u<4;u++){if(FBY[((j0-u+wf)&3)*4+(i&3)]<u*4)continue;o.s(i+(((u+wf)>>1)%2),j0-u,u>1?SP[2]:SP[3]);}
+    /* the twin fruit on the boughs, two round fruit joined at one stem: a pair lit for every double variant, up to 6 */const TW=[[-3,-39],[-14,-34],[8,-35],[-4,-32],[-19,-28],[11,-29]];TW.forEach(([i,j],k)=>{if(k<n){const C1=['#2b8a99','#4ec9d6','#a6f0f5'],C2=['#7b3fb0','#c77dff','#e6c4ff'];for(const dx of[-4,0]){for(const[u,v]of[[-1,1],[-1,2],[4,1],[4,2],[1,-1],[2,-1],[1,4],[2,4]])o.s(i+dx+u,j+v,SP[0]);for(const[u,v]of[[0,0],[3,0],[0,3],[3,3]])o.s(i+dx+u,j+v,SP[0]);}o.s(i,j-2,SP[0]).s(i-1,j-2,SP[0]).s(i,j-3,SP[0]);for(const[dx,C,h]of[[-4,C1,gl&&k%2===0],[0,C2,!gl&&k%2]])for(let v=0;v<4;v++)for(let u=0;u<4;u++){if((u===0||u===3)&&(v===0||v===3))continue;o.s(i+dx+u,j+v,u+v<=1?(h&&u+v===1?'#ffffff':C[2]):u+v>=5?C[0]:C[1]);}}else o.s(i-2,j+1,SP[1]).s(i-1,j,SP[1]).s(i-1,j+1,SP[2]).s(i-2,j,SP[2]);});
+    /* a step of the plinth to the right, the ghost lizard on it, side on, head raised to the glasshouse */for(let i=4;i<=25;i++)for(let j=-3;j<=-1;j++){const m=(j===-2?(i+1)%4===0:(i+3)%4===0);o.s(i,j,m?'#3a1a14':j===-3?Br[2]:Br[1]);}o.r(4,-4,22,1,Br[0]);
+    const LZ=['...33...............','..3443..............','.34e443332221.......','..24444244433221....','...2233333333222111.','..22.........22....1','.22...........22.....','22..............22..'];LZ.forEach((r,v)=>{for(let u=0;u<r.length;u++){const ch=r[u];if(ch==='.')continue;o.s(5+u,v-12,ch==='e'?(fl?'#7df9ff':SP[0]):SP[+ch]);}});
+    return o.m;});c.restore();}}
+});
+Object.assign(FXH,{sporch:['fsporch']});
