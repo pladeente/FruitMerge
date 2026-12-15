@@ -92,3 +92,22 @@ Foundations (rules in `rogue.js`, profile, `rgEv`, dev panel), Tools, Upgrades a
 - Ghost Magnet (v1.170.4, the user: Ghost and Magnet should combo): a fruit can be a Ghost and a Magnet at once (`f.gmg`; `curMg`/`nxtMg` ride with the held and Next fruit). The Ghost Bat haunts a Magnet in Next (it used to wait), and Lodestar on a held Ghost keeps it a Ghost. It sinks like a Ghost and pulls its matches in like a Magnet.
 - Stackables (v1.170.4, the user): items that level up in their slot (`lvp` chains: Hybrid Vigour I to IV, Toolshed I to III, `lvc(id)` = [step, steps]) and stackable charms (`st`) show a Roman numeral badge (`.stq`, top right of the icon, `ROMN`) and a Stackable chip.
 - Secret (v1.170.4, the user, unlabelled on purpose): in The Blackout's dark the Ghost Bat and Flying Fox come a drop sooner.
+
+## Fusion II and multi-part Fusion I (v1.175, 15 Dec, the user approved all)
+
+Tiers: `RAR` r3 "Fusion I", r6 "Fusion II" (silver tile with the Ultra Instinct aura `tfFire`). A Fusion II fuses two Fusion Is; a Fusion I can also take 3 or 4 base items (`fu` is any length: `RG.fz`, `RG.fusable`, `RG.fuse`, the crate row, `fuI` and tips all take N parts). No Fusion III for now. All are `kp:1`: they keep every part's engine rule through `RG.hz` (`FZA` descends only through `kp` items since v1.175), and their own `add`/`x`/`chip` call the parts'. Checks on a part (`RG.rq`, `RG.luck`, `ro.fv`, `kill`, Greenhouse, Harvest Festival, The Mint, Volcano, Four-Leaf) use `RG.hz`. `fuse` carries a part's form (`fv`) to the fusion. Fusion IIs are hidden in the Almanac (a blank silver ??? card) and on item recipe cards until made (`PF.d.stats['fu.id.made']`).
+- **Golden Age** `gage` (Philosopher's Stone + The Mint): every merge with a gold fruit makes a gold fruit (engine `ag0`), pays 1 coin and gets ×3.
+- **Supercell** `scell` (Wildfire + Grand Finale): `cwin` holds while any fruit burns; Grand Finale's replay at full points.
+- **Eden** `eden` (Greenhouse + Harvest Festival): `RG.eden` gives +1 level to the 2 lowest seeds after every cleared jar; seed bonus ×2 in `score`.
+- **Singularity** `sing` (Big Bang + Volcano): every 5th drop (`seq%5===0`) is a black hole (`sp` 'hole', size of the commonest small fruit like a Magnet, drawn in `draw.js`). On landing (`holeGo`) every fruit of its size, the hole included, merges in pairs at once, one size up (merges pushed straight into `merge`); an odd one stays.
+- **Wheel of Fortune** `wfort` (Four-Leaf Clover + All In): `c.sure` on every merge that starts a combo (`combo` 0); All In's streak caps at ×8.
+- **Hanging Gardens** `hgard` (Skyscraper + Climbing Ivy): the line rises 15% (`skE`); merges above the old line (`hgv`) ×3.
+- **Masquerade Ball** `mball` (Carnival + Full Deck): a Wildcard merge makes a fruit two sizes up from the bigger.
+- **Spectral Orchard** `sporch`, Orchard (Haunted Glasshouse + Lizard Thicket): every single variant turns double as it drops; merges with a double variant (`dvm`) ×2 (in `score`, Orchard items have no scoring loop).
+- **Stonehenge** `sthenge` (Zen Garden + Crystal Cave): two rocks of a size merge (`canM`) into a gold fruit one size up (`m.sth`); +0.4 Mult a rock.
+- **Powder Keg** `pkeg` (Cluster Bomb + Citrus Blast): Boom hits every fruit (Citrus Blast's Citrus-only filter off, its Citrus counting kept); every 4th drop a Boom (`seq%4===1`); a Boom touching a fruit of its size grows it first (Twin!), then blasts 1.5x further and hits 2 more; destroyed fruit score +60, not +20; +0.2 Mult a destroyed fruit (`RG.kill`). In `BOMB`.
+- Sanctuary (v1.173) is the first Fusion II.
+- **Time Machine** `tmach` (Early Bird + Metronome + Slow Cook): the jar's first 6 drop sizes are recorded (`tmR`); the last 6 drops are those sizes in order; their merges (`tm`) ×2. Spots are not forced (the player keeps control).
+- **Slot Machine** `slotm` (Scratch Card + Snake Eyes + Tip Jar): every 7th merge of a jar (`smN`) rolls three 1-6 reels: two alike 2 coins, three alike 7 coins and the merge scores ×7 (6 more times its points).
+- **Picnic** `picnic` (Honey Pot + Crumbs + Floor Show): +3 points a merge already made this jar (`jm`); floor merges ×2.
+- **Orchestra** `orch` (Metronome + Drumroll + Crescendo + Echo): combo merges are notes (`orL`); the 8th scores the combo's 8 merges again ×2.
