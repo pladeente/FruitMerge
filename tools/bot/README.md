@@ -1,0 +1,12 @@
+# Run bot (balance measurement)
+
+Kept in the repo (the user, 15 Dec) so every session measures with the same bot and old numbers stay comparable. The game never loads these files. How the bot plays: `DESIGN.md` "Whole-run bot". Findings: `BALANCE.md` at the repo root; re-measure only items or mechanics that changed since.
+
+Run from this folder (Playwright and Chromium are pre-installed in the cloud container; `NODE_PATH=$(npm root -g)`):
+
+1. `node srv.js &` serves the repo on port 8123 (run it as a background task).
+2. `node gen.js` and `node genT.js` refresh `items.json` and `tools.json` after items change.
+3. `node rbot.js <setups.json> <runs> <workers> <out.json> > out.txt 2> out.log`: 4 workers, about 0.8 runs a second. Pages reload every 10 runs, so do not edit the game while a sweep runs.
+4. `node ana.js <out.json> all` prints tier means and outliers; `python3 bal.py <out.json> <section.md> [setups.json]` writes the tables for `BALANCE.md`.
+
+Setups: `sAll.json` every charm, pet and Orchard item alone (333); `sT.json` tools and active charms with `tools:true` (the bot then uses actives and tools); `sF2.json` each new fusion (v1.175) against its parts. A setup is `{name, start:[ids], noPet, ban, tools}`.

@@ -32,6 +32,7 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 | `ART.md` | The animation and art standard in full, jar art rules, boss sky and zoom, the wider world, the fxlab and Playwright workflow, the boss rework history. |
 | `BOSSES.md` | Every boss: rule, scene, arena, code locations. Read before changing a boss. |
 | `DESIGN.md` | Builds, power budget, item measurements, run bot results, candidate items. Read before proposing items. |
+| `BALANCE.md` | Run bot results per item and what is still to measure. Read before any balance change. |
 | `HISTORY.md` | Old session notes (v1.131 to v1.144.4). Rarely needed. |
 | `README.md` | Player and host notes, Firebase setup. |
 
@@ -48,7 +49,7 @@ Scripts, in load order (one global scope): `icons.js`, `rogue.js` (rules and dat
 - Boss jar test: `const R=RG.new('classic',1);R.dev=1;rgStart(R);RUN.depth=5;RUN.jar=2;RUN.bs[4]=boss;RUN.bs[5]=boss;RUN.sc={};rgGo();`
 - `?dev` opens the dev panel (any depth, jar, boss, items, crates, coins; marks the run `R.dev`). `?perf` shows fps and the costliest scenes.
 - Tests that need locked content: `for(const k in LOCK)PF.d.unlocked[k]=1`.
-- Scratch scripts (run bot, contact sheets, perf) live in the scratchpad, never the repo, and are rebuilt each session (`DESIGN.md` and `ART.md` say how).
+- The run bot lives in `tools/bot` (the user, 15 Dec: kept so numbers stay comparable; its `README.md` says how to run it). Balance findings go in `BALANCE.md`: re-measure only what changed. Other scratch scripts (contact sheets, perf) live in the scratchpad, never the repo (`ART.md` says how).
 
 ## Every release
 
