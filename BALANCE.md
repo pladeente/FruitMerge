@@ -23,9 +23,413 @@ Different bots and older item rules, so only the last one compares with the swee
 | 15 Dec | v1.173.1 | 56 setups, 30 runs, outliers cut | whole-run bot | "Balance pass" (**comparable** with the sweep below, but 30 runs against 20) |
 | (always) | | Goals and general method | | "Balance goals", "Balance measurement (bot)" |
 
+## Item sweep (15 Dec, v1.174.2 code plus the v1.175 work in progress, which changed no measured item's rule; 333 setups, 20 runs each, 6660 runs, no errors)
+
+Each setup starts a whole run holding one item (no pets bought, so a pet start is the only pet). Score = depth reached (8 = final boss, a jar is a third), wins = runs that beat the final boss. Baseline (no item): **4.57** (±0.41), 0 wins of 20. Noise: ±0.3 to 0.5 at 20 runs, so gaps under about 0.6 are not real. The baseline beats most single Commons because a weak start item takes a slot the bot would fill with a better shop pick: compare items with each other, not with the baseline.
+
+### Key findings (read these first)
+
+- **Rarity order:** charms hold it up to Fusion I: Common 4.18, Uncommon 4.25, Rare 4.46, Fusion I 4.90 (Fusion I pets 5.67). Common and Uncommon are level (no step between them).
+- **Legendaries break it:** they average 4.40, below Fusion I and level with Rare. Only Heirloom (5.90), Stowaway (5.63) and Cornucopia (5.28) play like Legendaries. Six sit at or below the no-item baseline: The Splice 3.13, Passerby 3.48 (Ringtail makes it pointless, the user's note of 10 Dec), Supernova 3.73, Limelight 3.80, Golden Rain 3.95, Phoenix 4.07. Some of this is the bot (it never aims for what Limelight or Supernova reward), so check each one's rule before buffing.
+- **Fusion II:** Sanctuary 4.10, below both of its parts (Bush Garden 4.27, Boarding School 4.45). Needs a real buff.
+- **Orchard items** read low at every tier (3.75 to 4.10). They change drop odds, which this bot cannot exploit, and several add rocks. Treat their numbers as a bot limit, not a verdict, until the bot plays to its drops.
+- **Weakest overall:** Bloom Bomb 1.80, Shrapnel 2.82, Fireworks 2.85, Joker Seed 2.95, Séance 2.95, Workshop 2.97, Harvest Festival 3.00, Quick Hands 3.00. The bomb build is the weakest family (the user's "underpowered builds"; Powder Keg and Singularity are meant to help it).
+- **Strongest:** Treasure Hunter 6.50 (9 wins of 20), Change Ringing 6.47, Keepsake 6.45, Grand Finale 6.40, Philosopher's Stone 6.27, Heirloom 5.90. None looks broken (no item wins more than half its runs).
+- **Bot limits:** it never uses tools or active charms (those read weak here; `sT.json` measures them), never buys pets beyond a pet start, and does not steer drops.
+
+### Tier means
+
+| Tier | Kind | Items | Mean depth |
+|---|---|---|---|
+| Common | Orchard | 27 | 3.75 |
+| Common | charm | 57 | 4.18 |
+| Common | pet | 3 | 4.43 |
+| Uncommon | Orchard | 40 | 3.76 |
+| Uncommon | charm | 82 | 4.25 |
+| Uncommon | pet | 13 | 4.53 |
+| Rare | Orchard | 8 | 4.00 |
+| Rare | charm | 21 | 4.46 |
+| Rare | pet | 1 | 4.87 |
+| Fusion I | Orchard | 6 | 3.97 |
+| Fusion I | charm | 45 | 4.90 |
+| Fusion I | pet | 11 | 5.67 |
+| Legendary | charm | 11 | 4.40 |
+| Cursed | charm | 6 | 4.69 |
+| Fusion II | Orchard | 1 | 4.10 |
+
+### Every item, by tier (best first)
+
+**Common**
+
+| Item | id | Kind | Depth | ± | Wins |
+|---|---|---|---|---|---|
+| Chain Reaction | `chain` | charm | 5.37 | 0.40 | 1/20 |
+| Juicer | `juicer` | charm | 5.25 | 0.36 | 0/20 |
+| Wallflower | `wall` | charm | 5.20 | 0.37 | 2/20 |
+| Honey Pot | `honey` | charm | 5.12 | 0.35 | 1/20 |
+| Piggy Bank | `piggy` | charm | 5.07 | 0.46 | 4/20 |
+| Zest | `zest` | charm | 5.05 | 0.31 | 0/20 |
+| Small Fry | `fry` | charm | 4.98 | 0.34 | 0/20 |
+| Finisher | `fin` | charm | 4.82 | 0.27 | 0/20 |
+| Rapid Fire | `rfire` | charm | 4.78 | 0.27 | 0/20 |
+| Pet Treats | `treats` | charm | 4.75 | 0.27 | 1/20 |
+| Bullseye | `bull` | charm | 4.70 | 0.32 | 0/20 |
+| Big Basket | `bag` | charm | 4.70 | 0.31 | 0/20 |
+| Ripening | `ripe` | charm | 4.70 | 0.35 | 1/20 |
+| Bell Miner | `bmin` | pet | 4.67 | 0.45 | 1/20 |
+| Citrus Grove | `citrus` | Orchard | 4.65 | 0.39 | 1/20 |
+| Pollen Count | `pcount` | charm | 4.62 | 0.34 | 0/20 |
+| Truffle Hunt | `truffle` | charm | 4.57 | 0.24 | 0/20 |
+| Seed Packet | `packet` | charm | 4.55 | 0.34 | 0/20 |
+| Sugar Glass Pear | `sglass` | Orchard | 4.55 | 0.39 | 1/20 |
+| Orange Blossom | `oblos` | Orchard | 4.55 | 0.42 | 1/20 |
+| Rainbow Lorikeet | `lori` | pet | 4.53 | 0.33 | 0/20 |
+| Doggy Bag | `dbag` | charm | 4.52 | 0.31 | 0/20 |
+| Sugar Maple | `smaple` | Orchard | 4.52 | 0.35 | 1/20 |
+| Tip Jar | `tjar` | charm | 4.47 | 0.31 | 0/20 |
+| Photo Finish | `clutch` | charm | 4.45 | 0.30 | 0/20 |
+| Berry Bowl | `bbowl` | charm | 4.43 | 0.25 | 0/20 |
+| Pebble Polish | `ppol` | charm | 4.40 | 0.40 | 1/20 |
+| Sunflower Row | `sunf` | Orchard | 4.38 | 0.43 | 0/20 |
+| Tropical Punch | `tpunch` | charm | 4.35 | 0.38 | 0/20 |
+| Pip Squeak | `psq` | charm | 4.35 | 0.28 | 0/20 |
+| Siamese Squash | `squash` | Orchard | 4.35 | 0.40 | 0/20 |
+| Pet Bowl | `bowl` | charm | 4.33 | 0.35 | 0/20 |
+| Pet Collar | `collar` | charm | 4.28 | 0.24 | 0/20 |
+| Floor Show | `fshow` | charm | 4.27 | 0.38 | 0/20 |
+| Ballast | `ball` | charm | 4.25 | 0.37 | 0/20 |
+| Gold Leaf | `leaf` | charm | 4.23 | 0.42 | 0/20 |
+| Rabbit's Foot | `foot` | charm | 4.23 | 0.32 | 1/20 |
+| Early Bird | `early` | charm | 4.20 | 0.37 | 1/20 |
+| Spark Plug | `spark` | charm | 4.15 | 0.29 | 0/20 |
+| Gardener | `gard` | charm | 4.15 | 0.44 | 0/20 |
+| Toolshed | `tsh` | charm | 4.12 | 0.33 | 0/20 |
+| Fruit Fly Trap | `ftrap` | Orchard | 4.10 | 0.41 | 0/20 |
+| Lodestone | `lode` | Orchard | 4.08 | 0.41 | 1/20 |
+| Ladybird | `lady` | pet | 4.08 | 0.34 | 0/20 |
+| Berry Patch | `berry` | Orchard | 4.07 | 0.30 | 0/20 |
+| Berry Picker | `picker` | charm | 4.05 | 0.27 | 0/20 |
+| Snake Eyes | `snake` | charm | 4.03 | 0.28 | 0/20 |
+| Jump Start | `jstart` | charm | 4.03 | 0.34 | 0/20 |
+| Juggler | `juggle` | charm | 3.93 | 0.48 | 1/20 |
+| Coupon | `coupon` | charm | 3.92 | 0.35 | 1/20 |
+| Compost Bin | `cbin` | charm | 3.92 | 0.36 | 0/20 |
+| Scratch Card | `scratch` | charm | 3.92 | 0.46 | 1/20 |
+| Specimen Board | `spec` | charm | 3.90 | 0.44 | 0/20 |
+| Strawberry Runners | `runner` | Orchard | 3.88 | 0.33 | 0/20 |
+| Bottlebrush | `bbrush` | Orchard | 3.88 | 0.34 | 0/20 |
+| Tremor | `tremor` | charm | 3.87 | 0.38 | 0/20 |
+| Balcony | `balc` | charm | 3.87 | 0.42 | 0/20 |
+| Windfall | `wfall` | Orchard | 3.85 | 0.38 | 0/20 |
+| Lemon Terrace | `lterr` | Orchard | 3.82 | 0.37 | 0/20 |
+| Lucky Clover | `lucky` | charm | 3.80 | 0.35 | 0/20 |
+| Pay Dirt | `pdirt` | charm | 3.77 | 0.39 | 0/20 |
+| Maple Tap | `mtap` | Orchard | 3.77 | 0.40 | 0/20 |
+| Dandelion Field | `dfield` | Orchard | 3.73 | 0.38 | 0/20 |
+| Frost Pocket | `fpock` | Orchard | 3.70 | 0.38 | 0/20 |
+| Will-o'-Wisp | `wisp` | Orchard | 3.70 | 0.43 | 0/20 |
+| Loose Change | `lchange` | charm | 3.68 | 0.35 | 0/20 |
+| Golden Berry | `gberry` | charm | 3.65 | 0.32 | 0/20 |
+| Vineyard | `vineyd` | Orchard | 3.58 | 0.36 | 0/20 |
+| Crop Rotation | `crop` | Orchard | 3.53 | 0.41 | 0/20 |
+| Sweet Tooth | `stooth` | charm | 3.52 | 0.45 | 0/20 |
+| Rootstock | `root` | charm | 3.47 | 0.48 | 0/20 |
+| Big Break | `bbrk` | charm | 3.43 | 0.47 | 0/20 |
+| Kaleidoscope Rose | `krose` | Orchard | 3.35 | 0.36 | 0/20 |
+| Wild Card | `wcard` | charm | 3.33 | 0.31 | 0/20 |
+| Demolition | `demo` | charm | 3.32 | 0.41 | 0/20 |
+| Citrus Squeeze | `csq` | charm | 3.30 | 0.37 | 0/20 |
+| Monoculture | `mono` | Orchard | 3.30 | 0.44 | 0/20 |
+| Holly Bush | `holly` | Orchard | 3.25 | 0.41 | 0/20 |
+| Short Fuse | `shortf` | charm | 3.18 | 0.31 | 0/20 |
+| Rock Garden | `rgard` | Orchard | 3.17 | 0.45 | 0/20 |
+| Cherry Orchard | `corch` | Orchard | 3.13 | 0.39 | 0/20 |
+| Hybrid Vigour | `hvig` | charm | 3.03 | 0.33 | 0/20 |
+| Quick Hands | `quick` | charm | 3.00 | 0.29 | 0/20 |
+| Forecast | `fore` | Orchard | 2.90 | 0.38 | 0/20 |
+| Shrapnel | `shrap` | charm | 2.82 | 0.23 | 0/20 |
+| Morning Dew | `dew` | Orchard | 2.82 | 0.37 | 0/20 |
+| Mushroom Ring | `mring` | Orchard | 2.67 | 0.43 | 0/20 |
+
+**Uncommon**
+
+| Item | id | Kind | Depth | ± | Wins |
+|---|---|---|---|---|---|
+| Drumroll | `droll` | charm | 6.23 | 0.31 | 3/20 |
+| Pip Collector | `pip` | charm | 5.87 | 0.32 | 2/20 |
+| Hot Streak | `hot` | charm | 5.77 | 0.32 | 4/20 |
+| Glass Blade | `glass` | charm | 5.77 | 0.40 | 1/20 |
+| Swoop | `swoop` | charm | 5.50 | 0.32 | 2/20 |
+| Quokka | `qok` | pet | 5.47 | 0.35 | 2/20 |
+| Low Tide | `low` | charm | 5.42 | 0.28 | 0/20 |
+| Chrysalis | `chrys` | charm | 5.33 | 0.38 | 2/20 |
+| Hoarder | `hoard` | charm | 5.23 | 0.29 | 0/20 |
+| Whipbird | `whip` | pet | 5.22 | 0.43 | 4/20 |
+| Nursery | `nurs` | charm | 5.18 | 0.29 | 1/20 |
+| Big Spender | `spender` | charm | 5.10 | 0.35 | 2/20 |
+| Flock | `flock` | charm | 5.05 | 0.36 | 1/20 |
+| Birdbath | `bbath` | charm | 5.05 | 0.41 | 1/20 |
+| Cross-Pollination | `xpol` | charm | 5.05 | 0.46 | 2/20 |
+| Knockout | `knock` | charm | 5.00 | 0.40 | 1/20 |
+| Sprout | `sprout` | charm | 4.93 | 0.40 | 1/20 |
+| Seedpod Tree | `podt` | Orchard | 4.93 | 0.30 | 1/20 |
+| Crescendo | `cresc` | charm | 4.93 | 0.34 | 0/20 |
+| Medley | `medley` | charm | 4.93 | 0.29 | 0/20 |
+| Crumbs | `crumbs` | charm | 4.90 | 0.37 | 1/20 |
+| Companion Planting | `comp` | Orchard | 4.90 | 0.32 | 2/20 |
+| Magpie | `magpie` | pet | 4.85 | 0.38 | 2/20 |
+| Orchardist | `orch` | charm | 4.78 | 0.27 | 0/20 |
+| Cockatoo | `ckt` | pet | 4.77 | 0.26 | 0/20 |
+| Vintage | `vintage` | charm | 4.77 | 0.32 | 0/20 |
+| Fat Wallet | `wallet` | charm | 4.77 | 0.28 | 0/20 |
+| Truant's Note | `tnote` | charm | 4.75 | 0.30 | 0/20 |
+| Horseshoe | `shoe` | charm | 4.75 | 0.50 | 1/20 |
+| Prospector | `prosp` | Orchard | 4.70 | 0.42 | 0/20 |
+| Compost | `compost` | charm | 4.68 | 0.47 | 0/20 |
+| Ringtail Possum | `rpos` | pet | 4.62 | 0.29 | 1/20 |
+| Currawong | `curr` | pet | 4.62 | 0.39 | 0/20 |
+| Echo | `echo` | charm | 4.60 | 0.29 | 0/20 |
+| Busy Bee | `bee` | pet | 4.60 | 0.40 | 0/20 |
+| Hedgehog | `hog` | pet | 4.52 | 0.38 | 1/20 |
+| Pack Leader | `pack` | charm | 4.52 | 0.39 | 0/20 |
+| Momentum | `moment` | charm | 4.52 | 0.38 | 1/20 |
+| Double Take | `dtake` | charm | 4.50 | 0.30 | 1/20 |
+| Gold Standard | `gstd` | charm | 4.48 | 0.38 | 0/20 |
+| Termite Mound | `term` | Orchard | 4.47 | 0.29 | 0/20 |
+| Boarding School | `school` | Orchard | 4.45 | 0.29 | 0/20 |
+| Heavyweight | `heavy` | charm | 4.40 | 0.37 | 0/20 |
+| Clean Plate | `tidy` | charm | 4.38 | 0.46 | 0/20 |
+| Cider Press | `cider` | charm | 4.38 | 0.38 | 0/20 |
+| Skyline | `sky` | charm | 4.37 | 0.32 | 1/20 |
+| Twin Stem | `tstem` | Orchard | 4.35 | 0.34 | 0/20 |
+| Weeding | `weed` | Orchard | 4.35 | 0.30 | 0/20 |
+| Pet Caterpillar | `pet` | pet | 4.33 | 0.32 | 0/20 |
+| Brushtail Possum | `bpos` | pet | 4.33 | 0.33 | 1/20 |
+| Big Appetite | `appetite` | charm | 4.33 | 0.35 | 0/20 |
+| Blue Cheese | `bcheese` | charm | 4.33 | 0.44 | 0/20 |
+| Slow Cook | `slow` | charm | 4.33 | 0.27 | 0/20 |
+| Well Fed | `wfed` | charm | 4.33 | 0.34 | 0/20 |
+| Compound Interest | `cint` | charm | 4.32 | 0.45 | 1/20 |
+| Golden Touch | `gold` | charm | 4.32 | 0.42 | 0/20 |
+| Golden Hour | `ghour` | Orchard | 4.32 | 0.30 | 0/20 |
+| Mutagen | `mutag` | Orchard | 4.30 | 0.26 | 0/20 |
+| Gold Plating | `gplate` | charm | 4.28 | 0.35 | 0/20 |
+| Family Tree | `ftree` | charm | 4.25 | 0.45 | 0/20 |
+| Geode | `geode` | charm | 4.22 | 0.24 | 0/20 |
+| Fruit Salad | `fsalad` | charm | 4.20 | 0.45 | 2/20 |
+| Ghost Bat | `gbat` | pet | 4.18 | 0.42 | 2/20 |
+| Seed Bank | `sbank` | charm | 4.17 | 0.36 | 0/20 |
+| Money Tree | `mtree` | Orchard | 4.13 | 0.41 | 1/20 |
+| Fertile Ground | `fertile` | charm | 4.13 | 0.42 | 1/20 |
+| Lingering | `linger` | charm | 4.10 | 0.40 | 0/20 |
+| Scrumping | `scrump` | Orchard | 4.08 | 0.39 | 1/20 |
+| Late Harvest | `lateh` | Orchard | 4.07 | 0.39 | 1/20 |
+| Pea Shooter | `pea` | charm | 4.07 | 0.33 | 0/20 |
+| Domino | `dom` | charm | 4.05 | 0.45 | 0/20 |
+| Bite Size | `bite` | charm | 4.02 | 0.40 | 0/20 |
+| Chameleon Plum | `cplum` | Orchard | 4.02 | 0.42 | 0/20 |
+| Gum Tree | `gumt` | Orchard | 4.00 | 0.36 | 0/20 |
+| Valencia Grove | `valen` | Orchard | 4.00 | 0.33 | 0/20 |
+| Centre Stage | `cstage` | charm | 3.98 | 0.41 | 0/20 |
+| Crowd Pleaser | `crowd` | charm | 3.97 | 0.35 | 0/20 |
+| Dandelion Clock | `dand` | Orchard | 3.95 | 0.36 | 0/20 |
+| Recycler | `recyc` | charm | 3.93 | 0.41 | 0/20 |
+| Cherry Pit | `pit` | charm | 3.92 | 0.31 | 0/20 |
+| Mole | `mole` | pet | 3.92 | 0.30 | 0/20 |
+| Double or Nothing | `dnoth` | charm | 3.92 | 0.25 | 0/20 |
+| Hothouse | `hothouse` | Orchard | 3.92 | 0.34 | 0/20 |
+| Bramble Hedge | `bhedge` | Orchard | 3.90 | 0.36 | 0/20 |
+| Grafter | `graft` | charm | 3.88 | 0.29 | 0/20 |
+| Double Blossom | `dblos` | Orchard | 3.88 | 0.37 | 0/20 |
+| Bumper Crop | `bump` | Orchard | 3.87 | 0.37 | 0/20 |
+| Showman | `show` | charm | 3.82 | 0.31 | 0/20 |
+| Savings Account | `bank` | charm | 3.82 | 0.42 | 1/20 |
+| Volunteer Seedlings | `vol` | Orchard | 3.82 | 0.32 | 0/20 |
+| Alchemy | `alch` | charm | 3.80 | 0.31 | 0/20 |
+| Kindling | `kindl` | charm | 3.80 | 0.40 | 0/20 |
+| Hallmark | `hall` | charm | 3.80 | 0.42 | 0/20 |
+| Second Helping | `second` | Orchard | 3.80 | 0.33 | 0/20 |
+| Haunted Orchard | `haunt` | Orchard | 3.75 | 0.35 | 0/20 |
+| Battery | `battery` | charm | 3.72 | 0.37 | 0/20 |
+| Compote | `compote` | charm | 3.72 | 0.44 | 1/20 |
+| Beehive | `hive` | Orchard | 3.72 | 0.55 | 1/20 |
+| Hot Bed | `hotbed` | Orchard | 3.72 | 0.27 | 0/20 |
+| Gargoyle | `garg` | charm | 3.70 | 0.38 | 0/20 |
+| Seed Rain | `srain` | Orchard | 3.70 | 0.29 | 0/20 |
+| Party Popper | `popper` | charm | 3.67 | 0.32 | 0/20 |
+| Treat Tree | `treat` | Orchard | 3.65 | 0.34 | 0/20 |
+| Toolsmith | `tsmith` | charm | 3.63 | 0.37 | 1/20 |
+| Bonfire | `bonfire` | charm | 3.62 | 0.42 | 0/20 |
+| Metronome | `metro` | charm | 3.60 | 0.39 | 0/20 |
+| Glasshouse Graft | `ggraft` | Orchard | 3.58 | 0.35 | 0/20 |
+| Overdrive | `drive` | charm | 3.57 | 0.45 | 0/20 |
+| Masquerade | `masq` | charm | 3.55 | 0.30 | 0/20 |
+| Ice Sculptor | `isculpt` | charm | 3.52 | 0.36 | 0/20 |
+| Safety Net | `net` | charm | 3.52 | 0.40 | 0/20 |
+| Flying Fox | `ffox` | pet | 3.52 | 0.56 | 2/20 |
+| Landslide | `lslide` | charm | 3.52 | 0.38 | 0/20 |
+| Sinkhole | `sink` | Orchard | 3.52 | 0.37 | 0/20 |
+| Seed Drill | `drill` | Orchard | 3.48 | 0.42 | 0/20 |
+| Grafting Vine | `vine` | Orchard | 3.47 | 0.28 | 0/20 |
+| Briar Patch | `briar` | charm | 3.45 | 0.36 | 0/20 |
+| Harvest Moon | `hmoon` | charm | 3.40 | 0.40 | 1/20 |
+| Encore | `encore` | charm | 3.38 | 0.40 | 0/20 |
+| Four Seasons | `seasons` | Orchard | 3.38 | 0.36 | 0/20 |
+| Polyculture | `poly` | charm | 3.38 | 0.40 | 0/20 |
+| Spark Bush | `sbush` | Orchard | 3.35 | 0.35 | 0/20 |
+| Balloon Vine | `bvine` | Orchard | 3.35 | 0.46 | 1/20 |
+| Firefly Glade | `glade` | Orchard | 3.32 | 0.38 | 0/20 |
+| Ashes | `ash` | charm | 3.30 | 0.39 | 0/20 |
+| Chain Blast | `cblast` | charm | 3.25 | 0.26 | 0/20 |
+| Rubber Tree | `rubber` | Orchard | 3.20 | 0.58 | 0/20 |
+| Monstera | `monst` | Orchard | 3.12 | 0.34 | 0/20 |
+| Zest Bomb | `zbomb` | charm | 3.10 | 0.28 | 0/20 |
+| Tropical Breeze | `tbrz` | Orchard | 3.08 | 0.43 | 0/20 |
+| Gunpowder Tree | `gtree` | Orchard | 3.00 | 0.49 | 0/20 |
+| Joker Seed | `joker` | charm | 2.95 | 0.38 | 0/20 |
+| Fireworks | `boom` | charm | 2.85 | 0.34 | 0/20 |
+| Bloom Bomb | `bbomb` | charm | 1.80 | 0.39 | 0/20 |
+| Pick Your Own | `pyo` | Orchard | 0.00 | 0.00 | 0/20 |
+
+**Rare**
+
+| Item | id | Kind | Depth | ± | Wins |
+|---|---|---|---|---|---|
+| Abacus | `abacus` | charm | 6.73 | 0.43 | 8/20 |
+| Melon Fever | `fever` | charm | 6.03 | 0.41 | 4/20 |
+| Stage Fright | `fright` | charm | 5.38 | 0.37 | 1/20 |
+| Sweet Spot | `crit` | charm | 5.28 | 0.33 | 1/20 |
+| Limbo | `limbo` | charm | 5.27 | 0.47 | 1/20 |
+| Golden Apple Tree | `gapple` | Orchard | 5.15 | 0.45 | 2/20 |
+| Blue Ribbon | `ribbon` | charm | 5.05 | 0.28 | 0/20 |
+| Peregrine Falcon | `falc` | pet | 4.87 | 0.33 | 1/20 |
+| High Wire | `wire` | charm | 4.68 | 0.42 | 0/20 |
+| Full House | `crew` | charm | 4.67 | 0.40 | 0/20 |
+| Rich Soil | `soil` | Orchard | 4.65 | 0.43 | 1/20 |
+| Snowball | `snow` | charm | 4.63 | 0.51 | 3/20 |
+| Old Oak | `oak` | charm | 4.58 | 0.41 | 0/20 |
+| Close Enough | `close` | charm | 4.55 | 0.37 | 1/20 |
+| Root Cellar | `cellar` | Orchard | 4.35 | 0.43 | 1/20 |
+| Mimic | `mimic` | charm | 4.13 | 0.35 | 0/20 |
+| Gobbler | `gobble` | charm | 4.07 | 0.34 | 1/20 |
+| Kintsugi | `kintsugi` | charm | 3.93 | 0.33 | 0/20 |
+| Hall Pass | `hpass` | charm | 3.85 | 0.31 | 0/20 |
+| Terraces | `terr` | Orchard | 3.80 | 0.36 | 0/20 |
+| Rich Mulch | `mulch` | Orchard | 3.80 | 0.38 | 0/20 |
+| Brinkmanship | `brink` | charm | 3.78 | 0.31 | 0/20 |
+| Hat Trick | `htrick` | charm | 3.73 | 0.33 | 0/20 |
+| Pear Espalier | `espal` | Orchard | 3.60 | 0.38 | 0/20 |
+| Tiki Bar | `tiki` | charm | 3.60 | 0.27 | 0/20 |
+| Gourd Vine | `gourd` | Orchard | 3.53 | 0.35 | 0/20 |
+| Dynamo | `dynamo` | charm | 3.53 | 0.33 | 0/20 |
+| Triple Yolk | `tyolk` | charm | 3.28 | 0.29 | 0/20 |
+| Bromeliad Bed | `brom` | Orchard | 3.15 | 0.35 | 0/20 |
+| Séance | `seance` | charm | 2.95 | 0.30 | 0/20 |
+
+**Fusion I**
+
+| Item | id | Kind | Depth | ± | Wins |
+|---|---|---|---|---|---|
+| Treasure Hunter | `hunter` | pet | 6.50 | 0.54 | 9/20 |
+| Change Ringing | `cring` | pet | 6.47 | 0.32 | 5/20 |
+| Keepsake | `keep` | charm | 6.45 | 0.42 | 7/20 |
+| Grand Finale | `gfin` | charm | 6.40 | 0.25 | 0/20 |
+| Philosopher's Stone | `phil` | charm | 6.27 | 0.36 | 7/20 |
+| Still Water | `still` | charm | 6.22 | 0.37 | 3/20 |
+| Birdseed | `bseed` | pet | 6.15 | 0.34 | 1/20 |
+| Greenhouse | `green` | charm | 6.10 | 0.50 | 4/20 |
+| Wildfire | `wildfire` | charm | 6.03 | 0.27 | 2/20 |
+| Golden Goose | `goose` | charm | 5.98 | 0.35 | 1/20 |
+| Melon Mania | `mania` | charm | 5.90 | 0.41 | 2/20 |
+| Avalanche | `aval` | charm | 5.88 | 0.55 | 4/20 |
+| Snack Pack | `snack` | charm | 5.83 | 0.32 | 3/20 |
+| Rottnest | `rottn` | pet | 5.82 | 0.38 | 4/20 |
+| Smoothie | `smoothie` | charm | 5.82 | 0.31 | 1/20 |
+| Seed Vault | `svault` | charm | 5.80 | 0.40 | 2/20 |
+| Marmalade | `marm` | charm | 5.78 | 0.38 | 3/20 |
+| Amphitheatre | `amph` | charm | 5.77 | 0.26 | 1/20 |
+| Menagerie | `zoo` | pet | 5.75 | 0.29 | 2/20 |
+| Bird of Prey | `bprey` | pet | 5.73 | 0.49 | 4/20 |
+| Circus | `circus` | pet | 5.72 | 0.28 | 2/20 |
+| Marathon | `marathon` | charm | 5.70 | 0.33 | 1/20 |
+| The Mint | `mint` | charm | 5.70 | 0.37 | 4/20 |
+| Cider Mill | `mill` | charm | 5.67 | 0.36 | 0/20 |
+| Mockingbird | `mockb` | pet | 5.55 | 0.27 | 0/20 |
+| Feeding Frenzy | `frenzy` | pet | 5.47 | 0.27 | 0/20 |
+| Jam | `jam` | charm | 5.47 | 0.38 | 2/20 |
+| Sharpshooter | `sharp` | charm | 5.43 | 0.39 | 2/20 |
+| Four-Leaf Clover | `fourleaf` | charm | 5.15 | 0.33 | 1/20 |
+| Skyscraper | `skyscr` | charm | 5.13 | 0.50 | 3/20 |
+| Volcano | `volcano` | charm | 5.03 | 0.29 | 0/20 |
+| Climbing Ivy | `ivy` | charm | 4.98 | 0.36 | 2/20 |
+| All In | `allin` | charm | 4.92 | 0.27 | 1/20 |
+| Hedge Fund | `hfund` | charm | 4.88 | 0.41 | 0/20 |
+| Nectar | `nectar` | pet | 4.85 | 0.41 | 0/20 |
+| Playground | `play` | charm | 4.83 | 0.30 | 0/20 |
+| Carnival | `carnival` | charm | 4.67 | 0.41 | 2/20 |
+| Dive Bomb | `dbomb` | charm | 4.42 | 0.46 | 1/20 |
+| Gold Digger | `gdig` | charm | 4.40 | 0.35 | 0/20 |
+| Butterfly Garden | `bfly` | pet | 4.37 | 0.36 | 1/20 |
+| Zen Garden | `zen` | charm | 4.35 | 0.22 | 0/20 |
+| Dawn Chorus | `dawn` | charm | 4.33 | 0.29 | 0/20 |
+| Puffball Vine | `pufv` | Orchard | 4.32 | 0.20 | 0/20 |
+| Big Bang | `bigbang` | charm | 4.30 | 0.38 | 0/20 |
+| Bush Garden | `bushg` | Orchard | 4.27 | 0.44 | 0/20 |
+| Crystal Cave | `ccave` | charm | 4.20 | 0.41 | 0/20 |
+| Full Deck | `fdeck` | charm | 4.07 | 0.33 | 0/20 |
+| Old Henhouse | `hhen` | Orchard | 4.05 | 0.36 | 0/20 |
+| Honeycomb | `hcomb` | charm | 4.00 | 0.41 | 1/20 |
+| Fortune Teller | `fortune` | Orchard | 3.97 | 0.48 | 1/20 |
+| Citrus Blast | `citblast` | charm | 3.95 | 0.30 | 0/20 |
+| Feast | `feast` | charm | 3.92 | 0.36 | 0/20 |
+| Fondue | `fondue` | charm | 3.68 | 0.46 | 0/20 |
+| Catapult | `cpult` | charm | 3.67 | 0.45 | 0/20 |
+| Lizard Thicket | `lthick` | Orchard | 3.65 | 0.51 | 0/20 |
+| Haunted Glasshouse | `hglass` | Orchard | 3.60 | 0.38 | 0/20 |
+| Headliner | `headline` | charm | 3.57 | 0.40 | 0/20 |
+| Alpha | `alpha` | charm | 3.53 | 0.45 | 1/20 |
+| Cluster Bomb | `cluster` | charm | 3.35 | 0.38 | 0/20 |
+| Fort Knox | `fknox` | charm | 3.20 | 0.30 | 0/20 |
+| Harvest Festival | `hfest` | charm | 3.00 | 0.27 | 0/20 |
+| Workshop | `wshop` | charm | 2.97 | 0.37 | 0/20 |
+
+**Legendary**
+
+| Item | id | Kind | Depth | ± | Wins |
+|---|---|---|---|---|---|
+| Heirloom | `heir` | charm | 5.90 | 0.38 | 2/20 |
+| Stowaway | `stow` | charm | 5.63 | 0.47 | 4/20 |
+| Cornucopia | `horn` | charm | 5.28 | 0.50 | 3/20 |
+| Chimera | `chim` | charm | 4.75 | 0.34 | 1/20 |
+| White Flag | `flag` | charm | 4.63 | 0.44 | 1/20 |
+| Phoenix | `phoenix` | charm | 4.07 | 0.48 | 0/20 |
+| Golden Rain | `grain` | charm | 3.95 | 0.31 | 0/20 |
+| Limelight | `lime` | charm | 3.80 | 0.43 | 0/20 |
+| Supernova | `nova` | charm | 3.73 | 0.39 | 0/20 |
+| Passerby | `passer` | charm | 3.48 | 0.38 | 0/20 |
+| The Splice | `splice` | charm | 3.13 | 0.38 | 0/20 |
+
+**Cursed**
+
+| Item | id | Kind | Depth | ± | Wins |
+|---|---|---|---|---|---|
+| Iron Pact | `ipact` | charm | 5.48 | 0.37 | 0/20 |
+| Cracked Mirror | `cmir` | charm | 5.10 | 0.46 | 2/20 |
+| Pressure Cooker | `pcook` | charm | 4.80 | 0.37 | 0/20 |
+| Lights Out | `lout` | charm | 4.60 | 0.51 | 1/20 |
+| Heart of Stone | `hstone` | charm | 4.33 | 0.48 | 1/20 |
+| Tarot Deck | `tarot` | charm | 3.80 | 0.38 | 0/20 |
+
+**Fusion II**
+
+| Item | id | Kind | Depth | ± | Wins |
+|---|---|---|---|---|---|
+| Sanctuary | `sanct` | Orchard | 4.10 | 0.38 | 0/20 |
+
+
 ## Still to measure (the next balance window)
 
-1. Read the item sweep below; re-run the outliers at 100 runs (`node rbot.js` with a setups file of just those) before changing anything, since 20 runs carry about ±0.4.
+1. Read the item sweep above; re-run the outliers at 100 runs (`node rbot.js` with a setups file of just those) before changing anything, since 20 runs carry about ±0.4.
 2. `sF2.json`, 40 runs: each v1.175 fusion against its parts (Fusion II must beat its two Fusion Is; Wheel of Fortune and Supercell are the likeliest to be too strong; Sanctuary measured 6.36 against Bush Garden 6.29 in v1.173, so it needs a buff).
 3. `sT.json`, 20 runs: tools and active charms (the item sweep never uses them, so they read as weak there).
 4. Then propose the changes to the user (list first), apply, and re-measure only what changed.
