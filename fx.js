@@ -9314,3 +9314,21 @@ Object.assign(FXS,{
     return o.m;});c.restore();}}
 });
 Object.assign(FXH,{slotm:['fslotm']});
+Object.assign(FXS,{
+ /* Picnic (Honey Pot + Crumbs + Floor Show): a gingham blanket spread on the rim, a wicker basket with its lid, a honey pot with a dipper and a bee, and a heap of crumbs in front that grows with every merge this jar (each adds +3 to every merge after it), carried off by a line of ants. Every merge: the honey drips and an ant hurries in; a floor merge (×2): the basket lid pops open */
+ fpicnic:{x(g){return fxBX('fpicnic',.82,46,g);},tick(s,g,dt){if(s.lf>0)s.lf-=dt;if(s.dr>0)s.dr-=dt;},
+  ev(s,n,o,A,g){if(n!=='pic'||!(s.p>0))return;s.dr=.6;if(o.fl){s.lf=.8;const Q=fxBP(g),x=FXS.fpicnic.x(g)-9*Q,y=fxRim(g)-18*Q;if(!RMO)A.burst(x,y,['r','w','y'],8);}},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.fpicnic.x(g),y=fq(fxRim(g),Q),n=Math.min(14,s.l.n||0),lf=s.lf>0?1:0,dr=RMO?0:s.dr>0?2:fst(t,1.5)%2,bz=RMO?0:fst(t,6)%8,am=RMO?0:fst(t,6),na=Math.min(5,1+Math.floor((s.l.n||0)/3));c.save();c.globalAlpha=s.p;
+   fzC(c,'PC'+n+lf+dr+bz+(am%24)+na,x,y,Q,()=>{const o=gpN(),Wb=['#6b4a1f','#9a6d34','#c9944f','#e8c07a'],Rr=['#c92a2a','#e03131','#ff8787','#fff5f5'],Hn=['#b36b00','#e69500','#ffc233','#ffe08a'],Cr=['#8a5a2b','#c98a4b','#e8b77a'];
+    /* the gingham blanket, in perspective, with a fringe */for(let j=-7;j<=-1;j++){const hw=17+Math.round((j+7)*.7);for(let i=-hw;i<=hw;i++){const u=Math.floor((i+40)/2)%2,v=Math.floor((j+40)/2)%2;o.s(i,j,u&&v?Rr[0]:u||v?Rr[2]:Rr[3]);}}
+    /* the crumbs heap, growing a crumb a merge */const CP=[[0,-3],[1,-3],[-1,-3],[0,-4],[2,-3],[-2,-3],[1,-4],[-1,-4],[0,-5],[3,-3],[-3,-3],[2,-4],[-2,-4],[1,-5]];for(let k=0;k<n;k++){const[i,j]=CP[k];o.s(i,j,Cr[(k*3)%3===0?2:(k%3)]);}
+    /* the basket: woven sides, a rim, a handle, gingham peeping out, a lid that pops open */const bx=-9;for(let j=-14;j<=-6;j++)for(let i=bx-6;i<=bx+6;i++){const wv=((i+j*2)%4+4)%4<2,e=i===bx-6?3:i===bx+6?0:-1;o.s(i,j,e>=0?Wb[e]:j===-6?Wb[0]:wv?Wb[2]:Wb[1]);}for(let i=bx-7;i<=bx+7;i++)o.s(i,-15,i<bx?Wb[3]:Wb[2]);
+    for(let u=0;u<=12;u++){const a=Math.PI*u/12,i=Math.round(bx-Math.cos(a)*5),j=Math.round(-15-Math.sin(a)*6);o.s(i,j,Wb[1]).s(i,j-1,Wb[2]);}
+    if(lf){for(let k=0;k<6;k++)o.s(bx-6+k,-16-k,Wb[k%2?1:2]).s(bx-5+k,-16-k,Wb[3]);for(let i=bx-4;i<=bx+4;i++)o.s(i,-16,Rr[i%2?0:3]).s(i,-17,Rr[i%2?3:2]);}else{for(let i=bx-6;i<=bx-1;i++)o.s(i,-16,Wb[2]);for(let i=bx+1;i<=bx+6;i++)o.s(i,-16,Wb[1]);o.s(bx-7,-16,Rr[0]).s(bx+7,-16,Rr[1]).s(bx-7,-15,Rr[2]);}
+    /* the honey pot with its dipper, the honey dripping */const hx=9,PW={'-17':3,'-16':3,'-15':4,'-14':5,'-13':5,'-12':5,'-11':5,'-10':5,'-9':5,'-8':5,'-7':4,'-6':3};for(let j=-15;j<=-6;j++){const hw=PW[j];for(let i=hx-hw;i<=hx+hw;i++){const u=(i-hx+hw)/(2*hw+1);o.s(i,j,u<.25?Hn[3]:u<.6?Hn[2]:u<.85?Hn[1]:Hn[0]);}}for(let i=hx-3;i<=hx+3;i++)o.s(i,-16,Hn[1]).s(i,-17,Hn[2]);for(let i=hx-4;i<=hx+4;i++)if(o.g(i,-11))o.s(i,-11,Wb[1]).s(i,-10,'#fff3bf').s(i,-9,Wb[1]);
+    for(let u=0;u<6;u++)o.s(hx+1+Math.floor(u/2),-18-u,Wb[2]);o.s(hx+4,-24,Wb[3]).s(hx+5,-24,Wb[2]).s(hx+4,-25,Wb[2]);for(let j=-16;j<=-14+dr*2;j++)o.s(hx+3,j,Hn[2]);o.s(hx+3,-13+dr*2,Hn[3]);
+    /* the bee, buzzing round the pot */const BZ=[[13,-22],[15,-21],[16,-19],[15,-17],[13,-18],[11,-20],[10,-22],[11,-24]],[bi,bj]=BZ[bz];o.s(bi,bj,'#ffd43b').s(bi+1,bj,'#1b1a2a').s(bi+2,bj,'#ffd43b').s(bi+1,bj-1,'#ffffff').s(bi+2,bj-1,bz%2?'#dbe4ff':'#ffffff');
+    /* the ants carrying crumbs off to the right */for(let k=0;k<Math.min(3,na);k++){const i=-2+((am+k*7)%15),f=(am+k)%2;o.s(i+2,-2,'#1b1a2a').s(i+3,-2,'#1b1a2a').s(i+2,-3,'#1b1a2a').s(i+3,-3,'#5c4848').s(i+1,-2,'#1b1a2a').s(i,-2,'#1b1a2a').s(i,-3,'#5c4848');o.s(i-1,-4,'#1b1a2a');o.s(i,-5,Cr[2]).s(i+1,-5,Cr[1]).s(i+1,-4,Cr[1]);for(const lx of[0,2])o.s(i+lx+(f?0:1),-1,'#1b1a2a');}
+    return o.m;});c.restore();}}
+});
+Object.assign(FXH,{picnic:['fpicnic']});
