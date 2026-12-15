@@ -4,6 +4,25 @@ Measured with `tools/bot` (how it plays: `DESIGN.md` "Whole-run bot"). Keep the 
 
 The rule to check (the user, 15 Dec): the higher the rarity, the stronger the item: Common < Uncommon < Rare < Fusion I < Legendary, and Fusion II stronger than Fusion I without breaking the game.
 
+## Earlier measurements (in `DESIGN.md`, oldest first)
+
+Different bots and older item rules, so only the last one compares with the sweep below. The rest record what was decided and why.
+
+| Date | Version | What | Bot | `DESIGN.md` section |
+|---|---|---|---|---|
+| 13 Nov | v1.23 | Seeds | jar bot | "Seeds measurement" |
+| 13 Nov | v1.26 | Small fruit | jar bot | "Small fruit measurement" |
+| 14 Nov | v1.31.1 | Upgrades | jar bot | "Upgrades measurement" |
+| 16 Nov | v1.34 | Stage 2 items | jar bot | "Stage 2 measurement" |
+| 17 Nov | v1.39 | Tools | tool bot | "Tool bot and v1.39 fixes", "Measurement (bot, 17 Nov)" |
+| 18 Nov | v1.47.1 | Pool expansion | jar bot | "Bot pass for the pool expansion" |
+| 24 Nov | v1.74.1 | Charms | jar bot | "Bot measurement (v1.74.1)" |
+| 30 Nov | v1.129 | Fusion bends | first run bot | "Run bot measurement (v1.129)" |
+| 1 Dec | v1.133 to v1.136 | Orchard items | run bot | "Run bot over the v1.133 to v1.136 Orchard items" |
+| 2 Dec | v1.131 | Batch 3 and 4 | run bot | "Run bot over v1.131" |
+| 15 Dec | v1.173.1 | 56 setups, 30 runs, outliers cut | whole-run bot | "Balance pass" (**comparable** with the sweep below, but 30 runs against 20) |
+| (always) | | Goals and general method | | "Balance goals", "Balance measurement (bot)" |
+
 ## Still to measure (the next balance window)
 
 1. Read the item sweep below; re-run the outliers at 100 runs (`node rbot.js` with a setups file of just those) before changing anything, since 20 runs carry about ±0.4.
