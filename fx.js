@@ -9128,3 +9128,28 @@ Object.assign(FXS,{
 });
 const A_gold=s=>{const A=FXC;return A&&A.F?A.F.filter(f=>f.g).length:0;};
 Object.assign(FXH,{gage:['fgage']});
+/* a pixel lightning bolt from (x0,y0) to (x1,y1): a jagged white core with a yellow edge and purple forks, the same shape for a seed */
+function fxBolt(c,x0,y0,x1,y1,P,sd){let r=sd*9301+49297;const rn=()=>(r=(r*9301+49297)%233280)/233280,n=Math.max(4,Math.round(Math.hypot(x1-x0,y1-y0)/P/6)),pts=[[x0,y0]];for(let k=1;k<n;k++){const u=k/n;pts.push([x0+(x1-x0)*u+(rn()-.5)*7*P,y0+(y1-y0)*u]);}pts.push([x1,y1]);
+ for(let k=0;k<pts.length-1;k++){const[a,b]=pts[k],[e,f]=pts[k+1],m=Math.max(1,Math.round(Math.max(Math.abs(e-a),Math.abs(f-b))/P));for(let q=0;q<=m;q++){const xx=a+(e-a)*q/m,yy=b+(f-b)*q/m;fxR(c,xx-P,yy,P,'y');fxR(c,xx+P,yy,P,'y');fxR(c,xx,yy,P,'w');}if(k%2&&k<pts.length-2){let fx2=e,fy2=f;const d=rn()<.5?-1:1;for(let q=0;q<5;q++){fx2+=d*P;fy2+=P*(q%2?1:2);fxR(c,fx2,fy2,P,'P');}}}}
+Object.assign(FXS,{
+ /* Supercell (Wildfire + Grand Finale): a finish gantry on the rim, its chequered banner burning at both ends, under a towering supercell: a lit anvil, a dark column and a turning wall cloud. While any fruit burns the storm is live: rain, lightning in the cloud, embers. A Grand Finale: SUPERCELL! and every merge it replays is struck by lightning */
+ fscell:{x(g){return fxBX('fscell',.36,36,g);},tick(s,g,dt){if(s.fl>0)s.fl-=dt;if(s.lt>0)s.lt-=dt;else if(s.l.b>0&&!RMO&&Math.random()<dt*1.4){s.lt=.18;s.ls=Math.floor(Math.random()*99);}},
+  ev(s,n,o,A,g){if(!(s.p>0))return;const Q=fxBP(g),x=FXS.fscell.x(g),y=fxRim(g);if(n==='gfin'){s.fl=.5;fxWd(A,x,y-44*Q,'SUPERCELL!','#b388eb',{sz:18,T:1.2});}else if(n==='gfx'&&o&&o.x!=null){s.fl=.25;const sd=Math.floor(Math.random()*99),x0=x+(Math.random()-.5)*14*Q,y0=y-16*Q;A.add({k:'fn',x:0,y:0,T:.32,fa:.5,ly:1,d:(c,q,g2)=>{if(fst(q.t,20)%3===2)return;fxBolt(c,x0,y0,o.x,o.y,g2.P,sd);}});A.burst(o.x,o.y,['w','y','P','o'],14,{v:150,g:200,T:.5,ly:1});}else if(n==='burn'){s.lt=.12;s.ls=Math.floor(Math.random()*99);}},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.fscell.x(g),y=fq(fxRim(g),Q),live=(s.l.b||0)>0,fi=RMO?0:fst(t,live?8:4)%6,ff=RMO?0:fst(t,10)%4,fl=s.fl>0||s.lt>0?1:0;c.save();c.globalAlpha=s.p;
+   if(live&&!RMO){for(let k=0;k<26;k++){const rx=((k*37)%30)-15,ry=((k*53+t*260)%(17*Q))/Q;fxR(c,x+rx*Q,y-16*Q+ry*Q,Q,k%3?'#6e6a8f':'#a7a3c2',1,2);}}
+   fzC(c,'SCc'+fi+fl,x,y,Q,()=>{const o=gpN(),C0=['#1d1a2e','#2f2a45','#4a4566','#6e6a8f','#a7a3c2','#d8d4ee'],C=fl?C0.slice(1):C0,CM=new Map(),pf=(a,b,rx,ry)=>{const bd=b<-36?3:b<-28?2:b<-24?2:1;for(let j=Math.floor(b-ry);j<=Math.ceil(b+ry);j++)for(let i=Math.floor(a-rx);i<=Math.ceil(a+rx);i++){const u=(i-a)/rx,v=(j-b)/ry,d=u*u+v*v;if(d>1)continue;const dr=(u+v)/1.41,e=Math.sqrt(d);CM.set(i+','+j,e>.62&&dr<-.35?Math.min(4,bd+2):e>.4&&dr<-.2?Math.min(4,bd+1):e>.7&&dr>.35?Math.max(0,bd-2):bd);}};
+    /* the anvil, streaming to the right, mammatus under it, then the cauliflower column: shaded as one cloud, lit along its upper left edges, with a dark seam where one billow overlaps another */for(const[a,b,rx,ry]of[[-11,-40,5,2.6],[-5,-41,6,3],[2,-41,6,3],[9,-40,6,2.8],[15,-39,5,2.4],[19,-38,3.5,1.8],[-9,-37,1.6,1.2],[-4,-37,1.6,1.2],[6,-37,1.6,1.2],[11,-37,1.6,1.2],[16,-37,1.6,1.2],[0,-34,7,4],[-7,-33,3.4,2.8],[-3,-30,7,3.6],[7,-30,3.4,2.8],[3,-27,7.5,3.6],[-8,-25,3.2,2.6],[-1,-23,9,3.4],[8,-22,3.2,2.4]])pf(a,b,rx,ry);
+    for(const[k,c2]of CM)o.s(...k.split(',').map(Number),C[c2]);
+    /* the wall cloud turning under it */for(let j=-20;j<=-15;j++){const hw=13-(j+20);for(let i=-hw;i<=hw;i++){const band=((i+fi*2+(j+20)*3)%6+6)%6;o.s(i,j,band<2?C[0]:band<4?C[1]:C[2]);}}for(let k=0;k<3;k++){const i=-9+((k*7+fi*3)%19);o.s(i,-14,C[1]).s(i+1,-14,C[0]);}
+    if(fl){for(const[a,b]of[[-3,-31],[4,-26]]){let i=a,j=b;for(let k=0;k<5;k++){o.s(i,j,'#ffffff');i+=k%2?1:-1;j+=1;}}}
+    return o.m;});
+   fzC(c,'SCg'+ff,x,y,Q,()=>{const o=gpN(),I=GPR.iron,W=GPR.white;
+    /* the finish gantry: two lattice posts and a chequered banner */for(const sd of[-1,1]){for(let j=-11;j<=-1;j++){o.s(sd*13,j,I[2]).s(sd*12,j,(j%2?I[1]:I[3]));}o.r(sd*13-1,-1,3,1,I[1]);}
+    for(let j=-11;j<=-7;j++)for(let i=-11;i<=11;i++)o.s(i,j,((i+20)>>1)%2===((j+20)>>1)%2?'#1b1a2a':W[3]);o.r(-12,-12,25,1,I[3]).r(-12,-6,25,1,I[2]);
+    /* the banner burning at both ends */const F=['#7a1f10','#e63946','#fb8500','#ffd43b','#fff6b8'];for(const sd of[-1,1])for(let k=0;k<5;k++){const i=sd*(7+k),h=[3,5,4,6,3][(k+ff)%5];for(let q=0;q<h;q++)o.s(i,-12-q,F[Math.min(4,Math.round((q/h)*4)+(k%2))]);o.s(i,-9,(k+ff)%2?'#3b2a10':null);}
+    return o.m;});
+   if(s.lt>0&&!RMO&&fst(t,20)%3!==2){const sd=s.ls||1,x0=x+((sd%9)-4)*Q,i1=((sd*7)%17)-8;fxBolt(c,x0,y-17*Q,x+i1*Q,y-12*Q,Q,sd);}
+   if(live&&!RMO)for(let k=0;k<4;k++){const u=((t*.8+k*.25)%1),ex=x+((k*11)%22-11)*Q+Math.sin(t*3+k)*2*Q;fxR(c,ex,y-12*Q-u*18*Q,Q,u<.5?'y':'o');}
+   c.restore();}}
+});
+Object.assign(FXH,{scell:['fscell']});
