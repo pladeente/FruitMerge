@@ -1255,6 +1255,11 @@ KtScxcStK
 ..KyHyK..
 ...KhK...
 ....K....`,
+faV:`
+KKKKK
+KyyYK
+.KyK.
+..K..`,
 cuS:`
 .....KKKK.....
 ....KaaabK....
@@ -2889,12 +2894,12 @@ FXS.lori={tick(s,g,dt,A){const bs=s.l.b||[];s.ft=(s.ft||0)+dt;if((s.fe=(s.fe||0)
   else{fl=b.x<cx;const fo=fst(t+b.i*1.7,.3)%2===0,bob=fst(t+b.i*.4,2)%2&&fst(t+b.i,1)%3===0?P:0;fxS(c,fo?'loF':'loS',b.x,b.y+P+bob,P,{fl});if(s.l.x3&&fst(t+b.i*.7,3)%5===0)fxStar(c,b.x+(fl?2:-2)*P,b.y-9*P,P,1,'y');}}},
  ev(s,n,o,A,g){if(n!=='loriw'||!s.l.p)return;const P=g.P,C=['r','o','y','g','b','P'];for(let k=0;k<12;k++){const a=k/12*Math.PI*2;A.add({k:'sq',x:o.x,y:o.y,vx:Math.cos(a)*90,vy:Math.sin(a)*90-20,T:.55,col:C[k%6],s:1});}A.add({k:'star',x:o.x,y:o.y-o.r,T:.5,col:'m'});},
  hit(s,o,A,g){for(const b of s.l.b||[])if(b.x!=null)A.add({k:'star',x:b.x,y:b.y-10*g.P,T:.4,col:'g'});}};
-FXS.falc={tick(s,g,dt,A){const P=g.P,cx=(g.L+g.R)/2,cy=fxRim(g)-40*P,rx=(g.R-g.L)*.3;s.ft=(s.ft||0)+dt;s.st=s.st||'fly';s.an=(s.an||0)+dt*.9;const px=cx+Math.cos(s.an)*rx,py=cy+Math.sin(s.an*2)*5*P;
+FXS.falc={tick(s,g,dt,A){const P=g.P,cx=(g.L+g.R)/2,cy=fxRim(g)-40*P,rx=(g.R-g.L)*.3;s.ft=(s.ft||0)+dt;s.st=s.st||'fly';s.an=(s.an||0)+dt*.9;const px=cx+Math.cos(s.an)*rx,py=cy+Math.sin(s.an)*8*P; /* v1.175 (the user: it should circle): a loop, not a side-to-side swing */
   if(s.st==='fly'){s.x=px;s.y=py;s.dir=-Math.sin(s.an)>0?1:-1;}
   else if(s.st==='dive'){const u=Math.min(1,s.ft/.16);s.x=s.x0+(s.tx-s.x0)*u;s.y=s.y0+(s.ty-s.y0)*u*u;if(s.ft%.03<dt)A.add({k:'fn',x:s.x,y:s.y,T:.25,fa:.2,ly:2,d:(c,q,g)=>{const P=g.P;for(let j=1;j<6;j++)fxR(c,q.x+(j%2?-3:3)*P,q.y-j*3*P,P,'w',1,2);}});if(u>=1){s.st='up';s.ft=0;s.x0=s.x;s.y0=s.y;A.add({k:'fn',x:s.x,y:s.y,T:.45,fa:.3,ly:2,d:(c,q,g)=>{const P=g.P,r=4+q.t*40;for(let k=0;k<16;k++){const a=k/16*Math.PI*2;fxR(c,q.x+Math.cos(a)*r*P/2,q.y+Math.sin(a)*r*P/4,P,k%2?'w':'s');}}});if(s.l.x3)for(let k=0;k<20;k++){const a=k/20*Math.PI*2;A.add({k:'sq',x:s.x,y:s.y,vx:Math.cos(a)*220,vy:Math.sin(a)*90,T:.35,col:k%2?'w':'b',s:1});}}}
   else if(s.st==='up'){const u=Math.min(1,s.ft/.7),e=u*u*(3-2*u);s.x=s.x0+(px-s.x0)*e;s.y=s.y0+(py-s.y0)*e;s.dir=px>s.x0?1:-1;if(u>=1)s.st='fly';}},
  top(c,g,s,t){if(s.x==null)return;const P=g.P;if(s.st==='dive'){fxS(c,'faD',s.x,s.y,P,{ay:1});return;}const fl2=fst(t,1)%3===0;fxS(c,fl2&&fst(t,8)%2?'faG1':'faG0',s.x,s.y,P,{ay:.5,a:s.p});
-  const n=s.l.n||0;for(let k=0;k<n;k++){const x=s.x+(k-(n-1)/2)*4*P,y=s.y+7*P+(fst(t+k*.2,3)%2?P:0);fxR(c,x,y,P,'k',2,3);fxR(c,x+(P*.0),y,P,'U',1,2);fxR(c,x+P,y,P,'s',1,2);}},
+  const n=s.l.n||0;for(let k=0;k<n;k++)fxS(c,'faV',s.x+(k-(n-1)/2)*6*P,s.y+8*P+(fst(t+k*.2,3)%2?P:0),P,{ay:0}); /* v1.175 (the user: the old 2x3 blocks read as a colour palette): one yellow arrow per dive ready */},
  ev(s,n,o,A,g){if(n!=='falc'||!s.l.p)return;s.st='dive';s.ft=0;s.x0=s.x==null?o.x:s.x;s.y0=s.y==null?o.y0:s.y;s.tx=o.x;s.ty=o.y-o.r;},
  hit(s,o,A,g){if(s.x!=null)A.add({k:'star',x:s.x,y:s.y,T:.4,col:'w'});}};
 FXS.curr={tick(s,g,dt,A){const P=g.P;s.x=fxRX('curr',.88,14,g);s.y=fxRim(g)-7*P;s.ft=(s.ft||0)+dt;for(const k of['bl','ca','wu','lk'])if(s[k]>0)s[k]-=dt;if(s.bt==null||(s.bt-=dt)<=0){s.bl=.15;s.bt=2+Math.random()*3;}if(s.lt==null||(s.lt-=dt)<=0){s.lk=1.2;s.lt=5+Math.random()*5;}
@@ -3448,7 +3453,7 @@ Object.assign(FXD,{zmpS:`
 ..................................................
 ..................................................`}); /* v1.174 the Magpie's skill tree portrait on half cells, an Australian magpie from the user's photos: sit, blink, carol, look down */
 Object.assign(FXDP,{zmpS:FXBP.mp,zmpB:FXBP.mp,zmpC:FXBP.mp,zmpP:FXBP.mp});Object.assign(FXDA,{zmpS:[0.44,0.9167],zmpB:[0.44,0.9167],zmpC:[0.44,0.9167],zmpP:[0.44,0.9167]});
-Object.assign(FXDP,{mp0:FXBP.mp,mpP:FXBP.mp,mpF0:FXBP.mp,mpF1:FXBP.mp,mpC:FXBP.mp,mpFS:FXBP.mp,mpFB:FXBP.mp,mpFL:FXBP.mp,mpCr:FXBP.mp,mpMk:FXBP.mp,mpMkF:FXBP.mp,mpMkB:FXBP.mp,mpMkL:FXBP.mp,bmS:FXBP.bm,bmC:FXBP.bm,bmF:FXBP.bm,bmFC:FXBP.bm,bmF0:FXBP.bm,bmF1:FXBP.bm,cuSB:FXBP.cu,cuFB:FXBP.cu,cuS:FXBP.cu,cuC:FXBP.cu,cuF:FXBP.cu,faG0:FXBP.fa,faG1:FXBP.fa,faD:FXBP.fa}); /* v1.170.3 the audit: the jar Magpie, Bell Miner, Currawong and Falcon in their photo palettes (the game palette's x is purple) */
+Object.assign(FXDP,{mp0:FXBP.mp,mpP:FXBP.mp,mpF0:FXBP.mp,mpF1:FXBP.mp,mpC:FXBP.mp,mpFS:FXBP.mp,mpFB:FXBP.mp,mpFL:FXBP.mp,mpCr:FXBP.mp,mpMk:FXBP.mp,mpMkF:FXBP.mp,mpMkB:FXBP.mp,mpMkL:FXBP.mp,bmS:FXBP.bm,bmC:FXBP.bm,bmF:FXBP.bm,bmFC:FXBP.bm,bmF0:FXBP.bm,bmF1:FXBP.bm,cuSB:FXBP.cu,cuFB:FXBP.cu,cuS:FXBP.cu,cuC:FXBP.cu,cuF:FXBP.cu,faG0:FXBP.fa,faG1:FXBP.fa,faD:FXBP.fa,faV:FXBP.fa}); /* v1.170.3 the audit: the jar Magpie, Bell Miner, Currawong and Falcon in their photo palettes (the game palette's x is purple) */
 Object.assign(FXDP,{qoFHG:FXBP.qk,qoS1G:FXBP.qk,qoF:FXBP.qk,qoFB:FXBP.qk,qoFH:FXBP.qk,qoFG:FXBP.qk,qoS0:FXBP.qk,qoS1:FXBP.qk,qoSB:FXBP.qk,qoSG:FXBP.qk,zqoS:FXBP.qk,zqoE:FXBP.qk,zqoB:FXBP.qk,zqoC:FXBP.qk});
 Object.assign(FXDP,{wpU:FXBP.wp,wpC:FXBP.wp,wpF:FXBP.wp}); /* v1.170.3 the jar whipbird in its photo palette: black head, olive body (v1.170.1 had it olive on a purple head) */
 Object.assign(FXDA,{zqoS:[0.5,0.98],zqoE:[0.5,0.98],zqoB:[0.5,0.98],zqoC:[0.5,0.98]});
