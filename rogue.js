@@ -958,10 +958,12 @@ const COS={
  /* v1.166 player sprites: the one who walks the depth map (PLS in maps.js) */
  pl:{cool:{n:'Cool Cherry',a:1},orange:{n:'Orange',a:1},lemon:{n:'Sour Lemon',a:1},straw:{n:'Strawberry Kid',a:1},grape:{n:'Grape Gang',a:1},pine:{n:'Pineapple Punk',a:1},peach:{n:'Peach',a:1},rock:{n:'Grumpy Rock',a:1},ghost:{n:'Ghost Cherry',a:1},bee:{n:'Bee Cherry',a:1},box:{n:'Cherry in a Box',a:1},speed:{n:'Speedster',a:1},munky:{n:'Munky',a:1},mc:{n:'MC Cherry',a:1},diver:{n:'Deep Diver',a:1},devil:{n:'Little Devil',a:1},crown:{n:'Usurper',a:1},reaper:{n:'Tiny Reaper',a:1},gold:{n:'Golden Cherry',a:1},melon:{n:'The Watermelon',a:1}},
  ss:{bell:{n:'Church Bells'},chip:{n:'Chiptune'},mar:{n:'Marimba'},wood:{n:'Wood Block'},boom:{n:'Boom Bap'}},
+ /* v1.175.2 profile frames: drawn round the profile picture (FMD in app.js), worn from Profile, published as pub.fm */
+ fm:{f2:{n:'Fusion II',a:1}},
  /* v1.60 profile pictures: art in AVD (icons.js), shown on profile cards and friends lists, published as pub.av */
  pf:{scroll:{n:'Contract'},pear:{n:'Sad Pear'},rock:{n:'Grumpy Rock'},crown:{n:'Crown'},owl:{n:'Night Owl',a:1},fly:{n:'Fruit Fly',a:1},bfly:{n:'Butterfly',a:1},moon:{n:'Blue Moon',a:1},ghost:{n:'Ghost',a:1},gmel:{n:'Golden Melon',a:1},hexeye:{n:'Hex Eye',a:1},oni:{n:'Oni Mask',a:1},rstar:{n:'Rock Star',a:1},ticket:{n:'Skip Ticket',a:1},balloon:{n:'Balloon'},wgl:{n:'Wraithglass'},puf:{n:'Puffball'},regg:{n:'Rotten Egg'},blz:{n:'Bramble Lizard'},glass:{n:'Glass Fruit'},ovr:{n:'Overripe'},cham:{n:'Chameleon'},thorn:{n:'Bramble'},pod:{n:'Seedpod'},yolk:{n:'Double Yolk'},cream:{n:'Cash Rules',a:1},gbat:{n:'Ghost Bat'},ffox:{n:'Flying Fox'},bpos:{n:'Brushtail Possum'},rpos:{n:'Ringtail Possum'},ckt:{n:'Cockatoo'},lori:{n:'Rainbow Lorikeet'},falc:{n:'Peregrine Falcon'},curr:{n:'Currawong'},whip:{n:'Whipbird'},bmin:{n:'Bell Miner'},qok:{n:'Quokka'}}
 };
-const COSK={jk:'jar skin',bg:'background',fs:'fruit skin',ss:'sound set',pf:'profile picture',pl:'player'};for(const k in COS)for(const id in COS[k])COS[k][id].id=id;
+const COSK={jk:'jar skin',bg:'background',fs:'fruit skin',ss:'sound set',pf:'profile picture',pl:'player',fm:'profile frame'};for(const k in COS)for(const id in COS[k])COS[k][id].id=id;
 
 /* ---------- player profile: everything that outlives a run ---------- */
 /* One object, one storage key, so a sign-in later only has to sync this.
@@ -1070,7 +1072,7 @@ const ACH={
  f2sporch:{n:CH.sporch.n,d:'Make '+CH.sporch.n+'.',ti:'Phantom',tr:4,on:'fuse',t:(R,d)=>d.id==='sporch',secret:1},
  f2sthenge:{n:CH.sthenge.n,d:'Make '+CH.sthenge.n+'.',ti:'Druid',tr:4,on:'fuse',t:(R,d)=>d.id==='sthenge',secret:1},
  f2pkeg:{n:CH.pkeg.n,d:'Make '+CH.pkeg.n+'.',ti:'Demolitionist',tr:4,on:'fuse',t:(R,d)=>d.id==='pkeg',secret:1},
- f2all:{n:'Ascended',d:'Make every Fusion II, over all your runs.',ti:'Ascended',tr:6,on:'fuse',t:(R,d)=>Object.keys(CH).filter(k=>CH[k].r===6).every(k=>k===d.id||PF.d.stats['fu.'+k+'.made']),secret:1}, /* v1.175 (the user, 15 Dec): one secret award per Fusion II and a capstone; their unlocks (looks, the Ascended frame and Ultra Instinct Cherry) come with the art */
+ f2all:{n:'Ascended',d:'Make every Fusion II, over all your runs.',ti:'Ascended',tr:6,un:'fm.f2',on:'fuse',t:(R,d)=>Object.keys(CH).filter(k=>CH[k].r===6).every(k=>k===d.id||PF.d.stats['fu.'+k+'.made']),secret:1}, /* v1.175 (the user, 15 Dec): one secret award per Fusion II and a capstone; their unlocks (looks, the Fusion II frame on Ascended (v1.175.3) and the Ultra Instinct Cherry) come with the art */
  twomelon:{n:'Double Melon',d:'Make 2 Watermelons in one jar.',ti:'Melon Magnate',tr:2,on:'melons',t:()=>true,un:'fu.mania',secret:1},
  noshop:{n:'Window Shopper',d:'Beat the depth 3 boss having bought nothing in any shop.',ti:'Window Shopper',tr:2,on:'jar',t:(R,d)=>d.jar===2&&d.depth>=3&&!R.st.buys&&!R.st.ups&&!R.st.seeds,un:'jar.bare',secret:1},
  /* v1.55: challenges that open the new jars */

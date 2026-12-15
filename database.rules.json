@@ -235,6 +235,9 @@
         "av": {
           ".validate": "newData.isString() && newData.val().length <= 12"
         },
+        "fm": {
+          ".validate": "newData.isString() && newData.val().length <= 12"
+        },
         "m": {
           ".validate": "newData.isString() && newData.val().length <= 8"
         },

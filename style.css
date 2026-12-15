@@ -420,3 +420,8 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 
 .rom{display:inline-block;height:.62em;width:calc(.62em*var(--rw)/7);vertical-align:baseline;overflow:visible}.stq .rom{height:7px;width:calc(1px*var(--rw));vertical-align:-0.5px}
 .nr4 .rom{color:#ffd43b}
+/* v1.175.2 profile frames: .avf wraps a picture (avH with a frame), its ::before the frame sheet (rules added by fmE), one cell = --z */
+.avf{position:relative;display:inline-block;flex:none;vertical-align:middle;line-height:0;margin-right:6px;padding:calc(var(--z)*2)}.avf .av{margin:0;border-radius:0;box-shadow:none}.mpf .avf,.pcd .avf,.pfh .avf,.avg .avf{margin:0}
+.avf::before{content:'';position:absolute;pointer-events:none;z-index:1;background-repeat:no-repeat;image-rendering:pixelated}
+@media (prefers-reduced-motion:reduce){.avf::before{animation:none!important}}
+.fmh{margin:14px 0 2px}.th .avf{margin-top:calc(var(--z)*6)}.fmg button{overflow:visible}.fmg .avf{margin:calc(var(--z)*7) auto 0}.pcd .avf{margin-top:calc(var(--z)*6)}
