@@ -172,6 +172,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.176.2',d:'15 Dec 2026',t:'Room on the rim',i:['Big fusion scenes stand in a row behind, small scenes stand in front, so none hide each other.','When the rim is full, its scenes shrink a size so they all fit.','Charm scenes all share one pixel size.']},
  {v:'1.176.1',d:'15 Dec 2026',t:'Fix',i:['The Random Jar no longer starts you with a Fusion II.','Yin and Tang no longer offer a whole fusion.']},
  {v:'1.176',d:'15 Dec 2026',t:'Ascended looks',i:['The Fusion II awards now open looks: the Treehouse, Thunderhead and Babylon backgrounds, the Gilded, Event Horizon and Monolith jars, the Eden and Spectral fruit, the Carnival and Cannonade sounds, and the Masked picture.','Ascended opens the Ultra Instinct Cherry picture, and its title has a look of its own.','Earned these already? They open the next time you play.']},
  {v:'1.175.4',d:'15 Dec 2026',t:'Faces on the board',i:['Leaderboards show each player\'s profile picture and frame.']},

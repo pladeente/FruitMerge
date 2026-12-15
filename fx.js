@@ -461,7 +461,7 @@ function fxNew(){const S={},pp=[];let t=0;
  const A={pp,S,g:null,F:[],SD:{},rim:{},bk:{},fr:0,hf:{},fq:[],pops:[],get t(){return t},
   add(q){q.t=0;q.vx=q.vx||0;q.vy=q.vy||0;q.ly=q.ly==null?1:q.ly;pp.push(q);return q;},
   burst(x,y,cols,n,o={}){for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=(o.v||120)*(.4+Math.random()*.8);A.add({k:'sq',x:x+(Math.random()-.5)*(o.w||0),y,vx:Math.cos(a)*v+(o.vx||0),vy:Math.sin(a)*v+(o.vy||0),g:o.g==null?300:o.g,T:o.T||(.5+Math.random()*.4),col:cols[k%cols.length],s:o.s||1,ly:o.ly,dr:o.dr});}},
-  tick(dt,g,lv){A.g=g;A.F=lv._f||[];A.SD=lv._sd||{};if(A.aqs&&A.aqs.length){for(const q of A.aqs)fxAura(A,q.o.x,q.o.y,q.o.r||20,q.ids,q.o.f);A.aqs=[];A.aq=null;}t+=dt;FXC=A;A.fr++;if(A.fq.length){const q0=A.fq;A.fq=[];for(const q of q0){if(A.hf[q.id]!=null&&A.hf[q.id]>=q.t)continue;const p=q.at?q.at(q.id):{x:g.W/2,y:g.top-60};fxPop(A,q.id,p.x,p.y);}}for(const id in FXS){const sc=FXS[id],s=S[id]||(S[id]={p:0,o:0,on:false,ton:9}),l=lv[id]||{},on=!!(l.p&&l.on);s.l=l;if(on!==s.on){s.on=on;s.ton=0;}else s.ton+=dt;s.p=fxA(s.p,l.p?1:0,dt*4);s.o=fxA(s.o,on?1:0,dt*(on?5:3));if(sc.tick&&(s.p>0||l.p)){const a=PERF&&performance.now();sc.tick(s,g,dt,A);if(PERF)fxPT(id,a);}}fxRimSolve(A,g,dt);fxBkSolve(A,g,dt);
+  tick(dt,g,lv){A.g=g;A.F=lv._f||[];A.SD=lv._sd||{};if(A.aqs&&A.aqs.length){for(const q of A.aqs)fxAura(A,q.o.x,q.o.y,q.o.r||20,q.ids,q.o.f);A.aqs=[];A.aq=null;}t+=dt;FXC=A;A.fr++;if(A.fq.length){const q0=A.fq;A.fq=[];for(const q of q0){if(A.hf[q.id]!=null&&A.hf[q.id]>=q.t)continue;const p=q.at?q.at(q.id):{x:g.W/2,y:g.top-60};fxPop(A,q.id,p.x,p.y);}}for(const id in FXS){const sc=FXS[id],s=S[id]||(S[id]={p:0,o:0,on:false,ton:9}),l=lv[id]||{},on=!!(l.p&&l.on);s.l=l;if(on!==s.on){s.on=on;s.ton=0;}else s.ton+=dt;s.p=fxA(s.p,l.p?1:0,dt*4);s.o=fxA(s.o,on?1:0,dt*(on?5:3));if(sc.tick&&(s.p>0||l.p)){const a=PERF&&performance.now();sc.tick(s,fxSG(A,id,g),dt,A);if(PERF)fxPT(id,a);}}fxRimSolve(A,g,dt);fxBkSolve(A,g,dt);
    for(let i=pp.length-1;i>=0;i--){const q=pp[i];q.t+=dt;if(q.dl&&q.t<q.dl)continue;if(q.t>=q.T){pp.splice(i,1);if(q.end)q.end(A,g,q);continue;}const d=dt;q.vy+=(q.g||0)*d;q.x+=q.vx*d;q.y+=q.vy*d;if(q.dr){q.vx*=1-q.dr*d;q.vy*=1-q.dr*d;}if(q.fy!=null&&q.y>q.fy){q.y=q.fy;q.vy=-q.vy*(q.bo||0);q.vx*=.6;}}},
   arena(c,g){FXC=A;const id=fxArPick(S),b0=[],b1=[];for(const k in FXS){const s=S[k];if(s&&s.p>0){if(FXS[k].bg0)b0.push(k);if(FXS[k].bg)b1.push(k);}}if(!id&&!b0.length&&!b1.length)return;
    const dr=x=>{if(id)fxArena(x,g,A,id,S[id],t);for(const h of['bg0','bg'])for(const k of(h==='bg0'?b0:b1)){const a=PERF&&performance.now();FXS[k][h](x,g,S[k],t,A);if(PERF)fxPT(k,a);}};if(FXLC)fxLC(A,c,'ar',t,[id+':'+b0+':'+b1],x=>dr(x));else dr(c);}, /* v1.143: the arena and every scene's bg0 and bg (only bosses have them) as one 15 fps cached layer */ /* bg (v1.92): a scene's part behind the jar (The Blackout's beast) */
@@ -469,20 +469,24 @@ function fxNew(){const S={},pp=[];let t=0;
   back(c,g){FXC=A;{const aid=fxArPick(S);if(aid)fxArJar(c,g,A,aid,S[aid],t);}orLay(A,g,1/60);orDio(c,g,A,t); /* v1.133 the Orchard diorama, behind every other scene */fxPass(A,c,g,'back','b',t);fxPP(c,g,pp,t,0);},
   front(c,g){FXC=A;fxPass(A,c,g,'front','f',t);fxPP(c,g,pp,t,1);},
   top(c,g){FXC=A;fxPass(A,c,g,'top','t',t);}, /* over the HUD (The Fog hides the Next box) */
-  hit(id,o={}){FXC=A;A.hf[id]=t;if(S.shoe&&S.shoe.p>0&&FXCHN.has(id))S.shoe.gl=.6;if(id==='marathon'){if(S.early&&S.early.st==='sit')A.hit('early',o);if(S.clutch&&S.clutch.on)A.hit('clutch',o);return;}const ks=[].concat(FXH[id]||id),q=Object.assign({src:id},o);if(!ks.some(k=>FXS[k])){if(FXJFX.has(id)||o.x==null)return;if(FXQ.has(id)){const k2=Math.round(o.x)+','+Math.round(o.y);if(!A.aq||A.aq.t!==t||A.aq.k!==k2){A.aq={t,k:k2,ids:[],o};A.aqs=(A.aqs||[]);A.aqs.push(A.aq);}A.aq.ids.push(id);return;}fxPop(A,id,o.x,o.y-(o.r||0)*.4);return;}for(const k of ks){const s=S[k];if(s&&s.p>0&&FXS[k]&&FXS[k].hit&&A.g)FXS[k].hit(s,q,A,A.g);}},
+  hit(id,o={}){FXC=A;A.hf[id]=t;if(S.shoe&&S.shoe.p>0&&FXCHN.has(id))S.shoe.gl=.6;if(id==='marathon'){if(S.early&&S.early.st==='sit')A.hit('early',o);if(S.clutch&&S.clutch.on)A.hit('clutch',o);return;}const ks=[].concat(FXH[id]||id),q=Object.assign({src:id},o);if(!ks.some(k=>FXS[k])){if(FXJFX.has(id)||o.x==null)return;if(FXQ.has(id)){const k2=Math.round(o.x)+','+Math.round(o.y);if(!A.aq||A.aq.t!==t||A.aq.k!==k2){A.aq={t,k:k2,ids:[],o};A.aqs=(A.aqs||[]);A.aqs.push(A.aq);}A.aq.ids.push(id);return;}fxPop(A,id,o.x,o.y-(o.r||0)*.4);return;}for(const k of ks){const s=S[k];if(s&&s.p>0&&FXS[k]&&FXS[k].hit&&A.g)FXS[k].hit(s,q,A,fxSG(A,k,A.g));}},
   tok(k,x,y,id){if(A.tkc&&A.tkc[id]&&t-A.tkc[id]<.25)return;(A.tkc=A.tkc||{})[id]=t;if(A.g)fxToks(A,[k],x,y);},
   fire(ids,at){for(const id of ids)if(id&&!FXSKIP.has(id)&&!FXH[id]&&!FXS[id]&&!FXJFX.has(id)&&!FXQ.has(id)&&id!=='marathon')A.fq.push({id,at,t});},
   bdn(){for(const id in S){const s=S[id];if(id.slice(0,2)==='B_'&&s&&s.dnt!=null&&s.dnt<(FXBD[id.slice(2)]||FXBD0))return false;}return true;}, /* v1.107: every beaten boss has played its defeat out (the engine holds Jar cleared until then) */
-  ev(n,o={}){jaEv(n,o);if(n==='jar')A.jn=(A.jn||0)+1;if(!A.g)return;FXC=A;for(const id in FXS){const s=S[id];if(s&&FXS[id].ev)FXS[id].ev(s,n,o,A,A.g);}}};
+  ev(n,o={}){jaEv(n,o);if(n==='jar')A.jn=(A.jn||0)+1;if(!A.g)return;FXC=A;for(const id in FXS){const s=S[id];if(s&&FXS[id].ev)FXS[id].ev(s,n,o,A,fxSG(A,id,A.g));}}};
  return A;}
 /* which scenes a charm's merge plays: fusions play both halves' scenes, each scene checks o.src to play only when its half applies */
 /* rim layout (v1.81): everything that stands on the jar rim books a spot, fxRX(id, pref, w, g, fix) = the centre x it gets (pref = share of the jar, w = width at K 1).
    fxRimSolve packs the spots left to right so no two overlap (a fusion plays two scenes, a boss joins the charms), each staying as near its own place as there is room for;
    fix = never moves (Centre Stage's lamps). A spot not booked for a frame is freed; when spots change, the others slide over. FXC = the fx instance drawing now. */
 let FXC=null;
-function fxRX(id,pref,w,g,fix){const A=FXC,x0=g.L+(g.R-g.L)*pref;if(!A)return x0;const o=A.rim[id]||(A.rim[id]={nw:1});o.pref=pref;o.w=w*(g.K||1);o.fix=fix;o.f=A.fr;return o.x==null?x0:o.x;}
-function fxRimSolve(A,g,dt){const R=A.rim,L0=g.L+2,R0=g.R-2,it=[];for(const id in R){const o=R[id];if(o.f<A.fr-8){delete R[id];continue;}o.tx=g.L+(g.R-g.L)*o.pref;it.push(o);}if(!it.length)return;it.sort((a,b)=>a.tx-b.tx);
- for(let n=0;n<30;n++){for(let i=1;i<it.length;i++){const a=it[i-1],b=it[i],need=(a.w+b.w)/2+3-(b.tx-a.tx);if(need>0&&!(a.fix&&b.fix)){const ka=a.fix?0:b.fix?1:.5;a.tx-=need*ka;b.tx+=need*(1-ka);}}for(const o of it)if(!o.fix)o.tx=Math.max(L0+o.w/2,Math.min(R0-o.w/2,o.tx));}
+function fxRX(id,pref,w,g,fix){const A=FXC,x0=g.L+(g.R-g.L)*pref;if(!A)return x0;const o=A.rim[id]||(A.rim[id]={nw:1,id});o.pref=pref;o.w=w*(g.K||1);o.fix=fix;o.f=A.fr;return o.x==null?x0:o.x;}
+/* v1.176.2 the rim is the front row (charm scenes, the boss); set pieces stand in the back row (A.bk, fxBkSolve). When the front row is wider than the jar, every charm scene drops to a smaller whole pixel (A.rP, through fxSG) so none cover each other */
+const fxRP=g=>g._p0||g.P,fxSG=(A,id,g)=>{if(!(A.rk<1)||!A.rim[id]||id[0]==='B'&&id[1]==='_')return g;if(A.gSb!==g||A.gS.P!==A.rP){A.gSb=g;A.gS=Object.create(g);A.gS.P=A.rP;A.gS._p0=g.P;}return A.gS;};
+function fxRimSolve(A,g,dt){const R=A.rim,L0=g.L+2,R0=g.R-2,it=[];for(const id in R){const o=R[id];if(o.f<A.fr-8){delete R[id];continue;}o.tx=g.L+(g.R-g.L)*o.pref;it.push(o);}A.rk=1;if(!it.length)return;it.sort((a,b)=>a.tx-b.tx);
+ {const P=g.P,bw=it.reduce((v,o)=>v+(o.id&&o.id[0]==='B'&&o.id[1]==='_'?o.w:0),0),cw=it.reduce((v,o)=>v+o.w,0)-bw,room=R0-L0-3*(it.length-1)-bw;if(cw>room&&cw>0){let q=P;while(q>Math.max(2,Math.ceil(P/2))&&cw*q/P>room)q--;if(q<P){A.rk=q/P;A.rP=q;}}}
+ const ww=o=>o.id&&o.id[0]==='B'&&o.id[1]==='_'?o.w:o.w*A.rk;
+ for(let n=0;n<30;n++){for(let i=1;i<it.length;i++){const a=it[i-1],b=it[i],need=(ww(a)+ww(b))/2+3-(b.tx-a.tx);if(need>0&&!(a.fix&&b.fix)){const ka=a.fix?0:b.fix?1:.5;a.tx-=need*ka;b.tx+=need*(1-ka);}}for(const o of it)if(!o.fix)o.tx=Math.max(L0+ww(o)/2,Math.min(R0-ww(o)/2,o.tx));}
  for(const o of it){if(o.nw||o.x==null){o.x=o.tx;o.nw=0;}else{const d=o.tx-o.x;o.x+=Math.sign(d)*Math.min(Math.abs(d),dt*140);}}}
 const FXH={ivy:['wire','wall'],still:['tidy','low'],encore:'enc',headline:'enc',bonfire:'bon',cresc:'comic',chain:'comic',gfin:'comic',knock:'comic',wildfire:['hot','comic'],smoothie:'juicer',frenzy:'fry',zoo:'bowl',feast:['wfed','dbag'],hfund:'cint',mania:'heavy',allin:'dnoth',amph:['cstage','fshow'],hunter:'magpie'};
 /* the rope of High Wire: the gold line, sagging under the walker, slack with nobody on it, twanging after a flip */
@@ -637,7 +641,7 @@ const FXS={
    if(s.gw){s.ac=(s.ac||0)+dt;if(s.ac>=.11){s.ac=0;if(s.rd<tg){s.rd++;if(!RMO&&s.o)for(let k=0;k<8;k++){const a=Math.random()*Math.PI*2,r=s.rd*g.P;A.add({k:'sq',x:s.o.x+Math.cos(a)*r,y:s.o.y+Math.sin(a)*r,vx:Math.cos(a)*80,vy:Math.sin(a)*80-40,g:240,T:.6,col:k%2?'w':'j',fa:.5});}}else s.gw=0;}}
    if(s.fall>0){s.fall-=dt;if(Math.random()<dt*16)A.add({k:'sq',x:g.L+Math.random()*(g.R-g.L),y:fxRim(g)-80*Math.random(),vy:30+Math.random()*20,T:4,col:Math.random()<.6?'w':'j',sw:7,sf:1.5+Math.random(),ph:Math.random()*6,fa:.8});}s.gl=(s.gl||0)+dt;},
   roll(s){s.gw=1;s.ac=0;s.fall=2.8;},
-  front(c,g,s,t){const P=g.P,r=Math.max(2,s.rd|0),cv=fxGSp('snow',r),cx=fq(fxRX('snow',.37,cv.width*P/(g.K||1),g),P),x=cx-Math.floor(cv.width/2)*P,y=fq(fxRim(g),P)-(cv.height-1)*P;c.save();c.globalAlpha=s.p;fxImg(c,cv,x,y,P);s.o={x:x+cv.width*P/2,y:y+cv.height*P/2};
+  front(c,g,s,t){const P=g.P,r=Math.max(2,s.rd|0),cv=fxGSp('snow',r),cx=fq(fxRX('snow',.37,cv.width*fxRP(g)/(g.K||1),g),P),x=cx-Math.floor(cv.width/2)*P,y=fq(fxRim(g),P)-(cv.height-1)*P;c.save();c.globalAlpha=s.p;fxImg(c,cv,x,y,P);s.o={x:x+cv.width*P/2,y:y+cv.height*P/2};
    if(!RMO&&(s.gl%3.5)<.45)fxStar(c,x+Math.round(r*.55+1)*P,y+Math.round(r*.45+1)*P,P,[0,1,2,1][Math.min(3,Math.floor((s.gl%3.5)/.45*4))],'b');c.restore();},
   ev(s,n,o){if(n==='grow'&&o.id==='snow'){FXS.snow.roll(s);return;}if(n==='jar'&&s.l&&s.l.p){const m=Math.round((s.l.v||0)/.04);if(s.sn!=null&&m>s.sn)FXS.snow.roll(s);s.sn=m;}},
   }};
@@ -688,7 +692,7 @@ Object.assign(FXS,{
   front(c,g,s,t){const P=g.P,x0=fq(g.L+(g.R-g.L)/3,P),x1=fq(g.L+2*(g.R-g.L)/3,P),fl=s.fh>0?1:0;c.save();c.globalAlpha=s.p*(fl?.32:.17); /* v1.138: the light column drawn once into a cached image (about 3 ms a frame cell by cell) */
    fxDC(c,'cst'+fl+(s.l.am?'a':''),x0-2*P,g.top,x1-x0+4*P,g.bot-2*P-g.top+P,x2=>{for(let y=g.top,j=0;y<g.bot-2*P;y+=P,j++)for(let x=x0-2*P,i=-2;x<x1+2*P;x+=P,i++){const e=Math.min(i+2,Math.round((x1-x)/P)+2),d=(e<2?.25:e<4?.5:.75)*(fl?1:.55);const ci=Math.round(x/P);if(FBY[(ci&3)*4+(j&3)]/16<d)fxR(x2,x,y,P,s.l.am?'o':'y');}});
    c.globalAlpha=s.p;const b=fq(g.bot,P),am=s.l.am;for(let x=x0;x<x1;x+=P){const i=Math.round((x-x0)/P);fxR(c,x,b-3*P,P,'k');fxR(c,x,b-2*P,P,i%7===0?(am?'d':'N'):(am?'w':'E'));fxR(c,x,b-P,P,i%7===0?(am?'D':'N'):(am?'s':'n'));}
-   if(s.l.am&&FXS.famph.old)for(const x of[x0,x1]){ /* v1.138: the Amphitheatre set piece (famph) has its own columns */ const Q=fxBP(g),y=fq(fxRim(g),Q),m=new Map();for(let i=-2;i<=2;i++){m.set(i+',0','d');m.set(i+',-9','s');m.set(i+',-10','N');}for(let j=1;j<=8;j++)for(let i=-1;i<=1;i++)m.set(i+','+(-j),i<0?'w':i>0?'d':'s');for(let i=-1;i<=1;i++)m.set(i+',-11','N');fxBlob(c,x,y,Q,m);const f=fst(t+(x>x0?.3:0),10)%3,hh=fl?6:4+(f>1?1:0);for(let j=0;j<hh;j++){const w=j<hh-2?1:0;for(let i=-w;i<=w;i++)fxR(c,x+(i+(j===hh-1&&f===1?1:0))*Q,y-(12+j)*Q,Q,j===0?'r':j>=hh-1?'y':'o');}}
+   if(s.l.am&&FXS.famph.old)for(const x of[x0,x1]){ /* v1.138: the Amphitheatre set piece (famph) has its own columns */ const Q=g.P,y=fq(fxRim(g),Q),m=new Map();for(let i=-2;i<=2;i++){m.set(i+',0','d');m.set(i+',-9','s');m.set(i+',-10','N');}for(let j=1;j<=8;j++)for(let i=-1;i<=1;i++)m.set(i+','+(-j),i<0?'w':i>0?'d':'s');for(let i=-1;i<=1;i++)m.set(i+',-11','N');fxBlob(c,x,y,Q,m);const f=fst(t+(x>x0?.3:0),10)%3,hh=fl?6:4+(f>1?1:0);for(let j=0;j<hh;j++){const w=j<hh-2?1:0;for(let i=-w;i<=w;i++)fxR(c,x+(i+(j===hh-1&&f===1?1:0))*Q,y-(12+j)*Q,Q,j===0?'r':j>=hh-1?'y':'o');}}
    else if(!s.l.am)for(const x of[x0,x1]){const y=fxRim(g);fxR(c,x-2*P,y-4*P,P,'k',4,4);fxR(c,x-P,y-3*P,P,'D',2,2);fxR(c,x-P,y-P,P,fl?'w':'h',2,1);}c.restore();},
   hit(s,o,A,g){const w=g.R-g.L;if(o.src==='amph'&&(o.x<g.L+w/3||o.x>g.L+2*w/3))return;s.fh=.4;A.burst(o.x,o.y-(o.r||16),['m','y','t','b','g','P'],14,{v:170,vy:-160,g:420,T:.9,dr:1.2});}},
  /* Wallflower: flowering vines climb both walls of the jar. A merge touching a wall: the flowers on that side bloom and throw petals at it */
@@ -705,31 +709,31 @@ Object.assign(FXS,{
  /* Juicer: every merge squirts juice in the fruit's colour; drops that reach the glass splat and run down it */
  /* v1.84 batch 1, rim objects that count for you (the Early Bird formula: you can see what it is counting and how far it has got).
     Pet Bowl (and Menagerie): a red dog bowl on the rim; every fruit your pets eat this jar drops a kibble into it, so the heap is its +Mult; it hops and pops kibble when it scores. Empties at each new jar */
- bowl:{x(g){return fq(fxRX('bowl',.2,56,g),fxBP(g));},tick(s,g,dt,A){const n=s.l.ml||0;if(s.n==null||n<s.n){s.n=n;s.sh=n;}if(n>s.n){const P=fxBP(g),x=FXS.bowl.x(g),ty=fxRim(g)-6*P;for(let k=s.n;k<n;k++)fxAd(A,{k:'fn',x,y:ty-90*g.K,T:.4,dl:(k-s.n)*.15,fa:1,d:(c,q,g2)=>{const u=Math.max(0,(q.t-q.dl)/.4),yy=q.y+(ty-q.y)*u*u;fxBlob(c,fq(x,P),fq(yy,P),P,new Map([['0,0','E'],['1,0','n'],['0,1','n'],['1,1','N']]));},end:()=>{s.sh=Math.min(s.n,s.sh+1);s.wb=.25;A.add({k:'star',x:x+3*P,y:ty-2*P,T:.3,col:'y'});}});s.n=n;}if(s.wb>0)s.wb-=dt;if(s.hb>0)s.hb-=dt;},
-  hit(s,o,A,g){s.hb=.35;const P=fxBP(g),x=FXS.bowl.x(g),y=fxRim(g)-6*P;for(let k=0;k<2;k++)A.add({k:'fn',x:x+(k?2:-2)*P,y,vx:(k?40:-40),vy:-150,g:700,T:.5,fa:.7,d:(c,q,g2)=>{const Q=fxBP(g2);fxBlob(c,fq(q.x,Q),fq(q.y,Q),Q,new Map([['0,0','E'],['1,0','n'],['0,1','n'],['1,1','N']]));}});},
-  front(c,g,s,t){if(s.p<=0)return;const P=fxBP(g),x=FXS.bowl.x(g),y=fxRim(g)-(s.hb>0&&s.hb>.18?P:0),dx=s.wb>0?(fst(s.wb,24)%2?P:-P):0,cs=new Map(),HP=[[-1,-5],[1,-5],[-3,-5],[3,-5],[0,-7],[-2,-7],[2,-7],[-1,-9],[1,-9],[0,-11]],sh=Math.min(HP.length,s.sh||0);
+ bowl:{x(g){return fq(fxRX('bowl',.2,42,g),g.P);},tick(s,g,dt,A){const n=s.l.ml||0;if(s.n==null||n<s.n){s.n=n;s.sh=n;}if(n>s.n){const P=g.P,x=FXS.bowl.x(g),ty=fxRim(g)-6*P;for(let k=s.n;k<n;k++)fxAd(A,{k:'fn',x,y:ty-90*g.K,T:.4,dl:(k-s.n)*.15,fa:1,d:(c,q,g2)=>{const u=Math.max(0,(q.t-q.dl)/.4),yy=q.y+(ty-q.y)*u*u;fxBlob(c,fq(x,P),fq(yy,P),P,new Map([['0,0','E'],['1,0','n'],['0,1','n'],['1,1','N']]));},end:()=>{s.sh=Math.min(s.n,s.sh+1);s.wb=.25;A.add({k:'star',x:x+3*P,y:ty-2*P,T:.3,col:'y'});}});s.n=n;}if(s.wb>0)s.wb-=dt;if(s.hb>0)s.hb-=dt;},
+  hit(s,o,A,g){s.hb=.35;const P=g.P,x=FXS.bowl.x(g),y=fxRim(g)-6*P;for(let k=0;k<2;k++)A.add({k:'fn',x:x+(k?2:-2)*P,y,vx:(k?40:-40),vy:-150,g:700,T:.5,fa:.7,d:(c,q,g2)=>{const Q=fxBP(g2);fxBlob(c,fq(q.x,Q),fq(q.y,Q),Q,new Map([['0,0','E'],['1,0','n'],['0,1','n'],['1,1','N']]));}});},
+  front(c,g,s,t){if(s.p<=0)return;const P=g.P,x=FXS.bowl.x(g),y=fxRim(g)-(s.hb>0&&s.hb>.18?P:0),dx=s.wb>0?(fst(s.wb,24)%2?P:-P):0,cs=new Map(),HP=[[-1,-5],[1,-5],[-3,-5],[3,-5],[0,-7],[-2,-7],[2,-7],[-1,-9],[1,-9],[0,-11]],sh=Math.min(HP.length,s.sh||0);
    for(let k=0;k<sh;k++){const[i,j]=HP[k];cs.set(i+','+j,'E');cs.set((i+1)+','+j,'n');cs.set(i+','+(j+1),'n');cs.set((i+1)+','+(j+1),'N');}for(let i=-5;i<=5;i++)cs.set(i+',-3',Math.abs(i)===5?'R':'r');for(let i=-4;i<=4;i++)cs.set(i+',-2',i>2?'R':'r');for(let i=-4;i<=4;i++)cs.set(i+',-1',i>1?'R':'r');for(let i=-3;i<=3;i++)cs.set(i+',0','R');cs.set('-1,-2','w');cs.set('1,-2','w');cs.set('0,-2','w');cs.set('-2,-2','w');cs.set('2,-2','w');cs.set('-2,-1','w');cs.set('2,-1','w');cs.set('-4,-3','p');
    c.save();c.globalAlpha=s.p;fxBlob(c,x+dx,fq(y,P),P,cs);c.restore();}},
  /* Doggy Bag (and Feast): a paper takeaway bag on the rim; every meal drops a bone in and the bag fills out; it rustles and a bone peeks out when it scores */
- dbag:{x(g){return fq(fxFe()?fxRX('feast',.5,124,g)-10*fxBP(g):fxRX('dbag',.34,44,g),fxBP(g));},tick(s,g,dt,A){const n=s.l.ml||0;if(s.n==null||n<s.n){s.n=n;s.sh=n;}if(n>s.n){const P=fxBP(g),x=FXS.dbag.x(g),ty=(fxRim(g)-fxFeL(g))-12*P;for(let k=s.n;k<n;k++)fxAd(A,{k:'fn',x,y:ty-80*g.K,T:.4,dl:(k-s.n)*.15,fa:1,d:(c,q,g2)=>{const u=Math.max(0,(q.t-q.dl)/.4);fxBone(c,x,q.y+(ty-q.y)*u*u,P);},end:()=>{s.sh=Math.min(s.n,s.sh+1);s.wb=.25;}});s.n=n;}if(s.wb>0)s.wb-=dt;if(s.pk>0)s.pk-=dt;},
+ dbag:{x(g){return fq(fxFe()?fxRX('feast',.5,124,g)-10*g.P:fxRX('dbag',.34,33,g),g.P);},tick(s,g,dt,A){const n=s.l.ml||0;if(s.n==null||n<s.n){s.n=n;s.sh=n;}if(n>s.n){const P=g.P,x=FXS.dbag.x(g),ty=(fxRim(g)-fxFeL(g))-12*P;for(let k=s.n;k<n;k++)fxAd(A,{k:'fn',x,y:ty-80*g.K,T:.4,dl:(k-s.n)*.15,fa:1,d:(c,q,g2)=>{const u=Math.max(0,(q.t-q.dl)/.4);fxBone(c,x,q.y+(ty-q.y)*u*u,P);},end:()=>{s.sh=Math.min(s.n,s.sh+1);s.wb=.25;}});s.n=n;}if(s.wb>0)s.wb-=dt;if(s.pk>0)s.pk-=dt;},
   hit(s){s.pk=.5;s.wb=.2;},
-  front(c,g,s,t){if(s.p<=0)return;if(fxFe())fxTable(c,g,s,t);const P=fxBP(g),x=FXS.dbag.x(g),y=fq((fxRim(g)-fxFeL(g)),P),f=Math.min(2,Math.floor((s.sh||0)/2)),w=3+f,h=9,dx=s.wb>0?(fst(s.wb,24)%2?P:-P):0;
+  front(c,g,s,t){if(s.p<=0)return;if(fxFe())fxTable(c,g,s,t);const P=g.P,x=FXS.dbag.x(g),y=fq((fxRim(g)-fxFeL(g)),P),f=Math.min(2,Math.floor((s.sh||0)/2)),w=3+f,h=9,dx=s.wb>0?(fst(s.wb,24)%2?P:-P):0;
    if(s.pk>0)fxBone(c,x+dx+P,y-(h+2+Math.round(Math.sin(Math.min(1,(.5-s.pk)/.2)*Math.PI*.5)*2))*P,P);
    const mk=()=>{const cs=new Map();for(let j=0;j<h;j++){const ww=j<2?w-1:w;for(let i=-ww;i<=ww;i++)cs.set(i+','+(-j),i>=ww-1?'N':i<=-ww+1&&j>1?'E':'n');}for(let i=-w+1;i<=w-1;i++)cs.set(i+','+(-h),(i&1)?'E':'n');for(let i=-w+1;i<=w-1;i++)if(!(i&1))cs.set(i+','+(-h-1),'E');for(const[i,j]of[[0,-3],[-1,-3],[1,-3],[0,-4],[-1,-4],[1,-4],[-2,-5],[2,-5],[-1,-6],[1,-6]])cs.set(i+','+j,'R');return cs;};
    c.save();c.globalAlpha=s.p;fzC(c,'dbag'+f,x+dx,y,P,mk);c.restore();}}, /* v1.139: the bag is drawn once per fill as an image (fzC): built cell by cell it cost about 1.9 ms a frame */
  /* Well Fed (and Feast): a covered plate on the rim with three meal marks; each meal fills one, and at the third the cover lifts off a hot meal that steams for the rest of the jar (that is the ×Mult switching on); a merge it scores puffs the steam. Feast serves a roast */
- wfed:{x(g){return fq(fxFe()?fxRX('feast',.5,124,g)+6*fxBP(g):fxRX('wfed',.66,70,g),fxBP(g));},tick(s,g,dt,A){const n=s.l.ml||0;if(s.n==null||n<s.n){s.n=n;s.lf=n>=3?1:0;s.rt=0;}if(n>s.n){s.rt=.3;s.n=n;}if(s.n>=3&&s.lf<1)s.lf=Math.min(1,s.lf+dt/.7);if(s.rt>0)s.rt-=dt;if(s.lf>=1){s.st=(s.st||0)+dt;if(s.st>.45){s.st=0;const P=fxBP(g),x=FXS.wfed.x(g)+(Math.random()-.5)*6*P;fxSteam(A,x,(fxRim(g)-fxFeL(g))-8*P,0);}}},
-  hit(s,o,A,g){if((s.n||0)<3)return;const P=fxBP(g),x=FXS.wfed.x(g);for(let k=-1;k<=1;k++)fxSteam(A,x+k*3*P,(fxRim(g)-fxFeL(g))-8*P,1);A.add({k:'star',x:x+7*P,y:(fxRim(g)-fxFeL(g))-5*P,T:.35,col:'y'});},
-  front(c,g,s,t){if(s.p<=0)return;const P=fxBP(g),x=FXS.wfed.x(g),y=fq((fxRim(g)-fxFeL(g)),P),fe=!!s.l.f,n=Math.min(3,s.n||0),lf=s.lf||0,cs=new Map();c.save();c.globalAlpha=s.p;
+ wfed:{x(g){return fq(fxFe()?fxRX('feast',.5,124,g)+6*g.P:fxRX('wfed',.66,54,g),g.P);},tick(s,g,dt,A){const n=s.l.ml||0;if(s.n==null||n<s.n){s.n=n;s.lf=n>=3?1:0;s.rt=0;}if(n>s.n){s.rt=.3;s.n=n;}if(s.n>=3&&s.lf<1)s.lf=Math.min(1,s.lf+dt/.7);if(s.rt>0)s.rt-=dt;if(s.lf>=1){s.st=(s.st||0)+dt;if(s.st>.45){s.st=0;const P=g.P,x=FXS.wfed.x(g)+(Math.random()-.5)*6*P;fxSteam(A,x,(fxRim(g)-fxFeL(g))-8*P,0);}}},
+  hit(s,o,A,g){if((s.n||0)<3)return;const P=g.P,x=FXS.wfed.x(g);for(let k=-1;k<=1;k++)fxSteam(A,x+k*3*P,(fxRim(g)-fxFeL(g))-8*P,1);A.add({k:'star',x:x+7*P,y:(fxRim(g)-fxFeL(g))-5*P,T:.35,col:'y'});},
+  front(c,g,s,t){if(s.p<=0)return;const P=g.P,x=FXS.wfed.x(g),y=fq((fxRim(g)-fxFeL(g)),P),fe=!!s.l.f,n=Math.min(3,s.n||0),lf=s.lf||0,cs=new Map();c.save();c.globalAlpha=s.p;
    for(let i=-8;i<=8;i++){cs.set(i+',-1',Math.abs(i)>6?'s':'w');}for(let i=-6;i<=6;i++)cs.set(i+',0','s');for(let k=0;k<3;k++){const i=-4+k*4;cs.set(i+',-1',k<n?'o':'d');cs.set((i+1)+',-1',k<n?'Y':'s');}
    if(lf>0){if(fe){for(let j=2;j<=5;j++){const w=j===5?2:j===2?3:4;for(let i=-w;i<=w;i++)cs.set(i+','+(-j),i>w-2||j===2?'N':i<-w+2&&j>3?'E':'n');}cs.set('-5,-4','w');cs.set('5,-4','w');cs.set('-6,-5','w');cs.set('6,-5','w');}else{for(let j=2;j<=6;j++)for(let i=-5;i<=0;i++){const e=((i+2.5)/3)**2+((j-4)/2.3)**2;if(e<=1)cs.set(i+','+(-j),e>.55&&(i>-2||j<4)?'N':i<-3&&j>3?'E':'n');}cs.set('-3,-5','E');cs.set('-4,-4','E');for(const[i,j,col]of[[1,-4,'w'],[2,-4,'w'],[3,-4,'w'],[4,-5,'w'],[4,-3,'w'],[5,-5,'s'],[5,-3,'s'],[4,-4,'s']])cs.set(i+','+j,col);}}
    fxBlob(c,x,y,P,cs);
    if(lf<1){const up=Math.round(lf*lf*18),rx=s.rt>0?(fst(s.rt,24)%2?P:-P):0,cl=new Map();for(let j=3;j<=8;j++){const w=Math.round(Math.sqrt(Math.max(0,1-((j-3)/6)**2))*7);for(let i=-w;i<=w;i++)cl.set(i+','+(-j),i<-w+2&&j<7?'w':i>w-2?'d':'s');}cl.set('0,-9','d');cl.set('0,-10','s');if(lf>0)c.globalAlpha=s.p*Math.max(0,1-lf*1.2);fxBlob(c,x+rx,y-up*P,P,cl);}
    c.restore();}},
  /* Hallmark: a gold merge brings a steel punch down on the gold fruit and stamps a hallmark on it; a wooden board on the rim keeps one stamped shield per gold merge this jar, four of them is its ×3 */
- hall:{x(g){return fq(fxRX('hall',.82,80,g),fxBP(g));},tick(s,g,dt,A){const n=s.l.gm||0;if(s.lg==null||n<s.lg){s.lg=n;s.sh=n;}if(n>s.lg){s.lg=n;const o=s.hp;if(o&&A.t-o.t<.3)fxPunch(A,o.x,o.y,o.r,()=>{s.sh=n;s.gl=.4;});else{s.sh=n;s.gl=.4;}}if(s.gl>0)s.gl-=dt;},
+ hall:{x(g){return fq(fxRX('hall',.82,60,g),g.P);},tick(s,g,dt,A){const n=s.l.gm||0;if(s.lg==null||n<s.lg){s.lg=n;s.sh=n;}if(n>s.lg){s.lg=n;const o=s.hp;if(o&&A.t-o.t<.3)fxPunch(A,o.x,o.y,o.r,()=>{s.sh=n;s.gl=.4;});else{s.sh=n;s.gl=.4;}}if(s.gl>0)s.gl-=dt;},
   hit(s,o,A){s.hp={x:o.x,y:o.y,r:o.r||16,t:A.t};},
-  front(c,g,s,t){if(s.p<=0)return;const P=fxBP(g),x=FXS.hall.x(g),y=fq(fxRim(g),P),sh=Math.min(4,s.sh||0),cs=new Map();c.save();c.globalAlpha=s.p;for(let j=0;j<7;j++)for(let i=-9;i<=9;i++)cs.set(i+','+(-j),j===0||j===6?'N':Math.abs(i)===9?'N':'n');
+  front(c,g,s,t){if(s.p<=0)return;const P=g.P,x=FXS.hall.x(g),y=fq(fxRim(g),P),sh=Math.min(4,s.sh||0),cs=new Map();c.save();c.globalAlpha=s.p;for(let j=0;j<7;j++)for(let i=-9;i<=9;i++)cs.set(i+','+(-j),j===0||j===6?'N':Math.abs(i)===9?'N':'n');
    for(let k=0;k<4;k++){const i0=-6+k*4,on=k<sh,F=on?'y':'E',D=on?'Y':'N';for(const[i,j]of[[-1,-5],[0,-5],[1,-5],[-1,-4],[0,-4],[1,-4],[-1,-3],[0,-3],[1,-3],[0,-2]])cs.set((i0+i)+','+j,(i===1||j===-2)?D:F);if(on){cs.set(i0+',-5','r');cs.set((i0-1)+',-5','h');}}
    fxBlob(c,x,y,P,cs);if(s.gl>0&&sh>0)fxStar(c,x+(-6+(sh-1)*4)*P+2*P,y-6*P,P,fst(s.gl,10)%3,'w');c.restore();}},
  /* v1.85 batch 2.
@@ -746,10 +750,10 @@ Object.assign(FXS,{
    fxBlob(c,x,y,Q,cs);if(s.ar>0){const u=1-s.ar/.7,ay=y-Math.round((s.l.hf?18:10)+u*10)*Q,ax=x+5*Q;fxBlob(c,ax,ay,Q,new Map([['0,-2','l'],['-1,-1','g'],['0,-1','g'],['1,-1','g'],['-2,0','g'],['0,0','G'],['2,0','g'],['0,1','G'],['0,2','G']]));}
    if(s.gl>0)fxStar(c,x+5*Q,y-12*Q,Q,fst(s.gl,10)%3,'w');c.restore();}},
  /* Gold Standard: a pyramid of gold bars on the rim, one bar for every 5 coins gold fruit have paid you this run (ten bars is its +5 cap); a new bar slides on with a clink, and a merge it scores on sends a glint across the stack */
- gstd:{x(g){return fq(fxRX('gstd',.9,64,g),fxBP(g));},
+ gstd:{x(g){return fq(fxRX('gstd',.9,52,g),g.P);},
   tick(s,g,dt,A){const n=Math.min(10,Math.floor((A.SD.gc||0)/5));if(s.n==null||n<s.n){s.n=n;s.sh=n;}if(n>s.sh&&!(s.sl>0)){s.sl=.35;}if(s.sl>0){s.sl-=dt;if(s.sl<=0){s.sh++;s.ck=.25;}}if(s.ck>0)s.ck-=dt;if(s.gl>0)s.gl-=dt;s.n=n;},
   hit(s){s.gl=.6;},
-  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.gstd.x(g),y=fq(fxRim(g),Q),sh=Math.min(10,s.sh||0),POS=[],cs=new Map();for(const[row,cnt]of[[0,4],[1,3],[2,2],[3,1]])for(let k=0;k<cnt;k++)POS.push([(-(cnt-1)*5/2+k*5),row]);
+  front(c,g,s,t){if(s.p<=0)return;const Q=g.P,x=FXS.gstd.x(g),y=fq(fxRim(g),Q),sh=Math.min(10,s.sh||0),POS=[],cs=new Map();for(const[row,cnt]of[[0,4],[1,3],[2,2],[3,1]])for(let k=0;k<cnt;k++)POS.push([(-(cnt-1)*5/2+k*5),row]);
    const bar=(ix,jy,on)=>{for(let i=0;i<4;i++){cs.set((ix+i)+','+(jy-1),on?(i===0?'h':'y'):'s');cs.set((ix+i)+','+jy,on?'Y':'d');}};
    for(let k=0;k<sh;k++){const[ix,row]=POS[k];bar(Math.round(ix-2),-row*2,1);}
    c.save();c.globalAlpha=s.p;if(cs.size)fxBlob(c,x,y-Q,Q,cs);
@@ -758,10 +762,10 @@ Object.assign(FXS,{
    if(s.ck>0&&sh>0){const[ix,row]=POS[sh-1];fxStar(c,x+(Math.round(ix-2)+4)*Q,y-(row*2+3)*Q,Q,fst(s.ck,12)%3,'y');}
    if(!sh){fxR(c,x-9*Q,y-Q,Q,'d',19,1);}c.restore();}},
  /* Big Spender: a shopping bag on the rim, as full as you spent in the last shop: a thing sticks out of it for every 4 coins and a receipt hangs out, a line for every 2 (twenty coins is its ×2); a merge it scores on: the bag bounces and the receipt flutters */
- spender:{x(g){return fq(fxRX('spender',.64,40,g),fxBP(g));},
+ spender:{x(g){return fq(fxRX('spender',.64,32,g),g.P);},
   tick(s,g,dt){if(s.hb>0)s.hb-=dt;},
   hit(s){s.hb=.5;},
-  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.spender.x(g),sp=Math.min(20,(FXC&&FXC.SD.sp)||0),y=fq(fxRim(g),Q)-(s.hb>.3?Q:0),it=Math.min(5,Math.ceil(sp/4)),ln=Math.min(10,Math.floor(sp/2)),cs=new Map();c.save();c.globalAlpha=s.p;
+  front(c,g,s,t){if(s.p<=0)return;const Q=g.P,x=FXS.spender.x(g),sp=Math.min(20,(FXC&&FXC.SD.sp)||0),y=fq(fxRim(g),Q)-(s.hb>.3?Q:0),it=Math.min(5,Math.ceil(sp/4)),ln=Math.min(10,Math.floor(sp/2)),cs=new Map();c.save();c.globalAlpha=s.p;
    const IT=[[[-3,-9,'E'],[-3,-10,'E'],[-3,-11,'E'],[-2,-12,'E'],[-2,-11,'n'],[-2,-10,'E']],[[2,-9,'G'],[2,-10,'G'],[2,-11,'w'],[2,-12,'G'],[2,-13,'k']],[[0,-9,'r'],[-1,-9,'r'],[0,-10,'r'],[-1,-10,'R'],[0,-11,'G']],[[-1,-9,'g'],[-1,-10,'g'],[-1,-11,'l'],[-1,-12,'l'],[-2,-13,'l'],[0,-13,'l']],[[3,-9,'y'],[4,-9,'y'],[3,-10,'y'],[4,-10,'Y']]];
    for(let k=0;k<it;k++)for(const[i,j,col]of IT[k])cs.set(i+','+j,col);
    for(let j=0;j<8;j++)for(let i=-4;i<=4;i++)cs.set(i+','+(-j),i>=3?'m':i<=-3&&j>1?'p':'m');for(let i=-4;i<=4;i++)cs.set(i+',-8','p');for(const[i,j]of[[-3,-9],[-3,-10],[-2,-11],[-1,-11],[3,-9],[3,-10],[2,-11],[1,-11]])if(!cs.has(i+','+j))cs.set(i+','+j,'k');
@@ -770,20 +774,20 @@ Object.assign(FXS,{
    if(ln){const rc=new Map(),fl=s.hb>0?fst(s.hb,12)%2:0;for(let j=0;j<ln;j++){const dx=5+(fl&&j>ln/2?1:0)+(j>ln-3?Math.round(Math.sin(t*3+j))*0:0);rc.set(dx+','+(-7+j),'w');rc.set((dx+1)+','+(-7+j),j%2?'s':'w');}rc.set((5+(fl?1:0))+','+(-7+ln),'s');fxBlob(c,x,y,Q,rc);}
    if(sp>=20)fxStar(c,x-5*Q,y-9*Q,Q,fst(t,3)%2?1:2,'y');c.restore();}},
  /* v1.147 Truant's Note: a folded note on the rim and a pile of torn teal skip stubs beside it, one for every jar skipped this run (its ×Mult, up to 10 drawn). The first jar after a skip, the new stub flutters down onto the pile; a merge it scores on lights the stubs one after another */
- tnote:{x(g){return fq(fxRX('tnote',.22,120,g),fxBP(g));},
+ tnote:{x(g){return fq(fxRX('tnote',.22,90,g),g.P);},
   SL:[[-12,0],[-6,0],[0,0],[6,0],[-9,-3],[-3,-3],[3,-3],[-6,-6],[0,-6],[-3,-9]],JX:[0,1,-1,0,1,0,-1,1,0,0],
   tick(s,g,dt){const n=Math.min(10,Math.round(((s.l&&s.l.v)||0)/CH.tnote.g));if(s.n==null||n<s.n){s.n=n;s.sh=n;}if(n>s.n){s.n=n;s.fl=1.1;}if(s.fl>0){s.fl-=dt;if(s.fl<=0)s.sh=s.n;}if(s.hb>0)s.hb-=dt;},
   hit(s){s.hb=.7;},
   stub(m,i0,j0,lit){for(let i=0;i<6;i++){const e=i===0;m.set((i0+i)+','+(j0-2),lit?(e?'h':'y'):e?'c':'b');m.set((i0+i)+','+(j0-1),lit?(e?'h':i===3?'w':'y'):e?'s':i===3?'y':'t');m.set((i0+i)+','+j0,lit?(e?'y':'Y'):e?'s':'B');}},
-  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),F=FXS.tnote,x=F.x(g),y=fq(fxRim(g),Q),n=s.sh||0,lk=s.hb>0?Math.floor((.7-s.hb)/.7*(n+1)):-9;c.save();c.globalAlpha=s.p;
+  front(c,g,s,t){if(s.p<=0)return;const Q=g.P,F=FXS.tnote,x=F.x(g),y=fq(fxRim(g),Q),n=s.sh||0,lk=s.hb>0?Math.floor((.7-s.hb)/.7*(n+1)):-9;c.save();c.globalAlpha=s.p;
    const m=new Map();for(let j=0;j<=8;j++)for(let i=-19;i<=-14;i++){if(i>=-15&&j>=7&&i-j>=-22)continue;m.set(i+','+(-j),i===-14||j===0?'s':(j===2||j===4||j===6)&&i>-19&&i<-14?(j===6&&i>-17?'r':'d'):'c');}m.set('-15,-7','s');m.set('-14,-6','s');m.set('-18,-8','w');
    for(let k=0;k<n;k++){const[i,j]=F.SL[k];F.stub(m,i+F.JX[k],j,k===lk);}fxBlob(c,x,y,Q,m);
    if(s.fl>0&&s.n>s.sh){const k=Math.min(9,s.sh),[i,j]=F.SL[k],u=s.fl/1.1,fm=new Map();F.stub(fm,i+F.JX[k],j,0);fxBlob(c,x+Math.round(Math.sin(u*10)*3*u)*Q,y-Math.round(u*u*24)*Q,Q,fm);}
    if(s.hb>0&&n)fxStar(c,x,y-(n>7?13:n>4?10:7)*Q,Q,fst(s.hb,10)%3,'y');c.restore();}},
  /* v1.147 Hall Pass: a post on the rim with a hall pass hanging from its arm on a red cord, swinging a little; one hole is punched in it for every jar skipped this run (8 drawn). The first jar after a skip, the pass jolts, the new hole is punched and the paper dot falls out */
- hpass:{x(g){return fq(fxRX('hpass',.8,52,g),fxBP(g));},
-  tick(s,g,dt,A){const n=(A.SD&&A.SD.skn)||0;if(s.n==null||n<s.n)s.n=n;if(n>s.n){s.n=n;s.pu=.9;s.pz=1;}if(s.pu>0){s.pu-=dt;if(s.pz&&s.pu<.55){s.pz=0;const Q=fxBP(g),x=FXS.hpass.x(g),h=Math.min(7,s.n-1);A.burst(x+(4+(h%4)*2)*Q,fxRim(g)-(h<4?8:6)*Q,['c','w'],4,{v:30,vy:20,g:200,T:.6});}}},
-  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.hpass.x(g),y=fq(fxRim(g),Q),n=s.n||0,pz=s.pu>.55,pn=pz?n-1:n,a=RMO?0:Math.sin(t*1.7)*.12+(s.pu>0?Math.sin(s.pu*22)*.2*s.pu:0),dx=Math.round(Math.sin(a)*4),jo=pz&&fst(s.pu,12)%2?1:0;c.save();c.globalAlpha=s.p;
+ hpass:{x(g){return fq(fxRX('hpass',.8,42,g),g.P);},
+  tick(s,g,dt,A){const n=(A.SD&&A.SD.skn)||0;if(s.n==null||n<s.n)s.n=n;if(n>s.n){s.n=n;s.pu=.9;s.pz=1;}if(s.pu>0){s.pu-=dt;if(s.pz&&s.pu<.55){s.pz=0;const Q=g.P,x=FXS.hpass.x(g),h=Math.min(7,s.n-1);A.burst(x+(4+(h%4)*2)*Q,fxRim(g)-(h<4?8:6)*Q,['c','w'],4,{v:30,vy:20,g:200,T:.6});}}},
+  front(c,g,s,t){if(s.p<=0)return;const Q=g.P,x=FXS.hpass.x(g),y=fq(fxRim(g),Q),n=s.n||0,pz=s.pu>.55,pn=pz?n-1:n,a=RMO?0:Math.sin(t*1.7)*.12+(s.pu>0?Math.sin(s.pu*22)*.2*s.pu:0),dx=Math.round(Math.sin(a)*4),jo=pz&&fst(s.pu,12)%2?1:0;c.save();c.globalAlpha=s.p;
    const pm=new Map();for(let j=0;j<=17;j++)pm.set('0,'+(-j),j>15?'N':'n');pm.set('-1,0','N');pm.set('1,0','N');for(let i=1;i<=7;i++)pm.set(i+',-17',i===7?'N':'n');pm.set('7,-16','d');fxBlob(c,x,y,Q,pm);
    for(let k=1;k<=2;k++)fxR(c,x+(7+Math.round(dx*k/3))*Q,y+(-16+k)*Q,Q,k===2?'R':'r');
    const i0=3+dx,cm=new Map();for(let jj=0;jj<=10;jj++)for(let i=0;i<=8;i++){const j=-13+jj;cm.set((i0+i)+','+j,jj===0?'b':jj<3?(i===8?'B':'t'):i===8||jj===10?'s':'c');}
@@ -792,10 +796,10 @@ Object.assign(FXS,{
    for(let i=1;i<=4;i++)cm.set((i0+i)+',-4','d');if(n>0){cm.set((i0+6)+',-4','r');cm.set((i0+7)+',-4','R');}
    fxBlob(c,x,y+jo*Q,Q,cm);if(n>8)fxStar(c,x+(i0+8)*Q,y-13*Q,Q,fst(t,3)%3,'y');c.restore();}},
  /* Rabbit's Foot: a lucky rabbit's foot hangs from a hook on the rim beside a slate; every miss of a chance charm this jar swings it and chalks a tally mark (its +Mult), and a merge it scores on makes it glint */
- foot:{x(g){return fq(fxRX('foot',.3,96,g),fxBP(g));},
-  tick(s,g,dt,A){const n=A.SD.ms||0;if(s.n==null||n<s.n){s.n=n;s.sh=n;}if(n>s.n){s.sw=1.4;s.n=n;s.ch=.35;}if(s.ch>0){s.ch-=dt;if(s.ch<=0){s.sh=s.n;const Q=fxBP(g),x=FXS.foot.x(g);A.burst(x+5*Q,fxRim(g)-6*Q,['w','s'],5,{v:40,vy:-20,g:120,T:.4});}}if(s.sw>0)s.sw-=dt;if(s.gl>0)s.gl-=dt;},
+ foot:{x(g){return fq(fxRX('foot',.3,82,g),g.P);},
+  tick(s,g,dt,A){const n=A.SD.ms||0;if(s.n==null||n<s.n){s.n=n;s.sh=n;}if(n>s.n){s.sw=1.4;s.n=n;s.ch=.35;}if(s.ch>0){s.ch-=dt;if(s.ch<=0){s.sh=s.n;const Q=g.P,x=FXS.foot.x(g);A.burst(x+5*Q,fxRim(g)-6*Q,['w','s'],5,{v:40,vy:-20,g:120,T:.4});}}if(s.sw>0)s.sw-=dt;if(s.gl>0)s.gl-=dt;},
   hit(s){s.gl=.5;},
-  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.foot.x(g),y=fq(fxRim(g),Q),hx=x-5*Q,top=y-16*Q,amp=s.sw>0?.6*(s.sw/1.4):.08,a=RMO?0:Math.sin(t*(s.sw>0?7:2.2))*amp,L=7,fx2=hx+Math.round(Math.sin(a)*L)*Q,fy=top+Math.round(Math.cos(a)*L)*Q;c.save();c.globalAlpha=s.p;
+  front(c,g,s,t){if(s.p<=0)return;const Q=g.P,x=FXS.foot.x(g),y=fq(fxRim(g),Q),hx=x-5*Q,top=y-16*Q,amp=s.sw>0?.6*(s.sw/1.4):.08,a=RMO?0:Math.sin(t*(s.sw>0?7:2.2))*amp,L=7,fx2=hx+Math.round(Math.sin(a)*L)*Q,fy=top+Math.round(Math.cos(a)*L)*Q;c.save();c.globalAlpha=s.p;
    const ps=new Map();for(let j=0;j<=16;j++)ps.set('-5,'+(-j),j>14?'N':'n');ps.set('-4,-16','n');ps.set('-3,-16','n');ps.set('-6,0','N');ps.set('-4,0','N');fxBlob(c,x,y,Q,ps);
    for(let k=1;k<L;k++)fxR(c,hx+Math.round(Math.sin(a)*k)*Q,top+Math.round(Math.cos(a)*k)*Q,Q,k%2?'s':'d');
    {const m=new Map([['-1,0','y'],['0,0','Y'],['1,0','Y']]);for(let j=1;j<=4;j++)for(let i=-2;i<=2;i++)m.set(i+','+j,i===2||(j===4&&i===1)?'s':'c');m.set('-1,1','w');m.set('-1,2','w');m.set('-3,2','c');m.set('3,3','s');for(const[i,col]of[[-2,'p'],[-1,'c'],[0,'p'],[1,'s'],[2,'p']])m.set(i+',5',col);fxBlob(c,fx2,fy,Q,m);}
@@ -805,11 +809,11 @@ Object.assign(FXS,{
    c.restore();}},
  /* v1.86 batch 3.
     Compost: a slatted compost bin on the rim; the heap inside grows with the Mult it has gained, every fruit destroyed throws a scrap in (a worm pokes up), and a merge it scores on steams */
- compost:{x(g){return fq(fxRX('compost',.08,44,g),fxBP(g));},
+ compost:{x(g){return fq(fxRX('compost',.08,42,g),g.P);},
   tick(s,g,dt){for(const k of['wm','st'])if(s[k]>0)s[k]-=dt;},
-  ev(s,n,o,A,g){if(n!=='kill'||s.p<=0)return;const Q=fxBP(g),x=FXS.compost.x(g),ty=fxRim(g)-8*Q,k=Math.min(4,o.n||1);for(let i=0;i<k;i++){const x0=g.L+(g.R-g.L)*(.3+Math.random()*.5),y0=g.bot-40-Math.random()*(g.bot-g.top)*.4,col=['g','n','o','r','y'][i%5];fxAd(A,{k:'fn',x:x0,y:y0,T:.6,dl:i*.08,fa:1,d:(c,q,g2)=>{const u=(q.t-q.dl)/.6,e=u*u,bx=x0+(x-x0)*e,by=y0+(ty-y0)*e-Math.sin(u*Math.PI)*60*g2.K;fxBlob(c,fq(bx,Q),fq(by,Q),Q,new Map([['0,0',col],['1,0',col],['0,1','N']]));},end:()=>{s.wm=.7;}});}},
+  ev(s,n,o,A,g){if(n!=='kill'||s.p<=0)return;const Q=g.P,x=FXS.compost.x(g),ty=fxRim(g)-8*Q,k=Math.min(4,o.n||1);for(let i=0;i<k;i++){const x0=g.L+(g.R-g.L)*(.3+Math.random()*.5),y0=g.bot-40-Math.random()*(g.bot-g.top)*.4,col=['g','n','o','r','y'][i%5];fxAd(A,{k:'fn',x:x0,y:y0,T:.6,dl:i*.08,fa:1,d:(c,q,g2)=>{const u=(q.t-q.dl)/.6,e=u*u,bx=x0+(x-x0)*e,by=y0+(ty-y0)*e-Math.sin(u*Math.PI)*60*g2.K;fxBlob(c,fq(bx,Q),fq(by,Q),Q,new Map([['0,0',col],['1,0',col],['0,1','N']]));},end:()=>{s.wm=.7;}});}},
   hit(s){s.st=.8;},
-  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.compost.x(g),y=fq(fxRim(g),Q),v=(s.l.v||0),h=Math.min(7,1+Math.floor(v/.2)),m=new Map();c.save();c.globalAlpha=s.p;
+  front(c,g,s,t){if(s.p<=0)return;const Q=g.P,x=FXS.compost.x(g),y=fq(fxRim(g),Q),v=(s.l.v||0),h=Math.min(7,1+Math.floor(v/.2)),m=new Map();c.save();c.globalAlpha=s.p;
    for(let j=0;j<h;j++){const w=Math.max(1,5-Math.max(0,j-h+3));for(let i=-w;i<=w;i++)m.set(i+','+(-1-j),((i*3+j*5)&7)===0?'g':((i+j)&3)===0?'N':'n');}if(h>2){m.set('-2,'+(-h),'g');m.set('3,'+(-h+1),'o');}
    if(s.wm>0){const wy=-h-1-(s.wm>.35?1:0);m.set('1,'+wy,'p');m.set('1,'+(wy-1),'p');m.set('2,'+(wy-1),'k');}
    for(let j=0;j<=5;j++)for(const i of[-6,6])m.set(i+','+(-j),'N');for(let i=-5;i<=5;i++){m.set(i+',0','N');m.set(i+',-1','E');if(!m.has(i+',-4')||Math.abs(i)>4)m.set(i+',-4','E');}fxBlob(c,x,y,Q,m);
@@ -829,31 +833,32 @@ Object.assign(FXS,{
    if(er){c.globalAlpha=s.p;const h=Math.round(Math.min(1,(1.1-s.er)*6)*6)+(fst(t,10)%2);for(let j=0;j<h;j++)for(let i=-1;i<=1;i++)fxR(c,x+i*Q,y-(H+1+j)*Q,Q,i===0&&j<h-1?'y':j===h-1?'y':'o');}
    c.restore();}},
  /* Pip Collector: a glass jar of pips on the rim, one pip for every small fruit it has counted (its Mult); a merge that makes a size 3 or smaller pops a pip out of the fruit and into the jar */
- pip:{x(g){return fq(fxRX('pip',.2,36,g),fxBP(g));},
+ pip:{x(g){return fq(fxRX('pip',.2,32,g),g.P);},
   tick(s,g,dt){if(s.gl>0)s.gl-=dt;},
-  hit(s,o,A,g){if(o.l==null||o.l>2||o.src==='keep')return;const Q=fxBP(g),x=FXS.pip.x(g),ty=fxRim(g)-7*Q,x0=o.x,y0=o.y-(o.r||14)*.6;A.add({k:'fn',x:x0,y:y0,T:.55,fa:1,d:(c,q,g2)=>{const u=q.t/.55,e=u*u,bx=x0+(x-x0)*e,by=y0+(ty-y0)*e-Math.sin(u*Math.PI)*70*g2.K;fxBlob(c,fq(bx,Q),fq(by,Q),Q,new Map([['0,0','N'],['0,1','N'],['1,1','n'],['0,-1','k']]));},end:()=>{s.gl=.4;}});},
-  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.pip.x(g),y=fq(fxRim(g),Q),n=Math.min(28,Math.round((s.l.v||0)/.03)),m=new Map();c.save();c.globalAlpha=s.p;
+  hit(s,o,A,g){if(o.l==null||o.l>2||o.src==='keep')return;const Q=g.P,x=FXS.pip.x(g),ty=fxRim(g)-7*Q,x0=o.x,y0=o.y-(o.r||14)*.6;A.add({k:'fn',x:x0,y:y0,T:.55,fa:1,d:(c,q,g2)=>{const u=q.t/.55,e=u*u,bx=x0+(x-x0)*e,by=y0+(ty-y0)*e-Math.sin(u*Math.PI)*70*g2.K;fxBlob(c,fq(bx,Q),fq(by,Q),Q,new Map([['0,0','N'],['0,1','N'],['1,1','n'],['0,-1','k']]));},end:()=>{s.gl=.4;}});},
+  front(c,g,s,t){if(s.p<=0)return;const Q=g.P,x=FXS.pip.x(g),y=fq(fxRim(g),Q),n=Math.min(28,Math.round((s.l.v||0)/.03)),m=new Map();c.save();c.globalAlpha=s.p;
    for(let j=0;j<=9;j++)for(let i=-4;i<=4;i++){const e=Math.abs(i)===4||j===0;m.set(i+','+(-j),e?'j':'i');}for(let i=-3;i<=3;i++){m.set(i+',-10','j');m.set(i+',-11','n');m.set(i+',-12',Math.abs(i)<3?'E':'n');}
    let k=0;for(let j=1;j<=8&&k<n;j++)for(let i=-3;i<=3&&k<n;i++,k++)m.set(i+','+(-j),((i+j)&1)?'N':((i*7+j)%5===0?'E':'n'));m.set('-3,-8','w');m.set('-3,-7','w');fxBlob(c,x,y,Q,m);if(s.gl>0)fxStar(c,x+5*Q,y-11*Q,Q,fst(s.gl,10)%3,'w');c.restore();}},
  /* Crumbs: a plate on the rim gathers a crumb for every small merge this jar (each one adds 2 points to every merge); a merge that makes a size 4 or smaller cracks a biscuit over the fruit and sends a crumb to the plate */
- crumbs:{x(g){return fq(fxRX('crumbs',.7,48,g),fxBP(g));},
+ crumbs:{x(g){return fq(fxRX('crumbs',.7,42,g),g.P);},
   tick(s,g,dt,A){const n=A.SD.sm||0;if(s.n==null||n<s.n)s.sh=n;s.n=n;if(s.gl>0)s.gl-=dt;},
-  hit(s,o,A,g){if(o.l==null||o.l>3){s.gl=.3;return;}const Q=fxBP(g),P=g.P,x0=o.x,y0=o.y-(o.r||16)-6*g.K,x=FXS.crumbs.x(g),ty=fxRim(g)-3*Q;
+  hit(s,o,A,g){if(o.l==null||o.l>3){s.gl=.3;return;}const Q=g.P,P=g.P,x0=o.x,y0=o.y-(o.r||16)-6*g.K,x=FXS.crumbs.x(g),ty=fxRim(g)-3*Q;
    A.add({k:'fn',x:x0,y:y0,T:.55,fa:.7,d:(c,q,g2)=>{const P2=g2.P,t=q.t,sp=t<.18?0:Math.round((t-.18)*30),m=new Map();for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){if(i*i+j*j>11)continue;const qx=i<0?-1:1,qy=j<0?-1:1,col=(i===-1&&j===-1)||(i===1&&j===1)||(i===2&&j===-2)?'N':(i+j)%3===0?'E':'n';m.set((i+qx*sp)+','+(j+qy*sp+(sp?sp>>1:0)),col);}const pop=t<.05?.6:t<.1?1.15:1;if(pop!==1){c.save();c.translate(x0,y0);c.scale(pop,pop);c.translate(-x0,-y0);}fxBlob(c,fq(x0,P2),fq(y0,P2),P2,m);if(pop!==1)c.restore();}});
    for(let k=0;k<6;k++)A.add({k:'sq',x:x0+(Math.random()-.5)*20,y:y0,vx:(Math.random()-.5)*120,vy:-60-Math.random()*60,g:600,T:.6,col:k%2?'E':'n',dl:.18,fy:o.y,bo:.3});
    fxAd(A,{k:'fn',x:x0,y:y0,T:.5,dl:.2,fa:1,d:(c,q,g2)=>{const u=(q.t-q.dl)/.5,e=u*u,bx=x0+(x-x0)*e,by=y0+(ty-y0)*e-Math.sin(u*Math.PI)*60*g2.K;fxR(c,fq(bx,P)-P,fq(by,P)-P,P,'k',3,3);fxR(c,fq(bx,P),fq(by,P),P,'E');},end:()=>{s.sh=s.n;s.gl=.3;}});},
-  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.crumbs.x(g),y=fq(fxRim(g),Q),n=Math.min(18,s.sh||0),m=new Map();c.save();c.globalAlpha=s.p;for(let i=-6;i<=6;i++)m.set(i+',-1',Math.abs(i)>4?'s':'w');for(let i=-4;i<=4;i++)m.set(i+',0','s');
+  front(c,g,s,t){if(s.p<=0)return;const Q=g.P,x=FXS.crumbs.x(g),y=fq(fxRim(g),Q),n=Math.min(18,s.sh||0),m=new Map();c.save();c.globalAlpha=s.p;for(let i=-6;i<=6;i++)m.set(i+',-1',Math.abs(i)>4?'s':'w');for(let i=-4;i<=4;i++)m.set(i+',0','s');
    const PS=[[0,-2],[-1,-2],[1,-2],[-2,-2],[2,-2],[-3,-2],[3,-2],[0,-3],[-1,-3],[1,-3],[-2,-3],[2,-3],[0,-4],[-1,-4],[1,-4],[0,-5],[-4,-2],[4,-2]];for(let k=0;k<n;k++){const[i,j]=PS[k];m.set(i+','+j,(k*3)%4?'E':'n');}fxBlob(c,x,y,Q,m);if(s.gl>0&&n)fxStar(c,x+4*Q,y-4*Q,Q,fst(s.gl,10)%3,'y');c.restore();}},
  /* Bite Size: an open lunchbox on the rim holding the only sizes you will be dropped (Cherry, Strawberry, Grape); every merge it scores on, a little set of teeth takes a bite out of the air over the fruit */
- bite:{x(g){return fq(fxRX('bite',.38,44,g),fxBP(g));},
+ bite:{x(g){return fq(fxRX('bite',.38,42,g),g.P);},
   hit(s,o,A,g){if(o.src==='snack'&&!(o.l<=2))return;const x0=o.x,y0=o.y-(o.r||16)*.2;A.add({k:'fn',x:x0,y:y0,T:.38,fa:.75,d:(c,q,g2)=>{const P=g2.P,t=q.t,gap=t<.12?4-Math.round(t/.12*4):t<.2?0:Math.min(2,Math.round((t-.2)*12)),m=new Map();for(let i=-4;i<=4;i++){m.set(i+','+(-gap-2),'p');m.set(i+','+(gap+2),'p');if(i%2===0){m.set(i+','+(-gap-1),'w');m.set(i+','+(gap+1),'w');}}fxBlob(c,fq(x0,P),fq(y0,P),P,m);}});if(o.l!=null)A.burst(x0,y0,['E','n',(typeof FRUIT!=='undefined'&&FRUIT[o.l]?FRUIT[o.l][0]:'r')],5,{v:90,vy:-40,T:.4,dr:1});},
-  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.bite.x(g),y=fq(fxRim(g),Q),m=new Map();c.save();c.globalAlpha=s.p;for(let j=0;j<=3;j++)for(let i=-6;i<=6;i++)m.set(i+','+(-j),j===0||Math.abs(i)===6?'R':j===3?'r':'w');for(let j=4;j<=9;j++){const i=-6+(j-4);m.set(i+','+(-j),'r');m.set((i+1)+','+(-j),'R');}
+  front(c,g,s,t){if(s.p<=0)return;const Q=g.P,x=FXS.bite.x(g),y=fq(fxRim(g),Q),m=new Map();c.save();c.globalAlpha=s.p;for(let j=0;j<=3;j++)for(let i=-6;i<=6;i++)m.set(i+','+(-j),j===0||Math.abs(i)===6?'R':j===3?'r':'w');for(let j=4;j<=9;j++){const i=-6+(j-4);m.set(i+','+(-j),'r');m.set((i+1)+','+(-j),'R');}
    const fc=l=>(typeof FRUIT!=='undefined'&&FRUIT[l]?FRUIT[l][0]:'#e63946');[[-3,0],[0,1],[3,2]].forEach(([i,l])=>{m.set(i+',-2',fc(l));m.set((i+1)+',-2',fc(l));m.set(i+',-1',fc(l));m.set((i+1)+',-1',fc(l));m.set(i+',-3','g');});fxBlob(c,x,y,Q,m);c.restore();}},
  /* Zen Garden (Gargoyle + Rock Garden): raked sand ripples spread round every rock in the jar (its Mult), and a stone lantern on the rim lights a window for each drop towards the next rock (every 6th fruit); a merge it scores on: the ripples glow */
- zen:{x(g){return fq(fxRX('zen',.86,80,g),fxBP(g));},
+ zen:{x(g){return fxBX('zen',.86,37,g);}, /* v1.176.2 a set piece: the back row */
+  front(c,g,s,t){if(s.p>0)FXS.zen.front0(c,g,s,t);},
   tick(s,g,dt){if(s.gl>0)s.gl-=dt;},hit(s){s.gl=.6;},
   front0(c,g,s,t){if(s.p<=0||!FXC)return;const P=g.P,rk=FXC.F.filter(f=>f.s==='stone');c.save();for(const f of rk){const R=Math.round(f.r/P)+1,N=Math.round(R*6);c.globalAlpha=s.p*.85;for(let a=0;a<N;a++){if(a%2)continue;const an=a/N*Math.PI*2+fst(t,2)*.15;fxR(c,f.x+Math.round(Math.cos(an)*R)*P,f.y+Math.round(Math.sin(an)*R)*P,P,'s');}if(s.gl>0){const u=1-s.gl/.6,R2=R+Math.round(u*8);c.globalAlpha=s.p*(1-u);for(let a=0;a<R2*6;a++){if(a%2)continue;const an=a/(R2*6)*Math.PI*2;fxR(c,f.x+Math.round(Math.cos(an)*R2)*P,f.y+Math.round(Math.sin(an)*R2)*P,P,'y');}}}c.restore();},
-  front(c,g,s,t){if(s.p<=0)return;FXS.zen.front0(c,g,s,t);const Q=fxBP(g),x=FXS.zen.x(g),y=fq(fxRim(g),Q),sq=s.l.sq||0,lit=((sq%6)+6)%6,m=new Map();c.save();c.globalAlpha=s.p;
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.zen.x(g),y=fq(fxRim(g),Q),sq=s.l.sq||0,lit=((sq%6)+6)%6,m=new Map();c.save();c.globalAlpha=s.p;
    for(let i=-4;i<=4;i++)m.set(i+',0','D');for(let i=-3;i<=3;i++)m.set(i+',-1','d');for(let j=2;j<=5;j++){m.set('0,'+(-j),'s');m.set('-1,'+(-j),'w');m.set('1,'+(-j),'d');}for(let i=-3;i<=3;i++)m.set(i+',-6','d');
    for(let j=7;j<=11;j++)for(let i=-3;i<=3;i++)m.set(i+','+(-j),Math.abs(i)===3?'d':'D');const W=[[-1,-8],[1,-8],[-1,-9],[1,-9],[-1,-10],[1,-10]];for(let k=0;k<6;k++){const[i,j]=W[6-1-k]||W[k];m.set(i+','+j,k<lit?(lit>=5?'y':'o'):'x');}
    for(let i=-6;i<=6;i++)m.set(i+',-12',Math.abs(i)>4?'D':'d');m.set('-7,-13','D');m.set('7,-13','D');for(let i=-4;i<=4;i++)m.set(i+',-13','D');for(let i=-2;i<=2;i++)m.set(i+',-14','D');m.set('0,-15','D');m.set('0,-16',lit>=5?'y':'D');
@@ -861,11 +866,11 @@ Object.assign(FXS,{
    for(const[i,j,col]of[[-9,0,'d'],[-8,0,'d'],[-7,0,'s'],[-9,-1,'s'],[-8,-1,'d'],[-8,-2,'g'],[-9,-2,'G'],[-7,-1,'g']])m.set(i+','+j,col);
    fxBlob(c,x,y,Q,m);if(lit>=5){c.globalAlpha=s.p*.35;for(let j=6;j<=12;j++)for(let i=-5;i<=5;i++)if(Math.abs(i)>3&&FBY[((i+8)&3)*4+((j+8)&3)]/16<.5)fxR(c,x+i*Q,y-j*Q,Q,'y');}c.restore();}},
  /* Family Tree: a little tree on the rim hangs each family pair (Citrus, Berries, Pome, Melons); a pair lights up while either of its sizes holds a seed (they share it); a merge it scores on grows a vine from the fruit to its family's other size in the jar */
- ftree:{x(g){return fq(fxRX('ftree',.6,56,g),fxBP(g));},
+ ftree:{x(g){return fq(fxRX('ftree',.6,52,g),g.P);},
   tick(s,g,dt){if(s.gl>0)s.gl-=dt;},
   hit(s,o,A,g){if(o.l==null||!FXC)return;const sb=typeof RG!=='undefined'&&RG.sib?RG.sib(o.l):-1;s.gl=.6;s.gp=o.l;if(sb<0)return;const tg=FXC.F.filter(f=>f.l===sb).sort((a,b)=>Math.hypot(a.x-o.x,a.y-o.y)-Math.hypot(b.x-o.x,b.y-o.y))[0];if(!tg)return;const x0=o.x,y0=o.y,x1=tg.x,y1=tg.y,mx=(x0+x1)/2,my=Math.min(y0,y1)-50*g.K;
    A.add({k:'fn',x:x0,y:y0,T:1.1,fa:.75,d:(c,q,g2)=>{const P=g2.P,u=Math.min(1,q.t/.45),N=24;const N2=Math.max(16,Math.round(Math.hypot(x1-x0,y1-y0)/P*1.3));for(let k=0;k<=N2*u;k++){const v=k/N2,bx=(1-v)*(1-v)*x0+2*v*(1-v)*mx+v*v*x1,by=(1-v)*(1-v)*y0+2*v*(1-v)*my+v*v*y1;fxR(c,bx,by-P,P,'k');fxR(c,bx,by+P,P,'k');fxR(c,bx,by,P,'G');if(k%7===3){const sd=(k/7|0)%2?1:-1;fxBlob(c,fq(bx,P),fq(by+sd*2*P,P),P,new Map([['0,0','g'],['1,0','l'],['-1,0','g'],['0,'+sd,'G']]));}}if(u>=1){fxStar(c,x1,y1-tg.r*.6,P,fst(q.t,10)%3,'y');fxStar(c,x0,y0-o.r*.6,P,fst(q.t+.3,10)%3,'y');}}});},
-  front(c,g,s,t){if(s.p<=0||!FXC)return;const Q=fxBP(g),x=FXS.ftree.x(g),y=fq(fxRim(g),Q),sd=FXC.SD.sd||[],m=new Map();c.save();c.globalAlpha=s.p;for(let j=0;j<=9;j++){m.set('0,'+(-j),'N');if(j<7)m.set('1,'+(-j),j<2?'N':'n');}m.set('-1,0','N');m.set('2,0','N');for(let j=10;j<=20;j++){const w=j<12?6:j<15?8:j<18?7:j<20?5:3;for(let i=-w;i<=w;i++)m.set(i+','+(-j),((i+j)%4===0)?'G':(i<-w+2&&j>13?'l':'g'));}
+  front(c,g,s,t){if(s.p<=0||!FXC)return;const Q=g.P,x=FXS.ftree.x(g),y=fq(fxRim(g),Q),sd=FXC.SD.sd||[],m=new Map();c.save();c.globalAlpha=s.p;for(let j=0;j<=9;j++){m.set('0,'+(-j),'N');if(j<7)m.set('1,'+(-j),j<2?'N':'n');}m.set('-1,0','N');m.set('2,0','N');for(let j=10;j<=20;j++){const w=j<12?6:j<15?8:j<18?7:j<20?5:3;for(let i=-w;i<=w;i++)m.set(i+','+(-j),((i+j)%4===0)?'G':(i<-w+2&&j>13?'l':'g'));}
    const PR=[[3,4,-6,-12],[1,2,5,-12],[5,6,-4,-16],[9,10,3,-17]];for(const[a,b,i,j]of PR){const on=(sd[a]||0)+(sd[b]||0)>0,c1=fxFC(a),c2=fxFC(b),lit=s.gl>0&&(s.gp===a||s.gp===b);m.set(i+','+j,on?c1:'d');m.set((i+1)+','+j,on?c2:'d');if(lit){m.set(i+','+(j-1),'y');m.set((i+1)+','+(j-1),'y');}}fxBlob(c,x,y,Q,m);c.restore();}},
  /* Orchardist: a little orchard grows in the background behind the rim, one tree for every Orchard item you hold (its Mult), each a different size and kind (apple, pear, plum, cherry); a merge it scores on shakes fruit out of every tree */
  orch:{T:[[.15,17,0],[.36,11,1],[.8,21,2],[.66,13,3],[.27,15,2],[.92,10,0]],
@@ -877,10 +882,10 @@ Object.assign(FXS,{
     const ft=kind===1?[[0,-(cy+1)],[1,-(cy-2)],[-1,-(cy+3)]]:[[-2,-(cy+1)],[2,-(cy-1)],[0,-(cy+2)],[3,-(cy+2)],[-3,-(cy-2)]];for(const[i,j]of ft)if(Math.abs(i)<=rx){m.set(i+','+j,FC);if(kind===3)m.set(i+','+(j-1),'G');}fxBlob(c,x,y,Q,m);}
    c.restore();}},
  /* Grafter: a grafted tree on the rim with a branch for every fusion you hold, each bound with tape and flowering in its own colour (its Mult); a merge it scores on: the blossoms throw petals */
- graft:{x(g){return fq(fxRX('graft',.78,52,g),fxBP(g));},
-  hit(s,o,A,g){const Q=fxBP(g),n=Math.min(6,(FXC&&FXC.SD.nfu)||0),x=FXS.graft.x(g),y=fxRim(g),C=['m','w','y','P','o','b'];for(let k=0;k<n;k++){const[bx,by]=FXS.graft.bp(k);A.burst(x+bx*Q,y+by*Q,[C[k],C[k],'w'],4,{v:60,vy:-30,g:120,T:.6,dr:.6});}},
+ graft:{x(g){return fq(fxRX('graft',.78,40,g),g.P);},
+  hit(s,o,A,g){const Q=g.P,n=Math.min(6,(FXC&&FXC.SD.nfu)||0),x=FXS.graft.x(g),y=fxRim(g),C=['m','w','y','P','o','b'];for(let k=0;k<n;k++){const[bx,by]=FXS.graft.bp(k);A.burst(x+bx*Q,y+by*Q,[C[k],C[k],'w'],4,{v:60,vy:-30,g:120,T:.6,dr:.6});}},
   bp(k){return[[-6,-12],[6,-12],[-7,-7],[7,-7],[-4,-16],[4,-16]][k];},
-  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),n=Math.min(6,(FXC&&FXC.SD.nfu)||0),x=FXS.graft.x(g),y=fq(fxRim(g),Q),C=['m','w','y','P','o','b'],m=new Map();c.save();c.globalAlpha=s.p;for(let j=0;j<=15;j++)m.set('0,'+(-j),j>13?'n':'N');m.set('1,0','N');m.set('-1,0','N');
+  front(c,g,s,t){if(s.p<=0)return;const Q=g.P,n=Math.min(6,(FXC&&FXC.SD.nfu)||0),x=FXS.graft.x(g),y=fq(fxRim(g),Q),C=['m','w','y','P','o','b'],m=new Map();c.save();c.globalAlpha=s.p;for(let j=0;j<=15;j++)m.set('0,'+(-j),j>13?'n':'N');m.set('1,0','N');m.set('-1,0','N');
    for(let k=0;k<n;k++){const[bx,by]=FXS.graft.bp(k),sx=Math.sign(bx);for(let d=1;d<=Math.abs(bx)-1;d++)m.set((sx*d)+','+(by+Math.round(d*.5)),'n');m.set((sx*2)+','+(by+1),'w');m.set((bx)+','+by,C[k]);m.set((bx-1)+','+by,C[k]);m.set((bx+1)+','+by,C[k]);m.set(bx+','+(by-1),C[k]);m.set(bx+','+(by+1),C[k]);m.set(bx+','+by,'y');}
    if(!n){m.set('-1,-10','g');m.set('1,-10','g');}fxBlob(c,x,y,Q,m);c.restore();}},
  /* Small Fry and Feeding Frenzy (v1.83.1): its merges are the small ones (size 4 or less); little fish hop out of the fruit it made, fall straight through the pile to the bottom of the jar and flop about on their side like fish out of water, then vanish in a puff. Frenzy sends 3, one of them a goldfish. Drawn over the fruit, they touch nothing */
@@ -2967,7 +2972,7 @@ Object.assign(FXDP,{zckS:FXBP.ck,zckU:FXBP.ck,zckG:FXBP.ck,zckT:FXBP.ck,zckF0:FX
 Object.assign(FXDA,{zckS:[0.4167,0.8103],zckU:[0.4167,0.8103],zckG:[0.4167,0.8103],zckT:[0.4167,0.8103],zloS:[0.4167,0.85],zloB:[0.4167,0.85],zloQ0:[0.4167,0.85],zloQ1:[0.4167,0.85],zfaD:[0.5,0.875],zfaS:[0.5333,0.7917],zfaSb:[0.5333,0.7917],zcuS:[0.4861,0.82],zcuC:[0.4861,0.82],zcuBl:[0.4861,0.82],zwpU:[0.3438,0.9286],zwpC:[0.3438,0.9286],zwpP:[0.3438,0.9286],zbmS:[0.4333,0.8824],zbmC:[0.4333,0.8824]});
 /* v1.169 the birds (step 13 batch 2a). Cockatoo on the left rim: on 'ckt' it flies to the fruit the engine marked, bites on 'cktb' (crumbs, its crest up), flies back and headbangs (head up, crest raised, then head thrown down and the crest flung forward, stepped at 6 fps); it also dances now and then while it waits, longer with Headbanger. Rainbow Lorikeets: one per copy at the engine's positions (s.l.b), hopping fruit to fruit; two on one fruit face each other and squabble (wings up, hopping, feathers fly); 'loriw' a rainbow burst on the fruit they turn Wild. Peregrine Falcon circles high in the sky band, its held dives shown as feathers under it; on 'falc' it stoops onto the drop with speed lines (Fastest Bird adds a sonic boom ring). Currawong on a post on the right rim, yellow eye blinking; 'curr0' it stands tall, 'curr' a rolling call: beak open and shut with sound-wave arcs and notes. Whipbird hides in a fern on the rim (its crest peeks out); on 'whip' it jumps up, the whip-crack line flashes across the jar and it stays up, tail flicking, for the ×2 window. Bell Miner flits between fruit (favourite sizes first), a bubble shows its favourite sizes; 'bmin' it sings a note and a bell chimes (Bell Tower: a bell hangs over the jar and swings on each ring) */
 const fxBirdNote=(A,x,y,col)=>A.add({k:'fn',x,y,vy:-36,vx:(Math.random()-.5)*20,T:1.1,fa:.5,ly:2,sw:3,sf:5,d:(c,q,g,t,x)=>{const P=g.P;for(const[i,j]of[[1,0],[2,0],[0,1],[1,1],[2,1],[0,2],[1,2]])fxR(c,x-2*P+i*P,q.y+j*P,P,'k');fxR(c,x+P,q.y+P,P,col||'w');for(let j=-4;j<1;j++)fxR(c,x+2*P,q.y+j*P,P,'k');fxR(c,x+3*P,q.y-4*P,P,'k');fxR(c,x+4*P,q.y-3*P,P,'k');}});
-FXS.ckt={tick(s,g,dt,A){const P=g.P,hx=fxRX('ckt',.1,16,g),hy=fxRim(g);s.ft=(s.ft||0)+dt;s.st=s.st||'sit';for(const k of['hb','bl'])if(s[k]>0)s[k]-=dt;if(s.dn==null)s.dn=6+Math.random()*5;const a=s.l.a;
+FXS.ckt={tick(s,g,dt,A){const P=g.P,hx=fxRX('ckt',.1,48,g),hy=fxRim(g);s.ft=(s.ft||0)+dt;s.st=s.st||'sit';for(const k of['hb','bl'])if(s[k]>0)s[k]-=dt;if(s.dn==null)s.dn=6+Math.random()*5;const a=s.l.a;
   if(s.st==='sit'){s.x=hx;s.y=hy;s.dir=1;if(a){s.st='go';s.ft=0;s.x0=s.x;s.y0=s.y;s.hb=0;}else if((s.dn-=dt)<=0){s.hb=s.l.x3?2.4:1.4;s.dn=7+Math.random()*6;}if(s.bt==null||(s.bt-=dt)<=0){s.bl=.15;s.bt=2+Math.random()*3;}}
   else if(s.st==='go'){if(a){s.tx=a.x;s.ty=a.y-a.r;}const u=Math.min(1,s.ft/.45);s.x=s.x0+(s.tx-s.x0)*u;s.y=s.y0+(s.ty-s.y0)*u-Math.sin(u*Math.PI)*22*P;s.dir=s.tx>=s.x0?1:-1;if(u>=1){s.st='bite';s.ft=0;}}
   else if(s.st==='bite'){if(a){s.x=a.x;s.y=a.y-a.r+P;}if(!a&&s.ft>.2||s.ft>2){s.st='back';s.ft=0;s.x0=s.x;s.y0=s.y;}}
@@ -2992,19 +2997,19 @@ FXS.falc={tick(s,g,dt,A){const P=g.P,cx=(g.L+g.R)/2,cy=fxRim(g)-40*P,rx=(g.R-g.L
   const n=s.l.n||0;for(let k=0;k<n;k++)fxS(c,'faV',s.x+(k-(n-1)/2)*6*P,s.y+8*P+(fst(t+k*.2,3)%2?P:0),P,{ay:0}); /* v1.175 (the user: the old 2x3 blocks read as a colour palette): one yellow arrow per dive ready */},
  ev(s,n,o,A,g){if(n!=='falc'||!s.l.p)return;s.st='dive';s.ft=0;s.x0=s.x==null?o.x:s.x;s.y0=s.y==null?o.y0:s.y;s.tx=o.x;s.ty=o.y-o.r;},
  hit(s,o,A,g){if(s.x!=null)A.add({k:'star',x:s.x,y:s.y,T:.4,col:'w'});}};
-FXS.curr={tick(s,g,dt,A){const P=g.P;s.x=fxRX('curr',.88,14,g);s.y=fxRim(g)-7*P;s.ft=(s.ft||0)+dt;for(const k of['bl','ca','wu','lk'])if(s[k]>0)s[k]-=dt;if(s.bt==null||(s.bt-=dt)<=0){s.bl=.15;s.bt=2+Math.random()*3;}if(s.lt==null||(s.lt-=dt)<=0){s.lk=1.2;s.lt=5+Math.random()*5;}
+FXS.curr={tick(s,g,dt,A){const P=g.P;s.x=fxRX('curr',.88,38,g);s.y=fxRim(g)-7*P;s.ft=(s.ft||0)+dt;for(const k of['bl','ca','wu','lk'])if(s[k]>0)s[k]-=dt;if(s.bt==null||(s.bt-=dt)<=0){s.bl=.15;s.bt=2+Math.random()*3;}if(s.lt==null||(s.lt-=dt)<=0){s.lk=1.2;s.lt=5+Math.random()*5;}
   if(s.ca>0&&(s.wv=(s.wv||0)-dt)<=0){s.wv=.22;const x=s.x-7*P,y=s.y-13*P;A.add({k:'fn',x,y,T:.8,fa:.3,ly:2,d:(c,q,g)=>{const P=g.P,r=(3+q.t*30)*P;for(let k=-3;k<=3;k++){const a=Math.PI+k*.22;fxR(c,q.x+Math.cos(a)*r,q.y+Math.sin(a)*r,P,'w');}}});if(Math.random()<.5)fxBirdNote(A,x-4*P,y,'y');}},
  front(c,g,s,t){if(s.x==null)return;const P=g.P,fl=s.lk>0&&s.lk<.6;for(let j=0;j<8;j++){fxR(c,s.x-P,s.y+j*P,P,'k');fxR(c,s.x,s.y+j*P,P,j%3?'e':'E');fxR(c,s.x+P,s.y+j*P,P,'N');fxR(c,s.x+2*P,s.y+j*P,P,'k');}fxR(c,s.x-2*P,s.y-P,P,'k',6,1);fxR(c,s.x-P,s.y,P,'E',4,1);
   const call=s.ca>0&&fst(t,8)%2,tall=0;const fr=!call&&!(s.lk>0);const bl=s.bl>0;fxS(c,call?'cuC':fr?(bl?'cuFB':'cuF'):bl?'cuSB':'cuS',s.x,s.y-tall,P,{fl,a:s.p});},
  ev(s,n,o,A,g){if(!s.l.p)return;if(n==='curr0')s.wu=.6;else if(n==='curr'){s.ca=s.l.x3?1.8:1.1;s.wv=0;}},
  hit(s,o,A,g){if(s.x!=null)A.add({k:'star',x:s.x,y:s.y-15*g.P,T:.45,col:'y'});}};
-FXS.whip={tick(s,g,dt,A){const P=g.P;s.x=fxRX('whip',.7,18,g);s.y=fxRim(g);s.ft=(s.ft||0)+dt;if(s.up>0)s.up-=dt;if(s.cr>0)s.cr-=dt;if(s.pk==null||(s.pk-=dt)<=0)s.pk=3+Math.random()*4;if((s.l.t||0)>0)s.up=Math.max(s.up||0,.1);},
+FXS.whip={tick(s,g,dt,A){const P=g.P;s.x=fxRX('whip',.7,54,g);s.y=fxRim(g);s.ft=(s.ft||0)+dt;if(s.up>0)s.up-=dt;if(s.cr>0)s.cr-=dt;if(s.pk==null||(s.pk-=dt)<=0)s.pk=3+Math.random()*4;if((s.l.t||0)>0)s.up=Math.max(s.up||0,.1);},
  back(c,g,s,t){},
  front(c,g,s,t){if(s.x==null)return;const P=g.P,up=s.up>0,sw=fst(t,2)%2?P:0;if(up){const cr=s.cr>0&&fst(t,10)%2;fxS(c,cr?'wpC':'wpU',s.x+P,s.y-11*P,P,{a:s.p});}else{const pe=s.pk<1.2;if(pe)fxS(c,'wpF',s.x-P,s.y-10*P+(s.pk<.3||s.pk>.9?3*P:0),P,{a:s.p});}fxS(c,'wpFern',s.x,s.y,P,{a:s.p});},
  ev(s,n,o,A,g){if(n!=='whip'||!s.l.p)return;s.up=(o.t||2)+.2;s.cr=.5;const P=g.P,y0=g.top+6*P,x0=s.x||g.R,x1=g.L-6*P;A.add({k:'fn',x:x0,y:y0,T:.35,fa:.4,ly:2,d:(c,q,g)=>{const P=g.P,n=Math.ceil(Math.abs(x0-x1)/P/2);for(let i=0;i<=n;i++){const u=i/n,x=x0+(x1-x0)*u,y=y0+Math.sin(u*Math.PI*3+q.t*30)*6*P*(1-u)+(i%2?P:0);fxR(c,x,y,P,'w',2,1);if(i%5===0)fxR(c,x,y+P,P,'s');}}});for(let k=0;k<6;k++)A.add({k:'star',x:x1+Math.random()*(x0-x1),y:y0+(Math.random()-.5)*8*P,T:.35,col:'w'});},
  hit(s,o,A,g){if(s.x!=null&&s.up>0)A.add({k:'star',x:s.x,y:s.y-20*g.P,T:.4,col:'g'});}};
 FXS.bmin={pk(s){const gl=(s.l.g||[]).filter(q=>q.f&&!q.f.dead),fv=gl.filter(q=>q.fav&&(!s.tg||q.f!==s.tg.f)),o=gl.filter(q=>!s.tg||q.f!==s.tg.f),a=fv.length&&Math.random()<.7?fv:o;return a.length?a[Math.floor(Math.random()*a.length)]:null;},
- tick(s,g,dt,A){const P=g.P;s.ft=(s.ft||0)+dt;s.st=s.st||'sit';for(const k of['sg','ch','sb'])if(s[k]>0)s[k]-=dt;const lost=s.tg&&(s.tg.f.dead||!(s.l.g||[]).some(q=>q.f===s.tg.f));const perch=()=>s.tg?[s.tg.f.x,s.tg.f.y-s.tg.r*.9]:[fxRX('bmin',.3,10,g),fxRim(g)];
+ tick(s,g,dt,A){const P=g.P;s.ft=(s.ft||0)+dt;s.st=s.st||'sit';for(const k of['sg','ch','sb'])if(s[k]>0)s[k]-=dt;const lost=s.tg&&(s.tg.f.dead||!(s.l.g||[]).some(q=>q.f===s.tg.f));const perch=()=>s.tg?[s.tg.f.x,s.tg.f.y-s.tg.r*.9]:[fxRX('bmin',.3,27,g),fxRim(g)];
   if(s.st==='sit'){const[px,py]=perch();s.x=px;s.y=py;s.sd=(s.sd==null?2:s.sd)-dt;if(lost||s.sd<=0){s.x0=s.x;s.y0=s.y;s.tg=FXS.bmin.pk(s);s.st='fly';s.ft=0;const[qx,qy]=perch();s.T=Math.max(.3,Math.min(.8,Math.hypot(qx-s.x0,qy-s.y0)/300));}}
   else{const[px,py]=perch(),u=Math.min(1,s.ft/s.T),e=u*u*(3-2*u);s.dir=px>s.x0?1:-1;s.x=s.x0+(px-s.x0)*e;s.y=s.y0+(py-s.y0)*e-Math.sin(u*Math.PI)*16*P;if(u>=1){s.st='sit';s.sd=1.6+Math.random()*2.2;}}},
  front(c,g,s,t){if(s.x==null)return;const P=g.P,fly=s.st==='fly',fl=fly?s.dir>0:s.x<(g.L+g.R)/2;const fo=!fly&&s.sd>1.2;fxS(c,fly?(fst(t,14)%2?'bmF0':'bmF1'):s.sg>0&&fst(t,8)%2?(fo?'bmFC':'bmC'):fo?'bmF':'bmS',s.x,s.y+P,P,{fl,a:s.p,ay:fly?.6:1});
@@ -6721,8 +6726,8 @@ Object.assign(FXS,{
   ev(s,n,o){if(n==='drop'){s.wb=.6;s.wx=o.x;}},
   hit(s,o,A,g){s.wb=.6;s.wx=o.x;A.burst(o.x,g.top-4*g.P,['l','g','y'],8,{v:110,vy:-80,T:.5});}},
  /* Metronome: a metronome on the rim; while a combo is alive its arm swings, the weight sliding down the arm as the combo window runs out, and it rings when a combo merge lands */
- metro:{x(g){return fq(fxRX('metro',.33,30,g),fxBP(g));},tick(s,g,dt){s.ph=(s.ph||0)+dt*(s.on?7:2*(s.sw||0));s.sw=fxA(s.sw||0,s.on?1:0,dt*(s.on?6:1.5));if(s.rg>0)s.rg-=dt;},
-  front(c,g,s,t){const P=fxBP(g),x=FXS.metro.x(g),rim=fxRim(g),R=fxPt(c,x,rim,P);c.save();c.globalAlpha=s.p;for(let j=0;j<12;j++){const hw=Math.round(1.5+j*.33);for(let i=-hw;i<=hw;i++)R(i,-12+j,i===-hw||i===hw||j===0?'k':Math.abs(i)<=1&&j>1&&j<10?'c':i<0?'n':'N');}R(-5,-1,'k',11,1);R(-4,-2,'N',9,1);
+ metro:{x(g){return fq(fxRX('metro',.33,30,g),g.P);},tick(s,g,dt){s.ph=(s.ph||0)+dt*(s.on?7:2*(s.sw||0));s.sw=fxA(s.sw||0,s.on?1:0,dt*(s.on?6:1.5));if(s.rg>0)s.rg-=dt;},
+  front(c,g,s,t){const P=g.P,x=FXS.metro.x(g),rim=fxRim(g),R=fxPt(c,x,rim,P);c.save();c.globalAlpha=s.p;for(let j=0;j<12;j++){const hw=Math.round(1.5+j*.33);for(let i=-hw;i<=hw;i++)R(i,-12+j,i===-hw||i===hw||j===0?'k':Math.abs(i)<=1&&j>1&&j<10?'c':i<0?'n':'N');}R(-5,-1,'k',11,1);R(-4,-2,'N',9,1);
    const a=RMO?0:Math.round(Math.sin(s.ph)*4)/4*.55*s.sw,cx=x,cy=rim-3*P,L2=12;for(let k=0;k<=L2;k++){const px=cx+Math.round(Math.sin(a)*k)*P,py=cy-Math.round(Math.cos(a)*k)*P;fxR(c,px,py,P,k===L2?'k':'d');}const wk=Math.round(4+(s.on?(1-(s.l.u||0))*6:6)),wx=cx+Math.round(Math.sin(a)*wk)*P,wy=cy-Math.round(Math.cos(a)*wk)*P;fxR(c,wx-P,wy-P,P,'k',3,3);fxR(c,wx,wy,P,s.rg>0?'w':'y');
    if(s.rg>0){fxStar(c,x+5*P,rim-15*P,g.P,2,'y');}c.restore();},
   hit(s){s.rg=.3;}},
@@ -6735,9 +6740,9 @@ Object.assign(FXS,{
     for(let j=-3;j<=5;j++)for(let i=-3;i<=3;i++)if(i*i*1.4+j*j<=12)R(i,j,(i*i*1.4+j*j>8)?'k':j<0?'y':'o');for(let j=-7;j<=-4;j++)for(let i=-2;i<=2;i++)if(i*i+(j+5.5)*(j+5.5)<=3.5)R(i,j,(i*i+(j+5.5)*(j+5.5)>2)?'k':'y');R(-1,-6,'k');R(1,-6,'k');R(0,-4,'o');R(0,-3,'Y');for(const[i,j]of[[0,-8],[-1,-9],[1,-9],[0,-10]])R(i,j,fst(q.t,8)%2?'r':'o');
     for(let k=0;k<3;k++)for(let j=5;j<11+k*2;j++)R(k-1+Math.round(Math.sin(q.t*12+j+k)*.6),j,j>8+k?'r':'o');}});for(let k=0;k<30;k++)A.add({k:'sq',x:x0+(Math.random()-.5)*120,y:y0,vx:(Math.random()-.5)*80,vy:-80-Math.random()*160,g:-40,T:1.2+Math.random(),col:['y','o','r'][k%3],s:k%3?1:2,fa:.4});A.add({k:'fn',x:x0,y:y0+50,T:1.4,vy:-10,fa:.6,d:(c,q,g)=>{for(const[dx,dy]of[[-2,0],[2,0],[0,-2],[0,2]])T(c,'REBORN',q.x+dx,q.y+dy,24,'#2a1a3a','center',FD);T(c,'REBORN',q.x,q.y,24,'#fb8500','center',FD);}});}},
  /* Gargoyle: a stone gargoyle crouches on the rim. While there are rocks in the jar its eyes glow red; a merge it scores on, it flexes and stone chips fly */
- garg:{x(g){return fq(fxRX('garg',.06,44,g),fxBP(g));},tick(s,g,dt){if(s.fl>0)s.fl-=dt;},
-  front(c,g,s,t){const P=fxBP(g),x=FXS.garg.x(g),rim=fxRim(g),n=s.l.n||0,fl=s.fl>0;c.save();c.globalAlpha=s.p;fxS(c,'garg',x,rim-(fl?P:0),P,{fl:1});const ey=rim-(fl?P:0)-9*P,lit=n>0,bl=(t%3.4)<.12;for(const ex of[-3,2]){fxR(c,x+ex*P,ey,P,bl?'d':lit?(fst(t,3)%2||fl?'r':'R'):'D');}if(lit&&!RMO&&fst(t,2)%2){c.globalAlpha=s.p*.4;fxR(c,x-4*P,ey,P,'q');fxR(c,x+3*P,ey,P,'q');}c.restore();},
-  hit(s,o,A,g){s.fl=.3;const x=FXS.garg.x(g),y=fxRim(g)-6*fxBP(g);A.burst(x,y,['d','D','s'],8,{v:120,T:.5});}},
+ garg:{x(g){return fq(fxRX('garg',.06,36,g),g.P);},tick(s,g,dt){if(s.fl>0)s.fl-=dt;},
+  front(c,g,s,t){const P=g.P,x=FXS.garg.x(g),rim=fxRim(g),n=s.l.n||0,fl=s.fl>0;c.save();c.globalAlpha=s.p;fxS(c,'garg',x,rim-(fl?P:0),P,{fl:1});const ey=rim-(fl?P:0)-9*P,lit=n>0,bl=(t%3.4)<.12;for(const ex of[-3,2]){fxR(c,x+ex*P,ey,P,bl?'d':lit?(fst(t,3)%2||fl?'r':'R'):'D');}if(lit&&!RMO&&fst(t,2)%2){c.globalAlpha=s.p*.4;fxR(c,x-4*P,ey,P,'q');fxR(c,x+3*P,ey,P,'q');}c.restore();},
+  hit(s,o,A,g){s.fl=.3;const x=FXS.garg.x(g),y=fxRim(g)-6*g.P;A.burst(x,y,['d','D','s'],8,{v:120,T:.5});}},
  /* Horseshoe: a lucky horseshoe hangs on a nail in the top corner of the glass; every time one of your chance charms comes good it flashes gold */
  /* v1.148 Hybrid Vigour: a grafted sapling on the rim, one cream bandage wrap round the graft for each level, beside a glass gauge: green fills it to the share of this jar's drops that were variants, a gold tick marks the ceiling. A variant drop sends a bubble up and pops a leaf; at the ceiling the top of the fill flashes */
  /* v1.158 Toolshed: a plank shed on the rim, front open on a pegboard with one hook for each copy you may hold (2, 3 or 4), the shed wider each tier, a gold weathervane on Toolshed III. Copies of your most-copied tool hang on the hooks in that tool's colour; empty hooks wait. A tool use bangs the door and swings its tool on the hook */
@@ -6808,8 +6813,8 @@ Object.assign(FXS,{
  /* Gold Plating and Fort Knox: gold fruit up by the line shine with a golden shield ring, safe from overflow */
  gplate:{front(c,g,s,t){const P=g.P;c.save();c.globalAlpha=s.p;for(const f of s.l.f||[]){const r=Math.round(f.r/P)+2,n=Math.max(8,r*3);for(let k=0;k<n;k++){const a=k/n*Math.PI*2+(RMO?0:fst(t,6)*.12);if(k%3===0)continue;fxR(c,f.x+Math.round(Math.cos(a)*r)*P,f.y+Math.round(Math.sin(a)*r)*P,P,k%3===1?'y':'Y');}fxStar(c,f.x+f.r*.6,f.y-f.r*.7,P,fst(t+f.x,3)%3?1:2,'y');}c.restore();}},
  /* Stowaway: a barrel stands on the rim with a little mouse hiding in it; every merge where it copies your rightmost charm, the mouse pops out and waves */
- stow:{x(g){return fq(fxRX('stow',.9,34,g),fxBP(g));},tick(s,g,dt){if(s.up>0)s.up-=dt;},
-  front(c,g,s,t){const P=fxBP(g),x=FXS.stow.x(g),rim=fxRim(g),up=s.up>0?Math.round(Math.sin((1-s.up/.7)*Math.PI)*5):((t%4.2)<.5?1:0),R=fxPt(c,x,rim-11*P,P);c.save();c.globalAlpha=s.p;
+ stow:{x(g){return fq(fxRX('stow',.9,34,g),g.P);},tick(s,g,dt){if(s.up>0)s.up-=dt;},
+  front(c,g,s,t){const P=g.P,x=FXS.stow.x(g),rim=fxRim(g),up=s.up>0?Math.round(Math.sin((1-s.up/.7)*Math.PI)*5):((t%4.2)<.5?1:0),R=fxPt(c,x,rim-11*P,P);c.save();c.globalAlpha=s.p;
    if(up>0){const y=-up;R(-2,y-1,'k',5,4);R(-1,y,'s',3,3);R(-2,y-2,'k');R(2,y-2,'k');R(-2,y-1,'p');R(2,y-1,'p');R(-1,y+1,'k');R(1,y+1,'k');R(0,y+2,'m');if(s.up>0&&fst(t,6)%2){R(3,y-1,'k');R(3,y,'s');}}
    fxS(c,'stwB',x,rim,P);c.restore();},
   hit(s){s.up=.7;}}});
@@ -6828,8 +6833,8 @@ kppppppppppppmmk
 ..kk..kkkk..kk..`});
 Object.assign(FXS,{
  /* Piggy Bank and Golden Goose: when you clear a jar a piggy bank trots onto the rim and the coins it pays you drop into its slot one by one */
- piggy:{x(g){return fq(fxRX('piggy',.66,64,g),fxBP(g));},tick(s,g,dt,A){if(!s.l.done){s.dt=null;return;}if(s.dt==null){s.dt=0;s.dn=0;}s.dt+=dt;const n=s.l.n||3;if(s.dt>.5+s.dn*.32&&s.dn<n){const P=fxBP(g),x=FXS.piggy.x(g),y0=fxRim(g)-110,ty=fxRim(g)-10*P,k=s.dn++;A.add({k:'fn',x,y:y0,T:.38,fa:1,d:(c,q,g)=>{const u=q.t/.38,y=y0+(ty-y0)*u*u;fxSpD(c,x,y,g.P,FXSP.coin);},end:A2=>{s.wg=.2;A2.add({k:'star',x,y:ty,T:.3,col:'y'});}});}if(s.wg>0)s.wg-=dt;},
-  front(c,g,s,t){if(!s.l.done||s.dt==null)return;const P=fxBP(g),x=FXS.piggy.x(g),u=Math.min(1,s.dt/.4),y=fxRim(g)-Math.round((1-u)*(1-u)*30)*P;c.save();c.globalAlpha=s.p;fxS(c,'pigA',x+(s.wg>0?(fst(s.wg,20)%2?P:-P):0),y,P);c.restore();}},
+ piggy:{x(g){return fq(fxRX('piggy',.66,48,g),g.P);},tick(s,g,dt,A){if(!s.l.done){s.dt=null;return;}if(s.dt==null){s.dt=0;s.dn=0;}s.dt+=dt;const n=s.l.n||3;if(s.dt>.5+s.dn*.32&&s.dn<n){const P=g.P,x=FXS.piggy.x(g),y0=fxRim(g)-110,ty=fxRim(g)-10*P,k=s.dn++;A.add({k:'fn',x,y:y0,T:.38,fa:1,d:(c,q,g)=>{const u=q.t/.38,y=y0+(ty-y0)*u*u;fxSpD(c,x,y,g.P,FXSP.coin);},end:A2=>{s.wg=.2;A2.add({k:'star',x,y:ty,T:.3,col:'y'});}});}if(s.wg>0)s.wg-=dt;},
+  front(c,g,s,t){if(!s.l.done||s.dt==null)return;const P=g.P,x=FXS.piggy.x(g),u=Math.min(1,s.dt/.4),y=fxRim(g)-Math.round((1-u)*(1-u)*30)*P;c.save();c.globalAlpha=s.p;fxS(c,'pigA',x+(s.wg>0?(fst(s.wg,20)%2?P:-P):0),y,P);c.restore();}},
  /* Melon Fever and Melon Mania: a thermometer down the right wall of the jar; the red rises with every Mult it has grown and steams when a big fruit makes it jump */
  /* Melon Fever (v1.160, the user's idea): a watermelon on the rim on a stalk out of a soil mound; it grows a step every time the charm gains Mult (a green pulse runs up the stalk first), with no size limit. Melon Mania: its slice, standing on its rind */
  fever:{tg(s){return fxGrR((s.l.v||0)/(s.l.m?2:1.5));},
@@ -6837,8 +6842,8 @@ Object.assign(FXS,{
    if(s.v0!=null&&v>s.v0){s.pu=m?.12:.42;if(!RMO&&s.o){const P=g.P;for(let k=0;k<10;k++){const a=-Math.PI*(.1+.8*Math.random()),r=s.o.r;A.add({k:'sq',x:s.o.x+Math.cos(a)*r,y:s.o.y+Math.sin(a)*r*.8,vx:Math.cos(a)*70,vy:Math.sin(a)*90-50,g:280,T:.9,col:k%3?'r':k%2?'k':'q',s:k%3?2:1,fa:.6});}}}
    s.v0=v;if(s.pu>0)s.pu-=dt;else if(s.rd<tg){s.ac=(s.ac||0)+dt;if(s.ac>=.08){s.ac=0;s.rd++;}}if(s.pl>0)s.pl-=dt;},
   front(c,g,s,t){const P=g.P,r=Math.max(2,s.rd|0),bob=s.pl>0?-P:0,gy=fq(fxRim(g),P);c.save();c.globalAlpha=s.p;
-   if(s.l.m){const cv=fxGSp('slice',r),cx=fq(fxRX('fever',.63,cv.width*P/(g.K||1),g),P),x=cx-Math.floor(cv.width/2)*P,y=gy-(cv.height-1)*P+bob;c.translate(x,y+cv.height*P);c.scale(1,-1);fxImg(c,cv,0,0,P);s.o={x:cx,y:y+cv.height*P*.6,r:r*P};c.restore();return;} /* the slice stands on its rind */
-   const mw=Math.max(5,Math.round(r*.7)+2),hm=Math.max(2,Math.round(r/6)),cx=fq(fxRX('fever',.63,(Math.max(2*mw+1,2*r+3))*P/(g.K||1),g),P),R=fxPt(c,cx,gy,P),sw=fst(t,6)%4;
+   if(s.l.m){const cv=fxGSp('slice',r),cx=fq(fxRX('fever',.63,cv.width*fxRP(g)/(g.K||1),g),P),x=cx-Math.floor(cv.width/2)*P,y=gy-(cv.height-1)*P+bob;c.translate(x,y+cv.height*P);c.scale(1,-1);fxImg(c,cv,0,0,P);s.o={x:cx,y:y+cv.height*P*.6,r:r*P};c.restore();return;} /* the slice stands on its rind */
+   const mw=Math.max(5,Math.round(r*.7)+2),hm=Math.max(2,Math.round(r/6)),cx=fq(fxRX('fever',.63,(Math.max(2*mw+1,2*r+3))*fxRP(g)/(g.K||1),g),P),R=fxPt(c,cx,gy,P),sw=fst(t,6)%4;
    for(let i=-mw;i<=mw;i++){const hh=Math.max(1,Math.round(hm*Math.sqrt(Math.max(0,1-(i/(mw+1))**2))));R(i,-hh-1,'k');for(let j=1;j<=hh;j++)R(i,-j,(i*3+j)%7===0?'#4a2c14':j===hh?'n':'N');if(i%5===2&&Math.abs(i)<mw-1){const b=sw===1&&i%10===2?1:0;R(i+b,-hh-2,'G');R(i-1,-hh-2,'k');R(i+1+b,-hh-2,'k');R(i+b,-hh-3,'g');R(i+b,-hh-4,'k');}}
    const L=4+Math.round(r/5),b0=hm+1,ox=j=>Math.round(Math.sin(j*.9+.4)),pj=s.pu>0&&!s.l.m?Math.round((1-s.pu/.42)*(L+1)):-9,st=[];
    for(let j=0;j<=L;j++){const y=-b0-j,hot=Math.abs(j-pj)<=1;st.push([ox(j),y,hot?'#e8f7c4':'g'],[ox(j)+1,y,hot?'l':'G']);}
@@ -6847,14 +6852,14 @@ Object.assign(FXS,{
    const cv=fxGSp('mel',r),x=cx-Math.floor(cv.width/2)*P,y=gy-(b0+L)*P-(cv.height-2)*P+bob;fxImg(c,cv,x,y,P);s.o={x:cx,y:y+cv.height*P/2,r:r*P};c.restore();},
   hit(s){s.pl=.25;}},
  /* Cornucopia: a horn of plenty lies on the rim spilling fruit; every merge that gives you a drop back, a fruit tumbles out of it and a drop flies to your drops bar */
- horn:{x(g){return fq(fxRX('horn',.7,64,g),fxBP(g));},
-  front(c,g,s,t){const P=fxBP(g),x=FXS.horn.x(g),rim=fxRim(g),R=fxPt(c,x,rim,P);c.save();c.globalAlpha=s.p;const cells=new Map();
+ horn:{x(g){return fq(fxRX('horn',.7,58,g),g.P);},
+  front(c,g,s,t){const P=g.P,x=FXS.horn.x(g),rim=fxRim(g),R=fxPt(c,x,rim,P);c.save();c.globalAlpha=s.p;const cells=new Map();
    for(let k=0;k<=20;k++){const u=k/20,cx=-9+13*u,cy=-11+9*u-Math.sin(u*Math.PI)*2.5,r=.9+u*4;for(let j=Math.floor(cy-r);j<=Math.ceil(cy+r);j++)for(let i=Math.floor(cx-r);i<=Math.ceil(cx+r);i++)if((i-cx)**2+(j-cy)**2<=r*r)cells.set(i+','+j,u);}
    for(const[k2]of cells){const[i,j]=k2.split(',').map(Number);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(!cells.has((i+a)+','+(j+b)))R(i+a,j+b,'k');}
    for(const[k2,u]of cells){const[i,j]=k2.split(',').map(Number);const up=!cells.has(i+','+(j-1));R(i,j,u>.95?'N':Math.floor(u*22)%3===0?'N':up?'E':(i+j)%2?'n':'e');}
    for(let j=-6;j<=-1;j++)for(let i=3;i<=5;i++)if((i-4)**2*2+(j+3.5)**2<=7)R(i,j,'N');
    const fr2=[[6,-3,4],[9,-2,1],[7,-1,0],[10,-1,2],[5,-6,3]];for(const[i,j,l]of fr2)if(typeof drawFruit==='function')drawFruit(c,x+i*P,rim+j*P,P*1.7,l);c.restore();},
-  ev(s,n,o,A,g){if(n!=='hornd'||!s.l.p)return;const P=fxBP(g),x=FXS.horn.x(g)+8*P,y=fxRim(g)-4*P,l=Math.floor(Math.random()*4);A.add({k:'fn',x,y,vx:-30+Math.random()*60,vy:-160,g:600,T:.9,fa:.7,fy:fxRim(g)+40,d:(c,q,g,t,x2)=>{if(typeof drawFruit==='function')drawFruit(c,x2,q.y,P*1.6,l);}});fxToks(A,['d'],x,y+20);}},
+  ev(s,n,o,A,g){if(n!=='hornd'||!s.l.p)return;const P=g.P,x=FXS.horn.x(g)+8*P,y=fxRim(g)-4*P,l=Math.floor(Math.random()*4);A.add({k:'fn',x,y,vx:-30+Math.random()*60,vy:-160,g:600,T:.9,fa:.7,fy:fxRim(g)+40,d:(c,q,g,t,x2)=>{if(typeof drawFruit==='function')drawFruit(c,x2,q.y,P*1.6,l);}});fxToks(A,['d'],x,y+20);}},
  /* Golden Rain: when you use it, gold rains down over the whole jar */
  grain:{ev(s,n,o,A,g){if(n!=='act'||o.id!=='grain')return;const P=g.P;for(let k=0;k<60;k++)A.add({k:'fn',x:g.L+Math.random()*(g.R-g.L),y:g.top-120-Math.random()*80,vy:180+Math.random()*120,T:1.6,dl:Math.random()*.9,fa:.7,fy:g.bot,d:(c,q,g,t,x2)=>{k%3?(fxR(c,x2,q.y,g.P,'y'),fxR(c,x2,q.y-g.P,g.P,'Y')):fxSpD(c,x2,q.y,g.P,FXSP.coin);}});fxWd(A,(g.L+g.R)/2,g.top+60,'GOLDEN RAIN','#e09600',{sz:22,vy:-10,T:1.4});}},
  /* Supernova: when you use it, a star explodes in the middle of the jar in a white flash and a ring of fire */
@@ -7321,7 +7326,7 @@ Object.assign(FXH,{goose:'fgoose',mint:'fmint',headline:['enc','fhead'],ivy:['wi
    (pref .5 and under to the left third, over .5 to the right; .5 itself by its id) and its back layer draws on a boss grid about 72% the size (fxBG sets g._bp, read by fxBP; the charm grid g.P is untouched, so in-jar drawing is unchanged), so the middle of the sky is the boss's */
 const fxBQs=g=>Math.max(2,Math.round(fxBP(g)*.72)),fxBPr=p=>p<.5?p*.6:p>.5?.7+(p-.5)*.6:.5;
 function fxBG(A,g){if(A.bgs&&A.bgs.g0===g&&A.bgs.f===A.fr)return A.bgs.v;const v=Object.create(g);v._bp=fxBQs(g);v._g0=g;A.bgs={g0:g,f:A.fr,v};return v;}
-function fxBX(id,pref,w,g){const A=FXC,g0=g._g0||g;if(A&&A.bsJ)pref=pref===.5?(id.charCodeAt(1)%2?.18:.82):fxBPr(pref);const x0=g.L+(g.R-g.L)*pref;if(!A)return fq(x0,fxBP(g));const B=A.bsJ?A.bk:A.rim,o=B[id]||(B[id]={nw:1});o.pref=pref;o.w=w*(A.bsJ?fxBQs(g0):fxBP(g0));o.f=A.fr;return fq(o.x==null?x0:o.x,fxBP(g));} /* v1.144.9: outside boss jars a set piece books its spot with the rim scenes (A.rim), so charm scenes and fusion set pieces line up instead of covering each other */
+function fxBX(id,pref,w,g){const A=FXC,g0=g._g0||g;if(A&&A.bsJ)pref=pref===.5?(id.charCodeAt(1)%2?.18:.82):fxBPr(pref);const x0=g.L+(g.R-g.L)*pref;if(!A)return fq(x0,fxBP(g));const B=A.bk,o=B[id]||(B[id]={nw:1});o.pref=pref;o.w=w*(A.bsJ?fxBQs(g0):fxBP(g0));o.f=A.fr;return fq(o.x==null?x0:o.x,fxBP(g));} /* v1.144.9: outside boss jars a set piece books its spot with the rim scenes (A.rim), so charm scenes and fusion set pieces line up instead of covering each other */
 function fxBkSolve(A,g,dt){A.bsJ=0;for(const k in A.S)if(k[0]==='B'&&k[1]==='_'&&A.S[k].p>0){A.bsJ=1;break;}const R=A.bk,it=[];for(const id in R){const o=R[id];if(o.f<A.fr-8){delete R[id];continue;}o.tx=g.L+(g.R-g.L)*o.pref;it.push(o);}if(!it.length)return;it.sort((a,b)=>a.tx-b.tx);
  for(let n=0;n<30;n++){for(let i=1;i<it.length;i++){const a=it[i-1],b=it[i],need=(a.w+b.w)/2*(A.bsJ?.62:.86)-(b.tx-a.tx);if(need>0){a.tx-=need/2;b.tx+=need/2;}}for(const o of it)o.tx=Math.max(g.L+o.w*.42,Math.min(g.R-o.w*.42,o.tx));}
  for(const o of it){if(o.nw||o.x==null){o.x=o.tx;o.nw=0;}else{const d=o.tx-o.x;o.x+=Math.sign(d)*Math.min(Math.abs(d),dt*140);}}}
@@ -8748,7 +8753,7 @@ Object.assign(FXS,{
 const FXLCT=1/15;let FXLC=0; // off since v1.144.4 (the user: the smooth movement looked much better than 15 fps)
 let FXO=null; /* the front pass order: scenes marked fb first */
 function fxPass(A,c,g,h,lay,t){const S=A.S,bs=[];for(const id in FXS){const s=S[id];if(s&&s.p>0&&FXS[id][h]&&id[0]==='B'&&id[1]==='_')bs.push(id);}let bd=0;
- if(!FXO){const k=Object.keys(FXS);FXO=[...k.filter(i=>FXS[i].fb),...k.filter(i=>!FXS[i].fb)];FXO.all=k;}for(const id of h==='front'?FXO:FXO.all){const s=S[id];if(!(s&&s.p>0&&FXS[id][h]))continue;if(FXLC&&id[0]==='B'&&id[1]==='_'){if(!bd){bd=1;fxLC(A,c,lay,t,bs,(x,i)=>{const a=PERF&&performance.now();FXS[i][h](x,g,S[i],t,A);if(PERF)fxPT(i,a);});}continue;}const a=PERF&&performance.now();FXS[id][h](c,h==='back'&&A.bsJ&&A.bk[id]?fxBG(A,g):g,s,t,A);if(PERF)fxPT(id,a);}}
+ if(!FXO){const k=Object.keys(FXS);FXO=[...k.filter(i=>FXS[i].fb),...k.filter(i=>!FXS[i].fb)];FXO.all=k;}for(const id of h==='front'?FXO:FXO.all){const s=S[id];if(!(s&&s.p>0&&FXS[id][h]))continue;if(FXLC&&id[0]==='B'&&id[1]==='_'){if(!bd){bd=1;fxLC(A,c,lay,t,bs,(x,i)=>{const a=PERF&&performance.now();FXS[i][h](x,g,S[i],t,A);if(PERF)fxPT(i,a);});}continue;}const a=PERF&&performance.now();FXS[id][h](c,h==='back'&&A.bsJ&&A.bk[id]?fxBG(A,g):fxSG(A,id,g),s,t,A);if(PERF)fxPT(id,a);}}
 function fxLC(A,c,lay,t,ids,fn){const cv=c.canvas;if(!cv||!c.getTransform){for(const id of ids)fn(c,id);return;}const m=c.getTransform(),k=[m.a,m.b,m.c,m.d,m.e,m.f,cv.width,cv.height,ids.join()].join('|'),LC=A.lc||(A.lc={}),L=LC[lay]||(LC[lay]={});
  if(L.k!==k||!(t-L.t<FXLCT)||t<L.t){if(!L.cv){L.cv=document.createElement('canvas');L.x=L.cv.getContext('2d');}if(L.cv.width!==cv.width||L.cv.height!==cv.height){L.cv.width=cv.width;L.cv.height=cv.height;}const x=L.x;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.clearRect(0,0,cv.width,cv.height);x.setTransform(m);x.imageSmoothingEnabled=false;
   for(const id of ids){x.save();try{fn(x,id);}catch(e){if(typeof errLog==='function')errLog(e);else console.error(e);}x.restore();x.setTransform(m);}L.k=k;L.t=t;}
@@ -8939,12 +8944,12 @@ Object.assign(FXS,{
   front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.M_dark.x(g),y=fq(fxRim(g),Q),lit=(s.l.dk==null?1:s.l.dk)>.5?1:0,yk=s.yk!=null&&s.yk<.35?1:0,bob=RMO?0:[0,0,1,1][fst(t,3)%4],sw=RMO||s.yk==null?0:[1,0,-1,0][fst(s.yk,8)%4];
    mnD(c,s,'mdk'+lit+yk+bob+sw,x,y,Q,()=>FXS.M_dark.mk(lit,yk,bob,sw));}},
  /* Heart of Stone: a stone heart on a plinth, beating, with six cracks; one crack glows red for each rock in the jar (lit from the middle out), and the lit ones flare on each beat. It beats faster with more rocks */
- hstone:{x(g){return fq(fxRX('hstone',.4,12*fxBP(g)/(g.K||1),g),fxBP(g));},
+ hstone:{x(g){return fq(fxRX('hstone',.4,12*fxRP(g)/(g.K||1),g),g.P);},
   mk(n,bt){const o=gpN(),S=MNQS;o.r(-4,-2,9,2,(i,j)=>j===-2?S[2]:S[1]).s(-4,-1,S[0]).s(4,-1,S[0]);
    for(let j=0;j<9;j++)for(let i=0;i<11;i++)if(CUHT[j][i]==='X'){const u=(i-5)/5.5+(j-4)/4.5;o.s(i-5,j-12,u<-.6?S[3]:u<0?S[2]:u<.6?S[1]:S[0]);}
    CUHS.forEach((sm,k)=>{for(const[i,j]of sm)o.s(i-5,j-12,k<n?(bt?'#ff6b6b':'#e63946'):'#3d3a44');});if(bt&&n)o.s(-3,-11,'#ffffff');return o.m;},
   tick(s,g,dt){const n=Math.min(6,s.l.rk||0);s.bt=(s.bt||0)+dt;const per=1.6-.15*n;if(s.bt>per)s.bt=0;},
-  front(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.hstone.x(g),y=fq(fxRim(g),Q),n=Math.min(6,s.l.rk||0),bt=!RMO&&(s.bt||0)<.16?1:0;c.save();c.globalAlpha=s.p;fzC(c,'hst'+n+bt,x,y,Q,()=>FXS.hstone.mk(n,bt));c.restore();}}
+  front(c,g,s,t){if(s.p<=0)return;const Q=g.P,x=FXS.hstone.x(g),y=fq(fxRim(g),Q),n=Math.min(6,s.l.rk||0),bt=!RMO&&(s.bt||0)<.16?1:0;c.save();c.globalAlpha=s.p;fzC(c,'hst'+n+bt,x,y,Q,()=>FXS.hstone.mk(n,bt));c.restore();}}
 });
 /* v1.170.4 (the user: The Fog ran at 48 to 50 fps on the A54): a heavy boss's cell-map passes (the body is rebuilt cell by cell) are kept as a 15 fps image, like Tide and Miser's cell maps (v1.144.11). Its poses are stepped already, so this changes no motion; the arena's weather and the light stay live. Not FXLC (which cached every boss layer) */
 for(const[id,hs]of[['B_fog',['bg','top']],['B_dark',['bg']]])for(const h of hs){const f=FXS[id]&&FXS[id][h];if(typeof f!=='function')continue;FXS[id][h]=function(c,g,s,t,A){if(!A||RMO)return f.call(this,c,g,s,t,A);fxLC(A,c,id+'.'+h,t,[id+(s.p>.98?1:Math.round(s.p*20))],x=>f.call(this,x,g,s,t,A));};}
