@@ -7262,7 +7262,7 @@ Object.assign(FXS,{
    for(let i=-4;i<=4;i++)cs.push([i,py,'N'],[i,py-1,'E']);for(let j=py-2;j>=py-14;j--)cs.push([-1,j,(j+fst(pt||0,10))%2?'d':'D'],[0,j,(j+fst(pt||0,10))%2?'D':'s']);const hy=py-15;if(fr)cs.push([-1,hy,'N'],[0,hy,'N'],[-2,hy,'n'],[1,hy,'n']);else for(let i=-4;i<=3;i++)cs.push([i,hy,i===-4||i===3?'N':'n']);cs.push([-1,hy-1,'D'],[0,hy-1,'D']);
    cs.push([6,-3,'D'],[6,-2,'D']);fzC(c,'ml'+py+fr+(fst(pt||0,10)%2)+(pr>.6?1:0),x,y,Q,()=>fzM(cs));c.restore();}}
 });
-Object.assign(FXH,{fourleaf:'fclover',gfin:['comic','fgfin'],still:['tidy','low','fstill'],mania:['heavy','fmania'],smoothie:['juicer','fsmoo'],wildfire:['hot','comic','fwild'],jam:'fjam',mill:'fmill'});
+Object.assign(FXH,{fourleaf:['fclover','fwfort'],gfin:['comic','fgfin'],still:['tidy','low','fstill'],mania:['heavy','fmania'],smoothie:['juicer','fsmoo'],wildfire:['hot','comic','fwild'],jam:'fjam',mill:'fmill'});
 
 /* v1.130 fused scenes for the fusion rule bends (step 3, batch 2) */
 const FZE=new WeakMap(),fzCel=(cs,i,j,k)=>cs.set(i+','+j,k),
@@ -7592,7 +7592,7 @@ Object.assign(FXS,{
     /* books and a scroll */o.r(11,-9,2,3,'#6b3fb0').r(13,-10,2,4,'#1f7fb0').r(15,-8,1,2,'#c0392b');
     return o.m;});c.restore();}}
 });
-Object.assign(FXH,{svault:['fsvault'],keep:['fkeep'],alpha:['falpha'],feast:['ffeast'],hcomb:['fhcomb'],allin:['fallin'],cyclone:['fcyc'],phil:['fphil']});
+Object.assign(FXH,{svault:['fsvault'],keep:['fkeep'],alpha:['falpha'],feast:['ffeast'],hcomb:['fhcomb'],allin:['fallin','fwfort'],cyclone:['fcyc'],phil:['fphil']});
 Object.assign(FXS,{
  /* Harvest Festival: a hay cart heaped with pumpkins and corn under a string of paper lanterns; a lantern lights for each size whose first merge this jar got the ×3 (and paid its coin), with a firework */
  fhfest:{x(g){return fxBX('fhfest',.35,38,g);},
@@ -9174,3 +9174,32 @@ Object.assign(FXS,{
    c.restore();}}
 });
 Object.assign(FXH,{eden:['feden']});
+Object.assign(FXS,{
+ /* Wheel of Fortune (Four-Leaf Clover + All In): a giant prize wheel on a gilded stand, a ring of bulbs chasing round its rim, a four-leaf clover on the hub and a red flapper at the top. A sure merge (a combo starting) spins it; the flapper ticks as it slows. The stand's marquee lights one lamp for each step of the All In streak, up to ×8 */
+ fwfort:{x(g){return fxBX('fwfort',.66,32,g);},tick(s,g,dt){s.a=s.a||0;if(s.v>0){s.a+=s.v*dt;s.v=Math.max(0,s.v-dt*7);}if(s.bl>0)s.bl-=dt;},
+  hit(s,o,A,g){if(s.p<=0)return;if(o.src==='allin'){s.bl=.4;return;}s.v=RMO?0:9+Math.random()*3;if(RMO)s.a+=Math.PI/4;},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.fwfort.x(g),y=fq(fxRim(g),Q),ai=((Math.round((s.a||0)/(Math.PI*2)*16)%16)+16)%16,ch=RMO?0:fst(t,s.v>0?14:4)%2,st=Math.min(8,s.l.st||0),tk=s.v>0&&fst(t,Math.max(2,s.v*2))%2,bl=s.bl>0?1:0;c.save();c.globalAlpha=s.p;
+   fzC(c,'WF'+ai+ch+st+tk+bl,x,y,Q,()=>{const o=gpN(),Gd=GPR.gold,W=GPR.wood,cy=-19,R=12,SG=['#e63946','#fff6e0','#2f9e44','#ffd43b','#1f6fa8','#fff6e0','#7a2fe0','#fb8500'],an=ai/16*Math.PI*2;
+    /* the stand: an A-frame of turned wood on a base with the streak marquee */for(const sd of[-1,1]){o.l(sd*4,cy+3,sd*12,-6,W[2]).l(sd*5,cy+3,sd*13,-6,W[1]).l(sd*3,cy+3,sd*11,-6,W[3]);}o.r(-14,-6,29,5,(i,j)=>j===-6?Gd[3]:j===-5?Gd[2]:j===-1?Gd[0]:Gd[1]);for(let k=0;k<8;k++){const i=-12+k*3+(k>3?1:0),on=k<st;o.r(i,-4,2,2,on?(bl&&k===st-1?'#ffffff':k>=6?'#e63946':k>=3?'#fb8500':'#ffd43b'):'#3b2a10');if(on)o.s(i,-4,'#fff6b8');}
+    /* the wheel: eight wedges turning, white spokes, a rim of bulbs */for(let j=-R-2;j<=R+2;j++)for(let i=-R-2;i<=R+2;i++){const d=Math.hypot(i,j);if(d>R+1.5)continue;let col;if(d>R+.5)col=(Math.round((Math.atan2(j,i)+Math.PI)/(Math.PI*2)*24)+ch)%2?'#fff6b8':Gd[1];else if(d>R-.5)col=Gd[0];else if(d<2.6)col=d<1.6?'#2f9e44':Gd[2];else{const a=((Math.atan2(j,i)-an)%(Math.PI*2)+Math.PI*4)%(Math.PI*2),sg=Math.floor(a/(Math.PI/4)),fr=a/(Math.PI/4)-sg;col=fr<.08||fr>.92?'#ffffff':SG[sg];if(col!=='#ffffff'&&(i+j)<-d*.9)col=fzSh(col,.25);}o.s(i,cy+j,col);}
+    /* the four-leaf clover on the hub */for(const[i,j]of[[-1,-1],[1,-1],[-1,1],[1,1]])o.s(i,cy+j,'#6fca4a');o.s(0,cy,'#1f5a1c');
+    /* a little symbol on each wedge: a clover, a coin, a star */for(let k=0;k<8;k++){const a=an+(k+.5)*Math.PI/4,i=Math.round(Math.cos(a)*8),j=Math.round(Math.sin(a)*8);o.s(i,cy+j,k%3===0?'#1f5a1c':k%3===1?'#c98a00':'#ffffff');}
+    /* the flapper */o.r(-1,cy-R-4,3,2,Gd[2]).s(0,cy-R-2,'#e63946').s(tk?1:0,cy-R-1,'#e63946').s(tk?1:0,cy-R,'#a8202c');
+    return o.m;});c.restore();}}
+});
+Object.assign(FXH,{wfort:['fwfort']});
+Object.assign(FXS,{
+ /* Hanging Gardens (Skyscraper + Climbing Ivy): a sandstone ziggurat of four terraces, palms and shrubs on each, vines hanging over every face, a stair up the middle. A flower opens on the terraces for each fruit above the old line (up to 12) and, while any is up there, a waterfall runs down the steps from the top. A merge above the old line showers petals */
+ fhgard:{x(g){return fxBX('fhgard',.3,36,g);},tick(s,g,dt){if(s.pt>0)s.pt-=dt;},
+  hit(s,o,A,g){if(s.p<=0)return;s.pt=.5;if(RMO)return;const Q=fxBP(g),x=FXS.fhgard.x(g),y=fxRim(g)-22*Q;A.burst(x,y,['p','m','w','y'],16,{v:110,g:80,T:1,ly:0,w:24*Q});},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.fhgard.x(g),y=fq(fxRim(g),Q),n=Math.min(12,s.l.n||0),wf=n>0,fi=RMO?0:fst(t,8)%3,sw=RMO?0:fst(t,1.5)%2;c.save();c.globalAlpha=s.p;
+   fzC(c,'HG'+n+(wf?fi:'x')+sw,x,y,Q,()=>{const o=gpN(),Sd=['#5e3c1c','#8a5a2a','#c08a4a','#e6b878','#f6dcaa'],Lf=['#123d1a','#1f5a1c','#2f7a26','#4f9e34','#86c94a'],T=[[-17,17,-1,-8],[-13,13,-9,-16],[-9,9,-17,-23],[-5,5,-24,-29]];
+    /* the terraces: lit faces, mortar courses, a dark shadow under each ledge */T.forEach(([a,b,j0,j1],k)=>{for(let j=j1;j<=j0;j++)for(let i=a;i<=b;i++){const top=j===j1,sh=j===j1+1;o.s(i,j,top?Sd[4]:sh?Sd[0]:i<a+2?Sd[3]:i>b-2?Sd[1]:(j-j1)%3===0&&(i+j)%2?Sd[1]:Sd[2]);}});
+    /* the stair up the middle */for(let j=-28;j<=-1;j++)for(let i=-1;i<=1;i++)o.s(i,j,j%2?Sd[3]:Sd[1]);
+    /* greenery along each terrace and vines over each face, swaying */T.forEach(([a,b,j0,j1],k)=>{for(let i=a;i<=b;i++){if(Math.abs(i)<=1)continue;if((i*7+k*3)%5<3)o.s(i,j1-1,Lf[(i+k)%2?3:2]);if((i*5+k)%4===0)o.s(i,j1-2,Lf[3]);}for(let i=a+1;i<b;i+=3){if(Math.abs(i)<=2)continue;const L=3+((i*7+k)%4),dx=sw&&(i+k)%2?1:0;for(let q=0;q<L;q++)o.s(i+(q>1?dx:0),j1+1+q,q===L-1?Lf[4]:Lf[q%2?1:2]);}});
+    /* palms on the top and the corners */for(const[px,py,h]of[[-3,-30,6],[3,-30,5],[-15,-9,4],[15,-9,4],[-11,-17,4],[11,-17,4]]){for(let q=0;q<h;q++)o.s(px+(q>h-3?(px<0?-1:1):0),py-q,q%2?'#6e4420':'#8a5a2a');const tx=px+(px<0?-1:1),ty=py-h;for(const[dx,dy]of[[-3,1],[-2,0],[-1,-1],[0,-1],[1,-1],[2,0],[3,1],[-2,1],[2,1],[0,-2]])o.s(tx+dx,ty+dy+(sw&&Math.abs(dx)===3?1:0),dy<0?Lf[4]:Lf[3]);}
+    /* a flower for each fruit above the old line */const FL=[[-15,-10],[-8,-10],[7,-10],[14,-10],[-12,-18],[-5,-18],[6,-18],[12,-18],[-7,-25],[7,-25],[-4,-31],[4,-31]];for(let k=0;k<n;k++){const[a,b]=FL[k];o.s(a,b,k%3===0?'#ff4d8d':k%3===1?'#e63946':'#ffd43b').s(a-1,b,'#ff8fab').s(a+1,b,'#ff8fab').s(a,b-1,'#ffd1e1');}
+    /* the waterfall down the steps on the right */if(wf){const W=['#1f6fa8','#43a9e0','#a9e4ff','#ffffff'];T.forEach(([a,b,j0,j1],k)=>{const wx=b-2;for(let j=j1;j<=j0;j++)for(let i=wx;i<=wx+1;i++)o.s(i,j,W[((j+fi)%3===0)?3:(i===wx?2:1)]);o.s(wx+2,j0,W[2]).s(wx-1,j0,W[2]);});}
+    return o.m;});c.restore();}}
+});
+Object.assign(FXH,{hgard:['fhgard']});
