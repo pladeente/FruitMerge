@@ -1058,6 +1058,18 @@ const ACH={
  scorch:{n:'Scorched Earth',d:'Destroy 20 fruit in one jar.',ti:'Pyro',tr:1,on:'kill',t:R=>R.jst.kills>=20,un:'ch.ash'},
  jackpot:{n:'Jackpot',d:'Score 5,000 points with a single merge.',ti:'Jackpot',tr:2,on:'merge',t:(R,d)=>d.p>=5000,un:'ch.crit'},
  overkill:{n:'Overkill',d:'Finish a jar with 3 times its target.',ti:'Overachiever',tr:2,on:'jar',t:(R,d)=>d.score>=d.quota*3,un:'tl.ddown',secret:1},
+ f2sanct:{n:CH.sanct.n,d:'Make '+CH.sanct.n+'.',ti:'Keeper',tr:4,on:'fuse',t:(R,d)=>d.id==='sanct',secret:1},
+ f2gage:{n:CH.gage.n,d:'Make '+CH.gage.n+'.',ti:'Midas',tr:4,on:'fuse',t:(R,d)=>d.id==='gage',secret:1},
+ f2scell:{n:CH.scell.n,d:'Make '+CH.scell.n+'.',ti:'Stormcaller',tr:4,on:'fuse',t:(R,d)=>d.id==='scell',secret:1},
+ f2eden:{n:CH.eden.n,d:'Make '+CH.eden.n+'.',ti:'First Gardener',tr:4,on:'fuse',t:(R,d)=>d.id==='eden',secret:1},
+ f2sing:{n:CH.sing.n,d:'Make '+CH.sing.n+'.',ti:'Event Horizon',tr:4,on:'fuse',t:(R,d)=>d.id==='sing',secret:1},
+ f2wfort:{n:CH.wfort.n,d:'Make '+CH.wfort.n+'.',ti:'High Roller',tr:4,on:'fuse',t:(R,d)=>d.id==='wfort',secret:1},
+ f2hgard:{n:CH.hgard.n,d:'Make '+CH.hgard.n+'.',ti:'Babylon',tr:4,on:'fuse',t:(R,d)=>d.id==='hgard',secret:1},
+ f2mball:{n:CH.mball.n,d:'Make '+CH.mball.n+'.',ti:'The Masked',tr:4,on:'fuse',t:(R,d)=>d.id==='mball',secret:1},
+ f2sporch:{n:CH.sporch.n,d:'Make '+CH.sporch.n+'.',ti:'Phantom',tr:4,on:'fuse',t:(R,d)=>d.id==='sporch',secret:1},
+ f2sthenge:{n:CH.sthenge.n,d:'Make '+CH.sthenge.n+'.',ti:'Druid',tr:4,on:'fuse',t:(R,d)=>d.id==='sthenge',secret:1},
+ f2pkeg:{n:CH.pkeg.n,d:'Make '+CH.pkeg.n+'.',ti:'Demolitionist',tr:4,on:'fuse',t:(R,d)=>d.id==='pkeg',secret:1},
+ f2all:{n:'Ascended',d:'Make every Fusion II, over all your runs.',ti:'Ascended',tr:6,on:'fuse',t:(R,d)=>Object.keys(CH).filter(k=>CH[k].r===6).every(k=>k===d.id||PF.d.stats['fu.'+k+'.made']),secret:1}, /* v1.175 (the user, 15 Dec): one secret award per Fusion II and a capstone; their unlocks (looks, the Ascended frame and Ultra Instinct Cherry) come with the art */
  twomelon:{n:'Double Melon',d:'Make 2 Watermelons in one jar.',ti:'Melon Magnate',tr:2,on:'melons',t:()=>true,un:'fu.mania',secret:1},
  noshop:{n:'Window Shopper',d:'Beat the depth 3 boss having bought nothing in any shop.',ti:'Window Shopper',tr:2,on:'jar',t:(R,d)=>d.jar===2&&d.depth>=3&&!R.st.buys&&!R.st.ups&&!R.st.seeds,un:'jar.bare',secret:1},
  /* v1.55: challenges that open the new jars */
