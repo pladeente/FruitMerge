@@ -9,4 +9,6 @@ Run from this folder (Playwright and Chromium are pre-installed in the cloud con
 3. `node rbot.js <setups.json> <runs> <workers> <out.json> > out.txt 2> out.log`: 4 workers, about 0.8 runs a second. Pages reload every 10 runs, so do not edit the game while a sweep runs.
 4. `node ana.js <out.json> all` prints tier means and outliers; `python3 bal.py <out.json> <section.md> [setups.json]` writes the tables for `BALANCE.md`.
 
+Raw results: `res-2026-12-15-items.json` (the item sweep in `BALANCE.md`, every run with its end charms) to pool with reruns or compare later.
+
 Setups: `sAll.json` every charm, pet and Orchard item alone (333); `sT.json` tools and active charms with `tools:true` (the bot then uses actives and tools); `sF2.json` each new fusion (v1.175) against its parts. A setup is `{name, start:[ids], noPet, ban, tools}`.
