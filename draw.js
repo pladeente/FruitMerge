@@ -26,6 +26,8 @@ const SFX={
  land(l){const f=200-l*12;tone(f,.14,{vol:.22,slide:.55});noise(.05,{vol:.07,f:500+l*40})},
  merge(l,combo){const f=PENTA[Math.min(10,l)]*Math.pow(1.122,Math.min(combo,6)),ss=LK.ss&&LK.ss.id; /* ss = the sound set worn (looks) */
   if(ss==='boom'){BBK^=1;if(BBK){tone(150,.18,{vol:.55,slide:.3,attack:.002});noise(.02,{vol:.12,type:'lowpass',f:400});tone(f*.5,.1,{type:'triangle',vol:.1,at:.02});}else{noise(.13,{vol:.32,type:'bandpass',f:1800,q:.7});tone(210,.07,{type:'triangle',vol:.2,attack:.002,slide:.7});tone(f,.07,{type:'square',vol:.04,at:.02});}if(combo>=3)noise(.03,{vol:.1,type:'highpass',f:7000,at:.11});return;} /* v1.158 Boom Bap (C.R.E.A.M): kick then snare, the fruit's note under it, a hat on combos */
+  if(ss==='carn'){tone(f*1.5,.24,{type:'square',vol:.06});tone(f*1.5*1.008,.24,{type:'triangle',vol:.15});tone(f*.75,.12,{type:'triangle',vol:.1});noise(.05,{vol:.05,type:'highpass',f:5000});if(combo>=2)tone(f*2.25,.18,{type:'triangle',vol:.1,at:.08});if(combo>=3)tone(f*3,.35,{vol:.08,at:.15,attack:.002});return;} /* v1.176 Carnival (Wheel of Fortune): a steam calliope pipe, two voices a hair apart, a puff of steam, an oom-pah fifth and a bell on combos */
+  if(ss==='cann'){const b=Math.max(55,140-l*8);noise(.35,{vol:.4,type:'lowpass',f:1600,f2:120});tone(b,.32,{vol:.5,slide:.35,attack:.002});tone(f*.5,.08,{type:'triangle',vol:.08,at:.01});noise(.08,{vol:.12,type:'bandpass',f:3200,q:1.2,at:.06});if(combo>=2)noise(.25,{vol:.18,type:'lowpass',f:900,f2:100,at:.13});return;} /* v1.176 Cannonade (Powder Keg): a cannon, deeper for bigger fruit, the fruit's note in it, debris after, an echoing second shot on combos */
   if(ss==='bell'){const g=f*1.5;tone(g,.7,{vol:.2,attack:.002});tone(g*2.76,.35,{vol:.06,attack:.002});tone(g*5.4,.18,{vol:.03,attack:.002});tone(g*.5,.5,{type:'triangle',vol:.06});return;} /* v1.173 Church Bells (Ding Ding): a struck bell, its partials out of tune like a real one */if(ss==='chip'){tone(f*.75,.08,{type:'square',vol:.08});tone(f*1.5,.14,{type:'square',vol:.07,at:.07});return;}if(ss==='mar'){tone(f*1.5,.3,{vol:.32,attack:.002});tone(f*6,.06,{vol:.07,attack:.002});tone(f*.75,.12,{type:'triangle',vol:.1});return;}if(ss==='wood'){tone(f*1.5,.06,{type:'triangle',vol:.32,attack:.002});noise(.035,{vol:.22,type:'bandpass',f:f*3,q:5});return;}
   tone(f*.75,.16,{type:'sine',vol:.3,slide:1.45});tone(f*1.5,.12,{type:'triangle',vol:.08,at:.04});noise(.04,{vol:.05,type:'highpass',f:3000})},
  melon(){[523,659,784,1047,1319].forEach((f,i)=>{tone(f,.35,{type:'triangle',vol:.14,at:i*.08});tone(f*2,.2,{vol:.05,at:i*.08+.02})});noise(.6,{vol:.06,type:'highpass',f:5000,at:.3})},
@@ -204,6 +206,7 @@ function lookSync(){const was=LK.fs;for(const k in COS){const id=LOOK[k];LK[k]=i
 const hsh=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x);},RMO=matchMedia('(prefers-reduced-motion:reduce)').matches; /* RMO: looks hold still */
 /* the backdrop behind the jar. ly = the height of the jar's line, t = seconds (clouds, stars and bubbles move), u = pattern scale */
 function drawBg(c,W,H,t,ly,u=W/400){const b=LK.bg;if(RMO)t=2;if(!b){c.fillStyle='#fff3e6';c.fillRect(-W,-400,3*W,H+420);return;}
+ if(BGF[b.k]){BGF[b.k](c,W,H,t,ly,u);return;} /* v1.176 the pixel backgrounds draw everything themselves */
  const g=c.createLinearGradient(0,0,0,b.k==='sun'?ly:H),k=b.k;b.c.forEach((x,i)=>g.addColorStop(i/(b.c.length-1),x));c.fillStyle=g;c.fillRect(-W,-400,3*W,H+420);
  if(k==='canopy'){const Q=Math.max(3,Math.round(4*u)),T=RMO?0:t,X0=-W,n=Math.ceil(3*W/Q),sw=Math.floor(T*1.5)%2; /* v1.148 Rainforest Canopy: light shafts, leaf clusters along the top, vines that sway a cell, fireflies */
   c.fillStyle='#ffffff0c';for(let k2=0;k2<4;k2++){const x0=W*(k2*.33-.1);for(let j=0;j<Math.ceil((ly+40)/Q);j++)c.fillRect(Math.round((x0+j*Q*.45)/Q)*Q,j*Q-40,Q*5,Q);}
@@ -237,11 +240,196 @@ function drawBg(c,W,H,t,ly,u=W/400){const b=LK.bg;if(RMO)t=2;if(!b){c.fillStyle=
  else if(k==='sun'){c.fillStyle=b.c[2];c.fillRect(-W,ly,3*W,H);c.save();c.beginPath();c.rect(-W,-400,3*W,ly+400);c.clip();c.fillStyle='#fff8d01c';for(let i=0;i<12;i++){const a=t*.06+i*Math.PI/6;c.beginPath();c.moveTo(W/2,ly);c.lineTo(W/2+Math.cos(a)*W*1.4,ly+Math.sin(a)*W*1.4);c.lineTo(W/2+Math.cos(a+.13)*W*1.4,ly+Math.sin(a+.13)*W*1.4);c.fill();}
   c.strokeStyle='#3b234699';c.lineWidth=1.6*u;c.lineCap='round';for(let i=0;i<3;i++){const bx=((hsh(i+2)*W+t*(9+i*4)*u)%(W+60*u))-30*u,by=(.18+hsh(i+11)*.45)*ly+Math.sin(t+i)*3*u,f=Math.sin(t*5+i*2)*3*u,s=6*u;c.beginPath();c.moveTo(bx-s,by-f);c.lineTo(bx,by);c.lineTo(bx+s,by-f);c.stroke();}c.restore();
   const sr=W*(.42+.012*Math.sin(t*1.4)),g2=c.createRadialGradient(W/2,ly,0,W/2,ly,sr);g2.addColorStop(0,'#fff8d0');g2.addColorStop(.38,'#ffd43b');g2.addColorStop(.4,'#ffd43b40');g2.addColorStop(1,'#ffd43b00');c.fillStyle=g2;c.beginPath();c.arc(W/2,ly,sr,Math.PI,0);c.fill();}}
+/* v1.176 the Fusion II backgrounds (Treehouse from Sanctuary, Thunderhead from Supercell, Babylon from Hanging Gardens): pixel art on a grid of Q, built once per animation frame into a canvas of one pixel a cell
+   (bgCel), anchored on the line so a moving line never rebuilds it, blown up with no smoothing; its outer columns stretch out to the wider world. j counts cells down from the line (negative is up), i columns from the cache's left edge, ix(f) the column of a share of the width.
+   bgSky fills the cache with dithered bands (stops [j, colour]); bgPx and bgSp draw the live parts (birds, lightning, leaves) on the same grid. */
+const BGC={},BY4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],bgRGB=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+function bgCel(c,key,W,H,ly,u,fr,fn){const Q=W<150?1:Math.max(3,Math.round(4*u)),A=Math.ceil((H*.8+420)/Q),B=Math.ceil(H/Q)+2,i0=Math.floor(-.45*W/Q),nx=Math.ceil(1.9*W/Q)+2,k=[W,H,Q].join(),id=key+fr,ix=f=>Math.round(f*W/Q)-i0;let e=BGC[id];
+ if(!e||e.k!==k){const cv=document.createElement('canvas');cv.width=nx;cv.height=A+B;const g=cv.getContext('2d');fn(g,{Q,A,B,nx,ix,W,fr});e=BGC[id]={k,cv};}
+ const X0=i0*Q,L0=Math.round(ly/Q)*Q,Y0=L0-A*Q,hh=(A+B)*Q,cv=e.cv,sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(cv,X0,Y0,nx*Q,hh);c.drawImage(cv,0,0,1,A+B,-W,Y0,X0+W,hh);c.drawImage(cv,nx-1,0,1,A+B,X0+nx*Q,Y0,2*W-X0-nx*Q,hh);c.imageSmoothingEnabled=sm;
+ return{Q,X0,L0,ix,nx};}
+function bgSky(g,nx,A,B,st,fx){const im=g.createImageData(nx,A+B),d=im.data,S=st.map(([j,h])=>[j,bgRGB(h)]);
+ for(let r=0;r<A+B;r++){const j=r-A;let k=0;while(k<S.length-2&&j>S[k+1][0])k++;const[ja,ca]=S[k],[jb,cb]=S[k+1],f=Math.max(0,Math.min(1,(j-ja)/(jb-ja||1)));
+  for(let i=0;i<nx;i++){let col=BY4[(i&3)*4+(r&3)]/16<f?cb:ca;if(fx){const m=fx(i,j);if(m)col=col.map((v,q)=>Math.round(v+(m[1][q]-v)*m[0]));}const o=(r*nx+i)*4;d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];d[o+3]=255;}}
+ g.putImageData(im,0,0);}
+const bgPx=(c,G,i,j,col)=>{c.fillStyle=col;c.fillRect(G.X0+i*G.Q,G.L0+j*G.Q,G.Q,G.Q);},
+ bgSp=(c,G,i,j,rows,pal,fl)=>{const w=rows[0].length;rows.forEach((r,y)=>{for(let x=0;x<w;x++){const ch=r[fl?w-1-x:x];if(ch!=='.')bgPx(c,G,i+x,j+y,pal[ch]);}});},
+ bgLay=(g,A,M,ol)=>jaCM(g,0,A,1,M,ol), /* one layer of cells, outlined */
+ bgClump=(M,cx,cy,r,P,sd)=>{for(let j=-r;j<=r;j++)for(let i=-r-2;i<=r+2;i++){const d=Math.hypot(i/1.2,j)/r+(hsh((cx+i)*3.7+(cy+j)*1.3+sd)-.5)*.3;if(d>1)continue;const l=(-i*.8-j)/r;M.set((cx+i)+','+(cy+j),d>.8?(l>.2?P[1]:P[4]):l>.5?P[0]:l>.1?P[1]:l>-.35?P[2]:P[3]);}}; /* a leaf clump lit from the upper left, P = five greens light to dark */
+const BGF={};
+/* Treehouse (Sanctuary): golden light through a forest; a plank treehouse with a shingled gable roof and a lit round window on the left tree, a rope bridge with two lanterns sagging across to a lookout on the right tree,
+   a birdhouse whose lorikeet pops out, canopy clumps framing the top, a rope ladder down the left. Live: the bridge sways a cell and the lanterns flicker (two cached frames), a lorikeet flies across every 11 s, leaves fall, fireflies blink */
+BGF.tree=(c,W,H,t,ly,u)=>{const T=RMO?0:t,fr=RMO?0:Math.floor(T*1.25)%2,LV=['#8fdc6a','#5fb84a','#3f9a35','#2f7a2a','#1d5c2e'];
+ const G=bgCel(c,'tree',W,H,ly,u,fr,(g,o)=>{const{nx,A,B,ix}=o,L1=ix(.05),R0=ix(.95);
+  bgSky(g,nx,A,B,[[-70,'#163d2c'],[-40,'#2a5b46'],[-33,'#3c7350'],[-27,'#4f8a5a'],[-14,'#a7c46e'],[-3,'#f2d58a'],[6,'#d9b46a'],[30,'#5a6b3a'],[70,'#2e3d22']],(i,j)=>{const s=i+j*.55;return j<6&&j>-40&&((i+j)&1)&&[[ix(.2),5],[ix(.49),4],[ix(.78),6]].some(([x0,w])=>s>=x0&&s<x0+w)?[.3,[255,246,204]]:0;}); /* three sunbeams slant down from the upper left */
+  /* back canopy: darker clumps along the top, no outline */
+  const Bk=new Map();for(let q=0;q<26;q++){const x=ix(-.4+q*.07)+Math.round(hsh(q*2.1)*4),y=-36-Math.round(hsh(q*5.3)*6);bgClump(Bk,x,y,6+Math.round(hsh(q)*3),['#3f9a35','#2f7a2a','#1d5c2e','#174a26','#123d22'],q);}for(let i=0;i<nx;i++)for(let j=-A;j<-41;j++)Bk.set(i+','+j,(i+j)&1?'#123d22':'#174a26');bgLay(g,A,Bk);
+  /* trunks: bark lit from the left with grain streaks and knots, roots flaring below the line */
+  const Tr=new Map(),trunk=(a,b,lit)=>{for(let j=-A;j<B;j++){const fl=j>20?Math.round((j-20)*.25):0,a2=a-fl,b2=b+fl,w=b2-a2;for(let i=a2;i<=b2;i++){const p=lit?(i-a2)/w:1-(i-a2)/w;let col=p<.15?'#9a6a3e':p<.42?'#7d5230':p<.75?'#5a3920':'#3e2614';if(hsh(i*7.3+Math.floor((j+hsh(i)*40)/7)*3.1)<.2)col=p<.42?'#5a3920':'#2e1c10';Tr.set(i+','+j,col);}}};
+  trunk(ix(-.12),L1,1);trunk(R0,ix(1.12),0);
+  for(const[x,y]of[[L1-5,-20],[L1-3,4],[R0+5,-30],[R0+4,-6]]){for(const[a,b]of[[-1,0],[0,0],[1,0],[-1,1],[0,1],[1,1]])Tr.set((x+a)+','+(y+b),'#2e1c10');Tr.set((x-1)+','+(y-1),'#9a6a3e');Tr.set(x+','+(y-1),'#9a6a3e');} /* knots */
+  const br=(x0,y0,x1,y1,w0,w1)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0));for(let s=0;s<=n;s++){const f=s/n,x=x0+(x1-x0)*f,y=y0+(y1-y0)*f,w=w0+(w1-w0)*f;for(let q=-w/2;q<=w/2;q+=.5)Tr.set(Math.round(x)+','+Math.round(y+q),q<-w/4?'#9a6a3e':q<w/4?'#7d5230':'#5a3920');}};
+  br(L1,-30,ix(.24),-35,4,1.5);br(R0,-27,ix(.8),-33,4,1.5);br(R0,-40,ix(.7),-44,3,1);
+  bgLay(g,A,Tr,'#1e140c');
+  /* front canopy clumps hanging lower at the sides */
+  const Fc=new Map();for(const[f,y,r]of[[-.04,-31,6],[.07,-34,5],[.17,-37,5],[.28,-38,4],[.9,-30,6],[.8,-34,5],[.69,-37,4],[.98,-24,5],[0,-25,4],[.4,-40,4],[.58,-40,4]])bgClump(Fc,ix(f),y,r,LV,f*9);bgLay(g,A,Fc,'#123d22');
+  /* the deck on the left tree and its braces, the cabin, the roof and its pennant, the ladder */
+  const S=new Map(),dk=-9,c0=ix(.07),c1=ix(.27),d1=ix(.34);
+  for(const[x0,y0,x1,y1]of[[L1,-1,ix(.2),dk+1],[L1,3,ix(.12),dk+1]]){const n=Math.max(x1-x0,y0-y1);for(let s=0;s<=n;s++){const x=Math.round(x0+(x1-x0)*s/n),y=Math.round(y0+(y1-y0)*s/n);S.set(x+','+y,'#5a3920');S.set((x+1)+','+y,'#7d5230');}}
+  for(let i=L1-1;i<=d1;i++){S.set(i+','+dk,(i-L1)%3===2?'#8a5a2e':'#c48a52');S.set(i+','+(dk+1),'#8a5a2e');}
+  for(let i=c0;i<=c1;i++)for(let j=dk-10;j<dk;j++){const p=(i-c0)/(c1-c0),seam=(dk-j)%2===0;S.set(i+','+j,i===c0||i===c1?'#5a3920':seam?(p<.5?'#8a5a2e':'#6e4420'):p<.3?'#c48a52':p<.7?'#a9713a':'#8a5a2e');}
+  {const wx=c0+5,wy=dk-6;for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const r=Math.hypot(a,b);if(r>2.5)continue;S.set((wx+a)+','+(wy+b),r>1.6?'#3e2614':(a===0||b===0)?'#5a3920':(a<0&&b<0)?'#fff6b8':fr?'#ffc61a':'#ffd43b');}}
+  {const dx=c1-5;for(let i=dx;i<dx+4;i++)for(let j=dk-7;j<dk;j++)S.set(i+','+j,i===dx||i===dx+3||j===dk-7?'#3e2614':(i-dx)%2?'#6e4420':'#8a5a2e');S.set((dx+2)+','+(dk-4),'#ffd43b');}
+  {const rl=c0-2,rr2=c1+2,mid=(rl+rr2)/2,hw=(rr2-rl)/2;for(let i=rl;i<=rr2;i++){const top=dk-11-Math.round((hw-Math.abs(i-mid))*.7);for(let j=top;j<=dk-10;j++){const row=j-top,lft=i<mid;S.set(i+','+j,row===0?'#5a3920':(row+((i+(row>>1))%3===0?1:0))%2===0?(lft?'#d9483b':'#8a1c22'):lft?'#b3262b':'#8a1c22');}}
+   const px=Math.round(mid),pt=dk-12-Math.round(hw*.7);for(let j=pt-4;j<pt;j++)S.set(px+','+j,'#5a3920');for(const[a,b]of fr?[[1,-4],[2,-4],[3,-4],[1,-3],[2,-3],[1,-2]]:[[1,-4],[2,-4],[3,-3],[1,-3],[2,-3],[1,-2]])S.set((px+a)+','+(pt+b),a===1?'#4cc9f0':'#ffd43b');}
+  const Rp=new Map();{const lx=ix(.15);for(let j=dk+2;j<36;j++){Rp.set(lx+','+j,'#a8865a');Rp.set((lx+3)+','+j,'#a8865a');if(j%3===0){Rp.set((lx+1)+','+j,'#6e4420');Rp.set((lx+2)+','+j,'#6e4420');}}}
+  /* the lookout on the right tree: a deck, railing posts and rope, a birdhouse on the trunk */
+  const lk=-14,l0=ix(.68);for(let i=l0;i<=R0+1;i++){S.set(i+','+lk,(i-l0)%3===2?'#8a5a2e':'#c48a52');S.set(i+','+(lk+1),'#8a5a2e');if((i-l0)%5===0)for(let j=lk-4;j<lk;j++)Rp.set(i+','+j,j===lk-4?'#a8865a':'#6e4420');else{Rp.set(i+','+(lk-4),'#c9a46a');Rp.set(i+','+(lk-3),'#6e4420');}}
+  for(let s=0;s<=6;s++){S.set((R0-s)+','+(lk+2+s),'#5a3920');}
+  {const bx=R0-6,by=-27;for(let i=bx;i<bx+8;i++)for(let j=by;j<by+7;j++)S.set(i+','+j,i>=bx+6?'#8a5a2e':j===by+6?'#a9713a':'#c48a52');for(let i=bx-1;i<bx+9;i++)S.set(i+','+(by-1),i<bx+4?'#d9483b':'#b3262b');for(let i=bx;i<bx+8;i++)S.set(i+','+(by-2),i<bx+4?'#b3262b':'#8a1c22');for(let i=bx+2;i<bx+6;i++)S.set(i+','+(by-3),i<bx+4?'#b3262b':'#8a1c22');for(const[a,b]of[[3,2],[4,2],[3,3],[4,3],[3,4],[4,4]])S.set((bx+a)+','+(by+b),'#1e140c');S.set((bx+3)+','+(by+6),'#5a3920');S.set((bx+4)+','+(by+6),'#5a3920');S.set((bx+3)+','+(by+7),'#5a3920');} /* a birdhouse: plank box, a red roof, a round hole, a perch */
+  /* the rope bridge: a sagging deck of planks, a hand rope above it, ties every third plank, two lanterns */
+  const sg=4+fr,yb=f=>Math.round(dk+(lk-dk)*f+sg*4*f*(1-f)),n=l0-d1;for(let s=0;s<=n;s++){const f=s/n,i=d1+s,y=yb(f),yr=Math.round(dk-5+(lk-dk)*f+(sg-1)*4*f*(1-f));S.set(i+','+y,s%2?'#8a5a2e':'#a9713a');S.set(i+','+(y+1),'#6e4420');Rp.set(i+','+yr,'#c9a46a');Rp.set(i+','+(yr+1),Rp.get(i+','+(yr+1))||'#6e4420');if(s%3===0)for(let j=yr+2;j<y;j++)Rp.set(i+','+j,'#8a6a3a');}
+  const Ln=new Map();for(const f of[.33,.67]){const i=d1+Math.round(n*f),yr=Math.round(dk-5+(lk-dk)*f+(sg-1)*4*f*(1-f));for(let j=yr+1;j<yr+6;j++)for(let a=-1;a<=1;a++)Rp.delete((i+a)+','+j);Ln.set(i+','+(yr+1),'#3e2614');for(let a=-1;a<=1;a++){Ln.set((i+a)+','+(yr+2),'#3e2614');for(const b of[3,4])Ln.set((i+a)+','+(yr+b),a===0?(fr?'#fff6b8':'#ffd43b'):a<0?'#ffd43b':'#fb8500');Ln.set((i+a)+','+(yr+5),'#3e2614');}}
+  bgLay(g,A,S,'#1e140c');bgLay(g,A,Rp);bgLay(g,A,Ln,'#1e140c');
+  /* ferns at the foot of the trees */
+  const Fe=new Map();for(const x of[ix(.02),ix(.11),ix(.9),ix(.99)]){for(let k=0;k<5;k++){const an=-2.6+k*.55;for(let q=0;q<6;q++){const i=Math.round(x+Math.cos(an)*q*1.2),j=Math.round(34+Math.sin(an)*q+q*q*.08);Fe.set(i+','+j,q>3?'#8fdc6a':q>1?'#5fb84a':'#3f9a35');}}}bgLay(g,A,Fe,'#123d22');});
+ /* live: the birdhouse lorikeet pops out, a lorikeet flies across, leaves fall, fireflies */
+ const{ix}=G,bx=ix(.95)-5,LK2={k:'#1e140c',b:'#3a6ff0',B:'#2a4fb8',g:'#3fb84a',G:'#2a8a35',o:'#fb8500',r:'#e63946',y:'#ffd43b'};
+ if(!RMO&&(T%6)<2.2)bgSp(c,G,bx-1,-26,['..kkk.','.kbbbk','rrbkBk','.kooyk','..kgk.'],LK2); /* its head out of the hole: blue head, red bill, orange chest, green collar */
+ if(!RMO){const q=(T%11)/4;if(q<1){const x=ix(-.1+q*1.2),y=-33+Math.round(Math.sin(q*Math.PI*3)*2),fl=Math.floor(T*8)%2;bgSp(c,G,x,y,fl?['..kk....','.kggk.kk','kgGGggbo','.kryyk..','..kk....']:['........','.kkkkkkk','kgGGggbo','kGgyyk..','.kk.....'],LK2);}
+  for(let f=0;f<4;f++){const p=((T*.09+hsh(f*3.3))%1),x=ix(.12+hsh(f*7.1)*.76)+Math.round(Math.sin(T*1.6+f*2)*2),y=Math.round(-32+p*40),cl=f%2?'#8fdc6a':'#5fb84a';bgPx(c,G,x,y,cl);bgPx(c,G,x+(Math.floor(T*3+f)%2?1:-1),y,f%2?'#5fb84a':'#3f9a35');}
+  for(let f=0;f<7;f++){if((Math.floor(T*2.2)+f)%3===0)continue;bgPx(c,G,ix(.08+hsh(f*5.7)*.84)+Math.round(Math.sin(T*.7+f)*2),-4-Math.round(hsh(f*2.9)*20+Math.cos(T*.5+f)*2),'#e9ffb0');}}};
+/* Thunderhead (Supercell): a green-tinged supercell over a prairie: the anvil spread across the top, the striated mothership tower in stacked plates that turn (four cached frames), a lowered wall cloud,
+   a rain shaft on the right, a farmhouse with a lit window and a windmill on the horizon. Live: the windmill turns, rain falls, scud drifts in, and lightning forks down every 2.6 s with a dithered flash */
+BGF.thunder=(c,W,H,t,ly,u)=>{const T=RMO?0:t,fr=RMO?0:Math.floor(T*2)%4,hz=-3,cb=-20;
+ const G=bgCel(c,'thunder',W,H,ly,u,fr,(g,o)=>{const{nx,A,B,ix}=o,m=ix(.5);
+  bgSky(g,nx,A,B,[[-70,'#0f1a1e'],[-46,'#1b2a30'],[cb,'#2f4a4a'],[-13,'#4e6e62'],[-6,'#9fb27e'],[hz,'#d6cf8e'],[hz+1,'#4a5a2a'],[30,'#2f3a1c'],[70,'#1a2010']]);
+  /* the anvil overhead, its lit underside edge */
+  const C=new Map(),CL=['#c4cec9','#9aaaa6','#76888a','#56686c','#3d4e54','#283840','#1a262c'];
+  for(let i=0;i<nx;i++){const e=-47+Math.round(Math.sin(i*.21)*1.2+hsh(i)*1.4);for(let j=-A;j<=e;j++)C.set(i+','+j,j===e?CL[5]:j===e-1?CL[2]:j===e-2?CL[3]:((i+j)&1?CL[4]:CL[5]));}
+  /* the mothership: plates stacked into a bell, each bowed down at its ends like a turning disc, lit on the left and on its top, dark in the gap under it; the texture turns with the frame */
+  const plate=(y0,hw,sh)=>{for(let i=Math.round(m-hw-3);i<=Math.round(m+hw+3);i++){const dx=(i-m)/hw,end=Math.abs(dx);if(end>1.04)continue;const bow=Math.round(dx*dx*2.4),rows=end>.9?3:4,top=y0+bow+(end>.9?1:0);
+    for(let r=0;r<rows;r++){const j=top+r,tx=hsh(Math.floor((i+fr*sh*2)/4)*2.3+y0*7+r)<.35;let k=r===0?(dx<-.2?0:1):r===rows-1?5:(tx?3:2);if(dx>.45&&k<5)k++;if(dx>.8&&k<5)k++;C.set(i+','+j,CL[Math.min(6,k)]);}}};
+  [[-45,17,1],[-41,22,-1],[-37,27,1],[-33,32,-1],[-29,37,1],[-25,42,-1]].forEach(([y,hw,s])=>plate(y,hw,s));
+  /* the flat base right across, ragged underneath, and the wall cloud lowered under the tower */
+  for(let i=0;i<nx;i++){const b=cb+Math.round(Math.sin(i*.37)*.7+hsh(i*5.1)*1.3);for(let j=cb-3;j<=b;j++)if(!C.has(i+','+j))C.set(i+','+j,j===b?CL[6]:j===cb-3?CL[3]:CL[4]);}
+  const wl=ix(.34),wr=ix(.66);for(let i=wl;i<=wr;i++){const p=(i-wl)/(wr-wl),b=cb+Math.round(Math.sin(p*Math.PI)*6+hsh(i*3.1)*1.4);for(let j=cb;j<=b;j++)C.set(i+','+j,j===b?CL[6]:(j-cb+((i+fr)>>1))%3===0?CL[4]:CL[5]);}
+  bgLay(g,A,C);
+  /* the rain curtain on the right: a grey shaft, denser in the middle, streaked */
+  const Rn=new Map(),r0=ix(.7);for(let i=r0;i<ix(1.3);i++)for(let j=cb+1;j<=hz;j++){const p=(i-r0+Math.round((j-cb)*.4))/8,d=Math.min(1,p)*(j>hz-3?.75:1),bay=BY4[(i&3)*4+(j&3)]/16;if(bay<d*.92)Rn.set(i+','+j,((i-Math.round(j*.4)+fr)%3===0)?'#7f979f':(bay<d*.5?'#4e6268':'#5a7078'));}bgLay(g,A,Rn);
+  /* the horizon: fields in rows, fence posts, a farmhouse with a lit window, a windmill tower (its blades turn live) */
+  const Gd=new Map();for(let i=0;i<nx;i++)for(let j=hz+1;j<hz+5;j++)Gd.set(i+','+j,(j-hz)%2?'#5a6a30':'#4a5a2a');
+  for(let i=0;i<nx;i++)Gd.set(i+','+hz,(i&1)?'#6a7a3a':'#5a6a30');
+  for(let i=ix(-.4);i<ix(1.4);i+=4){Gd.set(i+','+(hz-1),'#2a2418');Gd.set(i+','+(hz-2),'#2a2418');}for(let i=ix(-.4);i<ix(1.4);i++)if(!Gd.has(i+','+(hz-1)))Gd.set(i+','+(hz-1),(i&1)?'#6a5a3a':'#4a3e2a');
+  {const f0=ix(.05);for(let i=f0;i<f0+10;i++)for(let j=hz-6;j<=hz;j++)Gd.set(i+','+j,i===f0+9?'#5a2a20':i===f0?'#a8563c':(j%2?'#8a4a34':'#7a3e2c'));for(let i=f0-1;i<f0+11;i++){const tp=hz-7-Math.min(i-(f0-1),f0+10-i);for(let j=tp;j<=hz-7;j++)Gd.set(i+','+j,i<f0+5?'#4a3a40':'#33282e');}
+   for(const[a,b]of[[3,-3],[4,-3],[3,-2],[4,-2]])Gd.set((f0+a)+','+(hz+b),fr%2?'#ffe08a':'#ffd43b');for(const b of[-2,-1,0])Gd.set((f0+7)+','+(hz+b),'#2a1a14');}
+  {const wx=ix(.88);for(let j=hz-13;j<=hz;j++){const w=Math.round((j-(hz-13))*.25);Gd.set((wx-w)+','+j,'#4a4a52');Gd.set((wx+w)+','+j,'#33333a');if(j%3===0)for(let i=wx-w+1;i<wx+w;i++)Gd.set(i+','+j,'#3e3e46');}for(let i=1;i<4;i++)Gd.set((wx+i)+','+(hz-14),'#5a5a62');Gd.set((wx+4)+','+(hz-15),'#8a8a90');Gd.set((wx+4)+','+(hz-14),'#8a8a90');Gd.set((wx+4)+','+(hz-13),'#8a8a90');}
+  bgLay(g,A,Gd,'#141a10');});
+ if(RMO)return;const{ix}=G,wx=ix(.88),bl=Math.floor(T*6)%4;
+ /* windmill blades: four arms that step round its hub */
+ {const D=[[[0,-1],[0,-2],[0,-3],[0,1],[0,2],[0,3],[-1,0],[-2,0],[-3,0],[1,0],[2,0],[3,0]],[[1,-1],[2,-2],[3,-3],[-1,1],[-2,2],[-3,3],[-1,-1],[-2,-2],[-3,-3],[1,1],[2,2],[3,3]]][bl%2];for(const[a,b]of D)bgPx(c,G,wx+a,hz-14+b,'#2a2a30');for(const[a,b]of D)if(Math.abs(a)+Math.abs(b)>1)bgPx(c,G,wx+a+(b?0:0),hz-14+b-(a?0:0),'#d6d2dc');bgPx(c,G,wx,hz-14,'#5a5a62');}
+ /* rain streaks in the curtain, scud drifting in under the base towards the tower */
+ for(let k=0;k<30;k++){const p=((T*1.8+hsh(k*7.7))%1),x=ix(.76+hsh(k*3.1)*.45)+Math.round(p*3),y=cb+1+Math.round(p*(hz-cb-1));bgPx(c,G,x,y,'#c4d8de');}
+ for(let k=0;k<5;k++){const p=((T*.05+hsh(k*2.7))%1),sd=k%2?1:-1,x=Math.round(ix(.5)+sd*(1-p)*(ix(.9)-ix(.5))),y=cb+2+(k%3);for(let a=0;a<5;a++)bgPx(c,G,x+a,y-(a>0&&a<4?1:0),a===0||a===4?'#3d4e54':'#56686c');}
+ /* lightning: a fork from the wall cloud to the ground, two flashes, the glow over the sky above the horizon */
+ const n=Math.floor(T/2.6),q=T%2.6;if(q<.36){const x0=ix(.36+hsh(n*3.7)*.28),fl=q<.08||(q>.16&&q<.24),M=[],j0=cb+3;let x=x0;for(let j=j0;j<=hz;j++){x+=Math.round((hsh(n*9.1+j*1.3)-.5)*2.2);M.push([x,j]);if(j===j0+4&&hsh(n*2.2)<.7){let x2=x;const d=hsh(n*5.5)<.5?1:-1;for(let k=1;k<7;k++){x2+=d*(hsh(n+k)<.6?1:0);M.push([x2,j+k]);}}}
+  if(fl){c.fillStyle='#e8f6ff2e';c.fillRect(-W,-400,3*W,G.L0+(hz+1)*G.Q+400);}if(fl||q<.3){for(const[a,b]of M){bgPx(c,G,a-1,b,'#6fc8ff');bgPx(c,G,a+1,b,'#6fc8ff');}for(const[a,b]of M)bgPx(c,G,a,b,'#ffffff');}}};
+/* Babylon (Hanging Gardens): a stepped ziggurat of sandstone terraces with blue glazed bands and gold rosettes, gardens on every terrace (hedges, flowers, palms, cypresses), vines and bougainvillea hanging over each face,
+   two waterfalls pouring tier to tier into pools (three cached frames), a shrine on top, blue-glazed gate towers with gold lions at the sides, a low sun in a dusk sky. Live: doves circle, the sun's rim shimmers */
+BGF.babylon=(c,W,H,t,ly,u)=>{const T=RMO?0:t,fr=RMO?0:Math.floor(T*6)%3;
+ const G=bgCel(c,'babylon',W,H,ly,u,fr,(g,o)=>{const{nx,A,B,ix}=o;
+  bgSky(g,nx,A,B,[[-70,'#2e1a4a'],[-44,'#5a2e6b'],[-30,'#b8506a'],[-16,'#f08a5a'],[-4,'#ffd08a'],[2,'#e0a860'],[40,'#8a5a30'],[70,'#4a2e1a']]);
+  const Sn=new Map(),sx=ix(.8),sy=-31;for(let a=-7;a<=7;a++)for(let b=-7;b<=7;b++){const r=Math.hypot(a,b);if(r>7.2)continue;Sn.set((sx+a)+','+(sy+b),r>6?((a+b)&1?'#ffd43b':'#ffb84a'):r>4.5?'#ffe08a':'#fff6d0');}bgLay(g,A,Sn);
+  /* gate towers at the sides: blue glazed brick, crenellations, gold lions in two rows */
+  const Gt=new Map(),lion=['..yy.....','.yYyyyyy.','yYy.yyyyy','..yyyyyYy','..y.y..y.'];
+  const tower=(a,b)=>{for(let i=a;i<=b;i++)for(let j=-30;j<60;j++){const p=(i-a)/(b-a),row=j+30;let col=(row%3===0)?'#173a80':p<.2?'#3f7ae0':p<.7?'#2a5bb8':'#1f4fa8';if(row%3!==0&&(i+(Math.floor(row/3)%2)*2)%4===0)col='#173a80';Gt.set(i+','+j,col);}
+   for(let i=a;i<=b;i++)if((i-a)%4<2)for(let j=-33;j<-30;j++)Gt.set(i+','+j,(i-a)%4===0?'#3f7ae0':'#2a5bb8');
+   for(const ly2 of[-24,-12])lion.forEach((r,y)=>{for(let x=0;x<9;x++)if(r[x]!=='.')Gt.set((Math.round((a+b)/2)-4+x)+','+(ly2+y),r[x]==='Y'?'#b87400':'#ffd43b');});};
+  tower(ix(-.16),ix(.0));tower(ix(1),ix(1.16));bgLay(g,A,Gt,'#0e1f4a');
+  /* the terraces, widest at the bottom: a lit top course, sandstone courses with staggered joints, a glazed band with gold rosettes, arched openings on the lower two */
+  const TE=[[-6,.04,.96],[-14,.15,.85],[-22,.27,.73],[-30,.38,.62]],St=new Map();
+  TE.forEach(([top,a,b],k)=>{const i0=ix(a),i1=ix(b),bot=k?TE[k-1][0]:40;for(let i=i0;i<=i1;i++)for(let j=top;j<bot;j++){const r=j-top,p=(i-i0)/(i1-i0);let col=r===0?'#f0cd82':r===1?'#d9a35a':(r===3||r===4)?((i-i0)%6===3&&r===3?'#ffd43b':(i-i0)%6===3?'#b87400':r===3?'#2a5bb8':'#1f4fa8'):((r%2===0)||((i+(r>>1)*3)%6===0))?'#a8742e':p<.15?'#e6b46a':'#d9a35a';if(i===i0||i===i1)col='#8a5a20';St.set(i+','+j,col);}
+   if(k<2)for(let a2=i0+6;a2<i1-6;a2+=9){const ah=k?4:5;for(let x=0;x<4;x++)for(let y=0;y<ah;y++){if(y===0&&(x===0||x===3))continue;St.set((a2+x)+','+(bot-ah+y-(k?0:-1)),y===0||x===0?'#3a2010':'#5a3220');}}});
+  /* the shrine on top: a glazed cella with gold trim and a doorway, a stepped crown */
+  {const s0=ix(.45),s1=ix(.55);for(let i=s0;i<=s1;i++)for(let j=-37;j<-30;j++)St.set(i+','+j,j===-37?'#ffd43b':i===s0||i===s1?'#173a80':(i-s0)%3===0?'#1f4fa8':'#2a5bb8');for(let i=s0+3;i<=s1-3;i++)for(let j=-34;j<-30;j++)St.set(i+','+j,j===-34?'#ffd43b':'#3a2010');for(let w=0;w<3;w++)for(let i=s0+1+w*2;i<=s1-1-w*2;i++)St.set(i+','+(-38-w),w===2?'#ffd43b':'#b87400');}
+  bgLay(g,A,St,'#4a2a10');
+  /* gardens on each terrace: hedges with flowers, palms near the ends, two cypresses by the shrine */
+  const Gn=new Map(),Pm=new Map(),FL=['#ff4d8d','#ffffff','#ffd43b','#e63946','#b388eb'];
+  TE.forEach(([top,a,b],k)=>{const i0=ix(a)+1,i1=ix(b)-1;for(let i=i0;i<=i1;i++){if(k===3&&i>=ix(.44)&&i<=ix(.56))continue;const hh=1+(hsh(i*2.7+k)<.45?1:0);for(let j=1;j<=hh;j++)Gn.set(i+','+(top-j),j===hh?(hsh(i*4.1+k)<.3?'#8fdc6a':'#5fb84a'):'#2f7a2a');if(hsh(i*5.9+k*3)<.16)Gn.set(i+','+(top-hh),FL[Math.floor(hsh(i*1.3+k)*5)]);}
+   if(k<3)for(const x of[i0+3,i1-3]){for(let j=2;j<10;j++)Pm.set((x+(j>6?1:0))+','+(top-j),j%3===0?'#6e4420':'#a9713a');const cx=x+1,cy=top-10;for(const[dx,dy]of[[-4,1],[-3,0],[-2,-1],[-1,-1],[0,-2],[1,-1],[2,-1],[3,0],[4,1],[-3,1],[3,1],[-1,0],[1,0],[0,-1],[-5,2],[5,2],[0,0]])Pm.set((cx+dx)+','+(cy+dy),dy<0?'#8fdc6a':dy===0?'#5fb84a':'#3f9a35');Pm.set(cx+','+(cy+1),'#7a3e1a');}});
+  for(const x of[ix(.415),ix(.585)])for(let j=1;j<12;j++){const w=j<2||j>9?0:1;for(let a=-w;a<=w;a++)Pm.set((x+a)+','+(-30-j),a<0?'#3f9a35':a>0?'#1d5c2e':'#2f7a2a');}
+  bgLay(g,A,Gn);bgLay(g,A,Pm,'#123d22');
+  /* vines and bougainvillea hanging over each face, two waterfalls from the shrine down every tier into pools */
+  const Vn=new Map();TE.forEach(([top,a,b],k)=>{const i0=ix(a),i1=ix(b),bot=k?TE[k-1][0]:6;for(let i=i0;i<=i1;i++){if(hsh(i*3.3+k*11)>.17)continue;const len=2+Math.round(hsh(i*1.9+k)*(bot-top-4)*.7);for(let j=0;j<len;j++){Vn.set((i+(j>2&&(j>>1)%2?1:0))+','+(top+j),j%3===2?'#5fb84a':'#2f7a2a');if(j%4===3&&hsh(i+j)<.6)Vn.set((i+1)+','+(top+j),'#ff4d8d');}}});bgLay(g,A,Vn);
+  const Wf=new Map();for(const f of[.43,.57])for(let j=-30;j<10;j++){const i=ix(f)-1,lip=TE.some(([top])=>j===top);for(let a=0;a<3;a++){const v=((j-fr*2+a*2)%6+6)%6;Wf.set((i+a)+','+j,lip?(a===1?'#ffffff':'#a9e6f7'):a===0?(v<2?'#ffffff':'#a9e6f7'):a===1?(v<3?'#ffffff':'#a9e6f7'):(v<1?'#a9e6f7':v<4?'#4cc9f0':'#2a8ac0'));}}
+  for(const[top]of TE.slice(0,3))for(const f of[.43,.57]){const i=ix(f);for(const a2 of[-3,3])Wf.set((i+a2)+','+(top-1),(a2+fr)%2?'#a9e6f7':'#ffffff');} /* a splash where each fall lands */
+  bgLay(g,A,Wf,'#0e3a5a');});
+ if(RMO)return;const{ix}=G;
+ /* doves circling in front of the sun, the sun's rim shimmering */
+ for(let k=0;k<2;k++){const a=T*.6+k*Math.PI,x=ix(.47)+Math.round(Math.cos(a)*16),y=-41+Math.round(Math.sin(a)*3),fl=(Math.floor(T*7)+k)%2,d=Math.sin(a)>0;bgSp(c,G,x,y,fl?['k...k','wk.kw','.www.','..k..']:['.....','kwwwk','.www.','..k..'].map(r=>r),{k:'#3a2a40',w:'#ffffff'},d);}
+ for(let k=0;k<6;k++){const an=k*Math.PI/3+T*.4,x=ix(.8)+Math.round(Math.cos(an)*8),y=-31+Math.round(Math.sin(an)*8);if((Math.floor(T*5)+k)%2)bgPx(c,G,x,y,'#ffe08a');}};
+/* v1.176 the Fusion II jar skins (Gilded from Golden Age, Event Horizon from Singularity, Monolith from Stonehenge): pixel bands on the charm grid (jsQ, 3 px on a phone, the fruit's own pixels), two cells wider than the frame
+   on the top and sides so they read as built frames, never thin lines. jsG gives the band's box (rounded like the frame), jsB walks its cells: d = cells in from the outer edge, s = the side (0 top, 1 right, 2 bottom, 3 left),
+   a = cells along that side, D = the band's depth on that side. JSK draws the band in place of the smooth frame (cached), JSI the inside, JSL the live parts and the pieces on the frame (crest, rosettes, lintel). Nothing reaches more than 5 cells past the frame */
+const jsQ=w=>Math.max(2,Math.round(w/130)),
+ jsG=(x,y,w,h,Q)=>{const X=x-2*Q,Y=y-2*Q;return{X,Y,nx:Math.round((w+4*Q)/Q),ny:Math.round((h+3*Q)/Q),R:14/Q+2};},
+ jsB=(g,x,y,w,h,L,Rw,line,bot,Q,fn)=>{const{X,Y,nx,ny,R}=jsG(x,y,w,h,Q);for(let jj=0;jj<ny;jj++)for(let i=0;i<nx;i++){const cx=X+i*Q+Q/2,cy=Y+jj*Q+Q/2;if(cx>L&&cx<Rw&&cy>line&&cy<bot)continue;
+  const qx=Math.abs(i+.5-nx/2)-nx/2+R,qy=Math.abs(jj+.5-ny/2)-ny/2+R;if(qx>0&&qy>0&&Math.hypot(qx,qy)>R)continue; /* the rounded corners */
+  const dl=i,dr=nx-1-i,dt=jj,db=ny-1-jj,m=Math.min(dl,dr,dt,db),s=m===dt?0:m===db?2:m===dl?3:1,D=s===0?Math.round((line-Y)/Q):s===2?Math.round((Y+ny*Q-bot)/Q):Math.round((L-X)/Q),a=s===0||s===2?i:jj,col=fn(i,jj,m,s,a,D,nx,ny);if(col){g.fillStyle=col;g.fillRect(X+i*Q,Y+jj*Q,Q,Q);}}},
+ jsM=(g,X,Y,Q,rows,pal)=>rows.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]!=='.'){g.fillStyle=pal[r[i]];g.fillRect(X+i*Q,Y+j*Q,Q,Q);}}), /* a drawn sprite of cells */
+ jsP=(x,y,w,h,Q)=>{const{X,Y,nx,ny}=jsG(x,y,w,h,Q),W=nx*Q,H=ny*Q,P=2*(W+H);return[P,(d,o)=>{d=((d%P)+P)%P;return d<W?[X+d,Y+o]:d<W+H?[X+W-o-Q,Y+d-W]:d<2*W+H?[X+W-(d-W-H),Y+H-o-Q]:[X+o,Y+H-(d-2*W-H)];}];}, /* the point d along the band, o in from its edge */
+ JSK={},JSI={},JSL={};
+/* Gilded: gold leaf in five shades: a dark outline, a lit bevel, egg and dart along the top, bead and reel down the sides, a dark lip on the glass. On the frame: a gold shell crest with a ruby on the top centre,
+   a rosette with a ruby on each corner. Live: a glint runs round the bevel, the rosettes and the crest twinkle in turn, gold leaf flakes drift down inside */
+const GD=['#5c3d0e','#a87318','#d9a536','#f5d77a','#fff4c2'],GDP={k:'#3d2400',d:GD[0],m:GD[1],g:GD[2],l:GD[3],w:GD[4],r:'#e63946',R:'#a3202c',p:'#ff8fab'},
+ GCR=['....kkkkk....','..kkwlglgkk..','.kwlkgkgkmmk.','kwlgkgrgkgmdk','kmllgrpRgmmdk','kkkkkkkkkkkkk'], /* the shell crest: ribs fanning out of a ruby, lit on the left */
+ GRS=['..kkk..','.kwlgk.','kwlrgmk','klrpRmk','kgmRmdk','.kmmdk.','..kkk..']; /* a corner rosette */
+JSK.gild=(c,x,y,w,h,L,Rw,line,bot,t)=>{const Q=jsQ(w);jaCache(c,'gild',x-2*Q,y-2*Q,w+4*Q,h+4*Q,g=>{jsB(g,x,y,w,h,L,Rw,line,bot,Q,(i,jj,d,s,a,D)=>{const lit=s===0||s===3;
+  if(d===0)return GD[0];if(d===D-1)return GD[0];if(d===1)return lit?GD[4]:GD[2];
+  if(s===0){const p=a%4;return d===2?(p===0?GD[1]:p===2?GD[4]:GD[3]):(p===0?GD[0]:p===2?GD[3]:GD[2]);} /* egg and dart */
+  const p=a%4;return p===0?GD[1]:p===2?(lit?GD[4]:GD[3]):(lit?GD[3]:GD[2]);});});}; /* bead and reel */
+JSI.gild=(c,L,Rw,line,bot,t)=>{if(RMO)return;const Q=jsQ(Rw-L+12),w=Rw-L,h=bot-line;for(let k=0;k<10;k++){const p=((t*.06+hsh(k*3.1))%1),x=L+Math.round((hsh(k*7.7)*w*.9+w*.05+Math.sin(t*1.3+k)*Q*4)/Q)*Q,y=line+Math.round(p*h*.95/Q)*Q,fl=Math.floor(t*4+k)%3;c.fillStyle=fl?GD[2]:GD[3];c.fillRect(x,y,Q*(fl===1?2:1),Q);if(fl===2){c.fillStyle=GD[4];c.fillRect(x,y-Q,Q,Q);}}};
+JSL.gild=(c,x,y,w,h,L,Rw,line,bot,t)=>{const Q=jsQ(w),T=RMO?0:t,{X,Y,nx,ny}=jsG(x,y,w,h,Q),cn=[[X-Q,Y-Q],[X+(nx-6)*Q,Y-Q],[X+(nx-6)*Q,Y+(ny-6)*Q],[X-Q,Y+(ny-6)*Q]],cx=X+Math.floor((nx-13)/2)*Q,cy0=Y-3*Q;
+ jaCache(c,'gildo',X-2*Q,Y-4*Q,(nx+4)*Q,(ny+6)*Q,g=>{jsM(g,cx,cy0,Q,GCR,GDP);for(const[a,b]of cn)jsM(g,a,b,Q,GRS,GDP);});
+ if(RMO)return;const[P,pos]=jsP(x,y,w,h,Q),g0=(T*150)%(P*1.5);
+ if(g0<P)for(let k=0;k<4;k++){const[px,py]=pos(g0-k*Q,Q);c.fillStyle=k?GD[4]:'#ffffff';c.fillRect(Math.round(px/Q)*Q,Math.round(py/Q)*Q,Q,Q);}
+ const k=Math.floor(T*1.5)%5,ph=(T*1.5)%1;if(ph<.5){const X2=k<4?cn[k][0]+3*Q:cx+6*Q,Y2=k<4?cn[k][1]+3*Q:cy0+Q,r=ph<.25?2:1;c.fillStyle='#ffffff';c.fillRect(X2-r*Q,Y2,Q*(2*r+1),Q);c.fillRect(X2,Y2-r*Q,Q,Q*(2*r+1));}};
+/* Event Horizon: a black band with a faint starfield, a violet rim outside and a violet glow on the glass (cached), a dithered violet halo just outside it (lensing). Live: the accretion disc, hot matter in white, gold,
+   orange, red and violet streaming round the band clockwise with trails, a dimmer, slower stream in the halo, the inner ring flickering between two violets; inside, a dark violet void where faint stars spiral in and wink out */
+const EHC=['#ffffff','#ffd43b','#fb8500','#e63946','#b388eb'];
+JSK.void=(c,x,y,w,h,L,Rw,line,bot,t)=>{const Q=jsQ(w);jaCache(c,'void',x-4*Q,y-4*Q,w+8*Q,h+7*Q,g=>{const{X,Y,nx,ny,R}=jsG(x,y,w,h,Q);
+  for(let jj=-2;jj<ny+2;jj++)for(let i=-2;i<nx+2;i++){const qx=Math.abs(i+.5-nx/2)-nx/2+R,qy=Math.abs(jj+.5-ny/2)-ny/2+R,sd=Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-R,e=Math.ceil(sd);if(e<1||e>2)continue;if(e===1||(i+jj)%2===0){g.fillStyle=e===1?'#4a1f8acc':'#7b3fe466';g.fillRect(X+i*Q,Y+jj*Q,Q,Q);}}
+  jsB(g,x,y,w,h,L,Rw,line,bot,Q,(i,jj,d,s,a,D)=>d===D-1?'#4a1f8a':d===0?'#2a1048':hsh(i*13.1+jj*7.3)<.07?(hsh(i+jj)<.5?'#8a7fb0':'#ffffff'):'#0a0612');});};
+JSL.void=(c,x,y,w,h,L,Rw,line,bot,t)=>{const Q=jsQ(w),T=RMO?0:t,[P,pos]=jsP(x,y,w,h,Q),dr=(d0,o,ci,n)=>{for(let tr=0;tr<n;tr++){const[px,py]=pos(d0-tr*Q,o);c.fillStyle=EHC[Math.min(4,ci+(tr>>1))];c.globalAlpha=tr>=n-1?.34:tr>=n-2?.67:1;c.fillRect(Math.round(px/Q)*Q,Math.round(py/Q)*Q,Q,Q);}};
+ const{X,Y,nx,ny,R}=jsG(x,y,w,h,Q);c.save();rr(c,X-2*Q,Y-2*Q,(nx+4)*Q,(ny+4)*Q,(R+2)*Q);c.clip();for(let k=0;k<22;k++)dr(hsh(k*4.9)*P+T*(40+hsh(k*1.7)*50),-Q*(1+Math.floor(hsh(k*8.3)*2)),2+Math.floor(hsh(k*3.9)*2),4);c.restore(); /* the outer disc in the halo */
+c.save();rr(c,X,Y,nx*Q,ny*Q,R*Q);c.clip();
+ for(let k=0;k<80;k++){const sp=80+hsh(k*2.3)*120,o=Q*(1+Math.floor(hsh(k*5.1)*2)),ci=Math.floor(hsh(k*3.3)*3);dr(hsh(k*9.7)*P+T*sp,o,ci,6);}
+ for(let k=0;k<24;k++){const d0=((hsh(k*6.6)*nx*Q+T*(90+hsh(k)*80))%(nx*Q)),o=Q*3;const[px,py]=pos(d0,o);if(py>=line-Q)continue;dr(d0,o,Math.floor(hsh(k*2.9)*3),5);} /* a third row on the top band */
+ c.restore();c.fillStyle=Math.floor(T*5)%2?'#9a5cff':'#7b3fe4';c.fillRect(L-Q,line-Q,Rw-L+2*Q,Q);c.fillRect(L-Q,line,Q,bot-line);c.fillRect(Rw,line,Q,bot-line);};
+JSI.void=(c,L,Rw,line,bot,t)=>{const Q=jsQ(Rw-L+12),w=Rw-L,h=bot-line,cx=L+w/2,cy=line+h*.55,T=RMO?0:t,M=Math.max(w,h);for(let k=0;k<26;k++){const p=((T*.05+hsh(k*4.3))%1),an=hsh(k*6.1)*7+p*5,r2=(1-p)*M*.55,x=cx+Math.cos(an)*r2*w/M,y=cy+Math.sin(an)*r2*h/M*.9;if(x<L||x>Rw-Q||y<line||y>bot-Q)continue;c.fillStyle=p>.85?'#b388eb70':p>.6?'#ffffff70':'#ffffff40';c.fillRect(Math.round(x/Q)*Q,Math.round(y/Q)*Q,Q,Q);}};
+/* Monolith: weathered sarsen blocks round the frame, each lit on its upper left with a shadowed lower right and dark joints between, cracks, lichen in two greens, moss along the foot.
+   On the frame: a lintel across the top resting on the corner stones (a trilithon), its ends notched, and a base stone at each foot */
+const MNP=['#3b3542','#4e4958','#6b6476','#8f889b','#a19ca9','#b4afbb'],
+ mnBlk=(g,X,Y,Q,nw,nh,sd)=>{for(let j=0;j<nh;j++)for(let i=0;i<nw;i++){const e=i===0||j===0||i===nw-1||j===nh-1;let col=e?MNP[0]:j===1||i===1?MNP[5]:j===nh-2||i===nw-2?MNP[2]:hsh(sd+i*.7+j*1.9)<.14?MNP[4]:MNP[3];
+  if(!e&&nh>4&&hsh(sd*3.3)<.6){const cu=Math.floor(nw*.3+hsh(sd)*nw*.4);if(Math.abs(i-cu-(j-1)*(hsh(sd*1.7)<.5?1:-1))<.5)col=MNP[1];}
+  if(!e&&hsh(sd*7.9)<.7){const lu=Math.floor(hsh(sd*4.4)*(nw-4))+2,r=Math.hypot(i-lu,j-1.6);if(r<1.3)col=r<.7?'#c9d86a':'#9ab84a';}g.fillStyle=col;g.fillRect(X+i*Q,Y+j*Q,Q,Q);}}; /* one block: outline, lit edges, a crack, lichen */
+JSK.mono=(c,x,y,w,h,L,Rw,line,bot,t)=>{const Q=jsQ(w);jaCache(c,'mono',x-2*Q,y-2*Q,w+4*Q,h+4*Q,g=>{jsB(g,x,y,w,h,L,Rw,line,bot,Q,(i,jj,d,s,a,D)=>{
+  const len=s===0||s===2?11:8,o=Math.floor(hsh(s*3.7)*len),b=Math.floor((a+o)/len),u=(a+o)%len,sd=s*100+b,lit=s===0||s===3;
+  if(d===0||d===D-1||u===0)return MNP[0];
+  let col=(u===1&&lit)||(d===1&&lit)?MNP[5]:(u===len-1||(d===D-2&&!lit))?MNP[2]:hsh(sd*1.3+i*.7+jj*1.9)<.12?MNP[4]:MNP[3];
+  if(hsh(sd*7.9)<.45){const lu=Math.floor(hsh(sd*4.4)*(len-3))+1,r=Math.hypot(u-lu,d-1.5);if(r<1.2)col=r<.6?'#c9d86a':'#9ab84a';}
+  if(s===2&&d===1&&hsh(i*3.3)<.6)col=hsh(i*1.7)<.5?'#5f8a3a':'#3f6a2a';return col;});});};
+JSL.mono=(c,x,y,w,h,L,Rw,line,bot,t)=>{const Q=jsQ(w),{X,Y,nx,ny}=jsG(x,y,w,h,Q);jaCache(c,'monoo',X-2*Q,Y-4*Q,(nx+4)*Q,(ny+8)*Q,g=>{
+  mnBlk(g,X-Q,Y-3*Q,Q,nx+2,5,17.3); /* the lintel, notched underneath at both ends where it sits on the corner stones */
+  g.fillStyle=MNP[0];for(const ex of[X+Q,X+(nx-4)*Q])g.fillRect(ex,Y+2*Q,3*Q,Q);
+  for(const[bx,s2]of[[X-Q,3.1],[X+(nx-6)*Q,8.2]])mnBlk(g,bx,Y+(ny-4)*Q,Q,7,5,s2); /* base stones */
+  for(const bx of[X-Q,X+(nx-6)*Q])for(let i=0;i<7;i++)if(hsh(bx+i)<.6){g.fillStyle=i%2?'#3f6a2a':'#5f8a3a';g.fillRect(bx+i*Q,Y+(ny-5)*Q,Q,Q);}});}; /* moss on the base stones */
 /* the jar: frame, the skin's pattern and edge, then the inside. L, Rw = the walls, line and bot = top and bottom of the inside */
 function drawJar(c,L,Rw,line,bot,t){if(RMO)t=1.2;const j=LK.jk,x=L-6,y=line-10,w=Rw-L+12,h=bot-line+16,P=2*(w+h),hue=(t*40)%360;c.fillStyle=j?(j.k==='prism'?`hsl(${hue},85%,84%)`:j.f):'#f6dcc0';rr(c,x,y,w,h,14);c.fill();
  /* per = the point d pixels along the frame, clockwise from the top left. star = a four-point glint there */
  const per=d=>{d=((d%P)+P)%P;return d<w?[x+d,y+4]:d<w+h?[x+w-3,y+d-w]:d<2*w+h?[x+w-(d-w-h),y+h-3]:[x+3,y+h-(d-2*w-h)];},star=(d,s)=>{const[px,py]=per(d);c.fillRect(px-s,py-1,2*s,2);c.fillRect(px-1,py-s,2,2*s);};
- if(j){const k=j.k;c.save();rr(c,x,y,w,h,14);c.clip();
+ if(j&&JSK[j.k])JSK[j.k](c,x,y,w,h,L,Rw,line,bot,t); /* v1.176 the pixel skins draw their own band */
+ else if(j){const k=j.k;c.save();rr(c,x,y,w,h,14);c.clip();
   if(k==='dots'){for(let q=y+14;q<y+h-6;q+=18){dot(c,x+3,q,1.7,j.e);dot(c,x+w-3,q,1.7,j.e);}for(let q=x+16;q<x+w-8;q+=18)dot(c,q,y+5,1.7,j.e);}
   else if(k==='planks'){c.strokeStyle=j.e;c.lineWidth=1.5;c.beginPath();for(let q=y+26;q<y+h;q+=30){c.moveTo(x,q);c.lineTo(x+w,q);}for(let q=x+40;q<x+w;q+=64){c.moveTo(q,y);c.lineTo(q,y+10);}c.stroke();}
   else if(k==='stripe'){c.strokeStyle=j.e;c.lineWidth=6;c.beginPath();for(let q=(t*14)%26-26;q<w+h;q+=26){c.moveTo(x+q,y);c.lineTo(x+q-h,y+h);}c.stroke();c.fillStyle='#eaffd0';star(-t*45,3);star(-t*45+P/2,3);} /* the rind's stripes march round, two glints run the other way */
@@ -252,6 +440,7 @@ function drawJar(c,L,Rw,line,bot,t){if(RMO)t=1.2;const j=LK.jk,x=L-6,y=line-10,w
   else if(k==='prism'){c.fillStyle='#ffffff';for(let s=0;s<9;s++){const a=Math.sin(t*1.7+s*2.4);if(a>0)star(hsh(s+4)*P,1+a*4);}} /* glints twinkle on a frame that slowly changes colour */
   c.restore();c.strokeStyle=k==='prism'?`hsl(${(hue+50)%360},70%,58%)`:j.e;c.lineWidth=2;rr(c,x+1,y+1,w-2,h-2,13);c.stroke();}
  c.fillStyle=j?j.i:'#fffaf3';c.fillRect(L,line,Rw-L,bot-line);
+ if(j&&JSI[j.k])JSI[j.k](c,L,Rw,line,bot,t);if(j&&JSL[j.k])JSL[j.k](c,x,y,w,h,L,Rw,line,bot,t); /* v1.176 the Fusion II skins' insides and live parts */
  if(j&&j.k==='oni'){const hs=Math.min(2.2,Math.max(1,w/140));c.fillStyle='#fbf3e4';c.strokeStyle=j.e;c.lineWidth=1.5;for(const d of[-1,1]){const hx=d<0?x+16*hs:x+w-16*hs;c.beginPath();c.moveTo(hx-5*hs,y+2);c.quadraticCurveTo(hx-d*2*hs,y-4*hs,hx+d*4*hs,y-10*hs);c.quadraticCurveTo(hx+d*3*hs,y-3*hs,hx+5*hs,y+2);c.closePath();c.fill();c.stroke();}} /* two horns on the frame */
  if(j&&j.k==='trim'){c.strokeStyle=j.e;c.lineWidth=2;c.strokeRect(L-1,line-1,Rw-L+2,bot-line+2);}
  if(j&&j.k==='stripe'){c.strokeStyle=`rgba(255,77,141,${(.2+.14*Math.sin(t*2)).toFixed(3)})`;c.lineWidth=6;c.strokeRect(L+3,line+3,Rw-L-6,bot-line-6);} /* the flesh under the rind glows */
@@ -347,13 +536,27 @@ JAF.terra=trFront;
 /* v1.141 what the jar art reacts to: the engine stamps JAS each frame (now, seq, cb combo, lm last merge, ss seesaw, ck clock seconds) and jaEv(name, data) keeps the last of each event (drop, merge, rock, tool, jar, boom...) with its time */
 const JAS={e:{}},jaEv=(n,o)=>{if(n==='jar'){JAS.e={};JAS.ck0=0;}JAS.e[n]={...o,t:JAS.now||0};},jaAg=n=>{const e=JAS.e[n];return e?(JAS.now||0)-e.t:99;},
  jaBA=()=>{if(!JAS.bj){JAS.bt=0;return 1;}if(!JAS.bt)JAS.bt=JAS.now||0;return RMO?0:Math.max(0,1-((JAS.now||0)-JAS.bt)/.7);}; /* v1.141 how much of the jar art still shows on a boss or mini boss jar: all of it fades out over 0.7 s as the jar starts (the user's call) */
-function skinFx(c,L,Rw,line,bot,t){if(RMO||!LK.fs||LK.fs.k!=='film')return;const n=Math.floor(t*10),w=Rw-L,h=bot-line;c.strokeStyle='#16101f2e';c.lineWidth=1;c.beginPath();for(let i=0;i<2;i++)if(hsh(n*3+i)<.45){const x=L+hsh(n*7+i)*w;c.moveTo(x,line);c.lineTo(x+(hsh(n+i)-.5)*6,bot);}c.stroke();
+function skinFx(c,L,Rw,line,bot,t){if(RMO||!LK.fs)return;if(LK.fs.k==='ghost'){const Q=jsQ(Rw-L+12),w=Rw-L,h=bot-line;for(let k=0;k<7;k++){const p=((t*.08+hsh(k*5.3))%1),x=Math.round((L+hsh(k*2.9)*w+Math.sin(t*1.1+k*2)*Q*3)/Q)*Q,y=Math.round((bot-p*h)/Q)*Q,al=p<.15?p/.15:p>.8?(1-p)/.2:1;c.fillStyle=`rgba(184,216,255,${(Math.ceil(al*3)/3*.45).toFixed(2)})`;c.fillRect(x,y,Q,Q*2);c.fillRect(x+(Math.floor(t*3+k)%2?Q:-Q),y+Q*2,Q,Q);}return;} /* v1.176 Spectral: wisps drift up the jar, fading in and out in thirds */if(LK.fs.k!=='film')return;const n=Math.floor(t*10),w=Rw-L,h=bot-line;c.strokeStyle='#16101f2e';c.lineWidth=1;c.beginPath();for(let i=0;i<2;i++)if(hsh(n*3+i)<.45){const x=L+hsh(n*7+i)*w;c.moveTo(x,line);c.lineTo(x+(hsh(n+i)-.5)*6,bot);}c.stroke();
  for(let i=0;i<5;i++)dot(c,L+hsh(n*11+i)*w,line+hsh(n*13+i)*h,.8+hsh(n+i*5)*1.6,i%2?'#16101f40':'#ffffff90');if(hsh(n*17)<.12){c.fillStyle='#ffffff14';c.fillRect(L,line,w,h);}}
+/* v1.176 fruit skins that change the sprite itself, after the ramp (p = its pixels, w its size, Lm the original brightness of each pixel). The outline, the face and the highlights are left as the ramp made them */
+const FSX={
+ /* Eden (Eden): every fruit overgrown: it keeps its own colours (ow) and two ivy vines wind across it, a dark stem with leaf pairs in three greens each side, blossoms (a gold heart, pink or white petals) on the vines.
+    Nothing is drawn on the outline or on the face (the dark and the brightest pixels and their neighbours) */
+ leaf(p,w,l,Lm){const op=(x,y)=>x>=0&&y>=0&&x<w&&y<w&&p[(y*w+x)*4+3]>128,ok=(x,y)=>{if(!op(x,y))return 0;for(let a=-1;a<=1;a++)for(let b=-1;b<=1;b++){if(!op(x+a,y+b))return 0;const v=Lm[(y+b)*w+x+a];if(v<70||v>235)return 0;}return 1;},
+  set=(x,y,c2)=>{if(!ok(x,y))return;const i=(y*w+x)*4;p[i]=c2[0];p[i+1]=c2[1];p[i+2]=c2[2];},V=[29,74,28],LG=[[143,220,106],[95,184,74],[47,122,42]],PK=[[255,143,171],[255,255,255]],GO=[255,212,59];
+  for(const[y0,ph,am]of[[.34,0,.09],[.68,2.1,.07]]){const sp=Math.max(3,Math.round(w/7));let n=0;for(let x=1;x<w-1;x++){const y=Math.round(w*(y0+am*Math.sin(x/w*6.3+ph+l)));set(x,y,V);if(x%sp===0){n++;const up=n%2?-1:1;set(x,y+up,LG[1]);set(x+1,y+up,LG[0]);set(x-1,y+up,LG[2]);if(w>24){set(x,y+2*up,LG[0]);set(x+1,y+2*up,LG[1]);}
+    if(n%3===0&&w>18){set(x+2,y-1,GO);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])set(x+2+a,y-1+b,PK[(n/3)%2|0]);}}}}},
+ /* Spectral (Spectral Orchard): every fruit a ghost: see-through in pale blues with a violet outline, a wavy hem cut into its lower edge, eyes and mouth glowing cyan, a faint checked aura round it */
+ ghost(p,w,l,Lm){const op=(x,y)=>x>=0&&y>=0&&x<w&&y<w&&p[(y*w+x)*4+3]>128,A=new Uint8Array(w*w);for(let i=0;i<w*w;i++)A[i]=p[i*4+3]>128?1:0;const a=(x,y)=>x>=0&&y>=0&&x<w&&y<w&&A[y*w+x];
+  for(let x=0;x<w;x++){let yb=-1,yt=-1;for(let y=w-1;y>=0;y--)if(A[y*w+x]){yb=y;break;}for(let y=0;y<w;y++)if(A[y*w+x]){yt=y;break;}if(yb<0)continue;const cut=[0,1,2,1][x%4]+1,lim=Math.max(yt+Math.round((yb-yt)*.7),yb-cut);for(let y=yb;y>lim;y--){A[y*w+x]=0;p[(y*w+x)*4+3]=0;}} /* the hem */
+  for(let y=0;y<w;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(!A[y*w+x]){if(((x+y)&1)===0&&(a(x-1,y)||a(x+1,y)||a(x,y-1)||a(x,y+1))){p[i]=184;p[i+1]=216;p[i+2]=255;p[i+3]=70;}continue;}
+   const edge=!a(x-1,y)||!a(x+1,y)||!a(x,y-1)||!a(x,y+1),v=Lm[y*w+x];if(edge){p[i]=58;p[i+1]=42;p[i+2]=122;p[i+3]=230;}else if(v<55){p[i]=127;p[i+1]=240;p[i+2]=255;p[i+3]=255;}else if(v>232)p[i+3]=255;else p[i+3]=185;}}
+};
 /* fruit skins: every sprite recoloured through the skin's ramp by brightness, at the sprite's own size, then scaled up like SPR. FSK = the skinned sprites */
 function skinBuild(){const s=LK.fs;FSK=null;if(!s)return;const hx=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),R=s.r.map(hx),lut=[],lum=(r,g,b)=>Math.round(.299*r+.587*g+.114*b);
  for(let v=0;v<256;v++){const q=v/255*(R.length-1),i=Math.min(R.length-2,Math.floor(q)),f=q-i;lut.push(R[i].map((a,k)=>Math.round(a+(R[i+1][k]-a)*f)));}
  if(!artIm||!artIm.complete||!SPR[0])return;const K=[];let o=0;
- try{ARW.forEach((w,l)=>{if(l<11){const a=document.createElement('canvas');a.width=a.height=w;const x=a.getContext('2d');x.drawImage(artIm,o,0,w,w,0,0,w,w);const d=x.getImageData(0,0,w,w),p=d.data;for(let i=0;i<p.length;i+=4){const q=lut[lum(p[i],p[i+1],p[i+2])];p[i]=q[0];p[i+1]=q[1];p[i+2]=q[2];}x.putImageData(d,0,0);
+ try{ARW.forEach((w,l)=>{if(l<11){const a=document.createElement('canvas');a.width=a.height=w;const x=a.getContext('2d');x.drawImage(artIm,o,0,w,w,0,0,w,w);const d=x.getImageData(0,0,w,w),p=d.data,Lm=new Uint8Array(w*w);for(let i=0;i<p.length;i+=4){const v=lum(p[i],p[i+1],p[i+2]);Lm[i>>2]=v;if(s.ow)continue;const q=lut[v];p[i]=q[0];p[i+1]=q[1];p[i+2]=q[2];}if(FSX[s.k])FSX[s.k](p,w,l,Lm);x.putImageData(d,0,0);
    const cv=document.createElement('canvas');cv.width=cv.height=w*8;const z=cv.getContext('2d');z.imageSmoothingEnabled=false;z.drawImage(a,0,0,w*8,w*8);K[l]=cv;}o+=w;});FSK=K;}catch(e){}}
 /* v1.147.1 gold fruit are solid gold (the user: true gold): the sprite recoloured through the Solid Gold ramp (COS.fs.gold), each size's own brightness range stretched first so a red Apple is as gold as a Lemon, built once per size. GSK = the gold sprites */
 let GSK=null;function goldSpr(l){if(!GSK){if(!artIm||!artIm.complete||!SPR[0])return null;const R=COS.fs.gold.r.map(x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16))),K=[];let o=0;

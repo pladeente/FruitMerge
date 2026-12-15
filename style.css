@@ -417,6 +417,11 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 .ttl.tcr{background:linear-gradient(90deg,#c25400,#ffb703,#4c7a62,#c25400);background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block;animation:t4s 4s linear infinite,tcrj 2.4s steps(1) infinite}
 @keyframes tcrj{0%,70%{transform:translateY(0)}75%{transform:translateY(-3px) rotate(-3deg)}85%{transform:translateY(-1px) rotate(2deg)}95%{transform:translateY(0)}}
 @media (prefers-reduced-motion:reduce){.ttl.tcr{animation:none}}
+.ttl.tui{background:linear-gradient(90deg,#8fa6e0,#fff,#c9d6ff,#fff,#8fa6e0);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;display:inline-block;position:relative;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 -1px 3px #4f74d1);animation:t4s 3s linear infinite,tuif .6s steps(1) infinite}
+.ttl.tui::after{content:'';position:absolute;left:.3em;top:0;width:2px;height:2px;background:#fff;box-shadow:1em -2px #c4e4ff,1.9em 1px #fff,2.9em -3px #9cc4ff,3.7em 0 #fff;animation:tuis 1.2s steps(6) infinite;pointer-events:none}
+@keyframes tuif{0%{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 -1px 3px #4f74d1)}33%{filter:drop-shadow(0 0 1px #fff) drop-shadow(0 -2px 4px #3f5fc0)}66%{filter:drop-shadow(0 0 1px #dfe9ff) drop-shadow(0 -1px 2px #9cc4ff)}}
+@keyframes tuis{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-10px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.ttl.tui,.ttl.tui::after{animation:none}}
 
 .rom{display:inline-block;height:.62em;width:calc(.62em*var(--rw)/7);vertical-align:baseline;overflow:visible}.stq .rom{height:7px;width:calc(1px*var(--rw));vertical-align:-0.5px}
 .nr4 .rom{color:#ffd43b}

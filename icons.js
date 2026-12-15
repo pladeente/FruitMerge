@@ -6949,6 +6949,63 @@ const PXFB={M:'##...##/###.###/#######/##.#.##/##...##/##...##/##...##',W:'##...
 /* Profile pictures (v1.60): 16x16 grids in PXP letters. bg = tile colour, t = ms per frame, fr = frames: o = rows replaced {row: string}, sx = width scale, dy = pixels down.
    '0' is the default everyone has, the rest are opened by awards (COS.pf in rogue.js, LOCK keys pf.id). Built into animated CSS strips by avBuild in index.html. */
 const AVD={
+ /* v1.176 Masked (Masquerade Ball): a violet Colombina mask lit from the upper left with gold trim, a ruby on the brow and gold scrolls on the cheeks; three plumes (pink, violet, gold) rise behind its right wing and sway;
+    a gold handle with a pink bow below; behind the eye holes the wearer's eyes look left, ahead, right and blink; a glint runs along the trim, sparkles in the dark. Drawn in code on 32 cells, shown at half size */
+ mask:{bg:'#2a1430',N:32,F:8,t:200,d(px,f){const K='#1a0f24',MV=['#d8c4ff','#9a6fe0','#6b3fb0','#4a1f7a','#2e1050'],GO=['#fff4c2','#ffd43b','#e09600','#8a5a00'],TAU=Math.PI*2,
+   dx=x=>x+.5-16,top=x=>10.5-Math.pow(Math.max(0,Math.abs(dx(x))-4.5),1.4)*.25,bot=x=>{const a=Math.abs(dx(x));return a<1.6?21.5:a<3?20.5:20.2-Math.max(0,a-6)*.62;},
+   inM=(x,y)=>Math.abs(dx(x))<12.6&&y+.5>top(x)&&y+.5<bot(x),hole=(x,y)=>{for(const cx of[10.5,21.5]){const ex=(x+.5-cx)/3,ey=(y+.5-15)/1.45;if(ex*ex+ey*ey*(1+Math.abs(ex)*.7)<1)return cx;}return 0;},
+   M=new Map(),set=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<32&&y<32)M.set(x+','+y,c);};
+  for(const[x,y,ph]of[[3,4,0],[28,27,3],[23,29,5],[9,3,2],[2,25,6]]){const v=(f+ph)%8;if(v===0){set(x,y,'#ffffff');for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])set(x+a,y+b,'#b388eb');}else if(v===1)set(x,y,'#b388eb');} /* sparkles */
+  /* plumes rooted on the top edge of the right wing: a light quill, barbs striped across it, an outline; they sway */
+  const plume=(ax,ay,th,k,len,R,ph)=>{th+=Math.sin(f/8*TAU+ph)*.07;const S=[];for(let s=0;s<=len;s+=.25){const a=th+k*s;S.push([ax+Math.cos(a)*s,ay+Math.sin(a)*s,s]);}
+   const in2=(x,y)=>{let b=1e9,bs=0;for(const[sx,sy,s]of S){const d=Math.hypot(x+.5-sx,y+.5-sy);if(d<b){b=d;bs=s;}}const w=.5+2.1*Math.pow(Math.sin(Math.PI*Math.min(1,bs/len*.92+.08)),.8);return b<w?[b/w,bs]:null;};
+   for(let y=0;y<32;y++)for(let x=0;x<32;x++){const q=in2(x,y);if(!q)continue;const ed=!in2(x-1,y)||!in2(x+1,y)||!in2(x,y-1)||!in2(x,y+1);set(x,y,ed?K:q[0]<.3?R[0]:(Math.round(q[1]*1.4)%3===0||q[0]>.72)?R[2]:R[1]);}};
+  plume(19.5,11,-1.95,.06,8.5,['#fff4c2','#ffd43b','#e09600'],2);plume(25.5,9,-.95,.02,7,['#f0e4ff','#b388eb','#6b3fb0'],1);plume(22.5,10.5,-1.38,.04,8.5,['#ffe0ec','#ff8fab','#ff4d8d'],0);
+  /* the handle: a gold rod from under the left cheek, a pink bow tied on it */
+  const hx=j=>7.5-(j-19)*.36;for(let j=19;j<31;j++){const x=Math.round(hx(j));set(x-1,j,K);set(x,j,GO[1]);set(x+1,j,GO[2]);set(x+2,j,K);}{const x=Math.round(hx(31));set(x,31,K);set(x+1,31,K);}
+  {const bx=Math.round(hx(23)),by=23;for(const[a,b,c]of[[-4,-2,K],[-3,-2,K],[-5,-1,K],[-4,-1,'#ffb0c8'],[-3,-1,'#ff8fab'],[-2,-1,K],[-5,0,K],[-4,0,'#ff4d8d'],[-3,0,'#ff8fab'],[-2,0,'#ff4d8d'],[-4,1,K],[-3,1,K],
+    [3,-2,K],[4,-2,K],[2,-1,K],[3,-1,'#ff8fab'],[4,-1,'#ff4d8d'],[5,-1,K],[2,0,'#ff4d8d'],[3,0,'#ff4d8d'],[4,0,'#a3205a'],[5,0,K],[3,1,K],[4,1,K],[-1,-1,K],[0,-1,'#ff8fab'],[1,-1,'#ff4d8d'],[2,-1,K],[-1,0,K],[0,0,'#ff4d8d'],[1,0,'#a3205a'],[-1,1,K],[0,1,K],[1,1,K],
+    [-2,2,'#ff8fab'],[-3,2,K],[-3,3,'#ff4d8d'],[-4,3,K],[-3,4,K],[-2,3,K],[3,2,'#ff4d8d'],[4,2,K],[4,3,'#a3205a'],[5,3,K],[4,4,K],[3,3,K]])set(bx+a,by+b,c);}
+  /* the mask: outlined, violet lit from the upper left, a sheen on the left wing */
+  for(let y=0;y<32;y++)for(let x=0;x<32;x++){if(!inM(x,y)||hole(x,y))continue;const ed=!inM(x-1,y)||!inM(x+1,y)||!inM(x,y-1)||!inM(x,y+1);if(ed){set(x,y,K);continue;}
+   const dt=y+.5-top(x),db=bot(x)-y-.5,l=-dx(x)*.07-dt*.2;set(x,y,db<1.2?MV[4]:db<2.2?MV[3]:l>.15?MV[1]:l>-.8?MV[2]:MV[3]);if(x>=5&&x<=10&&dt>2&&dt<3.6&&(x+y)%2===0)set(x,y,MV[0]);}
+  /* gold: a trim row under the top edge with a glint running along it, beads along the lower edge, a thin rim over each eye hole, scrolls on the cheeks, the ruby in its setting */
+  const g=Math.floor(3+f*3.4);for(let x=0;x<32;x++)for(let y=0;y<32;y++){if(!inM(x,y)||hole(x,y))continue;
+   if(inM(x,y-1)&&!inM(x,y-2))set(x,y,Math.abs(x-g)<1?'#ffffff':Math.abs(x-g)<2?GO[0]:dx(x)<0?GO[1]:GO[2]);
+   else if(inM(x,y+1)&&!inM(x,y+2)&&x%3===0&&Math.abs(dx(x))>2)set(x,y,GO[1]);
+   else if(hole(x,y+1)||hole(x-1,y)&&y<15||hole(x+1,y)&&y<15)set(x,y,GO[2]);}
+  for(const[cx,s]of[[6,1],[26,-1]])for(const[a,b,c]of[[0,0,GO[2]],[s,0,GO[1]],[s,-1,GO[0]],[0,-1,GO[1]],[-s,-1,GO[2]],[-s,0,GO[3]],[-s,1,GO[2]],[0,1,GO[2]],[s,1,GO[3]]])set(cx+a,17+b,c);
+  for(const[a,b,c]of[[15,11,GO[1]],[16,11,GO[2]],[14,12,GO[1]],[17,12,GO[2]],[14,13,GO[2]],[17,13,GO[3]],[15,14,GO[2]],[16,14,GO[3]],[15,12,'#ff6b6b'],[16,12,'#e63946'],[15,13,'#e63946'],[16,13,'#a3202c']])set(a,b,c);
+  /* the wearer's eyes behind the holes: look left, ahead, right, blink */
+  const lk=[-1,-1,0,0,1,1,9,0][f];for(let y=11;y<19;y++)for(let x=6;x<27;x++){const cx=hole(x,y);if(!cx)continue;const ex=x+.5-cx,ey=y+.5-15;
+   if(lk===9){set(x,y,Math.abs(ey)<.6?'#5a3220':'#e8b89a');continue;}const sc=(ex*ex)/(2.4*2.4)+(ey*ey)/(1.05*1.05)<1,ir=Math.abs(ex-lk*1.1)<1.05&&Math.abs(ey)<1.05;set(x,y,ir?(Math.abs(ex-lk*1.1)<.55&&ey<.3?'#0e0816':'#35c2b4'):sc?'#ffffff':'#0e0816');}
+  for(const[k,c]of M){const i=k.indexOf(',');px(+k.slice(0,i),+k.slice(i+1),c);}}},
+ /* v1.176 Ultra Instinct Cherry (Ascended): the Cherry transformed: spiky silver hair on both cherries, calm silver eyes under level lids, the Fusion II aura round them (a dithered halo in silver and blue, wisps streaming up, twinkles),
+    on deep indigo. 12 frames at 8 a second, like the Fusion II frame. Drawn in code on 32 cells, shown at half size */
+ uich:{bg:'#14122e',N:32,F:12,t:125,d(px,f){const K='#2a2d52',C=['#ffffff','#e4ebff','#bccbf2','#8b9fd8','#5b6cab'],RD=['#ffb0b0','#ff5a6a','#e63946','#a3202c','#6d1424'],OL='#1a0f24',TAU=Math.PI*2,t=f/12,
+   h=(a,b)=>{const v=Math.sin(a*91.3+b*217.9)*43758.5453;return v-Math.floor(v);},CH=[[10.5,20.5],[21.5,20.5]],r=6.6,
+   SP=[[-2.45,2.6],[-1.95,4],[-1.45,4.6],[-.95,3.4]],spike=(x,y)=>{for(const[cx,cy]of CH)for(const[a,L2]of SP){const bx=cx+Math.cos(a)*(r-1.2),by=cy+Math.sin(a)*(r-1.2),tx=cx+Math.cos(a)*(r+L2),ty=cy+Math.sin(a)*(r+L2),
+     vx=tx-bx,vy=ty-by,ll=Math.hypot(vx,vy),u=((x+.5-bx)*vx+(y+.5-by)*vy)/(ll*ll);if(u<0||u>1)continue;const d=Math.abs((x+.5-bx)*vy-(y+.5-by)*vx)/ll;if(d<2.9*(1-u)+.3)return[cx,a,u];}return null;},
+   ST=(()=>{const S=new Set();for(const[cx,s]of[[10.5,1],[21.5,-1]])for(let q=0;q<=1;q+=.05){const x=Math.round(cx+(16-cx)*q+s*Math.sin(q*Math.PI)*1.5),y=Math.round(14-q*10);for(const d of[-1,0,1])S.add((x+d)+','+y);}for(let y=2;y<6;y++)for(let x=16;x<22;x++)S.add(x+','+y);return S;})(),stem=(x,y)=>ST.has(x+','+y),cher=(x,y)=>{for(const[cx,cy]of CH){const d=Math.hypot(x+.5-cx,y+.5-cy);if(d<r)return[cx,cy,d];}return null;},
+   body=(x,y)=>x>=0&&y>=0&&x<32&&y<32&&(cher(x,y)||stem(x,y)),M=new Map(),set=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<32&&y<32)M.set(x+','+y,c);};
+  /* the aura: a solid silver flame round the whole figure, tongues licking upward and flickering each frame, an outer edge in blue; then sparks streaming up */
+  const tg=x=>{const q=Math.floor(f/2);return 1.4+h(x>>1,q)*2.6+(h(x>>1,q+1)>.8?1.5:0);},D=new Map();
+  const cb=(x,y)=>x>=0&&y>=0&&x<32&&y<32&&cher(x,y);for(let y=0;y<32;y++)for(let x=0;x<32;x++){if(cb(x,y))continue;let m=9,up=0;for(let b=-2;b<=6;b++)for(let a=-3;a<=3;a++)if(cb(x+a,y+b)){const d=Math.hypot(a,b>0?b*.55:b);if(d<m){m=d;up=b>1;}}
+   const th=up?tg(x):2.1;if(m<=th)D.set(x+','+y,[m,th]);}
+  for(const[k,[m,th]]of D){const i=k.indexOf(','),x=+k.slice(0,i),y=+k.slice(i+1),N2=(a,b)=>D.has(a+','+b)||cb(a,b),ou=!N2(x-1,y)||!N2(x+1,y)||!N2(x,y-1)&&y>0||!N2(x,y+1);set(x,y,ou?'#1c2a66':m<1.2?'#9cc4ff':m<th-.9?'#3f5fc0':'#2c4596');}
+  for(let k=0;k<7;k++){const ph=h(k,3),u=(t*(k%3===0?2:1)+ph)%1,x0=3+h(k,1)*26+Math.sin(TAU*(u*1.5+ph))*1.1,y0=13-u*11,len=u<.5?2:1,rx=Math.round(x0),ry=Math.round(y0);if(D.has(rx+','+ry)||body(rx,ry))continue;
+   for(let q=0;q<len;q++)set(x0,y0+q,C[Math.min(4,(u<.4?0:u<.7?1:2)+q)]);}
+  /* stems up to a joint with a leaf: gone silver, like the hair */
+  for(const[cx,s]of[[10.5,1],[21.5,-1]])for(let q=0;q<=1;q+=.05){const x=Math.round(cx+(16-cx)*q+s*Math.sin(q*Math.PI)*1.5),y=Math.round(14-q*10);set(x-1,y,OL);set(x+1,y,OL);set(x,y,q>.85?C[3]:(x+y)%3?C[1]:C[0]);}
+  for(const[a,b,c]of[[16,3,OL],[17,2,OL],[18,2,OL],[19,2,OL],[20,3,OL],[17,3,C[1]],[18,3,C[0]],[19,3,C[1]],[21,4,OL],[17,4,C[3]],[18,4,C[2]],[19,4,C[2]],[20,4,C[3]],[17,5,OL],[18,5,OL],[19,5,OL],[20,5,OL]])set(a,b,c);
+  /* the cherries: red lit from the upper left, a dark rim, a gloss; calm silver eyes under level lids, a small mouth */
+  for(let y=0;y<32;y++)for(let x=0;x<32;x++){const c2=cher(x,y);if(!c2)continue;const[cx,cy,d]=c2,ed=!body(x-1,y)||!body(x+1,y)||!body(x,y-1)||!body(x,y+1);if(ed&&!spike(x,y)){set(x,y,OL);continue;}
+   const l=(-(x+.5-cx)-(y+.5-cy))/r;set(x,y,d>r-1.2?RD[4]:l>.75?RD[0]:l>.2?RD[1]:l>-.45?RD[2]:RD[3]);}
+  for(const[cx,cy]of CH){set(cx-4.5,cy+.5,'#ffd8d8');set(cx-4.5,cy+1.5,RD[0]);
+   for(const s of[-1,1]){const ex=Math.round(cx+s*2.3-.5),ey=Math.round(cy+.5);set(ex-1,ey-1,OL);set(ex,ey-1,OL);set(ex+1,ey-1,OL);set(ex-1,ey,'#ffffff');set(ex,ey,C[3]);set(ex+1,ey,'#ffffff');if((f+(s>0?6:0))%12===0)set(ex,ey,'#ffffff');}
+   set(cx-1,cy+2.5,OL);set(cx,cy+2.5,OL);}
+  for(let k=0;k<4;k++){const u=(t+h(k,9))%1;if(u>.5)continue;const x=2+Math.round(h(k,8)*27),y=1+Math.round(h(k,7)*5);if(u<.25){set(x,y,C[0]);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])set(x+a,y+b,C[2]);}else set(x,y,C[1]);}
+  for(const[k,c]of M){const i=k.indexOf(',');px(+k.slice(0,i),+k.slice(i+1),c);}}},
  /* v1.164 the Australian pets' profile pictures (each pet's level 5 award), built from their portraits' faces in pets.js, in the full game palette (FXP letters the icon palette lacks) */
  gbat:{bg:'#ffe9a8',g:[
 '...kPVVVVVVxk...','...kxVVVVVVxk...','...kxxVVVVxxk...','....kxxxxxxk....','.....kkkkkk.....','kkkkkwwwwwdkkkkk','wdkwwsssssswdkdd','dpkwwksssswkdkpd','kkwskksssskksdkk','.kwskkpsspkksdk.','.kdsssppppsssdk.','.kdqskssssksqdk.','..kddskwwksddk..','..kddddddddddk..','...kkddddddkk...','.....kkkkkk.....']},

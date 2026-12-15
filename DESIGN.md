@@ -1468,3 +1468,21 @@ A friend of the user was confused by the Greenhouse crate card: a two-form fusio
 **v1.175.2 (15 Dec, the user):** the Almanac's Fusions tab has two subsections, Fusion I and Fusion II (`almanac` in `rogue-ui.js`, split by `fuR`). An unmade Fusion II keeps its blank silver card without the silver flame (`.tile.un.r6::before`). The splash plays at 12 fps with a 0.4s hold and a 0.25s fade (was 10 fps, 1s, 0.35s): about 3.3s instead of 4.5s.
 
 **v1.175.3 profile frames (15 Dec, the user):** a new look kind `fm` (`COS.fm`, `COSK.fm` 'profile frame'), worn as `LK.fm` (`myFm()`), picked under the pictures in Profile's picture editor (`pfFms`, action `pffm`), listed in the Almanac's Looks tab (not in the Options Looks picker), published as `pub.fm` and shown on friends' rows and popups. `avH(pic,size,frame)` wraps the picture in `.avf`: the frame's band fills the size asked for (22 cells) and the picture shrinks to the 18 inside; only the crest and aura rise past the slot. Each frame is a sheet in `FMD` (`app.js`), drawn once on first use (`fmB`, `fmE` adds its CSS), 12 frames at 8 fps. The first frame, **Fusion II** (the user's name; id `f2`), is Ascended's unlock: a carved silver frame lit from the upper left with an inner bevel, blue gems on the corners, a spiked silver crest on top and the Fusion II aura (halo, wisps, twinkles). **v1.175.4 (the user):** on the leaderboards too. Score and daily entries carry `av` and `fm` (`lkF()` in `core.js`, sent first, falling back to the older field sets if the rules refuse them; `database.rules.json` allows both on `scores` and `daily`). `lbTop` gives each name the picture of its newest fetched entry, the friends board reads `pub.av`/`pub.fm`, and `rows()` draws the picture (22 px) before the title; your own rows (your name, or the local board) show what you wear now. Old entries show the Cherry until that player posts again.
+
+## v1.176 award unlocks (15 Dec; the user to judge; audited at 5x, the user's call for this window)
+
+Each Fusion II award now opens a look (`un` in `ACH`; `PF` heals awards already earned on load):
+- Sanctuary: Treehouse background (`BGF.tree`: cabin, rope bridge, lanterns, a lorikeet in the birdhouse, fireflies, falling leaves).
+- Golden Age: Gilded jar (`JSK.gild`: egg-and-dart band, crest, corner rosettes, a glint round the band, gold flakes).
+- Supercell: Thunderhead background (`BGF.thunder`: a bell-shaped supercell over fields, rain curtain, windmill, lightning every 2.6 s).
+- Eden: Eden fruit (`FSX.leaf`: ivy and blossoms over the fruit's own colours).
+- Singularity: Event Horizon jar (`JSK.void`: starfield band, halo, an accretion stream round the frame, stars spiralling in).
+- Wheel of Fortune: Carnival sounds (calliope merge, steam puff, a fifth and a bell on combos).
+- Hanging Gardens: Babylon background (`BGF.babylon`: four terraces, blue gate towers with gold lions, two waterfalls, doves).
+- Masquerade Ball: Masked picture (`AVD.mask`, 32x32, 8 frames: plumes sway, the eyes behind look round and blink).
+- Spectral Orchard: Spectral fruit (`FSX.ghost`: see-through, wavy hem, glowing eyes, wisps).
+- Stonehenge: Monolith jar (`JSK.mono`: stone blocks, lintel, base stones, lichen).
+- Powder Keg: Cannonade sounds (cannon boom, debris, an echo on combos).
+- Ascended: `fm.f2` frame (v1.175.3) and the Ultra Instinct Cherry picture (`AVD.uich`, 32x32, 12 frames: the default Cherry with its stems and leaf gone silver, calm silver eyes, a blue flame aura). The title Ascended has its own look (`.ttl.tui`: silver shimmer, a flickering blue glow, sparks; still under reduced motion).
+- `avB` takes drawn pictures (`d`, `N`, `F`) as well as grids. Background Looks previews draw at one pixel a cell so the whole scene shows. Sound previews gained colours for Church Bells, Boom Bap, Carnival and Cannonade.
+
