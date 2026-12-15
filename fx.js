@@ -9257,3 +9257,24 @@ Object.assign(FXS,{
     return o.m;});c.restore();}}
 });
 Object.assign(FXH,{sthenge:['fsthenge']});
+Object.assign(FXS,{
+ /* Powder Keg (Cluster Bomb + Citrus Blast): a great powder keg banded in iron with a citrus slice painted on it, a smaller keg beside it, a pyramid of cannonballs, and a long fuse. A Boom next: the fuse's end sparks; a Boom in your hand: the spark has burnt halfway down and the keg shudders. A Boom that grows a fruit first (Twin!): the keg jumps and puffs smoke; every Boom: a puff from the lid */
+ fpkeg:{x(g){return fxBX('fpkeg',.3,50,g);},tick(s,g,dt){if(s.j>0)s.j-=dt;},
+  ev(s,n,o,A,g){if(n!=='boom'||!(s.p>0)||RMO)return;FXS.fpkeg.puf(s,A,g,4);},
+  puf(s,A,g,n){const Q=fxBP(g),x=FXS.fpkeg.x(g),y=fxRim(g)-31*Q,T=1.2;fxAd(A,{k:'fn',x,y,vy:-26,T,fa:0,ly:0,d:(c,q,g2)=>{const P=fxBP(g2),u=q.t/T,r=1.5+Math.floor(u*5)*.7,sp=1+Math.floor(u*5)*.5,C=['#868e96','#ced4da','#f8f9fa'],L=[];for(let k=0;k<n;k++)L.push([(k-(n-1)/2)*2.2*sp,-Math.abs(k-(n-1)/2)*.8-(k%2)*1.2,r*(k%2?1.15:1)]);const cx=Math.round(q.x/P),cy=Math.round(q.y/P),M=new Map();for(const[ox,oy,rr]of L){const R=Math.ceil(rr)+1;for(let dy=-R;dy<=R;dy++)for(let dx=-R;dx<=R;dx++){const d=Math.hypot(dx,dy)/rr;if(d>1)continue;const kk=(Math.round(ox)+dx)+','+(Math.round(oy)+dy),v=(dx+dy)/rr;const cl=v<-.5?2:v<.35?1:0;const pr=M.get(kk);M.set(kk,pr==null?cl:Math.max(pr,cl));}}const th=u<.6?-1:(u-.6)/.4*16;for(const[kk,cl]of M){const[i,j]=kk.split(',').map(Number);if(FBY[((j&3)*4+(i&3))]<th)continue;for(const[a2,b2]of[[1,0],[-1,0],[0,1],[0,-1]])if(!M.has((i+a2)+','+(j+b2)))fxR(c,(cx+i+a2)*P,(cy+j+b2)*P,P,'#495057');}for(const[kk,cl]of M){const[i,j]=kk.split(',').map(Number);if(FBY[((j&3)*4+(i&3))]<th)continue;fxR(c,(cx+i)*P,(cy+j)*P,P,C[cl]);}}});},
+  hit(s,o,A,g){if(s.p<=0)return;s.j=.45;if(!RMO)FXS.fpkeg.puf(s,A,g,6);},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.fpkeg.x(g),y=fq(fxRim(g),Q),st=s.l.c||0,sp=RMO?0:fst(t,12)%3,sh=st===2&&!RMO?fst(t,14)%2:0,jp=s.j>0?(s.j>.25?2:1):0;c.save();c.globalAlpha=s.p;
+   fzC(c,'PK'+st+sp+sh+jp,x,y,Q,()=>{const o=gpN(),W=['#4a2a14','#6b3f1f','#8f5a2e','#b57a45','#d49a5e'],Ir=['#25262b','#3d4048','#5c6170','#868e96'],Ci=['#e8590c','#ff922b','#ffc078','#fff4e6'],Rp=['#6b5530','#a08550','#d1b67a'];
+    /* a keg: staves lit from the left, iron hoops, a lid */const keg=(cx,b,hw,h,em)=>{for(let j=b-h+1;j<=b;j++){const v=(b-j)/(h-1),w=Math.round(hw-1+Math.sin(v*Math.PI)*1.4);for(let i=cx-w;i<=cx+w;i++){const u=(i-cx+w)/(2*w),sv=(i-cx+w)%3===0;let cl=u<.15?4:u<.4?3:u<.75?2:u<.92?1:0;if(sv&&cl>0)cl--;o.s(i,j,W[cl]);}}
+      for(const hj of[b-1,b-h+3])for(let i=cx-hw-1;i<=cx+hw+1;i++)if(o.g(i,hj)){const u=(i-cx+hw)/(2*hw);o.s(i,hj,u<.3?Ir[3]:u<.7?Ir[2]:Ir[1]);o.s(i,hj+1,Ir[0]);}
+      for(let i=cx-hw+1;i<=cx+hw-1;i++){o.s(i,b-h,W[i<cx?3:2]);o.s(i,b-h-1,i===cx-hw+1||i===cx+hw-1?W[1]:W[0]);}
+      if(em){const ey=Math.round(b-h/2);for(let j=-6;j<=6;j++)for(let i=-6;i<=6;i++){const d=Math.hypot(i,j);if(d>6.3)continue;const a=Math.atan2(j,i),sg=Math.abs(Math.sin(a*3+.3))<.2*6/Math.max(d,1);o.s(cx+i,ey+j,d>5.4?Ci[0]:d>4.6?Ci[3]:d<1.2?Ci[3]:sg?Ci[3]:(i+j)<-2?Ci[2]:Ci[1]);}}};
+    /* the cannonballs */const ball=(cx,cy)=>{for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const d=Math.hypot(i,j);if(d>3.4&&d<=4.2&&o.g(cx+i,cy+j))o.s(cx+i,cy+j,'#1b1a2a');}for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++){if(Math.hypot(i,j)>3.4)continue;o.s(cx+i,cy+j,i+j<=-3?Ir[3]:i+j<=0?Ir[2]:i+j<=3?Ir[1]:Ir[0]);}o.s(cx-1,cy-2,'#dee2e6').s(cx-2,cy-1,'#dee2e6');};
+    for(const[i,j]of[[15,-4],[22,-4],[18,-10]])ball(i,j);
+    keg(-18,-1,5,13,0);
+    const by=-1-jp,cx=1+sh,H=26;keg(cx,by,9,H,1);
+    /* the fuse: from the lid it snakes up and right, burnt black behind the spark */const FU=[[0,0],[0,-1],[1,-2],[2,-3],[3,-3],[4,-4],[5,-5],[6,-5],[7,-6],[8,-7],[9,-7],[10,-8]].map(([i,j])=>[i,j+by-H-1]),sk=st===2?4:FU.length-1;FU.forEach(([i,j],k)=>{const bu=st===2&&k>sk;if(bu)return;o.s(i+cx-1,j,k===sk&&st?Rp[2]:k%2?Rp[1]:Rp[0]);});
+    if(st){const[i0,j0]=FU[sk],i=i0+cx-1,j=j0;o.s(i,j,'#ffffff');const R=sp===2?2:1,C=sp===1?'#ffd43b':'#ff922b';for(const[a,b]of[[1,0],[-1,0],[0,-1],[0,1]])for(let q=1;q<=R;q++)o.s(i+a*q,j+b*q,q===R?C:'#fff3bf');if(sp===2)for(const[a,b]of[[1,1],[-1,-1],[1,-1],[-1,1]])o.s(i+a,j+b,'#e63946');}
+    return o.m;});c.restore();}}
+});
+Object.assign(FXH,{pkeg:['fpkeg']});
