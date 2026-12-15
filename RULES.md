@@ -110,4 +110,4 @@ Tiers: `RAR` r3 "Fusion I", r6 "Fusion II" (silver tile with the Ultra Instinct 
 - **Time Machine** `tmach` (Early Bird + Metronome + Slow Cook): the jar's first 6 drop sizes are recorded (`tmR`); the last 6 drops are those sizes in order; their merges (`tm`) ×2. Spots are not forced (the player keeps control).
 - **Slot Machine** `slotm` (Scratch Card + Snake Eyes + Tip Jar): every 7th merge of a jar (`smN`) rolls three 1-6 reels: two alike 2 coins, three alike 7 coins and the merge scores ×7 (6 more times its points).
 - **Picnic** `picnic` (Honey Pot + Crumbs + Floor Show): +3 points a merge already made this jar (`jm`); floor merges ×2.
-- **Orchestra** `orch` (Metronome + Drumroll + Crescendo + Echo): combo merges are notes (`orL`); the 8th scores the combo's 8 merges again ×2.
+- **Orchestra** `orchs` (Metronome + Drumroll + Crescendo + Echo): combo merges are notes (`orL`); the 8th scores the combo's 8 merges again ×2.
