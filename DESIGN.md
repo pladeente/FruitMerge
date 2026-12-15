@@ -1381,24 +1381,17 @@ System: one slot, ×2 to ×5 badge, offered again while under 5 (needs the user'
 
 ## The user's notes of 10 Dec (given 14 Dec; remove each line once done)
 
-Their words, condensed. Done in v1.170.4: Ghost and Magnet combo, Twin Drop renamed Doubles, possum carries (mould, buffs, gold look, stuck between jars), The Wilt (Parched cannot merge), Zest Bomb rocks, one card per fusion (Yin/Tang screenshot was a two-form fusion), Slingshot XP once a shot, Stackable chips and Roman numerals, Classic/Wild off the profile, Blackout behind pets and rim items, Fog and HUD cost, startup 3.0 s to 0.8 s at 4x throttle, map: player in front of its sign, bats a drop sooner in the dark, dev run log.
+Their words, condensed. Done in v1.174: Whipbird back, Lorikeet and Cockatoo flight size, Treasure Hunter icon, the Australian Magpie set, the Thief on the map, the splash. Done in v1.170.4: Ghost and Magnet combo, Twin Drop renamed Doubles, possum carries (mould, buffs, gold look, stuck between jars), The Wilt (Parched cannot merge), Zest Bomb rocks, one card per fusion (Yin/Tang screenshot was a two-form fusion), Slingshot XP once a shot, Stackable chips and Roman numerals, Classic/Wild off the profile, Blackout behind pets and rim items, Fog and HUD cost, startup 3.0 s to 0.8 s at 4x throttle, map: player in front of its sign, bats a drop sooner in the dark, dev run log.
 
 - **Balance:** run bot against classic jar 1, 4 and 8 with the new items.
 - **New charm:** all fruit size 6 and below are 30% larger (name needed).
 - **Usables (new; the user's go of 14 Dec for a bag button next to Run info, not a tool):** Picker's Choice (uncommon, x1: pick which crate the shop offers), Early Restock (uncommon: 3 crates in the shop at 20% off), Voided Voucher (common, x2: remove an item from the shop and crates for the rest of the run; one use per purchase; shown in Run info), Skip Voucher (common, up to 3, one use: choose between the two items on the skip chart). Open: a section for usables, a bag button by Run info, or a bag tool (risk: the bag becomes the meta). Worry: another layer for new players.
 - **Pets:** check they do not overpower the shop and that no-pet builds stay viable; appear too much, too powerful, too similar? Pets stand alone: no "gives other pets XP" or "per pet you own" skills, every tree unique; owning one pet must not push you to own more. XP branches are not worth it at the low skill point cap. Another pet should have a rock branch.
 - **Possums:** Brushtail size 5 and larger, Ringtail size 4 and smaller (Brushtail too niche, Ringtail too strong).
-- **Whipbird:** the back is still missing in its animation (screenshot: head and tail over the bush, no back between).
-- **Rainbow Lorikeet:** the count was hidden under the visit countdown (fixed: Roman numeral top right); the flying sprite looks small for the bird; more Lorikeets should make the skill tree stronger (Squabble more than x4).
-- **Splash:** redraw the opening logo animation to the standard of the other animations (the user, 14 Dec: it looks cheap now). (Fruit missing at jar load: a one-off, gone after a restart; dropped.)
 - **Passerby:** needs a buff (Ringtail makes it obsolete): maybe no charm slot, or an active ability.
-- **Map:** the thief on the depth map (the jar picker before a jar) looks cheap: redraw (the Thief boss's burglar in `MAPS.thief`; confirm on a screenshot if unsure).
 - **Blackout:** no mini sprite when it is a contract, the user thinks (check the contract sheet and its icons).
 - **Cursed** (the user's go of 14 Dec on the final Pressure Cooker numbers below): more powerful for their rarity; a cool animation. Tarot Deck too strong (1 in 8, or size 3 and below score nothing). Pressure Cooker (cursed) redone: every 5 drops +1 Mult up to x4 for the jar (starts x1.5), every 5 drops the line lowers 7.5% (max 25%), fruit over the line when it lowers counts as over; the upgrade Pressure Cooker renamed (maybe "Quick Thinking"). Spiked Collar (new cursed): pets take no charm slot and are level 3 when bought; you lose your remaining charm and Orchard slots and current charms are sold at once.
 - **Cursed award:** hold 5 cursed in one run (Legendary, secret): animated purple title with the cursed particles, the purple watermelon player sprite, a profile picture border (purple particles; profile frames are new), a purple watermelon profile picture, a purple/black slow-wisp flame jar skin.
-- **Treasure Hunter:** icon is a casket, should be magpie-based.
-- **Magpie (the user, 14 Dec):** redraw as an Australian magpie (black and white, red eye, pale bill), the whole set: jar sprite, portrait, icon, profile picture to match the other birds.
-- **Cockatoo:** the flying sprite may need to be larger too (like the Lorikeet).
 - **Suggestions wanted (the user, 14 Dec):** balance suggestions on everything, from the run bot and the data (pets, cursed, rares, economy), not just the items they named.
 - **Leaderboard:** show more, maybe the run and the jar.
 
