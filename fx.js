@@ -9239,3 +9239,21 @@ Object.assign(FXS,{
     return o.m;});c.restore();}}
 });
 Object.assign(FXH,{sporch:['fsporch']});
+Object.assign(FXS,{
+ /* Stonehenge (Zen Garden + Crystal Cave): a ring of trilithons on a grassy mound, the sun framed in the great arch, a fallen stone and the heel stone. A crystal vein lights in the stones for every rock in the jar (up to 8). Two rocks merge into a gold fruit: the sun blazes, a gold beam falls through the arch onto it and GOLD! */
+ fsthenge:{x(g){return fxBX('fsthenge',.5,58,g);},tick(s,g,dt){if(s.fl>0)s.fl-=dt;},
+  ev(s,n,o,A,g){if(n!=='sth'||!(s.p>0))return;s.fl=1;const Q=fxBP(g),x=FXS.fsthenge.x(g),y0=fxRim(g)-20*Q;fxWd(A,o.x,o.y-34,'GOLD!','#ffd43b',{sz:16,T:1});if(RMO)return;fxAd(A,{k:'fn',x:x,y:y0,T:.7,fa:.4,ly:1,d:(c,q,g2)=>{const P=fxBP(g2),dx=o.x-q.x,dy=o.y-q.y,L=Math.hypot(dx,dy),N=Math.ceil(L/P),f=fst(q.t,12)%2;for(let k=0;k<N;k++){const u=k/N,px=q.x+dx*u,py=q.y+dy*u;if((k+f)%3===0)continue;fxR(c,px-P,py,P,'#ffd43b',3,1);fxR(c,px,py,P,'#fff6b8');}}});A.burst(o.x,o.y,['y','Y','w'],14);},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.fsthenge.x(g),y=fq(fxRim(g),Q),r=Math.min(8,s.l.r||0),fl=s.fl>0?1:0,ra=RMO?0:fst(t,3)%2,pu=RMO?0:fst(t,2)%2;c.save();c.globalAlpha=s.p;
+   fzC(c,'SH'+r+fl+ra+pu,x,y,Q,()=>{const o=gpN(),St=['#3d4048','#5c6170','#80869a','#a9afc2','#d0d5e2'],Mo=['#3f6b2a','#5f8f3a'],Gr=['#2f5a22','#4a7d2f','#6fa43d','#97c95a'],Su=fl?['#ffd43b','#fff6b8','#ffffff']:['#f08c00','#ffc23b','#ffe9a0'];
+    /* the sun rising behind the great arch */const SR=fl?11:10;for(let j=-40;j<=-8;j++)for(let i=-12;i<=12;i++){const d=Math.hypot(i,j+27);if(d>SR-.4)continue;const bd=FBY[(j&3)*4+(i&3)]/16;o.s(i,j,d<SR*.45+bd*2?Su[2]:d<SR*.8+bd*2?Su[1]:Su[0]);}
+    for(let k=0;k<5;k++){const a=-Math.PI*(k+1)/6+(ra?.08:-.08),L=fl?6:4;for(let u=SR+2;u<SR+2+L;u++){const i=Math.round(Math.cos(a)*u),j=Math.round(-27+Math.sin(a)*u);o.s(i,j,u<SR+L?Su[0]:Su[1]);}}
+    /* the mound */for(let i=-28;i<=30;i++){const h=Math.round(4-(i/29)**2*3);for(let j=-h;j<=-1;j++)o.s(i,j,j===-h?Gr[3]:j===-h+1?Gr[2]:(i*7+j*3)%11===0?Gr[0]:Gr[1]);}
+    /* a stone: an upright or a lintel, lit from the upper left, rounded corners, moss low down, a rough top */const stone=(x0,y0,w,h,sd,rt)=>{for(let j=y0;j<y0+h;j++)for(let i=x0;i<x0+w;i++){const cr=(i===x0||i===x0+w-1)&&(j===y0||j===y0+h-1);if(cr)continue;const u=i-x0,v=j-y0,hs=((i*13+j*7+sd*5)%17+17)%17;if(rt&&v<2&&(u+sd)%3===v)continue;let cl=u===0?4:u===w-1?1:v===0?4:u===1?3:hs<2?1:2+(hs%5===0?1:0);o.s(i,j,St[cl]);if(v>h-5&&hs%4===0)o.s(i,j,Mo[hs%2]);}};
+    stone(-7,-29,4,26,1);stone(4,-29,4,26,2);stone(-9,-32,19,3,3);/* the great trilithon */
+    stone(-24,-19,3,16,4);stone(-17,-19,3,16,5);stone(-25,-21,12,2,6);stone(15,-19,3,16,7);stone(22,-19,3,16,8);stone(14,-21,12,2,9);
+    stone(27,-11,3,8,11,1);/* the heel stone */
+    for(let i=-12;i<=-3;i++)o.s(i,-2,St[i===-12?3:2]).s(i,-3,St[i===-12?4:3]);o.s(-3,-3,St[1]).s(-3,-2,St[1]);o.s(-8,-2,Mo[1]).s(-6,-3,Mo[0]);/* the fallen stone */
+    /* the crystal veins, one lit for every rock */const ZZ=(i,j,n)=>Array.from({length:n},(_,q)=>[i+(q>>1)%2,j+q]),VN=[ZZ(-6,-24,7),ZZ(5,-17,7),[[-4,-31],[-3,-30],[-2,-31],[-1,-30],[0,-31],[1,-30],[2,-31]],ZZ(-23,-16,5),ZZ(16,-15,5),ZZ(-16,-11,5),ZZ(23,-11,5),ZZ(28,-9,4)];VN.forEach((vn,k)=>vn.forEach(([i,j],q)=>o.s(i,j,k<r?((q+pu+k)%3===0?'#ffffff':k%2?'#c77dff':'#4ec9d6'):St[1])));
+    return o.m;});c.restore();}}
+});
+Object.assign(FXH,{sthenge:['fsthenge']});
