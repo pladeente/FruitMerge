@@ -93,7 +93,7 @@ function pfCard(el,u,n){if(!AU||!AU.name)return;tipShow(el,'<p class="tg">Loadin
 /* friends board: you and your friends, for a mode (classic, wild, rogue grouped by Ripeness, or daily = today's daily board) */
 function frBoard(el,m){if(!el)return;if(!AU||!AU.name){el.innerHTML='<p class="none">Sign in to see your friends\' scores.</p>';return;}el.innerHTML='<p class="none">Loading friends…</p>';
  frGet().then(L=>{if(m==='daily'){const ids=new Set([AU.uid,...L.map(f=>f.u)]),d=dayN();return dlyTop(d).then(D=>({D:D.filter(r=>ids.has(r.u)),L}));}const me={u:AU.uid,n:AU.name,p:pubV()},A=[me,...L.filter(f=>f.p)],r=[];
-  for(const f of A){const b=f.p.b||{},ti=f.p.ti||'';if(m==='rogue'){for(const k in b.r||{})if(b.r[k]>0)r.push({n:f.n,s:b.r[k],k:+k.slice(1)||1,ti,u:f.u});}else{const s=b[m==='classic'?'c':'w'];if(s>0)r.push({n:f.n,s,ti,u:f.u});}}return {D:r.sort((a,b)=>b.s-a.s),L};})
+  for(const f of A){const b=f.p.b||{},ti=f.p.ti||'';const av=f.p.av||'',fm=f.p.fm||'';if(m==='rogue'){for(const k in b.r||{})if(b.r[k]>0)r.push({n:f.n,s:b.r[k],k:+k.slice(1)||1,ti,u:f.u,av,fm});}else{const s=b[m==='classic'?'c':'w'];if(s>0)r.push({n:f.n,s,ti,u:f.u,av,fm});}}return {D:r.sort((a,b)=>b.s-a.s),L};})
  .then(({D,L})=>{if(!el.isConnected)return;const mine=x=>x.u===AU.uid;el.innerHTML=(D.length?(m==='rogue'?rpRows(D.map(x=>({...x,d:''})),mine):rows(D.map(x=>({...x,d:''})),mine,m)):'<p class="none">No scores from you or your friends yet.</p>')+(L.length?'':'<p class="tg">Add friends from your Profile, in Options.</p>');})
  .catch(()=>{if(el.isConnected)el.innerHTML='<p class="none">Couldn\'t load your friends.</p>'});}
 /* World / Friends tabs above a board on the score screens and after a game (G.ovB = {m, me}: the board shown) */

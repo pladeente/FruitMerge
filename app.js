@@ -142,8 +142,9 @@ function setBest(md=G.mode){if(!MNAME[md])md='classic';G.bestM=md;const n=best(m
 const RPC=['#7bc950','#b5e48c','#f9e076','#ffb703','#fb8500','#ff4d6d','#e63946','#a3202c'],rpB=k=>{k=clampN(+k||1,1,8);return `<small class="rp" style="background:${RPC[k-1]}${k>=6?';color:#fff2d8':''}" title="Ripeness ${k}">${k}</small>`;};
 /* board scores, shortened from 10,000 up: 13.5k, 1.4m, 655.4m, 2.1b (v1.47.1). The full number is the cell's title */
 const shortN=n=>{n=Math.round(+n||0);if(Math.abs(n)<1e4)return String(n);const U=[[1e15,'qn'],[1e12,'tn'],[1e9,'bn'],[1e6,'m'],[1e3,'k']];for(let i=0;i<U.length;i++){const[d,u]=U[i];if(Math.abs(n)>=d){let v=+(n/d).toFixed(1);if(v>=1000&&i>0){v=+(n/U[i-1][0]).toFixed(1);return v+U[i-1][1];}return v+u;}}return String(n);};
-const rows=(L,me,m)=>'<table>'+L.map((r,i)=>`<tr${me(r,i)?' class="me"':''}><td>${i+1}</td><td>${m==='rogue'?rpB(r.k)+' ':''}${AU&&AU.name?`<span class="pfn" data-a="sopf" data-n="${esc(r.n)}"${r.u?` data-u="${esc(r.u)}"`:''}>${ttlH(r.ti,r.n)}${esc(r.n)}</span>`:ttlH(r.ti,r.n)+esc(r.n)}</td><td title="${r.s}">${shortN(r.s)}</td><td>${esc(r.d)}</td></tr>`).join('')+'</table>';
-function table(m,hi=-1){const L=SC[m];if(!L.length)return '<p class="none">No scores yet. Be the first!</p>';return m==='rogue'?rpRows(L,r=>r===L[hi]):rows(L,(r,i)=>i===hi,m)}
+/* v1.175.4 each row shows the player's picture and frame; your own rows (your name, or a board of only your scores) show what you wear now */
+const rows=(L,me,m)=>'<table>'+L.map((r,i)=>{const my=r.my||AU&&AU.name&&r.n.toLowerCase()===AU.name.toLowerCase(),pic=avH(my?myAv():r.av||'0',22,my?myFm():r.fm);return `<tr${me(r,i)?' class="me"':''}><td>${i+1}</td><td>${m==='rogue'?rpB(r.k)+' ':''}${AU&&AU.name?`<span class="pfn" data-a="sopf" data-n="${esc(r.n)}"${r.u?` data-u="${esc(r.u)}"`:''}>${pic}${ttlH(r.ti,r.n)}${esc(r.n)}</span>`:pic+ttlH(r.ti,r.n)+esc(r.n)}</td>`+`<td title="${r.s}">${shortN(r.s)}</td><td>${esc(r.d)}</td></tr>`;}).join('')+'</table>';
+function table(m,hi=-1){const L=SC[m].map(r=>({...r,my:1}));if(!L.length)return '<p class="none">No scores yet. Be the first!</p>';return m==='rogue'?rpRows(L,r=>r===L[hi]):rows(L,(r,i)=>i===hi,m)}
 const fmtD=t=>t?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'';
 function worldBoard(el,m,me,sub){if(!el)return;el.innerHTML='<p class="none">Loading world scores…</p>';
  (sub?sub.then(()=>'',()=>'<p class="none">Couldn\'t send your score.</p>'):Promise.resolve('')).then(note=>lbTop(m,!!sub).then(L=>{if(!el.isConnected)return;const k=me&&me.toLowerCase();
@@ -171,6 +172,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.175.4',d:'15 Dec 2026',t:'Faces on the board',i:['Leaderboards show each player\'s profile picture and frame.']},
  {v:'1.175.3',d:'15 Dec 2026',t:'Frames',i:['Profile frames: a frame round your profile picture, shown to your friends. Pick one from Profile.','A new frame to earn.']},
  {v:'1.175.2',d:'15 Dec 2026',t:'Twice fused',i:['The Almanac gives Fusion II its own section.','Fusion IIs you have not made stay plain silver.','The opening splash is quicker.']},
  {v:'1.175.1',d:'15 Dec 2026',t:'Eggs and holes',i:['Double Yolk fruit have a new look.','The black hole has a new look.']},
