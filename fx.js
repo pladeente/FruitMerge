@@ -9203,3 +9203,19 @@ Object.assign(FXS,{
     return o.m;});c.restore();}}
 });
 Object.assign(FXH,{hgard:['fhgard']});
+Object.assign(FXS,{
+ /* Masquerade Ball (Carnival + Full Deck): a giant gold Venetian mask held up on a ribboned stick, a plume of feathers sweeping from its brow, a fan of playing cards behind it, filigree on its cheeks and a gem on its brow. A Wildcard next: its eyes glow; in your hand: they blaze and the cards shuffle. A Wildcard merge (two sizes up): TWO UP! and cards fly */
+ fmball:{x(g){return fxBX('fmball',.5,36,g);},tick(s,g,dt){if(s.fl>0)s.fl-=dt;},
+  ev(s,n,o,A,g){if(n!=='mball'||!(s.p>0))return;s.fl=.7;const Q=fxBP(g),x=FXS.fmball.x(g),y=fxRim(g)-24*Q;fxWd(A,o.x,o.y-30,'TWO UP!','#c77dff',{sz:17,T:1});if(RMO)return;for(let k=0;k<8;k++){const a=-Math.PI/2+(k-3.5)*.3;fxAd(A,{k:'fn',x:x+(4+k*1.2)*Q,y:y-(6+Math.abs(k-3.5))*Q,vx:Math.cos(a)*160,vy:Math.sin(a)*160,g:260,T:.9,fa:.6,ly:0,d:(c,q,g2)=>{const P=fxBP(g2),f=fst(q.t+k*.05,8)%3;if(f===2){fxR(c,q.x-P,q.y-2*P,P,'#1b1a2a',3,5);fxR(c,q.x,q.y-P,P,'#d8d0e0',1,3);return;}fxR(c,q.x-2*P,q.y-2*P,P,'#1b1a2a',5,6);fxR(c,q.x-P,q.y-P,P,f?'#6b3fb0':'#ffffff',3,4);if(!f)fxR(c,q.x,q.y,P,k%2?'#e63946':'#1b1a2a');else fxR(c,q.x,q.y,P,'#c9a8ff');}});}},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.fmball.x(g),y=fq(fxRim(g),Q),w=s.l.w||0,fl=s.fl>0?1:0,ey=fl?3:w===2?(RMO?2:2+fst(t,8)%2):w,sw=RMO?0:fst(t,1.5)%2,cs=w===2&&!RMO?fst(t,6)%3:0;c.save();c.globalAlpha=s.p;
+   fzC(c,'MB'+ey+sw+cs,x,y,Q,()=>{const o=gpN(),Gd=['#5a3400','#8a5a00','#c98a00','#ffd43b','#fff6b8'],V=['#3d1f6b','#6b3fb0','#9b6fe0','#c9a8ff'],cy=-25;
+    /* the fan of cards behind */for(let k=0;k<5;k++){const a=-.7+k*.35+cs*.08,cx2=7,cy2=cy-3;for(let u=0;u<=12;u++)for(let v=-2;v<=2;v++){const i=Math.round(cx2+Math.sin(a)*u+Math.cos(a)*v),j=Math.round(cy2-Math.cos(a)*u+Math.sin(a)*v);o.s(i,j,v===-2?'#6e6680':v===2||u===12?'#d8d0e0':'#ffffff');}const pi=Math.round(cx2+Math.sin(a)*10),pj=Math.round(cy2-Math.cos(a)*10);o.s(pi,pj,k%2?'#e63946':'#1b1a2a');}
+    /* the stick and its ribbon */for(let j=cy+5;j<=-1;j++){const i=Math.round(4+(j-cy-5)*.25);o.s(i,j,Gd[2]).s(i+1,j,Gd[1]);if((j+20)%4===0)o.s(i,j,'#e63946').s(i+1,j,'#a8202c');}o.l(5,cy+8,8,cy+12,'#e63946').l(5,cy+8,2,cy+12,'#e63946');
+    /* the mask: a cat-eye shape, lit from the upper left */for(let i=-15;i<=15;i++){const a=Math.abs(i)/15,top=Math.round(-6-a*a*4+(Math.abs(i)<2?1:0)),bot=Math.round(5-a*a*7-(Math.abs(i)<=1?3:0));for(let j=top;j<=bot;j++){const e=j===top||j===bot||Math.abs(i)===15,u=(i/15+(j-top)/(bot-top+1)*2-1)/2;o.s(i,cy+j,e?Gd[1]:u<-.45?Gd[4]:u<-.05?Gd[3]:u<.4?Gd[2]:Gd[1]);}}
+    /* filigree on the cheeks */for(const sd of[-1,1]){for(const[i,j]of[[11,2],[12,1],[12,0],[11,-1],[10,0],[13,-3],[9,3],[8,4]])o.s(sd*i,cy+j,V[1]);o.s(sd*13,cy-4,V[2]);}
+    /* the eyes: almond holes, dark or glowing */for(const sd of[-1,1])for(let i=-4;i<=4;i++)for(let j=-2;j<=2;j++){const u=i/4.2,v=(j+i*sd*.18)/1.7;if(u*u+v*v>1)continue;o.s(sd*6+i,cy+j-1,ey===0?'#1b1a2a':ey===1?(Math.abs(i)<2?V[2]:V[1]):ey===2?V[3]:'#ffffff');}
+    /* the brow gem */o.s(0,cy-5,'#ff4d8d').s(-1,cy-4,'#ff8fab').s(1,cy-4,'#c2185b').s(0,cy-3,'#a8174f').s(0,cy-4,'#ffd1e1');
+    /* the plume sweeping from the brow */const FE=[[-.15,22,V],[-.45,20,['#7a1f4a','#c2185b','#ff4d8d','#ff8fab']],[-.75,18,V],[.12,15,['#8f8a99','#c9c3d4','#ece8f2','#ffffff']],[-1.05,15,['#7a1f4a','#c2185b','#ff4d8d','#ff8fab']]];FE.forEach(([a0,L,C],k)=>{const a=a0+(sw&&k%2?.06:0),bx=-9,by=cy-7;for(let u=0;u<=L;u++){const cu=u*u*.006,i=Math.round(bx+Math.sin(a)*u-cu*3),j=Math.round(by-Math.cos(a)*u+cu*1.5);o.s(i,j,C[0]);if(u>2){const bw=Math.round(Math.min(2,(L-u)*.5,(u-2)*.35));for(let q=1;q<=bw;q++){o.s(i-q,j,C[q===bw?3:2]);o.s(i+q,j,C[q===bw?2:1]);}}}});
+    return o.m;});c.restore();}}
+});
+Object.assign(FXH,{mball:['fmball']});
