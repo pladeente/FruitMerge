@@ -9278,3 +9278,21 @@ Object.assign(FXS,{
     return o.m;});c.restore();}}
 });
 Object.assign(FXH,{pkeg:['fpkeg']});
+Object.assign(FXS,{
+ /* Time Machine (Early Bird + Metronome + Slow Cook): a brass clock tower with a rooster weathervane, a pendulum swinging in its case, cogs turning at its sides, and a strip of six windows in its plinth. The jar's first 6 drops are recorded into the windows (a red light blinks on the next one); the last 6 drops replay them: the face becomes a cyan swirl, the hands run backwards, and the window being replayed glows green */
+ ftmach:{x(g){return fxBX('ftmach',.72,40,g);},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.ftmach.x(g),y=fq(fxRim(g),Q),L=s.l,R=L.r||[],d=L.d||0,dl=L.dl||0,pb=dl>0&&dl<=6&&R.length>=6,ps=pb?6-dl:-1,rc=d<6?d:-1,bl=RMO?1:fst(t,2)%2,mh=RMO?0:pb?(12-fst(t,8)%12)%12:fst(t,1)%12,hh=RMO?2:pb?(12-fst(t,2)%12)%12:Math.floor(t/12)%12,pd=RMO?1:[0,1,2,1][fst(t,2.5)%4],cg=RMO?0:fst(t,pb?8:2)%2,sw=RMO?0:fst(t,6)%4;c.save();c.globalAlpha=s.p;
+   fzC(c,'TM'+R.join('.')+'|'+ps+rc+bl+mh+hh+pd+cg+(pb?sw:9),x,y,Q,()=>{const o=gpN(),Gd=GPR.gold,Cu=GPR.cop,Wd=GPR.wood,Ir=GPR.iron,Fc=['#c9b98a','#efe3c0','#fffaeb'],Cy=['#0b4f6c','#1d8fb5','#4ec9d6','#a6f0f5'];
+    /* the plinth with its six windows */for(let j=-9;j<=-1;j++)for(let i=-19;i<=19;i++)o.s(i,j,j===-9?Gd[3]:j===-1?Gd[0]:i===-19?Gd[2]:i===19?Gd[0]:Gd[1]);
+    for(let k=0;k<6;k++){const wx=-17+k*6,l=R[k],on=k===ps,dn=pb&&k<ps;for(let j=-7;j<=-3;j++)for(let i=wx;i<wx+5;i++)o.s(i,j,'#1b1a2a');if(l!=null){const C0=FRUIT[l]?FRUIT[l][0]:'#ff4d6d',C=dn?fzSh(C0,-.6):C0;for(let v=0;v<5;v++)for(let u=0;u<5;u++){if(Math.hypot(u-2,v-2)>2.3)continue;o.s(wx+u,-7+v,u+v<=2?(u===1&&v===1?fzSh(C,.7):fzSh(C,.35)):u+v>=6?fzSh(C,-.35):C);}}if(on){for(let i=wx-1;i<=wx+5;i++)o.s(i,-8,'#69db7c').s(i,-2,'#2f9e44');for(let j=-7;j<=-3;j++)o.s(wx-1,j,'#69db7c').s(wx+5,j,'#2f9e44');}if(k===rc&&bl)o.r(wx+1,-6,3,3,'#ff3b30').s(wx+1,-6,'#ff8a80').d(wx+1,-6).s(wx+2,-6,'#ff8a80').s(wx+1,-6,'#1b1a2a').s(wx+3,-6,'#1b1a2a').s(wx+1,-4,'#1b1a2a').s(wx+3,-4,'#1b1a2a');}
+    /* the case and its pendulum */for(let j=-22;j<=-9;j++)for(let i=-8;i<=8;i++)o.s(i,j,i===-8?Wd[3]:i===8?Wd[0]:j===-22?Wd[3]:(i+j*3)%7===0?Wd[1]:Wd[2]);for(let i=-9;i<=9;i++)o.s(i,-10,Gd[1]).s(i,-23,Gd[2]);
+    for(let j=-19;j<=-9;j++)for(let i=-4;i<=4;i++)o.s(i,j,i===-4||j===-19?'#1b1a2a':'#2b2540');const pa=(pd-1)*.32;for(let u=0;u<=7;u++)o.s(Math.round(Math.sin(pa)*u),-19+u,Gd[2]);const bx=Math.round(Math.sin(pa)*8),by=-19+8;for(const[i,j,cl]of[[0,0,3],[-1,0,2],[1,0,1],[0,1,1],[0,-1,3]])o.s(bx+i,by+j,Gd[cl]);
+    /* the cogs at its sides */const cog=(cx,cy,r,ph)=>{for(let j=-r-1;j<=r+1;j++)for(let i=-r-1;i<=r+1;i++){const d=Math.hypot(i,j),a=Math.atan2(j,i),tth=Math.cos(a*8+ph*Math.PI/8)>0;if(d<=r-.4||d<=r+1&&tth)o.s(cx+i,cy+j,d<1.3?Ir[1]:d<r-1.5?Cu[1]:(i+j)<0?Cu[3]:Cu[2]);}};cog(-10,-21,4,cg);cog(10,-31,3,1-cg);
+    /* the clock face: hands forward, or a cyan swirl with hands running back */for(let j=-9;j<=9;j++)for(let i=-9;i<=9;i++){const d=Math.hypot(i,j);if(d>9.2)continue;let cl;if(d>7.6)cl=(i+j)<-3?Gd[3]:(i+j)<4?Gd[2]:Gd[1];else if(pb){const a=Math.atan2(j,i)+d*.55+sw*Math.PI/2;cl=Cy[Math.max(0,Math.min(3,Math.floor((Math.sin(a*2)+1)*1.4+(d<2?2:0))))];}else cl=d<2?Fc[2]:(i+j)<0?Fc[2]:Fc[1];o.s(i,j-30,cl);}
+    for(let k=0;k<12;k++){const a=k*Math.PI/6;o.s(Math.round(Math.sin(a)*6.6),-30-Math.round(Math.cos(a)*6.6),k%3===0?Ir[0]:Ir[2]);}
+    for(const[hv,Ln,cl]of[[mh,6,Ir[0]],[hh,4,'#c92a2a']]){const a=hv*Math.PI/6;for(let u=0;u<=Ln;u++)o.s(Math.round(Math.sin(a)*u),-30-Math.round(Math.cos(a)*u),cl);}o.s(0,-30,Gd[3]);
+    /* the rooster weathervane */for(let j=-44;j<=-40;j++)o.s(0,j,Ir[2]);for(let i=-4;i<=4;i++)o.s(i,-41,Ir[1]);o.s(-5,-41,Ir[2]).s(-4,-42,Ir[2]).s(-4,-40,Ir[2]).s(4,-42,Ir[1]).s(4,-40,Ir[1]);
+    const RO=['..r.....h.','.rrk...hhh','ykekk..h.h','..kkk.kh..','..kkkkkk..','...kkkk...','...k..k...'];RO.forEach((r2,v)=>{for(let u=0;u<r2.length;u++){const ch=r2[u];if(ch==='.')continue;o.s(u-5,-51+v,ch==='r'?'#e03131':ch==='y'?'#f08c00':ch==='e'?'#ffd43b':ch==='h'?Ir[3]:Ir[1]);}});
+    return o.m;});c.restore();}}
+});
+Object.assign(FXH,{tmach:['ftmach']});
