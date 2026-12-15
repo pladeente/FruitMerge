@@ -413,15 +413,21 @@ function ptMsg(){return RUN.tl.filter(t=>TLT[t.id]).map(sg=>{const sp=RG.pp(sg),
 /* v1.155 Cursed aura (the user: no flames, purple noise that moves, particles in purple, dark purple and black): motes drift up and out from all round the tile, each living 12 frames, bright purple
    when born, dark purple, then black, then gone; their phases are staggered so the cloud never thins. A few start as 2x2 specks. Drawn once at startup: 12 frames of a 22x22 cell sprite (the tile is
    the middle 16x16, cells 3..18), set as --cuf and played by .tile.r5::before / .slot.r5::before at 8 fps (CSS steps), a seamless 1.5 second loop. */
-/* v1.174.2 Twice Fused aura (the user: silver with particles like the cursed items): silver sparks rise from all round the tile, each living 12 frames: a grey speck, a 3x3 four-point
-   twinkle (white heart, pale silver arms), a white point, then pale silver, silver, grey, gone. Staggered phases so the shimmer never thins. Same 22x22 cell sheet as cuFire, set as --tff and
-   played by .tile.r6::before / .slot.r6::before at 8 fps. */
-function tfFire(){const N=22,F=12,X0=3,X1=18,cv=document.createElement('canvas');cv.width=N*F;cv.height=N;const c=cv.getContext('2d'),h=(a,b)=>{const v=Math.sin(a*91.3+b*217.9)*43758.5453;return v-Math.floor(v);},
- C=['#ffffff','#e6eaf2','#b8c0cc','#7d8696','#4a5160'],px=(f,x,y,k)=>{if(x<0||y<0||x>=N||y>=N)return;if(x>X0&&x<X1&&y>X0&&y<X1)return;c.fillStyle=C[k];c.fillRect(f*N+x,y,1,1);};
- for(let k=0;k<30;k++){const t=h(k,1)*4,sd=Math.floor(t),e=t-sd,o=h(k,2)*2-.5,bx=sd===0?X0+e*(X1-X0):sd===1?X1+o:sd===2?X1-e*(X1-X0):X0-o,by=sd===0?X0-o:sd===1?X0+e*(X1-X0):sd===2?X1+o:X1-e*(X1-X0),
-  nx=sd===1?1:sd===3?-1:0,ny=sd===0?-1:sd===2?1:0,ph=h(k,3),tw=h(k,4)>.45;
-  for(let f=0;f<F;f++){const u=(f/F+ph)%1;if(u>=.88)continue;const x=Math.round(bx+nx*u*2.5),y=Math.round(by+ny*u*2.5-u*3);
-   if(u<.12)px(f,x,y,3);else if(u<.3&&tw){px(f,x,y,0);px(f,x-1,y,1);px(f,x+1,y,1);px(f,x,y-1,1);px(f,x,y+1,1);}else if(u<.4)px(f,x,y,0);else if(u<.55)px(f,x,y,1);else if(u<.7)px(f,x,y,2);else px(f,x,y,3);}}
+/* v1.174.2 Fusion II aura (the user: silver with particles like the cursed items, and a glow like Goku's Ultra Instinct): a 28x31 cell sheet, the tile its cells 6..21 across and 9..24 down
+   (9 rows of headroom for the flames), 12 frames at 8 fps, a seamless 1.5 second loop, set as --tff for .tile.r6::before / .slot.r6::before. Pixel layers, no blur: (1) a rim one cell out in
+   pale silver-blue with white highlights that flow round it; (2) a dithered halo two cells out on the top and sides (the checker swaps every 2 frames), none under the tile, so the glow rises;
+   (3) wisps streaming up off the top and curling in off the upper sides: each a short streak, white head, silver-blue tail, swaying, thinning and dimming to dusky blue as it climbs;
+   (4) a few four-point twinkles above. */
+function tfFire(){const W=28,H=31,F=12,X0=6,X1=21,Y0=9,Y1=24,cv=document.createElement('canvas');cv.width=W*F;cv.height=H;const c=cv.getContext('2d'),h=(a,b)=>{const v=Math.sin(a*91.3+b*217.9)*43758.5453;return v-Math.floor(v);},
+ C=['#ffffff','#e4ebff','#bccbf2','#8b9fd8','#5b6cab'],TAU=Math.PI*2,ins=(x,y)=>sdf(x,y)<=0,px=(f,x,y,k)=>{x=Math.round(x);y=Math.round(y);if(x<0||y<0||x>=W||y>=H||ins(x,y))return;c.fillStyle=C[k];c.fillRect(f*W+x,y,1,1);},
+ RR=3.4,CX=(X0+X1+1)/2,CY=(Y0+Y1+1)/2,sdf=(x,y)=>{const qx=Math.abs(x+.5-CX)-(X1+1-X0)/2+RR,qy=Math.abs(y+.5-CY)-(Y1+1-Y0)/2+RR;return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-RR;};
+ for(let f=0;f<F;f++){const t=f/F;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const d=sdf(x,y);if(d<=0||d>2.3)continue;if(d<=1.25){const a=(Math.atan2(y-CY,x-CX)/TAU+1.25)%1,q=Math.min(...[0,1,2].map(m=>{const e=Math.abs(a-(t+m/3)%1);return Math.min(e,1-e);})),bot=y>Y1;px(f,x,y,q<.035?0:q<.07?1:bot?3:2);}
+   else if(y<Y1-3&&(x+y+(f>>1))%2===0)px(f,x,y,y>Y1-8?4:3);}
+  for(let k=0;k<26;k++){const ph=h(k,3),u=(t*(k%3===0?2:1)+ph)%1,top=k<16,bx=top?X0+(k+.5)*(X1-X0)/16+(h(k,1)-.5)*1.5:k%2?X0-2:X1+2,by=top?Y0-2:Y0+1+h(k,2)*7,
+    lift=u*(top?8:6),inx=top?0:(k%2?1:-1)*u*u*3,x0=bx+inx+Math.sin(TAU*(u*1.5+ph))*1.1,y0=by-lift,len=u<.5?3:u<.75?2:1;
+   for(let r=0;r<len;r++){const k2=r===0?(u<.35?0:u<.6?1:u<.8?2:3):(u<.35?1:u<.6?2:3);px(f,x0,y0+r,Math.min(4,k2+(u>.9?1:0)));if(u<.3&&r<2)px(f,x0+(k%2?1:-1),y0+r,Math.min(4,k2+1));}}
+  for(let k=0;k<4;k++){const u=(t+h(k,9))%1;if(u>.5)continue;const x=X0+1+h(k,8)*(X1-X0-2),y=1+h(k,7)*4;if(u<.25){px(f,x,y,0);px(f,x-1,y,2);px(f,x+1,y,2);px(f,x,y-1,2);px(f,x,y+1,2);}else px(f,x,y,u<.38?1:3);}}
  document.documentElement.style.setProperty('--tff',`url(${cv.toDataURL()})`);}
 function cuFire(){const N=22,F=12,X0=3,X1=18,cv=document.createElement('canvas');cv.width=N*F;cv.height=N;const c=cv.getContext('2d'),h=(a,b)=>{const v=Math.sin(a*127.1+b*311.7)*43758.5453;return v-Math.floor(v);},
  C=['#a35cff','#7b2fbf','#4a167a','#24093a','#0d0414'];
