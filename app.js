@@ -140,6 +140,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.175.1',d:'15 Dec 2026',t:'Eggs and holes',i:['Double Yolk fruit have a new look.','The black hole has a new look.']},
  {v:'1.175',d:'15 Dec 2026',t:'Fusion II',i:['Ten new Fusion IIs: Golden Age, Supercell, Eden, Singularity, Wheel of Fortune, Hanging Gardens, Masquerade Ball, Spectral Orchard, Stonehenge and Powder Keg. Find the recipes by playing.','Four new fusions of three or four items: Time Machine, Slot Machine, Picnic and Orchestra.','Each new fusion has its own set piece in the jar, and Fusion IIs glow silver there.','A Fusion II stays hidden in the Almanac until you make it.','12 new secret awards.','The Peregrine Falcon now shows its back as it flies away.']},
  {v:'1.174.3',d:'15 Dec 2026',t:'Falcon flight',i:['The Peregrine Falcon now circles side on, wings beating, and banks at the turns.','Its ready dives show as arrows under it.']},
  {v:'1.174.2',d:'15 Dec 2026',t:'Silver aura',i:['Fusions of fusions are now Fusion II: silver, with an aura.','Fusion badges now read Fusion I and Fusion II.','Roman numerals have their own lettering.']},
