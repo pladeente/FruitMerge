@@ -455,3 +455,20 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 /* v1.179 the shop's fixed bottom bar: Reroll and Continue always in view (sticky inside the scrolling panel, last in it, so it rests at the end) */
 .shf{position:sticky;bottom:-16px;z-index:3;display:flex;gap:8px;align-items:center;justify-content:center;margin:12px -18px -16px;padding:10px 12px 12px;background:var(--plum);box-shadow:0 -3px 0 var(--line),0 -10px 16px #0006}
 .shf .go{margin:0}.shf .go.st{flex:1;min-width:0;max-width:220px;padding:10px 16px;font-size:26px}
+/* v1.180 pixel UI (pxui.js): every .go is a pixel button drawn at its size, the lip and outline hang 2 cells under the box as the old shadow did; pressed sinks it onto its base */
+.go.pxb{position:relative;isolation:isolate;background:none!important;box-shadow:none!important;border-radius:0}
+.go.pxb::before{content:'';position:absolute;left:0;right:0;top:0;height:var(--ph);background:var(--pb) center top/var(--pw) var(--ph) no-repeat;image-rendering:pixelated;z-index:-1;pointer-events:none}
+.go.pxb:active{transform:translateY(4px)}.go.pxb:active::before{background-image:var(--pd);transform:translateY(-4px)}
+.go.pxb:disabled:active{transform:none}.go.pxb:disabled:active::before{background-image:var(--pb);transform:none}
+/* v1.180 the shop as a market stall: awning and posts in #stall, the sign, the Specials chalkboard and the counter drawn by pxui.js */
+#stall{position:absolute;inset:0;pointer-events:none}#stall canvas{position:absolute;image-rendering:pixelated}
+.msg.stall{padding-top:17px;padding-bottom:0}.msg.stall .mode{margin-top:4px}
+h3.sgn{position:relative}.msg.stall h3.sgn{width:var(--sw);height:var(--sh);margin:0 auto;font-size:0;color:transparent}
+h3.sgn .sgc{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated}
+details.chalk{margin:8px -12px 18px;padding:26px 30px 36px;--teal:#c9d3c9;image-rendering:pixelated}
+.chalk h5{color:#eef3ea}.chalk .ds{color:#e2eadf;margin-top:10px}.chalk h5>.chip{background:#eef3ea29;color:#eef3ea}
+.chalk>ul.it{border:0;box-shadow:none;border-radius:0;background:none}
+.chalk .it li,.chalk .it li:nth-child(even){background:none;box-shadow:none;border-radius:0;padding:10px 0;border-top:2px dashed #c9d3c966}.chalk .it li:first-child{border-top:0}
+.msg.stall .shf{height:94px;bottom:-2px;margin-bottom:-2px;box-sizing:border-box;box-shadow:none;padding:10px 14px 36px;background-color:transparent;align-items:flex-start;image-rendering:pixelated}
+.msg.stall .shf .go.pxb::before{filter:drop-shadow(4px 4px 0 #4a2c1699)}
+.msg.stall .shf::after{content:"";position:absolute;left:-3px;right:-3px;top:100%;height:6px;background:var(--line);pointer-events:none}
