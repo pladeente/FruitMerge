@@ -51,3 +51,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){requestAn
 window.addEventListener('resize',()=>{fit();if(G.state==='menu'&&$('#ui .top .rogue'))menu()}) /* only the main menu redraws: Options, forms and other menu screens stay, or a phone keyboard opening would close them */;
 /* v1.143.2: an error outside the game loop (a screen, a button) is kept for Options too, so a player can screenshot it */
 addEventListener('error',e=>{try{errLog(e.error||e.message);}catch(_){}});
+/* v1.180.3 tappable keywords (the user: like Balatro's tags): a tap on a coloured keyword opens a small card with its meaning, above the word (below if there is no room). Keywords in the card tap through to theirs. One tap anywhere else only closes it, so it never drops a fruit or buys by accident */
+let kwO=0,kwSw=0;function kwClose(){const p=$('#kwP');if(p)p.remove();kwO=0;}
+function kwOpen(el){const i=kwI(el.textContent);if(i<0)return;kwClose();const p=document.createElement('div');p.id='kwP';p.className='tip kwp';p.style.setProperty('--k',KWL[i][1]);
+ p.innerHTML=`<b>${kwN(i)}</b><p>${kwH(KWD[i])}</p>`;document.body.appendChild(p);const w=Math.min(240*TZ,innerWidth-16);p.style.width=w/TZ+'px';
+ const b=el.getBoundingClientRect(),h=p.getBoundingClientRect().height,x=Math.max(8,Math.min(innerWidth-w-8,b.left+b.width/2-w/2));let y=b.top-h-8;if(y<8)y=Math.min(innerHeight-h-8,b.bottom+8);
+ p.style.left=x/TZ+'px';p.style.top=y/TZ+'px';kwO=1;snd('ui');}
+addEventListener('pointerdown',e=>{kwSw=0;if(!kwO)return;const p=$('#kwP');if(p&&p.contains(e.target))return e.stopPropagation();if(e.target.closest&&e.target.closest('u.kw'))return e.stopPropagation();kwClose();kwSw=1;e.stopPropagation();e.preventDefault();},true);
+addEventListener('click',e=>{const k=e.target.closest&&e.target.closest('u.kw');if(k){e.stopImmediatePropagation();e.preventDefault();kwSw=0;kwOpen(k);return;}if(kwSw){kwSw=0;e.stopImmediatePropagation();e.preventDefault();return;}const p=$('#kwP');if(p&&p.contains(e.target)){e.stopImmediatePropagation();}},true);

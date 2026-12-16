@@ -149,3 +149,8 @@ Tiers: `RAR` r3 "Fusion I", r6 "Fusion II" (silver tile with the Ultra Instinct 
 - **Slot Machine** `slotm` (Scratch Card + Snake Eyes + Tip Jar): every 7th merge of a jar (`smN`) rolls three 1-6 reels: two alike 2 coins, three alike 7 coins and the merge scores ×7 (6 more times its points).
 - **Picnic** `picnic` (Honey Pot + Crumbs + Floor Show): +3 points a merge already made this jar (`jm`); floor merges ×2.
 - **Orchestra** `orchs` (Metronome + Drumroll + Crescendo + Echo): combo merges are notes (`orL`); the 8th scores the combo's 8 merges again ×2.
+
+
+## Keywords (v1.180.3)
+
+The 31 coloured keywords (`KWL`, coloured by `kwH`) can be tapped: a small card (`#kwP`, `kwOpen` in `glue.js`) shows the name in the keyword's colour and one plain definition from `KWD` (same order as `KWL`, written from the rules as built), above the word or below if there is no room. Keywords inside a definition tap through to theirs. A tap on a keyword never buys, opens a card or drops a fruit (window capture, `stopImmediatePropagation`); with the card open, one tap anywhere else only closes it (`kwSw` swallows that tap's click; cleared on the next touch so a scroll never eats a later tap). New keywords need a `KWD` line in the same place as their `KWL` entry.
