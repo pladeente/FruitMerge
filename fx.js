@@ -8224,13 +8224,13 @@ Object.assign(FXS,{
     o.s(7,-12,'#5f5a6b');o.r(6,-11,3,1,'#5f5a6b');o.r(6,-10,3,2,fl===2?'#fff6b8':'#d9ffb0');o.s(7,-10,fl===0?'#a6dc7f':'#ffffff');o.r(6,-8,3,1,'#5f5a6b');
     o.r(-10,-2,3,3,(i,j)=>j===-2?'#c9c3d4':i===-10?'#c9c3d4':'#8f8a99');o.s(-9,-3,'#c9c3d4');o.s(-9,-1,'#5f5a6b');return o.m;});
    if(!RMO||1){const a=t*1.4,gx=x+Math.round(Math.cos(a)*7)*Q,gy=y-Math.round(13+Math.sin(a*2)*2)*Q;c.save();c.globalAlpha*=.75;orSpr(c,gx,gy,Q,fst(t,3)%2?ORGH:ORGH2,{w:'#efeaff',k:'#3b2a6a'},'#6b5a85');c.restore();}}},
- /* Chameleon Plum: a plum tree whose plums shift colour; a chameleon on its branch slowly changes colour with them, its tail curled. When a Chameleon fruit drops its eye swivels to it; when the fruit settles, it flashes the colour and flicks its tongue */
- cplum:{tick(s,g,dt){if(s.tg>0)s.tg-=dt;},ev(s,n,o,A,g){if(!(s.p>0))return;if(n==='vcham'){s.tg=.5;orRing(A,o.x,o.y,o.r,o.r*1.6,.4,'#2fa84f');}else if(n==='vdrop'&&o.sp==='cham')s.tg=.3;},
-  dio(c,g,s,t,x,y,Q){const H=['#7bc950','#ffd43b','#fb8500','#ff6b9a','#8e44ec','#4cc9f0'],hk=RMO?0:fst(t,1.5)%6,tg=s.tg>0?1:0;
+ /* Chameleon Plum: a plum tree whose plums shift colour; a chameleon on its branch, its tail curled, coloured by the Chameleon's mood (v1.181: green, yellow or red with the pile's height; it flicks its tongue when the mood changes). When a Chameleon fruit drops its eye swivels to it; when it lands it flicks its tongue; a disguised merge bursts in the mood's colours, bigger at yellow and red */
+ cplum:{tick(s,g,dt){if(s.tg>0)s.tg-=dt;if(s.md!==CHMD){if(s.md!=null)s.tg=.4;s.md=CHMD;}},ev(s,n,o,A,g){if(!(s.p>0))return;if(n==='vcham'){s.tg=.5;orRing(A,o.x,o.y,o.r,o.r*1.6,.4,CMOC[CHMD][0]);}else if(n==='chdis'){s.tg=.6;orRing(A,o.x,o.y,o.r,o.r*(1.6+.4*o.md),.45,CMOC[o.md][0]);for(let k=0;k<6+4*o.md;k++){const a=k/(6+4*o.md)*6.283;A.add({k:'sq',x:o.x,y:o.y,vx:Math.cos(a)*110,vy:Math.sin(a)*110-40,g:260,T:.6,col:CMOC[o.md][k%3]});}}else if(n==='vdrop'&&o.sp==='cham')s.tg=.3;},
+  dio(c,g,s,t,x,y,Q){const hk=RMO?0:fst(t,1.5)%6,tg=s.tg>0?1:0;
    fzC(c,'CP2'+hk,x,y,Q,()=>{const o=gpN();o.r(-1,-10,3,11,(i)=>i===-1?'#a9713a':'#6e4420');o.l(0,-8,-6,-12,'#6e4420');o.l(1,-9,7,-11,'#6e4420');
     o.e(-5,-14,5,3.4,gpSh(-6,-15,5,3.4,['#1f6b2a','#38862a','#7bc950','#b6e36a']));o.e(4,-15,5,3.6,gpSh(3,-16,5,3.6,['#1f6b2a','#38862a','#7bc950','#b6e36a']));o.e(0,-18,4,2.6,gpSh(-1,-19,4,2.6,['#1f6b2a','#38862a','#7bc950','#b6e36a']));
     [[-7,-12],[-3,-15],[3,-13],[6,-16],[0,-17],[-5,-17]].forEach(([i,j],k)=>{const cl=['#6b2a8a','#8e44ec','#c77dff'][(k+hk)%3];o.s(i,j,cl).s(i+1,j,cl).s(i,j+1,'#3b1a52').s(i+1,j+1,'#4a1f6b');o.s(i,j,k%2?'#e0b8ff':cl);});return o.m;});
-   const bx=x+9*Q,by=y-11*Q,G=H[hk],GD=['#38862a','#c98a00','#c05600','#c0396a','#5f2a9a','#1592c4'][hk],look=tg?'k.':'.k';
+   const bx=x+9*Q,by=y-11*Q,md=CHMD,G=['#7bc950','#ffd43b','#ff5a64'][md],GD=['#38862a','#c98a00','#a01828'][md],look=tg?'k.':'.k';
    orSpr(c,bx,by-2*Q,Q,['...GGG..........','..GgggGGGG......','.Gg'+(tg?'kw':'wk')+'gggggGG....','.Ggkk'+'ggggggGG..t',(tg?'rr':'.G')+'ggggGgggggGG.t','...GgGgggGgGgGtt','....G.G...G.G...'],{g:G,G:GD,w:'#ffffff',k:'#1f1430',t:GD,r:'#e63946'});}},
  /* Glasshouse Graft: a bell-jar cloche on a board over a grafted sapling, a glint sweeping its glass. When a Glass fruit drops the glass rings; when one shatters, the cloche flashes and a crack star marks the spot */
  ggraft:{tick(s,g,dt){if(s.fl>0)s.fl-=dt;},ev(s,n,o,A,g){if(!(s.p>0))return;if(n==='vglass'){s.fl=.5;const Q=orQ(g);for(let k=0;k<8;k++){const a=k/8*6.283,v=110+Math.random()*80;A.add({k:'sq',x:o.x,y:o.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,g:420,T:.7,col:k%2?'#e8fbff':'#8fd8ff',s:1.2,ly:1});}orRing(A,o.x,o.y,o.r*.6,o.r*1.5,.35,'#8fd8ff');}else if(n==='vdrop'&&o.sp==='glass')s.fl=.25;},
@@ -9030,10 +9030,10 @@ Object.assign(FXS,{
    const ex=x+Q,ey=y-5*Q;for(let k=0;k<3;k++){const u=((RMO?0:fst(t,6)/6*.35)+k/3)%1;c.globalAlpha=s.p*(1-u)*.8;const px=ex+Math.round(6+Math.sin(u*6+k*2)*2)*Q,py=ey-Math.round(u*9)*Q;fxR(c,px,py,Q,k%2?'#9bbf4a':'#7a9a3a');fxR(c,px+Q,py-Q,Q,'#b6d36a');}
    c.globalAlpha=s.p;for(let k=0;k<2;k++){const a=(RMO?0:fst(t,12)/12)*(5+k)+k*3,px=ex+Math.round(Math.cos(a)*5)*Q,py=ey+Math.round(-1+Math.sin(a*1.4)*2)*Q;fxR(c,px,py,Q,'k');fxR(c,px,py-Q,Q,(fst(t,16)+k)%2?'i':'j');}
    c.restore();}},
- /* Lizard Thicket: a bramble mound full of thorns and blackberries, a chameleon on top with a thorny back, its colour cycling through seven hues and its turret eye swivelling. A Bramble Lizard drop stops its eye on the jar; when one turns Thorny, its tongue flicks out */
- glzd:{x(g){return fxBX('glzd',.6,30,g);},tick(s,g,dt){if(s.fl>0)s.fl-=dt;if(s.lk>0)s.lk-=dt;},
-  ev(s,n,o,A){if(!(s.p>0))return;if(n==='vdrop'&&o.dv==='blz')s.lk=.8;else if(n==='dvx'&&o.dv==='blz'){s.fl=.5;A.add({k:'star',x:o.x,y:o.y-o.r,T:.45,col:'g'});}},
-  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.glzd.x(g),y=fq(fxRim(g),Q),hk=RMO?0:fst(t,1.5)%7,e=s.lk>0||s.fl>0?1:RMO?0:fst(t,2)%4,fl=s.fl>0?1:0,H=DVLR[hk];c.save();c.globalAlpha=s.p;
+ /* Lizard Thicket: a bramble mound full of thorns and blackberries, a chameleon on top with a thorny back, coloured by the Chameleon's mood (v1.181) and its turret eye swivelling. A Bramble Lizard drop stops its eye on the jar; when one turns into a Chameleon, a disguised merge happens or the mood changes, its tongue flicks out */
+ glzd:{x(g){return fxBX('glzd',.6,30,g);},tick(s,g,dt){if(s.fl>0)s.fl-=dt;if(s.lk>0)s.lk-=dt;if(s.md!==CHMD){if(s.md!=null)s.fl=.4;s.md=CHMD;}},
+  ev(s,n,o,A){if(!(s.p>0))return;if(n==='vdrop'&&o.dv==='blz')s.lk=.8;else if(n==='chdis'){s.fl=.6;A.add({k:'star',x:o.x,y:o.y-o.r,T:.45,col:'g'});}else if(n==='dvx'&&o.dv==='blz'){s.fl=.5;A.add({k:'star',x:o.x,y:o.y-o.r,T:.45,col:'g'});}},
+  back(c,g,s,t){if(s.p<=0)return;const Q=fxBP(g),x=FXS.glzd.x(g),y=fq(fxRim(g),Q),hk=[0,2,4][CHMD],e=s.lk>0||s.fl>0?1:RMO?0:fst(t,2)%4,fl=s.fl>0?1:0,H=DVLR[hk];c.save();c.globalAlpha=s.p;
    fzC(c,'LZD'+hk+e+fl,x,y,Q,()=>{const o=gpN(),M=['#1d2a0c','#2f4a1f','#3f6a16','#6f9a2c'];o.e(0,0,14,8,(i,j)=>j>=0?null:gpSh(0,-4,14,8,M)(i,j));
     for(const[a,b,c2,d]of[[-12,-2,-7,-7],[-7,-7,-2,-3],[1,-7,7,-2],[7,-2,11,-5],[-4,-8,2,-6]])o.l(a,b,c2,d,'#8a3b4b');
     for(let i=-13;i<=13;i+=3){const jt=-Math.round(8*Math.sqrt(Math.max(0,1-(i/14)**2)));o.s(i,jt-1,'#d8e8a0');o.s(i+1,jt-1,'#6f9a2c');}

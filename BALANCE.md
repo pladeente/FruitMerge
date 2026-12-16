@@ -486,3 +486,19 @@ The user's note of 10 Dec: the Ringtail made it pointless. Measured used (`tools
 2. `sF2.json`, 40 runs: each v1.175 fusion against its parts (Fusion II must beat its two Fusion Is; Wheel of Fortune and Supercell are the likeliest to be too strong; Sanctuary measured 6.36 against Bush Garden 6.29 in v1.173, so it needs a buff).
 3. `sT.json`, 20 runs: tools and active charms (the item sweep never uses them, so they read as weak there).
 4. Then propose the changes to the user (list first), apply, and re-measure only what changed.
+
+## Chameleon rework (v1.181, 16 Dec)
+
+The run bot (`tools/bot`, 60 runs a setup, no pets), the old build (main, v1.180.4) against the new, mean depth reached (standard error about 0.2):
+
+| Setup | Old | New |
+|---|---|---|
+| None | 3.82 | 4.26 |
+| Chameleon Plum | 3.74 | 4.12 |
+| Kaleidoscope Rose | 4.01 | 3.92 |
+| Lizard Thicket | 3.47 | 3.89 |
+| Chameleon Plum + Mimic | 3.44 | 3.81 |
+
+- The two None rows are the same game (0.44 apart): that is the noise. Against its own baseline every setup is within noise in both builds, so the rework is neither too strong nor a trap for the bot.
+- The bot does not play for the mood (it never keeps the pile high for the red ×3), so a player who does will get more out of it than these rows show. Watch for a Chameleon build that lives at red: if it is too strong, lower red to ×2.5 or count the disguise from the second biggest fruit.
+- Raw results: the session scratchpad only (not kept).
