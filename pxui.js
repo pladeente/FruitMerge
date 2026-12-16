@@ -39,7 +39,15 @@ function pxAll(){for(const b of PXSEEN){delete b.dataset.px;}pxScan();}
 let pxQ=0;function pxStart(){new MutationObserver(ms=>{let go=0;for(const m of ms){if(m.type==='attributes'){if(m.target.matches&&m.target.matches('button.go')){delete m.target.dataset.pc;delete m.target.dataset.px;go=1;}}
   else for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches('button.go')||n.querySelector('button.go'))){go=1;break;}}
  if(go&&!pxQ)pxQ=requestAnimationFrame(()=>{pxQ=0;pxScan();});}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
- addEventListener('resize',()=>{pxAll();if($('#stall'))stallPlace();});pxScan();}
+ addEventListener('resize',()=>{pxAll();if($('#stall'))stallPlace();});pxScan();pxPress();}
+/* the press (v1.180.1, the user: buttons should look clicked): pointerdown sinks the button onto its base at once (touch screens often skip :active), the action waits until it has been down 110 ms, then it springs back with a one-step flash. State in data-pp, not a class: a class change makes the observer rebuild the button */
+function pxPress(){const B=e=>{const b=e.target&&e.target.closest&&e.target.closest('button.go.pxb');return b&&!b.disabled?b:null;},T=performance;
+ addEventListener('pointerdown',e=>{const b=B(e);if(!b)return;b.dataset.pp='d';b._pt=T.now();b._go=0;},true);
+ const off=e=>setTimeout(()=>{for(const b of document.querySelectorAll('button.go[data-pp="d"]'))if(!b._go)pxPop(b);},60);addEventListener('pointerup',off,true);addEventListener('pointercancel',off,true);
+ addEventListener('click',e=>{if(e._px)return;const b=B(e);if(!b||(e.detail===0&&b.dataset.pp!=='d'))return;e.stopImmediatePropagation();e.preventDefault();if(b._go)return;b._go=1;b.dataset.pp='d';const tg=e.target,x=e.clientX,y=e.clientY;
+  setTimeout(()=>{pxPop(b);const v=new MouseEvent('click',{bubbles:true,cancelable:true,clientX:x,clientY:y,detail:1});v._px=1;(tg.isConnected?tg:b).dispatchEvent(v);b._go=0;},Math.max(0,110-(T.now()-(b._pt||0))));},true);}
+function pxPop(b){b.dataset.pp='u';clearTimeout(b._pq);b._pq=setTimeout(()=>{if(b.dataset.pp==='u')delete b.dataset.pp;},200);}
+
 
 /* ---- the shop stall ---- */
 const STP=['#ff7b72','#e63946','#a3202c','#6e1424'],STCR=['#ffffff','#fff2d8','#e3c79c','#b08f68'],STW=['#f6cf95','#dca064','#a9713a','#6e4420','#4a2c16'],
