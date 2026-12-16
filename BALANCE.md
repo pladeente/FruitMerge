@@ -427,6 +427,33 @@ Each setup starts a whole run holding one item (no pets bought, so a pet start i
 | Sanctuary | `sanct` | Orchard | 4.10 | 0.38 | 0/20 |
 
 
+## Pet review (v1.177, 16 Dec): the 17 top skills, old against new
+
+Setups `tools/bot/sPets.json`: each pet alone, the bot learning the top skill's branch first (`br`, new in `rbot.js`), 40 runs each on main (v1.176.4) and on v1.177; Technicolour and Pied Piper again at 100 runs. Mean depth; "top" = runs that learned the top skill.
+
+| Pet, top skill | old | new | diff | wins old/new | top old/new |
+|---|---|---|---|---|---|
+| Caterpillar, Monarch | 5.51 | 5.69 | +0.18 | 3/4 | 25/27 |
+| Bee, Queen Bee | 5.07 | 4.76 | -0.31 | 2/3 | 27/23 |
+| Mole, Mole King | 4.90 | 4.64 | -0.26 | 1/1 | 28/21 |
+| Hedgehog, Pincushion | 4.49 | 4.50 | +0.01 | 1/1 | 22/22 |
+| Magpie, Master Thief | 5.51 | 5.17 | -0.33 | 5/4 | 31/28 |
+| Ghost Bat, Full Moon | 4.41 | 5.09 | +0.68 | 2/4 | 24/28 |
+| Flying Fox, Big Wings | 4.99 | 4.99 | 0 | 3/2 | 29/28 |
+| Brushtail, Top Dog | 4.42 | 5.20 | +0.78 | 3/4 | 15/20 |
+| Ringtail, Ringleader | 5.94 | 5.70 | -0.24 | 10/11 | 33/30 |
+| Cockatoo, Vandal | 5.22 | 5.62 | +0.40 | 4/8 | 40/37 |
+| Cockatoo, Headbanger | 5.03 | 5.47 | +0.43 | 0/3 | 26/31 |
+| Lorikeet, Technicolour (100 runs) | 6.28 | 6.53 | +0.25 | 24/31 | |
+| Falcon, Fastest Bird | 5.60 | 5.73 | +0.13 | 2/6 | 33/33 |
+| Currawong, Pied Piper (100 runs) | 5.40 | 5.29 | -0.11 | 9/7 | |
+| Bell Miner, Bell Tower | 5.29 | 5.31 | +0.02 | 5/2 | 28/30 |
+| Quokka, Island Life | 5.62 | 5.28 | -0.35 | 4/3 | 37/35 |
+| Ladybird, Seven Spot | 5.28 | 4.84 | -0.44 | 5/2 | 27/23 |
+| All 680 runs | 5.26 | 5.29 | +0.03 | | |
+
+Reading: the review is neutral overall. Noise is about ±0.4 at 40 runs; the two past it at 40 runs (Technicolour +0.70, Pied Piper -0.86) settled to +0.25 and -0.11 at 100. The weakest pets before (Ghost Bat, Brushtail) moved up to the middle. No cuts. The Lorikeet is the strongest pet alone with or without the change (6.3 to 6.5 against about 5.3), as is the Ringtail at 5.7 to 5.9 (the user's note of 10 Dec already calls it too strong); both are for the pet balance pass, not this change.
+
 ## Still to measure (the next balance window)
 
 1. Read the item sweep above; re-run the outliers at 100 runs (`node rbot.js` with a setups file of just those) before changing anything, since 20 runs carry about ±0.4.
