@@ -27,7 +27,7 @@ function pxBtnImg(pal,wc,hc,st){const k=pal.join()+wc+'|'+hc+st;if(PXBC.has(k))r
  const u=pxPaint(g).toDataURL();if(PXBC.size>400)PXBC.clear();PXBC.set(k,u);return u;}
 function pxBtn(b){if(!b.isConnected||b.closest('.nopx'))return;
  if(!b.dataset.pc){b.classList.remove('pxb');const m=(getComputedStyle(b).backgroundColor.match(/[\d.]+/g)||[]).map(Number);if(m.length<3||(m.length>3&&m[3]===0)){b.dataset.pc='-';return;}b.dataset.pc=m.slice(0,3).join(',');}
- if(b.dataset.pc==='-')return;const r=b.getBoundingClientRect(),z=pxZ(b),w=r.width/z,h=r.height/z;if(w<8||h<8)return;
+ if(b.dataset.pc==='-')return;const w=b.offsetWidth,h=b.offsetHeight; /* v1.180.4: the layout size, in the button's own (unzoomed) px; the on-screen box grew and shrank with Retry's wiggle */if(w<8||h<8)return;
  const wc=Math.max(9,Math.floor(w/PXCL)),hc=Math.max(6,Math.floor(h/PXCL)),k=wc+'x'+hc;if(b.dataset.px===k&&b.classList.contains('pxb'))return;
  const pal=pxPal(b.dataset.pc.split(',').map(Number));b.dataset.px=k;
  b.style.setProperty('--pb',`url(${pxBtnImg(pal,wc,hc,'up')})`);b.style.setProperty('--pd',`url(${pxBtnImg(pal,wc,hc,'dn')})`);b.style.setProperty('--pw',wc*PXCL+'px');b.style.setProperty('--ph',(hc+2)*PXCL+'px');
@@ -36,9 +36,10 @@ const PXRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>{for(const
 function pxScan(root){(root||document).querySelectorAll('button.go').forEach(b=>{if(!PXSEEN.has(b)){PXSEEN.add(b);if(PXRO)PXRO.observe(b);}pxBtn(b);});
  for(const b of PXSEEN)if(!b.isConnected){PXSEEN.delete(b);if(PXRO)PXRO.unobserve(b);}}
 function pxAll(){for(const b of PXSEEN){delete b.dataset.px;}pxScan();}
-let pxQ=0;function pxStart(){new MutationObserver(ms=>{let go=0;for(const m of ms){if(m.type==='attributes'){if(m.target.matches&&m.target.matches('button.go')){delete m.target.dataset.pc;delete m.target.dataset.px;go=1;}}
+let pxQ=0;const pxCl=v=>(v||'').split(/\s+/).filter(c=>c&&c!=='pxb').sort().join(' '); /* v1.180.4: only a class change by the game rebuilds a button; pxBtn's own pxb toggle used to retrigger it every frame */
+function pxStart(){new MutationObserver(ms=>{let go=0;for(const m of ms){if(m.type==='attributes'){if(m.target.matches&&m.target.matches('button.go')&&pxCl(m.oldValue)!==pxCl(m.target.className)){delete m.target.dataset.pc;delete m.target.dataset.px;go=1;}}
   else for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches('button.go')||n.querySelector('button.go'))){go=1;break;}}
- if(go&&!pxQ)pxQ=requestAnimationFrame(()=>{pxQ=0;pxScan();});}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
+ if(go&&!pxQ)pxQ=requestAnimationFrame(()=>{pxQ=0;pxScan();});}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class']});
  addEventListener('resize',()=>{pxAll();if($('#stall'))stallPlace();});pxScan();pxPress();}
 /* the press (v1.180.1, the user: buttons should look clicked): pointerdown sinks the button onto its base at once (touch screens often skip :active), the action waits until it has been down 110 ms, then it springs back with a one-step flash. State in data-pp, not a class: a class change makes the observer rebuild the button */
 function pxPress(){const B=e=>{const b=e.target&&e.target.closest&&e.target.closest('button.go.pxb');return b&&!b.disabled?b:null;},T=performance;

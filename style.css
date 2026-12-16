@@ -130,7 +130,7 @@ tr.me td{background:#35c2b42a}
 .fq{color:var(--muted)}
 .acf .pwr{display:flex;gap:6px}.acf .pwr input{flex:1;min-width:0}.acf .pwv{margin:0;flex:none;width:auto;padding:0 12px}
 .nwb .dot{position:absolute;top:-4px;right:-4px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px #8e1f22}
-@keyframes nwp{50%{transform:scale(1.06)}}.go.rty{animation:rtyin .5s cubic-bezier(.3,1.8,.5,1) both,rty 1.7s ease-in-out .6s infinite}@keyframes rtyin{0%{transform:scale(0)}100%{transform:scale(1)}}@keyframes rty{0%,52%,100%{transform:rotate(0) scale(1)}60%{transform:rotate(-15deg) scale(1.14)}68%{transform:rotate(13deg) scale(1.14)}76%{transform:rotate(-10deg) scale(1.08)}84%{transform:rotate(7deg) scale(1.04)}92%{transform:rotate(-3deg)}}@media (prefers-reduced-motion:reduce){.go.rty{animation:none}}@media (prefers-reduced-motion:reduce){.top .nwb{animation:none}}
+@keyframes nwp{50%{transform:scale(1.06)}}.go.rty{animation:rtyin .5s steps(1,end) both,rty 1.7s steps(1,end) .6s infinite} /* v1.180.4: a stepped hop on the pixel grid (it tilted and grew, which smeared the pixel art and threw off its frame) */@keyframes rtyin{0%{opacity:0;transform:translateY(12px)}25%{opacity:1;transform:translateY(-8px)}50%{transform:translateY(-4px)}75%,100%{opacity:1;transform:none}}@keyframes rty{0%,52%,84%,100%{transform:none}56%,64%{transform:translateY(-4px)}60%{transform:translateY(-8px)}72%{transform:translateY(-4px)}}@media (prefers-reduced-motion:reduce){.go.rty{animation:none}}@media (prefers-reduced-motion:reduce){.top .nwb{animation:none}}
 .go:disabled{opacity:.45;cursor:default}
 .wl li>div{flex:1;min-width:0}
 .wl li>em{font-style:normal;color:#ffd43b;font-weight:800;white-space:nowrap;align-self:center;display:flex;align-items:center;gap:4px}
@@ -481,3 +481,4 @@ details.chalk{margin:8px -12px 18px;padding:26px 30px 36px;--teal:#c9d3c9;image-
 #kwP{z-index:50;max-height:none;overflow:visible;font-size:15px;padding:8px 11px 9px;box-shadow:0 0 0 2px var(--k),0 8px 20px #000a}
 #kwP b{color:var(--k);font-size:16px}
 #kwP p{margin:4px 0 0}
+.go.pxb[data-pp="d"]{animation:none}
