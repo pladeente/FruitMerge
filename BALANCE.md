@@ -30,7 +30,7 @@ Each setup starts a whole run holding one item (no pets bought, so a pet start i
 ### Key findings (read these first)
 
 - **Rarity order:** charms hold it up to Fusion I: Common 4.18, Uncommon 4.25, Rare 4.46, Fusion I 4.90 (Fusion I pets 5.67). Common and Uncommon are level (no step between them).
-- **Legendaries break it:** they average 4.40, below Fusion I and level with Rare. Only Heirloom (5.90), Stowaway (5.63) and Cornucopia (5.28) play like Legendaries. Six sit at or below the no-item baseline: The Splice 3.13, Passerby 3.48 (Ringtail makes it pointless, the user's note of 10 Dec), Supernova 3.73, Limelight 3.80, Golden Rain 3.95, Phoenix 4.07. Some of this is the bot (it never aims for what Limelight or Supernova reward), so check each one's rule before buffing.
+- **Legendaries break it:** they average 4.40, below Fusion I and level with Rare. Only Heirloom (5.90), Stowaway (5.63) and Cornucopia (5.28) play like Legendaries. Six sit at or below the no-item baseline: The Splice 3.13, Passerby 3.48 (the bot never pressed Use in this sweep; used, it measured 5.96 against 4.18 for no item, 100 runs each, 16 Dec: see "Passerby"), Supernova 3.73, Limelight 3.80, Golden Rain 3.95, Phoenix 4.07. Some of this is the bot (it never aims for what Limelight or Supernova reward), so check each one's rule before buffing.
 - **Fusion II:** Sanctuary 4.10, below both of its parts (Bush Garden 4.27, Boarding School 4.45). Needs a real buff.
 - **Orchard items** read low at every tier (3.75 to 4.10). They change drop odds, which this bot cannot exploit, and several add rocks. Treat their numbers as a bot limit, not a verdict, until the bot plays to its drops.
 - **Weakest overall:** Bloom Bomb 1.80, Shrapnel 2.82, Fireworks 2.85, Joker Seed 2.95, Séance 2.95, Workshop 2.97, Harvest Festival 3.00, Quick Hands 3.00. The bomb build is the weakest family (the user's "underpowered builds"; Powder Keg and Singularity are meant to help it).
@@ -453,6 +453,10 @@ Setups `tools/bot/sPets.json`: each pet alone, the bot learning the top skill's 
 | All 680 runs | 5.26 | 5.29 | +0.03 | | |
 
 Reading: the review is neutral overall. Noise is about ±0.4 at 40 runs; the two past it at 40 runs (Technicolour +0.70, Pied Piper -0.86) settled to +0.25 and -0.11 at 100. The weakest pets before (Ghost Bat, Brushtail) moved up to the middle. No cuts. The Lorikeet is the strongest pet alone with or without the change (6.3 to 6.5 against about 5.3), as is the Ringtail at 5.7 to 5.9 (the user's note of 10 Dec already calls it too strong); both are for the pet balance pass, not this change.
+
+## Passerby (v1.177.1, 16 Dec)
+
+The user's note of 10 Dec: the Ringtail made it pointless. Measured used (`tools:true`, 100 runs, v1.177): Passerby 5.96 (22 wins), no item with the same bot 4.18 (6 wins). So it was never weak when used; the overlap with the possums was the problem. v1.177.1 gives it no charm slot and Curiosity (the cat ripens a fruit with no twin up to the nearest bigger size in the jar), and fixes two old faults: the cat never drew, and a twin wedged between bigger fruit never merged. Used, 100 runs: 6.85 (44 wins), up from 5.96 (22 wins); no item 4.18. It is now the strongest Legendary measured (Heirloom 5.90 and Stowaway 5.63 were measured unused, without tools), which suits a 15-coin rare that has to be pressed. If it plays too strong: 8 charge instead of 6.
 
 ## Still to measure (the next balance window)
 
