@@ -430,3 +430,24 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 .avf::before{content:'';position:absolute;pointer-events:none;z-index:1;background-repeat:no-repeat;image-rendering:pixelated}
 @media (prefers-reduced-motion:reduce){.avf::before{animation:none!important}}
 .fmh{margin:14px 0 2px}.th .avf{margin-top:calc(var(--z)*6)}.fmg button{overflow:visible}.fmg .avf{margin:calc(var(--z)*7) auto 0}.pcd .avf{margin-top:calc(var(--z)*6)}
+
+/* v1.179 the bag of usables and the i share one capsule (the user's pick): one outline, both halves 52px wide, a dead gap between them so a tap never lands on the wrong one. The panel rises from the capsule in steps */
+.bgcap{display:flex;flex:none;align-items:stretch;height:30px;border-radius:15px;box-shadow:inset 0 0 0 2px var(--teal);background:var(--panel)}
+.bgcap #iB{box-shadow:none;background:none}.bgcap:has(#iB:disabled){opacity:.35}.bgcap #iB:disabled{opacity:1}
+.bgcap:has(#bagB:not([hidden])) #iB{min-width:52px;border-radius:0 15px 15px 0}
+#bagB{height:30px;min-width:52px;padding:0;border-radius:15px 0 0 15px;background:none;display:grid;place-items:center}#bagB[hidden],.ibd[hidden]{display:none}
+#bagB .px{width:24px;height:24px;margin:0;vertical-align:0}#bagB.bgp .px{animation:bgp .36s steps(3)}
+@keyframes bgp{0%{transform:translateY(-4px)}50%{transform:translateY(2px)}100%{transform:none}}
+.ibd{width:8px;display:flex;align-items:center;justify-content:center}.ibd:before{content:'';width:2px;height:16px;background:var(--teal);opacity:.55}
+#bagP{position:absolute;inset:0;z-index:40}
+#bagP .bgw{position:absolute;right:8px;bottom:8px;width:min(340px,calc(100% - 16px));max-height:calc(100% - 16px);overflow:auto;background:#2c1d45;border-radius:16px;box-shadow:inset 0 0 0 2px var(--teal),0 8px 24px #0009;padding:12px 14px 14px;animation:bgu .2s steps(4) both;color:var(--cream)}
+@keyframes bgu{0%{transform:translateY(24px);opacity:0}100%{transform:none;opacity:1}}
+#bagP h4{margin:0 0 2px;font-size:26px;color:#ffd43b}#bagP .bgn{margin:0 0 8px;color:var(--teal);font-size:16px}
+#bagP .it li{font-size:15px}#bagP .bge{opacity:.55;justify-content:center}#bagP .bgx{position:absolute;right:10px;top:8px;font-size:26px;line-height:1;padding:2px 6px}
+#bagP .bgh{margin:8px 0 0;font-size:14px;color:var(--teal);line-height:1.2}
+.usu{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 8px;padding:8px;border-radius:12px;background:#ffffff10;box-shadow:inset 0 0 0 2px #35c2b455;font-size:15px}
+.usu>span:first-of-type{display:flex;flex-direction:column;flex:1;min-width:120px}.usu small{opacity:.8}.usb{display:flex;gap:6px;flex-wrap:wrap}
+.vdb{display:inline-flex;align-items:center;gap:2px}.vdb .px{width:18px;height:18px;margin:0}
+/* v1.179 the shop's fixed bottom bar: Reroll and Continue always in view (sticky inside the scrolling panel, last in it, so it rests at the end) */
+.shf{position:sticky;bottom:-16px;z-index:3;display:flex;gap:8px;align-items:center;justify-content:center;margin:12px -18px -16px;padding:10px 12px 12px;background:var(--plum);box-shadow:0 -3px 0 var(--line),0 -10px 16px #0006}
+.shf .go{margin:0}.shf .go.st{flex:1;min-width:0;max-width:220px;padding:10px 16px;font-size:26px}

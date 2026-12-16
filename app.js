@@ -172,6 +172,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.179',d:'16 Dec 2026',t:'Usables',i:['New: usables, one-use items that go in a bag beside the i. Four to find: Picker\'s Choice, Early Restock, Voided Voucher and Skip Voucher.','The shop\'s crate now sits under Specials, where usables are sold. Not every shop has one.','Reroll and Continue now stay on a bar at the bottom of the shop.']},
  {v:'1.178.1',d:'16 Dec 2026',t:'Brushtail',i:['Brushtail Possums come 1 drop sooner.','The Ringtail Possum\'s countdown now matches when it comes.']},
  {v:'1.178',d:'16 Dec 2026',t:'Pet balance',i:['Brushtail Possums now carry Oranges and up, Ringtail Possums Lemons and down.','Technicolour grows with your flock: one lorikeet is a little weaker, a full flock of five is stronger.']},
  {v:'1.177.1',d:'16 Dec 2026',t:'Passerby',i:['Passerby takes no charm slot, and its cat has learned something new.','The Passerby cat now shows in the jar as it carries, and a fruit it sets down always merges with its twin.']},

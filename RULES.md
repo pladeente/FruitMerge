@@ -93,6 +93,17 @@ Foundations (rules in `rogue.js`, profile, `rgEv`, dev panel), Tools, Upgrades a
 - Stackables (v1.170.4, the user): items that level up in their slot (`lvp` chains: Hybrid Vigour I to IV, Toolshed I to III, `lvc(id)` = [step, steps]) and stackable charms (`st`) show a Roman numeral badge (`.stq`, top right of the icon, `ROMN`) and a Stackable chip.
 - Secret (v1.170.4, the user, unlabelled on purpose): in The Blackout's dark the Ghost Bat and Flying Fox come a drop sooner.
 
+## Usables and the bag (v1.179, 16 Dec, the user's design)
+
+- One-use items (`USB` in `rogue.js`), kept in a bag (`R.bag`, counts by id) that holds `BAGN`=3 in all, each up to its `mx`. Never sold, never in crates or on the skip chart. Nothing is used from the bag: each has its own button where it works.
+- Picker's Choice `pick` (Uncommon, 3, hold 1): in the shop, buttons under Specials set the shop's crate to charms, tools or seeds (`RG.usPck`, `S.cpk`).
+- Early Restock `rst` (Uncommon, 4, hold 1): the crate shelf holds all three crates at 20% off (`RG.usRst`, `S.crs`, `S.cro`; `RG.crCost(R,k)` rounds 6, 5, 4 to 5, 4, 3; `RG.crK(S)` lists the crates on the shelf; `RG.buyCr(R,k)`). Only while the shop's crate is unbought and not restocked.
+- Voided Voucher `void` (Common, 2, hold 2): a Void button on shop cards (charms, Orchard, tools) and crate picks (not fusions). The item goes in `R.vd` (`vdH`), is never offered again this run (shop, Orchard pick, crates, Rare Find, Cursed Crate, Yin and Tang), and a new item of the same kind takes the slot (`RG.vdSh`, `RG.vdCr`; the shop slot keeps its edition, ticket and sale, a Layaway hold on it is let go). Run info lists the voided items.
+- Skip Voucher `skv` (Common, 3, hold 3): on the skip screen, a button takes the scribbled ticket in place of the first (`RG.skipV`). Not offered while Hall Pass is held.
+- Shelf: Specials (the old Crate section, key `sp`, open by default) holds the crate and the usable. `RG.usPick` puts one usable in `USP`=50% of shops, rolled in `RG.advance` (seeded through `RG.at`), never the first shop of a run (depth 1 jar 1) or the tutorial, by `UPW` rarity weights (each Common about 18% of shops, each Uncommon about 7%). Rerolls keep it and keep a Picker's Choice or Early Restock in force. Price through `RG.cost` (Coupon, Ripeness 5, Hardcore); Wishing Well, Layaway and Sale Rack never touch it.
+- The bag button (`#bagB`) shares one capsule (`.bgcap`) with the i, hidden until the run buys a usable (`R.bgu`). The pouch shows the count (icons `bag0` to `bag3`). It opens a panel over the stage (`bagOpen`, `glue.js`); in a jar it pauses until closed. `bagSync` runs from `syncDr`.
+- The shop's Reroll and Continue sit on a sticky bar at the bottom (`.shf`).
+
 ## Pet review: top skills that bend, and pet item gating (v1.177, 16 Dec, the user approved all)
 
 Every pet's top skill keeps its ×1.25 Mult and its look, and gains an ability (before, 14 of them were ×1.25 and a look only). These supersede the older texts above. Code: `engine.js` lines marked `v1.177`; scenes: `FXS.pcap` and the pets' own scenes in `fx.js`.

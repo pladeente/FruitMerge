@@ -1485,7 +1485,7 @@ Each Fusion II award now opens a look (`un` in `ACH`; `PF` heals awards already 
 - `avB` takes drawn pictures (`d`, `N`, `F`) as well as grids. Background Looks previews draw at one pixel a cell so the whole scene shows. Sound previews gained colours for Church Bells, Boom Bap, Carnival and Cannonade.
 
 
-## Items list draft (16 Dec, waiting on the user's go)
+## Items list draft (16 Dec; the bag, usables, Specials and the fixed shop bar built in v1.179, the rest waits)
 
 Mockups (scratchpad, not in the repo): bag beside the i (A), in the hub menu and shop header (B), inside the coin box (C), the bag screen, the Usables section. The pouch is a placeholder icon.
 
