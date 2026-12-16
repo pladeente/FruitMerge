@@ -502,3 +502,18 @@ The run bot (`tools/bot`, 60 runs a setup, no pets), the old build (main, v1.180
 - The two None rows are the same game (0.44 apart): that is the noise. Against its own baseline every setup is within noise in both builds, so the rework is neither too strong nor a trap for the bot.
 - The bot does not play for the mood (it never keeps the pile high for the red ×3), so a player who does will get more out of it than these rows show. Watch for a Chameleon build that lives at red: if it is too strong, lower red to ×2.5 or count the disguise from the second biggest fruit.
 - Raw results: the session scratchpad only (not kept).
+
+## Chameleon stays a Chameleon (v1.181.1, 16 Dec)
+
+The fruit a Chameleon merge makes is a Chameleon too (the user). Run bot, 60 runs a setup, no pets, v1.181 (main) against v1.181.1 (standard error about 0.2):
+
+| Setup | v1.181 | v1.181.1 |
+|---|---|---|
+| None | 3.81 | 4.07 |
+| Chameleon Plum | 4.15 | 4.62 |
+| Lizard Thicket | 4.06 | 4.06 |
+| Chameleon Plum + Mimic | 3.77 | 4.43 |
+
+- Pooling the four no-item runs of 16 Dec (3.82, 4.26, 3.81, 4.07: about 3.99), Chameleon Plum went from about +0.15 (v1.181) to about +0.6 (v1.181.1): a real gain, about 2.5 standard errors. That puts it among the good commons, not an outlier: in the 15 Dec sweep the best commons were +0.9 to +1.7 over their baseline (Drollery, Pip, Hot Streak, Glass).
+- Lizard Thicket did not move (its Chameleons are a smaller share among its Thorny and Bramble Lizard fruit). Mimic with it gained the most (+0.66), as expected: every Mimic merge now leaves a Chameleon.
+- The bot still does not play for the mood, so a player can get more.
