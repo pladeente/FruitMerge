@@ -4637,6 +4637,19 @@ kPPwPk.kPPPk
 kPPPk...kPPk
 .kkk.....kk.
 ............`,
+monarch:`
+..k......k..
+...k....k...
+kkkk.kk.kkkk
+kwyyokkoyywk
+kyyookkooyyk
+wkoYnkknYokw
+kkkkkkkkkkkk
+.kyonkknoyk.
+.kwoYkkYowk.
+..kwnkknwk..
+...kkkkkk...
+............`, /* v1.180.2 the caterpillar's Butterfly branch: a monarch */
 crumbs:`
 ............
 ...kkkkk....
