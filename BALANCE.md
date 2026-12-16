@@ -454,6 +454,28 @@ Setups `tools/bot/sPets.json`: each pet alone, the bot learning the top skill's 
 
 Reading: the review is neutral overall. Noise is about ±0.4 at 40 runs; the two past it at 40 runs (Technicolour +0.70, Pied Piper -0.86) settled to +0.25 and -0.11 at 100. The weakest pets before (Ghost Bat, Brushtail) moved up to the middle. No cuts. The Lorikeet is the strongest pet alone with or without the change (6.3 to 6.5 against about 5.3), as is the Ringtail at 5.7 to 5.9 (the user's note of 10 Dec already calls it too strong); both are for the pet balance pass, not this change.
 
+## Pet balance pass (v1.178, 16 Dec)
+
+100 runs a setup, setups in the scratchpad's `sPB.json` style: `loriN/r` starts with N lorikeets and bans more (`ban:['lori','circus']`), learning Rainbow first; `free` may buy more. The bot now records stack copies (`qs`). No pet: 4.08 (5 wins).
+
+| Setup | v1.177 | v1.178 | wins old/new |
+|---|---|---|---|
+| Lorikeet ×1, Technicolour | 6.14 | 5.81 | 17/11 |
+| Lorikeet ×3, Technicolour | 6.78 | 6.82 | 42/48 |
+| Lorikeet ×5, Technicolour | 7.20 | 7.38 | 55/66 |
+| Lorikeet ×1, Squabble | 5.14 | | 3 |
+| Lorikeet ×3, Squabble | 6.47 | | 26 |
+| Lorikeet ×5, Squabble | 7.37 | | 75 |
+| Lorikeet free, Technicolour | 6.28 | 6.49 (cap only) | 26/27 |
+| Ringtail, Grip | 5.32 | 5.24 | 6/6 |
+| Ringtail, Drey | 5.91 | 5.57 | 19/9 |
+| Ringtail, Family | 5.66 | 5.34 | 20/8 |
+| Brushtail, Raider | 4.93 | 4.76 | 7/10 |
+| Brushtail, Night Shift | 4.84 | 4.96 | 6/9 |
+| Brushtail, Tame | 5.02 | 5.34 | 11/8 |
+
+Reading: one lorikeet with Technicolour was the outlier (6.14, a 4-coin common), not the stack; one copy alone with Squabble is 5.14. Technicolour now caps the Wildcard by size (5 with one lorikeet, a size more each, any with 5) and pays ×1.1 a lorikeet instead of ×1.25 (cap alone: 5.91, 6.94, 7.24), so the climb from one copy to five is steeper, as the user asked (a stack of 5 is hard to get). Bot setups start with the whole stack at depth 1, so the 5-copy rows overstate real runs (free runs reach 5 copies in 3 to 10%). Possums (the user's note of 10 Dec, sizes split at 4/5): the Ringtail falls from 5.63 to 5.38 across its branches, the Brushtail rises from 4.93 to 5.02; both sit by the pet mean (5.29). The Brushtail is still the lower of the two: if it needs more, every 7 drops instead of 8.
+
 ## Passerby (v1.177.1, 16 Dec)
 
 The user's note of 10 Dec: the Ringtail made it pointless. Measured used (`tools:true`, 100 runs, v1.177): Passerby 5.96 (22 wins), no item with the same bot 4.18 (6 wins). So it was never weak when used; the overlap with the possums was the problem. v1.177.1 gives it no charm slot and Curiosity (the cat ripens a fruit with no twin up to the nearest bigger size in the jar), and fixes two old faults: the cat never drew, and a twin wedged between bigger fruit never merged. Used, 100 runs: 6.85 (44 wins), up from 5.96 (22 wins); no item 4.18. It is now the strongest Legendary measured (Heirloom 5.90 and Stowaway 5.63 were measured unused, without tools), which suits a 15-coin rare that has to be pressed. If it plays too strong: 8 charge instead of 6.
