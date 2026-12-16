@@ -1484,3 +1484,24 @@ Each Fusion II award now opens a look (`un` in `ACH`; `PF` heals awards already 
 - Ascended: `fm.f2` frame (v1.175.3) and the Ultra Instinct Cherry picture (`AVD.uich`, 32x32, 12 frames: the default Cherry with its stems and leaf gone silver, calm silver eyes, a blue flame aura). The title Ascended has its own look (`.ttl.tui`: silver shimmer, a flickering blue glow, sparks; still under reduced motion).
 - `avB` takes drawn pictures (`d`, `N`, `F`) as well as grids. Background Looks previews draw at one pixel a cell so the whole scene shows. Sound previews gained colours for Church Bells, Boom Bap, Carnival and Cannonade.
 
+
+## Items list draft (16 Dec, waiting on the user's go)
+
+Mockups (scratchpad, not in the repo): bag beside the i (A), in the hub menu and shop header (B), inside the coin box (C), the bag screen, the Usables section. The pouch is a placeholder icon.
+
+**Usables and the bag.** Recommended: A, a bag button beside the i on every screen, hidden until the first usable is bought. The bag only shows what you hold. Each usable is used where it works (a Void button on shop and crate cards, a Use button on the skip tickets, a Use button by the crate shelf), so there is no "use from the bag" step to learn. The bag holds 3.
+- Picker's Choice (Uncommon, 3 coins, hold 1): choose this shop's crate (charms, tools or seeds).
+- Early Restock (Uncommon, 4, hold 1): the crate shelf holds all 3 crates at 20% off (5, 4, 3).
+- Voided Voucher (Common, 2, hold 2): Void an item in the shop or a crate: it never turns up again this run and a new item takes its slot. Listed in Run info. Alone, a ban is about 1 in 166 of the charm pool, so the refill is what makes it worth buying.
+- Skip Voucher (Common, 3, hold 3): on a skip, take the scribbled ticket instead. Never offered while Hall Pass is held.
+- The Usables shelf (its own section at the top of the shop): 1 item in half the shops, rolled when the shop is stocked. Rerolls leave it alone so it cannot be fished for. Rarity weights as upgrades (`UPW`: Common 1, Uncommon 0.4): each Common is on about 18% of shops, each Uncommon about 7%. Not in the first shop of a run or the tutorial. Not in crates or on the skip chart. Wishing Well and Layaway skip it. Sells for nothing. Ripeness 5 adds 1 coin as usual.
+
+**Size charms.** The user's two notes both read "size 6 and smaller 30% larger". Asked: is the opposite (a) size 6 and smaller 30% smaller, or (b) size 7 and bigger 30% smaller? At 30% a size 6 (radius .179) is wider than a size 7 (.158), so a merge would make a smaller fruit. Proposed taper: +30% at size 1 falling to +14% at size 6, so the ladder never shrinks. Names: Puffed Up (larger), Shrinkflation (a), Bonsai (b). Scenes: a bicycle pump on the rim that puffs each small drop. For (a) a shrink ray that zaps. For (b) a bonsai in a pot with tiny melons, snipped when a big fruit is made. Uncommon, 6. Larger small fruit only crowds the jar, so it may need an upside (asked).
+
+**Cursed.**
+- Tarot Deck: 1 in 8 Wildcards (recommended over "size 3 and below score nothing", which adds a second curse). The bot reads 3.80, but it cannot use Wildcards.
+- Pressure Cooker (cursed), the user's numbers: every merge in the jar gets ×1.5 at the start, +1 every 5 drops up to ×4 (×1.5, 2.5, 3.5, 4). Every 5 drops the line lowers 7.5% of the jar (7.5, 15, 22.5, 25 max). Fruit over the line as it drops counts as over. Scene: the pot's gauge needle climbs and the whistle blows at each step.
+- The Pressure Cooker upgrade renamed: First Bite (or Quick Thinking, Hot Start).
+- Spiked Collar (new): pets take no slot and come at level 3. On buying, every charm and Orchard item you hold is sold at once and both rows close. Asked: no cap on pets? Do pets already held jump to level 3? No borrowed boss rule (the slots are the curse)?
+- Bot numbers: Heart of Stone 4.33 and Lights Out 4.60 sit under Rare charms (4.46 mean) and Fusion I (4.90). Suggested: Heart of Stone ×1.3 a rock, Lights Out ×4.
+- Award: 5 cursed in one run is close to never (shop 1 in 150, Cursed Crate about 3% a ticket). Suggested: hold 3 cursed at once.
