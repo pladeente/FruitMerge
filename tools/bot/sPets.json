@@ -1,0 +1,121 @@
+[
+{
+"name": "pet/b Monarch",
+"start": [
+"pet"
+],
+"br": "b"
+},
+{
+"name": "bee/q Queen Bee",
+"start": [
+"bee"
+],
+"br": "q"
+},
+{
+"name": "mole/e Mole King",
+"start": [
+"mole"
+],
+"br": "e"
+},
+{
+"name": "hog/s Pincushion",
+"start": [
+"hog"
+],
+"br": "s"
+},
+{
+"name": "magpie/t Master Thief",
+"start": [
+"magpie"
+],
+"br": "t"
+},
+{
+"name": "gbat/m Full Moon",
+"start": [
+"gbat"
+],
+"br": "m"
+},
+{
+"name": "ffox/j Big Wings",
+"start": [
+"ffox"
+],
+"br": "j"
+},
+{
+"name": "bpos/n Top Dog",
+"start": [
+"bpos"
+],
+"br": "n"
+},
+{
+"name": "rpos/d Ringleader",
+"start": [
+"rpos"
+],
+"br": "d"
+},
+{
+"name": "ckt/r Vandal",
+"start": [
+"ckt"
+],
+"br": "r"
+},
+{
+"name": "ckt/s Headbanger",
+"start": [
+"ckt"
+],
+"br": "s"
+},
+{
+"name": "lori/r Technicolour",
+"start": [
+"lori"
+],
+"br": "r"
+},
+{
+"name": "falc/a Fastest Bird",
+"start": [
+"falc"
+],
+"br": "a"
+},
+{
+"name": "curr/k Pied Piper",
+"start": [
+"curr"
+],
+"br": "k"
+},
+{
+"name": "bmin/h Bell Tower",
+"start": [
+"bmin"
+],
+"br": "h"
+},
+{
+"name": "qok/s Island Life",
+"start": [
+"qok"
+],
+"br": "s"
+},
+{
+"name": "lady/l Seven Spot",
+"start": [
+"lady"
+],
+"br": "l"
+}
+]

@@ -38,6 +38,14 @@ Every jar frame, portrait sprite, icon and profile picture of the six birds, the
 - **Thief on the map** (`mThief` in `maps.js`): a 22x30 burglar from shaded parts after the boss (purple beanie, black mask, striped shirt, loot sack with a $), a four-frame tiptoe walk and a front-on look both ways at each end of the wall (x 46 to 74, clear of the cat).
 - **Splash** (`logo.png`, 33 frames of 124x46, 8 a row): eight fruit letters 18 cells tall with 4-cell strokes, four shades and their own texture (watermelon slice O, grape V, orange E, strawberry R with seeds and leaves, blueberry R with its crown, overripe banana I, peach P with a leaf, lime E) drop in one by one with an overshoot and dust puffs, a glint runs along, juice drips (watermelon, strawberry, banana) and a fly buzzes round the banana. Frame 32 is the clean word the header crops at 1x (119x24). Built by a scratchpad Python generator (shape polygons, shading rules, frame script); rebuild it to change the logo.
 
+## Pet review scenes (v1.177, 16 Dec)
+
+- Particles have three layers: `ly` 0 behind the fruit, 1 over them, 2 over the HUD (the Next box). Until v1.177 layer 2 was never drawn (the `top` pass lacked `fxPP(...,2)`), so the Ghost Bat and Flying Fox Next-box puffs, bird song notes (`fxBirdNote`), the falcon's dive streaks and the whipbird's whip were invisible; they show now.
+- Never store state on a particle under its own keys (`x`, `y`, `t`, `T`, `ly`, `dl`, `fa`, `k`, `d`): a trail that kept the fruit's y in `q.ly` moved itself off every layer.
+- Fills of more than a few cells: `fxBlobS`, not `fxBlob` (no seams). A dithered fade through `fxBlob` outlines every surviving cell and reads as a dark mesh.
+- Effects that follow a fruit read the live fruit each frame and stop when it merges; they never stay behind at the start.
+- Rings and bands are cell annuli (`|hypot(i,j)-r|<.5`), never points sampled round a circle, which leave gaps.
+
 ## Animation standard and handover (27 Nov 2026, v1.89: read this before touching any animation)
 
 The user should never have to explain this again. Everything below is their bar, set over v1.75 to v1.89.

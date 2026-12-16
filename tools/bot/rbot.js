@@ -9,10 +9,10 @@ function inPage(){
   const q=s=>document.querySelector('#ui '+s),clk=e=>{if(e){e.click();return 1}return 0},bt=a=>q('button[data-a="'+a+'"]:not([disabled])');
   const R=RG.new(S.jar||'classic',S.stake||1);rgStart(R);
   for(const id of S.start||[]){if(TL[id])R.tl.push({id,c:0});else RG.chAdd(R,{id});}
-  const noPet=!!S.noPet,ban=new Set(S.ban||[]);
+  const noPet=!!S.noPet,ban=new Set(S.ban||[]),brP=S.br||'',brs=T=>brP?[...T.br].sort((x,y)=>(y.id===brP)-(x.id===brP)):T.br; /* br: a pet branch to learn first (the pet review, 16 Dec) */
   // value of a charm: mean score of merges of sizes 0..6 with combo 0..2, n=14
   const val=Rr=>{let t=0;for(let l=0;l<7;l++)for(let cb=0;cb<3;cb++){const s=RG.score(Rr,(l+1)*(l+2)/2*3,{l,combo:cb,n:14,jd:8,dl:16,jm:6});t+=s.p*s.m;}return t;};
-  const learn=()=>{for(const o of R.ch){if(!PLK[o.id])continue;let g=0;while(RG.pp(o)>0&&g++<20){const T=PTR[RG.tk(o)];let ok=0;for(const b of T.br){for(let j=1;j<=b.nd.length;j++){const id=b.id+j;if(RG.skl(o,id))continue;if(RG.learn(R,o,id)){ok=1;}break;}if(ok)break;}if(!ok)break;}}
+  const learn=()=>{for(const o of R.ch){if(!PLK[o.id])continue;let g=0;while(RG.pp(o)>0&&g++<20){const T=PTR[RG.tk(o)];let ok=0;for(const b of brs(T)){for(let j=1;j<=b.nd.length;j++){const id=b.id+j;if(RG.skl(o,id))continue;if(RG.learn(R,o,id)){ok=1;}break;}if(ok)break;}if(!ok)break;}}
    for(const t of R.tl){if(!TLT[t.id])continue;let g=0;while(RG.pp(t)>0&&g++<20){const T=PTR[t.id];if(!T)break;let ok=0;for(const b of T.br){for(let j=1;j<=b.nd.length;j++){const id=b.id+j;if(RG.skl(t,id))continue;if(RG.learn(R,t,id))ok=1;break;}if(ok)break;}if(!ok)break;}}};
   const shop=()=>{let g=0;while(g++<12){learn();const S2=R.shop;if(!S2)break;let best=null,bv=0;const base=val(R);
     (S2.ch||[]).forEach((id,i)=>{if(!id||ban.has(id))return;if(noPet&&PLK[id])return;const p=RG.pr(R,'ch',i);if(p>R.coins)return;if(RG.slots&&R.ch.length>=RG.slots(R)&&!(CH[id].st&&R.ch.some(c=>c.id===id)))return;
@@ -62,12 +62,12 @@ function inPage(){
    return {depth:R.depth+R.jar/3,win:0,err:'stuck '+[...document.querySelectorAll('#ui button[data-a]')].map(b=>b.dataset.a).join(',')};
   }
   const d=R.won?9:(R.depth-1)+R.jar/3+ (G.over?0:0);
-  return {depth:R.won?8:(R.depth-1)+R.jar/3,win:R.won?1:0,coins:R.coins,ch:R.ch.map(c=>c.id)};
+  return {depth:R.won?8:(R.depth-1)+R.jar/3,win:R.won?1:0,coins:R.coins,ch:R.ch.map(c=>c.id),sk:((R.ch.find(c=>PLK[c.id])||{}).sk||[]).join('')};
  };
 }
 (async()=>{const b=await chromium.launch();
  const worker=async w=>{const c=await b.newContext({viewport:{width:412,height:915},serviceWorkers:'block'});let p=null;
-  const fresh=async()=>{if(p)await p.close();p=await c.newPage();p.on('pageerror',e=>{(res._err=res._err||[]).push(e.message.slice(0,200));});for(let i=0;i<4;i++){try{await p.goto('http://localhost:8123/',{waitUntil:'domcontentloaded'});break}catch(e){}}await p.waitForTimeout(2000);await p.evaluate(inPage);};
+  const fresh=async()=>{if(p)await p.close();p=await c.newPage();p.on('pageerror',e=>{(res._err=res._err||[]).push(e.message.slice(0,200));});for(let i=0;i<4;i++){try{await p.goto('http://localhost:'+(process.env.PORT||8123)+'/',{waitUntil:'domcontentloaded'});break}catch(e){}}await p.waitForTimeout(2000);await p.evaluate(inPage);};
   let n=0;while(jobs.length){const s=jobs.shift();if(n++%10===0)await fresh();let r;try{r=await p.evaluate(S=>botRun(S),s);}catch(e){r={err:String(e).slice(0,200)};await fresh();}
    const k=s.name;(res[k]=res[k]||[]).push(r);done++;if(done%10===0){fs.writeFileSync(OUT,JSON.stringify(res));process.stderr.write(`${done} done ${((Date.now()-t0)/1000).toFixed(0)}s\n`);}}
  };
