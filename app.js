@@ -172,6 +172,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.183.4',d:'17 Dec 2026',t:'Count up',i:['The Roman numeral on a stacked charm now counts up as soon as you add a copy, not only after something else changes.']}, /* chKey had no copy count, so the slot bar kept showing I */
  {v:'1.183.3',d:'17 Dec 2026',t:'Same spot',i:['On boss jars the pinned award sits in the same spot, under the boss\'s picture.']},
  {v:'1.183.2',d:'17 Dec 2026',t:'Out of the way',i:['The pinned award in the jar is smaller, more see-through and sits on the left under the score bar.']},
  {v:'1.183.1',d:'17 Dec 2026',t:'Past dailies',i:['Pinned awards have a new, simpler look.','The Daily leaderboard has ◀ ▶ to look back at past days\' boards.']},
