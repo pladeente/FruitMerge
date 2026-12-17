@@ -76,7 +76,7 @@ function trkBase(){const V=G.trkV={};if(!PF.d)PF.load();for(const id of apin()){
 function trkEv(){const L=apin();if(!L.length)return;const V=G.trkV||trkBase()||G.trkV;for(const id of L){const a=ACH[id];if(!a.pg||!a.of)continue;const v=awV(a),o=V[id];V[id]=v;if(o==null||v<=o)continue;const st=Math.max(1,Math.ceil(a.of/20)),el=$('#trk');if(Math.floor(v/st)>Math.floor(o/st)||(G.trkId===id&&!el.hidden))trkShow(id,o,v);}}
 function trkShow(id,o,v){const a=ACH[id],el=$('#trk'),up=G.trkId===id&&!el.hidden&&!el.classList.contains('out');clearTimeout(G.trkT);G.trkId=id;
  if(!up){el.innerHTML=`<span class="aph">${ic('pin',1)}<b>${a.n}</b><small></small></span>${awM(o,a.of)}`;romFix(el);el.style.backgroundImage=`url(${pxPlq(TKW,TKH)})`;el.hidden=false;el.className='';void el.offsetWidth;el.className='in';}
- const r=$('#stage').getBoundingClientRect(),sc=G.state!=='play';el.style.top=(sc?8:Math.round(54*r.height/G.H))+'px'; /* in a jar: under the score bar; over a screen (shop, crate): at the top, clear of the shop's Continue bar and the toast */
+ const r=$('#stage').getBoundingClientRect(),k=r.width/G.W,sc=G.state!=='play',bs=RUN&&RUN.cfg&&RUN.cfg.boss;el.style.left=(sc?8:Math.round((bs?54:14)*k))+'px';el.style.top=(sc?8:Math.round((bs?57:50)*k))+'px'; /* v1.183.2 (the user): in a jar, on the left under the score bar (the HUD bar is x 14, or 54 past a boss's portrait, y 26 to 46; a boss's name card ends lower, at 53); over a screen (shop, crate): top left */
  const c=el.querySelector('.pxm');el.querySelector('.aph small').textContent=awN(v)+' / '+awN(a.of);pxMtrTo(c,+c.dataset.v,v);
  G.trkT=setTimeout(()=>{el.className='out';G.trkT=setTimeout(()=>{el.hidden=true;el.className='';},600);},2800);}
 

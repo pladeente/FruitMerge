@@ -62,8 +62,8 @@ function pxMtrs(root){if(root)root.querySelectorAll('canvas.pxm').forEach(c=>pxM
 document.addEventListener('toggle',e=>{if(e.target.open)pxMtrs(e.target);},true); /* a fold opened: its meters have a width now */
 /* fill from v0 to v1 in up to 6 steps at 12 fps (stepped, like every animation in the game) */
 function pxMtrTo(c,v0,v1){clearInterval(c._ft);pxMtr(c,v0);c.dataset.v=v1;let k=0;const N=6;c._ft=setInterval(()=>{k++;pxMtr(c,v0+(v1-v0)*k/N);if(k>=N)clearInterval(c._ft);},83);}
-/* the tracker's plaque: the buttons' stepped corners on a plum face, a light top row with a glint at the upper left, a shade row and outline at the foot. TKW x TKH cells (248 x 64 px) */
-const TKW=62,TKH=16;let PXPQ='';
+/* the tracker's plaque: the buttons' stepped corners on a plum face, a light top row with a glint at the upper left, a shade row and outline at the foot. TKW x TKH cells (176 x 48 px; v1.183.2 the user: smaller, was 248 x 64) */
+const TKW=44,TKH=12;let PXPQ='';
 function pxPlq(wc,hc){if(PXPQ)return PXPQ;const g=pxG(wc,hc),P=['#8a77ad','#45305f','#2e1f47','#251939'];
  for(let y=0;y<hc;y++)for(let x=0;x<wc;x++){const e0=x===0||x===wc-1,e1=x===1||x===wc-2;let v=null;
   if(y===0||y===hc-1)v=e0||e1?null:PXK;else if(y===1||y===hc-2)v=e0?null:e1?PXK:y===1?P[1]:P[3];else v=e0?PXK:P[2];g[y][x]=v;}

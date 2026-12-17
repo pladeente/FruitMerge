@@ -172,6 +172,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.183.2',d:'17 Dec 2026',t:'Out of the way',i:['The pinned award in the jar is smaller, more see-through and sits on the left under the score bar.']},
  {v:'1.183.1',d:'17 Dec 2026',t:'Past dailies',i:['Pinned awards have a new, simpler look.','The Daily leaderboard has ◀ ▶ to look back at past days\' boards.']},
  {v:'1.183',d:'17 Dec 2026',t:'Awards to chase',i:['Pin up to 3 awards in the Almanac (the pin on each award). They sit at the top of Run info.','When a pinned award with a count moves on, it fades in at the top of the jar for a moment.','Tap an award as it pops up to see what you did to earn it and what it opened. Award names on the run over screen open the same card.']},
  {v:'1.182',d:'17 Dec 2026',t:'Fresh faces',i:['Bosses you met in your last few runs turn up less often.','Leaderboard rows show players\' pictures again.']},
