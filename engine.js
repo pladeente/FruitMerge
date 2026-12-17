@@ -51,7 +51,7 @@ function makeGame(W,H,wild,onOver,ro){ /* ro = rogue run hooks (RG.ro), null in 
  const chg=(n,skip)=>{if(B.miser&&fx&&n>0)fx.ev('charge');if(fx&&n>0&&ro.has('battery')&&time-fxMt<.05)fx.tok('z',fxM.x,fxM.y-fxM.r*.4,'battery');if(B.miser>1)return;ro.charge(B.miser?n/2:n,skip);};
  const mx=x=>B.mirror?W-x:x;
  const died=n=>{if(n>0&&ro.has('wfall')){for(const f of fr.filter(f=>f.dead&&!f.mg&&!f.wfS&&f.sp!=='stone'&&!f.ec).slice(0,n)){f.wfS=1;if(wfQ.length<3){wfQ.push(Math.min(f.l,4));ro.fx(['wfall']);if(fx)fx.ev('wfall',{x:f.x,y:f.y,l:Math.min(f.l,4)});}}}if(n>0){bf=3;jkd+=n;ro.ev('kill',{n});if(fx)fx.ev('kill',{n});}const k=ro.kill(n);if(k)ro.fx([k]);if(n>0&&ro.has('ash')){const r=sc(15*n,rc(-1));gain(r.p);pop(r.p,W/2,line+100);ro.fx(['ash']);}};
- const pop=(p,x,y,m=1)=>dmg(p,x,y,p>=J.quota*.5?3:p>=J.quota*.25?2:p>=J.quota*.1?1:0,m>=1.5?'×'+(m<10?+m.toFixed(1):Math.round(m)):'');
+ const pop=(p,x,y,m=1)=>dmg(p,x,y,p>=J.quota*.5?3:p>=J.quota*.25?2:p>=J.quota*.1?1:0,m>=1.5?'×'+(m<10?+m.toFixed(1):Math.round(m)):'',.75); /* v1.183.5 (the user: Rogue score pop-ups too big, distracting): 3/4 size; Classic and Wild keep theirs */
  /* the next fruit's size. Orchard items shape it (seq = fruit dealt so far this jar): Morning Dew, Hothouse (Cider Mill), Crop Rotation, then weights for Weeding, Berry Patch (Jam), Citrus Grove (Marmalade). Bosses that pick sizes come first */
  /* tools that are switched on (toggles) or still running (timed, t.n drops left) */
  const ton=id=>!!ro&&ro.tools.some(t=>t.id===id&&t.on),tmd=id=>!!ro&&ro.tools.some(t=>t.id===id&&t.n>0);
