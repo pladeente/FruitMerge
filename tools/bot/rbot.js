@@ -4,7 +4,7 @@ const [,,SF,RUNS='30',WK='4',OUT='res.json']=process.argv;const setups=JSON.pars
 const jobs=[];for(const s of setups)for(let i=0;i<+RUNS;i++)jobs.push(s);
 const res={};let done=0;const t0=Date.now();
 function inPage(){
- cancelAnimationFrame(G.raf);window.requestAnimationFrame=()=>0;window.snd=()=>{};for(const k in LOCK)PF.d.unlocked[k]=1;PF.save=()=>{};window.cloudPush=()=>{};
+ cancelAnimationFrame(G.raf);window.requestAnimationFrame=()=>0;window.snd=()=>{};for(const k in LOCK)PF.d.unlocked[k]=1;PF.save=()=>{};window.cloudPush=()=>{};RG.bmOff=1; /* v1.182: no boss memory, so the numbers stay comparable */
  window.botRun=async function(S){
   const q=s=>document.querySelector('#ui '+s),clk=e=>{if(e){e.click();return 1}return 0},bt=a=>q('button[data-a="'+a+'"]:not([disabled])');
   const R=RG.new(S.jar||'classic',S.stake||1);rgStart(R);

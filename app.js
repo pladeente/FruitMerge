@@ -148,7 +148,7 @@ function table(m,hi=-1){const L=SC[m].map(r=>({...r,my:1}));if(!L.length)return 
 const fmtD=t=>t?new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short'}):'';
 function worldBoard(el,m,me,sub){if(!el)return;el.innerHTML='<p class="none">Loading world scores…</p>';
  (sub?sub.then(()=>'',()=>'<p class="none">Couldn\'t send your score.</p>'):Promise.resolve('')).then(note=>lbTop(m,!!sub).then(L=>{if(!el.isConnected)return;const k=me&&me.toLowerCase();
-  el.innerHTML=note+(L.length?(m==='rogue'?rpRows:(a,f)=>rows(a,f,m))(L.map(r=>({...r,d:fmtD(r.t)})),r=>k&&r.n.toLowerCase()===k):'<p class="none">No world scores yet. Be the first!</p>');}))
+  const L2=L.map(r=>({...r,d:fmtD(r.t)})),dr=()=>{el.innerHTML=note+(L.length?(m==='rogue'?rpRows:(a,f)=>rows(a,f,m))(L2,r=>k&&r.n.toLowerCase()===k):'<p class="none">No world scores yet. Be the first!</p>');};dr();avFill(L2).then(c=>{if(c&&el.isConnected)dr();},()=>{});}))
  .catch(()=>{if(el.isConnected)el.innerHTML='<p class="none">Couldn\'t reach the world leaderboard.</p>'});}
 
 /* v1.61 main menu (mockup A, the user's pick): profile chip and Options at the top, the Rogue card (Continue with the saved run, or Start), the Daily run card, four tiles (Almanac, Scores, Looks, What's new), Classic and Wild under More modes. The how-to text moved to howto() */
@@ -172,6 +172,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.182',d:'17 Dec 2026',t:'Fresh faces',i:['Bosses you met in your last few runs turn up less often.','Leaderboard rows show players\' pictures again.']},
  {v:'1.181.1',d:'16 Dec 2026',t:'Once a Chameleon',i:['Chameleons stay Chameleons.']},
 {v:'1.181',d:'16 Dec 2026',t:'A new Chameleon',i:['Chameleon fruit work differently now: watch their colour.','Bramble Lizards are Thorny first now.']},
 {v:'1.180.4',d:'16 Dec 2026',t:'Retry fix',i:['The Retry button keeps its shape and hops instead of wobbling. Buttons use less battery.']},
