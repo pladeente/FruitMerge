@@ -1063,6 +1063,7 @@ function rgEv(R,n,d={}){if(!R||R.dev)return;if(!PF.d)PF.load();const rs=R.st||(R
  else if(n==='act'){inc('acts');inc('act.'+d.id);} /* an active legendary was used */
  if(n==='jar'&&d.jar<2&&!d.boss)rs.pl12=(rs.pl12||0)+1; /* v1.147: jar 1s and 2s played, for No Show */
  achCheck(R,n,d);if(n==='jar'&&d.jar===2)R.dsk=0;
+ if(typeof trkEv==='function')trkEv(); /* v1.183 the pinned award tracker (rogue-ui.js); the run bot loads this file without it */
 }
 
 /* ---------- awards (achievements) ---------- */
