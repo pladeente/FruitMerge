@@ -50,6 +50,25 @@ function pxPress(){const B=e=>{const b=e.target&&e.target.closest&&e.target.clos
 function pxPop(b){b.dataset.pp='u';clearTimeout(b._pq);b._pq=setTimeout(()=>{if(b.dataset.pp==='u')delete b.dataset.pp;},200);}
 
 
+/* ---- award meters and the tracker's plaque (v1.183.1, the user: the first tracker looked cheap and cluttered) ---- */
+/* the meter: wc cells wide, 5 tall, a well sunk into the panel: a dark rim on top and down both ends, a lit lip along the foot (light from above), round corners. The fill is gold in three shades (light, face, shade) with a glint on its leading cell and a notch in the shade row every 4 cells; the empty well is darkest under the rim */
+const PXMC=['#fff6d0','#ffdf85','#f4bb4a','#d99a2b','#a96f16','#0d0716','#1b1029','#5a4580'],PXMM=new Map();
+function pxMtrG(wc,n){const C=PXMC,g=pxG(wc,5);for(let x=1;x<wc-1;x++){g[0][x]=C[5];g[4][x]=C[7];}for(let y=1;y<4;y++){g[y][0]=C[5];g[y][wc-1]=C[5];}
+ for(let i=0;i<wc-2;i++){const x=i+1;if(i<n){const ld=i===n-1&&n<wc-2;g[1][x]=ld?C[0]:C[1];g[2][x]=C[2];g[3][x]=i%4===3&&!ld?C[4]:C[3];}else{g[1][x]=C[5];g[2][x]=C[6];g[3][x]=C[6];}}return g;}
+/* draw a meter canvas (.pxm, data-v and data-of) at its laid-out width; v given = draw that value instead (the stepped fill) */
+function pxMtr(c,v){if(!c)return;let wc=+c.dataset.wc;if(!wc){const w=c.clientWidth;if(w<16)return;wc=Math.max(6,Math.floor(w/PXCL));c.dataset.wc=wc;c.width=wc;c.height=5;c.style.width=wc*PXCL+'px';}
+ const of=+c.dataset.of||1;v=Math.max(0,Math.min(of,v==null?+c.dataset.v||0:v));const m=wc-2,n=v>=of?m:v>0?Math.max(1,Math.floor(v/of*m)):0;if(c.dataset.n==n)return;c.dataset.n=n;pxPaint(pxMtrG(wc,n),c);}
+function pxMtrs(root){if(root)root.querySelectorAll('canvas.pxm').forEach(c=>pxMtr(c));}
+document.addEventListener('toggle',e=>{if(e.target.open)pxMtrs(e.target);},true); /* a fold opened: its meters have a width now */
+/* fill from v0 to v1 in up to 6 steps at 12 fps (stepped, like every animation in the game) */
+function pxMtrTo(c,v0,v1){clearInterval(c._ft);pxMtr(c,v0);c.dataset.v=v1;let k=0;const N=6;c._ft=setInterval(()=>{k++;pxMtr(c,v0+(v1-v0)*k/N);if(k>=N)clearInterval(c._ft);},83);}
+/* the tracker's plaque: the buttons' stepped corners on a plum face, a light top row with a glint at the upper left, a shade row and outline at the foot. TKW x TKH cells (248 x 64 px) */
+const TKW=62,TKH=16;let PXPQ='';
+function pxPlq(wc,hc){if(PXPQ)return PXPQ;const g=pxG(wc,hc),P=['#8a77ad','#45305f','#2e1f47','#251939'];
+ for(let y=0;y<hc;y++)for(let x=0;x<wc;x++){const e0=x===0||x===wc-1,e1=x===1||x===wc-2;let v=null;
+  if(y===0||y===hc-1)v=e0||e1?null:PXK;else if(y===1||y===hc-2)v=e0?null:e1?PXK:y===1?P[1]:P[3];else v=e0?PXK:P[2];g[y][x]=v;}
+ g[1][2]=g[1][3]=g[2][1]=P[0];return PXPQ=pxPaint(g).toDataURL();}
+
 /* ---- the shop stall ---- */
 const STP=['#ff7b72','#e63946','#a3202c','#6e1424'],STCR=['#ffffff','#fff2d8','#e3c79c','#b08f68'],STW=['#f6cf95','#dca064','#a9713a','#6e4420','#4a2c16'],
  STN=['#9a6636','#76482a','#5c3620','#422614','#2e190d'],STGL=['#fffbe0','#ffe27a','#ffc93b','#e8a21c','#b8700e'],STPN=['#e0a800','#b07a14','#7a4e0c'],STM=['#e4e0ec','#b4adc2','#7d768c','#57506a'],
