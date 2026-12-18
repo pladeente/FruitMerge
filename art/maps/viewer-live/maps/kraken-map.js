@@ -54,7 +54,10 @@ function fore(){const G=cg();rock(G,3,159,5,3,C.reef,C.coral[1]);rock(G,93,158,4
 const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{for(let i=0;i<4;i++)px(G,12+i,1+(i%2),C.coral[i%2]);},
  born:G=>{px(G,16,3,C.shell[0]);px(G,17,4,C.shell[1]);px(G,16,5,C.shell[0]);}});
-const krk=boss({id:'B_kraken',box:[-2,0,100,82],at:[-2,86],lay:['back','front'],n:45,m:10,tk:2,hx:48,bk:1});
+/* the loop: 22.5 s, where the arms' sway and the skin's ripples come back round to where they started. The camouflage drifts through all four colours once in that time
+   (the jar takes 28 s), so the last frame leads into the first with no dissolve of colours */
+const KLP=22.5,krk=boss({id:'B_kraken',box:[-2,0,100,82],at:[-2,86],lay:['back','front'],n:135,m:3,tk:1,hx:48,bk:1,
+ around:f=>{const p=KRK.paint;KRK.paint=(G,img,q)=>p(G,img,q&&q.cyc!=null&&!q.p2?Object.assign({},q,{cyc:q.t*4/KLP}):q);try{return f();}finally{KRK.paint=p;}}});
 /* light shafts from the surface: 8 cached frames, the shafts sway together on a whole 8 s cycle */
 const SH=[];
 function shaftF(k){if(SH[k])return SH[k];const G=cg(W,34),s=Math.sin(k/8*Math.PI*2);

@@ -88,7 +88,8 @@ Design only, nothing built yet. Art goes in `art/bosses/<boss>/` in the existing
 ## Dee's review notes (18 Dec 2026)
 
 - **Art style rule for all new bosses:** crisp pixel art that matches the existing bosses. No shifting or crawling pixels, no smooth 3D-render look. Motion comes from drawn poses and eased movement, not re-rasterised curves.
-- **Slime Mould:** the redesign looks too smooth next to the other bosses; its pixels shift and it reads like a 3D render. Dee will have Claude Code fix it. Leave the files as they are.
+- **Slime Mould:** the redesign looks too smooth next to the other bosses; too many pixels shift each frame, so it reads like a 3D render. The intro run and the turn look the most uncanny. Fixed 18 Dec: the run and turn are now hand-drawn stepped frames, the stump updates on its own 10 fps clock (12 in phase 2), and the blob moves on whole pixels.
+- **Why the Kraken works smooth:** it is very big, so few pixels change frame to frame and it keeps the pixel-art look. Smoothness is fine on a big sprite; on a small one it reads as uncanny.
 - **Kraken:** Dee loves it. The left sky arm skipping frames before the shift has been fixed.
 - **Lodestone:** its defeat tumble rotates the sprite, which breaks the brief (no rotating sprites to fake poses). Not yet decided.
 - **Bleak Night:** bats made smaller, hazier and slower at Dee's ask ("depressed and heavy, things move slowly").

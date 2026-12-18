@@ -22,7 +22,12 @@ if(typeof FXS==='undefined'||typeof SMK==='undefined')return;
 ARENA.B_slime={sky:['#0a1410','#1c2e20'],gr:'#0c120a',wx:'spores',wn:.5,wc:['#ffd43b','#e09600','#fff6b8'],dk:.18,jar:['#5a6a1e',.08],vg:.55};
 if(typeof FXBD!=='undefined')FXBD.slime=3.6;
 const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=(v,to,k,dt)=>v+(to-v)*Math.min(1,dt*k),sm=u=>{u=cl(u,0,1);return u*u*(3-2*u);},lerp=(a,b,u)=>a+(b-a)*u,
- hs=SMK.hs,mixP=(A,B,u)=>A.map((p,k)=>[lerp(p[0],B[k][0],u),lerp(p[1],B[k][1],u)]);
+ hs=SMK.hs,mixF=(A,B,u)=>A.map((p,k)=>[lerp(p[0],B[k][0],u),lerp(p[1],B[k][1],u)]),qn=(v,n)=>Math.round(v*n)/n;
+/* the stump is drawn like the game's other sprites: its pose is snapped to a few drawn steps and redrawn only on its own frame clock
+   (10 frames a second, 12 in phase 2), so its outline holds still between frames and moves on whole pixels */
+const snap=o=>{o.bob=Math.round(o.bob);o.br=o.br>.5?1:0;o.lean=Math.round(o.lean*2.25)/2.25;o.lx=qn(o.lx,2);o.ly=qn(o.ly,2);o.lid=qn(o.lid,2);o.lidB=qn(o.lidB,2);
+ o.ang=qn(o.ang,3);o.mo=qn(o.mo,3);o.smile=qn(o.smile,3);o.L=qn(o.L,12);o.dry=qn(o.dry,3);o.t=Math.floor(o.t*2)/2;o.sink=Math.round(o.sink||0);
+ for(const k of['l','r'])o.legs[k]=o.legs[k].map(Math.round);o.arms={l:o.arms.l.map(q=>q.map(Math.round)),r:o.arms.r.map(q=>q.map(Math.round))};return o;};
 /* arm poses, shoulder to hand, in cells from the base middle (left arm; mir() gives the right one) */
 const AR={hang:[[-10,-20],[-15.5,-17],[-17.5,-11]],walkF:[[-10,-20],[-14,-15],[-12.5,-9.5]],walkB:[[-10,-20],[-16.5,-18],[-20,-14]],
  reach:[[-10,-21],[-17.5,-21],[-25,-17.5]],yank:[[-10,-20],[-14.5,-13.5],[-7.5,-12]],up:[[-10,-21],[-16,-28],[-17.5,-36]],claw:[[-10,-20],[-17,-21],[-20,-16]],
@@ -81,16 +86,16 @@ FXS.B_slime={
   if(p2&&!dead&&s.p2t>.35)o.fly+=dt;if(dead&&o.fly>0)o.fly=Math.max(0,o.fly-dt*.8);},
  /* its pose right now, as options for SMK.stump, in cells */
  now(g,Y,s){const a=s.age,dead=s.dnt!=null,p2=s.p2t!=null,dn=dead?s.dnt:0,t=a;
-  let L=AR.hang.map(q=>[q[0],q[1]+Math.sin(t*1.2)*.5]),R=mir(AR.hang).map(q=>[q[0],q[1]+Math.sin(t*1.2+1)*.5]),fl=.5,fr=.5;
+  let L=AR.hang.map(q=>q.slice()),R=mir(AR.hang),fl=.5,fr=.5;const mixP=(A,B,u)=>mixF(A,B,Math.round(cl(u,0,1)*2)/2);
   const o={t,phi:0,bob:0,br:.5+.5*Math.sin(t*(p2?2.6:1.7)),lean:s.lean,lx:s.lx,ly:s.ly,lid:0,lidB:0,ang:0,mo:0,smile:.15,L:s.L,dry:0,legs:{l:[-6,0],r:[6,0]}};
   /* the walk: a waddle on its roots with the arms swinging, turned toward where it is going */
-  const wa=s.wa||0;if(wa>.01){const gp=s.gp,sw=Math.sin(gp);
+  const wa=s.wa>.25?1:0;if(wa){const gp=Math.floor(s.gp/(Math.PI/2))*(Math.PI/2),sw=Math.round(Math.sin(gp));
    o.legs={l:[-6+3.4*wa*Math.sin(gp),-Math.max(0,Math.cos(gp))*2.6*wa],r:[6+3.4*wa*Math.sin(gp+Math.PI),-Math.max(0,Math.cos(gp+Math.PI))*2.6*wa]};
    o.bob=wa*(.45+.45*Math.cos(2*gp));
    L=mixP(L,sw>0?AR.walkF:AR.walkB,wa*Math.abs(sw));R=mixP(R,mir(sw>0?AR.walkB:AR.walkF),wa*Math.abs(sw));}
-  o.phi=dead?0:a<2.15?.5:.5*(1-sm((a-2.15)/.6));
+  {const ph=dead?0:a<2.15?.5:.5*(1-sm((a-2.15)/.6));o.phi=ph>.41?.5:ph>.23?.32:ph>.07?.15:0;} /* the turn: four drawn frames */
   if(a>2.2&&a<2.9&&!dead)o.bob-=Math.sin(sm((a-2.2)/.7)*Math.PI)*.9;
-  if(s.blT<.2)o.lid=Math.sin(s.blT/.2*Math.PI);
+  if(s.blT<.24)o.lid=s.blT<.08||s.blT>.16?.5:1;
   /* stealing: the left hand lunges for the thread and yanks it back to its mouth, with a greedy squint */
   if(s.stT!=null){const u=s.stT,P1=mixP(L,AR.reach,sm(u/.22)),P2=mixP(P1,AR.yank,sm((u-.25)/.3));L=mixP(P2,AR.hang,sm((u-.62)/.43));fl=u<.25?1:u<.62?0:.5;
    o.lidB=.55*Math.sin(cl(u/1.05,0,1)*Math.PI);o.smile=.5;o.ang=.35;o.mo=.55*Math.sin(cl((u-.25)/.45,0,1)*Math.PI);o.lean-=.25*Math.sin(cl(u/.5,0,1)*Math.PI);}
@@ -108,12 +113,17 @@ FXS.B_slime={
   o.arms={l:L,r:R};o.fl=fl;o.fr=fr;return o;},
  /* stamp and paint all three layers for this frame */
  render(g,s){const F=FXS.B_slime,Y=F.lay2(g),{Q,ox,oy,rim}=Y,Lb=F.L.b,Lf=F.L.f,Lt=F.L.t,dead=s.dnt!=null,dn=dead?s.dnt:0,t=s.age,p2=s.p2t!=null,C=(x,y)=>[(x-ox)/Q,(y-oy)/Q];
-  SMK.clear(Lb.G);SMK.clear(Lf.G);SMK.clear(Lt.G);
-  const o=F.now(g,Y,s),ci=Math.round((s.x-ox)/Q),rr=Math.round((rim-oy)/Q),cj=rr+Math.round(o.sink||0);o.clip=rr;
-  if(!(dead&&dn>3.5))SMK.stump(Lb.G,ci,cj,o);
+  SMK.clear(Lf.G);SMK.clear(Lt.G);
+  /* the stump: a new drawn frame only when its frame clock ticks */
+  const FPS=p2?12:10,sf=Math.floor(t*FPS),rr=Math.round((rim-oy)/Q);let o=s.so;
+  if(s.sf!==sf||!o||s.sk!==F.L.k){s.sf=sf;s.sk=F.L.k;o=s.so=snap(F.now(g,Y,s));s.sci=Math.round((s.x-ox)/Q);o.clip=rr;
+   SMK.clear(Lb.G);if(!(dead&&dn>3.5))SMK.stump(Lb.G,s.sci,rr+o.sink,o);SMK.outline(Lb.G);
+   SMK.paint(Lb.G,Lb.img,{t:sf/FPS,sp:p2?6.5:3.2,e2:s.e2,dim:dead?qn(sm((dn-.5)/1.1),3):0,dry:dead?qn(cl((dn-.4)/1.1,0,1),3):0,mat:255});
+   const bb=SMK.box(Lb.G)||Lb.G.pb;if(bb)Lb.x.putImageData(Lb.img,0,0,bb[0],bb[1],bb[2]-bb[0]+1,bb[3]-bb[1]+1);}
+  const ci=s.sci,cj=rr+o.sink;
   const hl=o.arms.l[2],hand=[ox+(ci+hl[0]-1)*Q,oy+(cj+hl[1]-o.bob+1)*Q],crown=[ox+(ci-3+o.lean*2.2)*Q,oy+(cj+SMK.YT-o.bob-3)*Q];s.hand=hand;
   const dry=dead?cl((dn-.4)/1.1,0,1):0;
-  s.blobs.forEach(b=>{if(b.r<Q)return;const[cx,cy]=C(b.x,b.y);SMK.blob(Lf.G,cx,cy,b.r/Q,{t:t*(p2?1.6:1),sd:b.sd,vx:b.vx,vy:b.vy,dry});});
+  s.blobs.forEach(b=>{if(b.r<Q)return;const[cx,cy]=C(b.x,b.y);SMK.blob(Lf.G,Math.round(cx),Math.round(cy),qn(b.r/Q,2),{t:Math.floor(t*10)/10*(p2?1.6:1),sd:b.sd,vx:qn(b.vx,4),vy:qn(b.vy,4),dry:qn(dry,3)});});
   const b0=s.blobs[0];
   if(b0&&b0.r>Q*3&&s.thr>.02&&!(dead&&dn>1.1)){const A0=C(hand[0],hand[1]),B0=C(b0.x,b0.y-b0.r*.3);
    if(!dead){const e=sm(s.thr),Bx=[lerp(A0[0],B0[0],e),lerp(A0[1],B0[1],e)];SMK.thread(Lf.G,A0,Bx,{sag:6*e,r0:1.15,r1:.85,t,wob:1.2,gl:s.gl.map(q=>1-q.u),p:22});}
@@ -125,7 +135,7 @@ FXS.B_slime={
    if(e>.02)SMK.thread(Lt.G,A1,[lerp(A1[0],B1[0],e),lerp(A1[1],B1[1],e)],{sag:9*e,r0:1.05,r1:.7,t:t*.8+1,wob:1.6,p:22});
    const fr=(1.6+s.crL*1.5)*(dead?1-sm((dn-.3)/.9):1);if(s.crL>.05&&fr>.6)SMK.fan(Lt.G,B1[0],B1[1]-.5,fr,t);}
   const sp=p2?6.5:3.2,e2=s.e2,dim=dead?sm((dn-.5)/1.1):0;
-  for(const[Lx,mat]of[[Lb,255],[Lf,205],[Lt,255]]){SMK.outline(Lx.G);SMK.paint(Lx.G,Lx.img,{t,sp,e2,dim,dry,mat});const b=SMK.box(Lx.G)||Lx.G.pb;if(b)Lx.x.putImageData(Lx.img,0,0,b[0],b[1],b[2]-b[0]+1,b[3]-b[1]+1);}
+  for(const[Lx,mat]of[[Lf,205],[Lt,255]]){SMK.outline(Lx.G);SMK.paint(Lx.G,Lx.img,{t,sp,e2,dim,dry,mat});const b=SMK.box(Lx.G)||Lx.G.pb;if(b)Lx.x.putImageData(Lx.img,0,0,b[0],b[1],b[2]-b[0]+1,b[3]-b[1]+1);}
   s.rt=s.age;},
  blit(c,L,Y){const b=SMK.box(L.G);if(!b)return;const Q=Y.Q,w=b[2]-b[0]+1,h=b[3]-b[1]+1;c.drawImage(L.cv,b[0],b[1],w,h,Y.ox+b[0]*Q,Y.oy+b[1]*Q,w*Q,h*Q);},
  ready(g,s){const F=FXS.B_slime;F.lay2(g);if(s.rt!==s.age)F.render(g,s);},

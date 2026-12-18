@@ -98,22 +98,31 @@ function clouds(b,t,list,s,sp,key='cl'){const q=Math.floor(t*6)/6;list.forEach((
  The scene runs in its own fx system at the game's real grid (K 1, a boss cell 4 px) and each frame is read back one boss cell to one map cell (the colour most of the cell's pixels have).
  o.id the scene (B_fog), o.box [x, y, w, h] the part of the jar view to take, in boss cells (100 cells = the jar's width), o.at [x, y] where its top left goes on the map,
  o.lv(u) extra live state at time u, o.lay the hooks to draw (default bg, back, front), o.pp particle layers to draw too ([0,1]), o.t0 seconds to let it arrive and settle first,
- o.tk scene ticks per map frame (default 10, i.e. the jar's 60 a second; a scene whose tick is heavy can take fewer, coarser ones), o.n frames in the loop at 6 fps (found by measuring where the scene's last frame meets its first), o.hx the map x its eyes follow.
+ o.around(f) runs f (the scene's ticks and draws) inside whatever the map needs, such as a steadier clock for one part, o.steady 0 turns off the one-frame flicker filter, o.tk scene ticks per map frame (default 10, i.e. the jar's 60 a second; a scene whose tick is heavy can take fewer, coarser ones), o.n frames in the loop at 6 fps (found by measuring where the scene's last frame meets its first), o.hx the map x its eyes follow.
  Frames are made one at a time as the map first plays them (a few ms each), then every frame is a cached image. Random numbers are seeded, so the loop is the same every time. */
 const BG={L:12,R:388,top:324,bot:712,W:400,H:725,K:1,P:3,hy:444,z:1,sw:(x,y)=>[x,y]};
 function boss(o){const N=o.n||60,F=[],[bx,by0,bw,bh]=o.box;let fx=null,cvs=null,t=0,rs=1,start=null;
  const rnd=()=>{rs|=0;rs=rs+0x6D2B79F5|0;let q=Math.imul(rs^rs>>>15,1|rs);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296;};
  const hr=FRUIT[1][1]*BG.W,lv=()=>{const hx=o.hx==null?200:200+(o.hx-(o.at[0]-bx+50))*4;return{[o.id]:Object.assign({p:1,on:1,ph:1,done:false,hx,hy:BG.top-hr-6,hr,hp:.35,can:true,ck:.3,m:[],sk:[],l:1,n:0},o.lv?o.lv(t):{})};};
- const TK=o.tk||10,DT=1/(6*TK),step=n=>{const mr=Math.random;Math.random=rnd;try{for(let i=0;i<n;i++){fx.tick(DT,BG,lv());if(o.fix&&fx.S[o.id])o.fix(fx.S[o.id]);t+=DT;}}finally{Math.random=mr;}};
+ const run=f=>o.around?o.around(f):f(),TK=o.tk||10,DT=1/(6*TK),step=n=>run(()=>{const mr=Math.random;Math.random=rnd;try{for(let i=0;i<n;i++){fx.tick(DT,BG,lv());if(o.fix&&fx.S[o.id])o.fix(fx.S[o.id]);t+=DT;}}finally{Math.random=mr;}});
  const shot=()=>{const x=cvs.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cvs.width,cvs.height);x.translate(-bx*4,-by0*4);const mr=Math.random;Math.random=rnd;
-  try{const S=fx.S[o.id],sc=FXS[o.id];for(const h of(o.lay||['bg','back','front']))if(sc[h])sc[h](x,BG,S,t,fx);for(const ly of(o.pp||[]))fxPP(x,BG,fx.pp,t,ly);}catch(e){console.error(e);}finally{Math.random=mr;}
+  try{const S=fx.S[o.id],sc=FXS[o.id];run(()=>{for(const h of(o.lay||['bg','back','front']))if(sc[h])sc[h](x,BG,S,t,fx);for(const ly of(o.pp||[]))fxPP(x,BG,fx.pp,t,ly);});}catch(e){console.error(e);}finally{Math.random=mr;}
   const d=x.getImageData(0,0,bw*4,bh*4).data,G=document.createElement('canvas');G.width=bw;G.height=bh;const gx=G.getContext('2d'),im=gx.createImageData(bw,bh),D=im.data;
   const KY=new Int32Array(16),CN=new Int32Array(16);
   for(let j=0;j<bh;j++)for(let i=0;i<bw;i++){let best=-1,bk=0,na=0,nk=0;for(let yy=0;yy<4;yy++)for(let xx=0;xx<4;xx++){const k=((j*4+yy)*bw*4+i*4+xx)*4;if(d[k+3]<128){na++;continue;}const key=(d[k]<<16)|(d[k+1]<<8)|d[k+2];let m=0;while(m<nk&&KY[m]!==key)m++;if(m===nk){KY[m]=key;CN[m]=0;nk++;}const c=++CN[m];if(c>best){best=c;bk=key;}}
    if(na>8)continue;const q=(j*bw+i)*4;D[q]=bk>>16&255;D[q+1]=bk>>8&255;D[q+2]=bk&255;D[q+3]=255;}
   gx.putImageData(im,0,0);return G;};
  /* the loop: N frames, then the next M frames dissolve into the first M (a Bayer dither, as the jar's own fades), so the last frame leads straight into the first */
- const M=o.m==null?6:o.m,B=[],cap=()=>{if(!fx){fx=fxNew();cvs=document.createElement('canvas');cvs.width=bw*4;cvs.height=bh*4;rs=o.seed||7;step(Math.round((o.t0||4)*6*TK));}F.push(shot());step(TK);
+ /* steady (18 Dec): a cell that flips to a near shade for one frame and straight back (A B A) is read-back noise, the scene's sub-cell moves landing on a 4 px block's edge, not motion.
+  Each frame is kept until the next is read, and such a cell keeps the colour either side of it, so the art never shimmers. Real sparkles and glints change to far colours, or don't come back, and are kept */
+ const R=[],dat=c=>c.getContext('2d').getImageData(0,0,bw,bh),near=o.near||150,steady=(a,c,d)=>{if(!a||o.steady===0)return c;const A=dat(a).data,I=dat(c),Cc=I.data,Dd=dat(d).data;let n=0;
+  for(let k=0;k<bw*bh*4;k+=4){if(A[k]===Dd[k]&&A[k+1]===Dd[k+1]&&A[k+2]===Dd[k+2]&&A[k+3]===Dd[k+3]&&(A[k]!==Cc[k]||A[k+1]!==Cc[k+1]||A[k+2]!==Cc[k+2]||A[k+3]!==Cc[k+3])){
+   let ok;if(A[k+3]&&Cc[k+3])ok=Math.abs(A[k]-Cc[k])+Math.abs(A[k+1]-Cc[k+1])+Math.abs(A[k+2]-Cc[k+2])<=near;
+   else{const p=k/4,x=p%bw,y=(p-x)/bw;ok=false;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<bw&&Y<bh&&A[(Y*bw+X)*4+3]&&Cc[(Y*bw+X)*4+3]){ok=true;break;}}}
+   if(ok){Cc[k]=A[k];Cc[k+1]=A[k+1];Cc[k+2]=A[k+2];Cc[k+3]=A[k+3];n++;}}}
+  if(n)c.getContext('2d').putImageData(I,0,0);return c;};
+ const M=o.m==null?6:o.m,B=[],cap=()=>{if(!fx){fx=fxNew();cvs=document.createElement('canvas');cvs.width=bw*4;cvs.height=bh*4;rs=o.seed||7;step(Math.round((o.t0||4)*6*TK));R.push(shot());step(TK);}
+  R.push(shot());step(TK);const i=F.length;F.push(steady(R[i-1],R[i],R[i+1]));
   if(F.length===N+M)for(let j=0;j<M;j++){const u=(j+1)/(M+1),a=F[N+j].getContext('2d').getImageData(0,0,bw,bh),b=F[j].getContext('2d').getImageData(0,0,bw,bh),c=document.createElement('canvas');c.width=bw;c.height=bh;
    for(let y=0;y<bh;y++)for(let x=0;x<bw;x++)if(by(x,y)<u){const k=(y*bw+x)*4;for(let q=0;q<4;q++)a.data[k+q]=b.data[k+q];}c.getContext('2d').putImageData(a,0,0);B[j]=c;}};
  return{n:N,o,frame(T){if(start==null)start=T;const d6=Math.floor((T-start)*6),want=((d6%N)+N)%N,lap=d6>=N||d6<0;

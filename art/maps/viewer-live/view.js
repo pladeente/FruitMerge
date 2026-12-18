@@ -1,7 +1,7 @@
 /* the preview: both maps drawn live by the game's own map code, on one clock that never resets */
 window.requestAnimationFrame=window.__raf;window.setInterval=window.__si;
 {
-const IDS=['twins','fog','glut','sticky','lock','mirror','hour','swarm','rot','tax','clock','gamble','miser','ice','stone','prune','storm','thief','tide','wilt','dark','collect','slick','lid','audit','vise','vamp','melon','queen','reaper','kraken','lode','slime','bleak'],NEW={};IDS.forEach(k=>NEW[k]=MAPS[k]);
+const IDS=['twins','fog','glut','sticky','lock','mirror','hour','swarm','rot','tax','clock','gamble','miser','ice','stone','prune','storm','thief','tide','wilt','dark','collect','slick','lid','audit','vise','vamp','melon','queen','reaper','kraken','lode','slime','bleak','masks'],NEW={};IDS.forEach(k=>NEW[k]=MAPS[k]);
 const q=new URLSearchParams(location.search);let id=IDS.includes(q.get('b'))?q.get('b'):'twins',stop=2,paused=false,t0=performance.now(),tp=0;
 const cv={new:document.getElementById('cnew'),old:document.getElementById('cold')},store={};let cur=null;
 /* the map caches are keyed by boss id, so swap the new and current sets in and out around each draw */

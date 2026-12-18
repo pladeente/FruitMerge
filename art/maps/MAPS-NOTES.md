@@ -85,3 +85,9 @@ One-time costs: the world bake is 200 to 600 ms in the Node canvas shim (expect 
 
 ## Not checked
 - Not run in a real browser or on a phone, and not in the game: the harness is Node with a canvas shim. The live preview page loads the game's real scripts, which is the first real-browser test.
+
+## Update, Dec 18 (Masks and steadier pixels)
+- New: maps/masks-map.js, The Masks' theatre. The performers are drawn straight from TMK (theatre-masks.js), so that file must load before the map. If TMK is missing the stage just stays empty. Steady 0.20 ms a frame.
+- map-kit.js boss(): a one-frame flicker filter ("steady"). A cell that goes A to B and straight back to A, with B close to A, keeps A. This stops the shimmer that came from shrinking jar art. Turn it off per map with steady:0. Also new: o.around(f) wraps the scene's ticks (the Kraken uses it).
+- Kraken map: the colour cycle now loops every 22.5 s, the same as the arm sway (was 28 s, so it never lined up). Captured at 1 tick per frame, 135 frames. The first lap costs about 25 ms per captured frame while it builds, then it is cached.
+- Slime map: rechecked against the 11:20 stepped-frame files, loop now 47 frames. No flicker left.
