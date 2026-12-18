@@ -85,6 +85,20 @@ Design only, nothing built yet. Art goes in `art/bosses/<boss>/` in the existing
 
 ---
 
+## 6. The Negative (from Dee's drawing, 18 Dec 2026)
+
+**Look:** a large lyrebird spirit, pale blue, in a night forest. It's a mimic, so it copies you. In the Upside Down it turns into the real brown lyrebird. Art and wiring notes: `art/bosses/the-negative-notes.md`.
+
+**Rule (Dee, 18 Dec): a PvE race.** The jar has two sides. Every 4 drops the jar spins upside down, revealing the Upside Down (everything in negative, colour too), where the Negative plays its own game for 4 drops on its own pile, with your fruit and your charms. Then the jar spins back. Its score shows against yours; it's trying to beat you to the highest score. A new mechanic to make bosses more dynamic.
+
+**Phase 2, "Unfair advantage" (Dee, 18 Dec):** the Negative comes every 2 drops and plays for 3.
+
+**If it reaches the target first, you lose the jar** (Dee, 18 Dec), the same as failing any boss.
+
+**Defaults in the notes (unchanged by Dee):** it drops the same fruit you dropped, only your scoring charms fire for it, its drops don't use yours, and an overflow on its side only costs it those fruit.
+
+---
+
 ## Dee's review notes (18 Dec 2026)
 
 - **Art style rule for all new bosses:** crisp pixel art that matches the existing bosses. No shifting or crawling pixels, no smooth 3D-render look. Motion comes from drawn poses and eased movement, not re-rasterised curves.
