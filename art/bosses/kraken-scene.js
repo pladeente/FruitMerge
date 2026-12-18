@@ -56,7 +56,7 @@ FXS.B_kraken={
      /* the tap: the gripper nearer the shifting fruit lifts its tip toward it */
      if(a.k==='grip'&&s.shT!=null&&s.shS===sx&&k>=4){const u=Math.sin(Math.PI*cl(s.shT/.7,0,1)),tx=s.shX,ty=s.shY;x+=(tx-x)*u*.5*(k-3)/3;y+=(ty-y)*u*.5*(k-3)/3;}
      /* the taste: now and then a sky arm reaches toward the fruit you hold */
-     if(a.k==='sky'&&s.tsT!=null&&s.tsS===sx&&k>=3){const u=Math.sin(Math.PI*cl(s.tsT/1.6,0,1)),tx=s.l.hx||x0,ty=(s.l.hy||rim)-(s.l.hr||0)-4*Q;x+=(tx-x)*u*.55*(k-2)/4;y+=(ty-y)*u*.55*(k-2)/4;}
+     if(a.k==='sky'&&s.tsT!=null&&s.tsS===sx&&k>=3){const u=Math.sin(Math.PI*cl(s.tsT/1.6,0,1)),tx=sx<0?Math.min(s.tgx,x0-14*Q):Math.max(s.tgx,x0+14*Q),ty=s.tgy-s.tgr-4*Q;x+=(tx-x)*u*.55*(k-2)/4;y+=(ty-y)*u*.55*(k-2)/4;}
      /* defeat: the arms let go and slide away, down and out, their roots sinking with the head */
      if(dead&&k<=1)y+=(s.snk||0)*Q*(k?.6:1);
      if(dead&&k>0){const u=sm((dn-.9-(a.k==='grip'?0:a.k==='wrap'?.2:.35))/1.3);y+=u*u*70*Q*a.w[k]*(a.k==='curl'?.4:1);x+=sx*u*14*Q*a.w[k];}
@@ -100,12 +100,15 @@ FXS.B_kraken={
    const hit=(k,at,amp,dur)=>{if(a>=at&&!s.slam[k]){s.slam[k]=1;if(!RMO)A.shakeJar(amp*K,dur);F.scare(s);}};
    hit('w',2.12,7,.6);hit('g',2.42,4,.35);
    if(a>.2&&a<1.6&&Math.random()<dt*14)F.bubble(s,x0+(Math.random()-.5)*40*Q,rim+4*Q,1);
-   if(a>=1.78&&!s.slam.eye){s.slam.eye=1;s.amp=1.4;}}
+   if(a>=1.78&&!s.slam.eye){s.slam.eye=1;s.ampT=1.4;}}
   /* ---- its gaze and lean follow the fruit you hold ---- */
   const hx=l.hx!=null?l.hx:x0,hy=l.hy!=null?l.hy:rim;
+  /* the taste target eases after the fruit you hold, so a sudden move of the fruit never snaps the reaching arm */
+  if(s.tgx==null){s.tgx=hx;s.tgy=hy;s.tgr=l.hr||0;}s.tgx=ez(s.tgx,hx,5,dt);s.tgy=ez(s.tgy,hy,5,dt);s.tgr=ez(s.tgr,l.hr||0,5,dt);
   s.lean=ez(s.lean,dead?0:cl((hx-x0)/(g.W*.42),-1,1)*.7,2.2,dt);s.lx=ez(s.lx,cl((hx-x0)/(g.W*.32),-1,1),6,dt);s.ly=ez(s.ly,cl((hy-fy)/(g.H*.18),-1,1),6,dt);
   /* ---- the beats ---- */
-  s.amp=Math.max(0,s.amp-dt*1.1);s.flash=Math.max(0,s.flash-dt*2.8);s.flinch=Math.max(0,s.flinch-dt*2.5);
+  /* a colour pulse rises over about 0.15 s instead of snapping, then fades */
+  if(s.ampT){s.amp=ez(s.amp,s.ampT,14,dt);if(s.amp>=s.ampT-.03)s.ampT=0;}else s.amp=Math.max(0,s.amp-dt*1.1);s.flash=Math.max(0,s.flash-dt*2.8);s.flinch=Math.max(0,s.flinch-dt*2.5);
   if(s.shT!=null){s.shT+=dt;if(s.shT>.7)s.shT=null;}
   if(s.plT!=null){s.plT+=dt;if(s.plT>1.2)s.plT=null;}
   if(s.stT!=null){s.stT+=dt;if(s.stT>.8)s.stT=null;}
@@ -191,8 +194,8 @@ FXS.B_kraken={
   c.fillStyle=dk;for(let k=0;k<8;k++){const an=t*2.2+k*Math.PI/4,R=r+Q*1.5;c.fillRect(fq(x+Math.cos(an)*R,Q),fq(y+Math.sin(an)*R,Q),Q,Q);}},
  top(c,g,s,t){if(!s.l)return;const l=s.l,Q=fxBP(g);if(l.hs&&s.dnt==null&&l.hx!=null)FXS.B_kraken.tint(c,l.hx,l.hy,l.hr,s.age/2.4+4,s.age,Q);},
  ev(s,n,o,A,g){if(!s.l||!s.l.p||s.dnt!=null)return;const F=FXS.B_kraken,x0=(g.L+g.R)/2;
-  if(n==='kshift'){s.shT=0;s.shX=o.x;s.shY=o.y;s.shS=o.x<x0?-1:1;s.amp=Math.max(s.amp,.5);}
-  if(n==='klock'){s.plT=0;s.amp=1.3;const Y=F.lay(g);for(let k=0;k<6;k++)F.bubble(s,Y.x0+(Math.random()-.5)*20*Y.Q,Y.fy-36*Y.Q,.8);}
+  if(n==='kshift'){s.shT=0;s.shX=o.x;s.shY=o.y;s.shS=o.x<x0?-1:1;s.ampT=Math.max(s.ampT||0,.5);}
+  if(n==='klock'){s.plT=0;s.ampT=1.3;const Y=F.lay(g);for(let k=0;k<6;k++)F.bubble(s,Y.x0+(Math.random()-.5)*20*Y.Q,Y.fy-36*Y.Q,.8);}
   if(n==='kbig'){s.stT=0;s.flash=1;s.flinch=1;s.plT=null;s.tsT=null;}}
 };
 })();

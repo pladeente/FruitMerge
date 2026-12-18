@@ -12,7 +12,7 @@ body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.3 var(--displa
 .wrap{max-width:460px;margin:0 auto;padding:14px max(12px,env(safe-area-inset-left,0px)) 40px}
 h1{font-size:32px;line-height:1;margin:0 0 4px;color:var(--brass);font-weight:400}
 .sub{color:var(--dim);margin:0 0 10px;font-size:15px}
-canvas{width:100%;aspect-ratio:412/839;display:block;border-radius:10px;background:#1b1029;image-rendering:pixelated}
+canvas{width:100%;aspect-ratio:412/687;display:block;border-radius:10px;background:#1b1029;image-rendering:pixelated}
 .bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 button{font:inherit;font-size:16px;color:var(--cream);background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;min-height:40px}
 button:hover{border-color:var(--teal)}button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
@@ -22,8 +22,8 @@ button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);colo
 </style>
 <div class="wrap">
 <h1>Slime Mould</h1>
-<p class="sub">Merges under the blob score half. The other half runs up the slime thread into the stump, and the mould on it grows as your score climbs.</p>
-<canvas id="cv" width="412" height="839" aria-label="The Slime Mould boss jar"></canvas>
+<p class="sub">A greedy old stump eaten by slime mould. A blob crawls toward your biggest cluster of fruit and steals half of every merge under it, up a slime thread to its hand. The mould on it spreads as your score climbs. Phase 2: it roars and the blob splits in two.</p>
+<canvas id="cv" width="412" height="687" aria-label="Slime Mould boss jar"></canvas>
 <p class="now" id="now"></p>
 <div class="bar" id="modes" role="toolbar" aria-label="Animation"><span class="lbl">Play</span></div>
 <div class="bar"><span class="lbl">Options</span><button id="p2" aria-pressed="false">Phase 2 speed</button><button id="slow" aria-pressed="false">Slow motion</button><button id="replay">Replay</button></div>
@@ -36,9 +36,12 @@ button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);colo
 <script src="art/bosses/slime-mould.js"></script>
 <script src="art/bosses/slime-mould-scene.js"></script>
 <script>
-/* the jar as fxlab draws it, at the phone size the game is tested at (412 x 839) */
-const W=412,H=839,TOP=372,BOT=H-12,L=12,R=W-12,K=W/400,P=Math.max(2,Math.round(3*K)),HY=TOP+(BOT-TOP)*.3;
-const geo=()=>({L,R,top:TOP,bot:BOT,W,H,K,P,hy:HY,z:1,sw:(x,y)=>[x,y]}),rd=l=>FRUIT[l][1]*W;
+/* the game's canvas on a 412-wide phone (412 x 687 once the header and tool bar are off), with the normal boss zoom the engine uses:
+   the camera starts at the plain jar and pulls back to the boss sky (BSKY) over 0.6 s */
+const W=412,H=687,K=W/400,P=Math.max(2,Math.round(3*K)),L=12,R=W-12,BOT=H-12,TOP=H-Math.floor(W/ASP)+Math.round(Math.floor(W/ASP)*.2),HY=TOP+(BOT-TOP)*.3;
+const Z0=Math.max(.72,Math.min(ZBS,(H-58-ZSK*W)/(H-TOP))),ZB=Math.min(Z0,H/(BSKY*W+H-TOP));let zm=Z0;
+const geo=()=>({L,R,top:TOP,l0:TOP,bot:BOT,W,H,K,P,hy:HY,z:zm,z0:Z0,sw:(x,y)=>[W/2+(x-W/2)/zm,H+(y-H)/zm]}),rd=l=>FRUIT[l][1]*W;
+const zTr=x=>{x.translate(W/2,H);x.scale(zm,zm);x.translate(-W/2,-H);};
 function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function pile(seed,sizes){const r=rng(seed),fr=[];const step=()=>{for(let it=0;it<3;it++){for(const f of fr){f.y=Math.min(BOT-f.r,f.y+2);f.x=Math.max(L+f.r,Math.min(R-f.r,f.x));}for(let i=0;i<fr.length;i++)for(let j=i+1;j<fr.length;j++){const a=fr[i],b=fr[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,o=a.r+b.r-d;if(o>0){const ma=a.r*a.r,mb=b.r*b.r,s=o/(ma+mb);a.x-=dx/d*s*mb;a.y-=dy/d*s*mb;b.x+=dx/d*s*ma;b.y+=dy/d*s*ma;}}}};
  for(const l of sizes){const rr=rd(l);fr.push({l,r:rr,x:L+rr+r()*(R-L-2*rr),y:TOP-rr});for(let s=0;s<160;s++)step();}for(let s=0;s<200;s++)step();return fr;}
@@ -46,20 +49,20 @@ function landY(fr,x,r){let y=BOT-r;for(const f of fr){const dx=Math.abs(f.x-x),s
 const PILE=[5,4,4,3,3,2,2,2,1,1,0,0,3,2,1,0,4,1];
 /* what each button plays: a script over time t (ph, done, score share pg, stolen share st) and whether it skips the walk-in */
 const MODES=[
- {id:'fight',n:'Whole fight',dur:30,warm:0,txt:t=>t<2.7?'Arrives: walks in along the rim':t<16?'Phase 1: it steals from merges under the blob':t<24?'Phase 2: two blobs, faster':'Beaten: the mould dries and it sinks',ph:t=>t>16?2:1,done:t=>t>24,pg:t=>Math.min(.95,t*.05),drop:1.4},
+ {id:'fight',n:'Whole fight',dur:30,warm:0,txt:t=>t<2.7?'Arrives: walks in off the dead branch':t<16?'Phase 1: it steals from merges under the blob':t<24?'Phase 2: two blobs, faster':'Beaten: the mould dries and it sinks',ph:t=>t>16?2:1,done:t=>t>24,pg:t=>Math.min(.95,t*.05),drop:1.4},
  {id:'arrive',n:'Walk in',dur:5.5,warm:0,txt:()=>'Arrives: walks in from the left, turns to face you',ph:()=>1,done:()=>false,pg:()=>.1,drop:0},
- {id:'idle',n:'Idle',dur:10,warm:3,txt:()=>'Idle: breathing, dripping, its eyes on your held fruit',ph:()=>1,done:()=>false,pg:()=>.3,drop:0},
+ {id:'idle',n:'Idle',dur:10,warm:3,txt:()=>'Idle: breathing, dripping, its eyes on your held fruit, the owl watching it',ph:()=>1,done:()=>false,pg:()=>.3,drop:0},
  {id:'steal',n:'Steal',dur:10,warm:3,txt:()=>'Steal: a merge under the blob, half its score runs up the thread',ph:()=>1,done:()=>false,pg:()=>.4,drop:1.1,under:1},
  {id:'grow',n:'Mould growth',dur:12,warm:3,txt:t=>'Mould growth: your score at '+Math.round(Math.min(1,t/10)*100)+'% of the target',ph:()=>1,done:()=>false,pg:t=>Math.min(.99,t/10),drop:1.6},
- {id:'p2',n:'Phase 2',dur:10,warm:3,txt:t=>t<1?'Phase 1':t<2.1?'Phase 2: it roars, the blob splits':'Phase 2: two blobs, faster',ph:t=>t>1?2:1,done:()=>false,pg:()=>.8,drop:1},
- {id:'beat',n:'Beaten',dur:6.5,warm:3,txt:t=>t<1?'Phase 1':'Beaten: the mould dries out, it slumps and sinks behind the rim',ph:()=>1,done:t=>t>1,pg:()=>.9,drop:0}];
+ {id:'p2',n:'Phase 2',dur:10,warm:3,txt:t=>t<1?'Phase 1':t<2.1?'Phase 2: it roars, the jar shakes, the blob splits':'Phase 2: two blobs, faster',ph:t=>t>1?2:1,done:()=>false,pg:()=>.8,drop:1},
+ {id:'beat',n:'Beaten',dur:6.5,warm:3,txt:t=>t<1?'Phase 1':'Beaten: it gasps, the mould dries and flakes, it sinks behind the rim',ph:()=>1,done:t=>t>1,pg:()=>.9,drop:0}];
 let M=MODES[0],SLOW=0,F2=0,c=null;
-function reset(){c={t:0,fx:fxNew(),fr:pile(Math.floor(Math.random()*999),PILE),bl:[],js:0,st:0,pops:[],fall:null,nd:.8,hx:W/2};
+function reset(){c={t:0,zt:0,fx:fxNew(),fr:pile(Math.floor(Math.random()*999),PILE),bl:[],js:0,st:0,pops:[],fall:null,nd:.8,hx:W/2};
  /* skip the walk-in: run the scene silently for a few seconds */
- c.w=1;for(let k=0;k<M.warm*60;k++)tick(1/60,1);c.w=0;c.t=0;}
+ c.w=1;for(let k=0;k<M.warm*60;k++)tick(1/60,1);c.w=0;c.t=0;if(M.warm)c.zt=9;}
 function lv(){const t=c.w?0:c.t,ph=F2?2:M.ph(t),pg=M.pg(t);return{B_slime:{p:1,ph,done:M.done(t),on:1,pg,st:c.st,bl:c.bl,hb:[54,26,W-158,20],hx:c.hx,hy:TOP-rd(1)-6,hr:rd(1)},_f:c.fr.map(f=>({x:f.x,y:f.y,r:f.r,l:f.l}))};}
 function moveBlobs(){const v=lv().B_slime;c.bl=slimeMove(c.fr,c.bl,{K,ph:v.ph,pg:v.pg,L,R,top:TOP,bot:BOT});}
-function tick(dt,silent){const g=geo(),v=lv().B_slime;c.t+=dt;c.hx=W*(.5+.36*Math.sin(c.t*.7));
+function tick(dt,silent){c.t+=dt;c.zt+=dt;{const u=Math.min(1,c.zt/.6);zm=Z0+(ZB-Z0)*u*u*(3-2*u);}const g=geo(),v=lv().B_slime;c.hx=W*(.5+.36*Math.sin(c.t*.7));
  if(!c.bl.length&&c.t>(silent?0:2))moveBlobs();
  if(M.drop&&!v.done&&c.t>(M.warm?0:2.8)){c.nd-=dt*(v.ph>1?1.6:1);if(c.nd<=0&&!c.fall){c.nd=M.drop;const b=c.bl[0],x=M.under&&b?b.x+(Math.random()-.5)*b.r:L+30+Math.random()*(W-60),l=Math.floor(Math.random()*3),r=rd(l);c.fall={x,y:TOP-r-6,vy:0,l,r,ty:landY(c.fr,x,r)};c.fx.ev('drop',{x});}}
  if(c.fall){const f=c.fall;f.vy+=1100*dt;f.y+=f.vy*dt;if(f.y>=f.ty){f.y=f.ty;const pts=[10,20,35][f.l]*3,b=c.bl.find(q=>Math.hypot(f.x-q.x,f.y-q.y)<q.r);
@@ -71,10 +74,10 @@ function hud(x,pg){const pr=W-96;x.fillStyle='#fff3e6dd';rr(x,6,6,pr-6,48,12);x.
  x.fillStyle='#3b2346';rr(x,54,26,pr-62,20,7);x.fill();x.fillStyle='#2a1a3a';rr(x,56,28,pr-66,16,5);x.fill();x.fillStyle='#e63946';rr(x,56,28,Math.max(10,(pr-66)*pg),12,5);x.fill();T(x,Math.round(pg*2100)+' / 2100',54+(pr-62)/2,37,15,'#fff8ec','center',FD);
  x.fillStyle='#fff3e6dd';rr(x,W-90,6,84,48,12);x.fill();T(x,'Mult ×2',W-48,18,14,'#7a2fe0','center',FB,900);T(x,'Next',W-62,42,12,'#3b2346aa','center');drawFruit(x,W-28,41,11,2);}
 const cv=document.getElementById('cv'),x=cv.getContext('2d'),dp=Math.min(2,devicePixelRatio||1);cv.width=W*dp;cv.height=H*dp;
-function draw(){const g=geo(),v=lv().B_slime;x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);drawBg(x,W,H,c.t,TOP);c.fx.arena(x,g);const j=c.fx.jsh();if(j){x.save();x.translate(j[0],j[1]);}
- drawJar(x,L,R,TOP,BOT,c.t);c.fx.back(x,g);for(const f of c.fr)drawFruit(x,f.x,f.y,f.r,f.l);if(c.fall)drawFruit(x,c.fall.x,c.fall.y,c.fall.r,c.fall.l);c.fx.front(x,g);if(j)x.restore();
- if(!c.fall)drawFruit(x,c.hx,TOP-rd(1)-6,rd(1),1);hud(x,v.pg);c.fx.top(x,g);
- for(const p of c.pops){const u=p.t/.9;x.globalAlpha=Math.max(0,1-u*1.6);x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(p.x,p.y,p.r*(1+u*1.2),0,7);x.stroke();x.globalAlpha=Math.max(0,1-Math.max(0,u-.5)*2);T(x,p.s,p.x,p.y-p.r-10-u*26,20,p.c,'center',FD);x.globalAlpha=1;}}
+function draw(){const g=geo(),v=lv().B_slime;x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);x.save();zTr(x);drawBg(x,W,H,c.t,TOP);c.fx.arena(x,g);const j=c.fx.jsh();if(j){x.save();x.translate(j[0],j[1]);}
+ drawJar(x,L,R,TOP,BOT,c.t);c.fx.back(x,g);for(const f of c.fr)drawFruit(x,f.x,f.y,f.r,f.l);if(c.fall)drawFruit(x,c.fall.x,c.fall.y,c.fall.r,c.fall.l);c.fx.front(x,g);if(j)x.restore();x.restore();
+ hud(x,v.pg);x.save();zTr(x);if(!c.fall)drawFruit(x,c.hx,TOP-rd(1)-6,rd(1),1);c.fx.top(x,g);
+ for(const p of c.pops){const u=p.t/.9;x.globalAlpha=Math.max(0,1-u*1.6);x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(p.x,p.y,p.r*(1+u*1.2),0,7);x.stroke();x.globalAlpha=Math.max(0,1-Math.max(0,u-.5)*2);T(x,p.s,p.x,p.y-p.r-10-u*26,20,p.c,'center',FD);x.globalAlpha=1;}x.restore();}
 let last=0;function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0)*(SLOW?.35:1);last=ts;tick(dt);if(c.t>=M.dur)reset();draw();document.getElementById('now').textContent=M.txt(c.t);requestAnimationFrame(loop);}
 const mb=document.getElementById('modes');for(const m of MODES){const b=document.createElement('button');b.textContent=m.n;b.dataset.id=m.id;b.setAttribute('aria-pressed',m===M);mb.appendChild(b);}
 mb.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;M=MODES.find(m=>m.id===b.dataset.id);for(const q of mb.querySelectorAll('[data-id]'))q.setAttribute('aria-pressed',q===b);reset();};

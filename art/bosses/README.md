@@ -1,4 +1,4 @@
-# Overripe: three new bosses (design spec, 18 Dec 2026)
+# Overripe: new bosses (design spec, 18 Dec 2026)
 
 Design only, nothing built yet. Art goes in `art/bosses/<boss>/` in the existing boss style (4px grid, FXP colours, see ART.md), and the code finds it there later. Every number below is a starting point to tune.
 
@@ -55,3 +55,41 @@ Design only, nothing built yet. Art goes in `art/bosses/<boss>/` in the existing
 **Beaten:** it blasts a cloud of ink, goes pale and sinks out of sight, and its tentacles slide back off the rim.
 
 **Arena note:** The Tide already turns the jar into rough sea water. Keep the Kraken's jar different, for example a dark deep-sea trench with glowing specks or a sunken-ship backdrop behind it.
+
+---
+
+## 4. Bleak Night (from Dee's drawing, 18 Dec 2026)
+
+**Look:** a huge tired full moon with spiral eyes rising behind the jar, four pines on the rim, bats far off in the sky. Still, quiet, depressed. Art and wiring notes: `art/bosses/bleak-night-notes.md`.
+
+**Rules:** the whole jar goes black and white (gold keeps its colour). Every merge scores at your lowest seed level. Extreme gravity: fruit drop faster and stop dead where they land, no roll (not like Lead Weight).
+
+**Phase 2, Anhedonia:** some fruit periodically lose their face and can't merge. They come back when a merge happens next to them or they turn golden.
+
+**Decided by Dee (18 Dec):**
+- Lowest seed level: merges score at the lowest level of the seeds you own.
+- Anhedonia rate: one face taken every 3rd drop (at most 3 faceless at once).
+- Faceless look: plain wax balls.
+
+---
+
+## 5. The Masks (from Dee's drawing, 18 Dec 2026)
+
+**Look:** two masked performers on a theatre stage putting on a dramatic performance. Comedy (red) is a show-off; Tragedy (blue) is a ham. Pixel art on the Mirror/Twins grid. Art and wiring notes: `art/bosses/theatre-masks-notes.md`.
+
+**Rule:** the boss swaps between the two performers, and the jar swaps with it, so the player plays two games at once. The one off stage holds a frozen pose ("Freeze" in the sketch).
+
+**Phase 2 (Dee, 18 Dec):** the swap can happen mid-drop. You aim at jar 1, but as the fruit drops jar 2 appears and the fruit lands in jar 2, so you have to remember the other game's layout.
+
+**Phase 3 (Dee, 18 Dec):** both games overlay each other at 50% transparency, fruit still alternate between games each drop, and both games stay live so it's harder and confusing.
+
+---
+
+## Dee's review notes (18 Dec 2026)
+
+- **Art style rule for all new bosses:** crisp pixel art that matches the existing bosses. No shifting or crawling pixels, no smooth 3D-render look. Motion comes from drawn poses and eased movement, not re-rasterised curves.
+- **Slime Mould:** the redesign looks too smooth next to the other bosses; its pixels shift and it reads like a 3D render. Dee will have Claude Code fix it. Leave the files as they are.
+- **Kraken:** Dee loves it. The left sky arm skipping frames before the shift has been fixed.
+- **Lodestone:** its defeat tumble rotates the sprite, which breaks the brief (no rotating sprites to fake poses). Not yet decided.
+- **Bleak Night:** bats made smaller, hazier and slower at Dee's ask ("depressed and heavy, things move slowly").
+- **All scenes:** every ambient animation must loop seamlessly with no visible restart, and bosses keep their true relative sizes.

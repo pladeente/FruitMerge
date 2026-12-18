@@ -1,0 +1,21 @@
+/* ---------- map hooks (art/maps/map-hooks.js, 18 Dec 2026): what maps.js needs so a boss can bring a whole hand-drawn map. Load right after maps.js (or fold into it, see notes).
+ A map in MAPS[id] may now give:
+  world()  a finished 96x160 canvas of the still world, drawn in place of mpWorld + mDress + bg
+  fore()   a finished 96x160 canvas of still art that stands over the signs of stops 1 and 2 (in place of bg's parts)
+  fx(b,t,P,st) sprites may carry cv (a finished canvas) in place of fn, and bk:1 to be drawn behind the signs, the player and fore (so fore can stand in front of them); st is the map's state (st.idx the player's spot on the path)
+ sign(k)  a sign for key k ('j:1:', 'm:id:1'...) as {cv,w,h}, the same w and h as mpSign(k) so taps land where they did
+ Maps without these draw exactly as before. ---------- */
+mpBg=function(id){const k='bg|'+id;if(!MPC[k]){mpPath();const M=MAPS[id],P=mpPal(id);
+ if(M&&M.world){try{MPC[k]=M.world(P);MPC['bq|'+id]=M.fore?M.fore(P):null;}catch(e){console.error(e);if(typeof errLog!=='undefined')errLog.e=e;}MPC['pal|'+id]=P;if(MPC[k])return MPC[k];}
+ const b=[],q=[];try{mpWorld(b,P);if(!M)mDress(b,P);(M||mLair0).bg(q,P);for(let i=q.length-1;i>=0;i--)if(mpHit(q[i]))q.splice(i,1);}catch(e){console.error(e);if(typeof errLog!=='undefined')errLog.e=e;}MPC[k]=pkRen(b,MW,MH);MPC['bq|'+id]=pkRen(q,MW,MH);MPC['pal|'+id]=P;}return MPC[k];};
+const mpSpr=(id,o)=>o.cv||mS(id+'|'+o.k,o.w,o.h,o.fn);
+const mpSg=(id,k)=>{const M=MAPS[id];if(!M||!M.sign||k[0]==='b')return mpSign(k);const q='s|'+id+'|'+k;return MPC[q]||(MPC[q]=M.sign(k));};
+mpSP=function(id,j,w,h){const k='sp|'+id+'|'+j+'|'+w+'x'+h;if(MPC[k])return MPC[k];const M=MAPS[id]||mLair0;let mk=MPC['mk|'+id];if(!mk){const cv=document.createElement('canvas');cv.width=MW;cv.height=MH;const c=cv.getContext('2d');mpBg(id);const bq=MPC['bq|'+id];if(bq)c.drawImage(bq,0,0);for(const t of[.2,.9,1.6,2.3,3,3.7]){const sm=[];try{M.fx(sm,t,MPC['pal|'+id],{idx:MPI[j]});}catch(e){}for(const o of sm)c.drawImage(mpSpr(id,o),o.x,o.y);}const d=c.getImageData(0,0,MW,MH).data;mk=new Uint8Array(MW*MH);for(let i=0;i<MW*MH;i++)mk[i]=d[i*4+3]>40?1:0;MPC['mk|'+id]=mk;}
+ const[x,y]=MPP[MPI[j]],rx=Math.round(x),ry=Math.round(y)+2-h;let best=null,bn=1e9;for(const[dx,dy]of[[3,0],[-7-w,0],[3,-8],[-7-w,-8],[3,6],[-7-w,6],[10,0],[-14-w,0]]){const X=rx+dx,Y=ry+dy;if(X<1||X+w>MW-1||Y<1)continue;let n=0;for(let yy=Y;yy<Y+h;yy++)for(let xx=X;xx<X+w;xx++)n+=mk[yy*MW+xx]||0;if(n<bn){bn=n;best=[X,Y];}}best=best||[rx+3,ry];best[2]=bn>w*h*.08?1:0;return MPC[k]=best;};
+mpDraw=function(c,s,st){const id=st.id,M=MAPS[id]||mLair0,bg=mpBg(id),bq=MPC['bq|'+id],P=MPC['pal|'+id],t=st.t,fr=mFr(t);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);c.drawImage(bg,0,0,MW*s,MH*s);
+ const spr=o=>{const cv=mpSpr(id,o);c.drawImage(cv,o.x*s,o.y*s,o.w*s,o.h*s);},sa=[],sm=[];if(!M.world)try{mpFx(sa,t,P);}catch(e){console.error(e);}try{M.fx(sm,t,P,st);}catch(e){console.error(e);}for(const o of sa)spr(o);for(const o of sm)if(o.bk)spr(o);
+ const sign=(j,fr2)=>{if(j===2&&!M.bn)return;const[x,y]=j===2?M.bn:MPP[MPI[j]],sg=mpSg(id,st.sg[j]),[X,Y,F]=j===2?[x,y+2-sg.h,1]:mpSP(id,j,sg.w,sg.h);if(!!F!==!!fr2)return;if(j===st.cur&&!st.walk&&!st.open&&(fr>>3)%2===0){const gl=mpGlow(id+'|'+st.sg[j],sg);for(const[dx,dy]of[[-1,0],[1,0],[0,-1],[0,1]])c.drawImage(gl,(X+dx)*s,(Y+dy)*s,sg.w*s,sg.h*s);}c.drawImage(sg.cv,X*s,Y*s,sg.w*s,sg.h*s);};
+ const[px,py]=MPP[st.idx],front=py>=138,chr=()=>{const[pid,P]=mpPl(),sf=P.q?fr:fr>>1,bob=st.walk&&!P.nb?sf%2:0,ch=mpCh(st.walk?1+sf%2:0,fr,pid);let ax=Math.round(px)-(P.w>>1);if(P.w>12&&!st.walk&&st.cur<2&&st.idx===MPI[st.cur]){const sg=mpSign(st.sg[st.cur]),[X]=mpSP(id,st.cur,sg.w,sg.h);ax=X+sg.w/2>px?Math.round(px)+6-P.w:Math.round(px)-6;}c.drawImage(ch,(ax-PLM)*s,(Math.round(py)-P.h+1-bob-PLM)*s,ch.width*s/(P.z||1),ch.height*s/(P.z||1));};
+ const cF=!front&&!st.walk&&st.cur<2&&st.idx===MPI[st.cur]&&(sg=>mpSP(id,st.cur,sg.w,sg.h)[2])(mpSign(st.sg[st.cur]));
+ sign(0);sign(1);if(!front&&!cF)chr();if(bq)c.drawImage(bq,0,0,MW*s,MH*s);for(const o of sm)if(!o.bk)spr(o);sign(0,1);sign(1,1);if(cF)chr();sign(2,1);if(front)chr();
+ if(!st.walk&&!st.open){const[ax,ay]=MPP[MPI[st.cur]],d=(fr>>2)%2;c.drawImage(mpArr(),(Math.round(ax)-4)*s,(Math.round(ay)-27-d)*s,9*s,8*s);}};

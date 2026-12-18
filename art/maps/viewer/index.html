@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Twins' orchard map</title>
+<meta name="claude:search" content="A preview of a redesigned pixel-art depth map for a fruit roguelike game, the orchard where The Twins boss waits. It plays the current map and the new one side by side at phone size, and lets you move the player between the three stops. Dark crimson night scene with a crescent moon, terraced orchard, brambles and two cherry monsters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1c0712;--band:#2a0c1c;--ink:#f6dde4;--dim:#c99aa8;--acc:#ff6b6b;--leaf:#7bc950}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+h1{font:700 clamp(32px,6vw,48px)/1.05 'Pixelify Sans',system-ui,sans-serif;margin:0 0 8px;color:var(--ink)}
+header p{margin:0;color:var(--dim);max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:20px 0 16px}
+.bar span{color:var(--dim);margin-right:4px}
+button{font:700 15px 'Pixelify Sans',system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid #5a1d35;background:var(--band);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#2a0612}
+button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.maps{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+figure{margin:0;flex:0 1 384px}
+figcaption{font:700 18px 'Pixelify Sans',system-ui,sans-serif;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+figcaption small{font:400 14px Nunito,sans-serif;color:var(--dim)}
+canvas{display:block;width:100%;max-width:384px;aspect-ratio:96/160;image-rendering:pixelated;border-radius:12px;background:#120308;box-shadow:0 0 0 2px #3a1024}
+.notes{flex:1 1 300px;max-width:440px}
+.notes h2{font:700 20px 'Pixelify Sans',system-ui,sans-serif;margin:0 0 6px}
+.notes ul{margin:0 0 18px;padding-left:20px}
+.notes li{margin:0 0 6px}
+.notes b{color:var(--acc)}
+.figs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+.fig{background:var(--band);border-radius:10px;padding:10px 14px}
+.fig strong{display:block;font:700 26px 'Pixelify Sans',system-ui,sans-serif;color:var(--leaf)}
+.fig span{font-size:14px;color:var(--dim)}
+footer{color:var(--dim);font-size:14px;padding-top:24px;padding-bottom:32px}
+#load{color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+<h1>The Twins' orchard map</h1>
+<p>The depth 2 map redrawn as the Twins' world: their crimson night, the crescent moon, a terraced cherry orchard, and the Twins themselves rising from a root pit, drawn by their own jar scene. Both maps below are the game's real map code, recorded frame by frame and played back at 12 fps.</p>
+</header>
+<main>
+<div class="bar" role="group" aria-label="Where the player stands"><span>Player at</span>
+<button id="s-stop1" data-s="stop1">Stop 1</button><button id="s-stop2" data-s="stop2">Stop 2</button><button id="s-boss" data-s="boss" aria-pressed="true">The Twins</button>
+<button id="pause" aria-pressed="false">Pause</button></div>
+<p id="load">Loading the recordings…</p>
+<div class="maps">
+<figure><figcaption>New <small>384 × 640 px on a 412 px phone</small></figcaption><canvas id="cnew" width="768" height="1280"></canvas></figure>
+<figure><figcaption>Now <small>the current map</small></figcaption><canvas id="cold" width="768" height="1280"></canvas></figure>
+<div class="notes">
+<h2>What's in it</h2>
+<ul>
+<li><b>The Twins</b> come from their own jar art at the map's cell size, breathing out of step, chewing, snarling together every 10 s, eyes following the player.</li>
+<li><b>Sky:</b> the arena's crimson night, a hand-built crescent moon with a halo, lumpy clouds like the jar's drifting by, a crow now and then.</li>
+<li><b>Orchard:</b> a skyline of dark crowns with cherries, three terraces, dry-stone walls with green brambles draped over them and dark cherries dripping juice.</li>
+<li><b>Mother tree:</b> knotted trunk with roots running toward the pit, three Evil Cherries hanging from it (one grins, one sleeps, one swings), one more peeks from behind a crate.</li>
+<li><b>Signs:</b> nailed plank signposts for jars and a cloth banner for a mini boss, the same size as today's so taps land in the same place.</li>
+</ul>
+<h2>Cost</h2>
+<div class="figs">
+<div class="fig"><strong>0.43 ms</strong><span>a frame, new map</span></div>
+<div class="fig"><strong>0.40 ms</strong><span>a frame, current map</span></div>
+<div class="fig"><strong>180 ms</strong><span>one-time build (209 ms now)</span></div>
+</div>
+<p style="color:var(--dim);font-size:14px;margin:0">Headless timings at 8 device pixels a cell. The Twins' 60 loop frames are drawn once each as they first show, about 9 ms apiece in the first 10 seconds, then cached.</p>
+</div>
+</div>
+</main>
+<footer>The yellow arrow over the left Twin is the game's own "you are here" pointer at the boss stop, as on the current map.</footer>
+<script>
+{
+const S={},cvs={new:document.getElementById('cnew'),old:document.getElementById('cold')};let scene='boss',paused=false,t0=performance.now(),tp=0;
+const img=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src;});
+async function load(k){const[j,a]=await Promise.all([fetch(k+'.json').then(r=>r.json()),img(k+'.png')]);S[k]={...j,a};}
+function draw(k,f){const d=S[k];if(!d)return;const c=cvs[k],x=c.getContext('2d'),s=c.width/96,fr=d.frames[scene][f%d.frames[scene].length];x.imageSmoothingEnabled=false;x.clearRect(0,0,c.width,c.height);
+ for(const[i,X,Y,w,h]of fr){const r=d.rects[i];x.drawImage(d.a,r[0],r[1],r[2],r[3],Math.round(X*s),Math.round(Y*s),Math.round(w*s),Math.round(h*s));}}
+function tick(now){if(!paused)tp=now-t0;const f=Math.floor(tp/1000*12);draw('new',f);draw('old',f);requestAnimationFrame(tick);}
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{scene=b.dataset.s;document.querySelectorAll('[data-s]').forEach(o=>o.setAttribute('aria-pressed',o===b));}));
+const pb=document.getElementById('pause');pb.addEventListener('click',()=>{paused=!paused;if(!paused)t0=performance.now()-tp;pb.setAttribute('aria-pressed',paused);pb.textContent=paused?'Play':'Pause';});
+Promise.all([load('new'),load('old')]).then(()=>{document.getElementById('load').remove();requestAnimationFrame(tick);}).catch(()=>{document.getElementById('load').textContent='The recordings did not load.';});
+}
+</script>
+</body>
+</html>

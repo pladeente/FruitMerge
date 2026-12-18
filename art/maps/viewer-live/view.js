@@ -1,0 +1,25 @@
+/* the preview: both maps drawn live by the game's own map code, on one clock that never resets */
+window.requestAnimationFrame=window.__raf;window.setInterval=window.__si;
+{
+const IDS=['twins','fog','glut','sticky','lock','mirror','hour','swarm','rot','tax','clock','gamble','miser','ice','stone','prune','storm','thief','tide','wilt','dark','collect','slick','lid','audit','vise','vamp','melon','queen','reaper','kraken','lode','slime','bleak'],NEW={};IDS.forEach(k=>NEW[k]=MAPS[k]);
+const q=new URLSearchParams(location.search);let id=IDS.includes(q.get('b'))?q.get('b'):'twins',stop=2,paused=false,t0=performance.now(),tp=0;
+const cv={new:document.getElementById('cnew'),old:document.getElementById('cold')},store={};let cur=null;
+/* the map caches are keyed by boss id, so swap the new and current sets in and out around each draw */
+function use(mode){const key=mode+':'+id;if(cur===key)return;if(cur){const[,cid]=cur.split(':'),suf='|'+cid,s=store[cur]||(store[cur]={});for(const k of Object.keys(MPC))if(k.includes(suf)){s[k]=MPC[k];delete MPC[k];}}
+ Object.assign(MPC,store[key]||{});MAPS[id]=mode==='new'?NEW[id]:window.__OLD[id];cur=key;}
+const st={};function state(mode){const k=mode+id+stop;return st[k]||(st[k]={id,t:0,idx:MPI[stop],walk:0,sg:['j:1:1','j:2:'+(stop>1?1:''),'b:'+id+':'],cur:stop,open:0});}
+const T=[];let shown=0;
+function draw(mode,t){const c=cv[mode],x=c.getContext('2d');use(mode);const s=state(mode);s.t=t;const a=performance.now();try{mpDraw(x,c.width/96,s);}catch(e){window.__err.push(mode+': '+e.message);}return performance.now()-a;}
+function tick(now){if(!paused)tp=Math.max(0,now-t0);const t=tp/1000,dn=draw('new',t);draw('old',t);
+ if(t>12){T.push(dn);if(T.length>120)T.shift();if(now-shown>1000&&T.length>30){shown=now;const a=T.slice().sort((p,q)=>p-q),m=a[Math.floor(a.length/2)];document.getElementById('ft').textContent=m.toFixed(2)+' ms';}}
+ if(window.__err.length){const e=document.getElementById('err');e.hidden=false;e.textContent=window.__err.slice(-3).join('\n');}
+ requestAnimationFrame(tick);}
+function names(){const n=k=>(typeof BOSS!=='undefined'&&BOSS[k]&&BOSS[k].n)||k;
+ document.querySelectorAll('[data-b]').forEach(b=>{b.textContent=n(b.dataset.b).replace(/^The /,'');b.setAttribute('aria-pressed',b.dataset.b===id);});
+ document.getElementById('bs').textContent=n(id).replace(/^The /,'');document.getElementById('bn').textContent=n(id);
+ document.querySelectorAll('.note').forEach(p=>p.hidden=p.dataset.n!==id);}
+document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{id=b.dataset.b;T.length=0;names();history.replaceState(null,'','?b='+id);}));
+document.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{stop=+b.dataset.s;document.querySelectorAll('[data-s]').forEach(o=>o.setAttribute('aria-pressed',o===b));}));
+const pb=document.getElementById('pause');pb.addEventListener('click',()=>{paused=!paused;if(!paused)t0=performance.now()-tp;pb.setAttribute('aria-pressed',paused);pb.textContent=paused?'Play':'Pause';});
+try{mpPath();names();document.getElementById('load').remove();requestAnimationFrame(tick);}catch(e){document.getElementById('load').textContent='The map code did not load: '+e.message;}
+}
