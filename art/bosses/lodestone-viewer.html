@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lodestone boss viewer</title>
+<meta name="claude:search" content="A phone-sized preview of a pixel-art boss fight for a fruit-merge puzzle game. A cheeky magnetic pebble imp drops from the sky onto a jar of fruit, rides a horseshoe magnet and pulls the fruit to one side, in front of a scrapyard with a junk car that reacts. Buttons play each animation, with phase 2 speed and slow motion toggles.">
+<link rel="stylesheet" href="font.css">
+<style>
+/* the game's own dark world, one phone-sized jar with the controls under it */
+:root{--bg:#120a1f;--panel:#2a1a3a;--line:#3d2a52;--cream:#fff2d8;--dim:#c9c3d4;--brass:#f4bb4a;--teal:#35c2b4;--display:'Jersey 15',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.3 var(--display);letter-spacing:.2px}
+.wrap{max-width:460px;margin:0 auto;padding:14px max(12px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:32px;line-height:1;margin:0 0 4px;color:var(--brass);font-weight:400}
+.sub{color:var(--dim);margin:0 0 10px;font-size:15px}
+canvas{width:100%;aspect-ratio:412/839;display:block;border-radius:10px;background:#1b1029;image-rendering:pixelated}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;font-size:16px;color:var(--cream);background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--teal)}button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#1b1029}
+.now{font-size:15px;color:var(--dim);margin:2px 0 0;min-height:20px}
+.lbl{color:var(--dim);font-size:15px;width:100%}
+</style>
+<div class="wrap">
+<h1>The Lodestone</h1>
+<p class="sub">Every 5 drops he pulls the whole jar toward one wall for 3 seconds. Phase 2: every 3 drops, and sometimes he fakes one side and pulls the other.</p>
+<canvas id="cv" width="412" height="839" aria-label="The Lodestone boss jar"></canvas>
+<p class="now" id="now"></p>
+<div class="bar" id="modes" role="toolbar" aria-label="Animation"><span class="lbl">Play</span></div>
+<div class="bar"><span class="lbl">Options</span><button id="p2" aria-pressed="false">Phase 2 speed</button><button id="slow" aria-pressed="false">Slow motion</button><button id="replay">Replay</button></div>
+</div>
+<script src="icons.js"></script>
+<script src="rogue.js"></script>
+<script src="core.js"></script>
+<script src="draw.js"></script>
+<script src="fx.js"></script>
+<script src="art/bosses/lodestone.js"></script>
+<script src="art/bosses/lodestone-scene.js"></script>
+<script>
+/* the jar as fxlab draws it, at the phone size the game is tested at (412 x 839) */
+const W=412,H=839,TOP=372,BOT=H-12,L=12,R=W-12,K=W/400,P=Math.max(2,Math.round(3*K)),HY=TOP+(BOT-TOP)*.3;
+const geo=()=>({L,R,top:TOP,bot:BOT,W,H,K,P,hy:HY,z:1,sw:(x,y)=>[x,y]}),rd=l=>FRUIT[l][1]*W;
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+/* a small position solver: gravity down, plus his sideways pull while it lasts */
+function step(fr,gx){for(let it=0;it<3;it++){for(const f of fr){f.y=Math.min(BOT-f.r,f.y+2);f.x=Math.max(L+f.r,Math.min(R-f.r,f.x+gx*2));}
+ for(let i=0;i<fr.length;i++)for(let j=i+1;j<fr.length;j++){const a=fr[i],b=fr[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,o=a.r+b.r-d;if(o>0){const ma=a.r*a.r,mb=b.r*b.r,s=o/(ma+mb);a.x-=dx/d*s*mb;a.y-=dy/d*s*mb;b.x+=dx/d*s*ma;b.y+=dy/d*s*ma;}}}}
+function pile(seed,sizes){const r=rng(seed),fr=[];for(const l of sizes){const rr=rd(l);fr.push({l,r:rr,x:L+rr+r()*(R-L-2*rr),y:TOP-rr});for(let s=0;s<160;s++)step(fr,0);}for(let s=0;s<200;s++)step(fr,0);return fr;}
+const PILE=[5,4,4,3,3,2,2,2,1,1,0,0,3,2,1,0,4,1];
+/* the rule's beats, as the engine would send them: [time, event, data] */
+const pull=(t0,dir,o={})=>[[t0,'lwarn',{dir:o.feint?-dir:dir,feint:!!o.feint}],[t0+.6,'lpull',{dir,dur:3}],...(o.big!=null?[[t0+.6+o.big,'lbig',{}]]:[]),[t0+3.6,'lend',{}]];
+const MODES=[
+ {id:'fight',n:'Whole fight',dur:31,warm:0,ev:[...pull(4.5,1),...pull(10,-1,{big:1.4}),...pull(18.5,1,{feint:1}),...pull(23,-1)],ph:t=>t>16?2:1,done:t=>t>27.2,pg:t=>Math.min(.95,t*.032),
+  txt:t=>t<2.6?'Arrives: drops out of the sky onto your jar':t<16?'Phase 1: pulls the jar to one side, gloats, sulks when you beat it':t<27.2?'Phase 2: red-hot, faster, and he fakes a side':'Beaten: his magnet flips and flings him off'},
+ {id:'intro',n:'Drop in',dur:5,warm:0,ev:[],ph:()=>1,done:()=>false,pg:()=>.05,txt:t=>t<.9?'Falls from the sky':t<1.9?'Clang! The jar shakes, he wobbles':'Ta-da'},
+ {id:'idle',n:'Idle',dur:12,warm:3,ev:[],ph:()=>1,done:()=>false,pg:()=>.3,txt:()=>'Idle: zips about, ollies, blows raspberries, eyes on your fruit'},
+ {id:'pull',n:'Pull',dur:10,warm:3,ev:[...pull(.8,1),...pull(5.6,-1)],ph:()=>1,done:()=>false,pg:()=>.4,txt:t=>{const u=(t-.8)%4.8;return u<.6?'Warning: he zips to that side and charges the magnet':u<3.6?'The pull: every fruit slides to one wall for 3 seconds':'Pull over: he blows a raspberry';}},
+ {id:'mad',n:'Merged against',dur:6,warm:3,ev:pull(.6,1,{big:1.2}),ph:()=>1,done:()=>false,pg:()=>.5,txt:t=>t<2.4?'He pulls...':'...and you land a big merge: he throws a tantrum'},
+ {id:'p2',n:'Phase 2',dur:12,warm:3,ev:[...pull(2.4,-1,{feint:1}),...pull(7,1)],ph:t=>t>.8?2:1,done:()=>false,pg:()=>.75,txt:t=>t<.8?'Phase 1':t<2.1?'Phase 2: he heats up red-hot':t<3?'Psych! He fakes one side and pulls the other':'Phase 2: hotter magnet, faster, smug'},
+ {id:'beat',n:'Beaten',dur:5,warm:3,ev:[],ph:()=>1,done:t=>t>.8,pg:()=>.95,txt:t=>t<.8?'Phase 1':t<1.3?'Beaten: his magnet flips under him':'...and flings him off. Old Rusty sighs with relief'}];
+let M=MODES[0],SLOW=0,F2=0,c=null;
+function reset(){c={t:0,fx:fxNew(),fr:pile(Math.floor(Math.random()*999),PILE),pull:0,warn:0,set:0,pops:[],hx:W/2,ei:0};
+ c.w=1;for(let k=0;k<M.warm*60;k++)tick(1/60,1);c.w=0;c.t=0;c.ei=0;}
+function lv(){const t=c.w?0:c.t,ph=F2?2:M.ph(t);return{B_lode:{p:1,ph,done:M.done(t),on:1,pull:c.pull,warn:c.warn,hx:c.hx,hy:TOP-rd(1)-6,hr:rd(1)},_f:c.fr.map(f=>({x:f.x,y:f.y,r:f.r,l:f.l}))};}
+function tick(dt,silent){const g=geo(),v=lv().B_lode;c.t+=dt;c.hx=W*(.5+.36*Math.sin(c.t*.7));
+ if(!silent){while(c.ei<M.ev.length&&M.ev[c.ei][0]<=c.t){const[,n,o]=M.ev[c.ei++];if(n==='lwarn')c.warn=o.feint?-o.dir:o.dir;if(n==='lpull'){c.pull=o.dir;c.warn=0;}if(n==='lend'){c.pull=0;c.set=1;}
+   if(n==='lbig'){const f=c.fr.slice().sort((a,b)=>b.r-a.r)[1];c.pops.push({x:f.x,y:f.y,r:f.r,t:0,s:'+340',c:'#7a2fe0'});o.x=f.x;o.y=f.y;}c.fx.ev(n,o);}}
+ if(c.pull)step(c.fr,c.pull*lodePullG({ph:v.ph}));else if(c.set>0){c.set-=dt;step(c.fr,0);}
+ for(const p of c.pops)p.t+=dt;c.pops=c.pops.filter(p=>p.t<.9);c.fx.tick(dt,g,lv());}
+function hud(x,pg){const pr=W-96;x.fillStyle='#fff3e6dd';rr(x,6,6,pr-6,48,12);x.fill();x.fillStyle='#fff3e6dd';rr(x,9,9,40,40,10);x.fill();x.strokeStyle='#ff6b6b';x.lineWidth=2;rr(x,10,10,38,38,9);x.stroke();T(x,'The Lodestone',54,18,16,'#3b2346','left',FD);
+ x.fillStyle='#3b2346';rr(x,54,26,pr-62,20,7);x.fill();x.fillStyle='#2a1a3a';rr(x,56,28,pr-66,16,5);x.fill();x.fillStyle='#e63946';rr(x,56,28,Math.max(10,(pr-66)*pg),12,5);x.fill();T(x,Math.round(pg*2100)+' / 2100',54+(pr-62)/2,37,15,'#fff8ec','center',FD);
+ x.fillStyle='#fff3e6dd';rr(x,W-90,6,84,48,12);x.fill();T(x,c.pull?'PULL!':c.warn?'Pull...':'Mult ×2',W-48,18,14,c.pull||c.warn?'#e63946':'#7a2fe0','center',FB,900);T(x,'Next',W-62,42,12,'#3b2346aa','center');drawFruit(x,W-28,41,11,2);}
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),dp=Math.min(2,devicePixelRatio||1);cv.width=W*dp;cv.height=H*dp;
+function draw(){const g=geo(),t=c.w?0:c.t;x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);drawBg(x,W,H,c.t,TOP);c.fx.arena(x,g);const j=c.fx.jsh();if(j){x.save();x.translate(j[0],j[1]);}
+ drawJar(x,L,R,TOP,BOT,c.t);c.fx.back(x,g);for(const f of c.fr)drawFruit(x,f.x,f.y,f.r,f.l);c.fx.front(x,g);if(j)x.restore();
+ drawFruit(x,c.hx,TOP-rd(1)-6,rd(1),1);hud(x,M.pg(t));c.fx.top(x,g);
+ for(const p of c.pops){const u=p.t/.9;x.globalAlpha=Math.max(0,1-u*1.6);x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(p.x,p.y,p.r*(1+u*1.2),0,7);x.stroke();x.globalAlpha=Math.max(0,1-Math.max(0,u-.5)*2);T(x,p.s,p.x,p.y-p.r-10-u*26,20,p.c,'center',FD);x.globalAlpha=1;}}
+let last=0;function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0)*(SLOW?.35:1);last=ts;tick(dt);if(c.t>=M.dur)reset();draw();document.getElementById('now').textContent=M.txt(c.t);requestAnimationFrame(loop);}
+const mb=document.getElementById('modes');for(const m of MODES){const b=document.createElement('button');b.textContent=m.n;b.dataset.id=m.id;b.setAttribute('aria-pressed',m===M);mb.appendChild(b);}
+mb.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;M=MODES.find(m=>m.id===b.dataset.id);for(const q of mb.querySelectorAll('[data-id]'))q.setAttribute('aria-pressed',q===b);reset();};
+document.getElementById('p2').onclick=e=>{F2^=1;e.target.setAttribute('aria-pressed',!!F2);};
+document.getElementById('slow').onclick=e=>{SLOW^=1;e.target.setAttribute('aria-pressed',!!SLOW);};
+document.getElementById('replay').onclick=reset;
+if(typeof frIcons!=='function')window.frIcons=()=>{};if(typeof cosIcons!=='function')window.cosIcons=()=>{};
+artLoad();reset();requestAnimationFrame(loop);
+</script>

@@ -1,0 +1,57 @@
+# Overripe: three new bosses (design spec, 18 Dec 2026)
+
+Design only, nothing built yet. Art goes in `art/bosses/<boss>/` in the existing boss style (4px grid, FXP colours, see ART.md), and the code finds it there later. Every number below is a starting point to tune.
+
+---
+
+## 1. Slime Mould (The Creeping Blob)
+
+**Look:** a walking tree stump on the rim, MapleStory Stumpy style: stubby root legs, a bark face with two knot eyes, a cut top with growth rings. It's coated in yellow-green slime mould (veined, netted, glossy). It sprouts more mould caps and drips as your score climbs (at 25%, 50% and 75% of the target).
+
+**Rule:** a pulsing, veined slime blob crawls over the tops of the fruit in the jar. Each drop it glides (about 0.8 s) toward the biggest cluster of fruit, the way slime mould hunts food. A merge inside the blob scores half. The stolen half travels as green globs up a slime thread to the stump.
+- The blob's radius grows with your jar score: about 12% of the jar's width at 0, up to about 22% at the target.
+- **Score bar link (Leech kin):** a slime tendril from the stump stays stuck to the fill end of the score bar. Each stolen merge sends a glob crawling along it, and the bar's fill end gets a mouldy green crust that thickens as more is stolen.
+- Countdown: none needed, since it moves every drop.
+
+**Phase 2:** it moves twice per drop and splits into two blobs, each about 75% of the size.
+
+**Beaten:** the blob dries into a pale crust and flakes off the fruit. The tendril snaps off the score bar, and the stump keels over shedding mould.
+
+**Kept apart from The Rot:** fruit never stop merging. The danger is a moving zone you play around.
+
+---
+
+## 2. The Lodestone
+
+**Feel:** same approach as The Mirror. It's a fast, cheeky pest, more annoying than creepy, with a backdrop that reacts to it. The sprite is large but not huge (about the clown's size).
+
+**Look:** a cheeky little lodestone imp. It has a chunky grey-black pebble body with a rust-red sheen and a huge toothy grin. Iron-filing hair stands on end and always points at the magnet. It rides a big red-and-silver horseshoe magnet like a skateboard, zipping around fast.
+
+**Scene:** a scrapyard fills the background (like the Mirror's hall): stacked junk cars, fridge doors, signs, a crane with a magnet. Bolts, spanners and cans lie about. When it pulls, all the loose junk in the backdrop slides and clangs toward that side too. It zips between junk piles, pokes its head out of car windows, blows raspberries, and spins its magnet.
+
+**Rule:** every 5 drops it pulls everything in the jar toward one wall for 3 seconds, and the pile slides.
+- **Telegraph:** 0.6 s before a pull, it zooms to that side, grinning, and the magnet glows with sparks crackling.
+- Countdown badge on the boss icon: "Pull".
+
+**Phase 2:** every 3 drops, and it can feint (zip to one side, then pull from the other). Its grin turns smug and the magnet glows hotter.
+
+**Beaten:** the magnet flips and repels it. It gets flung off screen tumbling, and its iron-filing hair goes flat.
+
+**Kept apart from others:** no current boss changes gravity. The Storm floats fruit and The Slick removes grip, but nothing drags the pile sideways.
+
+---
+
+## 3. The Kraken
+
+**Look:** a kraken behind the jar, with its head and eyes above the rim and tentacles curling over it. Its skin slowly shifts colour by camouflage: chromatophore ripples (like a cuttlefish) travel across it, cycling through deep reds, purples, sea greens and sandy browns. The eyes have horizontal slit pupils that follow the held fruit.
+
+**Rule (the kept Chameleon shift):** every 4th drop shifts between one size smaller, its own size and one size bigger while it falls, and keeps whatever size it is when it first touches something.
+- The code is already in `vTick` (`engine.js`): set `shf=1`, `cb` (base size) and `ct` (start time), and clear `shf` when it lands.
+- **Tie to the art:** a shifting fruit is tinted in the kraken's current skin colour and ripples like its skin, so you can tell which drops are shifting. A tentacle tip curls up to tap that fruit as you're handed it.
+- Countdown badge: "Shift".
+
+**Phase 2:** every 3rd drop shifts, and your held fruit shifts too until you drop it. Its colour cycling speeds up into a flashing warning display (dark stripes pulsing across the skin) and the eyes turn red.
+
+**Beaten:** it blasts a cloud of ink, goes pale and sinks out of sight, and its tentacles slide back off the rim.
+
+**Arena note:** The Tide already turns the jar into rough sea water. Keep the Kraken's jar different, for example a dark deep-sea trench with glowing specks or a sunken-ship backdrop behind it.
