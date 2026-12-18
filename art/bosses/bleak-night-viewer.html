@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bleak Night boss viewer</title>
+<meta name="claude:search" content="A phone-sized preview of a pixel-art boss fight for a fruit-merge puzzle game, drawn from a hand sketch. A huge, tired full moon with spiral eyes rises behind the jar between four pines, bats circle it, and its night turns the whole jar black and white. In phase 2 it takes faces off fruit. Buttons play each animation.">
+<link rel="stylesheet" href="font.css">
+<style>
+/* the game's own dark world, one phone-sized jar with the controls under it */
+:root{--bg:#120a1f;--panel:#2a1a3a;--line:#3d2a52;--cream:#fff2d8;--dim:#c9c3d4;--brass:#f4bb4a;--teal:#35c2b4;--display:'Jersey 15',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.3 var(--display);letter-spacing:.2px}
+.wrap{max-width:460px;margin:0 auto;padding:14px max(12px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:32px;line-height:1;margin:0 0 4px;color:var(--brass);font-weight:400}
+.sub{color:var(--dim);margin:0 0 10px;font-size:15px}
+canvas{width:100%;aspect-ratio:412/687;display:block;border-radius:10px;background:#1b1029;image-rendering:pixelated}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;font-size:16px;color:var(--cream);background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--teal)}button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#1b1029}
+.now{font-size:15px;color:var(--dim);margin:2px 0 0;min-height:20px}
+.lbl{color:var(--dim);font-size:15px;width:100%}
+</style>
+<div class="wrap">
+<h1>Bleak Night</h1>
+<p class="sub">From Dee's drawing. Everything goes black and white, every merge scores at your lowest seed level, and fruit drop fast and never roll. Phase 2, Anhedonia: it takes faces, and a taken fruit can't merge until a merge next to it, or gold, brings its face back.</p>
+<canvas id="cv" width="412" height="687" aria-label="The Bleak Night boss jar"></canvas>
+<p class="now" id="now"></p>
+<div class="bar" id="modes" role="toolbar" aria-label="Animation"><span class="lbl">Play</span></div>
+<div class="bar"><span class="lbl">Options</span><button id="slow" aria-pressed="false">Slow motion</button><button id="replay">Replay</button></div>
+</div>
+<script src="icons.js"></script>
+<script src="rogue.js"></script>
+<script src="core.js"></script>
+<script src="draw.js"></script>
+<script src="fx.js"></script>
+<script src="art/bosses/bleak-night.js"></script>
+<script src="art/bosses/bleak-night-scene.js"></script>
+<script>
+/* the game's canvas on a 412-wide phone (412 x 687 once the header and tool bar are off), with the boss zoom the engine uses:
+   the camera starts at the normal jar and pulls back to the boss sky (BSKYB.bleak 1) over 0.6 s */
+if(typeof BSKYB!=='undefined'&&BSKYB.bleak==null)BSKYB.bleak=1;
+const W=412,H=687,K=W/400,P=Math.max(2,Math.round(3*K)),L=12,R=W-12,BOT=H-12,TOP=H-Math.floor(W/ASP)+Math.round(Math.floor(W/ASP)*.2);
+const Z0=Math.max(.72,Math.min(ZBS,(H-58-ZSK*W)/(H-TOP))),ZK=Math.min(Z0,H/(BSKYB.bleak*W+H-TOP));let zm=Z0;
+const geo=()=>({L,R,top:TOP,l0:TOP,bot:BOT,W,H,K,P,hy:TOP+(BOT-TOP)*.3,z:zm,z0:Z0,sw:(x,y)=>[W/2+(x-W/2)/zm,H+(y-H)/zm]}),rd=l=>FRUIT[l][1]*W;
+const zTr=x=>{x.translate(W/2,H);x.scale(zm,zm);x.translate(-W/2,-H);};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function step(fr){for(let it=0;it<3;it++){for(const f of fr){f.y=Math.min(BOT-f.r,f.y+2);f.x=Math.max(L+f.r,Math.min(R-f.r,f.x));}
+ for(let i=0;i<fr.length;i++)for(let j=i+1;j<fr.length;j++){const a=fr[i],b=fr[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,o=a.r+b.r-d;if(o>0){const ma=a.r*a.r,mb=b.r*b.r,s=o/(ma+mb);a.x-=dx/d*s*mb;a.y-=dy/d*s*mb;b.x+=dx/d*s*ma;b.y+=dy/d*s*ma;}}}}
+let NID=1;
+function pile(seed,sizes){const r=rng(seed),fr=[];for(const l of sizes){const rr=rd(l);fr.push({l,r:rr,x:L+rr+r()*(R-L-2*rr),y:TOP-rr,id:NID++});for(let s=0;s<160;s++)step(fr);}for(let s=0;s<200;s++)step(fr);return fr;}
+const PILE=[5,4,4,3,3,2,2,2,1,1,0,0,3,2,1,0,4,1,2,3];
+/* a fruit you could drop onto from above: nothing else is in the way */
+function open(fr,l){const rr=rd(l);return fr.filter(f=>f.l<=4&&!fr.some(o=>o!==f&&Math.abs(o.x-f.x)<o.r+rr*.9&&o.y-o.r<f.y-f.r));}
+/* the beats: [time, what, data]. drop: a fruit falls at x (0..1) and stops dead; merge: a fruit is dropped onto the open fruit c.A and merges;
+   take: the moon takes a face (who: 'near' a neighbour of c.A, 'any'); gold: a taken fruit turns golden; big: a big merge elsewhere */
+const MODES=[
+ {id:'fight',n:'Whole fight',dur:36,warm:0,ev:[[4.2,'drop',{x:.3,l:2}],[6,'merge',{}],[8.4,'drop',{x:.72,l:1}],[10,'big',{}],[14.5,'ph2',{}],[17,'take',{who:'near'}],[20.5,'take',{who:'any'}],[23,'merge',{}],[26.5,'gold',{}],[30,'done',{}]],
+  pg:t=>Math.min(.95,t*.03),txt:t=>t<2.3?'It rises behind the pines, eyes shut. The colour drains out from it':t<3.6?'Its eyes drag open. The bats wake':t<14.5?'Phase 1: black and white, every merge at your lowest seed level, fruit drop fast and never roll':t<16.4?'Phase 2, Anhedonia: its light goes out a step, mist rises':t<30?'It stares, a moonbeam falls, and a face floats up into a crater':'Beaten: it closes its eyes, the faces float home, colour comes back like dawn'},
+ {id:'rise',n:'Rise',dur:6,warm:0,ev:[],pg:()=>.05,txt:t=>t<2.3?'It rises from behind the hills, eyes shut, and the colour drains out from it':t<3.6?'Its eyes drag open, heavy':'The bats leave the pine tips'},
+ {id:'idle',n:'Idle and sigh',dur:14,warm:5,ev:[[1,'sigh',{}]],pg:()=>.3,txt:t=>t<3.6?'Now and then it sighs: its eyes close, its glow fades, it sinks a little':'It watches your fruit without interest. Bats loop round it, never resetting'},
+ {id:'drop',n:'Heavy drop',dur:9,warm:5,ev:[[.8,'drop',{x:.32,l:2}],[3,'drop',{x:.7,l:3}],[5.4,'merge',{}]],pg:()=>.4,txt:t=>t<5.2?'Extreme gravity: it falls fast and stops dead where it lands':'A merge scores at your lowest seed level: a heavy grey seed drops out'},
+ {id:'big',n:'Big merge',dur:6,warm:5,ev:[[.8,'big',{}]],pg:()=>.5,txt:t=>t<.8?'It watches...':'...a big merge: it looks away, and a single tear runs down'},
+ {id:'gold',n:'Golden fruit',dur:6,warm:5,ev:[[.6,'hold',{g:1}]],pg:()=>.5,txt:t=>t<.6?'A normal fruit: nothing':'A golden fruit keeps its colour, and the moon notices: a spark, its spirals slow'},
+ {id:'p2',n:'Phase 2',dur:8,warm:5,ev:[[.8,'ph2',{}]],pg:()=>.6,txt:t=>t<.8?'Phase 1':t<2.6?'Its eyes shut and its light flickers out a step':'Mist along the rim, the spirals turn the other way'},
+ {id:'take',n:'Face taken',dur:8,warm:5,p2:1,ev:[[.8,'take',{who:'any'}],[4,'take',{who:'any'}]],pg:()=>.75,txt:t=>{const u=(t-.8)%3.2;return u<.9?'It stares, and a moonbeam falls on one fruit':'Its face floats up into a crater. Left blank, it cannot merge';}},
+ {id:'back',n:'Face back: merge',dur:8,warm:5,p2:1,ev:[[.6,'take',{who:'near'}],[3.6,'merge',{}]],pg:()=>.8,txt:t=>t<3.6?'A fruit next to an open one loses its face':'A merge next to it: the face floats home'},
+ {id:'goldb',n:'Face back: gold',dur:7,warm:5,p2:1,ev:[[.6,'take',{who:'any'}],[3.4,'gold',{}]],pg:()=>.8,txt:t=>t<3.4?'A fruit loses its face':'It turns golden: its face comes home, in colour'},
+ {id:'beat',n:'Beaten',dur:6,warm:5,p2:1,ev:[[.2,'take',{who:'any'}],[1.2,'take',{who:'any'}],[2.6,'done',{}]],pg:()=>.95,txt:t=>t<2.6?'Phase 2':'It closes its eyes, the faces float home, it sinks, the colour comes back from the edges'}];
+let M=MODES[0],SLOW=0,c=null;
+function reset(){NID=1;c={t:0,zt:0,fx:fxNew(),fr:pile(7+Math.floor(Math.random()*999),PILE),pops:[],hx:W/2,hl:1,hg:0,ei:0,drop:null,ph:1,done:0};c.A=null;
+ c.w=1;for(let k=0;k<M.warm*60;k++)tick(1/60,1);c.w=0;c.t=0;c.ei=0;c.zt=M.warm?1:0;if(M.p2){c.ph=2;const s=S();if(s){s.p2t=9;s.mi=1;}}}
+const S=()=>c.fx.S.B_bleak,HY=()=>TOP-rd(c.hl)-6;
+function lv(){const ph=c.ph;return{B_bleak:{p:1,ph,done:c.done,on:1,hx:c.hx,hy:HY(),hr:rd(c.hl),hg:c.hg,df:c.drop?[c.drop.x,c.drop.y,rd(c.drop.l)]:null,
+ af:c.fr.filter(f=>f.af).map(f=>[f.x,f.y,f.r,f.l,f.id]),gd:c.fr.filter(f=>f.gd).map(f=>[f.x,f.y,f.r,f.l])},_f:c.fr.map(f=>({x:f.x,y:f.y,r:f.r,l:f.l}))};}
+function pick(who){const fs=c.fr.filter(f=>!f.af&&!f.gd&&f.y-f.r>TOP-10);if(who==='near'&&c.A){const a=c.A;const n=fs.filter(f=>f!==a).sort((p,q)=>Math.hypot(p.x-a.x,p.y-a.y)-p.r-Math.hypot(q.x-a.x,q.y-a.y)+q.r)[0];return n;}
+ return fs.filter(f=>f!==c.A).sort((p,q)=>(p.y-q.y))[Math.floor(fs.length*.3)];}
+function tick(dt,silent){const g=geo();c.t+=dt;if(c.done&&c.t-c.dT>=1.6)for(const f of c.fr)f.af=0; /* the engine gives every face back 1.6 s after the win, as the ghosts land */
+ c.zt+=dt;const u=Math.min(1,c.zt/.6),e=u*u*(3-2*u);zm=Z0+(ZK-Z0)*e;
+ if(!c.drop)c.hx=W*(.5+.3*Math.sin(c.t*.5));
+ if(!c.A){const o=open(c.fr,2);c.A=o.sort((p,q)=>Math.abs(p.x-W/2)-Math.abs(q.x-W/2))[0]||c.fr[0];}
+ if(!silent){while(c.ei<M.ev.length&&M.ev[c.ei][0]<=c.t){const[,n,o]=M.ev[c.ei++];
+   if(n==='drop'){c.hl=o.l;c.hx=L+(R-L)*o.x;c.drop={x:c.hx,y:HY(),vy:0,l:o.l};c.fx.ev('bdrop',{x:c.hx});}
+   if(n==='merge'){const a=c.fr.includes(c.A)?c.A:open(c.fr,2)[0];c.hl=a.l;c.hx=a.x;c.drop={x:a.x,y:HY(),vy:0,l:a.l,tg:a};c.fx.ev('bdrop',{x:a.x});}
+   if(n==='big'){const f=c.fr.slice().sort((a,b)=>b.r-a.r)[1];c.pops.push({x:f.x,y:f.y,r:f.r,t:0,s:'+'+(8*(4+2))});c.fx.ev('bbig',{x:f.x,y:f.y});c.fx.ev('bmerge',{x:f.x,y:f.y,lv:1});}
+   if(n==='ph2')c.ph=2;
+   if(n==='take'){const f=pick(o.who);if(f){f.af=1;c.fx.ev('btake',{x:f.x,y:f.y,r:f.r,l:f.l,id:f.id});}}
+   if(n==='gold'){const f=c.fr.find(f=>f.af);if(f){f.af=0;f.gd=1;c.fx.ev('bgive',{x:f.x,y:f.y,r:f.r,l:f.l,id:f.id,why:'gold'});c.pops.push({x:f.x,y:f.y,r:f.r,t:0,s:'Golden!'});}}
+   if(n==='hold'){c.hg=o.g;}
+   if(n==='sigh'){const s=S();if(s)s.sg=0;}
+   if(n==='done'){c.done=1;c.dT=c.t;}}}
+ /* extreme gravity: it falls fast and stops where it first touches, with no roll */
+ if(c.drop){const d=c.drop;d.vy=Math.min(d.vy+2600*dt,1500);d.y+=d.vy*dt;const r=rd(d.l);let hit=d.y+r>=BOT?{}:null;for(const f of c.fr)if(Math.hypot(f.x-d.x,f.y-d.y)<f.r+r-1){hit=f;break;}
+  if(hit){d.y=Math.min(d.y,BOT-r);if(hit.l===d.l&&!hit.af){/* a merge: one size up where the lower fruit was */const nl=d.l+1,n={l:nl,r:rd(nl),x:hit.x,y:hit.y-(rd(nl)-hit.r),id:NID++};c.fr=c.fr.filter(f=>f!==hit);c.fr.push(n);if(c.A===hit)c.A=n;
+    c.pops.push({x:n.x,y:n.y,r:n.r,t:0,s:'+'+(nl*6)});c.fx.ev('bmerge',{x:n.x,y:n.y,lv:1});if(nl>=6)c.fx.ev('bbig',{x:n.x,y:n.y});
+    for(const f of c.fr)if(f.af&&Math.hypot(f.x-n.x,f.y-n.y)<f.r+n.r+14){f.af=0;c.fx.ev('bgive',{x:f.x,y:f.y,r:f.r,l:f.l,id:f.id,why:'merge'});}}
+   else{c.fr.push({l:d.l,r,x:d.x,y:d.y,id:NID++});c.fx.ev('bland',{x:d.x,y:d.y,r});}c.drop=null;c.hl=1;}}
+ for(const p of c.pops)p.t+=dt;c.pops=c.pops.filter(p=>p.t<.9);c.fx.tick(dt,g,lv());}
+function hud(x,pg){const pr=W-96;x.fillStyle='#fff3e6dd';rr(x,6,6,pr-6,48,12);x.fill();x.fillStyle='#fff3e6dd';rr(x,9,9,40,40,10);x.fill();x.strokeStyle='#ff6b6b';x.lineWidth=2;rr(x,10,10,38,38,9);x.stroke();T(x,'Bleak Night',54,18,16,'#3b2346','left',FD);
+ x.fillStyle='#3b2346';rr(x,54,26,pr-62,20,7);x.fill();x.fillStyle='#2a1a3a';rr(x,56,28,pr-66,16,5);x.fill();x.fillStyle='#e63946';rr(x,56,28,Math.max(10,(pr-66)*pg),12,5);x.fill();T(x,Math.round(pg*2400)+' / 2400',54+(pr-62)/2,37,15,'#fff8ec','center',FD);
+ x.fillStyle='#fff3e6dd';rr(x,W-90,6,84,48,12);x.fill();T(x,'Seeds Lv 1',W-48,18,14,'#5a5a66','center',FB,900);T(x,'Next',W-62,42,12,'#3b2346aa','center');drawFruit(x,W-28,41,11,2);}
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),dp=Math.min(2,devicePixelRatio||1);cv.width=W*dp;cv.height=H*dp;
+function draw(){const g=geo(),t=c.w?0:c.t;x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);x.save();zTr(x);drawBg(x,W,H,c.t,TOP);c.fx.arena(x,g);const j=c.fx.jsh();if(j){x.save();x.translate(j[0],j[1]);}
+ drawJar(x,L,R,TOP,BOT,c.t);c.fx.back(x,g);for(const f of c.fr)drawFruit(x,f.x,f.y,f.r,f.l,0,f.gd);if(c.drop)drawFruit(x,c.drop.x,c.drop.y,rd(c.drop.l),c.drop.l);c.fx.front(x,g);
+ if(c.drop)drawFruit(x,c.drop.x,c.drop.y,rd(c.drop.l),c.drop.l); /* the engine draws a falling fruit again over the scenes */
+ FXS.B_bleak.grey(x,g,S()); /* the black and white, before the HUD */
+ if(j)x.restore();x.restore();
+ hud(x,M.pg(t));x.save();zTr(x);if(!c.drop){drawFruit(x,c.hx,HY(),rd(c.hl),c.hl,0,c.hg);}c.fx.top(x,g);
+ for(const p of c.pops){const u=p.t/.9;x.globalAlpha=Math.max(0,1-Math.max(0,u-.5)*2);T(x,p.s,p.x,p.y-p.r-10-u*26,20,'#fff8ec','center',FD);x.globalAlpha=1;}x.restore();}
+let last=0;function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0)*(SLOW?.35:1);last=ts;tick(dt);if(c.t>=M.dur)reset();draw();document.getElementById('now').textContent=M.txt(c.t);requestAnimationFrame(loop);}
+const mb=document.getElementById('modes');for(const m of MODES){const b=document.createElement('button');b.textContent=m.n;b.dataset.id=m.id;b.setAttribute('aria-pressed',m===M);mb.appendChild(b);}
+mb.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;M=MODES.find(m=>m.id===b.dataset.id);for(const q of mb.querySelectorAll('[data-id]'))q.setAttribute('aria-pressed',q===b);reset();};
+document.getElementById('slow').onclick=e=>{SLOW^=1;e.target.setAttribute('aria-pressed',!!SLOW);};
+document.getElementById('replay').onclick=reset;
+if(typeof frIcons!=='function')window.frIcons=()=>{};if(typeof cosIcons!=='function')window.cosIcons=()=>{};
+artLoad();reset();requestAnimationFrame(loop);
+</script>
