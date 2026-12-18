@@ -117,7 +117,10 @@ function stump(G,ci,cj,o){o=Object.assign({phi:0,bob:0,br:0,lean:0,lx:0,ly:0,lid
      else if(yy>bot&&yy<bot+1&&Math.abs(ux)<.9){m=BARK;s=Math.max(0,s-1);}}}
    put(G,i,j,m,s,10,u,yy);}}
  /* the left arm, in front of the trunk */
+ {const keep=[];for(let k=0;k<G.m.length;k++){const mm=G.m[k];if(mm===HOLE||mm===EYE||mm===PUP)keep.push(k,mm,G.s[k],G.p[k],G.d[k],G.e[k]);}
  arm(A.l.map(q=>[q[0],q[1]-bob]),-1,o.fl);
+ /* the eyes always stay in front of the left shoulder and arm */
+ for(let n=0;n<keep.length;n+=6){const k=keep[n];G.m[k]=keep[n+1];G.s[k]=keep[n+2];G.p[k]=keep[n+3];G.d[k]=keep[n+4];G.e[k]=keep[n+5];}}
  mould(G,o);
  spores(G,ci,cj,o,rx,ry);}
 
