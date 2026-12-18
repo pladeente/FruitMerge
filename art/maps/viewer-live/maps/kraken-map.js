@@ -56,7 +56,7 @@ const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  born:G=>{px(G,16,3,C.shell[0]);px(G,17,4,C.shell[1]);px(G,16,5,C.shell[0]);}});
 /* the loop: 22.5 s, where the arms' sway and the skin's ripples come back round to where they started. The camouflage drifts through all four colours once in that time
    (the jar takes 28 s), so the last frame leads into the first with no dissolve of colours */
-const KLP=22.5,krk=boss({id:'B_kraken',box:[-2,0,100,82],at:[-2,86],lay:['back','front'],n:135,m:3,tk:1,hx:48,bk:1,
+const KLP=22.5,krk=boss({id:'B_kraken',box:[-2,0,100,82],at:[16,80],enc:{k:'side',from:1,dur:1.7,shake:1,far:MK.swim({y:6,w:22,per:45,dir:-1,col:'#123447'})},q:5,lay:['back','front'],n:135,m:3,tk:1,hx:48,bk:1,
  around:f=>{const p=KRK.paint;KRK.paint=(G,img,q)=>p(G,img,q&&q.cyc!=null&&!q.p2?Object.assign({},q,{cyc:q.t*4/KLP}):q);try{return f();}finally{KRK.paint=p;}}});
 /* light shafts from the surface: 8 cached frames, the shafts sway together on a whole 8 s cycle */
 const SH=[];
@@ -75,7 +75,7 @@ const SCH=[[3,26,0,C.fish],[2.4,66,40,C.fish2]],FISH=['f.ff.','fffef','f.ff.'];
 MAPS.kraken={world,fore,sign,
  fx(b,t,P,st){
   {const k=Math.floor(t*2)%8;b.push({k:'ksh'+k,x:0,y:0,w:W,h:34,bk:1,cv:shaftF(k)});}
-  {const k=Math.floor(t*3)%12;b.push({k:'kkl'+k,x:0,y:0,w:W,h:H,bk:1,cv:kelpF(k)});}
+  {const k=Math.floor(t*3)%12;b.push({k:'kkl'+k,x:0,y:0,w:W,h:H,bk:1,z:150,cv:kelpF(k)});}
   /* the anglerfish, lure glowing */
   {const j=Math.floor(t/4)%2,g=(Math.sin(t/3*Math.PI*2)+1)/2,lc=g>.66?0:g>.33?1:2,kk='ang'+j+lc;b.push({k:kk,x:20,y:86,w:9,h:8,bk:1,cv:sp(kk,9,8,G=>{ob(G);grid(ANG[j],{l:C.lure[lc],d:C.ang[0],a:C.ang[1],b:C.ang[2],e:C.lure[1],w:C.ang[2],t:C.shell[0]},G,0,0);ol(G);})});}
   /* two fish schools swim across and wrap, a jellyfish drifts the other way */

@@ -45,7 +45,7 @@ function fore(){const G=cg();rock(G,4,159,5,3,C.stone,'#3e6a4a');return MK.cv(G)
 const sign=signs({post:C.plank,board:C.plank,cloth:C.cloth,
  orn:G=>{for(let i=0;i<4;i++)px(G,12+i,1+(i%2),C.foam[i%2]);},
  born:G=>{px(G,16,3,C.foam[0]);px(G,17,4,C.foam[1]);px(G,16,5,C.foam[0]);}});
-const ser=boss({id:'B_tide',box:[26,34,72,48],at:[24,112],lay:['back','front'],n:83,hx:48,bk:1});
+const ser=boss({id:'B_tide',box:[16,34,82,48],at:[22,103],q:5,enc:{k:'rise',dur:1.8,clip:()=>142},lay:['back','front'],n:83,hx:48,bk:1});
 /* the sea on the floor, 16 cached frames: the tide line swells and falls and the surf rolls in */
 const SEA=[],WY=112;
 function seaF(k){if(SEA[k])return SEA[k];const L=Math.sin(k/16*Math.PI*2),G=cg(W,H-WY);

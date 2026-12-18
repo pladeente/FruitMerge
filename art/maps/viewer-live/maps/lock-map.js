@@ -10,7 +10,7 @@ const C={sky:['#15161c','#1b1d24','#22242c','#292b35','#31343f','#3a3d49','#4447
  path:['#6e6a64','#5c5852','#4a4742','#3a3834','#2a2826'],cob:['#a8a49c','#8c887f','#706c64','#56534d','#3c3a36'],
  wood:['#8a6440','#6e4e30','#543a24','#3c2818','#28180e'],brass:['#fff2a8','#ffd43b','#e09a20','#a86a10','#6a400a'],
  fire:['#fff6c8','#ffd43b','#ff9a2a','#e0501c'],moss:['#6a7a4a','#4e5c36'],cloth:['#8f8a99','#6e6878','#4e4a58','#34303c']};
-const sp=sprs(),AX=73,AB=153,AR=19; /* the vault arch: centre x, base y, half width */
+const sp=sprs(),AX=73,AB=142,AR=19; /* the vault arch: centre x, base y, half width */
 /* a barred window cut into a wall face */
 function bars(G,x,y){ob(G);rect(G,x,y,5,4,(i,j)=>i%2===1?C.iron[2]:'#0c0c10');ol(G);for(let i=0;i<5;i+=2)for(let j=0;j<4;j++)px(G,x+i,y+j,j===0?C.iron[0]:C.iron[1]);}
 /* a torch on a post: the flame is a sprite */

@@ -40,7 +40,7 @@ function fore(){const G=cg();leaves(G,0,158,20);leaves(G,76,158,20);return MK.cv
 const sign=signs({post:C.bark,board:['#a07a52','#866440','#6a4e30','#503a22','#36261a'],cloth:C.cloth,
  orn:G=>{px(G,14,1,C.apple[0]);px(G,15,1,C.apple[1]);px(G,14,0,C.apple[2]);px(G,15,0,C.crown[0]);},
  born:G=>{px(G,16,3,C.leaf[1]);px(G,17,4,C.leaf[0]);px(G,16,5,C.leaf[3]);}});
-const qn=boss({id:'B_queen',box:[-2,0,100,40],at:[-2,106],lay:['bg0'],n:24,hx:48,bk:1});
+const qn=boss({id:'B_queen',box:[18,0,60,40],at:[36,106],enc:{k:'drop',dur:1.4},lay:['bg0'],n:24,hx:48,bk:1});
 const ROB=[['.bb.','brrb','.rr.','..k.'],['.bb.','brr.','.rrb','..k.']];
 MAPS.queen={world,fore,sign,
  fx(b,t,P,st){

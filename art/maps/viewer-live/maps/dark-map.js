@@ -44,7 +44,7 @@ function fore(){const G=cg();bush(G,4,159,4,C.hedge,3);bush(G,92,159,4,C.hedge,2
 const sign=signs({post:C.iron,board:['#4a4048','#3a3238','#2c262a','#201a1e','#140f12'],cloth:C.cloth,
  orn:G=>{px(G,14,1,C.win[2]);px(G,14,2,C.win[2]);px(G,13,0,C.iron[0]);px(G,15,0,C.iron[0]);},
  born:G=>{px(G,16,3,C.violet[0]);px(G,17,4,C.violet[1]);px(G,16,5,C.violet[0]);}});
-const beast=boss({id:'B_dark',box:[4,37,92,45],at:[4,115],lay:['bg','front'],n:108,hx:48,bk:1,lv:()=>({dk:0})});
+const beast=boss({id:'B_dark',box:[4,37,92,45],at:[4,101],enc:{k:'fade',dur:1.8},lay:['bg','front'],n:108,hx:48,bk:1,lv:()=>({dk:0})});
 const MOTH=[['m.m','.b.'],['.m.','mbm']];
 MAPS.dark={world,fore,sign,
  fx(b,t,P,st){

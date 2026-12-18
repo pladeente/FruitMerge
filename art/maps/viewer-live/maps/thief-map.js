@@ -51,7 +51,7 @@ function fore(){const G=cg();crate(G,0,159,C.wood);bin(G,90,159);return MK.cv(G)
 const sign=signs({post:C.iron,board:C.wood,cloth:C.cloth,
  orn:G=>{px(G,13,1,C.gold[0]);px(G,14,1,C.gold[0]);px(G,15,1,C.gold[1]);px(G,13,2,C.gold[1]);px(G,14,2,C.gold[0]);px(G,15,2,C.gold[1]);},
  born:G=>{px(G,16,3,C.gold[0]);px(G,17,4,C.gold[1]);px(G,16,5,C.gold[0]);}});
-const thief=boss({id:'B_thief',box:[18,8,80,74],at:[18,86],lay:['bg','front'],n:108,hx:48,bk:1});
+const thief=boss({id:'B_thief',box:[28,8,70,74],at:[24,72],enc:{k:'fade',dur:1.6},lay:['bg','front'],n:108,hx:48,bk:1});
 /* the cat on the wall top: sitting, tail swishing on a whole cycle */
 const CAT=[['..k.k..','..kkk..','..kak..','...k...','..kkk..','.kkkkk.'],['k.k.k..','k.kkk..','k.kak..','.k.k...','..kkk..','.kkkkk.'],['..k.k.k','..kkk.k','..kak.k','...k.k.','..kkk..','.kkkkk.']];
 const RUN=[['.h.','ckc','.k.','k.k'],['.h.','ckc','.k.','.k.']];

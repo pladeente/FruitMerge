@@ -39,7 +39,7 @@ function fore(){const G=cg();rubble(G,90,160,3);return MK.cv(G);}
 const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{px(G,12,1,C.iron[0]);px(G,13,0,C.iron[0]);px(G,14,1,C.iron[1]);px(G,13,1,C.iron[1]);px(G,13,2,C.wood[1]);px(G,13,3,C.wood[2]);},
  born:G=>{for(let i=-1;i<=1;i++)px(G,16+i,4,C.block[1]);px(G,16,3,C.block[0]);}});
-const miner=boss({id:'B_stone',box:[-2,30,100,52],at:[-2,108],lay:['bg'],n:29,hx:48,bk:1});
+const miner=boss({id:'B_stone',box:[68,30,30,52],at:[53,90],lay:['bg'],n:29,hx:48,bk:1});
 MAPS.stone={world,fore,sign,
  fx(b,t,P,st){
   clouds(b,t,[[2,6,.3,20],[1,14,.2,70]],C.cloud,sp,'scl');

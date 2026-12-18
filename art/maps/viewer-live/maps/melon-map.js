@@ -45,7 +45,7 @@ function fore(){const G=cg();melon(G,6,158,4);melon(G,90,158,3);return MK.cv(G);
 const sign=signs({post:['#a07a52','#7e5e3e','#5e442c','#3e2c1c'],board:['#b08a5a','#967048','#7a5a38','#5e442a','#42301c'],cloth:C.cloth,
  orn:G=>{grid(['c.c.c','ccccc','cyyyc'],{c:C.gold[0],y:C.gold[1]},G,12,0);},
  born:G=>{px(G,16,3,C.mel[1]);px(G,17,4,C.mel[2]);px(G,16,5,C.mel[1]);}});
-const king=boss({id:'B_melon',box:[-2,30,100,52],at:[-2,108],lay:['bg','front'],n:34,hx:48,bk:1});
+const king=boss({id:'B_melon',box:[24,30,50,52],at:[43,90],lay:['bg','front'],n:34,hx:48,bk:1});
 const SW=[['s...s','.sws.','..s..'],['.....','sswss','.....']],BF=[['a.a','.b.'],['.a.','aba']];
 MAPS.melon={world,fore,sign,
  fx(b,t,P,st){

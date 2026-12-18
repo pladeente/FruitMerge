@@ -6,14 +6,25 @@ const MK=(()=>{
 const W=MW,H=MH,K='#2a1a3a',hs=(a,b=0)=>{const s=Math.sin(a*127.1+b*311.7)*43758.5453;return s-Math.floor(s);},by=(x,y)=>(FBY[((x+64)&3)*4+((y+64)&3)]+.5)/16;
 const vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),fx=x-i,fy=y-j,u=fx*fx*(3-2*fx),v=fy*fy*(3-2*fy),a=hs(i,j),b=hs(i+1,j),c=hs(i,j+1),d=hs(i+1,j+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;};
 const cg=(w=W,h=H)=>({w,h,c:new Array(w*h).fill(null),o:new Int32Array(w*h).fill(-1),n:0});
-const px=(G,x,y,col)=>{x=Math.round(x);y=Math.round(y);if(!col||x<0||y<0||x>=G.w||y>=G.h)return;const k=y*G.w+x;G.c[k]=col;G.o[k]=G.n;};
+let GND=0;const px=(G,x,y,col)=>{x=Math.round(x);y=Math.round(y);if(!col||x<0||y<0||x>=G.w||y>=G.h)return;const k=y*G.w+x;G.c[k]=col;G.o[k]=GND?-3:G.n;};
 const gt=(G,x,y)=>x<0||y<0||x>=G.w||y>=G.h?null:G.c[y*G.w+x];
 const own=(G,x,y,id=G.n)=>x>=0&&y>=0&&x<G.w&&y<G.h&&G.o[y*G.w+x]===id;
 let OK=K;const setK=c=>{OK=c||K;};
 const ob=G=>++G.n;
 function ol(G,id=G.n,col=OK){const A=[];for(let k=0;k<G.c.length;k++)if(G.o[k]===id)A.push(k);
  for(const k of A){const x=k%G.w,y=(k-x)/G.w;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+a,Y=y+b;if(X<0||Y<0||X>=G.w||Y>=G.h)continue;const q=Y*G.w+X;if(G.o[q]!==id&&G.c[q]!==col){G.c[q]=col;G.o[q]=-2;}}}}
-function cv(G){const c=document.createElement('canvas');c.width=G.w;c.height=G.h;const x=c.getContext('2d');for(let k=0;k<G.c.length;k++){const v=G.c[k];if(!v)continue;x.fillStyle=v[0]==='#'?v:FXP[v]||'#f0f';x.fillRect(k%G.w,(k-k%G.w)/G.w,1,1);}return c;}
+function cv(G){const c=document.createElement('canvas');c.width=G.w;c.height=G.h;const x=c.getContext('2d');for(let k=0;k<G.c.length;k++){const v=G.c[k];if(!v)continue;x.fillStyle=v[0]==='#'?v:FXP[v]||'#f0f';x.fillRect(k%G.w,(k-k%G.w)/G.w,1,1);}if(G.w===W&&G.h===H)c.__z=depth(G);return c;}
+/* depth (18 Dec): every standing thing in a finished world gets the row its foot stands on, so the player, the signs and the boss can pass behind it.
+ A thing is one id (ob) and one 8-connected piece. Ground (terraces, walls, the lane, sky, tufts) carries no depth, and neither do flat things (under 3 rows),
+ backdrops whose foot is on the horizon, or things hung on a wall's face. An outline takes the depth of the thing it rings. */
+function depth(G){const n=W*H,Z=new Int16Array(n).fill(-1),O=G.o,Cc=G.c,seen=new Uint8Array(n),stk=[];
+ for(let k=0;k<n;k++){if(seen[k]||!Cc[k]||O[k]<=0)continue;const id=O[k],cells=[];stk.push(k);seen[k]=1;let y0=1e9,y1=-1,xs=0,nb=0;
+  while(stk.length){const q=stk.pop();cells.push(q);const x=q%W,y=(q-x)/W;if(y<y0)y0=y;if(y>y1){y1=y;xs=0;nb=0;}if(y===y1){xs+=x;nb++;}
+   for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;const r=Y*W+X;if(!seen[r]&&Cc[r]&&O[r]===id){seen[r]=1;stk.push(r);}}}
+  const bx=Math.round(xs/Math.max(1,nb)),z=zz(bx,y1);if(y1-y0<3||(z!==1&&z!==3&&z!==5)||y1<=mT(bx)+2)continue;for(const q of cells)Z[q]=y1;}
+ const Z2=Z.slice();for(let k=0;k<n;k++){if(O[k]!==-2||!Cc[k])continue;const x=k%W,y=(k-x)/W;let m=-1;for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const X=x+dx,Y=y+dy;if(X<0||Y<0||X>=W||Y>=H)continue;m=Math.max(m,Z[Y*W+X]);}Z2[k]=m;}
+ return Z2;}
+
 function ball(G,cx,cy,rx,ry,s,o={}){const lx=o.lx==null?-.45:o.lx,ly=o.ly==null?-.5:o.ly;for(let y=Math.floor(cy-ry);y<=Math.ceil(cy+ry);y++)for(let x=Math.floor(cx-rx);x<=Math.ceil(cx+rx);x++){const u=(x+.5-cx)/rx,v=(y+.5-cy)/ry,d=u*u+v*v;if(d>1.02)continue;if(o.cut&&o.cut(x,y))continue;
  const l=(u*lx+v*ly)*.8+(1-d)*.35+.12,b=by(x,y)*.22-.11,L=l+b;let col=L>.74&&o.hl!==0?s[0]:L>.42?s[1]:L>.05?s[2]:L>-.35?s[3]:s[4]||s[3];px(G,x,y,col);}}
 function rope(G,pts,s,o={}){for(let i=0;i<pts.length-1;i++){const[a,b,r0]=pts[i],[c,d,r1]=pts[i+1],n=Math.ceil(Math.hypot(c-a,d-b)*3)+1;for(let k=0;k<=n;k++){const t=k/n,x=a+(c-a)*t,y=b+(d-b)*t,r=r0+(r1-r0)*t;
@@ -101,37 +112,59 @@ function clouds(b,t,list,s,sp,key='cl'){const q=Math.floor(t*6)/6;list.forEach((
  o.around(f) runs f (the scene's ticks and draws) inside whatever the map needs, such as a steadier clock for one part, o.steady 0 turns off the one-frame flicker filter, o.tk scene ticks per map frame (default 10, i.e. the jar's 60 a second; a scene whose tick is heavy can take fewer, coarser ones), o.n frames in the loop at 6 fps (found by measuring where the scene's last frame meets its first), o.hx the map x its eyes follow.
  Frames are made one at a time as the map first plays them (a few ms each), then every frame is a cached image. Random numbers are seeded, so the loop is the same every time. */
 const BG={L:12,R:388,top:324,bot:712,W:400,H:725,K:1,P:3,hy:444,z:1,sw:(x,y)=>[x,y]};
-function boss(o){const N=o.n||60,F=[],[bx,by0,bw,bh]=o.box;let fx=null,cvs=null,t=0,rs=1,start=null;
+
+/* encounters (18 Dec): a boss that is not on the map until the player reaches its stop, then comes on as a surprise.
+ MK.ST.ea is how long the player has stood at the boss stop (map-hooks.js sets it; below 0 before they arrive). e={k,dur,from,clip,far,d}:
+  side: in from the left (from:-1) or right edge;  drop: down from above the map;  rise: up from behind a line (clip(x) the map row it hides below, the horizon or the ground);  fade: dithers in where it stands.
+  far(T) may give a small sprite to show before they arrive (the boss far off), or nothing. The boss keeps its post after. */
+const ST={ea:-1},EN={},ease=u=>{const c=1.4;u=Math.min(1,Math.max(0,u));return 1+(c+1)*Math.pow(u-1,3)+c*Math.pow(u-1,2);};
+/* far cameo while the boss waits off-stage: a small dark silhouette of its live frame swimming or drifting across a band, wrapping off-screen so the loop never shows a reset */
+function swim(f){return (T,s)=>{const per=f.per||46,w=f.w||20,h=Math.max(1,Math.round(w*s.h/s.w)),u=((T/per)%1+1)%1,span=W+w*2,dx=Math.round(u*span)-w,x=f.dir<0?W-dx-w:dx,y=f.y+Math.round(Math.sin(T*(f.bob||.9))*(f.amp==null?2:f.amp));
+ const k=s.k+'~far',c=EN[k]||(EN[k]=document.createElement('canvas'));if(c.width!==w||c.height!==h){c.width=w;c.height=h;}const g=c.getContext('2d');g.imageSmoothingEnabled=false;g.globalCompositeOperation='source-over';g.clearRect(0,0,w,h);
+ if(f.dir<0){g.save();g.translate(w,0);g.scale(-1,1);g.drawImage(s.cv,0,0,w,h);g.restore();}else g.drawImage(s.cv,0,0,w,h);g.globalCompositeOperation='source-in';g.fillStyle=f.col||'#0b1f2c';g.fillRect(0,0,w,h);g.globalCompositeOperation='source-over';
+ return{k,x,y,w,h,cv:c,bk:1};};}
+function enc(e,s,T){const ea=MK.ST.ea;if(!(ea>=0))return e.far?e.far(T,s):null;const dur=e.dur||1.4,u=ea/dur;if(u>=1&&!(e.shake&&ea<dur+.35))return s;
+ const v=e.k==='fade'||e.k==='rise'?Math.min(1,Math.max(0,u)):ease(u),o=Object.assign({},s);
+ if(e.k==='side'){const d=e.from<0?-(s.x+s.w+2):(W-s.x+2);o.x=Math.round(s.x+d*(1-v));}
+ else if(e.k==='drop'){o.y=Math.round(s.y-(s.y+s.h+4)*(1-v));}
+ if(u>=1&&e.shake){o.x=s.x+((Math.floor(ea*24)%2)?1:-1);return o;}
+ if(e.k==='rise'||e.k==='fade'){const key=s.k+'|enc';let c=EN[key];if(!c){c=EN[key]=document.createElement('canvas');c.width=s.w;c.height=s.h;}const x=c.getContext('2d');x.clearRect(0,0,s.w,s.h);
+  if(e.k==='rise'){const dy=Math.round((e.d||s.h)*(1-v));x.drawImage(s.cv,0,dy);if(e.clip)for(let i=0;i<s.w;i++){const L=e.clip(s.x+i)-s.y;if(L<s.h)x.clearRect(i,Math.max(0,L),1,s.h);}}
+  else{x.drawImage(s.cv,0,0);const im=x.getImageData(0,0,s.w,s.h),D=im.data;for(let j=0;j<s.h;j++)for(let i=0;i<s.w;i++)if(by(i+s.x,j+s.y)>=v)D[(j*s.w+i)*4+3]=0;x.putImageData(im,0,0);}
+  o.cv=c;}
+ return o;}
+function boss(o){const N=o.n||60,F=[],[bx,by0,bw,bh]=o.box,Q=o.q||4,ow=Math.ceil(bw*4/Q),oh=Math.ceil(bh*4/Q);let fx=null,cvs=null,t=0,rs=1,start=null;
  const rnd=()=>{rs|=0;rs=rs+0x6D2B79F5|0;let q=Math.imul(rs^rs>>>15,1|rs);q=q+Math.imul(q^q>>>7,61|q)^q;return((q^q>>>14)>>>0)/4294967296;};
  const hr=FRUIT[1][1]*BG.W,lv=()=>{const hx=o.hx==null?200:200+(o.hx-(o.at[0]-bx+50))*4;return{[o.id]:Object.assign({p:1,on:1,ph:1,done:false,hx,hy:BG.top-hr-6,hr,hp:.35,can:true,ck:.3,m:[],sk:[],l:1,n:0},o.lv?o.lv(t):{})};};
  const run=f=>o.around?o.around(f):f(),TK=o.tk||10,DT=1/(6*TK),step=n=>run(()=>{const mr=Math.random;Math.random=rnd;try{for(let i=0;i<n;i++){fx.tick(DT,BG,lv());if(o.fix&&fx.S[o.id])o.fix(fx.S[o.id]);t+=DT;}}finally{Math.random=mr;}});
  const shot=()=>{const x=cvs.getContext('2d');x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cvs.width,cvs.height);x.translate(-bx*4,-by0*4);const mr=Math.random;Math.random=rnd;
   try{const S=fx.S[o.id],sc=FXS[o.id];run(()=>{for(const h of(o.lay||['bg','back','front']))if(sc[h])sc[h](x,BG,S,t,fx);for(const ly of(o.pp||[]))fxPP(x,BG,fx.pp,t,ly);});}catch(e){console.error(e);}finally{Math.random=mr;}
-  const d=x.getImageData(0,0,bw*4,bh*4).data,G=document.createElement('canvas');G.width=bw;G.height=bh;const gx=G.getContext('2d'),im=gx.createImageData(bw,bh),D=im.data;
-  const KY=new Int32Array(16),CN=new Int32Array(16);
-  for(let j=0;j<bh;j++)for(let i=0;i<bw;i++){let best=-1,bk=0,na=0,nk=0;for(let yy=0;yy<4;yy++)for(let xx=0;xx<4;xx++){const k=((j*4+yy)*bw*4+i*4+xx)*4;if(d[k+3]<128){na++;continue;}const key=(d[k]<<16)|(d[k+1]<<8)|d[k+2];let m=0;while(m<nk&&KY[m]!==key)m++;if(m===nk){KY[m]=key;CN[m]=0;nk++;}const c=++CN[m];if(c>best){best=c;bk=key;}}
-   if(na>8)continue;const q=(j*bw+i)*4;D[q]=bk>>16&255;D[q+1]=bk>>8&255;D[q+2]=bk&255;D[q+3]=255;}
+  const d=x.getImageData(0,0,bw*4,bh*4).data,G=document.createElement('canvas');G.width=ow;G.height=oh;const gx=G.getContext('2d'),im=gx.createImageData(ow,oh),D=im.data,Q2=Q*Q;
+  const KY=new Int32Array(Q2),CN=new Int32Array(Q2);
+  for(let j=0;j<oh;j++)for(let i=0;i<ow;i++){let best=-1,bk=0,na=0,nk=0;for(let yy=0;yy<Q;yy++)for(let xx=0;xx<Q;xx++){const X=i*Q+xx,Y=j*Q+yy;if(X>=bw*4||Y>=bh*4){na++;continue;}const k=(Y*bw*4+X)*4;if(d[k+3]<128){na++;continue;}const key=(d[k]<<16)|(d[k+1]<<8)|d[k+2];let m=0;while(m<nk&&KY[m]!==key)m++;if(m===nk){KY[m]=key;CN[m]=0;nk++;}const c=++CN[m];if(c>best){best=c;bk=key;}}
+   if(na*2>Q2||(o.mask&&o.mask(o.at[0]+i,o.at[1]+j)))continue;const q=(j*ow+i)*4;D[q]=bk>>16&255;D[q+1]=bk>>8&255;D[q+2]=bk&255;D[q+3]=255;}
   gx.putImageData(im,0,0);return G;};
  /* the loop: N frames, then the next M frames dissolve into the first M (a Bayer dither, as the jar's own fades), so the last frame leads straight into the first */
  /* steady (18 Dec): a cell that flips to a near shade for one frame and straight back (A B A) is read-back noise, the scene's sub-cell moves landing on a 4 px block's edge, not motion.
   Each frame is kept until the next is read, and such a cell keeps the colour either side of it, so the art never shimmers. Real sparkles and glints change to far colours, or don't come back, and are kept */
- const R=[],dat=c=>c.getContext('2d').getImageData(0,0,bw,bh),near=o.near||150,steady=(a,c,d)=>{if(!a||o.steady===0)return c;const A=dat(a).data,I=dat(c),Cc=I.data,Dd=dat(d).data;let n=0;
-  for(let k=0;k<bw*bh*4;k+=4){if(A[k]===Dd[k]&&A[k+1]===Dd[k+1]&&A[k+2]===Dd[k+2]&&A[k+3]===Dd[k+3]&&(A[k]!==Cc[k]||A[k+1]!==Cc[k+1]||A[k+2]!==Cc[k+2]||A[k+3]!==Cc[k+3])){
+ const R=[],dat=c=>c.getContext('2d').getImageData(0,0,ow,oh),near=o.near||150,steady=(a,c,d)=>{if(!a||o.steady===0)return c;const A=dat(a).data,I=dat(c),Cc=I.data,Dd=dat(d).data;let n=0;
+  for(let k=0;k<ow*oh*4;k+=4){if(A[k]===Dd[k]&&A[k+1]===Dd[k+1]&&A[k+2]===Dd[k+2]&&A[k+3]===Dd[k+3]&&(A[k]!==Cc[k]||A[k+1]!==Cc[k+1]||A[k+2]!==Cc[k+2]||A[k+3]!==Cc[k+3])){
    let ok;if(A[k+3]&&Cc[k+3])ok=Math.abs(A[k]-Cc[k])+Math.abs(A[k+1]-Cc[k+1])+Math.abs(A[k+2]-Cc[k+2])<=near;
-   else{const p=k/4,x=p%bw,y=(p-x)/bw;ok=false;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<bw&&Y<bh&&A[(Y*bw+X)*4+3]&&Cc[(Y*bw+X)*4+3]){ok=true;break;}}}
+   else{const p=k/4,x=p%ow,y=(p-x)/ow;ok=false;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<ow&&Y<oh&&A[(Y*ow+X)*4+3]&&Cc[(Y*ow+X)*4+3]){ok=true;break;}}}
    if(ok){Cc[k]=A[k];Cc[k+1]=A[k+1];Cc[k+2]=A[k+2];Cc[k+3]=A[k+3];n++;}}}
   if(n)c.getContext('2d').putImageData(I,0,0);return c;};
  const M=o.m==null?6:o.m,B=[],cap=()=>{if(!fx){fx=fxNew();cvs=document.createElement('canvas');cvs.width=bw*4;cvs.height=bh*4;rs=o.seed||7;step(Math.round((o.t0||4)*6*TK));R.push(shot());step(TK);}
   R.push(shot());step(TK);const i=F.length;F.push(steady(R[i-1],R[i],R[i+1]));
-  if(F.length===N+M)for(let j=0;j<M;j++){const u=(j+1)/(M+1),a=F[N+j].getContext('2d').getImageData(0,0,bw,bh),b=F[j].getContext('2d').getImageData(0,0,bw,bh),c=document.createElement('canvas');c.width=bw;c.height=bh;
-   for(let y=0;y<bh;y++)for(let x=0;x<bw;x++)if(by(x,y)<u){const k=(y*bw+x)*4;for(let q=0;q<4;q++)a.data[k+q]=b.data[k+q];}c.getContext('2d').putImageData(a,0,0);B[j]=c;}};
- return{n:N,o,frame(T){if(start==null)start=T;const d6=Math.floor((T-start)*6),want=((d6%N)+N)%N,lap=d6>=N||d6<0;
+  if(F.length===N+M)for(let j=0;j<M;j++){const u=(j+1)/(M+1),a=F[N+j].getContext('2d').getImageData(0,0,ow,oh),b=F[j].getContext('2d').getImageData(0,0,ow,oh),c=document.createElement('canvas');c.width=ow;c.height=oh;
+   for(let y=0;y<oh;y++)for(let x=0;x<ow;x++)if(by(x,y)<u){const k=(y*ow+x)*4;for(let q=0;q<4;q++)a.data[k+q]=b.data[k+q];}c.getContext('2d').putImageData(a,0,0);B[j]=c;}};
+ return{n:N,o,w:ow,h:oh,frame(T){if(start==null)start=T;const d6=Math.floor((T-start)*6),want=((d6%N)+N)%N,lap=d6>=N||d6<0;
   const t0=performance.now();let k=0;while(F.length<N+M&&(F.length<=want||want>=N-M*2||lap)&&(k===0||performance.now()-t0<(F.length<=want?10:4))){cap();k++;}
-  const f=B[want]&&lap?B[want]:F[Math.min(want,F.length-1)];return{k:o.id,x:o.at[0],y:o.at[1],w:bw,h:bh,cv:f,bk:o.bk};},
+  const f=B[want]&&lap?B[want]:F[Math.min(want,F.length-1)],z=o.z!=null?o.z:o.at[1]+oh-1-(o.zb||0),s={k:o.key||o.id,x:o.at[0],y:o.at[1],w:ow,h:oh,cv:f,bk:o.bk,z};return o.enc?enc(o.enc,s,T):s;},
  /* the whole loop at once (for tests and for measuring the seam) */
  all(n){while(F.length<n)cap();return F;},loop(){while(F.length<N+M)cap();return Array.from({length:N},(_,j)=>B[j]||F[j]);}};}
 
-return{setK,ramp,rgb,hx2,W,H,K,hs,by,vn,cg,px,gt,own,ob,ol,cv,ball,rope,qd,grid,rect,zz,zt,zb,sprs,sky,stars,moon,ridge,terraces,wall,lane,tufts,rock,hollow,signs,CLG,clouds,boss,BG};})();
+const gw=f=>function(){GND=1;try{return f.apply(this,arguments);}finally{GND=0;}};
+return{setK,ramp,rgb,hx2,W,H,K,hs,by,vn,cg,px,gt,own,ob,ol,cv,ball,rope,qd,grid,rect,zz,zt,zb,sprs,sky:gw(sky),stars:gw(stars),moon,ridge:gw(ridge),terraces:gw(terraces),wall:gw(wall),lane:gw(lane),tufts:gw(tufts),rock,hollow,signs,CLG,clouds,boss,BG,ST,enc,swim};})();
 
 /* ---------- props shared by the boss maps: each drawn cell by cell, lit from the upper left, outlined ---------- */
 Object.assign(MK,(()=>{const{cg,px,gt,own,ob,ol,ball,rope,hs,by,vn,rect,grid,W,H}=MK;

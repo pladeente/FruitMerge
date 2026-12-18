@@ -47,7 +47,7 @@ function fore(){const G=cg();urn(G,4,159);urn(G,92,159);return MK.cv(G);}
 const sign=signs({post:C.brass,board:['#8a5a3a','#704630','#563424','#3e2418','#28160e'],cloth:C.cloth,
  orn:G=>{px(G,14,0,C.gem[0]);px(G,13,1,C.gem[1]);px(G,14,1,C.gem[0]);px(G,15,1,C.gem[2]);px(G,14,2,C.gem[2]);},
  born:G=>{px(G,16,3,C.gold[0]);px(G,17,4,C.gold[1]);px(G,16,5,C.gold[0]);}});
-const col=boss({id:'B_collect',box:[-10,20,106,62],at:[-10,98],lay:['bg','front'],n:34,hx:48,bk:1});
+const col=boss({id:'B_collect',box:[12,20,84,62],at:[18,92],q:5,enc:{k:'fade',dur:1.8},lay:['bg','front'],n:34,hx:48,bk:1});
 const SW=[['s...s','.sws.','..s..'],['.....','sswss','.....']];
 MAPS.collect={world,fore,sign,
  fx(b,t,P,st){

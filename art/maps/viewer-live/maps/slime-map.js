@@ -43,7 +43,7 @@ const fore=dk(function(){const G=cg();pine(G,2,166,20);pine(G,95,168,18);return 
 const sign=dk(signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{for(let i=0;i<4;i++)px(G,12+i,1+(i%2),C.mould[i%2]);},
  born:G=>{px(G,16,3,C.slime[0]);px(G,17,4,C.slime[1]);px(G,16,5,C.slime[0]);}}));
-const stump=boss({id:'B_slime',box:[55,42,45,40],at:[32,110],lay:['back'],n:47,hx:48,lv:()=>({pg:.6})});
+const stump=boss({id:'B_slime',box:[55,42,45,40],at:[45,103],lay:['back'],n:47,hx:48,lv:()=>({pg:.6})});
 /* glowing mushroom clumps: each clump is drawn twice, the pulse picks one */
 const SH=[[30,52,0],[58,99,1],[12,100,0],[86,148,1],[24,150,0],[90,100,1]];
 function clump(k,g){return sp('sm'+k+g,7,5,G=>{const S=k?C.cap2:C.cap;const cap=g?[S[0],S[0]]:[S[1],S[1]];shroom(G,1,4,cap,C.stem,3);shroom(G,4,4,cap,C.stem,4);shroom(G,6,4,cap,C.stem,2);});}

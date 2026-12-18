@@ -93,7 +93,7 @@ const sign=signs({post:C.wood,board:C.wood,cloth:C.velvet,
  orn:G=>{px(G,13,1,C.gold[1]);px(G,14,1,C.gold[0]);px(G,15,2,C.gold[2]);},
  born:G=>{px(G,15,2,C.red[1]);px(G,16,2,C.red[0]);px(G,17,3,C.blue[1]);px(G,16,3,C.blue[0]);}});
 /* ---- Comedy and Tragedy, drawn from their jar sprites: one cached image a pose and gaze ---- */
-const PC={},CX=62,FY=142,ST={c:15,t:-15},PW=44,PH=54,OX=22,OY=51;
+const PC={},CX=73,FY=142,ST={c:12,t:-12},PW=44,PH=54,OX=22,OY=51;
 function pose(k,pn,g){const q=k+pn+g;if(PC[q])return PC[q];const m=TMK.body(k,pn,null),c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d');
  fxBlobI(x,OX,OY,1,m,{});x.fillStyle=C.glint;for(const[i,j]of TMK.eyes(k,pn,g,null))x.fillRect(OX+i,OY+j,1,1);return PC[q]={cv:c,hx:m.hx,hy:m.hy,mk:m.mk};}
 const SPK=['.a.','aba','.a.'],PET=['ab','b.'];
@@ -111,7 +111,7 @@ MAPS.masks={world,fore,sign,
   /* Comedy and Tragedy: the duet at 3 fps, a flourish each on a whole 10 s cycle, eyes on you */
   if(typeof TMK==='undefined')return;const pp=MPP[st&&st.idx!=null?st.idx:0]||[48,48],u=t%10,d3=Math.floor(t*3)%2;
   for(const k of['t','c']){const bx=CX+ST[k],dx=pp[0]-bx,g=dx>5?1:dx<-5?-1:0,fl=k==='c'?(u>=2&&u<3.4):(u>=7&&u<8.4),pn=fl?(k==='c'?'laugh':'weep')+d3:'duet'+d3,S=pose(k,pn,g);
-   b.push({k:'mp'+k+pn+g,x:bx-OX,y:FY-OY,w:PW,h:PH,bk:1,cv:S.cv});
+   b.push({k:'mp'+k+pn+g,x:bx-OX,y:FY-OY,w:PW,h:PH,bk:1,z:FY,cv:S.cv});
    /* Tragedy's tears: one drop at a time, each eye in turn, a cell a step */
    if(k==='t'&&(S.mk==='sob'||S.mk==='wail'||S.mk==='hush')){const T2=t*1.25,side=Math.floor(T2)%2?1:-1,s=Math.floor((T2%1)*10);if(s<7)b.push({k:'mtr',x:bx+S.hx+side*4,y:FY+S.hy+1+s,w:1,h:2,bk:1,cv:sp('mtr',1,2,G=>{px(G,0,0,C.blue[0]);px(G,0,1,C.blue[1]);})});}
    /* Comedy's sparkles while she laughs */

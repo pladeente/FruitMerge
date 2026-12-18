@@ -45,7 +45,7 @@ function fore(){const G=cg();drift(G,50,160,7,2);drift(G,90,160,5,2);return MK.c
 const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{for(let i=-2;i<=2;i++)px(G,13+i,1,C.snow[0]);px(G,13,0,C.snow[0]);px(G,11,2,C.ice[1]);px(G,15,2,C.ice[1]);},
  born:G=>{px(G,16,4,C.ice[0]);px(G,15,3,C.ice[1]);px(G,17,3,C.ice[1]);px(G,15,5,C.ice[1]);px(G,17,5,C.ice[1]);}});
-const mtn=boss({id:'B_ice',box:[-2,10,100,72],at:[-2,88],lay:['bg','front'],n:47,hx:48,bk:1});
+const mtn=boss({id:'B_ice',box:[-2,10,100,72],at:[19,-6],q:7,mask:(x,y)=>y>=mT(x),enc:{k:'rise',dur:2.4,clip:x=>mT(x)},lay:['bg','front'],n:47,hx:48,bk:1});
 /* snowflakes: [x0, speed, sway] */
 const FL=Array.from({length:40},(_,i)=>[hs(i,1)*96,5+hs(i,2)*6,hs(i,3)*6]);
 MAPS.ice={world,fore,sign,

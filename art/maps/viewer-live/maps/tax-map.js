@@ -50,8 +50,8 @@ function fore(){const G=cg();for(let x=0;x<W;x++)for(let y=158;y<H;y++)px(G,x,y,
 const sign=signs({post:C.iron,board:C.wood,cloth:C.cloth,
  orn:G=>{rect(G,12,0,3,3,(i,j)=>i===1&&j===1?C.coin[0]:C.coin[1]);px(G,13,0,C.coin[0]);},
  born:G=>{rect(G,15,3,3,3,(i,j)=>i===1&&j===1?C.coin[0]:C.coin[1]);}});
-const ato=boss({id:'B_tax',box:[48,26,52,58],at:[48+DX,26+DY],lay:['bg'],n:35,hx:48,bk:1}),
- man=boss({id:'B_tax',box:[6,57,24,24],at:[6+DX,57+DY],lay:['front'],n:26,hx:48,bk:1,key:'tx2'});
+const ato=boss({id:'B_tax',box:[48,26,52,58],at:[47,96],q:5,lay:['bg'],n:35,hx:48,bk:1}),
+ man=boss({id:'B_tax',box:[6,57,24,24],at:[76,122],q:5,z:143,lay:['front'],n:26,hx:48,bk:1,key:'tx2'});
 const FORM=[['aaaa','abba','aaaa','abba'],['.aaa','abba','aaaa','bba.'],['aaaa','abb.','aaaa','.bba']];
 
 MAPS.tax={world,fore,sign,

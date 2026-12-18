@@ -91,3 +91,39 @@ One-time costs: the world bake is 200 to 600 ms in the Node canvas shim (expect 
 - map-kit.js boss(): a one-frame flicker filter ("steady"). A cell that goes A to B and straight back to A, with B close to A, keeps A. This stops the shimmer that came from shrinking jar art. Turn it off per map with steady:0. Also new: o.around(f) wraps the scene's ticks (the Kraken uses it).
 - Kraken map: the colour cycle now loops every 22.5 s, the same as the arm sway (was 28 s, so it never lined up). Captured at 1 tick per frame, 135 frames. The first lap costs about 25 ms per captured frame while it builds, then it is cached.
 - Slime map: rechecked against the 11:20 stepped-frame files, loop now 47 frames. No flicker left.
+
+## Update, Dec 18 (walking depth, paths clear of bosses, entrances)
+Dee's review: the cherry walked over the Lodestone and the Kraken's head, the Lodestone was cut off, and depth didn't make sense. Fixed on all 35 maps.
+
+### Depth (map-kit.js + map-hooks.js)
+- map-kit.js px() now tags each cell: ground layers (sky, stars, ridge, terraces, wall, lane, tufts) write -3, every prop keeps its own id. cv() builds `c.__z` for full-size world/fore grids: each prop (8-connected same-id cells, 3+ rows tall, standing on a terrace) gets Z = its bottom row. Outline cells take the deepest neighbour.
+- map-hooks.js replaces mpDraw for maps with world(). Order: bg, bq (fore), bk sprites without z, then one list sorted by z: z-sprites, the three signs (z = their bottom row) and the cherry (z = its feet + .5), then sprites without z, then the arrow.
+- After each sorted item is drawn, its box is re-stamped with the static scenery whose Z is greater than its own (mpOcc caches one canvas per map and Z). So the cherry goes behind a sign, crate or wall it walks behind and in front of things it walks past below. No per-prop code needed.
+- Any sprite can join the sort by giving it `z` (its foot row). MK.boss() sets z to the boss's bottom row by default (`zb` lifts it, `z` overrides).
+
+### Bosses off the path
+- MK.boss takes `q` (cells per map cell, default 4 = jar size). The Hourglass, Storm and Lid use 6, 6 and 5, Gamble, Collector, Tide, Kraken and Taxman 5. The three sky bosses (Bleak Night, Wilt, Cold Snap) use 7, since they rise behind the horizon as the moon, the sun and a peak. Every other boss stays at 4, so relative size holds except where the boss had to shrink to fit.
+- Every boss box was re-measured over 48 frames against the jar art. The Lodestone's old box cut off his pointing arm and his zips to the side. It's now [12,24,64,57]. Prune, Thief, Tide and Collector boxes were widened the same way.
+- Standing bosses sit with their feet at row 141, to the right of the path, so the cherry stops in front of them at (48,147) and never crosses them. `walk.js` checks this: it walks the cherry over every path sample and flags frames where it stands on a big sprite drawn under it. All 35 pass (the only flags left are mist, light shafts and ground fog the cherry should walk over, and the boss stop itself, where it stands in front of the boss). The Kraken's kelp now sorts at row 150, so the cherry passes behind it.
+- The Masks: Comedy and Tragedy moved right (CX 73, 12 apart) and sort by depth.
+
+### Entrances (map-kit.js `enc`)
+- 18 bosses wait off the map and arrive when the cherry reaches the boss stop: `enc:{k,dur,shake,from,clip,far}` on the boss line.
+  - side (Kraken, Prune): slides in from the right (`from:-1` for left).
+  - drop (Lodestone, Hourglass, Gambler, Lid, Storm, Vampire, Queen): falls from above, with a small landing shake where `shake:1`.
+  - rise (Glutton, Tide, Bleak Night, Wilt, Cold Snap): rises, clipped at `clip(x)` (the ground, or the horizon for the sky bosses).
+  - fade (Thief, Dark, Fog, Collector): dithers in.
+- `far` draws something while the boss waits. `MK.swim({y,w,per,dir,col})` gives a small dark silhouette of its live frame that swims across a band and wraps off-screen (the Kraken, along the top of the sea).
+- Trigger: the hooks set `MK.ST.ea` (seconds since arrival) every frame. Arrival is `st.cur===2 && !st.walk && st.idx===MPI[2]`. The clock starts on the first such frame and resets once the cherry leaves the stop, so the entrance plays each time the boss stop is reached and the map stays steady after it. Pass `st.ea` to force a time (the preview and tests do).
+- In the game: no change needed in mpMount, since its walk already ends with walk 0 at MPI[2] for the boss jar. When the boss stop is the hub's starting point (dW 0), the entrance plays as the screen opens. If you'd rather it waited for the tap on the boss sign, set `st.ea=-1` until the tap and then the time since it.
+
+### Frame time (headless, 4 px a cell)
+- Walking: 0.10 to 0.53 ms a frame (Swarm is the highest). At the boss stop after an entrance: 0.14 to 0.8 ms.
+- The Kraken still captures its 135-frame loop lazily, about 24 ms per new frame, one every 1/6 s, until the loop is full. During its first entrance that shows as a spike every tenth frame. A browser is likely faster than this harness, but if it stutters, warm it with `X.all(X.n+12)` from requestIdleCallback when the map opens.
+
+### Tools
+- walk.js (needs the scratch harness): `node walk.js kraken-map.js out.png` prints any frame where the cherry stands over a big sprite drawn under it and writes 12 walk frames plus 5 entrance frames.
+- clipchk.js: reports how far each boss's art reaches past its box over 48 frames.
+- screens/walk-sheet-a.png and -b.png: walking and entrance frames for 12 maps.
+
+Not checked: a real browser, a phone, or the game itself. Nothing is pushed.

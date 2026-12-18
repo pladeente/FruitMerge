@@ -39,7 +39,7 @@ function fore(){const G=cg();fern(G,4,159);fern(G,92,159);return MK.cv(G);}
 const sign=signs({post:['#7a5a3a','#5e442c','#44301e','#2e1e12'],board:C.stone,cloth:C.cloth,
  orn:G=>{px(G,14,0,C.gold[0]);px(G,13,1,C.gold[0]);px(G,14,1,C.gold[1]);px(G,15,1,C.gold[0]);px(G,14,2,C.gold[1]);},
  born:G=>{px(G,16,3,C.leaf[0]);px(G,17,4,C.leaf[1]);px(G,16,5,C.leaf[0]);}});
-const arm=boss({id:'B_lid',box:[24,0,80,82],at:[20,78],lay:['back'],n:28,hx:48,bk:1});
+const arm=boss({id:'B_lid',box:[24,0,80,82],at:[32,79],enc:{k:'drop',dur:1.3,shake:1},q:5,lay:['back'],n:28,hx:48,bk:1});
 /* the waterfall: 6 cached frames, streaks sliding down a whole cycle, foam at the foot */
 const WFC=[];
 function wfF(k){if(WFC[k])return WFC[k];const h=WP[1]-WF[1]-2,G=cg(7,h+3);for(let j=0;j<h;j++)for(let i=0;i<7;i++){const e=i===0||i===6,u=(j+k*2+i*3)%6;px(G,i,j,e?C.water[2]:u<1?C.foam[0]:u<3?C.water[0]:C.water[1]);}for(let i=-1;i<8;i++)if((i+k)%2===0)px(G,i,h+1,C.foam[(i+k)%3?1:0]);for(let i=0;i<7;i++)if((i+k)%3===0)px(G,i,h,C.foam[0]);return WFC[k]=MK.cv(G);}

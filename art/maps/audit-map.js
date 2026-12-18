@@ -42,7 +42,7 @@ function fore(){const G=cg();planter(G,0,160,10);return MK.cv(G);}
 const sign=signs({post:C.cab,board:C.wood,cloth:C.cloth,
  orn:G=>{rect(G,12,0,5,3,(i,j)=>j===2?C.red[1]:C.red[0]);},
  born:G=>{px(G,16,3,C.paper[0]);px(G,17,4,C.paper[1]);px(G,16,5,C.paper[0]);}});
-const aud=boss({id:'B_audit',box:[20,32,50,50],at:[44,110],lay:['bg','front'],n:27,hx:48,bk:1});
+const aud=boss({id:'B_audit',box:[20,32,50,50],at:[43,92],lay:['bg','front'],n:27,hx:48,bk:1});
 const PG=[['..h.','.bbh','bbb.','.l..'],['....','.bbh','bbbh','.l..']];
 MAPS.audit={world,fore,sign,
  fx(b,t,P,st){

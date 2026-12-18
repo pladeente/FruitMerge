@@ -11,7 +11,7 @@ const C={sky:['#262c33','#2e353d','#383f48','#434b54','#4f5860','#5f6b73','#727e
  bark:['#8f8b81','#6e6b63','#504e49','#353430'],wood:['#a59a86','#857a68','#685f51','#4c453b','#332e28'],
  iron:['#7d8790','#59626b','#3c434b'],glow:['#e8ffff','#7ff0ff','#3fc6d8','#227f99'],mist:['#c8d1d3','#aab5b8','#8f9a9e'],
  cloth:['#b9c3c6','#8f9a9e','#6a7478','#474f53'],pool:['#9fb1b6','#7f9298','#617479','#47585d']};
-const sp=sprs(),MI={},FX=86,FY=124; /* the fog pool the wraith stands in */
+const sp=sprs(),MI={},FX=68,FY=139; /* the fog pool the wraith stands in */
 
 function world(){const G=cg();sky(G,C.sky,{lx:80,ly:9,lr:26,la:3.2});stars(G,10,['#c9d2d6','#eef3f2'],16,[80,9,9]);
  moon(G,80,9,6,C.moon,{full:1,cr:[[-2,-1],[1,2],[2,-2]]});
@@ -38,7 +38,7 @@ function fore(){const G=cg();for(let y=FY-6;y<H;y++)for(let x=46;x<W;x++){const 
 const sign=signs({post:C.bark,board:C.wood,cloth:C.cloth,
  orn:G=>{rect(G,13,0,1,2,C.iron[1]);rect(G,12,2,3,3,(i,j)=>i===1&&j===1?C.glow[1]:C.iron[1]);},
  born:G=>{px(G,16,3,C.iron[2]);rect(G,15,4,3,3,(i,j)=>i===1&&j===1?C.glow[0]:C.iron[1]);}});
-const wraith=boss({id:'B_fog',box:[44,41,44,41],at:[52,FY-41+3],lay:['bg','front'],n:71,hx:48,bk:1});
+const wraith=boss({id:'B_fog',box:[44,41,44,41],at:[46,FY-41+3],enc:{k:'fade',dur:1.8},lay:['bg','front'],n:71,hx:48,bk:1});
 const CROW=[['.kk..','kkkk.','.kkkk','..kk.','..k.k'],['.kk..','kkkk.','.kkkk','..kk.','.k.k.'],['kk...','.kkk.','.kkkk','..kk.','..k.k']];
 const WISP=[['..a..','.aba.','.bcb.','.bcb.','..b..'],['.a...','.aba.','.bcb.','.bcb.','..b..'],['...a.','.aba.','.bcb.','.bcb.','..b..']];
 

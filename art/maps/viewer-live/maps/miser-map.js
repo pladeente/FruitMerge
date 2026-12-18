@@ -48,7 +48,7 @@ function fore(){const G=cg();heap(G,46,160,8,3);goblet(G,58,159);return MK.cv(G)
 const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{px(G,13,1,C.gold[1]);px(G,12,1,C.gold[2]);px(G,14,1,C.gold[2]);px(G,13,0,C.gold[0]);px(G,13,2,C.gold[3]);},
  born:G=>{for(const i of[-2,0,2])px(G,16+i,3,C.gold[0]);for(let i=-2;i<=2;i++)px(G,16+i,4,C.gold[1]);}});
-const mis=boss({id:'B_miser',box:[-2,30,100,52],at:[-2,108],lay:['bg','front'],n:46,hx:48,bk:1});
+const mis=boss({id:'B_miser',box:[20,30,56,52],at:[40,90],lay:['bg','front'],n:46,hx:48,bk:1});
 const TOR=[[72,44],[10,44],[40,78],[86,80]],DRIP=[[4+Math.floor(2*8.6+hs(2,7)*5),12],[4+Math.floor(6*8.6+hs(6,7)*5),12],[4+Math.floor(9*8.6+hs(9,7)*5),12]];
 MAPS.miser={world,fore,sign,
  fx(b,t,P,st){

@@ -52,7 +52,7 @@ function fore(){const G=cg();card(G,40,154,0,1);chips(G,52,158,2,C.chip.w);retur
 const sign=signs({post:C.wood,board:C.wood.concat(C.gold[4]),cloth:C.cloth,
  orn:G=>{px(G,13,0,C.red[1]);px(G,12,1,C.red[1]);px(G,13,1,C.red[0]);px(G,14,1,C.red[1]);px(G,13,2,C.red[2]);},
  born:G=>{for(let i=-1;i<=1;i++)px(G,16+i,4,C.gold[1]);px(G,16,3,C.gold[0]);px(G,16,5,C.gold[2]);}});
-const gam=boss({id:'B_gamble',box:[-10,13,106,69],at:[-5,91],lay:['bg','front'],n:24,hx:48,bk:1});
+const gam=boss({id:'B_gamble',box:[-10,13,106,69],at:[11,90],enc:{k:'drop',dur:1.1,shake:1},q:5,lay:['bg','front'],n:24,hx:48,bk:1});
 /* bulb rows: [x, y, length, vertical] */
 const BULB=[[65,33,24,0],[65,33,20,1],[88,33,20,1],[3,32,16,0]];
 MAPS.gamble={world,fore,sign,

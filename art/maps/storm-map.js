@@ -38,7 +38,7 @@ function fore(){const G=cg();heath(G,60,159,3);heath(G,82,159,3);return MK.cv(G)
 const sign=signs({post:C.bark,board:['#8a7458','#6e5a44','#544432','#3c3024','#262016'],cloth:C.cloth,
  orn:G=>{px(G,14,0,C.bolt[0]);px(G,13,1,C.bolt[0]);px(G,14,1,C.bolt[1]);px(G,13,2,C.bolt[0]);px(G,12,3,C.bolt[1]);},
  born:G=>{px(G,17,3,'#ffd43b');px(G,16,4,'#ffd43b');px(G,17,4,'#ffd43b');px(G,16,5,'#ffd43b');px(G,15,6,'#f0a020');}});
-const crow=boss({id:'B_storm',box:[-2,26,100,52],at:[-2,104],lay:['front'],n:112,hx:48,bk:1});
+const crow=boss({id:'B_storm',box:[-2,26,100,52],at:[29,111],enc:{k:'drop',dur:1.2},q:6,lay:['front'],n:112,hx:48,bk:1});
 const RN=Array.from({length:60},(_,i)=>[hs(i,1)*(W+30),55+hs(i,2)*25,hs(i,3)]);
 const BOLT=[[0,0],[1,1],[1,2],[0,3],[-1,4],[0,5],[1,6],[2,7],[1,8],[1,9],[0,10],[-1,11],[-1,12],[0,13],[1,14]];
 MAPS.storm={world,fore,sign,

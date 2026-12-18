@@ -42,7 +42,7 @@ function fore(){const G=cg();drum(G,0,159,C.rust);return MK.cv(G);}
 const sign=signs({post:C.steel,board:['#6a6a5e','#56564c','#42423a','#30302a','#1e1e1a'],cloth:C.cloth,
  orn:G=>{px(G,14,0,C.oil[2]);px(G,13,1,C.oil[1]);px(G,14,1,C.oil[0]);px(G,15,1,C.oil[1]);px(G,14,2,C.oil[0]);px(G,13,1,C.sheen[1]);},
  born:G=>{px(G,16,3,C.haz[0]);px(G,17,4,C.haz[0]);px(G,16,5,C.haz[0]);}});
-const blob=boss({id:'B_slick',box:[36,28,54,54],at:[40,106],lay:['bg','back'],n:144,hx:48,bk:1});
+const blob=boss({id:'B_slick',box:[36,28,54,54],at:[41,88],lay:['bg','back'],n:144,hx:48,bk:1});
 MAPS.slick={world,fore,sign,
  fx(b,t,P,st){
   /* the flare: a glow and a 4-frame flame at the top of the stack */

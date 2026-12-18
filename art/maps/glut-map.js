@@ -47,7 +47,7 @@ function fore(){const G=cg();for(const[x,y,r]of[[10,156,8],[86,157,8]]){ob(G);fo
 const sign=signs({post:C.root,board:C.wood,cloth:C.cloth,
  orn:G=>{for(let j=0;j<4;j++)for(let i=0;i<4-j;i++)px(G,12+i+j,j,j===0?C.leaf[1]:C.leaf[2]);px(G,13,1,C.leaf[0]);},
  born:G=>{ball(G,16,6,1.6,1.4,C.apple);px(G,16,4,C.root[2]);}});
-const glut=boss({id:'B_glut',box:[1,28,96,54],at:[0,104],n:36,hx:48,bk:1});
+const glut=boss({id:'B_glut',box:[1,28,96,54],at:[0,92],enc:{k:'rise',dur:1.6,clip:()=>146,shake:1},n:36,hx:48,bk:1});
 const LF=[['.aa.','abbc','.bcc','..c.'],['..a.','.abb','abcc','.cc.'],['.a..','abb.','bbcc','.cc.']];
 
 MAPS.glut={world,fore,sign,

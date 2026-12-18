@@ -36,7 +36,7 @@ const fore=mono(function(){const G=cg();pine(G,4,164,14);pine(G,93,166,16);retur
 const sign=mono(signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{px(G,13,1,C.glass[0]);px(G,15,2,C.glass[0]);},
  born:G=>{px(G,16,3,C.glass[0]);px(G,17,4,C.glass[1]);px(G,16,5,C.glass[0]);}}));
-const moon=boss({id:'B_bleak',box:[-2,8,100,74],at:[-2,86],lay:['bg0','top'],n:124,hx:48,bk:1});
+const moon=boss({id:'B_bleak',box:[-2,8,100,74],at:[19,2],q:7,mask:(x,y)=>y>=mT(x),enc:{k:'rise',dur:2.4,clip:x=>mT(x)},lay:['bg0','top'],n:124,hx:48,bk:1});
 const MS=mono(mist)(60,8,C.mist,4),BAT=[['b.....b','.b...b.','..bdb..'],['.......','bbbdbbb','.......']];
 MAPS.bleak={world,fore,sign,
  fx(b,t,P,st){
