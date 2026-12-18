@@ -1,7 +1,7 @@
 /* ---------- The Kraken's map (art/maps/kraken-map.js, 18 Dec 2026): the deep. The whole road runs along the sea bed under green-blue water, light falling in shafts from the surface, reef walls crusted with coral, kelp swaying, a broken galleon on the top shelf with its mast snapped, an anchor, a sunken chest, sea urchins and shells, and an anglerfish lurking on the middle shelf with its lure.
  The Kraken rises out of the black trench on the floor, drawn by its own jar scene (FXS.B_kraken) at its true size, the biggest thing on any map.
  Kelp and light shafts sway on sines, fish schools and a jellyfish drift and wrap off the map, bubbles rise and wrap: nothing visibly restarts. ---------- */
-(function(){const{W,H,hs,by,vn,cg,px,ob,ol,ball,rope,rect,grid,sprs,sky,ridge,terraces,wall,lane,signs,boss,rock,drift,zz}=MK;
+(function(){const{W,H,hs,by,vn,cg,px,ob,ol,ball,rope,rect,grid,sprs,sky,ridge,terraces,wall,lane,signs,boss,rock,drift,zz,own}=MK;
 const C={sea:['#04121c','#061826','#081e2e','#0a2636','#0c2e40','#10384a','#144254','#1a4e60','#22596a'],
  g1:['#6e8a7e','#5e7a70','#4e6a62','#405a54','#324a46'],g2:['#62807a','#52706a','#44605c','#36504e','#2a4040'],g3:['#4a6866','#3c5858','#2e4a4c','#223c40','#162e34'],
  reef:['#7a7c86','#62646e','#4c4e5a','#383a46','#262834'],coral:['#e8705a','#c4504a','#8e3640'],coral2:['#e8a0c8','#b870a0','#7a4a74'],fan:['#f0c050','#c89838','#8a6a2a'],
@@ -54,10 +54,73 @@ function fore(){const G=cg();rock(G,3,159,5,3,C.reef,C.coral[1]);rock(G,93,158,4
 const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{for(let i=0;i<4;i++)px(G,12+i,1+(i%2),C.coral[i%2]);},
  born:G=>{px(G,16,3,C.shell[0]);px(G,17,4,C.shell[1]);px(G,16,5,C.shell[0]);}});
-/* the loop: 22.5 s, where the arms' sway and the skin's ripples come back round to where they started. The camouflage drifts through all four colours once in that time
-   (the jar takes 28 s), so the last frame leads into the first with no dissolve of colours */
-const KLP=22.5,krk=boss({id:'B_kraken',box:[-2,0,100,82],at:[16,80],enc:{k:'side',from:1,dur:1.7,shake:1,far:MK.swim({y:6,w:22,per:45,dir:-1,col:'#123447'})},q:5,lay:['back','front'],n:135,m:3,tk:1,hx:48,bk:1,
- around:f=>{const p=KRK.paint;KRK.paint=(G,img,q)=>p(G,img,q&&q.cyc!=null&&!q.p2?Object.assign({},q,{cyc:q.t*4/KLP}):q);try{return f();}finally{KRK.paint=p;}}});
+/* The Kraken, drawn for the map (18 Dec, second pass) in its jar's palette and design: the egg mantle running coral into violet, the broad violet head,
+   two yellow eyes under heavy lids with slit pupils, and eight arms with rows of pale suckers (two curling up, two hanging long, two spreading, two small in front).
+   Nothing is cut from the jar, so every arm ends in its own tip. Its arms sway on one 4 s cycle (24 cached frames) and it blinks once a cycle.
+   Before the boss stop it is only a dark squid shape jetting across the far water. At the stop it jets in from the right in three strokes, arms trailing,
+   stops in a burst of its own ink, and the ink clears on it rearing up over the player. */
+const KP={r:['#f28a68','#cc4a3e','#962432','#5a1222','#2a0814'],p:['#cc94e0','#9a58c0','#683092','#3e1a60','#1e0c34'],su:'#f2dccc',e:['#fff09a','#e8b830','#a8700e','#4a2806'],o:'#0e0718',ink:['#1e0c34','#140a24','#0a0612']};
+const KW=86,KH=64,KX=43,KPER=4,TAU=Math.PI*2;
+/* arm shapes for the left side (the right mirrors them): bend th(s)=a0+k0*s+k1*s*s, swaying more toward the tip */
+const KARM=[{l:0,bx:KX-10,by:39,L:29,r:2.3,a0:Math.PI-.15,k0:-.126,k1:.00282,ph:0,sw:.22},
+ {l:0,bx:KX-9,by:31,L:27,r:2.1,a0:Math.PI+.25,k0:.02,k1:.0041,ph:1.3,sw:.28},
+ {l:1,bx:KX-7,by:40,L:19,r:1.9,a0:2.5,k0:0,k1:.0058,ph:2.4,sw:.3},
+ {l:1,bx:KX-3,by:41,L:10,r:1.4,a0:1.75,k0:0,k1:.0142,ph:3.1,sw:.35}];
+function kArm(G,P,r0,S1,S2,sil,col){ob(G);const id=G.n,n=P.length,cut=Math.floor(n*.62),R=i=>Math.max(sil?.72:.55,r0*(1-.78*i/(n-1)));
+ const seg=(a,b,S)=>rope(G,P.slice(a,b+1).map((p,j)=>[p[0],p[1],R(a+j)]),S,col?{f:()=>col}:{});seg(0,cut,S1);seg(cut,n-1,S2);
+ if(!sil){for(let i=2;i<n-2;i+=2){const[x0,y0]=P[i-1],[x1,y1]=P[i+1],dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy)||1,[ax,ay]=P[i-2],[bx2,by2]=P[i+2],cr=(x1-ax)*(by2-y1)-(y1-ay)*(bx2-x1),sg=cr>=0?1:-1,
+   nx=-dy/d*sg,ny=dx/d*sg,r=R(i),X=Math.round(P[i][0]+nx*(r-.3)),Y=Math.round(P[i][1]+ny*(r-.3));if(own(G,X,Y,id)&&r>.9)px(G,X,Y,KP.su);}
+  ol(G);}}
+function kPts(A,sd,ph){const N=Math.ceil(A.L/1.1),ds=A.L/N,P=[];let x=A.bx,y=A.by;for(let i=0;i<=N;i++){const s=i*ds;P.push([sd>0?2*KX-x:x,y]);
+  const th=A.a0+A.k0*s+A.k1*s*s+A.sw*Math.sin(ph+A.ph+(sd>0?1.9:0)-s*.2)*(s/A.L)*2;x+=Math.cos(th)*ds;y+=Math.sin(th)*ds;}return P;}
+function kBody(G,cx,my,hy,mrx,mry,hrx,hry,sil,col){ob(G);
+ for(let y=Math.floor(my-mry);y<=Math.ceil(my+mry);y++)for(let x=Math.floor(cx-mrx-2);x<=Math.ceil(cx+mrx+2);x++){const v=(y+.5-(my-mry))/(2*mry),rx=mrx*(.82+.22*v),u=(x+.5-cx)/rx,w=(y+.5-my)/mry,d=u*u+w*w;if(d>1.02)continue;
+  if(sil){px(G,x,y,col);continue;}const L=(u*-.45+w*-.5)*.8+(1-d)*.35+.12+by(x,y)*.22-.11,k=L>.74?0:L>.42?1:L>.05?2:L>-.35?3:4,red=v<.4||(v<.52&&by(x,y)>(v-.4)/.12);
+  px(G,x,y,(red?KP.r:KP.p)[k]);if(!red||hs(x,y)<.94)continue;px(G,x,y,KP.r[Math.min(4,k+1)]);}
+ if(sil){for(let y=Math.floor(hy-hry);y<=hy+hry;y++)for(let x=Math.floor(cx-hrx);x<=cx+hrx;x++){const u=(x+.5-cx)/hrx,w=(y+.5-hy)/hry;if(u*u+w*w<=1.02)px(G,x,y,col);}return;}
+ ball(G,cx,hy,hrx,hry,KP.p);}
+function kEye(G,cx,cy,rx,ry,blink,look){ball(G,cx,cy,rx+1.6,ry+1.3,[KP.p[2],KP.p[2],KP.p[3],KP.p[3],KP.p[4]],{hl:0});
+ for(let y=Math.floor(cy-ry);y<=Math.ceil(cy+ry);y++)for(let x=Math.floor(cx-rx);x<=Math.ceil(cx+rx);x++){const u=(x+.5-cx)/rx,w=(y+.5-cy)/ry,d=u*u+w*w;if(d>1.02)continue;
+  const lid=blink?w<.75:w<-.2;if(lid){px(G,x,y,w>(blink?.45:-.5)?KP.p[3]:KP.p[1]);continue;}px(G,x,y,d>.6?KP.e[2]:u<-.2&&w<.3?KP.e[0]:KP.e[1]);}
+ if(!blink){const Y=Math.round(cy+ry*.45),X=Math.round(cx+look);for(let i=-2;i<=1;i++)px(G,X+i,Y,i===-2||i===1?KP.e[3]:KP.o);px(G,Math.round(cx-rx*.5),Math.round(cy+ry*.05),'#ffffff');}}
+/* the Kraken at rest: arms sway, eyes look down at the player and blink */
+function kIdle(ph,blink){MK.setK(KP.o);try{const G=cg(KW,KH);
+ for(const A of KARM.filter(a=>!a.l))for(const sd of[-1,1])kArm(G,kPts(A,sd,ph),A.r,KP.r.slice(0,4),KP.p.slice(1,5));
+ kBody(G,KX,17,34,11.5,14.5,15,8.8);kEye(G,KX-7.5,34,3.6,3,blink,-.5);kEye(G,KX+7.5,34,3.6,3,blink,.5);ol(G);
+ for(const A of KARM.filter(a=>a.l))for(const sd of[-1,1])kArm(G,kPts(A,sd,ph),A.r,A.bx>KX-5?KP.p.slice(0,4):KP.r.slice(0,4),KP.p.slice(1,5));
+ return MK.cv(G);}finally{MK.setK();}}
+/* the Kraken jetting left: mantle first, head and eye behind it, the eight arms trailing right; open spreads them for a stroke, 0 bunches them for the jet */
+const SW_W=70,SW_H=44;
+function kSwim(S,open,wv,sil,col){MK.setK(KP.o);try{const w=Math.ceil(SW_W*S)+2,h=Math.ceil(SW_H*S)+2,G=cg(w,h),cy=h/2;
+ for(let i=0;i<8;i++){const L=(27+(i%3)*2.5)*S,N=Math.max(4,Math.ceil(L/1.1)),ds=L/N,P=[];let x=35*S,y=cy+(i-3.5)*1.4*S;
+  for(let j=0;j<=N;j++){P.push([x,y]);const s=j*ds/S,th=(i-3.5)*(.07+.17*open)+.22*Math.sin(wv+i*.9-s*.3)*(s/27)+(s>20?(i<4?-1:1)*(s-20)*.03:0);x+=Math.cos(th)*ds;y+=Math.sin(th)*ds;}
+  if(i%2===0)kArm(G,P,2.6*S,KP.r.slice(0,4),KP.p.slice(1,5),sil,col);}
+ if(sil){ob(G);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const u=(x+.5-17*S)/(13*S),v=(y+.5-cy)/(8.5*S),u2=(x+.5-29*S)/(7*S),v2=(y+.5-cy)/(7.5*S);if(u*u+v*v<=1||u2*u2+v2*v2<=1)px(G,x,y,col);}}
+ else{ob(G);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const u0=(x+.5-17*S)/(13*S),v0=(y+.5-cy)/(8.5*S),rx=1-.18*Math.max(0,-u0),u=u0/rx,d=u*u+v0*v0;if(d>1.02)continue;
+   const L=(u*-.3+v0*-.6)*.8+(1-d)*.35+.12+by(x,y)*.22-.11,k=L>.74?0:L>.42?1:L>.05?2:L>-.35?3:4,hh=(x+.5)/(30*S),red=hh<.45||(hh<.58&&by(x,y)>(hh-.45)/.13);px(G,x,y,(red?KP.r:KP.p)[k]);}
+  ball(G,29*S,cy,7*S,7.5*S,KP.p);kEye(G,27.5*S,cy-1.5*S,3*S,2.5*S,0,-.8*S);ol(G);}
+ for(let i=1;i<8;i+=2){const L=(27+(i%3)*2.5)*S,N=Math.max(4,Math.ceil(L/1.1)),ds=L/N,P=[];let x=34*S,y=cy+(i-3.5)*1.4*S;
+  for(let j=0;j<=N;j++){P.push([x,y]);const s=j*ds/S,th=(i-3.5)*(.07+.17*open)+.22*Math.sin(wv+i*.9-s*.3)*(s/27)+(s>20?(i<4?-1:1)*(s-20)*.03:0);x+=Math.cos(th)*ds;y+=Math.sin(th)*ds;}
+  kArm(G,P,2.6*S,KP.r.slice(0,4),KP.p.slice(1,5),sil,col);}
+ return MK.cv(G);}finally{MK.setK();}}
+const KC={};const kc=(k,f)=>KC[k]||(KC[k]=f());
+/* one jet stroke over f in 0..1: the arms open while it coasts, then snap shut and it surges */
+const kOpen=f=>f<.45?f/.45:Math.max(0,1-(f-.45)/.18),kMove=f=>f<.45?.1*f/.45:.1+.9*(1-Math.pow(1-(f-.45)/.55,2.2));
+/* far off: a dark squid shape crossing the open water above the reef, one stroke a second, 34 strokes a crossing, so it wraps unseen */
+function kFar(t){const S=.3,per=34,span=W+30,k=Math.floor(t),f=t-k,p=(((k%per)+kMove(f))/per)%1,op=Math.round(kOpen(f)*4)/4,wv=Math.floor(f*6)/6*TAU;
+ const cv=kc('far'+op+'|'+Math.round(wv*10),()=>kSwim(S,op,wv,1,'#06141e'));return{k:'kfar'+op+'|'+Math.round(wv*10),x:Math.round(W+6-p*span),y:Math.round(6+Math.sin(t/per*TAU*2)*2),w:cv.width,h:cv.height,cv,bk:1};}
+const KIX=48-KX,KIY=151-KH,KDUR=2.1;
+function kEnc(b,ea,t){const sx0=W+2,sx1=48-Math.round(29),sy=KIY+30-SW_H/2;
+ if(ea<KDUR){const st=Math.min(2,Math.floor(ea/.7)),f=ea/.7-st,op=Math.round(kOpen(f)*4)/4,wv=Math.floor(ea*10)/10*TAU*1.6,q=(st+kMove(f))/3,x=Math.round(sx0+(sx1-sx0)*q),y=Math.round(sy+Math.sin(ea*3)*2);
+  const key='ksw'+op+'|'+Math.round(wv*10)%63,cv=kc(key,()=>kSwim(1,op,wv,0));b.push({k:key,x,y,w:cv.width,h:cv.height,cv,z:146});
+  for(let i=0;i<9;i++){const a=(ea*1.8+i/9)%1,bx2=x+46+i*3+Math.round(Math.sin(i*2.3+ea*4)*2),by2=Math.round(y+SW_H/2-a*14+(i%3)*2-2);if(bx2<W)b.push({k:'kb0',x:bx2,y:by2,w:1,h:1,cv:bub1,z:146.1});}}
+ const ri=ea-KDUR;if(ri>=-.15){const ph=((t%KPER)+KPER)%KPER/KPER*TAU,fr=Math.floor(ph/TAU*24)%24,bl=fr===21||fr===22?1:0,key='kid'+fr+'b'+bl,cv=kc(key,()=>kIdle(fr/24*TAU,bl)),sh=ri>.15&&ri<.55?((Math.floor(ri*24)%2)?1:-1):0;
+  if(ri>.12)b.push({k:key,x:KIX+sh,y:KIY,w:KW,h:KH,cv,z:146});
+  if(ri<.75){const u=(ri+.15)/.9,key2='kink'+Math.floor(u*12),c2=kc(key2,()=>kInk(u));b.push({k:key2,x:44-31,y:KIY+2,w:62,h:56,cv:c2,z:146.2});}}}
+/* the ink burst: dark violet puffs that swell, then thin out in a dither and are gone */
+function kInk(u){const G=cg(62,56);const R=15+u*16,keep=u<.35?1:1-(u-.35)/.65;for(let k=0;k<9;k++){const a=k/9*TAU+.4,d=k?R*.55:0,cx=31+Math.cos(a)*d,cy=30+Math.sin(a)*d*.8,r=R*(k?.5:.7);
+  for(let y=Math.floor(cy-r);y<=cy+r;y++)for(let x=Math.floor(cx-r);x<=cx+r;x++){const dd=Math.hypot(x+.5-cx,y+.5-cy)/r;if(dd>1||by(x,y)>=keep*(1.15-dd*.5))continue;px(G,x,y,KP.ink[dd<.45?2:dd<.8?1:0]);}}return MK.cv(G);}
+const bub1=(()=>{const G=cg(1,1);px(G,0,0,'#bfe8f0');return MK.cv(G);})();
 /* light shafts from the surface: 8 cached frames, the shafts sway together on a whole 8 s cycle */
 const SH=[];
 function shaftF(k){if(SH[k])return SH[k];const G=cg(W,34),s=Math.sin(k/8*Math.PI*2);
@@ -73,8 +136,9 @@ const ANG=[['...l.....','..l......','..d......','.aaaaa...','aaaaaaab.','aewaaaa
 const BUB=Array.from({length:14},(_,i)=>[6+hs(i,4)*84,hs(i,5),.6+hs(i,6)*.8]);
 const SCH=[[3,26,0,C.fish],[2.4,66,40,C.fish2]],FISH=['f.ff.','fffef','f.ff.'];
 MAPS.kraken={world,fore,sign,
- fx(b,t,P,st){
+ fx(b,t,P,st){const ea=MK.ST.ea;
   {const k=Math.floor(t*2)%8;b.push({k:'ksh'+k,x:0,y:0,w:W,h:34,bk:1,cv:shaftF(k)});}
+  if(!(ea>=0))b.push(kFar(t));
   {const k=Math.floor(t*3)%12;b.push({k:'kkl'+k,x:0,y:0,w:W,h:H,bk:1,z:150,cv:kelpF(k)});}
   /* the anglerfish, lure glowing */
   {const j=Math.floor(t/4)%2,g=(Math.sin(t/3*Math.PI*2)+1)/2,lc=g>.66?0:g>.33?1:2,kk='ang'+j+lc;b.push({k:kk,x:20,y:86,w:9,h:8,bk:1,cv:sp(kk,9,8,G=>{ob(G);grid(ANG[j],{l:C.lure[lc],d:C.ang[0],a:C.ang[1],b:C.ang[2],e:C.lure[1],w:C.ang[2],t:C.shell[0]},G,0,0);ol(G);})});}
@@ -83,5 +147,5 @@ MAPS.kraken={world,fore,sign,
   {const x=W-drift(t,1.2,7,30),bob=Math.sin(t/4*Math.PI*2),y=Math.round(40+bob*3),fr=bob>0?0:1,kk='kj'+fr;b.push({k:kk,x,y,w:7,h:9,cv:sp(kk,7,9,G=>{ob(G);rect(G,1,0,5,1,C.jel[0]);rect(G,0,1,7,2,(i,j)=>j===0?C.jel[0]:C.jel[1]);rect(G,0,3,7,1,C.jel[2]);for(let i=0;i<4;i++)for(let j=0;j<5;j++)if((j+i+fr)%2===0)px(G,1+i*2-(i>1?1:0),4+j,C.jel[j<2?1:2]);ol(G);})});}
   /* bubbles rise from the wreck and the reef and wrap */
   BUB.forEach(([x0,s,v],i)=>{const span=160,u=((t*v*6+s*span)%span),y=Math.round(150-u),x=Math.round(x0+Math.sin(t*1.5+i)*1.2),big=i%3===0,kk=big?'kb1':'kb0';b.push({k:kk,x,y,w:big?3:1,h:big?3:1,cv:sp(kk,big?3:1,big?3:1,G=>{if(big){px(G,1,0,C.bub[1]);px(G,0,1,C.bub[1]);px(G,2,1,C.bub[1]);px(G,1,2,C.bub[1]);px(G,0,0,C.bub[0]);}else px(G,0,0,C.bub[1]);})});});
-  b.push(krk.frame(t));}};
+  if(ea>=0)kEnc(b,ea,t);}};
 })();

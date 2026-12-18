@@ -38,7 +38,8 @@ function fore(){const G=cg();for(let y=FY-6;y<H;y++)for(let x=46;x<W;x++){const 
 const sign=signs({post:C.bark,board:C.wood,cloth:C.cloth,
  orn:G=>{rect(G,13,0,1,2,C.iron[1]);rect(G,12,2,3,3,(i,j)=>i===1&&j===1?C.glow[1]:C.iron[1]);},
  born:G=>{px(G,16,3,C.iron[2]);rect(G,15,4,3,3,(i,j)=>i===1&&j===1?C.glow[0]:C.iron[1]);}});
-const wraith=boss({id:'B_fog',box:[44,41,44,41],at:[46,FY-41+3],enc:{k:'fade',dur:1.8},lay:['bg','front'],n:71,hx:48,bk:1});
+/* the Wraith stands in its own fog (18 Dec): the jar stops its robe on the jar's floor, and a bank of fog rolls in front of that line */
+const FB=MK.bank(50,11,C.mist,3),wraith=boss({id:'B_fog',box:[42,38,48,46],at:[44,FY-41],z:139,keep:[[50,45,85,82]],enc:{k:'fade',dur:1.8},lay:['bg','front'],n:71,hx:48,bk:1});
 const CROW=[['.kk..','kkkk.','.kkkk','..kk.','..k.k'],['.kk..','kkkk.','.kkkk','..kk.','.k.k.'],['kk...','.kkk.','.kkkk','..kk.','..k.k']];
 const WISP=[['..a..','.aba.','.bcb.','.bcb.','..b..'],['.a...','.aba.','.bcb.','.bcb.','..b..'],['...a.','.aba.','.bcb.','.bcb.','..b..']];
 
@@ -56,5 +57,5 @@ MAPS.fog={world,fore,sign,
   /* will-o'-wisps bobbing over the graves and the open grave */
   [[24,36,0],[90,62,1.3],[22,72,2.6],[6,112,3.9],[30,138,5.2]].forEach(([x,y,ph],i)=>{const X=Math.round(x+Math.sin(t*.7+ph)*3),Y=Math.round(y+Math.sin(t*1.3+ph*2)*2),fr=Math.floor(t*5+i)%3;b.push({k:'ws'+fr,x:X,y:Y,w:5,h:5,cv:sp('ws'+fr,5,5,G=>grid(WISP[fr],{a:C.glow[3],b:C.glow[1],c:C.glow[0]},G,0,0))});});
   /* the wraith, eyes on the boss stop */
-  b.push(wraith.frame(t));}};
+  {const f=wraith.frame(t);if(f){b.push(f);b.push({k:'fbk',x:43,y:FY-6,w:50,h:11,cv:FB,z:141.5,bk:1});}}}};
 })();

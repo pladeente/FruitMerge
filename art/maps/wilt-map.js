@@ -40,7 +40,7 @@ function fore(){const G=cg();rock(G,6,159,5,3,C.stone);return MK.cv(G);}
 const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{px(G,14,0,C.sun[1]);px(G,13,1,C.sun[1]);px(G,14,1,C.sun[2]);px(G,15,1,C.sun[1]);px(G,14,2,C.sun[1]);},
  born:G=>{px(G,16,3,C.petal[0]);px(G,17,4,C.petal[1]);px(G,16,5,C.petal[0]);}});
-const sun=boss({id:'B_wilt',box:[-2,13,100,68],at:[19,0],q:7,mask:(x,y)=>y>=mT(x),enc:{k:'rise',dur:2.4,clip:x=>mT(x)},lay:['bg'],n:56,hx:48,bk:1});
+const sun=boss({id:'B_wilt',box:[-6,10,112,72],keep:[[20,30,80,78]],at:[17,-2],q:7,mask:(x,y)=>y>=mT(x),enc:{k:'rise',dur:2.4,clip:x=>mT(x)},lay:['bg'],n:56,hx:48,bk:1});
 /* heat haze: 8 cached frames of wavering bright lines low over the horizon and each terrace */
 const HZ=[];
 function hazeF(k){if(HZ[k])return HZ[k];const G=cg(W,12);for(let r=0;r<3;r++)for(let x=0;x<W;x++){const y=Math.round(2+r*4+Math.sin(x/5+k/8*Math.PI*2+r*2)*1.2);if(by(x,y)<.2&&(x+r*3)%4===0)px(G,x,y,C.haze[r%2]);}return HZ[k]=MK.cv(G);}

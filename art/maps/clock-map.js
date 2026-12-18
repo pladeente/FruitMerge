@@ -54,7 +54,7 @@ function world(){const G=cg();sky(G,C.sky,{lx:TX,ly:TY,lr:20,la:1.6});stars(G,26
 const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)if(x||y)px(G,13+x,2+y,C.brass[1]);px(G,13,2,C.face[0]);px(G,13,0,C.brass[0]);},
  born:G=>{for(let y=-1;y<=1;y++)for(let x=-1;x<=1;x++)if(x||y)px(G,16+x,5+y,C.brass[1]);px(G,16,5,C.face[0]);}});
-const owl=boss({id:'B_clock',box:[60,34,31,57],at:[OX,OY],lay:['front'],n:24,hx:48});
+const owl=boss({id:'B_clock',box:[57,32,37,62],keep:[[66,40,86,80]],at:[OX-3,OY-2],lay:['front'],n:24,hx:48});
 /* the gears set into the terrace walls: [x, y, radius, teeth, turn speed in teeth a second] */
 const GEARS=[[30,62,5,8,1.5],[38,58,3,6,-2],[46,105,6,10,1],[55,102,3.5,6,-1.7],[16,107,4,7,1.2]];
 const CUCK=[['..bb.','.bab.','bbbbc','.bb..'],['.bb..','bab..','bbbb.','.bb..']];

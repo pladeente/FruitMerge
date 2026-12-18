@@ -45,7 +45,8 @@ function fore(){const G=cg();melon(G,6,158,4);melon(G,90,158,3);return MK.cv(G);
 const sign=signs({post:['#a07a52','#7e5e3e','#5e442c','#3e2c1c'],board:['#b08a5a','#967048','#7a5a38','#5e442a','#42301c'],cloth:C.cloth,
  orn:G=>{grid(['c.c.c','ccccc','cyyyc'],{c:C.gold[0],y:C.gold[1]},G,12,0);},
  born:G=>{px(G,16,3,C.mel[1]);px(G,17,4,C.mel[2]);px(G,16,5,C.mel[1]);}});
-const king=boss({id:'B_melon',box:[24,30,50,52],at:[43,90],lay:['bg','front'],n:34,hx:48,bk:1});
+/* the Melon King's throne stands on a dais (18 Dec): the jar stops the throne on the jar's floor, and the dais's top step hides that line. His flags stay in the jar */
+const DS=MK.dais(52,C.stone,['#e03c3c','#b02a2a','#7a1c1c'],C.gold[0]),king=boss({id:'B_melon',box:[22,28,56,56],at:[41,88],z:139,keep:[[34,34,66,82]],lay:['bg','front'],n:34,hx:48,bk:1});
 const SW=[['s...s','.sws.','..s..'],['.....','sswss','.....']],BF=[['a.a','.b.'],['.a.','aba']];
 MAPS.melon={world,fore,sign,
  fx(b,t,P,st){
@@ -58,5 +59,5 @@ MAPS.melon={world,fore,sign,
   [[40,72,0],[86,64,2],[20,120,4]].forEach(([x,y,ph],i)=>{const a=t*.7+ph,X=Math.round(x+Math.cos(a)*10),Y=Math.round(y+Math.sin(a*2)*4),fr=Math.floor(t*8+i)%2;b.push({k:'bf'+i+fr,x:X,y:Y,w:3,h:2,cv:sp('bf'+i+fr,3,2,G=>grid(BF[fr],{a:C.fly[i],b:'#3a2a1a'},G,0,0))});});
   /* swallows over the castle, wrapping */
   [[10,10,0],[12,18,50]].forEach(([v,y,ph],i)=>{const x=drift(t,v,5,ph),fr=Math.floor(t*6+i)%2;b.push({k:'sw'+fr,x,y:Math.round(y+Math.sin(t*1.3+i)*2),w:5,h:3,cv:sp('sw'+fr,5,3,G=>grid(SW[fr],{s:C.swal[0],w:C.swal[1]},G,0,0))});});
-  b.push(king.frame(t));}};
+  {const f=king.frame(t);if(f)b.push(f);b.push({k:'mds',x:42,y:136,w:52,h:10,cv:DS,z:145});}}};
 })();

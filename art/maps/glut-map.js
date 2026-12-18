@@ -47,7 +47,8 @@ function fore(){const G=cg();for(const[x,y,r]of[[10,156,8],[86,157,8]]){ob(G);fo
 const sign=signs({post:C.root,board:C.wood,cloth:C.cloth,
  orn:G=>{for(let j=0;j<4;j++)for(let i=0;i<4-j;i++)px(G,12+i+j,j,j===0?C.leaf[1]:C.leaf[2]);px(G,13,1,C.leaf[0]);},
  born:G=>{ball(G,16,6,1.6,1.4,C.apple);px(G,16,4,C.root[2]);}});
-const glut=boss({id:'B_glut',box:[1,28,96,54],at:[0,92],enc:{k:'rise',dur:1.6,clip:()=>146,shake:1},n:36,hx:48,bk:1});
+/* the Glutton arches out of the ground (18 Dec): its tail end is whole in the jar, its front end runs into the jar's floor, so on the map that end dives into a heap of earth */
+const GH=MK.mound(22,9,[C.soil[0],C.soil[1],C.soil[2],C.soil[3],C.soil[4]],C.peb.slice(1,4),3,{fl:.5}),glut=boss({id:'B_glut',box:[-1,26,99,70],at:[-2,90],z:140,keep:[[10,30,90,70]],mask:(x,y)=>x>=76&&y>137+GH.top[Math.min(21,x-76)],enc:{k:'rise',dur:1.6,clip:x=>x>=76?137+GH.top[Math.min(21,x-76)]:146,shake:1},n:36,hx:48,bk:1});
 const LF=[['.aa.','abbc','.bcc','..c.'],['..a.','.abb','abcc','.cc.'],['.a..','abb.','bbcc','.cc.']];
 
 MAPS.glut={world,fore,sign,
@@ -58,5 +59,5 @@ MAPS.glut={world,fore,sign,
   /* fireflies pulsing over the burrows and the leaves */
   [[20,70,0],[60,64,1.1],[30,112,2.2],[78,92,3.3],[52,140,4.4],[6,104,5.5]].forEach(([x,y,ph],i)=>{const p=Math.sin(t*2+ph*1.7),X=Math.round(x+Math.sin(t*.5+ph)*4),Y=Math.round(y+Math.cos(t*.7+ph)*2);if(p>-.3){const f=p>.5?0:1;b.push({k:'ff'+f,x:X-1,y:Y-1,w:3,h:3,cv:sp('ff'+f,3,3,G=>{if(!f){px(G,0,1,C.fly[2]);px(G,2,1,C.fly[2]);px(G,1,0,C.fly[2]);px(G,1,2,C.fly[2]);}px(G,1,1,f?C.fly[1]:C.fly[0]);})});}});
   /* the Glutton */
-  b.push(glut.frame(t));}};
+  {const f=glut.frame(t);if(f){b.push(f);b.push({k:'ghm',x:76,y:137,w:22,h:9,cv:GH,z:146});}}}};
 })();

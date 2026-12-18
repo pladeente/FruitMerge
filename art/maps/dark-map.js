@@ -44,7 +44,8 @@ function fore(){const G=cg();bush(G,4,159,4,C.hedge,3);bush(G,92,159,4,C.hedge,2
 const sign=signs({post:C.iron,board:['#4a4048','#3a3238','#2c262a','#201a1e','#140f12'],cloth:C.cloth,
  orn:G=>{px(G,14,1,C.win[2]);px(G,14,2,C.win[2]);px(G,13,0,C.iron[0]);px(G,15,0,C.iron[0]);},
  born:G=>{px(G,16,3,C.violet[0]);px(G,17,4,C.violet[1]);px(G,16,5,C.violet[0]);}});
-const beast=boss({id:'B_dark',box:[4,37,92,45],at:[4,101],enc:{k:'fade',dur:1.8},lay:['bg','front'],n:108,hx:48,bk:1,lv:()=>({dk:0})});
+/* the Dark rises out of a pool of its own dark (18 Dec): the jar stops it on the jar's floor, and the pool hides that line */
+const DP=MK.pool(84,11,['#050508','#0a0a10','#3a2a5a'],[C.violet[0],C.violet[1],'#1a1226'],4),beast=boss({id:'B_dark',box:[0,36,98,48],at:[0,100],z:140,keep:[[20,45,80,82]],enc:{k:'fade',dur:1.8},lay:['bg','front'],n:108,hx:48,bk:1,lv:()=>({dk:0})});
 const MOTH=[['m.m','.b.'],['.m.','mbm']];
 MAPS.dark={world,fore,sign,
  fx(b,t,P,st){
@@ -61,5 +62,5 @@ MAPS.dark={world,fore,sign,
   for(let i=0;i<3;i++){const a=t*(2+i*.4)+i*2.1,x=Math.round(88+Math.cos(a)*(3+i)),y=Math.round(87+Math.sin(a*1.3)*2.5),fr=Math.floor(t*10+i)%2;b.push({k:'mo'+fr,x,y,w:3,h:2,cv:sp('mo'+fr,3,2,G=>grid(MOTH[fr],{m:C.moth[0],b:C.moth[1]},G,0,0))});}
   /* fireflies drift on closed loops over the hedges and the floor */
   [[14,46,0],[90,78,1.3],[10,90,2.6],[30,118,3.9],[20,150,5.2],[70,40,.7]].forEach(([x,y,ph],i)=>{const X=Math.round(x+Math.sin(t*.6+ph)*4),Y=Math.round(y+Math.sin(t*.9+ph*2)*2),lit=Math.sin(t*1.7+ph*3)>.2;if(lit)b.push({k:'ff'+(i%2),x:X,y:Y,w:1,h:1,cv:sp('ff'+(i%2),1,1,G=>px(G,0,0,C.fly[i%2]))});});
-  b.push(beast.frame(t));}};
+  {const f=beast.frame(t);if(f){b.push(f);b.push({k:'dpl',x:6,y:138,w:84,h:11,cv:DP,z:146});}}}};
 })();

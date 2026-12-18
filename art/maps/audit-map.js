@@ -42,7 +42,8 @@ function fore(){const G=cg();planter(G,0,160,10);return MK.cv(G);}
 const sign=signs({post:C.cab,board:C.wood,cloth:C.cloth,
  orn:G=>{rect(G,12,0,5,3,(i,j)=>j===2?C.red[1]:C.red[0]);},
  born:G=>{px(G,16,3,C.paper[0]);px(G,17,4,C.paper[1]);px(G,16,5,C.paper[0]);}});
-const aud=boss({id:'B_audit',box:[20,32,50,50],at:[43,92],lay:['bg','front'],n:27,hx:48,bk:1});
+/* the Auditor sits behind her desk (18 Dec): the jar stops her at the waist on the jar's floor, so the desk hides that line */
+const DK=MK.desk(42,C.wood,C.paper,{ink:C.ink,red:C.red[1]}),aud=boss({id:'B_audit',box:[20,32,50,52],at:[43,92],z:140,keep:[[30,36,64,82]],lay:['bg','front'],n:27,hx:48,bk:1});
 const PG=[['..h.','.bbh','bbb.','.l..'],['....','.bbh','bbbh','.l..']];
 MAPS.audit={world,fore,sign,
  fx(b,t,P,st){
@@ -55,5 +56,5 @@ MAPS.audit={world,fore,sign,
   [[78,96,0],[30,54,1.1],[90,138,2.2]].forEach(([x,y,ph],i)=>{const fr=Math.floor(t*3+ph*3)%5===0?1:0,k='pg'+fr;b.push({k,x,y,w:4,h:4,cv:sp(k,4,4,G=>grid(PG[fr],{h:C.pig[0],b:C.pig[1],l:'#c86a4a'},G,0,0))});});
   /* the cooler bubbles */
   {const u=(t*.7)%1;if(u<.6){const Y=Math.round(COOL[1]-8-u*4);b.push({k:'bb',x:COOL[0]+2,y:Y,w:1,h:1,cv:sp('bb',1,1,G=>px(G,0,0,C.paper[0]))});}}
-  b.push(aud.frame(t));}};
+  {const f=aud.frame(t);if(f)b.push(f);b.push({k:'adk',x:51,y:134,w:42,h:12,cv:DK,z:145});}}};
 })();

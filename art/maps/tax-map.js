@@ -50,7 +50,9 @@ function fore(){const G=cg();for(let x=0;x<W;x++)for(let y=158;y<H;y++)px(G,x,y,
 const sign=signs({post:C.iron,board:C.wood,cloth:C.cloth,
  orn:G=>{rect(G,12,0,3,3,(i,j)=>i===1&&j===1?C.coin[0]:C.coin[1]);px(G,13,0,C.coin[0]);},
  born:G=>{rect(G,15,3,3,3,(i,j)=>i===1&&j===1?C.coin[0]:C.coin[1]);}});
-const ato=boss({id:'B_tax',box:[48,26,52,58],at:[47,96],q:5,lay:['bg'],n:35,hx:48,bk:1}),
+/* the office's front steps (18 Dec, the user's second review): the jar cut the tower off at its floor, so three granite steps run across its foot */
+const TST=(()=>{const G=cg(36,7);ob(G);for(let k=0;k<3;k++){const x0=4-k*2,x1=31+k*2,y0=k*2+1;for(let y=y0;y<y0+2;y++)for(let x=x0;x<=x1;x++)px(G,x,y,y===y0?C.pave[1]:(x+k)%6===0?C.pave[4]:C.pave[3]);}ol(G);return MK.cv(G);})();
+const ato=boss({id:'B_tax',box:[46,24,56,62],at:[45,94],keep:[[56,40,92,80]],q:5,lay:['bg'],n:35,hx:48,bk:1}),
  man=boss({id:'B_tax',box:[6,57,24,24],at:[76,122],q:5,z:143,lay:['front'],n:26,hx:48,bk:1,key:'tx2'});
 const FORM=[['aaaa','abba','aaaa','abba'],['.aaa','abba','aaaa','bba.'],['aaaa','abb.','aaaa','.bba']];
 
@@ -70,5 +72,5 @@ MAPS.tax={world,fore,sign,
   /* the lamps flicker now and then */
   for(const[x,y,i]of[[89,43,0],[13,86,1],[7,112,2]]){const f=(Math.floor(t*9)+i*4)%23;if(f===0||f===2)b.push({k:'lf',x,y,w:3,h:4,cv:sp('lf',3,4,G=>rect(G,0,0,3,4,(a,c)=>a===1&&c>0&&c<3?C.win[3]:null))});}
   /* the ATO tower and the Taxman */
-  b.push(ato.frame(t));b.push(man.frame(t));}};
+  b.push(ato.frame(t));b.push({k:'tst',x:50,y:136,w:36,h:7,cv:TST,z:142});b.push(man.frame(t));}};
 })();

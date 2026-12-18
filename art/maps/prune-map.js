@@ -45,7 +45,7 @@ function fore(){const G=cg();tulips(G,40,159,5,2);return MK.cv(G);}
 const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{px(G,13,0,C.tulip[0][0]);px(G,13,1,C.tulip[0][1]);px(G,13,2,C.stem[0]);px(G,12,2,C.stem[0]);px(G,13,3,C.stem[0]);},
  born:G=>{px(G,15,3,C.top[0]);px(G,16,3,C.top[1]);px(G,17,4,C.top[1]);px(G,16,4,C.top[2]);px(G,15,4,C.top[1]);}});
-const pr=boss({id:'B_prune',box:[34,30,66,54],at:[30,92],enc:{k:'side',from:1,dur:1.3},lay:['bg','front'],n:47,hx:48,bk:1});
+const pr=boss({id:'B_prune',box:[40,28,68,60],keep:[[60,40,90,70]],at:[36,90],enc:{k:'side',from:1,dur:1.3},lay:['bg','front'],n:47,hx:48,bk:1});
 const CLIP=Array.from({length:7},(_,i)=>[8+i*21,.9+hs(i,1)*.8,hs(i,2)*30]);
 MAPS.prune={world,fore,sign,
  fx(b,t,P,st){

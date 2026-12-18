@@ -61,7 +61,7 @@ function fore(){const G=cg();heap(G,92,162,7);tyres(G,0,160,2);return MK.cv(G);}
 const sign=signs({post:C.iron,board:C.rust,cloth:C.cloth,
  orn:G=>{px(G,12,1,C.yel[0]);px(G,13,1,C.iron[1]);px(G,14,1,C.yel[0]);px(G,15,1,C.iron[1]);},
  born:G=>{px(G,16,3,C.iron[0]);px(G,17,4,C.iron[1]);px(G,16,5,C.iron[0]);}});
-const lod=boss({id:'B_lode',box:[12,24,64,57],at:[26,85],enc:{k:'drop',dur:1.1,shake:1},lay:['front','top'],n:61,hx:48});
+const lod=boss({id:'B_lode',box:[12,24,64,58],keep:[[30,42,62,78]],at:[26,85],enc:{k:'drop',dur:1.1,shake:1},lay:['front','top'],n:61,hx:48});
 const CROW=[['c...c','.c.c.','..d..'],['.....','ccdcc','.....']];
 /* the NO MAGNETS sign: 5 angles */
 function nomag(a){return sp('nm'+a,11,9,G=>{ob(G);const o=a-2;for(let i=0;i<9;i++){const dy=Math.round(o*(i-4)*.2);for(let j=0;j<6;j++)px(G,1+i,2+j+dy,j===0||j===5||i===0||i===8?C.red[1]:(j===2||j===3)&&i>1&&i<7&&(i+j)%2===0?C.red[0]:C.fridge[0]);}px(G,5,0,C.iron[1]);px(G,5,1,C.iron[2]);ol(G);});}

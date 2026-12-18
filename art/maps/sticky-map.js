@@ -49,7 +49,7 @@ function fore(){const G=cg();ob(G);for(let i=-7;i<=7;i++){px(G,70+i,141,C.syr[i%
 const sign=signs({post:C.bark,board:C.wood,cloth:C.cloth,
  orn:G=>{for(const[i,j]of[[13,0],[12,1],[13,1],[14,1],[11,2],[13,2],[15,2],[13,3]])px(G,i,j,j===1&&i===13?C.maple[1]:C.maple[2]);},
  born:G=>{rect(G,15,4,3,4,(i,j)=>j===0?C.tin[1]:C.syr[i===0?1:2]);}});
-const imp=boss({id:'B_sticky',box:[11,27,39,54],at:[48,88],lay:['bg','front','top'],n:111,hx:48,bk:1});
+const imp=boss({id:'B_sticky',box:[5,24,46,60],keep:[[18,35,40,75]],at:[42,85],lay:['bg','front','top'],n:111,hx:48,bk:1});
 const LF=[['a.a.','bab.','.bb.','..c.'],['.a..','abab','.bb.','.c..'],['..a.','.bab','abb.','c...']];
 
 MAPS.sticky={world,fore,sign,

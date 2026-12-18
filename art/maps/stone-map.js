@@ -39,7 +39,8 @@ function fore(){const G=cg();rubble(G,90,160,3);return MK.cv(G);}
 const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{px(G,12,1,C.iron[0]);px(G,13,0,C.iron[0]);px(G,14,1,C.iron[1]);px(G,13,1,C.iron[1]);px(G,13,2,C.wood[1]);px(G,13,3,C.wood[2]);},
  born:G=>{for(let i=-1;i<=1;i++)px(G,16+i,4,C.block[1]);px(G,16,3,C.block[0]);}});
-const miner=boss({id:'B_stone',box:[68,30,30,52],at:[53,90],lay:['bg'],n:29,hx:48,bk:1});
+/* the miner stands on a heap of his own rubble (18 Dec, the user's second review): his jar hill is cut away along his boots, and the heap hides where the jar's floor ran */
+const SMX=54,SMY=133,SM=MK.mound(30,9,C.g1,C.block.slice(1,4),4,{fl:.35}),miner=boss({id:'B_stone',box:[60,24,40,54],at:[45,84],cut:(X,Y)=>Y>75.5||(X<70.5&&Y>70),keep:[[64,28,98,77]],mask:(x,y)=>x>=SMX&&x<SMX+30&&y>SMY+SM.top[x-SMX]+1,lay:['bg'],n:29,hx:48,bk:1});
 MAPS.stone={world,fore,sign,
  fx(b,t,P,st){
   clouds(b,t,[[2,6,.3,20],[1,14,.2,70]],C.cloud,sp,'scl');
@@ -52,5 +53,5 @@ MAPS.stone={world,fore,sign,
   [[92,52],[14,80],[62,96],[16,43]].forEach(([x,y],i)=>{const u=(t/3+i*.27)%1;if(u<.5){const f=Math.floor(u*8),r=1+f*.5;b.push({k:'dp'+f,x:x-3,y:y-3-f,w:7,h:5,cv:sp('dp'+f,7,5,G=>{for(let j=0;j<5;j++)for(let i2=0;i2<7;i2++){const d=Math.hypot(i2-3,(j-2)*1.3);if(d<r&&by(i2,j)>f/5)px(G,i2,j,C.dust[f>2?1:0]);}})});}});
   /* the lanterns glow */
   for(const[x,y]of[[8,52],[88,100]]){const f=Math.floor(t*4+x)%2;b.push({k:'lg'+f,x:x+1,y:y-11,w:3,h:4,cv:sp('lg'+f,3,4,G=>{px(G,1,1,f?C.lamp[0]:C.lamp[1]);px(G,1,2,C.lamp[0]);})});}
-  b.push(miner.frame(t));}};
+  b.push(miner.frame(t));b.push({k:'smd',x:SMX,y:SMY,w:30,h:9,cv:SM,z:140});}};
 })();

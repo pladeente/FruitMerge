@@ -45,7 +45,7 @@ function fore(){const G=cg();ob(G);for(let x=57;x<W;x++){const top=Math.round(15
 const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{for(let j=0;j<5;j++){const w=j<2?2-j:j-2;for(let i=-w;i<=w;i++)px(G,13+i,j,j===0||j===4?C.wood[2]:C.brass[1]);}},
  born:G=>{for(let j=0;j<5;j++){const w=j<2?2-j:j-2;for(let i=-w;i<=w;i++)px(G,16+i,4+j,j===0||j===4?C.wood[2]:C.brass[1]);}}});
-const hg=boss({id:'B_hour',box:[10,4,82,78],at:[41,94],enc:{k:'drop',dur:1.1,shake:1},q:6,lay:['bg'],n:71,hx:48,bk:1});
+const hg=boss({id:'B_hour',box:[2,2,96,86],keep:[[30,20,70,75]],at:[16,92],z:146,enc:{k:'drop',dur:1.1,shake:1},q:6,lay:['bg'],n:71,hx:48,bk:1});
 const VUL=[['k.....k','kk...kk','.kkkkk.','...k...'],['.......','kkk.kkk','..kkk..','...k...']];
 const TW=[['.aba.','abcba','bcacb','abcba','.aba.'],['.bab.','bacab','acbca','bacab','.bab.']];
 

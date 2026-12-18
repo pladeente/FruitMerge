@@ -41,7 +41,7 @@ function world(){const G=cg();sky(G,C.sky,{lx:16,ly:10,lr:16,la:2.5});stars(G,18
  ob(G);ball(G,16,96,6,2.6,C.blk);for(let i=-4;i<=4;i++)px(G,16+i,95,'#0c0c10');ol(G);ob(G);rect(G,10,85,1,10,C.wood[2]);rect(G,21,85,1,10,C.wood[2]);rect(G,10,85,12,1,C.wood[1]);rope(G,[[16,86,.5],[16,91,.5]],C.iron);ol(G);
  for(let k=0;k<6;k++){px(G,44+k,99-(k%2),C.iron[k%2]);px(G,45+k,100,C.iron[1]);}
  /* the floor: the vault, torches by it, skulls and a dropped key ring */
- vault(G);torch(G,49,150);
+ vault(G);torch(G,30,152);
  for(const[x,y]of[[14,146],[40,156]]){ob(G);ball(G,x,y,2,1.7,['#f0eadc','#d8d0c0','#b0a898','#888070','#605848']);ol(G);px(G,x-1,y,'#1a1a1a');px(G,x+1,y,'#1a1a1a');}
  ob(G);for(let a=0;a<6.28;a+=.4)px(G,30+Math.round(Math.cos(a)*2),126+Math.round(Math.sin(a)*1.5),C.brass[2]);ol(G);for(const[dx,dy]of[[3,0],[4,0],[5,0],[5,1]])px(G,30+dx,126+dy,C.brass[1]);
  tufts(G,8,128,C.moss.concat(C.moss[1]),2);tufts(G,30,150,C.moss.concat(C.moss[1]),2);
@@ -59,7 +59,7 @@ MAPS.lock={world,fore,sign,
   clouds(b,t,[[2,6,.35,0],[0,16,-.25,60]],C.cloud,sp,'lcl');
   /* the far keep's windows go dark and light */
   /* torch flames */
-  [[38,48],[58,96],[88,82],[49,150]].forEach(([x,y],i)=>{const f=(Math.floor(t*8)+i*2)%3;b.push({k:'fl'+f,x:x-1,y:y-14,w:3,h:4,cv:sp('fl'+f,3,4,G=>grid(FL[f],{a:C.fire[1],b:C.fire[2],c:C.fire[3]},G,0,0))});});
+  [[38,48],[58,96],[88,82],[30,152]].forEach(([x,y],i)=>{const f=(Math.floor(t*8)+i*2)%3;b.push({k:'fl'+f,x:x-1,y:y-14,w:3,h:4,cv:sp('fl'+f,3,4,G=>grid(FL[f],{a:C.fire[1],b:C.fire[2],c:C.fire[3]},G,0,0))});});
   /* bats flitting across */
   [[24,.9,0],[40,-1.2,50],[70,1.4,90]].forEach(([y,v,ph],i)=>{const x=drift(t,v*6,5,ph),yy=Math.round(y+Math.sin(t*3+i)*2),fr=Math.floor(t*8+i)%3;b.push({k:'bt'+fr,x,y:yy,w:5,h:3,cv:sp('bt'+fr,5,3,G=>grid(BAT[fr],{k:'#0c0c12'},G,0,0))});});
   /* the cage swings a little on whole cycles */

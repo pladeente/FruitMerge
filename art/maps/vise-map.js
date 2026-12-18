@@ -41,7 +41,8 @@ function fore(){const G=cg();rock(G,46,160,6,3,C.stone);return MK.cv(G);}
 const sign=signs({post:C.plank,board:['#a07a52','#866440','#6a4e30','#503a22','#36261a'],cloth:C.cloth,
  orn:G=>{rect(G,12,1,2,2,C.stone[1]);rect(G,15,1,2,2,C.stone[3]);px(G,14,1,C.door[1]);},
  born:G=>{px(G,16,3,C.sun[0]);px(G,17,4,C.sun[1]);px(G,16,5,C.sun[0]);}});
-const jaws=boss({id:'B_vise',box:[-2,20,100,62],at:[-2,98],lay:['bg'],n:24,hx:48,bk:1});
+/* the two colossi rise out of the canyon floor on either side of the stop (18 Dec, the user's second review): whole heads, their cliffs running on off the bottom of the map */
+const jaws=boss({id:'B_vise',box:[-40,0,180,110],at:[-3,102],q:7,enc:{k:'rise',dur:1.8,shake:1,clip:()=>160},lay:['bg'],n:24,hx:48,bk:1});
 const CON=[['c.....c','cc...cc','.ccwcc.','...c...'],['.......','ccccccc','.c.w.c.','...c...']];
 MAPS.vise={world,fore,sign,
  fx(b,t,P,st){

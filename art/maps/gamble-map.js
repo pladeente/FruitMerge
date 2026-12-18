@@ -52,7 +52,9 @@ function fore(){const G=cg();card(G,40,154,0,1);chips(G,52,158,2,C.chip.w);retur
 const sign=signs({post:C.wood,board:C.wood.concat(C.gold[4]),cloth:C.cloth,
  orn:G=>{px(G,13,0,C.red[1]);px(G,12,1,C.red[1]);px(G,13,1,C.red[0]);px(G,14,1,C.red[1]);px(G,13,2,C.red[2]);},
  born:G=>{for(let i=-1;i<=1;i++)px(G,16+i,4,C.gold[1]);px(G,16,3,C.gold[0]);px(G,16,5,C.gold[2]);}});
-const gam=boss({id:'B_gamble',box:[-10,13,106,69],at:[11,90],enc:{k:'drop',dur:1.1,shake:1},q:5,lay:['bg','front'],n:24,hx:48,bk:1});
+/* the Gambler breaks up through the felt (18 Dec, the user's review: a slot machine has no business falling from the sky). The jar stands it on the jar's floor, so its foot is a straight line:
+   on the map that line stays sunk in the heap of earth it has broken out of. Its left arm is drawn whole (the jar reaches 16 cells left of the jar) */
+const GY=146,GM=MK.mound(84,14,[C.g1[0],C.wood[1],C.wood[2],C.wood[3],C.wood[4]],['#b8b0a0','#7e786e','#4e4a44'],5,{fl:.3}),gam=boss({id:'B_gamble',box:[-17,13,114,72],at:[2,95],z:140,mask:(x,y)=>x>=7&&x<91&&y>GY-12+GM.top[x-7]+1,enc:{k:'rise',dur:1.5,shake:1,clip:x=>x>=7&&x<91?GY-12+GM.top[x-7]+1:GY+6},keep:[[10,30,80,80]],q:5,lay:['bg','front'],n:24,hx:48,bk:1});
 /* bulb rows: [x, y, length, vertical] */
 const BULB=[[65,33,24,0],[65,33,20,1],[88,33,20,1],[3,32,16,0]];
 MAPS.gamble={world,fore,sign,
@@ -70,5 +72,5 @@ MAPS.gamble={world,fore,sign,
   const rp=Math.floor(t*6)%8;b.push({k:'rr'+rp,x:71,y:83,w:10,h:5,cv:sp('rr'+rp,10,5,G=>{for(let a=0;a<16;a++){const u=a/16*Math.PI*2+rp/8*Math.PI*2/2,X=Math.round(5+Math.cos(u)*4.4),Y=Math.round(2+Math.sin(u)*2);px(G,X,Y,a%2?C.red[1]:C.ink[1]);}px(G,5,2,C.gold[1]);})});
   /* glints hop across the chip stacks and dice */
   [[59,44],[93,54],[67,90],[13,120],[7,120],[30,47],[24,73]].forEach(([x,y],i)=>{const u=(t*.7+i*.37)%1;if(u<.12)b.push({k:'gl'+(u<.06?0:1),x:x-1,y:y-1,w:3,h:3,cv:sp('gl'+(u<.06?0:1),3,3,G=>{px(G,1,1,'#ffffff');if(u<.06){px(G,0,1,C.gold[0]);px(G,2,1,C.gold[0]);px(G,1,0,C.gold[0]);px(G,1,2,C.gold[0]);}})});});
-  b.push(gam.frame(t));}};
+  {const f=gam.frame(t);if(f){b.push(f);b.push({k:'gmd',x:7,y:GY-12,w:84,h:14,cv:GM,z:146});}MK.burst(b,MK.ST.ea,10,GY-6,76,[C.wood[2],C.wood[3],C.g1[1],'#a8a090'],146.2,{n:26});}}};
 })();

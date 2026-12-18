@@ -47,7 +47,8 @@ function fore(){const G=cg();urn(G,4,159);urn(G,92,159);return MK.cv(G);}
 const sign=signs({post:C.brass,board:['#8a5a3a','#704630','#563424','#3e2418','#28160e'],cloth:C.cloth,
  orn:G=>{px(G,14,0,C.gem[0]);px(G,13,1,C.gem[1]);px(G,14,1,C.gem[0]);px(G,15,1,C.gem[2]);px(G,14,2,C.gem[2]);},
  born:G=>{px(G,16,3,C.gold[0]);px(G,17,4,C.gold[1]);px(G,16,5,C.gold[0]);}});
-const col=boss({id:'B_collect',box:[12,20,84,62],at:[18,92],q:5,enc:{k:'fade',dur:1.8},lay:['bg','front'],n:34,hx:48,bk:1});
+/* the Collector floats in a bank of mist (18 Dec): the jar stops his robe on the jar's floor, the mist hides that line, and his lantern and cage are drawn whole */
+const CB=MK.bank(80,12,['#c8b8d8','#9a88b0','#6e5e88'],6),col=boss({id:'B_collect',box:[-12,18,110,94],at:[6,89],q:5,z:139,keep:[[20,30,80,80]],enc:{k:'fade',dur:1.8},lay:['bg','front'],n:34,hx:48,bk:1});
 const SW=[['s...s','.sws.','..s..'],['.....','sswss','.....']];
 MAPS.collect={world,fore,sign,
  fx(b,t,P,st){
@@ -61,5 +62,5 @@ MAPS.collect={world,fore,sign,
   for(let i=0;i<10;i++){const cx=10+hs(i,1)*76,cy=[40,82,122][i%3]+hs(i,2)*12,a=t*(.4+hs(i,3)*.4)+i,x=Math.round(cx+Math.cos(a)*4),y=Math.round(cy+Math.sin(a*1.3)*3);if(Math.sin(t*.9+i)>-.3)b.push({k:'dm'+(i%2),x,y,w:1,h:1,cv:sp('dm'+(i%2),1,1,G=>px(G,0,0,C.dust[i%2]))});}
   /* a moth worries the display case glass */
   {const a=t*2.4,x=Math.round(CASE[0]+5+Math.cos(a)*6),y=Math.round(CASE[1]-9+Math.sin(a*2)*3),fr=Math.floor(t*10)%2;b.push({k:'mt'+fr,x,y,w:3,h:2,cv:sp('mt'+fr,3,2,G=>grid(fr?['.m.','mbm']:['m.m','.b.'],{m:C.moth[0],b:C.moth[1]},G,0,0))});}
-  b.push(col.frame(t));}};
+  {const f=col.frame(t);if(f){b.push(f);b.push({k:'cbk',x:10,y:133,w:80,h:12,cv:CB,z:141,bk:1});}}}};
 })();

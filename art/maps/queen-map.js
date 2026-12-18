@@ -17,10 +17,12 @@ function tree(G,x,y,h,r){ob(G);rope(G,[[x,y,1.6],[x-1,y-h*.4,1.2],[x+1,y-h*.75,1
 /* a drift of fallen leaves */
 function leaves(G,x,y,w){for(let i=0;i<w;i++)for(let j=0;j<2;j++)if(hs(x+i,y+j)>.45&&mpd(x+i,y+j)>2.6)px(G,x+i,y+j,C.leaf[(i+j*2)%4]);}
 /* the Queen's trunk and roots under her face, and her branch arms reaching out along the floor */
-function queenTree(G){ob(G);for(let y=136;y<H;y++){const u=(y-136)/24,w=Math.round(9+u*u*16);for(let i=-w;i<=w;i++){const X=48+i;if(X<0||X>=W)continue;const e=Math.abs(i)/w;px(G,X,y,e>.9?C.bark[3]:(i+Math.floor(y/3))%7===0?C.bark[3]:i<-w*.3?C.bark[1]:i>w*.4?C.bark[3]:C.bark[2]);}}ol(G);
- ob(G);rope(G,[[40,140,2.4],[26,136,1.8],[12,128,1.2],[4,118,.8],[2,112,.5]],C.bark);rope(G,[[56,140,2.4],[70,136,1.8],[84,128,1.2],[92,118,.8],[94,112,.5]],C.bark);ol(G);
- ob(G);[[2,110],[94,110],[14,124],[82,124]].forEach(([x,y])=>ball(G,x,y,4,3,[C.crown[0],C.crown[1],C.crown[2],C.crown[3]]));ol(G);
- for(const[x,y]of[[4,112],[92,112],[14,126],[80,125]]){px(G,x,y,C.apple[0]);px(G,x+1,y,C.apple[1]);px(G,x,y-1,C.apple[2]);}}
+/* her trunk stands on the ground behind the boss stop (18 Dec, the user's second review: it used to run on to the map's foot, so it hid the player standing on it); its roots flare out on the floor */
+function queenTree(G){ob(G);for(let y=122;y<=143;y++){const u=(y-122)/21,w=Math.round(6+u*u*u*11);for(let i=-w;i<=w;i++){const X=48+i;const e=Math.abs(i)/w;px(G,X,y,e>.9?C.bark[3]:(i+Math.floor(y/3))%7===0?C.bark[3]:i<-w*.3?C.bark[1]:i>w*.4?C.bark[3]:C.bark[2]);}}
+ for(const[x0,d]of[[38,-1],[58,1],[44,-1],[52,1]])rope(G,[[x0,142,1.1],[x0+d*5,144,.7],[x0+d*9,145,.4]],C.bark);ol(G);
+ ob(G);rope(G,[[42,130,2.2],[28,126,1.7],[14,118,1.2],[5,108,.8],[2,102,.5]],C.bark);rope(G,[[54,130,2.2],[68,126,1.7],[82,118,1.2],[91,108,.8],[94,102,.5]],C.bark);ol(G);
+ ob(G);[[3,100],[93,100],[15,114],[81,114]].forEach(([x,y])=>ball(G,x,y,4,3,[C.crown[0],C.crown[1],C.crown[2],C.crown[3]]));ol(G);
+ for(const[x,y]of[[5,102],[91,102],[15,116],[79,115]]){px(G,x,y,C.apple[0]);px(G,x+1,y,C.apple[1]);px(G,x,y-1,C.apple[2]);}}
 const LANT=[[30,30],[72,38],[18,72],[90,74]];
 function world(){const G=cg();sky(G,C.sky,{pw:1.1,lx:48,ly:30,lr:44,la:1.4});
  ridge(G,x=>4+vn(x/5,2)*5+(hs(Math.floor(x/4),1)>.7?2:0),C.far,{lit:1});
@@ -40,7 +42,8 @@ function fore(){const G=cg();leaves(G,0,158,20);leaves(G,76,158,20);return MK.cv
 const sign=signs({post:C.bark,board:['#a07a52','#866440','#6a4e30','#503a22','#36261a'],cloth:C.cloth,
  orn:G=>{px(G,14,1,C.apple[0]);px(G,15,1,C.apple[1]);px(G,14,0,C.apple[2]);px(G,15,0,C.crown[0]);},
  born:G=>{px(G,16,3,C.leaf[1]);px(G,17,4,C.leaf[0]);px(G,16,5,C.leaf[3]);}});
-const qn=boss({id:'B_queen',box:[18,0,60,40],at:[36,106],enc:{k:'drop',dur:1.4},lay:['bg0'],n:24,hx:48,bk:1});
+/* her hood of leaves is cut from the jar's canopy along a ragged leafy line, her blossom crown kept whole (18 Dec, the user's second review: the jar's top edge cut her flat) */
+const qn=boss({id:'B_queen',box:[26,-24,54,58],at:[21,70],cut:(X,Y)=>{const u=(X-52.5)/24,v=(Y-6)/27;return u*u+v*v>1+(hs(X,Y)-.5)*.3;},enc:{k:'drop',dur:1.4},lay:['bg0'],n:24,hx:48,bk:1});
 const ROB=[['.bb.','brrb','.rr.','..k.'],['.bb.','brr.','.rrb','..k.']];
 MAPS.queen={world,fore,sign,
  fx(b,t,P,st){

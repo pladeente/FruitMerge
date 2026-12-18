@@ -45,7 +45,8 @@ function fore(){const G=cg();rock(G,4,159,5,3,C.stone,'#3e6a4a');return MK.cv(G)
 const sign=signs({post:C.plank,board:C.plank,cloth:C.cloth,
  orn:G=>{for(let i=0;i<4;i++)px(G,12+i,1+(i%2),C.foam[i%2]);},
  born:G=>{px(G,16,3,C.foam[0]);px(G,17,4,C.foam[1]);px(G,16,5,C.foam[0]);}});
-const ser=boss({id:'B_tide',box:[16,34,82,48],at:[22,103],q:5,enc:{k:'rise',dur:1.8,clip:()=>142},lay:['back','front'],n:83,hx:48,bk:1});
+/* the serpent rises out of a swell of its own sea (18 Dec): keep only its coils (the jar's moon and water line drop away), and the swell hides where the jar cut it */
+const TP=MK.pool(80,13,[C.sea[2],C.sea[1],C.foam[2]],[C.foam[0],C.foam[1],C.sea[3]],5),ser=boss({id:'B_tide',box:[16,34,82,48],at:[22,103],q:5,keep:[[30,58,98,81]],cut:(X,Y)=>Y>79,enc:{k:'rise',dur:1.8,clip:()=>141},lay:['back','front'],n:83,hx:48,bk:1});
 /* the sea on the floor, 16 cached frames: the tide line swells and falls and the surf rolls in */
 const SEA=[],WY=112;
 function seaF(k){if(SEA[k])return SEA[k];const L=Math.sin(k/16*Math.PI*2),G=cg(W,H-WY);
@@ -69,5 +70,5 @@ MAPS.tide={world,fore,sign,
   RN.forEach(([x0,v,s],i)=>{const span=H+10,u=(t*v+s*span)%span,y=Math.round(u-6),x=Math.round(((x0-u*.25)%(W+20)+W+20)%(W+20))-10,k='tr'+(i%2);b.push({k,x,y,w:1,h:3,cv:sp(k,1,3,G=>{px(G,0,0,C.rain[i%2]);px(G,0,1,C.rain[i%2]);px(G,0,2,C.rain[1]);})});});
   /* gulls wheel across and wrap */
   [[5,20,0],[4,38,50],[6,70,25]].forEach(([v,y,ph],i)=>{const x=drift(t,v,5,ph),fr=Math.floor(t*4+i)%3,Y=Math.round(y+Math.sin(t*.8+i*2)*3);b.push({k:'gu'+fr,x,y:Y,w:5,h:3,cv:sp('gu'+fr,5,3,G=>grid(GULL[fr],{g:C.gull[0],d:C.gull[1]},G,0,0))});});
-  b.push(ser.frame(t));}};
+  {const f=ser.frame(t);if(f){b.push(f);b.push({k:"tpl",x:19,y:134,w:80,h:13,cv:TP,z:146});}}}};
 })();

@@ -42,7 +42,8 @@ function fore(){const G=cg();drum(G,0,159,C.rust);return MK.cv(G);}
 const sign=signs({post:C.steel,board:['#6a6a5e','#56564c','#42423a','#30302a','#1e1e1a'],cloth:C.cloth,
  orn:G=>{px(G,14,0,C.oil[2]);px(G,13,1,C.oil[1]);px(G,14,1,C.oil[0]);px(G,15,1,C.oil[1]);px(G,14,2,C.oil[0]);px(G,13,1,C.sheen[1]);},
  born:G=>{px(G,16,3,C.haz[0]);px(G,17,4,C.haz[0]);px(G,16,5,C.haz[0]);}});
-const blob=boss({id:'B_slick',box:[36,28,54,54],at:[41,88],lay:['bg','back'],n:144,hx:48,bk:1});
+/* the Slick wells up out of a pool of oil (18 Dec): the jar runs it on below the jar's floor, and the pool hides where it stops */
+const SP=MK.pool(46,9,[C.oil[0],C.oil[1],C.sheen[1]],[C.sheen[0],C.oil[2],C.oil[1]],2),blob=boss({id:'B_slick',box:[34,26,56,80],at:[41,84],q:5,z:140,keep:[[44,30,84,90]],mask:(x,y)=>x>=41&&x<87&&y>143,lay:['bg','back'],n:144,hx:48,bk:1});
 MAPS.slick={world,fore,sign,
  fx(b,t,P,st){
   /* the flare: a glow and a 4-frame flame at the top of the stack */
@@ -55,5 +56,5 @@ MAPS.slick={world,fore,sign,
   /* drips from the pipeline and rings on the pools */
   [[70,43,30,46],[14,81,12,98]].forEach(([x,y,px2,py],i)=>{const u=(t*.5+i*.37)%1,yy=Math.round(y+u*u*10);if(u<.75)b.push({k:'dr',x,y:yy,w:1,h:2,cv:sp('dr',1,2,G=>{px(G,0,0,C.oil[2]);px(G,0,1,C.oil[0]);})});});
   POOLS.forEach(([x,y,rx],i)=>{const u=(t*.4+i*.29)%1,r=Math.round(1+u*(rx-1)),k='rg'+r;if(u<.85)b.push({k,x:x-r,y:y-1,w:2*r+1,h:3,cv:sp(k,2*r+1,3,G=>{for(let a=0;a<=2*r;a+=2){const e=a===0||a===2*r;px(G,a,e?1:0,C.sheen[(a>>1)%2]);if(!e)px(G,a,2,C.sheen[1-(a>>1)%2]);}})});});
-  b.push(blob.frame(t));}};
+  {const f=blob.frame(t);if(f){b.push(f);b.push({k:'spl',x:41,y:138,w:46,h:9,cv:SP,z:146});}}}};
 })();

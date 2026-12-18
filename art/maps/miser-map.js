@@ -48,10 +48,34 @@ function fore(){const G=cg();heap(G,46,160,8,3);goblet(G,58,159);return MK.cv(G)
 const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{px(G,13,1,C.gold[1]);px(G,12,1,C.gold[2]);px(G,14,1,C.gold[2]);px(G,13,0,C.gold[0]);px(G,13,2,C.gold[3]);},
  born:G=>{for(const i of[-2,0,2])px(G,16+i,3,C.gold[0]);for(let i=-2;i<=2;i++)px(G,16+i,4,C.gold[1]);}});
-const mis=boss({id:'B_miser',box:[20,30,56,52],at:[40,90],lay:['bg','front'],n:46,hx:48,bk:1});
+/* The Miser does not sit on the open floor any more (18 Dec, second pass): his hoard is in a cave behind the boss stop. While you walk, only his eyes glint in its dark mouth.
+   At the stop he looms out of the dark (crown to chest; below that the cave's black swallows him in a dither, so nothing is cut), and four of his goblins
+   run out, hoist you over their heads and carry you inside. The fight starts in his cave. */
+const CVX=68,CVW=58,CVH=42,CMW=46,CMH=30,CVY=147-CVH+1,CV=MK.cave(CVW,CVH,CMW,CMH,C.stone,['#060404','#120c0a'],7);
+const inMouth=(x,y)=>{const u=(x-CVX)/(CMW/2),v=(y-147)/CMH;return u*u+v*v<=1;};
+const mis=boss({id:'B_miser',box:[22,31,54,32],q:5,at:[CVX-22,CVY+CVH-CMH+1],lay:['bg','front'],n:46,hx:48,z:146.05,
+ mask:(x,y)=>!inMouth(x,y)||by(x,y)<Math.max(0,Math.min(1,(y-139)/8)),enc:{k:'fade',dur:.9}});
+/* a goblin of his: 9 wide, two running frames and one with its arms up under a load */
+const GOB=[['.a.....a.','.aGGGGGa.','aGGGGGGGa','..GyGyG..','..GGGGG..','..GwwwG..','.PPPPPPP.','..PPPPP..','..f...f..'],
+ ['.a.....a.','.aGGGGGa.','aGGGGGGGa','..GyGyG..','..GGGGG..','..GwwwG..','.PPPPPPP.','..PPPPP..','...f.f...'],
+ ['Ga.....aG','GaGGGGGaG','GGGGGGGGG','..GyGyG..','..GGGGG..','..GwwwG..','.PPPPPPP.','..PPPPP..','..f...f..']];
+const gob=(f,d)=>sp('gob'+f+d,9,9,G=>{ob(G);grid(GOB[f].map(r=>d<0?r.split('').reverse().join(''):r),{a:'#4e8a26',G:'#78b83c',y:'#ffe066',w:'#f0e8d0',P:'#5a3a7a',f:'#3a2a20'},G,0,0);ol(G);});
+const PSX=46,GT=[[-8,1],[-4,-1],[3,-1],[7,1]],lerp=(a,b,u)=>a+(b-a)*Math.max(0,Math.min(1,u));
+/* the goblins' run (0.9 to 1.6 s), the lift (to 2 s), the carry into the mouth (to 3.1 s); the player is hidden after */
+function plMiser(ea){if(ea<1.6)return null;if(ea>=3.1)return{hide:1};const up=Math.round(lerp(0,-5,(ea-1.6)/.4)),c=(ea-2)/1.1;return{dx:Math.round(lerp(0,CVX-PSX,c)),dy:up+Math.round(lerp(0,-7,c))};}
+function goblins(b,ea){if(ea<.9||ea>=3.1)return;const c=(ea-2)/1.1;
+ GT.forEach(([ox,oy],i)=>{const run=(ea-.9-i*.06)/.7;if(run<0)return;const x0=CVX-4+i*2,y0=144,x1=PSX+ox,y1=147+oy;
+  let x=Math.round(lerp(x0,x1,run)+lerp(0,CVX-PSX,c)),y=Math.round(lerp(y0,y1,run)+lerp(0,-7,c)),f=run<1?(Math.floor(ea*10)%2):ea<1.6?0:2;if(f===2)y+=Math.round(lerp(0,-1,(ea-1.6)/.4));
+  const d=run<1?(x1<x0?-1:1):1,o={k:'gob'+f+d,x:x-4,y:y-8,w:9,h:9,cv:gob(f,d),z:oy>0?147.7:146.3};
+  if(c>.55){const v=Math.min(1,(c-.55)/.45),kk='gobf'+f+d+'|'+Math.round(v*8);o.k=kk;o.cv=sp(kk,9,9,G=>{const src=gob(f,d).getContext('2d').getImageData(0,0,9,9).data;for(let j=0;j<9;j++)for(let a=0;a<9;a++){const q=(j*9+a)*4;if(!src[q+3]||by(a+3,j+5)<v)continue;px(G,a,j,'#'+[0,1,2].map(n=>src[q+n].toString(16).padStart(2,'0')).join(''));}});}
+  b.push(o);});}
 const TOR=[[72,44],[10,44],[40,78],[86,80]],DRIP=[[4+Math.floor(2*8.6+hs(2,7)*5),12],[4+Math.floor(6*8.6+hs(6,7)*5),12],[4+Math.floor(9*8.6+hs(9,7)*5),12]];
-MAPS.miser={world,fore,sign,
- fx(b,t,P,st){
+MAPS.miser={world,fore,sign,pl:plMiser,
+ fx(b,t,P,st){const ea=MK.ST.ea;
+  b.push({k:'mcave',x:CVX-(CVW-1)/2,y:CVY,w:CVW,h:CVH,cv:CV,z:146});
+  /* before the stop: two eyes in the dark that blink every 5 s */
+  if(!(ea>=0)&&(t%5)>.25)for(const ex of[-7,5])b.push({k:'meye',x:CVX+ex,y:CVY+21,w:3,h:2,cv:sp('meye',3,2,G=>{px(G,0,0,'#d8a828');px(G,1,0,'#ffe066');px(G,2,0,'#ffe066');px(G,1,1,'#a87412');px(G,2,1,'#d8a828');}),z:146.1});
+  if(ea>=0)goblins(b,ea);
   /* torch glow and flames, each on its own 3-frame cycle */
   TOR.forEach(([x,y],i)=>{const f=(Math.floor(t*8)+i)%3;b.push({k:'tg',x:x-5,y:y-17,w:11,h:11,bk:1,cv:sp('tg',11,11,G=>{for(let j=0;j<11;j++)for(let a=0;a<11;a++){const d=Math.hypot(a-5,j-5);if(d<5.5&&by(a,j)<(5.5-d)/5.5*.55)px(G,a,j,C.glow[0]);}})});
    b.push({k:'fl'+f,x:x-2,y:y-16,w:5,h:5,cv:sp('fl'+f,5,5,G=>grid(FLM[f],{a:C.fire[3],b:C.fire[2],c:C.fire[1],d:C.fire[0]},G,0,0))});});
@@ -59,5 +83,5 @@ MAPS.miser={world,fore,sign,
   DRIP.forEach(([x,y0],i)=>{const u=(t/2.5+i*.37)%1,y=Math.round(y0+u*u*40);if(u<.8&&y<mT(x)-1)b.push({k:'dr',x,y,w:1,h:2,cv:sp('dr',1,2,G=>{px(G,0,0,C.drip[1]);px(G,0,1,C.drip[0]);})});});
   /* glints hop across the gold */
   [[78,48],[84,50],[66,47],[74,89],[86,90],[12,121],[16,49],[46,157],[70,92]].forEach(([x,y],i)=>{const u=(t*.6+i*.29)%1;if(u<.14){const f=u<.07?0:1;b.push({k:'gx'+f,x:x-1,y:y-1,w:3,h:3,cv:sp('gx'+f,3,3,G=>{px(G,1,1,'#ffffff');if(!f){px(G,0,1,C.gold[0]);px(G,2,1,C.gold[0]);px(G,1,0,C.gold[0]);px(G,1,2,C.gold[0]);}})});}});
-  b.push(mis.frame(t));}};
+  if(ea>=0)b.push(mis.frame(t));}};
 })();

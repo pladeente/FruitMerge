@@ -51,7 +51,13 @@ function fore(){const G=cg();crate(G,0,159,C.wood);bin(G,90,159);return MK.cv(G)
 const sign=signs({post:C.iron,board:C.wood,cloth:C.cloth,
  orn:G=>{px(G,13,1,C.gold[0]);px(G,14,1,C.gold[0]);px(G,15,1,C.gold[1]);px(G,13,2,C.gold[1]);px(G,14,2,C.gold[0]);px(G,15,2,C.gold[1]);},
  born:G=>{px(G,16,3,C.gold[0]);px(G,17,4,C.gold[1]);px(G,16,5,C.gold[0]);}});
-const thief=boss({id:'B_thief',box:[28,8,70,74],at:[24,72],enc:{k:'fade',dur:1.6},lay:['bg','front'],n:108,hx:48,bk:1});
+/* the Den's doorstep (18 Dec, the user's second review): the jar cut the tenement off at its floor, so a kerb of cobbles with bin bags,
+   a dented bin and loose newspapers sits along its foot; the thief is kept whole beside it and the jar's stars drop away */
+const DS=(()=>{const G=cg(58,10);ob(G);for(let x=0;x<58;x++){const t=6+Math.round(Math.sin(x*.9)*.6+(hs(x,3)>.6?-1:0));for(let y=t;y<10;y++)px(G,x,y,(x+(y>>1)*2)%5===0?C.g1[4]:y===t?C.g1[0]:C.g1[1+((x>>2)+y)%2]);}
+ const BG=['#4a5068','#363c52','#262a3c','#1a1d2a','#10121a'];[[22,6,3.5,3],[41,5,4.5,3.5],[48,6,3,2.6],[54,6,3,2.6],[27,7,2.5,2]].forEach(([x,y,rx,ry])=>ball(G,x,y,rx,ry,BG));
+ for(let y=1;y<9;y++)for(let x=31;x<37;x++)px(G,x,y,x===31?C.bin[0]:x===36?C.bin[3]:(y%3===0?C.bin[2]:C.bin[1]));for(let x=30;x<38;x++)px(G,x,0,C.bin[0]);
+ [[8,8],[15,9],[45,8],[3,9]].forEach(([x,y])=>{px(G,x,y,C.paper[0]);px(G,x+1,y,C.paper[1]);});ol(G);return MK.cv(G);})();
+const thief=boss({id:'B_thief',box:[14,8,84,76],at:[10,72],keep:[[40,20,98,82],[14,48,32,82]],z:146,enc:{k:'fade',dur:1.6},lay:['bg','front'],n:108,hx:48,bk:1});
 /* the cat on the wall top: sitting, tail swishing on a whole cycle */
 const CAT=[['..k.k..','..kkk..','..kak..','...k...','..kkk..','.kkkkk.'],['k.k.k..','k.kkk..','k.kak..','.k.k...','..kkk..','.kkkkk.'],['..k.k.k','..kkk.k','..kak.k','...k.k.','..kkk..','.kkkkk.']];
 const RUN=[['.h.','ckc','.k.','k.k'],['.h.','ckc','.k.','.k.']];
@@ -74,5 +80,5 @@ MAPS.thief={world,fore,sign,
   [[36,44],[46,98],[22,124]].forEach(([x,y],i)=>{for(let k=0;k<2;k++){const u=((t*.6+k/2+i*.21)%1),X=Math.round(x+1+Math.sin(u*5+i)*1.5),Y=Math.round(y-2-u*8),f=u<.45?0:1;if(u>.85)continue;b.push({k:'st'+f,x:X,y:Y,w:4,h:3,bk:1,cv:sp('st'+f,4,3,G=>{for(let j=0;j<3;j++)for(let a=0;a<4;a++)if((a+j)%2===f&&!(j!==1&&(a===0||a===3)))px(G,a,j,C.steam[f]);})});}});
   /* a coin glints in the gutter now and then */
   {const f=Math.floor(t*4)%11;if(f<2)b.push({k:'gl'+f,x:31,y:129,w:3,h:3,cv:sp('gl'+f,3,3,G=>{px(G,1,1,C.gold[0]);if(!f){px(G,0,1,'#fff');px(G,2,1,'#fff');px(G,1,0,'#fff');px(G,1,2,'#fff');}})});}
-  b.push(thief.frame(t));}};
+  b.push({k:'dstp',x:38,y:139,w:58,h:10,cv:DS,z:146.02});b.push(thief.frame(t));}};
 })();

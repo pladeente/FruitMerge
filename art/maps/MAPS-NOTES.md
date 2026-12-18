@@ -127,3 +127,47 @@ Dee's review: the cherry walked over the Lodestone and the Kraken's head, the Lo
 - screens/walk-sheet-a.png and -b.png: walking and entrance frames for 12 maps.
 
 Not checked: a real browser, a phone, or the game itself. Nothing is pushed.
+
+## Update, Dec 18 (every boss whole, no straight crop edges)
+
+Dee's review: bosses were cut from the jar scenes with rectangles. Every boss is now isolated along its own outline or staged so no straight edge shows. Twins and Slime Mould were the reference.
+
+### Isolation (map-kit.js `MK.boss`)
+- `box` captures jar cells, `q` downsamples (4 = 1:1, 5 = .8, 7 = .57).
+- `keep:[[x0,y0,x1,y1],...]` (jar coords): only 8-connected pieces touching a keep rect survive, so scenery, stars and jar rims drop out.
+- `cut(X,Y)` (jar coords) clears cells, `mask(x,y)` (map coords) hides pixels, e.g. below a mound's top line.
+- A canvas-border check (`cutchk.js`) flags any art touching its capture edge. Remaining touches are intentional: audit (desk), miser (cave), vise (off map bottom), lid (arm from off map right), ice (range continues), mirror (booth frame), tide (hump tip in the pool).
+
+### Staging helpers (map-kit.js)
+`MK.mound`, `MK.bank`, `MK.pool`, `MK.desk`, `MK.dais`, `MK.cave`, `MK.burst`. Thief has a doorstep canvas (kerb, bin, bin bags), Taxman granite steps, Stone a rubble mound. Each is cached once and drawn as a sprite with its own z.
+
+### Kraken
+Drawn procedurally (not lifted from the jar). A dark squid silhouette swims far off behind the reef during the walk, then the full Kraken with all eight tentacles surges in from the side at the boss stop, with an ink burst. Loop and entrance are seamless.
+
+### Miser
+`M.pl` hook in map-hooks.js: on arrival a band of goblins runs out of the cave, lifts the player sprite and carries it into the cave mouth where the goblin king waits. Claude Code must let the hook move or hide the player (see `MK.ST.ea`, seconds since arrival, -1 while walking).
+
+### Per boss
+- Twins, Slime Mould, Masks, Swarm, Bleak Night, Mirror, Wilt, Lock: fine as is (Lock's floor torch moved off the stop).
+- Kraken: redrawn, background silhouette plus full entrance.
+- Miser: restaged, goblins carry the player into the cave.
+- Gambler: restaged, breaks up through the earth with a dirt mound and flying clods, both arms whole.
+- Hourglass, Clock, Lodestone, Reaper, Rot, Sticky, Storm, Vamp, Cold Snap: isolated along the outline.
+- Pruner: isolated, the building is gone.
+- Audit (desk), Fog (fog bank), Collector (bank), Dark (pool), Slick (pool), Melon (dais), Glutton (mound): staged so the lower edge sits in scenery.
+- Lid: restaged, the arm reaches in from off the map with the hand whole.
+- Tide: restaged, rises from a tide pool joined to the sea.
+- Thief: isolated, on a kerb with bin bags.
+- Stone: isolated, on a rubble heap.
+- Vise: restaged, both heads rise from below the map.
+- Queen: isolated with a leafy hood, on her own trunk behind the stop.
+- Taxman: staged on granite steps.
+
+### Dependency
+The Slime Mould map needs the 11:24 slime-mould.js from art/bosses (eyes kept in front of the left arm).
+
+### Frame time (headless, warm)
+0.11 to 0.61 ms on all 35 (Swarm highest). The first frame of an entrance costs up to about 14 ms once (Slick, Kraken, Thief, Dark) while its cache builds. Pre-warm on map open if that hitch shows.
+
+### Not checked
+No real browser, phone or in-game test (the Playwright browser download is blocked here). All checks ran in the node-canvas harness plus the preview page.

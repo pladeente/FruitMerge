@@ -47,7 +47,7 @@ function fore(){const G=cg();for(const[x,y,c]of[[54,160,0],[92,160,1]])shroom(G,
 const sign=signs({post:C.rwood,board:C.rwood.concat(C.mud[4]),cloth:C.cloth,
  orn:G=>{for(let i=-2;i<=2;i++)px(G,13+i,1,i<0?C.cap[0]:C.cap[1]);for(let i=-1;i<=1;i++)px(G,13+i,0,C.cap[1]);px(G,13,0,'#fff6ee');px(G,13,2,C.stem[0]);px(G,13,3,C.stem[1]);},
  born:G=>{for(let i=-2;i<=2;i++)px(G,16+i,5,i<0?C.vcap[0]:C.vcap[1]);px(G,16,4,C.vcap[1]);px(G,16,6,C.stem[0]);px(G,16,7,C.stem[1]);}});
-const rot=boss({id:'B_rot',box:[0,38,48,44],at:[44,98],lay:['bg','front'],n:41,hx:48,bk:1,fix:S=>{if(S.st!=='idle'||S.tm>3){S.st='idle';S.tm=0;S.hy=0;}}});
+const rot=boss({id:'B_rot',box:[-2,38,50,48],keep:[[10,50,36,78]],at:[42,98],lay:['bg','front'],n:41,hx:48,bk:1,fix:S=>{if(S.st!=='idle'||S.tm>3){S.st='idle';S.tm=0;S.hy=0;}}});
 const BUB=[['.a.','a.a','.a.'],['.aa.','a..a','a..a','.aa.'],['a..a','....','....','a..a']];
 
 MAPS.rot={world,fore,sign,

@@ -143,7 +143,21 @@ function boss(o){const N=o.n||60,F=[],[bx,by0,bw,bh]=o.box,Q=o.q||4,ow=Math.ceil
   const KY=new Int32Array(Q2),CN=new Int32Array(Q2);
   for(let j=0;j<oh;j++)for(let i=0;i<ow;i++){let best=-1,bk=0,na=0,nk=0;for(let yy=0;yy<Q;yy++)for(let xx=0;xx<Q;xx++){const X=i*Q+xx,Y=j*Q+yy;if(X>=bw*4||Y>=bh*4){na++;continue;}const k=(Y*bw*4+X)*4;if(d[k+3]<128){na++;continue;}const key=(d[k]<<16)|(d[k+1]<<8)|d[k+2];let m=0;while(m<nk&&KY[m]!==key)m++;if(m===nk){KY[m]=key;CN[m]=0;nk++;}const c=++CN[m];if(c>best){best=c;bk=key;}}
    if(na*2>Q2||(o.mask&&o.mask(o.at[0]+i,o.at[1]+j)))continue;const q=(j*ow+i)*4;D[q]=bk>>16&255;D[q+1]=bk>>8&255;D[q+2]=bk&255;D[q+3]=255;}
-  gx.putImageData(im,0,0);return G;};
+  if(o.cut||o.keep||o.tip)iso(D);gx.putImageData(im,0,0);return G;};
+ /* isolating the boss (18 Dec, the user's second review: bosses were lifted with a rectangle and kept their scenery and the jar's cut edges):
+   cut(X,Y,r,g,b) clears a cell of scenery (X,Y in jar cells); keep is a list of jar-cell rects, and only the pieces of art (8-connected) that touch one stay, so the sprite is cut along its own outline;
+   tip {y,k} ends limbs the jar never finished (they ran on below the jar) in tapered points over k cells above jar row y; every cell the cutting exposes takes the outline colour ol */
+ const JX=i=>bx+(i+.5)*Q/4,JY=j=>by0+(j+.5)*Q/4,OL=o.ol||'#140c14',olc=[parseInt(OL.slice(1,3),16),parseInt(OL.slice(3,5),16),parseInt(OL.slice(5,7),16)];
+ function iso(D){const n=ow*oh,was=new Uint8Array(n);for(let p=0;p<n;p++)was[p]=D[p*4+3]?1:0;
+  if(o.cut)for(let p=0;p<n;p++)if(was[p]){const i=p%ow,j=(p-i)/ow;if(o.cut(JX(i),JY(j),D[p*4],D[p*4+1],D[p*4+2]))D[p*4+3]=0;}
+  if(o.keep){const L=new Int32Array(n).fill(-1),ok=[];let c=0;for(let p=0;p<n;p++)if(D[p*4+3]&&L[p]<0){const st=[p];L[p]=c;let hit=false;while(st.length){const q=st.pop(),i=q%ow,j=(q-i)/ow,X=JX(i),Y=JY(j);
+     if(!hit)for(const r of o.keep)if(X>=r[0]&&X<=r[2]&&Y>=r[1]&&Y<=r[3]){hit=true;break;}
+     for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const I=i+dx,J=j+dy;if(I<0||J<0||I>=ow||J>=oh)continue;const r=J*ow+I;if(D[r*4+3]&&L[r]<0){L[r]=c;st.push(r);}}}ok[c++]=hit;}
+   for(let p=0;p<n;p++)if(L[p]>=0&&!ok[L[p]])D[p*4+3]=0;}
+  if(o.tip){const Yc=Math.round((o.tip.y-by0)*4/Q),k=o.tip.k||8;for(let j=Math.max(0,Yc-k);j<oh;j++){const f=j>=Yc?0:(Yc-j)/k;let i=0;while(i<ow){if(!D[(j*ow+i)*4+3]){i++;continue;}let e=i;while(e<ow&&D[(j*ow+e)*4+3])e++;
+     const c0=(i+e-1)/2,hw=(e-i)/2*f;for(let x=i;x<e;x++)if(f<=0||Math.abs(x+.5-(c0+.5))>Math.max(.5,hw)+.01)D[(j*ow+x)*4+3]=0;i=e;}}}
+  for(let p=0;p<n;p++){if(!D[p*4+3])continue;const i=p%ow,j=(p-i)/ow;let ex=false;for(const[dx,dy]of[[1,0],[-1,0],[0,1],[0,-1]]){const I=i+dx,J=j+dy;if(I<0||J<0||I>=ow||J>=oh)continue;const r=J*ow+I;if(was[r]&&!D[r*4+3]){ex=true;break;}}
+   if(ex){D[p*4]=olc[0];D[p*4+1]=olc[1];D[p*4+2]=olc[2];}}}
  /* the loop: N frames, then the next M frames dissolve into the first M (a Bayer dither, as the jar's own fades), so the last frame leads straight into the first */
  /* steady (18 Dec): a cell that flips to a near shade for one frame and straight back (A B A) is read-back noise, the scene's sub-cell moves landing on a 4 px block's edge, not motion.
   Each frame is kept until the next is read, and such a cell keeps the colour either side of it, so the art never shimmers. Real sparkles and glints change to far colours, or don't come back, and are kept */
@@ -200,3 +214,53 @@ function mist(w,h,cols,sd=1){const G=cg(w,h);for(let x=0;x<w;x++){const top=Math
 /* a sprite that drifts across and wraps only while off the map: returns x for speed sp (cells/s), width w, phase ph */
 const drift=(t,sp,w,ph=0)=>{const q=Math.floor(t*6)/6,span=W+w+12,u=((q*sp+ph)%span+span)%span;return Math.round(u-w-6);};
 return{deadTree,leafTree,grave,fence,lamp,bush,shroom,crate,mist,drift};})());
+
+/* ---------- staging a boss on the map (18 Dec, the user's second review). A jar draws its boss standing on the jar's floor or rising from below it, so the art stops in a straight line there.
+ On the map that line is never shown: it sinks behind a heap of earth the boss has broken out of, a pool it rises from, a bank of fog or cloud, or the floor of a stage. ---------- */
+Object.assign(MK,(()=>{const{cg,px,ob,ol,hs,by,ball,cv}=MK;const BC={};
+/* a heap of broken earth w wide and h tall: a ragged lit crest, clods and stones, highest in the middle, thinning to nothing at the ends; S five earth shades light to dark, R three stone shades */
+function mound(w,h,S,R,sd=1,o={}){const G=cg(w,h),c=(w-1)/2;ob(G);const id=G.n,top=new Int16Array(w);
+ for(let x=0;x<w;x++){const u=Math.abs(x-c)/(w/2),b=Math.pow(Math.max(0,1-u*u),o.fl||.45),n=.72+hs(x>>1,sd)*.28+(hs(x,sd*3)>.82?.12:0);top[x]=Math.round(h-1-(h-1)*b*n);}
+ for(let x=0;x<w;x++)for(let y=top[x];y<h;y++){const d=y-top[x],e=(x-c)/w;let k=d<1?0:d<3?1:2;if(e>.15&&d>0)k++;if(y>h-3&&k<3)k++;if(by(x,y)<.25&&k>1)k--;px(G,x,y,S[Math.min(4,k)]);}
+ const nst=o.st==null?Math.round(w/5):o.st;for(let i=0;i<nst;i++){const x=Math.round(2+hs(i,sd*7)*(w-5)),y=Math.round(top[x]+1+hs(sd,i*3)*Math.max(1,h-top[x]-3));if(y>=h-1)continue;
+  px(G,x,y,R[0]);px(G,x+1,y,R[1]);px(G,x,y+1,R[1]);px(G,x+1,y+1,R[2]);}
+ /* clods sitting on the crest */
+ for(let i=0;i<Math.round(w/8);i++){const x=Math.round(3+hs(i,sd*11)*(w-7));const y=top[x]-1;if(y<1)continue;px(G,x,y,S[0]);px(G,x+1,y,S[1]);}
+ ol(G,id);const C=cv(G);C.top=top;return C;}
+/* earth thrown up as a boss breaks out: n clods fly from the line x0..x0+w at y0 and fall back, over the first dur seconds after ea 0 (pushed to b with depth z) */
+function burst(b,ea,x0,y0,w,cols,z,o={}){const dur=o.dur||1.6,n=o.n||18;if(!(ea>=0)||ea>dur)return;
+ for(let i=0;i<n;i++){const t0=hs(i,3)*dur*.45,tt=ea-t0;if(tt<0)continue;const vx=(hs(i,5)-.5)*(o.vx||16),vy=(o.vy||22)*(.6+hs(i,7)*.5),x=Math.round(x0+hs(i,9)*w+vx*tt),y=Math.round(y0-vy*tt+20*tt*tt);if(y>y0+2)continue;
+  const sz=hs(i,11)>.7?2:1,col=cols[i%cols.length],k='bc'+col+sz;const c=BC[k]||(BC[k]=(()=>{const q=document.createElement('canvas');q.width=sz;q.height=sz;const g=q.getContext('2d');g.fillStyle=col;g.fillRect(0,0,sz,sz);if(sz>1){g.fillStyle=MK.K;g.fillRect(sz-1,sz-1,1,1);}return q;})());
+  b.push({k,x,y,w:sz,h:sz,cv:c,z});}}
+/* a low bank of cloud or fog w wide and h tall: puffs along the top, dithered thin below and at the ends (cols light, mid, dark); seen from the front, so it hides what stands in it */
+function bank(w,h,cols,sd=1,o={}){const G=cg(w,h),top=new Float32Array(w);
+ /* the crest: a row of puffs of different sizes */const P=[];for(let x=-3;x<w+3;){const r=3+hs(x,sd)*4;P.push([x+r*.6,r]);x+=Math.round(r*1.1+1);}
+ for(let x=0;x<w;x++){let t=h;for(const[cx,r]of P){const d=x-cx;if(Math.abs(d)<r){const y=h*.55-Math.sqrt(r*r-d*d)*.9;if(y<t)t=y;}}top[x]=Math.max(0,Math.round(t));}
+ for(let x=0;x<w;x++)for(let y=top[x];y<h;y++){const e=Math.min(1,Math.min(x,w-1-x)/(o.fe||7)),f=(y-top[x])/(h-top[x]+1),a=e*(y>h*.6?1-(y-h*.6)/(h*.4+1)*.9:1);if(a<by(x,y))continue;
+  const crest=y===top[x]||(y===top[x]+1&&(top[x-1]>y||top[x+1]>y)),under=P.some(([cx,r])=>{const d=x-cx-1.2;return Math.abs(d)<r-1&&y>h*.55-Math.sqrt(Math.max(0,(r-1)*(r-1)-d*d))*.9+1&&y<h*.55+1&&x>cx;});
+  px(G,x,y,crest?cols[0]:under?cols[2]:f<.3?cols[1]:f<.65?(by(x,y)<.5?cols[1]:cols[2]):cols[2]);}
+ if(o.ol!==0)for(let x=0;x<w;x++){const y=top[x]-1;if(y>=0&&Math.min(x,w-1-x)>=2)px(G,x,y,o.olc||MK.K);}return cv(G);}
+/* a pool seen at a slant (an ellipse w by h): a rim of rim[0..2], dark inside, a few glints */
+function pool(w,h,in_,rim,sd=1){const G=cg(w,h);ob(G);const id=G.n,cx=(w-1)/2,cy=(h-1)/2;for(let y=0;y<h;y++)for(let x=0;x<w;x++){const u=(x-cx)/(w/2),v=(y-cy)/(h/2),d=u*u+v*v;if(d>1)continue;
+  px(G,x,y,d>.72?(v<0?rim[0]:u<0?rim[1]:rim[2]):d>.45?in_[1]:in_[0]);}for(let i=0;i<Math.round(w/10);i++){const x=Math.round(cx+(hs(i,sd)-.5)*w*.5),y=Math.round(cy+(hs(sd,i)-.5)*h*.3);px(G,x,y,in_[2]||rim[0]);px(G,x+1,y,in_[2]||rim[0]);}
+ ol(G,id);return cv(G);}
+return{mound,burst,bank,pool};})());
+Object.assign(MK,(()=>{const{cg,px,ob,ol,hs,by,ball,cv,rect}=MK;
+/* an office desk seen from the front, w wide: the top lit along its edge with papers and a stamp on it, a panelled front with two drawers; W five wood shades, P three paper shades */
+function desk(w,W5,P,o={}){const h=12,G=cg(w,h);ob(G);const id=G.n;
+ for(let x=0;x<w;x++){px(G,x,3,W5[0]);px(G,x,4,W5[1]);for(let y=5;y<h;y++)px(G,x,y,y===h-1?W5[4]:x===0||x===w-1?W5[3]:(x%9===0)?W5[3]:y===5?W5[3]:W5[2]);}
+ for(const dx of[3,w-12]){rect(G,dx,7,9,3,(i,j)=>i===0||j===0?W5[1]:i===8||j===2?W5[4]:W5[2]);px(G,dx+4,8,o.knob||'#e0a820');}
+ ol(G,id);ob(G);const pid=G.n;rect(G,4,0,7,3,(i,j)=>j===0?P[0]:i===6?P[2]:P[1]);rect(G,5,1,7,2,(i,j)=>j===0?P[0]:P[1]);for(let i=6;i<11;i+=2)px(G,i,2,P[2]);ol(G,pid);
+ ob(G);const sid=G.n;rect(G,w-9,0,2,3,o.ink||'#3a4a6a');rect(G,w-10,2,4,1,o.red||'#a51d1d');ol(G,sid);return cv(G);}
+/* the steps of a throne's dais, w wide: n stone steps narrowing upward, a carpet run down the middle edged in gold; S five stone shades, R three carpet shades, A gold */
+function dais(w,S,R,A,n=3){const sh=3,h=n*sh+1,G=cg(w,h);for(let i=0;i<n;i++){const inset=(n-1-i)*4,y0=i*sh,x0=inset,x1=w-1-inset;ob(G);const id=G.n;
+  for(let x=x0;x<=x1;x++)for(let y=y0;y<y0+sh+(i===n-1?1:0);y++){const top=y===y0,fc=x===x0||x===x1;px(G,x,y,top?S[0]:y===y0+sh-1&&i<n-1?S[3]:fc?S[3]:(x+y)%7===0?S[2]:S[1]);}
+  const c=(w-1)/2;for(let x=Math.round(c-5);x<=Math.round(c+5);x++)for(let y=y0;y<y0+sh;y++)px(G,x,y,Math.abs(x-c)>4.4?A:y===y0?R[0]:R[1]);ol(G,id);}return cv(G);}
+/* a cave in a rock face, w by h: a heap of boulders with a dark mouth at its foot, mw wide and mh tall, centred; S five rock shades, D two shades of the dark inside */
+function cave(w,h,mw,mh,S,D,sd=1){const G=cg(w,h),c=(w-1)/2;ob(G);const id=G.n,top=new Int16Array(w);
+ for(let x=0;x<w;x++){const u=Math.abs(x-c)/(w/2);top[x]=Math.round((h-1)*(1-Math.pow(Math.max(0,1-u*u),.5)*(.85+hs(x>>2,sd)*.15)));}
+ for(let x=0;x<w;x++)for(let y=top[x];y<h;y++){const bx=Math.floor(x/7+(Math.floor(y/5)%2)*.5),bk=hs(bx,Math.floor(y/5)+sd),ex=(x+(Math.floor(y/5)%2)*3)%7,ey=y%5;
+  px(G,x,y,ex===0||ey===4?S[4]:ey===0&&ex<5?S[bk>.5?0:1]:(x-c)/w>.2?S[3]:S[bk>.6?1:2]);}
+ const mx=c,my=h-1;for(let y=h-mh;y<h;y++)for(let x=0;x<w;x++){const u=(x-mx)/(mw/2),v=(y-my)/mh;if(u*u+v*v>1)continue;px(G,x,y,u*u+v*v>.7?D[1]:D[0]);}
+ ol(G,id);const C=cv(G);C.mouth=[mx,my,mw/2,mh];return C;}
+return{desk,dais,cave};})());
