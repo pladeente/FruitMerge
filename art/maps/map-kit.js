@@ -143,7 +143,7 @@ function boss(o){const N=o.n||60,F=[],[bx,by0,bw,bh]=o.box,Q=o.q||4,ow=Math.ceil
   const KY=new Int32Array(Q2),CN=new Int32Array(Q2);
   for(let j=0;j<oh;j++)for(let i=0;i<ow;i++){let best=-1,bk=0,na=0,nk=0;for(let yy=0;yy<Q;yy++)for(let xx=0;xx<Q;xx++){const X=i*Q+xx,Y=j*Q+yy;if(X>=bw*4||Y>=bh*4){na++;continue;}const k=(Y*bw*4+X)*4;if(d[k+3]<128){na++;continue;}const key=(d[k]<<16)|(d[k+1]<<8)|d[k+2];let m=0;while(m<nk&&KY[m]!==key)m++;if(m===nk){KY[m]=key;CN[m]=0;nk++;}const c=++CN[m];if(c>best){best=c;bk=key;}}
    if(na*2>Q2||(o.mask&&o.mask(o.at[0]+i,o.at[1]+j)))continue;const q=(j*ow+i)*4;D[q]=bk>>16&255;D[q+1]=bk>>8&255;D[q+2]=bk&255;D[q+3]=255;}
-  if(o.cut||o.keep||o.tip)iso(D);gx.putImageData(im,0,0);return G;};
+  if(o.cut||o.keep||o.tip)iso(D);if(o.post)o.post(D,ow,oh,fx.S[o.id]||{},t);gx.putImageData(im,0,0);return G;};
  /* isolating the boss (18 Dec, the user's second review: bosses were lifted with a rectangle and kept their scenery and the jar's cut edges):
    cut(X,Y,r,g,b) clears a cell of scenery (X,Y in jar cells); keep is a list of jar-cell rects, and only the pieces of art (8-connected) that touch one stay, so the sprite is cut along its own outline;
    tip {y,k} ends limbs the jar never finished (they ran on below the jar) in tapered points over k cells above jar row y; every cell the cutting exposes takes the outline colour ol */

@@ -171,3 +171,13 @@ The Slime Mould map needs the 11:24 slime-mould.js from art/bosses (eyes kept in
 
 ### Not checked
 No real browser, phone or in-game test (the Playwright browser download is blocked here). All checks ran in the node-canvas harness plus the preview page.
+
+## Update, Dec 18 (Dee's second review: Tide, Bleak Night, Melon Queen, Auditor, Storm)
+
+- **Tide:** the serpent now rises out of the open sea, not a tide pool. The shore is a curved cove on the right plus the bottom strip, the jetty runs out to it, and a cached foam ring sits where the neck breaks the water (waterline y 139). Neck masked below the waterline and left of x 65.
+- **Bleak Night:** the map frame now repaints both eyes with the jar's own 9x9 spiral (turning a quarter step at a time, following the gaze, lids from the jar state). Done through a new `post(D,w,h,S,t)` option on `MK.boss`, called after isolation with `fx.S[id]`.
+- **Melon Queen:** she now sits on a full throne. A cached lower half (gold carved legs with ball feet, red cushion, seat rail, gold belt, green gown with the pink panel and gold hem, slippers) continues the jar frame from row 54 down, on a 3-step dais.
+- **Auditor (Start jar gag):** the player stands alone at the stop. When Start jar is pressed her arm reaches over the desk, grabs the player and drags it off the bottom of the map, then the arm returns to her pen. `MAPS.audit.go={dur:.95}`. The game must pass `st.go` (seconds since Start jar was pressed) to `mpDraw` and start the jar `go.dur` seconds after the press. `MK.ST.go` reads it (-1 when not pressed). Without `st.go` the map behaves as before and the jar starts at once.
+- **Storm:** the crow now settles higher (at y 84), so its talons hover clear above the player and the stop marker all through its loop.
+- Preview: a Start jar button shows on maps with a `go` gag. In Walk the gag also plays 3.5 s into the boss stop.
+- Frame time (headless, warm): Tide 0.44, Bleak 0.21, Melon 0.14, Audit 0.15, Storm 0.34 ms.

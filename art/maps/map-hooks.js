@@ -24,7 +24,7 @@ mpDraw=function(c,s,st){const id=st.id,M=MAPS[id]||mLair0,bg=mpBg(id),bq=MPC['bq
   The still world: world() and fore() canvases carry __z, the foot row of every standing thing in them (map-kit.js). After the player, a sign or a boss is drawn, the still things whose foot is nearer than its own are drawn over it again.
   Sprites from fx: give z (the foot row) to stand in that order; bk without z stays behind everything (sky, far things), and no bk, no z stays over everything (weather, petals).
  A map may give pl(ea,t,st) for the boss stop: {dx,dy} moves the player, {hide:1} takes it off (carried off, fallen in), so an encounter can take the player into it.
- The boss stop: MK.ST.ea is how long the player has stood there (below 0 before they arrive); a boss with an encounter comes on then (map-kit.js enc). */
+ A map may also give go:{dur} for a gag that plays when Start jar is pressed: the game passes st.go (seconds since the press, else leave it out) and starts the jar dur seconds later; MK.ST.go reads it.  The boss stop: MK.ST.ea is how long the player has stood there (below 0 before they arrive); a boss with an encounter comes on then (map-kit.js enc). */
 const MPEN={};
 const mpOcc=(id,z)=>{const k='oc|'+id+'|'+z;if(MPC[k])return MPC[k];let Zm=MPC['z|'+id];if(!Zm){const w=MPC['bg|'+id],f=MPC['bq|'+id];Zm=new Int16Array(MW*MH).fill(-1);for(const c of[w,f])if(c&&c.__z)for(let i=0;i<Zm.length;i++)if(c.__z[i]>Zm[i])Zm[i]=c.__z[i];MPC['z|'+id]=Zm;}
  const cv=document.createElement('canvas');cv.width=MW;cv.height=MH;const x=cv.getContext('2d');x.drawImage(MPC['bg|'+id],0,0);if(MPC['bq|'+id])x.drawImage(MPC['bq|'+id],0,0);const im=x.getImageData(0,0,MW,MH),D=im.data;let any=0;
@@ -32,7 +32,7 @@ const mpOcc=(id,z)=>{const k='oc|'+id+'|'+z;if(MPC[k])return MPC[k];let Zm=MPC['
 const mpDraw0=mpDraw;
 mpDraw=function(c,s,st){const id=st.id,M=MAPS[id];if(!M||!M.world)return mpDraw0(c,s,st);
  const bg=mpBg(id),bq=MPC['bq|'+id],P=MPC['pal|'+id],t=st.t,fr=mFr(t);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);c.drawImage(bg,0,0,MW*s,MH*s);if(bq)c.drawImage(bq,0,0,MW*s,MH*s);
- const at=st.cur===2&&!st.walk&&st.idx===MPI[2],ek=id;if(at){if(MPEN[ek]==null)MPEN[ek]=t;}else MPEN[ek]=null;const ea=at?t-MPEN[ek]:-1;if(typeof MK!=='undefined')MK.ST.ea=st.ea!=null?st.ea:ea;
+ const at=st.cur===2&&!st.walk&&st.idx===MPI[2],ek=id;if(at){if(MPEN[ek]==null)MPEN[ek]=t;}else MPEN[ek]=null;const ea=at?t-MPEN[ek]:-1;if(typeof MK!=='undefined')MK.ST.ea=st.ea!=null?st.ea:ea;MK.ST.go=st.go!=null?st.go:-1;
  const sm=[];try{M.fx(sm,t,P,st);}catch(e){console.error(e);}const S=sm.filter(Boolean);
  const spr=o=>c.drawImage(mpSpr(id,o),o.x*s,o.y*s,o.w*s,o.h*s);
  const stamp=(z,x,y,w,h)=>{const oc=mpOcc(id,Math.floor(z));if(oc===1)return;x=Math.max(0,Math.floor(x));y=Math.max(0,Math.floor(y));w=Math.min(MW-x,Math.ceil(w)+1);h=Math.min(MH-y,Math.ceil(h)+1);if(w>0&&h>0)c.drawImage(oc,x,y,w,h,x*s,y*s,w*s,h*s);};

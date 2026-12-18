@@ -45,7 +45,33 @@ function fore(){const G=cg();melon(G,6,158,4);melon(G,90,158,3);return MK.cv(G);
 const sign=signs({post:['#a07a52','#7e5e3e','#5e442c','#3e2c1c'],board:['#b08a5a','#967048','#7a5a38','#5e442a','#42301c'],cloth:C.cloth,
  orn:G=>{grid(['c.c.c','ccccc','cyyyc'],{c:C.gold[0],y:C.gold[1]},G,12,0);},
  born:G=>{px(G,16,3,C.mel[1]);px(G,17,4,C.mel[2]);px(G,16,5,C.mel[1]);}});
-const king=boss({id:'B_melon',box:[24,30,50,52],at:[43,90],lay:['bg','front'],n:34,hx:48,bk:1});
+/* the Melon King's throne stands on a dais (18 Dec): the jar stops the throne on the jar's floor, and the dais's top step hides that line. His flags stay in the jar */
+/* 19 Dec, Dee: draw the rest of her so she sits on a throne, not sunk in the ground. The jar stops at her waist (its floor line, frame row 54),
+   so the rest is drawn here in the jar's own colours: her waist and gold belt, a gown spilling over the seat to her slippers, the red cushion,
+   the gold seat rail, the pillars ending in carved legs with ball feet, and the shade under the seat. The throne stands on the dais's top step */
+const TQ={A:'#2a1a3a',B:'#b8860b',C:'#f2c230',D:'#fff0a0',E:'#3c9a4e',F:'#24713a',G:'#ff4d6a',H:'#164a26',I:'#b3203a',J:'#7a1028',K:'#a8182e',S:'#3e2436',T:'#2e1a2c'};
+const THL=(function(){const w=56,h=19,G=cg(w,h),P=(x,y,c)=>{if(x>=0&&y>=0&&x<w&&y<h)px(G,x,y,TQ[c]);};
+ /* the shade under the seat, between the legs */
+ for(let y=6;y<16;y++)for(let x=11;x<45;x++)P(x,y,y<8?'T':'S');
+ /* the pillars run down to the seat, then turn into carved legs with gold ball feet */
+ const LP='ABCDBDACBA',RP='CBBCBA';
+ for(let y=0;y<6;y++){for(let i=0;i<LP.length;i++)P(5+i,y,LP[i]);for(let i=0;i<RP.length;i++)P(46+i,y,RP[i]);}
+ for(const lx of[7,45]){for(let y=6;y<15;y++){const n=y===9||y===12?1:0;P(lx-1,y,'A');P(lx,y,n?'D':'C');P(lx+1,y,n?'C':'B');P(lx+2,y,'B');P(lx+3,y,'A');}
+  for(const[dy,row]of[[15,'ACCBBA'],[16,'ACDCBA'],[17,'.ABBA.'],[18,'..AA..']])for(let i=0;i<6;i++)if(row[i]!=='.')P(lx-2+i,dy,row[i]);}
+ for(let y=6;y<8;y++){P(4,y,'A');P(52,y,'A');}
+ /* the seat: a red cushion between the pillars, a gold rail under it */
+ for(let x=12;x<46;x++){P(x,0,x<15||x>40?'I':'F');P(x,1,x<15||x>40?'I':'F');P(x,2,x<16||x>39?'J':'H');}
+ for(let x=4;x<53;x++){P(x,3,'A');P(x,4,x%5===0?'D':'C');P(x,5,'B');P(x,6,'A');}
+ /* her waist and gold belt, then the gown over the seat edge to the floor */
+ for(let x=15;x<41;x++){const v=x>=26&&x<=30;P(x,0,v?(x===26||x===30?'C':x===27||x===29?'K':'G'):x===15||x===40?'A':(x<20||x>36?'F':'E'));}
+ for(let x=15;x<41;x++)P(x,1,x===15||x===40?'A':x===28?'D':'C');
+ for(let y=2;y<15;y++){const k=(y-2)/12,l=Math.round(15-k*4),r=Math.round(40+k*4),pl=Math.round(26-k*3),pr=Math.round(30+k*3);
+  for(let x=l;x<=r;x++){let c;if(x===l||x===r)c='A';else if(x>=pl&&x<=pr)c=x===pl||x===pr?'K':((x+y)%5===0?'K':'G');else{const f=(x-l)%6;c=x<pl?(f===0?'H':f<3?'E':'F'):(f===3?'H':f<2?'F':'E');}P(x,y,c);}}
+ for(let x=11;x<=44;x++){P(x,15,x===11||x===44?'A':x%4===0?'D':'C');P(x,16,'A');}
+ /* her slippers peep out under the hem */
+ for(const sx of[24,31]){P(sx,16,'J');P(sx+1,16,'I');P(sx+2,16,'J');P(sx,17,'A');P(sx+1,17,'A');P(sx+2,17,'A');}
+ return MK.cv(G);})();
+const DS=MK.dais(56,C.stone,['#e03c3c','#b02a2a','#7a1c1c'],C.gold[0]),king=boss({id:'B_melon',box:[22,28,56,56],at:[39,66],z:145.5,keep:[[34,34,66,82]],lay:['bg','front'],n:34,hx:48,bk:1});
 const SW=[['s...s','.sws.','..s..'],['.....','sswss','.....']],BF=[['a.a','.b.'],['.a.','aba']];
 MAPS.melon={world,fore,sign,
  fx(b,t,P,st){
@@ -58,5 +84,5 @@ MAPS.melon={world,fore,sign,
   [[40,72,0],[86,64,2],[20,120,4]].forEach(([x,y,ph],i)=>{const a=t*.7+ph,X=Math.round(x+Math.cos(a)*10),Y=Math.round(y+Math.sin(a*2)*4),fr=Math.floor(t*8+i)%2;b.push({k:'bf'+i+fr,x:X,y:Y,w:3,h:2,cv:sp('bf'+i+fr,3,2,G=>grid(BF[fr],{a:C.fly[i],b:'#3a2a1a'},G,0,0))});});
   /* swallows over the castle, wrapping */
   [[10,10,0],[12,18,50]].forEach(([v,y,ph],i)=>{const x=drift(t,v,5,ph),fr=Math.floor(t*6+i)%2;b.push({k:'sw'+fr,x,y:Math.round(y+Math.sin(t*1.3+i)*2),w:5,h:3,cv:sp('sw'+fr,5,3,G=>grid(SW[fr],{s:C.swal[0],w:C.swal[1]},G,0,0))});});
-  b.push(king.frame(t));}};
+  {const f=king.frame(t);if(f){b.push(f);b.push({k:'mthl',x:39,y:120,w:56,h:19,cv:THL,z:145.6});}b.push({k:'mds',x:38,y:136,w:56,h:10,cv:DS,z:145});}}};
 })();

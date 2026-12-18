@@ -27,7 +27,7 @@ function jetty(G,x0,x1,y){ob(G);for(let x=x0;x<=x1;x++){px(G,x,y,C.plank[0]);px(
 /* marram grass tufts on the dunes */
 function marram(G,x,y){if(mpd(x,y)<3)return;px(G,x,y,C.grass[1]);px(G,x-1,y-1,C.grass[0]);px(G,x+1,y-1,C.grass[2]);px(G,x,y-2,C.grass[0]);px(G,x-2,y-2,C.grass[1]);}
 /* the shoreline on the floor: sea where the tide reaches, L in -1..1 */
-const shore=(x,y,L)=>y>152-L*2-Math.max(0,x-66)*.5+Math.sin(x/6)*1.2;
+const shore=(x,y,L)=>{const w=Math.sin(x/6)*1.2+Math.sin(y/5+x/9)*1.1,dx=(x-106)/(45+L*1.5),dy=(y-136)/28;return y>152-L*2+w||dx*dx+dy*dy<1+w*.04;};
 function world(){const G=cg();sky(G,C.sky,{pw:1.15,lx:30,ly:16,lr:24,la:1.6});stars(G,8,['#4a6080','#8aa0c0'],10);
  /* the open sea below the horizon */
  ridge(G,x=>5+Math.sin(x/9)*.6,C.sea,{lit:2,dn:1});
@@ -39,17 +39,20 @@ function world(){const G=cg();sky(G,C.sky,{pw:1.15,lx:30,ly:16,lr:24,la:1.6});st
  /* the middle terrace: lobster pots, rope, a mooring post, dune grass */
  pot(G,74,96);pot(G,80,97);pot(G,77,92);coil(G,88,98);nets(G,6,82,12);ob(G);rect(G,60,92,2,6,C.plank[2]);ol(G);for(const[x,y]of[[24,76],[44,82],[70,84],[90,80],[54,100],[16,98]])marram(G,x,y);
  /* the floor: the jetty, rocks at the tide line */
- jetty(G,46,60,146);rock(G,8,140,4,3,C.stone,'#3e6a4a');rock(G,16,150,3,2,C.stone,'#3e6a4a');for(const[x,y]of[[6,118],[16,126],[4,154]])marram(G,x,y);
+ jetty(G,46,66,146);rock(G,8,140,4,3,C.stone,'#3e6a4a');rock(G,16,150,3,2,C.stone,'#3e6a4a');for(const[x,y]of[[6,118],[16,126],[4,154]])marram(G,x,y);
  return MK.cv(G);}
 function fore(){const G=cg();rock(G,4,159,5,3,C.stone,'#3e6a4a');return MK.cv(G);}
 const sign=signs({post:C.plank,board:C.plank,cloth:C.cloth,
  orn:G=>{for(let i=0;i<4;i++)px(G,12+i,1+(i%2),C.foam[i%2]);},
  born:G=>{px(G,16,3,C.foam[0]);px(G,17,4,C.foam[1]);px(G,16,5,C.foam[0]);}});
-const ser=boss({id:'B_tide',box:[16,34,82,48],at:[22,103],q:5,enc:{k:'rise',dur:1.8,clip:()=>142},lay:['back','front'],n:83,hx:48,bk:1});
+/* the serpent rises out of a swell of its own sea (18 Dec): keep only its coils (the jar's moon and water line drop away), and the swell hides where the jar cut it */
+const WL=139,ser=boss({id:'B_tide',box:[16,34,82,48],at:[36,108],q:5,keep:[[30,58,98,81]],cut:(X,Y)=>Y>78,mask:(x,y)=>x<65||y>WL,enc:{k:'rise',dur:1.8,clip:()=>WL+1},lay:['back','front'],n:83,hx:48,bk:1});
+/* the foam where its neck leaves the sea, 4 frames */
+const FM=[];function foamF(k,x0,x1){const key=k+':'+x0+':'+x1;if(FM[key])return FM[key];const G=cg(x1-x0+8,4);for(let x=0;x<x1-x0+8;x++){const e=Math.abs(x-(x1-x0+8)/2)/((x1-x0+8)/2),h=hs(x,k)<.5?1:0;px(G,x,2,C.foam[e>.8?2:e>.5?1:0]);if(e<.85)px(G,x,3,C.foam[(x+k)%3===0?0:1]);if(e<.6&&(x+k)%3!==1||h&&e<.75)px(G,x,1,C.foam[e<.3?0:1]);if(e<.35&&(x*3+k)%5===0)px(G,x,0,C.foam[0]);}return FM[key]=MK.cv(G);}
 /* the sea on the floor, 16 cached frames: the tide line swells and falls and the surf rolls in */
 const SEA=[],WY=112;
 function seaF(k){if(SEA[k])return SEA[k];const L=Math.sin(k/16*Math.PI*2),G=cg(W,H-WY);
- for(let y=WY;y<H;y++)for(let x=0;x<W;x++){if(zz(x,y)!==5||!shore(x,y,L))continue;const e=shore(x,y-1,L)?shore(x,y-2,L)?2:1:0,u=(x*.7+y*2.3+k*1.5)%9;
+ for(let y=WY;y<H;y++)for(let x=0;x<W;x++){if(zz(x,y)!==5||!shore(x,y,L))continue;const e=shore(x,y-1,L)&&shore(x-1,y,L)&&shore(x+1,y,L)?shore(x,y-2,L)&&shore(x-2,y,L)?2:1:0,u=(x*.7+y*2.3+k*1.5)%9;
   px(G,x,y-WY,e===0?C.foam[0]:e===1?C.foam[(x+k)%3===0?0:1]:u<1?C.foam[2]:(y+Math.floor((x+k)/3))%5===0?C.sea[0]:C.sea[1+((y>>2)&1)]);}
  return SEA[k]=MK.cv(G);}
 /* the lighthouse beam: 12 cached angles turning once every 6 s */
@@ -69,5 +72,5 @@ MAPS.tide={world,fore,sign,
   RN.forEach(([x0,v,s],i)=>{const span=H+10,u=(t*v+s*span)%span,y=Math.round(u-6),x=Math.round(((x0-u*.25)%(W+20)+W+20)%(W+20))-10,k='tr'+(i%2);b.push({k,x,y,w:1,h:3,cv:sp(k,1,3,G=>{px(G,0,0,C.rain[i%2]);px(G,0,1,C.rain[i%2]);px(G,0,2,C.rain[1]);})});});
   /* gulls wheel across and wrap */
   [[5,20,0],[4,38,50],[6,70,25]].forEach(([v,y,ph],i)=>{const x=drift(t,v,5,ph),fr=Math.floor(t*4+i)%3,Y=Math.round(y+Math.sin(t*.8+i*2)*3);b.push({k:'gu'+fr,x,y:Y,w:5,h:3,cv:sp('gu'+fr,5,3,G=>grid(GULL[fr],{g:C.gull[0],d:C.gull[1]},G,0,0))});});
-  b.push(ser.frame(t));}};
+  {const f=ser.frame(t);if(f){b.push(f);const e=MK.ST.ea;if(e>=0){const n=ser.span?ser.span(f):null;const x0=67,x1=80,k=Math.floor(t*6)%4;b.push({k:"tfm"+k,x:x0-4,y:WL-1,w:x1-x0+8,h:4,cv:foamF(k,x0,x1),z:146});}}}}};
 })();

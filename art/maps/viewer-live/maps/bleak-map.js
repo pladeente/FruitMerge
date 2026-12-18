@@ -36,7 +36,19 @@ const fore=mono(function(){const G=cg();pine(G,4,164,14);pine(G,93,166,16);retur
 const sign=mono(signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{px(G,13,1,C.glass[0]);px(G,15,2,C.glass[0]);},
  born:G=>{px(G,16,3,C.glass[0]);px(G,17,4,C.glass[1]);px(G,16,5,C.glass[0]);}}));
-const moon=boss({id:'B_bleak',box:[-2,8,100,74],at:[19,2],q:7,mask:(x,y)=>y>=mT(x),enc:{k:'rise',dur:2.4,clip:x=>mT(x)},lay:['bg0','top'],n:124,hx:48,bk:1});
+/* the spiral eyes, repainted on the map frame (19 Dec, Dee: the jar's eyes are spirals, and shrinking the jar art blurred them):
+   the jar's own hand-drawn 9 x 9 spiral (BKN), a black ring and white band around it, the sad lid and the slow quarter turns read from the jar's live state */
+const SPI=['..kkkkk..','.k.....k.','k..kkk..k','k.k...k.k','k.k.k.k.k','k.k.kk..k','k..k...k.','.k..kkk..','..k......'],SPF=[SPI];
+for(let f=1;f<4;f++){const p=SPF[f-1];SPF.push(p.map((_,j)=>p.map((r,i)=>p[8-i][j]).join('')));}
+const ER=[12,12,16],EW=[242,242,246],ES=[176,176,186],EL=[200,200,208],EC=[164,164,174];
+function eyes(D,w,h,S){const st=S||{},lid=Math.max(0,Math.min(1,st.lid==null?.25:st.lid)),gx=Math.max(-1,Math.min(1,Math.round((st.gx||0)*.6))),gy=Math.max(-1,Math.min(1,Math.round((st.gy||0)*.6))),fr0=Math.floor((st.rot||0)*4),dim=!!st.p2;
+ const put=(i,j,c)=>{if(i<0||j<0||i>=w||j>=h)return;const p=(j*w+i)*4;if(!D[p+3])return;D[p]=c[0];D[p+1]=c[1];D[p+2]=c[2];};
+ for(const[ci,cj,sx]of[[15,19,-1],[45,19,1]]){const ly=u=>-6.5+lid*9+sx*u*.25;
+  for(let dj=-7;dj<=7;dj++)for(let di=-7;di<=7;di++){const r=Math.hypot(di,dj);if(r>6.5)continue;const L=ly(di);
+   if(dj<L-1)put(ci+di,cj+dj,EL);else if(dj<L-.0)put(ci+di,cj+dj,dj<L-.5&&r<5?EC:ER);else if(r>5.2)put(ci+di,cj+dj,ER);else put(ci+di,cj+dj,dj<L+1.5?ES:EW);}
+  const fr=((sx>0?-fr0:fr0)%4+4)%4,sp=SPF[fr];
+  for(let j=0;j<9;j++)for(let i=0;i<9;i++){const ii=sx>0?8-i:i;if(sp[j][ii]!=='k')continue;const di=gx+i-4,dj=gy+j-4;if(Math.hypot(di,dj)>5.2||dj<ly(di))continue;put(ci+di,cj+dj,ER);}}}
+const moon=boss({id:'B_bleak',box:[-2,8,100,74],at:[19,2],q:7,post:(D,w,h,S)=>eyes(D,w,h,S),mask:(x,y)=>y>=mT(x),enc:{k:'rise',dur:2.4,clip:x=>mT(x)},lay:['bg0','top'],n:124,hx:48,bk:1});
 const MS=mono(mist)(60,8,C.mist,4),BAT=[['b.....b','.b...b.','..bdb..'],['.......','bbbdbbb','.......']];
 MAPS.bleak={world,fore,sign,
  fx(b,t,P,st){
