@@ -26,7 +26,7 @@
 const C={k:'#1a1420',b0:'#332e3e',b1:'#4c4758',b2:'#6a6478',b3:'#918aa3',b4:'#b6afc6',r1:'#7a3a1e',r2:'#a8532a',r3:'#d27a3a',
  w:'#fffaf0',w2:'#e6dccb',t:'#fff6e0',m:'#2a0e14',gum:'#b02a36',tg:'#ff6b8a',tg2:'#c9405e',bl:'#ff5a5a',
  hr0:'#4a4a58',hr1:'#7d7d8c',hr2:'#c9c9d6',red:'#e63946',red2:'#b02a36',red3:'#ff6b6b',sl:'#dcd6ea',sl2:'#8a8a9a',sl3:'#ffffff',
- cy:'#bff4ff',cy2:'#4cc9f0',ho:'#ff7b2a',ho2:'#ffd43b',ho3:'#fff6d8',cr:'#ff8a2a',boot:'#2a2730',boot2:'#4a4656'};
+ cy:'#bff4ff',cy2:'#4cc9f0',ho:'#ff7b2a',ho2:'#ffd43b',ho3:'#fff6d8',cr:'#ff8a2a',bu:'#4c6ef5',bu2:'#2b3fb0',bu3:'#8fa8ff',pk:'#ffc2c2',pb:'#d6e0ff',boot:'#2a2730',boot2:'#4a4656'};
 const hs=(a,b)=>{let h=Math.imul(a|0,374761393)^Math.imul(b|0,668265263);h=Math.imul(h^h>>>13,1274126177);return((h^h>>>16)>>>0)/4294967296;};
 const RX=11.4,RY=10.2;
 /* arms: [shoulder x,y, elbow x,y, hand x,y] relative to the body centre, left arm first (he faces right) */
@@ -54,7 +54,7 @@ const LEGS={ /* hip x, knee x,y, foot x,y (foot y in figure coords: 0 = rim, the
  air:{dy:-1.2,L:[[-3.8,-5.4,-11.8,-4.6,-9]],concat:1},
  tuck:{dy:-2.4,L:[[-3.8,-7,-13,-3.6,-11.6],[3.8,7,-13,3.6,-11.6]]}};
 LEGS.air.L=[[-3.8,-5.4,-11.8,-4.6,-9],[3.8,5.4,-11.8,4.6,-9]];
-function imp(o0){const o=Object.assign({emo:'grin',look:[0,0],arms:'hips',legs:'ride',board:'ride',bang:0,lean:0,hair:[0,-1],hl:1,flat:0,glow:0,hot:0,p2:0,rot:0,f:0},o0||{});
+function imp(o0){const o=Object.assign({emo:'grin',look:[0,0],arms:'hips',legs:'ride',board:'ride',bang:0,lean:0,hair:[0,-1],hl:1,flat:0,glow:0,pol:0,bspin:0,hot:0,p2:0,rot:0,f:0},o0||{});
  const m=new Map(),lg=LEGS[o.legs]||LEGS.ride,ar=typeof o.arms==='string'?(ARMS[o.arms]||ARMS.hips):o.arms;
  const BY=-7.4-4.4-RY+1.2+lg.dy,BX=o.lean; /* body centre in figure coords */
  const rot=o.rot*Math.PI/180,cr=Math.cos(rot),sr=Math.sin(rot),pv=[0,BY]; /* turn about the body centre */
@@ -69,9 +69,9 @@ function imp(o0){const o=Object.assign({emo:'grin',look:[0,0],arms:'hips',legs:'
   const col=(t,v)=>{const vv=flip?-v:v;let w=Math.abs(v);if(t<c0){const d=Math.hypot(t-c0,v);if(d>HT+.2||d<IN)return null;w=d;}else if(w<IN)return null; /* the U: open air between its arms */
    const q=(w-IN)/(HT-IN),top=t<c0?(Math.atan2(v,t-c0)<0?1:0):(vv<0?1:0),edgeL=top?q>.62:q<.3,edgeD=top?q<.3:q>.62; /* each arm lit on its upper edge */
    if(t>HL-3.4){if(heat>.7)return edgeL?C.sl3:C.ho3;return edgeL?C.sl3:edgeD?C.sl2:C.sl;} /* the silver poles */
-   const rc=heat>.6?[C.ho2,C.ho,'#c8401a']:heat>.25?['#ff8a6a',C.red,'#c8401a']:[C.red3,C.red,C.red2];return edgeL?rc[0]:edgeD?rc[2]:rc[1];};
+   const rc=o.pol<0?[C.bu3,C.bu,C.bu2]:heat>.6?[C.ho2,C.ho,'#c8401a']:heat>.25?['#ff8a6a',C.red,'#c8401a']:[C.red3,C.red,C.red2];return edgeL?rc[0]:edgeD?rc[2]:rc[1];};
   const L=HL+4;R(cx-L,cy-L,cx+L,cy+L,(lx,ly)=>{const dx=lx-cx,dy=ly-cy,t=dx*ux+dy*uy,v=-dx*uy+dy*ux;if(Math.abs(t)>HL+.3||Math.abs(v)>HT+.3)return null;return col(t,v);});
-  if(gl>0){for(const sv of[-1.2,1.2]){const tx=cx+ux*(HL+1.2)-uy*sv,ty=cy+uy*(HL+1.2)+ux*sv;if(hs(o.f*3+(sv>0),7)<.4+gl*.6)S(T(tx,ty)[0],T(tx,ty)[1],gl>.6?C.cy:C.cy2);}} /* sparks crackling at the poles */
+  if(gl>0){for(const sv of[-1.2,1.2]){const tx=cx+ux*(HL+1.2)-uy*sv,ty=cy+uy*(HL+1.2)+ux*sv;if(hs(o.f*3+(sv>0),7)<.4+gl*.6)S(T(tx,ty)[0],T(tx,ty)[1],o.pol>0?(gl>.6?C.pk:C.red3):o.pol<0?(gl>.6?C.pb:C.bu3):gl>.6?C.cy:C.cy2);}} /* sparks crackling at the poles */
   return[cx+ux*(HL-1),cy+uy*(HL-1),cx-ux*(HL-1),cy-uy*(HL-1)];};
  /* ---- legs and boots ---- */
  const legs=()=>{for(const L of lg.L){const hx=BX*.35+L[0],hy=BY+RY-1.2;seg(hx,hy,L[1],L[2],1.35,C.b1);seg(L[1],L[2],L[3],L[4]-.6,1.25,C.b1);
@@ -136,7 +136,7 @@ function imp(o0){const o=Object.assign({emo:'grin',look:[0,0],arms:'hips',legs:'
  if(o.board==='ride'){const cx=BX*.2,cy=-4.5-(o.bang?Math.abs(o.bang)*.09:0)+(o.legs==='tuck'?-1:0);board(cx,cy,-o.bang,0);}
  if(o.board==='flip')board(0,-4.5,180,1);
  arms(false);legs();body();face();hair();
- if(o.board==='up')board(BX,BY-RY-8.4,0,0);
+ if(o.board==='up'){const sa=Math.abs(Math.sin((o.bspin||0)*Math.PI/180));board(BX,BY-RY-8.4-sa*12.5,o.bspin||0,0);} /* spun on end, it rises so it never crosses his face */
  arms(true);
  return m;}
 /* every frame, for the contact sheet */
@@ -151,6 +151,7 @@ F('raspberry',{emo:'raspberry',arms:'hips',lean:2,look:[1,.5],f:5});F('snicker',
 F('charge',{emo:'excited',arms:'up',board:'up',glow:.5,hair:[0,-1],hl:1.1,f:7});F('pull0',{emo:'strain',arms:'up2',board:'up',glow:1,hair:[0,-1],hl:1.25,f:8});F('pull1',{emo:'excited',arms:'up',board:'up',glow:1,hair:[.3,-1],hl:1.3,f:9});
 F('angry0',{emo:'angry',arms:'fists0',f:10});F('angry1',{emo:'angry',arms:'fists1',legs:'stomp',f:11});
 F('p2a',{emo:'shock',arms:'shock',hot:.4,f:12});F('p2b',{emo:'smug',arms:'tada',hot:1,p2:1,hl:1.2,f:13});F('p2idle',{emo:'smug',arms:'hips',hot:1,p2:1,f:14});F('p2pull',{emo:'excited',arms:'up',board:'up',glow:1,hot:1,p2:1,hair:[0,-1],hl:1.3,f:15});
+F('zap',{emo:'snicker',arms:'up',board:'up',glow:1,pol:1,hair:[0,-1],hl:1.2,f:21});F('flip0',{emo:'excited',arms:'up2',board:'up',bspin:90,glow:1,pol:1,f:22});F('flip1',{emo:'grin',arms:'up',board:'up',bspin:180,glow:1,pol:-1,f:23});F('repel',{emo:'excited',arms:'up',board:'up',glow:1,pol:-1,hair:[.3,-1],hl:1.3,f:24});F('slamU',{emo:'angry',arms:'up2',board:'up',glow:1,legs:'tuck',hair:[0,1],hl:.9,f:25});F('slamD',{emo:'strain',arms:'fists1',board:'flip',glow:1,legs:'crouch',f:26});F('pin',{emo:'smug',arms:'hips',board:'flip',glow:.5,legs:'stomp',f:27});
 F('beat0',{emo:'shock',arms:'flail0',legs:'air',board:'flip',f:16});
 for(let k=0;k<4;k++)F('tumble'+k,{emo:'dizzy',arms:k%2?'flail1':'flail0',legs:'air',board:null,flat:1,rot:k*90+30,f:17+k});
 function flip(m){const o=new Map();for(const[k,v]of m){const p=k.indexOf(',');o.set((-k.slice(0,p))+','+k.slice(p+1),v);}return o;}

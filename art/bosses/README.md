@@ -27,17 +27,19 @@ Design only, nothing built yet. Art goes in `art/bosses/<boss>/` in the existing
 
 **Look:** a cheeky little lodestone imp. It has a chunky grey-black pebble body with a rust-red sheen and a huge toothy grin. Iron-filing hair stands on end and always points at the magnet. It rides a big red-and-silver horseshoe magnet like a skateboard, zipping around fast.
 
-**Scene:** a scrapyard fills the background (like the Mirror's hall): stacked junk cars, fridge doors, signs, a crane with a magnet. Bolts, spanners and cans lie about. When it pulls, all the loose junk in the backdrop slides and clangs toward that side too. It zips between junk piles, pokes its head out of car windows, blows raspberries, and spins its magnet.
+**Scene:** a scrapyard fills the background (like the Mirror's hall): stacked junk, fridge doors, a NO MAGNETS sign, a crane with a magnet, and Old Rusty, a junk car with headlight eyes that reacts to him. The crane magnet glows with his move and the loose junk drifts together, scatters or slams flat with each trick.
 
-**Rule:** every 5 drops it pulls everything in the jar toward one wall for 3 seconds, and the pile slides.
-- **Telegraph:** 0.6 s before a pull, it zooms to that side, grinning, and the magnet glows with sparks crackling.
-- Countdown badge on the boss icon: "Pull".
+**Rule (v2, 18 Dec):** his own magnet game. Every 4 drops he plays the next trick in turn: Sticky, Flip, Slam.
+- **Sticky:** he zaps 4 landed fruit with a red + charge, never two of the same kind. They drag together into a clump whatever kind they are, and can't merge while charged.
+- **Flip:** he spins his magnet, the charge turns blue - and jumps to the kind of fruit there is most of in the jar. Those fruit shove every fruit near them away for 2.5 s, splitting up the likeliest merges and throwing the pile up toward the top line.
+- **Slam:** he leaps and slams his magnet onto the rim. Every fruit in the jar is pinned to the floor for 4 s with a padlock: nothing moves and nothing merges. New drops land on top.
+- **Telegraph:** 0.6 s before each trick he winds up with the magnet overhead and says what's coming. Countdown badge: "Sticky", "Flip" or "Slam".
 
-**Phase 2:** every 3 drops, and it can feint (zip to one side, then pull from the other). Its grin turns smug and the magnet glows hotter.
+**Phase 2:** a trick every 3 drops, 6 fruit charged, a stronger pull, a wider shove and a 5 s pin. He goes red-hot and smug.
 
-**Beaten:** the magnet flips and repels it. It gets flung off screen tumbling, and its iron-filing hair goes flat.
+**Beaten:** the magnet flips and repels him. He gets flung off screen tumbling.
 
-**Kept apart from others:** no current boss changes gravity. The Storm floats fruit and The Slick removes grip, but nothing drags the pile sideways.
+**Kept apart from others:** no current boss ties fruit together across kinds, blows the pile apart from inside, or freezes the whole jar. The Storm floats fruit and The Slick removes grip, but neither does any of these.
 
 ---
 
