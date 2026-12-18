@@ -99,6 +99,15 @@ Design only, nothing built yet. Art goes in `art/bosses/<boss>/` in the existing
 
 ---
 
+## 7. Mooleywonk (from Dee's drawing, 18 Dec 2026)
+
+The Hawkesbury River monster, played as an urban legend: you almost never see him whole. A shaggy mass of long kelp hair with two eyes, over a humped eel body, lurking as a faint shape behind drifting silt in a dark, muddy river bed (weed, oyster posts, a drowned gum), so the grab comes as a surprise.
+- Phase 1: 1 in 6 falling fruit is taken. A lock of kelp comes out of the dark (through the near wall, hooked over the rim from behind the jar, or from the far wall with no face at all), wraps the fruit and drags it out of sight. No eating: it just goes missing.
+- The odds rise with the fruit he still holds (caught, not yet out of the jar, about 1 s): 1 in 3 holding one, 1 in 2 holding two, until all are gone. Phase 2: 1 in 3, 1 in 2, 2 in 3 (Dee, 18 Dec), and the fruit is scored as a merge of its size and taken off your score.
+- A grab does not reset the combo; the combo lapses on its own timer unless a charm lengthens it. Every 6th drop (4th in phase 2) he drifts across the jar in shadow: a drop then is always taken.
+- Now and then two eyes open in the dark behind the rim, or his crown rises in shadow, watching the fruit you hold. The camera pulls back for him (`BSKYB.moo` 1.1).
+- Art, scene, viewer and wiring notes: `art/bosses/mooleywonk*` (`mooleywonk-notes.md`). Defaults to confirm with Dee are marked there.
+
 ## Dee's review notes (18 Dec 2026)
 
 - **Art style rule for all new bosses:** crisp pixel art that matches the existing bosses. No shifting or crawling pixels, no smooth 3D-render look. Motion comes from drawn poses and eased movement, not re-rasterised curves.
