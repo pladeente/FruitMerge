@@ -6,7 +6,7 @@ const q=new URLSearchParams(location.search);let id=IDS.includes(q.get('b'))?q.g
 const cv={new:document.getElementById('cnew'),old:document.getElementById('cold')},store={};let cur=null;
 /* the map caches are keyed by boss id, so swap the new and current sets in and out around each draw */
 function use(mode){const key=mode+':'+id;if(cur===key)return;if(cur){const[,cid]=cur.split(':'),suf='|'+cid,s=store[cur]||(store[cur]={});for(const k of Object.keys(MPC))if(k.includes(suf)){s[k]=MPC[k];delete MPC[k];}}
- Object.assign(MPC,store[key]||{});MAPS[id]=mode==='new'?NEW[id]:window.__OLD[id];cur=key;}
+ Object.assign(MPC,store[key]||{});MAPS[id]=mode==='new'?NEW[id]:window.__OLD[id];if(window.__CS&&window.__CS.new)FXS.B_collect=window.__CS[mode==='new'?'new':'old'];cur=key;}
 const st={};function state(mode){const k=mode+id+stop;return st[k]||(st[k]={id,t:0,idx:MPI[stop==='w'?0:stop],walk:0,sg:['j:1:1','j:2:'+(stop>1?1:''),'b:'+id+':'],cur:stop==='w'?0:stop,open:0});}
 /* Walk: the game's own walk, stop to stop (the same smoothstep and speed as mpMount, 12 steps a second), a pause at each stop, the boss stop held for 7 s so its entrance plays, then the cherry starts over from the top. The map's own clock never resets */
 let wk0=0;const WSEG=()=>{const L=[[0,0]];for(let j=0;j<3;j++){const a0=j?MPI[j-1]:0,a1=MPI[j],dW=Math.min(2.6,.5+(a1-a0)/45);L.push([a0,a1,dW]);}return L;};

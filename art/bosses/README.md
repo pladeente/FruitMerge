@@ -110,6 +110,123 @@ The Hawkesbury River monster, played as an urban legend: you almost never see hi
 - Now and then two eyes open in the dark behind the rim, or his crown rises in shadow, watching the fruit you hold. The camera pulls back for him (`BSKYB.moo` 1.1).
 - Art, scene, viewer and wiring notes: `art/bosses/mooleywonk*` (`mooleywonk-notes.md`). Defaults to confirm with Dee are marked there.
 
+## 8. The Maestro (Claude's own design, 19 Dec 2026)
+
+**Look:** a haunted gramophone who conducts the jar. His brass horn is his face: piano-key teeth, heavy lids, a ruff at the neck. Two floating white gloves conduct with a baton. Vain and theatrical: he sings along, beams at an on-beat merge, winces and shushes at an off-beat one, and docks you for it. Art, scene, viewer and wiring notes: `art/bosses/maestro*` (`maestro-notes.md`).
+
+**Rule (new: the beat; reworked 18 Dec after Dee's review: he punishes, no bonus):** a beat clock runs at 100 bpm. Your fruit waits in your hand and falls only on his next beat, so you can't drop quickly. A merge within 0.2 of a beat scores normally; any other merge (most of them) scores ×½. Countdown badge: the beat and the tempo.
+
+**Movement:** he waltzes side to side along the rim on his little feet, a step on every beat (a stomp twice as wide in phase 2), still only in a rest bar.
+
+**Phase 2:** the needle skips and his enamel goes ember red. The tempo rushes and drags (80 to 140 bpm), and every 4th bar is a rest: drops wait, merges score 0.
+
+**Beaten:** the record winds down, the horn droops, the gloves drop and the ghost dancers bow and fade.
+
+**Arena:** a moonlit abandoned ballroom with torn red drapes, guttering candles and two ghost couples waltzing in time with him. **Map:** Midnight in the Bandstand Park (`art/maps/maestro-map.js`): he dithers in on the podium at the boss stop as the footlights come on.
+
+**Charm ideas the beat opens up:**
+- **Click Track:** a beat clock ticks in every jar, and merges on the beat score ×1.5.
+- **Syncopation:** off-beat merges score ×2 instead of less. Pairs badly with the Maestro on purpose.
+- **Downbeat:** a merge on beat 1 of a bar scores twice.
+- **Accelerando:** each merge in a row on consecutive beats adds +1 Mult, reset by a missed beat.
+- **Rest Note (usable):** your next drop falls at once, without waiting for the beat.
+
+---
+
+## 9. The Weaver (Claude's own design, 19 Dec 2026)
+
+**Look:** a giant golden orb-weaver hanging head-down in a huge golden web across a dewy dawn garden, anchored on a rose bush and two sunflowers. Patient, polite and hungry. Three tiny male spiders creep round the web's edge. Art, scene, viewer and wiring notes: `art/bosses/weaver*` (`weaver-notes.md`).
+
+**Rule (new: silk strands and Wrapped fruit; reworked 18 Dec: she punishes):** every 4th drop she throws a strand of silk across the jar, wall to wall, a little above the pile. A fruit that lands on it is Wrapped in silk: it can't merge at all until that strand snaps, even if it rolls off. The strand sags under its load and snaps at 12 (each fruit counts its size + 1) or 6 drops after it was spun. A fruit held up by silk over the line counts as over it. Countdown badge: "Silk in N", then the heaviest strand's load.
+
+**Movement:** she never sits still: she walks her web head down from spot to spot on a two-set gait, plucks it to feel what lands, runs down toward a fruit caught on her silk and backs off to the hub when a strand snaps; faster in phase 2.
+
+**Phase 2:** she rears up, her spots go red and her fangs come out. She spins two strands at a time, and with every drop she reels every strand up 4% of the jar toward the line, wrapped fruit and all ("COME HERE."). The males run for it. (Sticky silk was dropped on 18 Dec: Sticky is already the Flying Fox's positive and the Syrup's rule.)
+
+**Beaten:** every strand snaps, the web tears in stages and she curls up and drops away behind the jar. The males come back and dance.
+
+**Arena:** a walled kitchen garden at dawn, dew on the silk, petals in the air. **Map:** the Kitchen Garden at Dawn (`art/maps/weaver-map.js`): she comes down her dragline into the web at the boss stop.
+
+**Charm ideas silk opens up:**
+- **Dewdrop:** a Wrapped fruit scores +4 Mult when it is freed and merges.
+- **Snapped:** each strand that snaps gives $2.
+- **Spinneret (tool):** spin your own strand at the height you tap, once a jar.
+- **Golden Silk:** strands hold twice the load.
+- **Hammock (Orchard):** the first fruit of each jar lands on a strand that never snaps.
+
+---
+
+## 10. The Grandmaster (Claude's own design, 19 Dec 2026)
+
+**Look:** a two-hundred-year-old porcelain chess automaton in a green brocade coat and a powdered wig, behind an inlaid walnut chess cabinet in a candlelit salon. He doesn't fight you: he plays against you in your own jar with a scissor arm that reaches over the rim. Cold and polite: "Your move." "Touché." The secret: a mouse in a tiny wig runs a wheel inside the cabinet. Art, scene, viewer and wiring notes: `art/bosses/grandmaster*` (`grandmaster-notes.md`).
+
+**Rule (new: a rival who scores, and Black fruit):** a PvE race inside your own jar, the other way round from the Negative's two sides. Every 3rd drop he drops a Black fruit (lacquered ebony with a gold crown) the size of the one you just dropped, aimed at his own Black fruit of that size, else between your best pair to block it. Two Black fruit merging score for him, on his own bar (target 900 against your 2100 in the viewer; the bot should set it). Your fruit merging into a Black fruit of its size takes it back: the new fruit is yours, but that merge scores nothing. If his bar fills first, he wins the jar: CHECKMATE (a viewer mode, "He wins"). Countdown badge: "Move in N", "Checkmate" when he wins.
+
+**Movement:** his cabinet glides along the rim on castors. Before his move he rolls toward where he will play; between moves he rolls to a new spot every few seconds, leaning over the board with a hand raised as if thinking it over. When he wins his eyes burn, he sweeps his arm across your jar and takes a deep bow: "GOOD GAME."
+
+**Phase 2 (CHECK.):** his right eye goes red and sparks fly from his chest. He moves every 2nd drop, and when two Black fruit merge, every fruit of yours touching the new one at its size turns Black, like Othello.
+
+**Beaten:** his gears jam and spit, his head drops, his wig pops off and sails away, and the cabinet door creaks open on the mouse. Every Black fruit turns back into a plain one.
+
+**Arena:** an oxblood damask salon, walnut wainscot, gilt mirrors, velvet drapes, brass candelabra. **Map:** the Palace Chess Garden at Dusk (`art/maps/grandmaster-map.js`): he sleeps slumped at his table on the walk and wakes at the boss stop (the key turns, he sits up, bows: "Your move").
+
+**Charm ideas Black fruit open up:**
+- **Castling:** swap the places of your two biggest fruit, once a jar (tool).
+- **En Passant:** a fruit that merges as it falls past another scores ×2.
+- **Promotion:** the first Cherry to touch the floor of the jar each jar grows 3 sizes.
+- **Turncoat:** any fruit can be dropped as a Black fruit; Black merges score ×1.5 for you (Black fruit as a new fruit type for players).
+- **Gambit:** sell a fruit from the jar for coins equal to its size.
+- **Opening Book:** your first 3 drops each jar are shown in advance.
+
+---
+
+## 11. The Portrait (Claude's own design, 19 Dec 2026)
+
+**Look:** a three-hundred-year-old oil portrait of a Duchess in a huge gilt frame, in an artist's attic, uncovered when the dust sheet slides off. Her eyes follow your fruit, and her arm stretches out through the canvas with a long brush. Fussy and grand: "HOLD STILL, DARLING." Art, scene, viewer and wiring notes: `art/bosses/portrait*` (`portrait-notes.md`).
+
+**Rule (new: paint on fruit):** every 3rd drop her arm comes out and paints a fruit red, blue or yellow (the highest settled plain fruit). Two fruit of the same paint merge as usual. A painted and a plain fruit merge as usual and keep the paint. Two different paints mix into mud (red + blue = purple, red + yellow = orange, blue + yellow = green, anything else = brown) and that merge scores nothing; she sneers "MUD. WORTHLESS." (reworked 18 Dec: she punishes, no ×3). Countdown badge: "Paint in N".
+
+**Movement:** after the entrance the whole portrait lifts off its nail and floats about the attic, bobbing and drifting to a new spot every few seconds (a clean patch of wallpaper and the bare nail show where she hung); before she paints she floats over toward the fruit; in phase 2 she darts about in jerks; beaten, she drops back onto the nail.
+
+**Phase 2 (WRONG! ALL WRONG!):** the gilt cracks, her face crazes and the paint runs from her eyes. She paints every 2nd drop, every 6th drop she sweeps a stripe across the jar that paints every plain fruit in it (plain fruit are your only safe ones), and two different paints can't merge at all.
+
+**Beaten:** the paint slides down her canvas in drips until only the pencil sketch is left, the frame slips on its nail and the paint washes off every fruit.
+
+**Arena:** an attic studio: plank wall, skylight shaft, rafters, an easel with a fruit study, leaning canvases, a palette on a nail. **Map:** the Painted Field (`art/maps/portrait-map.js`): half the field is still bare canvas and pencil sketch; she hangs on her easel and the sheet slides off when you arrive.
+
+**Charm ideas paint opens up:**
+- **Primary:** red, blue and yellow fruit each give a different bonus (+Chips, +Mult, +$) when they merge.
+- **Colour Wheel:** mixed paints score as usual instead of nothing.
+- **Masterpiece:** a fruit that has carried 3 colours scores ×3 when it merges.
+- **Turpentine (tool):** wash the paint off one fruit.
+- **Palette Knife:** every 5th drop is painted the colour you choose.
+- **Splash:** a painted merge paints the fruit it touches.
+
+---
+
+## 12. The Sky Whale (Claude's own design, 19 Dec 2026)
+
+**Look:** an ancient humpback swimming above a sea of clouds at dawn, so old that an island with a tree and a little shrine has grown on its back. Old and indifferent: it breathes on your fruit and they fill with air, and your jar runs out of room. Art, scene, viewer and wiring notes: `art/bosses/skywhale*` (`skywhale-notes.md`).
+
+**Rule (new: Clouds in the jar; reworked 18 Dec: the balloons were the Balloon Vine, a positive Orchard item, with no drawback):** every 4th drop its breath blows a Cloud into your jar where your fruit fell. A Cloud is not a fruit: it rests on the pile like one and your fruit land on it, it never merges, and it swells a size every 2nd drop (up to an Apple, 6). A merge that touches a Cloud bursts it, but that merge scores nothing: clearing your room costs you points. A Cloud over the line counts. Countdown badge: "Cloud in N", "Blowing".
+
+**Movement (reworked 18 Dec, Dee: the jar stays still, the whale moves round it):** your jar stands on a mountain top poking out of the cloud, and the clouds drift slowly with the wind. The whale swims a 33 s loop round it (a quarter faster in phase 2): it cruises past behind the jar high up, island and all; it spyhops on the right, its head straight up out of the cloud and its fin spread, watching your fruit; it cruises back low, skimming the cloud, and dives, its flukes rising out of the cloud on the left and sliding down. Its breath and song come from wherever it is.
+
+**Phase 2 (the whalesong):** its scars glow and an aurora comes up. A Cloud every 3rd drop, and every 6th drop it sings and every Cloud in the jar swells a size at once.
+
+**Beaten:** it glides to the middle (or surfaces there), sings one low song, its eye closes and it sinks into the clouds; the island on its back breaks up and every Cloud in your jar rains away.
+
+**Arena:** a dawn sky over a cloud sea, low sun, pink streaks, drifting cloud banks, birds. The camera pulls back for it (`BSKYB.float` 1.1). **Map:** Above the Clouds at Dawn (`art/maps/skywhale-map.js`): on the walk only its island shows, floating on the clouds; at the boss stop it rises, blows and sings, and the fruit balloons on the hill lift with the song.
+
+**Charm ideas Clouds open up:**
+- **Silver Lining:** a merge that bursts a Cloud scores as usual instead of nothing, and pays $1.
+- **Rainmaker:** each Cloud you burst gives +1 level to the seed of the fruit that burst it.
+- **Cumulus (Orchard):** 1 in 12 drops is a small Cloud that never swells; bursting it gives +3 Mult for the next merge.
+- **Lightning Rod:** a Cloud that swells to an Apple strikes: it bursts and merges every pair of fruit touching it.
+- **Fair Weather (upgrade):** Clouds swell every 3rd drop instead of every 2nd.
+
+---
+
 ## Dee's review notes (18 Dec 2026)
 
 - **Art style rule for all new bosses:** crisp pixel art that matches the existing bosses. No shifting or crawling pixels, no smooth 3D-render look. Motion comes from drawn poses and eased movement, not re-rasterised curves.

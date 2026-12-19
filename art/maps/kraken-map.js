@@ -110,6 +110,10 @@ const kOpen=f=>f<.45?f/.45:Math.max(0,1-(f-.45)/.18),kMove=f=>f<.45?.1*f/.45:.1+
 function kFar(t){const S=.3,per=34,span=W+30,k=Math.floor(t),f=t-k,p=(((k%per)+kMove(f))/per)%1,op=Math.round(kOpen(f)*4)/4,wv=Math.floor(f*6)/6*TAU;
  const cv=kc('far'+op+'|'+Math.round(wv*10),()=>kSwim(S,op,wv,1,'#06141e'));return{k:'kfar'+op+'|'+Math.round(wv*10),x:Math.round(W+6-p*span),y:Math.round(6+Math.sin(t/per*TAU*2)*2),w:cv.width,h:cv.height,cv,bk:1};}
 const KIX=48-KX,KIY=151-KH,KDUR=2.1;
+/* the far shape fades out over KFD s once the player reaches the stop; the entrance waits KED s so the two never overlap */
+const KFD=.8,KED=1;
+function kDis(c,lv){const q=document.createElement('canvas');q.width=c.width;q.height=c.height;const g=q.getContext('2d');g.drawImage(c,0,0);const im=g.getImageData(0,0,q.width,q.height),D=im.data;
+ for(let y=0;y<q.height;y++)for(let x=0;x<q.width;x++)if(by(x,y)<lv)D[(y*q.width+x)*4+3]=0;g.putImageData(im,0,0);return q;}
 function kEnc(b,ea,t){const sx0=W+2,sx1=48-Math.round(29),sy=KIY+30-SW_H/2;
  if(ea<KDUR){const st=Math.min(2,Math.floor(ea/.7)),f=ea/.7-st,op=Math.round(kOpen(f)*4)/4,wv=Math.floor(ea*10)/10*TAU*1.6,q=(st+kMove(f))/3,x=Math.round(sx0+(sx1-sx0)*q),y=Math.round(sy+Math.sin(ea*3)*2);
   const key='ksw'+op+'|'+Math.round(wv*10)%63,cv=kc(key,()=>kSwim(1,op,wv,0));b.push({k:key,x,y,w:cv.width,h:cv.height,cv,z:146});
@@ -138,7 +142,8 @@ const SCH=[[3,26,0,C.fish],[2.4,66,40,C.fish2]],FISH=['f.ff.','fffef','f.ff.'];
 MAPS.kraken={world,fore,sign,
  fx(b,t,P,st){const ea=MK.ST.ea;
   {const k=Math.floor(t*2)%8;b.push({k:'ksh'+k,x:0,y:0,w:W,h:34,bk:1,cv:shaftF(k)});}
-  if(!(ea>=0))b.push(kFar(t));
+  /* at the stop the far shape dissolves in a dither first (KFD s), and only then does the Kraken come in */
+  if(!(ea>=0))b.push(kFar(t));else if(ea<KFD){const f=kFar(t),lv=Math.floor(ea/KFD*6+1)/7,key=f.k+'|d'+lv;f.cv=kc(key,()=>kDis(f.cv,lv));f.k=key;b.push(f);}
   {const k=Math.floor(t*3)%12;b.push({k:'kkl'+k,x:0,y:0,w:W,h:H,bk:1,z:150,cv:kelpF(k)});}
   /* the anglerfish, lure glowing */
   {const j=Math.floor(t/4)%2,g=(Math.sin(t/3*Math.PI*2)+1)/2,lc=g>.66?0:g>.33?1:2,kk='ang'+j+lc;b.push({k:kk,x:20,y:86,w:9,h:8,bk:1,cv:sp(kk,9,8,G=>{ob(G);grid(ANG[j],{l:C.lure[lc],d:C.ang[0],a:C.ang[1],b:C.ang[2],e:C.lure[1],w:C.ang[2],t:C.shell[0]},G,0,0);ol(G);})});}
@@ -147,5 +152,5 @@ MAPS.kraken={world,fore,sign,
   {const x=W-drift(t,1.2,7,30),bob=Math.sin(t/4*Math.PI*2),y=Math.round(40+bob*3),fr=bob>0?0:1,kk='kj'+fr;b.push({k:kk,x,y,w:7,h:9,cv:sp(kk,7,9,G=>{ob(G);rect(G,1,0,5,1,C.jel[0]);rect(G,0,1,7,2,(i,j)=>j===0?C.jel[0]:C.jel[1]);rect(G,0,3,7,1,C.jel[2]);for(let i=0;i<4;i++)for(let j=0;j<5;j++)if((j+i+fr)%2===0)px(G,1+i*2-(i>1?1:0),4+j,C.jel[j<2?1:2]);ol(G);})});}
   /* bubbles rise from the wreck and the reef and wrap */
   BUB.forEach(([x0,s,v],i)=>{const span=160,u=((t*v*6+s*span)%span),y=Math.round(150-u),x=Math.round(x0+Math.sin(t*1.5+i)*1.2),big=i%3===0,kk=big?'kb1':'kb0';b.push({k:kk,x,y,w:big?3:1,h:big?3:1,cv:sp(kk,big?3:1,big?3:1,G=>{if(big){px(G,1,0,C.bub[1]);px(G,0,1,C.bub[1]);px(G,2,1,C.bub[1]);px(G,1,2,C.bub[1]);px(G,0,0,C.bub[0]);}else px(G,0,0,C.bub[1]);})});});
-  if(ea>=0)kEnc(b,ea,t);}};
+  if(ea>=KED)kEnc(b,ea-KED,t);}};
 })();

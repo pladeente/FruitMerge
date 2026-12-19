@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Portrait boss viewer</title>
+<meta name="claude:search" content="A phone-sized preview of a pixel-art boss fight for a fruit-merge puzzle game. A haunted oil portrait in an attic stretches her arm out of the canvas and paints your fruit. Buttons play each animation, with phase 2 and slow motion toggles.">
+<link rel="stylesheet" href="font.css">
+<style>
+:root{--bg:#120a1f;--panel:#2a1a3a;--line:#3d2a52;--cream:#fff2d8;--dim:#c9c3d4;--brass:#f4bb4a;--teal:#35c2b4;--display:'Jersey 15',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.3 var(--display);letter-spacing:.2px}
+.wrap{max-width:460px;margin:0 auto;padding:14px max(12px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:32px;line-height:1;margin:0 0 4px;color:var(--brass);font-weight:400}
+.sub{color:var(--dim);margin:0 0 10px;font-size:15px}
+canvas{width:100%;aspect-ratio:412/839;display:block;border-radius:10px;background:#1b1029;image-rendering:pixelated}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;font-size:16px;color:var(--cream);background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--teal)}button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#1b1029}
+.now{font-size:15px;color:var(--dim);margin:2px 0 0;min-height:20px}
+.lbl{color:var(--dim);font-size:15px;width:100%}
+</style>
+<div class="wrap">
+<h1>The Portrait</h1>
+<p class="sub">Every 3rd drop her brush paints a fruit red, blue or yellow. Two different paints mix into mud and score nothing. Phase 2: every 2nd drop, two different paints can't merge at all, and every 6th drop her brush sweeps a stripe that paints every plain fruit in it.</p>
+<canvas id="cv" width="412" height="839" aria-label="The Portrait boss jar"></canvas>
+<p class="now" id="now"></p>
+<div class="bar" id="modes" role="toolbar" aria-label="Animation"><span class="lbl">Play</span></div>
+<div class="bar"><span class="lbl">Options</span><button id="p2" aria-pressed="false">Phase 2</button><button id="slow" aria-pressed="false">Slow motion</button><button id="replay">Replay</button></div>
+</div>
+<script src="icons.js"></script>
+<script src="rogue.js"></script>
+<script src="core.js"></script>
+<script src="draw.js"></script>
+<script src="fx.js"></script>
+<script src="art/bosses/nb-kit.js"></script>
+<script src="art/bosses/portrait.js"></script>
+<script src="art/bosses/portrait-scene.js"></script>
+<script src="art/bosses/nb-viewer.js"></script>
+<script>
+/* The Portrait's rule, as the engine would run it: every 3rd drop she paints a fruit; two different paints mix into mud and the merge scores nothing.
+   Phase 2: two different paints can't merge at all, and every 6th drop she sweeps a stripe that paints every plain fruit in it */
+const {L:PL0,R:PR0,TOP:PT0}=NBV,BR_T=.7,BR_H=.3,BR_B=.5,SW_T=1.1;
+const pQ=()=>FXS.B_paint.lay(NBV.geo()).Q;
+const MIX={rb:'p',br:'p',ry:'o',yr:'o',by:'g',yb:'g'};
+const mix=(a,b)=>a===b?a:MIX[a+b]||'m';
+/* her target: the highest fruit with no paint on it (not the smallest pips: she likes something to work on) */
+function pTarget(c){let best=null;for(const f of c.fr)if(!f.pc&&f.l>=1&&f.y>PT0+10&&(f.age==null||f.age>1)&&(!best||f.y<best.y))best=f;return best;}
+function pDab(c){const f=pTarget(c);if(!f)return;const col='rby'[Math.floor(c.rnd()*3)];c.br={k:'dab',f,x:f.x,y:f.y,r:f.r,c:col,t:0};}
+function pSweep(c){const ys=c.fr.map(f=>f.y).sort((a,b)=>a-b);if(!ys.length)return;const y=ys[Math.floor(ys.length*.3)]+10,col='rby'[Math.floor(c.rnd()*3)];
+ c.br={k:'sweep',x:PL0,y,r:0,c:col,t:0,x0:PL0+10,x1:PR0-10,h:70};c.fx.ev('pstripe',{y,h:70,c:col});}
+const RULES={
+ pre(c){c.dc=0;c.sw=0;c.br=null;c.wash=0;},
+ drop(c,d){c.dc++;c.sw++;if(!c.br&&!c.done){if(c.ph>1&&c.sw>=6){c.sw=0;c.dc=0;c.pend={k:'sweep',t:.35};}else if(c.dc>=(c.ph>1?2:3)){c.dc=0;c.pend={k:'dab',t:.35};}}return true;},
+ tick(c,dt){if(c.pend){c.pend.t-=dt;if(c.pend.t<=0){const k=c.pend.k;c.pend=null;if(k==='dab')pDab(c);else pSweep(c);}}
+  if(c.br){const b=c.br;b.t+=dt;
+   if(b.k==='dab'){if(b.f&&c.fr.includes(b.f)){b.x=b.f.x;b.y=b.f.y;b.r=b.f.r;}if(b.t>=BR_T&&!b.done){b.done=1;if(b.f&&c.fr.includes(b.f)){b.f.pc=b.c;b.f.pt=0;c.fx.ev('pdab',{x:b.f.x,y:b.f.y,r:b.f.r,c:b.c});}}if(b.t>BR_T+BR_H+BR_B)c.br=null;}
+   else{const u=Math.max(0,Math.min(1,(b.t-BR_T)/SW_T)),bx=b.x0+(b.x1-b.x0)*(u*u*(3-2*u));if(b.t>=BR_T)for(const f of c.fr)if(f.x<bx+10&&Math.abs(f.y-b.y)<b.h/2+f.r*.5&&!f.pc&&!f.sw){f.pc=b.c;f.pt=0;f.sw=1;}
+    if(b.t>BR_T+SW_T+BR_B){c.br=null;for(const f of c.fr)f.sw=0;}}}
+  for(const f of c.fr)if(f.pt!=null)f.pt+=dt;
+  if(c.done&&!c.wash){c.wash=1;const p=[];for(const f of c.fr)if(f.pc){p.push([f.x,f.y,f.r,f.pc]);f.pc=null;}c.fx.ev('pwash',{p});}},
+ /* phase 2: two different paints will not merge */
+ canMerge(c,a,b){return !(c.ph>1&&a.pc&&b.pc&&a.pc!==b.pc);},
+ merged(c,a,b,nf,pts){if(a.pc&&b.pc){if(a.pc===b.pc){nf.pc=a.pc;nf.pt=9;c.fx.ev('pmatch',{x:nf.x,y:nf.y,c:a.pc,pts});return pts;}
+   const m=mix(a.pc,b.pc);nf.pc=m;nf.pt=0;NBV.pop(c,nf.x,nf.y,nf.r,'MUDDY +0','#8a6a4a');c.fx.ev('pmix',{x:nf.x,y:nf.y,c:m});return null;}
+  if(a.pc||b.pc){nf.pc=a.pc||b.pc;nf.pt=9;}return pts;},
+ /* a painted fruit: glazed over; fresh paint goes on in four strokes from the left */
+ fruit(x,c,f){if(!f.pc)return;const F=FXS.B_paint,Q=pQ();if(f.pt<.32){const st=Math.floor(f.pt/.08)+1,w=f.r*2*st/4;x.save();x.beginPath();x.rect(f.x-f.r-Q*2,f.y-f.r-Q*2,w+Q*2,f.r*2+Q*4);x.clip();F.paint(x,f.x,f.y,f.r,f.l,f.pc,Q);x.restore();}
+  else F.paint(x,f.x,f.y,f.r,f.l,f.pc,Q);}};
+function PC_(k){return(DUC.C.P[k]||['#5a3a1a','#8a5a2a','#b08a5a'])[2];}
+const CFG={id:'B_paint',title:'The Portrait',target:2000,rules:RULES,pile:[5,4,3,2,1,0,4,2,3,1,0,2,6,1],
+ lv:(c,t)=>({br:c.br?{k:c.br.k,x:c.br.x,y:c.br.y,r:c.br.r,c:c.br.c,t:c.br.t,x0:c.br.x0,x1:c.br.x1}:null}),
+ badge:c=>c.br||c.pend?['Painting','#b01a24']:c.ph>1&&c.sw>=4?['Stripe in '+(6-c.sw),'#ff6a2a']:['Paint in '+Math.max(1,(c.ph>1?2:3)-c.dc),'#1a3ab0'],
+ modes:[
+ {id:'fight',n:'Whole fight',dur:40,auto:{every:1.3},first:5,ph:t=>t>20?2:1,done:t=>t>34,pg:()=>.02,pgLive:t=>Math.min(.97,t*.028),
+  txt:t=>t<4.2?'Arrives: the dust sheet slides off the frame, her eyes open, she looks you over':t<20?'Phase 1: every 3rd drop her arm comes out of the canvas and paints a fruit red, blue or yellow. Two different paints mix into mud and score nothing':t<34?'Phase 2, WRONG! ALL WRONG!: every 2nd drop, a stripe across the jar every 6th, painting every plain fruit in it, and two different paints can not merge':'Beaten: the paint slides off her canvas'},
+ {id:'intro',n:'Entrance',dur:6,ph:()=>1,done:()=>false,pg:()=>.02,txt:t=>t<.6?'An attic. Something large under a dust sheet':t<1.5?'The sheet slides off a gilt frame':t<2.2?'A Duchess in oils. Her eyes open':'HOLD STILL, DARLING.'},
+ {id:'idle',n:'Floating',dur:14,warm:4.4,ph:()=>1,done:()=>false,pg:()=>.3,auto:{every:2.4},txt:()=>'Idle: the portrait lifts off its nail and floats about the attic, drifting from spot to spot; her eyes follow your fruit, now and then a smirk'},
+ {id:'dab',n:'Her brush',dur:12,warm:4.4,auto:{every:1.1},ph:()=>1,done:()=>false,pg:()=>.35,txt:()=>'Every 3rd drop her arm stretches out through the canvas and paints your highest plain fruit'},
+ {id:'mix',n:'Mixed paint',dur:12,warm:4.4,auto:{every:1},ph:()=>1,done:()=>false,pg:()=>.35,
+  ev:[[.05,c=>{const fs=c.fr.slice().sort((a,b)=>a.y-b.y);let k=0;for(const f of fs)if(k<8&&f.l<5){f.pc='rbyr'[k%4];f.pt=9;k++;}}]],
+  txt:()=>'Same paint: full points, the paint stays. Two different paints mix (red + blue = purple ...) into mud: the merge scores nothing'},
+ {id:'p2',n:'Phase 2',dur:16,warm:4.4,auto:{every:1},ph:t=>t>1?2:1,done:()=>false,pg:()=>.6,ev:[[.05,c=>{c.sw=4;}]],
+  txt:t=>t<1?'Phase 1':t<2.8?'WRONG! ALL WRONG! The gilt cracks, her face crazes, paint runs from her eyes':'Phase 2: every 2nd drop; every 6th she sweeps a stripe across the jar that paints every plain fruit; two different paints can not merge'},
+ {id:'beat',n:'Beaten',dur:6.5,warm:8,auto:{every:1.1},ph:()=>1,done:t=>t>.6,pg:()=>.97,ev:[[.05,c=>{const fs=c.fr.slice().sort((a,b)=>a.y-b.y);let k=0;for(const f of fs)if(k<7){f.pc='rby'[k%3];f.pt=9;k++;}}]],
+  txt:t=>t<.6?'Phase 1':t<1?'Beaten: NO- NOT MY FACE-':t<3.1?'The paint slides down the canvas and drips off the frame; the paint washes off your fruit':t<3.4?'The frame slips on its nail':'Under it all, a pencil sketch'}]};
+
+NBV.run(CFG);
+</script>
