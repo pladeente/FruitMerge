@@ -1,6 +1,8 @@
-# Overripe: new bosses (design spec, 18 Dec 2026)
+# Overripe: new bosses (design spec, 18 Dec 2026, updated 21 Dec 2026)
 
-Design only, nothing built yet. Art goes in `art/bosses/<boss>/` in the existing boss style (4px grid, FXP colours, see ART.md), and the code finds it there later. Every number below is a starting point to tune.
+The bosses and mechanics document for the new boss patch. Every boss below has its art, jar scene, viewer and map built on this branch (`art/bosses/<boss>*`, maps in `art/maps/`), in the existing boss style (4px grid, FXP colours, see ART.md). None of it is wired into the game yet: each boss's `*-notes.md` says how. Every number below is a starting point to tune with the run bot.
+
+**The bosses:** 1 Slime Mould, 2 The Lodestone, 3 The Kraken, 4 Bleak Night, 5 The Masks, 6 The Negative, 7 Mooleywonk, 8 The Maestro, 9 The Weaver, 10 The Grandmaster, 11 The Portrait, 12 The Sky Whale, 13 Anansi (the new Collector). The other new art on this branch (maps, backgrounds, emojis, profile frames, the fruit fly mascot, the Maestro's music) is listed at the end.
 
 ---
 
@@ -30,12 +32,12 @@ Design only, nothing built yet. Art goes in `art/bosses/<boss>/` in the existing
 **Scene:** a scrapyard fills the background (like the Mirror's hall): stacked junk, fridge doors, a NO MAGNETS sign, a crane with a magnet, and Old Rusty, a junk car with headlight eyes that reacts to him. The crane magnet glows with his move and the loose junk drifts together, scatters or slams flat with each trick.
 
 **Rule (v2, 18 Dec):** his own magnet game. Every 4 drops he plays the next trick in turn: Sticky, Flip, Slam.
-- **Sticky:** he zaps 4 landed fruit with a red + charge, never two of the same kind. They drag together into a clump whatever kind they are, and can't merge while charged.
-- **Flip:** he spins his magnet, the charge turns blue - and jumps to the kind of fruit there is most of in the jar. Those fruit shove every fruit near them away for 2.5 s, splitting up the likeliest merges and throwing the pile up toward the top line.
+- **Sticky:** he zaps 4 landed fruit with a red + charge, never two of the same kind (Dee, 18 Dec: so he never glues a merge together for you). They drag together into a clump whatever kind they are, and can't merge while charged.
+- **Flip:** he spins his magnet, the charge turns blue - and jumps to the kind of fruit there is most of in the jar, up to 4 of them (ties go to the smaller kind). Those fruit shove every fruit near them away for 2.5 s, splitting up the likeliest merges and throwing the pile up toward the top line (Dee, 18 Dec: the goal is to separate merges).
 - **Slam:** he leaps and slams his magnet onto the rim. Every fruit in the jar is pinned to the floor for 4 s with a padlock: nothing moves and nothing merges. New drops land on top.
 - **Telegraph:** 0.6 s before each trick he winds up with the magnet overhead and says what's coming. Countdown badge: "Sticky", "Flip" or "Slam".
 
-**Phase 2:** a trick every 3 drops, 6 fruit charged, a stronger pull, a wider shove and a 5 s pin. He goes red-hot and smug.
+**Phase 2:** a trick every 3 drops, 6 fruit charged (Sticky and Flip), a stronger pull, a wider 3 s shove and a 5 s pin. He goes red-hot and smug. All the numbers are in `lodeMag(ph)` in `lodestone-scene.js`.
 
 **Beaten:** the magnet flips and repels him. He gets flung off screen tumbling.
 
@@ -227,12 +229,38 @@ The Hawkesbury River monster, played as an urban legend: you almost never see hi
 
 ---
 
+## 13. Anansi, the new Collector (Dee's pick, 18 Dec 2026)
+
+**What changes:** the Collector's art, arena and map. His rule stays as it is in the game.
+
+**Look:** Anansi, the spider of the Akan tales who bought all the stories from the sky god Nyame. Dee turned down four curator takes as "too humanoid" and picked Anansi from four folklore beasts (hoard dragon, pixiu, Anansi, nine-tailed fox), asking for Kraken-level effort and smoothness, his own scenery and a folklore personality. The rejected takes and beasts are kept in `art/bosses/collector-takes/` and `collector-beasts/`. Art, scene, viewer and wiring notes: `art/bosses/anansi*` (`anansi-notes.md`).
+
+**Rule (unchanged):** make a Pear; in phase 2, a Pineapple if you haven't made one yet.
+
+**Three forms by health:** form 1, a four-armed trickster; form 2 (phase 2), the spider-man; form 3 (a quarter of his health or less), the great spider, out of a cocoon. The engine has to pass his health to the scene (`hp` in fxLv, see the notes) or he never takes form 3.
+
+**Beaten:** he shrieks, the stories fly home and he runs up his thread.
+
+**Map:** a forest (`art/maps/collect-map-anansi.js`, replacing the museum `collect-map.js`): a kapok tree, his web, cocoons, Onini the python on a log, the hornets' gourd, the gum doll and Osebo the leopard's eyes in the dark. Fixed 18 Dec after Dee's first look: he had gone missing from the map and his thread broke in some frames.
+
+---
+
+## Also on this branch (not bosses, not wired into the game)
+
+- **Maps (`art/maps/`, `MAPS-NOTES.md`):** all 35 boss maps reworked, plus maps for the five new bosses and Anansi's forest. 19 Dec: the Kraken's shadow fades in and out on its map, and the Leech is now drawn in code, rearing out of a black pool like a cobra, instead of a jar capture that showed it sucking on nothing. The live maps viewer shows the current game and the new art side by side.
+- **Backgrounds (`art/backgrounds/`):** the redrawn backgrounds (Great Wave final), with a preview page.
+- **Emojis and profile frames (`art/social/`):** 26 animated emojis and 5 animated profile frames (`frame_frost`, `frame_hell`, `frame_krak`, `frame_rind`, `frame_vine`), with outlines, contact sheets, a preview page and the Python that builds the emojis.
+- **The fruit fly mascot (`art/mascot/`):** a Queensland fruit fly (Dee's pick, 18 Dec), cheeky and whimsical, a Balatro-style mascot who pops up on the tip card and gives tips at Ripeness 1. A top hat in a few places only, a backflip, dances and other cheeky moves: 18 animations, 69 frames. No name yet: ask Dee before naming him in the game.
+- **The Maestro's music (`art/bosses/maestro-music.js`, `music/README.md`):** the beat clock locked to Dee's phase 1 track (102 bpm, 136 in phase 2), the music stopping on rest bars. Drop the tracks in `music/` as `maestro-p1.mp3` and `maestro-p2.mp3`. Not yet heard with the real track on a phone.
+
+---
+
 ## Dee's review notes (18 Dec 2026)
 
 - **Art style rule for all new bosses:** crisp pixel art that matches the existing bosses. No shifting or crawling pixels, no smooth 3D-render look. Motion comes from drawn poses and eased movement, not re-rasterised curves.
 - **Slime Mould:** the redesign looks too smooth next to the other bosses; too many pixels shift each frame, so it reads like a 3D render. The intro run and the turn look the most uncanny. Fixed 18 Dec: the run and turn are now hand-drawn stepped frames, the stump updates on its own 10 fps clock (12 in phase 2), and the blob moves on whole pixels.
 - **Why the Kraken works smooth:** it is very big, so few pixels change frame to frame and it keeps the pixel-art look. Smoothness is fine on a big sprite; on a small one it reads as uncanny.
 - **Kraken:** Dee loves it. The left sky arm skipping frames before the shift has been fixed.
-- **Lodestone:** its defeat tumble rotates the sprite, which breaks the brief (no rotating sprites to fake poses). Not yet decided.
+- **Lodestone:** its defeat tumble rotates the sprite, which breaks the brief (no rotating sprites to fake poses). Not yet decided. Since v2 (18 Dec) the tumble and the spinning magnet turn their geometry before it becomes cells, so each frame is drawn per cell, not a rotated sprite; Dee to judge.
 - **Bleak Night:** bats made smaller, hazier and slower at Dee's ask ("depressed and heavy, things move slowly").
 - **All scenes:** every ambient animation must loop seamlessly with no visible restart, and bosses keep their true relative sizes.
