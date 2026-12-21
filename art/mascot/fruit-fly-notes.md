@@ -7,6 +7,9 @@ Files: `fruit-fly.js` (the sprite builder, every frame), `fruit-fly-viewer.html`
 ## Who he is (Dee, 18 and 21 Dec)
 Cheeky and whimsical, and cute: on 21 Dec Dee said v1 looked a little creepy and asked for him cuter, because he will be shown small in the game, the way Balatro shows its Joker. v2 (this version) is the cute redesign; v1 is gone from the branch. Later on 21 Dec Dee said the brown made the game feel dull: the game is bright and fun and he should be too, and he need not be a real Queensland fruit fly (that was only an idea). So v2 is now in bright colours from the game's own palette. He wears a top hat only in certain places, so only a few frames have it. Dee asked for him doing a bunch of cheeky things: a backflip, dancing, and so on.
 
+## Personality (Dee, 21 Dec: give him personality, not lame or corny, make him a larrikin)
+Cheeky, cocky, a bit of a stirrer. It comes through brows (`brows:[left,right]`, each `flat`, `up`, `down` or `worry`: one brow up is his default look), lopsided grins (`grin2`), a smirk with the tongue poking out the side (`cheek`), half-lidded sideways looks, and the poses: he lounges in the air with his hands behind his head (idle), talks with one hand on his hip and the other doing the talking, taps his nose with a wink (tip), holds the wink and finger gun a beat, rubs his hands with his brows down (scheme), crosses his arms and looks away with one brow up (smug), laughs at you slapping his knee, sticks his thumbs in his ears to blow a raspberry, shrugs "she'll be right", lands the backflip with a wink and a finger gun. Keep his lines the same: short, dry, Aussie, never cheesy (the viewer has samples, such as "Oi. Down here.", "She'll be right.", "Jar cleared, ya legend.").
+
 ## Colours
 The lime scheme (`PALS.lime` in `fruit-fly.js`, the default), all from or next to the game's `PXP` colours: a lime green head (`g` #7bc950 with lighter and darker steps), big dark eyes (near black, from the outline purple `k`, with a soft glow low down, a 2x2 white shine upper left and a one-cell shine lower right; Dee, 21 Dec: the red eyes looked uncanny, like a 90s cartoon; shut and happy eyes are just a curve on the face, and the idea pose keeps yellow star eyes), a teal banded body (`t` #35c2b4, dark `T` #1d7d74), orange stripes and shoulder spots (`o` #fb8500, `Y`, `y`), orange arms and feet, clear wings with a pink front-edge band, pink cheeks, the game's outline colour `k`. Three other schemes stay in the file for comparing, each with its old red or blue eyes: `sunny` (yellow head, purple body: reads as a bee), `berry` (pink head, red body, blue eyes: blends into the cream card) and `brown` (the earlier Queensland fruit fly colours). `FLY.setPal(name)` switches scheme and clears the frame caches; the game only needs lime.
 
@@ -25,18 +28,18 @@ Each is `{f:[frame keys], ms (one number or one per frame), loop, hat, move, d}`
 
 | Name | Frames | What he does | Suggested use |
 |---|---|---|---|
-| idle | 12, loops | hovers, wings buzzing, looks left and right, blinks | waiting on the card |
-| talk | 8, loops | hands on hips, mouth moving, head cocked | while a tip types out |
-| tip | 6 | rubs his chin, then the idea: points up, star eyes, antennae spring | a new tip |
-| wink | 4 | wink and a finger gun | "trust me" tips |
+| idle | 12, loops | lounges in the air, hands behind his head, looks left and right, blinks | waiting on the card |
+| talk | 8, loops | one hand on his hip, the other gesturing, brow up | while a tip types out |
+| tip | 6 | taps his nose with a wink, then the idea: points up, star eyes, antennae spring | a new tip |
+| wink | 4 | wink and a finger gun, held a beat, tongue out the side | "trust me" tips |
 | scheme | 8, loops | rubs his hands like a real fly, lids low | the shop, a sell |
-| smug | 6, loops | arms crossed, an antenna twitch, a slow blink | a merge you missed |
-| laugh | 4, loops | holds his belly, eyes shut | a near miss over the line |
-| raspberry | 2, loops | tongue out | a lost jar |
-| shrug | 4 | arms out, palms up | a lost run |
-| backflip | 11 | crouch, spring, full tucked turn, land, ta-da | a big merge, a watermelon |
+| smug | 6, loops | arms crossed, one brow up, looking away, then a glance with his tongue out | a merge you missed |
+| laugh | 4, loops | laughs at you, slapping his knee | a near miss over the line |
+| raspberry | 2, loops | thumbs in his ears, tongue out | a lost jar |
+| shrug | 4 | "she'll be right": arms out, a sideways look | a lost run |
+| backflip | 11 | crouch, spring, full tucked turn, lands it with a wink and a finger gun | a big merge, a watermelon |
 | dance | 8, loops | a six-legged shuffle: arms and middle legs pump in turn, two kicks | jar cleared |
-| slurp | 5 | licks fruit juice off his mitt | an Overripe fruit |
+| slurp | 5 | helps himself to the fruit juice off his mitt | an Overripe fruit |
 | worried | 2, loops | hands on cheeks, sweat drop, antennae droop | the pile near the line |
 | zoom | 2, loops, `move` | leans into a buzz, legs trailing (slide him in from the side) | his entrance |
 | hatIdle | 2, loops, hat | hovers in the top hat, one lid low | the hat places |

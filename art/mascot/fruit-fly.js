@@ -104,6 +104,9 @@ function mouth(m,cx,cy){const P=[];const at=fn=>(mx,my,T,i,j)=>fn(mx-cx,my-cy,i,
  else if(m==='cat')P.push(line(x=>{const a=Math.abs(x)/1.15;return .55-.6*(a-1)*(a-1)+.1;},-2.4,2.4));
  else if(m==='smirk')P.push(line(x=>.3-.25*x-.08*x*x,-1.6,2.2));
  else if(m==='flat')P.push(line(()=>.2,-1.2,1.2));
+ else if(m==='cheek'){P.push(line(x=>.3-.25*x-.08*x*x,-1.6,2.2));P.push(at((x,y)=>{const u=(x-1.5)/.9,v=(y+.1)/1.0;if(u*u+v*v>1||y<-.3)return null;return TNG;}));}
+ else if(m==='grin2'){P.push(at((x,y0)=>{const y=y0+.3*x,hw=2.4,hh=1.7,top=-.4;if(Math.abs(x)>hw||y<top-.5)return null;const bot=top+hh*(1-(x/hw)*(x/hw));if(y>bot+.3)return null;
+   const yy=y-top;if(yy<.6&&Math.abs(x)<hw-.7)return TEETH;if(yy>hh*.5&&Math.abs(x)<hw*.62)return TNG;return MOUTH;}));}
  else if(m==='tongue'){P.push(line(x=>.2-.12*x*x,-2,2));P.push(at((x,y)=>{const u=x/1.05,v=(y-1.1)/1.3;if(u*u+v*v>1||y<.1)return null;return Math.abs(x)<.3&&y>.6?TNG2:TNG;}));}
  else{const sz={grin:[2.4,1.8,-.4],laugh:[2.5,2.6,-.6],talkA:[1.7,1.7,-.4],talkB:[1.4,1.0,-.2],o:[1.0,1.4,-.3],shout:[1.8,2.4,-.6]}[m];if(!sz)return P;
   P.push(at((x,y)=>{const[hw,hh,top]=sz;
@@ -131,6 +134,7 @@ const foot=(x,y,s,ang)=>E(x+s*.5,y-.2,1.7,1.05,rad(ang||0)*s,ramp(RP.leg)),mitt=
    o: x,y,rot,flip  wings  eyes:[L,R] look:[x,y]  mouth  tilt (deg, head)  ant: up|boing|droop
    arms:[[ex,ey,hx,hy,back?],[...]]  mids:[[fx,fy],[...]]  legs:[[kx,ky,fx,fy,footAng],[...]]
    hat:null|{tilt,lift,dx} (on the head)|{at:[x,y,deg]} (free)  cane:[x1,y1,x2,y2,side]  sweat  noblush */
+const BR={flat:[-26.4,-26.4],up:[-27.8,-28.2],down:[-25.9,-27.4],worry:[-27.6,-26.0]};
 const WP={buzz0:[-38,-38],buzz1:[12,12],rest:[-14,-14],up:[-52,-52],flat:[2,2],fold:[50,50]};
 const SH=[[-4.3,-11.2],[4.3,-11.2]];
 function pose(o){
@@ -158,6 +162,9 @@ function pose(o){
  if(!o.noblush)for(const sg of[-1,1]){const[bx,by_]=ht(sg*7.0,-17.2);parts.push({p:[E(bx,by_,1.6,.8,0,(nu,nv,u,v,i,j)=>((i+j)&1)&&Math.abs(u)<.95?BLUSH:(Math.abs(u)<.6?BLUSH:null))],ol:false,only:1});}
  const[mx_,my_]=ht(o.mx||0,-16.4);const mp=mouth(o.mouth||'smile',mx_,my_);if(mp.length)parts.push({p:mp,ol:false,only:1});
  const ey=o.eyes||['open','open'];for(let s=0;s<2;s++){const sg=s?1:-1,[ex,eyy]=ht(sg*(DARK?4.6:4.9),DARK?-21.8:-22.8);parts.push({p:[eye(sg,ex,eyy,ey[s],o.look)],ol:DARK&&(ey[s]==='closed'||ey[s]==='happy')?false:undefined});}
+ /* brows: the larrikin's main tool (a raised brow, a stirrer's frown). [inner y, outer y] above each eye */
+ const bw=o.brows||['flat','flat'];for(let s=0;s<2;s++){const b=BR[bw[s]];if(!b)continue;const sg=s?1:-1,[ix,iy]=ht(sg*2.5,b[0]),[mx2,my2]=ht(sg*4.6,(b[0]+b[1])/2-.35),[ox,oy]=ht(sg*6.7,b[1]);
+  parts.push({p:[C(ix,iy,mx2,my2,.62,flat(OUT)),C(mx2,my2,ox,oy,.62,flat(OUT))],ol:false,only:1});}
  if(o.hat&&!o.hat.at){const lift=o.hat.lift||0,ha=tilt+rad(o.hat.tilt||0),[bx,by_]=ht(.5+(o.hat.dx||0),-30.2-lift);for(const p of hat(bx,by_,ha))parts.push(p);}
  for(let s=0;s<2;s++){const A=arms[s];if(A&&!A[4])parts.push(limb(RP.leg,SH[s],[A[0],A[1]],[A[2],A[3]],1.0,.9,mitt(A[2],A[3])));}
  if(o.cane)parts.push(cane(...o.cane));
@@ -172,7 +179,8 @@ const ARM={rest:pair([-6.8,-9.0,-7.2,-6.2]),hips:pair([-7.8,-10.4,-5.4,-7.6]),cl
  up:pair([-7.2,-14.4,-8.6,-18.2]),out:pair([-8.2,-12.2,-11.8,-13.2]),shrug:pair([-8.0,-9.6,-11.2,-12.2]),
  belly:pair([-7.0,-8.4,-3.0,-6.0]),tuck:pair([-6.4,-8.6,-3.6,-5.0]),cross:[[-6.6,-9.0,2.6,-10.2],[6.6,-8.4,-2.6,-9.2]],
  rub0:pair([-6.4,-9.0,-1.2,-11.6]),rub1:[[-6.4,-9.4,-.2,-12.2],[6.4,-8.6,.8,-10.8]],rub2:[[-6.4,-8.6,-.8,-10.8],[6.4,-9.4,.2,-12.2]],
- cheeks:pair([-7.6,-10.2,-7.4,-15.6])};
+ cheeks:pair([-7.6,-10.2,-7.4,-15.6]),
+ lounge:pair([-12.4,-21.6,-7.2,-27.0,1])};
 ARM.point=[ARM.hips[0],[7.6,-14.2,9.8,-18.6]];ARM.chin=[ARM.hips[0],[6.8,-9.0,2.6,-13.0]];ARM.gun=[ARM.hips[0],[7.8,-11.6,11.6,-11.8]];
 ARM.wave=[ARM.rest[0],[7.4,-14.6,9.0,-18.6]];
 const LEG={stand:pair([-2.8,-2.2,-3.0,-.4,0]),hang:pair([-2.6,-2.0,-2.4,.2,40]),crouch:pair([-4.2,-2.6,-3.2,-.4,0]),
@@ -186,89 +194,106 @@ const MID={rest:pair([-6.0,-6.8]),out:pair([-7.0,-8.8]),up:pair([-6.8,-10.6]),tu
 
 /* ---------- the frames ---------- */
 const F={},def=(k,o)=>{F[k]=o;};
-const HV={legs:LEG.hang,mids:MID.down,arms:ARM.clasp};
-def('hov0',{...HV,y:-4,wings:'buzz0',mouth:'cat'});
-def('hov1',{...HV,y:-5,wings:'buzz1',mouth:'cat'});
-def('hovB',{...HV,y:-5,wings:'buzz1',mouth:'cat',eyes:['closed','closed']});
-def('hovL',{...HV,y:-4,wings:'buzz0',mouth:'cat',look:[-1,0]});
-def('hovR',{...HV,y:-5,wings:'buzz1',mouth:'cat',look:[1,0]});
-def('tk0',{arms:ARM.hips,mouth:'talkA',tilt:-5});
-def('tk1',{arms:ARM.hips,mouth:'talkB',tilt:-5});
-def('tk2',{arms:ARM.hips,mouth:'smile',tilt:-5});
-def('tk3',{arms:ARM.hips,mouth:'o',tilt:-3,look:[.6,-.4]});
-def('tip0',{arms:ARM.chin,mouth:'smirk',eyes:['half','half'],look:[.6,-.6],tilt:5});
-def('tip1',{wings:'up',arms:ARM.point,mouth:'grin',eyes:['star','star'],ant:'boing',y:-1});
-def('tip2',{arms:ARM.point,mouth:'talkA',look:[.4,-.4]});
-def('wk0',{arms:ARM.hips,mouth:'smirk'});
-def('wk1',{arms:ARM.gun,mouth:'grin',eyes:['open','happy'],tilt:7});
-def('wk2',{wings:'flat',arms:ARM.gun,mouth:'smirk',eyes:['open','happy'],tilt:7});
-def('rb0',{arms:ARM.rub0,mouth:'cat',eyes:['half','half'],look:[-.6,0]});
-def('rb1',{arms:ARM.rub1,mouth:'cat',eyes:['half','half'],look:[-.6,0]});
-def('rb2',{arms:ARM.rub2,mouth:'grin',eyes:['half','half'],look:[-.6,0]});
-def('sm0',{arms:ARM.cross,mouth:'smirk',eyes:['half','half'],look:[.5,0],tilt:-7});
-def('sm1',{arms:ARM.cross,mouth:'smirk',eyes:['half','half'],look:[.5,0],tilt:-7,ant:'boing'});
-def('sm2',{arms:ARM.cross,mouth:'smirk',eyes:['happy','half'],look:[.5,0],tilt:-7});
-def('lf0',{wings:'flat',arms:ARM.belly,mouth:'laugh',eyes:['happy','happy'],tilt:-8,y:-.4});
-def('lf1',{arms:ARM.belly,mouth:'laugh',eyes:['happy','happy'],tilt:-4,y:.4,x:1});
-def('lf2',{wings:'flat',arms:ARM.belly,mouth:'grin',eyes:['happy','happy'],tilt:-8,y:-.4,x:-1});
-def('rs0',{arms:ARM.hips,mouth:'tongue',eyes:['happy','happy'],tilt:-7});
-def('rs1',{wings:'flat',arms:ARM.hips,mouth:'tongue',eyes:['happy','happy'],tilt:7});
-def('sh0',{arms:ARM.shrug,mids:MID.down,mouth:'flat',eyes:['half','half'],look:[0,-.6]});
-def('sh1',{arms:pair([-8.4,-10.4,-12.0,-13.4]),mids:MID.down,mouth:'smirk',eyes:['half','half'],look:[0,-.6],tilt:-7,y:-.6});
-def('bf0',{legs:LEG.crouch,arms:ARM.tuck,mids:MID.tuck,mouth:'grin',y:1,eyes:['half','half'],look:[0,-.4]});
-def('bf1',{wings:'up',legs:LEG.spring,arms:ARM.up,mids:MID.up,mouth:'o',y:-4,eyes:['wide','wide']});
-const tuckO={wings:'fold',legs:LEG.tuck,arms:ARM.tuck,mids:MID.tuck,mouth:'grin',eyes:['happy','happy']};
+const HV={legs:LEG.hang,mids:MID.down,arms:ARM.lounge};
+/* idle: lounging in the air, hands behind his head, a smirk, looking about like he owns the place */
+def('hov0',{...HV,y:-4,wings:'buzz0',mouth:'smirk',brows:['flat','up']});
+def('hov1',{...HV,y:-5,wings:'buzz1',mouth:'smirk',brows:['flat','up']});
+def('hovB',{...HV,y:-5,wings:'buzz1',mouth:'smirk',eyes:['closed','closed'],brows:['flat','up']});
+def('hovL',{...HV,y:-4,wings:'buzz0',mouth:'smirk',look:[-1,0],brows:['up','flat'],tilt:-4});
+def('hovR',{...HV,y:-5,wings:'buzz1',mouth:'smirk',look:[1,0],brows:['flat','up'],tilt:4});
+/* talking: one hand on his hip, the other doing the talking */
+const TKA=[ARM.hips[0],[8.4,-12.0,11.4,-14.2]],TKB=[ARM.hips[0],[8.6,-13.4,11.0,-17.0]];
+def('tk0',{arms:TKA,mouth:'talkA',tilt:-5,brows:['up','flat']});
+def('tk1',{arms:TKB,mouth:'talkB',tilt:-5,brows:['up','flat']});
+def('tk2',{arms:TKA,mouth:'smirk',tilt:-5,brows:['flat','flat']});
+def('tk3',{arms:TKB,mouth:'grin2',tilt:-3,look:[.6,-.3],brows:['up','up']});
+/* tip: taps the side of his nose (between you and me), then the idea */
+def('tip0',{arms:[ARM.hips[0],[9.6,-14.0,2.6,-19.0]],mouth:'smirk',eyes:['open','happy'],brows:['up','down'],tilt:6});
+def('tip1',{wings:'up',arms:ARM.point,mouth:'grin2',eyes:['star','star'],brows:['up','up'],ant:'boing',y:-1});
+def('tip2',{arms:ARM.point,mouth:'talkA',look:[.4,-.4],brows:['up','flat']});
+/* wink and finger gun, held a beat */
+def('wk0',{arms:ARM.hips,mouth:'smirk',brows:['up','down'],look:[.3,0]});
+def('wk1',{arms:ARM.gun,mouth:'grin2',eyes:['open','happy'],brows:['up','down'],tilt:8});
+def('wk2',{wings:'flat',arms:ARM.gun,mouth:'cheek',eyes:['open','happy'],brows:['up','down'],tilt:8});
+/* scheming: rubs his hands, brows down, a sideways look */
+def('rb0',{arms:ARM.rub0,mouth:'smirk',eyes:['half','half'],look:[-.8,0],brows:['down','down']});
+def('rb1',{arms:ARM.rub1,mouth:'smirk',eyes:['half','half'],look:[-.8,0],brows:['down','down']});
+def('rb2',{arms:ARM.rub2,mouth:'grin2',eyes:['half','half'],look:[-.8,0],brows:['down','down'],tilt:-4});
+/* smug: arms crossed, one brow up, not even looking at you */
+def('sm0',{arms:ARM.cross,mouth:'smirk',eyes:['half','half'],look:[.8,0],tilt:-8,brows:['flat','up']});
+def('sm1',{arms:ARM.cross,mouth:'smirk',eyes:['half','half'],look:[.8,0],tilt:-8,brows:['flat','up'],ant:'boing'});
+def('sm2',{arms:ARM.cross,mouth:'cheek',eyes:['open','half'],look:[-.4,0],tilt:-8,brows:['up','up']});
+/* laugh: at you, slapping his knee */
+const KS0=[8.6,-9.0,8.8,-3.4],KS1=[9.0,-11.6,11.4,-9.8];
+def('lf0',{wings:'flat',arms:[ARM.belly[0],KS0],mouth:'laugh',eyes:['happy','happy'],brows:['up','up'],tilt:-9,y:-.4});
+def('lf1',{arms:[ARM.belly[0],KS1],mouth:'laugh',eyes:['happy','happy'],brows:['up','up'],tilt:-4,y:.4,x:1});
+def('lf2',{wings:'flat',arms:[ARM.belly[0],KS0],mouth:'grin2',eyes:['happy','happy'],brows:['up','up'],tilt:-9,y:-.4,x:-1});
+/* raspberry: thumbs in his ears, waving his mitts */
+const EAR0=pair([-10.6,-17.6,-10.4,-22.4]),EAR1=pair([-10.8,-18.6,-11.4,-24.0]);
+def('rs0',{arms:EAR0,mouth:'tongue',eyes:['happy','happy'],brows:['up','up'],tilt:-7});
+def('rs1',{wings:'flat',arms:EAR1,mouth:'tongue',eyes:['happy','happy'],brows:['up','up'],tilt:7});
+/* shrug: she'll be right */
+def('sh0',{arms:ARM.shrug,mids:MID.down,mouth:'flat',eyes:['half','half'],look:[0,-.6],brows:['up','up']});
+def('sh1',{arms:pair([-8.4,-10.4,-12.0,-13.4]),mids:MID.down,mouth:'smirk',eyes:['half','half'],look:[.8,0],tilt:-7,y:-.6,brows:['flat','up']});
+/* backflip, then a cocky landing: hand on hip, finger gun, wink */
+def('bf0',{legs:LEG.crouch,arms:ARM.tuck,mids:MID.tuck,mouth:'smirk',y:1,eyes:['half','half'],look:[0,-.4],brows:['down','down']});
+def('bf1',{wings:'up',legs:LEG.spring,arms:ARM.up,mids:MID.up,mouth:'grin2',y:-4,brows:['up','up']});
+const tuckO={wings:'fold',legs:LEG.tuck,arms:ARM.tuck,mids:MID.tuck,mouth:'grin2',eyes:['happy','happy'],brows:['up','up']};
 [[45,-10],[90,-13],[135,-15],[180,-15],[225,-13],[270,-11],[315,-7]].forEach(([r,y],k)=>def('bft'+k,{...tuckO,rot:-r,y}));
-def('bf2',{wings:'up',legs:LEG.crouch,arms:ARM.out,mids:MID.out,mouth:'grin',y:1,eyes:['wide','wide']});
-def('bf3',{arms:ARM.up,mids:MID.up,mouth:'laugh',eyes:['star','star'],ant:'boing',y:-1});
-def('dc0',{wings:'buzz0',legs:LEG.stepL,arms:[ARM.up[0],ARM.rest[1]],mids:MID.swayR,mouth:'grin',tilt:-9,x:-1,eyes:['happy','happy']});
-def('dc1',{wings:'buzz1',arms:ARM.out,mouth:'cat',y:-1});
-def('dc2',{wings:'buzz0',legs:LEG.stepR,arms:[ARM.rest[0],ARM.up[1]],mids:MID.swayL,mouth:'grin',tilt:9,x:1,eyes:['happy','happy']});
-def('dc3',{wings:'buzz1',arms:ARM.up,mids:MID.out,mouth:'laugh',y:-1,eyes:['happy','happy']});
-def('dc4',{wings:'buzz0',legs:LEG.kickL,arms:ARM.hips,mids:MID.out,mouth:'smirk',tilt:-7,y:-.4,look:[-1,0]});
-def('dc5',{wings:'buzz1',legs:LEG.kickR,arms:ARM.hips,mids:MID.out,mouth:'smirk',tilt:7,y:-.4,look:[1,0]});
-def('sl0',{arms:[ARM.hips[0],[6.8,-9.4,3.0,-12.6]],mouth:'smile',look:[.5,.6]});
-def('sl1',{arms:[ARM.hips[0],[6.4,-9.8,1.8,-13.4]],mouth:'tongue',eyes:['happy','happy'],tilt:-3});
-def('sl2',{wings:'flat',arms:ARM.belly,mouth:'cat',eyes:['happy','happy'],tilt:-7});
-def('wr0',{arms:ARM.cheeks,mouth:'o',eyes:['wide','wide'],look:[0,.8],sweat:1,ant:'droop'});
-def('wr1',{wings:'buzz0',arms:pair([-7.8,-10.6,-7.6,-16.0]),mouth:'shout',eyes:['wide','wide'],look:[0,.8],sweat:1,ant:'droop',y:-.5});
-def('zm0',{wings:'buzz0',rot:20,legs:LEG.trail,mids:MID.tuck,arms:[ARM.rest[0],[7.8,-12.4,11.4,-13.4]],mouth:'grin',look:[1,0]});
-def('zm1',{wings:'buzz1',rot:20,y:-.6,legs:LEG.trail,mids:MID.tuck,arms:[ARM.rest[0],[7.8,-12.4,11.4,-13.4]],mouth:'grin',look:[1,0]});
+def('bf2',{wings:'up',legs:LEG.crouch,arms:ARM.out,mids:MID.out,mouth:'grin2',y:1,brows:['up','up']});
+def('bf3',{arms:ARM.gun,mouth:'grin2',eyes:['open','happy'],brows:['up','down'],tilt:8});
+/* dance: a bit of swagger */
+def('dc0',{wings:'buzz0',legs:LEG.stepL,arms:[ARM.up[0],ARM.hips[1]],mids:MID.swayR,mouth:'grin2',tilt:-10,x:-1,eyes:['happy','happy'],brows:['up','up']});
+def('dc1',{wings:'buzz1',arms:ARM.out,mouth:'smirk',y:-1,brows:['flat','up'],look:[.6,0]});
+def('dc2',{wings:'buzz0',legs:LEG.stepR,arms:[ARM.hips[0],ARM.up[1]],mids:MID.swayL,mouth:'grin2',tilt:10,x:1,eyes:['happy','happy'],brows:['up','up']});
+def('dc3',{wings:'buzz1',arms:ARM.up,mids:MID.out,mouth:'laugh',y:-1,eyes:['happy','happy'],brows:['up','up']});
+def('dc4',{wings:'buzz0',legs:LEG.kickL,arms:ARM.hips,mids:MID.out,mouth:'cheek',tilt:-8,y:-.4,look:[-1,0],brows:['up','down']});
+def('dc5',{wings:'buzz1',legs:LEG.kickR,arms:ARM.hips,mids:MID.out,mouth:'cheek',tilt:8,y:-.4,look:[1,0],brows:['down','up']});
+/* slurp: helps himself to the juice */
+def('sl0',{arms:[ARM.hips[0],[6.8,-9.4,3.0,-12.6]],mouth:'smirk',look:[.5,.6],brows:['flat','up']});
+def('sl1',{arms:[ARM.hips[0],[6.4,-9.8,1.8,-13.4]],mouth:'tongue',eyes:['happy','happy'],brows:['up','up'],tilt:-3});
+def('sl2',{wings:'flat',arms:ARM.belly,mouth:'smirk',eyes:['half','half'],brows:['flat','flat'],tilt:-7});
+/* worried: the pile near the line */
+def('wr0',{arms:ARM.cheeks,mouth:'o',eyes:['wide','wide'],look:[0,.8],sweat:1,ant:'droop',brows:['worry','worry']});
+def('wr1',{wings:'buzz0',arms:pair([-7.8,-10.6,-7.6,-16.0]),mouth:'shout',eyes:['wide','wide'],look:[0,.8],sweat:1,ant:'droop',y:-.5,brows:['worry','worry']});
+/* zoom: buzzes in like he owns the place */
+def('zm0',{wings:'buzz0',rot:20,legs:LEG.trail,mids:MID.tuck,arms:[ARM.rest[0],[7.8,-12.4,11.4,-13.4]],mouth:'grin2',look:[1,0],brows:['down','down']});
+def('zm1',{wings:'buzz1',rot:20,y:-.6,legs:LEG.trail,mids:MID.tuck,arms:[ARM.rest[0],[7.8,-12.4,11.4,-13.4]],mouth:'grin2',look:[1,0],brows:['down','down']});
 /* top hat set (only in certain places) */
 const H0={tilt:12,dx:.4},LIFT={tilt:-6,lift:5,dx:2.2};
-def('ht0',{...HV,y:-4,wings:'buzz0',arms:ARM.hips,mouth:'smirk',hat:H0,eyes:['half','open'],tilt:-3});
-def('ht1',{...HV,y:-5,wings:'buzz1',arms:ARM.hips,mouth:'smirk',hat:H0,eyes:['half','open'],tilt:-3});
+def('ht0',{...HV,y:-4,wings:'buzz0',arms:ARM.hips,mouth:'smirk',hat:H0,eyes:['half','open'],tilt:-3,brows:['flat','up']});
+def('ht1',{...HV,y:-5,wings:'buzz1',arms:ARM.hips,mouth:'smirk',hat:H0,eyes:['half','open'],tilt:-3,brows:['flat','up']});
 const HANDUP=[11.6,-20.0,8.2,-33.4],HANDON=[11.4,-18.8,7.8,-29.6];
-def('tp0',{arms:[ARM.hips[0],HANDON],mouth:'cat',hat:{tilt:10,dx:.2}});
-def('tp1',{arms:[ARM.hips[0],HANDUP],mouth:'grin',hat:LIFT,ant:'boing',eyes:['happy','happy']});
-def('tp2',{wings:'flat',arms:[[-7.2,-8.6,-3.0,-6.2],[8.6,-15.6,11.6,-18.4]],mids:MID.tuck,mouth:'grin',eyes:['closed','closed'],tilt:-14,x:-1,y:1,rot:16,hat:{at:[11.2,-20.2,-30]},ant:'boing'});
-def('tp3',{arms:[ARM.hips[0],HANDUP],mouth:'smirk',hat:LIFT,ant:'boing',eyes:['open','happy']});
+def('tp0',{arms:[ARM.hips[0],HANDON],mouth:'smirk',hat:{tilt:10,dx:.2},brows:['flat','up']});
+def('tp1',{arms:[ARM.hips[0],HANDUP],mouth:'grin2',hat:LIFT,ant:'boing',eyes:['happy','happy'],brows:['up','up']});
+def('tp2',{wings:'flat',arms:[[-7.2,-8.6,-3.0,-6.2],[8.6,-15.6,11.6,-18.4]],mids:MID.tuck,mouth:'grin2',eyes:['closed','closed'],tilt:-14,x:-1,y:1,rot:16,hat:{at:[11.2,-20.2,-30]},ant:'boing',brows:['up','up']});
+def('tp3',{arms:[ARM.hips[0],HANDUP],mouth:'cheek',hat:LIFT,ant:'boing',eyes:['open','happy'],brows:['up','down']});
 const CN=(hx,hy,a,cs)=>{const r=rad(a),L=9;return[hx+Math.sin(r)*L*.45,hy+Math.cos(r)*L*.45,hx-Math.sin(r)*L*.55,hy-Math.cos(r)*L*.55,cs];};
-def('cd0',{arms:[ARM.hips[0],[8.0,-9.8,10.0,-7.6]],mouth:'cat',hat:H0,cane:CN(10.0,-7.6,-12,1),tilt:-4,look:[.6,0]});
-def('cd1',{legs:LEG.tap,arms:[ARM.hips[0],[8.2,-11.0,10.8,-9.6]],mouth:'grin',hat:H0,cane:CN(10.8,-9.6,-30,1),tilt:4,y:-.6,eyes:['happy','happy']});
-def('cd2',{wings:'buzz0',legs:LEG.cross,arms:[ARM.out[0],[8.0,-9.8,10.0,-7.6]],mids:MID.out,mouth:'smirk',hat:H0,cane:CN(10.0,-7.6,8,1),tilt:-8,x:1,look:[-.6,0]});
-def('cd3',{wings:'buzz1',legs:LEG.kickR,arms:[ARM.out[0],[8.4,-13.4,11.6,-15.6]],mids:MID.up,mouth:'laugh',hat:H0,cane:CN(11.6,-15.6,-60,1),tilt:6,y:-1.2,eyes:['happy','happy']});
-def('hx0',{arms:[ARM.hips[0],HANDUP],mouth:'smirk',hat:{tilt:0,lift:5,dx:2.2},ant:'boing',look:[0,-.6]});
-def('hx1',{wings:'up',arms:[ARM.hips[0],ARM.up[1]],mouth:'o',hat:{at:[3,-38,40]},look:[.3,-1],ant:'boing'});
-def('hx2',{arms:[ARM.hips[0],ARM.rest[1]],mouth:'o',hat:{at:[1.6,-44,150]},look:[.1,-1],ant:'boing'});
-def('hx3',{arms:ARM.hips,mouth:'cat',hat:{at:[1,-42.5,250]},look:[0,-1],ant:'boing'});
-def('hx4',{arms:ARM.hips,mouth:'grin',hat:{at:[.7,-37,340]},look:[0,-1],ant:'boing',eyes:['wide','wide']});
-def('hx5',{wings:'flat',legs:LEG.crouch,arms:ARM.hips,mouth:'grin',hat:{tilt:6,dx:.4},y:1,eyes:['closed','closed']});
-def('hx6',{arms:ARM.gun,mouth:'grin',hat:H0,eyes:['open','happy'],tilt:7});
+def('cd0',{arms:[ARM.hips[0],[8.0,-9.8,10.0,-7.6]],mouth:'smirk',hat:H0,cane:CN(10.0,-7.6,-12,1),tilt:-4,look:[.6,0],brows:['flat','up']});
+def('cd1',{legs:LEG.tap,arms:[ARM.hips[0],[8.2,-11.0,10.8,-9.6]],mouth:'grin2',hat:H0,cane:CN(10.8,-9.6,-30,1),tilt:4,y:-.6,eyes:['happy','happy'],brows:['up','up']});
+def('cd2',{wings:'buzz0',legs:LEG.cross,arms:[ARM.out[0],[8.0,-9.8,10.0,-7.6]],mids:MID.out,mouth:'cheek',hat:H0,cane:CN(10.0,-7.6,8,1),tilt:-8,x:1,look:[-.6,0],brows:['up','down']});
+def('cd3',{wings:'buzz1',legs:LEG.kickR,arms:[ARM.out[0],[8.4,-13.4,11.6,-15.6]],mids:MID.up,mouth:'laugh',hat:H0,cane:CN(11.6,-15.6,-60,1),tilt:6,y:-1.2,eyes:['happy','happy'],brows:['up','up']});
+def('hx0',{arms:[ARM.hips[0],HANDUP],mouth:'smirk',hat:{tilt:0,lift:5,dx:2.2},ant:'boing',look:[0,-.6],brows:['up','down']});
+def('hx1',{wings:'up',arms:[ARM.hips[0],ARM.up[1]],mouth:'o',hat:{at:[3,-38,40]},look:[.3,-1],ant:'boing',brows:['up','up']});
+def('hx2',{arms:[ARM.hips[0],ARM.rest[1]],mouth:'smirk',hat:{at:[1.6,-44,150]},look:[.1,-1],ant:'boing',brows:['flat','up']});
+def('hx3',{arms:ARM.hips,mouth:'smirk',hat:{at:[1,-42.5,250]},look:[0,-1],ant:'boing',brows:['flat','up']});
+def('hx4',{arms:ARM.hips,mouth:'grin2',hat:{at:[.7,-37,340]},look:[0,-1],ant:'boing',brows:['up','up']});
+def('hx5',{wings:'flat',legs:LEG.crouch,arms:ARM.hips,mouth:'grin2',hat:{tilt:6,dx:.4},y:1,eyes:['closed','closed'],brows:['up','up']});
+def('hx6',{arms:ARM.gun,mouth:'grin2',hat:H0,eyes:['open','happy'],tilt:8,brows:['up','down']});
 
 const A={
- idle:{f:['hov0','hov1','hov0','hov1','hovL','hov1','hov0','hovR','hov0','hovB','hov0','hov1'],ms:90,loop:1,d:'Hovers, wings buzzing, looks about, blinks'},
- talk:{f:['tk0','tk1','tk0','tk2','tk1','tk0','tk3','tk2'],ms:110,loop:1,d:'Talking, hands on hips'},
- tip:{f:['tip0','tip0','tip1','tip2','tip1','tip2'],ms:[300,300,160,200,160,500],loop:0,d:'A tip: chin rub, then the idea (star eyes)'},
- wink:{f:['wk0','wk1','wk2','wk1'],ms:[300,200,350,500],loop:0,d:'Wink and finger gun'},
+ idle:{f:['hov0','hov1','hov0','hov1','hovL','hov1','hov0','hovR','hov0','hovB','hov0','hov1'],ms:90,loop:1,d:'Lounges in the air, hands behind his head, looks about'},
+ talk:{f:['tk0','tk1','tk0','tk2','tk1','tk0','tk3','tk2'],ms:110,loop:1,d:'Talking, one hand on his hip, the other doing the talking'},
+ tip:{f:['tip0','tip0','tip1','tip2','tip1','tip2'],ms:[400,400,160,200,160,600],loop:0,d:'A tip: taps his nose with a wink, then the idea'},
+ wink:{f:['wk0','wk1','wk2','wk1'],ms:[350,180,700,400],loop:0,d:'Wink and finger gun, held a beat'},
  scheme:{f:['rb0','rb1','rb2','rb1','rb0','rb1','rb2','rb1'],ms:120,loop:1,d:'Rubs his hands, like a real fly'},
- smug:{f:['sm0','sm0','sm1','sm0','sm2','sm0'],ms:[400,300,120,300,140,400],loop:1,d:'Arms crossed, antenna twitch'},
- laugh:{f:['lf0','lf1','lf2','lf1'],ms:110,loop:1,d:'Laughs at you'},
- raspberry:{f:['rs0','rs1'],ms:180,loop:1,d:'Blows a raspberry'},
- shrug:{f:['sh0','sh1','sh1','sh0'],ms:[200,500,200,300],loop:0,d:'Shrugs'},
- backflip:{f:['bf0','bf1','bft0','bft1','bft2','bft3','bft4','bft5','bft6','bf2','bf3'],ms:[240,90,70,70,70,70,70,70,80,160,600],loop:0,d:'Backflip and a ta-da'},
+ smug:{f:['sm0','sm0','sm1','sm0','sm2','sm0'],ms:[500,400,120,400,500,500],loop:1,d:'Arms crossed, brow up, looking away, then a glance with his tongue out'},
+ laugh:{f:['lf0','lf1','lf2','lf1'],ms:110,loop:1,d:'Laughs at you, slapping his knee'},
+ raspberry:{f:['rs0','rs1'],ms:180,loop:1,d:'Thumbs in his ears, blowing a raspberry'},
+ shrug:{f:['sh0','sh1','sh1','sh0'],ms:[200,700,200,300],loop:0,d:'She\'ll be right'},
+ backflip:{f:['bf0','bf1','bft0','bft1','bft2','bft3','bft4','bft5','bft6','bf2','bf3'],ms:[240,90,70,70,70,70,70,70,80,160,900],loop:0,d:'Backflip, then lands it with a wink and a finger gun'},
  dance:{f:['dc0','dc1','dc2','dc3','dc4','dc5','dc4','dc5'],ms:150,loop:1,d:'Six-legged shuffle'},
- slurp:{f:['sl0','sl1','sl0','sl1','sl2'],ms:[300,220,180,260,600],loop:0,d:'Licks fruit juice off his mitt'},
+ slurp:{f:['sl0','sl1','sl0','sl1','sl2'],ms:[300,220,180,260,600],loop:0,d:'Helps himself to the fruit juice'},
  worried:{f:['wr0','wr1'],ms:160,loop:1,d:'Pile near the line'},
  zoom:{f:['zm0','zm1'],ms:50,loop:1,move:1,d:'Buzzes in from the side'},
  hatIdle:{f:['ht0','ht1'],ms:90,loop:1,hat:1,d:'Top hat: hovers'},

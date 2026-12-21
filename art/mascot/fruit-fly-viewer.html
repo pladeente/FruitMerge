@@ -41,7 +41,7 @@ button.hat{border-style:dashed}
 <p class="sub">All 69 frames, drawn one by one. Each is checked for a closed outline, no stray pixels and nothing cut off.</p>
 <canvas id="sheet" aria-label="Contact sheet of every frame"></canvas>
 <h2>What he is</h2>
-<p class="notes"><b>A fruit fly, made cute and bright:</b> a big round lime green head, big dark eyes with two white shines, rosy cheeks and ball-tipped antennae; a small teal banded body with orange stripes and shoulder spots; orange arms and feet; little clear wings with a pink band along the front edge. The colours come from the game's own palette. He still has six legs: the front two are his hands, the middle two are little nubs that join in when he dances, the back two are stubby feet.<br><br><b>His manner:</b> cheeky and a little whimsical. He rubs his hands like a real fly when he's scheming, laughs at you, blows raspberries, and shows off with a backflip. The top hat comes out only in certain places, such as the shop or a boss win.</p>
+<p class="notes"><b>A fruit fly, made cute and bright:</b> a big round lime green head, big dark eyes with two white shines, rosy cheeks and ball-tipped antennae; a small teal banded body with orange stripes and shoulder spots; orange arms and feet; little clear wings with a pink band along the front edge. The colours come from the game's own palette. He still has six legs: the front two are his hands, the middle two are little nubs that join in when he dances, the back two are stubby feet.<br><br><b>His manner:</b> a larrikin. Cheeky, cocky, a bit of a stirrer: he lounges in the air with his hands behind his head, raises one brow, taps his nose with a wink, rubs his hands when he's scheming, laughs at you while slapping his knee, sticks his thumbs in his ears to blow a raspberry, shrugs "she'll be right", and lands his backflip with a finger gun. The lines on the card are only samples. The top hat comes out only in certain places, such as the shop or a boss win.</p>
 </div>
 <script src="fruit-fly.js"></script>
 <script src="fruit-fly-v1.js" onerror="this.remove()"></script>
@@ -49,10 +49,10 @@ button.hat{border-style:dashed}
 (()=>{
 let L=FLY,A=L.A;const cv=document.getElementById('stage'),cx=cv.getContext('2d'),dpr=Math.max(1,Math.round(window.devicePixelRatio||1));
 const LW=412,LH=520;cv.width=LW*dpr;cv.height=LH*dpr;cv.style.aspectRatio=LW+'/'+LH;
-const LINES={idle:'Psst. Down here.',talk:'Two of the same fruit merge into the next size up. Easy.',tip:'Tip: big fruit at the edges, small ones in the middle.',wink:'Save a tool for when the pile gets tall. Trust me.',
- scheme:'Ooh, a shop. Spend it all. I won\'t tell.',smug:'I\'d have merged those. Just saying.',laugh:'HA! Over the line! Kidding. Mostly.',raspberry:'Pbbbt!',shrug:'Can\'t win them all. You can win this one though.',
- backflip:'Big merge! Watch this!',dance:'Jar cleared! Shake those six legs!',slurp:'Mmm. Overripe. My favourite.',worried:'Uh. The line. THE LINE.',zoom:'Bzzt! Coming through!',
- hatIdle:'Welcome to the shop. Do browse.',hatTip:'Good evening. A fine jar you have there.',caneDance:'Boss down! A little soft-shoe.',hatToss:'Showtime!'};
+const LINES={idle:'Oi. Down here.',talk:'Two of the same merge into the next size up. Easy as.',tip:'Big fruit to the edges, little ones in the middle. You\'re welcome.',wink:'Save a tool for when it gets tall. Trust me.',
+ scheme:'Ooh, a shop. Go on, spend the lot.',smug:'I\'d have merged those. Just saying.',laugh:'Over the line! Nah, kidding. Mostly.',raspberry:'Pbbbt!',shrug:'She\'ll be right.',
+ backflip:'Watermelon! Too easy.',dance:'Jar cleared, ya legend.',slurp:'Overripe. My favourite.',worried:'Uh. The line, mate. THE LINE.',zoom:'Bzzt! Make some room!',
+ hatIdle:'G\'day. Shop\'s open.',hatTip:'Evening. Lovely jar you\'ve got there.',caneDance:'Boss down! Bit of a soft-shoe.',hatToss:'Showtime.'};
 const G1=['idle','talk','tip','wink','scheme','smug','laugh','raspberry','shrug','slurp','worried'],G2=['backflip','dance','zoom'],G3=['hatIdle','hatTip','caneDance','hatToss'];
 const NM={idle:'Hover',talk:'Talk',tip:'Tip',wink:'Wink',scheme:'Rub hands',smug:'Smug',laugh:'Laugh',raspberry:'Raspberry',shrug:'Shrug',slurp:'Slurp',worried:'Worried',backflip:'Backflip',dance:'Dance',zoom:'Buzz in',hatIdle:'Hat hover',hatTip:'Hat tip',caneDance:'Cane dance',hatToss:'Hat toss'};
 let cur='idle',fi=0,ft=0,last=0,slow=false,px=2,cream=true,zx=0,done=false,typed=0;
