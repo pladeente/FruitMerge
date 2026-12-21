@@ -25,7 +25,7 @@ button.hat{border-style:dashed}
 </style>
 <div class="wrap">
 <h1>The fruit fly</h1>
-<p class="sub">Overripe's mascot: a native Queensland fruit fly who pops up on the tip card at Ripeness 1. Tap a move to play it.</p>
+<p class="sub">Overripe's mascot, redrawn cuter for a small sprite like Balatro's Joker: a native Queensland fruit fly who pops up on the tip card at Ripeness 1. Tap a move to play it, or compare with the old design.</p>
 <canvas id="stage" aria-label="The fruit fly mascot on a tip card"></canvas>
 <p id="desc"></p>
 <p class="lbl">Everyday</p>
@@ -34,17 +34,18 @@ button.hat{border-style:dashed}
 <div class="bar" id="b2"></div>
 <p class="lbl">Top hat (only in certain places)</p>
 <div class="bar" id="b3"></div>
-<div class="bar"><button id="slow">Slow motion</button><button id="big">Bigger</button><button id="bgb">Cream card</button></div>
+<div class="bar"><button id="slow">Slow motion</button><button id="big">Bigger</button><button id="bgb">Cream card</button><button id="old" hidden>Show the old design</button></div>
 <h2>Every frame</h2>
 <p class="sub">All 69 frames, drawn one by one. Each is checked for a closed outline, no stray pixels and nothing cut off.</p>
 <canvas id="sheet" aria-label="Contact sheet of every frame"></canvas>
 <h2>What he is</h2>
-<p class="notes"><b>The real fly:</b> rusty red-brown body, yellow shoulder spots and yellow stripes down the sides, a banded abdomen with a pointed tip, red eyes, two small black spots on the face, clear wings with a brown band along the front edge. He has six legs: the front two are his hands, the middle two join in when he dances.<br><br><b>His manner:</b> cheeky and a little whimsical. He rubs his hands like a real fly when he's scheming, laughs at you, blows raspberries, and shows off with a backflip. The top hat comes out only in certain places, such as the shop or a boss win.</p>
+<p class="notes"><b>The real fly, made cute:</b> a big round golden head, big red eyes with shines, rosy cheeks and ball-tipped antennae; a small rusty red-brown banded body with the real fly's yellow shoulder spots and side stripes; little clear wings with a brown band along the front edge. He still has six legs: the front two are his hands, the middle two are little nubs that join in when he dances, the back two are stubby feet.<br><br><b>His manner:</b> cheeky and a little whimsical. He rubs his hands like a real fly when he's scheming, laughs at you, blows raspberries, and shows off with a backflip. The top hat comes out only in certain places, such as the shop or a boss win.</p>
 </div>
 <script src="fruit-fly.js"></script>
+<script src="fruit-fly-v1.js" onerror="this.remove()"></script>
 <script>
 (()=>{
-const A=FLY.A,cv=document.getElementById('stage'),cx=cv.getContext('2d'),dpr=Math.max(1,Math.round(window.devicePixelRatio||1));
+let L=FLY,A=L.A;const cv=document.getElementById('stage'),cx=cv.getContext('2d'),dpr=Math.max(1,Math.round(window.devicePixelRatio||1));
 const LW=412,LH=520;cv.width=LW*dpr;cv.height=LH*dpr;cv.style.aspectRatio=LW+'/'+LH;
 const LINES={idle:'Psst. Down here.',talk:'Two of the same fruit merge into the next size up. Easy.',tip:'Tip: big fruit at the edges, small ones in the middle.',wink:'Save a tool for when the pile gets tall. Trust me.',
  scheme:'Ooh, a shop. Spend it all. I won\'t tell.',smug:'I\'d have merged those. Just saying.',laugh:'HA! Over the line! Kidding. Mostly.',raspberry:'Pbbbt!',shrug:'Can\'t win them all. You can win this one though.',
@@ -52,13 +53,14 @@ const LINES={idle:'Psst. Down here.',talk:'Two of the same fruit merge into the 
  hatIdle:'Welcome to the shop. Do browse.',hatTip:'Good evening. A fine jar you have there.',caneDance:'Boss down! A little soft-shoe.',hatToss:'Showtime!'};
 const G1=['idle','talk','tip','wink','scheme','smug','laugh','raspberry','shrug','slurp','worried'],G2=['backflip','dance','zoom'],G3=['hatIdle','hatTip','caneDance','hatToss'];
 const NM={idle:'Hover',talk:'Talk',tip:'Tip',wink:'Wink',scheme:'Rub hands',smug:'Smug',laugh:'Laugh',raspberry:'Raspberry',shrug:'Shrug',slurp:'Slurp',worried:'Worried',backflip:'Backflip',dance:'Dance',zoom:'Buzz in',hatIdle:'Hat hover',hatTip:'Hat tip',caneDance:'Cane dance',hatToss:'Hat toss'};
-let cur='idle',fi=0,ft=0,last=0,slow=false,px=3,cream=true,zx=0,done=false,typed=0;
+let cur='idle',fi=0,ft=0,last=0,slow=false,px=2,cream=true,zx=0,done=false,typed=0;
 const btns={};
 function mk(id,list,cls){const b=document.getElementById(id);for(const k of list){const e=document.createElement('button');e.textContent=NM[k];if(cls)e.className=cls;e.onclick=()=>play(k);b.appendChild(e);btns[k]=e;}}
 mk('b1',G1);mk('b2',G2);mk('b3',G3,'hat');
 function play(k){cur=k;fi=0;ft=0;done=false;typed=0;zx=A[k].move?-90:0;for(const b in btns)btns[b].classList.toggle('on',b===k);document.getElementById('desc').textContent=A[k].d;}
 document.getElementById('slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);};
-document.getElementById('big').onclick=e=>{px=px===3?4:3;e.target.classList.toggle('on',px===4);};
+document.getElementById('big').onclick=e=>{px=px===2?3:2;e.target.classList.toggle('on',px===3);};
+const ob=document.getElementById('old');if(window.FLY1){ob.hidden=false;ob.onclick=()=>{L=L===FLY?FLY1:FLY;A=L.A;ob.classList.toggle('on',L!==FLY);ob.textContent=L===FLY?'Show the old design':'Show the new design';play(cur);drawSheet();};}
 document.getElementById('bgb').onclick=e=>{cream=!cream;e.target.textContent=cream?'Cream card':'Dark card';};
 const msOf=(a,i)=>Array.isArray(a.ms)?a.ms[i]:a.ms;
 /* the scene, drawn on a cell grid so it matches the pixel look */
@@ -81,16 +83,16 @@ function frame(t){
  const line=LINES[cur]||'',shown=line.slice(0,Math.ceil(line.length*typed));let yy=cy+14;for(const l of wrap(shown,LW-64))(cx.fillText(l,32,yy),yy+=24);
  cx.fillStyle=cream?'#3b2346aa':'#c9c3d4';cx.font='16px "Jersey 15",monospace';cx.fillText('Got it',32,cy+ch-26);
  /* the fly stands on the card's top edge, right side */
- const k=a.f[fi],fx=Math.round(LW-92+zx*(px/3)*4),fy=cy+2;
- FLY.draw(cx,k,fx,fy,px);
+ const k=a.f[fi],fx=Math.round(LW-80+zx*(px/3)*4),fy=cy+2;
+ L.draw(cx,k,fx,fy,L===FLY?px:Math.max(2,px-1));
  if(cur==='zoom'&&zx<-1){cx.fillStyle='#c9c3d4';for(let i=0;i<4;i++)cx.fillRect(fx-60-i*14-((fi*7+i*11)%9),fy-60-i*9,10+i*3,2);}
  requestAnimationFrame(frame);}
 play('idle');requestAnimationFrame(t=>{last=t;frame(t);});
 /* contact sheet */
-const sh=document.getElementById('sheet'),sx=sh.getContext('2d'),K=FLY.FRAMES,cols=6,cw=FLY.W*2,chh=FLY.H*2+16,rows=Math.ceil(K.length/cols);
-sh.width=cols*cw*dpr;sh.height=rows*chh*dpr;sh.style.aspectRatio=(cols*cw)+'/'+(rows*chh);sx.setTransform(dpr,0,0,dpr,0,0);
-function drawSheet(){sx.fillStyle='#fff3e6';sx.fillRect(0,0,cols*cw,rows*chh);sx.font='13px "Jersey 15",monospace';sx.textBaseline='top';
- K.forEach((k,n)=>{const x=(n%cols)*cw,y=Math.floor(n/cols)*chh;sx.strokeStyle='#e8d6c4';sx.strokeRect(x+.5,y+.5,cw-1,chh-1);FLY.draw(sx,k,x+FLY.OX*2,y+FLY.OY*2,2);sx.fillStyle='#3b2346';sx.fillText(k,x+4,y+FLY.H*2+1);});}
+const sh=document.getElementById('sheet'),sx=sh.getContext('2d');let K,cols,cw,chh,rows,S;
+function drawSheet(){K=L.FRAMES;S=L===FLY?3:2;cols=6;cw=L.W*S;chh=L.H*S+16;rows=Math.ceil(K.length/cols);
+sh.width=cols*cw*dpr;sh.height=rows*chh*dpr;sh.style.aspectRatio=(cols*cw)+'/'+(rows*chh);sx.setTransform(dpr,0,0,dpr,0,0);sx.imageSmoothingEnabled=false;sx.fillStyle='#fff3e6';sx.fillRect(0,0,cols*cw,rows*chh);sx.font='13px "Jersey 15",monospace';sx.textBaseline='top';
+ K.forEach((k,n)=>{const x=(n%cols)*cw,y=Math.floor(n/cols)*chh;sx.strokeStyle='#e8d6c4';sx.strokeRect(x+.5,y+.5,cw-1,chh-1);L.draw(sx,k,x+L.OX*S,y+L.OY*S,S);sx.fillStyle='#3b2346';sx.fillText(k,x+4,y+L.H*S+1);});}
 drawSheet();if(document.fonts)document.fonts.ready.then(drawSheet);
 })();
 </script>
