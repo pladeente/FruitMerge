@@ -264,3 +264,48 @@ The Hawkesbury River monster, played as an urban legend: you almost never see hi
 - **Lodestone:** its defeat tumble rotates the sprite, which breaks the brief (no rotating sprites to fake poses). Not yet decided. Since v2 (18 Dec) the tumble and the spinning magnet turn their geometry before it becomes cells, so each frame is drawn per cell, not a rotated sprite; Dee to judge.
 - **Bleak Night:** bats made smaller, hazier and slower at Dee's ask ("depressed and heavy, things move slowly").
 - **All scenes:** every ambient animation must loop seamlessly with no visible restart, and bosses keep their true relative sizes.
+
+---
+
+## Dee's mechanic ideas (from his notebook, 21 Dec 2026)
+
+Ideas only, none designed or built yet. Transcribed from Dee's notes page; his scan is in the shared folder at `overripe/dee-notes/mechanic-ideas-page.pdf`.
+
+**Already in the game, for reference:** fruit conditions chameleon, mould, rock, bounce, balloon, weight and sticky; Overripe, wildcard, freeze and ghost. Several things already apply temporary conditions like mould (e.g. the Wilt drying fruit out).
+
+**New mechanics to explore:**
+- **Paint:** colours merge.
+- **Blocked.**
+- **Timed mode:** e.g. get a modest score in 60 seconds, with an item that adds time.
+
+**PvE (versus mode):**
+- Question to answer: if you're versing something that isn't The Negative, how does score work?
+- **Largest merge:** whoever makes the biggest fruit wins.
+- **Score battle:** items that drain the opponent's score, and items that disable the opponent's charms for a number of drops.
+- A set of charms that have synergy for PvE.
+
+**New fruit conditions:**
+- **Dehydrated:** fruit come in much smaller and shrivelled, and merge for more points.
+- **Boxed:** fruit comes as a square and merges as a square.
+- **Static:** could be a charm that reverses the polarity of magnetic fruit (links to the Lodestone).
+- **Bridge:** two matching fruit on either side can join if connected by a bridge fruit.
+- **Tethered:** fruit connected by a string.
+- **Cured:** immune to status conditions.
+- **Coiled:** fruit sitting on top of it shoots up into the air.
+
+**Negative conditions (could also be boss mechanics):**
+- **Bagged:** fruit all come at the same size, wrapped in paper. On PC, press X to cut the bag with a paring knife (toggleable).
+
+**Charm ideas:**
+- **Charms that disable bosses.**
+- **Pesticide:** makes some fruit poison; bosses that eat that fruit are stunned.
+- **Rust:** makes mechanical or iron bosses (the Lodestone, the Pruner) miss, or halves their procs.
+- **Wall clinger (sticky charm):** makes fruit stick to the jar near the line.
+- Make Yin and Yang rare charms; an uncommon goods crate.
+
+**Boss tweak:** the Kraken could tether fruit that aren't the same kind in phase 2, and tether them closer (maybe with weight) in phase 3.
+
+**Shop and items:**
+- You can't sell bag items? Look at making them sellable, or usable, or stackable.
+
+**Known bug:** FPS drops with the Oni jar.
