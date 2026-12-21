@@ -172,6 +172,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.186.4',d:'22 Dec 2026',t:'Shop fix',i:['Selling something from the i screen in the shop now updates the shop: prices you can afford light up, and Swap goes back to a price when you have a free slot. Crates too.','The shop\'s awning no longer goes missing after closing the i screen.']},
  {v:'1.186.3',d:'22 Dec 2026',t:'Something escapes',i:['Cursed crates let something out when they open. Listen closely.']},
  {v:'1.186.2',d:'22 Dec 2026',t:'Crate light',i:['The crate\'s light now pours straight out of the opened crate, with no gap.']},
  {v:'1.186.1',d:'22 Dec 2026',t:'Bigger crates',i:['Opening a crate is a full-screen show, and the better the best pick, the bigger it gets.','The reels roll slower so you can see what flies past, and stop one after the other.','Tap to stop the next reel yourself, one tap a reel.','New crate fanfares and fireworks.']},
