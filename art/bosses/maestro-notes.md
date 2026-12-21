@@ -56,3 +56,16 @@ This section overrides the rule above where they differ.
 - **Rule:** no bonus any more. A merge on the beat scores normally (×1); off the beat ×½. Drops still wait for his beat. Phase 2 unchanged (drifting tempo, every 4th bar a rest: no drops, merges score nothing). The engine's `sc()` hook multiplies by 1 or .5.
 - **Movement:** `s.dx` in the scene: he waltzes side to side along the rim, one step a beat on the pattern 0,1,2,1,0,-1,-2,-1 (×2.5 cells, ×4 in phase 2), eased; still in a rest bar, the intro and when beaten. Everything of his (cabinet, neck, bell, gloves, notes, the falling baton) is drawn from `x0 = Y.x0 + s.dx` cells.
 - Viewer: `maestro-viewer.html` regenerated (mode "Off the beat").
+
+## Music and tempo, 21 Dec (Dee wrote a 102 bpm phase 1 track)
+
+This section overrides the tempos above.
+- **Phase 1: 102 bpm**, locked to Dee's track. **Phase 2: 136 bpm** (`MAEM.BPM2`, one number to change once the phase 2 track is written). 136 is 4:3 against 102, so one bar of phase 2 lasts exactly three beats of phase 1 and the jump reads as a gear change. It also shrinks the on-beat window from about 0.12 s to 0.09 s, which is the punishing step. The phase 2 drift (80 to 140) is gone: a recorded track can't follow a drifting beat without warping.
+- **Files:** `music/maestro-p1.mp3` and `music/maestro-p2.mp3` at the repo root (MP3, exported from bar 1 with no silence before the first downbeat; otherwise set `LEAD1`/`LEAD2` to the seconds of lead-in). Each loops on whole bars.
+- **The clock:** `art/bosses/maestro-music.js` (`MAEM`). The engine calls `MAEM.start(B,bp0)` when the fight starts and `MAEM.tick(B,dt,{ph,done,paused,live:true,ctx:ac(),dest:master})` every frame, then reads `B.bp`, `B.bpm`, `B.rest` for the rule and fxLv as before. While a track plays, bp comes from the audio clock, so the beat you see is the beat you hear.
+- **Count in:** 1 2 3 4 on bp 0 to 3 (0.59 s a beat), the phase 1 track starts on bp 4.
+- **Phase 2 arrives:** the phase 1 track cuts out with the needle skip, the beat carries on at 102 to the next bar line, then the tempo jumps and the phase 2 track starts on that downbeat.
+- **Rests:** every 4th bar of phase 2 (counted from the phase 2 downbeat) the music stops, and after the rest it carries on from the same point in the song. Game bars 1 2 3 rest 4 5 6 rest are song bars 1 2 3, 4 5 6. Phase 1 has no rests, so its track plays straight through.
+- **Beaten:** the record winds down (pitch and volume slide out over 1.8 s). **Paused:** the music stops and the beat freezes; it picks up from the same beat.
+- **Viewer:** `maestro-viewer.html` has Play music, a file picker for each phase's song and an Offset (ms) box, and uses `MAEM` for the clock.
+- **Checked:** the clock and the audio schedule in Node with a fake audio clock (start on bp 4, cut at the phase change, phase 2 on the next bar, each 3-bar stretch picking up where the last stopped, pause and resume, wind down); every viewer mode run headless with no errors. **Not checked:** how it sounds with the real track on a phone.

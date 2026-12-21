@@ -114,11 +114,11 @@ The Hawkesbury River monster, played as an urban legend: you almost never see hi
 
 **Look:** a haunted gramophone who conducts the jar. His brass horn is his face: piano-key teeth, heavy lids, a ruff at the neck. Two floating white gloves conduct with a baton. Vain and theatrical: he sings along, beams at an on-beat merge, winces and shushes at an off-beat one, and docks you for it. Art, scene, viewer and wiring notes: `art/bosses/maestro*` (`maestro-notes.md`).
 
-**Rule (new: the beat; reworked 18 Dec after Dee's review: he punishes, no bonus):** a beat clock runs at 100 bpm. Your fruit waits in your hand and falls only on his next beat, so you can't drop quickly. A merge within 0.2 of a beat scores normally; any other merge (most of them) scores ×½. Countdown badge: the beat and the tempo.
+**Rule (new: the beat; reworked 18 Dec after Dee's review: he punishes, no bonus):** a beat clock runs at 102 bpm, locked to Dee's phase 1 track (`art/bosses/maestro-music.js`). Your fruit waits in your hand and falls only on his next beat, so you can't drop quickly. A merge within 0.2 of a beat scores normally; any other merge (most of them) scores ×½. Countdown badge: the beat and the tempo.
 
 **Movement:** he waltzes side to side along the rim on his little feet, a step on every beat (a stomp twice as wide in phase 2), still only in a rest bar.
 
-**Phase 2:** the needle skips and his enamel goes ember red. The tempo rushes and drags (80 to 140 bpm), and every 4th bar is a rest: drops wait, merges score 0.
+**Phase 2:** the needle skips and his enamel goes ember red. The tempo jumps to 136 bpm (`MAEM.BPM2`), and every 4th bar is a rest: the music stops for the bar, drops wait, merges score 0.
 
 **Beaten:** the record winds down, the horn droops, the gloves drop and the ghost dancers bow and fade.
 

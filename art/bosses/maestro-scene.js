@@ -1,13 +1,13 @@
 /* Overripe boss scene: The Maestro. NOT wired into the game yet: see maestro-notes.md for the engine, core.js and rogue.js parts.
-   Load after fx.js, art/bosses/nb-kit.js and art/bosses/maestro.js. It adds the arena (ARENA.B_beat), the scene (FXS.B_beat) and FXBD.beat (3.4 s defeat).
+   Load after fx.js, art/bosses/nb-kit.js and art/bosses/maestro.js (then art/bosses/maestro-music.js for the music and the beat clock). It adds the arena (ARENA.B_beat), the scene (FXS.B_beat) and FXBD.beat (3.4 s defeat).
    Who he is: a haunted gramophone who conducts the jar. Vain, exacting, theatrical. He sings along to his own record, beats time with his baton,
    beams and points when you merge on the beat, winces and shushes when you merge off it, and in phase 2 the needle skips, his enamel goes
-   ember red and he loses the tempo: it rushes and drags, and every 4th bar he holds up both hands for a rest.
+   ember red and he lurches up to a faster tempo, and every 4th bar he holds up both hands for a rest.
    The ballroom has a life of its own: two ghost couples waltz on the dark floor in time with him, candles gutter in the sconces, moonlight
    falls through tall arched windows with torn red drapes. When he is beaten the dancers stop, bow and fade.
    Live state (engine fxLv): B_beat:{p,ph,done,on,bp,bpm,rest,wait,hx,hy,hr}
      bp    the beat clock in beats (a float; beat n starts at bp = n, bar beat = n % 4). The engine owns the clock and the rule reads the same one.
-     bpm   the tempo now (100; phase 2 drifts 80 to 140)   rest 1 during a rest bar (phase 2)   wait 1 while your dropped fruit waits for the beat
+     bpm   the tempo now (102 in phase 1, MAEM.BPM2 in phase 2: see maestro-music.js)   rest 1 during a rest bar (phase 2)   wait 1 while your dropped fruit waits for the beat
      hx,hy,hr  the held fruit (his throat swings toward it)
    Events: fx.ev('mon',{x,y}) a merge on the beat (x2); fx.ev('moff',{x,y}) a merge off the beat (x1/2); fx.ev('mrest',{x,y}) a merge in a rest bar (scores 0);
      fx.ev('mbig',{x,y}) a merge of size 6 or more; fx.ev('mwait',{}) you dropped and the fruit is waiting for the beat.
@@ -59,9 +59,9 @@ FXS.B_beat={
   if(s.age<=dt*1.01||s.tx==null){Object.assign(s,{tx:[],pt:[],nt:[],rise:34,bob:0,lastN:null,lit:-1,fl:0,ex:null,exT:0,bl:0,bk:3,rh:[0,0],lh:[0,0],lhT:null,rec:0,cr:0,sag:0,hot:0,scr:0,hand:'open',fb:null,gh:[{x:.12,a:0,v:1},{x:.87,a:4,v:-1}],cnt:0,tw:0,turn:0,blkS:0,bat:null});}
   const t=s.age;
   /* ---- the beat ---- */
-  const intro=!dead&&t<4.2,bp=intro?(t-1.8)/.6:(l.bp!=null?l.bp:t/.6),n=Math.floor(bp),f=bp-n,bar=((n%4)+4)%4,rest=!!l.rest&&!dead;
+  const spb=60/(l.bpm||102),intro=!dead&&t<1.8+4*spb,bp=intro?(t-1.8)/spb:(l.bp!=null?l.bp:t/spb),n=Math.floor(bp),f=bp-n,bar=((n%4)+4)%4,rest=!!l.rest&&!dead;
   if(s.lastN!==n){s.lastN=n;if(!dead&&(!intro||t>=1.8)){s.lit=rest?-1:bar;s.fl=1;s.bob=1;
-    if(intro&&t>=1.8&&t<4.2){F.say(s,['1','2','3','4!'][bar],{big:bar===3?1.6:1.3,col:'#ffd43b'});if(bar===3)s.ex={mouth:'wide',eyes:'happy'},s.exT=.5;}
+    if(intro&&t>=1.8){F.say(s,['1','2','3','4!'][bar],{big:bar===3?1.6:1.3,col:'#ffd43b'});if(bar===3)s.ex={mouth:'wide',eyes:'happy'},s.exT=.5;}
     else if(!rest&&!intro){/* a note out of the horn on every beat */{const sd=n%2?1:-1;s.nt.push({x:Y.x0+(s.dx||0)*Q+sd*(17+Math.random()*5)*Q,y:Y.rim-(62+Math.random()*4)*Q,t:0,vx:sd*(14+Math.random()*16),s:1,pair:bar===0||Math.random()<.3,c:['#ffd43b','#fff0a0','#ffb84a'][n%3],T:1.7});}}}}
   s.fl=Math.max(0,s.fl-dt*3);s.bob=Math.max(0,s.bob-dt*5);
   /* he dances while he conducts: the whole gramophone shuffles along the rim on its little feet, a step on every beat (a slow side to side
@@ -71,7 +71,7 @@ FXS.B_beat={
   s.rise=intro?(t<.5?62:t<1.5?62*(1-bk((t-.5)/1)):0):0;
   if(dead){const d=s.dnt;s.sag=d<.5?0:sm((d-.5)/1.6)*7;}
   /* the record turns at 8 frames a turn; it slows to a stop when he is beaten */
-  const spd=dead?Math.max(0,1-s.dnt/1.8):intro&&t<.5?0:(l.bpm||100)/100;s.rec=(s.rec+dt*8*spd*(p2?1.2:1))%8;s.cr=(s.cr+dt*3*spd*(dead?-1:1)+8)%8;
+  const spd=dead?Math.max(0,1-s.dnt/1.8):intro&&t<.5?0:(l.bpm||102)/102;s.rec=(s.rec+dt*8*spd*(p2?1.2:1))%8;s.cr=(s.cr+dt*3*spd*(dead?-1:1)+8)%8;
   /* blink */s.bk-=dt;if(s.bk<=0){s.bl=.13;s.bk=2.6+Math.random()*3;}s.bl=Math.max(0,s.bl-dt);
   /* he turns toward the held fruit */const tt=l.hx!=null&&!dead?cl((l.hx-Y.x0)/(g.W*.42),-1,1):0;s.turn=ez(s.turn,tt,4,dt);
   /* phase 2 arrives: the needle skips, he flares red */

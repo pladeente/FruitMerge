@@ -18,13 +18,18 @@ button:hover{border-color:var(--teal)}button:focus-visible{outline:2px solid var
 button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#1b1029}
 .now{font-size:15px;color:var(--dim);margin:2px 0 0;min-height:20px}
 .lbl{color:var(--dim);font-size:15px;width:100%}
+.file{display:inline-flex;align-items:center;gap:6px;font-size:15px;background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:4px 9px;min-height:40px;cursor:pointer}
+.file input[type=file]{width:9.5em;font:inherit;font-size:13px;color:var(--dim)}
+.file input[type=number]{width:4.5em;font:inherit;font-size:15px;background:#1b1029;color:var(--cream);border:1px solid var(--line);border-radius:6px;padding:2px 4px}
 </style>
 <div class="wrap">
 <h1>The Maestro</h1>
-<p class="sub">Your fruit drops only on his beat, and merges off the beat score half. Phase 2: the tempo rushes and drags, and every 4th bar is a rest: no drops, and merges score nothing.</p>
+<p class="sub">Your fruit drops only on his beat, and merges off the beat score half. Phase 1 runs at 102 bpm. Phase 2 jumps to a faster tempo, and every 4th bar is a rest: the music stops, no drops, and merges score nothing.</p>
 <canvas id="cv" width="412" height="839" aria-label="The Maestro boss jar"></canvas>
 <p class="now" id="now"></p>
 <div class="bar" id="modes" role="toolbar" aria-label="Animation"><span class="lbl">Play</span></div>
+<div class="bar"><span class="lbl">Music</span><button id="mus" aria-pressed="false">Play music</button><label class="file">Phase 1 song<input type="file" id="f1" accept="audio/*"></label><label class="file">Phase 2 song<input type="file" id="f2" accept="audio/*"></label><label class="file">Offset ms <input type="number" id="nudge" value="0" step="10" inputmode="numeric"></label></div>
+<p class="now" id="mstat">No songs loaded: the fight runs silent. Pick a phase 1 song (and a phase 2 song if you have one), then Play music.</p>
 <div class="bar"><span class="lbl">Options</span><button id="p2" aria-pressed="false">Phase 2</button><button id="slow" aria-pressed="false">Slow motion</button><button id="replay">Replay</button></div>
 </div>
 <script src="icons.js"></script>
@@ -35,16 +40,20 @@ button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);colo
 <script src="art/bosses/nb-kit.js"></script>
 <script src="art/bosses/maestro.js"></script>
 <script src="art/bosses/maestro-scene.js"></script>
+<script src="art/bosses/maestro-music.js"></script>
 <script src="art/bosses/nb-viewer.js"></script>
 <script>
-/* The Maestro's rule, as the engine would run it: a beat clock, drops held for the beat, merges off the beat score half (on the beat: full points, no bonus) */
-const BPM0=100,ONW=.2; /* on the beat = within 0.2 of a beat (0.12 s at 100 bpm) */
+/* The Maestro's rule, as the engine would run it: the beat clock (maestro-music.js, locked to his record when one plays), drops held for the beat,
+   merges off the beat score half (on the beat: full points, no bonus), phase 2 rest bars score nothing */
+const ONW=.2; /* on the beat = within 0.2 of a beat (0.12 s at 102 bpm, 0.09 s at 136) */
+let MUS=0;const slowOn=()=>document.getElementById('slow').getAttribute('aria-pressed')==='true';
 const fr=c=>{let b=null;for(const f of c.fr)if(!b||f.y<b.y)b=f;return b;};
 const say=(n,big)=>(c,g)=>{const f=fr(c);if(!f)return;c.fx.ev(n,{x:f.x,y:f.y});const v=n==='mon'?'+'+(big||120):n==='moff'?'+40 ×½':'+0';NBV.pop(c,f.x,f.y,f.r,v,n==='mon'?'#e0a000':n==='moff'?'#8a8aa0':'#ff4fa0');c.flT=.7;c.flS=n==='mon'?'ON BEAT':n==='moff'?'OFF BEAT ×½':'REST ×0';};
 const RULES={
- pre(c){c.bp=-3;c.bpm=BPM0;c.rest=0;c.pend=null;c.flT=0;},
- tick(c,dt){const p2=c.ph>1&&!c.done;if(p2){c.p2t=(c.p2t||0)+dt;c.bpm=110+30*Math.sin(c.p2t*Math.PI*2/14);}else c.bpm=BPM0;
-  const n0=Math.floor(c.bp);c.bp+=dt*c.bpm/60;const n1=Math.floor(c.bp);c.rest=p2&&c.p2t>2&&((Math.floor(c.bp/4)%4+4)%4)===3?1:0;
+ pre(c){MAEM.start(c,-1.8*MAEM.BPM1/60);c.pend=null;c.flT=0;},
+ tick(c,dt){const n0=Math.floor(c.bp);
+  MAEM.tick(c,dt,{ph:c.ph,done:c.done,live:!c.w&&!slowOn(),ctx:MUS&&typeof AC!=='undefined'?AC:null,dest:typeof master!=='undefined'?master:null});
+  const n1=Math.floor(c.bp);
   if(n1!==n0&&c.pend&&!c.rest&&!c.done){const d=c.pend;c.pend=null;c.rel=1;NBV.drop(c,d);c.rel=0;}c.flT=Math.max(0,c.flT-dt);},
  drop(c,d){if(c.rel)return true;if(c.done)return false;if(c.pend)return false;c.pend={l:d.l,x:d.x};c.fx.ev('mwait',{});return false;},
  merged(c,a,b,nf,pts){const f=c.bp-Math.round(c.bp),on=Math.abs(f)<ONW;let n,m;if(c.rest){n='mrest';m=0;}else if(on){n='mon';m=1;}else{n='moff';m=.5;}
@@ -54,16 +63,24 @@ const CFG={id:'B_beat',title:'The Maestro',target:2100,rules:RULES,
  lv:(c)=>({bp:c.bp,bpm:c.bpm,rest:c.rest,wait:c.pend?1:0}),
  badge:c=>c.flT>0?[c.flS,c.flS[1]==='N'?'#e0a000':c.flS[0]==='R'?'#ff4fa0':'#8a8aa0']:c.rest?['REST','#ff4fa0']:['Beat '+(((Math.floor(c.bp)%4)+4)%4+1)+' · '+Math.round(c.bpm),'#7a2fe0'],
  modes:[
- {id:'fight',n:'Whole fight',dur:34.6,auto:{every:1.4},first:5,ph:t=>t>18?2:1,done:t=>t>30.6,pg:()=>.02,pgLive:t=>Math.min(.97,t*.031),
-  txt:t=>t<4.2?'Arrives: the needle drops, his horn rises, he counts you in':t<18?'Phase 1: your fruit drops on his beat; merges off the beat score ×½':t<30.6?'Phase 2: the needle skips, the tempo rushes and drags, every 4th bar is a rest':'Beaten: the record grinds to a stop'},
- {id:'intro',n:'Count in',dur:6.5,ph:()=>1,done:()=>false,pg:()=>.02,txt:t=>t<.5?'The needle drops':t<1.5?'His horn rises out of the gramophone':t<1.8?'His gloves appear':t<4.2?'Tap tap... 1, 2, 3, 4!':'And the music starts'},
+ {id:'fight',n:'Whole fight',dur:44,auto:{every:1.4},first:5,ph:t=>t>20?2:1,done:t=>t>40,pg:()=>.02,pgLive:t=>Math.min(.97,t*.024),
+  txt:t=>t<4.2?'Arrives: the needle drops, his horn rises, he counts you in':t<20?'Phase 1 at 102: your fruit drops on his beat; merges off the beat score ×½':t<40?'Phase 2: the needle skips, the tempo jumps, every 4th bar is a rest and the music stops':'Beaten: the record winds down'},
+ {id:'intro',n:'Count in',dur:6.5,ph:()=>1,done:()=>false,pg:()=>.02,txt:t=>t<.5?'The needle drops':t<1.5?'His horn rises out of the gramophone':t<1.8?'His gloves appear':t<4.15?'Tap tap... 1, 2, 3, 4!':'And the music starts'},
  {id:'idle',n:'Conducting',dur:10,warm:4.4,auto:{every:1.6},ph:()=>1,done:()=>false,pg:()=>.3,txt:()=>'Idle: he waltzes side to side along the rim on his little feet, beating time (down, in, out, up), singing along; lamps 1 2 3 4'},
  {id:'merge',n:'Off the beat',dur:9,warm:4.4,ph:()=>1,done:()=>false,pg:()=>.4,ev:[[1,say('mon')],[3.6,say('moff')],[6.2,say('mon',520)]],
   txt:t=>t<3.4?'A merge on the beat: full points, and he loves it':t<6?'A merge off the beat: ×½, he shushes you':'On the beat again: full points, BRAVO'},
  {id:'wait',n:'Drop waits',dur:8,warm:4.4,auto:{every:1.9},ph:()=>1,done:()=>false,pg:()=>.35,txt:()=>'You tap to drop: the fruit waits for his next beat (the dotted ring)'},
- {id:'p2',n:'Phase 2',dur:18,warm:4.4,auto:{every:1.4},ph:t=>t>1?2:1,done:()=>false,pg:()=>.6,txt:t=>t<1?'Phase 1':t<2.2?'The needle skips, he flares ember red: PRESTO!':'Phase 2: the tempo rushes and drags, every 4th bar a rest'},
- {id:'rest',n:'Rest bar',dur:12,warm:14,auto:{every:1.2},ph:()=>2,done:()=>false,pg:()=>.7,ev:[[5.2,say('mrest')]],txt:(t,c)=>c.rest?'REST: both hands up, no drops, merges score 0':'Phase 2: wild tempo, the dancers glow red'},
+ {id:'p2',n:'Phase 2',dur:22,warm:4.4,auto:{every:1.4},ph:t=>t>1?2:1,done:()=>false,pg:()=>.6,txt:(t,c)=>t<1?'Phase 1':t<2.2?'The needle skips, he flares ember red: PRESTO!':c.rest?'REST: the music stops for a bar':'Phase 2 at '+Math.round(c.bpm)+': every 4th bar a rest'},
+ {id:'rest',n:'Rest bar',dur:14,warm:14,auto:{every:1.2},ph:()=>2,done:()=>false,pg:()=>.7,ev:[[5.2,say('mrest')]],txt:(t,c)=>c.rest?'REST: both hands up, the music stops, no drops, merges score 0':'Phase 2: the music carries on from where it stopped'},
  {id:'beat',n:'Beaten',dur:5.4,warm:4.4,ph:()=>1,done:t=>t>.8,pg:()=>.97,txt:t=>t<.8?'Phase 1':t<1.3?'Beaten: the needle scratches across the record':t<2.4?'The record winds down, his keys fall out, the baton drops':'The dancers bow, and he fades'}]};
 
+/* music controls: pick a file, or drop the songs in music/ next to the game (music/maestro-p1.mp3, music/maestro-p2.mp3) */
+{const st=document.getElementById('mstat'),mb=document.getElementById('mus');
+ const show=()=>{const d=n=>MAEM.buf[n]?(n===1?'Phase 1':'Phase 2')+' song: '+MAEM.buf[n].duration.toFixed(1)+' s, loops every '+MAEM.loopBeats(n)/4+' bars at '+(n===1?MAEM.BPM1:MAEM.BPM2):'';
+  const t=[d(1),d(2)].filter(Boolean).join('. ');st.textContent=t?t+(MUS?'':'. Tap Play music.'):'No songs loaded: the fight runs silent. Pick a phase 1 song (and a phase 2 song if you have one), then Play music.';};
+ const on=()=>{ac();MUS=1;mb.setAttribute('aria-pressed','true');mb.textContent='Music on';show();};
+ mb.onclick=()=>{if(MUS){MUS=0;MAEM.stopAll();mb.setAttribute('aria-pressed','false');mb.textContent='Play music';show();}else{on();MAEM.load(AC).then(show);}};
+ for(const n of[1,2])document.getElementById('f'+n).onchange=e=>{const f=e.target.files[0];if(!f)return;const c=ac();f.arrayBuffer().then(ab=>MAEM.use(n,c,ab)).then(()=>{on();document.getElementById('replay').click();}).catch(()=>{st.textContent='That file would not play here. Try an MP3.';});};
+ document.getElementById('nudge').oninput=e=>{MAEM.NUDGE=(+e.target.value||0)/1000;};}
 NBV.run(CFG);
 </script>
