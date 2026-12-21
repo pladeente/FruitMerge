@@ -246,9 +246,10 @@ function crateFx(tier,done,lv=0){lv=Math.min(5,lv);const S=CRSP[tier]||CRSP.wood
    pp(x,y,lv===4?RB[(i>>1)%6]:lv===5?((i>>1)%3?'#8fa3c7':RB[(i>>1)%6]):r<16?G[1]:G[2]);}};
  const ring=(R,col)=>{if(R<1)return;const n=Math.ceil(R*6.3);for(let i=0;i<n;i++){const a=i/n*6.283;pp(cx+Math.cos(a)*R,CK+Math.sin(a)*R,col);}};
  const beam=(b,t,fl)=>{const sh=Math.min(1,b/.16),top=Math.round(CK-sh*(CK+6));let bw=Math.min(1,b/.08)*BW+(lv>=3&&fl?2:0);if(b>D-.4)bw*=Math.max(0,(D-b)/.4);const hw=bw/2;if(hw<.5)return;
-  for(let xx=Math.floor(cx-hw-3);xx<cx+hw+3;xx++){const d=Math.abs(xx+.5-cx)/hw;for(let yy=Math.max(0,top);yy<CK;yy++){const tip=yy-top;
-   if(d>1){if(by(xx,yy)<.28*(1-(d-1)*hw/3)&&tip>3)pp(xx,yy,G[1]);continue;} /* the glow round it: a few cells of sparse light */
-   if(tip<6&&by(xx,yy)>tip/6+(b<.3?.3:0))continue;if(d>.78&&by(xx,yy+Math.floor(t*12))>.5)continue;
+  const ft=13*Math.min(1,bw/BW); /* v1.186.2 (the user: a gap between the beam and the crate): the beam runs on behind the rim to the crate's floor and its foot flares over 6 rows to fill the whole opening, so light shows between every tooth of the broken top */
+  for(let yy=Math.max(0,top);yy<Y+21;yy++){const tip=yy-top,h2=yy>=CK-1?Math.max(hw,ft):yy>CK-7?Math.max(hw,hw+(ft-hw)*(yy-CK+7)/6):hw;for(let xx=Math.floor(cx-h2-3);xx<cx+h2+3;xx++){const d=Math.abs(xx+.5-cx)/h2;
+   if(d>1){if(yy<CK-1&&by(xx,yy)<.28*(1-(d-1)*h2/3)&&tip>3)pp(xx,yy,G[1]);continue;} /* the glow round it: a few cells of sparse light */
+   if(tip<6&&by(xx,yy)>tip/6+(b<.3?.3:0))continue;if(d>.78&&yy<CK-1&&by(xx,yy+Math.floor(t*12))>.5)continue;
    pp(xx,yy,d<.3?'#ffffff':d<.55?G[0]:lv>=4?RB[(Math.floor((CK-yy)/4)+Math.floor(t*10))%6]:G[1]);}}
   if(b<.35&&top>-6)for(let i=-Math.ceil(hw)-3;i<=hw+3;i++)for(let j=0;j<3;j++)if(by(cx+i,top+j)<.8-j*.25)pp(cx+i,Math.max(0,top)+j,'#ffffff'); /* the head as it shoots up */
   if(lv>=5)for(let i=0;i<6;i++){const y=(CK-1-((t*60+i*23)%Math.max(1,CK-top)))|0,x=cx+((i*7)%Math.max(1,Math.floor(hw*2)))-hw;pp(x,y,'#ffffff');pp(x-1,y,'#e6eaf2');pp(x+1,y,'#e6eaf2');}};
