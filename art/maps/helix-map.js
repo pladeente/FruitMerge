@@ -54,7 +54,7 @@ const sign=dk(signs({post:C.olive,board:C.olive,cloth:C.cloth,
  orn:G=>{for(let i=0;i<4;i++)px(G,12+i,1+(i%2),C.shoot[i%2]);},
  born:G=>{px(G,16,3,C.marble[0]);px(G,17,4,C.marble[2]);px(G,16,5,C.marble[0]);}}));
 /* Helix at the boss stop: captured from her jar scene at four sevenths size, nearly dead; she rises out of the ground */
-const tree=boss({id:'B_helix',box:[-18,-6,136,104],at:[9,96],q:7,lay:['back'],n:72,hx:48,t0:3.6,z:138,lv:()=>({lf:.12,nr:2,ro:[null,null]}),enc:{k:'rise',dur:2.4,clip:()=>146},ol:'#140b0e'});
+const tree=boss({id:'B_helix',box:[-18,-28,136,126],at:[9,83],q:7,lay:['back'],n:72,hx:48,t0:3.6,z:138,lv:()=>({lf:.12,nr:2,ro:[null,null]}),enc:{k:'rise',dur:2.4,clip:()=>146},ol:'#140b0e'});
 /* Amalthea's goat on its rock: chews on a whole 2 s cycle, blinks every 5 s */
 const GT=[['....hh..','...hgg..','.gggggg.','gggggggf','.g.g..g.','.g.g..g.'],['....hh..','...hgg..','.gggggg.','gggggggf','.g.g..g.','.g..g.g.']];
 const SEEDS=Array.from({length:5},(_,i)=>[hs(i,3),20+hs(i,4)*90,.8+hs(i,5)*.8]);

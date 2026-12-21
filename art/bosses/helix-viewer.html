@@ -23,12 +23,12 @@ button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);colo
 </style>
 <div class="wrap">
 <h1>Helix</h1>
-<p class="sub">A dead willow, Helice the willow nymph, with DNA for branches. Every 3rd drop a root takes the fruit nearest its tip: it can't merge while she drinks it, and every 3 drops each fruit she holds counts as a merge for her. She comes alive as she fills her own bar. Turn a fruit she holds to stone and she's stunned and lets go. Phase 2, New life: she takes every fruit she holds at once and bursts into flower with four roots.</p>
+<p class="sub">A dead willow, Helice the willow nymph, with DNA for branches. Every 3rd drop a root takes the fruit nearest its tip: it can't merge while she drinks it, and every 3 drops each fruit she holds counts as a merge for her. She comes alive as she fills her own bar. She starts with two roots and puts out more as your score climbs, some over the rim and some up through the jar's floor. Turn a fruit she holds to stone and she's stunned and lets go. Phase 2, New life: she takes every fruit she holds at once, bursts into flower and puts out two more roots. Beaten, she shrivels into a small dead tree.</p>
 <canvas id="cv" width="412" height="687" aria-label="Helix boss jar"></canvas>
 <p class="now" id="now" aria-live="polite"></p>
 <div class="bar" id="modes" role="toolbar" aria-label="Animation"><span class="lbl">Play</span></div>
 <div class="bar"><span class="lbl">Options</span><button id="slow" aria-pressed="false">Slow motion</button><button id="replay">Replay</button></div>
-<p class="note">The numbers (every 3rd drop, every 3 drops, her bar of 3000) are starting points for the run bot. Fruit look plain here: the game draws them with their faces.</p>
+<p class="note">The numbers (every 3rd drop, every 3 drops, a new root for each fifth of your target, her bar of 3000) are starting points for the run bot. Fruit look plain here: the game draws them with their faces.</p>
 </div>
 <script src="icons.js"></script>
 <script src="rogue.js"></script>
@@ -39,8 +39,8 @@ button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);colo
 <script src="art/bosses/helix-scene.js"></script>
 <script>
 /* the game's canvas on a 412-wide phone (412 x 687 once the header and tool bar are off), with the boss zoom the engine uses:
-   the camera starts at the normal jar and pulls back to Helix's wide sky (BSKYB.helix 1.1) over 0.6 s, as for the Kraken */
-if(typeof BSKYB!=='undefined'&&BSKYB.helix==null)BSKYB.helix=1.1;
+   the camera starts at the normal jar and pulls back to Helix's wide sky (BSKYB.helix 1.5: she is taller than the Kraken) over 0.6 s, as for the Kraken */
+if(typeof BSKYB!=='undefined'&&BSKYB.helix==null)BSKYB.helix=1.5;
 const W=412,H=687,K=W/400,P=Math.max(2,Math.round(3*K)),L=12,R=W-12,BOT=H-12,TOP=H-Math.floor(W/ASP)+Math.round(Math.floor(W/ASP)*.2),GR=1500;
 const Z0=Math.max(.72,Math.min(ZBS,(H-58-ZSK*W)/(H-TOP))),ZK=Math.min(Z0,H/(BSKYB.helix*W+H-TOP));let zm=Z0;
 const geo=()=>({L,R,top:TOP,l0:TOP,bot:BOT,W,H,K,P,hy:TOP+(BOT-TOP)*.3,z:zm,z0:Z0,sw:(x,y)=>[W/2+(x-W/2)/zm,H+(y-H)/zm]}),rd=l=>FRUIT[Math.max(0,Math.min(10,l))][1]*W;
@@ -59,19 +59,21 @@ function phys(c,dt){const fr=c.fr,n=fr.length,g=GR*dt*dt;
   for(const f of fr){if(f.pin)continue;if(f.x<L+f.r)f.x=L+f.r;if(f.x>R-f.r)f.x=R-f.r;if(f.y>BOT-f.r)f.y=BOT-f.r;}}}
 function merges(c){const fr=c.fr;for(let i=0;i<fr.length;i++)for(let j=i+1;j<fr.length;j++){const a=fr[i],b=fr[j];if(a.l!==b.l||a.l>=10||a.dead||b.dead||a.hd!=null||b.hd!=null||a.stone||b.stone)continue;
   if(Math.hypot(a.x-b.x,a.y-b.y)>a.r+b.r+1.2||a.age<.12||b.age<.12)continue;a.dead=b.dead=1;const x=(a.x+b.x)/2,y=(a.y+b.y)/2,nf=mkF(a.l+1,x,y);c.fr.push(nf);
-  if(!c.quiet){const v=val(a.l);pop(c,x,y,nf.r,'+'+v,'#7a2fe0');}}c.fr=c.fr.filter(f=>!f.dead);}
+  if(!c.quiet){const v=val(a.l);pop(c,x,y,nf.r,'+'+v,'#7a2fe0');if(!M.pg)c.you+=v;}}c.fr=c.fr.filter(f=>!f.dead);}
 function pop(c,x,y,r,s,col){c.pops.push({x,y,r,t:0,s,c:col});}
 const held=c=>c.ro.map(id=>id==null?null:c.fr.find(f=>f.id===id)||null);
 /* a free root takes the fruit nearest its waving tip (never one already held, a stone, or one up by the line) */
-function grab(c){if(c.st>0||c.done)return;const H=held(c),Y=FXS.B_helix.lay(geo());for(let k=0;k<c.nr;k++){if(H[k])continue;const sx=k%2?1:-1,tx=Y.x0+sx*(k<2?41:22)*Y.Q,ty=Y.rim+(k<2?36:30)*Y.Q;
+function grab(c){if(c.st>0||c.done)return;const H=held(c),F=FXS.B_helix,g=geo(),Y=F.lay(g),fy=(g.bot-Y.rim)/Y.Q;for(let k=0;k<c.nr;k++){if(H[k])continue;const S=F.SL[k],sx=k%2?1:-1,tx=Y.x0+sx*(S.b?S.e:S.e-4)*Y.Q,ty=Y.rim+(S.b?fy-S.T:S.T)*Y.Q;
   const cand=c.fr.filter(f=>f.hd==null&&!f.stone&&f.age>.6&&f.y>TOP+50).sort((a,b)=>Math.hypot(a.x-tx,a.y-ty)-a.r-(Math.hypot(b.x-tx,b.y-ty)-b.r));const f=cand[0];if(!f)continue;
   f.hd=k;f.pin=1;c.ro[k]=f.id;c.fx.ev('hgrab',{k});return;}}
+/* how many roots she has: two, and one more for each fifth of your target you score (up to six); phase 2 adds two (up to eight). Roots never go away */
+const nrOf=c=>{const b=2+Math.floor(Math.min(.999,c.you/RULE.you)*5);return Math.min(8,c.ph>1?b+2:b);};
 /* every few drops each fruit she holds counts as a merge for her */
-function pulse(c){const H=held(c);for(let k=0;k<4;k++){const f=H[k];if(!f)continue;const v=Math.round(val(f.l)*RULE.cut);c.her+=v;c.fx.ev('hpulse',{k});c.herP.push({t:0,v,d:.75});}}
+function pulse(c){const H=held(c);for(let k=0;k<8;k++){const f=H[k];if(!f)continue;const v=Math.round(val(f.l)*RULE.cut);c.her+=v;c.fx.ev('hpulse',{k});c.herP.push({t:0,v,d:.75});}}
 /* stunned: the fruit she held turned to stone, she lets everything go */
 function stone(c,k){const H=held(c),f=H[k];if(!f)return;f.stone=1;c.fx.ev('hstone',{k});c.st=RULE.stunD;for(const g of H)if(g){g.hd=null;g.pin=0;}c.ro=c.ro.map(()=>null);}
 /* phase 2: she takes every fruit she holds, scoring them all for herself at once */
-function newLife(c){const H=held(c),fl=[];let v=0;H.forEach((f,k)=>{if(!f)return;fl.push([f.x,f.y,f.r,k]);v+=val(f.l);f.dead=1;});c.fr=c.fr.filter(f=>!f.dead);c.ro=c.ro.map(()=>null);c.nr=4;c.ro=[null,null,null,null];
+function newLife(c){const H=held(c),fl=[];let v=0;H.forEach((f,k)=>{if(!f)return;fl.push([f.x,f.y,f.r,k]);v+=val(f.l);f.dead=1;});c.fr=c.fr.filter(f=>!f.dead);c.ro=c.ro.map(()=>null);
  c.fx.ev('hnew',{f:fl});if(v)c.herP.push({t:0,v,d:1.2,big:1});c.her+=v;}
 function drop(c){if(c.done)return;const l=c.nl;c.nl=c.rnd()<.35?Math.floor(c.rnd()*2):Math.floor(c.rnd()*5);const r=rd(l),f=mkF(l,Math.max(L+r,Math.min(R-r,c.hx)),TOP-r-4);f.py=f.y-2;c.fr.push(f);c.dn++;
  if(c.st>0){c.st--;}else{const ph=c.ph>1;if(c.dn%(ph?RULE.grab2:RULE.grab)===0)c.gq=.5;if(c.dn%(ph?RULE.pulse2:RULE.pulse)===0)pulse(c);}}
@@ -82,18 +84,18 @@ function pile(c,sizes){for(const l of sizes){const rr=rd(l);c.fr.push(mkF(l,L+rr
 const at=(t,fn)=>[t,fn];
 const MODES=[
  {id:'fight',n:'Whole fight',dur:42,pg:t=>Math.min(.98,.05+t*.024),auto:{every:1.3,from:4.2},ph:t=>t>24?2:1,done:t=>t>36,ev:[at(24,c=>newLife(c))],
-  txt:t=>t<1.5?'Arrives: a dead willow pushes up from behind the jar':t<2.3?'Her DNA branches unfurl':t<4.2?'Her roots come over the rim and down the walls: "...so thirsty..."':t<24?'Phase 1: every 3rd drop a root takes the fruit nearest its tip. It can\'t merge while she drinks it, and every 3 drops it counts as a merge for her. She greens as her bar fills':t<36?'Phase 2, New life: she takes every fruit she holds at once and bursts into flower with four roots':'Beaten: autumn, her roots let go, she sleeps and sinks, and a seed drifts down'},
- {id:'rise',n:'Rise up',dur:6,ph:()=>1,done:()=>false,txt:t=>t<1.5?'A dead willow pushes up from behind the jar, eyes shut':t<2.3?'Her two DNA branches unfurl over the side strips':t<3.3?'Her roots slither over the rim and down the walls':'"...so thirsty..." Her roots wave, waiting'},
- {id:'idle',n:'Waiting',dur:12,warm:4.4,her:.08,ph:()=>1,done:()=>false,txt:()=>'Idle: dead, she sleeps; her roots wave down the walls, waiting for a fruit; she blinks awake now and then and watches the fruit you hold'},
+  txt:t=>t<1.5?'Arrives: a dead willow pushes up from behind the jar':t<2.3?'Her DNA branches unfurl':t<4.2?'Her roots come over the rim and down the walls: "...so thirsty..."':t<24?'Phase 1: every 3rd drop a root takes the fruit nearest its tip. It can\'t merge while she drinks it, and every 3 drops it counts as a merge for her. She greens as her bar fills, and puts out more roots as your score climbs':t<36?'Phase 2, New life: she takes every fruit she holds at once, bursts into flower and puts out two more roots; moss and mushrooms sprout on her':'Beaten: autumn, her roots let go, and she shrivels into a small dead tree'},
+ {id:'rise',n:'Rise up',dur:6,ph:()=>1,done:()=>false,txt:t=>t<1.5?'A dead willow pushes up from behind the jar':t<2.3?'Her two DNA branches unfurl over the side strips':t<3.3?'Her roots slither over the rim and down the walls':'"...so thirsty..." Her roots wave, waiting'},
+ {id:'idle',n:'Waiting',dur:12,warm:4.4,her:.08,ph:()=>1,done:()=>false,txt:()=>'Idle: dead and grey; her two roots wave in the jar, waiting for a fruit'},
  {id:'drink',n:'Root takes a fruit',dur:14,warm:4.4,her:.22,auto:{every:1.3,from:.6},ph:()=>1,done:()=>false,txt:t=>'Every 3rd drop a root takes the fruit nearest its tip. It greys as she drinks it and can\'t merge; every 3 drops it counts as a merge for her (the pulse up the root), and she greens'},
- {id:'grow',n:'Coming alive',dur:12,warm:4.4,her:.05,grow:1,ph:()=>1,done:()=>false,txt:t=>'Her life over one jar, sped up: buds, leaves, weeping fronds, then catkins; her DNA starts to turn and the dead hillside greens out from her foot'},
+ {id:'grow',n:'Coming alive',dur:12,warm:4.4,her:.05,grow:1,pg:t=>Math.min(.98,.05+t*.085),ph:()=>1,done:()=>false,txt:t=>'Her life over one jar, sped up: buds, leaves, weeping fronds, catkins, then moss and mushrooms; she puts out a new root for each fifth of your score, and the dead hillside greens out from her foot'},
  {id:'stone',n:'Turned to stone',dur:11,warm:4.4,her:.4,hold:2,auto:{every:1.3,from:2.6},ev:[at(1.2,c=>stone(c,0))],ph:()=>1,done:()=>false,txt:t=>t<1.2?'She holds two of your fruit':t<2.6?'A fruit she holds turns to stone (a tool or a charm): she recoils, stunned, and lets everything go':'Stunned for 3 drops, then her roots grow back'},
- {id:'p2',n:'New life',dur:12,warm:4.4,her:.42,hold:2,auto:{every:1.3,from:4},ev:[at(1,c=>newLife(c))],ph:t=>t>1?2:1,done:()=>false,txt:t=>t<1?'Phase 1: she holds two of your fruit':t<2.4?'Phase 2: she draws both fruit up her roots and scores them for herself at once':t<4?'"NEW LIFE." She bursts into flower and grows two more roots':'Phase 2: four roots, one takes a fruit every 2nd drop'},
+ {id:'p2',n:'New life',dur:12,warm:4.4,her:.42,hold:2,auto:{every:1.3,from:4},ev:[at(1,c=>newLife(c))],ph:t=>t>1?2:1,done:()=>false,txt:t=>t<1?'Phase 1: she holds two of your fruit':t<2.4?'Phase 2: she draws both fruit up her roots and scores them for herself at once':t<4?'"NEW LIFE." She bursts into flower and puts out two more roots':'Phase 2: a root takes a fruit every 2nd drop'},
  {id:'starve',n:'Starving',dur:11,warm:4.4,her:.6,starve:1,ph:()=>1,done:()=>false,txt:()=>'Dee\'s balance lever, if she\'s too strong: while no root holds a fruit her bar drains and she wilts back toward dead'},
- {id:'beat',n:'Beaten',dur:6.5,warm:4.4,her:.9,hold:2,ph:()=>2,done:t=>t>.6,txt:t=>t<.6?'Phase 2, in flower':t<2?'Beaten: "...sleep now." Autumn: her leaves turn and fall, her DNA unzips':t<3.4?'Her roots wither and let go; she closes her eyes and sinks':'One willow seed drifts down into your jar'}];
-function reset(){seed=(seed*9301+49297)%233280;C={t:0,zt:0,nid:0,fx:fxNew(),fr:[],pops:[],you:0,her:0,herP:[],dn:0,hx:W/2,nl:1,ei:0,rnd:rng(seed),nx:0,ro:[null,null,null,null],nr:2,st:0,gq:0,ph:1,done:false,w:1};
+ {id:'beat',n:'Beaten',dur:6.5,warm:4.4,her:.9,hold:2,ph:()=>2,done:t=>t>.6,txt:t=>t<.6?'Phase 2, in flower':t<2?'Beaten: "...sleep now." Autumn: her leaves turn and fall, her DNA unzips':t<3.4?'Her roots wither and let go':'She shrivels into a small dead tree'}];
+function reset(){seed=(seed*9301+49297)%233280;C={t:0,zt:0,nid:0,fx:fxNew(),fr:[],pops:[],you:0,her:0,herP:[],dn:0,hx:W/2,nl:1,ei:0,rnd:rng(seed),nx:0,ro:[null,null,null,null,null,null,null,null],nr:2,st:0,gq:0,ph:1,done:false,w:1};
  pile(C,[6,5,4,4,3,3,2,2,2,1,1,0,0,3,2,1,0,4,1,5,3,0,2,1,4,2,0]);C.quiet=1;for(let k=0;k<200;k++){phys(C,1/60);merges(C);}C.quiet=0;C.pops=[];for(const f of C.fr)f.age=9;
- C.you=Math.round(RULE.you*.2);C.her=Math.round(RULE.her*(M.her||0));C.nx=M.auto?M.auto.from:1e9;
+ C.you=Math.round(RULE.you*(M.pg?M.pg(0):.1));C.nr=nrOf(C);C.her=Math.round(RULE.her*(M.her||0));C.nx=M.auto?M.auto.from:1e9;
  if(M.hold){for(let k=0;k<M.hold;k++){const sx=k%2?1:-1,mid=(L+R)/2,f=C.fr.filter(f=>f.hd==null&&(f.x-mid)*sx>=0&&f.y>TOP+70&&f.l<=4).sort((a,b)=>(b.x-mid)*sx-(a.x-mid)*sx)[0];if(f){f.hd=k;f.pin=1;C.ro[k]=f.id;}}}
  if(M.warm){const nx=C.nx;C.nx=1e9;for(let k=0;k<M.warm*60;k++)tick(1/60,1);C.nx=nx;}C.w=0;C.t=0;C.ei=0;C.zt=M.warm?1:0;}
 function lv(){const c=C,t=c.w?0:c.t,ph=M.ph(t),H=held(c),grow=M.grow&&!c.w?Math.min(1,t/10):null;
@@ -103,7 +105,8 @@ function tick(dt,silent){const c=C,g=geo();c.t+=dt;c.zt+=dt;const u=Math.min(1,c
  if(!silent){while(M.ev&&c.ei<M.ev.length&&M.ev[c.ei][0]<=c.t){M.ev[c.ei++][1](c);}}
  if(M.auto&&!c.done&&!silent&&c.t>=c.nx){c.nx=c.t+M.auto.every;c.hx=aim(c,c.nl);drop(c);}
  if(!M.auto||c.t<c.nx-M.auto.every*.5)c.hx=c.hx+((W*(.5+.3*Math.sin(c.t*.55)))-c.hx)*Math.min(1,dt*1.5);
- if(c.gq>0){c.gq-=dt;if(c.gq<=0)grab(c);}
+ if(!c.done)c.nr=Math.max(c.nr,nrOf(c));if(c.gq>0){c.gq-=dt;if(c.gq<=0)grab(c);}
+ if(!c.done)c.her=Math.min(c.her,RULE.her*.97); /* the viewer keeps her just short of winning so every mode plays out; in the game her bar filling ends the jar */
  if(M.starve&&!held(c).some(Boolean))c.her=Math.max(0,c.her-RULE.her*RULE.drain*dt);
  if(c.done&&!c.dz){c.dz=1;for(const f of c.fr){f.hd=null;f.pin=0;}c.ro=c.ro.map(()=>null);}
  for(let k=0;k<2;k++)phys(c,dt/2);merges(c);

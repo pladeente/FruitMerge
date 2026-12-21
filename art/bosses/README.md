@@ -247,20 +247,20 @@ The Hawkesbury River monster, played as an urban legend: you almost never see hi
 
 ## 14. Helix (from Dee's drawing, 21 Dec 2026)
 
-**Look:** a willow behind the jar, as big as the Kraken (`BSKYB.helix` 1.1), after Helice, the willow nymph who nursed Zeus (willow bark gave the world its first painkiller). A twisted trunk whose grain spirals round it, a sleeping face in the bark, bare broken twigs on top, and two great DNA double helices for branches that arch out over the side strips and curl their tips onto the jar. Her roots arch over the rim's corners and hang down the inside walls, waving, waiting for fruit. She is life and its stages (Dee): she starts the jar dead and grey and comes alive as she drinks (her bark warms, her DNA starts to turn and its base pairs light up, buds, leaves, weeping fronds, catkins), and the dead hillside of Mount Ida round the jar greens out from her foot. Art, scene, viewer and wiring notes: `art/bosses/helix*` (`helix-notes.md`); Dee's drawing: `helix-sketch.pdf`.
+**Look:** a willow behind the jar, bigger than the Kraken (`BSKYB.helix` 1.5), after Helice, the willow nymph who nursed Zeus (willow bark gave the world its first painkiller). A twisted trunk whose grain spirals round it, tall crown limbs, and two great DNA double helices for branches that arch out over the side strips and curl their tips onto the jar. No face (Dee). Her roots run everywhere, like a willow's (Dee): surface roots spread along the rim and down the outside of the jar, and her drinking roots come in over the rim and up through the jar's floor to reach the bottom. She is life and its stages (Dee): she starts the jar dead and grey and comes alive as she drinks (her bark warms, her DNA turns and its base pairs light up, buds, leaves, weeping fronds, leaf on her crown, catkins), and by the end she looks powerful and full of life, with moss and bracket fungi and toadstools sprouting on her (Dee). The dead hillside of Mount Ida round the jar greens out from her foot. Art, scene, viewer and wiring notes: `art/bosses/helix*` (`helix-notes.md`); Dee's drawing: `helix-sketch.pdf`.
 
-**Rule (Dee's, with defaults to confirm):** every 3rd drop a root takes the fruit nearest its tip. While she drinks it, it greys, can't merge and stays where the root holds it. Every 3 drops, each fruit she holds counts as a merge for her, and she sprouts. Countdown badge: "Root in N", "Drink in N", "Stunned N".
+**Rule (Dee's, with defaults to confirm):** she starts with 2 roots and uses more as the jar goes on and your points climb (Dee): one more for each fifth of your target, up to 6. Every 3rd drop a root takes the fruit nearest its tip. While she drinks it, it greys, can't merge and stays where the root holds it. Every 3 drops, each fruit she holds counts as a merge for her, and she sprouts. Countdown badge: "Root in N", "Drink in N", "Stunned N".
 - **Counter (Dee):** turn a fruit she holds to stone and she's stunned (3 drops) and lets go of every fruit she holds.
-- **Who she scores for:** Dee wrote "PvE maybe?". The viewer shows her own bar (her life is how full it is; if it fills first she wins the jar, like the Grandmaster). The other choice: what she scores comes off yours.
+- **Her own bar (Dee):** Helix 0 / 3000 under yours; her life is how full it is; if it fills first she wins the jar, like the Grandmaster.
 - **Balance lever (Dee):** if she's too strong, her score drains while no root holds a fruit and the tree starts to die (the viewer's Starving mode).
 
-**Phase 2, New life (Dee):** the willow sprouts: she draws every fruit she holds up her roots and scores them all to herself at once, bursts into flower and grows two more roots. A root takes a fruit every 2nd drop, and the drain counts every 2 drops.
+**Phase 2, New life (Dee):** the willow sprouts: she draws every fruit she holds up her roots and scores them all to herself at once, bursts into flower and puts out two more roots (up to 8). A root takes a fruit every 2nd drop, and the drain counts every 2 drops.
 
-**Beaten:** autumn. Her leaves turn and fall, her DNA unzips, her roots wither and let go, she closes her eyes and sinks, and one willow seed drifts down into the jar and sprouts.
+**Beaten (Dee):** autumn. Her leaves turn and fall, her DNA unzips, her roots wither and let go, and she shrivels into a small dead tree.
 
 **Arena:** a hillside of Mount Ida at dusk, grey and dead to start: broken marble columns, a dry lion's-head spring, cracked earth. It greens and the spring runs as she lives. **Map:** a dead hillside on Mount Ida (`art/maps/helix-map.js`) with the Idaean Cave, dead olives, fallen columns and Amalthea's goat; green shoots ring the ground at the boss stop, and she rises out of it.
 
-**For Dee to pick:** the X in "every X drops counts as a merge" (3, then 2), how often a root grabs, how a root picks its fruit (nearest its tip; the biggest fruit was harsher), the stun length, PvE bar or score drain, and whether the starving lever is on.
+**For Dee to pick:** the X in "every X drops counts as a merge" (3, then 2), how often a root grabs, how a root picks its fruit (nearest its tip; the biggest fruit was harsher), the stun length, how fast she gets new roots (one per fifth of your target), her bar's size (with up to 8 roots she scores much faster), and whether the starving lever is on.
 
 ---
 
