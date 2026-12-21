@@ -509,4 +509,4 @@ canvas.pxm{display:block;width:100%;height:20px;image-rendering:pixelated}
 @keyframes crtz{50%{box-shadow:inset 0 0 0 3px #fff2d8}}@keyframes crsk{0%{translate:-2px 0}100%{translate:2px 0}}
 .crl[data-q="2"]:not(.spin){box-shadow:inset 0 0 0 2px #ffd43b80}.crl[data-q="3"]:not(.spin){box-shadow:inset 0 0 0 2px #ff4d8d}.crl[data-q="4"]:not(.spin){box-shadow:inset 0 0 0 3px #ffd43b}
 @media (prefers-reduced-motion:reduce){.crl.land>div,.crl.land>button,.crl.land>.fvo,.crl.tz,.crl.tzb .crf{animation:none}}
-.msg img.crh{display:block;width:96px;height:96px;margin:4px auto 0;image-rendering:pixelated}
+.msg .crhd{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px 0 8px;font-size:14px;color:var(--muted)}.msg .crhd b{color:var(--cream)}.msg img.crh{width:32px;height:32px;image-rendering:pixelated}
