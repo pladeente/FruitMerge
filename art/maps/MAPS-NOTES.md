@@ -201,3 +201,9 @@ Each map is a whole world of its own (`world`, `fore`, `sign`, `fx` like the oth
 ## Collector is now Anansi (18 Dec, Collector thread)
 - The boss maps page's maps/collect-map.js is Anansi's forest (source: ../collect-map-anansi.js); museum collect-map.js in this folder is kept as the old map.
 - viewer-live loads game/anansi.js and game/anansi-scene.js after the masks, with game/collect-swap.js and collect-swap2.js around them; view.js use() swaps FXS.B_collect between Anansi (New pane) and the old Collector (Current pane). Keep those lines when you republish index.html or view.js.
+
+## Update, Dec 21 (Helix)
+- **Helix, a dead hillside on Mount Ida at dusk** (`helix-map.js`): the Idaean Cave in the top terrace's cliff with an altar, dead olives, standing and fallen marble columns, a dry lion's-head spring, cracked earth, Amalthea's goat chewing on a rock (whole 2 s cycle, blinks every 5 s), grey dust and willow seeds drifting across and wrapping. Green shoots ring the ground at the boss stop. She rises out of it at the stop (`enc` rise, 2.4 s), captured from her jar scene (`MK.boss`, `lay:['back']`) at four sevenths of her jar size (`q:7`, as Bleak Night's moon is shrunk), nearly dead (`lf` 0.12: a few buds, eyes half open, her DNA turning slowly); `z:138` keeps her behind the player. Her roots stay in her jar.
+- Needs `art/bosses/helix.js` and `helix-scene.js` loaded first, and `BSKYB.helix`.
+- Checked headless: walk frames and the boss stop (rise, then idle). Stop median about 2 ms in the vm harness (slower than a browser); the first frame at the stop captures her frames once.
+

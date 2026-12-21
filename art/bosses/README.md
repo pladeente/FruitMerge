@@ -2,7 +2,7 @@
 
 The bosses and mechanics document for the new boss patch. Every boss below has its art, jar scene, viewer and map built on this branch (`art/bosses/<boss>*`, maps in `art/maps/`), in the existing boss style (4px grid, FXP colours, see ART.md). None of it is wired into the game yet: each boss's `*-notes.md` says how. Every number below is a starting point to tune with the run bot.
 
-**The bosses:** 1 Slime Mould, 2 The Lodestone, 3 The Kraken, 4 Bleak Night, 5 The Masks, 6 The Negative, 7 Mooleywonk, 8 The Maestro, 9 The Weaver, 10 The Grandmaster, 11 The Portrait, 12 The Sky Whale, 13 Anansi (the new Collector). The other new art on this branch (maps, backgrounds, emojis, profile frames, the fruit fly mascot, the Maestro's music) is listed at the end.
+**The bosses:** 1 Slime Mould, 2 The Lodestone, 3 The Kraken, 4 Bleak Night, 5 The Masks, 6 The Negative, 7 Mooleywonk, 8 The Maestro, 9 The Weaver, 10 The Grandmaster, 11 The Portrait, 12 The Sky Whale, 13 Anansi (the new Collector), 14 Helix. The other new art on this branch (maps, backgrounds, emojis, profile frames, the fruit fly mascot, the Maestro's music) is listed at the end.
 
 ---
 
@@ -242,6 +242,25 @@ The Hawkesbury River monster, played as an urban legend: you almost never see hi
 **Beaten:** he shrieks, the stories fly home and he runs up his thread.
 
 **Map:** a forest (`art/maps/collect-map-anansi.js`, replacing the museum `collect-map.js`): a kapok tree, his web, cocoons, Onini the python on a log, the hornets' gourd, the gum doll and Osebo the leopard's eyes in the dark. Fixed 18 Dec after Dee's first look: he had gone missing from the map and his thread broke in some frames.
+
+---
+
+## 14. Helix (from Dee's drawing, 21 Dec 2026)
+
+**Look:** a willow behind the jar, as big as the Kraken (`BSKYB.helix` 1.1), after Helice, the willow nymph who nursed Zeus (willow bark gave the world its first painkiller). A twisted trunk whose grain spirals round it, a sleeping face in the bark, bare broken twigs on top, and two great DNA double helices for branches that arch out over the side strips and curl their tips onto the jar. Her roots arch over the rim's corners and hang down the inside walls, waving, waiting for fruit. She is life and its stages (Dee): she starts the jar dead and grey and comes alive as she drinks (her bark warms, her DNA starts to turn and its base pairs light up, buds, leaves, weeping fronds, catkins), and the dead hillside of Mount Ida round the jar greens out from her foot. Art, scene, viewer and wiring notes: `art/bosses/helix*` (`helix-notes.md`); Dee's drawing: `helix-sketch.pdf`.
+
+**Rule (Dee's, with defaults to confirm):** every 3rd drop a root takes the fruit nearest its tip. While she drinks it, it greys, can't merge and stays where the root holds it. Every 3 drops, each fruit she holds counts as a merge for her, and she sprouts. Countdown badge: "Root in N", "Drink in N", "Stunned N".
+- **Counter (Dee):** turn a fruit she holds to stone and she's stunned (3 drops) and lets go of every fruit she holds.
+- **Who she scores for:** Dee wrote "PvE maybe?". The viewer shows her own bar (her life is how full it is; if it fills first she wins the jar, like the Grandmaster). The other choice: what she scores comes off yours.
+- **Balance lever (Dee):** if she's too strong, her score drains while no root holds a fruit and the tree starts to die (the viewer's Starving mode).
+
+**Phase 2, New life (Dee):** the willow sprouts: she draws every fruit she holds up her roots and scores them all to herself at once, bursts into flower and grows two more roots. A root takes a fruit every 2nd drop, and the drain counts every 2 drops.
+
+**Beaten:** autumn. Her leaves turn and fall, her DNA unzips, her roots wither and let go, she closes her eyes and sinks, and one willow seed drifts down into the jar and sprouts.
+
+**Arena:** a hillside of Mount Ida at dusk, grey and dead to start: broken marble columns, a dry lion's-head spring, cracked earth. It greens and the spring runs as she lives. **Map:** a dead hillside on Mount Ida (`art/maps/helix-map.js`) with the Idaean Cave, dead olives, fallen columns and Amalthea's goat; green shoots ring the ground at the boss stop, and she rises out of it.
+
+**For Dee to pick:** the X in "every X drops counts as a merge" (3, then 2), how often a root grabs, how a root picks its fruit (nearest its tip; the biggest fruit was harsher), the stun length, PvE bar or score drain, and whether the starving lever is on.
 
 ---
 
