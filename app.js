@@ -172,6 +172,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.186',d:'21 Dec 2026',t:'Pixel everything',i:['Every panel, card, tile, slot, chip, tab and small button is now pixel art, with stepped corners and pixel edges.','The jar\'s score bar, its panels and the jar\'s own corners are pixel art too.']},
  {v:'1.185',d:'21 Dec 2026',t:'Jackpot crates',i:['Crates have new art, drawn by hand: wood, gold, melon, cursed, rare, charm, tool and seed.','Opening a crate is a show: it shakes, cracks, and the colour of the light hints at the best thing inside.','Every pick rolls like a slot reel and they stop one by one, then turn into cards you can take. The good ones take longer to stop. Tap to stop them all.','A crate pick into a full slot can be swapped, as in the shop.','New sounds for crates.']},
  {v:'1.184',d:'18 Dec 2026',t:'Gentler Pruner',i:['The Pruner now cuts one fruit family, drawn for each depth and shown before you get there. In phase 2 it cuts a second family.','The Big Game contract cuts one family too.']},
  {v:'1.183.5',d:'17 Dec 2026',t:'Smaller pop-ups',i:['Score pop-ups and charm effects in the jar are a quarter smaller.']},

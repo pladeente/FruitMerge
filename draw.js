@@ -77,7 +77,13 @@ function snd(n,...a){hap(n,...a);if(!sndOn||!SFX[n])return;try{SFX[n](...a)}catc
 const rint=n=>Math.floor(Math.random()*n);
 const clampN=(v,a,b)=>Math.max(a,Math.min(b,v));
 const FD="'Jersey 15','Trebuchet MS',sans-serif",FB="'Jersey 15',Arial,sans-serif",FS=1.15; /* FS scales canvas text to match the page */
-function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+/* v1.186 (the user: no rounded UI left): corners step on 2px cells along a pixel circle of radius r, never a smooth arc. Every canvas panel, bar, tag and the jar's own corners go through here */
+function rr(c,x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));const q=2,rc=r/q,P=[];for(let j=0;j<Math.ceil(rc);j++){const dy=rc-(j+.5),v=Math.round(rc-Math.sqrt(Math.max(0,rc*rc-dy*dy)));if(v<=0)break;P.push(v*q);}if(!P.length&&r>=2.5)P.push(q);
+ const L=P.length;c.beginPath();if(!L){c.rect(x,y,w,h);return;}c.moveTo(x+P[0],y);
+ for(let j=0;j<L;j++){c.lineTo(x+w-P[j],y+j*q);c.lineTo(x+w-P[j],y+(j+1)*q);}c.lineTo(x+w,y+L*q);c.lineTo(x+w,y+h-L*q);
+ for(let j=L-1;j>=0;j--){c.lineTo(x+w-P[j],y+h-(j+1)*q);c.lineTo(x+w-P[j],y+h-j*q);}
+ for(let j=0;j<L;j++){c.lineTo(x+P[j],y+h-j*q);c.lineTo(x+P[j],y+h-(j+1)*q);}c.lineTo(x,y+h-L*q);c.lineTo(x,y+L*q);
+ for(let j=L-1;j>=0;j--){c.lineTo(x+P[j],y+(j+1)*q);c.lineTo(x+P[j],y+j*q);}c.closePath();}
 function dot(c,x,y,r,f){if(f)c.fillStyle=f;c.beginPath();c.arc(x,y,Math.max(0,r),0,Math.PI*2);c.fill();}
 function T(c,s,x,y,sz,col,al='center',fam=FB,w=800){c.font=`${w} ${sz*FS}px ${fam}`;c.fillStyle=col;c.textAlign=al;c.textBaseline='middle';c.fillText(s,x,y);}
 /* score pop-ups: pixel text (glyphs in icons.js) drawn once into a small sprite, then scaled up with hard edges */
