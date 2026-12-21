@@ -493,13 +493,20 @@ canvas.pxm{display:block;width:100%;height:20px;image-rendering:pixelated}
 .awpn{flex:none;align-self:center;width:32px;height:32px;padding:0;margin:0 -2px 0 0;display:flex;align-items:center;justify-content:center;background:none;box-shadow:none;border-radius:0}.awpn .px{width:24px;height:24px}
 .awl{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
 .dlyd b{min-width:96px;text-align:center;font:700 20px/1 var(--display);color:var(--brass)} /* v1.183.1 the daily board's date stepper */
-/* v1.185 crate reels: each pick's row spins a big reel in a bulb frame (crReel in rogue-ui.js), then shrinks it into the row's picture as the text and Take appear */
-.crl{position:relative}.crf{--s:3;position:relative;flex:none;display:block;width:calc(22px*var(--s));height:calc(22px*var(--s))}.crf>canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+/* v1.185 crate reels (the user's sketch): the picks in a 2 by 2 grid of cards; each spins a big reel in a bulb frame in the middle of its card (crReel in rogue-ui.js), then shrinks it to the card's top left as the name, text and Take appear. The card's text is laid out (hidden) from the start, so nothing moves while the others spin */
+.it.crit{display:grid;grid-template-columns:1fr 1fr;gap:8px;box-shadow:none;border-radius:0;overflow:visible;background:none}
+.it.crit li.crl{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:8px;background:#ffffff0d;box-shadow:inset 0 0 0 2px #ffffff14;border-radius:0;text-align:left;font-size:13px;line-height:1.15}
+.it.crit li.crl.fu2,.it.crit li.crl:only-child{grid-column:1/-1}.it.crit li.crl.fu2{flex-wrap:nowrap}.it.crit li.crl.fu2 .fvo{flex:none}
+.crl>div{flex:1 1 auto;min-width:0}.crl>div>b{font-size:15px}.crl>button.go{width:100%;margin:0;justify-content:center}.crl .vdb{margin-top:4px}
+.crf,.crph{--s:2;float:left;margin:0 6px 2px 0;width:calc(22px*var(--s));height:calc(22px*var(--s))}.crph{display:none}
+.crf{position:relative;display:block}.crf>canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .crw{position:absolute;left:calc(3px*var(--s));top:calc(3px*var(--s));width:calc(16px*var(--s));height:calc(16px*var(--s));overflow:hidden;display:block}.crw .tile{width:100%;height:100%;border-radius:0;margin:0;box-shadow:none;background:#120a1c;display:flex;align-items:center;justify-content:center}.crw .tile .px{width:calc(12px*var(--s));height:calc(12px*var(--s))}
 .crw>canvas.crr{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.it li.crl.spin{justify-content:center;min-height:96px}.crl.spin .crf{--s:4}.crl.spin>:not(.crf){display:none}.crl.spin .crw .tile{visibility:hidden}
-.crl.land>:not(.crf){animation:crin .3s .12s both}
-.crl.tz .crf{box-shadow:0 0 0 3px var(--q,#ffd43b);animation:crtz .2s steps(2) infinite}.crl.tzb .crf{animation:crtz .2s steps(2) infinite,crsk .12s steps(2) infinite}
-@keyframes crtz{50%{box-shadow:0 0 0 3px #fff2d8}}@keyframes crsk{0%{transform:translateX(-2px)}100%{transform:translateX(2px)}}
-@media (prefers-reduced-motion:reduce){.crl.land>:not(.crf),.crl.tz .crf,.crl.tzb .crf{animation:none}}
+.crl.spin .crph{display:block}.crl.spin .crf{--s:4;position:absolute;z-index:1;left:50%;top:50%;margin:-44px 0 0 -44px;float:none}
+.crl.spin>*{visibility:hidden}.crl.spin .crf{visibility:visible}.crl.spin .crw .tile{visibility:hidden}
+.crl.land>div,.crl.land>button,.crl.land>.fvo{animation:crin .3s .12s both}
+.crl.tz{box-shadow:inset 0 0 0 3px var(--q,#ffd43b);animation:crtz .2s steps(2) infinite}.crl.tzb .crf{animation:crsk .12s steps(2) infinite}
+@keyframes crtz{50%{box-shadow:inset 0 0 0 3px #fff2d8}}@keyframes crsk{0%{translate:-2px 0}100%{translate:2px 0}}
+.crl[data-q="2"]:not(.spin){box-shadow:inset 0 0 0 2px #ffd43b80}.crl[data-q="3"]:not(.spin){box-shadow:inset 0 0 0 2px #ff4d8d}.crl[data-q="4"]:not(.spin){box-shadow:inset 0 0 0 3px #ffd43b}
+@media (prefers-reduced-motion:reduce){.crl.land>div,.crl.land>button,.crl.land>.fvo,.crl.tz,.crl.tzb .crf{animation:none}}
 .msg img.crh{display:block;width:96px;height:96px;margin:4px auto 0;image-rendering:pixelated}
