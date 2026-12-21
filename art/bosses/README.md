@@ -1,8 +1,8 @@
-# Overripe: new bosses (design spec, 18 Dec 2026, updated 21 Dec 2026)
+# Overripe: new bosses and mechanics (design spec, 18 Dec 2026, updated 22 Dec 2026)
 
 The bosses and mechanics document for the new boss patch. Every boss below has its art, jar scene, viewer and map built on this branch (`art/bosses/<boss>*`, maps in `art/maps/`), in the existing boss style (4px grid, FXP colours, see ART.md). None of it is wired into the game yet: each boss's `*-notes.md` says how. Every number below is a starting point to tune with the run bot.
 
-**The bosses:** 1 Slime Mould, 2 The Lodestone, 3 The Kraken, 4 Bleak Night, 5 The Masks, 6 The Negative, 7 Mooleywonk, 8 The Maestro, 9 The Weaver, 10 The Grandmaster, 11 The Portrait, 12 The Sky Whale, 13 Anansi (the new Collector), 14 Helix. The other new art on this branch (maps, backgrounds, emojis, profile frames, the fruit fly mascot, the Maestro's music) is listed at the end.
+**The bosses:** 1 Slime Mould, 2 The Lodestone, 3 The Kraken, 4 Bleak Night, 5 The Masks, 6 The Negative, 7 Mooleywonk, 8 The Maestro, 9 The Weaver, 10 The Grandmaster, 11 The Portrait, 12 The Sky Whale, 13 Anansi (the new Collector), 14 Helix, 15 The Chef (Sarah's design). The other new art on this branch (maps, backgrounds, emojis, profile frames, the fruit fly mascot, the Maestro's music) is listed at the end.
 
 ---
 
@@ -247,11 +247,13 @@ The Hawkesbury River monster, played as an urban legend: you almost never see hi
 
 ## 14. Helix (from Dee's drawing, 21 Dec 2026)
 
-**Look:** a willow behind the jar, bigger than the Kraken (`BSKYB.helix` 1.5), after Helice, the willow nymph who nursed Zeus (willow bark gave the world its first painkiller). A twisted trunk whose grain spirals round it, tall crown limbs, and two great DNA double helices for branches that arch out over the side strips and curl their tips onto the jar. No face (Dee). Her roots run everywhere, like a willow's (Dee): surface roots spread along the rim and down the outside of the jar, and her drinking roots come in over the rim and up through the jar's floor to reach the bottom. She is life and its stages (Dee): she starts the jar dead and grey and comes alive as she drinks (her bark warms, her DNA turns and its base pairs light up, buds, leaves, weeping fronds, leaf on her crown, catkins), and by the end she looks powerful and full of life, with moss and bracket fungi and toadstools sprouting on her (Dee). The dead hillside of Mount Ida round the jar greens out from her foot. Art, scene, viewer and wiring notes: `art/bosses/helix*` (`helix-notes.md`); Dee's drawing: `helix-sketch.pdf`.
+**Look:** a willow behind the jar, bigger than the Kraken (`BSKYB.helix` 1.5), after Helice, the willow nymph who nursed Zeus (willow bark gave the world its first painkiller). A twisted trunk whose grain spirals round it, tall crown limbs, and two great DNA double helices for branches that arch out over the side strips and curl their tips onto the jar. No face (Dee). Her roots run everywhere, like a willow's (Dee): surface roots spread along the rim and down the outside of the jar, and her drinking roots come in over the rim and up through the jar's floor to reach the bottom. She is life and its stages (Dee): she starts the jar dead and grey and comes alive as she drinks (her bark warms, her DNA turns and its base pairs light up, buds, leaves, weeping fronds, leaf on her crown, catkins), and by the end she looks powerful and full of life, with moss and bracket fungi and toadstools sprouting on her (Dee). The dead hillside of Mount Ida round the jar greens out from her foot. **No dialogue (Dee):** she says nothing, no speech lines over the jar (nothing like "so thirsty"). Art, scene, viewer and wiring notes: `art/bosses/helix*` (`helix-notes.md`); Dee's drawing: `helix-sketch.pdf`.
+
+**Scoring is not decided (Dee):** he'll settle how her points score in Claude Code. Settled: her own bar, and more roots as your points climb. Every number below is the viewer's starting point, not final.
 
 **Rule (Dee's, with defaults to confirm):** she starts with 2 roots and uses more as the jar goes on and your points climb (Dee): one more for each fifth of your target, up to 6. Every 3rd drop a root takes the fruit nearest its tip. While she drinks it, it greys, can't merge and stays where the root holds it. Every 3 drops, each fruit she holds counts as a merge for her, and she sprouts. Countdown badge: "Root in N", "Drink in N", "Stunned N".
 - **Counter (Dee):** turn a fruit she holds to stone and she's stunned (3 drops) and lets go of every fruit she holds.
-- **Her own bar (Dee):** Helix 0 / 3000 under yours; her life is how full it is; if it fills first she wins the jar, like the Grandmaster.
+- **Her own bar (Dee):** under yours; her life is how full it is; if it fills first she wins the jar, like the Grandmaster.
 - **Balance lever (Dee):** if she's too strong, her score drains while no root holds a fruit and the tree starts to die (the viewer's Starving mode).
 
 **Phase 2, New life (Dee):** the willow sprouts: she draws every fruit she holds up her roots and scores them all to herself at once, bursts into flower and puts out two more roots (up to 8). A root takes a fruit every 2nd drop, and the drain counts every 2 drops.
@@ -260,7 +262,30 @@ The Hawkesbury River monster, played as an urban legend: you almost never see hi
 
 **Arena:** a hillside of Mount Ida at dusk, grey and dead to start: broken marble columns, a dry lion's-head spring, cracked earth. It greens and the spring runs as she lives. **Map:** a dead hillside on Mount Ida (`art/maps/helix-map.js`) with the Idaean Cave, dead olives, fallen columns and Amalthea's goat; green shoots ring the ground at the boss stop, and she rises out of it.
 
-**For Dee to pick:** the X in "every X drops counts as a merge" (3, then 2), how often a root grabs, how a root picks its fruit (nearest its tip; the biggest fruit was harsher), the stun length, how fast she gets new roots (one per fifth of your target), her bar's size (with up to 8 roots she scores much faster), and whether the starving lever is on.
+**Open, not final (Dee, in Claude Code):**
+- how her points score at all (a held fruit counting as a merge for her is the viewer's stand-in);
+- the drain rate: every 3 drops, 2 in phase 2;
+- the grab rate: a root takes a fruit every 3rd drop, 2nd in phase 2 (nearest its tip; the biggest fruit was harsher);
+- the root growth rate: one per fifth of your target, up to 6, then 8 in phase 2;
+- the stun: 3 drops;
+- the starving lever: on or off (3% of her bar a second in the viewer);
+- her target: 3000 is a guess, and with up to 8 roots she scores much faster.
+
+---
+
+## 15. The Chef (Sarah's design, 21 Dec 2026)
+
+**What's built:** art and a viewer only (`art/bosses/chef*`, notes in `chef-notes.md`, Sarah's drawing in `chef-sketch.pdf`). **The rule is not picked yet**, so nothing is wired, and there is no map yet.
+
+**Look:** skinny, sweaty, scared, under pressure, frantic, tired and clearly French (all from Sarah's notes). A tall pleated toque, long dark ringlets, a gaunt face with big worried eyes and heavy bags, a sweat drop on the forehead, a red neckerchief on a double-breasted jacket. One hand holds a smoking copper pan over a little brass gas burner on the rim; the other waves a wooden spoon. A rat lives in the hat: it pushes the brim up, peeks out, sniffs, grabs a strawberry and gets shooed back in. Speaks French ("Vite! Vite!", "Mon Dieu!", "Je suis épuisé...", "Pas maintenant!"). Sarah's notes say "him" at the top and "her" at the rat line, so the notes use no pronoun: check with Dee and Sarah.
+
+**Moods:** cooking (tosses the pan, smoke, sweat, glances at your drop); under pressure (the spoon flails, fast tosses, tickets pile up, the service bell dings); scared (the pan flares, the chef shakes and clutches the hat); tired (slumped, yawning, the pan droops). Phase 2: always under pressure, the pan on fire, the kitchen glows red ("LE FEU!"). The rat comes out every 9 to 15 s, faster when tired.
+
+**Intro and beaten:** rises from behind the counter, the burner lights, "Bonjour!", "SERVICE!". Beaten (3.4 s): the pan goes up in flames, soot, the hat flops, the rat bolts along the rim with a strawberry, "...je démissionne." (I quit), and the chef sinks out of sight.
+
+**Kitchen:** bistro-green tiles, an order rail with tickets, copper pots, jam jars, a lattice pie and a pavlova on the steel counter, a cake by an arched window with Paris at night (the Eiffel Tower sparkles). The banquet items are from Sarah's list.
+
+**For Dee and Sarah to pick:** the rule, the pronoun, and a map.
 
 ---
 

@@ -54,12 +54,12 @@ FXS.B_helix={
   const x=I[4][0];return[I[0],I[1],I[2],I[3],I[4],[x-sx*.3,5],[x-sx*.5,9],[x-sx*.9,12],[x-sx*1.3,14]];},
  tick(s,g,dt,A){bossT(s,dt);const l=s.l,F=FXS.B_helix,Y=F.lay2(g),{Q,x0,rim}=Y,K=g.K||1,dead=s.dnt!=null,p2=s.p2t!=null,a=s.age;F.fy=Math.round((g.bot-rim)/Q);
   if(a<=dt*1.01||s.rt==null){Object.assign(s,{lf:0,lfS:0,tw:0,twq:0,sink:110,dna:0,rq:-1,lx:0,ly:1,blk:0,bt:4,gulp:0,hgT:null,stn:0,bl:0,wilt:0,aut:0,fall:0,unzip:0,
-    rt:[0,1,2,3,4,5,6,7].map(k=>({g:0,e:0,cg:0,th:0,tg:null,lim:0,stn:0,wit:0,on:k<2,sh:0})),mo:[],pu:[],ab:[],pt:[],tx:[],said:{},sd:null,rS:[]});}
+    rt:[0,1,2,3,4,5,6,7].map(k=>({g:0,e:0,cg:0,th:0,tg:null,lim:0,stn:0,wit:0,on:k<2,sh:0})),mo:[],pu:[],ab:[],pt:[],said:{},sd:null,rS:[]});}
   /* ---- the intro: the dead willow pushes up from behind the jar, its DNA branches unfurl, its roots slither over the rim ---- */
   if(!dead){s.sink=a<1.5?Math.round((1-sm((a-.15)/1.35))*110):0;s.dna=cl((a-1.3)/.9,0,1);
    if(a>.2&&a<1.5&&Math.random()<dt*10)F.bits(s,x0+(Math.random()-.5)*30*Q,rim-Q,2,{c:['#8a8274','#5e574c'],v:30,up:40,gv:120,T:.8});
    if(a>2.25&&!s.said.in){s.said.in=1;if(!RMO)A.shakeJar(3*K,.35);}
-   if(a>2.95&&!s.said.w){s.said.w=1;F.say(s,'...so thirsty...',{col:'#cfd8c0',T:1.6});}}
+   }
   /* ---- life: eased toward what the engine says, slowly, so she greens gradually through the jar ---- */
   const lt=dead?s.lf:Math.max(cl(l.lf||0,0,1),p2&&s.p2t>1.2?.88:0);s.lf=ez(s.lf,a<2.4&&!dead?0:lt,s.bl>0?3:1.1,dt);
   s.wilt=ez(s.wilt,l.sv&&!dead&&!p2?1:0,1.2,dt);
@@ -89,24 +89,22 @@ FXS.B_helix={
   /* stunned: she clenches, then goes dizzy until the engine says she's over it */
   if(stun){s.stn+=dt;}else if(s.stn>0)s.stn=0;
   /* ---- phase 2, New life: she draws up what she holds, then bursts into flower ---- */
-  if(p2&&!dead){const q=s.p2t;if(q>1.2&&!s.said.nl){s.said.nl=1;s.bl=1;F.say(s,'NEW LIFE.',{big:1.5,col:'#d8ff9a',T:1.6});if(!RMO)A.shakeJar(5*K,.5);
+  if(p2&&!dead){const q=s.p2t;if(q>1.2&&!s.said.nl){s.said.nl=1;s.bl=1;if(!RMO)A.shakeJar(5*K,.5);
     for(let k=0;k<26;k++)F.bits(s,x0+(Math.random()-.5)*90*Q,rim-(40+Math.random()*45)*Q,1,{c:['#bce078','#6cb446','#f0dc66','#fff8c2'],v:90,up:20,gv:40,T:1.6});}}
   s.bl=Math.max(0,s.bl-dt*.7);
   for(const b of s.ab)b.u-=dt*.85;s.ab=s.ab.filter(b=>b.u>0);
   /* ---- beaten: autumn, her leaves turn and fall, her DNA unzips, her roots wither and let go, then she shrinks into a small shrivelled dead tree (Dee) ---- */
-  if(dead){const d=s.dnt;if(!s.said.d){s.said.d=1;F.say(s,'...sleep now.',{col:'#f0d8a0',T:1.8});if(!RMO)A.shakeJar(3*K,.4);}
+  if(dead){const d=s.dnt;if(!s.said.d){s.said.d=1;if(!RMO)A.shakeJar(3*K,.4);}
    s.aut=cl(d/1.1,0,1);s.fall=cl((d-.7)/1.5,0,1);s.unzip=cl((d-.5)/1.4,0,1);s.dz=cl((d-1.7)/1.1,0,1);if(d>1.7&&!s.said.dz){s.said.dz=1;if(!RMO)A.shakeJar(2*K,.3);for(let k=0;k<20;k++)F.bits(s,x0+(Math.random()-.5)*50*Q,rim-(10+Math.random()*60)*Q,1,{c:['#4c4440','#6e665e','#958c82'],v:40,up:10,gv:90,T:1.1});}
    if(d>.7&&d<2.4&&Math.random()<dt*24)F.leaf(s,x0+(Math.random()-.5)*110*Q,rim-(30+Math.random()*50)*Q,1);
 }
   /* leaves fall now and then while she lives, more while she starves */
   if(!dead&&s.lf>.35&&Math.random()<dt*(.5+s.wilt*3))F.leaf(s,x0+(Math.random()-.5)*100*Q,rim-(25+Math.random()*45)*Q,0);
   for(const p of s.pt){p.t+=dt;p.vy+=p.gv*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.lf){p.vx=Math.sin(p.t*3+p.ph)*16*Q/4;p.vy=Math.min(p.vy,20*Q/4);}}s.pt=s.pt.filter(p=>p.t<p.T);
-  for(const q of s.tx)q.t+=dt;s.tx=s.tx.filter(q=>q.t<q.T);
   /* ---- stamp the tree and the roots on the 12 fps clock ---- */
   const rq=RMO?0:Math.floor(a*12);if(rq!==s.rq){s.rq=rq;F.render(g,s);}},
  bits(s,x,y,n,o){for(let i=0;i<n;i++){const an=Math.random()*6.283,v=(o.v||60)*(.4+Math.random()*.8);s.pt.push({x,y,vx:Math.cos(an)*v,vy:Math.sin(an)*v-(o.up||0),t:0,T:(o.T||.7)*(.6+Math.random()*.6),c:o.c[i%o.c.length],gv:o.gv||0});}},
  leaf(s,x,y,au){const A=au?['#ea9c2c','#bc6018','#fad66c']:['#6cb446','#357e32','#bce078'];s.pt.push({x,y,vx:0,vy:8,t:0,T:3.2,c:A[Math.floor(Math.random()*3)],gv:0,lf:1,ph:Math.random()*6});},
- say(s,txt,o={}){s.tx.push({s:txt,t:0,big:o.big||1,col:o.col||'#e8f0d8',T:o.T||1.2});},
  /* ---- stamping ---- */
  render(g,s){const F=FXS.B_helix,Y=F.lay2(g),{Q,x0,rim}=Y,l=s.l,T=F.L.t,Rl=F.L.r,tq=s.rq/12,dead=s.dnt!=null,p2=s.p2t!=null;
   HLX.clear(T.G);const lv=cl(s.lf+(s.lfS>0?.04:0),0,1),dz=s.dz||0;
@@ -203,13 +201,10 @@ FXS.B_helix={
   for(const p of s.pt){const u=p.t/p.T;if(u>.85&&by(Math.round(p.x/Q),Math.round(p.y/Q))<(u-.85)/.15)continue;c.fillStyle=p.c;if(p.lf){const f=Math.floor((p.t+p.ph)*6)%2;c.fillRect(fq(p.x,Q),fq(p.y,Q),f?2*Q:Q,f?Q:2*Q);}else c.fillRect(fq(p.x,Q),fq(p.y,Q),Q,Q);}
   c.restore();
   c.restore();},
- top(c,g,s,t){if(!s.tx)return;const F=FXS.B_helix,Y=F.lay(g),Q=Y.Q;
-  for(const q of s.tx){const u=q.t/q.T,sz=Math.round((18+7*(q.big-1)*2)*(g.K||1)*(u<.1?.6+u/.1*.4:1)),x=Y.x0,y=Y.rim-50*Q-u*24;
-   c.globalAlpha=s.p*Math.min(1,(1-u)*3);T(c,q.s,x+2,y+2,sz,'#1a1420','center',FD);T(c,q.s,x,y,sz,q.col,'center',FD);}c.globalAlpha=1;},
  ev(s,n,o,A,g){if(!s.l||!s.l.p||s.dnt!=null||!s.rt)return;const F=FXS.B_helix,K=g.K||1;
-  if(n==='hgrab'){s.hgT=0;if(Math.random()<.5)F.say(s,['hush now...','mine.','drink...','there, there.'][Math.floor(Math.random()*4)],{col:'#d8f0b0',T:1.2});}
+  if(n==='hgrab'){s.hgT=0;}
   if(n==='hpulse'){s.pu.push({k:o.k,u:1});}
-  if(n==='hstone'){const R=s.rt[o.k];if(R)R.stn=.01;s.stn=.001;F.say(s,'AAH! STONE!',{big:1.4,col:'#ff9a8a'});if(!RMO)A.shakeJar(5*K,.45);const Y=F.lay(g);for(let k=0;k<14;k++)F.leaf(s,Y.x0+(Math.random()-.5)*100*Y.Q,Y.rim-(30+Math.random()*45)*Y.Q,0);}
-  if(n==='hnew'){for(const f of o.f||[]){s.ab.push({k:f[3],u:1,r:f[2]});const R=s.rt[f[3]];if(R&&R.tg)R.hold=1.1;}F.say(s,'come home...',{col:'#d8f0b0',T:1});}}
+  if(n==='hstone'){const R=s.rt[o.k];if(R)R.stn=.01;s.stn=.001;if(!RMO)A.shakeJar(5*K,.45);const Y=F.lay(g);for(let k=0;k<14;k++)F.leaf(s,Y.x0+(Math.random()-.5)*100*Y.Q,Y.rim-(30+Math.random()*45)*Y.Q,0);}
+  if(n==='hnew'){for(const f of o.f||[]){s.ab.push({k:f[3],u:1,r:f[2]});const R=s.rt[f[3]];if(R&&R.tg)R.hold=1.1;}}}
 };
 })();
