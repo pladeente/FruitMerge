@@ -2,7 +2,7 @@
    v2 is the cute redesign (Dee: v1 looked a little creepy, and he will be shown small, like Balatro's Joker). A chibi fly:
    a big round golden head, big shiny eyes (red irises, black pupils, two white shines), rosy cheeks, ball-tipped antennae,
    a small round body, stubby limbs with mitts and round feet, little teardrop wings. Colours (Dee, 21 Dec: the game is bright
-   and fun and he should be too; he need not be a real Queensland fruit fly): a lime green head, big red-pink eyes, a teal
+   and fun and he should be too; he need not be a real Queensland fruit fly): a lime green head, big dark eyes with two white shines, a teal
    banded body with orange stripes and shoulder spots, orange limbs, clear wings with a pink front-edge band, all from the
    game's own palette (PXP). Six legs (the front two are his hands, the middle two little nubs, the back two his feet).
    Cheeky and whimsical, with a top hat only in certain places. FLY.setPal('sunny'|'berry'|'brown') switches scheme for comparing.
@@ -26,7 +26,7 @@ const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],by=(i,j)=>(BY[((j&3))*4+(i&3)]+
 /* colour schemes (21 Dec, Dee: brighter and fun, to match the game). lime is the default; the rest are for comparing */
 const PALS={
  lime:{bod:['#0f4a45','#1d7d74','#35c2b4','#6fe0d2','#b0f5ea'],yel:['#c25400','#fb8500','#ffb703','#ffd43b'],leg:['#b04a00','#fb8500','#ffb35c','#ffd9a3'],leg2:['#8a3a00','#d06a00','#fb8500','#ffb35c'],
-  face:['#38862a','#5fae3c','#7bc950','#b5e48c','#e2f7c8'],iris:['#7a0f2a','#c2183a','#ff4d6d','#ff8fab'],band:['#c2185b','#ff4d8d','#ff8fab']},
+  face:['#38862a','#5fae3c','#7bc950','#b5e48c','#e2f7c8'],iris:['#120a18','#1c1026','#2a1a3a','#3d2a52','#5a4680'],band:['#c2185b','#ff4d8d','#ff8fab'],dark:1},
  sunny:{bod:['#3a2266','#6b3fb0','#8f62d6','#b388eb','#d9c2ff'],yel:['#c2185b','#ff4d8d','#ff8fab','#ffc2d6'],leg:['#b04a00','#fb8500','#ffb35c','#ffd9a3'],leg2:['#8a3a00','#d06a00','#fb8500','#ffb35c'],
   face:['#c97a00','#e09600','#ffc21f','#ffd43b','#fff1a0'],iris:['#7a0f2a','#c2183a','#ff4d6d','#ff8fab'],band:['#6b3fb0','#8f62d6','#b388eb']},
  berry:{bod:['#7a0f2a','#c2183a','#e63946','#ff6b6b','#ffa3a3'],yel:['#c97a00','#e09600','#ffd43b','#fff1a0'],leg:['#5a3a9a','#8f62d6','#b388eb','#d9c2ff'],leg2:['#3a2266','#6b3fb0','#8f62d6','#b388eb'],
@@ -34,7 +34,7 @@ const PALS={
  brown:{bod:['#3a1610','#66281a','#923c20','#bb5a2c','#dd8448'],yel:['#8a5a0e','#c98e14','#f2bd2a','#ffe27a'],leg:['#6a3c16','#9a6428','#c99048','#ecbe78'],leg2:['#4e2a10','#7a4a1e','#a46e34','#cc9a58'],
   face:['#8a5220','#bb7a34','#e0a254','#f6c983','#fde0a8'],iris:['#6a0c18','#a8182a','#dc3a32','#ff7048'],band:['#4a2614','#6c3a1c','#8e5428']}};
 const RP={hat:['#121019','#221d2e','#37304a','#565072'],hb:['#8a1a28','#c42a3e','#f2505e'],cane:['#16121e','#2a2436','#4a4262']};
-let BAND,PALK;function setPal(k){PALK=k;const P=PALS[k];for(const n of['bod','yel','leg','leg2','face','iris'])RP[n]=P[n];RP.abd=P.bod;BAND=P.band;}
+let BAND,PALK,DARK;function setPal(k){PALK=k;const P=PALS[k];DARK=!!P.dark;for(const n of['bod','yel','leg','leg2','face','iris'])RP[n]=P[n];RP.abd=P.bod;BAND=P.band;}
 setPal('lime');
 const WG=['#7fa8c2','#aed2e4','#d6ecf6','#f4fbff'],TEETH='#fff6e0',MOUTH='#3a0e18',TNG='#ff6b8a',TNG2='#c9405e',GL='#ffffff',PUP='#1c0810',BLUSH='#ff8a96';
 const L3=(()=>{const x=-.5,y=-.62,z=.6,n=Math.hypot(x,y,z);return[x/n,y/n,z/n];})();
@@ -78,19 +78,23 @@ function wing(side,th){const L=10.4,w=3.2,rx=side*3.6,ry=-11.0,a=rad(side>0?th:1
   return sh(WG,.45+.55*l,i,j);});}
 
 /* big shiny eye: state open|half|closed|happy|wide|star, look [-1..1,-1..1] */
-function eye(side,cx,cy,st,look){const rx=3.2,ry=4.0,lk=look||[0,0];
+function eye(side,cx,cy,st,look){const rx=DARK?2.6:3.2,ry=DARK?3.3:4.0,lk=look||[0,0];
  return E(cx,cy,rx,ry,0,(nu,nv,u,v,i,j,l)=>{
   const lidc=sh(RP.face,.4+.6*l,i,j);
-  if(st==='closed'){if(Math.abs(v-(.15+.3*u*u))<.2&&Math.abs(u)<.9)return OUT;return lidc;}
-  if(st==='happy'){if(Math.abs(v-(.35-.65*(1-u*u)))<.2&&Math.abs(u)<.85)return OUT;return lidc;}
+  /* shut eyes: with the dark eyes, only a curve on the face, no eye shape behind it */
+  if(st==='closed'){if(Math.abs(v-(.15+.3*u*u))<.2&&Math.abs(u)<.9)return OUT;return DARK?null:lidc;}
+  if(st==='happy'){if(Math.abs(v-(.35-.65*(1-u*u)))<.2&&Math.abs(u)<.85)return OUT;return DARK?null:lidc;}
   const half=st==='half',lid=half?-.15+.22*side*u:-2;
   if(v<lid){if(v>lid-.22)return OUT;return lidc;}
   const pr=st==='wide'?.38:.56,pu=lk[0]*.28,pv=(half?.25:.08)+lk[1]*.22,du=(u-pu)/pr,dv=(v-pv)/(pr*1.08);
   /* shines: a big one upper left, a small one lower right (sit over pupil and iris alike) */
-  const s1u=(u-pu+.26)/.27,s1v=(v-pv+.3)/.3;if(!half&&s1u*s1u+s1v*s1v<=1)return GL;
-  const s2u=(u-pu-.3)/.13,s2v=(v-pv-.3)/.13;if(st!=='wide'&&s2u*s2u+s2v*s2v<=1)return GL;
+  if(DARK){if(!half&&Math.abs(u-pu+.32)<.3&&Math.abs(v-pv+.32)<.24)return GL;if(st!=='wide'&&Math.abs(u-pu-.34)<.14&&Math.abs(v-pv-.36)<.12)return GL;}
+  else{const s1u=(u-pu+.26)/.27,s1v=(v-pv+.3)/.3;if(!half&&s1u*s1u+s1v*s1v<=1)return GL;
+  const s2u=(u-pu-.3)/.13,s2v=(v-pv-.3)/.13;if(st!=='wide'&&s2u*s2u+s2v*s2v<=1)return GL;}
   if(st==='star'){const a=Math.atan2(dv,du),r=Math.hypot(du,dv),k=.55+.45*Math.abs(Math.cos(a*2.5));if(r<k)return '#ffe27a';}
-  else if(du*du+dv*dv<=1)return PUP;
+  else if(!DARK&&du*du+dv*dv<=1)return PUP;
+  /* dark eyes (lime): near black, a soft lighter glow low down; red eyes: lit irises round a pupil */
+  if(DARK)return sh(RP.iris,clamp((v+.05)*.85,0,1)*.9,i,j);
   return sh(RP.iris,.25+.75*l,i,j);});}
 
 /* mouths, painted onto the face (no outline). cx,cy the mouth centre */
@@ -153,7 +157,7 @@ function pose(o){
  const[hcx,hcy]=ht(0,-22);parts.push({p:[E(hcx,hcy,10,8.9,tilt,(nu,nv,u,v,i,j,l)=>sh(RP.face,.3+.7*l,i,j))]});
  if(!o.noblush)for(const sg of[-1,1]){const[bx,by_]=ht(sg*7.0,-17.2);parts.push({p:[E(bx,by_,1.6,.8,0,(nu,nv,u,v,i,j)=>((i+j)&1)&&Math.abs(u)<.95?BLUSH:(Math.abs(u)<.6?BLUSH:null))],ol:false,only:1});}
  const[mx_,my_]=ht(o.mx||0,-16.4);const mp=mouth(o.mouth||'smile',mx_,my_);if(mp.length)parts.push({p:mp,ol:false,only:1});
- const ey=o.eyes||['open','open'];for(let s=0;s<2;s++){const sg=s?1:-1,[ex,eyy]=ht(sg*4.9,-22.8);parts.push({p:[eye(sg,ex,eyy,ey[s],o.look)]});}
+ const ey=o.eyes||['open','open'];for(let s=0;s<2;s++){const sg=s?1:-1,[ex,eyy]=ht(sg*(DARK?4.6:4.9),DARK?-21.8:-22.8);parts.push({p:[eye(sg,ex,eyy,ey[s],o.look)],ol:DARK&&(ey[s]==='closed'||ey[s]==='happy')?false:undefined});}
  if(o.hat&&!o.hat.at){const lift=o.hat.lift||0,ha=tilt+rad(o.hat.tilt||0),[bx,by_]=ht(.5+(o.hat.dx||0),-30.2-lift);for(const p of hat(bx,by_,ha))parts.push(p);}
  for(let s=0;s<2;s++){const A=arms[s];if(A&&!A[4])parts.push(limb(RP.leg,SH[s],[A[0],A[1]],[A[2],A[3]],1.0,.9,mitt(A[2],A[3])));}
  if(o.cane)parts.push(cane(...o.cane));
