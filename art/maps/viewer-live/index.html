@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Twins' orchard map</title>
+<meta name="claude:search" content="A live preview of redesigned pixel-art depth maps for Overripe, a fruit roguelike game: eleven boss worlds (Twins orchard, Fog graveyard, Glutton forest floor, Syrup maple wood, Padlock prison keep, Mirror carnival, Hourglass desert, Swarm swamp, Rot toadstool bog, Taxman rainy city, Clock clockmaker's town), each played next to the current map by the game's own map code.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#14111f;--band:#221c33;--line:#3a3054;--ink:#f1ecfa;--dim:#b3a8c9;--acc:#ffd43b;--leaf:#7bc950}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header,main,footer{max-width:1240px;margin:0 auto;padding:0 16px}
+header{padding-top:28px}
+h1{font:700 clamp(30px,6vw,46px)/1.05 'Pixelify Sans',system-ui,sans-serif;margin:0 0 8px}
+header p{margin:0;color:var(--dim);max-width:66ch}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 0}
+.bar+.bar{margin-top:10px}
+.bar span{color:var(--dim);margin-right:4px;min-width:70px}
+button{font:700 15px 'Pixelify Sans',system-ui,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--band);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#241a00}
+button:focus-visible{outline:3px solid var(--leaf);outline-offset:2px}
+.maps{display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start;margin-top:20px}
+figure{margin:0;flex:0 1 384px}
+figcaption{font:700 18px 'Pixelify Sans',system-ui,sans-serif;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+figcaption small{font:400 14px Nunito,sans-serif;color:var(--dim)}
+canvas{display:block;width:100%;max-width:384px;aspect-ratio:96/160;image-rendering:pixelated;border-radius:12px;background:#0c0a14;box-shadow:0 0 0 2px var(--line)}
+.notes{flex:1 1 300px;max-width:440px}
+.notes h2{font:700 22px 'Pixelify Sans',system-ui,sans-serif;margin:0 0 6px}
+.note{margin:0 0 16px}
+.figs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.fig{background:var(--band);border-radius:10px;padding:10px 14px}
+.fig strong{display:block;font:700 26px 'Pixelify Sans',system-ui,sans-serif;color:var(--leaf)}
+.fig span{font-size:14px;color:var(--dim)}
+.small{color:var(--dim);font-size:14px;margin:0}
+#load{color:var(--dim)}
+#err{white-space:pre-wrap;color:#ff8a8a;font-size:13px;background:#2a1018;border-radius:8px;padding:8px 10px}
+footer{color:var(--dim);font-size:14px;padding-top:24px;padding-bottom:32px}
+</style>
+</head>
+<body>
+<header>
+<h1>Overripe boss maps</h1>
+<p>The depth map redrawn as each boss's own world, with the boss drawn by its jar scene at its true size. Both maps run live on the game's real map code, on one clock that never resets, so leave a map open as long as you like. The Kraken, the Lodestone, Slime Mould, Bleak Night and the Masks aren't in the game yet, so their current map is the game's plain one. Walk plays the cherry walking the whole path, stop to stop at the game's own speed, so you can see it pass behind signs and props and in front of them. The path never crosses a boss. Eighteen bosses wait off the map and make an entrance when the cherry reaches the boss stop: they drop in, swim or slide in from the side, rise from the ground or fade out of the dark. The Kraken swims far off along the top until then.</p>
+</header>
+<main>
+<div class="bar" role="group" aria-label="Boss"><span>Boss</span>
+<button data-b="twins">Twins</button><button data-b="fog">Fog</button><button data-b="glut">Glutton</button><button data-b="sticky">Syrup</button><button data-b="lock">Padlock</button><button data-b="mirror">Mirror</button><button data-b="hour">Hourglass</button><button data-b="swarm">Swarm</button><button data-b="rot">Rot</button><button data-b="tax">Taxman</button><button data-b="clock">Clock</button><button data-b="gamble">Gambler</button><button data-b="miser">Miser</button><button data-b="ice">Cold Snap</button><button data-b="stone">Quarry</button><button data-b="prune">Pruner</button><button data-b="storm">Storm</button><button data-b="thief">Thief</button><button data-b="tide">Tide</button><button data-b="wilt">Wilt</button><button data-b="dark">Blackout</button><button data-b="collect">Collector</button><button data-b="slick">Slick</button><button data-b="lid">Lid</button><button data-b="audit">Auditor</button><button data-b="vise">Vise</button><button data-b="vamp">Leech</button><button data-b="melon">Melon Queen</button><button data-b="queen">Orchard Queen</button><button data-b="reaper">Reaper</button><button data-b="kraken">Kraken</button><button data-b="lode">Lodestone</button><button data-b="slime">Slime Mould</button><button data-b="bleak">Bleak Night</button><button data-b="masks">The Masks</button></div>
+<div class="bar" role="group" aria-label="Where the player stands"><span>Player at</span>
+<button data-s="w" aria-pressed="true">Walk</button><button data-s="0">Stop 1</button><button data-s="1">Stop 2</button><button data-s="2" id="bs">Boss</button>
+<button id="pause" aria-pressed="false">Pause</button> <button id="gojar" hidden>Start jar</button></div>
+<p id="load">Loading the game's map code…</p>
+<p id="err" hidden></p>
+<div class="maps">
+<figure><figcaption>New <small>384 × 640 px on a 412 px phone</small></figcaption><canvas id="cnew" width="768" height="1280"></canvas></figure>
+<figure><figcaption>Now <small>the current map</small></figcaption><canvas id="cold" width="768" height="1280"></canvas></figure>
+<div class="notes">
+<h2 id="bn">The Twins</h2>
+<p class="note" data-n="twins">A crimson night over a terraced cherry orchard: dry-stone walls with brambles, a mother tree hung with Evil Cherries, and the Twins rising from a root pit.</p>
+<p class="note" data-n="fog" hidden>A drowned moor graveyard at dusk under a full moon: leaning headstones, a broken iron fence, an open grave, mist banks drifting along each terrace, will-o'-wisps, and the wraith rising out of a fog pool with its lantern.</p>
+<p class="note" data-n="glut" hidden>The forest floor at bug size at sunset: giant grass stalks, bitten leaves, an apple core and an acorn, and the Glutton's whole worm body arching across the bottom of the map, leaves and fireflies blowing past.</p>
+<p class="note" data-n="sticky" hidden>A maple wood in autumn: tapped trees dripping into buckets, a steaming sugar shack, syrup running over the walls, and the Syrup imp oozing up from its bottle.</p>
+<p class="note" data-n="lock" hidden>A prison keep at night: barred windows, a gibbet cage, torches, and the vault door chained shut with the game's own padlock, its gremlin perched on top.</p>
+<p class="note" data-n="mirror" hidden>A night carnival: a ferris wheel with chasing bulbs, striped tents, and the funhouse mirror hall under a lit awning with the clown in the glass, a barker by the gate and balloons rising.</p>
+<p class="note" data-n="hour" hidden>A desert of dunes and a far pyramid: sandstone walls cut with glyphs, a toppled column, a sundial, bones, vultures circling, and the Hourglass towering at the end, sand pouring and its storm swirling.</p>
+<p class="note" data-n="swarm" hidden>A green swamp: ponds and cattails, dead trees with moss, a paper nest with the gnat cloud boiling round it, and the Swarm's own wasps, moths, dragonflies, beetles and a spider going about their business.</p>
+<p class="note" data-n="rot" hidden>A fetid toadstool bog: giant red and violet caps, rotten logs with shelf fungus, bubbling pools, spores rising, and the Rot squatting under its crown of mushrooms.</p>
+<p class="note" data-n="tax" hidden>A wet city street at night in the rain: lit office towers, filing cabinets, a post box, parking meters and puddles, lightning now and then, tax forms blowing past, and the ATO tower glaring with the Taxman at its side.</p>
+<p class="note" data-n="clock" hidden>A clockmaker's town at midnight: a clock tower whose hands really turn, brass gears set into the walls, cuckoo clocks and a grandfather clock, and the owl clock hanging on its carved case, pendulum swinging.</p>
+<p class="note" data-n="gamble" hidden>A casino strip at night: neon signs, searchlights sweeping the sky, a giant rolling die, poker chips and cards, and the Gambler at its table.</p>
+<p class="note" data-n="miser" hidden>A miser's counting house: heaps of coins, strongboxes, ledgers and a scale, candles in the windows, and the Miser hunched over his hoard.</p>
+<p class="note" data-n="ice" hidden>A frozen pass in a snowstorm: ice-bound walls, a frozen pond, snow-heavy pines and icicles, snow blowing past, and Cold Snap at the end.</p>
+<p class="note" data-n="stone" hidden>A working quarry: cut-stone terraces, a crane and cart rails, chisels and rubble, dust drifting, and the Quarry's golem rising from the pit.</p>
+<p class="note" data-n="prune" hidden>A topiary garden: clipped hedges, shears and a wheelbarrow, cut branches on the path, and the Pruner among its victims.</p>
+<p class="note" data-n="storm" hidden>A storm on the heath: black clouds, rain sweeping across, lightning that lights the whole map, bent trees and a shepherd's hut, and the Storm overhead.</p>
+<p class="note" data-n="thief" hidden>A midnight old quarter: rooftops and chimneys, a lit tenement, a market stall and drains, a cat on the wall, rats and a runner on the roofs, and the Thief in the alley.</p>
+<p class="note" data-n="tide" hidden>A storm coast at night: a lighthouse sweeping its beam, nets, pots and an upturned boat, the tide rolling in on the floor, and the sea serpent rising from the shallows.</p>
+<p class="note" data-n="wilt" hidden>A parched badland at noon: mesas, cracked earth, dead cactus and sunflowers, a dry well, vultures and tumbleweeds, and the Wilt's sun burning at the end.</p>
+<p class="note" data-n="dark" hidden>A suburb in a blackout: dark houses and power lines, a transformer spitting sparks, a candle in one window, and the power surging back on now and then.</p>
+<p class="note" data-n="collect" hidden>Anansi's forest at night: the kapok tree with his web and story cocoons, Onini the python on a log, the hornets' gourd, the gum doll and Osebo's eyes in the ferns. Anansi drops from the branch on his thread when you reach his stop. The Current pane still shows the old Collector.</p>
+<p class="note" data-n="slick" hidden>An oil field at night: a refinery skyline with a gas flare, a nodding pumpjack, pipes, drums and black pools, and the Slick oozing up at the end.</p>
+<p class="note" data-n="lid" hidden>A jungle temple at dusk: a stepped pyramid behind the canopy, idols and ferns, a waterfall into a pool, swaying vines and a parrot, and the Lid's jar in the ruins.</p>
+<p class="note" data-n="audit" hidden>A business plaza on a grey morning: glass towers, filing cabinets, a water cooler, papers blowing past and pigeons, and the Auditor at the end.</p>
+<p class="note" data-n="vise" hidden>A red-rock canyon at dusk: buttes and hoodoos, a rope bridge swaying over the gorge, a cliff dwelling, a condor circling, and the Vise's jaws at the end.</p>
+<p class="note" data-n="vamp" hidden>A bayou under a blood moon: cypress trees, red-tinted pools with lilies and cattails, a shack with a red lamp, fog, bats and frogs, and the Leech rising from the water.</p>
+<p class="note" data-n="melon" hidden>A royal melon patch in golden evening light: a castle with rippling pennants, melons and vines, hay and a pavilion, bees and butterflies, and the Melon Queen.</p>
+<p class="note" data-n="queen" hidden>An autumn orchard at twilight: lantern strings, a fairy ring, falling leaves, and the Orchard Queen's face in her tree with her branches across the whole map.</p>
+<p class="note" data-n="reaper" hidden>A wheat field under a harvest moon: a windmill turning, a scarecrow, stooks and pumpkins, wheat swaying, crows, and the Reaper in the field.</p>
+<p class="note" data-n="kraken" hidden>The deep: light falling from the surface, coral reef walls, kelp swaying, a broken galleon, an anchor and a sunken chest, an anglerfish with its lure, fish and a jellyfish, and the Kraken rising from the trench.</p>
+<p class="note" data-n="lode" hidden>A scrapyard at dusk: crushed-car stacks, chain-link and barbed wire, scrap heaps, a crane swinging its magnet, Old Rusty watching with his headlights, a NO MAGNETS sign, and the Lodestone on his magnet.</p>
+<p class="note" data-n="slime" hidden>A dank pine forest under a sickly moon: mossy pines, mouldy logs, slime trails by the path, glowing mushrooms, fireflies, an owl on a dead branch, and the mouldy stump.</p>
+<p class="note" data-n="bleak" hidden>A still black-and-white night: grey hills and black pines, an empty swing on a bare tree, a bench under a dead lamp, two far bats, and the tired moon rising.</p>
+<p class="note" data-n="masks" hidden>An old theatre at showtime: boxes where the audience's eyes glint, a chandelier, red carpet, rows of red seats and the ghost light. Comedy and Tragedy hold hands in the spots, their duet, with rose petals falling.</p>
+<div class="figs"><div class="fig"><strong id="ft">…</strong><span>a frame for the new map on this device</span></div></div>
+<p class="small">Each boss is captured from its jar scene a few frames at a time as the loop first plays, then cached. The boss loop ends with a short dissolve into its first frame, clouds and drifting things wrap only off the map, and everything else runs on whole cycles.</p>
+</div>
+</div>
+</main>
+<footer>The yellow arrow is the game's own "you are here" pointer. Signs keep today's size so taps land where they did.</footer>
+<script src="pre.js"></script>
+<script src="game/icons.js"></script><script src="game/rogue.js"></script><script src="game/core.js"></script><script src="game/draw.js"></script><script src="game/jars.js"></script><script src="game/fx.js"></script><script src="game/kraken.js"></script><script src="game/kraken-scene.js"></script><script src="game/lodestone.js"></script><script src="game/lodestone-scene.js"></script><script src="game/slime-mould.js"></script><script src="game/slime-mould-scene.js"></script><script src="game/bleak-night.js"></script><script src="game/bleak-night-scene.js"></script><script src="game/theatre-masks.js"></script><script src="game/theatre-masks-scene.js"></script><script src="game/collect-swap.js"></script><script src="game/anansi.js"></script><script src="game/anansi-scene.js"></script><script src="game/collect-swap2.js"></script><script src="game/boss-shim.js"></script><script src="game/pets.js"></script><script src="game/maps.js"></script>
+<script src="maps/map-hooks.js"></script><script src="maps/map-kit.js"></script><script src="snap.js"></script>
+<script src="maps/twins-map.js"></script><script src="maps/fog-map.js"></script><script src="maps/glut-map.js"></script><script src="maps/sticky-map.js"></script><script src="maps/lock-map.js"></script><script src="maps/mirror-map.js"></script><script src="maps/hour-map.js"></script><script src="maps/swarm-map.js"></script><script src="maps/rot-map.js"></script><script src="maps/tax-map.js"></script><script src="maps/clock-map.js"></script><script src="maps/gamble-map.js"></script><script src="maps/miser-map.js"></script><script src="maps/ice-map.js"></script><script src="maps/stone-map.js"></script><script src="maps/prune-map.js"></script><script src="maps/storm-map.js"></script><script src="maps/thief-map.js"></script><script src="maps/tide-map.js"></script><script src="maps/wilt-map.js"></script><script src="maps/dark-map.js"></script><script src="maps/collect-map.js"></script><script src="maps/slick-map.js"></script><script src="maps/lid-map.js"></script><script src="maps/audit-map.js"></script><script src="maps/vise-map.js"></script><script src="maps/vamp-map.js"></script><script src="maps/melon-map.js"></script><script src="maps/queen-map.js"></script><script src="maps/reaper-map.js"></script><script src="maps/kraken-map.js"></script><script src="maps/lode-map.js"></script><script src="maps/slime-map.js"></script><script src="maps/bleak-map.js"></script><script src="maps/masks-map.js"></script>
+<script src="view.js"></script>
+</body>
+</html>

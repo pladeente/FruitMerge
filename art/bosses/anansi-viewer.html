@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anansi, the new Collector</title>
+<link rel="stylesheet" href="font.css">
+<style>
+/* the game's own dark world: the jar and the map, with the controls under each */
+:root{--bg:#120a1f;--panel:#2a1a3a;--line:#3d2a52;--cream:#fff2d8;--dim:#c9c3d4;--brass:#f4bb4a;--teal:#35c2b4;--display:'Jersey 15',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.3 var(--display);letter-spacing:.2px}
+.wrap{max-width:900px;margin:0 auto;padding:14px max(12px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:32px;line-height:1;margin:0 0 4px;color:var(--brass);font-weight:400}
+h2{font-size:24px;line-height:1;margin:0 0 8px;color:var(--brass);font-weight:400}
+.sub{color:var(--dim);margin:0 0 14px;font-size:16px;max-width:62ch}
+.panes{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.pane{flex:1 1 380px;max-width:430px}
+canvas{width:100%;display:block;border-radius:10px;background:#1b1029;image-rendering:pixelated}
+#cv{aspect-ratio:412/687}#mp{aspect-ratio:96/160}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;font-size:16px;color:var(--cream);background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--teal)}button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#1b1029}
+.now{font-size:16px;color:var(--dim);margin:2px 0 0;min-height:42px}
+.lbl{color:var(--dim);font-size:15px;width:100%;margin:6px 0 0}
+#err{color:#ff8a8a;white-space:pre-wrap;font:13px ui-monospace,monospace}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Anansi, the new Collector</h1>
+<p class="sub">The spider of the old West African tales, who bought every story in the world from Nyame the sky god. He collects your fruit the way he collected stories. He changes form as the jar's target fills: the trickster, the spider-man, then the great spider. The rule is the same as before.</p>
+<div class="panes">
+<section class="pane" aria-label="The jar">
+<h2>In the jar</h2>
+<canvas id="cv"></canvas>
+<p class="now" id="now" aria-live="polite"></p>
+<div class="lbl">Watch</div>
+<div class="bar" id="modes"></div>
+<div class="bar"><button id="slow" aria-pressed="false">Slow motion</button><button id="replay">Replay</button></div>
+</section>
+<section class="pane" aria-label="The map">
+<h2>On the map</h2>
+<canvas id="mp" width="384" height="640"></canvas>
+<p class="now" id="mnow"></p>
+<div class="bar" id="mmodes"><button data-m="w" aria-pressed="true">Walk to him</button><button data-m="b" aria-pressed="false">At his stop</button></div>
+</section>
+</div>
+<p id="err" hidden></p>
+</div>
+<script>
+/* hold off the game's own loops and timers, keep storage working in a sandbox, and show any load error */
+window.__raf=window.requestAnimationFrame.bind(window);window.requestAnimationFrame=()=>0;window.__si=window.setInterval.bind(window);window.setInterval=()=>0;
+try{localStorage.getItem('x');}catch(e){const m={},st={getItem:k=>k in m?m[k]:null,setItem:(k,v)=>{m[k]=String(v);},removeItem:k=>{delete m[k];},clear(){},key:()=>null,length:0};try{Object.defineProperty(window,'localStorage',{value:st,configurable:true});}catch(_){}}
+window.__err=[];window.addEventListener('error',e=>{window.__err.push(((e.filename||'').split('/').pop()||'page')+': '+e.message);});
+</script>
+<script src="icons.js"></script>
+<script src="rogue.js"></script>
+<script src="core.js"></script>
+<script src="draw.js"></script>
+<script src="jars.js"></script>
+<script src="fx.js"></script>
+<script src="art/bosses/anansi.js"></script>
+<script src="art/bosses/anansi-scene.js"></script>
+<script src="pets.js"></script>
+<script src="maps.js"></script>
+<script src="maps/map-hooks.js"></script>
+<script src="maps/map-kit.js"></script>
+<script src="maps/collect-map.js"></script>
+<script>
+window.requestAnimationFrame=window.__raf;window.setInterval=window.__si;
+if(typeof frIcons!=='function')window.frIcons=()=>{};if(typeof cosIcons!=='function')window.cosIcons=()=>{};if(typeof chain!=='function')window.chain=()=>{};
+if(typeof BSKYB!=='undefined'&&BSKYB.collect==null)BSKYB.collect=1.05;
+/* ---- the jar: the game's canvas on a 412-wide phone (412 x 687 under the header), with the engine's boss zoom ---- */
+const W=412,H=687,K=W/400,P=Math.max(2,Math.round(3*K)),L=12,R=W-12,BOT=H-12,TOP=H-Math.floor(W/ASP)+Math.round(Math.floor(W/ASP)*.2);
+const BS=BSKYB.collect||1.05,Z0=Math.max(.72,Math.min(ZBS,(H-58-ZSK*W)/(H-TOP))),ZK=Math.min(Z0,H/(BS*W+H-TOP));let zm=Z0;
+const geo=()=>({L,R,top:TOP,l0:TOP,bot:BOT,W,H,K,P,hy:TOP+(BOT-TOP)*.3,z:zm,z0:Z0,sw:(x,y)=>[W/2+(x-W/2)/zm,H+(y-H)/zm]}),rd=l=>FRUIT[l][1]*W;
+const zTr=x=>{x.translate(W/2,H);x.scale(zm,zm);x.translate(-W/2,-H);};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function step(fr){for(let it=0;it<3;it++){for(const f of fr){f.y=Math.min(BOT-f.r,f.y+2);f.x=Math.max(L+f.r,Math.min(R-f.r,f.x));}
+ for(let i=0;i<fr.length;i++)for(let j=i+1;j<fr.length;j++){const a=fr[i],b=fr[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,o=a.r+b.r-d;if(o>0){const ma=a.r*a.r,mb=b.r*b.r,s=o/(ma+mb);a.x-=dx/d*s*mb;a.y-=dy/d*s*mb;b.x+=dx/d*s*ma;b.y+=dy/d*s*ma;}}}}
+function pile(seed,sizes){const r=rng(seed),fr=[];for(const l of sizes){const rr=rd(l);fr.push({l,r:rr,x:L+rr+r()*(R-L-2*rr),y:TOP-rr});for(let s=0;s<160;s++)step(fr);}for(let s=0;s<200;s++)step(fr);return fr;}
+const PILE=[4,4,3,3,2,2,2,1,1,0,0,3,2,1,0,4,1,5];
+/* health is what is left of the jar's target. Phase 2 comes at half (he wants a Pineapple if the Pear is not made yet), form 3 at a quarter, beaten at 0.
+   hp: [time, health] points, eased between. Beats: 'big' a big merge (he covets it), 'got' you make the fruit he wants */
+const MODES=[
+ {id:'fight',n:'Whole fight',dur:46,warm:0,hp:[[0,1],[14,.52],[15,.48],[27,.27],[28,.23],[38,.02],[38.5,0]],T2:15,ev:[[8.5,'big'],[23,'got']],done:38.5,
+  txt:t=>t<3?'Arrives: he lowers himself from the kapok on his thread':t<8.5?'Form 1, the trickster: he grips the rim, watches your fruit and waits for the Pear he wants':t<12?'You make a big fruit: he points at it, eyes wide. He wants it':t<15?'Form 1: he drums his fingers on the rim, scheming':t<23?'Phase 2 at half health: he grows spider legs and a striped body. He wants a Pineapple now':t<28?'You make the Pineapple: he hugs the cocoon and laughs':t<38.5?'Form 3 at a quarter health: he spins a cocoon, it bursts, and the great spider climbs out':'Beaten: he shrieks, the stories fly home to the sky, and he runs up his thread'},
+ {id:'arrive',n:'Arrives',dur:8,warm:0,hp:[[0,1]],ev:[],txt:t=>t<3?'He lowers himself from the kapok on his thread':'Form 1, the trickster, takes hold of the rim'},
+ {id:'f1',n:'Form 1 idle',dur:16,warm:4,hp:[[0,.9]],ev:[],txt:()=>'The trickster: breathes, blinks, follows your fruit, drums on the rim, rubs his hands, laughs at his own cleverness'},
+ {id:'covet',n:'Covets a fruit',dur:7,warm:4,hp:[[0,.85]],ev:[[1,'big']],txt:t=>t<1?'He watches your pile...':'...you make a big fruit: he points at it, eyes wide'},
+ {id:'p2',n:'Grows to form 2',dur:10,warm:4,hp:[[0,.55],[1,.48]],T2:1,ev:[],txt:t=>t<1?'Form 1, just over half health':'Phase 2: his arms stretch into legs, more legs grow, a striped body swells behind him'},
+ {id:'f2',n:'Form 2 idle',dur:16,warm:5,hp:[[0,.4]],T2:-99,ev:[],txt:()=>'The spider-man: a man\'s body on a spider\'s. He still holds the cocoon for the fruit he wants'},
+ {id:'got',n:'Makes his fruit',dur:7,warm:5,hp:[[0,.4]],T2:-99,ev:[[1,'got']],txt:t=>t<1?'He waits for his Pineapple...':'...you make it: he hugs the cocoon and laughs'},
+ {id:'f3',n:'Grows to form 3',dur:10,warm:5,hp:[[0,.3],[1,.24]],T2:-99,ev:[],txt:t=>t<1?'Form 2, just over a quarter health':t<2.8?'He spins himself into a cocoon...':'...it splits and the great spider climbs out, cap still on'},
+ {id:'f3i',n:'Form 3 idle',dur:16,warm:6,hp:[[0,.15]],T2:-99,ev:[],txt:()=>'The great spider: watches your fruit with all his eyes, legs tapping round the jar'},
+ {id:'beat',n:'Beaten',dur:9,warm:6,hp:[[0,.08],[1,0]],T2:-99,ev:[],done:1,txt:t=>t<1?'Form 3, almost beaten':'Beaten: he shrieks, the stories fly home, and he runs up his thread'}];
+let M=MODES[0],SLOW=0,c=null;
+const hpAt=t=>{const A=M.hp;if(t<=A[0][0])return A[0][1];for(let k=0;k+1<A.length;k++)if(t<A[k+1][0]){const u=(t-A[k][0])/(A[k+1][0]-A[k][0]);return A[k][1]+(A[k+1][1]-A[k][1])*u;}return A[A.length-1][1];};
+function reset(){c={t:0,zt:0,fx:fxNew(),fr:pile(Math.floor(Math.random()*999),PILE),pops:[],hx:W/2,ei:0,got:0,set:0};c.w=1;
+ if(M.warm){c.t=-M.warm;for(let k=0;k<M.warm*60;k++)tick(1/60,1);}c.w=0;c.t=0;c.ei=0;c.zt=M.warm?1:0;}
+const big=()=>c.fr.reduce((a,f)=>!a||f.l>a.l?f:a,null),ph=t=>M.T2!=null&&t>=M.T2?2:1,want=t=>ph(t)>1&&!c.got?7:6;
+const HL=2,HY=()=>TOP-rd(HL)-6;
+function lv(){const t=c.t,b=big();return{B_collect:{p:1,ph:ph(t),done:M.done!=null&&t>=M.done,hx:c.hx,hy:HY(),hr:rd(HL),l:c.gotL||want(t),got:!!c.got,big:b&&{x:b.x,y:b.y,r:b.r,l:b.l},hp:hpAt(t)},_f:c.fr};}
+/* a merge in the pile: two fruits become one a size up, with a pop */
+function merge(l){let a=c.fr.filter(f=>f.l===l-1);if(a.length<1)a=[c.fr.slice().sort((p,q)=>q.l-p.l)[0]];const f=a[0];f.l=l;f.r=rd(l);c.pops.push({x:f.x,y:f.y,r:f.r,t:0,s:'+'+(l*60),c:'#7a2fe0'});c.set=1.4;return f;}
+function tick(dt,silent){const g=geo();c.t+=dt;c.zt+=dt;const u=Math.min(1,c.zt/.6),e=u*u*(3-2*u);zm=Z0+(ZK-Z0)*e;c.hx=W*(.5+.34*Math.sin(c.t*.6));
+ if(!silent)while(c.ei<M.ev.length&&M.ev[c.ei][0]<=c.t){const[,n]=M.ev[c.ei++];
+  if(n==='big')merge(Math.max(6,big().l+1));
+  if(n==='got'){const w=want(c.t);c.gotL=w;merge(w);c.got=1;}}
+ if(c.set>0){c.set-=dt;step(c.fr);}for(const p of c.pops)p.t+=dt;c.pops=c.pops.filter(p=>p.t<.9);c.fx.tick(dt,g,lv());}
+function hud(x){const pr=W-96,hp=c.w?1:hpAt(c.t),pg=1-hp;x.fillStyle='#fff3e6dd';rr(x,6,6,pr-6,48,12);x.fill();x.fillStyle='#fff3e6dd';rr(x,9,9,40,40,10);x.fill();x.strokeStyle='#ff6b6b';x.lineWidth=2;rr(x,10,10,38,38,9);x.stroke();T(x,'The Collector',54,18,16,'#3b2346','left',FD);
+ x.fillStyle='#3b2346';rr(x,54,26,pr-62,20,7);x.fill();x.fillStyle='#2a1a3a';rr(x,56,28,pr-66,16,5);x.fill();x.fillStyle='#e63946';rr(x,56,28,Math.max(10,(pr-66)*pg),12,5);x.fill();T(x,Math.round(pg*2400)+' / 2400',54+(pr-62)/2,37,15,'#fff8ec','center',FD);
+ x.fillStyle='#fff3e6dd';rr(x,W-90,6,84,48,12);x.fill();T(x,'Mult ×2',W-48,18,14,'#7a2fe0','center',FB,900);T(x,'Next',W-62,42,12,'#3b2346aa','center');drawFruit(x,W-28,41,11,2);}
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),dp=Math.min(2,devicePixelRatio||1);cv.width=W*dp;cv.height=H*dp;
+function draw(){const g=geo();x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);x.save();zTr(x);drawBg(x,W,H,c.t,TOP);c.fx.arena(x,g);const j=c.fx.jsh();if(j){x.save();x.translate(j[0],j[1]);}
+ drawJar(x,L,R,TOP,BOT,c.t);c.fx.back(x,g);for(const f of c.fr)drawFruit(x,f.x,f.y,f.r,f.l);c.fx.front(x,g);if(j)x.restore();x.restore();
+ hud(x);x.save();zTr(x);drawFruit(x,c.hx,HY(),rd(HL),HL);c.fx.top(x,g);
+ for(const p of c.pops){const u=p.t/.9;x.globalAlpha=Math.max(0,1-u*1.6);x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(p.x,p.y,p.r*(1+u*1.2),0,7);x.stroke();x.globalAlpha=Math.max(0,1-Math.max(0,u-.5)*2);T(x,p.s,p.x,p.y-p.r-10-u*26,20,p.c,'center',FD);x.globalAlpha=1;}x.restore();}
+const mb=document.getElementById('modes');for(const m of MODES){const b=document.createElement('button');b.textContent=m.n;b.dataset.id=m.id;b.setAttribute('aria-pressed',m===M);mb.appendChild(b);}
+mb.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;M=MODES.find(m=>m.id===b.dataset.id);for(const q of mb.querySelectorAll('[data-id]'))q.setAttribute('aria-pressed',q===b);reset();};
+document.getElementById('slow').onclick=e=>{SLOW^=1;e.target.setAttribute('aria-pressed',!!SLOW);};
+document.getElementById('replay').onclick=()=>{reset();ms0=mt;};
+/* ---- the map: the game's own map code, the cherry walks stop to stop and is held at Anansi's stop so his arrival plays ---- */
+const mc=document.getElementById('mp'),mx=mc.getContext('2d');let MM='w',mt=0,ms0=0;const ms={id:'collect',t:0,idx:0,walk:0,sg:['j:1:','j:2:','b:collect:'],cur:0,open:0};
+function walkAt(s,t){const hold=[1.6,1.6,9],segs=[0,1,2].map(j=>{const a0=j?MPI[j-1]:0,a1=MPI[j];return[a0,a1,Math.min(2.6,.5+(a1-a0)/45)];});const Pd=segs.reduce((a,g,j)=>a+g[2]+.3+hold[j],0)+1;let u=t%Pd;
+ for(let j=0;j<3;j++){const[a0,a1,dW]=segs[j];s.sg=['j:1:'+(j>0?1:''),'j:2:'+(j>1?1:''),'b:collect:'];
+  if(u<dW+.3){const v=Math.max(0,Math.min(1,(u-.3)/dW)),e=v*v*(3-2*v);s.idx=Math.round(a0+(a1-a0)*e);s.walk=v>0&&v<1?1:0;s.cur=j;return j===2?'Walking to his stop':'Walking down the forest';}
+  u-=dW+.3;if(u<hold[j]){s.idx=a1;s.walk=0;s.cur=j;return j===2?'At his stop: he drops from the branch on his thread and dithers in':'A jar stop';}u-=hold[j];}
+ s.idx=0;s.walk=0;s.cur=0;s.sg=['j:1:','j:2:','b:collect:'];return 'Back to the top';}
+function mdraw(t){let txt;if(MM==='w')txt=walkAt(ms,Math.floor((t-ms0)*12)/12);else{ms.idx=MPI[2];ms.walk=0;ms.cur=2;ms.sg=['j:1:1','j:2:1','b:collect:'];txt='At his stop: he hangs from the kapok, turning the cocoon in his hand';}
+ ms.t=t;try{mpDraw(mx,mc.width/96,ms);}catch(e){window.__err.push('map: '+e.message);}document.getElementById('mnow').textContent=txt;}
+document.getElementById('mmodes').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;MM=b.dataset.m;ms0=mt;for(const q of document.querySelectorAll('[data-m]'))q.setAttribute('aria-pressed',q===b);};
+let last=0;function loop(ts){const rdt=Math.min(.05,(ts-last)/1000||0);last=ts;const dt=rdt*(SLOW?.35:1);tick(dt);if(c.t>=M.dur)reset();draw();document.getElementById('now').textContent=M.txt(c.t);
+ mt+=rdt;mdraw(mt);if(window.__err.length){const e=document.getElementById('err');e.hidden=false;e.textContent=window.__err.slice(-3).join('\n');}requestAnimationFrame(loop);}
+try{artLoad();mpPath();reset();requestAnimationFrame(loop);}catch(e){window.__err.push(e.message);const el=document.getElementById('err');el.hidden=false;el.textContent=e.message;}
+</script>
+</body>
+</html>

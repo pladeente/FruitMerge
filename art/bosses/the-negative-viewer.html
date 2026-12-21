@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Negative boss viewer</title>
+<meta name="claude:search" content="A phone-sized preview of a pixel-art boss fight for a fruit-merge puzzle game. A large pale lyrebird spirit stands behind the jar in a night forest. Every few drops it throws its lyre tail over its head and the jar spins upside down into a negative world, where the bird plays its own game with the same fruit and races the player to the target score.">
+<link rel="stylesheet" href="font.css">
+<style>
+/* the game's own dark world, one phone-sized jar with the controls under it */
+:root{--bg:#07121b;--panel:#12283a;--line:#24465c;--cream:#eef7ff;--dim:#a9c0d0;--brass:#f4bb4a;--teal:#7ff3f0;--display:'Jersey 15',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.3 var(--display);letter-spacing:.2px}
+.wrap{max-width:460px;margin:0 auto;padding:14px max(12px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:32px;line-height:1;margin:0 0 4px;color:var(--teal);font-weight:400}
+.sub{color:var(--dim);margin:0 0 10px;font-size:15px}
+canvas{width:100%;aspect-ratio:412/687;display:block;border-radius:10px;background:#0b1620;image-rendering:pixelated}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;font-size:16px;color:var(--cream);background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--teal)}button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#07121b}
+.now{font-size:15px;color:var(--dim);margin:2px 0 0;min-height:20px}
+.lbl{color:var(--dim);font-size:15px;width:100%}
+</style>
+<div class="wrap">
+<h1>The Negative</h1>
+<p class="sub">A race against yourself. Every 4th drop the jar spins over to the Upside Down, where the Negative plays its own game for 4 drops with your fruit and your charms. First to the target wins. Phase 2, Unfair advantage: it comes every 2nd drop and plays 3.</p>
+<canvas id="cv" width="412" height="687" aria-label="The Negative boss jar"></canvas>
+<p class="now" id="now"></p>
+<div class="bar" id="modes" role="toolbar" aria-label="Animation"><span class="lbl">Play</span></div>
+<div class="bar"><span class="lbl">Options</span><button id="slow" aria-pressed="false">Slow motion</button><button id="replay">Replay</button></div>
+</div>
+<script src="icons.js"></script>
+<script src="rogue.js"></script>
+<script src="core.js"></script>
+<script src="draw.js"></script>
+<script src="fx.js"></script>
+<script src="art/bosses/the-negative.js"></script>
+<script src="art/bosses/the-negative-scene.js"></script>
+<script>
+/* the game's canvas on a 412-wide phone (412 x 687 once the header and tool bar are off), with the boss zoom the engine uses:
+   the camera starts at the normal jar and pulls back to show the bird (BSKYB.neg 1) over 0.6 s.
+   Two piles: yours (fa) and his in the Upside Down (fb). Two scores racing to one target */
+if(typeof BSKYB!=='undefined'&&BSKYB.neg==null)BSKYB.neg=1;
+const W=412,H=687,K=W/400,P=Math.max(2,Math.round(3*K)),L=12,R=W-12,BOT=H-12,TOP=H-Math.floor(W/ASP)+Math.round(Math.floor(W/ASP)*.2);
+const Z0=Math.max(.72,Math.min(ZBS,(H-58-ZSK*W)/(H-TOP))),ZK=Math.min(Z0,H/(BSKYB.neg*W+H-TOP));let zm=Z0;
+const geo=()=>({L,R,top:TOP,l0:TOP,bot:BOT,W,H,K,P,hy:TOP+(BOT-TOP)*.3,z:zm,z0:Z0,sw:(x,y)=>[W/2+(x-W/2)/zm,H+(y-H)/zm]}),rd=l=>FRUIT[l][1]*W;
+const zTr=x=>{x.translate(W/2,H);x.scale(zm,zm);x.translate(-W/2,-H);};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function step(fr){for(let it=0;it<3;it++){for(const f of fr){f.y=Math.min(BOT-f.r,f.y+2);f.x=Math.max(L+f.r,Math.min(R-f.r,f.x));}
+ for(let i=0;i<fr.length;i++)for(let j=i+1;j<fr.length;j++){const a=fr[i],b=fr[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||.01,o=a.r+b.r-d;if(o>0){const ma=a.r*a.r,mb=b.r*b.r,s=o/(ma+mb);a.x-=dx/d*s*mb;a.y-=dy/d*s*mb;b.x+=dx/d*s*ma;b.y+=dy/d*s*ma;}}}}
+function pile(seed,sizes){const r=rng(seed),fr=[];for(const l of sizes){const rr=rd(l);fr.push({l,r:rr,x:L+rr+r()*(R-L-2*rr),y:TOP-rr});for(let s=0;s<160;s++)step(fr);}for(let s=0;s<200;s++)step(fr);return fr;}
+const PA=[5,4,3,3,2,2,1,1,0,0,3,2,1,4,2,1],PB=[4,5,3,2,3,2,1,0,1,0,2,3,1,2,1];
+const TG=3000;
+/* the beats: [time, what, data]. 'drop' your drop at x (0 to 1); 'bot' his drop; 'spin' the jar turns (to 1 his side, 0 back);
+   'merge' a merge of size l (bot: his), worth v; 'win' he reaches the target first */
+const d=(t,x,l=1)=>[t,'drop',{x,l}],bt=(t,x,l=1)=>[t,'bot',{x,l}];
+const spinT=ph=>{const f=NGV.FL[ph>1?2:1];return f.lead+NGV.SP.length*f.ft+.25;};
+/* one round: your drops, the spin, his drops (the same fruit you dropped), the spin back. Phase 1: 4 and 4; phase 2: 2 and 3, faster */
+function ngRound(t0,ph,xs,mv){const e=[],n=ph>1?2:4,nb=ph>1?3:4,gap=ph>1?1.1:1.3,bp=ph>1?.7:.95;let t=t0;const ls=[];
+ for(let k=0;k<n;k++){const l=k%3?1:2;ls.push(l);e.push(d(t,xs[k%xs.length],l));if(mv&&mv.a&&k===1)e.push([t+.6,'merge',{l:3,v:mv.a}]);t+=gap;}
+ t+=-.3;e.push([t,'spin',{to:1}]);t+=spinT(ph)+.3;
+ for(let k=0;k<nb;k++){e.push(bt(t,xs[(k+1)%xs.length],ls[k%ls.length]));if(mv&&mv.b&&k===1)e.push([t+.6,'merge',{l:3,bot:1,v:mv.b}]);t+=bp;}
+ e.push([t+.15,'spin',{to:0}]);return{e,t:t+.15+spinT(ph)+.3};}
+const R1=ngRound(1.6,1,[.3,.62,.45,.7],{a:300,b:240}),R2=ngRound(R1.t+.4,1,[.38,.55,.3,.66],{a:420,b:520}),R3=ngRound(R2.t+1.2,2,[.44,.6],{a:520,b:700}),R4=ngRound(R3.t+.4,2,[.35,.58],{a:0,b:640}),
+ EF=R4.t+1.4;
+const MODES=[
+ {id:'fight',n:'Whole fight',dur:EF+4.6,warm:0,ev:[...R1.e,...R2.e,[R1.t+3.1,'merge',{l:6,v:640}],...R3.e,...R4.e,[R4.t+.2,'drop',{x:.5,l:2}],[R4.t+.8,'merge',{l:7,v:1500}]].sort((a,b2)=>a[0]-b2[0]),ph:t=>t>R2.t?2:1,done:t=>t>EF,
+  txt:t=>t<1.2?'He sings you in: a lyrebird spirit, the great mimic':t<R1.t?'Your drops light his lyre feathers; on the 4th the jar spins to the Upside Down':t<R2.t?'Over there he plays his own game with your fruit, racing you to the target':t<EF?'Phase 2, Unfair advantage: he comes every 2nd drop and plays 3, and he pulls ahead':'You get there first: the tail droops, the plumes drift off'},
+ {id:'idle',n:'Idle',dur:14,warm:3,ev:[],ph:()=>1,done:()=>false,txt:()=>'Idle: he breathes, struts a step now and then, and watches your fruit'},
+ {id:'spin',n:'The spin',dur:9,warm:3,cd:3,ev:[d(.6,.4,2),[1.1,'spin',{to:1}],bt(3,.35,2),[4.4,'spin',{to:0}]],ph:()=>1,done:()=>false,slow:1,
+  txt:t=>t<1.1?'Your 4th drop lights the last notch':t<2.6?'He throws his tail over his head and the jar spins over, a drawn frame at a time; the flash at the half way frame':t<4.4?'The Upside Down: his own jar, his own pile':'And back, the same way round'},
+ {id:'bot',n:'His turn',dur:8,warm:3,side:1,ev:[bt(1,.3,2),bt(1.9,.62),[2.5,'merge',{l:3,bot:1,v:300}],bt(2.8,.45,2),bt(3.7,.7),[4.2,'spin',{to:0}]],ph:()=>1,cd:4,done:()=>false,
+  txt:t=>t<4.2?'He holds the fruit on a plume and aims; each drop a camera-shutter click, each merge a kookaburra laugh':'Back to your side'},
+ {id:'p2',n:'Phase 2',dur:13,warm:3,p2:.5,ev:[...ngRound(1.2,2,[.4,.62],{a:200,b:300}).e,...ngRound(7,2,[.3,.55],{b:300}).e],ph:t=>t>.5?2:1,done:()=>false,txt:t=>t<1.2?'Phase 2, Unfair advantage: a double exposure of him':'Every 2nd drop the jar spins, faster, and he plays 3'},
+ {id:'win',n:'He wins',dur:7,warm:3,side:1,sb:2700,ev:[bt(.8,.45,2),[1.4,'merge',{l:5,bot:1,v:420}],[1.6,'win',{}]],ph:()=>2,p2:.5,done:()=>false,txt:t=>t<1.6?'His turn, and he is close':'He reaches the target first: the full display, then he laughs'},
+ {id:'beat',n:'Beaten',dur:6,warm:3,ev:[],ph:()=>1,done:t=>t>.6,txt:t=>t<1.2?'Beaten: shock':t<3?'His tail drops to the ground; plumes come loose':'He fades out'}];
+let M=MODES[0],SLOW=0,c=null;
+function reset(){const sd=Math.floor(Math.random()*999);c={t:0,zt:0,fx:fxNew(),fa:pile(sd,PA),fb:pile(sd+7,PB),n:0,cd:0,bot:0,pops:[],hx:W/2,ei:0,set:0,hl:1,drop:null,sa:0,sb:M.sb||0,won:0};
+ c.w=1;const wt=M.warm;for(let k=0;k<wt*60;k++)tick(1/60,1);c.w=0;c.t=0;c.ei=0;c.zt=wt?1:0;if(M.cd)c.cd=M.cd;
+ if(M.side){const s=S();s.side=1;c.bot=1;}if(!M.cd&&!M.side)c.sa=0;if(M.id==='fight')c.sa=c.sb=0;if(M.id==='win')c.sa=2300;}
+const S=()=>c.fx.S&&c.fx.S.B_neg,side=()=>{const s=S();return s?s.side:0;},cur=()=>side()?c.fb:c.fa;
+function mrg(fr){let best=null,bd=1e9;for(let i=0;i<fr.length;i++)for(let j=i+1;j<fr.length;j++)if(fr[i].l===fr[j].l&&fr[i].l<9){const dd=Math.hypot(fr[i].x-fr[j].x,fr[i].y-fr[j].y)-fr[i].r-fr[j].r;if(dd<bd){bd=dd;best=[fr[i],fr[j]];}}
+ if(!best)return null;const[a,b2]=best;fr.splice(fr.indexOf(b2),1);a.l++;a.r=rd(a.l);a.x=(a.x+b2.x)/2;a.y=(a.y+b2.y)/2;c.set=1.2;return a;}
+const HY=()=>TOP-rd(Math.round(c.hl))-6;
+const ph=()=>c.w?1:M.ph(c.t);
+function lv(){const t=c.w?0:c.t,p=ph();return{B_neg:{p:1,ph:p,done:!c.w&&M.done(t),hx:c.hx,hy:HY(),hr:rd(Math.round(c.hl)),bot:c.bot,cd:c.cd,cm:p>1?2:4}};}
+/* your aim: a slow wander. His aim wanders the same way, then settles on its spot just before he drops */
+const aim=t=>W*(.5+.3*Math.sin(t*.55));
+function tick(dt,silent){const g=geo();c.t+=dt;c.zt+=dt;const u=Math.min(1,c.zt/.6),e=u*u*(3-2*u);zm=Z0+(ZK-Z0)*e;
+ if(!c.drop){let tx=aim(c.t);if(c.bot&&!silent){const nb=M.ev.slice(c.ei).find(v=>v[1]==='bot');if(nb&&nb[0]-c.t<.55)tx=L+(R-L)*nb[2].x;else tx=aim(c.t-6);}c.hx+=(tx-c.hx)*Math.min(1,dt*8);}
+ if(!silent){while(c.ei<M.ev.length&&M.ev[c.ei][0]<=c.t){const[,n,o]=M.ev[c.ei++];
+   if(n==='drop'||n==='bot'){c.hx=L+(R-L)*o.x;c.drop={x:c.hx,y:HY(),vy:0,l:o.l,bot:n==='bot'};if(n==='bot')c.fx.ev('ngdrop',{x:c.hx});}
+   if(n==='spin'){c.fx.ev('ngspin',{to:o.to});c.bot=0;c.sp=o.to;c.cd=0;}
+   if(n==='win'){c.fx.ev('ngwin',{});c.won=1;c.sb=TG;}
+   if(n==='merge'){const fr=o.bot?c.fb:c.fa,f=mrg(fr)||fr.slice().sort((a,b2)=>b2.r-a.r)[2];c.pops.push({x:f.x,y:f.y,r:f.r,t:0,s:'+'+o.v,c:o.bot?'#7a2fc0':'#0d8a96'});
+    if(o.bot)c.sb=Math.min(TG,c.sb+o.v);else c.sa=Math.min(TG,c.sa+o.v);c.fx.ev('ngmerge',{l:o.l,bot:o.bot|0});}}}
+ /* his turn starts when the spin has landed on his side */
+ const s=S();if(s&&!s.sp&&c.sp!=null){c.bot=s.side;c.sp=null;}
+ if(c.drop){const dr=c.drop,fr=dr.bot?c.fb:c.fa;dr.vy=Math.min(dr.vy+900*dt,520);dr.y+=dr.vy*dt;const r=rd(dr.l);let hit=dr.y+r>=BOT;for(const f of fr)if(Math.hypot(f.x-dr.x,f.y-dr.y)<f.r+r-1)hit=true;
+  if(hit){fr.push({l:dr.l,r,x:dr.x,y:Math.min(dr.y,BOT-r)});c.set=1.2;c.drop=null;c.hl=[1,0,2,1,0][c.n%5];c.n++;if(!dr.bot)c.cd++;}}
+ if(c.set>0){c.set-=dt;step(c.fa);step(c.fb);}
+ for(const p of c.pops)p.t+=dt;c.pops=c.pops.filter(p=>p.t<.9);c.fx.tick(dt,g,lv());}
+/* the HUD as proposed: the score bar becomes a race, your score over his, both to one target */
+function hud(x){const pr=W-96;x.fillStyle='#eef7ffdd';rr(x,6,6,pr-6,62,12);x.fill();T(x,'The Negative',14,18,16,'#16233f','left',FD);T(x,'to '+TG,pr-8,18,14,'#16233faa','right',FD);
+ const bar=(y,v,col,lab)=>{x.fillStyle='#16233f';rr(x,12,y,pr-24,18,6);x.fill();x.fillStyle='#0b1228';rr(x,14,y+2,pr-28,14,4);x.fill();x.fillStyle=col;rr(x,14,y+2,Math.max(8,(pr-28)*v/TG),14,4);x.fill();
+  T(x,lab+'  '+Math.round(v),20,y+9,14,'#eef7ff','left',FD);};
+ bar(26,c.sa,'#3fc4d0','You');bar(46,c.sb,'#9a5fe0','It');
+ x.fillStyle='#eef7ffdd';rr(x,W-90,6,84,62,12);x.fill();const cm=ph()>1?2:4,left=Math.max(0,cm-c.cd),sp=S()&&S().sp;
+ T(x,c.won?'It won':sp?'Spin!':c.bot?'Its turn':'Spin in '+left,W-48,20,14,c.bot||c.won?'#7a2fc0':'#16233f','center',FB,900);T(x,'Next',W-62,48,12,'#16233faa','center');drawFruit(x,W-28,47,11,2);}
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),dp=Math.min(2,devicePixelRatio||1);cv.width=W*dp;cv.height=H*dp;
+function draw(){const g=geo(),s=S();x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);x.save();zTr(x);drawBg(x,W,H,c.t,TOP);c.fx.arena(x,g);const j=c.fx.jsh();if(j){x.save();x.translate(j[0],j[1]);}
+ const spn=s&&FXS.B_neg.spinning(s);
+ if(spn)FXS.B_neg.spin(x,g,s,c.fa,c.fb); /* the jar and both piles, turning: the engine skips its own jar and fruit for these frames */
+ else{drawJar(x,L,R,TOP,BOT,c.t);c.fx.back(x,g);for(const f of cur())drawFruit(x,f.x,f.y,f.r,f.l);if(c.drop)drawFruit(x,c.drop.x,c.drop.y,rd(c.drop.l),c.drop.l);}
+ c.fx.front(x,g);if(j)x.restore();
+ FXS.B_neg.neg(x,g,s); /* the Upside Down, before the HUD */
+ x.restore();hud(x);x.save();zTr(x);if(!c.drop&&!spn&&!c.won&&!(s&&s.sp)){const l=Math.round(c.hl);drawFruit(x,c.hx,HY(),rd(l),l);}c.fx.top(x,g);
+ for(const q of c.pops){const u=q.t/.9;x.globalAlpha=Math.max(0,1-u*1.6);x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(q.x,q.y,q.r*(1+u*1.2),0,7);x.stroke();x.globalAlpha=Math.max(0,1-Math.max(0,u-.5)*2);T(x,q.s,q.x,q.y-q.r-10-u*26,20,q.c,'center',FD);x.globalAlpha=1;}x.restore();}
+let last=0;function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0)*(SLOW?.35:1);last=ts;tick(dt);if(c.t>=M.dur)reset();draw();document.getElementById('now').textContent=M.txt(c.t);requestAnimationFrame(loop);}
+const mb=document.getElementById('modes');for(const m of MODES){const b2=document.createElement('button');b2.textContent=m.n;b2.dataset.id=m.id;b2.setAttribute('aria-pressed',m===M);mb.appendChild(b2);}
+mb.onclick=e=>{const b2=e.target.closest('[data-id]');if(!b2)return;M=MODES.find(m=>m.id===b2.dataset.id);for(const q of mb.querySelectorAll('[data-id]'))q.setAttribute('aria-pressed',q===b2);reset();};
+document.getElementById('slow').onclick=e=>{SLOW^=1;e.target.setAttribute('aria-pressed',!!SLOW);};
+document.getElementById('replay').onclick=reset;
+if(typeof frIcons!=='function')window.frIcons=()=>{};if(typeof cosIcons!=='function')window.cosIcons=()=>{};
+artLoad();reset();requestAnimationFrame(loop);
+</script>

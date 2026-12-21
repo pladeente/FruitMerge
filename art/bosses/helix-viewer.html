@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Helix boss viewer</title>
+<meta name="claude:search" content="A phone-sized preview of a pixel-art boss fight for a fruit-merge puzzle game. Helix, a dead willow tree whose branches are DNA double helices, stands behind the jar with the camera pulled back. Her roots come down into the jar, take fruit and drain them; she comes alive, sprouts leaves and weeping fronds, and the dead hillside greens with her. Buttons play each animation: the rise, waiting roots, a root taking a fruit, the stone counter, phase 2 New life, starving and beaten.">
+<link rel="stylesheet" href="font.css">
+<style>
+/* the game's own dark world, one phone-sized jar with the controls under it */
+:root{--bg:#120a1f;--panel:#2a1a3a;--line:#3d2a52;--cream:#fff2d8;--dim:#c9c3d4;--brass:#b8e06a;--teal:#35c2b4;--display:'Jersey 15',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--cream);font:17px/1.3 var(--display);letter-spacing:.2px}
+.wrap{max-width:460px;margin:0 auto;padding:14px max(12px,env(safe-area-inset-left,0px)) 40px}
+h1{font-size:32px;line-height:1;margin:0 0 4px;color:var(--brass);font-weight:400}
+.sub{color:var(--dim);margin:0 0 10px;font-size:15px}
+canvas{width:100%;aspect-ratio:412/687;display:block;border-radius:10px;background:#1b1029;image-rendering:pixelated}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;font-size:16px;color:var(--cream);background:var(--panel);border:2px solid var(--line);border-radius:8px;padding:6px 11px;cursor:pointer;min-height:40px}
+button:hover{border-color:var(--teal)}button:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#1b1029}
+.now{font-size:15px;color:var(--dim);margin:2px 0 0;min-height:40px}
+.lbl{color:var(--dim);font-size:15px;width:100%}
+.note{color:var(--dim);font-size:14px;margin:12px 0 0}
+</style>
+<div class="wrap">
+<h1>Helix</h1>
+<p class="sub">A dead willow, Helice the willow nymph, with DNA for branches. Every 3rd drop a root takes the fruit nearest its tip: it can't merge while she drinks it, and every 3 drops each fruit she holds counts as a merge for her. She comes alive as she fills her own bar. She starts with two roots and puts out more as your score climbs, some over the rim and some up through the jar's floor. Turn a fruit she holds to stone and she's stunned and lets go. Phase 2, New life: she takes every fruit she holds at once, bursts into flower and puts out two more roots. Beaten, she shrivels into a small dead tree.</p>
+<canvas id="cv" width="412" height="687" aria-label="Helix boss jar"></canvas>
+<p class="now" id="now" aria-live="polite"></p>
+<div class="bar" id="modes" role="toolbar" aria-label="Animation"><span class="lbl">Play</span></div>
+<div class="bar"><span class="lbl">Options</span><button id="slow" aria-pressed="false">Slow motion</button><button id="replay">Replay</button></div>
+<p class="note">The numbers (every 3rd drop, every 3 drops, a new root for each fifth of your target, her bar of 3000) are starting points for the run bot. Fruit look plain here: the game draws them with their faces.</p>
+</div>
+<script src="icons.js"></script>
+<script src="rogue.js"></script>
+<script src="core.js"></script>
+<script src="draw.js"></script>
+<script src="fx.js"></script>
+<script src="art/bosses/helix.js"></script>
+<script src="art/bosses/helix-scene.js"></script>
+<script>
+/* the game's canvas on a 412-wide phone (412 x 687 once the header and tool bar are off), with the boss zoom the engine uses:
+   the camera starts at the normal jar and pulls back to Helix's wide sky (BSKYB.helix 1.5: she is taller than the Kraken) over 0.6 s, as for the Kraken */
+if(typeof BSKYB!=='undefined'&&BSKYB.helix==null)BSKYB.helix=1.5;
+const W=412,H=687,K=W/400,P=Math.max(2,Math.round(3*K)),L=12,R=W-12,BOT=H-12,TOP=H-Math.floor(W/ASP)+Math.round(Math.floor(W/ASP)*.2),GR=1500;
+const Z0=Math.max(.72,Math.min(ZBS,(H-58-ZSK*W)/(H-TOP))),ZK=Math.min(Z0,H/(BSKYB.helix*W+H-TOP));let zm=Z0;
+const geo=()=>({L,R,top:TOP,l0:TOP,bot:BOT,W,H,K,P,hy:TOP+(BOT-TOP)*.3,z:zm,z0:Z0,sw:(x,y)=>[W/2+(x-W/2)/zm,H+(y-H)/zm]}),rd=l=>FRUIT[Math.max(0,Math.min(10,l))][1]*W;
+const zTr=x=>{x.translate(W/2,H);x.scale(zm,zm);x.translate(-W/2,-H);};
+function rng(s){return()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+/* ---- the rule, as the engine would run it ---- */
+const RULE={grab:3,grab2:2,pulse:3,pulse2:2,you:2100,her:3000,cut:1,stunD:3,drain:.03};
+const val=l=>Math.round(10*Math.pow(2.2,l+1));
+/* ---- a small physics sim: verlet fruit, merges (a held or stone fruit never merges), pinned fruit ---- */
+let C=null,M=null,SLOW=0,seed=7;
+const mkF=(l,x,y,o={})=>Object.assign({l,r:rd(l),x,y,px:x,py:y,id:++C.nid,age:0},o);
+function phys(c,dt){const fr=c.fr,n=fr.length,g=GR*dt*dt;
+ for(const f of fr){f.age+=dt;if(f.pin){f.px=f.x;f.py=f.y;continue;}const vx=(f.x-f.px)*.985,vy=(f.y-f.py)*.985;f.px=f.x;f.py=f.y;f.x+=vx;f.y+=vy+g;}
+ for(let it=0;it<6;it++){for(let i=0;i<n;i++){const a=fr[i];for(let j=i+1;j<n;j++){const b=fr[j],dx=b.x-a.x,dy=b.y-a.y,rr=a.r+b.r;if(dx>rr||dx<-rr||dy>rr||dy<-rr)continue;const d=Math.hypot(dx,dy)||.01,o=rr-d;if(o>0){
+    const ma=a.pin?1e9:a.r*a.r,mb=b.pin?1e9:b.r*b.r,s=o/(ma+mb)*.9;if(!a.pin){a.x-=dx/d*s*mb;a.y-=dy/d*s*mb;}if(!b.pin){b.x+=dx/d*s*ma;b.y+=dy/d*s*ma;}}}}
+  for(const f of fr){if(f.pin)continue;if(f.x<L+f.r)f.x=L+f.r;if(f.x>R-f.r)f.x=R-f.r;if(f.y>BOT-f.r)f.y=BOT-f.r;}}}
+function merges(c){const fr=c.fr;for(let i=0;i<fr.length;i++)for(let j=i+1;j<fr.length;j++){const a=fr[i],b=fr[j];if(a.l!==b.l||a.l>=10||a.dead||b.dead||a.hd!=null||b.hd!=null||a.stone||b.stone)continue;
+  if(Math.hypot(a.x-b.x,a.y-b.y)>a.r+b.r+1.2||a.age<.12||b.age<.12)continue;a.dead=b.dead=1;const x=(a.x+b.x)/2,y=(a.y+b.y)/2,nf=mkF(a.l+1,x,y);c.fr.push(nf);
+  if(!c.quiet){const v=val(a.l);pop(c,x,y,nf.r,'+'+v,'#7a2fe0');if(!M.pg)c.you+=v;}}c.fr=c.fr.filter(f=>!f.dead);}
+function pop(c,x,y,r,s,col){c.pops.push({x,y,r,t:0,s,c:col});}
+const held=c=>c.ro.map(id=>id==null?null:c.fr.find(f=>f.id===id)||null);
+/* a free root takes the fruit nearest its waving tip (never one already held, a stone, or one up by the line) */
+function grab(c){if(c.st>0||c.done)return;const H=held(c),F=FXS.B_helix,g=geo(),Y=F.lay(g),fy=(g.bot-Y.rim)/Y.Q;for(let k=0;k<c.nr;k++){if(H[k])continue;const S=F.SL[k],sx=k%2?1:-1,tx=Y.x0+sx*(S.b?S.e:S.e-4)*Y.Q,ty=Y.rim+(S.b?fy-S.T:S.T)*Y.Q;
+  const cand=c.fr.filter(f=>f.hd==null&&!f.stone&&f.age>.6&&f.y>TOP+50).sort((a,b)=>Math.hypot(a.x-tx,a.y-ty)-a.r-(Math.hypot(b.x-tx,b.y-ty)-b.r));const f=cand[0];if(!f)continue;
+  f.hd=k;f.pin=1;c.ro[k]=f.id;c.fx.ev('hgrab',{k});return;}}
+/* how many roots she has: two, and one more for each fifth of your target you score (up to six); phase 2 adds two (up to eight). Roots never go away */
+const nrOf=c=>{const b=2+Math.floor(Math.min(.999,c.you/RULE.you)*5);return Math.min(8,c.ph>1?b+2:b);};
+/* every few drops each fruit she holds counts as a merge for her */
+function pulse(c){const H=held(c);for(let k=0;k<8;k++){const f=H[k];if(!f)continue;const v=Math.round(val(f.l)*RULE.cut);c.her+=v;c.fx.ev('hpulse',{k});c.herP.push({t:0,v,d:.75});}}
+/* stunned: the fruit she held turned to stone, she lets everything go */
+function stone(c,k){const H=held(c),f=H[k];if(!f)return;f.stone=1;c.fx.ev('hstone',{k});c.st=RULE.stunD;for(const g of H)if(g){g.hd=null;g.pin=0;}c.ro=c.ro.map(()=>null);}
+/* phase 2: she takes every fruit she holds, scoring them all for herself at once */
+function newLife(c){const H=held(c),fl=[];let v=0;H.forEach((f,k)=>{if(!f)return;fl.push([f.x,f.y,f.r,k]);v+=val(f.l);f.dead=1;});c.fr=c.fr.filter(f=>!f.dead);c.ro=c.ro.map(()=>null);
+ c.fx.ev('hnew',{f:fl});if(v)c.herP.push({t:0,v,d:1.2,big:1});c.her+=v;}
+function drop(c){if(c.done)return;const l=c.nl;c.nl=c.rnd()<.35?Math.floor(c.rnd()*2):Math.floor(c.rnd()*5);const r=rd(l),f=mkF(l,Math.max(L+r,Math.min(R-r,c.hx)),TOP-r-4);f.py=f.y-2;c.fr.push(f);c.dn++;
+ if(c.st>0){c.st--;}else{const ph=c.ph>1;if(c.dn%(ph?RULE.grab2:RULE.grab)===0)c.gq=.5;if(c.dn%(ph?RULE.pulse2:RULE.pulse)===0)pulse(c);}}
+/* aim like a fair player: over a fruit of the same size if one is near the top, else a gap */
+function aim(c,l){let best=null,bs=-1e9;for(const f of c.fr){if(f.hd!=null||f.stone)continue;const s=(f.l===l?400:0)-f.y*.2-Math.abs(f.x-c.hx)*.05;if(s>bs){bs=s;best=f;}}return best&&best.l===l?best.x+(c.rnd()-.5)*8:L+40+c.rnd()*(R-L-80);}
+function pile(c,sizes){for(const l of sizes){const rr=rd(l);c.fr.push(mkF(l,L+rr+c.rnd()*(R-L-2*rr),TOP+60+c.rnd()*200));for(let s=0;s<30;s++)phys(c,1/60);}for(let s=0;s<260;s++)phys(c,1/60);for(const f of c.fr){f.px=f.x;f.py=f.y;f.age=9;}}
+/* ---- the modes: e is a list of [time, fn] beats; auto drops every few seconds; pre(c) sets up the jar ---- */
+const at=(t,fn)=>[t,fn];
+const MODES=[
+ {id:'fight',n:'Whole fight',dur:42,pg:t=>Math.min(.98,.05+t*.024),auto:{every:1.3,from:4.2},ph:t=>t>24?2:1,done:t=>t>36,ev:[at(24,c=>newLife(c))],
+  txt:t=>t<1.5?'Arrives: a dead willow pushes up from behind the jar':t<2.3?'Her DNA branches unfurl':t<4.2?'Her roots come over the rim and down the walls':t<24?'Phase 1: every 3rd drop a root takes the fruit nearest its tip. It can\'t merge while she drinks it, and every 3 drops it counts as a merge for her. She greens as her bar fills, and puts out more roots as your score climbs':t<36?'Phase 2, New life: she takes every fruit she holds at once, bursts into flower and puts out two more roots; moss and mushrooms sprout on her':'Beaten: autumn, her roots let go, and she shrivels into a small dead tree'},
+ {id:'rise',n:'Rise up',dur:6,ph:()=>1,done:()=>false,txt:t=>t<1.5?'A dead willow pushes up from behind the jar':t<2.3?'Her two DNA branches unfurl over the side strips':t<3.3?'Her roots slither over the rim and down the walls':'Her roots wave, waiting'},
+ {id:'idle',n:'Waiting',dur:12,warm:4.4,her:.08,ph:()=>1,done:()=>false,txt:()=>'Idle: dead and grey; her two roots wave in the jar, waiting for a fruit'},
+ {id:'drink',n:'Root takes a fruit',dur:14,warm:4.4,her:.22,auto:{every:1.3,from:.6},ph:()=>1,done:()=>false,txt:t=>'Every 3rd drop a root takes the fruit nearest its tip. It greys as she drinks it and can\'t merge; every 3 drops it counts as a merge for her (the pulse up the root), and she greens'},
+ {id:'grow',n:'Coming alive',dur:12,warm:4.4,her:.05,grow:1,pg:t=>Math.min(.98,.05+t*.085),ph:()=>1,done:()=>false,txt:t=>'Her life over one jar, sped up: buds, leaves, weeping fronds, catkins, then moss and mushrooms; she puts out a new root for each fifth of your score, and the dead hillside greens out from her foot'},
+ {id:'stone',n:'Turned to stone',dur:11,warm:4.4,her:.4,hold:2,auto:{every:1.3,from:2.6},ev:[at(1.2,c=>stone(c,0))],ph:()=>1,done:()=>false,txt:t=>t<1.2?'She holds two of your fruit':t<2.6?'A fruit she holds turns to stone (a tool or a charm): she recoils, stunned, and lets everything go':'Stunned for 3 drops, then her roots grow back'},
+ {id:'p2',n:'New life',dur:12,warm:4.4,her:.42,hold:2,auto:{every:1.3,from:4},ev:[at(1,c=>newLife(c))],ph:t=>t>1?2:1,done:()=>false,txt:t=>t<1?'Phase 1: she holds two of your fruit':t<2.4?'Phase 2: she draws both fruit up her roots and scores them for herself at once':t<4?'She bursts into flower and puts out two more roots':'Phase 2: a root takes a fruit every 2nd drop'},
+ {id:'starve',n:'Starving',dur:11,warm:4.4,her:.6,starve:1,ph:()=>1,done:()=>false,txt:()=>'Dee\'s balance lever, if she\'s too strong: while no root holds a fruit her bar drains and she wilts back toward dead'},
+ {id:'beat',n:'Beaten',dur:6.5,warm:4.4,her:.9,hold:2,ph:()=>2,done:t=>t>.6,txt:t=>t<.6?'Phase 2, in flower':t<2?'Beaten: autumn: her leaves turn and fall, her DNA unzips':t<3.4?'Her roots wither and let go':'She shrivels into a small dead tree'}];
+function reset(){seed=(seed*9301+49297)%233280;C={t:0,zt:0,nid:0,fx:fxNew(),fr:[],pops:[],you:0,her:0,herP:[],dn:0,hx:W/2,nl:1,ei:0,rnd:rng(seed),nx:0,ro:[null,null,null,null,null,null,null,null],nr:2,st:0,gq:0,ph:1,done:false,w:1};
+ pile(C,[6,5,4,4,3,3,2,2,2,1,1,0,0,3,2,1,0,4,1,5,3,0,2,1,4,2,0]);C.quiet=1;for(let k=0;k<200;k++){phys(C,1/60);merges(C);}C.quiet=0;C.pops=[];for(const f of C.fr)f.age=9;
+ C.you=Math.round(RULE.you*(M.pg?M.pg(0):.1));C.nr=nrOf(C);C.her=Math.round(RULE.her*(M.her||0));C.nx=M.auto?M.auto.from:1e9;
+ if(M.hold){for(let k=0;k<M.hold;k++){const sx=k%2?1:-1,mid=(L+R)/2,f=C.fr.filter(f=>f.hd==null&&(f.x-mid)*sx>=0&&f.y>TOP+70&&f.l<=4).sort((a,b)=>(b.x-mid)*sx-(a.x-mid)*sx)[0];if(f){f.hd=k;f.pin=1;C.ro[k]=f.id;}}}
+ if(M.warm){const nx=C.nx;C.nx=1e9;for(let k=0;k<M.warm*60;k++)tick(1/60,1);C.nx=nx;}C.w=0;C.t=0;C.ei=0;C.zt=M.warm?1:0;}
+function lv(){const c=C,t=c.w?0:c.t,ph=M.ph(t),H=held(c),grow=M.grow&&!c.w?Math.min(1,t/10):null;
+ const lf=grow!=null?grow:Math.min(1,c.her/RULE.her*1.05);
+ return{B_helix:{p:1,ph,done:M.done(t),on:1,hx:c.hx,hy:TOP-rd(c.nl)-6,hr:rd(c.nl),lf,ro:H.map(f=>f?[f.x,f.y,f.r]:null),st:c.st>0?1:0,sv:M.starve&&!H.some(Boolean)?1:0,nr:c.nr},_f:c.fr.map(f=>({x:f.x,y:f.y,r:f.r,l:f.l}))};}
+function tick(dt,silent){const c=C,g=geo();c.t+=dt;c.zt+=dt;const u=Math.min(1,c.zt/.6),e=u*u*(3-2*u);zm=Z0+(ZK-Z0)*e;const t=c.w?0:c.t;c.ph=M.ph(t);c.done=M.done(t);
+ if(!silent){while(M.ev&&c.ei<M.ev.length&&M.ev[c.ei][0]<=c.t){M.ev[c.ei++][1](c);}}
+ if(M.auto&&!c.done&&!silent&&c.t>=c.nx){c.nx=c.t+M.auto.every;c.hx=aim(c,c.nl);drop(c);}
+ if(!M.auto||c.t<c.nx-M.auto.every*.5)c.hx=c.hx+((W*(.5+.3*Math.sin(c.t*.55)))-c.hx)*Math.min(1,dt*1.5);
+ if(!c.done)c.nr=Math.max(c.nr,nrOf(c));if(c.gq>0){c.gq-=dt;if(c.gq<=0)grab(c);}
+ if(!c.done)c.her=Math.min(c.her,RULE.her*.97); /* the viewer keeps her just short of winning so every mode plays out; in the game her bar filling ends the jar */
+ if(M.starve&&!held(c).some(Boolean))c.her=Math.max(0,c.her-RULE.her*RULE.drain*dt);
+ if(c.done&&!c.dz){c.dz=1;for(const f of c.fr){f.hd=null;f.pin=0;}c.ro=c.ro.map(()=>null);}
+ for(let k=0;k<2;k++)phys(c,dt/2);merges(c);
+ for(const p of c.pops)p.t+=dt;c.pops=c.pops.filter(p=>p.t<.9);for(const p of c.herP)p.t+=dt;c.herP=c.herP.filter(p=>p.t<p.d+.6);
+ if(!silent&&M.pg)c.you=Math.round(RULE.you*M.pg(t));c.fx.tick(dt,g,lv());}
+/* ---- the HUD, as the game's top bar looks, with her own bar under it ---- */
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();}
+function hud(x){const c=C,pr=W-96,pg=Math.min(1,c.you/RULE.you);x.fillStyle='#fff3e6dd';rr(x,6,6,pr-6,48,12);x.fill();rr(x,9,9,40,40,10);x.fill();x.strokeStyle='#ff6b6b';x.lineWidth=2;rr(x,10,10,38,38,9);x.stroke();T(x,'Helix',54,18,16,'#3b2346','left',FD);
+ x.fillStyle='#3b2346';rr(x,54,26,pr-62,20,7);x.fill();x.fillStyle='#2a1a3a';rr(x,56,28,pr-66,16,5);x.fill();x.fillStyle='#e63946';rr(x,56,28,Math.max(10,(pr-66)*pg),12,5);x.fill();T(x,Math.round(c.you)+' / '+RULE.you,54+(pr-62)/2,37,15,'#fff8ec','center',FD);
+ x.fillStyle='#fff3e6dd';rr(x,W-90,6,84,48,12);x.fill();const ph=c.ph>1,gN=(ph?RULE.grab2:RULE.grab),bt=c.st>0?['Stunned '+c.st,'#7a7672']:held(c).some(Boolean)?['Drink in '+((ph?RULE.pulse2:RULE.pulse)-c.dn%(ph?RULE.pulse2:RULE.pulse)),'#3e8a20']:['Root in '+(gN-c.dn%gN),'#7a4a20'];
+ T(x,bt[0],W-48,18,14,bt[1],'center',FB,900);T(x,'Next',W-62,42,12,'#3b2346aa','center');drawFruit(x,W-28,41,11,c.nl);
+ /* her bar: her life */
+ const v=Math.min(1,c.her/RULE.her),y=58;x.fillStyle='#14201add';rr(x,54,y,pr-48,22,8);x.fill();x.fillStyle='#2c3a26';rr(x,57,y+3,pr-54,16,6);x.fill();x.fillStyle=v>.7?'#a6e454':'#6aa830';rr(x,57,y+3,Math.max(8,(pr-54)*v),16,6);x.fill();
+ T(x,'Helix '+Math.round(c.her)+' / '+RULE.her,54+(pr-48)/2,y+11,13,'#f0ffd8','center',FD);
+ for(const p of c.herP){const u=p.t/p.d;x.globalAlpha=Math.max(0,1-Math.max(0,p.t-p.d)/.6);T(x,'+'+p.v,54+(pr-48)*Math.min(1,v)-10,y+30+Math.min(1,u)*6,p.big?20:15,'#d8ff9a','center',FD);x.globalAlpha=1;}}
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),dp=Math.min(2,devicePixelRatio||1);cv.width=W*dp;cv.height=H*dp;
+function draw(){const g=geo(),c=C;x.setTransform(dp,0,0,dp,0,0);x.clearRect(0,0,W,H);x.save();zTr(x);drawBg(x,W,H,c.t,TOP);c.fx.arena(x,g);const j=c.fx.jsh();if(j){x.save();x.translate(j[0],j[1]);}
+ drawJar(x,L,R,TOP,BOT,c.t);c.fx.back(x,g);for(const f of c.fr){drawFruit(x,f.x,f.y,f.r,f.l);if(f.stone){x.fillStyle='#8a8890';for(let jj=-f.r;jj<=f.r;jj+=P){const hw=Math.sqrt(Math.max(0,f.r*f.r-jj*jj));x.fillRect(Math.round((f.x-hw)/P)*P,Math.round((f.y+jj)/P)*P,Math.round(hw*2/P)*P,P);}
+  x.fillStyle='#5a5860';x.fillRect(Math.round((f.x-f.r*.3)/P)*P,Math.round((f.y-f.r*.2)/P)*P,P*3,P);x.fillRect(Math.round((f.x+f.r*.2)/P)*P,Math.round((f.y+f.r*.3)/P)*P,P*2,P);}}
+ c.fx.front(x,g);if(j)x.restore();x.restore();
+ hud(x);x.save();zTr(x);if(!c.done){const l=c.nl;drawFruit(x,c.hx,TOP-rd(l)-6,rd(l),l);}c.fx.top(x,g);
+ for(const p of c.pops){const u=p.t/.9;x.globalAlpha=Math.max(0,1-u*1.6);x.strokeStyle='#fff';x.lineWidth=3;x.beginPath();x.arc(p.x,p.y,p.r*(1+u*1.2),0,7);x.stroke();x.globalAlpha=Math.max(0,1-Math.max(0,u-.5)*2);T(x,p.s,p.x,p.y-p.r-10-u*26,20,p.c,'center',FD);x.globalAlpha=1;}x.restore();}
+const mb=document.getElementById('modes');M=MODES[0];for(const m of MODES){const b=document.createElement('button');b.textContent=m.n;b.dataset.id=m.id;b.setAttribute('aria-pressed',m===M);mb.appendChild(b);}
+mb.onclick=e=>{const b=e.target.closest('[data-id]');if(!b)return;M=MODES.find(m=>m.id===b.dataset.id);for(const q of mb.querySelectorAll('[data-id]'))q.setAttribute('aria-pressed',q===b);reset();};
+document.getElementById('slow').onclick=e=>{SLOW^=1;e.target.setAttribute('aria-pressed',!!SLOW);};
+document.getElementById('replay').onclick=reset;
+if(typeof frIcons!=='function')window.frIcons=()=>{};if(typeof cosIcons!=='function')window.cosIcons=()=>{};
+artLoad();reset();
+/* a test hook for headless checks (no effect on the page) */
+var __hx={setMode(id){M=MODES.find(m=>m.id===id)||MODES[0];reset();},step(dt){tick(dt);if(C.t>=M.dur)reset();},draw(){draw();},F2(){},W,H,cv,get c(){return C;}};
+/* play only while the page is in view (lighter on a phone) */
+let last=0,vis=true;const now=document.getElementById('now');
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{vis=es[0].isIntersecting;},{threshold:.05}).observe(cv);
+function loop(ts){const dt=Math.min(.05,(ts-last)/1000||0)*(SLOW?.35:1);last=ts;if(vis&&!document.hidden){try{tick(dt);if(C.t>=M.dur)reset();draw();}catch(e){console.error(e);}now.textContent=M.txt(C.t);}requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+</script>
