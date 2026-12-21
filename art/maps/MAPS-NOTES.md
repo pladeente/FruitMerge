@@ -1,3 +1,5 @@
+> **In the game since v1.188:** the hooks are folded into `maps.js`, the kit is `mapkit.js`, the 30 maps of released bosses are in `mapset.js` (one `MPF.<id>` each). Change those there, these files are the originals. The new bosses' maps still wait here.
+
 # Boss maps: how they plug in (18 Dec 2026)
 
 All 34 boss maps are drawn: the 30 bosses in rogue.js (twins, fog, glut, sticky, lock, mirror, hour, swarm, rot, tax, clock, gamble, miser, ice, stone, prune, storm, thief, tide, wilt, dark, collect, slick, lid, audit, vise, vamp, melon, queen, reaper) and the four new bosses (kraken, lode, slime, bleak). Each file sets `MAPS.<id>` and replaces the current entry for that boss in maps.js.
