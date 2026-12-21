@@ -80,6 +80,7 @@ const CFG={id:'B_beat',title:'The Maestro',target:2100,rules:RULES,
   const t=[d(1),d(2)].filter(Boolean).join('. ');st.textContent=t?t+(MUS?'':'. Tap Play music.'):'No songs loaded: the fight runs silent. Pick a phase 1 song (and a phase 2 song if you have one), then Play music.';};
  const on=()=>{ac();MUS=1;mb.setAttribute('aria-pressed','true');mb.textContent='Music on';show();};
  mb.onclick=()=>{if(MUS){MUS=0;MAEM.stopAll();mb.setAttribute('aria-pressed','false');mb.textContent='Play music';show();}else{on();MAEM.load(AC).then(show);}};
+ for(const n of[1,2])document.getElementById('f'+n).onclick=()=>{ac();};
  for(const n of[1,2])document.getElementById('f'+n).onchange=e=>{const f=e.target.files[0];if(!f)return;const c=ac();f.arrayBuffer().then(ab=>MAEM.use(n,c,ab)).then(()=>{on();document.getElementById('replay').click();}).catch(()=>{st.textContent='That file would not play here. Try an MP3.';});};
  document.getElementById('nudge').oninput=e=>{MAEM.NUDGE=(+e.target.value||0)/1000;};}
 NBV.run(CFG);
