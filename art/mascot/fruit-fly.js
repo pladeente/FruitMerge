@@ -1,10 +1,11 @@
-/* Overripe mascot: the Queensland fruit fly, v2 (21 Dec 2026). Art only, nothing here touches the game yet; see fruit-fly-notes.md.
+/* Overripe mascot: the fruit fly, v2 (21 Dec 2026), bright colours (lime scheme) from the same day. Art only, nothing here touches the game yet; see fruit-fly-notes.md.
    v2 is the cute redesign (Dee: v1 looked a little creepy, and he will be shown small, like Balatro's Joker). A chibi fly:
    a big round golden head, big shiny eyes (red irises, black pupils, two white shines), rosy cheeks, ball-tipped antennae,
-   a small round body, stubby limbs with mitts and round feet, little teardrop wings. Still the real fly (Bactrocera tryoni):
-   red eyes, a rusty red-brown banded body, yellow shoulder spots and side stripes, clear wings with a brown front-edge band,
-   six legs (the front two are his hands, the middle two are little nubs, the back two his feet). Cheeky and whimsical,
-   with a top hat only in certain places.
+   a small round body, stubby limbs with mitts and round feet, little teardrop wings. Colours (Dee, 21 Dec: the game is bright
+   and fun and he should be too; he need not be a real Queensland fruit fly): a lime green head, big red-pink eyes, a teal
+   banded body with orange stripes and shoulder spots, orange limbs, clear wings with a pink front-edge band, all from the
+   game's own palette (PXP). Six legs (the front two are his hands, the middle two little nubs, the back two his feet).
+   Cheeky and whimsical, with a top hat only in certain places. FLY.setPal('sunny'|'berry'|'brown') switches scheme for comparing.
 
    How it is drawn: every pose is its own set of parameters, and every frame is built cell by cell from shaded parts
    (discs, limbs, wing blades, hat), lit from the upper left with an ordered (Bayer) dither between shades and a dark
@@ -22,19 +23,20 @@
 const W=48,H=64,OX=24,OY=58,OUT='#2a1a3a';
 const BY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],by=(i,j)=>(BY[((j&3))*4+(i&3)]+.5)/16;
 /* ramps, dark to light */
-const RP={
- bod:['#3a1610','#66281a','#923c20','#bb5a2c','#dd8448'],
- abd:['#3a1610','#66281a','#923c20','#bb5a2c','#dd8448'],
- yel:['#8a5a0e','#c98e14','#f2bd2a','#ffe27a'],
- leg:['#6a3c16','#9a6428','#c99048','#ecbe78'],
- leg2:['#4e2a10','#7a4a1e','#a46e34','#cc9a58'],
- face:['#8a5220','#bb7a34','#e0a254','#f6c983','#fde0a8'],
- iris:['#6a0c18','#a8182a','#dc3a32','#ff7048'],
- hat:['#121019','#221d2e','#37304a','#565072'],
- hb:['#8a1a28','#c42a3e','#f2505e'],
- cane:['#16121e','#2a2436','#4a4262'],
-};
-const WG=['#7fa8c2','#aed2e4','#d6ecf6','#f4fbff'],BAND=['#4a2614','#6c3a1c','#8e5428'],TEETH='#fff6e0',MOUTH='#3a0e18',TNG='#ff6b8a',TNG2='#c9405e',GL='#ffffff',PUP='#1c0810',BLUSH='#ff8a96';
+/* colour schemes (21 Dec, Dee: brighter and fun, to match the game). lime is the default; the rest are for comparing */
+const PALS={
+ lime:{bod:['#0f4a45','#1d7d74','#35c2b4','#6fe0d2','#b0f5ea'],yel:['#c25400','#fb8500','#ffb703','#ffd43b'],leg:['#b04a00','#fb8500','#ffb35c','#ffd9a3'],leg2:['#8a3a00','#d06a00','#fb8500','#ffb35c'],
+  face:['#38862a','#5fae3c','#7bc950','#b5e48c','#e2f7c8'],iris:['#7a0f2a','#c2183a','#ff4d6d','#ff8fab'],band:['#c2185b','#ff4d8d','#ff8fab']},
+ sunny:{bod:['#3a2266','#6b3fb0','#8f62d6','#b388eb','#d9c2ff'],yel:['#c2185b','#ff4d8d','#ff8fab','#ffc2d6'],leg:['#b04a00','#fb8500','#ffb35c','#ffd9a3'],leg2:['#8a3a00','#d06a00','#fb8500','#ffb35c'],
+  face:['#c97a00','#e09600','#ffc21f','#ffd43b','#fff1a0'],iris:['#7a0f2a','#c2183a','#ff4d6d','#ff8fab'],band:['#6b3fb0','#8f62d6','#b388eb']},
+ berry:{bod:['#7a0f2a','#c2183a','#e63946','#ff6b6b','#ffa3a3'],yel:['#c97a00','#e09600','#ffd43b','#fff1a0'],leg:['#5a3a9a','#8f62d6','#b388eb','#d9c2ff'],leg2:['#3a2266','#6b3fb0','#8f62d6','#b388eb'],
+  face:['#d06a7a','#ff8fab','#ffafcc','#ffd1e1','#fff0f5'],iris:['#0b4f6c','#1f7fb0','#4cc9f0','#a8ecff'],band:['#c2183a','#e63946','#ff6b6b']},
+ brown:{bod:['#3a1610','#66281a','#923c20','#bb5a2c','#dd8448'],yel:['#8a5a0e','#c98e14','#f2bd2a','#ffe27a'],leg:['#6a3c16','#9a6428','#c99048','#ecbe78'],leg2:['#4e2a10','#7a4a1e','#a46e34','#cc9a58'],
+  face:['#8a5220','#bb7a34','#e0a254','#f6c983','#fde0a8'],iris:['#6a0c18','#a8182a','#dc3a32','#ff7048'],band:['#4a2614','#6c3a1c','#8e5428']}};
+const RP={hat:['#121019','#221d2e','#37304a','#565072'],hb:['#8a1a28','#c42a3e','#f2505e'],cane:['#16121e','#2a2436','#4a4262']};
+let BAND,PALK;function setPal(k){PALK=k;const P=PALS[k];for(const n of['bod','yel','leg','leg2','face','iris'])RP[n]=P[n];RP.abd=P.bod;BAND=P.band;}
+setPal('lime');
+const WG=['#7fa8c2','#aed2e4','#d6ecf6','#f4fbff'],TEETH='#fff6e0',MOUTH='#3a0e18',TNG='#ff6b8a',TNG2='#c9405e',GL='#ffffff',PUP='#1c0810',BLUSH='#ff8a96';
 const L3=(()=>{const x=-.5,y=-.62,z=.6,n=Math.hypot(x,y,z);return[x/n,y/n,z/n];})();
 const clamp=(v,a,b)=>v<a?a:v>b?b:v,rad=d=>d*Math.PI/180;
 function rot(x,y,a){const c=Math.cos(a),s=Math.sin(a);return[x*c-y*s,x*s+y*c];}
@@ -70,7 +72,7 @@ function xf(o){const tx=o.x||0,ty=o.y||0,a=rad(o.rot||0),py=-14,s=o.flip?-1:1;
 function wing(side,th){const L=10.4,w=3.2,rx=side*3.6,ry=-11.0,a=rad(side>0?th:180-th),cx=rx+Math.cos(a)*L*.5,cy=ry+Math.sin(a)*L*.5,lead=side>0?-1:1;
  return E(cx,cy,L*.5,w,a,(nu,nv,u,v,i,j,l)=>{const vv=v*lead,wd=.55+.45*(u+1)/2;/* a teardrop: narrower at the root */
   if(Math.abs(v)>wd)return null;
-  if(vv<-.62*wd&&u>-.6)return sh(BAND,.3+.7*l,i,j);          /* the brown band along the front edge */
+  if(vv<-.62*wd&&u>-.6)return sh(BAND,.3+.7*l,i,j);          /* the band along the front edge */
   if(u>.05&&u<.55&&vv>-.25&&vv<.05)return GL;                  /* a glint */
   if(Math.abs(vv-.15)<.1&&u>-.5&&u<.75)return WG[1];           /* a vein */
   return sh(WG,.45+.55*l,i,j);});}
@@ -270,12 +272,12 @@ const A={
  caneDance:{f:['cd0','cd1','cd2','cd3','cd2','cd1'],ms:160,loop:1,hat:1,d:'Top hat: soft-shoe with a cane'},
  hatToss:{f:['hx0','hx1','hx2','hx3','hx4','hx5','hx6'],ms:[250,110,110,110,110,200,600],loop:0,hat:1,d:'Top hat: tosses it and catches it on his head'},
 };
-const cache={},bk={};
+let cache={},bk={};
 function cells(k){return cache[k]||(cache[k]=pose(F[k]));}
 function bake(k){if(bk[k])return bk[k];const g=cells(k),cv=document.createElement('canvas');cv.width=g.w;cv.height=g.h;const x=cv.getContext('2d'),im=x.createImageData(g.w,g.h);
  for(let n=0;n<g.c.length;n++){const col=g.c[n];if(!col)continue;im.data[n*4]=parseInt(col.slice(1,3),16);im.data[n*4+1]=parseInt(col.slice(3,5),16);im.data[n*4+2]=parseInt(col.slice(5,7),16);im.data[n*4+3]=255;}
  x.putImageData(im,0,0);return bk[k]=cv;}
 function draw(ctx,k,x,y,px){const c=bake(k);ctx.imageSmoothingEnabled=false;ctx.drawImage(c,Math.round(x-OX*px),Math.round(y-OY*px),W*px,H*px);}
-const FLY={cells,bake,draw,pose,A,F,FRAMES:Object.keys(F),W,H,OX,OY,ARM,LEG,MID,v:2};
+const FLY={cells,bake,draw,pose,A,F,FRAMES:Object.keys(F),W,H,OX,OY,ARM,LEG,MID,v:2,PALS,pal:()=>PALK,setPal:k=>{if(PALS[k]&&k!==PALK){setPal(k);cache={};bk={};}}};
 if(typeof module!=='undefined')module.exports=FLY;else root.FLY=FLY;
 })(typeof window!=='undefined'?window:globalThis);

@@ -25,7 +25,7 @@ button.hat{border-style:dashed}
 </style>
 <div class="wrap">
 <h1>The fruit fly</h1>
-<p class="sub">Overripe's mascot, redrawn cuter for a small sprite like Balatro's Joker: a native Queensland fruit fly who pops up on the tip card at Ripeness 1. Tap a move to play it, or compare with the old design.</p>
+<p class="sub">Overripe's mascot, a cute and bright fruit fly drawn small like Balatro's Joker, who pops up on the tip card at Ripeness 1. Tap a move to play it, try the other colours, or compare with the old design.</p>
 <canvas id="stage" aria-label="The fruit fly mascot on a tip card"></canvas>
 <p id="desc"></p>
 <p class="lbl">Everyday</p>
@@ -34,12 +34,14 @@ button.hat{border-style:dashed}
 <div class="bar" id="b2"></div>
 <p class="lbl">Top hat (only in certain places)</p>
 <div class="bar" id="b3"></div>
+<p class="lbl">Colours (lime is his colour; the rest are for comparing)</p>
+<div class="bar" id="pal"></div>
 <div class="bar"><button id="slow">Slow motion</button><button id="big">Bigger</button><button id="bgb">Cream card</button><button id="old" hidden>Show the old design</button></div>
 <h2>Every frame</h2>
 <p class="sub">All 69 frames, drawn one by one. Each is checked for a closed outline, no stray pixels and nothing cut off.</p>
 <canvas id="sheet" aria-label="Contact sheet of every frame"></canvas>
 <h2>What he is</h2>
-<p class="notes"><b>The real fly, made cute:</b> a big round golden head, big red eyes with shines, rosy cheeks and ball-tipped antennae; a small rusty red-brown banded body with the real fly's yellow shoulder spots and side stripes; little clear wings with a brown band along the front edge. He still has six legs: the front two are his hands, the middle two are little nubs that join in when he dances, the back two are stubby feet.<br><br><b>His manner:</b> cheeky and a little whimsical. He rubs his hands like a real fly when he's scheming, laughs at you, blows raspberries, and shows off with a backflip. The top hat comes out only in certain places, such as the shop or a boss win.</p>
+<p class="notes"><b>A fruit fly, made cute and bright:</b> a big round lime green head, big red-pink eyes with shines, rosy cheeks and ball-tipped antennae; a small teal banded body with orange stripes and shoulder spots; orange arms and feet; little clear wings with a pink band along the front edge. The colours come from the game's own palette. He still has six legs: the front two are his hands, the middle two are little nubs that join in when he dances, the back two are stubby feet.<br><br><b>His manner:</b> cheeky and a little whimsical. He rubs his hands like a real fly when he's scheming, laughs at you, blows raspberries, and shows off with a backflip. The top hat comes out only in certain places, such as the shop or a boss win.</p>
 </div>
 <script src="fruit-fly.js"></script>
 <script src="fruit-fly-v1.js" onerror="this.remove()"></script>
@@ -60,6 +62,7 @@ mk('b1',G1);mk('b2',G2);mk('b3',G3,'hat');
 function play(k){cur=k;fi=0;ft=0;done=false;typed=0;zx=A[k].move?-90:0;for(const b in btns)btns[b].classList.toggle('on',b===k);document.getElementById('desc').textContent=A[k].d;}
 document.getElementById('slow').onclick=e=>{slow=!slow;e.target.classList.toggle('on',slow);};
 document.getElementById('big').onclick=e=>{px=px===2?3:2;e.target.classList.toggle('on',px===3);};
+const pb=document.getElementById('pal'),PN={lime:'Lime',sunny:'Sunny',berry:'Berry',brown:'Brown (before)'};if(FLY.PALS)for(const k in FLY.PALS){const e=document.createElement('button');e.textContent=PN[k]||k;e.dataset.p=k;e.classList.toggle('on',FLY.pal()===k);e.onclick=()=>{FLY.setPal(k);for(const b of pb.children)b.classList.toggle('on',b.dataset.p===k);if(L!==FLY&&ob.onclick)ob.onclick();drawSheet();};pb.appendChild(e);}
 const ob=document.getElementById('old');if(window.FLY1){ob.hidden=false;ob.onclick=()=>{L=L===FLY?FLY1:FLY;A=L.A;ob.classList.toggle('on',L!==FLY);ob.textContent=L===FLY?'Show the old design':'Show the new design';play(cur);drawSheet();};}
 document.getElementById('bgb').onclick=e=>{cream=!cream;e.target.textContent=cream?'Cream card':'Dark card';};
 const msOf=(a,i)=>Array.isArray(a.ms)?a.ms[i]:a.ms;
