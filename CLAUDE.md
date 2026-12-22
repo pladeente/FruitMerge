@@ -17,6 +17,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [ ] **1. Balance (the user, 22 Dec).** Built on the user's go, v1.190, dev branch only: 2 more coins a jar and the new Ripeness ladder (`RULES.md` "Stakes"). Still to do: all eight levels again on v1.190 (results into `BALANCE.md`), the weak Rares and Legendaries at 100 runs with tools (then a list of buffs for the user's go), the second half of the item sweep (`BALANCE.md`). To main only when the user says.
 - [ ] **Jar picker (the user, 22 Dec):** a new way to choose jars and Ripeness, a swipe system. Wait for the user's drawing or prototype. On a phone the Ripeness row and its rules now sit below the 19 jars, out of sight.
 - [x] 22 Dec, v1.190 (dev): Save & quit on the i screen between jars (shop, map, crate, skip). Not inside a jar (the user).
+- [ ] **Boom items buff (the user, 22 Dec: fun but extremely underpowered):** 6 of 180 real runs ended holding one, none won. Cause: a Boom uses up a drop, removes fruit and pays flat points (20) that don't grow. Proposal sent (free Booms, blown-up fruit count as merges, and more), waits on the user's go.
 - [ ] **2. Duet bosses, one a window**, spec `art/bosses/README.md` (section numbers). The user picks the order and gives or confirms the mechanics first (list them, wait for the go), then wire in the art, its map from `art/maps`, and `BOSSES.md`. Release each to main only when the user says.
   - [ ] Slime Mould (1)
   - [ ] The Lodestone (2)
