@@ -137,7 +137,7 @@ What moves Ripeness 1 on the Classic Jar (`PRE`, nothing changed in the game; al
 | Big Bang + Fireworks | 3.53 | 2 | 5.07 | 10 |
 | Powder Keg | 6.53 | 53 | 6.97 | 63 |
 
-The rework took Booms from about a depth worse than an empty start to level with it. Volcano (18% to 55% wins) is now near Powder Keg. Gunpowder Tree still costs about 2 depths: its Booms destroy fruit without counting as merges.
+The rework took Booms from about a depth worse than an empty start to level with it. Volcano (18% to 55% wins) is now near Powder Keg. Gunpowder Tree still cost about 2 depths, because its Booms destroyed fruit without counting as merges. With them counting (added the same day, 100 runs): 5.05 depths, 9% wins, depth 1 losses 25% to 1%.
 
 **Bot fault found 22 Dec, fixed the same day (`rbot.js`):** every setup that starts with an Orchard item put it in a charm slot instead of the Orchard. The item worked, but the run had one charm slot fewer, and a start with both halves of an Orchard fusion got stuck at the first crate that offered it (depth 1, `orch2` rows). So **every Orchard item row measured before this (15 Dec sweep, 22 Dec first half, the weak list's Séance, Kintsugi, Triple Yolk, Mimic and Gunpowder Tree, and `res-2026-12-22-partners.json`) reads too low**. The overnight sweep of 22 Dec replaces them. Charm, tool, jar and Ripeness rows are not affected.
 

@@ -192,7 +192,7 @@ const CH={
  fpock:{n:'Frost Pocket',r:0,c:4,o:1,rv:'Every 10th fruit you drop is a rock.',d:'Every 10th fruit you drop freezes where it lands for 3 seconds.'},
  wsock:{n:'Wind Sock',r:0,c:4,o:1,req:'sling',rv:'Thrown fruit fly 25% less far.',d:'Thrown fruit fly 25% further.'},
  vine:{n:'Grafting Vine',r:1,c:6,o:1,rv:'Every 12th fruit is a rock.',d:'Every 12th fruit is a Wildcard: it merges with a fruit of any size and makes one size up from the bigger, for half the points.'},
- gtree:{n:'Gunpowder Tree',r:1,c:6,o:1,rv:'Every 7th fruit is a rock.',d:'Every 7th fruit is a Boom fruit that blows up the fruit next to it.'},
+ gtree:{n:'Gunpowder Tree',r:1,c:6,o:1,rv:'Every 7th fruit is a rock.',d:'Every 7th fruit is a Boom fruit. Every fruit it blows up counts as a merge.'},
  treat:{n:'Treat Tree',r:1,c:6,o:1,req:EAT,rv:'Every 8th fruit is a rock.',d:'Every 8th fruit is a Treat. Your pets eat Treats first, and every Treat eaten gives that pet 1 XP towards its next level.'},
  dblos:{n:'Double Blossom',r:1,c:6,o:1,rv:'Every 10th fruit you drop is a rock.',d:'Every 10th fruit you drop comes with a free copy beside it.'},
  sbush:{n:'Spark Bush',r:1,c:6,o:1,rv:'Every 8th fruit is a rock.',d:'Every 8th fruit is Charged: when it merges, every tool gets +1 charge.'},
