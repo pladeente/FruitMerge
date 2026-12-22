@@ -14,8 +14,7 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
 - [ ] **1. Balance (the user, 22 Dec).** Done, v1.190, on main: 2 more coins a jar and the new Ripeness ladder (`RULES.md` "Stakes"). All eight levels run again on it: good. Still to do: a list of item buffs for the user's go (weak list and partner items measured: Séance, Kintsugi, Triple Yolk, Mimic and The Splice add nothing to their partner). **Tonight, 22 Dec 11pm to 23 Dec 8am Sydney (the user):** all 352 items on the newest dev commit, `tools/bot/night.py`, scheduled in this session, replaces the second half of the item sweep (`BALANCE.md`). To main only when the user says.
-- [x] 23 Dec, v1.193, dev branch only: the fruit skins from `claude/overripe-art-pack`: seven redrawn, the new Watermelon, four new ones locked with no award yet (`SOON`, `ARCH.md` "Looks").
-- [ ] **The rest of the art pack** (`claude/overripe-art-pack`, notes in each `art/` folder; art only, not wired in, the user picks the unlocks): awards for the four new skins (Fresh Cut, Sweet Tooth, Low Tide, Rogues' Gallery), new looks for 12 Legendary titles (ready, needs a go), 12 backgrounds, 12 players, 31 profile pictures, 9 frames.
+- [x] 23 Dec, v1.193, on main: seven fruit skins redrawn, the new Watermelon, four new skins locked with no award yet (`SOON`, `ARCH.md` "Looks"), animated looks for 12 Legendary titles (`TTX` in `social.js`).
 - [x] 22 Dec, v1.190, on main: the Boom items buff, old against new measured (`BALANCE.md`): good, not too strong; Gunpowder Tree's Booms count as merges too.
 - [x] 22 Dec, v1.191, on main: the new leaderboard from the user's drawing (`ARCH.md` "Leaderboard screen").
 - [x] 22 Dec, v1.192, on main: the new game over screens from the user's drawing, stats one by one against your records (`ARCH.md` "Game over"). Also fixes The Miser missing from his own map (since v1.189.1).
@@ -37,13 +36,20 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [ ] Anansi, the new Collector (13)
   - [ ] Helix (14)
   - [ ] The Chef (15)
-- [ ] **3. The rest of the Duet branch:** Dee's mechanic ideas (list first), jar backgrounds, the fruit fly mascot, social frames and emoji.
-- [ ] **4. Items** ("Items after that" in "Now").
+- [ ] **3. The new unlockables, after the balance tests and the Duet bosses (the user, 23 Dec).** Drawn, not wired in, on `claude/overripe-art-pack` (never merge it whole). Each folder's notes have the ids, wiring steps and unlock ideas. The user picks the award for each first: list them, wait for the go. A look can also go in locked with no award through `SOON`.
+  - [ ] Awards for the four skins already in the game: Fresh Cut, Sweet Tooth, Low Tide, Rogues' Gallery (`art/fruit-skins/NOTES.md`)
+  - [ ] 12 backgrounds (`art/backgrounds/NEW-BACKGROUNDS-NOTES.md`)
+  - [ ] 12 map players (`art/players/NOTES.md`)
+  - [ ] 31 profile pictures, 19 of them for a Ripeness 8 win with each jar, and 9 frames (`art/profile/NOTES.md`)
+  - [ ] The Hardcore set: picture, frame and the new title Bare Bones (same notes; its look `tx-hbb` is in `art/profile/titles.css`)
+  - [ ] Icons for 14 Duet bosses (`art/icons`): use them with task 2
+- [ ] **4. The rest of the Duet branch:** Dee's mechanic ideas (list first), jar backgrounds, the fruit fly mascot, social frames and emoji.
+- [ ] **5. Items** ("Items after that" in "Now").
 - [x] 22 Dec: the user published `database.rules.json` (the `feedback` block), so the feedback form can send. Not tried against the live database.
 
 ## Now
 
-- **Branch:** `claude/nifty-brown-ojoa6f` is at v1.193 (fruit skins, not on main); main is v1.192.1 (game over screens, the user to judge). v1.190 (2 more coins a jar, the new Ripeness ladder, stronger Boom items) and v1.191 (the leaderboard), both on main too, the user to judge. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6` and `claude/overripe-icons-wxwmxn`, and is not on main (Pages would publish the unreleased bosses): never merge those branches whole, take only the game and doc files, until the user says the art goes too. Merge the art into the dev branch before a Duet boss.
+- **Branch:** `claude/nifty-brown-ojoa6f` is level with main at v1.193 (fruit skins and title looks, the user to judge) apart from sweep results. v1.190 (2 more coins a jar, the new Ripeness ladder, stronger Boom items) and v1.191 (the leaderboard), both on main too, the user to judge. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6` and `claude/overripe-icons-wxwmxn`, and is not on main (Pages would publish the unreleased bosses): never merge those branches whole, take only the game and doc files, until the user says the art goes too. Merge the art into the dev branch before a Duet boss.
 - **v1.188 (22 Dec, merged; the user to judge):** the 30 boss maps from the Duet branch are in the game (`mapkit.js`, `mapset.js`, `ART.md` "The depth map"). The new bosses' maps (Kraken, Lodestone, Slime Mould, Bleak Night, Masks, Maestro, Weaver, Grandmaster, Portrait, Skywhale, Helix, Anansi for the Collector) stay in `art/maps` until each boss is in.
 - **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. The user published `database.rules.json` on 22 Dec.
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
