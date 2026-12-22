@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overripe skins, redrawn</title>
+<meta name="claude:search" content="A before and after preview of the seven pixel-art fruit skins in the fruit-merge game Overripe: Silverware, Mutant, Solid Gold, Past It, Black and White, Eden and Spectral. Pick a skin to see it in the jar as it is now or redrawn, compare each row at game size, and look at all 77 fruit enlarged beside the current ones. Green melon stripes and dark purple game panels.">
+<link rel="stylesheet" href="../../font.css">
+<style>
+:root{color-scheme:dark;--bg:#6fc24a;--st:#5fb23c;--p:#2f1f47;--p2:#241735;--p3:#40305a;--ed:#5a4080;--ink:#fff6e6;--mut:#cdbfe6;--teal:#35c4b2;--gold:#f7b942;--cream:#fff3e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:repeating-linear-gradient(97deg,var(--bg) 0 46px,var(--st) 46px 78px);color:var(--ink);font:21px/1.35 'Jersey 15','Trebuchet MS',sans-serif;overflow-x:clip;padding:clamp(12px,2.5vw,32px)}
+main{max-width:1240px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(16px,2.5vw,28px)}
+section{background:var(--p);border:4px solid var(--ed);box-shadow:0 6px 0 #17301099;padding:clamp(14px,2.4vw,28px)}
+h1{font-weight:400;font-size:clamp(38px,6vw,56px);line-height:1;margin:0 0 8px}
+h2{font-weight:400;font-size:clamp(32px,4.4vw,42px);line-height:1;margin:0 0 6px;color:var(--gold)}
+h3{font-weight:400;font-size:24px;line-height:1.1;margin:0}
+p{margin:0 0 14px;max-width:62ch}
+.mut{color:var(--mut)}
+#play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(16px,3vw,40px);align-items:center}
+#jar{width:100%;display:block;border:4px solid var(--ed);background:var(--cream)}
+.pick{display:grid;gap:10px;margin-top:18px}
+button{font:inherit;color:var(--ink);background:var(--p3);border:3px solid var(--ed);min-height:60px;padding:6px 12px;display:flex;align-items:center;gap:14px;text-align:start;cursor:pointer}
+button canvas{flex:none;background:var(--cream)}
+button[aria-pressed=true]{background:#1d5a55;border-color:var(--teal)}
+button:hover{border-color:var(--gold)}
+button:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
+.rows{overflow-x:auto;background:var(--cream);margin:12px 0 18px;color:#4a3a2a;border:4px solid var(--ed)}
+.rows div{display:flex;align-items:flex-end;gap:0;width:max-content;padding:8px 12px}
+.rows div+div{border-top:3px dashed #e6cfae}
+.rows b{font-weight:400;position:sticky;left:12px;align-self:flex-start;margin-inline-end:-90px;width:90px;z-index:1}
+canvas{image-rendering:pixelated}
+.big{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+figure{margin:0;background:var(--p2);border:3px solid var(--ed);padding:10px;display:flex;flex-direction:column;gap:8px}
+figure .pic{background:var(--cream);display:flex;justify-content:center;align-items:center;position:relative;padding:10px 10px 10px}
+figure .pic canvas:first-child{width:100%;max-width:300px;height:auto}
+figure .was{position:absolute;left:6px;bottom:6px}
+figcaption{line-height:1.15}
+figcaption span{color:var(--mut);display:block}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.duo .pic canvas:first-child{width:100%;max-width:420px;height:auto}.hint{display:none}
+.duo figcaption{font-size:24px}
+ul{margin:0;padding-inline-start:1.1em;max-width:66ch}li{margin-bottom:4px}
+@media(max-width:760px){#play{display:flex;flex-direction:column;align-items:stretch}#play>div{display:contents}#jar{max-width:360px;margin:0 auto;order:1}.pick{order:2;margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}.pick .mut{display:none}button{min-height:56px;padding:4px 8px;gap:10px}.hint{display:block;color:var(--mut);margin:0 0 8px}.big{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tog{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.tog button{justify-content:center}
+.two{display:grid;grid-template-columns:1fr 1fr;background:var(--cream)}
+.two canvas{width:100%;height:auto;display:block;padding:8px}.two canvas:first-child{border-right:3px dashed #e6cfae}
+.big{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+@media(max-width:760px){.tog{order:2;margin:0}.pick{order:3!important}}
+#skins{display:grid;gap:clamp(16px,2.5vw,28px)}
+</style>
+</head>
+<body>
+<main>
+<section id="play">
+<div>
+<h1>Seven skins, redrawn</h1>
+<p>The skins in the game now are your sprites with the colours swapped. Here all 11 fruit are drawn for each one, with your faces, tilts and outlines, and your new watermelon.</p>
+<div class="pick" id="pick"></div>
+<div class="tog"><button id="t0" aria-pressed="false">In the game now</button><button id="t1" aria-pressed="true">Redrawn</button></div>
+</div>
+<canvas id="jar" width="824" height="1280" role="img" aria-label="A jar of fruit in the chosen skin"></canvas>
+</section>
+<div id="skins"></div>
+</main>
+<script>
+{
+const AR=[12,16,20,24,28,34,38,44,46,52,60],RAD=[.047,.062,.079,.097,.117,.138,.158,.18,.19,.215,.25],FIT=[1.12,1.08,1.04,1.04,1.04,1.03,1.04,1.03,1.02,1.02,1.02];
+const FN=['Cherry','Strawberry','Grape','Lemon','Orange','Apple','Pear','Pineapple','Peach','Rockmelon','Watermelon'];
+const PILE=[[10,114,524,92,-0.06],[9,247,416.3,79.1,-0.5],[8,320.1,546.1,69.9,-0.1],[7,323.8,292.9,66.2,-0.04],[6,206.1,252.7,58.1,-0.24],[5,72.8,387.4,50.8,0.23],[4,152.9,338.7,43.1,-0.13],[3,354.3,195.7,35.7,0.36],[2,121.4,273.9,29.1,-0.46],[1,44.8,319.3,22.8,0.26],[0,276,224.4,17.3,0.06],[2,150,185.9,29.1,-0.29],[0,134.3,229.5,17.3,0.33],[3,57.7,262.3,35.7,-0.34],[1,256.5,189.4,22.8,0.23],[0,39.3,212.6,17.3,-0.13]];
+const SK=[
+ {k:'silver',n:'Silverware',d:'The good drawer',t:'Each fruit is a piece of silver, made a different way, with its face engraved.',c:['A polished bead','A sugar caster, pierced where the seeds were','Hammered','A fluted dish','A tea ball','Polished like a mirror','Tarnished, with one wipe of polish','Cut into little pyramids','A locket with an engraved flower','Woven, like a bread basket','The best platter, with a beaded rim']},
+ {k:'mutant',n:'Mutant',d:'Something in the water',t:'Still green, but each one has gone wrong in its own way.',c:['A third eye','Its seeds have opened into eyes','Boils and little teeth','Sweating acid','Split and sewn back up','A tentacle where the stalk was','Four tired eyes','A crown of tentacles','It has grown a brain','Crocodile skin','Slime for stripes, and an extra eye']},
+ {k:'gold',n:'Solid Gold',d:'The treasure room',t:'Each fruit is a different kind of gold, with a few stones set in.',c:['A nugget','Diamonds for seeds','Gold beads and a purple stone','A coin with its own face on it','A gold sun','The golden apple','A chocolate coin, half unwrapped','A temple idol','Pearls and ruby lips','Stacked gold bars','Set with emeralds']},
+ {k:'rot',n:'Past It',d:'The back of the fruit bowl',t:'Each fruit has gone off the way that fruit really does.',c:['Shrivelled','Growing grey fur','A raisin','Green mould','Blue mould down one side','A bruise and a worm','Brown spots and a fly','Weeping, with a dead crown','Brown rot','Cracked, with black spots','Split a week ago']},
+ {k:'mono',n:'Black and White',d:'The silent picture',t:'Ink and hatching like an old cartoon, with every fruit cast in a part.',c:['The sweetheart','A bow in her hair','The big laugh','The villain, with a monocle','The funny one, in round glasses','Light through a blind','The tragic one','The opera singer','The flapper','The gangster','The star of the show']},
+ {k:'eden',n:'Eden',d:'Left alone in the garden',t:'Each fruit keeps its own colours, and a different plant has grown over it.',c:['One blossom','In flower and in fruit','On the vine','Lemon blossom','Orange blossom and a bee','The snake','Moss and mushrooms','Orchids and ferns','A branch of peach blossom','Ivy and a snail','Morning glories and a butterfly']},
+ {k:'spec',n:'Spectral',d:'You can see right through them',t:'See-through ghosts with ragged hems, lit up from inside. Their seeds and stones show.',c:['A little ghost light','Stars for seeds','Small lights drifting up','Its segments show','Glowing like a lantern','The core shows','Dragging a chain','Cold fire for a crown','The stone, still warm','A web and its seeds','Smoke for stripes']}
+];
+const $=i=>document.getElementById(i),load=s=>new Promise((r,x)=>{const i=new Image();i.onload=()=>r(i);i.onerror=x;i.src=s;});
+const off=l=>AR.slice(0,l).reduce((a,b)=>a+b,0);
+const el=(t,p,txt)=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;p.append(e);return e;};
+const cut=(im,l,k)=>{const c=document.createElement('canvas');c.width=c.height=AR[l];c.getContext('2d').drawImage(im,off(l),0,AR[l],AR[l],0,0,AR[l],AR[l]);if(k)c.style.width=c.style.height=k+'px';c.setAttribute('aria-hidden','true');return c;};
+const big=im=>AR.map((w,l)=>{const c=document.createElement('canvas');c.width=c.height=w*8;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(im,off(l),0,w,w,0,0,w*8,w*8);return c;});
+/* true size: the radius the game gives each fruit in a jar 376 px wide, as on a 412 px phone (a tenth smaller on a wide screen, so the whole row fits) */
+const row=(p,name,im)=>{const d=el('div',p);el('b',d,name);for(let l=0;l<11;l++)d.append(cut(im,l,2*RAD[l]*(innerWidth<760?376:340)*FIT[l]));};
+(async()=>{
+ const[jar,...ims]=await Promise.all([load('jar.png'),...SK.flatMap(s=>[load('now/'+s.k+'.png'),load('fruits-'+s.k+'.png')])]),B=ims.map(big);
+ let sel=5,nw=1;
+ const show=()=>{const c=$('jar').getContext('2d');c.setTransform(2,0,0,2,0,0);c.imageSmoothingEnabled=false;c.drawImage(jar,0,0,412,640);for(const[l,x,y,r,a]of PILE){const q=r*FIT[l];c.save();c.translate(x,y);c.rotate(a);c.drawImage(B[sel*2+nw][l],-q,-q,q*2,q*2);c.restore();}
+  [...$('pick').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===sel));$('t0').setAttribute('aria-pressed',!nw);$('t1').setAttribute('aria-pressed',!!nw);};
+ SK.forEach((s,i)=>{const b=el('button',$('pick'));b.id='pick-'+s.k;b.append(cut(ims[i*2+1],5,46));const t=el('span',b);el('h3',t,s.n);el('span',t,s.d).className='mut';b.onclick=()=>{sel=i;show();};});
+ $('t0').onclick=()=>{nw=0;show();};$('t1').onclick=()=>{nw=1;show();};show();
+ SK.forEach((s,i)=>{const e=el('section',$('skins'));e.id=s.k;el('h2',e,s.n);el('p',e,s.t);
+  el('p',e,'Swipe the rows to see the bigger fruit.').className='hint';const r=el('div',e);r.className='rows';r.tabIndex=0;r.setAttribute('role','region');r.setAttribute('aria-label',s.n+' now and redrawn, at game size');row(r,'Now',ims[i*2]);row(r,'Redrawn',ims[i*2+1]);
+  const g=el('div',e);g.className='big';for(let l=0;l<11;l++){const f=el('figure',g),p=el('div',f);p.className='two';p.append(cut(ims[i*2],l),cut(ims[i*2+1],l));const c=el('figcaption',f,FN[l]);el('span',c,s.c[l]);}});
+})().catch(()=>{el('p',document.querySelector('main'),'The pictures did not load. Reload the page to try again.');});
+}
+</script>
+</body>
+</html>
