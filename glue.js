@@ -16,7 +16,7 @@ $('#lbB').onclick=()=>{if(G.state==='over'&&G.pending!=null)return;snd('ui');if(
 /* volume: a mute button, a slider and the number, in Options and on the pause screen. volUi updates the one on screen in place */
 function volB(){const n=Math.round(VOL*100);return `<div class="vol"><button class="ib" data-a="mute" aria-label="Mute" aria-pressed="${!VOL}">${ic(VOL?'snd_on':'snd_off')}</button><input type="range" id="volR" min="0" max="100" step="5" value="${n}" style="--p:${n}%" aria-label="Volume"><b id="volN">${n}</b></div>`}
 function setVol(v){VOL=v;sndOn=v>0;if(v)G.pv=v;store.set('vol',v);if(master)master.gain.value=.55*v;}
-function volUi(){const r=$('#volR');if(!r)return;const n=Math.round(VOL*100),b=r.parentNode.querySelector('.ib');r.value=n;r.style.setProperty('--p',n+'%');$('#volN').textContent=n;b.innerHTML=ic(VOL?'snd_on':'snd_off');b.setAttribute('aria-pressed',!VOL);}
+function volUi(){const r=$('#volR');if(!r)return;const n=Math.round(VOL*100),b=r.parentNode.querySelector('.ib');r.value=n;r.style.setProperty('--p',n+'%');$('#volN').textContent=n;{const q=$('#volQ');if(q)q.textContent=n;}b.innerHTML=ic(VOL?'snd_on':'snd_off');b.setAttribute('aria-pressed',!VOL);}
 ui.addEventListener('input',e=>{if(e.target.id==='volR'){setVol(e.target.value/100);volUi();}});ui.addEventListener('change',e=>{if(e.target.id==='volR')snd('merge',4,0);});
 /* Run info straight from the jar (the i button, or a tap on the header): G.inf makes closing it go back to the jar, not to the pause screen */
 function infoGo(){iGo('ri');}

@@ -20,6 +20,12 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [x] 22 Dec, v1.192, on main: the new game over screens from the user's drawing, stats one by one against your records (`ARCH.md` "Game over"). Also fixes The Miser missing from his own map (since v1.189.1).
 - [x] 23 Dec, v1.192.1, on main: titles left of the name and the same size on the boards (above only where both do not fit).
 - [x] 23 Dec: the user published `database.rules.json` (titles up to 24 letters).
+- [ ] **1b. New menus (the user, 23 Dec, sketch "UI: Skins")**, in the leaderboard's style (tabs on the right edge, drop-down sort, scroll track):
+  - [ ] Looks becomes Skins: new icon, search, sort, tabs with icons, cards coloured by rarity with how it is unlocked and "x% of players own this", Wear becomes Equip, a flashing New on the menu and the screen
+  - [ ] Options and Run info in the same design (Run info: no long scroll)
+  - [ ] Almanac: "Most used" is wrong, sort as a drop-down
+  - [ ] The i button: drafts first, the user picks (hard to see for new players, too close to the tools)
+  - [ ] PC and Steam: the plan (`docs/pc-steam-plan.md`), then the user's go
 - [ ] **2. Duet bosses, one a window**, spec `art/bosses/README.md` (section numbers). Each needs its own 12x12 icon when it is wired in (`docs/icon-audit.md`). The user picks the order and gives or confirms the mechanics first (list them, wait for the go), then wire in the art, its map from `art/maps`, and `BOSSES.md`. Release each to main only when the user says.
   - [ ] Slime Mould (1)
   - [ ] The Lodestone (2)
