@@ -180,10 +180,28 @@ function rgNew(){if(G.state!=='menu'||RUN)menu();G.mode='rogue';store.set('mode'
 const rgIntro=()=>menu(); /* the hub is gone: anything that went back to it goes to the menu */
 const tuN=()=>{const S=(PF.d||PF.load()).stats;return !S.tut&&!S.runs;}; /* the tutorial callout: never played it, never started a run */
 /* new run: pick a starting jar and a stake */
-/* jar pictures (v1.190): JAN = the jars that have an animation, a strip jar-<id>.png of 32x32 frames (tools/jar-gif.py makes both from Duet's GIF) and each frame's ms. A jar without one shows its icon. janCss writes one stepped animation a jar */
-const JAN={jester:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,220,160,110,110,110,110,110,110,110,110,200,110,140]};
-function janCss(){if($('#jancss'))return;const st=document.createElement('style');st.id='jancss';st.textContent=Object.entries(JAN).map(([id,D])=>{const T=D.reduce((a,b)=>a+b,0);let t=0;return `@keyframes jan-${id}{${D.map((d,i)=>{const p=(t/T*100).toFixed(3);t+=d;return `${p}%{background-position:${-i}em 0}`;}).join('')}100%{background-position:0 0}}.jan-${id}{background-image:url(jar-${id}.png);background-size:${D.length}em 1em;animation:jan-${id} ${T}ms step-end infinite}`;}).join('');document.head.appendChild(st);}
-const jarPic=id=>JAN[id]?(janCss(),`<i class="jan jan-${id}"></i>`):`<i class="jan jas">${ic('jar_'+id)}</i>`;
+/* jar pictures (v1.190): Duet's animations, one sheet jaranim.png (a row a jar, in this order, 32x32 cells; tools/jar-gif.py makes it from the GIFs and prints these lines). JAN = each frame's ms. janCss writes one stepped animation a jar. A jar without a line shows its icon */
+const JAN={classic:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
+ kit:[220,110,220,110,220,110,110,110,110,110,110,110,110],
+ bare:[110,110,110,110,110,110,110,220,110,110,110,110,110,110,110],
+ see:[330,110,110,110,110,110,330,110,110,110,110,110],
+ clock:[220,220,220,220,220,220,220,110,110],
+ giant:[110,110,110,220,110,110,110,660,110,110],
+ moon:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
+ hour:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
+ green:[220,110,110,110,110,110,110,110,220,110,110,110,110,110],
+ kennel:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
+ quarry:[110,110,110,220,110,110,110,110,110,110,110,110,110,110,110],
+ jester:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,220,160,110,110,110,110,110,110,110,110,200,110,140],
+ relay:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
+ market:[110,110,110,110,110,110,110,110,110,110,110,110,110,330],
+ graft:[220,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
+ terra:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
+ hard:[110,110,110,110,220,110,110,110,110,110,110,110,110,110,110],
+ rand:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
+ blend:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110]};
+function janCss(){if($('#jancss'))return;const st=document.createElement('style'),K=Object.keys(JAN);st.id='jancss';st.textContent=`.jan{background-image:url(jaranim.png);background-size:28em ${K.length}em}`+K.map((id,n)=>{const D=JAN[id],T=D.reduce((a,b)=>a+b,0);let t=0;return `@keyframes jan-${id}{${D.map((d,i)=>{const p=(t/T*100).toFixed(3);t+=d;return `${p}%{background-position:${-i}em ${-n}em}`;}).join('')}100%{background-position:0 ${-n}em}}.jan-${id}{background-position:0 ${-n}em;animation:jan-${id} ${T}ms step-end infinite}`;}).join('');document.head.appendChild(st);}
+const jarPic=id=>JAN[id]?(janCss(),`<i class="jan jan-${id}"></i>`):`<i class="jas">${ic('jar_'+id)}</i>`;
 /* New run, the Your run tab since v1.190 (the user's drawing): two columns of big jar tiles with the title over the picture (.nrg scrolls, the .nra arrows show with a mouse), and a fixed panel (.nrp): the picked jar, and its Ripeness on up and down arrows with a banana that ripens from 1 to 8 (ripe.png: 6 frames across, 8 rows, 34x24 cells) */
 /* New run (v1.54): three tabs (G.suT): Your run (a 4-column jar grid since v1.55.4, the picked jar's panel, a Ripeness stepper, Start run fixed at the bottom), Daily run (dlyTab) and Profile (profH, signed in). A locked jar is a dark shape; tapping it opens a card with the award (rjlk). pips(best) = 8 squares in the Ripeness colours, filled up to the best Ripeness won */
 const pips=b=>`<span class="pips">${RPC.map((c,i)=>`<i${i<(b||0)?` style="background:${c}"`:''}></i>`).join('')}</span>`,rpPill=k=>`<b class="rpp" style="background:${RPC[k-1]}${k>=6?';color:#fff2d8':''}">Ripeness ${k}</b>`;
