@@ -84,6 +84,17 @@ What moves Ripeness 1 on the Classic Jar (`PRE`, nothing changed in the game):
 
 2 more coins a jar is worth as much as targets 20% lower. Not measured above Ripeness 1.
 
+## Research against Balatro (22 Dec, another session, shared by the user)
+
+Nothing in it is approved. Checked against the raw item results here: the medians hold. What it adds:
+
+- **Rarity odds are fine:** a given Rare is offered about 0.10 times a run, 0.09 in Balatro. Leave the offers alone.
+- **Weak items at the bottom of each tier:** 10 of 22 Rares (Mimic, Gobbler, Kintsugi, Hall Pass, Brinkmanship, Hat Trick, Tiki Bar, Dynamo, Triple Yolk, Séance) and 6 of 11 Legendaries sit below the median Common. **But Passerby, Supernova, Limelight and Golden Rain are active charms, and that sweep never used them,** so only Phoenix and The Splice are really measured. Re-run all 16 at 100 runs with tools on before proposing buffs.
+- **Ripeness is front-loaded:** a flat +25% and 3 fewer drops kill runs on depth 1 and barely touch a strong build (60 to 88% wins at Ripeness 2 to 7, 25% at 8). Balatro's harder stakes climb instead.
+- **Ladder to test:** 3 = targets climb to x1.5 at depth 8, 4 = 30% of shop charms can not be sold, 5 = 2 fewer drops, 7 = targets climb to x2.5, the rest as now. No +1 shop cost, no lost charm slot. The bot never sells, so it can not measure level 4.
+- Test every ladder with a normal and a strong start (`hunter`, `gfin`): a normal start can not tell 5 to 8 apart.
+- Its suggested tier medians: Common 4.2, Uncommon 4.6, Rare 5.1, Fusion I 5.5, Legendary 6.0.
+
 ## Item sweep (15 Dec, v1.174.2 code plus the v1.175 work in progress, which changed no measured item's rule; 333 setups, 20 runs each, 6660 runs, no errors)
 
 Each setup starts a whole run holding one item (no pets bought, so a pet start is the only pet). Score = depth reached (8 = final boss, a jar is a third), wins = runs that beat the final boss. Baseline (no item): **4.57** (±0.41), 0 wins of 20. Noise: ±0.3 to 0.5 at 20 runs, so gaps under about 0.6 are not real. The baseline beats most single Commons because a weak start item takes a slot the bot would fill with a better shop pick: compare items with each other, not with the baseline.
