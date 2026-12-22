@@ -122,6 +122,36 @@ What moves Ripeness 1 on the Classic Jar (`PRE`, nothing changed in the game; al
 
 **Applied in v1.190 (the user's go, 22 Dec, dev branch):** 2 more coins a jar and the new ladder, with charms that can't be sold at Ripeness 4 (the bot never sells, so it can't measure that one). Depth targets themselves (`RSC`) left alone. All eight levels are being run again on it, 100 runs a row.
 
+**The weak list again, tools and active charms on** (v1.189, Ripeness 1, no pet, 100 runs a row, `res-2026-12-22-weak-rares.json`):
+
+| Starts with | Mean depth | ± | Wins % |
+|---|---|---|---|
+| Passerby | 6.62 | 0.15 | 29 |
+| Golden Rain | 6.62 | 0.20 | 45 |
+| Limelight | 6.13 | 0.16 | 19 |
+| Supernova | 6.00 | 0.19 | 21 |
+| Chameleon Plum + Mimic | 4.45 | 0.15 | 1 |
+| Tiki Bar | 4.36 | 0.18 | 1 |
+| Dynamo | 4.16 | 0.18 | 3 |
+| Nothing | 4.14 | 0.19 | 2 |
+| Gobbler | 4.10 | 0.16 | 1 |
+| Phoenix | 4.05 | 0.20 | 5 |
+| Hat Trick | 4.03 | 0.19 | 1 |
+| Brinkmanship | 3.89 | 0.18 | 1 |
+| Hall Pass | 3.85 | 0.17 | 0 |
+| The Splice | 3.79 | 0.18 | 1 |
+| Glasshouse Graft + Kintsugi | 3.73 | 0.15 | 0 |
+| Twin Stem + Triple Yolk | 3.66 | 0.14 | 0 |
+| Fireworks + Chain Blast | 3.26 | 0.12 | 0 |
+| Fireworks | 3.10 | 0.14 | 0 |
+| Haunted Orchard + Séance | 3.09 | 0.16 | 0 |
+| Gunpowder Tree | 2.47 | 0.17 | 0 |
+| Fireworks + Bloom Bomb | 2.12 | 0.15 | 0 |
+
+- Golden Rain, Passerby, Limelight and Supernova are strong once used (19 to 45% wins): no buff.
+- The bot can't judge Gobbler (it never sells), Hall Pass (never skips), Brinkmanship (doesn't stay over the line on purpose), the Boom items (it can't aim a Boom fruit, `DESIGN.md`) or The Splice alone (it needs Orchard variants).
+- Rows with two items include the partner's own effect. The partners alone are being measured before any buff.
+
 ## Research against Balatro (22 Dec, another session, shared by the user)
 
 Nothing in it is approved. Checked against the raw item results here: the medians hold. What it adds:
