@@ -1000,13 +1000,13 @@ for(const n of ['fusable','upOk','miss'])((f)=>{RG[n]=function(R){return RG.at(R
 
 /* ---------- looks: cosmetics worn from Options, opened by awards (LOCK keys jk.id, bg.id, fs.id, ss.id). They change nothing about play ----------
    jk = jar skins: f frame, i inside, e edge line, k pattern. bg = backgrounds: c colours top to bottom, k pattern.
-   fs = fruit skins: r = colour ramp, dark to light, every fruit is recoloured through it by brightness. ss = sound sets (the merge sound, in SFX.merge).
+   fs = fruit skins (v1.193): each its own strip of 11 drawn fruit, skins/<id>.png, laid out like fruits.png; k = moving effects over the jar (skinFx); gold's r is the ramp goldSpr gives gold fruit in play. ss = sound sets (the merge sound, in SFX.merge).
    a = animated: the looks from the hardest awards (Ripeness 4 and 8, the full Almanac, the depth 12 boss, 10 wins, a boss with no charms) move.
    Drawn by drawJar, drawBg and skinBuild in index.html. */
 const COS={
  jk:{gum:{n:'Gum Tree',f:'#d8cdb6',i:'#f6f2ea',e:'#4c7a62',k:'trim'},spec:{n:'Specimen Jar',f:'#6fa58a',i:'#eaf6e4',e:'#2f6b4a',k:'dots'},piggy:{n:'Pink Ceramic',f:'#ff9db5',i:'#fff1f5',e:'#d8607f',k:'dots'},tall:{n:'Deep Glass',f:'#3d5a80',i:'#eaf3ff',e:'#22395a',k:'shine'},wide:{n:'Velvet',f:'#6b3fb0',i:'#f6efff',e:'#f4bb4a',k:'trim'},kit:{n:'Steel',f:'#aab2bb',i:'#f3f5f7',e:'#5f6770',k:'dots'},bare:{n:'Planks',f:'#a9713a',i:'#fff6e8',e:'#6e4420',k:'planks'},gold:{n:'Golden',f:'#ffd43b',i:'#fffbe6',e:'#e09600',k:'spark',a:1},melon:{n:'Melon Rind',f:'#7fcf4e',i:'#fff0f0',e:'#24711c',k:'stripe',a:1},crystal:{n:'Crystal',f:'#bfefff',i:'#f7fdff',e:'#4cc9f0',k:'prism',a:1},oni:{n:'Oni',f:'#b3262b',i:'#fbf3e4',e:'#2a1416',k:'oni',a:1},cobble:{n:'Cobblestone',f:'#a19ca9',i:'#f4f2f6',e:'#4e4958',k:'cobble'},gild:{n:'Gilded',f:'#d9a536',i:'#fffbea',e:'#5c3d0e',k:'gild',a:1},void:{n:'Event Horizon',f:'#0a0612',i:'#1c1230',e:'#2a1048',k:'void',a:1},mono:{n:'Monolith',f:'#8f889b',i:'#efece4',e:'#3b3542',k:'mono'}},
  bg:{dawn:{n:'Daybreak',c:['#ffb38a','#fff0c2'],k:'cloud'},canopy:{n:'Rainforest Canopy',c:['#0e3322','#1c5c34','#2f7a3a'],k:'canopy',a:1},throne:{n:'Throne Room',c:['#1d4d2b','#12331c'],k:'diamond'},orchard:{n:'Orchard Sky',c:['#9fdcff','#e3f7c9'],k:'cloud'},night:{n:'Midnight',c:['#1b1029','#3a2358'],k:'stars'},deep:{n:'The Deep',c:['#06283d','#0f5a6e'],k:'bubbles',a:1},patch:{n:'Melon Patch',c:['#8fd85e','#6fc043'],k:'stripe'},note:{n:'Notebook',c:['#fdfaf0','#fdfaf0'],k:'lines'},sunset:{n:'Sunset',c:['#6b3fb0','#ff8f6b','#ffd1a3'],k:'sun',a:1},wave:{n:'Great Wave',c:['#f3e6c6','#e6d09c'],k:'wave',a:1},rock:{n:'Rock Concert',c:['#140b22','#2b1640'],k:'rock',a:1},pegs:{n:'Pegboard',c:['#c48a52','#a9713a'],k:'pegs',a:1},tree:{n:'Treehouse',c:['#2a5b46','#f2d58a'],k:'tree',a:1},thunder:{n:'Thunderhead',c:['#1b2a30','#9fb27e'],k:'thunder',a:1},babylon:{n:'Babylon',c:['#5a2e6b','#ffd08a'],k:'babylon',a:1}},
- fs:{silver:{n:'Silverware',r:['#2a2430','#8a8296','#d8d2e0','#ffffff']},mutant:{n:'Mutant',r:['#0f2a12','#2f8a1f','#8fe04a','#efffc0']},gold:{n:'Solid Gold',r:['#3d2400','#b87400','#ffc61a','#fff8d0']},rot:{n:'Past It',r:['#241a12','#6b5230','#b59a62','#efe2b8']},mono:{n:'Black and White',r:['#16101f','#6b6572','#c9c3d4','#ffffff'],k:'film',a:1},eden:{n:'Eden',r:['#0f2a0c','#2f7a2a','#7fd35a','#f4ffd0'],k:'leaf',ow:1},spec:{n:'Spectral',r:['#1a1040','#5a6ab8','#b8d8ff','#ffffff'],k:'ghost',a:1}},
+ fs:{silver:{n:'Silverware'},mutant:{n:'Mutant'},gold:{n:'Solid Gold',r:['#3d2400','#b87400','#ffc61a','#fff8d0']},rot:{n:'Past It'},mono:{n:'Black and White',k:'film',a:1},eden:{n:'Eden'},spec:{n:'Spectral',k:'ghost',a:1},cut:{n:'Fresh Cut'},sweet:{n:'Sweet Tooth'},tide:{n:'Low Tide'},rogues:{n:"Rogues' Gallery"}},
  /* v1.166 player sprites: the one who walks the depth map (PLS in maps.js) */
  pl:{cool:{n:'Cool Cherry',a:1},orange:{n:'Orange',a:1},lemon:{n:'Sour Lemon',a:1},straw:{n:'Strawberry Kid',a:1},grape:{n:'Grape Gang',a:1},pine:{n:'Pineapple Punk',a:1},peach:{n:'Peach',a:1},rock:{n:'Grumpy Rock',a:1},ghost:{n:'Ghost Cherry',a:1},bee:{n:'Bee Cherry',a:1},box:{n:'Cherry in a Box',a:1},speed:{n:'Speedster',a:1},munky:{n:'Munky',a:1},mc:{n:'MC Cherry',a:1},diver:{n:'Deep Diver',a:1},devil:{n:'Little Devil',a:1},crown:{n:'Usurper',a:1},reaper:{n:'Tiny Reaper',a:1},gold:{n:'Golden Cherry',a:1},melon:{n:'The Watermelon',a:1}},
  ss:{bell:{n:'Church Bells'},chip:{n:'Chiptune'},mar:{n:'Marimba'},wood:{n:'Wood Block'},boom:{n:'Boom Bap'},carn:{n:'Carnival'},cann:{n:'Cannonade'}},
@@ -1038,7 +1038,7 @@ const PF={d:null,dirty:0,
  see(kind,ids){const nu=[];for(const id of [].concat(ids)){const k=kind+'.'+id;if(id&&!PF.d.seen[k]){PF.d.seen[k]=Date.now();PF.dirty=1;nu.push(id);}}return nu;},
  saw:(kind,id)=>!!PF.d.seen[kind+'.'+id],
  /* is this thing (ch.id, tl.id, up.id, fu.id, jar.id) still locked behind an award */
- lk:key=>!SDQ.d&&!!LOCK[key]&&!(PF.d||PF.load()).unlocked[key]
+ lk:key=>(SOON.has(key)||!SDQ.d&&!!LOCK[key])&&!(PF.d||PF.load()).unlocked[key]
 };
 function mergeProfile(a,b){a=PF.fix(a);b=PF.fix(b);const o=PF.blank(),first=(x,y)=>{const r={...x};for(const k in y)r[k]=r[k]?Math.min(r[k],y[k]):y[k];return r;},most=(x,y)=>{const r={...x};for(const k in y)r[k]=Math.max(r[k]||0,y[k]);return r;};
  o.seen=first(a.seen,b.seen);o.unlocked=first(a.unlocked,b.unlocked);o.ach=first(a.ach,b.ach);o.stats=most(a.stats,b.stats);o.stakes=most(a.stakes,b.stakes);o.rev=Math.max(a.rev,b.rev)+1;o.at=Math.max(a.at,b.at);return PF.heal(o);}
@@ -1359,6 +1359,8 @@ const ausN=R=>['mag','bat','fox','bpos','rpos','ckt','lori','falc','curr','whip'
 function unL(a){return[].concat(a.un||[]);} /* the keys an award opens (un is one key or a list) */
 const plN=()=>Object.keys(COS.pl).filter(k=>k!=='melon'&&!PF.lk('pl.'+k)).length; /* players unlocked, for Costume Party */
 const acOn=id=>!ACH[id].old||!!(PF.d&&PF.d.ach[id]),cosOn=key=>!LOCK[key]||acOn(LOCK[key]); /* v1.189 old = an award for a jar that is gone (v1.124): listed, with its look, only by those who earned it */
+/* looks that are in the game but have no award yet (v1.193, the user): locked, listed as a secret, left out of the "x of y" count. To open one: give an award un:'fs.cut' and take it off this list */
+const SOON=new Set(['fs.cut','fs.sweet','fs.tide','fs.rogues']);
 const LOCK={};for(const id in ACH)for(const k of unL(ACH[id]))LOCK[k]=id;
 const ACHQ=[]; /* awards earned and not yet shown */
 function achCheck(R,n,d){for(const id in ACH){const a=ACH[id];if(PF.d.ach[id]||!a.on.split(' ').includes(n))continue;let hit=false;try{hit=!!a.t(R,d,PF.d.stats);}catch(e){}if(!hit)continue;
