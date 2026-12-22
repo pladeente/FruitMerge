@@ -1,6 +1,13 @@
 # Icon audit (22 Dec 2026)
 
-An audit only: no icon or game file was changed. Redraw nothing until Dee picks.
+**Done in v1.188.1 (22 Dec, the user's go: "change the ones you think need changing"):** 84 icons redrawn or fixed, groups 1 to 5 below. `icon-pass-old-new.png` beside this file shows each old icon next to its new one.
+
+- The bosses that shared an icon got their own (`b_storm`, `b_ice`, `b_gamble`, `b_twins`, `b_rot`, through `ICN` in `rogue.js`), so the Whirl tool, the Frost curse, Thin Ice, Loaded Dice, Free Rolls, the Twin tool and the Worms curse keep their old pictures. The Mirror's hand mirror now shows the clown.
+- `l` (light green) joined `PXP`: it was the typo in Pea Shooter, Mutagen and Hybrid Vigour I to III, so those grids are unchanged and now draw as meant. The other typos were fixed in their grids.
+- In each look-alike pair one icon kept its picture (Finisher, Hot Streak, Melon Mania, Four-Leaf Clover, Whirl, Recycler, Harvest Moon, The Hourglass, Shears, Sieve, Vault, Wind Sock, Snake Eyes, Loaded Dice, Fireworks) and the other was redrawn.
+- Left alone: the starting jars (group 6: they show large in the jar picker), the new Duet bosses (group 7: not in the game yet, and their designs are still changing; each gets an icon when it is wired in), and Sleight of Hand (cards and dice, clear enough once the others changed).
+
+The audit as it was written follows.
 
 **What was checked:** all 526 icon grids in `icons.js` on main (v1.186.4), every one drawn at phone size (24 px, on the cream charm slot and on the dark page) and at 6x. That covers every item that shows an icon: 357 charms, 30 bosses (also their map markers, which use the same icons), 48 upgrades, 36 tools, 19 starting jars, 5 crates, 8 curses, 11 skip rewards, 4 usables and 16 contracts. Every item has an icon (contracts borrow their boss or curse icon on purpose).
 

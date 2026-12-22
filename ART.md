@@ -52,6 +52,7 @@ The user should never have to explain this again. Everything below is their bar,
 
 **TIME, EFFORT AND CARE IN EVERYTHING (the user, 1 Dec 2026, in capitals).** Every animation, scene, jar, icon and screen must look as if real time, effort and care went into it. The bosses are the bar for everything else, not a special case. Checklist before anything ships:
 - Fusions are hard to get, so their scenes show their power: a set piece on the scale of a boss (25 to 45 cells tall on `fxBP`, or a change to the whole jar), with its own moving parts and a big reaction when the rule fires. A 10-cell prop on the rim is not a fusion scene (v1.129 and v1.130 shipped those and the user called them pathetic).
+- Icon pass v1.188.1 (22 Dec): `docs/icon-audit.md` lists what was redrawn and what was left; boss icons are drawn from the boss itself, not from its rule.
 - Icons (`PXD`, 12x12) get the same care as the bosses: a clear silhouette, a dark outline, three or more shades per colour (light, mid, dark), highlights, and a shape that reads at a glance. Compare every new or redone icon on a contact sheet against the best ones and redraw any that look flat, empty or rushed.
 - Jar art (`JAB`/`JAF`) must fit the phone (nothing cut off at the screen edges at `ZBS`), match the pixel look of the fruit and read as designed, never as thin lines.
 - Look at it zoomed in, in the real game, at the user's phone size, and ask whether it looks crafted. If not, it is not done.
