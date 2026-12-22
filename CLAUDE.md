@@ -15,17 +15,12 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 - [ ] **1. Balance (the user, 22 Dec).** Done, v1.190, on main: 2 more coins a jar and the new Ripeness ladder (`RULES.md` "Stakes"). All eight levels run again on it: good. Built 23 Dec as v1.194 on the dev branch (the user's go): 12 item buffs, Abacus and Treasure Hunter nerfed (`RULES.md` "Item buffs, v1.194"). Old against new on 100 shared seeds each is running (`BALANCE.md`); tune what is still weak or now too strong, then release. No new full sweep now (seeded, overnight, once the bosses are in). To main only when the user says.
 - [x] 23 Dec, v1.193, on main: seven fruit skins redrawn, the new Watermelon, four new skins locked with no award yet (`SOON`, `ARCH.md` "Looks"), animated looks for 12 Legendary titles (`TTX` in `social.js`).
-- [x] 22 Dec, v1.190, on main: the Boom items buff, old against new measured (`BALANCE.md`): good, not too strong; Gunpowder Tree's Booms count as merges too.
-- [x] 22 Dec, v1.191, on main: the new leaderboard from the user's drawing (`ARCH.md` "Leaderboard screen").
 - [x] 22 Dec, v1.192, on main: the new game over screens from the user's drawing, stats one by one against your records (`ARCH.md` "Game over"). Also fixes The Miser missing from his own map (since v1.189.1).
 - [x] 23 Dec, v1.192.1, on main: titles left of the name and the same size on the boards (above only where both do not fit).
 - [x] 23 Dec: the user published `database.rules.json` (titles up to 24 letters).
-- [ ] **1b. New menus (the user, 23 Dec, sketch "UI: Skins")**, in the leaderboard's style (tabs on the right edge, drop-down sort, scroll track):
-  - [ ] Looks becomes Skins: new icon, search, sort, tabs with icons, cards coloured by rarity with how it is unlocked and "x% of players own this", Wear becomes Equip, a flashing New on the menu and the screen
-  - [ ] Options and Run info in the same design (Run info: no long scroll)
-  - [ ] Almanac: "Most used" is wrong, sort as a drop-down
-  - [ ] The i button: drafts first, the user picks (hard to see for new players, too close to the tools)
-  - [ ] PC and Steam: the plan (`docs/pc-steam-plan.md`), then the user's go
+- [ ] **1b. New menus (the user, 23 Dec).** Built as v1.195 on the dev branch, the user to judge: Skins, Options, Run info, Almanac and Friends in the leaderboard's frame (`ARCH.md` "The menu frame"). Publish `database.rules.json` (the `own` block) for "x% of players own this". Left:
+  - [ ] The i button: three drafts shown, the user picks A (over the coins, suggested), B or C; the icon `tb_info` is drawn
+  - [ ] PC and Steam: `docs/pc-steam-plan.md`, wait for the user's go and answers
 - [ ] **2. Duet bosses, one a window**, spec `art/bosses/README.md` (section numbers). Each needs its own 12x12 icon when it is wired in (`docs/icon-audit.md`). The user picks the order and gives or confirms the mechanics first (list them, wait for the go), then wire in the art, its map from `art/maps`, and `BOSSES.md`. Release each to main only when the user says.
   - [ ] Slime Mould (1)
   - [ ] The Lodestone (2)
@@ -51,11 +46,10 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [ ] Icons for 14 Duet bosses (`art/icons`): use them with task 2
 - [ ] **4. The rest of the Duet branch:** Dee's mechanic ideas (list first), jar backgrounds, the fruit fly mascot, social frames and emoji.
 - [ ] **5. Items** ("Items after that" in "Now").
-- [x] 22 Dec: the user published `database.rules.json` (the `feedback` block), so the feedback form can send. Not tried against the live database.
 
 ## Now
 
-- **Branch:** `claude/nifty-brown-ojoa6f` has v1.194 (item buffs, being measured), main has v1.193 (fruit skins and title looks, the user to judge). v1.190 (2 more coins a jar, the new Ripeness ladder, stronger Boom items) and v1.191 (the leaderboard), both on main too, the user to judge. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6` and `claude/overripe-icons-wxwmxn`, and is not on main (Pages would publish the unreleased bosses): never merge those branches whole, take only the game and doc files, until the user says the art goes too. Merge the art into the dev branch before a Duet boss.
+- **Branch:** `claude/nifty-brown-ojoa6f` has v1.194 (item buffs, being measured) and v1.195 (new menus), main has v1.193 (fruit skins and title looks, the user to judge). v1.190 (2 more coins a jar, the new Ripeness ladder, stronger Boom items) and v1.191 (the leaderboard), both on main too, the user to judge. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6` and `claude/overripe-icons-wxwmxn`, and is not on main (Pages would publish the unreleased bosses): never merge those branches whole, take only the game and doc files, until the user says the art goes too. Merge the art into the dev branch before a Duet boss.
 - **v1.188 (22 Dec, merged; the user to judge):** the 30 boss maps from the Duet branch are in the game (`mapkit.js`, `mapset.js`, `ART.md` "The depth map"). The new bosses' maps (Kraken, Lodestone, Slime Mould, Bleak Night, Masks, Maestro, Weaver, Grandmaster, Portrait, Skywhale, Helix, Anansi for the Collector) stay in `art/maps` until each boss is in.
 - **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. The user published `database.rules.json` on 22 Dec.
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
@@ -84,7 +78,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 A drop-and-merge physics game (drop fruit, matching pairs merge one size up, 11 sizes, the last a watermelon). Static site, no build step, no dependencies, installable PWA, hosted from the repo root (GitHub Pages). Rogue mode is the main game: a full roguelite (charms, Orchard, tools, fusions, seeds, crates, bosses with phases, awards, Ripeness, starting jars). Classic and Wild are finished: do not change them unless asked.
 
-Scripts, in load order (one global scope): `icons.js`, `rogue.js` (rules and data), `core.js`, `draw.js`, `jars.js`, `fx.js` (scenes), `engine.js` (`makeGame`), `app.js`, `social.js`, `pets.js` (skill tree portraits), `maps.js` (the depth map), `mapkit.js` and `mapset.js` (the 30 boss maps), `rogue-ui.js`, `pxui.js` (pixel buttons and the shop stall), `glue.js`, `tutorial.js`, `dev.js`, `boot.js` (last). `index.html` is the shell, `style.css` all CSS (very long lines: grep the selector), `font.css` the base64 font (never open or grep it with output), `sw.js` the service worker, `fxlab.html` the scene preview page. Details per file: `ARCH.md`.
+Scripts, in load order (one global scope): `icons.js`, `rogue.js` (rules and data), `core.js`, `draw.js`, `jars.js`, `fx.js` (scenes), `engine.js` (`makeGame`), `app.js`, `social.js`, `menus.js` (the menu frame, Skins, Options), `pets.js` (skill tree portraits), `maps.js` (the depth map), `mapkit.js` and `mapset.js` (the 30 boss maps), `rogue-ui.js`, `pxui.js` (pixel buttons and the shop stall), `glue.js`, `tutorial.js`, `dev.js`, `boot.js` (last). `index.html` is the shell, `style.css` all CSS (very long lines: grep the selector), `font.css` the base64 font (never open or grep it with output), `sw.js` the service worker, `fxlab.html` the scene preview page. Details per file: `ARCH.md`.
 
 ## Run and test
 
