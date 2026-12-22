@@ -8,7 +8,7 @@
         ],
         "$id": {
           ".write": "($mode === 'classic' || $mode === 'wild' || $mode === 'rogue') && !data.exists()",
-          ".validate": "newData.hasChildren(['n', 's', 't']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 12 && newData.child('n').val().matches(/^[A-Za-z0-9 _-]+$/) && !newData.child('n').val().matches(/.*([nN][iI1!|]+[gG9][gG9]|[fF][aA4@]+[gG9][gG9]|[kK][iI1!|][kK][eE3]|[rR][eE3][tT7][aA4@][rR][dD]|[tT7][rR][aA4@][nN][nN][yY]|[fF][uUvV]+[cC][kK]).*/) && (!root.child('usernames').child(newData.child('n').val().toLowerCase()).exists() || (auth != null && root.child('usernames').child(newData.child('n').val().toLowerCase()).val() === auth.uid)) && newData.child('s').isNumber() && newData.child('s').val() > 0 && (newData.child('s').val() < 1000000 || ($mode === 'rogue' && newData.child('s').val() < 9000000000000000)) && newData.child('t').val() === now && (!newData.hasChild('k') || ($mode === 'rogue' && newData.child('k').isNumber() && newData.child('k').val() >= 2 && newData.child('k').val() <= 8)) && (!newData.hasChild('ti') || (newData.child('ti').isString() && newData.child('ti').val().length >= 1 && newData.child('ti').val().length <= 16)) && (!newData.hasChild('av') || (newData.child('av').isString() && newData.child('av').val().matches(/^[a-z0-9_]{1,12}$/))) && (!newData.hasChild('fm') || (newData.child('fm').isString() && newData.child('fm').val().matches(/^[a-z0-9_]{1,12}$/)))",
+          ".validate": "newData.hasChildren(['n', 's', 't']) && newData.child('n').isString() && newData.child('n').val().length >= 1 && newData.child('n').val().length <= 12 && newData.child('n').val().matches(/^[A-Za-z0-9 _-]+$/) && !newData.child('n').val().matches(/.*([nN][iI1!|]+[gG9][gG9]|[fF][aA4@]+[gG9][gG9]|[kK][iI1!|][kK][eE3]|[rR][eE3][tT7][aA4@][rR][dD]|[tT7][rR][aA4@][nN][nN][yY]|[fF][uUvV]+[cC][kK]).*/) && (!root.child('usernames').child(newData.child('n').val().toLowerCase()).exists() || (auth != null && root.child('usernames').child(newData.child('n').val().toLowerCase()).val() === auth.uid)) && newData.child('s').isNumber() && newData.child('s').val() > 0 && (newData.child('s').val() < 1000000 || ($mode === 'rogue' && newData.child('s').val() < 9000000000000000)) && newData.child('t').val() === now && (!newData.hasChild('k') || ($mode === 'rogue' && newData.child('k').isNumber() && newData.child('k').val() >= 2 && newData.child('k').val() <= 8)) && (!newData.hasChild('ti') || (newData.child('ti').isString() && newData.child('ti').val().length >= 1 && newData.child('ti').val().length <= 24)) && (!newData.hasChild('av') || (newData.child('av').isString() && newData.child('av').val().matches(/^[a-z0-9_]{1,12}$/))) && (!newData.hasChild('fm') || (newData.child('fm').isString() && newData.child('fm').val().matches(/^[a-z0-9_]{1,12}$/)))",
           "$other": {
             ".validate": "$other === 'n' || $other === 's' || $other === 't' || $other === 'k' || $other === 'ti' || $other === 'av' || $other === 'fm'"
           }
@@ -170,7 +170,7 @@
           ".validate": "newData.isString() && newData.val().length < 100000"
         },
         "ti": {
-          ".validate": "newData.isString() && newData.val().length <= 16"
+          ".validate": "newData.isString() && newData.val().length <= 24"
         },
         "t": {
           ".validate": "newData.isNumber()"
@@ -186,7 +186,7 @@
         ".validate": "newData.hasChildren(['ti', 'tr', 'max'])",
         "ti": {
           ".read": true,
-          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 24"
         },
         "tr": {
           ".read": true,
@@ -221,7 +221,7 @@
         ],
         "$uid": {
           ".write": "auth != null && auth.uid === $uid && !data.exists() && $day.matches(/^[0-9]{5,6}$/)",
-          ".validate": "newData.hasChildren(['n', 's', 't']) && newData.child('n').isString() && root.child('usernames').child(newData.child('n').val().toLowerCase()).val() === auth.uid && newData.child('s').isNumber() && newData.child('s').val() >= 0 && newData.child('s').val() < 9000000000000000 && newData.child('t').val() === now && (!newData.hasChild('ti') || (newData.child('ti').isString() && newData.child('ti').val().length >= 1 && newData.child('ti').val().length <= 16)) && (!newData.hasChild('av') || (newData.child('av').isString() && newData.child('av').val().matches(/^[a-z0-9_]{1,12}$/))) && (!newData.hasChild('fm') || (newData.child('fm').isString() && newData.child('fm').val().matches(/^[a-z0-9_]{1,12}$/)))",
+          ".validate": "newData.hasChildren(['n', 's', 't']) && newData.child('n').isString() && root.child('usernames').child(newData.child('n').val().toLowerCase()).val() === auth.uid && newData.child('s').isNumber() && newData.child('s').val() >= 0 && newData.child('s').val() < 9000000000000000 && newData.child('t').val() === now && (!newData.hasChild('ti') || (newData.child('ti').isString() && newData.child('ti').val().length >= 1 && newData.child('ti').val().length <= 24)) && (!newData.hasChild('av') || (newData.child('av').isString() && newData.child('av').val().matches(/^[a-z0-9_]{1,12}$/))) && (!newData.hasChild('fm') || (newData.child('fm').isString() && newData.child('fm').val().matches(/^[a-z0-9_]{1,12}$/)))",
           "$other": {
             ".validate": "$other === 'n' || $other === 's' || $other === 't' || $other === 'ti' || $other === 'av' || $other === 'fm'"
           }
@@ -237,7 +237,7 @@
           ".validate": "newData.isString()"
         },
         "ti": {
-          ".validate": "newData.isString() && newData.val().length <= 16"
+          ".validate": "newData.isString() && newData.val().length <= 24"
         },
         "st": {
           ".validate": "newData.isString() && newData.val().length <= 40"
