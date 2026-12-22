@@ -1356,7 +1356,11 @@ Kept word for word in meaning so later windows need not ask again. Items and sys
 
 **Step 14, bosses.** The Syrup phase 2: claps like a djinn and turns every fruit sticky; a dropped fruit that touches a sticky one sticks too. The Leech: baby leeches latch onto large fruit and turn them into anti-point fruit that take points away when they merge; citrus is immune, a leech that latches onto citrus dies; a counterpart to The Auditor.
 
-**Step 15, social.** Friends-online icon on the game screen. Send friends an emoji that pops up as "[title] [name]: (emoji)" using game art (charm icons, boss faces); maybe once a run it fully recharges their tools. Profile backgrounds. A scrollable feed of friends' runs (wins and items held). Cooler titles: more variety in the glow or animation of rare and legendary titles.
+**Step 15, social.** Friends-online icon on the game screen. Send friends an emoji that pops up as "[title] [name]: (emoji)" using game art (charm icons, boss faces); maybe once a run it fully recharges their tools. Profile backgrounds. A scrollable feed of friends' runs (wins and items held). Cooler titles: more variety in the glow or animation of rare and legendary titles. Added 23 Dec (the user's go, to be built after the bosses, unlockables and items; list the details first):
+- **Challenge a friend** (first, as seeded runs exist): send your exact run (jar, seed, Ripeness) with your score to beat.
+- **Weekly boss:** all your friends chip away at one huge health bar, and everyone who helped gets a skin.
+- **Gifts and curses:** once a run, send a friend a small boost or a nasty rule.
+- **Emoji pop-ups:** as above, the quickest to build.
 
 **Step 16, endgame.** Expand Endless for score chasers. Legendary charms for small-fruit and large-fruit builds. Hardcore mode with much harder bosses (a different idea from the Hardcore Jar).
 

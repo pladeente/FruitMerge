@@ -14,8 +14,9 @@ sf=N+'/sha'
 if not os.path.exists(sf):open(sf,'w').write(P.check_output(['git','-C',R,'rev-parse','HEAD'],text=True).strip())
 sha=open(sf).read().strip();W=tempfile.mkdtemp(prefix='night-')
 P.run(f"git -C '{R}' archive {sha} | tar xf - -C '{W}' --exclude=art --exclude=music --exclude=docs",shell=True,check=True)
+shutil.copy(B+'/rbot.js',W+'/tools/bot/rbot.js') # today's bot on the measured game (23 Dec: Wheel of Fortune crashed the older bot)
 env=dict(os.environ,PORT=PORT,NODE_PATH=P.check_output(['npm','root','-g'],text=True).strip());srv=P.Popen(['node',W+'/tools/bot/srv.js'],env=env);time.sleep(1)
-rf=N+'/res.json';res=json.load(open(rf)) if os.path.exists(rf) else {};S=[dict(s,tools=True,aim=1) for s in json.load(open(W+'/tools/bot/sAll.json'))]
+rf=N+'/res.json';res=json.load(open(rf)) if os.path.exists(rf) else {};res={k:[r for r in v if r[0] is not None] for k,v in res.items()};S=[dict(s,tools=True,aim=1) for s in json.load(open(W+'/tools/bot/sAll.json'))]
 w=lambda s:len(res.get(s['name'],[]))/(5 if s['name']=='None' else 1) # the no-item baseline gets five times the runs
 last=0;t0=time.time();n=0
 try:

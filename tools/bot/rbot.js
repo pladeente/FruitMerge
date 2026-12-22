@@ -1,17 +1,17 @@
 // Whole-run bot (rebuilt 15 Dec, v1.174.1). Usage: node rbot.js setups.json runs workers out.json. PRE='js' (22 Dec) runs in each page first, to try a rule change without editing the game
 const {chromium}=require('playwright');const fs=require('fs');
 const [,,SF,RUNS='30',WK='4',OUT='res.json']=process.argv;const setups=JSON.parse(fs.readFileSync(SF,'utf8'));
-const jobs=[];for(const s of setups)for(let i=0;i<+RUNS;i++)jobs.push(s);
+const jobs=[];for(const s of setups)for(let i=0;i<+RUNS;i++)jobs.push(s.seeded?{...s,seed:'bot'+(i+(s.from||0))}:s); /* seeded:1 (23 Dec, the user's idea): run i of every setup uses the same seed, so all setups get the same shops, crates, bosses and fruit order. from: the first seed */
 const res={};let done=0;const t0=Date.now();
 function inPage(){
  cancelAnimationFrame(G.raf);window.requestAnimationFrame=()=>0;window.snd=()=>{};for(const k in LOCK)PF.d.unlocked[k]=1;PF.save=()=>{};window.cloudPush=()=>{};RG.bmOff=1; /* v1.182: no boss memory, so the numbers stay comparable */
  window.botRun=async function(S){
   const q=s=>document.querySelector('#ui '+s),clk=e=>{if(e){e.click();return 1}return 0},bt=a=>q('button[data-a="'+a+'"]:not([disabled])');
-  const R=RG.new(S.jar||'classic',S.stake||1);rgStart(R);
+  const R=RG.new(S.jar||'classic',S.stake||1,S.seed);rgStart(R);
   for(const id of S.start||[]){if(TL[id])R.tl.push({id,c:0});else if(CH[id].o)R.or.push({id});else RG.chAdd(R,{id});} /* 22 Dec: Orchard items go in the Orchard, before that they took a charm slot */
   const noPet=!!S.noPet,ban=new Set(S.ban||[]),brP=S.br||'',brs=T=>brP?[...T.br].sort((x,y)=>(y.id===brP)-(x.id===brP)):T.br; /* br: a pet branch to learn first (the pet review, 16 Dec) */
   // value of a charm: mean score of merges of sizes 0..6 with combo 0..2, n=14
-  const val=Rr=>{let t=0;for(let l=0;l<7;l++)for(let cb=0;cb<3;cb++){const s=RG.score(Rr,(l+1)*(l+2)/2*3,{l,combo:cb,n:14,jd:8,dl:16,jm:6});t+=s.p*s.m;}return t;};
+  const val=Rr=>{let t=0;for(let l=0;l<7;l++)for(let cb=0;cb<3;cb++){const s=RG.score(Rr,(l+1)*(l+2)/2*3,{l,combo:cb,n:14,jd:8,dl:16,jm:6,mis:{n:0}});t+=s.p*s.m;}return t;};
   const learn=()=>{for(const o of R.ch){if(!PLK[o.id])continue;let g=0;while(RG.pp(o)>0&&g++<20){const T=PTR[RG.tk(o)];let ok=0;for(const b of brs(T)){for(let j=1;j<=b.nd.length;j++){const id=b.id+j;if(RG.skl(o,id))continue;if(RG.learn(R,o,id)){ok=1;}break;}if(ok)break;}if(!ok)break;}}
    for(const t of R.tl){if(!TLT[t.id])continue;let g=0;while(RG.pp(t)>0&&g++<20){const T=PTR[t.id];if(!T)break;let ok=0;for(const b of T.br){for(let j=1;j<=b.nd.length;j++){const id=b.id+j;if(RG.skl(t,id))continue;if(RG.learn(R,t,id))ok=1;break;}if(ok)break;}if(!ok)break;}}};
   const shop=()=>{let g=0;while(g++<12){learn();const S2=R.shop;if(!S2)break;let best=null,bv=0;const base=val(R);
@@ -23,7 +23,9 @@ function inPage(){
     for(const b of document.querySelectorAll('#ui button[data-a="rsd"]:not([disabled])')){const p=+(b.textContent.match(/\d+/)||[99])[0];if(R.coins-p>=5){b.click();did=1;break;}}if(did)continue;
     break;}
    clk(bt('rhub'));};
-  const drop=()=>{const pk=G.g.peek(),cur=pk.cur,sn=G.g.snap();let bx=null,by=-1;
+  const drop=()=>{const pk=G.g.peek(),cur=pk.cur,sn=G.g.snap();
+   if(pk.pkO&&pk.alt){const m=l=>sn.filter(f=>f[2]===l&&f[3]!=='stone').length;G.g.draw(ctx,.3);G.g.pk(m(pk.alt[0])>m(cur)?'2':'1');return;} /* 23 Dec: Pick Your Own holds play until one is picked: the size with more of its kind in the jar. Its timer runs in draw, so one frame is drawn first */
+let bx=null,by=-1;
    if(S.aim&&pk.curSp==='bomb'&&sn.length){let bn=-1;for(let c=0;c<24;c++){const x=(c+.5)/24;let top=0;for(const f of sn){const w=FRUIT[f[2]][1],d=Math.abs(f[0]-x);if(d<w)top=Math.max(top,f[1]+w);}let n=0;for(const f of sn){const w=FRUIT[f[2]][1];if(f[2]<6&&f[3]!=='stone'&&Math.hypot(f[0]-x,f[1]-top)<w+FRUIT[cur][1]+.06)n+=1+f[2]*.3;}if(n>bn){bn=n;bx=x;}}G.g.up(pk.L+bx*(pk.Rw-pk.L));return;} /* v1.190 aim: a Boom goes where the most small fruit sit under it */for(const f of sn)if(f[2]===cur&&f[1]>by){by=f[1];bx=f[0];}
    if(bx==null){const H=new Array(12).fill(0);for(const f of sn){const c=Math.min(11,Math.max(0,Math.floor(f[0]*12)));H[c]=Math.max(H[c],f[1]+.05*(f[2]+1));}let m=1e9;for(let c=0;c<12;c++)if(H[c]<m){m=H[c];bx=(c+.5)/12;}}
    const L=pk.L,Rw=pk.Rw;G.g.up(L+bx*(Rw-L));};
@@ -63,7 +65,7 @@ function inPage(){
    return {depth:R.depth+R.jar/3,win:0,err:'stuck '+[...document.querySelectorAll('#ui button[data-a]')].map(b=>b.dataset.a).join(',')};
   }
   const d=R.won?9:(R.depth-1)+R.jar/3+ (G.over?0:0);
-  return {depth:R.won?8:(R.depth-1)+R.jar/3,win:R.won?1:0,coins:R.coins,ch:R.ch.map(c=>c.id),qs:R.ch.filter(c=>c.q>1).map(c=>c.id+'x'+c.q).join(' '),sk:((R.ch.find(c=>PLK[c.id])||{}).sk||[]).join('')};
+  return {seed:S.seed,depth:R.won?8:(R.depth-1)+R.jar/3,win:R.won?1:0,coins:R.coins,ch:R.ch.map(c=>c.id),qs:R.ch.filter(c=>c.q>1).map(c=>c.id+'x'+c.q).join(' '),sk:((R.ch.find(c=>PLK[c.id])||{}).sk||[]).join('')};
  };
 }
 (async()=>{const b=await chromium.launch();

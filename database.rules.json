@@ -228,6 +228,13 @@
         }
       }
     },
+    "own": {
+      ".read": true,
+      "$uid": {
+        ".write": "auth != null && auth.uid === $uid",
+        ".validate": "newData.isString() && newData.val().length <= 4000 && newData.val().matches(/^[a-z0-9_,]+$/)"
+      }
+    },
     "pub": {
       "$uid": {
         ".read": "auth != null",
