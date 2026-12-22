@@ -23,7 +23,9 @@ function inPage(){
     for(const b of document.querySelectorAll('#ui button[data-a="rsd"]:not([disabled])')){const p=+(b.textContent.match(/\d+/)||[99])[0];if(R.coins-p>=5){b.click();did=1;break;}}if(did)continue;
     break;}
    clk(bt('rhub'));};
-  const drop=()=>{const pk=G.g.peek(),cur=pk.cur,sn=G.g.snap();let bx=null,by=-1;
+  const drop=()=>{const pk=G.g.peek(),cur=pk.cur,sn=G.g.snap();
+   if(pk.pkO&&pk.alt){const m=l=>sn.filter(f=>f[2]===l&&f[3]!=='stone').length;G.g.draw(ctx,.3);G.g.pk(m(pk.alt[0])>m(cur)?'2':'1');return;} /* 23 Dec: Pick Your Own holds play until one is picked: the size with more of its kind in the jar. Its timer runs in draw, so one frame is drawn first */
+let bx=null,by=-1;
    if(S.aim&&pk.curSp==='bomb'&&sn.length){let bn=-1;for(let c=0;c<24;c++){const x=(c+.5)/24;let top=0;for(const f of sn){const w=FRUIT[f[2]][1],d=Math.abs(f[0]-x);if(d<w)top=Math.max(top,f[1]+w);}let n=0;for(const f of sn){const w=FRUIT[f[2]][1];if(f[2]<6&&f[3]!=='stone'&&Math.hypot(f[0]-x,f[1]-top)<w+FRUIT[cur][1]+.06)n+=1+f[2]*.3;}if(n>bn){bn=n;bx=x;}}G.g.up(pk.L+bx*(pk.Rw-pk.L));return;} /* v1.190 aim: a Boom goes where the most small fruit sit under it */for(const f of sn)if(f[2]===cur&&f[1]>by){by=f[1];bx=f[0];}
    if(bx==null){const H=new Array(12).fill(0);for(const f of sn){const c=Math.min(11,Math.max(0,Math.floor(f[0]*12)));H[c]=Math.max(H[c],f[1]+.05*(f[2]+1));}let m=1e9;for(let c=0;c<12;c++)if(H[c]<m){m=H[c];bx=(c+.5)/12;}}
    const L=pk.L,Rw=pk.Rw;G.g.up(L+bx*(Rw-L));};
