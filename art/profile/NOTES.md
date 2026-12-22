@@ -123,4 +123,5 @@ All of them use hard colour stops, 1 px outlines with no blur and stepped motion
 
 - Every frame of every picture and frame was looked at at 10 px a cell and at 44 px; fixes made for clipped art, unreadable shapes and art covering the picture.
 - The preview page's script was run against a stub page with no errors, and `titles.css` was checked for balanced braces and every animation having its keyframes.
+- 22 Dec fix: the first version painted each title's colours as a box behind the letters (the `background` shorthand reset the text clip), so the letters looked plain. The clip is now `!important` in the shared rule and the colours sit on the letters themselves, as in Habibi and Habibti. El Dorado, Immortal and Bare Bones also got a sheen that passes through the letters.
 - **Not checked in a real browser:** this environment has no browser, so the titles and the preview page were not watched running here. The live preview page shared with this batch is the place to judge them.

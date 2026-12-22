@@ -1,7 +1,8 @@
 /* Overripe animated titles, batch 3 (22 Dec 2026). Each is a class on the title's <small class="ttl"> (ttlR in social.js), in place of the shared Legendary look t4.
    Hard colour stops, 1px outlines with no blur, stepped motion (8 to 12 steps a second) so they sit with the pixel art. Particles are 2px dots in box-shadows on ::before and ::after.
    Every one stops moving under prefers-reduced-motion and keeps its colours. NOTES.md has the title-to-class table and the wiring. */
-.ttl[class*=" tx-"]{position:relative;display:inline-block;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ttl[class*=" tx-"]{position:relative;display:inline-block;-webkit-background-clip:text!important;background-clip:text!important;color:transparent;-webkit-text-fill-color:transparent}
+/* the clip is !important because each look below sets its colours with the background shorthand, which would otherwise reset the clip and paint a box behind the letters */
 .ttl[class*=" tx-"]::before,.ttl[class*=" tx-"]::after{content:'';position:absolute;width:2px;height:2px;pointer-events:none}
 
 /* Overripe (Juiced: win on Ripeness 8): yellow going khaki and brown in bands that creep across, flecks of mould; a drop of juice falls and a fruit fly loops over it */
@@ -19,13 +20,13 @@
 @keyframes txtw{0%,62%{opacity:0}64%,72%{opacity:1}74%,100%{opacity:0}}
 
 /* Stormcaller (make Supercell): slate letters that flash white and blue twice when lightning strikes; rain slants past */
-.ttl.tx-stc{background:#9aa8c0;filter:drop-shadow(1px 0 0 #1c2234) drop-shadow(-1px 0 0 #1c2234) drop-shadow(0 1px 0 #1c2234);animation:txstc 3.2s steps(1) infinite}
+.ttl.tx-stc{background-color:#9aa8c0;filter:drop-shadow(1px 0 0 #1c2234) drop-shadow(-1px 0 0 #1c2234) drop-shadow(0 1px 0 #1c2234);animation:txstc 3.2s steps(1) infinite}
 .ttl.tx-stc::before{left:10%;top:-6px;background:#7a9ac8;box-shadow:9px 3px #7a9ac8,18px -1px #7a9ac8,27px 2px #7a9ac8,36px 0 #7a9ac8,45px 3px #7a9ac8;animation:txrain .6s steps(6) infinite}
-@keyframes txstc{0%,78%{background:#9aa8c0}80%{background:#ffffff;filter:drop-shadow(1px 0 0 #4cc9f0) drop-shadow(-1px 0 0 #4cc9f0) drop-shadow(0 1px 0 #1c2234)}83%{background:#9aa8c0}86%{background:#e0f6ff;filter:drop-shadow(1px 0 0 #9fe0ff) drop-shadow(-1px 0 0 #9fe0ff) drop-shadow(0 1px 0 #1c2234)}89%,100%{background:#9aa8c0}}
+@keyframes txstc{0%,78%{background-color:#9aa8c0}80%{background-color:#ffffff;filter:drop-shadow(1px 0 0 #4cc9f0) drop-shadow(-1px 0 0 #4cc9f0) drop-shadow(0 1px 0 #1c2234)}83%{background-color:#9aa8c0}86%{background-color:#e0f6ff;filter:drop-shadow(1px 0 0 #9fe0ff) drop-shadow(-1px 0 0 #9fe0ff) drop-shadow(0 1px 0 #1c2234)}89%,100%{background-color:#9aa8c0}}
 @keyframes txrain{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-4px,14px);opacity:0}}
 
 /* Event Horizon (make Singularity): letters black as the hole, a violet rim that brightens and dims, the letters pulled in and let go, a spark in orbit */
-.ttl.tx-evh{background:#0a0612;letter-spacing:.5px;filter:drop-shadow(1px 0 0 #6b3fb0) drop-shadow(-1px 0 0 #6b3fb0) drop-shadow(0 1px 0 #6b3fb0) drop-shadow(0 -1px 0 #6b3fb0);animation:txevh 2.4s steps(6) infinite}
+.ttl.tx-evh{background-color:#0a0612;letter-spacing:.5px;filter:drop-shadow(1px 0 0 #6b3fb0) drop-shadow(-1px 0 0 #6b3fb0) drop-shadow(0 1px 0 #6b3fb0) drop-shadow(0 -1px 0 #6b3fb0);animation:txevh 2.4s steps(6) infinite}
 .ttl.tx-evh::after{left:50%;top:50%;background:#fff;box-shadow:0 0 0 1px #b388eb;animation:txorb 1.6s steps(12) infinite}
 @keyframes txevh{0%,100%{letter-spacing:.5px;filter:drop-shadow(1px 0 0 #6b3fb0) drop-shadow(-1px 0 0 #6b3fb0) drop-shadow(0 1px 0 #6b3fb0) drop-shadow(0 -1px 0 #6b3fb0)}50%{letter-spacing:-.5px;filter:drop-shadow(1px 0 0 #d2b4ff) drop-shadow(-1px 0 0 #d2b4ff) drop-shadow(0 1px 0 #b388eb) drop-shadow(0 -1px 0 #b388eb)}}
 @keyframes txorb{0%{transform:rotate(0deg) translateX(3.2em) rotate(0deg) scaleY(1)}100%{transform:rotate(360deg) translateX(3.2em) rotate(-360deg)}}
@@ -47,7 +48,7 @@
 @keyframes txwmr{to{background-position:0 0,16px 0}}
 
 /* El Dorado (merge 1,500 gold fruit): gold letters with glitter that twinkles on and off all over them */
-.ttl.tx-eld{background:linear-gradient(180deg,#fff07a 0 30%,#ffc61a 30% 70%,#e09600 70% 100%);filter:drop-shadow(1px 0 0 #6a3f00) drop-shadow(-1px 0 0 #6a3f00) drop-shadow(0 1px 0 #6a3f00)}
+.ttl.tx-eld{background:linear-gradient(100deg,#e09600 0 40%,#ffc61a 40% 46%,#fff8d0 46% 50%,#ffc61a 50% 56%,#e09600 56% 100%);background-size:300% 100%;animation:txmid 2.4s steps(16) infinite;filter:drop-shadow(1px 0 0 #6a3f00) drop-shadow(-1px 0 0 #6a3f00) drop-shadow(0 1px 0 #6a3f00)}
 .ttl.tx-eld::before{left:8%;top:10%;background:#fff;box-shadow:14px 6px #fff,30px -2px #fff8d0,46px 5px #fff,62px 1px #fff8d0;animation:txglit .9s steps(1) infinite}
 .ttl.tx-eld::after{left:16%;top:55%;background:#fff8d0;box-shadow:16px -6px #fff,32px 2px #fff,48px -4px #fff8d0,64px 3px #fff;animation:txglit .9s steps(1) infinite .45s}
 @keyframes txglit{0%,49%{opacity:1}50%,100%{opacity:0}}
@@ -59,13 +60,14 @@
 @keyframes txdrip{0%{height:0;opacity:1}60%{height:6px;opacity:1}80%{height:6px;opacity:0}100%{height:0;opacity:0}}
 
 /* Rock Star (Rock and Roll Hall of Fame): a pink neon sign with a blue edge that buzzes and blinks off for a moment */
-.ttl.tx-rks{background:#fff0f5;filter:drop-shadow(1px 0 0 #ff4d8d) drop-shadow(-1px 0 0 #ff4d8d) drop-shadow(0 1px 0 #ff4d8d) drop-shadow(0 -1px 0 #ff4d8d) drop-shadow(2px 0 0 #4cc9f0);animation:txrks 2.6s steps(1) infinite}
-@keyframes txrks{0%,64%,70%,74%,100%{background:#fff0f5;opacity:1}66%{background:#a3305a;opacity:.6}72%{background:#a3305a;opacity:.4}}
+.ttl.tx-rks{background-color:#fff0f5;filter:drop-shadow(1px 0 0 #ff4d8d) drop-shadow(-1px 0 0 #ff4d8d) drop-shadow(0 1px 0 #ff4d8d) drop-shadow(0 -1px 0 #ff4d8d) drop-shadow(2px 0 0 #4cc9f0);animation:txrks 2.6s steps(1) infinite}
+@keyframes txrks{0%,64%,70%,74%,100%{background-color:#fff0f5;opacity:1}66%{background-color:#a3305a;opacity:.6}72%{background-color:#a3305a;opacity:.4}}
 
 /* Immortal (win 100 runs): white-gold letters with a gold edge, specks of light rising off them */
-.ttl.tx-imm{background:linear-gradient(180deg,#ffffff 0 50%,#fff2c8 50% 100%);filter:drop-shadow(1px 0 0 #e09600) drop-shadow(-1px 0 0 #e09600) drop-shadow(0 1px 0 #9a5c00) drop-shadow(0 -1px 0 #ffe066)}
+.ttl.tx-imm{background:linear-gradient(180deg,#fff2c8 0 25%,#ffffff 25% 50%,#fff2c8 50% 75%,#ffffff 75% 100%);background-size:100% 400%;animation:tximm 2s steps(8) infinite;filter:drop-shadow(1px 0 0 #e09600) drop-shadow(-1px 0 0 #e09600) drop-shadow(0 1px 0 #9a5c00) drop-shadow(0 -1px 0 #ffe066)}
 .ttl.tx-imm::before{left:12%;top:0;background:#fff8d0;box-shadow:12px 3px #ffe066,26px -1px #fff,40px 2px #ffe066,54px 0 #fff8d0;animation:txrise 1.5s steps(6) infinite}
 .ttl.tx-imm::after{left:20%;top:4px;background:#ffe066;box-shadow:14px -2px #fff,30px 1px #fff8d0,44px -1px #ffe066;animation:txrise 1.5s steps(6) infinite .75s}
+@keyframes tximm{to{background-position:0 -400%}}
 @keyframes txrise{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-10px);opacity:0}}
 
 /* Druid (make Stonehenge): moss-green letters on a stone-grey edge; a band of rune light passes through them */
@@ -73,9 +75,9 @@
 
 /* ---------- the Hardcore set ---------- */
 
-/* Bare Bones (win on Ripeness 8 with the Hardcore Jar): bone letters, shaded below, their red underglow burning brighter and dimmer like the skull's eyes;
+/* Bare Bones (win on Ripeness 8 with the Hardcore Jar): bone letters, shaded below, a hot red glint passing through them, their red underglow burning brighter and dimmer like the skull's eyes;
    the letters chatter for a moment and embers drift up */
-.ttl.tx-hbb{background:linear-gradient(180deg,#ffffff 0 30%,#f4ecd8 30% 62%,#b8a47c 62% 100%);filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #a3202c);animation:txhbb 1.6s steps(1) infinite}
+.ttl.tx-hbb{background:linear-gradient(100deg,transparent 0 46%,#ffd0c0 46% 49%,#ff8a70 49% 52%,transparent 52% 100%),linear-gradient(180deg,#ffffff 0 30%,#f4ecd8 30% 62%,#b8a47c 62% 100%);background-size:300% 100%,100% 100%;filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #a3202c);animation:txhbb 1.6s steps(1) infinite,txmid 3.2s steps(20) infinite}
 .ttl.tx-hbb::before{left:15%;top:20%;background:#ff5a3a;box-shadow:18px 4px #c0302a,34px -2px #ff5a3a,52px 3px #6a1a22;animation:txrise 1.4s steps(7) infinite}
 .ttl.tx-hbb::after{left:30%;top:30%;background:#c0302a;box-shadow:20px 2px #ff5a3a,40px -1px #c0302a;animation:txrise 1.4s steps(7) infinite .7s}
 @keyframes txhbb{0%,100%{filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #a3202c);transform:translate(0,0)}
