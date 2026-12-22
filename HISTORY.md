@@ -101,7 +101,7 @@ Before: player sprites detour done: v1.166 (batch 1, merged to main) and v1.167 
 - **v1.144.6 to judge:** Orchard fusion halves now steer at `2 + R.fw`, capped at `FWO`=5. Measured: 4 to 6% of shops (was about 2%). Rarity is rolled first, so the weight cannot lift it much further.
 - **Do not:** turn the boss layer cache back on (`FXLC=0`, the user prefers smooth motion); change how items are offered (crates, shop, steering) without being asked.
 
-## Bug scan, 22 Dec (v1.188), nothing fixed yet
+## Bug scan, 22 Dec (v1.188): all fixed in v1.189
 
 Reproduced in the real page unless marked (read). Worst first.
 1. Momentum (`engine.js` `score*.005`): `score` is the run total in Rogue, not the jar's. Run total 1,000,000, empty jar: the first merge pays +5,000. Its balance numbers were measured with this.
@@ -122,4 +122,6 @@ Reproduced in the real page unless marked (read). Worst first.
 16. Making Stonehenge drops the rock count from 4 to 0 (`rkN` looks one level deep).
 17. Run over "Pets fed" shows a raw key for most pets (read).
 18. The shop is 3 px too wide at 390 px and scrolls sideways. On its side a phone browser cuts off Continue.
-Read only, small: contracts that borrow a boss rule earn Jailbreak, Cheese Course and Thaw. Fruit being carried by a possum or falcon is lost in a save, Passerby's at the end of a jar. `RG.miss` never steers to the third or fourth part of a fusion (offers: ask first).
+Read only, small: contracts that borrow a boss rule earn Jailbreak, Cheese Course and Thaw. Fruit being carried by a possum or falcon is lost in a save, Passerby's at the end of a jar. `RG.miss` never steers to the third or fourth part of a fusion (offers: ask first): the only one not fixed.
+
+How v1.189 does it: `RG.swK` tries a swap on a copy of the run first; a kept map is rebuilt (`rgAct` `back`); `ACH` `old:1` marks the awards of deleted jars (`acOn`, `cosOn` hide them unless earned); a stack keeps its best edition and sells it with the last copy; `airF` in `engine.js` puts carried fruit in the save; `tzSet` shrinks panels where the game is under 296 px wide.

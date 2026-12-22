@@ -523,7 +523,7 @@ canvas.pxm{display:block;width:100%;height:20px;image-rendering:pixelated}
 .srch.pxf input{border-color:transparent!important;border-radius:0!important;background:transparent!important}
 #stage{border-radius:0}
 #app:not(.ovh) #stage::after{content:'';position:absolute;inset:0;z-index:50;pointer-events:none;image-rendering:pixelated;background:var(--sc-tl) left top/var(--sc-w) var(--sc-h) no-repeat,var(--sc-tr) right top/var(--sc-w) var(--sc-h) no-repeat,var(--sc-bl) left bottom/var(--sc-w) var(--sc-h) no-repeat,var(--sc-br) right bottom/var(--sc-w) var(--sc-h) no-repeat}
-.msg.stall{box-shadow:none}
+.msg.stall{box-shadow:none;overflow-x:hidden}
 .tlb.pxf::after{border-radius:0}
 /* small round badges drawn by CSS are pixel circles: 8 cells of 2px stepped [2,1] (pxPro(4)) */
 #bossB::after{border-radius:0!important;clip-path:polygon(4px 0,12px 0,12px 2px,14px 2px,14px 4px,16px 4px,16px 12px,14px 12px,14px 14px,12px 14px,12px 16px,4px 16px,4px 14px,2px 14px,2px 12px,0 12px,0 4px,2px 4px,2px 2px,4px 2px)}

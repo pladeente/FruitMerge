@@ -13,8 +13,8 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
-- [x] 22 Dec, v1.187 and v1.188: fusion stacks, Sanctuary, Yin and Tang, Oni lag, feedback form, the 30 maps. On main.
-- [ ] **1. Bug scan.** Scan done 22 Dec on v1.188, nothing fixed yet. The list, worst first, is in `HISTORY.md` "Bug scan, 22 Dec". Fix after the user's go, then tick.
+- [x] 22 Dec, v1.189: bug scan, all 18 fixed (`HISTORY.md` "Bug scan, 22 Dec"). On the dev branch, not on main.
+- [ ] **1. Balance (the user, 22 Dec).** First the real runs from the database export, then the run bot over all items, every Ripeness and every starting jar. The user thinks Ripeness 1 may be too hard, and suggests more coins. Findings go in `BALANCE.md`, changes after the numbers.
 - [ ] **2. Duet bosses, one a window**, spec `art/bosses/README.md` (section numbers). The user picks the order and gives or confirms the mechanics first (list them, wait for the go), then wire in the art, its map from `art/maps`, and `BOSSES.md`. Release each to main only when the user says.
   - [ ] Slime Mould (1)
   - [ ] The Lodestone (2)
@@ -37,7 +37,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/nifty-brown-ojoa6f`, from main (bug scan). The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, game files identical to main; merge it in before a Duet boss. **Main is at v1.188 and has none of `art/` and `music/`** (Pages would publish the unreleased bosses): when the user says merge, take only the game and doc files to main, never this whole branch, until the user says the art goes too.
+- **Branch:** `claude/nifty-brown-ojoa6f`, from main (bug scan, balance), v1.189. The icon audit on `claude/overripe-icons-wxwmxn` belongs to the Duet work (the user, 22 Dec): leave it. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, game files identical to main; merge it in before a Duet boss. **Main is at v1.188 and has none of `art/` and `music/`** (Pages would publish the unreleased bosses): when the user says merge, take only the game and doc files to main, never this whole branch, until the user says the art goes too.
 - **v1.188 (22 Dec, merged; the user to judge):** the 30 boss maps from the Duet branch are in the game (`mapkit.js`, `mapset.js`, `ART.md` "The depth map"). The new bosses' maps (Kraken, Lodestone, Slime Mould, Bleak Night, Masks, Maestro, Weaver, Grandmaster, Portrait, Skywhale, Helix, Anansi for the Collector) stay in `art/maps` until each boss is in.
 - **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. The user published `database.rules.json` on 22 Dec.
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
