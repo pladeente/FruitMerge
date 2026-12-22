@@ -3,11 +3,37 @@
 This file is loaded into every message: keep it under about 20 KB and put reference material in the topic files below, never here. The user starts each window with `/pickup` (`.claude/commands/pickup.md`).
 
 1. **Find the latest work first.** `git fetch origin`, `git branch -r --sort=-committerdate | head`, `git log --oneline origin/main -3`. A session branch (`ccr-` or `claude/`) newer than main may hold unmerged work: read its last commits and its "Now". If two disagree, ask the user which is current.
-2. **Read "Now"** below.
+2. **Read "To do next" and "Now"** below.
 3. **Read only the topic file the task needs** (table below), and only the part needed: grep the heading or name (art is the exception: read the art sections in full). Lines are long; use `grep -n -o '.\{0,80\}name.\{0,80\}' file` instead of printing whole lines.
 4. **The standard is the bosses:** time, effort and care in everything (checklist below, detail in `ART.md`).
 5. **"Bends" means Balatro-style rule bending:** an item that changes how the game works (what merges, what counts as what, scores twice, changes over time, changes the physics) and is more fun, never just bigger numbers. New items go list first (name, what it does, its scene), build after the user's go, then the run bot old against new.
-6. **Before the window fills up** (or on "handover"): update "Now", commit, push, tell the user to open the next window with `/pickup`. Finished work leaves "Now" (the `LOG` in `app.js` and git keep it).
+6. **The moment a task is done, tick it in "To do next"**, commit and push. **Before the window fills up** (or on "handover"): update both lists, commit, push, tell the user to open the next window with `/pickup`. Finished work leaves "Now" (the `LOG` in `app.js` and git keep it).
+
+## To do next (the one list; `/pickup` starts at the top open line)
+
+The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
+
+- [x] 22 Dec, v1.187 and v1.188: fusion stacks, Sanctuary, Yin and Tang, Oni lag, feedback form, the 30 maps. On main.
+- [ ] **1. Bug scan (next).** Thorough, the whole game, report first (worst first, with how to make each happen), fix after the user's go. Newest code first: the maps (`maps.js` `mpDraw`, `mpWarm`, `mpGo`, `mapkit.js`, `mapset.js`), stacks inside fusions (`RG.cq`, `cp`, `stA`, `stX`, the v14 to v15 save step in `RG.saved`), the zoom (`zR`, `zTgt` in `engine.js`), the feedback form (`social.js`, never sent to the live database). Then the older systems. Nothing of v1.187 or v1.188 was checked on a real phone.
+- [ ] **2. Duet bosses, one a window**, spec `art/bosses/README.md` (section numbers). The user picks the order and gives or confirms the mechanics first (list them, wait for the go), then wire in the art, its map from `art/maps`, and `BOSSES.md`. Release each to main only when the user says.
+  - [ ] Slime Mould (1)
+  - [ ] The Lodestone (2)
+  - [ ] The Kraken (3)
+  - [ ] Bleak Night (4)
+  - [ ] The Masks (5)
+  - [ ] The Negative (6)
+  - [ ] Mooleywonk (7)
+  - [ ] The Maestro, with music (8)
+  - [ ] The Weaver (9)
+  - [ ] The Grandmaster (10)
+  - [ ] The Portrait (11)
+  - [ ] The Sky Whale (12)
+  - [ ] Anansi, the new Collector (13)
+  - [ ] Helix (14)
+  - [ ] The Chef (15)
+- [ ] **3. The rest of the Duet branch:** Dee's mechanic ideas (list first), jar backgrounds, the fruit fly mascot, social frames and emoji.
+- [ ] **4. Items** ("Items after that" in "Now").
+- [ ] **For the user:** publish `database.rules.json` in the Firebase console (until then the feedback form says "Not sent").
 
 ## Now
 
@@ -15,8 +41,7 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 - **v1.188 (22 Dec, merged; the user to judge):** the 30 boss maps from the Duet branch are in the game (`mapkit.js`, `mapset.js`, `ART.md` "The depth map"). The new bosses' maps (Kraken, Lodestone, Slime Mould, Bleak Night, Masks, Maestro, Weaver, Grandmaster, Portrait, Skywhale, Helix, Anansi for the Collector) stay in `art/maps` until each boss is in.
 - **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. **The user must publish `database.rules.json` (new `feedback` block)** or the form can not send.
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
-- **How the user works now (22 Dec):** one task per context window (token use), and a thorough bug scan before anything new is built. Newest code to look at first: the maps (`maps.js` `mpDraw`, `mpWarm`, `mpGo`, `mapkit.js`, `mapset.js`), stacks inside fusions (`RG.cq`, `cp`, `stA`, `stX`, the v14 to v15 save step in `RG.saved`), the zoom (`zR`, `zTgt` in `engine.js`), the feedback form (`social.js`, never tested on the live database). Never checked on a real phone.
-- **Next: the Duet work** (merged into this branch, the spec is `art/bosses/README.md`). 314 files, all new under `art/` and `music/`, no game file changed: bosses (Helix, Chef, Maestro with music, Lodestone v2, Kraken, Slime Mould, Bleak Night, Mooleywonk, The Negative, Theatre Masks, Anansi, Grandmaster, Skywhale, Portrait, Collector beasts; each a sprite, scene, viewer and notes), all 35 maps redone (`art/maps`, `MAPS-NOTES.md`), jar backgrounds, the fruit fly mascot, social frames and emoji (`art/social`), Dee's mechanic ideas (`art/bosses/README.md`). Only the maps are wired in. **The user's way (22 Dec): boss by boss, the mechanics first (list them, wait for the go), then the art.**
+- **The Duet work** (merged into this branch, all under `art/` and `music/`; the list above has the order): each boss has a sprite, scene, viewer and notes in `art/bosses`; maps in `art/maps` (`MAPS-NOTES.md`); social art in `art/social`. Only the 30 maps are wired in.
 - **Items after that** (`DESIGN.md` "Items list draft", list first, built nowhere yet): the size charms Puffed Up and Deflated (both tapered); the cursed batch (Tarot 1 in 8, the Pressure Cooker redo, the upgrade renamed First Bite, Spiked Collar: no pet limit, pets start at level 1); then the cursed award. Idea kept: charms that give usables (Tree of Death).
 - **Queue:** steps 1 to 13 done (stackable charms too). 14 (The Syrup phase 2, The Leech) dropped until the user brings it up. 15 social waits (started on the Duet branch). 16 on hold. Perishables on hold, exotic fruit charms on the backburner. Notes: `DESIGN.md` "Queue notes, steps 12 to 16".
 - **To judge** (all merged; the user plays everything after the queue, do not wait): v1.144.6 onwards, latest v1.173.1 balance, v1.178 pets, v1.179 usables, v1.181 Chameleon, v1.182 boss memory, v1.183 award tracker, v1.183.5 pop-ups at 3/4, v1.184 Pruner, v1.185 crates, v1.186 pixel frames, v1.186.1 to .3 crate show. Details: `HISTORY.md` "Now entries moved 22 Dec" and the topic files.
