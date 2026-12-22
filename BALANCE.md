@@ -122,6 +122,23 @@ What moves Ripeness 1 on the Classic Jar (`PRE`, nothing changed in the game; al
 
 **Applied in v1.190 (the user's go, 22 Dec, dev branch):** 2 more coins a jar and the new ladder, with charms that can't be sold at Ripeness 4 (the bot never sells, so it can't measure that one). Depth targets themselves (`RSC`) left alone.
 
+**Boom items, old against new** (v1.190, 60 runs a row, about 0.2 either way, Booms aimed at the biggest cluster, `res-2026-12-22-boom.json`):
+
+| Starts with | Old depth | Old wins % | New depth | New wins % |
+|---|---|---|---|---|
+| Nothing | 4.57 | 0 | 4.99 | 8 |
+| Fireworks | 3.47 | 0 | 5.04 | 5 |
+| Fireworks + Chain Blast | 3.34 | 2 | 4.44 | 2 |
+| Fireworks + Bloom Bomb | 2.52 | 0 | 3.99 | 3 |
+| Fireworks + Short Fuse | 3.53 | 2 | 4.69 | 0 |
+| Gunpowder Tree | 3.05 | 2 | 2.46 | 2 |
+| Volcano | 5.97 | 18 | 6.98 | 55 |
+| Cluster Bomb + Fireworks | 3.91 | 0 | 4.89 | 2 |
+| Big Bang + Fireworks | 3.53 | 2 | 5.07 | 10 |
+| Powder Keg | 6.53 | 53 | 6.97 | 63 |
+
+The rework took Booms from about a depth worse than an empty start to level with it. Volcano (18% to 55% wins) is now near Powder Keg. Gunpowder Tree still costs about 2 depths: its Booms destroy fruit without counting as merges.
+
 **Bot fault found 22 Dec, fixed the same day (`rbot.js`):** every setup that starts with an Orchard item put it in a charm slot instead of the Orchard. The item worked, but the run had one charm slot fewer, and a start with both halves of an Orchard fusion got stuck at the first crate that offered it (depth 1, `orch2` rows). So **every Orchard item row measured before this (15 Dec sweep, 22 Dec first half, the weak list's Séance, Kintsugi, Triple Yolk, Mimic and Gunpowder Tree, and `res-2026-12-22-partners.json`) reads too low**. The overnight sweep of 22 Dec replaces them. Charm, tool, jar and Ripeness rows are not affected.
 
 **All eight levels on v1.190** (100 runs a row, no errors, before the Boom rework; `res-2026-12-22-ladder-v1.190.json`; strong = starts with `hunter` and `gfin`):
