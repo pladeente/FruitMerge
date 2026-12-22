@@ -1,0 +1,87 @@
+/* Overripe animated titles, batch 3 (22 Dec 2026). Each is a class on the title's <small class="ttl"> (ttlR in social.js), in place of the shared Legendary look t4.
+   Hard colour stops, 1px outlines with no blur, stepped motion (8 to 12 steps a second) so they sit with the pixel art. Particles are 2px dots in box-shadows on ::before and ::after.
+   Every one stops moving under prefers-reduced-motion and keeps its colours. NOTES.md has the title-to-class table and the wiring. */
+.ttl[class*=" tx-"]{position:relative;display:inline-block;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.ttl[class*=" tx-"]::before,.ttl[class*=" tx-"]::after{content:'';position:absolute;width:2px;height:2px;pointer-events:none}
+
+/* Overripe (Juiced: win on Ripeness 8): yellow going khaki and brown in bands that creep across, flecks of mould; a drop of juice falls and a fruit fly loops over it */
+.ttl.tx-ovr{background:linear-gradient(90deg,#ffd43b 0 18%,#e0d470 18% 30%,#b8a840 30% 40%,#8a5a1c 40% 46%,#b8a840 46% 56%,#ffd43b 56% 74%,#e0d470 74% 84%,#8a5a1c 84% 88%,#ffd43b 88% 100%);background-size:200% 100%;filter:drop-shadow(1px 0 0 #3a2408) drop-shadow(-1px 0 0 #3a2408) drop-shadow(0 1px 0 #3a2408);animation:txovr 6s steps(24) infinite}
+.ttl.tx-ovr::after{left:70%;top:100%;background:#98b030;animation:txovrd 1.6s steps(8) infinite}
+.ttl.tx-ovr::before{left:96%;top:-4px;background:#5a2a10;box-shadow:-2px 0 #ff3a3a,0 -2px #ffffff,2px -2px #e4f4ff;animation:txovrf 2s steps(16) infinite}
+@keyframes txovr{to{background-position:-200% 0}}
+@keyframes txovrd{0%,40%{transform:translateY(-2px);opacity:0}50%{transform:translateY(0);opacity:1}100%{transform:translateY(10px);opacity:0}}
+@keyframes txovrf{0%{transform:translate(0,0)}25%{transform:translate(6px,-3px)}50%{transform:translate(10px,1px)}75%{transform:translate(4px,3px)}100%{transform:translate(0,0)}}
+
+/* Midas (make Golden Age): solid gold with a narrow white shine that steps across, and a twinkle on the last letter */
+.ttl.tx-mid{background:linear-gradient(100deg,#e09600 0 38%,#ffc61a 38% 44%,#fff8d0 44% 50%,#ffc61a 50% 56%,#e09600 56% 100%);background-size:300% 100%;filter:drop-shadow(1px 0 0 #5c3d0e) drop-shadow(-1px 0 0 #5c3d0e) drop-shadow(0 1px 0 #5c3d0e) drop-shadow(0 -1px 0 #9a5c00);animation:txmid 2s steps(16) infinite}
+.ttl.tx-mid::after{right:-3px;top:-3px;background:#fff;box-shadow:2px 0 #ffd43b,-2px 0 #ffd43b,0 2px #ffd43b,0 -2px #ffd43b;animation:txtw 2s steps(1) infinite}
+@keyframes txmid{0%{background-position:150% 0}70%,100%{background-position:-50% 0}}
+@keyframes txtw{0%,62%{opacity:0}64%,72%{opacity:1}74%,100%{opacity:0}}
+
+/* Stormcaller (make Supercell): slate letters that flash white and blue twice when lightning strikes; rain slants past */
+.ttl.tx-stc{background:#9aa8c0;filter:drop-shadow(1px 0 0 #1c2234) drop-shadow(-1px 0 0 #1c2234) drop-shadow(0 1px 0 #1c2234);animation:txstc 3.2s steps(1) infinite}
+.ttl.tx-stc::before{left:10%;top:-6px;background:#7a9ac8;box-shadow:9px 3px #7a9ac8,18px -1px #7a9ac8,27px 2px #7a9ac8,36px 0 #7a9ac8,45px 3px #7a9ac8;animation:txrain .6s steps(6) infinite}
+@keyframes txstc{0%,78%{background:#9aa8c0}80%{background:#ffffff;filter:drop-shadow(1px 0 0 #4cc9f0) drop-shadow(-1px 0 0 #4cc9f0) drop-shadow(0 1px 0 #1c2234)}83%{background:#9aa8c0}86%{background:#e0f6ff;filter:drop-shadow(1px 0 0 #9fe0ff) drop-shadow(-1px 0 0 #9fe0ff) drop-shadow(0 1px 0 #1c2234)}89%,100%{background:#9aa8c0}}
+@keyframes txrain{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-4px,14px);opacity:0}}
+
+/* Event Horizon (make Singularity): letters black as the hole, a violet rim that brightens and dims, the letters pulled in and let go, a spark in orbit */
+.ttl.tx-evh{background:#0a0612;letter-spacing:.5px;filter:drop-shadow(1px 0 0 #6b3fb0) drop-shadow(-1px 0 0 #6b3fb0) drop-shadow(0 1px 0 #6b3fb0) drop-shadow(0 -1px 0 #6b3fb0);animation:txevh 2.4s steps(6) infinite}
+.ttl.tx-evh::after{left:50%;top:50%;background:#fff;box-shadow:0 0 0 1px #b388eb;animation:txorb 1.6s steps(12) infinite}
+@keyframes txevh{0%,100%{letter-spacing:.5px;filter:drop-shadow(1px 0 0 #6b3fb0) drop-shadow(-1px 0 0 #6b3fb0) drop-shadow(0 1px 0 #6b3fb0) drop-shadow(0 -1px 0 #6b3fb0)}50%{letter-spacing:-.5px;filter:drop-shadow(1px 0 0 #d2b4ff) drop-shadow(-1px 0 0 #d2b4ff) drop-shadow(0 1px 0 #b388eb) drop-shadow(0 -1px 0 #b388eb)}}
+@keyframes txorb{0%{transform:rotate(0deg) translateX(3.2em) rotate(0deg) scaleY(1)}100%{transform:rotate(360deg) translateX(3.2em) rotate(-360deg)}}
+
+/* Phantom (make Spectral Orchard): pale ghost letters that fade in and out in steps and drift up and down */
+.ttl.tx-phn{background:linear-gradient(180deg,#ffffff 0 55%,#bccbf2 55% 100%);filter:drop-shadow(1px 0 0 #5b6cab) drop-shadow(-1px 0 0 #5b6cab) drop-shadow(0 1px 0 #2a2d52);animation:txphn 3s steps(12) infinite}
+@keyframes txphn{0%,100%{opacity:1;transform:translateY(0)}25%{opacity:.75;transform:translateY(-1px)}45%{opacity:.3;transform:translateY(-2px)}60%{opacity:.55;transform:translateY(-1px)}80%{opacity:.9;transform:translateY(0)}}
+
+/* Demolitionist (make Powder Keg): orange letters that shake when the charge goes off, a burst of sparks round them */
+.ttl.tx-dem{background:linear-gradient(180deg,#ffd43b 0 35%,#fb8500 35% 75%,#c25400 75% 100%);filter:drop-shadow(1px 0 0 #5e0f1a) drop-shadow(-1px 0 0 #5e0f1a) drop-shadow(0 1px 0 #5e0f1a);animation:txdem 2.4s steps(1) infinite}
+.ttl.tx-dem::after{left:50%;top:40%;background:#fff;box-shadow:-10px -4px #ffd43b,10px -4px #ffd43b,-14px 2px #fb8500,14px 2px #fb8500,-6px 6px #e63946,6px 6px #e63946,0 -7px #fff8d0;opacity:0;animation:txboom 2.4s steps(1) infinite}
+@keyframes txdem{0%,74%{transform:translate(0,0)}76%{transform:translate(-2px,1px)}78%{transform:translate(2px,-1px)}80%{transform:translate(-1px,-1px)}82%{transform:translate(1px,1px)}84%,100%{transform:translate(0,0)}}
+@keyframes txboom{0%,74%{opacity:0;transform:scale(.4)}76%{opacity:1;transform:scale(.7)}80%{opacity:1;transform:scale(1.2)}84%{opacity:.6;transform:scale(1.6)}86%,100%{opacity:0}}
+
+/* Watermelon Royalty (500 Watermelons): rind stripes rolling through the letters over a pink flesh line, a little gold crown over the first letter that glints */
+.ttl.tx-wmr{background:linear-gradient(180deg,transparent 0 72%,#ff6b7f 72% 100%),repeating-linear-gradient(90deg,#24711c 0 4px,#7fcf4e 4px 8px);background-size:100% 100%,16px 100%;filter:drop-shadow(1px 0 0 #0f3a0c) drop-shadow(-1px 0 0 #0f3a0c) drop-shadow(0 1px 0 #0f3a0c);animation:txwmr 1.2s steps(8) infinite;margin-top:4px}
+.ttl.tx-wmr::before{left:2px;top:-5px;width:2px;height:2px;background:#ffd43b;box-shadow:2px 2px #ffd43b,4px 0 #ffd43b,6px 2px #ffd43b,8px 0 #ffd43b,0 2px #ffd43b,8px 2px #ffd43b,4px 2px #e63946}
+.ttl.tx-wmr::after{left:6px;top:-7px;background:#fff;animation:txtw 1.8s steps(1) infinite}
+@keyframes txwmr{to{background-position:0 0,16px 0}}
+
+/* El Dorado (merge 1,500 gold fruit): gold letters with glitter that twinkles on and off all over them */
+.ttl.tx-eld{background:linear-gradient(180deg,#fff07a 0 30%,#ffc61a 30% 70%,#e09600 70% 100%);filter:drop-shadow(1px 0 0 #6a3f00) drop-shadow(-1px 0 0 #6a3f00) drop-shadow(0 1px 0 #6a3f00)}
+.ttl.tx-eld::before{left:8%;top:10%;background:#fff;box-shadow:14px 6px #fff,30px -2px #fff8d0,46px 5px #fff,62px 1px #fff8d0;animation:txglit .9s steps(1) infinite}
+.ttl.tx-eld::after{left:16%;top:55%;background:#fff8d0;box-shadow:16px -6px #fff,32px 2px #fff,48px -4px #fff8d0,64px 3px #fff;animation:txglit .9s steps(1) infinite .45s}
+@keyframes txglit{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+/* Bane of Bosses (beat 500 bosses): blood-red letters that beat like a heart, a drop running off the last one */
+.ttl.tx-bob{background:linear-gradient(180deg,#ff5a64 0 30%,#e63946 30% 70%,#a3202c 70% 100%);filter:drop-shadow(1px 0 0 #3a0a12) drop-shadow(-1px 0 0 #3a0a12) drop-shadow(0 1px 0 #3a0a12);animation:txbob 1.2s steps(1) infinite}
+.ttl.tx-bob::after{right:2px;top:85%;width:2px;background:#a3202c;animation:txdrip 2.4s steps(6) infinite}
+@keyframes txbob{0%,30%,100%{transform:scale(1)}8%{transform:scale(1.08)}16%{transform:scale(1)}22%{transform:scale(1.05)}}
+@keyframes txdrip{0%{height:0;opacity:1}60%{height:6px;opacity:1}80%{height:6px;opacity:0}100%{height:0;opacity:0}}
+
+/* Rock Star (Rock and Roll Hall of Fame): a pink neon sign with a blue edge that buzzes and blinks off for a moment */
+.ttl.tx-rks{background:#fff0f5;filter:drop-shadow(1px 0 0 #ff4d8d) drop-shadow(-1px 0 0 #ff4d8d) drop-shadow(0 1px 0 #ff4d8d) drop-shadow(0 -1px 0 #ff4d8d) drop-shadow(2px 0 0 #4cc9f0);animation:txrks 2.6s steps(1) infinite}
+@keyframes txrks{0%,64%,70%,74%,100%{background:#fff0f5;opacity:1}66%{background:#a3305a;opacity:.6}72%{background:#a3305a;opacity:.4}}
+
+/* Immortal (win 100 runs): white-gold letters with a gold edge, specks of light rising off them */
+.ttl.tx-imm{background:linear-gradient(180deg,#ffffff 0 50%,#fff2c8 50% 100%);filter:drop-shadow(1px 0 0 #e09600) drop-shadow(-1px 0 0 #e09600) drop-shadow(0 1px 0 #9a5c00) drop-shadow(0 -1px 0 #ffe066)}
+.ttl.tx-imm::before{left:12%;top:0;background:#fff8d0;box-shadow:12px 3px #ffe066,26px -1px #fff,40px 2px #ffe066,54px 0 #fff8d0;animation:txrise 1.5s steps(6) infinite}
+.ttl.tx-imm::after{left:20%;top:4px;background:#ffe066;box-shadow:14px -2px #fff,30px 1px #fff8d0,44px -1px #ffe066;animation:txrise 1.5s steps(6) infinite .75s}
+@keyframes txrise{0%{transform:translateY(0);opacity:1}100%{transform:translateY(-10px);opacity:0}}
+
+/* Druid (make Stonehenge): moss-green letters on a stone-grey edge; a band of rune light passes through them */
+.ttl.tx-drd{background:linear-gradient(90deg,#7bc950 0 40%,#86e3d6 40% 46%,#ffffff 46% 50%,#86e3d6 50% 56%,#7bc950 56% 100%);background-size:300% 100%;filter:drop-shadow(1px 0 0 #3b3542) drop-shadow(-1px 0 0 #3b3542) drop-shadow(0 1px 0 #3b3542) drop-shadow(0 -1px 0 #8f889b);animation:txmid 3s steps(20) infinite}
+
+/* ---------- the Hardcore set ---------- */
+
+/* Bare Bones (win on Ripeness 8 with the Hardcore Jar): bone letters, shaded below, their red underglow burning brighter and dimmer like the skull's eyes;
+   the letters chatter for a moment and embers drift up */
+.ttl.tx-hbb{background:linear-gradient(180deg,#ffffff 0 30%,#f4ecd8 30% 62%,#b8a47c 62% 100%);filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #a3202c);animation:txhbb 1.6s steps(1) infinite}
+.ttl.tx-hbb::before{left:15%;top:20%;background:#ff5a3a;box-shadow:18px 4px #c0302a,34px -2px #ff5a3a,52px 3px #6a1a22;animation:txrise 1.4s steps(7) infinite}
+.ttl.tx-hbb::after{left:30%;top:30%;background:#c0302a;box-shadow:20px 2px #ff5a3a,40px -1px #c0302a;animation:txrise 1.4s steps(7) infinite .7s}
+@keyframes txhbb{0%,100%{filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #a3202c);transform:translate(0,0)}
+ 25%{filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #e63946) drop-shadow(0 2px 0 #a3202c)}
+ 50%{filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #ff5a64) drop-shadow(0 2px 0 #e63946)}
+ 75%{filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #e63946) drop-shadow(0 2px 0 #a3202c)}
+ 88%{transform:translate(0,1px)}92%{transform:translate(0,0)}}
+
+@media (prefers-reduced-motion:reduce){.ttl[class*=" tx-"],.ttl[class*=" tx-"]::before,.ttl[class*=" tx-"]::after{animation:none}.ttl.tx-ovr::after,.ttl.tx-ovr::before,.ttl.tx-dem::after{display:none}}
