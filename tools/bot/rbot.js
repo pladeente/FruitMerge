@@ -1,13 +1,13 @@
 // Whole-run bot (rebuilt 15 Dec, v1.174.1). Usage: node rbot.js setups.json runs workers out.json. PRE='js' (22 Dec) runs in each page first, to try a rule change without editing the game
 const {chromium}=require('playwright');const fs=require('fs');
 const [,,SF,RUNS='30',WK='4',OUT='res.json']=process.argv;const setups=JSON.parse(fs.readFileSync(SF,'utf8'));
-const jobs=[];for(const s of setups)for(let i=0;i<+RUNS;i++)jobs.push(s);
+const jobs=[];for(const s of setups)for(let i=0;i<+RUNS;i++)jobs.push(s.seeded?{...s,seed:'bot'+(i+(s.from||0))}:s); /* seeded:1 (23 Dec, the user's idea): run i of every setup uses the same seed, so all setups get the same shops, crates, bosses and fruit order. from: the first seed */
 const res={};let done=0;const t0=Date.now();
 function inPage(){
  cancelAnimationFrame(G.raf);window.requestAnimationFrame=()=>0;window.snd=()=>{};for(const k in LOCK)PF.d.unlocked[k]=1;PF.save=()=>{};window.cloudPush=()=>{};RG.bmOff=1; /* v1.182: no boss memory, so the numbers stay comparable */
  window.botRun=async function(S){
   const q=s=>document.querySelector('#ui '+s),clk=e=>{if(e){e.click();return 1}return 0},bt=a=>q('button[data-a="'+a+'"]:not([disabled])');
-  const R=RG.new(S.jar||'classic',S.stake||1);rgStart(R);
+  const R=RG.new(S.jar||'classic',S.stake||1,S.seed);rgStart(R);
   for(const id of S.start||[]){if(TL[id])R.tl.push({id,c:0});else if(CH[id].o)R.or.push({id});else RG.chAdd(R,{id});} /* 22 Dec: Orchard items go in the Orchard, before that they took a charm slot */
   const noPet=!!S.noPet,ban=new Set(S.ban||[]),brP=S.br||'',brs=T=>brP?[...T.br].sort((x,y)=>(y.id===brP)-(x.id===brP)):T.br; /* br: a pet branch to learn first (the pet review, 16 Dec) */
   // value of a charm: mean score of merges of sizes 0..6 with combo 0..2, n=14
@@ -65,7 +65,7 @@ let bx=null,by=-1;
    return {depth:R.depth+R.jar/3,win:0,err:'stuck '+[...document.querySelectorAll('#ui button[data-a]')].map(b=>b.dataset.a).join(',')};
   }
   const d=R.won?9:(R.depth-1)+R.jar/3+ (G.over?0:0);
-  return {depth:R.won?8:(R.depth-1)+R.jar/3,win:R.won?1:0,coins:R.coins,ch:R.ch.map(c=>c.id),qs:R.ch.filter(c=>c.q>1).map(c=>c.id+'x'+c.q).join(' '),sk:((R.ch.find(c=>PLK[c.id])||{}).sk||[]).join('')};
+  return {seed:S.seed,depth:R.won?8:(R.depth-1)+R.jar/3,win:R.won?1:0,coins:R.coins,ch:R.ch.map(c=>c.id),qs:R.ch.filter(c=>c.q>1).map(c=>c.id+'x'+c.q).join(' '),sk:((R.ch.find(c=>PLK[c.id])||{}).sk||[]).join('')};
  };
 }
 (async()=>{const b=await chromium.launch();

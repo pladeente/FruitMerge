@@ -215,7 +215,33 @@ The ladder now falls evenly (4.9 to 3.3 depths) and no level loses more than 4% 
 
 **Two bot faults found and fixed on 23 Dec.** Wheel of Fortune crashed the item valuing (its 15 runs and 1 of Four-Leaf Clover were redone). Pick Your Own holds play until a fruit is picked and the bot never picked, so it read 0.00 here and on 15 Dec. Its row is 40 new runs. The rest of the night still had the fault, so any run where the bot bought Pick Your Own stalled there.
 
-**How to read a low score.** An item that does nothing for the bot takes a slot, which alone costs up to about 0.9 (Gold Plating with no gold 3.8). Many items started without what they need (Honeycomb without a bee, Feast without a pet, Cluster Bomb without a Boom, Geode without rocks). 16 of them are being measured again with it.
+**How to read a low score.** An item that does nothing for the bot takes a slot, which alone costs up to about 0.9 (Gold Plating with no gold 3.8). Many items started without what they need (Honeycomb without a bee, Feast without a pet, Cluster Bomb without a Boom, Geode without rocks). 16 of them were measured again with it:
+
+**Fair test: with the partner they need** (23 Dec, 40 runs a row, about 0.5 either way, `res-2026-12-23-fair.json`, bot fixed for Pick Your Own; no item reads 5.09 and 6% wins on it, 205 runs, against 4.70 overnight, so set these about 0.2 to 0.4 lower beside the overnight rows):
+
+| Item | Mean depth | Wins % | Partner alone (overnight) |
+|---|---|---|---|
+| Honeycomb | 7.38 | 70 | Busy Bee 5.0 |
+| Feast | 6.11 | 15 | Pet Caterpillar 5.5 |
+| Cluster Bomb | 5.10 | 8 | Fireworks 4.9 |
+| Citrus Blast | 4.98 | 0 | Fireworks 4.9 |
+| Big Bang | 5.58 | 10 | Fireworks 4.9 |
+| Alpha | 6.06 | 15 | Pet Caterpillar and Busy Bee, see last row |
+| Dawn Chorus | 7.02 | 52 | Magpie 5.9 |
+| Fondue | 4.73 | 5 | Mushroom Ring 4.5 |
+| Crystal Cave | 5.21 | 10 | Rock Garden 3.8 |
+| Geode | 4.31 | 5 | Rock Garden 3.8 |
+| Gargoyle | 5.13 | 8 | Rock Garden 3.8 |
+| Hallmark | 5.08 | 8 | Golden Apple Tree 5.9 |
+| Gold Plating | 5.48 | 12 | Golden Apple Tree 5.9 |
+| Chimera | 4.54 | 0 | Haunted Orchard 5.3 |
+| The Splice | 4.56 | 5 | Haunted Orchard 5.3 |
+| Fort Knox | 6.58 | 35 | Golden Apple Tree 5.9 |
+| Alpha base | 5.82 | 12 | (the two pets without Alpha) |
+
+**Noise** (95%): 0.5 depths an item, wins 6 points either way near 5%, 12 near 20%, 15 near 50%. By tier: Common 5.5% wins (0.9 either way), Uncommon 7.1% (1.0), Rare 9.1% (3.9), no item 5.9% (3.2). No item and Common are level. Uncommon beats Common by 0.12 depths, real but too small to feel. No Rare is below no item by more than the noise.
+
+**Proposed to the user 23 Dec, not approved yet.** Buffs: Chimera (variants merge a size up or down too), The Splice (every variant a double), Séance (that merge goes up two sizes), Kintsugi (halves join into one gold fruit, a gold merge), Triple Yolk (pulls until none of the size are left), Hat Trick (a third nearby jumps in when two merge), Mimic (copies any size), Zen Garden (two touching rocks join into a boulder worth three), Old Henhouse (pulls in two), Citrus Blast (destroyed Citrus count as merges), Briar Patch (popped fruit count as merges), Bloom Bomb (the Boom turns into a Wildcard). Nerfs: Abacus +0.35 a seed level (was 0.5), Treasure Hunter +1 a gold fruit (was 1.5). Test each old against new with `seeded:1`.
 
 ### Every item, by tier (mean depth / wins %)
 
