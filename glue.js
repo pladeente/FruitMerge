@@ -28,7 +28,7 @@ function iHead(){return `<button class="xb" data-a="resume" aria-label="Resume">
 function bOn(){return !!(G.bT&&G.state==='rogue'&&RUN);} /* v1.58.1: the i screen between jars has tabs too (Run info, Friends, Almanac, Options). G.bT = open tab, cleared by back() and by every between-jars screen */
 function bHead(){return `<button class="xb" data-a="rback" aria-label="Close">×</button><div class="tabs it">${ITB.filter(([t])=>t!=='fr'||soOk()).map(([t,n])=>`<button data-a="btab" data-t="${t}"${t===G.bT?' class="on"':''}>${n}</button>`).join('')}</div>`;}
 function bGo(t){G.bT=t||'ri';if(t==='al')almanac();else if(t==='op')opts();else if(t==='fr'&&soOk())frTab();else rgInfo();}
-const bFoot='<button class="go alt" data-a="rback">Back</button>';
+const bFoot='<button class="go alt" data-a="rback">Back</button><button class="go lnk" data-a="rsq">Save &amp; quit</button>'; /* v1.189.3 (the user): between jars the i screen can save and go to the main menu. In a jar it still has only Quit run */
 function iFoot(){return '<button class="go" data-a="resume">Resume</button><button class="go lnk" data-a="rquit">Quit run</button>';}
 function rsm(){G.inf=0;G.iT=0;hide();G.state='play';G.last=0;$('#pauseB').hidden=!!RUN;}
 /* the drops bar and the i button above the tool bar (Rogue). The bar drains as drops are used: teal, orange at 8, red and pulsing at 5 */
