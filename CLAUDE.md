@@ -13,15 +13,10 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
-- [ ] **1. Balance (the user, 22 Dec).** Done, v1.190, on main: 2 more coins a jar and the new Ripeness ladder (`RULES.md` "Stakes"). All eight levels run again on it: good. Built 23 Dec as v1.194 on the dev branch (the user's go): 12 item buffs, Abacus and Treasure Hunter nerfed (`RULES.md` "Item buffs, v1.194"). Old against new on 100 shared seeds each is running (`BALANCE.md`); tune what is still weak or now too strong, then release. No new full sweep now (seeded, overnight, once the bosses are in). To main only when the user says.
+- [ ] **1. Balance.** v1.190 (2 more coins a jar, the new Ripeness ladder) is on main and measured: good. Left: v1.196 on `claude/nifty-brown-ojoa6f`, 12 item buffs, Abacus and Treasure Hunter nerfed (`RULES.md` "Item buffs" there). Old against new on 100 shared seeds each is running in that branch's window (`BALANCE.md`); tune what is still weak or now too strong, then to main when the user says. No new full sweep now (seeded, overnight, once the bosses are in).
 - [x] 23 Dec, v1.193, on main: seven fruit skins redrawn, the new Watermelon, four new skins locked with no award yet (`SOON`, `ARCH.md` "Looks"), animated looks for 12 Legendary titles (`TTX` in `social.js`).
-- [x] 22 Dec, v1.192, on main: the new game over screens from the user's drawing, stats one by one against your records (`ARCH.md` "Game over"). Also fixes The Miser missing from his own map (since v1.189.1).
-- [x] 23 Dec, v1.192.1, on main: titles left of the name and the same size on the boards (above only where both do not fit).
-- [x] 23 Dec: the user published `database.rules.json` (titles up to 24 letters).
-- [ ] **1b. New menus (the user, 23 Dec).** Built as v1.195 on the dev branch, the user to judge: Skins, Options, Run info, Almanac and Friends in the leaderboard's frame (`ARCH.md` "The menu frame"). Publish `database.rules.json` (the `own` block) for "x% of players own this". Left:
-  - [x] 23 Dec: the i button is now a gold Run Info button over the coins (the user's pick)
-  - [ ] PC and Steam: `docs/pc-steam-plan.md`, wait for the user's go and answers
-- [ ] **2. Duet bosses, one a window**, spec `art/bosses/README.md` (section numbers). Each needs its own 12x12 icon when it is wired in (`docs/icon-audit.md`). The user picks the order and gives or confirms the mechanics first (list them, wait for the go), then wire in the art, its map from `art/maps`, and `BOSSES.md`. Release each to main only when the user says.
+- [x] 23 Dec, v1.195, on main: Skins, Options, Run Info, Almanac and Friends in the leaderboard's frame (`ARCH.md` "The menu frame"), the Run Info button over the coins. The user still has to publish `database.rules.json` (the `own` block) for "x% of players own this".
+- [ ] **2. Duet bosses, one a window** (start it with `/boss <name>`; several windows can run at once), spec `art/bosses/README.md` (section numbers). Each needs its own 12x12 icon when it is wired in (`docs/icon-audit.md`). The user picks the order and gives or confirms the mechanics first (list them, wait for the go), then wire in the art, its map from `art/maps`, and `BOSSES.md`. Release each to main only when the user says.
   - [ ] Slime Mould (1)
   - [ ] The Lodestone (2)
   - [ ] The Kraken (3)
@@ -44,12 +39,14 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [ ] 31 profile pictures, 19 of them for a Ripeness 8 win with each jar, and 9 frames (`art/profile/NOTES.md`)
   - [ ] The Hardcore set: picture, frame and the new title Bare Bones (same notes; its look `tx-hbb` is in `art/profile/titles.css`)
   - [ ] Icons for 14 Duet bosses (`art/icons`): use them with task 2
-- [ ] **4. The rest of the Duet branch:** Dee's mechanic ideas (list first), jar backgrounds, the fruit fly mascot, social frames and emoji.
+- [ ] **4. The rest of the Duet branch:** Dee's mechanic ideas (list first), jar backgrounds, the fruit fly mascot.
 - [ ] **5. Items** ("Items after that" in "Now").
+- [ ] **6. Social, after all the content above (the user, 23 Dec):** challenge a friend, a weekly boss, gifts and curses, emoji pop-ups, social frames (`DESIGN.md` "Step 15, social").
+- [ ] **7. PC and Steam:** on the shelf, no rush (the user, 23 Dec). Plan: `docs/pc-steam-plan.md`.
 
 ## Now
 
-- **Branch:** `claude/nifty-brown-ojoa6f` has v1.194 (item buffs, being measured) and v1.195 (new menus), main has v1.193 (fruit skins and title looks, the user to judge). v1.190 (2 more coins a jar, the new Ripeness ladder, stronger Boom items) and v1.191 (the leaderboard), both on main too, the user to judge. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6` and `claude/overripe-icons-wxwmxn`, and is not on main (Pages would publish the unreleased bosses): never merge those branches whole, take only the game and doc files, until the user says the art goes too. Merge the art into the dev branch before a Duet boss.
+- **Branch:** main has v1.195 (new menus, the user to judge, as are v1.190 to v1.193). `claude/nifty-brown-ojoa6f` has main plus v1.196 (item buffs, being measured). Commits starting "Boss:" are other windows (`/boss`): never merge them into this. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6` and `claude/overripe-icons-wxwmxn`, and is not on main (Pages would publish the unreleased bosses): never merge those branches whole, take only the game and doc files, until the user says the art goes too. A boss window reads the art through `git archive` and never commits it (`.claude/commands/boss.md`).
 - **v1.188 (22 Dec, merged; the user to judge):** the 30 boss maps from the Duet branch are in the game (`mapkit.js`, `mapset.js`, `ART.md` "The depth map"). The new bosses' maps (Kraken, Lodestone, Slime Mould, Bleak Night, Masks, Maestro, Weaver, Grandmaster, Portrait, Skywhale, Helix, Anansi for the Collector) stay in `art/maps` until each boss is in.
 - **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. The user published `database.rules.json` on 22 Dec.
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
