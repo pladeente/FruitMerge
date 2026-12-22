@@ -1,6 +1,6 @@
 # Icon audit (22 Dec 2026)
 
-**Done in v1.188.1 (22 Dec, the user's go: "change the ones you think need changing"):** 84 icons redrawn or fixed, groups 1 to 5 below. `icon-pass-old-new.png` beside this file shows each old icon next to its new one.
+**Done in v1.188.1 (22 Dec, the user's go: "change the ones you think need changing"):** 81 icons redrawn or fixed, groups 1 to 5 below. Swoop, Lob and Crowbar were redrawn too, then put back: the user preferred the old ones. `icon-pass-old-new.png` beside this file shows each old icon next to its new one.
 
 - The bosses that shared an icon got their own (`b_storm`, `b_ice`, `b_gamble`, `b_twins`, `b_rot`, through `ICN` in `rogue.js`), so the Whirl tool, the Frost curse, Thin Ice, Loaded Dice, Free Rolls, the Twin tool and the Worms curse keep their old pictures. The Mirror's hand mirror now shows the clown.
 - `l` (light green) joined `PXP`: it was the typo in Pea Shooter, Mutagen and Hybrid Vigour I to III, so those grids are unchanged and now draw as meant. The other typos were fixed in their grids.
