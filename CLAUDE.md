@@ -16,7 +16,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [x] 22 Dec, v1.189, on main: the bug scan's 18 fixes (`HISTORY.md` "Bug scan, 22 Dec"), and from the Duet work the icon pass (v1.188.1, `docs/icon-audit.md`; each Duet boss needs its own 12x12 icon when it is wired in) and the charm layers with the XL zoom (v1.188.2, `ART.md` "Charm layers", `docs/item-animation-audit.md`).
 - [ ] **1. Balance (the user, 22 Dec).** Built on the user's go, v1.190, dev branch only: 2 more coins a jar and the new Ripeness ladder (`RULES.md` "Stakes"). Still to do: all eight levels again on v1.190 (results into `BALANCE.md`), the weak Rares and Legendaries at 100 runs with tools (then a list of buffs for the user's go), the second half of the item sweep (`BALANCE.md`). To main only when the user says.
 - [ ] **Jar picker (the user, 22 Dec):** a new way to choose jars and Ripeness, a swipe system. Wait for the user's drawing or prototype. On a phone the Ripeness row and its rules now sit below the 19 jars, out of sight.
-- [ ] **Save and quit from inside a jar (the user, 22 Dec):** the i screen in a jar has only Quit run, which ends the run. Leaving the app mid-jar goes back to the start of that jar. Waits on the user: restart the jar, or resume it exactly.
+- [x] 22 Dec, v1.190 (dev): Save & quit on the i screen between jars (shop, map, crate, skip). Not inside a jar (the user).
 - [ ] **2. Duet bosses, one a window**, spec `art/bosses/README.md` (section numbers). The user picks the order and gives or confirms the mechanics first (list them, wait for the go), then wire in the art, its map from `art/maps`, and `BOSSES.md`. Release each to main only when the user says.
   - [ ] Slime Mould (1)
   - [ ] The Lodestone (2)
