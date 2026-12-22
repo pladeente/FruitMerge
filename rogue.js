@@ -421,7 +421,7 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  fortune:{n:'Fortune Teller',r:3,c:12,o:1,rv:'The Next box is hidden. Every 4th fruit is never the same as the one before it.',fu:['fore','second'],d:'Shows the 3 fruit that come after Next. Every 4th fruit is the same as the one before it.'}
 };
 /* Stakes: difficulty levels that stack. Stake n plays with every line from 2 to n. Winning on the highest stake you have opens the next. */
-const STAKES=['The normal game.','Every jar pays 1 coin less.','Targets climb faster, up to 50% higher at depth 8.','3 in 10 charms in the shop can\'t be sold. Put one in a fusion and you can sell that.','2 fewer drops in every jar.','From depth 5 on, every depth has a mini boss.','Targets climb faster still, up to 2.5 times as high at depth 8.','Bosses start in phase 2, and the final boss brings a second boss with it.'];
+const STAKES=['The normal game.','Every jar pays 1 coin less.','Targets climb faster, up to 50% higher at depth 8.','About 3 in 10 shop charms can\'t be sold or swapped once you buy them. They show a crossed-out coin.','2 fewer drops in every jar.','From depth 5 on, every depth has a mini boss.','Targets climb faster still, up to 2.5 times as high at depth 8.','Bosses start in phase 2, and the final boss brings a second boss with it.'];
 /* Starting jars. Each is a loadout with a twist. All but the first are opened by awards (jar.id in LOCK). The twists are read by id in RG. */
 const JARS={
  classic:{n:'Classic Jar',d:'Swap, Shake and 4 coins. No twist.'},
