@@ -33,13 +33,13 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [ ] The Chef (15)
 - [ ] **3. The rest of the Duet branch:** Dee's mechanic ideas (list first), jar backgrounds, the fruit fly mascot, social frames and emoji.
 - [ ] **4. Items** ("Items after that" in "Now").
-- [ ] **For the user:** publish `database.rules.json` in the Firebase console (until then the feedback form says "Not sent").
+- [x] 22 Dec: the user published `database.rules.json` (the `feedback` block), so the feedback form can send. Not tried against the live database.
 
 ## Now
 
 - **Branch:** `claude/nifty-brown-ojoa6f`, from main (bug scan). The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, game files identical to main; merge it in before a Duet boss. **Main is at v1.188 and has none of `art/` and `music/`** (Pages would publish the unreleased bosses): when the user says merge, take only the game and doc files to main, never this whole branch, until the user says the art goes too.
 - **v1.188 (22 Dec, merged; the user to judge):** the 30 boss maps from the Duet branch are in the game (`mapkit.js`, `mapset.js`, `ART.md` "The depth map"). The new bosses' maps (Kraken, Lodestone, Slime Mould, Bleak Night, Masks, Maestro, Weaver, Grandmaster, Portrait, Skywhale, Helix, Anansi for the Collector) stay in `art/maps` until each boss is in.
-- **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. **The user must publish `database.rules.json` (new `feedback` block)** or the form can not send.
+- **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. The user published `database.rules.json` on 22 Dec.
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
 - **The Duet work** (merged into this branch, all under `art/` and `music/`; the list above has the order): each boss has a sprite, scene, viewer and notes in `art/bosses`; maps in `art/maps` (`MAPS-NOTES.md`); social art in `art/social`. Only the 30 maps are wired in.
 - **Items after that** (`DESIGN.md` "Items list draft", list first, built nowhere yet): the size charms Puffed Up and Deflated (both tapered); the cursed batch (Tarot 1 in 8, the Pressure Cooker redo, the upgrade renamed First Bite, Spiked Collar: no pet limit, pets start at level 1); then the cursed award. Idea kept: charms that give usables (Tree of Death).
