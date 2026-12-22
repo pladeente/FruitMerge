@@ -120,7 +120,22 @@ What moves Ripeness 1 on the Classic Jar (`PRE`, nothing changed in the game; al
 - Strong builds: no clear difference at 40 runs.
 - **The bot only gets a fusion by luck** (it takes a ready one from a crate, never plans one): 24% of its Ripeness 1 runs that reach depth 5 hold one, 65% of the real ones. Trust it on depths 1 to 4; for the late game use the strong start and the real runs.
 
-**Applied in v1.190 (the user's go, 22 Dec, dev branch):** 2 more coins a jar and the new ladder, with charms that can't be sold at Ripeness 4 (the bot never sells, so it can't measure that one). Depth targets themselves (`RSC`) left alone. All eight levels are being run again on it, 100 runs a row.
+**Applied in v1.190 (the user's go, 22 Dec, dev branch):** 2 more coins a jar and the new ladder, with charms that can't be sold at Ripeness 4 (the bot never sells, so it can't measure that one). Depth targets themselves (`RSC`) left alone.
+
+**All eight levels on v1.190** (100 runs a row, no errors, before the Boom rework; `res-2026-12-22-ladder-v1.190.json`; strong = starts with `hunter` and `gfin`):
+
+| Ripeness | Mean depth | ± | Past depth 1 % | Past 4 % | Wins % | Strong start: wins % |
+|---|---|---|---|---|---|---|
+| 1 | 4.94 | 0.20 | 97 | 66 | 9 | 86 |
+| 2 | 5.21 | 0.21 | 98 | 73 | 11 | 88 |
+| 3 | 4.57 | 0.18 | 97 | 72 | 4 | 71 |
+| 4 | 4.51 | 0.17 | 100 | 70 | 1 | 75 |
+| 5 | 4.13 | 0.18 | 97 | 56 | 2 | 74 |
+| 6 | 3.89 | 0.17 | 98 | 54 | 0 | 56 |
+| 7 | 3.28 | 0.13 | 97 | 35 | 0 | 50 |
+| 8 | 3.35 | 0.15 | 96 | 36 | 0 | 29 |
+
+The ladder now falls evenly (4.9 to 3.3 depths) and no level loses more than 4% of runs on depth 1 (it was up to 30%). Strong builds still win 29% at Ripeness 8 (32% before), so the late targets stay. Level 4 reads too easy: the bot never sells.
 
 **The weak list again, tools and active charms on** (v1.189, Ripeness 1, no pet, 100 runs a row, `res-2026-12-22-weak-rares.json`):
 
