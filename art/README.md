@@ -12,4 +12,4 @@ Each folder has its own notes with the format and the wiring steps. Dee picks th
 | `backgrounds/` | Twelve new unlockable backgrounds, 6 static and 6 animated | `backgrounds/NEW-BACKGROUNDS-NOTES.md`, `backgrounds/new-backgrounds-preview.html` |
 | `pets/` (to come) | The redesigned skill tree pet portraits (birds and possums), from a separate task, added to this branch when done | |
 
-Global names, CSS classes and ids in these folders were checked against the game's own so they can be pasted in without clashes; each notes file says what to paste where.
+The global names, CSS classes and ids in `profile/` were checked against the game's own so they paste in without clashes; each notes file says what to paste where.
