@@ -5327,7 +5327,7 @@ kgkknnnnnnk..
    /* torch flames, live */for(let i=2+3;i<w-6;i+=8+Math.floor(fhs(i,4)*3)){if(fhs(i,11)>=.12)continue;const fx2=x0+(i-1)*P,fy=hz-24*P+(24-7-Math.floor(fhs(i,7)*2)-3)*P,fl=fst(t+fhs(i,2),8)%3;fxR(c,fx2-P,fy-P,P,'k',3,3);fxR(c,fx2,fy-(fl===1?2:1)*P,P,'o',1,2+(fl===1?1:0));fxR(c,fx2,fy,P,'y');}
    c.restore();},
   /* the chief and his sacks, behind the jar (fx.arena calls bg before the jar is drawn): only what is above the rim shows */
-  bg(c,g,s,t,A){if(!(s.p>0))return;const F=FXS.B_miser,u=fxArU(s);if(u>0&&!(A&&A.bgp)){c.save();c.globalAlpha=Math.ceil(u*3)/3;F.horde(c,g,s,t);c.restore();}if(A&&!A.bgp)return;
+  bg(c,g,s,t,A){if(!(s.p>0))return;const F=FXS.B_miser,u=fxArU(s);if(u>0&&!(A&&A.bgp)){c.save();c.globalAlpha=Math.ceil(u*3)/3;F.horde(c,g,s,t);c.restore();}if(A&&A.bgp===0)return; /* v1.192: the boss map has no bgp and wants the whole of him (v1.189.1 left only his cave there) */
    if(!(s.rs>.02))return;const tq=Math.floor(t*12)/12;if(s.bq===tq&&s.bo){c.save();c.globalAlpha=s.p;fxBlobI(c,s.bP[0],s.bP[1],s.bP[2],s.bo,s.cvb);c.restore();return;}s.bq=tq; /* v1.144.11: built at 12 fps and kept as one image between */const P0=F.pose(s,g,t),{Q,x0,rim,dy,so,shk,hc,look,dead,dn,mo,p2}=P0,pl=F.pal(P0.hot,t),m=new Map(),
     setT=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j-dy)),r),set=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j+so-dy)),r),hx=shk;
    /* the body: a fat belly, an open leather vest, a belt with a gold buckle */

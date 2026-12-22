@@ -317,6 +317,11 @@ function mpDraw(c,s,st){const id=st.id,M=mpM(id);if(!M||!M.world)return mpDraw0(
  L.sort((a,b)=>a.z-b.z);for(const e of L)e.d();
  for(const o of S)if(!o.bk&&o.z==null)spr(o);
  if(!st.walk&&!st.open){const[ax,ay]=MPP[MPI[st.cur]],d=(fr>>2)%2;c.drawImage(mpArr(),(Math.round(ax)-4)*s,(Math.round(ay)-27-d)*s,9*s,8*s);}}
+/* v1.192 the game over frame: a boss at home on its own map, no signs and no player. s = pixels a cell, [X,Y] the map cell at the frame's top left */
+function mpLair(c,s,id,t,X,Y){mpPath();const M=mpM(id);if(!M||!M.world)return 0;const bg=mpBg(id),bq=MPC['bq|'+id],P=MPC['pal|'+id],st={id,t,cur:2,idx:MPI[2],walk:0,open:1,sg:[],ea:99};MK.ST.ea=99;MK.ST.go=-1;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;c.clearRect(0,0,c.canvas.width,c.canvas.height);c.translate(-X*s,-Y*s);c.drawImage(bg,0,0,MW*s,MH*s);if(bq)c.drawImage(bq,0,0,MW*s,MH*s);
+ const sm=[];try{M.fx(sm,t,P,st);}catch(e){console.error(e);}const S=sm.filter(Boolean),spr=o=>c.drawImage(mpSpr(id,o),o.x*s,o.y*s,o.w*s,o.h*s);
+ for(const o of S)if(o.bk&&o.z==null)spr(o);for(const o of S.filter(o=>o.z!=null).sort((a,b)=>a.z-b.z)){spr(o);const oc=mpOcc(id,Math.floor(o.z));if(oc!==1){const x=Math.max(0,Math.floor(o.x)),y=Math.max(0,Math.floor(o.y)),w=Math.min(MW-x,Math.ceil(o.w)+1),h=Math.min(MH-y,Math.ceil(o.h)+1);if(w>0&&h>0)c.drawImage(oc,x,y,w,h,x*s,y*s,w*s,h*s);}}
+ for(const o of S)if(!o.bk&&o.z==null)spr(o);return 1;}
 /* the hub's map: on arrival the cherry walks to the stop that is up next (in from the top on a new depth); a tap on a sign opens its sheet (rgAct 'rmst') */
 function mpMount(m){const cv=m.querySelector('.mpc');if(!cv||!RUN)return;mpPath();const id=RG.boss(RUN),key=RUN.depth+'.'+RUN.jar,last=G.mpK;G.mpK=key;
  for(const k in MPC)if(k.includes('|')&&!k.startsWith(id+'|')&&!k.startsWith('s|')&&!k.startsWith('c|')&&!k.endsWith('|'+id))delete MPC[k]; /* v1.169.5: keep every layer of this boss (bg, bq, pal, mk): deleting bq hid the boss after jar 1 */
