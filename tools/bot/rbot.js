@@ -11,7 +11,7 @@ function inPage(){
   for(const id of S.start||[]){if(TL[id])R.tl.push({id,c:0});else if(CH[id].o)R.or.push({id});else RG.chAdd(R,{id});} /* 22 Dec: Orchard items go in the Orchard, before that they took a charm slot */
   const noPet=!!S.noPet,ban=new Set(S.ban||[]),brP=S.br||'',brs=T=>brP?[...T.br].sort((x,y)=>(y.id===brP)-(x.id===brP)):T.br; /* br: a pet branch to learn first (the pet review, 16 Dec) */
   // value of a charm: mean score of merges of sizes 0..6 with combo 0..2, n=14
-  const val=Rr=>{let t=0;for(let l=0;l<7;l++)for(let cb=0;cb<3;cb++){const s=RG.score(Rr,(l+1)*(l+2)/2*3,{l,combo:cb,n:14,jd:8,dl:16,jm:6});t+=s.p*s.m;}return t;};
+  const val=Rr=>{let t=0;for(let l=0;l<7;l++)for(let cb=0;cb<3;cb++){const s=RG.score(Rr,(l+1)*(l+2)/2*3,{l,combo:cb,n:14,jd:8,dl:16,jm:6,mis:{n:0}});t+=s.p*s.m;}return t;};
   const learn=()=>{for(const o of R.ch){if(!PLK[o.id])continue;let g=0;while(RG.pp(o)>0&&g++<20){const T=PTR[RG.tk(o)];let ok=0;for(const b of brs(T)){for(let j=1;j<=b.nd.length;j++){const id=b.id+j;if(RG.skl(o,id))continue;if(RG.learn(R,o,id)){ok=1;}break;}if(ok)break;}if(!ok)break;}}
    for(const t of R.tl){if(!TLT[t.id])continue;let g=0;while(RG.pp(t)>0&&g++<20){const T=PTR[t.id];if(!T)break;let ok=0;for(const b of T.br){for(let j=1;j<=b.nd.length;j++){const id=b.id+j;if(RG.skl(t,id))continue;if(RG.learn(R,t,id))ok=1;break;}if(ok)break;}if(!ok)break;}}};
   const shop=()=>{let g=0;while(g++<12){learn();const S2=R.shop;if(!S2)break;let best=null,bv=0;const base=val(R);
