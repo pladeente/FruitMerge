@@ -10,6 +10,6 @@ Each folder has its own notes with the format and the wiring steps. Dee picks th
 | `icons/` | 12x12 map icons for the 14 Duet bosses, Anansi replacing the Collector | the header of `icons/boss-icons.js`, `icons/boss-icons.png` |
 | `players/` | Twelve new animated map players | `players/NOTES.md` |
 | `backgrounds/` | Twelve new unlockable backgrounds, 6 static and 6 animated | `backgrounds/NEW-BACKGROUNDS-NOTES.md`, `backgrounds/new-backgrounds-preview.html` |
-| `pets/` (to come) | The redesigned skill tree pet portraits (birds and possums), from a separate task, added to this branch when done | |
+| `pets/` | All 17 skill tree pet portraits redrawn in one style (half cells, one outline, the animal filling the frame), 4 or 5 whole poses each, drop-in `pets2.js` | `pets/NOTES.md`, `pets/before-after.png`, `pets/gifs/` |
 
 The global names, CSS classes and ids in `profile/` were checked against the game's own so they paste in without clashes; each notes file says what to paste where.
