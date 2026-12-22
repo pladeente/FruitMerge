@@ -100,3 +100,26 @@ Before: player sprites detour done: v1.166 (batch 1, merged to main) and v1.167 
 - **Pinned:** the user pasted `database.rules.json` into the Firebase console (7 Dec). Ask for a friend's Options error line (`Profile published without ...`) if friend cards still lack the last run.
 - **v1.144.6 to judge:** Orchard fusion halves now steer at `2 + R.fw`, capped at `FWO`=5. Measured: 4 to 6% of shops (was about 2%). Rarity is rolled first, so the weight cannot lift it much further.
 - **Do not:** turn the boss layer cache back on (`FXLC=0`, the user prefers smooth motion); change how items are offered (crates, shop, steering) without being asked.
+
+## Bug scan, 22 Dec (v1.188), nothing fixed yet
+
+Reproduced in the real page unless marked (read). Worst first.
+1. Momentum (`engine.js` `score*.005`): `score` is the run total in Rogue, not the jar's. Run total 1,000,000, empty jar: the first merge pays +5,000. Its balance numbers were measured with this.
+2. Depth map stops for good after the i button and back: `mpMount`'s loop ends when the canvas is detached and nothing restarts it.
+3. Shop Swap (`rswp2`, same shape in `rcswp2`) sells first, then the buy can fail: Coupon with just enough coins, or Stowaway, Phoenix, Passerby with full slots. Item gone, nothing bought.
+4. Shop Swap on Boarding School with a pet at school strands the pet in `RUN.sch` (Sell is blocked, Swap is not). Sanctuary the same (read).
+5. Layaway loses a kept stackable charm if the run already holds a copy (`RG.stock`, `!RG.has`): 0 of 40 came back. A second Toolshed tool the same (read).
+6. Award `magpie5` opens `pf.magpie`, which does not exist: tapping it in the Almanac throws in `unCard`, the toast shows "pf.magpie".
+7. Detour ticket on the final depth swaps the final boss for a normal one (`RG.bribe` has no guard, the Bribe upgrade has).
+8. The Auditor's map: i button during the stamp, then back: the jar does not start and the Start bar stays hidden.
+9. Awards: `lori5` is defined twice, so Nectar Lover is gone and the Lorikeet picture has no lock. `jwpiggy`, `jwtall`, `jwwide` need deleted jars and block Encyclopedia (read). `birding` progress always 0. `skall` is of 9, there are 10.
+10. `RG.kill` grows only the first of Compost, Volcano, Powder Keg.
+11. Pet cards (`plD`) against the engine: Magpie 8 (9), Brushtail 8 (7), Ringtail 5 (6), Mole at level 5 one too few, Bell Miner .5/.75 (.4/.6).
+12. Hardcore Jar: coins made by merges (`RG.made`) are not halved.
+13. A second copy of a stackable charm loses its edition, though it was paid for (`chAdd`).
+14. Layaway's item in slot 0 wipes the edition an Ambrosia or Juice ticket put there.
+15. Bird countdowns use `BRK`, not Bird of Prey's 3 or Birdseed's 4. Magpie has none.
+16. Making Stonehenge drops the rock count from 4 to 0 (`rkN` looks one level deep).
+17. Run over "Pets fed" shows a raw key for most pets (read).
+18. The shop is 3 px too wide at 390 px and scrolls sideways. On its side a phone browser cuts off Continue.
+Read only, small: contracts that borrow a boss rule earn Jailbreak, Cheese Course and Thaw. Fruit being carried by a possum or falcon is lost in a save, Passerby's at the end of a jar. `RG.miss` never steers to the third or fourth part of a fusion (offers: ask first).
