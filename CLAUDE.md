@@ -19,7 +19,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [x] 22 Dec, v1.191, on main: the new leaderboard from the user's drawing (`ARCH.md` "Leaderboard screen").
 - [x] 22 Dec, v1.192, on main: the new game over screens from the user's drawing, stats one by one against your records (`ARCH.md` "Game over"). Also fixes The Miser missing from his own map (since v1.189.1).
 - [x] 23 Dec, v1.192.1, on main: titles left of the name and the same size on the boards (above only where both do not fit).
-- [ ] **For the user:** publish `database.rules.json` in the Firebase console (23 Dec: titles up to 24 letters). Until then a score sent with Watermelon Royalty, Jack of All Trades, Pineapple Express or Glasshouse Keeper posts without its title and picture.
+- [x] 23 Dec: the user published `database.rules.json` (titles up to 24 letters).
 - [ ] **2. Duet bosses, one a window**, spec `art/bosses/README.md` (section numbers). Each needs its own 12x12 icon when it is wired in (`docs/icon-audit.md`). The user picks the order and gives or confirms the mechanics first (list them, wait for the go), then wire in the art, its map from `art/maps`, and `BOSSES.md`. Release each to main only when the user says.
   - [ ] Slime Mould (1)
   - [ ] The Lodestone (2)
