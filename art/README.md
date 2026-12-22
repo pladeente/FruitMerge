@@ -10,5 +10,6 @@ Each folder has its own notes with the format and the wiring steps. Dee picks th
 | `icons/` | 12x12 map icons for the 14 Duet bosses, Anansi replacing the Collector | the header of `icons/boss-icons.js`, `icons/boss-icons.png` |
 | `players/` | Twelve new animated map players | `players/NOTES.md` |
 | `backgrounds/` | Twelve new unlockable backgrounds, 6 static and 6 animated | `backgrounds/NEW-BACKGROUNDS-NOTES.md`, `backgrounds/new-backgrounds-preview.html` |
+| `fruit-skins/` | Four new fruit skins, all 11 fruit redrawn for each (Fresh Cut, Sweet Tooth, Low Tide, Rogues' Gallery), and a proposed new Watermelon | `fruit-skins/NOTES.md`, live `fruit-skins/preview.html` |
 
 The global names, CSS classes and ids in `profile/` were checked against the game's own so they paste in without clashes; each notes file says what to paste where.
