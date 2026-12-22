@@ -1,6 +1,7 @@
-"""The watermelon proposal: Dee's own character (shut painted eyes, lashes, the big toothy smile, the tilt), redrawn"""
+"""The watermelon proposal, second draft: Dee's shut, lashed eyes with their sweep of pink, his freckles and tilt, and a grin
+in one flat dark shape with a glint, the way his grape and apple are drawn. No lips, no separate teeth"""
 from kit import *
-W='#ffffff';K='#123512'
+W='#ffffff';K='#12330f'
 def tongue(s,o,y0,y1,w,ph=0,am=1.9,pt=(0,0)):
     """one rind stripe down a meridian from y0 to y1: a bold zigzag like Dee's, tapering to a point at the ends named in pt"""
     for y in range(y0,y1+1):
@@ -12,25 +13,28 @@ def tongue(s,o,y0,y1,w,ph=0,am=1.9,pt=(0,0)):
             if q[1]==y and abs(q[0]+.5-x)<=max(.5,W2):
                 u=q[0]+q[1];s.p[q]='#267b24' if u<38 or (u<42 and u&1) else '#1a5418' if u<82 or (u<86 and u&1) else '#1d471f'
 def body(s):
-    # flat greens with one checker step between them, light on the upper left, as Dee shades
     s.ball(s.n,['#70c647','#38b000','#358f0d'],t=(.9,.2),dw=.05)
-    for a in((-24.6,9,33,3.6,3,1.8,(1,1)),(-13.4,2,17,3.8,2,1.8,(0,1)),(0,2,31,3.9,9,2.4,(0,1)),(13.6,2,16,3.8,4,1.8,(0,1)),(25,8,31,3.6,8,1.8,(1,1)),
-        (-26,39,55,3.8,1,1.8,(1,0)),(-14,48,58,3.6,1,1.4,(1,0)),(0,51,59,3.4,6,1.2,(1,0)),(13.4,48,58,3.6,2,1.4,(1,0)),(25.6,37,55,3.8,5,1.8,(1,0))):tongue(s,*a)
-def face(s):
-    R=['#e63946','#ff8fab','#8fdc5a'] # each lid is a little watermelon slice: red, pink, rind
-    lid(s,8.5,26.4,14,R,K,'#1d471f',h=4.4,sag=4.4);lid(s,34,23.4,14.6,R,K,'#1d471f',h=4.6,sag=4.6)
-    # the cream freckles off Dee's own, under each eye
-    for x,y in((10,34),(14,37),(9,38),(49,33),(52,36),(47,36)):s.put({(x,y)},'#ffe9b8')
-    # the smile, in the red of the flesh
-    up=bz((14,39.4),(20.6,39.4),(26.6,35),(30,37.6))+bz((30,37.6),(35,33.2),(42,34.2),(47.6,33.6));dn=bz((47.6,33.6),(46,46.4),(34,51.4),(26,49.6))+bz((26,49.6),(18.6,48),(15,44),(14,39.4))
-    M=poly(up+dn);s.put(grow(M),K);s.ball(M,['#ff7f8a','#e63946','#a92137'],t=(.7,.38),dw=.06)
-    t2=poly(bz((17.4,41.4),(25,42),(30,40.6),(44.8,36.6))+bz((44.8,36.6),(42.4,44.6),(34,47.6),(27,46.8))+bz((27,46.8),(20.6,45.8),(17.4,41.4)));s.put(grow(t2)&M,'#5c1024');s.put(t2,W)
-    s.put({q for q in t2 if (q[0]-21)%5==0},'#c4c0d2');s.put({q for q in t2 if (q[0],q[1]+1) not in t2 or (q[0],q[1]+2) not in t2},'#dcdce8')
-    s.put(line(bz((20,40.8),(25,40),(27.6,38)))&(M-grow(t2)),'#ffc4c9');s.put(line(bz((27,48.6),(31,49),(36,47.6)))&(M-grow(t2)),'#ff9aa6')
+    # whole wavy stripes down the sides, as on Dee's; the middle ones break for the face
+    for a in((-22.4,4,20,3.2,3,2.2,(0,1)),(22.4,4,17,3.2,9,2.2,(0,1)),(-22.6,35,56,3.4,2,2.4,(1,0)),(22.6,33,56,3.4,9,2.4,(1,0)),(-30,15,44,2.6,4,1,(1,1)),(30,15,44,2.6,8,1,(1,1)),
+        (-11.6,2,17,3.5,2,2.2,(0,1)),(0,2,26,3.7,9,3,(0,1)),(11.6,2,15,3.5,5,2.2,(0,1)),(-11.4,50,58,3.2,1,1.6,(1,0)),(0,53,59,3.4,6,1.2,(1,0)),(11.4,50,58,3.2,8,1.6,(1,0))):tongue(s,*a)
 def stalk(s):
-    """a curled stalk and a small leaf: every other fruit in the set has one, the watermelon never did"""
-    a=taper(bz((30,7.6),(29,3.6),(32,2),(35,3.4),(34.6,5.6)),2.8,1.6);s.put(grow(a),'#1d471f');s.put(a,'#8a6a2a');s.put({q for q in a if (q[0]-1,q[1]) not in a},'#c99a4a')
-    l=poly(bz((29,6.6),(25,2.2),(19,3),(16,8))+bz((16,8),(21,10.4),(26,10),(29,6.6)));s.put(grow(l)&s.n,'#1d471f');s.put(l,'#7bc950');s.put({q for q in l if q[1]>6.6-(q[0]-22)*.12+.4},'#38862a');s.put({q for q in l if (q[0],q[1]-1) not in l},'#a8e07c')
-def new():
-    s=S(10);body(s);face(s);s.out('#1d471f','#2f5a22','#0e2e0d');stalk(s);return s.img()
+    """a stub of stalk and one leaf hanging off it, the size and slant of the peach's and the orange's"""
+    l=poly(bz((29.6,2.6),(36.6,1.6),(39,6),(38,12))+bz((38,12),(32.4,11),(30.4,7.4),(29.6,2.6)));s.put(grow(l)&s.n,'#1d471f');s.put(l,'#7bc950')
+    s.put({q for q in l if (q[0]+.5-29.6)*9.4-(q[1]+.5-2.6)*8.4>0},'#38862a');s.put({q for q in l if (q[0]-1,q[1]) not in l},'#a8e07c')
+    st=line([(29.4,1),(29,5)],2);s.put(grow(st)&s.n,'#1d471f');s.put(st&s.n,'#9b6b34');s.put({q for q in st&s.n if (q[0]-1,q[1]) not in st},'#c99a4a')
+def shut(s,x,y,w,h,f):
+    """a happy shut eye: an arch, its painted lid, three lashes fanned off the outer end"""
+    pts=bz((x,y),(x+w*.16,y-h*1.35),(x+w*.84,y-h*1.35),(x+w,y));lid={q for q in poly(pts+[(x+w,y),(x,y)])}
+    s.put({(q[0],q[1]+1) for q in taper(pts,2,2,3)},'#ff8fab') # a sweep of pink under the arch, the skin showing below it
+    s.put(taper(pts,2,2,3),K);ex=x if f<0 else x+w
+    for (ox,oy),(dx,dy) in(((-.3,-.8),(4.4,.2)),((-.9,-2.6),(4.2,-2.4)),((-2.4,-4),(3.4,-4.4))):s.put(taper(bz((ex+ox*f,y+oy),(ex+(ox+dx*.6)*f,y+oy+dy*.3),(ex+(ox+dx)*f,y+oy+dy)),1.5,1),K)
+def freck(s,ps):
+    for q in ps:s.put({q},'#ffe9b8')
+def mouth(s,p,g):
+    m=poly(p);s.put(m,K);s.st(g[0],g[1],'.w./www/.w.',{'w':W});return m
+def new(): # shut arches, solid open grin, a gentle tilt
+    s=S(10);body(s)
+    shut(s,11.4,28.4,11.4,5.2,-1);shut(s,36,25.4,12.4,5.6,1)
+    mouth(s,bz((19,36),(27,39.4),(37,38),(44,33))+bz((44,33),(45.4,43),(38,49.4),(30.6,48.8))+bz((30.6,48.8),(22.6,48.2),(18.4,42.6),(19,36)),(23,41))
+    freck(s,((10,34),(13,36),(9,38),(51,30),(53,34),(50,35)));s.out('#1d471f','#2f5a22','#0e2e0d');stalk(s);return s.img()
 F={10:new}

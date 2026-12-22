@@ -13,7 +13,7 @@ Kept: his silhouettes (each size's outline comes from his sprite), each fruit's 
 | `fruits-sweet.png` | **Sweet Tooth** (`sweet`) | desserts: gumdrop, doughnut, jelly, lemon meringue tart, choc-dipped orange, toffee apple, creme brulee, upside-down cake, peach melba, melon pan, ice cream bombe |
 | `fruits-tide.png` | **Low Tide** (`tide`) | sea creatures: waratah anemone, nudibranch, octopus, pufferfish, clownfish, crab, blobfish, pineapplefish, jellyfish, green turtle, parrotfish |
 | `fruits-rogues.png` | **Rogues' Gallery** (`rogues`) | the bosses: The Thief, The Glutton, The Storm, The Clock, The Gambler, The Reaper, The Auditor, The Quarry's foreman, The Orchard Queen, The Miser, The Melon Queen |
-| `fruits-melon.png` | **the watermelon proposal** | Dee's strip with only the Watermelon changed: stripes stop short of the face, red lips and one clear row of teeth, eyelids like watermelon slices, a stalk and leaf. If Dee says yes it can replace `fruits.png` as is |
+| `fruits-melon.png` | **the watermelon proposal** | Dee's strip with only the Watermelon changed (second draft: Dee found the first one creepy, with its lipstick, separate teeth and heavy red lids): happy shut arches with lashes and a sweep of pink, Dee's freckles and tilt, a grin in one flat dark shape with a glint like the apple's, stripes that stop short of the face, a stalk and leaf. If Dee says yes it can replace `fruits.png` as is |
 
 ## Format
 Each strip is laid out exactly like `fruits.png`: 434x60, widths in `ARW`, the 11 fruit then the rock (the game's own, unchanged). `skins.js` holds the four `COS.fs` entries (`FSN`): `im` = the strip, `ow:1` = keep its own colours, `r` = the ramp the format asks for.
