@@ -7,13 +7,15 @@ Live preview: `preview.html` (serve the repo root, open `/art/fruit-skins/previe
 ## What was kept, what is new
 Kept: his silhouettes (each size's outline comes from his sprite), each fruit's face and tilt (the apple's sideways grin and tooth glint, the lemon's squint and pout, the pear's tired bags, the pineapple's yawn, the peach's wink and kiss, the rockmelon's long flat smirk), the size grid, tinted outlines, light from the upper left with one checker step between shades, and roughly the colour of each size so the chain still reads. New: every body, material and prop, drawn sprite by sprite in `src/`.
 
+Dee likes all four skins as they are (22 Dec) and chose to keep the second watermelon draft (23 Dec). Neither is wired in: that still waits for Dee's word.
+
 | File | Skin | Idea |
 |---|---|---|
 | `fruits-cut.png` | **Fresh Cut** (`cut`) | sliced open, the face made of what is inside: pips for eyes, the pineapple ring's hole as the yawn, the rockmelon's seeds as teeth |
 | `fruits-sweet.png` | **Sweet Tooth** (`sweet`) | desserts: gumdrop, doughnut, jelly, lemon meringue tart, choc-dipped orange, toffee apple, creme brulee, upside-down cake, peach melba, melon pan, ice cream bombe |
 | `fruits-tide.png` | **Low Tide** (`tide`) | sea creatures: waratah anemone, nudibranch, octopus, pufferfish, clownfish, crab, blobfish, pineapplefish, jellyfish, green turtle, parrotfish |
 | `fruits-rogues.png` | **Rogues' Gallery** (`rogues`) | the bosses: The Thief, The Glutton, The Storm, The Clock, The Gambler, The Reaper, The Auditor, The Quarry's foreman, The Orchard Queen, The Miser, The Melon Queen |
-| `fruits-melon.png` | **the watermelon proposal** | Dee's strip with only the Watermelon changed (second draft: Dee found the first one creepy, with its lipstick, separate teeth and heavy red lids): happy shut arches with lashes and a sweep of pink, Dee's freckles and tilt, a grin in one flat dark shape with a glint like the apple's, stripes that stop short of the face, a stalk and leaf. If Dee says yes it can replace `fruits.png` as is |
+| `fruits-melon.png` | **the new watermelon** (Dee approved this draft, 23 Dec) | Dee's strip with only the Watermelon changed (second draft: Dee found the first one creepy, with its lipstick, separate teeth and heavy red lids): happy shut arches with lashes and a sweep of pink, Dee's freckles and tilt, a grin in one flat dark shape with a glint like the apple's, stripes that stop short of the face, a stalk and leaf. When Dee says to wire it in, it can replace `fruits.png` as is |
 
 ## Format
 Each strip is laid out exactly like `fruits.png`: 434x60, widths in `ARW`, the 11 fruit then the rock (the game's own, unchanged). `skins.js` holds the four `COS.fs` entries (`FSN`): `im` = the strip, `ow:1` = keep its own colours, `r` = the ramp the format asks for.
