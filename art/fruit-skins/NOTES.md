@@ -7,7 +7,7 @@ Live preview: `preview.html` (serve the repo root, open `/art/fruit-skins/previe
 ## What was kept, what is new
 Kept: his silhouettes (each size's outline comes from his sprite), each fruit's face and tilt (the apple's sideways grin and tooth glint, the lemon's squint and pout, the pear's tired bags, the pineapple's yawn, the peach's wink and kiss, the rockmelon's long flat smirk), the size grid, tinted outlines, light from the upper left with one checker step between shades, and roughly the colour of each size so the chain still reads. New: every body, material and prop, drawn sprite by sprite in `src/`.
 
-Dee likes all four skins (22 Dec) and chose to keep the second watermelon draft (23 Dec). Dee then asked for the Watermelon in each skin to match the new one, so all four carry its face (shut arches with lashes, freckles, the flat dark grin with a glint): `sheets/five-watermelons.png`. The other ten fruit of each skin did not change. Neither is wired in: that still waits for Dee's word.
+Dee likes all four skins (22 Dec) and chose to keep the second watermelon draft (23 Dec). Dee then asked for the Watermelon in each skin to match the new one, so all four carry its face (shut arches with lashes, freckles, the flat dark grin with a glint): `sheets/five-watermelons.png`. Dee approved those four too (23 Dec). The other ten fruit of each skin did not change. Nothing here is wired in: that still waits for Dee's word.
 
 | File | Skin | Idea |
 |---|---|---|
