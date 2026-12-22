@@ -35,6 +35,55 @@ Quits (8) left out. "Since v1.80" because the rules before it were very differen
 - **How runs end:** 170 out of drops, 8 over the line. Difficulty is the score target, not the pile.
 - **Ripeness 6 to 8:** 46 runs, 3 wins, 30% die on depth 1.
 
+## Ripeness, starting jars and coins (22 Dec, v1.189, pets and tools on)
+
+`tools/bot/sJS.json`, no errors. Depth = depths cleared, 8 is a win.
+
+| Setup | Runs | Mean depth | ± | Wins % | Past 1 % | Past 2 % | Past 4 % | Past 6 % |
+|---|---|---|---|---|---|---|---|---|
+| R1 | 50 | 4.87 | 0.28 | 6 | 96 | 88 | 74 | 32 |
+| R2 | 50 | 4.39 | 0.26 | 6 | 100 | 90 | 62 | 22 |
+| R3 | 50 | 3.91 | 0.31 | 6 | 94 | 72 | 56 | 20 |
+| R4 | 50 | 2.85 | 0.32 | 2 | 78 | 60 | 34 | 10 |
+| R5 | 50 | 1.99 | 0.22 | 0 | 74 | 50 | 14 | 0 |
+| R6 | 50 | 2.41 | 0.25 | 0 | 74 | 56 | 22 | 4 |
+| R7 | 50 | 1.97 | 0.23 | 0 | 74 | 44 | 12 | 2 |
+| R8 | 50 | 1.84 | 0.20 | 0 | 76 | 46 | 10 | 0 |
+| Jar: kit | 50 | 4.55 | 0.23 | 2 | 100 | 92 | 72 | 24 |
+| Jar: bare | 50 | 3.26 | 0.26 | 0 | 96 | 82 | 28 | 14 |
+| Jar: see | 50 | 5.30 | 0.25 | 8 | 98 | 96 | 78 | 40 |
+| Jar: clock | 50 | 7.02 | 0.25 | 52 | 100 | 94 | 92 | 84 |
+| Jar: giant | 50 | 4.16 | 0.26 | 4 | 98 | 88 | 54 | 22 |
+| Jar: moon | 50 | 4.63 | 0.26 | 8 | 98 | 96 | 60 | 24 |
+| Jar: hour | 50 | 4.25 | 0.22 | 0 | 98 | 96 | 54 | 14 |
+| Jar: green | 50 | 4.24 | 0.24 | 4 | 98 | 88 | 60 | 16 |
+| Jar: kennel | 50 | 4.68 | 0.24 | 6 | 100 | 94 | 68 | 18 |
+| Jar: quarry | 50 | 4.17 | 0.27 | 4 | 96 | 90 | 58 | 22 |
+| Jar: jester | 50 | 5.00 | 0.29 | 10 | 98 | 90 | 76 | 38 |
+| Jar: relay | 50 | 5.11 | 0.30 | 10 | 96 | 92 | 74 | 38 |
+| Jar: market | 50 | 4.56 | 0.24 | 2 | 100 | 94 | 66 | 20 |
+| Jar: graft | 50 | 5.42 | 0.25 | 14 | 100 | 100 | 76 | 44 |
+| Jar: hard | 50 | 1.47 | 0.10 | 0 | 98 | 26 | 2 | 0 |
+| Jar: rand | 50 | 5.23 | 0.28 | 8 | 98 | 94 | 72 | 38 |
+| Jar: terra | 50 | 3.23 | 0.29 | 0 | 82 | 74 | 42 | 6 |
+| Jar: blend | 50 | 4.88 | 0.30 | 12 | 98 | 90 | 70 | 32 |
+
+- The big step is Ripeness 3 to 5 (3 fewer drops, then shop prices up 1). 5 to 8 can not be told apart at 50 runs.
+- Hardcore, Terrarium and Crate are the hardest jars. The Clockwork Jar's wins are probably the bot dropping faster than a person can: do not balance on it.
+
+What moves Ripeness 1 on the Classic Jar (`PRE`, nothing changed in the game):
+
+| Setup | Runs | Mean depth | ± | Wins % | Past 1 % | Past 2 % | Past 4 % | Past 6 % |
+|---|---|---|---|---|---|---|---|---|
+| As it is | 100 | 4.44 | 0.19 | 4 | 97 | 89 | 60 | 28 |
+| Every jar pays 1 more (4, 5, 7) | 100 | 5.03 | 0.19 | 7 | 99 | 93 | 79 | 35 |
+| Every jar pays 2 more (5, 6, 8) | 100 | 5.53 | 0.19 | 18 | 100 | 95 | 81 | 43 |
+| Start with 8 coins | 100 | 5.07 | 0.17 | 4 | 100 | 94 | 81 | 32 |
+| Targets 10% lower | 100 | 4.89 | 0.19 | 5 | 98 | 93 | 70 | 32 |
+| Targets 20% lower | 100 | 5.53 | 0.18 | 9 | 99 | 95 | 84 | 47 |
+
+2 more coins a jar is worth as much as targets 20% lower. Not measured above Ripeness 1.
+
 ## Item sweep (15 Dec, v1.174.2 code plus the v1.175 work in progress, which changed no measured item's rule; 333 setups, 20 runs each, 6660 runs, no errors)
 
 Each setup starts a whole run holding one item (no pets bought, so a pet start is the only pet). Score = depth reached (8 = final boss, a jar is a third), wins = runs that beat the final boss. Baseline (no item): **4.57** (±0.41), 0 wins of 20. Noise: ±0.3 to 0.5 at 20 runs, so gaps under about 0.6 are not real. The baseline beats most single Commons because a weak start item takes a slot the bot would fill with a better shop pick: compare items with each other, not with the baseline.
