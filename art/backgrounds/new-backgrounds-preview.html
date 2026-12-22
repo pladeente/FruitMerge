@@ -1,0 +1,748 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overripe: 12 new backgrounds</title>
+<meta name="claude:search" content="A live preview of twelve new pixel art game backgrounds, six still and six animated, each playing at phone size above an empty jar. Switch between the normal view and the wider boss zoom. Scenes include a crystal cave, a bank vault, a zen garden, a pantry, a fortune teller's tent, a glasshouse, a big top, a volcano, a beehive, a clock tower, a slot machine and a mushroom ring.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#17121f;--pan:#231b30;--ink:#f3ecdf;--mut:#b4a8c4;--acc:#ffb84a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{padding:22px 16px 6px;max-width:1240px;margin:auto}
+h1{font:700 40px/1.05 'Pixelify Sans',system-ui;margin:0 0 8px}
+header p{margin:0;color:var(--mut);max-width:70ch}
+#ctl{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;max-width:1240px;margin:auto}
+#ctl button{font:500 16px 'Pixelify Sans',system-ui;background:var(--pan);color:var(--ink);border:2px solid #3a2e4c;border-radius:0;min-height:44px;padding:0 16px;cursor:pointer}
+#ctl button[aria-pressed=true]{background:var(--acc);color:#1a1020;border-color:var(--acc)}
+#ctl button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px;padding:6px 16px 40px;max-width:1240px;margin:auto}
+figure{margin:0;background:var(--pan);border:2px solid #3a2e4c}
+canvas{display:block;width:100%;height:auto;image-rendering:pixelated;background:#000}
+figcaption{padding:10px 12px 12px}
+figcaption b{font:700 20px 'Pixelify Sans',system-ui}
+figcaption span{font-size:13px;font-weight:600;padding:2px 8px;margin-left:6px;vertical-align:3px}
+.static{background:#3a2e4c;color:var(--mut)}.animated{background:var(--acc);color:#1a1020}
+figcaption small{display:block;color:var(--mut);font-size:14px;margin-top:4px}
+footer{max-width:1240px;margin:auto;padding:0 16px 30px;color:var(--mut);font-size:14px}
+</style></head><body>
+<header><h1>12 new backgrounds</h1><p>Six still and six animated, each drawn with the game's own background code and playing live here at phone size, with the jar's top edge where it sits in a run. Each is themed on the items named under it.</p></header>
+<div id="ctl"><button id="nz" aria-pressed="true">Normal jar</button><button id="bz" aria-pressed="false">Boss zoom</button></div>
+<main><figure data-id="cave"><canvas width="400" height="420" aria-label="Crystal Cave background, live"></canvas><figcaption><b>Crystal Cave</b> <span class="s">Static</span><small>Crystal Cave, Geode, Pebble Polish</small></figcaption></figure><figure data-id="vault"><canvas width="400" height="420" aria-label="The Vault background, live"></canvas><figcaption><b>The Vault</b> <span class="s">Static</span><small>Fort Knox, The Mint, Piggy Bank, Compound Interest</small></figcaption></figure><figure data-id="zen"><canvas width="400" height="420" aria-label="Zen Garden background, live"></canvas><figcaption><b>Zen Garden</b> <span class="s">Static</span><small>Zen Garden, Rock Garden, Still Water</small></figcaption></figure><figure data-id="pantry"><canvas width="400" height="420" aria-label="The Pantry background, live"></canvas><figcaption><b>The Pantry</b> <span class="s">Static</span><small>Jam, Marmalade, Compote, Cider Press, Honey Pot</small></figcaption></figure><figure data-id="tarot"><canvas width="400" height="420" aria-label="Fortune Teller background, live"></canvas><figcaption><b>Fortune Teller</b> <span class="s">Static</span><small>Tarot Deck, Fortune Teller, Wheel of Fortune</small></figcaption></figure><figure data-id="glass"><canvas width="400" height="420" aria-label="Glasshouse background, live"></canvas><figcaption><b>Glasshouse</b> <span class="s">Static</span><small>Greenhouse, Hothouse, Glasshouse Graft, Monstera, Watering Can</small></figcaption></figure><figure data-id="circus"><canvas width="400" height="420" aria-label="Big Top background, live"></canvas><figcaption><b>Big Top</b> <span class="a">Animated</span><small>Circus, Carnival, Playground, Menagerie</small></figcaption></figure><figure data-id="volcano"><canvas width="400" height="420" aria-label="Volcano background, live"></canvas><figcaption><b>Volcano</b> <span class="a">Animated</span><small>Volcano, Powder Keg, Short Fuse, Cherry Bomb, Big Bang</small></figcaption></figure><figure data-id="hive"><canvas width="400" height="420" aria-label="Beehive background, live"></canvas><figcaption><b>Beehive</b> <span class="a">Animated</span><small>Beehive, Honeycomb, Busy Bee, Queen Bee</small></figcaption></figure><figure data-id="clock"><canvas width="400" height="420" aria-label="Clockwork background, live"></canvas><figcaption><b>Clockwork</b> <span class="a">Animated</span><small>Time Machine, Clockwork Jar, Metronome, Stopwatch</small></figcaption></figure><figure data-id="slots"><canvas width="400" height="420" aria-label="Slot Machine background, live"></canvas><figcaption><b>Slot Machine</b> <span class="a">Animated</span><small>Slot Machine, Double or Nothing, All In, Lucky Clover</small></figcaption></figure><figure data-id="shroom"><canvas width="400" height="420" aria-label="Mushroom Ring background, live"></canvas><figcaption><b>Mushroom Ring</b> <span class="a">Animated</span><small>Mushroom Ring, Spectral Orchard, Firefly Glade</small></figcaption></figure></main>
+<footer>Pixel art on the game's background grid. Nothing is wired into the game yet.</footer>
+<script>
+const hsh=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x);},RMO=matchMedia('(prefers-reduced-motion:reduce)').matches; /* RMO: looks hold still */
+const BGC={},BY4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],bgRGB=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+function bgCel(c,key,W,H,ly,u,fr,fn){const Q=W<150?1:Math.max(3,Math.round(4*u)),A=Math.ceil((H*.8+420)/Q),B=Math.ceil(H/Q)+2,i0=Math.floor(-.45*W/Q),nx=Math.ceil(1.9*W/Q)+2,k=[W,H,Q].join(),id=key+fr,ix=f=>Math.round(f*W/Q)-i0;let e=BGC[id];
+ if(!e||e.k!==k){const cv=document.createElement('canvas');cv.width=nx;cv.height=A+B;const g=cv.getContext('2d');fn(g,{Q,A,B,nx,ix,W,fr});e=BGC[id]={k,cv};}
+ const X0=i0*Q,L0=Math.round(ly/Q)*Q,Y0=L0-A*Q,hh=(A+B)*Q,cv=e.cv,sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(cv,X0,Y0,nx*Q,hh);c.drawImage(cv,0,0,1,A+B,-W,Y0,X0+W,hh);c.drawImage(cv,nx-1,0,1,A+B,X0+nx*Q,Y0,2*W-X0-nx*Q,hh);c.imageSmoothingEnabled=sm;
+ return{Q,X0,L0,ix,nx};}
+function bgSky(g,nx,A,B,st,fx){const im=g.createImageData(nx,A+B),d=im.data,S=st.map(([j,h])=>[j,bgRGB(h)]);
+ for(let r=0;r<A+B;r++){const j=r-A;let k=0;while(k<S.length-2&&j>S[k+1][0])k++;const[ja,ca]=S[k],[jb,cb]=S[k+1],f=Math.max(0,Math.min(1,(j-ja)/(jb-ja||1)));
+  for(let i=0;i<nx;i++){let col=BY4[(i&3)*4+(r&3)]/16<f?cb:ca;if(fx){const m=fx(i,j);if(m)col=col.map((v,q)=>Math.round(v+(m[1][q]-v)*m[0]));}const o=(r*nx+i)*4;d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];d[o+3]=255;}}
+ g.putImageData(im,0,0);}
+const bgPx=(c,G,i,j,col)=>{c.fillStyle=col;c.fillRect(G.X0+i*G.Q,G.L0+j*G.Q,G.Q,G.Q);},
+ bgSp=(c,G,i,j,rows,pal,fl)=>{const w=rows[0].length;rows.forEach((r,y)=>{for(let x=0;x<w;x++){const ch=r[fl?w-1-x:x];if(ch!=='.')bgPx(c,G,i+x,j+y,pal[ch]);}});},
+ bgLay=(g,A,M,ol)=>jaCM(g,0,A,1,M,ol), /* one layer of cells, outlined */
+ bgClump=(M,cx,cy,r,P,sd)=>{for(let j=-r;j<=r;j++)for(let i=-r-2;i<=r+2;i++){const d=Math.hypot(i/1.2,j)/r+(hsh((cx+i)*3.7+(cy+j)*1.3+sd)-.5)*.3;if(d>1)continue;const l=(-i*.8-j)/r;M.set((cx+i)+','+(cy+j),d>.8?(l>.2?P[1]:P[4]):l>.5?P[0]:l>.1?P[1]:l>-.35?P[2]:P[3]);}}; /* a leaf clump lit from the upper left, P = five greens light to dark */
+const BGF={};
+const jaCM=(c,X,Y,Q,m,ol)=>{const by={};if(ol){for(const k of m.keys()){const p=k.indexOf(','),i=+k.slice(0,p),j=+k.slice(p+1);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const n=(i+a)+','+(j+b);if(!m.has(n))(by[ol]=by[ol]||new Set()).add(n);}}}for(const[k,col]of m)(by[col]=by[col]||new Set()).add(k);for(const col in by){c.fillStyle=col;for(const k of by[col]){const p=k.indexOf(',');c.fillRect(X+(+k.slice(0,p))*Q,Y+(+k.slice(p+1))*Q,Q,Q);}}};
+BGF.babylon=(c,W,H,t,ly,u)=>{const T=RMO?0:t,fr=RMO?0:Math.floor(T*6)%3;
+ const G=bgCel(c,'babylon',W,H,ly,u,fr,(g,o)=>{const{nx,A,B,ix}=o;
+  bgSky(g,nx,A,B,[[-70,'#2e1a4a'],[-44,'#5a2e6b'],[-30,'#b8506a'],[-16,'#f08a5a'],[-4,'#ffd08a'],[2,'#e0a860'],[40,'#8a5a30'],[70,'#4a2e1a']]);
+  const Sn=new Map(),sx=ix(.8),sy=-31;for(let a=-7;a<=7;a++)for(let b=-7;b<=7;b++){const r=Math.hypot(a,b);if(r>7.2)continue;Sn.set((sx+a)+','+(sy+b),r>6?((a+b)&1?'#ffd43b':'#ffb84a'):r>4.5?'#ffe08a':'#fff6d0');}bgLay(g,A,Sn);
+  /* gate towers at the sides: blue glazed brick, crenellations, gold lions in two rows */
+  const Gt=new Map(),lion=['..yy.....','.yYyyyyy.','yYy.yyyyy','..yyyyyYy','..y.y..y.'];
+  const tower=(a,b)=>{for(let i=a;i<=b;i++)for(let j=-30;j<60;j++){const p=(i-a)/(b-a),row=j+30;let col=(row%3===0)?'#173a80':p<.2?'#3f7ae0':p<.7?'#2a5bb8':'#1f4fa8';if(row%3!==0&&(i+(Math.floor(row/3)%2)*2)%4===0)col='#173a80';Gt.set(i+','+j,col);}
+   for(let i=a;i<=b;i++)if((i-a)%4<2)for(let j=-33;j<-30;j++)Gt.set(i+','+j,(i-a)%4===0?'#3f7ae0':'#2a5bb8');
+   for(const ly2 of[-24,-12])lion.forEach((r,y)=>{for(let x=0;x<9;x++)if(r[x]!=='.')Gt.set((Math.round((a+b)/2)-4+x)+','+(ly2+y),r[x]==='Y'?'#b87400':'#ffd43b');});};
+  tower(ix(-.16),ix(.0));tower(ix(1),ix(1.16));bgLay(g,A,Gt,'#0e1f4a');
+  /* the terraces, widest at the bottom: a lit top course, sandstone courses with staggered joints, a glazed band with gold rosettes, arched openings on the lower two */
+  const TE=[[-6,.04,.96],[-14,.15,.85],[-22,.27,.73],[-30,.38,.62]],St=new Map();
+  TE.forEach(([top,a,b],k)=>{const i0=ix(a),i1=ix(b),bot=k?TE[k-1][0]:40;for(let i=i0;i<=i1;i++)for(let j=top;j<bot;j++){const r=j-top,p=(i-i0)/(i1-i0);let col=r===0?'#f0cd82':r===1?'#d9a35a':(r===3||r===4)?((i-i0)%6===3&&r===3?'#ffd43b':(i-i0)%6===3?'#b87400':r===3?'#2a5bb8':'#1f4fa8'):((r%2===0)||((i+(r>>1)*3)%6===0))?'#a8742e':p<.15?'#e6b46a':'#d9a35a';if(i===i0||i===i1)col='#8a5a20';St.set(i+','+j,col);}
+   if(k<2)for(let a2=i0+6;a2<i1-6;a2+=9){const ah=k?4:5;for(let x=0;x<4;x++)for(let y=0;y<ah;y++){if(y===0&&(x===0||x===3))continue;St.set((a2+x)+','+(bot-ah+y-(k?0:-1)),y===0||x===0?'#3a2010':'#5a3220');}}});
+  /* the shrine on top: a glazed cella with gold trim and a doorway, a stepped crown */
+  {const s0=ix(.45),s1=ix(.55);for(let i=s0;i<=s1;i++)for(let j=-37;j<-30;j++)St.set(i+','+j,j===-37?'#ffd43b':i===s0||i===s1?'#173a80':(i-s0)%3===0?'#1f4fa8':'#2a5bb8');for(let i=s0+3;i<=s1-3;i++)for(let j=-34;j<-30;j++)St.set(i+','+j,j===-34?'#ffd43b':'#3a2010');for(let w=0;w<3;w++)for(let i=s0+1+w*2;i<=s1-1-w*2;i++)St.set(i+','+(-38-w),w===2?'#ffd43b':'#b87400');}
+  bgLay(g,A,St,'#4a2a10');
+  /* gardens on each terrace: hedges with flowers, palms near the ends, two cypresses by the shrine */
+  const Gn=new Map(),Pm=new Map(),FL=['#ff4d8d','#ffffff','#ffd43b','#e63946','#b388eb'];
+  TE.forEach(([top,a,b],k)=>{const i0=ix(a)+1,i1=ix(b)-1;for(let i=i0;i<=i1;i++){if(k===3&&i>=ix(.44)&&i<=ix(.56))continue;const hh=1+(hsh(i*2.7+k)<.45?1:0);for(let j=1;j<=hh;j++)Gn.set(i+','+(top-j),j===hh?(hsh(i*4.1+k)<.3?'#8fdc6a':'#5fb84a'):'#2f7a2a');if(hsh(i*5.9+k*3)<.16)Gn.set(i+','+(top-hh),FL[Math.floor(hsh(i*1.3+k)*5)]);}
+   if(k<3)for(const x of[i0+3,i1-3]){for(let j=2;j<10;j++)Pm.set((x+(j>6?1:0))+','+(top-j),j%3===0?'#6e4420':'#a9713a');const cx=x+1,cy=top-10;for(const[dx,dy]of[[-4,1],[-3,0],[-2,-1],[-1,-1],[0,-2],[1,-1],[2,-1],[3,0],[4,1],[-3,1],[3,1],[-1,0],[1,0],[0,-1],[-5,2],[5,2],[0,0]])Pm.set((cx+dx)+','+(cy+dy),dy<0?'#8fdc6a':dy===0?'#5fb84a':'#3f9a35');Pm.set(cx+','+(cy+1),'#7a3e1a');}});
+  for(const x of[ix(.415),ix(.585)])for(let j=1;j<12;j++){const w=j<2||j>9?0:1;for(let a=-w;a<=w;a++)Pm.set((x+a)+','+(-30-j),a<0?'#3f9a35':a>0?'#1d5c2e':'#2f7a2a');}
+  bgLay(g,A,Gn);bgLay(g,A,Pm,'#123d22');
+  /* vines and bougainvillea hanging over each face, two waterfalls from the shrine down every tier into pools */
+  const Vn=new Map();TE.forEach(([top,a,b],k)=>{const i0=ix(a),i1=ix(b),bot=k?TE[k-1][0]:6;for(let i=i0;i<=i1;i++){if(hsh(i*3.3+k*11)>.17)continue;const len=2+Math.round(hsh(i*1.9+k)*(bot-top-4)*.7);for(let j=0;j<len;j++){Vn.set((i+(j>2&&(j>>1)%2?1:0))+','+(top+j),j%3===2?'#5fb84a':'#2f7a2a');if(j%4===3&&hsh(i+j)<.6)Vn.set((i+1)+','+(top+j),'#ff4d8d');}}});bgLay(g,A,Vn);
+  const Wf=new Map();for(const f of[.43,.57])for(let j=-30;j<10;j++){const i=ix(f)-1,lip=TE.some(([top])=>j===top);for(let a=0;a<3;a++){const v=((j-fr*2+a*2)%6+6)%6;Wf.set((i+a)+','+j,lip?(a===1?'#ffffff':'#a9e6f7'):a===0?(v<2?'#ffffff':'#a9e6f7'):a===1?(v<3?'#ffffff':'#a9e6f7'):(v<1?'#a9e6f7':v<4?'#4cc9f0':'#2a8ac0'));}}
+  for(const[top]of TE.slice(0,3))for(const f of[.43,.57]){const i=ix(f);for(const a2 of[-3,3])Wf.set((i+a2)+','+(top-1),(a2+fr)%2?'#a9e6f7':'#ffffff');} /* a splash where each fall lands */
+  bgLay(g,A,Wf,'#0e3a5a');});
+ if(RMO)return;const{ix}=G;
+ /* doves circling in front of the sun, the sun's rim shimmering */
+ for(let k=0;k<2;k++){const a=T*.6+k*Math.PI,x=ix(.47)+Math.round(Math.cos(a)*16),y=-41+Math.round(Math.sin(a)*3),fl=(Math.floor(T*7)+k)%2,d=Math.sin(a)>0;bgSp(c,G,x,y,fl?['k...k','wk.kw','.www.','..k..']:['.....','kwwwk','.www.','..k..'].map(r=>r),{k:'#3a2a40',w:'#ffffff'},d);}
+ for(let k=0;k<6;k++){const an=k*Math.PI/3+T*.4,x=ix(.8)+Math.round(Math.cos(an)*8),y=-31+Math.round(Math.sin(an)*8);if((Math.floor(T*5)+k)%2)bgPx(c,G,x,y,'#ffe08a');}};
+
+BGF.tree=(c,W,H,t,ly,u)=>{const T=RMO?0:t,fr=RMO?0:Math.floor(T*1.25)%2,LV=['#8fdc6a','#5fb84a','#3f9a35','#2f7a2a','#1d5c2e'];
+ const G=bgCel(c,'tree',W,H,ly,u,fr,(g,o)=>{const{nx,A,B,ix}=o,L1=ix(.05),R0=ix(.95);
+  bgSky(g,nx,A,B,[[-70,'#163d2c'],[-40,'#2a5b46'],[-33,'#3c7350'],[-27,'#4f8a5a'],[-14,'#a7c46e'],[-3,'#f2d58a'],[6,'#d9b46a'],[30,'#5a6b3a'],[70,'#2e3d22']],(i,j)=>{const s=i+j*.55;return j<6&&j>-40&&((i+j)&1)&&[[ix(.2),5],[ix(.49),4],[ix(.78),6]].some(([x0,w])=>s>=x0&&s<x0+w)?[.3,[255,246,204]]:0;}); /* three sunbeams slant down from the upper left */
+  /* back canopy: darker clumps along the top, no outline */
+  const Bk=new Map();for(let q=0;q<26;q++){const x=ix(-.4+q*.07)+Math.round(hsh(q*2.1)*4),y=-36-Math.round(hsh(q*5.3)*6);bgClump(Bk,x,y,6+Math.round(hsh(q)*3),['#3f9a35','#2f7a2a','#1d5c2e','#174a26','#123d22'],q);}for(let i=0;i<nx;i++)for(let j=-A;j<-41;j++)Bk.set(i+','+j,(i+j)&1?'#123d22':'#174a26');bgLay(g,A,Bk);
+  /* trunks: bark lit from the left with grain streaks and knots, roots flaring below the line */
+  const Tr=new Map(),trunk=(a,b,lit)=>{for(let j=-A;j<B;j++){const fl=j>20?Math.round((j-20)*.25):0,a2=a-fl,b2=b+fl,w=b2-a2;for(let i=a2;i<=b2;i++){const p=lit?(i-a2)/w:1-(i-a2)/w;let col=p<.15?'#9a6a3e':p<.42?'#7d5230':p<.75?'#5a3920':'#3e2614';if(hsh(i*7.3+Math.floor((j+hsh(i)*40)/7)*3.1)<.2)col=p<.42?'#5a3920':'#2e1c10';Tr.set(i+','+j,col);}}};
+  trunk(ix(-.12),L1,1);trunk(R0,ix(1.12),0);
+  for(const[x,y]of[[L1-5,-20],[L1-3,4],[R0+5,-30],[R0+4,-6]]){for(const[a,b]of[[-1,0],[0,0],[1,0],[-1,1],[0,1],[1,1]])Tr.set((x+a)+','+(y+b),'#2e1c10');Tr.set((x-1)+','+(y-1),'#9a6a3e');Tr.set(x+','+(y-1),'#9a6a3e');} /* knots */
+  const br=(x0,y0,x1,y1,w0,w1)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0));for(let s=0;s<=n;s++){const f=s/n,x=x0+(x1-x0)*f,y=y0+(y1-y0)*f,w=w0+(w1-w0)*f;for(let q=-w/2;q<=w/2;q+=.5)Tr.set(Math.round(x)+','+Math.round(y+q),q<-w/4?'#9a6a3e':q<w/4?'#7d5230':'#5a3920');}};
+  br(L1,-30,ix(.24),-35,4,1.5);br(R0,-27,ix(.8),-33,4,1.5);br(R0,-40,ix(.7),-44,3,1);
+  bgLay(g,A,Tr,'#1e140c');
+  /* front canopy clumps hanging lower at the sides */
+  const Fc=new Map();for(const[f,y,r]of[[-.04,-31,6],[.07,-34,5],[.17,-37,5],[.28,-38,4],[.9,-30,6],[.8,-34,5],[.69,-37,4],[.98,-24,5],[0,-25,4],[.4,-40,4],[.58,-40,4]])bgClump(Fc,ix(f),y,r,LV,f*9);bgLay(g,A,Fc,'#123d22');
+  /* the deck on the left tree and its braces, the cabin, the roof and its pennant, the ladder */
+  const S=new Map(),dk=-9,c0=ix(.07),c1=ix(.27),d1=ix(.34);
+  for(const[x0,y0,x1,y1]of[[L1,-1,ix(.2),dk+1],[L1,3,ix(.12),dk+1]]){const n=Math.max(x1-x0,y0-y1);for(let s=0;s<=n;s++){const x=Math.round(x0+(x1-x0)*s/n),y=Math.round(y0+(y1-y0)*s/n);S.set(x+','+y,'#5a3920');S.set((x+1)+','+y,'#7d5230');}}
+  for(let i=L1-1;i<=d1;i++){S.set(i+','+dk,(i-L1)%3===2?'#8a5a2e':'#c48a52');S.set(i+','+(dk+1),'#8a5a2e');}
+  for(let i=c0;i<=c1;i++)for(let j=dk-10;j<dk;j++){const p=(i-c0)/(c1-c0),seam=(dk-j)%2===0;S.set(i+','+j,i===c0||i===c1?'#5a3920':seam?(p<.5?'#8a5a2e':'#6e4420'):p<.3?'#c48a52':p<.7?'#a9713a':'#8a5a2e');}
+  {const wx=c0+5,wy=dk-6;for(let a=-2;a<=2;a++)for(let b=-2;b<=2;b++){const r=Math.hypot(a,b);if(r>2.5)continue;S.set((wx+a)+','+(wy+b),r>1.6?'#3e2614':(a===0||b===0)?'#5a3920':(a<0&&b<0)?'#fff6b8':fr?'#ffc61a':'#ffd43b');}}
+  {const dx=c1-5;for(let i=dx;i<dx+4;i++)for(let j=dk-7;j<dk;j++)S.set(i+','+j,i===dx||i===dx+3||j===dk-7?'#3e2614':(i-dx)%2?'#6e4420':'#8a5a2e');S.set((dx+2)+','+(dk-4),'#ffd43b');}
+  {const rl=c0-2,rr2=c1+2,mid=(rl+rr2)/2,hw=(rr2-rl)/2;for(let i=rl;i<=rr2;i++){const top=dk-11-Math.round((hw-Math.abs(i-mid))*.7);for(let j=top;j<=dk-10;j++){const row=j-top,lft=i<mid;S.set(i+','+j,row===0?'#5a3920':(row+((i+(row>>1))%3===0?1:0))%2===0?(lft?'#d9483b':'#8a1c22'):lft?'#b3262b':'#8a1c22');}}
+   const px=Math.round(mid),pt=dk-12-Math.round(hw*.7);for(let j=pt-4;j<pt;j++)S.set(px+','+j,'#5a3920');for(const[a,b]of fr?[[1,-4],[2,-4],[3,-4],[1,-3],[2,-3],[1,-2]]:[[1,-4],[2,-4],[3,-3],[1,-3],[2,-3],[1,-2]])S.set((px+a)+','+(pt+b),a===1?'#4cc9f0':'#ffd43b');}
+  const Rp=new Map();{const lx=ix(.15);for(let j=dk+2;j<36;j++){Rp.set(lx+','+j,'#a8865a');Rp.set((lx+3)+','+j,'#a8865a');if(j%3===0){Rp.set((lx+1)+','+j,'#6e4420');Rp.set((lx+2)+','+j,'#6e4420');}}}
+  /* the lookout on the right tree: a deck, railing posts and rope, a birdhouse on the trunk */
+  const lk=-14,l0=ix(.68);for(let i=l0;i<=R0+1;i++){S.set(i+','+lk,(i-l0)%3===2?'#8a5a2e':'#c48a52');S.set(i+','+(lk+1),'#8a5a2e');if((i-l0)%5===0)for(let j=lk-4;j<lk;j++)Rp.set(i+','+j,j===lk-4?'#a8865a':'#6e4420');else{Rp.set(i+','+(lk-4),'#c9a46a');Rp.set(i+','+(lk-3),'#6e4420');}}
+  for(let s=0;s<=6;s++){S.set((R0-s)+','+(lk+2+s),'#5a3920');}
+  {const bx=R0-6,by=-27;for(let i=bx;i<bx+8;i++)for(let j=by;j<by+7;j++)S.set(i+','+j,i>=bx+6?'#8a5a2e':j===by+6?'#a9713a':'#c48a52');for(let i=bx-1;i<bx+9;i++)S.set(i+','+(by-1),i<bx+4?'#d9483b':'#b3262b');for(let i=bx;i<bx+8;i++)S.set(i+','+(by-2),i<bx+4?'#b3262b':'#8a1c22');for(let i=bx+2;i<bx+6;i++)S.set(i+','+(by-3),i<bx+4?'#b3262b':'#8a1c22');for(const[a,b]of[[3,2],[4,2],[3,3],[4,3],[3,4],[4,4]])S.set((bx+a)+','+(by+b),'#1e140c');S.set((bx+3)+','+(by+6),'#5a3920');S.set((bx+4)+','+(by+6),'#5a3920');S.set((bx+3)+','+(by+7),'#5a3920');} /* a birdhouse: plank box, a red roof, a round hole, a perch */
+  /* the rope bridge: a sagging deck of planks, a hand rope above it, ties every third plank, two lanterns */
+  const sg=4+fr,yb=f=>Math.round(dk+(lk-dk)*f+sg*4*f*(1-f)),n=l0-d1;for(let s=0;s<=n;s++){const f=s/n,i=d1+s,y=yb(f),yr=Math.round(dk-5+(lk-dk)*f+(sg-1)*4*f*(1-f));S.set(i+','+y,s%2?'#8a5a2e':'#a9713a');S.set(i+','+(y+1),'#6e4420');Rp.set(i+','+yr,'#c9a46a');Rp.set(i+','+(yr+1),Rp.get(i+','+(yr+1))||'#6e4420');if(s%3===0)for(let j=yr+2;j<y;j++)Rp.set(i+','+j,'#8a6a3a');}
+  const Ln=new Map();for(const f of[.33,.67]){const i=d1+Math.round(n*f),yr=Math.round(dk-5+(lk-dk)*f+(sg-1)*4*f*(1-f));for(let j=yr+1;j<yr+6;j++)for(let a=-1;a<=1;a++)Rp.delete((i+a)+','+j);Ln.set(i+','+(yr+1),'#3e2614');for(let a=-1;a<=1;a++){Ln.set((i+a)+','+(yr+2),'#3e2614');for(const b of[3,4])Ln.set((i+a)+','+(yr+b),a===0?(fr?'#fff6b8':'#ffd43b'):a<0?'#ffd43b':'#fb8500');Ln.set((i+a)+','+(yr+5),'#3e2614');}}
+  bgLay(g,A,S,'#1e140c');bgLay(g,A,Rp);bgLay(g,A,Ln,'#1e140c');
+  /* ferns at the foot of the trees */
+  const Fe=new Map();for(const x of[ix(.02),ix(.11),ix(.9),ix(.99)]){for(let k=0;k<5;k++){const an=-2.6+k*.55;for(let q=0;q<6;q++){const i=Math.round(x+Math.cos(an)*q*1.2),j=Math.round(34+Math.sin(an)*q+q*q*.08);Fe.set(i+','+j,q>3?'#8fdc6a':q>1?'#5fb84a':'#3f9a35');}}}bgLay(g,A,Fe,'#123d22');});
+ /* live: the birdhouse lorikeet pops out, a lorikeet flies across, leaves fall, fireflies */
+ const{ix}=G,bx=ix(.95)-5,LK2={k:'#1e140c',b:'#3a6ff0',B:'#2a4fb8',g:'#3fb84a',G:'#2a8a35',o:'#fb8500',r:'#e63946',y:'#ffd43b'};
+ if(!RMO&&(T%6)<2.2)bgSp(c,G,bx-1,-26,['..kkk.','.kbbbk','rrbkBk','.kooyk','..kgk.'],LK2); /* its head out of the hole: blue head, red bill, orange chest, green collar */
+ if(!RMO){const q=(T%11)/4;if(q<1){const x=ix(-.1+q*1.2),y=-33+Math.round(Math.sin(q*Math.PI*3)*2),fl=Math.floor(T*8)%2;bgSp(c,G,x,y,fl?['..kk....','.kggk.kk','kgGGggbo','.kryyk..','..kk....']:['........','.kkkkkkk','kgGGggbo','kGgyyk..','.kk.....'],LK2);}
+  for(let f=0;f<4;f++){const p=((T*.09+hsh(f*3.3))%1),x=ix(.12+hsh(f*7.1)*.76)+Math.round(Math.sin(T*1.6+f*2)*2),y=Math.round(-32+p*40),cl=f%2?'#8fdc6a':'#5fb84a';bgPx(c,G,x,y,cl);bgPx(c,G,x+(Math.floor(T*3+f)%2?1:-1),y,f%2?'#5fb84a':'#3f9a35');}
+  for(let f=0;f<7;f++){if((Math.floor(T*2.2)+f)%3===0)continue;bgPx(c,G,ix(.08+hsh(f*5.7)*.84)+Math.round(Math.sin(T*.7+f)*2),-4-Math.round(hsh(f*2.9)*20+Math.cos(T*.5+f)*2),'#e9ffb0');}}};
+/* Thunderhead (Supercell): a green-tinged supercell over a prairie: the anvil spread across the top, the striated mothership tower in stacked plates that turn (four cached frames), a lowered wall cloud,
+   a rain shaft on the right, a farmhouse with a lit window and a windmill on the horizon. Live: the windmill turns, rain falls, scud drifts in, and lightning forks down every 2.6 s with a dithered flash */
+
+BGF.thunder=(c,W,H,t,ly,u)=>{const T=RMO?0:t,fr=RMO?0:Math.floor(T*2)%4,hz=-3,cb=-20;
+ const G=bgCel(c,'thunder',W,H,ly,u,fr,(g,o)=>{const{nx,A,B,ix}=o,m=ix(.5);
+  bgSky(g,nx,A,B,[[-70,'#0f1a1e'],[-46,'#1b2a30'],[cb,'#2f4a4a'],[-13,'#4e6e62'],[-6,'#9fb27e'],[hz,'#d6cf8e'],[hz+1,'#4a5a2a'],[30,'#2f3a1c'],[70,'#1a2010']]);
+  /* the anvil overhead, its lit underside edge */
+  const C=new Map(),CL=['#c4cec9','#9aaaa6','#76888a','#56686c','#3d4e54','#283840','#1a262c'];
+  for(let i=0;i<nx;i++){const e=-47+Math.round(Math.sin(i*.21)*1.2+hsh(i)*1.4);for(let j=-A;j<=e;j++)C.set(i+','+j,j===e?CL[5]:j===e-1?CL[2]:j===e-2?CL[3]:((i+j)&1?CL[4]:CL[5]));}
+  /* the mothership: plates stacked into a bell, each bowed down at its ends like a turning disc, lit on the left and on its top, dark in the gap under it; the texture turns with the frame */
+  const plate=(y0,hw,sh)=>{for(let i=Math.round(m-hw-3);i<=Math.round(m+hw+3);i++){const dx=(i-m)/hw,end=Math.abs(dx);if(end>1.04)continue;const bow=Math.round(dx*dx*2.4),rows=end>.9?3:4,top=y0+bow+(end>.9?1:0);
+    for(let r=0;r<rows;r++){const j=top+r,tx=hsh(Math.floor((i+fr*sh*2)/4)*2.3+y0*7+r)<.35;let k=r===0?(dx<-.2?0:1):r===rows-1?5:(tx?3:2);if(dx>.45&&k<5)k++;if(dx>.8&&k<5)k++;C.set(i+','+j,CL[Math.min(6,k)]);}}};
+  [[-45,17,1],[-41,22,-1],[-37,27,1],[-33,32,-1],[-29,37,1],[-25,42,-1]].forEach(([y,hw,s])=>plate(y,hw,s));
+  /* the flat base right across, ragged underneath, and the wall cloud lowered under the tower */
+  for(let i=0;i<nx;i++){const b=cb+Math.round(Math.sin(i*.37)*.7+hsh(i*5.1)*1.3);for(let j=cb-3;j<=b;j++)if(!C.has(i+','+j))C.set(i+','+j,j===b?CL[6]:j===cb-3?CL[3]:CL[4]);}
+  const wl=ix(.34),wr=ix(.66);for(let i=wl;i<=wr;i++){const p=(i-wl)/(wr-wl),b=cb+Math.round(Math.sin(p*Math.PI)*6+hsh(i*3.1)*1.4);for(let j=cb;j<=b;j++)C.set(i+','+j,j===b?CL[6]:(j-cb+((i+fr)>>1))%3===0?CL[4]:CL[5]);}
+  bgLay(g,A,C);
+  /* the rain curtain on the right: a grey shaft, denser in the middle, streaked */
+  const Rn=new Map(),r0=ix(.7);for(let i=r0;i<ix(1.3);i++)for(let j=cb+1;j<=hz;j++){const p=(i-r0+Math.round((j-cb)*.4))/8,d=Math.min(1,p)*(j>hz-3?.75:1),bay=BY4[(i&3)*4+(j&3)]/16;if(bay<d*.92)Rn.set(i+','+j,((i-Math.round(j*.4)+fr)%3===0)?'#7f979f':(bay<d*.5?'#4e6268':'#5a7078'));}bgLay(g,A,Rn);
+  /* the horizon: fields in rows, fence posts, a farmhouse with a lit window, a windmill tower (its blades turn live) */
+  const Gd=new Map();for(let i=0;i<nx;i++)for(let j=hz+1;j<hz+5;j++)Gd.set(i+','+j,(j-hz)%2?'#5a6a30':'#4a5a2a');
+  for(let i=0;i<nx;i++)Gd.set(i+','+hz,(i&1)?'#6a7a3a':'#5a6a30');
+  for(let i=ix(-.4);i<ix(1.4);i+=4){Gd.set(i+','+(hz-1),'#2a2418');Gd.set(i+','+(hz-2),'#2a2418');}for(let i=ix(-.4);i<ix(1.4);i++)if(!Gd.has(i+','+(hz-1)))Gd.set(i+','+(hz-1),(i&1)?'#6a5a3a':'#4a3e2a');
+  {const f0=ix(.05);for(let i=f0;i<f0+10;i++)for(let j=hz-6;j<=hz;j++)Gd.set(i+','+j,i===f0+9?'#5a2a20':i===f0?'#a8563c':(j%2?'#8a4a34':'#7a3e2c'));for(let i=f0-1;i<f0+11;i++){const tp=hz-7-Math.min(i-(f0-1),f0+10-i);for(let j=tp;j<=hz-7;j++)Gd.set(i+','+j,i<f0+5?'#4a3a40':'#33282e');}
+   for(const[a,b]of[[3,-3],[4,-3],[3,-2],[4,-2]])Gd.set((f0+a)+','+(hz+b),fr%2?'#ffe08a':'#ffd43b');for(const b of[-2,-1,0])Gd.set((f0+7)+','+(hz+b),'#2a1a14');}
+  {const wx=ix(.88);for(let j=hz-13;j<=hz;j++){const w=Math.round((j-(hz-13))*.25);Gd.set((wx-w)+','+j,'#4a4a52');Gd.set((wx+w)+','+j,'#33333a');if(j%3===0)for(let i=wx-w+1;i<wx+w;i++)Gd.set(i+','+j,'#3e3e46');}for(let i=1;i<4;i++)Gd.set((wx+i)+','+(hz-14),'#5a5a62');Gd.set((wx+4)+','+(hz-15),'#8a8a90');Gd.set((wx+4)+','+(hz-14),'#8a8a90');Gd.set((wx+4)+','+(hz-13),'#8a8a90');}
+  bgLay(g,A,Gd,'#141a10');});
+ if(RMO)return;const{ix}=G,wx=ix(.88),bl=Math.floor(T*6)%4;
+ /* windmill blades: four arms that step round its hub */
+ {const D=[[[0,-1],[0,-2],[0,-3],[0,1],[0,2],[0,3],[-1,0],[-2,0],[-3,0],[1,0],[2,0],[3,0]],[[1,-1],[2,-2],[3,-3],[-1,1],[-2,2],[-3,3],[-1,-1],[-2,-2],[-3,-3],[1,1],[2,2],[3,3]]][bl%2];for(const[a,b]of D)bgPx(c,G,wx+a,hz-14+b,'#2a2a30');for(const[a,b]of D)if(Math.abs(a)+Math.abs(b)>1)bgPx(c,G,wx+a+(b?0:0),hz-14+b-(a?0:0),'#d6d2dc');bgPx(c,G,wx,hz-14,'#5a5a62');}
+ /* rain streaks in the curtain, scud drifting in under the base towards the tower */
+ for(let k=0;k<30;k++){const p=((T*1.8+hsh(k*7.7))%1),x=ix(.76+hsh(k*3.1)*.45)+Math.round(p*3),y=cb+1+Math.round(p*(hz-cb-1));bgPx(c,G,x,y,'#c4d8de');}
+ for(let k=0;k<5;k++){const p=((T*.05+hsh(k*2.7))%1),sd=k%2?1:-1,x=Math.round(ix(.5)+sd*(1-p)*(ix(.9)-ix(.5))),y=cb+2+(k%3);for(let a=0;a<5;a++)bgPx(c,G,x+a,y-(a>0&&a<4?1:0),a===0||a===4?'#3d4e54':'#56686c');}
+ /* lightning: a fork from the wall cloud to the ground, two flashes, the glow over the sky above the horizon */
+ const n=Math.floor(T/2.6),q=T%2.6;if(q<.36){const x0=ix(.36+hsh(n*3.7)*.28),fl=q<.08||(q>.16&&q<.24),M=[],j0=cb+3;let x=x0;for(let j=j0;j<=hz;j++){x+=Math.round((hsh(n*9.1+j*1.3)-.5)*2.2);M.push([x,j]);if(j===j0+4&&hsh(n*2.2)<.7){let x2=x;const d=hsh(n*5.5)<.5?1:-1;for(let k=1;k<7;k++){x2+=d*(hsh(n+k)<.6?1:0);M.push([x2,j+k]);}}}
+  if(fl){c.fillStyle='#e8f6ff2e';c.fillRect(-W,-400,3*W,G.L0+(hz+1)*G.Q+400);}if(fl||q<.3){for(const[a,b]of M){bgPx(c,G,a-1,b,'#6fc8ff');bgPx(c,G,a+1,b,'#6fc8ff');}for(const[a,b]of M)bgPx(c,G,a,b,'#ffffff');}}};
+
+/* Shared kit for the redrawn backgrounds (18 Dec 2026). Loads after draw.js, which holds bgCel, bgSky, bgPx, bgSp, bgLay, bgClump, BY4, hsh, RMO and BGF.
+   Every scene is pixel art on the same grid as Treehouse, Thunderhead and Babylon: Q game px a cell, j counts cells down from the line (negative is up), ix(f) is the column at a share of the width.
+   bnS stamps a drawn sprite into a cell map, bnDisc fills a disc, bnD is the ordered dither test, bnImg caches a cell map as an image at the current cell size, bnPut draws one on the grid. */
+const bnS=(M,i,j,rows,pal,fl)=>{const w=rows[0].length;rows.forEach((r,y)=>{for(let x=0;x<w;x++){const ch=r[fl?w-1-x:x];if(ch!=='.'&&pal[ch])M.set((i+x)+','+(j+y),pal[ch]);}});},
+ bnDisc=(M,cx,cy,r,f)=>{const R=Math.ceil(r);for(let j=-R;j<=R;j++)for(let i=-R;i<=R;i++){const d=Math.hypot(i,j);if(d<=r+.25){const col=f(i,j,d);if(col)M.set((cx+i)+','+(cy+j),col);}}},
+ bnD=(i,j,f)=>BY4[(i&3)*4+(j&3)]/16<f,
+ BNI={},
+ bnImg=(id,Q,fn)=>{const k=id+'|'+Q;let e=BNI[k];if(!e){const M=new Map();fn(M);let a=1e9,b=-1e9,p=1e9,q=-1e9;for(const key of M.keys()){const s=key.indexOf(','),i=+key.slice(0,s),j=+key.slice(s+1);if(i<a)a=i;if(i>b)b=i;if(j<p)p=j;if(j>q)q=j;}
+  const cv=document.createElement('canvas');cv.width=Math.max(1,(b-a+1)*Q);cv.height=Math.max(1,(q-p+1)*Q);const g=cv.getContext('2d');for(const[key,col]of M){const s=key.indexOf(',');g.fillStyle=col;g.fillRect((+key.slice(0,s)-a)*Q,(+key.slice(s+1)-p)*Q,Q,Q);}e=BNI[k]={cv,a,p};}return e;},
+ bnPut=(c,G,e,i,j)=>c.drawImage(e.cv,G.X0+(i+e.a)*G.Q,G.L0+(j+e.p)*G.Q),
+ /* a drifting thing: its column after t seconds at v cells a second, wrapping over a span wide enough that it leaves and enters off screen (a third of the width past each side) */
+ bnDrift=(G,t,v,ph,w,lo=-.7,hi=1.7)=>{const a=G.ix(lo),sp=G.ix(hi)-a+w;return a+(((Math.floor(t*v+ph*sp))%sp)+sp)%sp-w;};
+/* a pixel cumulus: bumps of radius r on a flat base w cells long, lit from lx (-1 left, 1 right) and from above; P = [rim, light, body, shade, base]. No outline: it sits in the sky */
+const bnCloud=(M,w,sd,P,lx=-1)=>{const B=new Set(),n=Math.max(2,Math.round(w/7));for(let k=0;k<n;k++){const r=2.5+hsh(sd+k*3.1)*3.2*(1-Math.abs(k-(n-1)/2)/n*1.2),cx=Math.round((k+.5)*w/n+(hsh(sd+k)-.5)*2),cy=-Math.round(r*.55);
+  for(let j=-Math.ceil(r);j<=Math.ceil(r);j++)for(let i=-Math.ceil(r)-1;i<=Math.ceil(r)+1;i++)if(Math.hypot(i/1.25,j)<=r&&cy+j<=0)B.add((cx+i)+','+(cy+j));}
+ for(let i=1;i<w-1;i++)B.add(i+',0');
+ for(const k of B){const s=k.indexOf(','),i=+k.slice(0,s),j=+k.slice(s+1),up=!B.has(i+','+(j-1)),up2=!B.has(i+','+(j-2)),dn=!B.has(i+','+(j+1)),side=lx<0?!B.has((i-1)+','+j):!B.has((i+1)+','+j),dside=lx<0?!B.has((i+1)+','+j):!B.has((i-1)+','+j);
+  M.set(k,dn?P[4]:up?(side?P[0]:P[1]):(up2||side)?P[1]:j>=-1?P[3]:dside?P[3]:bnD(i,j,.5)&&!B.has(i+','+(j+2))?P[3]:P[2]);}};
+
+/* a drawn sprite, cached as an image per id, cell size and facing: the live layers call this in place of bgSp so a frame costs one drawImage a sprite */
+const bnSpr=(c,G,id,i,j,rows,pal,fl)=>bnPut(c,G,bnImg(id+(fl?'f':''),G.Q,M=>bnS(M,0,0,rows,pal,fl)),i,j);
+
+/* Kit for the 12 new backgrounds (22 Dec 2026). Loads after bg-kit.js (bnS, bnDisc, bnD, bnImg, bnPut, bnSpr, bnDrift, bnCloud), which loads after draw.js.
+   bxCry draws one crystal into a cell map: base (x,y), h cells long, w cells half wide, lean cells across per cell up, dir -1 to hang down; P = [tip, light face, mid face, dark face].
+   bxRock fills a rock mass between two edge functions with dithered shades; bxHal is a bgSky fx for dithered glows; bxSpk stamps a four point sparkle. */
+const bxCry=(M,x,y,h,w,lean,P,dir=1)=>{for(let r=0;r<h;r++){const tp=h-r,hw=Math.max(0,Math.min(w,tp-1)),cx=x+Math.round(r*lean),j=y-r*dir;
+  for(let i=-hw;i<=hw;i++){let col=hw===0?P[0]:i<-hw/3?P[1]:i>hw/3?P[3]:P[2];if(hw>=2&&i===-hw+1&&r>h*.25&&r<h*.7)col=P[0];if(tp<=w+1&&hw>0&&i===-hw)col=P[0];M.set((cx+i)+','+j,col);}}},
+ bxRock=(M,i0,i1,top,bot,P,sd=0)=>{for(let i=i0;i<=i1;i++){const a=top(i),b=bot(i);for(let j=a;j<=b;j++){const e=j-a,n=hsh(i*1.7+j*3.1+sd);let col=e===0?P[0]:e===1?P[1]:n<.08?P[1]:n>.9?P[3]:bnD(i,j,.35)?P[2]:P[3];if(e>2&&hsh(Math.floor(i/3)*7.3+Math.floor(j/2)*2.9+sd)<.06)col=P[4];M.set(i+','+j,col);}}},
+ bxHal=(L)=>(i,j)=>{for(let k=0;k<L.length;k++){const h=L[k],x=h[0],y=h[1],r=h[2];if(j-y>r||y-j>r||i-x>r*1.2||x-i>r*1.2)continue;const d=Math.hypot((i-x)/1.2,j-y);if(d<r&&bnD(i,j,(1-d/r)*(h[4]||.55)))return[.35,h[3]];}return 0;},
+ bxSpk=(M,x,y,c1,c2,n=2)=>{M.set(x+','+y,c1);for(let k=1;k<=n;k++){const c=k===n?c2:c1;M.set((x+k)+','+y,c);M.set((x-k)+','+y,c);M.set(x+','+(y+k),c);M.set(x+','+(y-k),c);}};
+
+/* Crystal Cave (Crystal Cave, Geode, Pebble Polish): a cavern lit by its own crystals. A violet rock ceiling hung with stalactites and rose crystals that point down, jagged walls on both sides,
+   a big amethyst cluster on the left and an aquamarine cluster on the right, small crystals in the back wall, and a split geode on the ledge behind the jar with a miner's pick leaning on it.
+   Each cluster throws a dithered glow on the rock. Static: one cached frame, nothing live */
+BGF.cave=(c,W,H,t,ly,u)=>{bgCel(c,'cave',W,H,ly,u,0,(g,o)=>{const{nx,A,B,ix}=o,AM=['#f6e6ff','#c78cf2','#9a4fd8','#5e2a9a'],AQ=['#e6fffb','#7ef0dc','#2fc4b0','#147a78'],RO=['#fff0f4','#ff9cc0','#e05a8e','#9a2a5a'],
+  RK=['#6a5890','#4e4072','#3a2e58','#281e40','#7a5aa0'],FL=['#5a4a7e','#443664','#33284e','#221a36','#6e5694'];
+  const cl=[[ix(.13),-12,16,[199,140,242]],[ix(.87),-10,15,[126,240,220]],[ix(.5),-6,9,[199,140,242]],[ix(.3),-52,6,[255,156,192]],[ix(.72),-54,6,[255,156,192]]];
+  bgSky(g,nx,A,B,[[-120,'#0a0612'],[-70,'#140c22'],[-40,'#1e1430'],[-12,'#2a1c40'],[0,'#2a1c40'],[1,'#120a1e'],[2,'#120a1e']],bxHal(cl.map(([x,y,r,c])=>[x,y,r,c,y<-40?.35:.6])));
+  /* the rock: one mask for the ceiling, its stalactites and both walls, lit on the edge that faces the cave, banded strata further in */
+  const CB=[],WL=[],WR=[],cB=i=>CB[i]!==undefined?CB[i]:(CB[i]=-64+Math.round(3*Math.sin(i*.13)+1.5*Math.sin(i*.37+1))),wl=j=>WL[-j]!==undefined?WL[-j]:(WL[-j]=ix(.04)+Math.round(2*Math.sin(j*.37)+1.5*Math.sin(j*.11+2)+(j<-44?(-44-j)*.35:0))),wr=j=>WR[-j]!==undefined?WR[-j]:(WR[-j]=ix(.96)-Math.round(2*Math.sin(j*.29+1)+1.5*Math.sin(j*.13)+(j<-44?(-44-j)*.35:0))),
+   St=new Set();for(let i=3;i<nx;i+=8+Math.floor(hsh(i)*7)){const L=5+Math.floor(hsh(i*3.3)*10),w=2+(L>10?1:0),b=cB(i)-1;for(let r=0;r<=L;r++){const hw=Math.max(0,Math.floor(w*Math.pow(1-r/L,.8)+.45));for(let a=-hw;a<=hw;a++)St.add((i+a)+','+(b+r));}}
+  const op=(i,j)=>j<0&&j>-80&&j>cB(i)&&i>wl(j)&&i<wr(j)&&!St.has(i+','+j),Rk=new Map(),E=new Map();
+  const J0=-150,NJ=150,Dm=new Uint8Array(nx*NJ).fill(9),q=[];for(let i=0;i<nx;i++)for(let j=J0;j<0;j++)if(op(i,j)){Dm[i*NJ+j-J0]=0;q.push(i*NJ+j-J0);} /* distance from the open cave, in cells, by breadth first search */
+  for(let h=0;h<q.length;h++){const p=q[h],i=(p/NJ)|0,r=p%NJ,d=Dm[p];if(d>=7)continue;for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1],[1,1],[-1,1],[1,-1],[-1,-1]]){const x=i+a,y=r+b;if(x<0||x>=nx||y<0||y>=NJ)continue;const k=x*NJ+y;if(Dm[k]>d+1){Dm[k]=d+1;q.push(k);}}}
+  for(let i=0;i<nx;i++)for(let j=J0;j<0;j++)if(!op(i,j)){const e=Math.min(9,Dm[i*NJ+j-J0]-1);
+   const sb=Math.floor((j+Math.round(2*Math.sin(i*.12)))/3),n=hsh(i*1.7+j*3.1),far=Math.min(1,(-60-j)/50);let col=e===0?RK[0]:e===1?RK[1]:e<4?(bnD(i,j,.5)?RK[2]:RK[1]):sb%3===0?(bnD(i,j,.5)?RK[3]:RK[2]):RK[2];
+   if(e>3&&n<.025)col=RK[4];if(e>5&&bnD(i,j,far))col=sb%3===0?'#1a1230':RK[3];Rk.set(i+','+j,col);}
+  /* the back wall: dim rock speckle, and small crystals on little ledges of rock */
+  const BW=new Map();for(let i=0;i<nx;i++)for(let j=-70;j<0;j++){if(!op(i,j))continue;if(hsh(i*2.3+j*5.7)<.03)BW.set(i+','+j,'#33264a');}bgLay(g,A,BW);
+  const Lg=new Map(),SC=new Map();for(const[sd,y,h,P]of[[-1,-22,6,AM],[1,-28,5,AQ],[-1,-38,4,RO],[1,-44,4,AM],[-1,-50,4,AQ],[1,-16,4,RO]]){const e=sd<0?wl(y+1):wr(y+1),x=e-sd*4;
+   for(let a=0;a<=6;a++){const i=e-sd*a;Lg.set(i+','+(y+1),a>4?RK[0]:RK[1]);Lg.set(i+','+(y+2),a>5?RK[2]:RK[3]);if(a<4)Lg.set(i+','+(y+3),RK[3]);}bxCry(SC,x,y,h,1,-sd*.25,P);bxCry(SC,x-sd*3,y,h-2,1,-sd*.5,P);}
+  bgLay(g,A,Lg,'#140c20');bgLay(g,A,SC,'#1a1028');
+  bgLay(g,A,Rk,'#140c20');
+  const Hc=new Map();for(const[f,h,ln]of[[.3,9,-.12],[.33,6,.2],[.27,5,-.35],[.72,10,.1],[.69,6,-.25],[.75,5,.3],[.52,5,0]])bxCry(Hc,ix(f),cB(ix(f))+1,h,1,ln,RO,-1);bgLay(g,A,Hc,'#3a0e26');
+  /* the floor ledge along the line, and the rock below it */
+  const Fl=new Map();bxRock(Fl,0,nx-1,i=>-4+Math.round(1.5*Math.sin(i*.31)+Math.sin(i*.83+2)),i=>34,FL,3);
+  for(let i=0;i<nx;i++)for(let j=6;j<=34;j++)if(Fl.has(i+','+j)){const f=Math.min(1,(j-6)/40);Fl.set(i+','+j,bnD(i,j,f)?'#120a1e':Fl.get(i+','+j));}
+  for(let k=0;k<40;k++){const i=Math.floor(hsh(k*9.1)*nx),j=4+Math.floor(hsh(k*4.7)*30);Fl.set(i+','+j,[AM[1],AQ[1],RO[1]][k%3]);}
+  bgLay(g,A,Fl,'#140c20');
+  /* the two big clusters: back crystals, then front crystals, each layer outlined */
+  const clu=(x,y,L,P,ol)=>{for(const lay of L){const m=new Map();for(const[dx,h,w,ln]of lay)bxCry(m,x+dx,y,h,w,ln,P);bgLay(g,A,m,ol);}};
+  const yl=-3+Math.round(1.5*Math.sin(ix(.13)*.31));
+  clu(ix(.13),yl,[[[-6,12,1,-.3],[5,15,1,.32],[-1,20,2,-.08]],[[-9,7,1,-.6],[2,26,3,.06],[8,9,1,.55],[-4,13,2,-.22]]],AM,'#2a0e4a');
+  clu(ix(.87),-3,[[[-5,14,1,-.28],[4,11,1,.4]],[[-1,23,3,-.05],[-7,9,1,-.55],[6,15,2,.24]]],AQ,'#0a3a3a');
+  const Sm=new Map();for(const[f,h,P,ln]of[[.24,6,RO,-.3],[.26,4,AM,.2],[.77,5,RO,.3],[.74,4,AM,-.3],[.04,5,AQ,.2],[.96,5,AM,-.2]])bxCry(Sm,ix(f),-3,h,1,ln,P);bgLay(g,A,Sm,'#2a0e30');
+  /* the geode behind the jar: a split half, a rind lit from the left, a white agate band, a lavender band, then a ring of crystal points round a dark hollow */
+  const Ge=new Map(),gx=ix(.5),gy=-9,rx=15,ry=10;for(let j=-ry;j<=ry;j++)for(let i=-rx-1;i<=rx+1;i++){const d=Math.hypot(i/(rx+.5),j/(ry+.5));if(d>1||j>4)continue;
+   const an=Math.atan2(j/(ry+.5),i/(rx+.5)),f=((an/(2*Math.PI)*22)%1+1)%1,tip=.66-.3*(1-Math.abs(2*f-1));
+   const col=d>.87?(i<-2&&j<1?'#b0a090':j>1?'#6e5e50':'#8a7a6a'):d>.8?(i<0&&j<0?'#ffffff':'#e0d8ee'):d>.72?(i<0?'#c8b0f0':'#a88ad8'):d>tip?(f<.5?(d>.68?AM[1]:'#d6a8ff'):AM[2]):d>tip-.08?AM[3]:'#2a1048';Ge.set((gx+i)+','+(gy+j),col);}
+  for(let i=-rx;i<=rx;i++)for(let j=5;j<=8;j++){if(Math.hypot(i/(rx+.5),(j-1)/(ry+.5))>1)continue;Ge.set((gx+i)+','+(gy+j),j===5?'#8a7a6a':j===6?'#6e5e50':'#574a3e');}
+  bgLay(g,A,Ge,'#1c1226');
+  const Gs=new Map();bxSpk(Gs,gx-6,gy-3,'#ffffff','#f6e6ff',1);bxSpk(Gs,gx+7,gy+1,'#ffffff','#e6c8ff',1);bxSpk(Gs,gx-1,gy+3,'#ffffff','#e6c8ff',1);bgLay(g,A,Gs);
+  /* a miner's pick leaning on the geode: a curved iron head, an ash handle */
+  const Pk=new Map(),PR=['...hhhhh...','.hhHHHHHhh.','hH..kbk..Hh','h...kbk...h','....kbk....','....kbk....','....kbk....','....kbk....','....kbk....','....kbk....','....kbk....','....kkk....'];
+  PR.forEach((r,y)=>{const sx=Math.floor((PR.length-y)/3);for(let x=0;x<11;x++)if(r[x]!=='.')Pk.set((gx+rx-3+x+sx)+','+(gy-7+y),{h:'#7a7a90',H:'#c8c8dc',k:'#5a3418',b:'#b07a44'}[r[x]]);});bgLay(g,A,Pk,'#1c1226');
+  /* sparkles at the tips */
+  const Sp=new Map();for(const[x,y]of[[ix(.13)+2,yl-26],[ix(.13)-1,yl-20],[ix(.87)-1,-26],[ix(.3),-30],[ix(.7),-46],[ix(.66),-36]])bxSpk(Sp,x,y,'#ffffff','#c8b0ff',2);bgLay(g,A,Sp);
+ });};
+
+/* The Vault (Fort Knox, The Mint, Piggy Bank, Compound Interest): inside a bank vault. Riveted steel panels, a wall of deposit boxes up top, the round vault door behind the jar with its
+   ring of bolts, machined rings, a spoked handle and a dial, gold bars stacked on steel shelves either side, money sacks, coin stacks and a heap of coins along the line with a piggy bank on it.
+   Static: one cached frame, nothing live */
+const VTG=['#fff6c0','#ffd84a','#f0b020','#c07810','#7a4808'],VTS=['#d8e2ec','#a8b6c6','#8090a4','#5e6c80','#3e4858'];
+const vtBar=(M,x,y)=>bnS(M,x,y,['.abbbbbb.','abbbbbbbc','cccccccdd'],{a:VTG[0],b:VTG[1],c:VTG[2],d:VTG[3]}), /* a gold bar, 9x3 */
+ vtCoin=(M,x,y,f)=>bnS(M,x,y,f?['.ab.','abbc','bccd','.dd.']:['abbc','cddd'],{a:VTG[0],b:VTG[1],c:VTG[2],d:VTG[3]});
+BGF.vault=(c,W,H,t,ly,u)=>{bgCel(c,'vault',W,H,ly,u,0,(g,o)=>{const{nx,A,B,ix}=o;
+  bgSky(g,nx,A,B,[[-150,'#2a3040'],[-60,'#3a4254'],[0,'#3a4254'],[1,'#121418'],[2,'#121418']]);
+  /* steel wall panels, 14 by 12 cells, bevelled, a rivet in each corner */
+  const Pn=new Map();for(let i=0;i<nx;i++)for(let j=-150;j<0;j++){const a=((i%14)+14)%14,b=((j%12)+12)%12;let col=a===0||b===0?VTS[4]:a===1||b===1?VTS[1]:a===13||b===11?VTS[3]:bnD(i,j,.15+(b/12)*.3)?VTS[3]:VTS[2];
+   if((a===3||a===11)&&(b===3||b===9))col=VTS[0];if((a===3||a===11)&&(b===4||b===10))col=VTS[4];Pn.set(i+','+j,col);}bgLay(g,A,Pn);
+  /* deposit boxes across the top: small doors with a lit edge and a keyhole, two sizes */
+  const Db=new Map();for(let i=0;i<nx;i++)for(let j=-82;j<-58;j++){const r=j<-70?0:1,w=r?8:6,h=r?6:6,a=((i+r*3)%w+w)%w,b=((j+82)%h);let col=a===0||b===0?'#2a2e38':a===1||b===1?'#c8a060':a===w-1||b===h-1?'#6a4a20':'#a07838';
+   if(a===Math.floor(w/2)&&b===Math.floor(h/2))col='#2a1a08';if(a===Math.floor(w/2)&&b===Math.floor(h/2)+1)col='#2a1a08';Db.set(i+','+j,col);}
+  for(let i=0;i<nx;i++){Db.set(i+',-58',VTS[0]);Db.set(i+',-57',VTS[3]);}bgLay(g,A,Db,'#1a1c22');
+  /* the vault door: frame ring with bolts, a gold trim ring, machined rings, the spoked handle, the dial */
+  const Dr=new Map(),cx=ix(.5),cy=-30,R=24;bnDisc(Dr,cx,cy,R,(i,j,d)=>{const an=Math.atan2(j,i),li=(-i-j)/(d||1);if(d>R-4){const bt=((an/(2*Math.PI)*16)%1+1)%1;return d>R-2.6&&d<R-1.4&&bt>.35&&bt<.65?(li>0?VTS[0]:VTS[1]):li>.3?VTS[1]:li>-.3?VTS[2]:VTS[3];}
+   if(d>R-5.2)return li>0?VTG[1]:VTG[3];if(d>R-6.2)return VTG[4];const ring=Math.floor(d/2.6)%2;return d<4?(li>0?VTS[1]:VTS[3]):ring?(li>.2?VTS[0]:VTS[1]):(li>-.2?VTS[1]:VTS[2]);});
+  const Hd=new Map();for(let k=0;k<6;k++){const an=k*Math.PI/3+.26;for(let r=3;r<=11;r++){const x=Math.round(cx+Math.cos(an)*r),y=Math.round(cy+Math.sin(an)*r);Hd.set(x+','+y,r>9?VTG[2]:VTG[1]);}const x=Math.round(cx+Math.cos(an)*12),y=Math.round(cy+Math.sin(an)*12);bnDisc(Hd,x,y,1.2,(a,b)=>a+b<0?VTG[0]:VTG[2]);}
+  bnDisc(Hd,cx,cy,3,(a,b,d)=>d>2.2?VTG[3]:a+b<0?VTG[0]:VTG[1]);
+  const dx=cx+11,dy=cy-11;bnDisc(Hd,dx,dy,3.5,(a,b,d)=>d>2.8?VTS[4]:(((Math.atan2(b,a)/(2*Math.PI)*12)%1+1)%1<.3&&d>1.6)?VTS[4]:a+b<0?VTS[0]:VTS[1]);Hd.set(dx+','+(dy-2),'#e63946');
+  bgLay(g,A,Dr,'#1a1c22');bgLay(g,A,Hd,'#3a2408');
+  /* hinges on the right of the frame */
+  const Hn=new Map();for(const y of[cy-14,cy+10])for(let a=0;a<4;a++)for(let b=0;b<5;b++)Hn.set((cx+R+a-1)+','+(y+b),a===0||b===0?VTS[1]:a===3||b===4?VTS[4]:VTS[2]);bgLay(g,A,Hn,'#1a1c22');
+  /* shelves either side with gold bar stacks and coin stacks; money sacks on the lower shelf */
+  const Sh=new Map(),Gd=new Map(),shelf=(x0,x1,y)=>{for(let i=x0;i<=x1;i++){Sh.set(i+','+y,VTS[0]);Sh.set(i+','+(y+1),VTS[3]);}for(const x of[x0+1,x1-1])for(let j=y+2;j<y+4;j++)Sh.set(x+','+j,VTS[3]);};
+  const sides=[[ix(.02),ix(.22)],[ix(.78),ix(.98)]];for(const[a,b]of sides){shelf(a,b,-44);shelf(a,b,-24);}
+  const Br=[],pyr=(x,y,n)=>{for(let r=0;r<n;r++)for(let k=0;k<n-r;k++){const m=new Map();vtBar(m,x+k*10+r*5,y-4*(r+1)+1);Br.push(m);}};
+  const cst=(x,y,n)=>{for(let k=0;k<n;k++)vtCoin(Gd,x,y-2*(k+1),0);vtCoin(Gd,x,y-2*n-2,1);};
+  pyr(sides[0][0]+1,-44,2);cst(sides[0][0]+25,-44,5);cst(sides[0][0]+30,-44,3);
+  pyr(sides[1][0]+2,-44,2);pyr(sides[1][0]+4,-24,2);cst(sides[1][0]+22,-44,6);cst(sides[1][0]+27,-44,4);
+  cst(sides[0][0]+4,-24,3);cst(sides[0][0]+9,-24,5);
+  bgLay(g,A,Sh,'#1a1c22');for(const m of Br)bgLay(g,A,m,'#4a2a04');bgLay(g,A,Gd,'#4a2a04');
+  const Sk=new Map(),sack=(x,y)=>bnS(Sk,x,y,['...kk....','..kttk...','...kk....','..bbbbb..','.bBByBBb.','bBByyyBbb','bBBByBBbb','bByyyBbbb','bBByBBbbb','.bbbbbbb.'],{k:'#5a3a18',t:'#c8a060',b:'#8a6a3a',B:'#b08a50',y:'#ffd84a'});
+  sack(sides[0][0]+16,-34);sack(sides[1][0]+14,-34);bgLay(g,A,Sk,'#2a1a08');
+  /* the floor: dark steel plates, then the coin heap along the line */
+  const Fl=new Map();for(let i=0;i<nx;i++)for(let j=-6;j<=34;j++){const f=Math.min(1,Math.max(0,(j-2)/30));Fl.set(i+','+j,j===-6?VTS[1]:bnD(i,j,f)?'#121418':(i%16===0||j%8===0)?'#1e222a':'#2a3038');}bgLay(g,A,Fl);
+  const Hp=new Map(),hp=i=>{const d=Math.min(Math.abs(i-ix(.08)),Math.abs(i-ix(.92)),Math.abs(i-ix(.5))*1.6);return Math.round(-3-Math.max(0,9-d*.55)+Math.sin(i*.9)*.6);};
+  for(let i=0;i<nx;i++){const tp=hp(i);for(let j=tp;j<=2;j++){const e=j-tp,n=hsh(i*3.7+j*1.9);Hp.set(i+','+j,e===0?(n<.5?VTG[0]:VTG[1]):n<.15?VTG[0]:bnD(i,j,.45+e*.06)?VTG[3]:VTG[2]);}}
+  for(let k=0;k<70;k++){const i=Math.floor(hsh(k*5.3)*nx),j=hp(i)+1+Math.floor(hsh(k*2.1)*5);if(j<2)bnS(Hp,i,j,['ab','cd'],{a:VTG[0],b:VTG[1],c:VTG[2],d:VTG[3]});}
+  bgLay(g,A,Hp,'#4a2a04');
+  const Cn=new Map();for(const[f,y]of[[.2,-2],[.34,-1],[.68,-2],[.83,-1],[.6,-1]])vtCoin(Cn,ix(f),y,1);bgLay(g,A,Cn,'#4a2a04');
+  /* the piggy bank on the left heap: pink, a coin slot, a snout, a curly tail */
+  const Pg=new Map();bnS(Pg,ix(.08)-7,hp(ix(.08))-11,['....kk...kk..','...kPPk.kPPk.','..kPPPPkPPPPk','.kPPPPPPPhhPPk','.kPePPPPPPPPPk','kSSSPPPPPPPPPkq','kSnSPPPPPPPPpk.','kSSSPPPPPPPppkq','.kpPPPPPPPpppk.','..kppppppppppk.','...kpk...kpk..','...kkk...kkk..'],{k:'#8a2a4a',p:'#e06a96',P:'#ffb0cc',h:'#6a1a36',e:'#2a1018',S:'#ff7aa6',n:'#8a2a4a',q:'#e06a96'});
+  bgLay(g,A,Pg,'#5a1a30');
+ });};
+
+/* Zen Garden (Zen Garden, Rock Garden, Still Water): a calm morning garden. A peach sky, misty blue mountains and a small pagoda on the far ridge, a bamboo grove and a tied bamboo fence,
+   a Japanese maple leaning in from the left, a stone lantern on the right, raked gravel with rings round three mossy rocks, and a still pond with lily pads and a koi.
+   Static: one cached frame, nothing live */
+BGF.zen=(c,W,H,t,ly,u)=>{bgCel(c,'zen',W,H,ly,u,0,(g,o)=>{const{nx,A,B,ix}=o,sx=ix(.42),sy=-54;
+  bgSky(g,nx,A,B,[[-160,'#8ab8e0'],[-100,'#b4d0ea'],[-64,'#e6dcec'],[-40,'#fcd8c4'],[-24,'#fde6cc'],[0,'#fde6cc'],[1,'#d8cfbe'],[30,'#b8ae9c'],[90,'#6e6656']],
+   (i,j)=>{const d=Math.hypot(i-sx,j-sy);return d>6&&d<10&&bnD(i,j,.4)?[1,[255,240,220]]:0;});
+  const Sn=new Map();bnDisc(Sn,sx,sy,5.5,(a,b,d)=>d>4.6?'#ffb08a':'#ffe0c8');bgLay(g,A,Sn);
+  /* mountains in three misty layers, a snow cap on the tallest, mist bands between */
+  const Mt=[[-50,14,.045,1.3,'#a8b8d8','#94a6cc','#ffffff'],[-40,9,.07,2.1,'#8ea2c4','#7a90b8',0],[-32,6,.11,4,'#7a8eb0','#66799e',0]];
+  Mt.forEach(([b,a,f,p,c1,c2,sn],k)=>{const M=new Map();for(let i=0;i<nx;i++){const top=b-Math.round(a*Math.max(0,Math.sin(i*f+p))+a*.35*Math.sin(i*f*2.7+p));for(let j=top;j<=0;j++){let col=j-top<2?c1:bnD(i,j,.3)?c2:c1;if(sn&&j-top<3&&top<b-a*.7)col=j-top<2?sn:'#d8e2f2';if(j>top+6&&bnD(i,j,Math.min(.7,(j-top-6)/14)))col='#e8e4ee';M.set(i+','+j,col);}}bgLay(g,A,M);});
+  /* a small pagoda on the middle ridge */
+  const Pa=new Map();bnS(Pa,ix(.57)-5,(i=>-40-Math.round(9*Math.max(0,Math.sin(i*.07+2.1))+9*.35*Math.sin(i*.07*2.7+2.1)))(ix(.57))-11,['.....k.....','.....k.....','..kkkkkkk..','kkrrrrrrrkk','...wwdww...','..kkkkkkk..','kkrrrrrrrkk','...wwdww...','..kkkkkkk..','kkrrrrrrrkk','...wwdww...','...wwdww...'],{k:'#4a3a48',r:'#a04a4a',w:'#e8dcc8',d:'#6a4a3a'});bgLay(g,A,Pa);
+  /* a bamboo grove behind the fence on the right, and on the far left */
+  const Bm=new Map(),Lf=new Map();for(const[f0,f1]of[[.86,1.25],[-.35,.04]])for(let i=ix(f0);i<ix(f1);i+=3+Math.floor(hsh(i)*3)){const top=-62-Math.floor(hsh(i*1.7)*34),lean=(hsh(i*2.3)-.5)*.06;
+   for(let j=top;j<-20;j++){const x=i+Math.round((j+20)*lean),nd=(j+Math.floor(hsh(i)*7))%9===0;Bm.set(x+','+j,nd?'#4a7a2a':'#8ab84a');Bm.set((x+1)+','+j,nd?'#3a6420':'#6a9a36');if(!nd&&hsh(x*3+j)<.04)for(let k=1;k<5;k++)Lf.set((x+1+k)+','+(j-Math.round(k*.5)),k<3?'#5a9a3a':'#3f7a2a');}}
+  bgLay(g,A,Bm,'#2a4a1a');bgLay(g,A,Lf);
+  /* the fence: posts, three tied rails, slats of split bamboo */
+  const Fn=new Map();for(let i=0;i<nx;i++){for(let j=-30;j<-18;j++){const a=i%3,post=i%18===0||i%18===1;let col=post?(i%18===0?'#c8a868':'#8a6a3a'):a===0?'#d8c890':a===1?'#c0ac70':'#8a7a4a';if(j===-30&&!post&&a===2)continue;if(post&&j<-31)continue;Fn.set(i+','+j,col);}
+   for(const r of[-27,-23])Fn.set(i+','+r,i%2?'#7a6a3a':'#a89060');if(i%18===0||i%18===1)Fn.set(i+',-31',i%18===0?'#c8a868':'#8a6a3a');}
+  for(let i=0;i<nx;i+=18)for(const r of[-27,-23]){Fn.set((i-1)+','+r,'#3a2a14');Fn.set((i+2)+','+r,'#3a2a14');}bgLay(g,A,Fn,'#4a3a1a');
+  /* the gravel: raked in straight lines, in rings round each rock */
+  const Rk=[[ix(.36),-8,5,3],[ix(.6),-12,3,2],[ix(.84),-4,4,2.5]],Gv=new Map();for(let i=0;i<nx;i++)for(let j=-18;j<=2;j++){let col;const f=Math.min(1,Math.max(0,(j-2)/10));
+   let rd=1e9,rr=0;for(const[x,y,rx]of Rk){const d=Math.hypot((i-x)/1.9,(j-y)/.8)-rx*.6;if(d<rd){rd=d;rr=rx;}}
+   col=rd<9?(Math.floor(rd)%2?'#ece4d4':'#cfc4b0'):((j+18)%2?'#ece4d4':'#d4cab6');if(j===-18)col='#f6f0e2';if(j>0)col=j===2?'#b8ae9c':'#cfc4b0';Gv.set(i+','+j,col);}bgLay(g,A,Gv);
+  const Rs=new Map();for(const[x,y,rx,ry]of Rk)bnDisc(Rs,0,0,0,()=>0),(()=>{for(let j=-Math.ceil(ry*2);j<=1;j++)for(let i=-rx-1;i<=rx+1;i++){const d=Math.hypot(i/(rx+.5),(j+.5)/(ry*1.6));if(d>1)continue;const li=(-i-j*1.5)/(rx);
+   Rs.set((x+i)+','+(y+j),j<-ry*1.2&&hsh(i*3.1+x)<.7?(li>.3?'#8ab84a':'#5a9a3a'):j===1?'#4a4640':li>.4?'#a8a49c':li>-.2?'#86827a':'#625e58');}})();bgLay(g,A,Rs,'#2a2824');
+  /* the pond on the left: stone rim, still water with the sky in it, lily pads, a koi */
+  const Pd=new Map(),px=ix(.15),py=-5;for(let j=-4;j<=4;j++)for(let i=-14;i<=14;i++){const d=Math.hypot(i/14.5,j/4.5);if(d>1)continue;Pd.set((px+i)+','+(py+j),d>.86?((i+j)%3?'#8a867e':'#6a665e'):j<-1?(bnD(i,j,.4)?'#9ac8e8':'#b8dcf0'):bnD(i,j,.5)?'#4a8ab8':'#6aa6d0');}
+  bnS(Pd,px-8,py-1,['.gG','gGGg','.gg'],{g:'#3f8a3a',G:'#6ab84a'});bnS(Pd,px+5,py,['.gGg.','gGGGg','.ggp.'],{g:'#3f8a3a',G:'#6ab84a',p:'#ff9cc0'});
+  bnS(Pd,px-2,py+1,['.oo....','owoot.t','.oo..t.'],{o:'#ff8a2a',w:'#ffffff',t:'#ffb060'});bgLay(g,A,Pd,'#3a3a36');
+  /* the stone lantern on the right */
+  const Ln=new Map();bnS(Ln,ix(.72)-5,-30,['.....k.....','....kHk....','..kkkkkkk..','kHHHHHHHhhk','.kkkkkkkkk.','..kHhyhhk..','..kHyYyhk..','..kHhyhhk..','..kkkkkkk..','...kHHhk...','....kHk....','....kHh....','....kHh....','....kHh....','...kHHhk...','..kHHHHhk..'],{k:'#5a5650',H:'#b4b0a6',h:'#86827a',y:'#ffd080',Y:'#fff4c8'});bgLay(g,A,Ln,'#2a2824');
+  /* the maple: a dark trunk leaning in from the left, red and orange leaf clumps */
+  const Tr=new Map(),Lv=new Map(),P=['#ffb46a','#ff7a3a','#e04a2a','#a8282a','#6a1a22'];for(let j=-50;j<=-16;j++){const x=ix(.0)+Math.round((-16-j)*.3),w=j>-24?2:1;for(let a=-w;a<=w;a++)Tr.set((x+a)+','+j,a<0?'#7a4a3a':a>0?'#3a2018':'#5a3428');}
+  for(const[a,b,L]of[[-38,1,12],[-44,-1,8],[-30,1,7]]){const x0=ix(.0)+Math.round((-16-a)*.3);for(let k=0;k<L;k++)Tr.set((x0+k*b)+','+(a-Math.round(k*.45)),'#4a2a20');}
+  for(const[f,y,r,sd]of[[.08,-58,7,1],[.18,-55,6,2],[.0,-50,6,3],[.26,-50,4,4],[.13,-48,5,5],[.22,-62,5,6],[-.03,-62,6,7],[.3,-45,4,8],[.11,-66,5,9]])bgClump(Lv,ix(f),y,r,P,sd);
+  bgLay(g,A,Tr,'#24120c');bgLay(g,A,Lv,'#4a1218');
+  const Fa=new Map();for(const[f,y]of[[.46,-15],[.52,-6],[.3,-36],[.66,-2]])bnS(Fa,ix(f),y,['.a.','aba','.a.'],{a:'#e04a2a',b:'#ffb46a'});bgLay(g,A,Fa);
+ });};
+
+/* The Pantry (Jam, Marmalade, Compote, Cider Press, Honey Pot): a farmhouse pantry. A cream plaster wall under a beam hung with herbs and a garlic braid, a window onto the orchard with
+   gingham curtains, shelves of preserves either side (jam, plum, marmalade, honey, apricot, pickled pears, each with a cloth lid and a label), cider bottles,
+   a wooden counter along the line with a basket of apples on the left and a cider press on the right. Static: one cached frame, nothing live */
+const PNJ={jam:['#ff6a6a','#d8283a','#8a1428'],plum:['#b48ae8','#6a3aa8','#3a1a6a'],mar:['#ffc070','#f0801a','#a84a10'],hon:['#fff0a0','#f0b020','#a86a08'],apr:['#ffd098','#f0a050','#b06020'],pea:['#e8f0a0','#b8c860','#6a7a30']};
+const pnJar=(M,x,y,k,cl)=>bnS(M,x,y,['.ccccc.','cCcCcCc','.sssss.','.gFFFg.','wFFFFFf','wLLLLLf','wLlLlLf','wFFFFFf','.fffff.'],{c:cl[0],C:cl[1],s:'#6a4a2a',g:'#d8eef0',w:PNJ[k][0],F:PNJ[k][1],f:PNJ[k][2],L:'#fff4d8',l:'#b89a6a'});
+BGF.pantry=(c,W,H,t,ly,u)=>{bgCel(c,'pantry',W,H,ly,u,0,(g,o)=>{const{nx,A,B,ix}=o;
+  bgSky(g,nx,A,B,[[-160,'#d8c4a0'],[-70,'#f2e4c8'],[-10,'#f2e4c8'],[0,'#e6d2ae'],[1,'#2a1a0c'],[2,'#2a1a0c']],(i,j)=>j<0&&hsh(i*3.3+j*7.1)<.05?[1,[226,208,176]]:0);
+  /* the window: a view of orchard rows and sky, a cross frame, a sill, gingham curtains tied back */
+  const Wn=new Map(),w0=ix(.37),w1=ix(.63),wt=-56,wb=-34;for(let i=w0;i<=w1;i++)for(let j=wt;j<=wb;j++){const fr=i<=w0+1||i>=w1-1||j<=wt+1||j>=wb-1||Math.abs(i-(w0+w1)/2)<1||j===Math.round((wt+wb)/2);
+   let col;if(fr)col=(i===w0||j===wt)?'#c89a5a':'#8a5a2a';else{const hz=-43+Math.round(Math.sin(i*.4)*1.2);col=j<hz?(bnD(i,j,(j-wt)/26)?'#cfeaff':'#9ad0f4'):j===hz?'#8ad06a':((i+j*2)%7===0&&j<hz+5)?'#2f7a2a':(bnD(i,j,(j-hz)/8)?'#5fae46':'#7ac85a');if(j>hz&&j<hz+4&&(i*3+j)%11===0)col='#e8382e';}Wn.set(i+','+j,col);}
+  for(let i=w0-2;i<=w1+2;i++){Wn.set(i+','+(wb+1),'#d8aa6a');Wn.set(i+','+(wb+2),'#8a5a2a');}bgLay(g,A,Wn,'#4a2a14');
+  const Cu=new Map();for(const s of[-1,1]){const x0=s<0?w0-4:w1-3;for(let j=wt-2;j<=wb-2;j++){const tie=j>=wb-12&&j<=wb-10,wd=tie?3:j>wb-10?4+Math.round((j-wb+10)*.4):j<wt+4?7:6-Math.round((j-wt)/12);
+    for(let a=0;a<wd;a++){const x=s<0?x0+a:x0+7-a,chk=((Math.floor(x/2)+Math.floor(j/2))&1);Cu.set(x+','+j,tie?'#c8a060':chk?'#e84a4a':(a===wd-1?'#f0d8d8':'#ffffff'));}}}
+  for(let i=w0-5;i<=w1+5;i++)Cu.set(i+','+(wt-3),'#6a4a2a');bgLay(g,A,Cu,'#6a1a1a');
+  /* the beam with hanging herbs, a garlic braid and a copper pan */
+  const Bm=new Map();for(let i=0;i<nx;i++)for(let j=-70;j<-64;j++)Bm.set(i+','+j,j===-70?'#b07a44':j===-65?'#5a3418':(i+j*3)%11===0?'#7a4a24':'#8a5a2a');
+  for(let i=6;i<nx;i+=13){const x=i+Math.floor(hsh(i)*4),k=Math.floor(hsh(i*2.7)*3);for(let j=-64;j<-62;j++)Bm.set(x+','+j,'#c8a060');
+   if(k===0){for(let j=-62;j<-52;j++){const w=Math.round((j+62)/4);for(let a=-w;a<=w;a++)Bm.set((x+a)+','+j,(a+j)%3===0?'#4a7a2a':'#6a9a3a');}}
+   else if(k===1){for(let j=-62;j<-50;j+=3)bnS(Bm,x-1+(j%2),j,['.s.','wWw','wwp'],{s:'#a89a6a',w:'#e8dcc8',W:'#ffffff',p:'#c8a0b8'});}
+   else{bnS(Bm,x-3,-62,['...k...','...k...','.ccccc.','cCCCCcc','cCCCCcc','.ccccc.'],{k:'#5a3418',c:'#a8502a',C:'#e08a4a'});}}
+  bgLay(g,A,Bm,'#3a2010');
+  /* shelves of preserves either side of the window, a long shelf below it */
+  const Sh=new Map(),shelf=(a,b,y)=>{for(let i=a;i<=b;i++){Sh.set(i+','+y,'#c89a5a');Sh.set(i+','+(y+1),'#8a5a2a');}for(const x of[a+2,b-2])bnS(Sh,x-1,y+2,['kkk','.kk','..k'],{k:'#6a4220'});};
+  const L=[ix(.01),ix(.33)],R=[ix(.67),ix(.99)];shelf(L[0],L[1],-47);shelf(L[0],L[1],-31);shelf(R[0],R[1],-47);shelf(R[0],R[1],-31);shelf(ix(.36),ix(.64),-19);shelf(ix(.08),ix(.92),-84);bgLay(g,A,Sh,'#3a2010');
+  const CL=[['#e84a4a','#ffffff'],['#4a7ae8','#ffffff'],['#e8c84a','#ffffff'],['#6ab84a','#f0f0e0']],ks=Object.keys(PNJ);let n=0;
+  const row=(a,b,y)=>{for(let x=a+1;x+7<=b;x+=8+(n%3===2&&b-a>30?2:0)){const m=new Map(),k=ks[(n*5+Math.floor(hsh(x+y)*3))%ks.length];if(hsh(x*1.3+y)<.2){bnS(m,x+1,y-12,['.kk.','.kk.','.aa.','aAaa','aAaa','aAaa','aAaa','aAaa','aAaa','aAaa','aaaa','.aa.'].map(r=>r),{k:'#a87a4a',a:'#8a4a10',A:'#d88a30'});}
+   else pnJar(m,x,y-9,k,CL[n%4]);bgLay(g,A,m,'#3a1a0c');n++;}};
+  row(L[0],L[1],-47);row(L[0],L[1],-31);row(R[0],R[1],-47);row(R[0],R[1],-31);row(ix(.36),ix(.64),-19);
+  /* the counter along the line */
+  const Ct=new Map();for(let i=0;i<nx;i++)for(let j=-6;j<=34;j++){const f=Math.min(1,Math.max(0,(j-2)/24));Ct.set(i+','+j,j===-6?'#e0b070':j===-5?'#b07a44':j<0?((i+j*7)%19===0?'#7a4a24':'#9a6a38'):bnD(i,j,f)?'#2a1a0c':(i%16===0?'#4a2a14':'#6a4220'));}bgLay(g,A,Ct);
+  /* crocks and a blue and white plate on the high shelf (seen at boss zoom) */
+  const Hi=new Map();for(let k=0;k<7;k++){const x=ix(.1)+k*11;if(k===3)bnS(Hi,x-2,-97,['..bbbbb..','.bwwwwwb.','bwwbbbwwb','bwbwwwbwb','bwbwbwbwb','bwbwwwbwb','bwwbbbwwb','.bwwwwwb.','..bbbbb..','...kkk...','..kkkkk..','.........'.replace(/./g,'.')].slice(0,11),{b:'#3a5ab8',w:'#f4f4ff',k:'#6a4220'});
+   else bnS(Hi,x,-92,['.kkkk.','kccccc','cCcccd','cCcccd','cccccd','.dddd.','......'].slice(0,6).map((r,i)=>i===0?'.kkkk.':r),{k:'#6a4a3a',c:['#c8a070','#a8b8a0','#d8c0a8'][k%3],C:'#f0e0c8',d:'#7a5a3a'});}
+  bgLay(g,A,Hi,'#3a2010');
+  /* a basket of apples on the left */
+  const Bk=new Map(),bx=ix(.13),AP=['.gk.','RWRr','RRRr','.rr.'],APc={g:'#3f9a35',k:'#4a1418',R:'#e8382e',r:'#a8242a',W:'#ffd8c8'};
+  bnS(Bk,bx-9,-23,['.....kkkkkkkkk.....','...kk.........kk...','..k.............k..'],{k:'#8a5a2a'});
+  for(const a of[-7,-2,3])bnS(Bk,bx+a,-21,AP,APc);for(const a of[-9,-4,1,6])bnS(Bk,bx+a,-19,AP,APc);
+  for(let j=-16;j<-6;j++)for(let i=-9;i<=9;i++){const w=9-Math.max(0,Math.floor((j+12)/2));if(Math.abs(i)>w)continue;Bk.set((bx+i)+','+j,j===-16?'#e0b070':j===-15?'#b07a44':((i+(j>>1))&1)?'#c08a50':'#8a5a2a');}
+  bgLay(g,A,Bk,'#3a1a0c');
+  /* the cider press on the right: a slatted tub with iron hoops between two posts, a beam, the screw, a cross handle; a jug under the spout */
+  const Pr=new Map(),px=ix(.84);bnS(Pr,px-8,-27,['.......hh........','...HHHHhhHHHH....','.......ss........','.......ss........','bbbbbbbbbbbbbbbbb','BBBBBBBssBBBBBBBB','.pP....ss.....pP.','.pP....ss.....pP.','.pP..ffffff...pP.','.pP..FFFFFF...pP.','.pPooooooooooopP.','.pPtTtTtTtTtTtpP.','.pPkkkkkkkkkkkpP.','.pPtTtTtTtTtTtpP.','.pPtTtTtTtTtTtpP.','.pPkkkkkkkkkkkpP.','.pPtTtTtTtTtTtpP.','bbbbbbbbbbbbbbbbc','BBBBBBBBBBBBBBBBc','.pP...........pP.','.pP...........pP.'],
+   {h:'#c8c8d0',H:'#8a8a98',s:'#a8a8b8',b:'#c89a5a',B:'#8a5a2a',p:'#a8703a',P:'#6a4220',f:'#d8d8e0',F:'#8a8a98',o:'#ffd86a',t:'#c89a5a',T:'#9a6a38',k:'#5a5a66',c:'#7a7a88'});
+  bnS(Pr,px+10,-12,['.kk.','kffk','kFFk','kFFk','kFFk','.kk.'],{k:'#6a4220',f:'#ffe0a0',F:'#f0a030'});
+  bgLay(g,A,Pr,'#2a1408');
+ });};
+
+/* Fortune Teller (Tarot Deck, Fortune Teller, Wheel of Fortune): inside a fortune teller's tent. A midnight cloth printed with gold stars and moons, a red valance with gold fringe,
+   velvet curtains tied back at both sides, a gold Wheel of Fortune on the back cloth, two brass lanterns with coloured glass, a round table in a red cloth with a crystal ball
+   on a claw stand, candles either side, a fan of tarot card backs on the left and three cards face up on the right (the Sun, the Moon, the Star). Static: one cached frame, nothing live */
+const TRG=['#fff4c0','#ffd84a','#e0a020','#9a6010'];
+BGF.tarot=(c,W,H,t,ly,u)=>{bgCel(c,'tarot',W,H,ly,u,0,(g,o)=>{const{nx,A,B,ix}=o,bx=ix(.5),by=-17;
+  bgSky(g,nx,A,B,[[-160,'#140c2a'],[-60,'#24164a'],[-20,'#2e1c58'],[0,'#2e1c58'],[1,'#120604'],[2,'#120604']],bxHal([[bx,by,15,[200,170,255],.7],[ix(.3),-9,6,[255,200,120],.5],[ix(.7),-9,6,[255,200,120],.5]]));
+  /* the printed cloth: small gold stars and crescents on a lattice, faint vertical folds */
+  const Cl=new Map();for(let i=0;i<nx;i++)for(let j=-150;j<0;j++){const a=((i%12)+12)%12,b=((j%14)+14)%14,odd=Math.floor(j/14)&1,a2=(a+(odd?6:0))%12;if(i%9===4&&bnD(i,j,.5))Cl.set(i+','+j,'#20124a');
+   if(a2===6&&b===7)Cl.set(i+','+j,TRG[1]);if((a2===5||a2===7)&&b===7||a2===6&&(b===6||b===8))Cl.set(i+','+j,TRG[3]);
+   if(a2===0&&(b===1||b===3))Cl.set(i+','+j,TRG[2]);if(a2===1&&b>=1&&b<=3)Cl.set(i+','+j,TRG[2]);}bgLay(g,A,Cl);
+  /* the Wheel of Fortune on the back cloth */
+  const Wh=new Map(),wx=bx,wy=-46,R=13;bnDisc(Wh,wx,wy,R,(i,j,d)=>{const an=Math.atan2(j,i),s8=((an/(2*Math.PI)*8)%1+1)%1,li=(-i-j)/(d||1);
+   if(d>R-1.4)return li>0?TRG[1]:TRG[3];if(d>R-3.2)return s8>.42&&s8<.58?(li>0?TRG[0]:TRG[1]):'#6a2a8a';if(d>R-4.2)return TRG[2];if(d<2.4)return li>0?TRG[0]:TRG[2];if(s8<.08||s8>.92)return li>0?TRG[1]:TRG[2];return(d<R-6&&s8>.4&&s8<.6&&d>4)?'#8a3aaa':'#3a1a6a';});
+  for(let k=0;k<8;k++){const an=k*Math.PI/4,x=Math.round(wx+Math.cos(an)*(R+1.6)),y=Math.round(wy+Math.sin(an)*(R+1.6));Wh.set(x+','+y,TRG[1]);}
+  bgLay(g,A,Wh,'#1a0a2a');
+  /* the valance: a deep red swag in scallops with a gold fringe, and the velvet curtains drawn back */
+  const Va=new Map();for(let i=0;i<nx;i++){const p=((i%16)+16)%16,dep=Math.round(3+3*Math.sin(p/16*Math.PI));for(let j=-72;j<=-66+dep;j++){const e=-66+dep-j;Va.set(i+','+j,e===0?TRG[1]:e===1?TRG[3]:e<4?'#a8203a':bnD(i,j,.4)?'#6a1024':'#8a1830');}if(i%2===0)Va.set(i+','+(-65+dep),TRG[2]);}
+  bgLay(g,A,Va,'#2a0410');
+  /* the tent roof above the valance (seen at boss zoom): panels that meet at the peak, purple and red, shaded toward the seams */
+  const Rf=new Map(),pk=-150;for(let i=0;i<nx;i++)for(let j=pk;j<-72;j++){const an=Math.atan2(i-bx,(j-pk)*1.6),p=((an/Math.PI*9)%1+1)%1,k=Math.floor(an/Math.PI*9+100)%2;const e=Math.min(p,1-p);
+   Rf.set(i+','+j,e<.03?TRG[2]:k?(e<.15?'#24124a':bnD(i,j,.3)?'#2e1a5a':'#3a2270'):(e<.15?'#3a1450':bnD(i,j,.3)?'#4a1a64':'#5a2278'));}bgLay(g,A,Rf);
+  const Cu=new Map();for(const s of[-1,1]){const e0=s<0?ix(.0):ix(1);for(let j=-66;j<=0;j++){const tie=j>=-34&&j<=-32,w=tie?5:j>-32?8+Math.round((j+32)*.25):j<-60?13:7+Math.round((-32-j)*.22);
+    for(let a=0;a<=w+20;a++){const x=e0-s*(w-a),fold=Math.floor((a+(j>-32?0:0))/3)%3;Cu.set(x+','+j,tie?(a%2?TRG[1]:TRG[3]):a===0?'#c070e0':fold===0?'#7a2ab0':fold===1?'#5a1a8a':'#4a1474');}}}
+  bgLay(g,A,Cu,'#1a0428');
+  /* two brass lanterns on chains */
+  const Ln=new Map(),LN=['...k...','...k...','...k...','..kkk..','.kyyyk.','kyRyGyk','kyRyGyk','kyRyGyk','.kyyyk.','..kkk..','...k...'];
+  for(const f of[.26,.74]){const x=ix(f)-3;for(let j=-64;j<-60;j++)Ln.set((x+3)+','+j,'#8a6a2a');bnS(Ln,x,-60,LN,{k:TRG[3],y:TRG[2],R:f<.5?'#ff6a4a':'#4ae0ff',G:f<.5?'#ffd84a':'#b06aff'});}bgLay(g,A,Ln,'#1a0a14');
+  /* the table: a red cloth with a gold hem and tassels, dark floor below */
+  const Tb=new Map();for(let i=0;i<nx;i++)for(let j=-7;j<=34;j++){const f=Math.min(1,Math.max(0,(j-2)/24));if(j<1){const inT=i>=ix(.14)&&i<=ix(.86);if(!inT)continue;Tb.set(i+','+j,j===-7?'#e84a5a':j===-6?'#c8283a':j===0?TRG[1]:bnD(i,j,.3)?'#8a1424':'#a81c30');if(j===0&&i%4===0)Tb.set(i+',1',TRG[2]);}
+   else if(!Tb.has(i+','+j))Tb.set(i+','+j,bnD(i,j,f)?'#120604':(i%10===0?'#2a1008':'#3a180c'));}bgLay(g,A,Tb,'#2a0408');
+  /* the crystal ball on a gold claw stand: mist swirling inside, a bright highlight */
+  const Bl=new Map(),r=9;bnDisc(Bl,bx,by,r,(i,j,d)=>{const sw=Math.sin(Math.atan2(j,i)*3+d*1.1);return d>r-.9?'#6a4ab0':(i<-3&&j<-3&&d>r-3.5&&d<r-1.5)?'#ffffff':sw>.8&&d<r-2&&d>2?'#e8d8ff':sw>.2?'#a890ec':d>r-2.5?'#7058c4':'#8a70dc';});
+  bnS(Bl,bx-5,by+r-1,['.y.....y.','kyyyyyyyk','.kyYYYyk.','..kyyyk..','.kyyyyyk.'],{y:TRG[1],Y:TRG[0],k:TRG[3]});bgLay(g,A,Bl,'#1a0a30');
+  const Gs=new Map();bxSpk(Gs,bx-5,by-5,'#ffffff','#e0d0ff',1);bgLay(g,A,Gs);
+  /* candles on brass dishes, wax drips, a still flame */
+  const Cd=new Map();for(const f of[.365,.635]){const x=ix(f);bnS(Cd,x-3,-18,['...y...','..yYy..','..yRy..','...o...','..www..','..wWw..','.wwWw..','..wWw..','..wWw..','..wWwd.','..wWw..','.yyyyy.','yyYYYyy'],{y:'#ffd84a',Y:'#fff6c0',R:'#ff8a2a',o:'#3a2a1a',w:'#f0e4d0',W:'#fffaf0',d:'#f0e4d0'});}bgLay(g,A,Cd,'#2a1408');
+  /* tarot cards: a fan of backs on the left, three face up on the right */
+  const Cr=[],card=(x,y,face)=>{const m=new Map();const back=['wwwwwww','wPPPPPw','wPyPyPw','wPPyPPw','wPyYyPw','wPPyPPw','wPyPyPw','wPPPPPw','wPPPPPw','wwwwwww'];
+   const F={sun:['wwwwwww','wybbbyw','wbyYybw','wbYYYbw','wbyYybw','wybbbyw','wbbbbbw','wgggggw','wGGGGGw','wwwwwww'],moon:['wwwwwww','wnnnnnw','wnnYYnw','wnYnnnw','wnYnnnw','wnYnnnw','wnnYYnw','wnnnnnw','wnsnsnw','wwwwwww'],star:['wwwwwww','wnnnnnw','wnnYnnw','wnYYYnw','wYYYYYw','wnYYYnw','wnYnYnw','wnnnnnw','wbbbbbw','wwwwwww']};
+   bnS(m,x,y,face?F[face]:back,{w:'#f4ead0',P:'#5a2a8a',y:TRG[2],Y:TRG[0],b:'#7ab8f0',g:'#6ab84a',G:'#3f8a3a',n:'#2a2a6a',s:TRG[1]});Cr.push(m);};
+  for(let k=0;k<4;k++)card(ix(.1)+k*5,-17+Math.abs(k-1.5)*1.4|0,0);
+  card(ix(.71),-17,'sun');card(ix(.71)+8,-16,'moon');card(ix(.71)+16,-17,'star');
+  for(const m of Cr)bgLay(g,A,m,'#2a1408');
+ });};
+
+/* Glasshouse (Greenhouse, Hothouse, Glasshouse Graft, Monstera, Watering Can): inside a Victorian glasshouse. White iron bays of glass with the sky and passing light in them,
+   a curved roof of ribs, hanging fern baskets, a monstera with split leaves on the left, a potted lemon tree on the right, a staging bench of terracotta pots (cactus, succulent,
+   geranium, seedlings) with a watering can, and terracotta tiles. Static: one cached frame, nothing live */
+const GLI=['#ffffff','#e0eae4','#b8c8c0','#7a8e84'];
+BGF.glass=(c,W,H,t,ly,u)=>{bgCel(c,'glass',W,H,ly,u,0,(g,o)=>{const{nx,A,B,ix}=o,cx=ix(.5);
+  bgSky(g,nx,A,B,[[-170,'#9ad4f0'],[-90,'#b4e2f4'],[-40,'#d4f0f4'],[0,'#e4f6ee'],[1,'#3a1c12'],[2,'#3a1c12']]);
+  /* the glass bays: iron mullions every 10 cells, transoms every 12, the panes tinted green with diagonal glints, round arches at the top of each bay */
+  const Gl=new Map(),rf=-74;for(let i=0;i<nx;i++)for(let j=rf;j<-14;j++){const a=((i-cx)%10+10)%10,b=((j+2)%12+12)%12;let col=null;
+   if(a===0)col=GLI[1];else if(a===1)col=GLI[3];else if(b===0)col=GLI[1];else if(b===1)col=GLI[2];else{const dg=((i+j*.6)%19+19)%19;col=dg<1.5?'#f4fffa':dg<3?(bnD(i,j,.5)?'#e0f6ee':'#c8ece4'):bnD(i,j,.2)?'#b8e2dc':null;}
+   if(j<rf+6){const ar=Math.hypot(a-5,(j-rf-6)*1.1);if(ar>5&&ar<6.2)col=GLI[1];else if(ar>=6.2&&a!==0)col=GLI[2];}if(col)Gl.set(i+','+j,col);}bgLay(g,A,Gl);
+  /* the curved roof: ribs fanning from the crown, a ridge, finials */
+  const Rf=new Map();for(let i=0;i<nx;i++)for(let j=-170;j<rf;j++){const a=((i-cx)%10+10)%10,b=((j-rf)%9+9)%9;let col=a===0?GLI[1]:a===1?GLI[3]:b===0?GLI[1]:b===1?GLI[2]:((i*2-j)%23+23)%23<2?'#f0fff8':bnD(i,j,.35)?'#a8dcf0':'#c4e8f4';Rf.set(i+','+j,col);}
+  for(const y of[-110,-146])for(let i=0;i<nx;i++){Rf.set(i+','+y,GLI[0]);Rf.set(i+','+(y+1),GLI[3]);if(i%6===0)bnS(Rf,i-1,y-3,['.k.','kkk','.k.'],{k:GLI[1]});}
+  for(let i=0;i<nx;i++){Rf.set(i+','+rf,GLI[0]);Rf.set(i+','+(rf+1),GLI[3]);if(((i-cx)%10+10)%10===0)bnS(Rf,i-1,rf-2,['.k.','kkk'],{k:GLI[1]});}bgLay(g,A,Rf);
+  /* the floor: terracotta tiles from the bench down, darker below the line */
+  const Fl=new Map();for(let i=0;i<nx;i++)for(let j=-14;j<=34;j++){const f=Math.min(1,Math.max(0,(j-2)/30)),a=((i+(Math.floor(j/4)&1)*4)%8+8)%8,b=((j%4)+4)%4;Fl.set(i+','+j,j===-14?'#e8a070':bnD(i,j,f)?'#3a1c12':a===0||b===0?'#8a4428':j<0?(bnD(i,j,.3)?'#c06a44':'#d07a50'):'#a8583a');}bgLay(g,A,Fl);
+  /* the staging bench: slatted top, legs, a shelf below */
+  const Bn=new Map(),b0=ix(.06),b1=ix(.94);for(let i=b0;i<=b1;i++){Bn.set(i+',-20','#e8c898');Bn.set(i+',-19','#a8784a');Bn.set(i+',-10','#c8a070');Bn.set(i+',-9','#8a5a30');}
+  for(let i=b0+2;i<b1;i+=16)for(let j=-18;j<0;j++){Bn.set(i+','+j,'#a8784a');Bn.set((i+1)+','+j,'#6a4220');}bgLay(g,A,Bn,'#3a2010');
+  /* terracotta pots with plants on the bench */
+  const Po=[],pot=(x,y,w,pl)=>{const m=new Map();for(let r=0;r<5;r++){const hw=w-(r>1?Math.floor((r-1)/2):0);for(let a=-hw;a<=hw;a++)m.set((x+a)+','+(y-r),r===4?(a<0?'#f0a070':'#c86a40'):r===3?'#8a4428':a<-hw+2?'#e08a5a':a>hw-2?'#9a4a2a':'#c06a44');}
+   for(const[dx,dy,col]of pl)m.set((x+dx)+','+(y-5+dy),col);Po.push(m);};
+  const cac=[];for(let j=0;j>-8;j--){cac.push([0,j,'#4a9a4a'],[1,j,'#2f7a3a']);if(j===-3){cac.push([-2,j,'#4a9a4a'],[-1,j,'#4a9a4a'],[-2,j-1,'#4a9a4a'],[-2,j-2,'#4a9a4a']);}if(j===-5){cac.push([2,j,'#2f7a3a'],[3,j,'#2f7a3a'],[3,j-1,'#2f7a3a']);}}cac.push([0,-8,'#ff6aa0']);
+  const suc=[[-2,0,'#7ac8a0'],[-1,-1,'#a8e8c0'],[0,-2,'#c8f8e0'],[1,-1,'#a8e8c0'],[2,0,'#7ac8a0'],[0,-1,'#7ac8a0'],[-1,0,'#5aa880'],[1,0,'#5aa880'],[0,0,'#4a9a70'],[-3,0,'#5aa880'],[3,0,'#5aa880']];
+  const ger=[];for(const[a,b]of[[-2,-4],[1,-5],[3,-3],[-1,-6]]){ger.push([a,b,'#e8384a'],[a+1,b,'#ff6a7a'],[a,b+1,'#b8243a']);}for(let k=-3;k<=3;k++)ger.push([k,-1,'#3f9a35'],[k,0,'#2f7a2a']);ger.push([0,-2,'#3f9a35'],[-1,-3,'#3f9a35'],[2,-2,'#3f9a35']);
+  const sed=[];for(const a of[-3,-1,1,3])sed.push([a,0,'#3f9a35'],[a,-1,'#6ac84a'],[a-1,-2,'#8ad86a'],[a+1,-2,'#8ad86a']);
+  pot(ix(.37),-20,3,cac);pot(ix(.44),-20,3,suc);pot(ix(.56),-20,3,ger);pot(ix(.63),-20,3,sed);pot(ix(.37),-10,2,sed);pot(ix(.63),-10,2,suc);
+  for(const m of Po)bgLay(g,A,m,'#3a1a0c');
+  /* a watering can on the bench */
+  const Wc=new Map();bnS(Wc,ix(.48)-3,-26,['....kkk.....','...k...k....','..ssssss...s','.sSSSSSss.s.','.sSSSSSsss..','.sSSSSSss...','.sssssss....'],{k:'#4a7a8a',s:'#4a8a9a',S:'#8acad8'});bgLay(g,A,Wc,'#1a3a44');
+  /* the monstera on the left: split leaves on long stems from a big pot */
+  const Mp=new Map(),Mls=[],mx=ix(.11),leaf=(x,y,r,fl)=>{const Ms=new Map();for(let j=-r;j<=r;j++)for(let i=-r-2;i<=r+2;i++){const d=Math.hypot(i/1.3,(j+(j>0?j*.25:0)))/r;if(d>1)continue;const ii=i*(fl?-1:1),an=Math.atan2(j,ii);
+     const sl=d>.4&&Math.abs(((an/Math.PI*4.5)%1+1)%1-.5)<.04+.1*d,hole=d>.25&&d<.42&&Math.abs(((an/Math.PI*3+.2)%1+1)%1-.5)<.08;if(sl||hole)continue;const mid=Math.abs(j)<.6&&ii>-r*.2;
+     Ms.set((x+i)+','+(y+j),mid?'#8ad06a':d>.85?'#1d5c2e':ii*.4-j>1?'#5ab04a':ii*.4-j>-2?'#3f8a3a':'#2f7a3a');}Mls.push(Ms);};
+  for(const[dx,y,r,fl]of[[-9,-56,9,0],[8,-58,7,1],[11,-38,7,1],[-12,-36,8,0],[0,-46,7,1]]){const x=mx+dx;for(let j=y;j<-20;j++){const sx=Math.round(mx+(x-mx)*(-20-j)/(-20-y));Mp.set(sx+','+j,'#3f8a3a');}leaf(x,y,r,fl);}
+  bgLay(g,A,Mp,'#1d4a20');for(const m of Mls)bgLay(g,A,m,'#103a1a');pot(mx,-20,6,[]);bgLay(g,A,Po.pop(),'#3a1a0c');
+  /* the lemon tree on the right */
+  const Lt=new Map(),Lv=new Map(),lx=ix(.86);for(let j=-40;j<-20;j++){Lt.set(lx+','+j,'#6a4220');Lt.set((lx+1)+','+j,'#4a2a14');}
+  for(const[dx,dy,r,sd]of[[0,-48,8,1],[-6,-44,6,2],[6,-43,6,3],[-3,-54,6,4],[4,-53,5,5]])bgClump(Lv,lx+dx,dy,r,['#8ad86a','#5aae4a','#3f8a3a','#2f6a2a','#1d4a20'],sd);
+  for(const[dx,dy]of[[-5,-46],[4,-41],[0,-52],[7,-49],[-8,-42],[2,-45],[-2,-56]])bnS(Lv,lx+dx,dy,['YY','yY','.y'],{Y:'#fff070',y:'#f0c820'});
+  bgLay(g,A,Lt,'#2a1408');bgLay(g,A,Lv,'#123a14');pot(lx,-20,6,[]);bgLay(g,A,Po.pop(),'#3a1a0c');
+  /* fern baskets hanging from the roof */
+  const Hb=new Map();for(const f of[.3,.7]){const x=ix(f);for(let j=rf+2;j<-48;j++)if(j%2)Hb.set(x+','+j,'#6a6a6a');for(let a=-4;a<=4;a++)for(let b=0;b<3;b++)if(Math.abs(a)<=4-b)Hb.set((x+a)+','+(-48+b),b===0?'#c8a070':(a+b)%2?'#8a5a30':'#a8784a');
+   for(let k=0;k<9;k++){const a=k-4,L=3+Math.floor(hsh(k*3.1+f)*6);for(let r=0;r<L;r++)Hb.set((x+a+Math.round(a*r*.15))+','+(-49+r+(r>0?1:0)),r%2?'#5aae4a':'#3f8a3a');}}
+  bgLay(g,A,Hb,'#1d3a1a');
+ });};
+
+/* Big Top (Circus, Carnival, Playground, Menagerie): a fairground at night. A red and white striped big top with a scalloped valance and a glowing entrance, strings of coloured bulbs
+   running from its peak, a ferris wheel on the left, a balloon stall with a striped awning on the right, stars and a moon.
+   Live: the bulbs blink in two cached frames, the wheel turns in whole steps (poses cached), its eight cars swing upright, the pennant on the peak flutters in three drawn poses,
+   the balloons bob, one balloon slips its string every 14 s and floats away, and a few stars twinkle */
+const CIW={cx:.03,cy:-38,R:19},CIB=['#e8384a','#ffd84a','#4ab8ff','#6ae86a','#ff8ad8'];
+const ciWheel=(M,k)=>{const R=CIW.R,a0=k*(Math.PI/4)/12;for(let r=0;r<=R;r+=.5)for(let s=0;s<8;s++){const an=a0+s*Math.PI/4;M.set(Math.round(Math.cos(an)*r)+','+Math.round(Math.sin(an)*r),r>R-1?'#ffffff':'#c8c8e0');}
+ for(let k2=0;k2<720;k2++){const an=k2/720*Math.PI*2;for(const[rr,col]of[[R,'#ffffff'],[R-1,'#9a9ab8'],[R-6,'#c8c8e0']])M.set(Math.round(Math.cos(an)*rr)+','+Math.round(Math.sin(an)*rr),col);}
+ for(let s=0;s<16;s++){const an=a0+s*Math.PI/8;M.set(Math.round(Math.cos(an)*(R+1))+','+Math.round(Math.sin(an)*(R+1)),CIB[s%5]);}
+ bnDisc(M,0,0,2.2,(a,b,d)=>d>1.4?'#e8384a':'#ffd84a');};
+BGF.circus=(c,W,H,t,ly,u)=>{const T=RMO?0:t,fr=RMO?0:Math.floor(T*2)%2;
+ const G=bgCel(c,'circus',W,H,ly,u,fr,(g,o)=>{const{nx,A,B,ix,fr}=o,cx=ix(.5);
+  bgSky(g,nx,A,B,[[-170,'#05081e'],[-90,'#0c1440'],[-40,'#1c2460'],[-8,'#3a2a70'],[0,'#4a2a6a'],[1,'#123018'],[40,'#0a1c0e'],[90,'#040a06']]);
+  const St=new Map();for(let k=0;k<90;k++){const i=Math.floor(hsh(k*7.7)*nx),j=-30-Math.floor(hsh(k*3.1)*140);St.set(i+','+j,hsh(k)<.3?'#ffffff':'#8a9ad8');}bnDisc(St,ix(.8),-74,4,(a,b,d)=>a>1.4&&Math.hypot(a-2,b+1)<3.5?null:d>3.2?'#c8c8a8':'#fff8d8');bgLay(g,A,St);
+  /* the tent: roof stripes fanning from the peak, a scalloped valance, striped walls, an entrance with its flaps tied back and warm light inside */
+  const Tn=new Map(),pk=-56,ev=-36,hw=ix(.27)-ix(0);for(let j=pk;j<=0;j++){const w=j<ev?Math.round(1+(hw-1)*Math.pow((j-pk)/(ev-pk),.85)):hw+2;for(let i=-w;i<=w;i++){const p=j<ev?i/w:i/w;
+    const st=j<ev?Math.floor((p+1)*5.5):Math.floor((i+w+1)/5),red=st%2===0,sh=j<ev?(i>w*.4?1:0):(i>w*.55?1:i<-w*.7?2:0);
+    Tn.set((cx+i)+','+j,red?(sh===1?'#a81c30':sh===2?'#f04a5a':'#d8283a'):(sh===1?'#c8c0d0':sh===2?'#ffffff':'#f0ecf4'));}}
+  for(let i=-hw-2;i<=hw+2;i++){const p=((i%7)+7)%7,dep=Math.round(2*Math.sin(p/7*Math.PI));for(let j=ev;j<=ev+2+dep;j++)Tn.set((cx+i)+','+j,j===ev?'#ffd84a':j===ev+2+dep?'#ffd84a':'#2a5ad8');}
+  const eh=18,ew=7;for(let j=-eh;j<=0;j++){const w=Math.round(ew*Math.min(1,(j+eh+2)/6));for(let i=-w;i<=w;i++)Tn.set((cx+i)+','+j,Math.abs(i)===w?'#3a1a2a':j>-3?'#ffe8a0':Math.abs(i)>w-2?'#ff9a3a':(j+eh)<4?'#ffb04a':'#ffd86a');}
+  for(const s of[-1,1])for(let j=-eh+2;j<=0;j++){const w=j<-8?3:2;for(let a=0;a<w;a++)Tn.set((cx+s*(ew+1+a))+','+j,a===0?'#f0ecf4':'#d8283a');}
+  for(const s of[-1,1])bnS(Tn,cx+s*(ew+2)-1,-9,['yy','yy'],{y:'#ffd84a'});
+  bgLay(g,A,Tn,'#2a0a14');
+  /* a pole and two guy ropes at the peak */
+  const Po=new Map();for(let j=pk-9;j<pk;j++)Po.set(cx+','+j,'#c8a060');bgLay(g,A,Po,'#2a1a10');
+  /* the balloon stall on the right: a striped awning, a counter, a sign board */
+  const Sl=new Map(),sx=ix(.88);for(let i=-11;i<=11;i++){for(let j=-24;j<-19;j++){const p=(j===-20)?((i&1)?'#ff8ad8':'#ffffff'):(Math.floor((i+11)/3)%2?'#ff8ad8':'#ffffff');Sl.set((sx+i)+','+j,p);}
+   for(let j=-9;j<0;j++)Sl.set((sx+i)+','+j,j===-9?'#ffd84a':Math.abs(i)%6===0?'#6a3a1a':'#a8603a');}for(let i=-9;i<=9;i++)for(let j=-19;j<-9;j++)Sl.set((sx+i)+','+j,j<-16?'#b85a3a':bnD(i,j,.3)?'#e89a5a':'#ffc070');for(const a of[-10,10])for(let j=-19;j<-9;j++)Sl.set((sx+a)+','+j,'#c8a060');for(const[a2,cc]of[[-6,'#ff9ad8'],[-2,'#8ad8ff'],[2,'#ff9ad8'],[6,'#c8a0ff']])bnS(Sl,sx+a2-1,-15,['.cc.','cCcc','cccc','.kk.','.k..'],{c:cc,C:'#ffffff',k:'#f0e0c0'});bgLay(g,A,Sl,'#2a0a1a');
+  /* the strings of bulbs from the peak: catenaries out to both sides; on this frame every other bulb is lit */
+  const Bu=new Map(),Wi=new Map(),str=(x0,y0,x1,y1,sag,ph)=>{const n=Math.abs(x1-x0);for(let k=0;k<=n;k++){const f=k/n,x=Math.round(x0+(x1-x0)*f),y=Math.round(y0+(y1-y0)*f+sag*4*f*(1-f));Wi.set(x+','+y,'#2a2a3a');
+    if(k%4===0&&k>0){const b=(k/4+ph)|0,on=(b+fr)%2===0,col=CIB[b%5];if(on){Bu.set(x+','+(y+2),'#ffffff');for(const[a,c2]of[[-1,1],[1,1],[0,1],[0,3],[-1,2],[1,2]])Bu.set((x+a)+','+(y+c2),col);}else Bu.set(x+','+(y+1),'#4a4060');}}};
+  str(cx,pk-1,ix(-.2),-30,10,0);str(cx,pk-1,ix(1.2),-30,10,1);str(cx,pk+6,ix(-.2),-14,6,2);str(cx,pk+6,ix(1.2),-14,6,3);
+  bgLay(g,A,Wi);bgLay(g,A,Bu,'#1a1428');
+  /* the wheel's A frame legs, under the turning wheel */
+  const Lg=new Map(),wx=ix(CIW.cx),wy=CIW.cy;for(let j=wy;j<=0;j++){const d=Math.round((j-wy)*.45);for(const s of[-1,1]){Lg.set((wx+s*d)+','+j,'#9a9ab8');Lg.set((wx+s*d+s)+','+j,'#5a5a78');}}bgLay(g,A,Lg,'#141428');
+  /* grass and a trodden path below the line */
+  const Gr=new Map();for(let i=0;i<nx;i++)for(let j=-2;j<=4;j++)Gr.set(i+','+j,j===-2?(hsh(i)<.5?'#3f8a3a':'#2f6a2a'):bnD(i,j,.5)?'#1d4a20':'#2a5a2a');bgLay(g,A,Gr);
+ });
+ const{ix}=G,wx=ix(CIW.cx),wy=CIW.cy,R=CIW.R,k=Math.floor(T*2.4)%12,a0=k*(Math.PI/4)/12;
+ bnPut(c,G,bnImg('ciw'+k,G.Q,M=>{ciWheel(M,k);const m2=new Map();for(const[key,col]of M)m2.set(key,col);}),wx,wy);
+ for(let s=0;s<8;s++){const an=a0+s*Math.PI/4,x=wx+Math.round(Math.cos(an)*R),y=wy+Math.round(Math.sin(an)*R),sw=RMO?0:[0,1,0,-1][(Math.floor(T*3)+s)%4]*.5|0,col=CIB[s%5];
+  bnSpr(c,G,'cic'+s,x-2+sw,y,['..k..','kkkkk','cwcwc','ccccc','.ccc.'],{k:'#c8c8e0',c:col,w:'#fff8d8'});}
+ /* the pennant */
+ const pf=RMO?0:Math.floor(T*6)%3,PF=[['rr....','rrrr..','rrrrrr','rrrr..','rr....'],['rr....','rrrrr.','rrrrrr','rrr...','r.....'],['r.....','rrr...','rrrrrr','rrrrr.','rr....']][pf];
+ bnSpr(c,G,'cip'+pf,ix(.5)+1,-65,PF,{r:'#e8384a'});
+ /* the balloons on the stall: tied strings, each bobbing on its own beat; one slips away every 14 s */
+ const bl=[[-7,'#e8384a'],[-3,'#4ab8ff'],[1,'#ffd84a'],[5,'#6ae86a'],[8,'#ff8ad8']],sx=ix(.88),cyc=T%14,lost=Math.floor(T/14)%5;
+ bl.forEach(([dx,col],n)=>{const by=-34+(n%2?-3:0)+(RMO?0:[0,0,-1,-1][(Math.floor(T*2)+n)%4]);let x=sx+dx,y=by;
+  if(!RMO&&n===lost){if(cyc<6){y=by-Math.floor(cyc*cyc*2.2);x+=Math.round(Math.sin(cyc*2)*2);}else if(cyc<11)return;else{const p=(cyc-11)/3;if(bnD(x,y,p)&&p<1)return;}}
+  else for(let j=y+5;j<-24;j++)bgPx(c,G,x+1+((j>>1)&1?0:0),j,'#d8d8e8');
+  bnSpr(c,G,'cib'+n,x-1,y,['.bb.','bwbb','bbbb','bbbd','.bd.','..k.'],{b:col,w:'#ffffff',d:'#00000040',k:'#d8d8e8'});});
+ if(RMO)return;for(let k2=0;k2<6;k2++)if((Math.floor(T*3)+k2*5)%9===0)bgPx(c,G,Math.floor(hsh(k2*7.7)*G.nx)+Math.floor(-.45*W/G.Q),-30-Math.floor(hsh(k2*3.1)*140),'#ffffff');};
+
+/* Volcano (Volcano, Powder Keg, Short Fuse, Cherry Bomb, Big Bang): an island volcano erupting at dusk. A red sky with ash clouds, a basalt cone lit from its crater,
+   three lava rivers running down its slopes into a glowing lake at its foot, a charred tree and cracked rock with lava in the cracks, and a powder keg on the left rock with its fuse lit.
+   Live: the lava rivers flow in four cached frames, a fountain of lava spurts from the crater in four drawn poses, smoke puffs rise and spread from the crater and wrap,
+   three lava bombs arc out and land on their own beats, and the fuse sparks */
+const VLL=['#fff6b0','#ffc840','#ff7a1a','#e0381a','#a01a10'],VLR=['#6a4050','#523040','#3e2232','#2c1624','#1c0c16'];
+BGF.volcano=(c,W,H,t,ly,u)=>{const T=RMO?0:t,fr=RMO?0:Math.floor(T*6)%4;
+ const G=bgCel(c,'volcano',W,H,ly,u,fr,(g,o)=>{const{nx,A,B,ix,fr}=o,cx=ix(.5),cy=-40;
+  bgSky(g,nx,A,B,[[-170,'#10060e'],[-100,'#24081c'],[-64,'#4a1024'],[-40,'#8a2420'],[-22,'#d04a1e'],[-8,'#f07a2a'],[0,'#ff9a3a'],[1,'#0a0404'],[2,'#0a0404']],
+   bxHal([[cx,cy-4,22,[255,150,60],.6]]));
+  /* ash clouds: dark bands lit orange from below */
+  const Cl=new Map();for(const[y,sd,w,x0]of[[-82,1,46,.1],[-72,2,38,.62],[-96,3,52,.3],[-62,4,30,-.05],[-66,5,26,.85]]){const m=new Map();bnCloud(m,w,sd,['#8a3a3a','#6a2a34','#4a1a2a','#3a1424','#c8502a'],1);for(const[k,col]of m){const p=k.indexOf(',');Cl.set((ix(x0)+(+k.slice(0,p)))+','+(y+(+k.slice(p+1))),col);}}bgLay(g,A,Cl);
+  /* the cone: a basalt slope lit from the crater side, gullies, the crater rim */
+  const Cn=new Map(),hw=j=>j<cy?0:Math.round(8+(j-cy)*1.05+Math.max(0,j+20)*.9),rv=[[-1,.0,3],[1,.6,2],[-1,1.9,2]];
+  for(let j=cy;j<=2;j++){const w=hw(j);for(let i=-w;i<=w;i++){const e=w-Math.abs(i),gul=hsh(Math.round(i*.5+j*.18)*3.3)<.2,li=i<0?1:0,n=hsh(i*2.1+j*5.3);
+    let col=e===0?(li?VLR[0]:VLR[3]):gul?VLR[3]:li?(bnD(i,j,.25+(-i/w)*.3)?VLR[1]:VLR[0]):(bnD(i,j,.35+i/w*.4)?VLR[3]:VLR[2]);if(n<.03)col=VLR[4];if(j===cy||j===cy+1&&Math.abs(i)<7)col=j===cy?'#ff9a3a':'#c04a2a';Cn.set((cx+i)+','+j,col);}}
+  for(let i=-7;i<=7;i++){Cn.set((cx+i)+','+cy,Math.abs(i)<6?VLL[1]:'#ff7a1a');if(Math.abs(i)<6)Cn.set((cx+i)+','+(cy-1),Math.abs(i)<4?VLL[0]:VLL[1]);}
+  /* lava rivers: they flow down in the colour cycle, offset each frame */
+  const Lv=new Map(),rx=(s,ph,j)=>cx+s*Math.round((j-cy)*(.35+ph*.08)+Math.sin(j*.3+ph*3)*2+ph*2);
+  for(const[s,ph,w]of rv)for(let j=cy+1;j<=-2;j++){const x=rx(s,ph,j),ww=w+(j>-14?1:0);for(let a=0;a<ww;a++){const ci=((j-fr*1+a)%4+4)%4;Lv.set((x+a)+','+j,a===0||a===ww-1?(ci<2?VLL[3]:VLL[4]):VLL[ci]);}}
+  bgLay(g,A,Cn,'#140608');bgLay(g,A,Lv);
+  /* the lava lake at the foot, crusted, glowing at the edges */
+  const Lk=new Map();for(let i=ix(.22);i<=ix(.78);i++){const tp=-2-Math.round(Math.max(0,2.2-Math.abs(i-cx)/14)+Math.sin(i*.7)*.8);for(let j=tp;j<=0;j++){const cr=hsh(Math.floor(i/3)*2.7+Math.floor(j/2)*1.9+i*.01)<.5,ci=((i+fr+j*2)%4+4)%4;
+   Lk.set(i+','+j,j===tp?VLL[1]:cr?(bnD(i,j,.5)?'#3a1a14':'#4a2218'):VLL[Math.min(3,ci+1)]);}}bgLay(g,A,Lk,'#2a0806');
+  /* foreground rocks both sides with glowing cracks; the charred tree on the right; the powder keg on the left rock */
+  const Rk=new Map(),Ck=new Map();for(const[a,b,top]of[[ix(-.4),ix(.2),i=>-14+Math.round(Math.abs(i-ix(.06))*.35+Math.sin(i*.4)*1.5)],[ix(.8),ix(1.4),i=>-12+Math.round(Math.abs(i-ix(.95))*.3+Math.sin(i*.37)*1.5)]])
+   for(let i=a;i<=b;i++){const tp=top(i);for(let j=tp;j<=34;j++){const e=j-tp,f=Math.min(1,Math.max(0,(j-2)/26));Rk.set(i+','+j,e===0?'#6a3a3a':e<2?VLR[1]:bnD(i,j,f)?'#0a0404':bnD(i,j,.4)?VLR[3]:VLR[2]);
+    if(j<2&&e>2&&hsh(Math.floor(i/2)*5.1+Math.floor(j/3)*3.7)<.06){Ck.set(i+','+j,VLL[(i+j+fr)%3+1]);}}}
+  for(let i=0;i<nx;i++)for(let j=1;j<=34;j++)if(!Rk.has(i+','+j)){const f=Math.min(1,(j-1)/20);Rk.set(i+','+j,bnD(i,j,f)?'#0a0404':'#2a1210');}
+  bgLay(g,A,Rk,'#0a0404');bgLay(g,A,Ck);
+  const Tr=new Map(),tx=ix(.9);for(let j=-34;j<-12;j++){Tr.set(tx+','+j,'#1a0a0a');Tr.set((tx+1)+','+j,'#2a1210');}for(const[y,s,L]of[[-28,-1,7],[-24,1,6],[-31,1,4],[-20,-1,4]])for(let k=1;k<=L;k++)Tr.set((tx+(s>0?1:0)+s*k)+','+(y-Math.round(k*.6)),k===L?'#3a1a14':'#1a0a0a');for(let j=-34;j<-12;j++)Tr.set((tx-1)+','+j,'#a8401a');bgLay(g,A,Tr,'#120606');
+  const Kg=new Map(),kx=ix(.07),ky=-14+Math.round(Math.sin(kx*.4)*1.5);bnS(Kg,kx-5,ky-11,['..kkkkkk..','.kbBbbbbk.','kbBBbbbbbk','kiiiiiiiik','kbBbbbbbbk','kbBbbbbbbk','kiiiiiiiik','kbBBbbbbbk','.kbBbbbbk.','..kkkkkk..'],{k:'#2a1408',b:'#8a5a2a',B:'#b07a44',i:'#5a5a66'});
+  for(let k=0;k<5;k++)Kg.set((kx+1+k)+','+(ky-12-Math.round(Math.sin(k*.9)*1.2)),'#c8b48a');bgLay(g,A,Kg,'#1a0a04');
+ });
+ const{ix}=G,cx=ix(.5),cy=-40;
+ /* the fuse spark */
+ const kx=ix(.07),ky=-14+Math.round(Math.sin(kx*.4)*1.5),sp=RMO?0:Math.floor(T*10)%2;bnSpr(c,G,'vls'+sp,kx+4,ky-15,sp?['.y.y','..Y.','.y.y']:['y..y','.YY.','..y.'],{y:'#ffd84a',Y:'#ffffff'});
+ if(RMO){bnSpr(c,G,'vlf0',cx-3,cy-6,['..y..','.yYy.','yYWYy'],{y:VLL[2],Y:VLL[1],W:VLL[0]});return;}
+ /* smoke puffs: a column that leans downwind and spreads as it climbs; low puffs are lit from the crater */
+ for(let k=0;k<18;k++){const p=((T*.045+k/18)%1),x=cx+Math.round(p*46+Math.sin(T*.4+k*1.7)*1.5+(hsh(k)-.5)*4),y=cy-4-Math.floor(p*(30+p*30)),r=Math.min(9,Math.round(1.5+p*11)),lo=p<.15;
+  if(p>.8&&!bnD(x,y,(1-p)*5))continue;
+  bnPut(c,G,bnImg('vlp'+r+(lo?'l':''),G.Q,M=>bnDisc(M,0,0,r,(a,b,d)=>{const sh=(a+b)/r;return d>r-.8?(lo?'#6a3a34':'#3e2a30'):sh>.5?(lo?'#c86a3a':'#4a363a'):sh<-.4?(lo?'#a8604a':'#76605c'):(lo?'#8a4a3a':'#5a4246');})),x,y);}
+ /* the fountain */
+ const ff=Math.floor(T*8)%4,FF=[['...r...','..ryr..','.ryYyr.','ryYWYyr'],['..r.r..','...y...','..rYr..','.ryYyr.','ryYWYyr'],['.r...r.','..y.y..','...Y...','..yYy..','.ryYyr.','ryYWYyr'],['r.....r','.r...r.','..y.y..','.......','.ryYyr.','ryYWYyr']][ff];
+ bnSpr(c,G,'vlf'+ff,cx-3,cy-FF.length+1,FF,{r:VLL[3],y:VLL[2],Y:VLL[1],W:VLL[0]});
+ /* lava bombs */
+ for(let k=0;k<3;k++){const per=3.3+k*.7,p=((T+k*1.1)%per)/per;if(p>.75)continue;const s=p/.75,vx=[-24,18,-9][k],x=cx+Math.round(vx*s),y=cy-2-Math.round(24*s-32*s*s);
+  bgPx(c,G,x,y,VLL[1]);bgPx(c,G,x+1,y,VLL[2]);bgPx(c,G,x,y+1,VLL[2]);bgPx(c,G,x+1,y+1,VLL[3]);const tx=cx+Math.round(vx*Math.max(0,s-.06)),ty=cy-2-Math.round(24*Math.max(0,s-.06)-32*Math.max(0,s-.06)**2);if(tx!==x||ty!==y)bgPx(c,G,tx,ty,VLL[3]);}};
+
+/* Beehive (Beehive, Honeycomb, Busy Bee, Queen Bee, Honey Pot): inside the hive. A wall of honeycomb with wax walls lit from the upper left, cells full of honey with a shine,
+   capped cells, a few open empty cells, darker toward the edges, and a ridge of honey along the line.
+   Live: worker bees fly loops with two wing poses, the queen walks along her row, honey drips grow on four cells and fall as drops, and a shine runs over the honey */
+const HVY=['#fff6c0','#ffd84a','#f0a820','#c07810','#7a4808'];
+const HVD={'#fff6c0':'#f0c860','#ffd84a':'#e0a828','#f0a820':'#c07810','#c07810':'#8a5008','#fff8d0':'#e8c878','#e8c060':'#b88a30','#f8e08a':'#d8b058','#e08a10':'#a85a08','#f0a020':'#b86e10','#c06808':'#8a4808','#2a1404':'#1a0c02','#4a2a0c':'#2a1404','#5a340e':'#3a1c06','#fff0e0':'#d8b8a0'};
+const hvCell=(i,j)=>{const sy=7,sx=8,r0=Math.floor(j/sy);let b1=1e9,b2=1e9,bc=null;for(let r=r0-1;r<=r0+1;r++){const ox=(r&1)?4:0;const c0=Math.floor((i-ox)/sx);for(let q=c0-1;q<=c0+1;q++){const x=q*sx+ox+3.5,y=r*sy+3,d=Math.hypot(i-x,(j-y)*1.15);if(d<b1){b2=b1;b1=d;bc=[q,r,x,y];}else if(d<b2)b2=d;}}return{d:b1,e:b2-b1,q:bc[0],r:bc[1],x:bc[2],y:bc[3]};};
+BGF.hive=(c,W,H,t,ly,u)=>{const T=RMO?0:t;
+ const G=bgCel(c,'hive',W,H,ly,u,0,(g,o)=>{const{nx,A,B,ix}=o;
+  bgSky(g,nx,A,B,[[-170,'#2a1404'],[0,'#3a1c06'],[1,'#140802'],[2,'#140802']]);
+  const Cm=new Map();for(let i=0;i<nx;i++)for(let j=-170;j<=0;j++){const h=hvCell(i,j),k=hsh(h.q*3.7+h.r*5.1),edge=Math.min(1,Math.max(Math.abs(i-nx/2)/(nx*.5)-.55,0)*1.6+Math.max(0,(-j-70)/90)),dx=i-h.x,dy=j-h.y;let col;
+   if(h.e<1.3)col=dx+dy<-1?HVY[1]:dx+dy>1?HVY[3]:HVY[2];else if(h.e<2.2)col=dx+dy<0?HVY[0]:HVY[3];
+   else if(k<.18){col=dy<-1?'#2a1404':bnD(i,j,.5)?'#4a2a0c':'#5a340e';}
+   else if(k<.42)col=dx+dy<-2?'#fff8d0':dx+dy>2?'#e8c060':'#f8e08a';
+   else{const sh=dx<-1&&dy<-1&&dx>-3;col=sh?'#fff6c0':dy>1.5?'#c06808':bnD(i,j,.3)?'#e08a10':'#f0a020';}
+   if(j<-74)col=HVD[col]||col;Cm.set(i+','+j,col);}bgLay(g,A,Cm);
+  /* a ridge of honey along the line, glossy, then dark wax below */
+  const Hy=new Map();for(let i=0;i<nx;i++){const tp=-3+Math.round(Math.sin(i*.31)*1.1+Math.sin(i*.9)*.6);for(let j=tp;j<=34;j++){const e=j-tp,f=Math.min(1,Math.max(0,(j-2)/24));Hy.set(i+','+j,e===0?HVY[0]:e===1?HVY[1]:j<2?(bnD(i,j,.4)?HVY[3]:HVY[2]):bnD(i,j,f)?'#140802':'#3a1c06');}}
+  bgLay(g,A,Hy,'#4a2604');
+ });
+ const{ix}=G;
+ if(!RMO)for(let k=0;k<4;k++){ /* honey drips: a bead grows under a cell, stretches, lets go and falls */
+ const x=ix([.14,.38,.66,.9][k]),y0=[-58,-44,-62,-36][k],per=5+k*.8,p=((T+k*1.7)%per)/per,col=HVY[2];
+  if(p<.6){const L=Math.floor(p/.6*4);for(let a=0;a<=L;a++)bgPx(c,G,x,y0+a,a===L?HVY[1]:col);if(L>1)bgPx(c,G,x,y0+L,HVY[0]);}
+  else{const q=(p-.6)/.4,y=y0+4+Math.floor(q*q*(-4-y0));if(y<-3){bgPx(c,G,x,y,HVY[1]);bgPx(c,G,x,y+1,HVY[2]);bgPx(c,G,x,y-1,HVY[0]);}bgPx(c,G,x,y0,col);}}
+ /* a shine that crosses the honey ridge */
+ if(!RMO){const x=Math.floor((T*9)%(G.nx+40))-20+Math.floor(-.45*W/G.Q);for(let a=0;a<3;a++)bgPx(c,G,x+a,-3+Math.round(Math.sin((x+a)*.31)*1.1+Math.sin((x+a)*.9)*.6),'#ffffff');}
+ /* the queen: longer, a gold crown, walks along her row and turns */
+ {const s=Math.sin(T*.16),x=ix(.5)+Math.round(s*22),y=-30,f=Math.cos(T*.16)<0,st=Math.floor(T*4)%2;
+  bnSpr(c,G,'hvq'+st,x-5,y,[['....y.y.y..','....yyyyy..','..ww.ww....','.wwwwww....','ykykykykkK.','kykykykykKK','.kkkkkkkk..','..l.l.l....'],['....y.y.y..','....yyyyy..','..ww.ww....','.wwwwww....','ykykykykkK.','kykykykykKK','.kkkkkkkk..','.l.l.l.....']][st],{y:'#ffd84a',w:'#e0f4ff',k:'#2a1808',K:'#4a3018',l:'#2a1808'},f);}
+ /* workers flying loops */
+ for(let k=0;k<7;k++){const a=T*(.35+k*.05)+k*2.1,b=T*(.5+k*.07)+k,x=ix(.5)+Math.round(Math.sin(a)*(30+k*4)),y=-34+Math.round(Math.sin(b)*(14+k*2))-k*2,dx=Math.cos(a),wf=(Math.floor(T*14)+k)%2;
+  bnSpr(c,G,'hvb'+wf,x-3,y,wf?['..ww...','..www..','.ykykK.','kykykKK','.kkkk..']:['.......','.wwww..','.ykykK.','kykykKK','.kkkk..'],{y:'#ffd84a',w:'#e0f4ff',k:'#2a1808',K:'#4a3018'},dx<0);}};
+
+/* Clockwork (Time Machine, Clockwork Jar, Metronome, Stopwatch, Hourglass): inside a clock tower. A dark panelled wall with copper steam pipes and a valve wheel,
+   the back of a great clock face glowing with light from outside, a brass floor grate, a metronome on the left and an hourglass on the right.
+   Live: five brass gears turn in whole steps and mesh (poses cached per gear), the clock hands move, the pendulum swings in nine cached poses, the metronome ticks,
+   sand runs in the hourglass, and the valve lets out a puff of steam every 7 s */
+const CKB=['#fff0b0','#e8c060','#c8963a','#8a5a20','#4a2a10'],CKC=['#ffc8a0','#e08a5a','#b05a34','#6a3018'];
+const ckGear=(M,R,N,S,ang,P)=>{const RR=R+2;for(let j=-RR;j<=RR;j++)for(let i=-RR;i<=RR;i++){const d=Math.hypot(i,j);if(d>RR+.3)continue;const an=Math.atan2(j,i),ft=(((an-ang)/(2*Math.PI)*N)%1+1)%1,li=-(i+j)/(d||1);
+  if(d>R+.4){if(ft<.45)M.set(i+','+j,li>.3?P[0]:li>-.3?P[1]:P[2]);continue;}
+  const fs=(((an-ang)/(2*Math.PI)*S)%1+1)%1,sp=Math.min(fs,1-fs)*2*Math.PI*d/S<1.3;let col;
+  if(d>R-2.2)col=d>R-.6?(li>0?P[0]:P[2]):li>.2?P[1]:P[2];else if(d<2.6)col=d<1.2?P[4]:li>0?P[0]:P[2];else if(sp)col=li>.2?P[1]:li>-.4?P[2]:P[3];else if(d<3.6)col=P[3];else continue;M.set(i+','+j,col);}};
+const CKG=[[.08,-24,13,16,4,1],[0,0,7,8,4,-1,0,-58],[.9,-40,11,12,6,-1],[0,0,6,8,4,1,2,128],[0,0,8,8,4,1,2,-112]];
+BGF.clock=(c,W,H,t,ly,u)=>{const T=RMO?0:t;
+ const G=bgCel(c,'clock',W,H,ly,u,0,(g,o)=>{const{nx,A,B,ix}=o,cx=ix(.5),cy=-46,R=17;
+  bgSky(g,nx,A,B,[[-170,'#1a100c'],[-60,'#2a1a12'],[0,'#2a1a12'],[1,'#0a0604'],[2,'#0a0604']],bxHal([[cx,cy,30,[255,220,150],.5]]));
+  /* panelled wall */
+  const Wl=new Map();for(let i=0;i<nx;i++)for(let j=-170;j<0;j++){const a=((i%20)+20)%20,b=((j%26)+26)%26;let col=null;if(a===0||b===0)col='#140a06';else if(a===1||b===1)col='#4a3020';else if(a===19||b===25)col='#1e120a';else if((a+Math.floor(hsh(Math.floor(i/20)*3.1)*5))%5===0&&hsh(i*1.3+Math.floor(j/7))<.6)col='#24160e';else if(a===2||a===18||b===2||b===24)col='#3a261a';if(col)Wl.set(i+','+j,col);}bgLay(g,A,Wl);
+  /* steam pipes across the top with joints, and a valve wheel */
+  const Pp=new Map();for(const y of[-72,-66])for(let i=0;i<nx;i++)for(let a=0;a<3;a++)Pp.set(i+','+(y+a),i%22===0?(a===1?CKC[1]:CKC[3]):a===0?CKC[0]:a===1?CKC[1]:CKC[2]);
+  for(let j=-66;j<-40;j++)for(let a=0;a<3;a++)Pp.set((ix(.27)+a)+','+j,a===0?CKC[0]:a===1?CKC[1]:CKC[2]);
+  bnDisc(Pp,ix(.27)+1,-52,3.5,(a,b,d)=>d>2.6?CKB[2]:d<1?CKB[3]:(Math.abs(a)<.6||Math.abs(b)<.6)?CKB[1]:null);bgLay(g,A,Pp,'#140806');
+  /* the clock face from behind: lit glass, numeral marks reversed, a brass ring with rivets */
+  const Fc=new Map();bnDisc(Fc,cx,cy,R+2.5,(i,j,d)=>{const an=Math.atan2(j,i),li=-(i+j)/(d||1);if(d>R+1.2)return li>0?CKB[1]:CKB[3];if(d>R)return CKB[4];
+   const h=((an/(2*Math.PI)*12)%1+1)%1,mk=Math.min(h,1-h)*2*Math.PI*d/12;if(d>R-3&&mk<.7)return'#6a4a30';if(d>R-2&&Math.min(h,1-h)<.3&&(((an/(2*Math.PI)*60)%1+1)%1)<.3)return'#a88a60';
+   return bnD(i,j,.2+d/R*.5)?'#ffe0a0':'#fff4d0';});
+  for(let k=0;k<12;k++){const an=k*Math.PI/6;Fc.set(Math.round(cx+Math.cos(an)*(R+1.8))+','+Math.round(cy+Math.sin(an)*(R+1.8)),CKB[0]);}bgLay(g,A,Fc,'#140806');
+  /* the floor grate */
+  const Fl=new Map();for(let i=0;i<nx;i++)for(let j=-3;j<=34;j++){const f=Math.min(1,Math.max(0,(j-2)/24));Fl.set(i+','+j,j===-3?CKB[1]:j===-2?CKB[3]:bnD(i,j,f)?'#0a0604':(i%3===0||j%3===0)?'#4a3018':'#1a0e08');}bgLay(g,A,Fl);
+  /* metronome body on the left, hourglass frame on the right */
+  const Mt=new Map(),mx=ix(.2);for(let j=-20;j<-2;j++){const w=Math.round(2+(j+20)*.28);for(let a=-w;a<=w;a++)Mt.set((mx+a)+','+j,j===-20?'#c8864a':Math.abs(a)===w?'#5a2a14':a<0?'#a85a2a':'#8a4420');}
+  for(let j=-14;j<-4;j++)Mt.set(mx+','+j,'#e8d8b0');for(let a=-3;a<=3;a++)Mt.set((mx+a)+',-5','#2a140a');bgLay(g,A,Mt,'#1a0a04');
+  const Hg=new Map(),hx=ix(.8);for(let j=-22;j<-2;j++){const k=j+12,w=Math.max(1,Math.round(Math.abs(k)*.55));if(j<=-21||j>=-4){for(let a=-7;a<=7;a++)Hg.set((hx+a)+','+j,j===-22||j===-4?CKB[1]:CKB[3]);continue;}
+   for(let a=-w-1;a<=w+1;a++)Hg.set((hx+a)+','+j,Math.abs(a)===w+1?'#c8e8f0':(k<0&&k>-7&&Math.abs(a)<w)||(k>5&&Math.abs(a)<w)?'#f0c870':'#e8f4f8');for(const s of[-6,6])Hg.set((hx+s)+','+j,CKB[2]);}
+  bgLay(g,A,Hg,'#140806');
+ });
+ const{ix}=G,cx=ix(.5),cy=-46;
+ /* gears */
+ const pos=[];CKG.forEach((q,n)=>{let[f,y,R,N,S,dir,par,deg]=q,x;if(par!==undefined){const p=pos[par],an=deg*Math.PI/180,dd=p[2]+R+2;x=p[0]+Math.round(Math.cos(an)*dd);y=p[1]+Math.round(Math.sin(an)*dd);}else x=ix(f);pos.push([x,y,R]);
+  const PP=4,U=N/S*PP,idx=(Math.floor(T*PP*.8)%U+U)%U,ang=dir*idx*(2*Math.PI/N)/PP+(n%2?Math.PI/N:0);bnPut(c,G,bnImg('ckg'+n+'_'+idx,G.Q,M=>ckGear(M,R,N,S,ang,CKB)),x,y);});
+ /* the clock hands: a long minute hand, a short hour hand */
+ const mi=Math.floor(T*1.5)%60,hr=Math.floor(T*1.5/12)%60;for(const[v,L,col,id]of[[hr,9,'#4a2a10','h'],[mi,14,'#2a1408','m']]){const an=v/60*2*Math.PI-Math.PI/2;
+  bnPut(c,G,bnImg('ckh'+id+v,G.Q,M=>{for(let r=0;r<=L;r+=.5)M.set(Math.round(Math.cos(an)*r)+','+Math.round(Math.sin(an)*r),col);M.set('0,0',CKB[1]);}),cx,cy);}
+ /* the pendulum: rod and bob, nine poses on a sine swing */
+ const pi=RMO?4:Math.round(4+4*Math.sin(T*2.2));bnPut(c,G,bnImg('ckp'+pi,G.Q,M=>{const an=(pi-4)/4*.28,L=22;for(let r=0;r<L;r+=.5)M.set(Math.round(Math.sin(an)*r)+','+Math.round(Math.cos(an)*r),r<1?CKB[2]:CKB[3]);
+  bnDisc(M,Math.round(Math.sin(an)*L),Math.round(Math.cos(an)*L),3.4,(a,b,d)=>d>2.6?CKB[3]:a+b<-1?CKB[0]:CKB[1]);}),cx,cy+20);
+ /* the metronome arm */
+ const mx=ix(.2),mp=RMO?2:[0,1,2,3,4,3,2,1][Math.floor(T*6)%8];bnPut(c,G,bnImg('ckm'+mp,G.Q,M=>{const an=(mp-2)*.22;for(let r=0;r<16;r++)M.set(Math.round(Math.sin(an)*r)+','+(-Math.round(Math.cos(an)*r)),r>14?CKB[0]:'#d8d8e0');
+  const wy=-11;bnS(M,Math.round(Math.sin(an)*-wy)-1,wy-1,['kK','kk'],{k:CKB[1],K:CKB[0]});}),mx,-5);
+ if(RMO)return;
+ /* sand stream */
+ const hx=ix(.8);for(let j=-12;j<-6;j++)if((j+Math.floor(T*10))%3)bgPx(c,G,hx,j,'#f0c870');
+ /* steam from the valve */
+ const sp=(T%7)/2.2;if(sp<1){const x=ix(.27)+4,y=-54-Math.floor(sp*10),r=1.5+sp*5;bnPut(c,G,bnImg('cks'+Math.round(r*2),G.Q,M=>bnDisc(M,0,0,r,(a,b,d)=>d>r-.8?'#c8c0c0':'#f4f0f0')),x+Math.round(sp*6),y);}};
+
+/* Slot Machine (Slot Machine, Double or Nothing, All In, Lucky Clover, Snake Eyes): a casino floor. A red wall with gold art deco fans, a big slot machine behind the jar
+   with a bulb-lit marquee, three reels of fruit, a pay line, a coin tray and a lever, a neon four-leaf clover on the left, neon dice on the right, chip stacks on the carpet.
+   Live: every 7 s the lever is pulled and the reels spin and stop one by one in whole-cell steps on fruit chosen from the cycle number; every third pull lands three melons,
+   the bulbs flash and coins spill out of the tray. Between pulls the bulbs chase round the marquee. The clover flickers off now and then */
+const SLS={ch:['....gg.','...g...','..g.g..','.g...g.','rRr.rRr','rrr.rrr','.r...r.'],me:['ggggggg','GGGGGGG','wwwwwww','rrbrrbr','.rrrrr.','..rbr..','...r...'],le:['...g...','.yyyy..','yYyyyy.','yYyyyyy','.yyyyyy','..yyyy.','.......'],
+ be:['...y...','..yYy..','.yYyyy.','.yYyyy.','.yYyyy.','yyyyyyy','...k...'],se:['RRRRRRR','RrrrrRR','....RR.','...RR..','..RR...','..RR...','..RR...'],pl:['....g..','..pkp..','.pPppp.','pPppppp','ppppppp','.ppppp.','..ppp..']},
+ SLP={g:'#3f9a35',G:'#6ac84a',r:'#e8283a',R:'#ff8a8a',w:'#f8f4e0',b:'#2a1a1a',y:'#ffd84a',Y:'#fff6c0',k:'#8a5a10',p:'#8a3ab8',P:'#c890f0'},
+ SLR=[['ch','me','le','be','se','pl','le','ch','me'],['le','pl','me','ch','be','se','me','le','pl'],['be','ch','se','me','pl','le','ch','me','be']];
+BGF.slots=(c,W,H,t,ly,u)=>{const T=RMO?3:t;
+ const G=bgCel(c,'slots',W,H,ly,u,0,(g,o)=>{const{nx,A,B,ix}=o,cx=ix(.5);
+  bgSky(g,nx,A,B,[[-170,'#2a0610'],[-60,'#4a0c1a'],[0,'#5a1020'],[1,'#0a0208'],[2,'#0a0208']]);
+  /* the wallpaper: gold pinstripes in pairs, a gold diamond between them on every other row, a dado rail near the floor */
+  const Fn=new Map();for(let i=0;i<nx;i++)for(let j=-170;j<0;j++){const a=((i%14)+14)%14,b=((j%10)+10)%10,od=(Math.floor(j/10)+Math.floor(i/14))&1;let col=null;
+   if(a===0)col='#c8963a';else if(a===1)col='#7a3a18';else if(od&&Math.abs(a-7)+Math.abs(b-5)<=2)col=Math.abs(a-7)+Math.abs(b-5)===2?'#c8963a':a<7||b<5?'#ffd84a':'#e0a828';else if(bnD(i,j,.12))col='#3a0812';
+   if(j>=-8&&j<=-6)col=j===-8?'#ffd84a':j===-7?'#c8963a':'#7a3a18';if(col)Fn.set(i+','+j,col);}bgLay(g,A,Fn);
+  /* the cabinet: a rounded marquee, a red body with chrome trim, the reel window, a coin tray, a base */
+  const Cb=new Map(),w=20,top=-60;for(let j=top-8;j<=0;j++)for(let i=-w;i<=w;i++){let col=null;if(j<top){const d=Math.hypot(i/w,(j-top)/8);if(d>1)continue;col=d>.86?'#e8e8f0':d>.78?'#8a8a98':bnD(i,j,.4)?'#3a0a6a':'#5a1a8a';}
+   else{const e=w-Math.abs(i);col=e===0?'#8a8a98':e===1?'#e8e8f0':j>-4?(j===-3?'#e8e8f0':'#3a3a48'):i<0?(bnD(i,j,.3)?'#c81a2a':'#e8283a'):(bnD(i,j,.5)?'#a8141f':'#c81a2a');if(j===top||j===-52||j===-24)col='#e8e8f0';if(j===top+1||j===-51||j===-23)col='#8a8a98';}
+   Cb.set((cx+i)+','+j,col);}
+  for(let r=0;r<3;r++){const x0=cx-16+r*11;for(let i=0;i<10;i++)for(let j=-48;j<-29;j++)Cb.set((x0+i)+','+j,i===0||i===9||j===-48||j===-30?'#2a2a38':'#fbf8ec');}
+  for(let i=-17;i<=17;i++)Cb.set((cx+i)+',-39','#ff2a4a');for(const s of[-1,1])bnS(Cb,cx+s*18-(s<0?1:0),-40,s<0?['.r','rr','.r']:['r.','rr','r.'],{r:'#ff2a4a'});
+  for(let i=-12;i<=12;i++)for(let j=-16;j<-9;j++)Cb.set((cx+i)+','+j,j===-16?'#e8e8f0':Math.abs(i)===12?'#8a8a98':j===-10?'#6a6a78':'#1a1a24');
+  bnS(Cb,cx-4,-60-6,['...gg...','.wwwwww.','wrrbrrbw','.rrrrrr.','..rrrr..'],{g:'#3f9a35',w:'#6ac84a',r:'#e8283a',b:'#2a1a1a'});
+  bgLay(g,A,Cb,'#14040a');
+  /* the lever pivot */
+  const Lv=new Map();bnS(Lv,cx+w,-42,['kk.','kKk','kKk','kk.'],{k:'#5a5a68',K:'#c8c8d8'});bgLay(g,A,Lv,'#14040a');
+  /* neon signs: a four-leaf clover, a pair of dice */
+  const Ne=new Map(),cl=ix(.14),cy=-46;for(const[a,b]of[[-3,-3],[3,-3],[-3,3],[3,3]])bnDisc(Ne,cl+a,cy+b,3.2,(x,y,d)=>d>2.2?'#6aff8a':null);for(let k=0;k<6;k++)Ne.set((cl+1+Math.round(k*.5))+','+(cy+5+k),'#6aff8a');
+  const dx=ix(.86);for(const[a,b,pips]of[[-6,-2,[[0,0]]],[3,1,[[-2,-2],[2,2],[0,0]]]]){for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++)if(Math.max(Math.abs(i),Math.abs(j))===4&&!(Math.abs(i)===4&&Math.abs(j)===4))Ne.set((dx+a+i)+','+(cy+b+j),'#ff6ad8');for(const[p,q]of pips)Ne.set((dx+a+p)+','+(cy+b+q),'#ffffff');}
+  bgLay(g,A,Ne);
+  /* carpet and chip stacks */
+  const Cp=new Map();for(let i=0;i<nx;i++)for(let j=-2;j<=34;j++){const f=Math.min(1,Math.max(0,(j-2)/26)),d=((i+j)%8+8)%8,e=((i-j)%8+8)%8;Cp.set(i+','+j,j===-2?'#ffd84a':bnD(i,j,f)?'#0a0208':d===0||e===0?'#5a1a6a':(d===4&&e===4)?'#ffd84a':'#2a0a3a');}bgLay(g,A,Cp);
+  const Ch=new Map(),stk=(x,n,cc,cd)=>{for(let k=0;k<n;k++)bnS(Ch,x,-3-k*2,['cwcccwc','ddddddd'],{c:cc,w:'#ffffff',d:cd});bnS(Ch,x,-4-n*2,['.ccwcc.'],{c:cc,w:'#ffffff'});};
+  stk(ix(.04),6,'#e8283a','#8a1420');stk(ix(.1),4,'#2a6ae8','#1a3a8a');stk(ix(.16),7,'#3a3a44','#1a1a20');stk(ix(.82),5,'#3f9a35','#1f5a1f');stk(ix(.88),8,'#e8283a','#8a1420');stk(ix(.94),3,'#2a6ae8','#1a3a8a');bgLay(g,A,Ch,'#0a0208');
+ });
+ const{ix}=G,cx=ix(.5),n=Math.floor(T/7),tc=T%7,jack=n%3===2,L=9,stp=[1.6,2.2,2.8],me=r=>SLR[r].indexOf('me');
+ const tgt=(m,r)=>m%3===2?me(r):Math.floor(hsh(m*3.7+r*1.3)*L);
+ /* reels, clipped to their windows */
+ for(let r=0;r<3;r++){const x0=cx-16+r*11,t1=tgt(n,r),t0=tgt(n-1,r);let off=t1*9;if(!RMO&&tc>=.4&&tc<stp[r]){const D=(((t0-t1)*9)%(L*9)+L*9)%(L*9)+3*L*9,e=Math.pow((stp[r]-tc)/(stp[r]-.4),1.6);off=t1*9+Math.floor(D*e);}else if(!RMO&&tc<.4)off=t0*9;
+  c.save();c.beginPath();c.rect(G.X0+(x0+1)*G.Q,G.L0+(-47)*G.Q,8*G.Q,17*G.Q);c.clip();
+  for(let k=-2;k<=2;k++){const s=Math.floor(off/9)+k,fy=-42+k*9-(off%9);const nm=SLR[r][((s%L)+L)%L];bnSpr(c,G,'sl'+nm,x0+1+1,fy,SLS[nm],SLP);}c.restore();}
+ /* the lever: up, half, down */
+ const lp=RMO?0:tc<.12?1:tc<.32?2:tc<.45?1:0,LV=[['..kk.','.kKKk','.kKKk','..kk.','...m.','...m.','...m.','...m.','...m.','...m.','...m.','...m.'],['.....','.....','.....','.....','..kk.','.kKKk','.kKKk','..kk.','...m.','...m.','...m.','...m.'],['.....','.....','.....','.....','.....','.....','.....','.....','..m..','..m..','.kKk.','.kKk.']][lp];
+ bnSpr(c,G,'sll'+lp,cx+20,-54,LV,{k:'#a8141f',K:'#ff6a7a',m:'#c8c8d8'});
+ /* bulbs round the marquee and down the sides */
+ const BL=[];for(let k=0;k<=16;k++){const an=Math.PI+k/16*Math.PI;BL.push([cx+Math.round(Math.cos(an)*19.5),-60+Math.round(Math.sin(an)*7.5)]);}for(let j=-56;j<=-6;j+=4){BL.push([cx-21,j]);BL.push([cx+21,j]);}
+ const win=jack&&tc>=stp[2],ph=Math.floor(T*8);BL.forEach(([x,y],k)=>{const on=RMO?k%2===0:win?(ph%2===0):(k+ph)%3===0;bgPx(c,G,x,y,on?'#fff6c0':'#a87a30');if(on&&!RMO&&win)bgPx(c,G,x,y-1,'#ffd84a');});
+ /* coins spilling on a win */
+ if(win&&!RMO){const p=tc-stp[2];for(let k=0;k<14;k++){const q=p*1.4-k*.12;if(q<0||q>2.6)continue;const x=cx-8+Math.round(hsh(k*3.3)*16+(hsh(k)-.5)*q*22),y=-15-Math.round(12*q-9*q*q);if(y>-2)continue;const sf=Math.floor(T*8+k)%3;bnSpr(c,G,'slc'+sf,x,y,[['.yy.','yYyy','yyyd','.dd.'],['.y.','yYd','yyd','.d.'],['y','Y','d']][sf],{y:'#f0b020',Y:'#fff6c0',d:'#a86a08'});}}
+ /* the clover flickers off for a moment every 7.7 s */
+ if(!RMO&&(T%7.7)>7.4){const cl=ix(.14),cy=-46;for(const[a,b]of[[-3,-3],[3,-3],[-3,3],[3,3]])for(let k=0;k<20;k++){const an=k/20*Math.PI*2;bgPx(c,G,cl+a+Math.round(Math.cos(an)*2.7),cy+b+Math.round(Math.sin(an)*2.7),'#2a4a34');}}};
+
+/* Mushroom Ring (Mushroom Ring, Spectral Orchard, Firefly Glade): a forest clearing at night. Layers of dark pines, a full moon through the canopy, two great oak trunks with roots framing the clearing,
+   a mossy floor with a fairy ring of red spotted toadstools, a fallen log on the left covered in glowing blue mushrooms, a big toadstool and ferns on the right.
+   Live: the blue mushrooms' glow breathes in three cached frames, spores drift up off them, fireflies wander and blink, and a snail creeps along the log and back */
+const MRB=['#e0ffff','#7af0ff','#2ac4e8','#1a7aa8'];
+BGF.shroom=(c,W,H,t,ly,u)=>{const T=RMO?0:t,fr=RMO?1:[0,1,2,1][Math.floor(T*1.5)%4];
+ const G=bgCel(c,'shroom',W,H,ly,u,fr,(g,o)=>{const{nx,A,B,ix,fr}=o,cx=ix(.5),lx=ix(.16),ly2=-14;
+  const gl=[[lx,ly2-8,12+fr*3,[120,240,255],.55+fr*.15]];
+  bgSky(g,nx,A,B,[[-170,'#040a14'],[-80,'#0a1a2a'],[-40,'#12283a'],[0,'#163040'],[1,'#030804'],[2,'#030804']],bxHal([[ix(.62),-56,14,[200,230,255],.5],...gl]));
+  const Mn=new Map();bnDisc(Mn,ix(.62),-56,6,(a,b,d)=>d>5.2?'#c8d8e0':(a+2)*(a+2)+(b+1)*(b+1)<3?'#b8c8d0':a>2&&b>1?'#d8e4ea':'#f4f8f8');bgLay(g,A,Mn);
+  /* far pines in two layers */
+  for(const[base,col,sd,sp]of[[-22,'#0e2230',1,7],[-14,'#0a1a20',2,9]]){const M=new Map();for(let x=-6;x<nx+6;x+=sp+Math.floor(hsh(x*sd)*4)){const h=18+Math.floor(hsh(x*3.1+sd)*16);for(let r=0;r<h;r++){const w=Math.floor((r/h)*6*(r%4<2?1:.8));for(let a=-w;a<=w;a++)M.set((x+a)+','+(base-h+r),col);}}
+   for(let i=0;i<nx;i++)for(let j=base;j<=0;j++)M.set(i+','+j,col);bgLay(g,A,M);}
+  /* the mossy floor of the clearing */
+  const Fl=new Map();for(let i=0;i<nx;i++){const tp=-10+Math.round(Math.sin(i*.12)*1.5+Math.sin(i*.41)*.7);for(let j=tp;j<=34;j++){const f=Math.min(1,Math.max(0,(j-2)/22)),e=j-tp;Fl.set(i+','+j,e===0?'#4a8a3a':e===1?'#3a7a32':bnD(i,j,f)?'#030804':hsh(i*3.1+j*1.7)<.08?'#4a8a3a':bnD(i,j,.4)?'#1e4a22':'#2a5a2a');}}bgLay(g,A,Fl);
+  /* the fairy ring: red toadstools with white spots round an ellipse, the back ones smaller */
+  const Rg=[];for(let k=0;k<16;k++){const an=k/16*Math.PI*2+.2,x=cx+Math.round(Math.cos(an)*30),y=-6+Math.round(Math.sin(an)*4),back=Math.sin(an)<0,s=back?0:1;Rg.push([y,x,s]);}
+  Rg.sort((a,b)=>a[0]-b[0]);for(const[y,x,s]of Rg){const m=new Map();bnS(m,x-(s?3:2),y-(s?7:5),s?['..rrr..','.rWrrr.','rrrrWrr','rWrrrrr','RRRRRRR','..sSs..','..sSs..','..sSs..']:['.rrr.','rWrWr','RRRRR','.sSs.','.sSs.'],{r:'#e8283a',W:'#ffffff',R:'#a81424',s:'#e8dcc8',S:'#c8b8a0'});bgLay(g,A,m,'#1a0a0a');}
+  /* the two great trunks with roots and bark */
+  const Tk=new Map();for(const[x0,s]of[[ix(.02),1],[ix(.98),-1]])for(let j=-170;j<=0;j++){const w=7+(j>-8?Math.round((j+8)*1.2):0);for(let a=-w;a<=w;a++){const p=(a+w)/(2*w),grain=hsh(Math.round(a*.7)*4.3+Math.floor(j/5)*1.1)<.18;
+   Tk.set((x0+a)+','+j,p*s<-.55||p*s>.8&&s>0||(s<0&&p<.2)?'#0a1208':grain?'#1a2418':(s>0?p>.6:p<.4)?'#3a4a34':'#2a3624');}}bgLay(g,A,Tk,'#050805');
+  /* the canopy along the top */
+  const Cn=new Map();for(let i=0;i<nx;i++)for(let j=-170;j<-80+Math.round(Math.sin(i*.3)*4);j++)Cn.set(i+','+j,bnD(i,j,.3)?'#0a2416':hsh(i*2.3+j*1.1)<.1?'#1e4a30':'#143a24');for(let x=-4;x<nx+4;x+=5)bgClump(Cn,x,-78+Math.round(Math.sin(x*.3)*4),6+Math.floor(hsh(x)*4),['#3a6a4a','#2a5a3a','#1e4a30','#143a24','#0a2416'],x);bgLay(g,A,Cn);
+  /* the fallen log with glowing mushrooms, ferns, the big toadstool on the right */
+  const Lg=new Map();for(let i=-14;i<=14;i++)for(let j=-4;j<=3;j++){const d=Math.abs(j+.5)/4;Lg.set((lx+i)+','+(ly2+j),j===-4?'#6a5a3a':j===3?'#1a120a':((i*3+j)%7===0)?'#2a1e12':d<.4?'#5a4a2e':'#3e3220');}
+  bnDisc(Lg,lx+14,ly2,4,(a,b,d)=>a<0?null:d>3.2?'#3e3220':d>2?'#a8885a':d>1?'#c8a878':'#8a6a44');for(let i=-12;i<12;i+=3)Lg.set((lx+i)+','+(ly2-5),'#4a8a3a');bgLay(g,A,Lg,'#0a0804');
+  const Bl=new Map(),bc=[MRB[1],MRB[0],'#ffffff'][fr],bm=[MRB[2],MRB[1],MRB[0]][fr];for(const[dx,sz]of[[-11,1],[-7,2],[-2,1],[2,2],[7,0],[10,1],[-4,0]]){const y=ly2-4;
+   if(sz===2)bnS(Bl,lx+dx-3,y-6,['..ccc..','.cCCcc.','cCcbcCc','ddddddd','...s...','...s...'],{c:bm,C:bc,b:MRB[2],d:MRB[3],s:'#c8f0ff'});else if(sz===1)bnS(Bl,lx+dx-2,y-5,['.ccc.','cCcbc','ddddd','..s..','..s..'],{c:bm,C:bc,b:MRB[2],d:MRB[3],s:'#c8f0ff'});else bnS(Bl,lx+dx-1,y-3,['cC.','dd.','.s.'],{c:bm,C:bc,d:MRB[3],s:'#c8f0ff'});}
+  bgLay(g,A,Bl,'#0a3048');
+  const Fe=new Map();for(const[x,s,L]of[[ix(.06),1,12],[ix(.1),-1,9],[ix(.92),-1,12],[ix(.88),1,10],[ix(.32),1,7]]){for(let k=0;k<L;k++){const y=-10-Math.round(k*.9-k*k*.04),xx=x+s*Math.round(k*.7);Fe.set(xx+','+y,'#3a7a3a');if(k%2&&k<L-1){Fe.set((xx+s)+','+(y+1),'#4a9a4a');Fe.set((xx-s)+','+(y-1),'#2a6a2a');}}}bgLay(g,A,Fe,'#0a1a0a');
+  const Bt=new Map();bnS(Bt,ix(.84)-7,-27,['....rrrrrr....','..rrWrrrrWrr..','.rrrrrrWrrrrr.','rWrrrrrrrrrWrr','rrrrWrrrrrrrrr','RRRRRRRRRRRRRR','.RgggggggggggR.'.slice(1),'.....ssSs.....','.....ssSs.....','.....ssSs.....','....sssSss....','.....ssSs.....','.....ssSs.....','.....ssSs.....','....sssSSss...','...ssssSSsss..'],{r:'#e8283a',W:'#ffffff',R:'#a81424',g:'#e8dcc8',s:'#e8dcc8',S:'#b8a890'});bgLay(g,A,Bt,'#1a0a0a');
+ });
+ if(RMO)return;const{ix}=G,lx=ix(.16),ly2=-14;
+ /* spores off the glowing caps */
+ for(let k=0;k<12;k++){const p=((T*.12+k/12)%1),x=lx-9+Math.floor(hsh(k*3.1)*20)+Math.round(Math.sin(T*1.3+k)*1.5),y=ly2-8-Math.floor(p*34);if(p>.7&&!bnD(x,y,(1-p)*3))continue;bgPx(c,G,x,y,p<.4?MRB[0]:MRB[1]);}
+ /* fireflies */
+ for(let k=0;k<9;k++){const a=T*(.2+k*.03)+k*2.3,x=ix(.2+hsh(k*5.7)*.6)+Math.round(Math.sin(a)*10),y=-22-Math.round(hsh(k*2.2)*28)+Math.round(Math.sin(a*1.7)*5),on=((T*1.1+hsh(k)*5)%3)<1.6;
+  if(on){bgPx(c,G,x,y,'#f8ff9a');bgPx(c,G,x+1,y,'#c8e84a80');bgPx(c,G,x-1,y,'#c8e84a80');bgPx(c,G,x,y-1,'#c8e84a80');bgPx(c,G,x,y+1,'#c8e84a80');}else bgPx(c,G,x,y,'#3a4a2a');}
+ /* the snail on the log: creeps right then turns back */
+ {const per=60,p=(T%per)/per,f=p>.5,q=f?1-p:p,x=lx-12+Math.floor(q*2*22),st=Math.floor(T*2)%2;
+  bnSpr(c,G,'mrs'+st,x-3,ly2-9,[['k..k...','.k.k...','..ssss.','.sShhs.','bsShhsb','bbbbbbb'],['.k..k..','.k.k...','..ssss.','.sShhs.','bsShhsb','bbbbbbb']][st],{k:'#c8b8a0',s:'#a86a3a',S:'#e8a868',h:'#6a3a1a',b:'#c8b8a0'},!f);}};
+
+{const W=400,H=740,line=270;let z=1;const cs=[...document.querySelectorAll('figure')].map(f=>[f.dataset.id,f.querySelector('canvas').getContext('2d')]);
+ const set=b=>{z=b?.72:1;nz.setAttribute('aria-pressed',!b);bz.setAttribute('aria-pressed',!!b);};nz.onclick=()=>set(0);bz.onclick=()=>set(1);
+ const vis=new Set(),io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?vis.add(e.target):vis.delete(e.target)));cs.forEach(([,c])=>io.observe(c.canvas));
+ const frame=()=>{const t=performance.now()/1000;for(const[id,c]of cs){if(!vis.has(c.canvas))continue;c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;c.fillStyle='#000';c.fillRect(0,0,W,420);
+   const oy=z<1?-200:0;c.translate(0,oy);c.translate(W/2,H);c.scale(z,z);c.translate(-W/2,-H);c.translate(0,0);
+   try{BGF[id](c,W,H,t,line,1);}catch(e){console.error(e)}
+   c.fillStyle='#e6cdb0';c.fillRect(12,line,W-24,H-12-line);c.strokeStyle='#5a3a2a';c.lineWidth=4;c.strokeRect(10,line-2,W-20,H-10-line);}
+  requestAnimationFrame(frame);};requestAnimationFrame(frame);}
+</script></body></html>
