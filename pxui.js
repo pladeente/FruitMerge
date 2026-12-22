@@ -1,4 +1,4 @@
-/* pxui.js (v1.180): pixel-art UI. The buttons (every .go in the game) and the shop's market stall (awning, sign, chalkboard, counter, posts) are drawn on a 4px grid in code at their exact size, from hand-drawn corner pieces and hand-picked shades. Runs after rogue-ui.js; started from boot.js (pxStart). */
+/* pxui.js (v1.180, frames v1.186): pixel-art UI. The frames of every rounded panel, card, tile and chip, the buttons (every .go in the game) and the shop's market stall (awning, sign, chalkboard, counter, posts) are drawn on a 4px grid in code at their exact size, from hand-drawn corner pieces and hand-picked shades. Runs after rogue-ui.js; started from boot.js (pxStart). */
 const PXK='#2a1a3a',PXCL=4,PXSD='rgba(18,8,28,.5)',PXSD2='rgba(18,8,28,.26)';
 const pxH=(x,y)=>{let h=(x*374761393+y*668265263)|0;h=(h^(h>>>13))*1274126177|0;return ((h^(h>>>16))>>>0)/4294967296;};
 const pxG=(w,h)=>{const g=[];for(let y=0;y<h;y++)g.push(new Array(w).fill(null));return g;};
@@ -33,14 +33,17 @@ function pxBtn(b){if(!b.isConnected||b.closest('.nopx'))return;
  b.style.setProperty('--pb',`url(${pxBtnImg(pal,wc,hc,'up')})`);b.style.setProperty('--pd',`url(${pxBtnImg(pal,wc,hc,'dn')})`);b.style.setProperty('--pw',wc*PXCL+'px');b.style.setProperty('--ph',(hc+2)*PXCL+'px');
  b.classList.add('pxb');}
 const PXRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>{for(const e of es)pxBtn(e.target);}):null,PXSEEN=new Set();
-function pxScan(root){(root||document).querySelectorAll('button.go').forEach(b=>{if(!PXSEEN.has(b)){PXSEEN.add(b);if(PXRO)PXRO.observe(b);}pxBtn(b);});
+function pxScan(root){(root||document).querySelectorAll('button.go,i.go').forEach(b=>{if(!PXSEEN.has(b)){PXSEEN.add(b);if(PXRO)PXRO.observe(b);}pxBtn(b);});
  for(const b of PXSEEN)if(!b.isConnected){PXSEEN.delete(b);if(PXRO)PXRO.unobserve(b);}}
 function pxAll(){for(const b of PXSEEN){delete b.dataset.px;}pxScan();}
-let pxQ=0;const pxCl=v=>(v||'').split(/\s+/).filter(c=>c&&c!=='pxb').sort().join(' '); /* v1.180.4: only a class change by the game rebuilds a button; pxBtn's own pxb toggle used to retrigger it every frame */
-function pxStart(){new MutationObserver(ms=>{let go=0;for(const m of ms){if(m.type==='attributes'){if(m.target.matches&&m.target.matches('button.go')&&pxCl(m.oldValue)!==pxCl(m.target.className)){delete m.target.dataset.pc;delete m.target.dataset.px;go=1;}}
-  else for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches('button.go')||n.querySelector('button.go'))){go=1;break;}}
- if(go&&!pxQ)pxQ=requestAnimationFrame(()=>{pxQ=0;pxScan();});}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class']});
- addEventListener('resize',()=>{pxAll();if($('#stall'))stallPlace();});pxScan();pxPress();}
+let pxQ=0;const pxCl=v=>(v||'').split(/\s+/).filter(c=>c&&c!=='pxb'&&c!=='pxf'&&c!=='pxc').sort().join(' '); /* v1.180.4: only a class change by the game rebuilds a button; pxBtn's own pxb toggle used to retrigger it every frame */
+function pxStart(){new MutationObserver(ms=>{let go=0;for(const m of ms){if(m.type==='attributes'){if(m.target.matches&&pxCl(m.oldValue)!==pxCl(m.target.className)){if(m.target.matches('button.go,i.go')){delete m.target.dataset.pc;delete m.target.dataset.px;go=1;}if(m.target._pf||m.target.matches(PXFQ)){m.target._pf=0;m.target._pk=0;go=1;}}}
+  else for(const n of m.addedNodes)if(n.nodeType===1&&(n.matches('button.go,i.go,'+PXFQ)||n.querySelector('button.go,i.go,'+PXFQ))){go=1;break;}}
+ if(go&&!pxQ)pxQ=requestAnimationFrame(()=>{pxQ=0;pxScan();pxFrScan();});}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeOldValue:true,attributeFilter:['class']});
+ addEventListener('resize',()=>{pxAll();if($('#stall'))stallPlace();});pxScan();pxFrScan();pxPress();pxStage();}
+/* the stage's corners (v1.186): the menu stage was a 14px rounded box; it stays square and four stepped corner pieces in the page colour sit over it (a clip would cut what a Rogue jar draws past its edge) */
+function pxStage(){const bg=getComputedStyle(document.body).backgroundColor,P=pxPro(14/PXCL,99),n=P[0]||1,r=document.documentElement.style;
+ for(const [k,fx,fy] of [['tl',0,0],['tr',1,0],['bl',0,1],['br',1,1]]){const g=pxG(n,P.length);for(let j=0;j<P.length;j++)for(let i=0;i<P[j];i++)g[fy?P.length-1-j:j][fx?n-1-i:i]=bg;r.setProperty('--sc-'+k,`url(${pxPaint(g).toDataURL()})`);}r.setProperty('--sc-w',n*PXCL+'px');r.setProperty('--sc-h',P.length*PXCL+'px');}
 /* the press (v1.180.1, the user: buttons should look clicked): pointerdown sinks the button onto its base at once (touch screens often skip :active), the action waits until it has been down 110 ms, then it springs back with a one-step flash. State in data-pp, not a class: a class change makes the observer rebuild the button */
 function pxPress(){const B=e=>{const b=e.target&&e.target.closest&&e.target.closest('button.go.pxb');return b&&!b.disabled?b:null;},T=performance;
  addEventListener('pointerdown',e=>{const b=B(e);if(!b)return;b.dataset.pp='d';b._pt=T.now();b._go=0;},true);
@@ -49,6 +52,49 @@ function pxPress(){const B=e=>{const b=e.target&&e.target.closest&&e.target.clos
   setTimeout(()=>{pxPop(b);const v=new MouseEvent('click',{bubbles:true,cancelable:true,clientX:x,clientY:y,detail:1});v._px=1;(tg.isConnected?tg:b).dispatchEvent(v);b._go=0;},Math.max(0,110-(T.now()-(b._pt||0))));},true);}
 function pxPop(b){b.dataset.pp='u';clearTimeout(b._pq);b._pq=setTimeout(()=>{if(b.dataset.pp==='u')delete b.dataset.pp;},200);}
 
+
+/* ---- frames (v1.186, the user: the rest of the rounded UI in pixel art) ---- */
+/* every rounded panel, card, tile, slot, chip, tab and small button is drawn whole at its size on a grid of c px cells (4 for panels and big buttons, 2 for the small pieces), from its own computed colours: the fill, a 1-cell ring in its border or inset-ring colour, corners stepped on a pixel circle of its radius, a lit top row and a shaded bottom row on opaque fills, and a 1-cell lip where it had a hard drop shadow. Blurred shadows and glows go (no blurred glows in pixel art). Legendary rings are gold, pink and cyan in diagonal runs. Opt in by selector (PXFS); clip (k) also cuts the children to the steps */
+const PXFS=[['.msg:not(.stall)',4],['.rgc',4],['.dlc',4],['.atk',4],['.mpf',4],['.mop',4],['.mtl>button',4],['.tlb',4,'k'],['.pwb',4],['.coins',4],['.mpgo',4],['.mpsh',4],['button.pill',4],['#tip',4],['.md',4],['canvas.mpc',4,'k'],['.msk',2],['.msb',2],
+ ['.tile:not(.crw .tile)',2],['.slot',2],['.chip',2],['.tabs',2,'k'],['.tabs>button',2],['.seg',2,'k'],['.seg>button',2],['.xb',2],['.stq',2],['.nwt',2],['.db',2,'k'],['.db>b',2],['.alp',2,'k'],['.altb>button',2],['.srch',2],['.srt',2],['ul.it',2,'k'],['ul.it>li',2],['.own',2],['.orc',2],['.mph',2],['.bgcap',2],['.vol>.ib',2],
+ ['.av',2],['.unp',2],['.ttp',2],['.awp',2,'k'],['.sgr>div',2],['.mpm>button',2],['.yh',2],['.mb',2],['.mc',2],['.sct>span',2],
+ ['#cuB',0],['i.cu',0],['#bossB',0],['.bcd',0],['.nm input',0],['.new',0],['.jt',0],['.pips i',0],['.jp',0],['.rps button',0],['.rpp',0],['.sec.dly',0],['.rgb',0],['.pcd',0],['.pen',0],['.pp',0],['.pdg',0],['.avg button',0],['.tlr',0],['.pst div',0],['.ibc',0],['.ond',0],['.frf input',0],['.rdm input',0],['.cdm input',0],['.cdm select',0],['.acf input',0],['.jsum>div',0],['.nwb',0],['.dot',0],['.stamp',0],['#toast',0],['.bb',0],['.rs',0],['.cnt',0],['.rp',0],['.swb',0],['.dmap',0],['.bxt',0],['.coach',0],['.coach small',0],['.tutc',0],['.nd',0],['.plv',0],['.mech button',0],['.pxp',0],['.fur',0],['.psb',0],['.ptb',0],['.pnd',0],['.pfv button',0],['.ppt',0],['.ptm',0],['.lay',0],['.stw',0],['.repT',0],['.mpb',0],['.fvf',0],['#bagB',0],['#bagP',0],['.bgw',0],['.bgsl',0],['.usu',0],['.awb input',0]]; /* 0: the cell is 4 px when the piece is at least 56 px both ways, else 2 */
+const PXFQ=PXFS.map(s=>s[0]).join(','),PXFC=new Map(),PXR4=['#ffd43b','#ff4d8d','#4cc9f0'];
+const pxRGB=s=>{const m=(s||'').match(/[\d.]+/g);return m&&m.length>=3?{r:+m[0],g:+m[1],b:+m[2],a:m.length>3?+m[3]:1,s}:null;};
+const pxRA=(c,t,k)=>`rgba(${Math.round(c.r+(t[0]-c.r)*k)},${Math.round(c.g+(t[1]-c.g)*k)},${Math.round(c.b+(t[2]-c.b)*k)},${c.a})`;
+/* split box-shadow into its layers: [colour, x, y, blur, spread, inset] */
+function pxShL(v){if(!v||v==='none')return[];const o=[];for(const p of v.split(/,(?![^(]*\))/)){const c=(p.match(/rgba?\([^)]*\)/)||[''])[0],n=p.replace(c,'').match(/-?[\d.]+px|-?[\d.]+(?=\s|$)/g)||[];o.push({c:pxRGB(c),x:parseFloat(n[0])||0,y:parseFloat(n[1])||0,bl:parseFloat(n[2])||0,sp:parseFloat(n[3])||0,in:/inset/.test(p)});}return o;}
+/* the shape: per row, how many cells each side is cut, from a pixel circle of radius rc cells */
+function pxPro(rc,hc){const P=[];rc=Math.min(rc,hc/2);for(let j=0;j<Math.ceil(rc);j++){const dy=rc-(j+.5),v=Math.round(rc-Math.sqrt(Math.max(0,rc*rc-dy*dy)));if(v<=0)break;P.push(v);}return P;}
+function pxFrImg(w,h,c,rad,fill,ring,lip,r4){const k=[w,h,c,rad,fill&&fill.s,ring&&ring.s,lip&&lip.s,r4].join('|');if(PXFC.has(k))return PXFC.get(k);
+ const wc=Math.ceil(w/c),hc0=Math.ceil(h/c),L=lip?1:0,hc=hc0-L,P=pxPro(rad/c,Math.min(wc,hc)),ins=j=>{const d=Math.min(j,hc-1-j);return d<P.length?P[d]:0;};
+ const IN=(i,j)=>j>=0&&j<hc&&i>=ins(j)&&i<=wc-1-ins(j),cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d');
+ const mx=wc>>1,my=hc0>>1,X=i=>i<=mx?i*c:w-(wc-i)*c,Y=j=>j<=my?j*c:h-(hc0-j)*c,op=fill&&fill.a>.85; /* cell spans never overlap (a see-through fill drawn twice made a seam): the middle cell takes what is left */
+ const put=(i,j,col)=>{x.fillStyle=col;x.fillRect(X(i),Y(j),X(i+1)-X(i),Y(j+1)-Y(j));};
+ for(let j=0;j<hc;j++)for(let i=0;i<wc;i++){if(!IN(i,j))continue;const edge=!IN(i-1,j)||!IN(i+1,j)||!IN(i,j-1)||!IN(i,j+1);
+  if(edge&&(ring||r4)){put(i,j,r4?PXR4[Math.floor((i+j)/3)%3]:ring.s);continue;}
+  if(!fill)continue;let col=fill.s;if(op){const r=ring?1:0;if(!IN(i,j-1-r)||(r&&!IN(i,j-1)))col=pxRA(fill,[255,255,255],.22);else if(!IN(i,j+1+r)||(r&&!IN(i,j+1)))col=pxRA(fill,[0,0,0],.18);}put(i,j,col);}
+ if(lip)for(let i=0;i<wc;i++){let j=hc-1;while(j>=0&&!IN(i,j))j--;if(j>=0)put(i,j+1,lip.s);}
+ const u=`url(${cv.toDataURL()})`;if(PXFC.size>600)PXFC.clear();PXFC.set(k,u);return u;}
+function pxFr(e,c,o){if(!e.isConnected)return;const w=Math.round(e.offsetWidth),h=Math.round(e.offsetHeight);if(w<6||h<6)return;
+ if(!e._pf){e.classList.remove('pxf','pxc');e.style.removeProperty('--pf');e.style.clipPath='';const s=getComputedStyle(e);
+  const r0=parseFloat(s.borderTopLeftRadius)||0;if(r0<1){e._pf='-';return;}
+  if(s.backgroundImage!=='none'){e._pf={clip:1,rad:/%/.test(s.borderTopLeftRadius)?1e3:r0};}else{
+  let fill=pxRGB(s.backgroundColor);if(fill&&fill.a===0)fill=null;let ring=null,lip=null,r4=e.matches('.tile.r4,.slot.r4');
+  const bw=parseFloat(s.borderTopWidth);if(bw>0){const b=pxRGB(s.borderTopColor);if(b&&b.a>0)ring=b;}
+  for(const l of pxShL(s.boxShadow)){if(!l.c||l.c.a===0)continue;if(l.in&&l.sp>0&&!l.x&&!l.y&&!ring)ring=l.c;else if(!l.in&&l.y>0&&!l.bl&&!lip)lip=l.c;else if(!l.in&&l.sp>0&&!l.bl&&!l.x&&!l.y&&!ring)ring=l.c;}
+  if(!fill&&!ring&&!r4){e._pf=o&&o.includes('k')?{clip:1,rad:/%/.test(s.borderTopLeftRadius)?1e3:r0}:'-';if(e._pf==='-')return;}else e._pf={fill,ring,lip,r4,rad:/%/.test(s.borderTopLeftRadius)?1e3:r0};}}
+ if(e._pf==='-')return;const f=e._pf,k=w+'x'+h,cl=f.clip?'pxc':'pxf';if(e._pk===k&&e.classList.contains(cl))return;e._pk=k;
+ const rad=Math.min(f.rad,Math.min(w,h)/2);if(!f.clip)e.style.setProperty('--pf',pxFrImg(w,h,c,rad,f.fill,f.ring,f.lip,f.r4));
+ if(f.clip||(o&&o.includes('k'))){const P=pxPro(rad/c,Math.min(Math.ceil(w/c),Math.ceil(h/c))),L=P.length,q=[],a=(x,y)=>q.push(x+'px '+y+'px');
+  if(L){a(0,L*c);for(let j=L-1;j>=0;j--){a(P[j]*c,(j+1)*c);a(P[j]*c,j*c);}for(let j=0;j<L;j++){a(w-P[j]*c,j*c);a(w-P[j]*c,(j+1)*c);}a(w,L*c);
+   a(w,h-L*c);for(let j=L-1;j>=0;j--){a(w-P[j]*c,h-(j+1)*c);a(w-P[j]*c,h-j*c);}for(let j=0;j<L;j++){a(P[j]*c,h-j*c);a(P[j]*c,h-(j+1)*c);}a(0,h-L*c);}
+  e.style.clipPath=L?`polygon(${q.join(',')})`:'';}
+ e.classList.add(cl);}
+const PXFSEEN=new Set(),PXFRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>{for(const x of es)pxFrOne(x.target);}):null;
+function pxFrOne(e){for(const [s,c,o] of PXFS)if(e.matches(s)){pxFr(e,c||(Math.min(e.offsetWidth,e.offsetHeight)>=56?4:2),o);return;}}
+function pxFrScan(root){(root||document).querySelectorAll(PXFQ).forEach(e=>{if(!PXFSEEN.has(e)){PXFSEEN.add(e);if(PXFRO)PXFRO.observe(e);}pxFrOne(e);});
+ for(const e of PXFSEEN)if(!e.isConnected){PXFSEEN.delete(e);if(PXFRO)PXFRO.unobserve(e);}}
 
 /* ---- award meters and the tracker's plaque (v1.183.1, the user: the first tracker looked cheap and cluttered) ---- */
 /* the meter: wc cells wide, 5 tall, a well sunk into the panel: a dark rim on top and down both ends, a lit lip along the foot (light from above), round corners. The fill is gold in three shades (light, face, shade) with a glint on its leading cell and a notch in the shade row every 4 cells; the empty well is darkest under the rim */

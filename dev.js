@@ -15,12 +15,12 @@ if(/[?&]dev\b/.test(location.search))(function(){
 <label>Contract <select id="dvQ">${opt(CT)}</select></label><button data-d="ct">Offer</button><br>
 <label>Skip reward <select id="dvR">${opt(SKR)}</select></label><button data-d="tag">Give</button><br>
 <label>Jar <select id="dvA">${opt(JARS)}</select></label><label>Ripeness <input id="dvK2" type="number" min="1" max="8" value="1"></label><br>
-<button data-d="new">New dev run</button><button data-d="coins">+20 coins</button><button data-d="win">Clear jar</button><br><button data-d="runs">Run data</button><button data-d="code">Make code</button><button data-d="pf">Log profile</button><button data-d="pfu">Unlock all</button><button data-d="pfx">Reset profile</button><p id="dvM"></p>`;
+<button data-d="new">New dev run</button><button data-d="coins">+20 coins</button><button data-d="win">Clear jar</button><br><button data-d="runs">Run data</button><button data-d="fbk">Feedback</button><button data-d="code">Make code</button><button data-d="pf">Log profile</button><button data-d="pfu">Unlock all</button><button data-d="pfx">Reset profile</button><p id="dvM"></p>`;
  document.body.appendChild(el);
  const say=t=>{el.querySelector('#dvM').textContent=t;},v=id=>el.querySelector(id).value,redraw=()=>{rgHead();if(RUN.at==='crate')rgCrate();else if(RUN.at==='skip')rgSkip();else if(RUN.at==='shop')rgShop(1);else rgHub();};
  el.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(!b)return;const a=b.dataset.d,idle=RUN&&G.state==='rogue';
   if(a==='pf'){console.log(JSON.stringify(PF.d,null,1));return say('Profile is in the console.');}
-  if(a==='runs'){if(G.state!=='menu')return say('From the menu only.');teleView();return say('Run data loaded from /runs.');}if(a==='code'){if(G.state!=='menu')return say('From the menu only.');codeMk();return say('Make a code: title, rarity, uses.');}
+  if(a==='fbk'){if(G.state!=='menu')return say('From the menu only.');fbkV();return say('Feedback loaded from /feedback.');}if(a==='runs'){if(G.state!=='menu')return say('From the menu only.');teleView();return say('Run data loaded from /runs.');}if(a==='code'){if(G.state!=='menu')return say('From the menu only.');codeMk();return say('Make a code: title, rarity, uses.');}
   if(a==='pfx'){PF.d=PF.blank();PF.dirty=1;PF.save();lookSync();return say('Profile reset.');}
   if(a==='pfu'){for(const k in LOCK)PF.d.unlocked[k]=PF.d.unlocked[k]||Date.now();PF.dirty=1;PF.save();return say('Everything unlocked. Awards are not marked as earned.');}
   if(a==='new'){{const f=RG.free();if(f>=0)RSL=f;}const R=RG.new(v('#dvA'),clampN(+v('#dvK2')||1,1,8));R.dev=1;rgStart(R);return say('Dev run started.');}
