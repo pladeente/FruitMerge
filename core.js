@@ -28,7 +28,7 @@ function lbReq(path,opt={}){const ab=new AbortController(),to=setTimeout(()=>ab.
 function lbTop(m,fresh){const c=LBC[m];if(!fresh&&c&&Date.now()-c.at<20000)return Promise.resolve(c.list);
  return lbReq(`/scores/${m}.json?orderBy=%22s%22&limitToLast=${m==='rogue'?500:100}`).then(o=>{const by={};const lk={};for(const r of Object.values(o||{})){if(!r||typeof r.s!=='number'||typeof r.n!=='string')continue;const k=r.n.toLowerCase()+(m==='rogue'?'|'+(+r.k||1):''),n=r.n.toLowerCase();if(!by[k]||r.s>by[k].s)by[k]={n:r.n,s:r.s,t:r.t||0,k:r.k,ti:typeof r.ti==='string'?r.ti.slice(0,16):''};if(typeof r.av==='string'&&(!lk[n]||(r.t||0)>lk[n].t))lk[n]={t:r.t||0,av:r.av,fm:typeof r.fm==='string'?r.fm:''};}
   for(const r of Object.values(by)){const l=lk[r.n.toLowerCase()];if(l){r.av=l.av;r.fm=l.fm;}} /* v1.175.4: each name shows the picture and frame of its newest entry */
-  const list=scKeep(m,Object.values(by));LBC[m]={at:Date.now(),list};return list;});}
+  const V=Object.values(by),list=m==='rogue'?V.sort((a,b)=>b.s-a.s||a.t-b.t):scKeep(m,V);LBC[m]={at:Date.now(),list};return list;});}
 /* k = the Rogue stake, sent only above stake 1. If the database rules are older than that field the write is refused, so it is sent again without it */
 /* ti = the player's title. Rules older than a field refuse the write, so it falls back to fewer fields: k and ti, then k, then neither */
 /* v1.175.4 av, fm = the picture and frame worn (lkF), sent first with every other field; refused by older rules, the write falls back as above */

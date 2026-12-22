@@ -71,7 +71,7 @@ Quits (8) left out. "Since v1.80" because the rules before it were very differen
 - The big step is Ripeness 3 to 5 (3 fewer drops, then shop prices up 1). 5 to 8 can not be told apart at 50 runs.
 - Hardcore, Terrarium and Crate are the hardest jars. The Clockwork Jar's wins are probably the bot dropping faster than a person can: do not balance on it.
 
-What moves Ripeness 1 on the Classic Jar (`PRE`, nothing changed in the game; all batches pooled, the first batch alone flattered the coins):
+What moves Ripeness 1 on the Classic Jar (raw runs in `res-2026-12-22-coins.json`, `PRE`, nothing changed in the game; all batches pooled, the first batch alone flattered the coins):
 
 | Setup | Runs | Mean depth | ± | Wins % | Past 1 % | Past 2 % | Past 4 % | Past 6 % |
 |---|---|---|---|---|---|---|---|---|
@@ -120,7 +120,7 @@ What moves Ripeness 1 on the Classic Jar (`PRE`, nothing changed in the game; al
 - Strong builds: no clear difference at 40 runs.
 - **The bot only gets a fusion by luck** (it takes a ready one from a crate, never plans one): 24% of its Ripeness 1 runs that reach depth 5 hold one, 65% of the real ones. Trust it on depths 1 to 4; for the late game use the strong start and the real runs.
 
-**Applied in v1.190 (the user's go, 22 Dec, dev branch):** 2 more coins a jar and the new ladder, with charms that can't be sold at Ripeness 4 (the bot never sells, so it can't measure that one). Depth targets themselves (`RSC`) left alone.
+**Applied in v1.190 (the user's go, 22 Dec, on main):** 2 more coins a jar and the new ladder, with charms that can't be sold at Ripeness 4 (the bot never sells, so it can't measure that one). Depth targets themselves (`RSC`) left alone.
 
 **Boom items, old against new** (v1.190, 60 runs a row, about 0.2 either way, Booms aimed at the biggest cluster, `res-2026-12-22-boom.json`):
 
@@ -198,6 +198,14 @@ The ladder now falls evenly (4.9 to 3.3 depths) and no level loses more than 4% 
 - Golden Rain, Passerby, Limelight and Supernova are strong once used (19 to 45% wins): no buff.
 - The bot can't judge Gobbler (it never sells), Hall Pass (never skips), Brinkmanship (doesn't stay over the line on purpose), the Boom items (it can't aim a Boom fruit, `DESIGN.md`) or The Splice alone (it needs Orchard variants).
 - Rows with two items include the partner's own effect. The partners alone are being measured before any buff.
+
+## Item sweep, first half (22 Dec, v1.189, 175 of 352 items, 20 runs each, about 0.4 either way)
+
+`res-2026-12-22-items-1.json`. Pets on, tools and active charms never used, old coins. Nothing = 3.8. The overnight sweep of 22 Dec replaces it (all 352 items, v1.190 or later, fixed bot): use that one, this is only here so nothing is lost.
+
+- **Best:** Abacus 6.6, Chrysalis 6.5, Limbo 6.4 (7 wins of 20, the most), Cross-Pollination 5.9, Drumroll 5.8, Pip Collector 5.8, Heavyweight 5.7, Melon Fever 5.6.
+- **Worst:** Bloom Bomb 1.7, Fireworks 2.8, Chain Blast 2.9 (all three reworked in v1.190), Landslide 3.1, Jump Start 3.1, Zest Bomb 3.1, Shrapnel 3.2, Battery 3.3, Juggler 3.3, Pay Dirt 3.3, Snake Eyes 3.3.
+- The 38 Orchard items in it read too low (the bot fault above).
 
 ## Research against Balatro (22 Dec, another session, shared by the user)
 
