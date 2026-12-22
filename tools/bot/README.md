@@ -16,3 +16,5 @@ Setups: `sAll.json` every charm, pet and Orchard item alone (333); `sT.json` too
 `PRE='...'` (an environment variable) is JavaScript run in each page before the runs, to try a rule change without editing the game. `sJS.json` is every Ripeness on the Classic Jar and every starting jar at Ripeness 1, with pets and tools. To keep editing while a sweep runs, serve a copy of the repo (`git archive`) and point `PORT` at it.
 
 Overnight sweep: `python3 tools/bot/night.py 2026-12-22T21:00` (stop time in UTC) runs every setup in `sAll.json` with tools, active charms and aimed Booms (`aim:1`) in small chunks until then, or for 108 minutes a call (a command here can last 2 hours), and picks up where it stopped. State in `tools/bot/night/` (`res.json`, `sha` = the commit measured).
+
+`seeded:1` in a setup plays run i on seed `bot<i>` (`from` = the first seed), the same for every setup: use it for old against new (`BALANCE.md` "Seeded runs").

@@ -241,6 +241,8 @@ The ladder now falls evenly (4.9 to 3.3 depths) and no level loses more than 4% 
 
 **Noise** (95%): 0.5 depths an item, wins 6 points either way near 5%, 12 near 20%, 15 near 50%. By tier: Common 5.5% wins (0.9 either way), Uncommon 7.1% (1.0), Rare 9.1% (3.9), no item 5.9% (3.2). No item and Common are level. Uncommon beats Common by 0.12 depths, real but too small to feel. No Rare is below no item by more than the noise.
 
+**Seeded runs** (`seeded:1` in a setup, the user's idea, 23 Dec): run i of every setup gets the same shops, crates, bosses and fruit order. No item against itself on the same 100 seeds: correlation 0.37, so the gap between two setups is 21% less noisy, worth about a third fewer runs. No item against Abacus: 0.12, so it helps little once a strong item changes the run. Best for old against new of the same item. A gap at 200 runs each: about 0.35 either way unseeded, 0.27 seeded. Abacus again, seeded: 6.86 and 51% wins against 5.04 and 8%.
+
 **Proposed to the user 23 Dec, not approved yet.** Buffs: Chimera (variants merge a size up or down too), The Splice (every variant a double), Séance (that merge goes up two sizes), Kintsugi (halves join into one gold fruit, a gold merge), Triple Yolk (pulls until none of the size are left), Hat Trick (a third nearby jumps in when two merge), Mimic (copies any size), Zen Garden (two touching rocks join into a boulder worth three), Old Henhouse (pulls in two), Citrus Blast (destroyed Citrus count as merges), Briar Patch (popped fruit count as merges), Bloom Bomb (the Boom turns into a Wildcard). Nerfs: Abacus +0.35 a seed level (was 0.5), Treasure Hunter +1 a gold fruit (was 1.5). Test each old against new with `seeded:1`.
 
 ### Every item, by tier (mean depth / wins %)
