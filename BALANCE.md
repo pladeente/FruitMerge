@@ -71,18 +71,54 @@ Quits (8) left out. "Since v1.80" because the rules before it were very differen
 - The big step is Ripeness 3 to 5 (3 fewer drops, then shop prices up 1). 5 to 8 can not be told apart at 50 runs.
 - Hardcore, Terrarium and Crate are the hardest jars. The Clockwork Jar's wins are probably the bot dropping faster than a person can: do not balance on it.
 
-What moves Ripeness 1 on the Classic Jar (`PRE`, nothing changed in the game):
+What moves Ripeness 1 on the Classic Jar (`PRE`, nothing changed in the game; all batches pooled, the first batch alone flattered the coins):
 
 | Setup | Runs | Mean depth | ± | Wins % | Past 1 % | Past 2 % | Past 4 % | Past 6 % |
 |---|---|---|---|---|---|---|---|---|
-| As it is | 100 | 4.44 | 0.19 | 4 | 97 | 89 | 60 | 28 |
+| As it is | 250 | 4.59 | 0.12 | 4 | 97 | 91 | 67 | 27 |
 | Every jar pays 1 more (4, 5, 7) | 100 | 5.03 | 0.19 | 7 | 99 | 93 | 79 | 35 |
-| Every jar pays 2 more (5, 6, 8) | 100 | 5.53 | 0.19 | 18 | 100 | 95 | 81 | 43 |
+| Every jar pays 2 more (5, 6, 8) | 240 | 5.26 | 0.13 | 14 | 99 | 94 | 76 | 38 |
+| 2 more, and targets about 12 to 15% lower on depths 2 to 4 | 100 | 5.50 | 0.17 | 11 | 99 | 96 | 82 | 46 |
 | Start with 8 coins | 100 | 5.07 | 0.17 | 4 | 100 | 94 | 81 | 32 |
 | Targets 10% lower | 100 | 4.89 | 0.19 | 5 | 98 | 93 | 70 | 32 |
 | Targets 20% lower | 100 | 5.53 | 0.18 | 9 | 99 | 95 | 84 | 47 |
 
-2 more coins a jar is worth as much as targets 20% lower. Not measured above Ripeness 1.
+2 more coins a jar: +0.7 depth (± 0.18) and wins from 4% to 14%. Easier targets on depths 2 to 4 on top: not proven (+0.2 ± 0.2).
+
+**The Ripeness ladder, both with 2 more coins a jar** (40 runs a row; strong = starts with `hunter` and `gfin`; old = today's ladder, new = the research's, level 4 left out because the bot never sells):
+
+| Ripeness | Runs | Mean depth | ± | Wins % | Past 1 % | Past 2 % | Past 4 % | Past 6 % |
+|---|---|---|---|---|---|---|---|---|
+| 1, old | 40 | 4.68 | 0.33 | 10 | 98 | 90 | 60 | 30 |
+| 1 strong, old | 40 | 7.77 | 0.12 | 90 | 100 | 100 | 100 | 95 |
+| 2, old | 40 | 5.16 | 0.33 | 18 | 98 | 92 | 70 | 38 |
+| 2 strong, old | 40 | 7.37 | 0.27 | 80 | 100 | 98 | 90 | 88 |
+| 3, old | 40 | 4.63 | 0.30 | 2 | 100 | 90 | 70 | 20 |
+| 3, new | 40 | 4.41 | 0.32 | 10 | 95 | 90 | 58 | 20 |
+| 3 strong, old | 40 | 7.02 | 0.32 | 72 | 98 | 95 | 88 | 82 |
+| 3 strong, new | 40 | 7.30 | 0.27 | 78 | 100 | 100 | 88 | 88 |
+| 4, old | 40 | 2.66 | 0.33 | 0 | 72 | 60 | 40 | 5 |
+| 4 strong, old | 40 | 7.22 | 0.27 | 75 | 100 | 98 | 90 | 85 |
+| 5, old | 40 | 2.49 | 0.33 | 0 | 70 | 55 | 30 | 5 |
+| 5, new | 40 | 3.73 | 0.30 | 2 | 90 | 82 | 48 | 10 |
+| 5 strong, old | 40 | 7.33 | 0.18 | 68 | 100 | 100 | 98 | 88 |
+| 5 strong, new | 40 | 7.05 | 0.28 | 65 | 100 | 98 | 90 | 82 |
+| 6, old | 40 | 3.23 | 0.34 | 0 | 85 | 68 | 38 | 15 |
+| 6, new | 40 | 3.80 | 0.28 | 0 | 95 | 88 | 50 | 18 |
+| 6 strong, old | 40 | 6.76 | 0.34 | 62 | 98 | 92 | 88 | 75 |
+| 6 strong, new | 40 | 7.23 | 0.21 | 68 | 100 | 100 | 95 | 80 |
+| 7, old | 40 | 2.23 | 0.26 | 0 | 80 | 55 | 18 | 0 |
+| 7, new | 40 | 3.33 | 0.22 | 0 | 95 | 85 | 40 | 0 |
+| 7 strong, old | 40 | 7.52 | 0.13 | 65 | 100 | 100 | 100 | 92 |
+| 7 strong, new | 40 | 6.67 | 0.27 | 50 | 100 | 100 | 85 | 70 |
+| 8, old | 40 | 2.11 | 0.32 | 0 | 70 | 42 | 20 | 5 |
+| 8, new | 40 | 3.52 | 0.21 | 0 | 95 | 90 | 40 | 0 |
+| 8 strong, old | 40 | 6.54 | 0.27 | 32 | 100 | 100 | 88 | 62 |
+| 8 strong, new | 40 | 7.09 | 0.24 | 40 | 100 | 98 | 90 | 88 |
+
+- The new ladder is fairer early: at 5, 7 and 8 only 5 to 10% fail to clear depth 1, against 20 to 30%.
+- Strong builds: no clear difference at 40 runs.
+- **The bot only gets a fusion by luck** (it takes a ready one from a crate, never plans one): 24% of its Ripeness 1 runs that reach depth 5 hold one, 65% of the real ones. Trust it on depths 1 to 4; for the late game use the strong start and the real runs.
 
 ## Research against Balatro (22 Dec, another session, shared by the user)
 
