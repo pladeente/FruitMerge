@@ -1,4 +1,4 @@
-// Whole-run bot (rebuilt 15 Dec, v1.174.1). Usage: node rbot.js setups.json runs workers out.json
+// Whole-run bot (rebuilt 15 Dec, v1.174.1). Usage: node rbot.js setups.json runs workers out.json. PRE='js' (22 Dec) runs in each page first, to try a rule change without editing the game
 const {chromium}=require('playwright');const fs=require('fs');
 const [,,SF,RUNS='30',WK='4',OUT='res.json']=process.argv;const setups=JSON.parse(fs.readFileSync(SF,'utf8'));
 const jobs=[];for(const s of setups)for(let i=0;i<+RUNS;i++)jobs.push(s);
@@ -67,7 +67,7 @@ function inPage(){
 }
 (async()=>{const b=await chromium.launch();
  const worker=async w=>{const c=await b.newContext({viewport:{width:412,height:915},serviceWorkers:'block'});let p=null;
-  const fresh=async()=>{if(p)await p.close();p=await c.newPage();p.on('pageerror',e=>{(res._err=res._err||[]).push(e.message.slice(0,200));});for(let i=0;i<4;i++){try{await p.goto('http://localhost:'+(process.env.PORT||8123)+'/',{waitUntil:'domcontentloaded'});break}catch(e){}}await p.waitForTimeout(2000);await p.evaluate(inPage);};
+  const fresh=async()=>{if(p)await p.close();p=await c.newPage();p.on('pageerror',e=>{(res._err=res._err||[]).push(e.message.slice(0,200));});for(let i=0;i<4;i++){try{await p.goto('http://localhost:'+(process.env.PORT||8123)+'/',{waitUntil:'domcontentloaded'});break}catch(e){}}await p.waitForTimeout(2000);await p.evaluate(inPage);if(process.env.PRE)await p.evaluate(process.env.PRE);};
   let n=0;while(jobs.length){const s=jobs.shift();if(n++%10===0)await fresh();let r;try{r=await p.evaluate(S=>botRun(S),s);}catch(e){r={err:String(e).slice(0,200)};await fresh();}
    const k=s.name;(res[k]=res[k]||[]).push(r);done++;if(done%10===0){fs.writeFileSync(OUT,JSON.stringify(res));process.stderr.write(`${done} done ${((Date.now()-t0)/1000).toFixed(0)}s\n`);}}
  };

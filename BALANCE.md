@@ -23,6 +23,18 @@ Different bots and older item rules, so only the last one compares with the swee
 | 15 Dec | v1.173.1 | 56 setups, 30 runs, outliers cut | whole-run bot | "Balance pass" (**comparable** with the sweep below, but 30 runs against 20) |
 | (always) | | Goals and general method | | "Balance goals", "Balance measurement (bot)" |
 
+## Real runs (database export, 22 Dec: 186 runs by two players, v1.39 to v1.186.3)
+
+Quits (8) left out. "Since v1.80" because the rules before it were very different. Small numbers: read them as a direction, not a measurement.
+
+- **Ripeness 1 since v1.80:** 66 runs, 11 wins (17%), half of all runs end by depth 3. Before v1.80 all runs together won 29%.
+- **Ripeness 1 since v1.150:** 30 runs, 4 wins (13%). 3 of the 4 are the Jester Jar (3 of 6). Every other jar: 1 win in 24.
+- **Where they die (Ripeness 1, since v1.80, no Jester):** of the runs that reach a depth, this many clear it: depth 1 93%, 2 67%, 3 65%, 4 64%, 5 75%, 6 75%, 7 100%, 8 88%. Depths 2 to 4 are the wall. A run that gets past depth 6 nearly always wins.
+- **How close:** the median lost jar had 81% of its target, 19 of 66 had 90% or more. Targets 10% lower would have cleared 15 of the 66 lost jars, 20% lower 28.
+- **Coins:** 5 left at death (median), so the money is spent, not hoarded. A run dies at depth 2 with 2 charms, at depth 3 with 3, at depths 4 and 5 with 4 or 5. Winners end with 5 or 6.
+- **How runs end:** 170 out of drops, 8 over the line. Difficulty is the score target, not the pile.
+- **Ripeness 6 to 8:** 46 runs, 3 wins, 30% die on depth 1.
+
 ## Item sweep (15 Dec, v1.174.2 code plus the v1.175 work in progress, which changed no measured item's rule; 333 setups, 20 runs each, 6660 runs, no errors)
 
 Each setup starts a whole run holding one item (no pets bought, so a pet start is the only pet). Score = depth reached (8 = final boss, a jar is a third), wins = runs that beat the final boss. Baseline (no item): **4.57** (±0.41), 0 wins of 20. Noise: ±0.3 to 0.5 at 20 runs, so gaps under about 0.6 are not real. The baseline beats most single Commons because a weak start item takes a slot the bot would fill with a better shop pick: compare items with each other, not with the baseline.

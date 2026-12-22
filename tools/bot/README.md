@@ -12,3 +12,5 @@ Run from this folder (Playwright and Chromium are pre-installed in the cloud con
 Raw results: `res-2026-12-15-items.json` (the item sweep in `BALANCE.md`, every run with its end charms) to pool with reruns or compare later.
 
 Setups: `sAll.json` every charm, pet and Orchard item alone (333); `sT.json` tools and active charms with `tools:true` (the bot then uses actives and tools); `sF2.json` each new fusion (v1.175) against its parts. A setup is `{name, start:[ids], noPet, ban, tools}`.
+
+`PRE='...'` (an environment variable) is JavaScript run in each page before the runs, to try a rule change without editing the game. `sJS.json` is every Ripeness on the Classic Jar and every starting jar at Ripeness 1, with pets and tools. To keep editing while a sweep runs, serve a copy of the repo (`git archive`) and point `PORT` at it.
