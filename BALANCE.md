@@ -120,6 +120,8 @@ What moves Ripeness 1 on the Classic Jar (`PRE`, nothing changed in the game; al
 - Strong builds: no clear difference at 40 runs.
 - **The bot only gets a fusion by luck** (it takes a ready one from a crate, never plans one): 24% of its Ripeness 1 runs that reach depth 5 hold one, 65% of the real ones. Trust it on depths 1 to 4; for the late game use the strong start and the real runs.
 
+**Applied in v1.190 (the user's go, 22 Dec, dev branch):** 2 more coins a jar and the new ladder, with charms that can't be sold at Ripeness 4 (the bot never sells, so it can't measure that one). Depth targets themselves (`RSC`) left alone. All eight levels are being run again on it, 100 runs a row.
+
 ## Research against Balatro (22 Dec, another session, shared by the user)
 
 Nothing in it is approved. Checked against the raw item results here: the medians hold. What it adds:

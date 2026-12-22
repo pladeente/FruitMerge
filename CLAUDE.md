@@ -14,7 +14,7 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
 - [x] 22 Dec, v1.189, on main: the bug scan's 18 fixes (`HISTORY.md` "Bug scan, 22 Dec"), and from the Duet work the icon pass (v1.188.1, `docs/icon-audit.md`; each Duet boss needs its own 12x12 icon when it is wired in) and the charm layers with the XL zoom (v1.188.2, `ART.md` "Charm layers", `docs/item-animation-audit.md`).
-- [ ] **1. Balance (the user, 22 Dec).** Real runs analysed, Ripeness, jars and coins measured (`BALANCE.md`, with the Balatro research the user shared). Still to do: today's Ripeness ladder against the researched one with 2 more coins a jar, the 16 weak Rares and Legendaries at 100 runs with tools, all items. Then one proposal for coins and the ladder together, changes only after the user's go.
+- [ ] **1. Balance (the user, 22 Dec).** Built on the user's go, v1.190, dev branch only: 2 more coins a jar and the new Ripeness ladder (`RULES.md` "Stakes"). Still to do: all eight levels again on v1.190 (results into `BALANCE.md`), the weak Rares and Legendaries at 100 runs with tools (then a list of buffs for the user's go), the second half of the item sweep (`BALANCE.md`). To main only when the user says.
 - [ ] **2. Duet bosses, one a window**, spec `art/bosses/README.md` (section numbers). The user picks the order and gives or confirms the mechanics first (list them, wait for the go), then wire in the art, its map from `art/maps`, and `BOSSES.md`. Release each to main only when the user says.
   - [ ] Slime Mould (1)
   - [ ] The Lodestone (2)
@@ -37,7 +37,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/nifty-brown-ojoa6f` (balance), v1.189.2 (big charm scenes stand on the side the boss leaves free, `ART.md` "Charm layers"), on main too. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6` and `claude/overripe-icons-wxwmxn`, and is not on main (Pages would publish the unreleased bosses): never merge those branches whole, take only the game and doc files, until the user says the art goes too. Merge the art into the dev branch before a Duet boss.
+- **Branch:** `claude/nifty-brown-ojoa6f` (balance), v1.190 (coins and the Ripeness ladder, not on main yet). Main is v1.189.2 (big charm scenes stand on the side the boss leaves free, `ART.md` "Charm layers"). The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6` and `claude/overripe-icons-wxwmxn`, and is not on main (Pages would publish the unreleased bosses): never merge those branches whole, take only the game and doc files, until the user says the art goes too. Merge the art into the dev branch before a Duet boss.
 - **v1.188 (22 Dec, merged; the user to judge):** the 30 boss maps from the Duet branch are in the game (`mapkit.js`, `mapset.js`, `ART.md` "The depth map"). The new bosses' maps (Kraken, Lodestone, Slime Mould, Bleak Night, Masks, Maestro, Weaver, Grandmaster, Portrait, Skywhale, Helix, Anansi for the Collector) stay in `art/maps` until each boss is in.
 - **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. The user published `database.rules.json` on 22 Dec.
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
@@ -89,7 +89,7 @@ A `LOG` entry in `app.js` (player-facing, newest first; name new items but never
 - Icons: `ic('name')`, 12x12 letter grids in `PXD` (`icons.js`); every new item needs a grid or an `ICN` entry. Every new charm needs an `ANIM` entry and a scene.
 - Canvas text through `T()`, score pop-ups `dmg()`, floating text `floatTxt()`. Sounds `snd('name')` from `SFX`.
 - Read limits and prices through the `RG` helpers (`slots`, `ts`, `need`, `sellV`, `rrCost`, `upCost`, `sdCost`), never the raw tables. New mechanics fire an event through `rgEv`. All meta progress lives in the profile `PF`.
-- The run save has a version (`RV`, 15): any change to its shape needs a bump and a migration in `RG.saved`. New `up` keys need none.
+- The run save has a version (`RV`, 16): any change to its shape needs a bump and a migration in `RG.saved`. New `up` keys need none.
 - The loop wraps update and draw in try/catch: an exception skips the rest of that frame, which looks like animations flickering. Check the console first; `errLog` keeps the last error for Options.
 - In-game text is short, plain and literal, with numbers. Never say what an item stacks with or adds to; no algebra ("N"). Fruit names via `FN`/`fnm`; size 11 is the Watermelon.
 - Charm order never matters to scoring (The Thief is the one exception).
