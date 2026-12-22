@@ -122,6 +122,8 @@ What moves Ripeness 1 on the Classic Jar (`PRE`, nothing changed in the game; al
 
 **Applied in v1.190 (the user's go, 22 Dec, dev branch):** 2 more coins a jar and the new ladder, with charms that can't be sold at Ripeness 4 (the bot never sells, so it can't measure that one). Depth targets themselves (`RSC`) left alone.
 
+**Bot fault found 22 Dec, fixed the same day (`rbot.js`):** every setup that starts with an Orchard item put it in a charm slot instead of the Orchard. The item worked, but the run had one charm slot fewer, and a start with both halves of an Orchard fusion got stuck at the first crate that offered it (depth 1, `orch2` rows). So **every Orchard item row measured before this (15 Dec sweep, 22 Dec first half, the weak list's Séance, Kintsugi, Triple Yolk, Mimic and Gunpowder Tree, and `res-2026-12-22-partners.json`) reads too low**. The overnight sweep of 22 Dec replaces them. Charm, tool, jar and Ripeness rows are not affected.
+
 **All eight levels on v1.190** (100 runs a row, no errors, before the Boom rework; `res-2026-12-22-ladder-v1.190.json`; strong = starts with `hunter` and `gfin`):
 
 | Ripeness | Mean depth | ± | Past depth 1 % | Past 4 % | Wins % | Strong start: wins % |

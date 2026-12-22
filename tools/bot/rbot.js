@@ -8,7 +8,7 @@ function inPage(){
  window.botRun=async function(S){
   const q=s=>document.querySelector('#ui '+s),clk=e=>{if(e){e.click();return 1}return 0},bt=a=>q('button[data-a="'+a+'"]:not([disabled])');
   const R=RG.new(S.jar||'classic',S.stake||1);rgStart(R);
-  for(const id of S.start||[]){if(TL[id])R.tl.push({id,c:0});else RG.chAdd(R,{id});}
+  for(const id of S.start||[]){if(TL[id])R.tl.push({id,c:0});else if(CH[id].o)R.or.push({id});else RG.chAdd(R,{id});} /* 22 Dec: Orchard items go in the Orchard, before that they took a charm slot */
   const noPet=!!S.noPet,ban=new Set(S.ban||[]),brP=S.br||'',brs=T=>brP?[...T.br].sort((x,y)=>(y.id===brP)-(x.id===brP)):T.br; /* br: a pet branch to learn first (the pet review, 16 Dec) */
   // value of a charm: mean score of merges of sizes 0..6 with combo 0..2, n=14
   const val=Rr=>{let t=0;for(let l=0;l<7;l++)for(let cb=0;cb<3;cb++){const s=RG.score(Rr,(l+1)*(l+2)/2*3,{l,combo:cb,n:14,jd:8,dl:16,jm:6});t+=s.p*s.m;}return t;};

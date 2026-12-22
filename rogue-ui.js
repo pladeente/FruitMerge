@@ -181,27 +181,29 @@ const rgIntro=()=>menu(); /* the hub is gone: anything that went back to it goes
 const tuN=()=>{const S=(PF.d||PF.load()).stats;return !S.tut&&!S.runs;}; /* the tutorial callout: never played it, never started a run */
 /* new run: pick a starting jar and a stake */
 /* jar pictures (v1.190): Duet's animations, one sheet jaranim.png (a row a jar, in this order, 32x32 cells; tools/jar-gif.py makes it from the GIFs and prints these lines). JAN = each frame's ms. janCss writes one stepped animation a jar. A jar without a line shows its icon */
-const JAN={classic:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
- kit:[220,110,220,110,220,110,110,110,110,110,110,110,110],
- bare:[110,110,110,110,110,110,110,220,110,110,110,110,110,110,110],
- see:[330,110,110,110,110,110,330,110,110,110,110,110],
- clock:[220,220,220,220,220,220,220,110,110],
- giant:[110,110,110,220,110,110,110,660,110,110],
- moon:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
- hour:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
- green:[220,110,110,110,110,110,110,110,220,110,110,110,110,110],
- kennel:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
- quarry:[110,110,110,220,110,110,110,110,110,110,110,110,110,110,110],
+const JAN={classic:[120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120],
+ kit:[240,120,240,120,240,120,120,120,120,120,120,120,120],
+ bare:[120,120,120,120,120,120,120,240,120,120,120,120,120,120,120],
+ see:[360,120,120,120,120,120,360,120,120,120,120,120],
+ clock:[240,240,240,240,240,240,240,120,120],
+ giant:[120,120,120,240,120,120,120,720,120,120],
+ moon:[120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120],
+ hour:[120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120],
+ green:[240,120,120,120,120,120,120,120,240,120,120,120,120,120],
+ kennel:[120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120],
+ quarry:[120,120,120,240,120,120,120,120,120,120,120,120,120,120,120],
  jester:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,220,160,110,110,110,110,110,110,110,110,200,110,140],
- relay:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
- market:[110,110,110,110,110,110,110,110,110,110,110,110,110,330],
- graft:[220,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
- terra:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
- hard:[110,110,110,110,220,110,110,110,110,110,110,110,110,110,110],
- rand:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110],
- blend:[110,110,110,110,110,110,110,110,110,110,110,110,110,110,110,110]};
+ relay:[120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120],
+ market:[120,120,120,120,120,120,120,120,120,120,120,120,120,360],
+ graft:[240,120,120,120,120,120,120,120,120,120,120,120,120,120,120],
+ terra:[120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120],
+ hard:[120,120,120,120,240,120,120,120,120,120,120,120,120,120,120],
+ rand:[120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120],
+ blend:[120,120,120,120,120,120,120,120,120,120,120,120,120,120,120,120]};
 function janCss(){if($('#jancss'))return;const st=document.createElement('style'),K=Object.keys(JAN);st.id='jancss';st.textContent=`.jan{background-image:url(jaranim.png);background-size:28em ${K.length}em}`+K.map((id,n)=>{const D=JAN[id],T=D.reduce((a,b)=>a+b,0);let t=0;return `@keyframes jan-${id}{${D.map((d,i)=>{const p=(t/T*100).toFixed(3);t+=d;return `${p}%{background-position:${-i}em ${-n}em}`;}).join('')}100%{background-position:0 ${-n}em}}.jan-${id}{background-position:0 ${-n}em;animation:jan-${id} ${T}ms step-end infinite}`;}).join('');document.head.appendChild(st);}
 const jarPic=id=>JAN[id]?(janCss(),`<i class="jan jan-${id}"></i>`):`<i class="jas">${ic('jar_'+id)}</i>`;
+/* the jar list's scroll cues (the user, 22 Dec): the track beside it, and on a phone the bar under it that counts the jars still below, or goes back up from the end */
+function nrCue(g){const v=g.parentNode,b=v.querySelector('.nrt2 b'),q=v.parentNode.querySelector('.nrm'),H=g.scrollHeight,h=g.clientHeight,y=g.scrollTop,n=[...g.children].filter(t=>t.offsetTop-g.offsetTop+t.offsetHeight*.6>y+h).length;b.style.height=h/H*100+'%';b.style.top=y/H*100+'%';const s=n?`<i>▼</i>${n} more jar${n>1?'s':''}<i>▼</i>`:'<i class="u">▲</i>Back to the top<i class="u">▲</i>';if(q.dataset.n!==''+n){q.dataset.n=n;q.dataset.d=n?1:-9;q.innerHTML=s;}}
 /* New run, the Your run tab since v1.190 (the user's drawing): two columns of big jar tiles with the title over the picture (.nrg scrolls, the .nra arrows show with a mouse), and a fixed panel (.nrp): the picked jar, and its Ripeness on up and down arrows with a banana that ripens from 1 to 8 (ripe.png: 6 frames across, 8 rows, 34x24 cells) */
 /* New run (v1.54): three tabs (G.suT): Your run (a 4-column jar grid since v1.55.4, the picked jar's panel, a Ripeness stepper, Start run fixed at the bottom), Daily run (dlyTab) and Profile (profH, signed in). A locked jar is a dark shape; tapping it opens a card with the award (rjlk). pips(best) = 8 squares in the Ripeness colours, filled up to the best Ripeness won */
 const pips=b=>`<span class="pips">${RPC.map((c,i)=>`<i${i<(b||0)?` style="background:${c}"`:''}></i>`).join('')}</span>`,rpPill=k=>`<b class="rpp" style="background:${RPC[k-1]}${k>=6?';color:#fff2d8':''}">Ripeness ${k}</b>`;
@@ -210,12 +212,12 @@ function rgSetup(){const U=G.su=G.su||{jar:store.get('jar','classic'),stake:stor
  if(T==='dly'){body=dlyTab();foot=`${dlyBtn()}<button class="go alt" data-a="rogue">Back</button>`;}
  else if(T==='pf'){body=AU&&AU.name&&LB?profH():`<p>Sign in to get a profile: three stats of your choice that other players see, and a friends list with its own leaderboards.</p>${LB?'<button class="go" data-a="acc" data-m="in">Sign in</button>':''}`;foot='<button class="go alt" data-a="rogue">Back</button>';}
  else{const best=PF.d.stakes[U.jar]||0,K=U.stake,J=JARS[U.jar],nm=id=>JARS[id].n.replace(/ Jar$/,''),grid=Object.keys(JARS).map(id=>{const lk=PF.lk('jar.'+id),on=id===U.jar;return `<button class="nrt${on?' on':''}${lk?' lk':''}" data-a="${lk?'rjlk':'rjar'}" data-j="${id}" aria-label="${JARS[id].n}">${jarPic(id)}<span class="nrn"><b>${lk?'Locked':nm(id)}</b>${lk?'':pips(PF.d.stakes[id])}</span></button>`;}).join('');
-  body=`<button class="nra" data-a="rjsc" data-d="-1" aria-label="Scroll up">▲</button><div class="nrg">${grid}</div><button class="nra" data-a="rjsc" data-d="1" aria-label="Scroll down">▼</button>
+  body=`<button class="nra" data-a="rjsc" data-d="-1" aria-label="Scroll up">▲</button><div class="nrv"><div class="nrg">${grid}</div><i class="nrt2"><b></b></i></div><button class="nra" data-a="rjsc" data-d="1" aria-label="Scroll down">▼</button><button class="nrm" data-a="rjsc" data-d="1"></button>
 <div class="nrp"><div class="nrb">${jarPic(U.jar)}</div><div class="nrx"><h4>${J.n}</h4><p>${J.d}</p></div>
 <div class="nrk"><button data-a="rstake" data-s="${K+1}"${K>=mx?' disabled':''} aria-label="Riper">▲</button><i class="rpf" style="--k:${K-1}"></i><button data-a="rstake" data-s="${K-1}"${K<=1?' disabled':''} aria-label="Less ripe">▼</button></div>
 <div class="nrx">${rpPill(K)}${best>=K?'<small class="nrw">Won</small>':''}<p>${STAKES[K-1]}</p>${K>2?`<button class="nrr" data-a="rrul">All ${K-1} rules</button>`:''}${mx<STAKES.length&&K===mx?`<small>Win with this jar to open Ripeness ${mx+1}.</small>`:''}</div></div>`;
   foot=`<button class="go rogue" data-a="rbegin">Start run</button>`;}
- const gy=old&&old.querySelector('.nrg')?old.querySelector('.nrg').scrollTop:-1,m=show(`${T==='run'?'<button class="xb" data-a="rogue" aria-label="Back"></button>':''}<h3>New run</h3>${tabs}<div class="sub">${body}</div><div class="sfoot">${foot}</div>`);m.classList.add('sux');if(T==='run'){m.classList.add('nrs');const g=m.querySelector('.nrg'),o=g.querySelector('.on');if(g.clientHeight<o.offsetHeight*1.5)m.style.setProperty('--c','2px'); /* big text on a small screen: smaller pictures, so two rows still show */else m.style.removeProperty('--c');g.scrollTop=gy>=0?gy:o?o.offsetTop-g.offsetTop-g.clientHeight/2+o.offsetHeight/2:0;}m.dataset.t=T;m.scrollTop=sy;if(T==='pf')profBind(m);if(T==='dly')dlyPrev(m);}
+ const gy=old&&old.querySelector('.nrg')?old.querySelector('.nrg').scrollTop:-1,m=show(`${T==='run'?'<button class="xb" data-a="rogue" aria-label="Back"></button>':''}<h3>New run</h3>${tabs}<div class="sub">${body}</div><div class="sfoot">${foot}</div>`);m.classList.add('sux');if(T==='run'){m.classList.add('nrs');const g=m.querySelector('.nrg'),o=g.querySelector('.on');m.style.removeProperty('--c');if(g.clientHeight<o.offsetHeight*1.5)m.style.setProperty('--c','2px'); /* big text on a small screen: smaller pictures, so two rows still show */g.scrollTop=gy>=0?gy:o?o.offsetTop-g.offsetTop-g.clientHeight/2+o.offsetHeight/2:0;g.onscroll=()=>nrCue(g);nrCue(g);}m.dataset.t=T;m.scrollTop=sy;if(T==='pf')profBind(m);if(T==='dly')dlyPrev(m);}
 /* the Daily run tab: today's jar and Ripeness, the countdown, the top 3 and your place (dlyPrev fills them) */
 function dlyTab(){const d=dayN(),j=dlyJ(d),k=dlyK(d);return `<div class="dlt"><p class="dld">${dlyDate(d)} · new run in ${dlyLeft()}</p><div class="jp">${tile('jar_'+j,'big r1')}<div><b>${JARS[j].n}</b><p>${JARS[j].d}</p>${rpPill(k)}</div></div><p>The same run for everyone today: same bosses, shops, crates and fruit order, with every item open. A short run: 4 depths, and every jar pays double. One attempt, with its own board.</p>${LB?'<div class="sec"><h5>Today\'s top 3</h5><div id="dtp"><p class="none">Loading…</p></div><button class="go alt sm" data-a="dlyb">Full board</button></div>':''}</div>`;}
 function dlyBtn(){const d=dayN(),sv=RG.saved('d');return sv&&sv.dly===d?'<button class="go dly" data-a="rcont" data-s="d">Continue today\'s run</button>':sv?`<button class="go dly" data-a="rcont" data-s="d">Continue your daily run (depth ${sv.depth})</button>${dlyDone(d)?'':'<button class="go alt sm" data-a="rdaily" data-o="1">Play today\'s run instead</button>'}`:dlyDone(d)?'<p class="tg">Played today. Come back tomorrow.</p>':'<button class="go dly" data-a="rdaily">Play today\'s run</button>';}
