@@ -19,7 +19,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [x] 23 Dec, v1.192.1, on main: titles left of the name and the same size on the boards (above only where both do not fit).
 - [x] 23 Dec: the user published `database.rules.json` (titles up to 24 letters).
 - [ ] **1b. New menus (the user, 23 Dec).** Built as v1.195 on the dev branch, the user to judge: Skins, Options, Run info, Almanac and Friends in the leaderboard's frame (`ARCH.md` "The menu frame"). Publish `database.rules.json` (the `own` block) for "x% of players own this". Left:
-  - [ ] The i button: three drafts shown, the user picks A (over the coins, suggested), B or C; the icon `tb_info` is drawn
+  - [x] 23 Dec: the i button is now a gold Run Info button over the coins (the user's pick)
   - [ ] PC and Steam: `docs/pc-steam-plan.md`, wait for the user's go and answers
 - [ ] **2. Duet bosses, one a window**, spec `art/bosses/README.md` (section numbers). Each needs its own 12x12 icon when it is wired in (`docs/icon-audit.md`). The user picks the order and gives or confirms the mechanics first (list them, wait for the go), then wire in the art, its map from `art/maps`, and `BOSSES.md`. Release each to main only when the user says.
   - [ ] Slime Mould (1)

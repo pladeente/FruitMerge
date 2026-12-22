@@ -25,7 +25,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 #pw[hidden]{display:none}
 #dr{display:none}#pw.rg{flex-wrap:wrap}#pw.rg #dr{display:flex;flex-basis:100%;gap:6px;align-items:center} /* Rogue: drops bar and the i button above the tool bar */
 .db{flex:1;position:relative;height:26px;border-radius:8px;background:#2a1a3a;box-shadow:inset 0 0 0 2px var(--line);overflow:hidden}.db b{position:absolute;left:0;top:0;bottom:0;width:var(--p,100%);background:var(--c,#1f9c90);border-radius:8px;transition:width .25s}.db span{position:relative;display:block;padding-left:10px;font:900 17px/26px var(--body);color:#fff;text-shadow:0 1px 0 #0007}.db.lo{box-shadow:inset 0 0 0 2px #e63946,0 0 0 1px #e63946}.db.lo b{animation:dbp .7s ease-in-out infinite}@keyframes dbp{50%{opacity:.6}}.db.off{opacity:.4}@media (prefers-reduced-motion:reduce){.db.lo b{animation:none}}
-#iB{height:30px;min-width:46px;border-radius:15px;font:900 19px var(--body);box-shadow:inset 0 0 0 2px var(--teal)}#iB:disabled{opacity:.35}
+#pw.rg{--cw:70px}#pw.rg #coins{width:var(--cw);box-sizing:border-box;flex:none}#iB{display:flex;align-items:center;justify-content:center;gap:5px;flex:none;width:var(--cw,70px);height:32px;padding:0 0 3px;border:0;background:var(--brass);box-shadow:inset 0 -3px 0 #b07a1c,inset 0 3px 0 #ffdf8f;color:#2a1a3a;font:700 14px/12px var(--display);text-align:left;cursor:pointer}#iB .px{width:20px;height:20px;margin:0;flex:none}#iB:active{transform:translateY(2px)}#iB:disabled{opacity:.35}
 .tabs.it{margin:0 40px 8px 0}.tabs.it button{flex:1 1 0;padding:6px 4px;font-size:17px;white-space:nowrap}
 .coins{display:flex;align-items:center;gap:5px;padding:0 8px;background:var(--plum);border-radius:12px;font:700 clamp(20px,6.2vw,25px) var(--display);color:#ffd43b;min-width:50px;justify-content:center;font-variant-numeric:tabular-nums}
 .coins.up{animation:cup .35s ease-out}
@@ -442,13 +442,10 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 .fmh{margin:14px 0 2px}.th .avf{margin-top:calc(var(--z)*6)}.fmg button{overflow:visible}.fmg .avf{margin:calc(var(--z)*7) auto 0}.pcd .avf{margin-top:calc(var(--z)*6)}
 
 /* v1.179 the bag of usables and the i share one capsule (the user's pick): one outline, both halves 52px wide, a dead gap between them so a tap never lands on the wrong one. The panel rises from the capsule in steps */
-.bgcap{display:flex;flex:none;align-items:stretch;height:30px;border-radius:15px;box-shadow:inset 0 0 0 2px var(--teal);background:var(--panel)}
-.bgcap #iB{box-shadow:none;background:none}.bgcap:has(#iB:disabled){opacity:.35}.bgcap #iB:disabled{opacity:1}
-.bgcap:has(#bagB:not([hidden])) #iB{min-width:52px;border-radius:0 15px 15px 0}
-#bagB{height:30px;min-width:52px;padding:0;border-radius:15px 0 0 15px;background:none;display:grid;place-items:center}#bagB[hidden],.ibd[hidden]{display:none}
+.bgcap{display:flex;flex:none;align-items:stretch;height:30px;border-radius:15px;box-shadow:inset 0 0 0 2px var(--teal);background:var(--panel)}.bgcap:has(#bagB[hidden]){display:none}
+#bagB{height:30px;min-width:52px;padding:0;border-radius:15px;background:none;display:grid;place-items:center}#bagB[hidden]{display:none}
 #bagB .px{width:24px;height:24px;margin:0;vertical-align:0}#bagB.bgp .px{animation:bgp .36s steps(3)}
 @keyframes bgp{0%{transform:translateY(-4px)}50%{transform:translateY(2px)}100%{transform:none}}
-.ibd{width:8px;display:flex;align-items:center;justify-content:center}.ibd:before{content:'';width:2px;height:16px;background:var(--teal);opacity:.55}
 #bagP{position:absolute;inset:0;z-index:40}
 #bagP .bgw{position:absolute;bottom:12px;width:206px;box-sizing:border-box;background:#2c1d45;border-radius:12px;box-shadow:inset 0 0 0 2px var(--teal),0 6px 18px #0009;padding:8px 10px 10px;animation:bgu .18s steps(3) both;color:var(--cream);text-align:left}
 #bagP .bgw::before,#bagP .bgw::after{content:'';position:absolute;top:100%;left:var(--tx,150px);width:14px;height:8px;background:var(--teal);clip-path:polygon(0 0,14px 0,14px 2px,12px 2px,12px 4px,10px 4px,10px 6px,8px 6px,8px 8px,6px 8px,6px 6px,4px 6px,4px 4px,2px 4px,2px 2px,0 2px)}
