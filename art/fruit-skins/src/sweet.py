@@ -1,5 +1,6 @@
 """Sweet Tooth: the pudding trolley. Every fruit is the dessert it would like to be"""
 from kit import *
+from melon import tongue,shut,freck,mouth,grin,stalk
 def cherry(): # a sugared gumdrop
     return raw(0,"""
 .....aa.....
@@ -147,25 +148,22 @@ def rock(): # melon pan, the scored melon bun
     for x,y in((9.5,12.5),(39.5,36.5)):
         s.put(ell(x,y,3.6),'#eefbd6');s.put(ell(x,y,2.6),K);s.st(int(x),int(y)-2,'w./.w',{'w':'#ffffff'})
     s.out(K);return s.img()
-def melon(): # an ice cream bombe
+def melon(): # an ice cream bombe, wearing the new Watermelon's face
     s=S(10);c=30;K='#143d18'
     s.ball(s.n,['#b9f08e','#7fdc4c','#4fc41f','#359a18'],t=(.93,.52,.1),dw=.06)
-    # mint sauce drizzled down it like the rind's stripes
-    for k in range(-3,4):
-        o=k*8.6+1;p=[(c+o*math.sqrt(max(0,1-((y-30)/33)**2))+1.5*math.sin(y*.36+k*1.7),y) for y in range(6,57)]
-        if k in(-2,0,2) or 1:
-            a=taper(p,2.2,2.2,3.6)&s.n;s.ball(a,['#3f9a35','#26802a','#1a5f24','#154a20'],t=(.93,.52,.1),dw=.06)
+    # mint sauce drizzled down it like the rind's stripes, stopping short of the face
+    G=('#3f9a35','#26802a','#1a5f24')
+    for a in((-21.6,8,23,3,3,2,(0,1)),(21.6,8,20,3,9,2,(0,1)),(-23,34,54,3.4,2,2.4,(1,0)),(23,32,54,3.4,9,2.4,(1,0)),(-30,17,44,2.6,4,1,(1,1)),(30,17,44,2.6,8,1,(1,1)),(-10,10,20,3.2,2,1.6,(0,1)),(0.6,10,28,3.6,9,2.6,(0,1)),(10.6,10,18,3.2,5,1.6,(0,1)),(-10,50,58,3.2,1,1.6,(1,0)),(2,52,59,3.2,6,1.2,(1,0)),(12.6,50,58,3.2,8,1.6,(1,0))):tongue(s,*a,G)
     # piped pink cream round the foot
     for k in range(13):
         a=math.radians(33+k*114/12);x,y=c+math.cos(a)*27.2,c+math.sin(a)*27.2;e=ell(x,y,2.7);s.put(grow(e),'#b8446e');s.ball(e,['#ffffff','#ffd0de','#ff9dbb','#e2759b'],t=(.85,.45,0),c=(x,y),r=2.7,dw=.02)
     # whipped cream and a cherry on top
-    for x,y,r in((21,8.6,5),(39,8.6,5),(26,6,5),(34,6,5),(30,9.6,5.6)):
+    for x,y,r in((21,8,4.8),(39,8,4.8),(26,6,5),(34,6,5),(30,8.6,5.2)):
         e=ell(x,y,r,r*.86);s.put(grow(e),'#a9b8c9');s.ball(e,['#ffffff','#fff8ee','#e6dfee'],t=(.5,.05),c=(x,y),r=r,dw=.03)
     e=ell(30,4.6,3.6);s.put(grow(e),'#7a1430');s.ball(e,['#ff7f8f','#e63946','#a81f38'],t=(.8,.2),c=(30,4.6),r=3.6);s.st(28,3,'ww/w.',{'w':'#ffffff'})
-    lid(s,9.5,26,13,['#ffd0de','#ff8fb3','#d94f86'],K,'#1a5f24');lid(s,32,23.4,14.5,['#ffd0de','#ff8fb3','#d94f86'],K,'#1a5f24')
-    up=bz((15,38),(21,38.4),(27,34.6),(30.4,37.4))+bz((30.4,37.4),(35,33),(42,34),(47.6,34));dn=bz((47.6,34),(45,45.6),(34,50),(26,48.4))+bz((26,48.4),(19,47),(16,43),(15,38))
-    M=poly(up+dn);s.put(grow(M),K);s.ball(M,['#ff8fb3','#f0447a','#c2255c'],t=(.75,.45),dw=.05)
-    t2=poly(bz((18,40),(25,41),(30,40),(45,36.4))+bz((45,36.4),(42,44),(34,46.6),(27,46))+bz((27,46),(21,45),(18,40)));s.put(grow(t2)&M,'#7a1440');s.put(t2,'#ffffff')
-    s.put({q for q in t2 if q[1]>43-(q[0]-32)*.12},'#d9d9e6');s.put({q for q in t2 if (q[0]-20)%5==0},'#b9b6c9')
+    shut(s,11.4,29.4,11.4,5.2,-1,K);shut(s,36,26.4,12.4,5.6,1,K)
+    mouth(s,grin(0,0),(23,41),K)
+    # its freckles are sprinkles
+    for x,y,k in((9,34,0),(14,36,1),(10,38,2),(50,31,2),(53,33,1),(49,35,0)):s.st(x,y,'kk',{'k':('#ff8fb3','#ffffff','#ffd43b')[k]})
     s.out('#1d471f','#2f4e26','#0e2e0d');return s.img()
 F={0:cherry,1:straw,2:grape,3:lemon,4:orange,5:apple,6:pear,7:pine,8:peach,9:rock,10:melon}

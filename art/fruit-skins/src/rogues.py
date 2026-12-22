@@ -1,5 +1,6 @@
 """Rogues' Gallery: every fruit dressed up as one of the game's bosses"""
 from kit import *
+from melon import tongue,shut,freck,mouth,grin,stalk
 W='#ffffff'
 def cherry(): # The Thief: beanie and mask
     return raw(0,"""
@@ -206,36 +207,20 @@ def rock(): # The Miser: the goblin chief
     g=ell(40.4,14,2.6);s.put(grow(g),'#6b3d0a',0);s.put(g,'#e63946',0);s.st(39,12,'w',{'w':'#ffc4c9'},0);s.put(line([(40,13),(41.6,15.6)]),'#7a1430',0)
     for x,y in((31,8),(45,21)):s.put(ell(x,y,1.2),'#a86a0a',0)
     s.seal('#6b3d0a');return s.img()
-def melon(): # The Melon Queen herself
+def melon(): # The Melon Queen, with the new Watermelon's face
     s=S(10);c=30;K='#0e2e0d'
     s.ball(s.n,['#8be04e','#4fc41f','#38b000','#2c8a10'],t=(.93,.55,.12),dw=.06)
-    # stripes down her meridians, softer over the face
-    for k in range(-4,5):
-        o=k*7.4;p=[(c+o*math.sqrt(max(0,1-((y-30)/31)**2))+1.3*math.sin(y*.5+k*2),y) for y in range(2,59)];a=taper(p,1.6,1.6,3.4 if k%2 else 2.4)&s.n
-        s.ball(a,['#3f9a35','#26802a','#1a5f24','#154a20'],t=(.93,.55,.12),dw=.06)
-    f=ell(30,33,20.4,16.6);
-    for q in f&s.n:
-        if s.p[q] in('#3f9a35','#26802a','#1a5f24') and s.d(*q,30,33)<17:s.p[q]='#6fd23a' if q[0]+q[1]<52 else '#2f9a14' if q[0]+q[1]<74 else '#267d10'
-    # blush and a seed for a beauty spot
-    s.dith(ell(12,37,4.4,2.8),'#ff8fab');s.dith(ell(49,35,4,2.6),'#ff8fab');s.st(46,43,'k./kk/k.' if 0 else 'kk/.k',{'k':'#14060c'})
-    # half-lidded, looking down on you
-    for x,y,w in((10,29,13),(33,26.6,14)):
-        ey=ell(x+w/2,y,w/2-.4,4.2);s.put(ey,'#fff8ea');s.put(ell(x+w/2+1,y+1.2,3,3.1),'#c98a1c');s.put(ell(x+w/2+1,y+1.4,1.7,2),'#14060c');s.st(int(x+w/2)-1,int(y)+0,'w',{'w':W})
-        L={q for q in ey if q[1]<y};s.put(L,'#e63e62');s.put({q for q in L if q[1]<y-2},'#ff8fab');s.put({q for q in ey if q[1]==math.floor(y)},K)
-        s.put(ey-shrink(ey)-L,K);s.put({(q[0],q[1]-1) for q in L if (q[0],q[1]-1) not in L},'#1a5f24')
-        s.put(taper(bz((x-.6,y+.4),(x+w*.5,y-.6),(x+w+.4,y+.2)),1.2,1.8),K);s.put(line(bz((x+w,y),(x+w+2,y-1),(x+w+3,y-3.4))),K);s.put(line([(x+w-1,y-2),(x+w+1.4,y-4.4)]),K);s.put(line([(x+.6,y-1.4),(x-1.4,y-3.4)]),K)
-    # brows
-    s.put(taper(bz((10,22.6),(15,18.6),(23,21.4)),1,2.2),K);s.put(taper(bz((35,20),(42,15),(50,18.6)),2.2,1),K)
-    # the smirk
-    up=bz((18,41.6),(23,41.4),(27,38.4),(30.4,40.8))+bz((30.4,40.8),(34,37.6),(40,38.6),(46,36.6));dn=bz((46,36.6),(44,46),(35,50),(28,49))+bz((28,49),(22,48),(19,45),(18,41.6))
-    M=poly(up+dn);s.put(grow(M),K);s.ball(M,['#ff6f8a','#e63946','#a81f38'],t=(.7,.4),dw=.05)
-    t2=poly(bz((20.6,43),(26,43.6),(31,43),(44,39))+bz((44,39),(41,45),(34,47),(28,46.4))+bz((28,46.4),(23,45.6),(20.6,43)));s.put(grow(t2)&M,'#5c1024');s.put(t2,W);s.put({q for q in t2 if (q[0]-22)%5==0},'#b9b6c9');s.put({q for q in t2 if (q[0],q[1]+1) not in t2},'#d9d9e6')
+    # her stripes come out from under the crown and up from her collar
+    for a in((-23.6,9,27,3.2,3,2,(0,1)),(23.6,9,24,3.2,9,2,(0,1)),(-23.6,38,56,3.4,2,2.2,(1,0)),(23.6,36,56,3.4,9,2.2,(1,0)),(-30,17,46,2.6,4,1,(1,1)),(30,17,46,2.6,8,1,(1,1)),(-.6,12,31,3.4,9,2.2,(0,1))):tongue(s,*a)
+    shut(s,11.4,32.4,11.4,5,-1,K);shut(s,36,30,12.4,5.2,1,K)
+    mouth(s,grin(0,3.4,.82),(23,43),K)
+    freck(s,((10,37),(13,39),(9,41),(52,35),(54,38),(51,39)))
     # a gold chain round her neck, a ruby hung from it
     for k in range(17):
-        a=math.radians(40+k*100/16);x,y=30+math.cos(a)*25.6,29.4+math.sin(a)*25.6;e=ell(x,y,1.25);s.put(grow(e),K);
+        a=math.radians(40+k*100/16);x,y=30+math.cos(a)*26.6,29.4+math.sin(a)*26.6;e=ell(x,y,1.25);s.put(grow(e),K);
     for k in range(17):
-        a=math.radians(40+k*100/16);x,y=30+math.cos(a)*25.6,29.4+math.sin(a)*25.6;e=ell(x,y,1.25);s.put(e,'#ffd43b' if k%2 else '#d9940a');s.put({min(e,key=lambda q:q[0]+q[1])},'#fff6b8' if k%2 else '#ffd43b')
-    e=ell(30,54.6,3.2,3);s.put(grow(e),K);s.put(e,'#ffd43b');e=ell(30,54.6,2.1,2);s.put(e,'#e63946');s.st(29,53,'w',{'w':'#ffc4c9'})
+        a=math.radians(40+k*100/16);x,y=30+math.cos(a)*26.6,29.4+math.sin(a)*26.6;e=ell(x,y,1.25);s.put(e,'#ffd43b' if k%2 else '#d9940a');s.put({min(e,key=lambda q:q[0]+q[1])},'#fff6b8' if k%2 else '#ffd43b')
+    e=ell(30,55.2,3.2,3);s.put(grow(e),K);s.put(e,'#ffd43b');s.put(ell(30,55.2,2.2,2.1),'#e63946');s.st(29,54,'w',{'w':'#ffc4c9'})
     s.out(K,'#1d471f')
     # the crown
     a=poly([(12,13.6),(10,3),(17.4,8),(21,2.6),(25.4,7.6),(30,2),(34.6,7.6),(39,2.6),(42.6,8),(50,3),(48,13.6)])

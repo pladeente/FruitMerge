@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Overripe fruit skins</title>
-<meta name="claude:search" content="A preview of four new pixel-art fruit skins for the fruit-merge game Overripe: Fresh Cut, Sweet Tooth, Low Tide and Rogues' Gallery, plus a proposed new watermelon with a simple happy face. Pick a skin to see it in the jar, compare each row with the original fruit at game size, and look at every fruit enlarged. Green melon stripes and dark purple game panels.">
+<meta name="claude:search" content="A preview of four new pixel-art fruit skins for the fruit-merge game Overripe: Fresh Cut, Sweet Tooth, Low Tide and Rogues' Gallery, plus the new watermelon, whose happy face is carried through all four skins. Pick a skin to see it in the jar, compare each row with the original fruit at game size, and look at every fruit enlarged. Green melon stripes and dark purple game panels.">
 <link rel="stylesheet" href="../../font.css">
 <style>
 :root{color-scheme:dark;--bg:#6fc24a;--st:#5fb23c;--p:#2f1f47;--p2:#241735;--p3:#40305a;--ed:#5a4080;--ink:#fff6e6;--mut:#cdbfe6;--teal:#35c4b2;--gold:#f7b942;--cream:#fff3e6}
@@ -56,11 +56,11 @@ ul{margin:0;padding-inline-start:1.1em;max-width:66ch}li{margin-bottom:4px}
 </section>
 <div id="sets" style="display:contents"></div>
 <section id="melon">
-<h2>A new look for the watermelon</h2>
+<h2>The new watermelon</h2>
 <p>Your shut eyes, long lashes, freckles and tilt, on a face you can read at jar size. The grin is one flat dark shape with a glint, the way you drew the apple and the grape.</p>
 <div class="duo">
-<figure><div class="pic"><canvas id="m0" width="60" height="60"></canvas></div><figcaption>Now</figcaption></figure>
-<figure><div class="pic"><canvas id="m1" width="60" height="60"></canvas></div><figcaption>Proposed</figcaption></figure>
+<figure><div class="pic"><canvas id="m0" width="60" height="60"></canvas></div><figcaption>Before</figcaption></figure>
+<figure><div class="pic"><canvas id="m1" width="60" height="60"></canvas></div><figcaption>New</figcaption></figure>
 </div>
 <ul>
 <li>The eyes are simple happy arches, with your sweep of pink under each lid and lashes at the outer corners.</li>
@@ -68,6 +68,8 @@ ul{margin:0;padding-inline-start:1.1em;max-width:66ch}li{margin-bottom:4px}
 <li>The stripes stop short of the face, so nothing crosses it.</li>
 <li>It has a stalk and a leaf, like most of your other fruit.</li>
 </ul>
+<h3 style="margin:20px 0 10px">The same face in all four skins</h3>
+<div class="big" id="five"></div>
 <h3 style="margin-top:20px">Beside the rest of your fruit, at game size</h3>
 <p class="hint">Swipe to the watermelon at the end.</p>
 <div class="rows" id="mrow" tabindex="0" role="region" aria-label="Your fruit with the new watermelon at game size"></div>
@@ -79,8 +81,8 @@ const AR=[12,16,20,24,28,34,38,44,46,52,60],RAD=[.047,.062,.079,.097,.117,.138,.
 const FN=['Cherry','Strawberry','Grape','Lemon','Orange','Apple','Pear','Pineapple','Peach','Rockmelon','Watermelon'];
 const PILE=[[10,114,524,92,-0.06],[9,247,416.3,79.1,-0.5],[8,320.1,546.1,69.9,-0.1],[7,323.8,292.9,66.2,-0.04],[6,206.1,252.7,58.1,-0.24],[5,72.8,387.4,50.8,0.23],[4,152.9,338.7,43.1,-0.13],[3,354.3,195.7,35.7,0.36],[2,121.4,273.9,29.1,-0.46],[1,44.8,319.3,22.8,0.26],[0,276,224.4,17.3,0.06],[2,150,185.9,29.1,-0.29],[0,134.3,229.5,17.3,0.33],[3,57.7,262.3,35.7,-0.34],[1,256.5,189.4,22.8,0.23],[0,39.3,212.6,17.3,-0.13]];
 const SK=[
- {k:'',n:'Fresh',d:'Your originals'},
- {k:'cut',n:'Fresh Cut',d:'Sliced open, faces and all',t:'Every fruit cut in half, with the face made of what it finds inside: pips for eyes, a seed hollow for a grin.',c:['Its stone is its nose','Pale heart, seeds on the rim','Its pips are its eyes','Nine segments and two pips','Segments right to the pith','Big shiny pips and a star core','Left out, going brown','The ring’s hole is the yawn','A wrinkled stone, bleeding red','A mouthful of seeds','Rind, pith, flesh and lipstick']},
+ {k:'',n:'Fresh',d:'Your originals, new watermelon'},
+ {k:'cut',n:'Fresh Cut',d:'Sliced open, faces and all',t:'Every fruit cut in half, with the face made of what it finds inside: pips for eyes, a seed hollow for a grin.',c:['Its stone is its nose','Pale heart, seeds on the rim','Its pips are its eyes','Nine segments and two pips','Segments right to the pith','Big shiny pips and a star core','Left out, going brown','The ring’s hole is the yawn','A wrinkled stone, bleeding red','A mouthful of seeds','Rind, pith and ripe red flesh']},
  {k:'sweet',n:'Sweet Tooth',d:'The dessert trolley',t:'Each fruit as the pudding it was born to be. Named after your charm.',c:['Sugared gumdrop','Iced doughnut','Wobbly jelly and cream','Lemon meringue tart','Candied, dipped in chocolate','Toffee apple with nuts','Crème brûlée, burnt out','Upside-down cake','Ice cream, raspberry sauce, wafer','Melon pan, the scored bun','Ice cream bombe']},
  {k:'tide',n:'Low Tide',d:'The rock pool',t:'Sea creatures that already had these faces. Several of them live in Australian water.',c:['Waratah anemone','Nudibranch','Octopus','Pufferfish, puffed','Clownfish','Crab','Blobfish','Pineapplefish','Jellyfish','Green turtle','Parrotfish']},
  {k:'rogues',n:'Rogues’ Gallery',d:'Dressed up as your bosses',t:'The fruit playing the bosses, one each, picked to suit their faces.',c:['The Thief','The Glutton','The Storm','The Clock','The Gambler','The Reaper','The Auditor','The Quarry’s foreman','The Orchard Queen','The Miser','The Melon Queen']}
@@ -93,7 +95,7 @@ const el=(t,p,txt)=>{const e=document.createElement(t);if(txt!=null)e.textConten
 /* true size: the radius the game gives each fruit in a jar 376 px wide, as on a 412 px phone (a tenth smaller on a wide screen, so the whole row fits) */
 const row=(p,name,im)=>{const d=el('div',p);el('b',d,name);for(let l=0;l<11;l++){const c=cut(im,l,2*RAD[l]*(innerWidth<760?376:340)*FIT[l]);c.setAttribute('aria-hidden','true');d.append(c);}};
 (async()=>{
- const[jar,...ims]=await Promise.all([load('jar.png'),load('../../fruits.png'),...SK.slice(1).map(s=>load('fruits-'+s.k+'.png')),load('fruits-melon.png')]),mel=ims.pop(),B=ims.map(big);
+ const[jar,...ims]=await Promise.all([load('jar.png'),load('../../fruits.png'),...SK.slice(1).map(s=>load('fruits-'+s.k+'.png')),load('fruits-melon.png')]),mel=ims.pop(),old=ims[0];ims[0]=mel;const B=ims.map(big); /* the new Watermelon is the original now, so every comparison uses it */
  const show=i=>{const c=$('jar').getContext('2d');c.setTransform(2,0,0,2,0,0);c.imageSmoothingEnabled=false;c.drawImage(jar,0,0,412,640);for(const[l,x,y,r,a]of PILE){const q=r*FIT[l];c.save();c.translate(x,y);c.rotate(a);c.drawImage(B[i][l],-q,-q,q*2,q*2);c.restore();}
   [...$('pick').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));};
  SK.forEach((s,i)=>{const b=el('button',$('pick'));b.id='pick-'+(s.k||'fresh');b.append(cut(ims[i],5,46));const t=el('span',b);el('h3',t,s.n);el('span',t,s.d).className='mut';b.onclick=()=>show(i);});
@@ -101,8 +103,9 @@ const row=(p,name,im)=>{const d=el('div',p);el('b',d,name);for(let l=0;l<11;l++)
  SK.slice(1).forEach((s,i)=>{const e=el('section',$('sets'));e.id=s.k;el('h2',e,s.n);el('p',e,s.t);
   el('p',e,'Swipe the rows to see the bigger fruit.').className='hint';const r=el('div',e);r.className='rows';r.tabIndex=0;r.setAttribute('role','region');r.setAttribute('aria-label',s.n+' beside your originals at game size');row(r,'Yours',ims[0]);row(r,s.n,ims[i+1]);
   const g=el('div',e);g.className='big';for(let l=0;l<11;l++){const f=el('figure',g),p=el('div',f);p.className='pic';p.append(cut(ims[i+1],l,0),cut(ims[0],l,34,'was'));const c=el('figcaption',f,FN[l]);el('span',c,s.c[l]);}});
- $('m0').getContext('2d').drawImage(ims[0],off(10),0,60,60,0,0,60,60);$('m1').getContext('2d').drawImage(mel,off(10),0,60,60,0,0,60,60);
- row($('mrow'),'Yours',ims[0]);row($('mrow'),'New',mel);
+ $('m0').getContext('2d').drawImage(old,off(10),0,60,60,0,0,60,60);$('m1').getContext('2d').drawImage(mel,off(10),0,60,60,0,0,60,60);
+ row($('mrow'),'Before',old);row($('mrow'),'New',mel);
+ SK.forEach((s,i)=>{const f=el('figure',$('five')),p=el('div',f);p.className='pic';p.append(cut(ims[i],10,0));el('figcaption',f,i?s.n:'The new original');});
 })().catch(e=>{el('p',document.querySelector('main'),'The pictures did not load. Reload the page to try again.');});
 }
 </script>

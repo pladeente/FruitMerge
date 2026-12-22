@@ -1,5 +1,6 @@
 """Fresh Cut: every fruit sliced open, its face made of what is inside it"""
 from kit import *
+from melon import tongue,shut,freck,mouth,grin,stalk
 def base(l,skin,skd,skl,pith,ramp,sw=1.6,pw=1,off=.35,L=(-.5,-.62,.6),t=(.86,.5,.16)):
     s=S(l);s.put(s.n,skin);c=s.c-off
     for q in s.n:
@@ -188,24 +189,19 @@ def rock():
     for x,y in((9,13),(40,37)):
         s.put(ell(x,y,3.4),'#ffd59b');s.put(ell(x,y,2.9),'#d9702f');s.put(ell(x,y,2.3),K);s.st(x,y-2,'w./.w',{'w':'#ffffff'})
     s.out(K);return s.img()
-def melon():
-    s=S(10);c=30
+def melon(): # the new Watermelon's face, in the flesh
+    s=S(10);c=30;K='#2a1020'
     # rind: light and dark bands seen edge on, then the white, then the red
     for q in s.n:
         a=math.degrees(math.atan2(q[1]+.5-c,q[0]+.5-c));k=(a+math.hypot(q[0]-c,q[1]-c)*1.2)%30
         s.p[q]='#1a5418' if k<13 else '#38b000' if q[0]+q[1]<66 else '#358f0d'
     s.put(ell(29.6,29.6,26),'#a8dd7c');s.put(ell(29.6,29.6,25),'#eefbd8');s.dith(ell(29.6,29.6,25)-ell(29.6,29.6,24.2),'#d3f0b4')
     f=ell(29.6,29.6,24);s.put(f,'#ffb0b4');f=ell(29.6,29.6,23.2);s.ball(f,['#ff8088','#f9545f','#e63946','#c02a3c'],t=(.9,.5,.1),dw=.06)
-    # seeds, a ring of drops all pointing in, two of them beauty spots
-    for a,r in((-148,20.4),(-122,20),(-96,18.6),(-70,20.4),(-42,21.4),(-14,20.4),(10,20.6),(146,20.4),(170,19.4)):
-        t=math.radians(a);x,y=29.6+math.cos(t)*r,29.6+math.sin(t)*r;e=ell(x,y,2,1.3,a)|ell(x-math.cos(t)*1.4,y-math.sin(t)*1.4,1.1,.8,a);s.put(e,'#2a1020');s.put({min(e,key=lambda q:q[0]+q[1])},'#8a5a68')
-    K='#2a1020'
-    for x,y,w in((9.5,22.6,12),(32,18.6,14)):lid(s,x,y,w,['#a8dd7c','#5fc22e','#358f0d'],K,'#a8203a')
-    # the big painted smile
-    up=bz((17,36.6),(22,37.4),(27,34),(30,36.6))+bz((30,36.6),(34,32),(41,33),(48,33));dn=bz((48,33),(46,45),(34,50),(26,48))+bz((26,48),(20,46.4),(18,42),(17,36.6))
-    M=poly(up+dn);s.put(grow(M),K);s.put(M,'#9c1230')
-    t2=poly(bz((19.6,39),(26,39.4),(30,39),(45.4,35.4))+bz((45.4,35.4),(43,43),(34,46.4),(27,45.4))+bz((27,45.4),(22,44),(19.6,39)));s.put(t2,'#ffffff')
-    s.put({q for q in t2 if q[1]>42+(-(q[0]-32)*.12)},'#d9d9e6');s.put({q for q in t2 if (q[0]-20)%5==0 and q[1]<47},'#b9b6c9')
-    s.put({q for q in shrink(M)-grow(t2) if q[1]<38 and q[0]<40},'#d0284a');s.st(26,47,'pppp',{'p':'#ff8fab'});s.st(22,38,'pp',{'p':'#ff8fab'})
-    s.out('#1d471f','#2f4e26','#0e2e0d');return s.img()
+    # seeds, a ring of drops all pointing in, clear of the face
+    for a,r in((-128,19.6),(-108,18),(-90,14),(-53,20.6),(157,20.8),(134,21.4),(112,21.6),(68,21.6),(46,21.4),(22,21)):
+        t=math.radians(a);x,y=29.6+math.cos(t)*r,29.6+math.sin(t)*r;e=ell(x,y,2,1.3,a)|ell(x-math.cos(t)*1.4,y-math.sin(t)*1.4,1.1,.8,a);s.put(e,K);s.put({min(e,key=lambda q:q[0]+q[1])},'#8a5a68')
+    shut(s,12.6,28.4,11.2,5.2,-1,K,'#c5f2a0');shut(s,35,25.4,12,5.6,1,K,'#c5f2a0')
+    m=mouth(s,grin(-.6,0),(22,41),K);s.put(grow(m)-m,'#a8203a')
+    freck(s,((10,33),(13,35),(49,31),(51,34)),K)
+    s.out('#1d471f','#2f4e26','#0e2e0d');stalk(s);return s.img()
 F={0:cherry,1:straw,2:grape,3:lemon,4:orange,5:apple,6:pear,7:pine,8:peach,9:rock,10:melon}

@@ -1,5 +1,6 @@
 """Low Tide: the rock pool. Every fruit is the sea creature with its colours and its face"""
 from kit import *
+from melon import tongue,shut,freck,mouth,grin,stalk
 W='#ffffff'
 def cherry(): # a waratah anemone
     return raw(0,"""
@@ -169,37 +170,29 @@ def rock(): # a green turtle, tucked in
     for x,y in((9.5,13.5),(40.5,37.5)):
         s.put(ell(x,y,4.4),'#8fb873');s.put(ell(x,y,3.6),'#eefbd8');s.put(ell(x,y,2.8),'#38352f');s.st(int(x)-0,int(y)-2,'ww/.w',{'w':W})
     s.out(K);return s.img()
-def melon(): # a parrotfish in full lipstick
+def melon(): # a parrotfish with the new Watermelon's face
     s=S(10);c=30;K='#0e3b34'
     s.ball(s.n,['#9cf0a0','#43d08a','#1fae7a','#148066'],t=(.93,.54,.12),dw=.06)
-    # rows of big scales, every other row in the rind's dark green
+    # rows of big scales; the dark ones make the rind's stripes and leave the face clear
+    face=ell(30.6,33,21.6,16.4,-6)
     for j in range(12):
         y=j*5.2+2
         for i in range(-1,10):
             x=i*7+(3.5 if j%2 else 0)+1
-            if s.d(x,y)>31:continue
-            a=ell(x,y,3.9,4.4)&{q for q in s.n if q[1]+.5>y-1}
-            dk=(int((x+2.4*math.sin(y*.3))/9))%2==0
+            if s.d(x,y)>31 or (int(x),int(y)) in face:continue
+            a=ell(x,y,3.9,4.4)&{q for q in s.n if q[1]+.5>y-1 and q not in face};dk=(int((x+2.4*math.sin(y*.3))/9))%2==0
             for q in a:
                 v=(q[0]+.5-30)*-.5+(q[1]+.5-30)*-.62
                 if dk:s.p[q]='#2f9a3a' if v>8 else '#1f7f34' if v>-9 else '#17602e'
             ar=a-{(x2,y2-1) for x2,y2 in a};s.put(ar,'#0f6a4c' if not dk else '#114a26')
-    # rosy face markings round the eyes and off the lips
-    for p in(((4,26),(12,16),(23,17),(27,26)),((31,22),(36,11.6),(48,12),(55,21)),((6,34),(10,33),(14,37))):
-        a=taper(bz(*p),1.4,1.4,2.6)&s.n;s.put(grow(a),'#0f6a4c');s.put(a,'#ff9d6b');s.put({q for q in a if (q[0],q[1]-1) not in a},'#ffd0a0')
-    fa=ell(17,27,9.5,7.4)|ell(40.6,24.4,10.4,7.6);
-    lid(s,10,27,12.6,['#ffd9f0','#ff8fd0','#c94fb0'],K,'#0f6a4c');lid(s,33,24,14,['#ffd9f0','#ff8fd0','#c94fb0'],K,'#0f6a4c')
-    # lips and the beak of teeth
-    up=bz((14.6,38),(21,38.4),(27,34.4),(30.4,37))+bz((30.4,37),(35,32.6),(42,33.6),(48,33.6));dn=bz((48,33.6),(46,47),(34,52),(26,50))+bz((26,50),(18,48),(15.4,43),(14.6,38))
-    M=poly(up+dn);s.put(grow(M),K);s.ball(M,['#ff9ac0','#ff4f8b','#c9246a'],t=(.72,.42),dw=.06)
-    t2=poly(bz((18,40.4),(25,41),(30,40),(45,36.4))+bz((45,36.4),(42.6,45),(34,48),(27,47.4))+bz((27,47.4),(21,46),(18,40.4)));s.put(grow(t2)&M,'#6a1240');s.put(t2,'#f3fffb')
-    md=line(bz((18,43),(28,44.6),(45,39.6)));s.put(md&t2,'#6a1240')
-    s.put({q for q in t2 if (q[0]-21)%6==0 and q not in md},'#a8d4cc');s.put({(x,y-1) for x,y in dn and [q for q in t2 if (q[0],q[1]+1) not in t2]}&t2,'#cfe9e2')
+    shut(s,11.4,29,11.4,5.2,-1,K,'#ff9d6b');shut(s,36,26,12.4,5.6,1,K,'#ff9d6b')
+    mouth(s,grin(0,1),(23,42),K);freck(s,((14,36),(11,34),(49,33),(47,36)))
     # side fins and the fin along its back
     for f in(1,-1):
         X=lambda v:v if f>0 else 60-v
-        a=poly([(X(1),36),(X(9),40),(X(12),46),(X(9),52),(X(4),46)])&s.n;s.put(grow(a),K);s.put(a,'#ff9d6b')
-        for p in(((2,37.6),(10.6,45)),((2.4,40.6),(10,48)),((4,45),(9,51))):s.put(line([(X(p[0][0]),p[0][1]),(X(p[1][0]),p[1][1])])&a,'#ff4f8b')
+        a=poly([(X(1),37),(X(8.6),40.6),(X(11.6),46.4),(X(9),52),(X(4),46)])&s.n;s.put(grow(a),K);s.put(a,'#ff9d6b')
+        for p in(((2,38.4),(10.2,45.4)),((2.4,41.2),(9.6,48.4)),((4,45.2),(8.8,51))):s.put(line([(X(p[0][0]),p[0][1]),(X(p[1][0]),p[1][1])])&a,'#ff4f8b')
+        s.put({q for q in a if (q[0],q[1]-1) not in a},'#ffd0a0')
     d={q for q in s.n if q[1]<6.6+1.2*math.sin(q[0]*1.3) and 14<q[0]<46};s.put(grow(d),K);s.put(d,'#ff9d6b');s.put({q for q in d if q[0]%4==0},'#ff4f8b');s.put({q for q in d if q[1]<3},'#ffd0a0')
     s.out(K,'#1c5a4a','#082a26');return s.img()
 F={0:cherry,1:straw,2:grape,3:lemon,4:orange,5:apple,6:pear,7:pine,8:peach,9:rock,10:melon}
