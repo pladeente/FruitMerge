@@ -365,7 +365,7 @@ FXS.B_lodes={
   /* the crane's electromagnet on its chain: it takes the colour of his trick and swings */
   {const ax=fq(g.W*.1+27*P,P),ay=rim-58*P,L=14,a=s.crane.a,B=(i,j,w,h,col)=>{c.fillStyle=col;c.fillRect(ax+i*P,ay+j*P,w*P,h*P);};let ex=0;for(let j=0;j<L;j++){ex=Math.round(Math.sin(a)*j);B(ex,j,1,1,j%2?'#9a94ac':'#544c62');}
    const on=s.pol||(s.pinT!=null?2:0)||(s.warnT!=null?(s.wmv==='mag'?1:s.wmv==='rep'?-1:2):0),q=on===1?['#ffb0b0','#e63946','#a02030']:on===-1?['#d6e0ff','#4c6ef5','#2b3fb0']:on===2?['#fff6c0','#ffd43b','#d08a18']:['#a8a0b8','#6e6680','#4a4258'],fl=on&&Math.floor(t*10)%2;
-   B(ex-3,L-1,7,1,'#1f1428');B(ex-2,L,5,1,'#9a94ac');B(ex-7,L+1,15,6,'#1f1428');B(ex-6,L+2,13,1,q[0]);B(ex-6,L+3,13,2,q[1]);B(ex-6,L+5,13,1,q[2]);B(ex-4,L+3,2,2,'#1f1428');B(ex+3,L+3,2,2,'#1f1428');
+   B(ex-3,L-1,7,1,'#1f1428');B(ex-2,L,5,1,'#9a94ac');B(ex-7,L+1,15,6,'#1f1428');B(ex-6,L+2,13,1,q[0]);B(ex-6,L+3,13,2,q[1]);B(ex-6,L+5,13,1,q[2]);const nl=on||s.dnt!=null?'#1f1428':['#ff5a5a','#6f8cff','#ffd43b'][s.l.nx||0];B(ex-4,L+3,3,2,'#1f1428');B(ex+2,L+3,3,2,'#1f1428');if(!on){B(ex-4,L+3,2,2,nl);B(ex+3,L+3,2,2,nl);} /* at rest its two lamps show the next trick: red Clump, blue Flip, yellow Slam */
    if(on)for(let i=-6;i<=6;i+=3){const d=fl?1:0;B(ex+i,L+8+d,1,2,q[0]);B(ex+i,L+11+d,1,1,q[1]);}}
   F.sign(c,g,s);F.car(c,g,s,t);
   /* loose junk on the ground: a can, a nut, a spanner, a spring. It slides with his tricks */
@@ -411,9 +411,9 @@ FXS.B_lodes={
   if(!(dead&&s.dnt>2.6)){const pz=F.now(s),m=F.pose(pz.o,pz.dir);F.blit(c,g,'imp',m,s.x,s.y-s.h+(s.land>0?P:0));}
   c.restore();},
  /* his words float up over everything, HUD included */
- top(c,g,s,t){if(!s.l)return;const P=fxBP(g),rim=fxRim(g);for(const q of s.tx){const u=q.t/1.1,sz=Math.round((18+6*(q.big-1)*2)*(g.K||1)*(u<.12?.6+u/.12*.4:1)),up=s.warnT!=null||s.magT!=null||s.repT!=null||s.zapT!=null,y0=rim-s.h-(up?60:49)*P,yt=(g.sw?g.sw(0,86)[1]:86)+30,sd=y0<yt-6*P,wd=q.s.length*sz*.31,sl=s.x-(g.sw?g.sw(0,0)[0]:0)>(g.sw?g.sw(g.W,0)[0]:g.W)-s.x?-1:1, /* no room over his head on a short screen: the words go beside him, on the roomier side */
+ top(c,g,s,t){if(!s.l)return;const P=fxBP(g),rim=fxRim(g);for(const q of s.tx){const u=q.t/1.1,sz=Math.round((18+6*(q.big-1)*2)*(g.K||1)*(u<.12?.6+u/.12*.4:1)),up=s.warnT!=null||s.magT!=null||s.repT!=null||s.zapT!=null,y0=rim-s.h-(up?60:49)*P,yt=(g.sw?g.sw(0,86)[1]:86)+30,sd=y0<yt-6*P,wd=q.s.length*sz*.31,sl=s.x-22*P-2*wd>(g.sw?g.sw(0,0)[0]:0)?-1:1, /* no room over his head on a short screen: the words go beside him, on the left against the sky (Old Rusty has the right) unless he is too near the edge */
    x=q.x!=null?q.x:sd?s.x+sl*(22*P+wd):cl(s.x+q.dx,g.L+50,g.R-50),y=(q.y!=null?q.y:sd?Math.max(yt,rim-s.h-34*P):y0)-u*16;
-   c.globalAlpha=s.p*Math.min(1,(1-u)*3);T(c,q.s,x+2,y+2,sz,'#1a1420','center',FD);T(c,q.s,x,y,sz,q.col,'center',FD);}c.globalAlpha=1;}
+   c.globalAlpha=s.p*Math.min(1,(1-u)*3);for(const[i,j]of[[-2,0],[2,0],[0,-2],[0,2],[2,2]])T(c,q.s,x+i,y+j,sz,'#1a1420','center',FD);T(c,q.s,x,y,sz,q.col,'center',FD);}c.globalAlpha=1;}
 };
 })();
 /* ---------- The Lodestone's map (art/maps/lode-map.js, 18 Dec 2026): a scrapyard at dusk. A tangerine sky over a skyline of crushed-car stacks, chain-link fencing with barbed wire, junk heaps of tyres, fridges and pipes, a yard crane whose electromagnet swings on its cable, Old Rusty the junk car watching you with its headlight eyes, oil drums, a NO MAGNETS sign swinging on one nail, and a dog kennel.
