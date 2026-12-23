@@ -26,7 +26,7 @@ Done 23 Dec 2026, waiting on `claude/lucid-galileo-ck9v6n`. Full description: `B
 - No page errors: at 412 and 360 px, a 7 charm build, with each of the other 30 bosses' rules on top (phase 1), the Clockwork Jar, Slingshot throws, all 24 drops taken, the map's Start jar, the Almanac, the preview card.
 
 - High Shot: never taken in the sky, 15 of 15 marked ones taken on the way down. His swim decides when it comes down: into the swim it is taken, after he has gone it gets away (fixed 23 Dec, it used to go by when it was thrown).
-- Long Arm: marked fruit are taken in 0.08 s or less after the drop, down to the pile, except where the fruit is dropped touching its match: it merges first (11 of 35 in the test, placed next to matches often). A way round him, left in.
+- Long Arm: marked fruit are taken in 0.08 s or less after the drop, down to the pile, except where the fruit is dropped touching its match: it merges first (11 of 35 in the test, placed next to matches often). The user, 23 Dec: Long Arm is an escape, keep it.
 - Rocks (with The Quarry's rule): 0 of 33 taken, 9 of them during a swim, in both phases. All 111 fruit beside them were taken when marked.
 
 ## Not tested
