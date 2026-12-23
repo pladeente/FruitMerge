@@ -254,7 +254,7 @@ FXS.B_helix={
   if(L.b){const x=I[0][0],fy=F.fy||120;return[I[0],I[1],I[2],[x,fy-2],[x+sx*.2,fy-2.6],[x,fy-3],[x-sx*.2,fy-3.3],[x,fy-3.6],[x,fy-3.8]];}
   const x=I[4][0];return[I[0],I[1],I[2],I[3],I[4],[x-sx*.3,5],[x-sx*.5,9],[x-sx*.9,12],[x-sx*1.3,14]];},
  tick(s,g,dt,A){bossT(s,dt);const l=s.l,F=FXS.B_helix,Y=F.lay2(g),{Q,x0,rim}=Y,K=g.K||1,dead=s.dnt!=null,p2=s.p2t!=null,a=s.age;F.fy=Math.round((g.bot-rim)/Q);
-  if(a<=dt*1.01||s.rt==null){Object.assign(s,{lf:0,lfS:0,tw:0,twq:0,sink:110,dna:0,rq:-1,gulp:0,hgT:null,stn:0,bl:0,wilt:0,aut:0,fall:0,unzip:0,
+  if(a<=dt*1.01||s.rt==null){Object.assign(s,{lf:0,lfS:0,tw:0,twq:0,sink:110,dna:0,rq:-1,gulp:0,stn:0,bl:0,wilt:0,aut:0,fall:0,unzip:0,
     rt:[0,1,2,3,4,5,6,7].map(k=>({g:0,e:0,cg:0,th:0,tg:null,lim:0,stn:0,wit:0,on:k<2,sh:0,jab:null,trn:0,ice:0})),hurt:0,wn:0,ov:null,mo:[],pu:[],ab:[],pt:[],said:{},sd:null,rS:[]});}
   /* ---- the intro: the dead willow pushes up from behind the jar, its DNA branches unfurl, its roots slither over the rim ---- */
   if(!dead){s.sink=a<1.5?Math.round((1-sm((a-.15)/1.35))*110):0;s.dna=cl((a-1.3)/.9,0,1);
@@ -266,7 +266,7 @@ FXS.B_helix={
   s.wilt=ez(s.wilt,(l.sv||s.hurt>0)&&!dead&&!won?1:0,s.hurt>0?4:1.2,dt);
   /* the DNA turns once she lives: still while dead, faster in flower, faster still in phase 2, winding down when beaten */
   const tws=dead?Math.max(0,1-s.dnt/1.6)*.8:s.lf*1.1+(p2?.9:0)+(won?2.2:0);s.tw+=dt*tws;
-  if(s.gulp>0)s.gulp-=dt;if(s.hgT!=null){s.hgT+=dt;if(s.hgT>1.1)s.hgT=null;}
+  if(s.gulp>0)s.gulp-=dt;
   /* ---- the roots ---- */
   const nr=dead||won?8:Math.min(8,l.nr||2),stun=!!l.st&&!dead;if(!p2)s.nrP=nr;
   for(let k=0;k<8;k++){const R=s.rt[k];if(k<nr&&(!p2||s.p2t>1.3||k<(s.nrP||2)))R.on=true;if(!R.on)continue;
@@ -426,7 +426,7 @@ FXS.B_helix={
   if(n==='hnew'){for(const f of o.f||[]){s.ab.push({k:f[3],u:1,r:f[2],l:f[4]});const R=s.rt[f[3]];if(R&&R.tg){R.hold=1.1;R.trn=0;}}}}
 };
 if(FXS.B_queen&&FXS.B_queen.EVS)FXS.B_queen.EVS.push('hgrab','hnew');
-if(typeof OVY!=='undefined')OVY.helix=92; /* the map row the game over picture starts at */
+if(typeof OVY!=='undefined')OVY.helix=26; /* the map row the game over picture starts at */
 if(typeof SFX!=='undefined')Object.assign(SFX,{
  hxgrab(){tone(120,.34,{type:'sawtooth',vol:.07,slide:.62});tone(178,.22,{type:'triangle',vol:.09,at:.05,slide:.7});[0,.07,.13,.2].forEach((t,i)=>noise(.035,{vol:.09-i*.015,type:'bandpass',f:900-i*140,q:5,at:t}));}, /* old wood creaking as a root closes */
  hxdrink(n){for(let i=0;i<Math.min(4,n||1);i++){tone(150+i*34,.16,{vol:.17,slide:2.1,at:i*.13});noise(.05,{vol:.05,type:'bandpass',f:500+i*120,q:4,at:i*.13+.1});}}, /* a gulp for each root that drinks, rising */
