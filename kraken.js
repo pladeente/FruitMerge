@@ -131,8 +131,8 @@ const KRK={grid,clear,box,head,samples,arm,outline,paint,tone,SETS,ORDER,IRIS,by
 if(typeof module!=='undefined')module.exports=KRK;root.KRK=KRK;
 })(typeof window!=='undefined'?window:globalThis);
 
-/* Overripe boss scene: The Kraken. NOT wired into the game yet: see kraken-notes.md for the engine, core.js and rogue.js parts.
-   Load after fx.js and art/bosses/kraken.js. It adds the arena (ARENA.B_kraken), the scene (FXS.B_kraken) and FXBD.kraken (3.2 s defeat).
+/* Overripe boss scene: The Kraken. Loads after fx.js (and mapset.js). It adds the arena (ARENA.B_kraken), the scene (FXS.B_kraken),
+   FXBD.kraken (2.9 s defeat), its map (MPF.kraken) and its sounds. The rule is in engine.js (kkTick and the lines round it).
    Who it is: an ancient, curious menace from the trench. It does not shout or laugh. It watches. It leans toward every fruit you hold,
    its slit pupils follow it, its skin ripples through red, purple, sea green and sand while it thinks. When a shifting fruit locks in a size
    you did not want, its skin flares and its eyes narrow, pleased. When you land a big merge it flinches pale for a moment, like a
@@ -144,6 +144,7 @@ if(typeof module!=='undefined')module.exports=KRK;root.KRK=KRK;
    Live state (engine fxLv): B_kraken:{p,ph,done,on,hx,hy,hr,sf,hs}
      hx,hy,hr  the held fruit (its eyes and lean follow it)
      sf        [x,y,r] of the shifting fruit while it falls (tinted in its colour), or null
+     tp        bit 1 left, bit 2 right: a size 1 or 2 fruit is in that bottom corner
      hs        1 when the held fruit is shifting too (phase 2)
    Events: fx.ev('kshift',{x,y}) a shifting fruit is handed out; fx.ev('klock',{x,y,l}) it touched something and kept size l;
      fx.ev('kbig',{x,y}) a merge of size 6 or more.
@@ -175,8 +176,8 @@ const INKC=[[10,6,18],[26,16,46],[48,30,84],[84,58,132]];
 let SPC2=null;const SPs=()=>SPC2||(SPC2={ao:spr(ANGS.open,ANGP,'#140e1c'),as:spr(ANGS.shut,ANGP,'#140e1c'),f0:spr(FSH[0],FSHP),f1:spr(FSH[1],FSHP),co:spr(CORAL,CORP,'#4a1024'),tu:spr(TUB,TUBP,'#1e0c34'),an:spr(ANCH,ANCP,'#1e2630'),s1:spr(SHL1,SHLP,'#6a3a3a'),s2:spr(SHL2,SHLP,'#6a3a3a'),st:spr(STAR,STAP,'#5a2408')});
 FXS.B_kraken={
  /* the frame, in world units for its settled zoom (so it never moves while the zoom eases in), like the Orchard Queen's */
- lay(g){const Q=fxBP(g),W=g.W,H=g.H,l0=g.l0!=null?g.l0:g.top,sk=(typeof BSKYB!=='undefined'&&BSKYB.kraken)||1.1,
-   z=Math.min(g.z0||(typeof ZBS!=='undefined'?ZBS:1),H/(sk*W+H-l0)),sl=W/2-(W/2)/z,sr=W/2+(W/2)/z,st=H-H/z,hb=H+(60-H)/z,
+ lay(g){const W=g.W,H=g.H,l0=g.l0!=null?g.l0:g.top,sk=(typeof BSKYB!=='undefined'&&BSKYB.kraken)||1.1,
+   z=Math.min(g.z0||(typeof ZBS!=='undefined'?ZBS:1),H/(sk*W+H-l0)),sl=W/2-(W/2)/z,sr=W/2+(W/2)/z,st=H-H/z,hb=H+(60-H)/z,Q=Math.min(fxBP(g),Math.floor((fxRim(g)-hb)/83*10)/10), /* its own cell: a touch smaller on the short, narrow phones where its crown would go under the score bar */
    x0=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q),fy=fq(rim-24*Q,Q),ox=fq(sl-8*Q,Q),oy=fq(st,Q),gw=Math.ceil((sr-sl+16*Q)/Q),gh=Math.ceil((g.bot+24*Q-oy)/Q);
   return{Q,z,sl,sr,st,hb,x0,rim,fy,ox,oy,gw,gh,k:W+'x'+H+':'+Q+':'+Math.round(sl)};},
  /* one cell grid, ImageData and canvas per layer and size */
@@ -194,18 +195,20 @@ FXS.B_kraken={
     {k:'wrap',pts:wrap,r0:7,r1:1.4,p:sx<0?3:4,amp:1.6,w:[0,.2,.45,.55,.6,.4,.15,.5,1],ph:sx*.7,fr:5.25},
     {k:'grip',pts:grip,r0:4.4,r1:1,p:sx<0?5:6,amp:1.4,w:[0,.3,.5,.2,.15,.5,1],ph:sx*2.1+1,fr:3.1},
     {k:'curl',pts:curl,r0:3,r1:.9,p:sx<0?11:12,amp:1.2,w:[0,.4,.8,1],ph:sx*.9+2,fr:99}];
-   for(const a of A){a.sx=sx;const n=a.pts.length,sp=p2?1.6:1;
+   for(const a of A){a.sx=sx;const n=a.pts.length,sp=p2?1.6:1,a0=a.pts;
     a.pts=a.pts.map((q,k)=>{let[x,y]=q;const w=a.w[k]*Q;
      /* the sway: every point drifts on its own slow beat, more toward the tip */
      x+=Math.sin(t*.9*sp+k*.75+a.ph)*a.amp*w;y+=Math.cos(t*.7*sp+k*.9+a.ph)*a.amp*w*.6;
      /* the squeeze (phase 2): the wraps pull in tight against the glass */
      if(a.k==='wrap'&&k>=3&&k<=7)x+=iw*(1.6*sq)*Q;
+     /* a Cherry or Strawberry in the corner: the tip slides flat under the jar so it never hides one */
+     if(a.k==='wrap'&&k>=6){const u=sm(s['tp'+(sx<0?0:1)]||0);x+=(wl+iw*[7,17,27][k-6]*Q-x)*u;y+=(g.bot+[4.5,9,11][k-6]*Q-y)*u;}
      /* a flinch (big merge): every arm jerks back out */
      if(k>0)x+=sx*fl*3*Q*a.w[k];
      /* the tap: the gripper nearer the shifting fruit lifts its tip toward it */
-     if(a.k==='grip'&&s.shT!=null&&s.shS===sx&&k>=4){const u=Math.sin(Math.PI*cl(s.shT/.7,0,1)),tx=s.shX,ty=s.shY;x+=(tx-x)*u*.5*(k-3)/3;y+=(ty-y)*u*.5*(k-3)/3;}
-     /* the taste: now and then a sky arm reaches toward the fruit you hold */
-     if(a.k==='sky'&&s.tsT!=null&&s.tsS===sx&&k>=3){const u=Math.sin(Math.PI*cl(s.tsT/1.6,0,1)),tx=sx<0?Math.min(s.tgx,x0-14*Q):Math.max(s.tgx,x0+14*Q),ty=s.tgy-s.tgr-4*Q;x+=(tx-x)*u*.55*(k-2)/4;y+=(ty-y)*u*.55*(k-2)/4;}
+     if(a.k==='grip'&&s.shT!=null&&s.shS===sx&&k>=4){const u=sm(Math.min(cl(s.shT/.18,0,1),cl((.7-s.shT)/.25,0,1))),b=a0[3],vx=s.shX-b[0],vy=s.shY-b[1],d=Math.hypot(vx,vy)||1,L=cl(d-6*Q,9*Q,24*Q),z=(k-3)/3,tx=b[0]+vx/d*L*z,ty=b[1]+vy/d*L*z-Math.sin(Math.PI*z)*3.5*Q;x+=(tx-x)*u;y+=(ty-y)*u;} /* it uncurls into a straight reach */
+     /* the taste: now and then a sky arm leans in over the fruit you hold */
+     if(a.k==='sky'&&s.tsT!=null&&s.tsS===sx&&k>=4){const u=sm(Math.min(cl(s.tsT/.45,0,1),cl((1.6-s.tsT)/.5,0,1)));x+=iw*[2,8,15][k-4]*Q*u;y+=[1,2.5,6][k-4]*Q*u;} /* the tip unrolls inward and points down at it */
      /* defeat: the arms let go and slide away, down and out, their roots sinking with the head */
      if(dead&&k<=1)y+=(s.snk||0)*Q*(k?.6:1);
      if(dead&&k>0){const u=sm((dn-.5-(a.k==='grip'?0:a.k==='wrap'?.12:.22))/1.2);const w2=a.k==='wrap'?1:a.w[k];y+=u*u*(a.k==='wrap'?120:70)*Q*w2*(a.k==='curl'?.4:1);x+=sx*u*(a.k==='wrap'?9:14)*Q*w2;}
@@ -261,6 +264,7 @@ FXS.B_kraken={
   if(s.shT!=null){s.shT+=dt;if(s.shT>.7)s.shT=null;}
   if(s.plT!=null){s.plT+=dt;if(s.plT>1.2)s.plT=null;}
   if(s.stT!=null){s.stT+=dt;if(s.stT>.8)s.stT=null;}
+  for(const k of[0,1])s['tp'+k]=ez(s['tp'+k]||0,l&&l.tp>>k&1?1:0,6,dt);
   if(s.tsT!=null){s.tsT+=dt;if(s.tsT>1.6)s.tsT=null;}
   if(!dead&&a>3){s.bt-=dt;if(s.bt<0&&s.blk<=0){s.blk=.14;s.bt=2.6+Math.random()*3.4;}s.ts-=dt;if(s.ts<0&&s.tsT==null&&s.stT==null){s.tsT=0;s.tsS=hx<x0?-1:1;s.ts=5+Math.random()*4;}
    s.bb-=dt;if(s.bb<0){s.bb=(p2?.9:2.2)+Math.random()*1.5;for(let k=0;k<3;k++)F.bubble(s,x0+(Math.random()-.5)*18*Q,fy-38*Q,.6+Math.random()*.6);}}
@@ -357,9 +361,9 @@ FXS.B_kraken={
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){let m=0,lt=0;for(const o of P){const dx=(i+a-o.x)/o.r,dy=(j+b-o.y)/o.r,d=dx*dx+dy*dy;if(d<1){const v=1-d;if(v>m){m=v;lt=-(dx*.6+dy*.8);}}}
    if(m<=.04)continue;const n=by(i+a,j+b);if(m<.16&&n>m*6||n<th*1.15-(m-.4)*.5)continue;const k=lt*(1-m*.55)+(n-.5)*.22,C3=INKC[k>.58?3:k>.3?2:k>-.05?1:0],q=(j*w+i)*4;D[q]=C3[0];D[q+1]=C3[1];D[q+2]=C3[2];D[q+3]=255;}
   yd.ix.clearRect(0,0,yd.cw,yd.ch);yd.ix.putImageData(im,a,b);c.save();c.globalAlpha=1;c.drawImage(yd.ik,a,b,w,h,yd.ox+a*Q,yd.oy+b*Q,w*Q,h*Q);c.restore();},
- tint(c,x,y,r,cyc,t,Q){const col=KRK.tone(cyc,3),dk=KRK.tone(cyc,1);c.save();c.globalAlpha*=.42;c.fillStyle=col;for(let j=-r;j<=r;j+=Q){const hw=Math.sqrt(Math.max(0,r*r-j*j));c.fillRect(fq(x-hw,Q),fq(y+j,Q),fq(hw*2,Q)||Q,Q);}c.restore();
+ tint(c,x,y,r,cyc,t,Q){const col=KRK.tone(cyc,3),dk=KRK.tone(cyc,1);c.save();c.globalAlpha*=.26;c.fillStyle=col;for(let j=-r;j<=r;j+=Q){const hw=Math.sqrt(Math.max(0,r*r-j*j));c.fillRect(fq(x-hw,Q),fq(y+j,Q),fq(hw*2,Q)||Q,Q);}c.restore();
   c.fillStyle=dk;for(let k=0;k<8;k++){const an=t*2.2+k*Math.PI/4,R=r+Q*1.5;c.fillRect(fq(x+Math.cos(an)*R,Q),fq(y+Math.sin(an)*R,Q),Q,Q);}},
- top(c,g,s,t){if(!s.l)return;const l=s.l,Q=fxBP(g);if(l.hs&&s.dnt==null&&l.hx!=null)FXS.B_kraken.tint(c,l.hx,l.hy,l.hr,s.age/2.4+4,s.age,Q);},
+ top(c,g,s,t){if(!s.l)return;const l=s.l,Q=FXS.B_kraken.lay(g).Q;if(l.hs&&s.dnt==null&&l.hx!=null)FXS.B_kraken.tint(c,l.hx,l.hy,l.hr,s.age/2.4+4,s.age,Q);},
  ev(s,n,o,A,g){if(!s.l||!s.l.p||s.dnt!=null)return;const F=FXS.B_kraken,x0=(g.L+g.R)/2;
   if(n==='kshift'){s.shT=0;s.shX=o.x;s.shY=o.y;s.shS=o.x<x0?-1:1;s.ampT=Math.max(s.ampT||0,.5);}
   if(n==='klock'){s.plT=0;s.ampT=1.3;const Y=F.lay(g);for(let k=0;k<6;k++)F.bubble(s,Y.x0+(Math.random()-.5)*20*Y.Q,Y.fy-36*Y.Q,.8);}
@@ -376,7 +380,7 @@ const C={sea:['#04121c','#061826','#081e2e','#0a2636','#0c2e40','#10384a','#1442
  reef:['#7a7c86','#62646e','#4c4e5a','#383a46','#262834'],coral:['#e8705a','#c4504a','#8e3640'],coral2:['#e8a0c8','#b870a0','#7a4a74'],fan:['#f0c050','#c89838','#8a6a2a'],
  path:['#c8b890','#ae9e78','#928462','#766a50','#5a503e'],shell:['#f0e4d0','#c8b8a0','#8e8070'],wood:['#6a5040','#544032','#3e2e26','#2a2018','#1a140e'],
  sail:['#a8a490','#86826e','#625e50'],kelp:['#5a8a3a','#447030','#305626','#20401c'],urch:['#3a2a4a','#24182e'],gold:['#ffe066','#f0b030','#a87420'],
- iron:['#6a7078','#4e545c','#363a42'],light:['#1c5464','#16485a','#123e50'],bub:['#bfe8f0','#6ab0c4'],fish:['#e8c048','#a88228'],fish2:['#a8d8e0','#5e98a8'],
+ iron:['#6a7078','#4e545c','#363a42'],light:['#1c5464','#16485a','#123e50'],bub:['#bfe8f0','#6ab0c4'],fish:['#e8c048','#a87820','#ffe890'],fish2:['#8cc8d8','#4a86a0','#e0f8ff'],
  jel:['#e0b0e0','#b080c0','#7a5a90'],ang:['#3a3040','#2a2230','#1a1420'],lure:['#e8fff0','#a0f0c8','#40c088'],cloth:['#2f9e8a','#217a6a','#165a4e','#0c3a34']};
 const sp=sprs();
 /* the broken galleon: a tilted hull with gun ports, a snapped mast, a rag of sail */
@@ -478,7 +482,7 @@ const kOpen=f=>f<.45?f/.45:Math.max(0,1-(f-.45)/.18),kMove=f=>f<.45?.1*f/.45:.1+
 /* far off: a dark squid shape crossing the open water above the reef, one stroke a second, 34 strokes a crossing, so it wraps unseen */
 function kFar(t){const S=.3,per=34,span=W+30,k=Math.floor(t),f=t-k,p=(((k%per)+kMove(f))/per)%1,op=Math.round(kOpen(f)*4)/4,wv=Math.floor(f*6)/6*TAU;
  const cv=kc('far'+op+'|'+Math.round(wv*10),()=>kSwim(S,op,wv,1,'#06141e'));return{k:'kfar'+op+'|'+Math.round(wv*10),x:Math.round(W+6-p*span),y:Math.round(6+Math.sin(t/per*TAU*2)*2),w:cv.width,h:cv.height,cv,bk:1};}
-const KIX=48-KX,KIY=151-KH,KDUR=2.1;
+const KIX=48-KX,KIY=143-KH,KDUR=2.1;
 /* the far shape fades out over KFD s once the player reaches the stop; the entrance waits KED s so the two never overlap */
 const KFD=.8,KED=1;
 function kDis(c,lv){const q=document.createElement('canvas');q.width=c.width;q.height=c.height;const g=q.getContext('2d');g.drawImage(c,0,0);const im=g.getImageData(0,0,q.width,q.height),D=im.data;
@@ -507,7 +511,7 @@ function kelpF(k){if(KF[k])return KF[k];const G=cg(W,H),a=k/12*Math.PI*2;
 /* the anglerfish half hidden on the middle shelf; its lure pulses on a whole 3 s cycle and its jaw works slowly */
 const ANG=[['...l.....','..l......','..d......','.aaaaa...','aaaaaaab.','aewaaaabb','attttaab.','.aaaaa...'],['...l.....','..l......','..d......','.aaaaa...','aaaaaaab.','aewaaaabb','attttaab.','.atatab..']];
 const BUB=Array.from({length:14},(_,i)=>[6+hs(i,4)*84,hs(i,5),.6+hs(i,6)*.8]);
-const SCH=[[3,26,0,C.fish],[2.4,66,40,C.fish2]],FISH=['f.ff.','fffef','f.ff.'];
+const SCH=[[3,19,0,C.fish],[2.4,66,40,C.fish2]],FISH=[['e...hhh..','ee.hffkf.','.eefffffh','ee.fffff.','e...eee..'],['....hhh..','e..hffkf.','eeefffffh','e..fffff.','....eee..']],JEL=[['..aaa..','.awaab.','aaaabbc','abbbbbc','.b.b.b.','.b.c.b.','b..c..b','b.c...b','..c..b.'],['..aaa..','.awaab.','aaaabbc','.bbbbb.','.b.b.b.','b..c..b','b...c.b','.b..c.b','...c.b.']];
 MAPS.kraken={world,fore,sign,
  fx(b,t,P,st){const ea=MK.ST.ea;
   {const k=Math.floor(t*2)%8;b.push({k:'ksh'+k,x:0,y:0,w:W,h:34,bk:1,cv:shaftF(k)});}
@@ -517,8 +521,8 @@ MAPS.kraken={world,fore,sign,
   /* the anglerfish, lure glowing */
   {const j=Math.floor(t/4)%2,g=(Math.sin(t/3*Math.PI*2)+1)/2,lc=g>.66?0:g>.33?1:2,kk='ang'+j+lc;b.push({k:kk,x:20,y:86,w:9,h:8,bk:1,cv:sp(kk,9,8,G=>{ob(G);grid(ANG[j],{l:C.lure[lc],d:C.ang[0],a:C.ang[1],b:C.ang[2],e:C.lure[1],w:C.ang[2],t:C.shell[0]},G,0,0);ol(G);})});}
   /* two fish schools swim across and wrap, a jellyfish drifts the other way */
-  SCH.forEach(([v,y,ph,S],si)=>{for(let f=0;f<6;f++){const x=drift(t,v,5,ph+f*7+(f%2)*3),Y=Math.round(y+(f%3)*3+Math.sin(t*1.2+f)*1.5),kk='kf'+si;b.push({k:kk,x:x-1,y:Y,w:5,h:3,cv:sp(kk,5,3,G=>grid(FISH,{f:S[0],e:S[1]},G,0,0))});}});
-  {const x=W-drift(t,1.2,7,30),bob=Math.sin(t/4*Math.PI*2),y=Math.round(40+bob*3),fr=bob>0?0:1,kk='kj'+fr;b.push({k:kk,x,y,w:7,h:9,cv:sp(kk,7,9,G=>{ob(G);rect(G,1,0,5,1,C.jel[0]);rect(G,0,1,7,2,(i,j)=>j===0?C.jel[0]:C.jel[1]);rect(G,0,3,7,1,C.jel[2]);for(let i=0;i<4;i++)for(let j=0;j<5;j++)if((j+i+fr)%2===0)px(G,1+i*2-(i>1?1:0),4+j,C.jel[j<2?1:2]);ol(G);})});}
+  SCH.forEach(([v,y,ph,S],si)=>{for(let f=0;f<4;f++){const x=drift(t,v,10,ph+f*11+(f%2)*4),Y=Math.round(y+(f%3)*4+Math.sin(t*1.2+f)*1.5),q=Math.floor(t*4+f*1.7)%2,kk='kf'+si+q;b.push({k:kk,x:x-2,y:Y-1,w:11,h:7,cv:sp(kk,11,7,G=>{ob(G);grid(FISH[q],{f:S[0],e:S[1],h:S[2],k:'#1a1028'},G,1,1);ol(G);})});}});
+  {const x=W-drift(t,1.2,9,30),bob=Math.sin(t/4*Math.PI*2),y=Math.round(40+bob*3),fr=bob>0?0:1,kk='kj'+fr;b.push({k:kk,x,y,w:9,h:11,cv:sp(kk,9,11,G=>{ob(G);grid(JEL[fr],{w:'#fff0ff',a:C.jel[0],b:C.jel[1],c:C.jel[2]},G,1,1);ol(G);})});}
   /* bubbles rise from the wreck and the reef and wrap */
   BUB.forEach(([x0,s,v],i)=>{const span=160,u=((t*v*6+s*span)%span),y=Math.round(150-u),x=Math.round(x0+Math.sin(t*1.5+i)*1.2),big=i%3===0,kk=big?'kb1':'kb0';b.push({k:kk,x,y,w:big?3:1,h:big?3:1,cv:sp(kk,big?3:1,big?3:1,G=>{if(big){px(G,1,0,C.bub[1]);px(G,0,1,C.bub[1]);px(G,2,1,C.bub[1]);px(G,1,2,C.bub[1]);px(G,0,0,C.bub[0]);}else px(G,0,0,C.bub[1]);})});});
   if(ea>=KED)kEnc(b,ea-KED,t);}};
