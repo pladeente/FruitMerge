@@ -168,7 +168,7 @@ FXS.B_collect={
   /* the gesture: his free left hand turns over, palm up, as he talks */
   {const u=.5+.5*Math.sin(t*.8);bl(0,[S0[0]-9,S0[1]+8],[S0[0]-15,S0[1]-4+u*2],.6);}
   /* the scheme: he strokes his chin (the spider rubs its palps) */
-  const ru=pulse(s.ruT,1.9);bl(0,[S0[0]-6,S0[1]+9],[hx-3.5,hy+10+Math.sin(t*8)*1.2*ru],Math.min(1,ru*1.6));
+  const ru=mp||dead||a<1.9?0:pulse(s.ruT,1.9);bl(0,[S0[0]-6,S0[1]+9],[hx-3.5,hy+10+Math.sin(t*8)*1.2*ru],Math.min(1,ru*1.6));
   /* the laugh: a hand on his belly, the other slaps the air */
   bl(0,[S0[0]-6,S0[1]+12],[lx-2,chY+yo+6],lau);
   /* covet: his left hand points at your biggest fruit */
