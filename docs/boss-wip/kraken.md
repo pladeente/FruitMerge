@@ -8,7 +8,7 @@ First depth 3, normal target. Never drawn as one of The Orchard Queen's pair or 
 
 - **Phase 1:** every 4th drop shifts size while it falls: its own size, one bigger, its own, one smaller, 0.2 s each. It keeps the size it has when it first touches a fruit or the floor.
 - **Phase 2:** every 3rd drop, and the shifting fruit also shifts in your hand. The cycle carries on in the air from where you let go. The other fruit stay as they are.
-- The boss badge counts down (Shift). An arm taps the fruit that will shift, which is tinted in the Kraken's colour. "Bigger!" or "Smaller!" when it locks at a changed size.
+- The boss badge counts down (Shift). An arm taps the fruit that will shift, which is tinted in the Kraken's colour. No words when it locks (the user, 23 Dec: the Kraken doesn't speak): only the lock sound and its pleased squint.
 - A rock never shifts: the turn waits for the next fruit. The free second fruit of Doubles and Double Blossom keeps its own size. Rewind gives the turn back. A Cherry can not get smaller.
 - The arms, the squeeze and the flinch are only a picture: they never move fruit.
 
