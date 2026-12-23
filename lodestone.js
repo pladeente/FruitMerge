@@ -358,7 +358,7 @@ FXS.B_lodes={
  sign(c,g,s){const P=fxBP(g),h=P/2,a=Math.max(-2,Math.min(2,Math.round(s.sign.a*7))),F=FXS.B_lodes,k='ldS'+a+'|'+P;let cv=FXSC[k];if(!cv){const W=39,H=19;cv=document.createElement('canvas');cv.width=(W+4)*h;cv.height=(H+14)*h;const x=cv.getContext('2d'),dt=(i,j,col)=>{x.fillStyle=col;x.fillRect(i*h,(j+Math.round(i*a*.12)+5)*h,h,h);};
    for(let j=0;j<H;j++)for(let i=0;i<W;i++){const e=i===0||j===0||i===W-1||j===H-1;dt(i,j,e?'#24161e':i===1||j===1?'#fff6dc':i===W-2||j===H-2?'#a88e64':fhs(i>>1,j+3)>.94?'#c89a68':'#ecd8a4');}
    F.SG.forEach((r,b)=>{for(let i=0;i<r.length;i++)if(r[i]==='#')dt(12+i,3+b,'#c4242c');});F.SM.forEach((r,b)=>{for(let i=0;i<r.length;i++)if(r[i]==='#')dt(3+i,11+b,'#c4242c');});for(const i of[2,W-3])dt(i,2,'#6e6680');FXSC[k]=cv;}
-  const x=fq(g.W*.02,P),y=fq(fxRim(g)-13*P,P);c.fillStyle='#24161e';c.fillRect(x+P,y-P,P,2*P);c.drawImage(cv,x,y-2*P);},
+  const x=fq(g.W*.02,P),y=fq(fxRim(g)-20*P,P);c.fillStyle='#24161e';c.fillRect(x+P,y-P,P,2*P);c.drawImage(cv,x,y-2*P);},
  bg(c,g,s,t){if(!s.l||!s.crane)return;const P=fxBP(g),rim=fq(fxRim(g),P),F=FXS.B_lodes,cv=F.yard(g),u=s.p*(s.dnt!=null?Math.max(0,Math.min(1,(2.6-s.dnt)/.9)):Math.min(1,s.age/.5));if(u<=0)return;c.save();c.globalAlpha=Math.ceil(u*4)/4;c.drawImage(cv,cv._x0,rim-cv._h);
   /* phase 2: the sky and the yard redden, in steps */
   if(s.p2t!=null){c.fillStyle='rgba(230,40,30,'+(Math.ceil(Math.min(1,s.p2t)*4)/4*.2)+')';c.fillRect(-g.W,-g.H,3*g.W,g.H+rim+3*P);}
@@ -373,9 +373,11 @@ FXS.B_lodes={
   for(const j of s.junk||[]){const G=JG[j.k],x=fq(g.W*j.x,P)-(G[0].length>>1)*P,y=rim-(G.length+1)*P;G.forEach((r,b)=>{for(let i=0;i<r.length;i++)if(r[i]!=='.'){c.fillStyle=JP[r[i]];c.fillRect(x+i*P,y+b*P,P,P);}});}
   c.restore();},
  /* a filled disc and a one-cell ring on the charm grid (two colours in turning arcs); the cells of each size are worked out once */
- DC:{},disc(c,P,x,y,r,col){const n=Math.round(r/P),X=fq(x,P),Y=fq(y,P);c.fillStyle=col;for(let j=-n;j<n;j++){const w=Math.round(Math.sqrt(Math.max(0,n*n-(j+.5)*(j+.5))));c.fillRect(X-w*P,Y+j*P,2*w*P,P);}},
- ring(c,P,x,y,r,a,b,ph,w){const F=FXS.B_lodes,n=Math.max(3,Math.round(r/P)),k=n+'|'+w;let q=F.DC[k];if(!q){q=[];const m=n+w;for(let j=-m;j<m;j++)for(let i=-m;i<m;i++){const d=Math.hypot(i+.5,j+.5);if(d>n-1&&d<=n-1+w)q.push([i,j,Math.floor((Math.atan2(j+.5,i+.5)/Math.PI+1)*8)]);}F.DC[k]=q;}
-  const X=fq(x,P),Y=fq(y,P);for(const z of[0,1]){c.fillStyle=z?b:a;for(const e of q)if((((e[2]+ph)%4+4)%4===3?1:0)===z)c.fillRect(X+e[0]*P,Y+e[1]*P,P,P);}},
+ DC:{},px(k,w,h,f){const M=FXS.B_lodes.DC;let cv=M[k];if(!cv){cv=document.createElement('canvas');cv.width=w;cv.height=h;f(cv.getContext('2d'));M[k]=cv;}return cv;}, /* one canvas pixel a cell, scaled up on the grid when drawn: a ring costs one call, not a hundred */
+ cell(c,cv,X,Y,P){const s=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(cv,X,Y,cv.width*P,cv.height*P);c.imageSmoothingEnabled=s;},
+ disc(c,P,x,y,r,col){const F=FXS.B_lodes,n=Math.round(r/P);if(n<1)return;F.cell(c,F.px('d'+n+col,2*n,2*n,z=>{z.fillStyle=col;for(let j=-n;j<n;j++){const w=Math.round(Math.sqrt(Math.max(0,n*n-(j+.5)*(j+.5))));z.fillRect(n-w,j+n,2*w,1);}}),fq(x,P)-n*P,fq(y,P)-n*P,P);},
+ ring(c,P,x,y,r,a,b,ph,w){const F=FXS.B_lodes,n=Math.max(3,Math.round(r/P)),m=n+w,f=a===b?0:(ph%4+4)%4;F.cell(c,F.px('r'+n+'|'+w+a+b+f,2*m,2*m,z=>{for(let j=-m;j<m;j++)for(let i=-m;i<m;i++){const d=Math.hypot(i+.5,j+.5);if(d>n-1&&d<=n-1+w){z.fillStyle=(Math.floor((Math.atan2(j+.5,i+.5)/Math.PI+1)*8)+f)%4===3?b:a;z.fillRect(i+m,j+m,1,1);}}}),fq(x,P)-m*P,fq(y,P)-m*P,P);},
+ lock(c,x,y,P){const F=FXS.B_lodes;F.cell(c,F.px('lk',10,13,z=>{const B=(i,j,w,h,k)=>{z.fillStyle=k;z.fillRect(i+5,j+6,w,h);};B(-3,-6,6,1,'#1f1428');B(-4,-5,8,4,'#1f1428');B(-2,-5,4,1,'#e8e0f4');B(-3,-4,1,3,'#e8e0f4');B(2,-4,1,3,'#9a92b0');B(-2,-4,4,3,'#1f1428');B(-5,-1,10,8,'#1f1428');B(-4,0,8,6,'#e8a024');B(-4,0,8,1,'#ffe89a');B(-4,5,8,1,'#a8681a');B(3,1,1,4,'#a8681a');B(-1,1,2,3,'#1f1428');}),x-5*P,y-6*P,P);},
  /* over the fruit: the field lines of his pull, his puffs, and him */
  front(c,g,s,t){if(!s.l)return;const P=fxBP(g),F=FXS.B_lodes,rim=fxRim(g),dead=s.dnt!=null;c.save();c.globalAlpha=s.p;
   /* ---- his magnet game, drawn over the fruit on the charm grid ---- */
@@ -390,15 +392,15 @@ FXS.B_lodes={
     for(const q of ch){F.disc(c,q0,q[0],q[1],q[2],pol<0?'rgba(76,110,245,.2)':'rgba(230,57,70,.2)');F.ring(c,q0,q[0],q[1],q[2]+q0,dk,dk,0,1);F.ring(c,q0,q[0],q[1],q[2]+2*q0,col,lt,b8*(pol<0?-1:1),1);}
     for(const q of ch){const x=fq(q[0]+q[2]*.64,q0),y=fq(q[1]-q[2]*.64,q0),B=(i,j,w,h,k)=>{c.fillStyle=k;c.fillRect(x+i*q0,y+j*q0,w*q0,h*q0);};B(-3,-4,7,9,'#1f1428');B(-4,-3,9,7,'#1f1428');B(-2,-3,5,7,col);B(-3,-2,7,5,col);B(-2,-3,5,1,lt);B(-2,0,5,1,'#ffffff');if(pol>0)B(0,-2,1,5,'#ffffff');}}
    /* the bolts from his raised magnet to each fruit he charges: a white core in his colour, a new path every beat */
-   if(s.zapT!=null&&s.zapT<.45&&ch.length){const u=s.zapT/.45,ox=s.x,oy=fxRim(g)-s.h-48*P,bt=Math.floor(s.zapT*16);if(u<.75||bt%2)for(const q of ch){const dx=q[0]-ox,dy=q[1]-oy,d=Math.hypot(dx,dy)||1,n=Math.max(4,Math.floor(d/(11*q0))),pt=[[ox,oy]];for(let k=1;k<n;k++){const v=k/n,jt=(fhs(k*7+bt,Math.round(q[2])+k)-.5)*13*q0;pt.push([ox+dx*v-dy/d*jt,oy+dy*v+dx/d*jt]);}pt.push([q[0],q[1]-q[2]*.5]);
+   if(s.zapT!=null&&s.zapT<.45&&ch.length){const u=s.zapT/.45,oy=fxRim(g)-s.h-43*P,bt=Math.floor(s.zapT*16);if(u<.75||bt%2)for(const q of ch){const ox=s.x+(q[0]<s.x?-1:1)*15*fxBP(g),dx=q[0]-ox,dy=q[1]-oy,d=Math.hypot(dx,dy)||1,n=Math.max(4,Math.floor(d/(11*q0))),pt=[[ox,oy]];for(let k=1;k<n;k++){const v=k/n,jt=(fhs(k*7+bt,Math.round(q[2])+k)-.5)*13*q0;pt.push([ox+dx*v-dy/d*jt,oy+dy*v+dx/d*jt]);}pt.push([q[0],q[1]-q[2]*.5]);
      for(const[w,k]of[[3,col],[1,'#ffffff']])for(let i=1;i<pt.length;i++){const[a,b]=pt[i-1],[e,f]=pt[i],m=Math.max(1,Math.ceil(Math.max(Math.abs(e-a),Math.abs(f-b))/q0));for(let z=0;z<m;z++)dot(a+(e-a)*z/m-(w>1?q0:0),b+(f-b)*z/m,w,1,k);}}}
    /* Slam: the floor turns to an iron plate with a lamp for each drop it still holds, field lines run down, every pinned fruit wears a padlock */
    if(s.pinT!=null&&s.slm){const pf=l.pf||[],u=Math.min(1,(s.drop||0)/.25),bot=fq(g.bot,q0),L=fq(g.L,q0),w=fq(g.R-g.L,q0),cn=Math.round(w/q0);
     c.globalAlpha=s.p*Math.ceil(u*3)/3*.8;for(let k=0;k<7;k++){const x=L+w*(k+.5)/7,sp=22*q0,o=(b8*3*q0+k*9*q0)%sp;for(let y=g.top+o;y<bot-12*q0;y+=sp){dot(x,y,1,5,'#8a82a8');dot(x-q0,y+4*q0,3,1,'#8a82a8');dot(x,y+5*q0,1,1,'#8a82a8');}}
     c.globalAlpha=s.p*Math.ceil(u*3)/3;for(const q of pf)F.disc(c,q0,q[0],q[1],q[2],'rgba(60,54,90,.38)');
-    const h=Math.round(5*u);dot(L,bot-h*q0,cn,h,'#4a4458');dot(L,bot-h*q0,cn,1,'#b0a8c4');if(h>3){dot(L,bot-q0,cn,1,'#241c30');for(let i=3;i<cn-2;i+=12)dot(L+i*q0,bot-3*q0,1,1,'#e8e0f4');const m=hot?3:2;for(let i=0;i<m;i++){const x=L+w/2+(i-(m-1)/2)*8*q0;dot(x-2*q0,bot-5*q0,5,5,'#1f1428');dot(x-q0,bot-4*q0,3,3,i<l.n?'#ffd43b':'#4a3a30');if(i<l.n)dot(x-q0,bot-4*q0,1,1,'#fff6d8');}}
-    if(u>=1){const jg=s.lw!=null&&s.lw<.3&&!RMO?(b8*2%2?1:-1):0;for(const q of pf){const x=fq(q[0],q0)+(Math.floor(t*20)%2?jg:0)*q0,y=fq(q[1]+Math.min(q[2]*.25,6*q0),q0),B=(i,j,w2,h2,k)=>{c.fillStyle=k;c.fillRect(x+i*q0,y+j*q0,w2*q0,h2*q0);};
-      B(-3,-6,6,1,'#1f1428');B(-4,-5,8,4,'#1f1428');B(-2,-5,4,1,'#e8e0f4');B(-3,-4,1,3,'#e8e0f4');B(2,-4,1,3,'#9a92b0');B(-2,-4,4,3,'#1f1428');B(-5,-1,10,8,'#1f1428');B(-4,0,8,6,'#e8a024');B(-4,0,8,1,'#ffe89a');B(-4,5,8,1,'#a8681a');B(3,1,1,4,'#a8681a');B(-1,1,2,2,'#1f1428');B(-1,3,1,1,'#1f1428');B(0,3,1,1,'#1f1428');}}
+    const h=Math.round(5*u);dot(L,bot-h*q0,cn,h,'#4a4458');dot(L,bot-h*q0,cn,1,'#b0a8c4');if(h>3){dot(L,bot-q0,cn,1,'#241c30');for(let i=3;i<cn-2;i+=12)dot(L+i*q0,bot-3*q0,1,1,'#e8e0f4');}
+    if(u>=1){const jg=s.lw!=null&&s.lw<.3&&!RMO?(b8*2%2?1:-1):0;for(const q of pf){const x=fq(q[0],q0)+(Math.floor(t*20)%2?jg:0)*q0,y=Math.min(fq(q[1]+Math.min(q[2]*.25,6*q0),q0),bot-13*q0);F.lock(c,x,y,q0);}}
+    if(h>3){const m=hot?3:2;for(let i=0;i<m;i++){const x=L+w/2+(i-(m-1)/2)*8*q0;dot(x-2*q0,bot-5*q0,5,5,'#1f1428');dot(x-q0,bot-4*q0,3,3,i<l.n?'#ffd43b':'#4a3a30');if(i<l.n)dot(x-q0,bot-4*q0,1,1,'#fff6d8');}} /* the lamps go on last, never under a lock */
     c.globalAlpha=s.p;}}
   for(const q of s.pt){c.globalAlpha=s.p*Math.max(0,1-q.t/q.T);c.fillStyle=q.c;const z=Math.max(1,Math.round(q.z*(1-q.t/q.T*.5)));c.fillRect(fq(q.x,P),fq(q.y,P),P*z,P*z);}c.globalAlpha=s.p;
   /* speed lines while he falls in or zips */
@@ -409,7 +411,8 @@ FXS.B_lodes={
   if(!(dead&&s.dnt>2.6)){const pz=F.now(s),m=F.pose(pz.o,pz.dir);F.blit(c,g,'imp',m,s.x,s.y-s.h+(s.land>0?P:0));}
   c.restore();},
  /* his words float up over everything, HUD included */
- top(c,g,s,t){if(!s.l)return;const P=fxBP(g),rim=fxRim(g);for(const q of s.tx){const u=q.t/1.1,sz=Math.round((18+6*(q.big-1)*2)*(g.K||1)*(u<.12?.6+u/.12*.4:1)),x=q.x!=null?q.x:cl(s.x+q.dx,g.L+50,g.R-50),y=(q.y!=null?q.y:Math.max(rim-s.h-(s.warnT!=null||s.magT!=null||s.repT!=null||s.zapT!=null?60:49)*P,(g.sw?g.sw(0,86)[1]:86)+30))-u*16;
+ top(c,g,s,t){if(!s.l)return;const P=fxBP(g),rim=fxRim(g);for(const q of s.tx){const u=q.t/1.1,sz=Math.round((18+6*(q.big-1)*2)*(g.K||1)*(u<.12?.6+u/.12*.4:1)),up=s.warnT!=null||s.magT!=null||s.repT!=null||s.zapT!=null,y0=rim-s.h-(up?60:49)*P,yt=(g.sw?g.sw(0,86)[1]:86)+30,sd=y0<yt-6*P,wd=q.s.length*sz*.31,sl=s.x-(g.sw?g.sw(0,0)[0]:0)>(g.sw?g.sw(g.W,0)[0]:g.W)-s.x?-1:1, /* no room over his head on a short screen: the words go beside him, on the roomier side */
+   x=q.x!=null?q.x:sd?s.x+sl*(22*P+wd):cl(s.x+q.dx,g.L+50,g.R-50),y=(q.y!=null?q.y:sd?Math.max(yt,rim-s.h-34*P):y0)-u*16;
    c.globalAlpha=s.p*Math.min(1,(1-u)*3);T(c,q.s,x+2,y+2,sz,'#1a1420','center',FD);T(c,q.s,x,y,sz,q.col,'center',FD);}c.globalAlpha=1;}
 };
 })();
@@ -496,3 +499,11 @@ MAPS.lodes={world,fore,sign,
   [[3,14,0],[4,30,60]].forEach(([v,y,ph],i)=>{const x=drift(t,v,5,ph),fr=Math.floor(t*3+i)%2,Y=Math.round(y+Math.sin(t*.7+i)*2),kk='lcr'+fr;b.push({k:kk,x,y:Y,w:5,h:3,cv:sp(kk,5,3,G=>grid(CROW[fr],{c:C.crow[0],d:C.crow[1]},G,0,0))});});
   b.push(lod.frame(t));}};
 };
+/* his sounds: a rising hum before a trick, a crackle for the charge, a falling wobble for the Flip, a whistle down and an iron clang for the Slam, locks clicking open */
+Object.assign(SFX,{ldwind(){tone(70,.6,{type:'sawtooth',vol:.07,slide:2.6,attack:.15});tone(140,.55,{type:'triangle',vol:.06,slide:2.2,at:.05});},
+ ldzap(){for(let i=0;i<5;i++){noise(.05,{vol:.12-.015*i,type:'bandpass',f:1800+i*500,q:3,at:i*.055});tone(900+(i%2)*500,.05,{type:'square',vol:.04,at:i*.055,slide:.6});}tone(110,.4,{type:'sawtooth',vol:.08,slide:.8});},
+ ldflip(){tone(620,.16,{type:'triangle',vol:.12,slide:.4});tone(180,.3,{type:'square',vol:.05,at:.1,slide:2.4});tone(90,.5,{vol:.2,at:.12,slide:.5});noise(.35,{vol:.1,f:2400,f2:300,at:.12});},
+ ldleap(){tone(320,.42,{type:'triangle',vol:.1,slide:2.8});},
+ ldslam(){noise(.3,{vol:.28,f:700,f2:90});tone(65,.5,{vol:.32,slide:.5});[523,831,1244].forEach((f,i)=>tone(f,.6-.12*i,{type:'square',vol:.035,slide:.985}));},
+ ldfree(){[0,.05,.1].forEach((a,i)=>{tone(1100+i*260,.06,{type:'square',vol:.05,at:a});noise(.03,{vol:.07,type:'highpass',f:3500,at:a});});}});
+Object.assign(HAP,{ldzap:[12,40,12],ldflip:[20,30,40],ldslam:[70,30,30],ldfree:12});
