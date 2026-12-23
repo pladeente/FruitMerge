@@ -19,6 +19,8 @@ Overnight sweep: `python3 tools/bot/night.py 2026-12-22T21:00` (stop time in UTC
 
 `seeded:1` in a setup plays run i on seed `bot<i>` (`from` = the first seed), the same for every setup: use it for old against new (`BALANCE.md` "Seeded runs").
 
+Old against new, step by step: put the same setups with `seeded:1` in one JSON file, unpack each version into its own folder (`git archive <commit> | tar -x -C <folder>`), serve each on its own port (`srv.js`), run `rbot.js` once per version with `PORT` set to it, then compare run i with run i (same seed). Both versions must have the same bosses: v1.197 added 14, so older runs do not compare with newer ones, even on the same seeds.
+
 ## Boss placement test (`bosses.js`, 23 Dec)
 
 Which boss is how hard at which depth, on the same builds. `collect` plays whole bot runs on seeds `bot0`, `bot1`... and saves every boss jar at its start. `play` puts every boss on the same saved jars, seeded: same fruit order, curses and dice for each. `table` prints the share of jars lost. Commands and the player variants are at the top of the file. Before a long run, check that a jar with an impossible target counts as lost: the first version read every loss as a win, because `G.over` is only set after the defeat scene.
