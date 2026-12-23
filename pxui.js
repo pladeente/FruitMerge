@@ -93,7 +93,7 @@ function pxFr(e,c,o){if(!e.isConnected)return;const w=Math.round(e.offsetWidth),
  e.classList.add(cl);}
 const PXFSEEN=new Set(),PXFRO=typeof ResizeObserver!=='undefined'?new ResizeObserver(es=>{for(const x of es)pxFrOne(x.target);}):null;
 function pxFrOne(e){for(const [s,c,o] of PXFS)if(e.matches(s)){pxFr(e,c||(Math.min(e.offsetWidth,e.offsetHeight)>=56?4:2),o);return;}}
-function pxFrScan(root){(root||document).querySelectorAll(PXFQ).forEach(e=>{if(!PXFSEEN.has(e)){PXFSEEN.add(e);if(PXFRO)PXFRO.observe(e);}pxFrOne(e);});
+function pxFrScan(root){(root||document).querySelectorAll(PXFQ).forEach(e=>{if(!PXFSEEN.has(e)){PXFSEEN.add(e);if(PXFRO)PXFRO.observe(e);}if(PXFRO&&e.closest('.skc'))return; /* v1.200: the Skins list is 365 cards. The browser lays one out only near the screen (content-visibility) and the observer then frames it; asking for sizes here laid out all of them */pxFrOne(e);});
  for(const e of PXFSEEN)if(!e.isConnected){PXFSEEN.delete(e);if(PXFRO)PXFRO.unobserve(e);}}
 
 /* ---- award meters and the tracker's plaque (v1.183.1, the user: the first tracker looked cheap and cluttered) ---- */

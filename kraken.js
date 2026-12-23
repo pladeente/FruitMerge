@@ -132,7 +132,7 @@ if(typeof module!=='undefined')module.exports=KRK;root.KRK=KRK;
 })(typeof window!=='undefined'?window:globalThis);
 
 /* Overripe boss scene: The Kraken. Loads after fx.js (and mapset.js). It adds the arena (ARENA.B_kraken), the scene (FXS.B_kraken),
-   FXBD.kraken (2.9 s defeat), its map (MPF.kraken) and its sounds. The rule is in engine.js (kkTick and the lines round it).
+   FXBD.kraken (3.1 s defeat), its map (MPF.kraken) and its sounds. The rule is in engine.js (kkTick and the lines round it).
    Who it is: an ancient, curious menace from the trench. It does not shout or laugh. It watches. It leans toward every fruit you hold,
    its slit pupils follow it, its skin ripples through red, purple, sea green and sand while it thinks. When a shifting fruit locks in a size
    you did not want, its skin flares and its eyes narrow, pleased. When you land a big merge it flinches pale for a moment, like a
@@ -154,7 +154,7 @@ if(typeof module!=='undefined')module.exports=KRK;root.KRK=KRK;
 if(typeof FXS==='undefined'||typeof KRK==='undefined')return;
 /* the trench: blue-green light from far above, black water below, marine snow drifting down */
 ARENA.B_kraken={sky:['#0e4a5a','#03121a'],gr:'#0a1418',wx:'dust',wn:.45,wc:['#bff4ee','#6ab8b8'],dk:.1,jar:['#1a6a7a',.08],vg:.62};
-if(typeof FXBD!=='undefined')FXBD.kraken=2.9;
+if(typeof FXBD!=='undefined')FXBD.kraken=3.1;
 const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=(v,to,k,dt)=>v+(to-v)*Math.min(1,dt*k),sm=u=>{u=cl(u,0,1);return u*u*(3-2*u);},
  vn2=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=sm(x-i),v=sm(y-j),a=KRK.hs(i,j),b=KRK.hs(i+1,j),c=KRK.hs(i,j+1),d=KRK.hs(i+1,j+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;},
  bk=u=>{u=cl(u,0,1);const c1=1.6,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2);}, /* ease out with a little overshoot: the slam */

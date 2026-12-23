@@ -346,10 +346,11 @@ Share of boss jars LOST, in %. 78,109 jars, no script errors, none stuck. 700 se
 
 Finals at depth 8 (89 jars each, about 10 points either way): The Reaper 25, The Orchard Queen 40, The Melon Queen 51.
 
-**Draft tiers, 24 Dec, replacing the table below (not built, waiting on the user).** The user: bosses should get harder as the depths go on. A first depth alone does not do that, easy bosses never leave the draw. So each boss gets a last depth too:
+**The tiers, built in v1.200 (24 Dec), in place of the table below.** The user: bosses should get harder as the depths go on. A first depth alone does not do that, easy bosses never leave the draw. So each boss gets a last depth too:
 - Easy, depths 1 to 4: Auditor, Swarm, Storm, Wilt, Fog, Vise, Taxman, Weaver.
 - Medium, depths 2 to 7: Rot, Gambler, Twins, Miser, Tide, Slick, Lid, Clock, Blackout, Leech, Kraken, Grandmaster, Lodestone, Portrait, Slime Mould, Anansi, Maestro. Glutton, Syrup, Padlock and Mirror from depth 1.
-- Hard, to depth 7: Sky Whale, Quarry, Hourglass from 3. Masks, Bleak Night, Negative, Helix, Pruner, Thief, Cold Snap from 4. Mooleywonk from 5.
+- Hard, to depth 7: Sky Whale, Quarry, Hourglass, Pruner from 3. Masks, Bleak Night, Negative, Helix, Thief, Cold Snap, Mooleywonk from 4. The user set The Pruner (3) and Mooleywonk (4).
+- Drawn over 2,000 runs: a hard boss at depths 1 to 7 in 0, 0, 13, 29, 36, 35 and 36% of runs. Win rates with the tiers in whole runs are not measured yet.
 
 **First suggestion, first depths only (nothing changed).** A first depth only keeps a boss out of early jars: every boss gets harder with depth.
 
