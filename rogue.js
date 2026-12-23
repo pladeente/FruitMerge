@@ -749,7 +749,7 @@ const USB={pick:{n:"Picker's Choice",r:1,c:3,mx:1,d:'In the shop, choose which c
 const ICN={sk_detour:'bribe',sk_rare:'crate_rare',sk_curse:'crate_curse',worms:'mould',frost:'ice',sk_roll:'dice',sk_boss:'crate_gold',sk_drops:'bag',lode:'magnet',boom:'bomb',pet:'cat',rot:'b_rot',stone:'rock',storm:'b_storm',melon:'king',gamble:'b_gamble',twins:'b_twins',ice:'b_ice',neg:'b_negative'}; /* things that share another icon (icons.js) */
 const icn=id=>ICN[id]||id,skIc=k=>k==='crate'?'crate_wood':icn('sk_'+k),T0=t=>CRT[t].lg||0,T0s=t=>CRT[t].sk||0;
 /* boss rules that may not share a jar (The Orchard Queen's pair, the second rule on Ripeness 8): The Swarm drops only tiny fruit, so it can not sit with a rule that needs or only pays for bigger fruit */
-const CLASH=[['moo','clock'],['swarm','gamble'],['swarm','prune'],['swarm','collect'],['bleak','slick'],['bleak','storm'],['bleak','sticky'],['web','reaper'],['swarm','rival'],['paint','dark'],['paint','prune'],['paint','bleak'],['whale','stone'],['helix','rival']],clash=(a,b)=>a!==b&&CLASH.some(p=>p.includes(a)&&p.includes(b));
+const CLASH=[['moo','clock'],['swarm','gamble'],['swarm','prune'],['swarm','collect'],['bleak','slick'],['bleak','storm'],['bleak','sticky'],['web','reaper'],['swarm','rival'],['paint','dark'],['paint','prune'],['paint','bleak'],['whale','stone'],['helix','rival'],['neg','rival'],['neg','helix']],clash=(a,b)=>a!==b&&CLASH.some(p=>p.includes(a)&&p.includes(b));
 const nice=q=>{const m=Math.pow(10,Math.max(1,Math.floor(Math.log10(q))-1));return Math.round(q*(1+1e-9)/m)*m;};
 const RG={
  /* nd = how many depths (v1.73: 4 for the short daily run, R.nd; missing = DEPTHS). RG.ed = the normal depth a depth counts as for boss min depths and the shop's seed sizes */

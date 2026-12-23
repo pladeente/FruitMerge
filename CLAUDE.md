@@ -16,29 +16,14 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [ ] **1. Balance.** v1.190 (2 more coins a jar, the new Ripeness ladder) is on main and measured: good. Left: v1.196 on `claude/nifty-brown-ojoa6f`, 12 item buffs, Abacus and Treasure Hunter nerfed (`RULES.md` "Item buffs" there). Old against new on 100 shared seeds each is running in that branch's window (`BALANCE.md`); tune what is still weak or now too strong, then to main when the user says. No new full sweep now (seeded, overnight, once the bosses are in).
 - [x] 23 Dec, v1.193, on main: seven fruit skins redrawn, the new Watermelon, four new skins locked with no award yet (`SOON`, `ARCH.md` "Looks"), animated looks for 12 Legendary titles (`TTX` in `social.js`).
 - [x] 23 Dec, v1.195, on main: Skins, Options, Run Info, Almanac and Friends in the leaderboard's frame (`ARCH.md` "The menu frame"), the Run Info button over the coins. The user still has to publish `database.rules.json` (the `own` block) for "x% of players own this".
-- [ ] **2. Duet bosses, one a window** (start it with `/boss <name>`; several windows can run at once), spec `art/bosses/README.md` (section numbers). Each needs its own 12x12 icon when it is wired in (`docs/icon-audit.md`). The user picks the order and gives or confirms the mechanics first (list them, wait for the go), then wire in the art, its map from `art/maps`, and `BOSSES.md`. Release each to main only when the user says.
-  - [ ] Slime Mould (1)
-  - [ ] The Lodestone (2)
-  - [ ] The Kraken (3)
-  - [ ] Bleak Night (4)
-  - [ ] The Masks (5)
-  - [ ] The Negative (6)
-  - [ ] Mooleywonk (7)
-  - [ ] The Maestro, with music (8)
-  - [ ] The Weaver (9)
-  - [ ] The Grandmaster (10)
-  - [ ] The Portrait (11)
-  - [ ] The Sky Whale (12)
-  - [ ] Anansi, the new Collector (13)
-  - [ ] Helix (14)
-  - [ ] The Chef (15)
+- [x] 23 Dec, v1.197, on main: 14 Duet bosses (Slime Mould, Lodestone, Kraken, Bleak Night, Masks, Negative, Mooleywonk, Maestro, Weaver, Grandmaster, Portrait, Sky Whale, Anansi for The Collector, Helix), and the boss placement test (`BALANCE.md` "Boss placement").
+- [ ] **2. The last Duet boss, The Chef** (section 15 of `art/bosses/README.md`): art only, no mechanics agreed, never built. Start it with `/boss the chef`. It needs its own 12x12 icon and its map from `art/maps`. Then the boss depths: the user picks from the table in `BALANCE.md`.
 - [ ] **3. The new unlockables, after the balance tests and the Duet bosses (the user, 23 Dec).** Drawn, not wired in, on `claude/overripe-art-pack` (never merge it whole). Each folder's notes have the ids, wiring steps and unlock ideas. The user picks the award for each first: list them, wait for the go. A look can also go in locked with no award through `SOON`.
   - [ ] Awards for the four skins already in the game: Fresh Cut, Sweet Tooth, Low Tide, Rogues' Gallery (`art/fruit-skins/NOTES.md`)
   - [ ] 12 backgrounds (`art/backgrounds/NEW-BACKGROUNDS-NOTES.md`)
   - [ ] 12 map players (`art/players/NOTES.md`)
   - [ ] 31 profile pictures, 19 of them for a Ripeness 8 win with each jar, and 9 frames (`art/profile/NOTES.md`)
   - [ ] The Hardcore set: picture, frame and the new title Bare Bones (same notes; its look `tx-hbb` is in `art/profile/titles.css`)
-  - [ ] Icons for 14 Duet bosses (`art/icons`): use them with task 2
 - [ ] **4. The rest of the Duet branch:** Dee's mechanic ideas (list first), jar backgrounds, the fruit fly mascot.
 - [ ] **5. Items** ("Items after that" in "Now").
 - [ ] **6. Social, after all the content above (the user, 23 Dec):** challenge a friend, a weekly boss, gifts and curses, emoji pop-ups, social frames (`DESIGN.md` "Step 15, social").
@@ -46,11 +31,11 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** main has v1.195 (new menus, the user to judge, as are v1.190 to v1.193). `claude/nifty-brown-ojoa6f` has main plus v1.196 (item buffs, being measured). Commits starting "Boss:" are other windows (`/boss`): never merge them into this. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6` and `claude/overripe-icons-wxwmxn`, and is not on main (Pages would publish the unreleased bosses): never merge those branches whole, take only the game and doc files, until the user says the art goes too. A boss window reads the art through `git archive` and never commits it (`.claude/commands/boss.md`).
-- **v1.188 (22 Dec, merged; the user to judge):** the 30 boss maps from the Duet branch are in the game (`mapkit.js`, `mapset.js`, `ART.md` "The depth map"). The new bosses' maps (Kraken, Lodestone, Slime Mould, Bleak Night, Masks, Maestro, Weaver, Grandmaster, Portrait, Skywhale, Helix, Anansi for the Collector) stay in `art/maps` until each boss is in.
+- **Branch:** main has v1.197 (14 new bosses, the user to judge, as are v1.190 to v1.195). `claude/nifty-brown-ojoa6f` has v1.195 plus v1.196 (item buffs, being measured): merge main into it before it is released, its `LOG` entry goes under v1.197. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **v1.197, to judge on a real phone:** the sounds (nobody has heard them), the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes per boss: `git show 0471b73:docs/boss-wip/<boss>.md`.
 - **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. The user published `database.rules.json` on 22 Dec.
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
-- **The Duet work** (merged into this branch, all under `art/` and `music/`; the list above has the order): each boss has a sprite, scene, viewer and notes in `art/bosses`; maps in `art/maps` (`MAPS-NOTES.md`); social art in `art/social`. Only the 30 maps are wired in.
+- **The Duet work** (`art/` and `music/` on the art branches): viewers and notes in `art/bosses`, maps in `art/maps`, social art in `art/social`. The bosses and their maps are in the game, all but The Chef.
 - **Items after that** (`DESIGN.md` "Items list draft", list first, built nowhere yet): the size charms Puffed Up and Deflated (both tapered); the cursed batch (Tarot 1 in 8, the Pressure Cooker redo, the upgrade renamed First Bite, Spiked Collar: no pet limit, pets start at level 1); then the cursed award. Idea kept: charms that give usables (Tree of Death).
 - **Queue:** steps 1 to 13 done (stackable charms too). 14 (The Syrup phase 2, The Leech) dropped until the user brings it up. 15 social waits (started on the Duet branch). 16 on hold. Perishables on hold, exotic fruit charms on the backburner. Notes: `DESIGN.md` "Queue notes, steps 12 to 16".
 - **To judge** (all merged; the user plays everything after the queue, do not wait): v1.144.6 onwards, latest v1.173.1 balance, v1.178 pets, v1.179 usables, v1.181 Chameleon, v1.182 boss memory, v1.183 award tracker, v1.183.5 pop-ups at 3/4, v1.184 Pruner, v1.185 crates, v1.186 pixel frames, v1.186.1 to .3 crate show. Details: `HISTORY.md` "Now entries moved 22 Dec" and the topic files.
@@ -75,7 +60,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 A drop-and-merge physics game (drop fruit, matching pairs merge one size up, 11 sizes, the last a watermelon). Static site, no build step, no dependencies, installable PWA, hosted from the repo root (GitHub Pages). Rogue mode is the main game: a full roguelite (charms, Orchard, tools, fusions, seeds, crates, bosses with phases, awards, Ripeness, starting jars). Classic and Wild are finished: do not change them unless asked.
 
-Scripts, in load order (one global scope): `icons.js`, `rogue.js` (rules and data), `core.js`, `draw.js`, `jars.js`, `fx.js` (scenes), `engine.js` (`makeGame`), `app.js`, `social.js`, `menus.js` (the menu frame, Skins, Options), `pets.js` (skill tree portraits), `maps.js` (the depth map), `mapkit.js` and `mapset.js` (the 30 boss maps), `rogue-ui.js`, `pxui.js` (pixel buttons and the shop stall), `glue.js`, `tutorial.js`, `dev.js`, `boot.js` (last). `index.html` is the shell, `style.css` all CSS (very long lines: grep the selector), `font.css` the base64 font (never open or grep it with output), `sw.js` the service worker, `fxlab.html` the scene preview page. Details per file: `ARCH.md`.
+Scripts, in load order (one global scope): `icons.js`, `rogue.js` (rules and data), `core.js`, `draw.js`, `jars.js`, `fx.js` (scenes), `engine.js` (`makeGame`), `app.js`, `social.js`, `menus.js` (the menu frame, Skins, Options), `pets.js` (skill tree portraits), `maps.js` (the depth map), `mapkit.js` and `mapset.js` (the older boss maps), `lodestone.js`, `kraken.js`, `rogue-ui.js`, the other new bosses (`boss-slime.js` to `boss-helix.js`, each whole but for its rule), `pxui.js` (pixel buttons and the shop stall), `glue.js`, `tutorial.js`, `dev.js`, `boot.js` (last). `index.html` is the shell, `style.css` all CSS (very long lines: grep the selector), `font.css` the base64 font (never open or grep it with output), `sw.js` the service worker, `fxlab.html` the scene preview page. Details per file: `ARCH.md`.
 
 ## Run and test
 

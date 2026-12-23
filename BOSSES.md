@@ -294,8 +294,9 @@ Each entry: the rule, what the scene shows, its arena, and where to look.
 - **Fair:** the brush she holds up and the badge show the next colour, brackets mark her next fruit one drop early (she repicks if that fruit is gone), dashes mark the stripe one drop early. The face of a painted fruit is never covered.
 - **Badge:** Paint (drops to the next dab), in phase 2 also Stripe, both in the next colour.
 - **Paint coats (`pntF`, called by `drawF`):** red runs down in drips, blue goes round in waves, yellow stands in points, so the colours are told apart by shape too.
-- **Scene:** a Duchess in a gilt frame floating off her nail, on the boss grid, behind the jar and behind charm scenes. The arm comes out of the canvas in front of everything, two bones and an elbow, and the hand turns for carry, dab and drag. She blinks, looks at the held fruit and speaks one line at a time inside the canvas. Entrance: the dust sheet slides off. Phase 2: the frame splits, the varnish crazes, her eyes go red and run with paint. Beaten: her paint slides down off a pencil sketch (done by about 1.0 s, before the Jar cleared box at 1.1 s), the frame slips on its nail, the paint washes off every fruit. The boss zoom holds until the box is up (`zK`).
-- **Arena:** the attic she was hung in, on her own sky (`BSKYB.paint` = 1.05), a clean patch on the boards where the frame was. Skipped when the Orchard Queen, The Reaper or The Melon Queen brings an arena.
+- **Scene:** a Duchess in a gilt frame floating off her nail, on the boss grid, behind the jar and behind charm scenes. The arm comes out of the canvas in front of everything: a puffed velvet sleeve slashed with gold, an elbow that is always bent, a gold band and lace at the wrist, and a drawn fist for each way the brush points (up, side, drip). She blinks, looks at the held fruit and speaks one line at a time on a plate that grows out of the name plate at the foot of her frame (long lines shrink to 70 cells). Where she floats off her nail the wall shows a paler patch in the frame's own outline, with a ring of dust. Entrance: the dust sheet slides off. Phase 2: the gilt cracks, her eyes go red and run with paint. Beaten: her paint slides down off a pencil study of her (done by about 1.0 s, before the Jar cleared box at 1.1 s), the frame slips on its nail, the paint washes off every fruit. The boss zoom holds until the box is up (`zK`).
+- **Arena:** the attic she was hung in, on her own sky (`BSKYB.paint` = 1.05). Skipped when the Orchard Queen, The Reaper or The Melon Queen brings an arena.
+- **Art:** the sprites, the wall patch and the line plates are the fixed set of 23 Dec from the art pack (`art/bosses/portrait.js`, `portrait-scene.js` on `claude/overripe-art-pack`), the user's pick. Her own window had redrawn her with a bigger face: that version is in git (`8f27a3a:boss-portrait.js`).
 - **Code:** `boss-portrait.js` (kit `NBK`, sprites `DUC`, `FXS.B_paint`, `ARENA.B_paint`, coats `pnCoat`/`pntF`, sounds `pn*`, map `MPF.paint`); `engine.js` the block above `bossTick`: `pnGo` (the drop count), `pnTick` (reach, dab, sweep), `pnTop`/`pnIn`/`pnRow` (who gets painted), `pnM` (what a merge does), `pnPut`; the numbers are the `PN*` constants there. Live state `B_paint:{p:`; preview card `bpaint`.
 
 ### The Pruner
@@ -326,6 +327,104 @@ Each entry: the rule, what the scene shows, its arena, and where to look.
 - **Arena:** the hillside of Mount Ida (`yard`), painted dead and living, the living one spreading out from her foot as her bar fills. `ARENA.B_helix` adds the drifting bits.
 - **Code:** art, scene, arena, sounds (`hx*`) and map (`MPF.helix`) in `boss-helix.js`. Rule in `engine.js`, `hz*`: `hzTurn` (once a drop), `hzGrab` and `hzTake`, `hzTick` (every frame), `hzTear` and `hzFree` (a root lets go), `hzMg`, `hzBoom`, `hzPrick`, `hzIce`, `hzStone`, `hzNew`. State `hz`: `n` her bar, `R` the 8 roots, `nr` out, `st` stunned drops, `q` grabs owed, `won`. The scene gives the engine `tip` and `vine` (where a root waits and runs). Game over reason `drain`. Preview card `bhelix`.
 - **Measured (23 Dec, bot, she is the boss of depths 4 to 7):** she wins 26% of her jars against a bot that goes for the freeing merges (110 jars), 33% of those jars are lost in all. With 4, 5 and 6% she won 12% and with 6, 7 and 8% 36%. Other bosses: 19% of jars lost (97 jars).
+
+### The Lodestone
+**Rule (`lodes`; `lode` is the Orchard item).** First depth 4, normal target. Every 4 drops (3 in phase 2) the next of three tricks, always in this order, after a 0.6 s wind-up. The boss badge counts down; the two lamps on the crane's magnet show the next trick (red Clump, blue Flip, yellow Slam).
+
+| Trick | Phase 1 | Phase 2 |
+|---|---|---|
+| Clump: landed fruit of different kinds drag together and can't merge until the Flip | 4 fruit | 6 fruit, stronger |
+| Flip: the kind there is most of (smaller on a tie) shoves its neighbours away | up to 4 fruit, 2.5 s | up to 6 fruit, 3 s, wider, stronger |
+| Slam: every landed fruit is pinned, can't move or merge; new drops can merge with each other | 2 drops | 3 drops |
+
+- Clump leaves out the two biggest fruit, unless there are fewer than two other kinds.
+- The line timer waits during a Flip and 1 s after. Pinned fruit never count as over the line.
+- Rocks, Evil Cherries, pets and Frozen fruit are never charged.
+- A Slam lets go when the next trick winds up (fast drops), and everything lets go 1 s after the last drop and when he is beaten.
+- 24 drops is 5 tricks in phase 1.
+
+**Where**
+- `engine.js`: `LOD1`, `LOD2` (all numbers), the block "The Lodestone's magnet game" (`loDrop`, `loGo`, `loTick`, `loPh`), `f.lch` 1 or -1, `f.lpin`, `B_lodes` in `fxLv`, `peek().lo`. The `lor`, `loOk`, `loQ` names belong to the Lorikeet.
+- `lodestone.js` (in `index.html`, `fxlab.html`, `sw.js` `CORE`): sprites `LDS`, scene `FXS.B_lodes`, arena, map `MPF.lodes`, sounds `ld*` and `HAP`.
+- `rogue.js` `BOSS.lodes`; `icons.js` `PXD.lodes` (last block); `rogue-ui.js` `OVY.lodes`; `core.js` `BSKYB.lodes` .85; `fx.js` three events in `B_queen.EVS`; `fxlab.html` card `blodes`.
+
+### The Kraken
+**Rule (`kraken`).** First depth 3, normal target. Never drawn as one of The Orchard Queen's pair or as the second rule on Ripeness 8 (like The Hourglass): its arms and head need the whole sky. It can be a mini boss.
+
+- **Phase 1:** every 4th drop shifts size while it falls: its own size, one bigger, its own, one smaller, 0.2 s each. It keeps the size it has when it first touches a fruit or the floor.
+- **Phase 2:** every 3rd drop, and the shifting fruit also shifts in your hand. The cycle carries on in the air from where you let go. The other fruit stay as they are.
+- The boss badge counts down (Shift). An arm taps the fruit that will shift, which is tinted in the Kraken's colour. No words when it locks (the user, 23 Dec: the Kraken doesn't speak): only the lock sound and its pleased squint.
+- A rock never shifts: the turn waits for the next fruit. The free second fruit of Doubles and Double Blossom keeps its own size. Rewind gives the turn back. A Cherry can not get smaller.
+- The arms, the squeeze and the flinch are only a picture: they never move fruit.
+
+A fall to the floor of an empty jar takes 0.85 s at 412x839, so a phase 1 fruit usually lands one bigger in the top quarter, its own size in the upper middle, one smaller in the lower half, and its own size on the floor.
+
+**Where**
+- `engine.js`: the block "The Kraken" (`KKS`, `kkE`, `kkUp`, `kkAt`, `kkL`, `kkDrop`, `kkBack`, `kkTick`), state `kkN kkF kkH kkA kkP`, `B_kraken` in `fxLv`, the badge in `bossR`, `peek().kk`. `vTick` now also runs for a fruit with `shf` (the old Chameleon shift only ran for special fruit). `kbig` fires at a merge of size 6 or more.
+- `kraken.js` (in `index.html`, `fxlab.html`, `sw.js` `CORE`): sprites `KRK`, scene `FXS.B_kraken`, arena, defeat (2.9 s), map `MPF.kraken`, sounds `kk*` and `HAP`.
+- `rogue.js` `BOSS.kraken` and `k!=='kraken'` in the two pools in `RG.rules`. `icons.js` `PXD.kraken` (last block). `rogue-ui.js` `OVY.kraken`. `core.js` `BSKYB.kraken` 1.1. `fxlab.html` card `bkraken`.
+
+**Drawn differently from the Duet art**
+- The trench is redrawn: light shafts, wreck, walls, anglerfish, fish, kelp, coral, seabed, ink.
+- The defeat starts sooner, so the ink and the pale skin show before "Jar cleared!" covers them.
+- The change to phase 2 flashes red, green, red once, no faster (safe for flashes).
+- Arms uncurl to reach (they used to fold into a closed loop). The tint is lighter, so the fruit stays readable.
+- A bottom arm tip slides under the jar when a Cherry or Strawberry is in that corner (it hid them).
+- On short or narrow phones its cell is a little smaller, so its crown clears the score bar.
+- Map: fish and jellyfish redrawn, the Kraken 8 cells higher so the marker is off its face.
+
+### Bleak Night
+**Rule (`bleak`), from depth 4, target x0.6.**
+- **Black and white:** everything but gold loses its colour. The score strip and the phase tag keep theirs.
+- **Heavy drop:** a falling fruit falls 2.4 times faster (2600 against 1100, cap 1500, both x K) and stops dead on the first fruit or floor under it. No roll, no bounce, no added weight. Walls are not a landing. When what it rests on goes, it falls and stops dead again. Shake, Whirl, Rumble, Tilt, pets, blasts and a merge that grows into it still move it.
+- **Seeds:** every seed counts as the lowest seed level you own. A size with no seed still has none. Charms that count the seeds you hold are untouched.
+- **Phase 2, Anhedonia:** every 3rd drop (counted from the start of phase 2, badge "Face") it takes a settled fruit's face, 3 at most. That fruit is blank and cannot merge until a merge happens next to it (both radii plus 14 x K) or it turns gold. Never the fruit just dropped, a golden fruit, a rock, a special fruit or a Watermelon. Midas and Golden Hand can target a faceless fruit.
+- Never paired with The Slick, The Storm or The Syrup (`CLASH`).
+
+- **Scene:** A tired full moon with spiral eyes behind four pines, slow bats, mist in phase 2. Written up at the top of the scene in `boss-bleak.js`. Beaten: the faces are home 0.9 s after the win (the engine empties the jar at 1.1 s), it sinks and the colour comes back.
+- **Overflow lever:** if it feels unfair, let glancing hits slide off (`.4` to `.8` in `bkS` and the two landing checks in the contact loop): at full target that cut overflows from 17 to 4 in 114 jars.
+
+**Where**
+- `boss-bleak.js`: drawing kit `BKN`, `FXS.B_bleak`, its arena, sounds (`bthud`, `btake`, `bgive`), `OVY.bleak`, the map `MPF.bleak`. Loaded in `index.html` after `rogue-ui.js`, in `fxlab.html` after `fx.js`, listed in `sw.js` `CORE`.
+- `engine.js`: the `bk` block above `bossTick` (`bkS` what carries a fruit, `bkL` landing, `bkF` let go, `bkM` a merge, `bkGo` take a face, `bkG` give it back, `bkTick`), the physics lines that read `bk`, `noMerge` (`f.af`), `okTg`, `bossR`, `fxLv`, `rc` (`bk`), the jar reset, `drawF` (the blank ball), and the grey pass before the banners.
+- `rogue.js`: `BOSS.bleak`, `CLASH`, `RG.sdLo`, `RG.sdB` (used by `RG.score`), `slo` in the run hooks, the live "(Lv n now)" in the boss text.
+- `icons.js`: `bleak`. `fxlab.html`: card `bbleak`.
+
+### The Masks
+- **Rule:** You play two jars at once, Comedy (red, game 0) and Tragedy (blue, game 1), each with its own pile. Every 3 drops the curtain falls and you swap. The game you leave freezes exactly as it was. Merges in either count to the one target, too high in either ends the run. **Phase 2, at 1/3 of the target:** you swap on every drop: the lights go out .1 s after you let go and the fruit lands in the other game, keeping its place and speed and touching nothing in the pile it leaves. **Phase 3, at 2/3:** both piles show at 50% and both are live, drops take turns, the plaque on the rim shows which is next, and the piles pass through each other. First depth 4. The badge on the boss icon counts the drops to the next swap.
+- **Details:** the pile you bring goes to Comedy, Tragedy starts empty. In phases 1 and 2 tools, pets and charms reach only the game on screen, in phase 3 both. A resting game can not overflow, and gets 1 s of grace when it returns. Out of drops while the hidden game still has something moving: it comes back once so its merges count. As a mini boss: phase 1 only, and you keep the pile on screen when you win. Never paired with another boss (the Orchard Queen's pair, the Ripeness 8 extra rule). The Orchard curse starts at phase 2, so at 1/3. Thick Skin moves both thresholds.
+- **Times:** curtain .32 shut, .12 held, .32 open, and it waits for the third fruit to land (1.5 s at most). Blackout .1, .05, .15.
+- **Scene:** a theatre behind the jar: valance with a crest, side curtains, backdrop, a spotlight on each player. The one in play performs (idle, jazz hands, clap, laugh, or weep, dab, swoon, reach), the other holds a pose, dimmed, only the eyes following your fruit. Phase 2 the house lights go down and the faces turn manic and wailing, a follow spot stays on the falling fruit. Phase 3 they take hands. Beaten: shock, the masks crack, a curtsy at .4 s, roses, the main curtain from 1.2 s. Jar cleared covers the stage 1.1 s after the target (v1.126), so the curtsy and roses are timed to be seen before it.
+- **Code:** `boss-masks.js` (`TMK` the poses, `FXS.B_masks` the scene, `ARENA.B_masks`, `FXBD.masks`, sounds `curtain` and `lightsout`, `MPF.masks` the map). `engine.js`, the names starting `tm`: `tmUp` (a drop), `tmGo` (a swap starts), `tmFlip` (the piles change), `tmPh3`, `tmTick`, `tmBk` (drops blocked), `f.gm` (a fruit's game in phase 3), `f.tp` (passing out in phase 2), `peek().tm` for tests. `rogue.js`: `BOSS.masks` (`d3` is a third phase), `RG.p2at`, `RG.p3at`. `rogue-ui.js`: `p2T`, `p3T`. Preview card `bmasks`.
+- **If phase 3 is hard to read on a phone:** a thin red or blue outline on each fruit would show its game.
+
+### The Maestro
+**Rule (`beat`).** First depth 3, target ×0.85. He judges the tap, not the merge (the user, 23 Dec).
+
+| | Phase 1 | Phase 2 (half the target) |
+|---|---|---|
+| Tempo | 102 | 136, from the next bar line |
+| A tap counts as on the beat within | 0.12 s | 0.10 s |
+| Rests | none | every 4th bar, about 1.8 s |
+
+- On the beat: the fruit falls at once, full score.
+- Off the beat: the fruit waits for the next beat (a rest included) and its merges score half.
+- Tapped in a rest: it waits until the rest ends and its merges score 0.
+- Every merge until the next drop counts with that drop. An earlier drop on the beat still scores in full during a rest.
+- Count-in: 4 beats, about 4 s from the start of the jar. Drops in it fall freely and score in full.
+- The gap between drops is 0.25 s on his jar (0.55 s elsewhere), so every beat of phase 2 can be used.
+- A second tap while a fruit waits does nothing. The Clockwork Jar's timer and The Clock's stop while it waits. A fruit The Clock lets go of counts as off the beat.
+- 0.03 s is taken off each tap for the lag between screen and finger (`BEL`).
+- The badge shows the beat (1 to 4, ! in a rest), unless another boss has a countdown there. The tag line shows the tempo, then the verdict.
+- The clock stops with the game (pause, Pick Your Own). Loading a saved jar starts the count-in again.
+
+**Where**
+- `boss-maestro.js` (in `index.html`, `fxlab.html`, `sw.js` `CORE`): the kit `NBK`, sprites `MAE`, the beat clock `MAEM`, arena and scene `FXS.B_beat`, sounds `betick`, `bewait`, `bescr`, `beend` and `HAP`, `OVY.beat`, `NBM`, map `MPF.beat`.
+- `NBK` and `NBM` are shared with The Weaver, The Grandmaster, The Portrait and The Sky Whale. Both are guarded (the first file loaded brings them), so two boss files can each hold a copy.
+- `engine.js`: `BEW`, `BEL`, `beTap`, `beTick`, `beNr` (beside `bossTick`), `B_beat` in `fxLv`, a 4th argument to `up` (`au`: The Clock's drop), the merge check before `gain(p)`, `peek().be`.
+- `rogue.js` `BOSS.beat`; `icons.js` `PXD.beat`; `core.js` `BSKYB.beat` .97; `app.js` badge text; `fxlab.html` card `bbeat`.
+
+**Music, later.** The beat runs silently with a soft tick. `MAEM` already holds the player for the user's songs: load them with `MAEM.load` and pass an audio context to `MAEM.tick` in `beTick`. Turn `betick` down or off then.
 
 ### The Orchard Queen (final boss)
 - **Rule:** Two bosses at once. **Phase 2:** Both step up. First depth None.

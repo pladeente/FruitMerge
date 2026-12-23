@@ -27,6 +27,11 @@ Moved out of CLAUDE.md on 7 Dec 2026 to cut token use. Read the part a task need
 | `pets.js` | Skill tree portraits of the pets and levelling tools (v1.163.1, hand-drawn): `pkRen` composes parts `{g:rows, L:legend, x, y, ol, no, d2}` on a 48x36 grid (a legend maps a character to an `FXP` letter or a [light, mid, dark] material), adds the `k` outline; helpers `pkM` (mirror a half), `pkO` (oval), `pkR` (flip), `pkLn` (line); `PZB[k]` = `{v:2, L, f(b,t)}`, frames cached in `PZC`, drawn with `pzDraw`; `PZB.pkGrass` is the shared grass strip. |
 | `boss-rival.js` | The Grandmaster: his art, scene, arena, Black fruit, sounds and map in one file (rules in `engine.js`, `rv*`). Loads after `rogue-ui.js`. |
 | `rogue-ui.js` | Almanac, every Rogue screen (`rgIntro`, `rgSetup`, `rgHub`, `rgShop`, `rgCrate`, `rgClear`, `rgInfo`, `rgMap`, `rgEnd`, `jarSum`...), `ANIM`, `MECH`, tip cards, the click dispatcher (`ui` click listener, `rgAct`). |
+| `lodestone.js` | The Lodestone (rule `lodes`): his sprites `LDS`, scene, arena, sounds and map. Rules in `engine.js` (`lo*`). Loads before `rogue-ui.js`. |
+| `kraken.js` | The Kraken: its sprites `KRK`, scene, arena, defeat, sounds and map. Rules in `engine.js` (`kk*`). Loads before `rogue-ui.js`. |
+| `boss-bleak.js` | Bleak Night: its drawing kit `BKN`, scene, arena, the grey pass, sounds and map. Rules in `engine.js` (`bk*`). |
+| `boss-masks.js` | The Masks: the poses `TMK`, scene, arena, curtain, sounds and map. Rules in `engine.js` (`tm*`). |
+| `boss-maestro.js` | The Maestro (rule `beat`): his sprites `MAE`, the beat clock `MAEM`, scene, arena, sounds and map. Rules in `engine.js` (`be*`). It loads the kits `NBK` (also carried, identical, by the Weaver, Grandmaster and Sky Whale files; The Portrait has its own inside its closure) and `NBM`. |
 | `boss-slime.js` | Slime Mould, all but its rule: drawing kit `SMK`, scene, arena, sounds, map (`BOSSES.md` "Slime Mould"). Loads after `rogue-ui.js`. |
 | `boss-negative.js` | The Negative, whole except its hooks in `engine.js` (grep `ng`): art core `NGV`, scene, arena, sounds, HUD bars, its aim, the run it plays with (`ngRun`, `ngRo`) and its map (`MPF.neg`). |
 | `boss-moo.js` | Mooleywonk, all but his rule: drawing kit `MWK`, scene, arena, sounds, map (`BOSSES.md` "Mooleywonk"). Loads after `rogue-ui.js`. |

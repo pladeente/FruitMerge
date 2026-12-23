@@ -61,6 +61,7 @@ const mix=(a,b,u)=>{const A=hx(a),B=hx(b);return th(A.map((v,k)=>v+(B[k]-v)*u));
 const ramp=(d,m,l,n=5)=>Array.from({length:n},(_,k)=>{const u=k/(n-1);return u<.5?mix(d,m,u*2):mix(m,l,(u-.5)*2);});
 return{grid,part,put,get,has,ell,disc,rect,poly,cap,chain,line,shade,lit,by,hs,bake,draw,memo,mix,ramp,ci,OUT};})();
 /* ---------- her sprites ---------- */
+/* the fixed art of 23 Dec (art/bosses/portrait.js on the art pack branch), cell for cell */
 const DUC=(()=>{const K=NBK,{grid,part,put,has,ell,disc,rect,poly,cap,chain,line,shade,lit,bake,memo}=K,hs=K.hs;
 const C={
  gd:['#3a2008','#6a4210','#a07018','#d0a030','#f0d060','#fff4b0'],     /* gilt */
@@ -79,368 +80,170 @@ const C={
 const M=new Map(),cl=(v,a,b)=>v<a?a:v>b?b:v;
 /* an oil stroke texture: short diagonal strokes break up a flat shade */
 const oil=(ramp,L,i,j,z)=>{const st=((i*2+j*3)>>2)%5===0?.08:((i+j*2)>>1)%7===0?-.07:0;return shade(ramp,L+st,i,j,z==null?.25:z);};
-/* ---- the frame (redrawn 23 Dec): a deep gilt moulding lit from the upper left (bead, roll, a row of leaves, cove), acanthus bosses on the corners, a shell with a ruby on top, a worn name plate below. Opening x -31..30, y -60..-12, everything centred on .5. hang = the wire up to her nail ---- */
-function frame(o={}){const key='f'+JSON.stringify(o);return memo(M,key,()=>{const G=grid(96,92,47,84),ck=o.crack||0,X0=-37,X1=38,Y0=-66,Y1=-5,B=6,GR=['#2e1806','#5e3a0e','#946418','#c8942a','#ecc44c','#fff0a0'];
- if(o.hang)part(G,G=>{for(const x of[-9,9])for(const d of[0,1])line(G,x+d,Y0-2,d,-81,d?'#c8c8d4':'#6a6a78');},{ol:'#1a0c02'});
- part(G,G=>{for(let y=Y0;y<Y1;y++)for(let x=X0;x<X1;x++){const l=x-X0,r=X1-1-x,t=y-Y0,b=Y1-1-y,d=Math.min(l,r,t,b);if(d>=B)continue;
-   const sd=d===t?0:d===l?1:d===b?2:3,out=[.3,.24,-.3,-.24][sd],u=sd%2?y+80:x+80,sl=[.5,1,.2,.1,-1,.7][d];let L=[.52,.62,.8,.6,.44,.66][d]+out*sl;
-   if(d===5||d===0)L+=(u%3===0?-.22:.05);                       /* the beads, outer and inner */
-   if(d===3){const k=((u%6)+6)%6;L+=k===0?-.3:k===1?.18:k<4?.06:-.06;}if(d===2&&u%6===0)L-=.2; /* egg and dart along the inner slope */
-   put(G,x,y,shade(GR,Math.max(.02,L),x,y,0));}},{ol:'#1a0c02'});
- /* the corner bosses: six acanthus petals round a button */
- for(const cx of[X0+2,X1-3])for(const cy of[Y0+2,Y1-3])part(G,G=>{disc(G,cx+.5,cy+.5,6.1,(i,j,u,v)=>{const r=Math.hypot(u,v),a=Math.atan2(v,u),p=Math.cos(a*6);if(r>.88+.12*p)return null;if(r<.3)return shade(GR,.7-u*.9-v*1.1,i,j,0);if(r<.42)return GR[1];return shade(GR,.5-u*.28-v*.34+p*.2,i,j,0);});},{ol:'#1a0c02'});
- /* half way down each side and along the top, a small leaf clasp */
- for(const[cx,cy]of[[X0+3,-36],[X1-3,-36],[-19,Y0+3],[20,Y0+3]])part(G,G=>{ell(G,cx,cy,cx===-19||cx===20?4.4:3.4,cx===-19||cx===20?3.4:4.4,(i,j,u,v)=>{const s=cx===-19||cx===20?u:v;if(Math.abs(s)<.16)return GR[1];return shade(GR,.62-u*.2-v*.3+(Math.abs(s)>.6?-.1:.1),i,j,0);});},{ol:'#1a0c02'});
- /* the shell: seven ribs fanning from a ruby, a scroll curling out at either foot */
- for(const sd of[-1,1])part(G,G=>{disc(G,.5+sd*12.5,-67.5,3.7,(i,j,u,v)=>{const r=Math.hypot(u,v),a=Math.atan2(v,u*sd),w=((r*1.5-a/6.283)%1+1)%1;return w<.3?GR[1]:shade(GR,.72-v*.3-u*.2,i,j,0);});},{ol:'#1a0c02'});
- part(G,G=>{for(let y=-79;y<-65;y++)for(let x=-13;x<15;x++){const u=(x+.5-.5)/11,v=(y+.5+65)/13;if(v>0)continue;const r=Math.hypot(u,v),a=Math.atan2(-v,u)/Math.PI*7,f=Math.abs(a-Math.floor(a)-.5)*2;if(r>1-.13*f*f)continue;const L=.86-f*.5-(u>0?u*.22:0)+(r>.8?.1:0)-(r<.35?.2:0);put(G,x,y,shade(GR,L,x,y,0));}},{ol:'#1a0c02'});
- part(G,G=>{disc(G,.5,-67.5,2.6,(i,j,u,v)=>shade(['#5a0a14','#a01828','#e03848','#ffa0a0'],.6-u*.5-v*.6,i,j,0));},{ol:GR[1]});
- /* the plate: worn brass, the name rubbed almost away, a pin at each end */
- part(G,G=>{rect(G,-12,-10,26,5,(i,j)=>{if(j===0)return GR[5];if(j===4)return GR[2];if((i===1||i===24)&&j===2)return GR[0];const n='1011.1101.111.101.1011'[i-3];return j===2&&n==='1'||j===1&&n==='1'&&i%3===0||j===3&&n==='1'&&i%4===1?GR[1]:GR[4-(i>18?1:0)];});},{ol:'#1a0c02'});
- /* the gilt cracks (phase 2): splits run right across the moulding, white gesso on the lit side, a chip gone from two of them */
- if(ck)for(const[x,y,dx,dy]of[[X0,-52,1,0],[X1-1,-46,-1,0],[-12,Y0,0,1],[X0,-22,1,0],[22,Y1-1,0,-1],[27,Y0,0,1],[X1-1,-20,-1,0]].slice(0,ck>1?7:3))for(let k=0;k<B;k++){const w=[0,1,2,1,2,3][k],cx=x+dx*k+(dy?w:0),cy=y+dy*k+(dx?w:0);put(G,cx,cy,GR[0]);put(G,cx+(dy?1:0),cy+(dx?1:0),k%3===2?'#f4ecdc':GR[0]);if(k<2)put(G,cx+(dy?2:0),cy+(dx?2:0),'#d8ccb4');}
+/* ---- the frame: a deep gilt moulding, acanthus scrolls at the corners, a cartouche at the top with her name plate ---- */
+function frame(o={}){const key='f'+JSON.stringify(o);return memo(M,key,()=>{const G=grid(86,74,43,70),ck=o.crack||0;
+ const X0=-37,X1=37,Y0=-66,Y1=-5,B=6;
+ part(G,G=>{rect(G,X0,Y0,X1-X0,Y1-Y0,(i,j,w,h)=>{const x=i+X0,y=j+Y0,dx=Math.min(i,w-1-i),dy=Math.min(j,h-1-j),d=Math.min(dx,dy);if(d>=B)return null;
+   /* the moulding: a bead, a cove, a bright roll and an inner bead, lit from the top left */
+   const lt=(dx===d?(i<w/2?.12:-.14):(j<h/2?.14:-.16));const band=[.45,.7,.85,.55,.4,.75][d];
+   const bead=d===0||d===5?(((dx===d?j:i)>>1)%2?.12:-.05):0;let L=band+lt+bead;if(d===2&&((dx===d?j:i)%6===0))L-=.25;return shade(C.gd,L,i,j,.2);});
+  /* corner scrolls: a curl of acanthus spilling out at each corner */
+  for(const[sx,sy]of[[-1,-1],[1,-1],[-1,1],[1,1]]){const cx=sx<0?X0+2:X1-3,cy=sy<0?Y0+2:Y1-3;ell(G,cx,cy,4.6,4,(i,j,u,v)=>{const r=Math.hypot(u,v),a=Math.atan2(v,u);if(r>.9)return null;const sp=Math.abs(r-(.3+((a+3.2)/6.4)*.6))<.12;return shade(C.gd,sp?.3:.8-v*.3*sy-u*.2*sx,i,j,0);});}
+  /* the cartouche on top: a shell with a plate */
+  ell(G,0,Y0-1,9,4.5,(i,j,u,v)=>{if(v>.5)return null;const a=Math.atan2(v,u),rib=Math.cos(a*9)>.5;return shade(C.gd,(rib?.85:.55)-v*.2,i,j,0);});
+  rect(G,-6,Y1-2,12,3,(i,j)=>j===1&&i>1&&i<10&&i%2?C.gd[1]:shade(C.gd,.8-j*.2,i,j,0));
+  /* cracks in the gilt (phase 2): dark zigzags through the moulding, the gesso showing white */
+  if(ck)for(const[x,y,dx,dy]of[[X0,Y0+16,1,0],[X1-1,Y0+34,-1,0],[-15,Y0,0,1],[X0,Y1-15,1,0],[18,Y1-1,0,-1]].slice(0,ck*2+1)){
+   /* each crack runs across the whole moulding band, zigzagging, with chipped gesso (white) on its lit side */
+   for(let k=0;k<B;k++){const w=[0,1,1,0,-1,0][k],cx=x+dx*k+(dy?w:0),cy=y+dy*k+(dx?w:0);put(G,cx,cy,C.gd[0]);put(G,cx+(dy?1:0),cy+(dx?1:0),k%2?'#f0e8d8':C.gd[1]);}}},{ol:'#1a0c02'});
+ /* the wall nail and its wire, seen above the shell (lost when the frame drops) */
+ if(!o.drop)part(G,G=>{line(G,-8,Y0-3,0,Y0-8,C.gd[1]);line(G,8,Y0-3,0,Y0-8,C.gd[1]);disc(G,0,Y0-8,1,(i,j)=>'#8a8a98');});
  return bake(G);});}
-/* ---- the Duchess, a bust that fills the canvas (redrawn 23 Dec, twice the face she had): ground and drape, veil, cartwheel ruff, gown, face, heart-shaped hair and coronet, and her right hand with the brush (its paint = the next colour). Everything inside the canvas (x -31..30, y -60..-12), centred on cell 0 ---- */
-const X0=-31,X1=31,Y0=-60,Y1=-11,FY=-39,SK=(i,j,L)=>shade(C.sk,L,i,j,.16);
-/* a letter grid placed with its top left cell at (x,y) */
-const PL={k:C.hr[0],b:C.hr[1],B:C.hr[3],l:C.hr[0],v:'#a8707c',V:'#c08a8c',w:'#fbf6ee',W:'#cfc4c4',n:C.sk[2],N:C.sk[1],t:'#fff0e2',c:C.ck,C:'#ecb0a4',r:C.lip[0],R:C.lip[1],L:C.lip[2],m:'#22060a',T:'#efe6d6',d:C.hr[0],
- 1:C.sk[0],2:C.sk[1],3:C.sk[2],4:C.sk[3],5:C.sk[4],h:'#4a2a12',H:'#7a4a20',U:'#b07a3e',f:'#7a7a88',F:'#d8d8e4'};
-const grd=(G,s,x,y,M2)=>s.trim().split('\n').forEach((r,j)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch==='.')continue;const c=(M2&&M2[ch])||PL[ch];if(c)put(G,x+i,y+j,c);}});
-/* her eyes and brows, 19 cells wide from x -9, 11 rows from y -50. w = the white the iris moves in */
-const EYE={open:`
-...................
-...bbbb.....bbbb...
-..bbbbbb...bbbbbb..
-.bb....bb.bb....bb.
-.b...............b.
-...vvvvv...vvvvv...
-.lllllllv.vlllllll.
-l.lwwwwl...lwwwwl.l
-...wwwwl...lwwww...
-...nnnn.....nnnn...
-...................`,half:`
-...................
-...................
-...bbbb.....bbbb...
-.bbbbbbbb.bbbbbbbb.
-.b......b.b......b.
-...VVVVV...VVVVV...
-..vvvvvvv.vvvvvvv..
-.lllllll...lllllll.
-l..wwwwl...lwwww..l
-...nnnn.....nnnn...
-...................`,closed:`
-...................
-...bbbb.....bbbb...
-..bbbbbb...bbbbbb..
-.bb....bb.bb....bb.
-...................
-...VVVVV...VVVVV...
-..VvvvvvV.VvvvvvV..
-.lvvvvvl...lvvvvvl.
-l.lllll.....lllll.l
-...n.n.......n.n...
-...................`,wide:`
-...bbbb.....bbbb...
-.bbbbbbb...bbbbbbb.
-.b.....bb.bb.....b.
-...................
-...vvvv.....vvvv...
-.lllllll...lllllll.
-l.wwwwwl...lwwwww.l
-..wwwwwl...lwwwww..
-..wwwwwl...lwwwww..
-...lllln...nllll...
-...................`,rage:`
-...................
-bb...............bb
-bbbb...........bbbb
-.bbbbb.......bbbbb.
-...bbbbb...bbbbb...
-.lllllbbb.bbblllll.
-l.wwwwllb.bllwwww.l
-.lwwwwwl...lwwwwwl.
-.lwwwwwl...lwwwwwl.
-..lwwwl.....lwwwl..
-...lll.......lll...`,sad:`
-......bb...bb......
-....bbbb...bbbb....
-..bbbb.......bbbb..
-.bb.............bb.
-...................
-...VVVVV...VVVVV...
-.lllllllv.vlllllll.
-l.wwwwwl...lwwwww.l
-..wwwwwl...lwwwww..
-...nnnn.....nnnn...
-...................`};
-/* her mouth, 19 wide from x -9; [rows, top y] */
-const MOU={smile:[`
-...n...........n...
-....r...R.R...r....
-....nrRRRRRRRrn....
-......RLLRRRR......
-.......nRRRn.......`,-36],smirk:[`
-..............nn...
-.............rr....
-.......RRRRRrr.....
-....nrrrrrrr.......
-......RLLRRR.......
-.......nRRn........`,-37],flat:[`
-...................
-.......RR.RR.......
-....nrrrrrrrrrn....
-...n..RRLLRR...n...
-........nnn........`,-36],open:[`
-......RRR.RRR......
-.....rTTTTTTTr.....
-.....rmmmmmmmr.....
-......rmmmmmr......
-.......RLLRR.......`,-36],shout:[`
-...rRRRR...RRRRr...
-..rRTTTTTTTTTTTRr..
-..rmTmTTmTTmTTmmr..
-..rmmmmmmmmmmmmmr..
-..rmmmmmRRRmmmmmr..
-...rTmTTmTTmTTmr...
-....rRRLLLLRRRr....`,-36]};
-const NOSE=`
-.........n.........
-.........n.........
-.CC.....tn......CC.
-.ccC....tn.....Ccc.
-.cc.....ttn.....cc.
-.......3tt3N.......
-.......NnnNn.......`;
-/* her right hand in the picture, the brush held up beside the ruff. The paint on it (q) is the next colour. Whole hand: back of the hand, four fingers wrapped round the shaft, the thumb over them, a lace cuff */
-const HANDP=`
-...qqq............
-..q321q...........
-..q3211q..........
-..q32211q.........
-..q32211q.........
-...q2211q.........
-...q2211q.........
-....qffFq.........
-....1fFF1.........
-.....hHUh.........
-.....hHUh.........
-.....hHUh.........
-......hHUh........
-......hHUh........
-......hHUh........
-.......hHUh.......
-.......hHUh.......
-.......1111.......
-.....115554111....
-....14555554441...
-.....1122225543h..
-....14555421554h..
-....144443215543h.
-.....11222214543h.
-....145554215543h.
-.....13443214443h.
-......1122154433h.
-.......134444331..
-.....wWwWwWwWwWw..
-....WwwwWwwwWwwwW.
-....gGgGGgGGgGGgG.`;
-function paintLady(G,o){const ey=o.eyes||'open',lk=Math.round(o.look||0),hot=o.hot?1:0,mo=o.mouth||'smile',jw=mo==='shout'?1.4:mo==='open'?.5:0;
- /* the ground: warm umber with a glow behind her head, a green drape with a gold cord on the right */
- part(G,G=>{rect(G,X0,Y0,X1-X0,Y1-Y0,(i,j)=>{const x=i+X0,y=j+Y0,vg=Math.hypot((x+4)/36,(y+40)/30);return shade(hot?['#1a0808','#2e0e0a','#48180e','#641e12','#7e2c18']:C.um,.78-vg*.62+(hs(x>>1,y>>2)-.5)*.12,x,y,.7);});
-  /* the drape: heavy folds falling from the top right corner, gathered by the cord */
-  poly(G,[[9,-60],[31,-60],[31,-20],[27,-24],[24,-33],[20,-43],[13,-52]],(i,j)=>{const a=(i-9)*.62-(j+60)*.2,f=Math.sin(a);return shade(C.dr,.5+f*.34-(i-20)*.008,i,j,.3);});
-  for(const[x,y]of[[13,-53],[14,-52],[15,-51],[16,-50],[17,-49]])put(G,x-1,y+1,C.um[0]);},{ol:null});
- /* the veil: black gauze from the coronet down behind her shoulders, a pattern of dots */
- part(G,G=>{poly(G,[[-9,-56],[10,-56],[15,-46],[18,-34],[21,-20],[-20,-20],[-17,-34],[-14,-46]],(i,j)=>(i+j*2)%5===0&&(j&1)?C.hr[3]:C.hr[1]);},{ol:C.hr[0]});
- /* the gown: puffed crimson shoulders with slashes of white silk, a dark bodice, a gold stomacher set with rubies, a rope of pearls */
- part(G,G=>{poly(G,[[-13,-24],[14,-24],[16,-11],[-15,-11]],(i,j)=>shade(C.gw,.34+Math.sin(i*.8)*.12,i,j,.3));},{ol:C.gw[0]});
- for(const sd of[-1,1])part(G,G=>{ell(G,.5+sd*20.5,-10.5,12,10.5,(i,j,u,v,w)=>{const a=Math.atan2(v-.9,u*1.1),st=Math.cos(a*11),L=lit(u,v,w,.26);if(st>.86&&v<.2&&v>-.8)return shade(C.rf,L+.05,i,j,.2);if(st>.66)return C.gw[0];return shade(C.gw,L*.95+(st<-.6?.1:0),i,j,.3);});},{ol:C.gw[0]});
- part(G,G=>{poly(G,[[-5,-24],[6,-24],[5,-11],[-4,-11]],(i,j)=>{const e=i===-5||i===5||i===-4&&j>-17||i===4&&j>-17;if(e)return C.gd[1];return shade(C.gd,.62-(i*.04)+((i+j)%4===0||(i-j+40)%4===0?-.26:.06),i,j,0);});for(const y of[-19,-14]){rect(G,-1,y,3,3,(i,j)=>i===1&&j===1?'#ff9a8a':i===2||j===2?C.gw[2]:C.P.r[2]);}},{ol:C.gd[0]});
- /* the cartwheel ruff: a wheel of starched pleats, each a rounded lobe on the rim, the near half brighter, shadow under her chin */
- const rx=23.5,ry=9.2,ruY=-24.5;
- part(G,G=>{const N=26;for(let j=-40;j<-13;j++)for(let i=-27;i<28;i++){const u=(i+.5-.5)/rx,v=(j+.5-ruY)/ry,d=Math.hypot(u,v);if(d>1.02)continue;const a=Math.atan2(v,u)/(Math.PI*2)*N,f=Math.abs(a-Math.round(a))*2;if(d>1-.085*f*f*1.6)continue;
-    let L=.97-f*.42-Math.max(0,-v)*.22-Math.max(0,.6-d)*1.1-Math.max(0,u)*.14;if(f>.72&&d>.34)L=.3-Math.max(0,-v)*.12;put(G,i,j,shade(['#5e5850','#8e8678','#bcb4a4','#e0d8c8','#f6f0e4','#ffffff'],L,i,j,0));}},{ol:'#3e3830'});
- /* her neck and face: a long pale oval, lit from the left */
- part(G,G=>{rect(G,-3,-30,7,4,(i,j)=>SK(i,j,.32-i*.03));},{ol:null});
- part(G,G=>{ell(G,.5,FY+jw*.6,10,12.4+jw,(i,j,u,v,w)=>{const tap=v>.2?1-(v-.2)*.3:1;if(Math.abs(u)>Math.sqrt(1-v*v)*tap+.02)return null;return SK(i,j,Math.min(.93,lit(u/tap,v,w,.42)+.1)-(u>.55?.13:0)-(v>.82?.12:0));});},{ol:'#2e1a14'});
- part(G,G=>{grd(G,EYE[hot?'rage':ey],-9,FY-9);
-  const e=EYE[hot?'rage':ey].trim().split('\n');
-  /* the irises: two wide and as tall as the open eye; a pinprick in a ring of red when she rages */
-  for(const sd of[0,1]){const a=sd?11:1,b=sd?18:8,rows=[];e.forEach((r,j)=>{if(r.slice(a,b).includes('w'))rows.push(j);});if(!rows.length)continue;
-   if(hot){const cx=(sd?5:-5)+Math.max(-1,Math.min(1,lk));for(const[x,y,c]of[[0,0,'#1a0204'],[-1,0,C.P.r[2]],[1,0,C.P.r[2]],[0,-1,C.P.r[2]],[0,1,C.P.r[1]]])put(G,cx+x,FY-9+rows[0]+1+y,c);}
-   else{const r0=e[rows[0]],s0=a+r0.slice(a,b).indexOf('w'),n=r0.slice(a,b).split('w').length-1,x=-9+s0+Math.max(0,Math.min(n-2,Math.round((n-2)/2+lk)));for(const y of rows){put(G,x,FY-9+y,y===rows[0]?C.hr[0]:'#4a1a10');put(G,x+1,FY-9+y,y===rows[0]?C.hr[0]:'#7a3418');}if(rows.length>1)put(G,x,FY-9+rows[0],'#ffffff');}}
-  grd(G,NOSE,-9,FY);const[m,my]=MOU[mo]||MOU.smile;grd(G,m,-9,my+(FY+41)+1);put(G,-5,FY+10,C.hr[0]); /* the beauty spot */
-  /* her paint runs from the eyes: red from one, blue from the other */
-  const cy=Math.round((o.cry||0)*4);for(let k=0;k<cy;k++){put(G,-6,FY+2+k,C.P.r[k%3?2:1]);if(k<cy-3)put(G,-4,FY+2+k,C.P.r[1]);put(G,6,FY+2+k,C.P.b[k%3?2:1]);if(k<cy-5)put(G,4,FY+2+k,C.P.b[1]);}
-  /* craquelure: the varnish splits across her brow, cheek and jaw */
-  if(o.crk)for(const P of[[[-3,-49],[-1,-47],[-2,-45]],[[-1,-47],[2,-46],[3,-48]],[[9,-39],[7,-37],[8,-34],[6,-31]],[[-9,-35],[-7,-33],[-8,-30],[-5,-28]]])for(let k=0;k+1<P.length;k++)line(G,...P[k],...P[k+1],'#4a2a20');},{ol:null});
- /* her hair, combed up into two high wings over the brow, a net of pearls, a gold coronet with a ruby; pearl drops at the ears */
- const hl=x=>{const a=Math.abs(x);return -50+(a<1?2:a<2?1:0)+Math.round(Math.pow(a/9,5)*7);}; /* the hairline: a widow's peak, two arches, down to the temples */
- part(G,G=>{for(const sd of[-1,1])ell(G,.5+sd*6.4,-53,7.8,7,(i,j,u,v,w)=>{const x=Math.floor(i);if(Math.abs(x)<10&&j>=hl(x))return null;const st=Math.sin((u*sd*1.7+v*2.1)*4.2);return st>.72&&v<.5?'#6a4a54':shade(C.hr,lit(u,v,w,.08)*.8+st*.14,i,j,0);});
-  for(const sd of[-1,1])ell(G,.5+sd*11.4,-45,2.2,5.4,(i,j,u,v,w)=>((j+(sd<0?i:-i))%4===0)?'#5a3e46':shade(C.hr,lit(u,v,w,.1)*.8,i,j,0));},{ol:C.hr[0]});
- part(G,G=>{for(let x=-9;x<10;x++)if((x+20)%2===0)put(G,x,hl(x)-2,C.pe);put(G,0,-46,C.P.r[2]);put(G,0,-47,C.gd[4]);
-  for(const sd of[-1,1]){const x=sd<0?-11:11;put(G,x,-38,C.gd[3]);put(G,x,-37,C.pe);put(G,x,-36,C.pe);put(G,x,-35,'#b8b0c8');}},{ol:null});
- part(G,G=>{grd(G,`
-......g......
-g.g..gGg..g.g
-gGg.gGrGg.gGg
-GGGGGRLRGGGGG
-gpgpgGRGgpgpg`,-6,-60,{g:C.gd[2],G:C.gd[4],r:C.P.r[1],R:C.P.r[2],L:C.P.r[3],p:C.pe});},{ol:C.hr[0]});
- if(o.arm!==0){const R=C.P[o.col||'r'];part(G,G=>{grd(G,HANDP,-29,-42,{q:R[0],1:'#4a2c2a',2:C.sk[1],w:'#ffffff',W:'#c8c0b0',g:C.gd[2],G:C.gd[4]});
-   /* the wet paint on the bristles: `3` the wet light, `2` the body, `1` the shade */HANDP.trim().split('\n').slice(0,7).forEach((q,y)=>{for(let x=0;x<q.length;x++)if('123'.includes(q[x]))put(G,-29+x,-42+y,R[+q[x]]);});},{ol:'#1a0c08'});}
- /* nothing leaves the canvas */for(let y=0;y<G.h;y++)for(let x=0;x<G.w;x++){const i=x-G.ox,j=y-G.oy;if(i<X0||i>=X1||j<Y0||j>=Y1)G.c[y*G.w+x]=0;}}
-/* ---- what is left of her: a pencil drawing on bare canvas. Construction lines, a plain young face, everything drawn in line and hatching ---- */
-function sketch(G){const a='#5a544c',b='#8c8476',c='#b4aa98',P=(pts,col)=>{for(let k=0;k+1<pts.length;k++)line(G,...pts[k],...pts[k+1],col);};
- rect(G,X0,Y0,X1-X0,Y1-Y0,(i,j)=>{const x=i+X0,y=j+Y0;return shade(['#c2b698','#d8ceb4','#e8e0ca','#f2ecdc'],.72-Math.hypot((x+4)/60,(y+38)/46)*.4+((x+y)&1?.02:0),x,y,.5);});
- /* construction: the centre line, the eye line and the first loose oval */
- for(let y=-58;y<-13;y+=2)put(G,0,y,c);for(let x=-14;x<15;x+=2)put(G,x,-41,c);
- for(let k=0;k<44;k++){const t=k/44*6.283;put(G,.5+Math.cos(t)*11.6,-40+Math.sin(t)*13,c);}
- /* the face: one firm line, a small chin, heavier on the shadow side */
- P([[-9,-46],[-10,-42],[-9,-37],[-7,-33],[-4,-30],[-1,-28],[2,-28],[5,-30],[8,-33],[10,-37],[11,-42],[10,-46]],a);P([[9,-35],[6,-31],[3,-29]],b);
- /* brows, eyes, nose, mouth: a plain young face looking up at you, a little lost */
- P([[-8,-44],[-6,-46],[-3,-46]],b);P([[4,-46],[7,-46],[9,-44]],b);
- for(const x of[-7,4]){P([[x-1,-40],[x,-42],[x+1,-43],[x+3,-43],[x+5,-41]],a);P([[x,-38],[x+3,-38]],b);rect(G,x+1,-42,2,4,()=>a);put(G,x+1,-42,'#f2ecdc');put(G,x+2,-39,b);put(G,x-2,-41,b);}
- P([[1,-37],[2,-36],[1,-35],[0,-35]],b);P([[-2,-32],[0,-33],[1,-32],[2,-33],[4,-32]],a);P([[0,-31],[2,-31]],b);
- for(const[x,y]of[[-8,-36],[-7,-35],[-6,-36],[-5,-35],[6,-35],[7,-36],[8,-35]])put(G,x,y,c);
- /* hair: two wings in long strokes, the coronet only blocked in */
- P([[-10,-45],[-13,-47],[-13,-54],[-9,-59],[-4,-58],[0,-54],[4,-58],[9,-59],[13,-54],[13,-47],[11,-45]],a);
- for(const sd of[-1,1])for(const Q of[[[2,-53],[5,-56],[9,-56]],[[4,-51],[7,-53],[11,-52]],[[8,-48],[10,-50],[12,-49]]])P(Q.map(([x,y])=>[x*sd,y]),b);
- P([[-10,-45],[-8,-49],[-4,-50],[0,-48],[4,-50],[8,-49],[11,-45]],a);
- /* the ruff: the wheel, its pleats as quick zigzags, unfinished on the right */
- {let q=null;for(let k=0;k<=34;k++){const t=(.02+k/34*.93)*Math.PI*2-.35,r=k&1?1:.9;const p=[.5+Math.cos(t)*23*r,-24.5+Math.sin(t)*9.2*r];const hid=Math.abs(p[0])<9&&p[1]<-26;if(q&&!hid)line(G,...q,...p,k>26?c:a);q=hid?null:p;}
-  for(let k=0;k<17;k++){const t=.25+k/17*2.7;line(G,.5+Math.cos(t)*9,-25+Math.sin(t)*4,.5+Math.cos(t)*19,-24.5+Math.sin(t)*7.4,k%3?c:b);}}
- /* the gown: shoulders in a few lines, hatching on the shadow side, the stomacher as an empty shape */
- P([[-15,-19],[-23,-19],[-29,-15],[-31,-12]],a);P([[16,-19],[23,-18],[28,-15],[30,-12]],b);P([[-5,-17],[-4,-12]],b);P([[5,-17],[4,-12]],b);
- for(let k=0;k<6;k++)P([[14+k*2,-12],[17+k*2,-16]],c);}
+/* ---- the Duchess, painted: drape, ground, gown, ruff, face, cap; everything inside the canvas (x -31..31, y -60..-11) ---- */
+const X0=-31,X1=31,Y0=-60,Y1=-11,FY=-40,W2=j=>Math.max(1,Math.round(8-j*.25)-2);
+function paintLady(G,o){const ey=o.eyes||'open',lk=Math.round(o.look||0),hot=o.hot?1:0,fy=FY;
+ part(G,G=>{rect(G,X0,Y0,X1-X0,Y1-Y0,(i,j)=>{const x=i+X0,y=j+Y0;
+   const vg=Math.hypot(x/34,(y+36)/30);const dp=x>-2&&y<-44+(x+2)*.3;if(dp)return oil(C.dr,.62-Math.abs(Math.sin(x*.32+y*.08))*.4,i,j);
+   return oil(C.um,.6-vg*.35+(hot?.06:0),i,j);});},{ol:null});
+ /* the gown: crimson velvet with deep folds, a gold stomacher with ribbon bows, slashed sleeves */
+ part(G,G=>{poly(G,[[-20,-27],[20,-27],[27,-18],[30,-11],[-30,-11],[-27,-18]],(i,j,u,v)=>{const x=i-30,fold=Math.sin(x*.42+Math.abs(x)*.05)*.16;return oil(C.gw,.42-x*.01-v*.12+fold,i,j);});
+  for(const sd of[-1,1]){line(G,sd*6-(sd<0?1:0),-27,sd*4-(sd<0?1:0),-11,C.gd[2]);for(let y=-25;y<-12;y+=3)put(G,sd*(16+(y+25)*.4)-(sd<0?1:0),y,C.gd[3]);}
+  poly(G,[[-5,-27],[5,-27],[3,-11],[-3,-11]],(i,j)=>{const y=j;return (y%3===1&&(i===1||i===W2(j)))?C.gw[1]:shade(C.gd,.45+(i<2?.12:0)-y*.01,i,j,.15);});},{ol:null});
+ /* her hands at the waist: the left over the right, a small brush held in the right (only while her arm is in the picture) */
+ part(G,G=>{ell(G,4,-13.4,4.4,2.1,(i,j,u,v)=>oil(C.sk,.78-v*.3-u*.15,i,j,.1));if(o.arm!==0){ell(G,-3,-12.6,4.2,1.9,(i,j,u,v)=>oil(C.sk,.7-v*.3,i,j,.1));line(G,-13,-16,-5,-12,'#7a4a20');line(G,-14,-17,-13,-16,'#c8c8d0');disc(G,-15.5,-18,1.2,(i,j)=>C.P.r[2]);}
+   for(let k=0;k<4;k++)put(G,2+k,-14,C.sk[1]);},{ol:C.um[0]});
+ /* the millstone ruff */
+ part(G,G=>{ell(G,0,-28.5,14.5,4.4,(i,j,u,v)=>{const a=Math.atan2(v,u),pl=Math.cos(a*16)>.25;return shade(C.rf,(pl?.88:.55)-v*.22,i,j,0);});},{ol:'#5a5448'});
+ /* the face */
+ part(G,G=>{rect(G,-2.5,-34,5,4,(i,j)=>oil(C.sk,.48-i*.06,i,j,.1));
+  ell(G,0,fy,7.2,9,(i,j,u,v,w)=>{const L=lit(u,v,w,.32)+.02-(u>.35?.1:0);return oil(C.sk,L,i,j,.12);});},{ol:'#3a2418'});
+ part(G,G=>{const ey0=fy-2;/* lid row; eye rows below *//* eye cells: left -5..-2, right 1..4 (mirror of i is -1-i) */
+  const lid=hot?C.hr[0]:C.hr[0];
+  for(const sd of[-1,1]){const cx=sd<0?-5:1,mx=i=>sd<0?i:i;
+   /* brows: arched, inner end lower and pulled down in when she is angry */
+   const bw=[0,-1,-1,0];for(let d=0;d<4;d++){const inner=sd<0?d===3:d===0,y=ey0-2+bw[d]+(hot&&inner?1:0)-(ey==='wide'&&!hot?1:0);put(G,cx+d,y,C.hr[1]);}
+   if(ey==='closed'){put(G,cx,ey0,C.hr[1]);for(let d=1;d<3;d++)put(G,cx+d,ey0+1,C.hr[1]);put(G,cx+3,ey0,C.hr[1]);continue;}
+   if(ey==='blank'){for(let d=0;d<4;d++)put(G,cx+d,ey0+1,C.sk[1]);continue;}
+   /* upper lid line (with a flick at the outer corner), then two eye rows: whites and a 2x2 iris that moves with the look */
+   const half=ey==='half',wide=ey==='wide',wh='#fbf6ee';
+   for(let d=0;d<4;d++)put(G,cx+d,ey0,lid);put(G,sd<0?cx-1:cx+4,ey0-1,lid);
+   const ix=cx+1+Math.max(-1,Math.min(1,lk)),ir=hot?C.P.r:['#1a0c06','#3a2010','#6a4020'];
+   const rows=wide?[1,2,3]:half?[2]:[1,2];
+   for(const r of rows){for(let d=0;d<4;d++)put(G,cx+d,ey0+r,d===0||d===3?(r===rows[rows.length-1]&&!wide?C.sk[2]:wh):wh);put(G,ix,ey0+r,ir[r===rows[0]?0:1]);put(G,ix+1,ey0+r,ir[r===rows[0]?0:1]);}
+   if(half)for(let d=0;d<4;d++)put(G,cx+d,ey0+1,C.sk[1]);
+   put(G,ix+(sd<0?1:0),ey0+rows[0],'#ffffff');
+   /* lower lid shadow */for(let d=1;d<3;d++)put(G,cx+d,ey0+(wide?4:3),C.sk[2]);
+   /* blush: a small soft patch under the outer eye */put(G,sd<0?-6:4,fy+3,C.ck);put(G,sd<0?-5:3,fy+3,C.ck);put(G,sd<0?-6:5,fy+4,C.ck);}
+  /* the nose: shadow down the right side, nostrils, a lit tip */put(G,0,fy+1,C.sk[2]);put(G,0,fy+2,C.sk[2]);put(G,0,fy+3,C.sk[1]);put(G,-1,fy+4,C.sk[1]);put(G,1,fy+4,C.sk[1]);put(G,0,fy+4,C.sk[2]);put(G,-1,fy+3,C.sk[4]);
+  const my=fy+6,mo=o.mouth||'smile';
+  if(mo==='smile'){put(G,-3,my-1,C.lip[0]);put(G,-2,my,C.lip[1]);put(G,-1,my,C.lip[2]);put(G,0,my,C.lip[1]);put(G,1,my,C.lip[1]);put(G,2,my-1,C.lip[0]);put(G,-1,my+1,C.lip[0]);put(G,0,my+1,C.lip[0]);}
+  else if(mo==='smirk'){put(G,-3,my,C.lip[0]);put(G,-2,my,C.lip[1]);put(G,-1,my,C.lip[2]);put(G,0,my,C.lip[1]);put(G,1,my-1,C.lip[1]);put(G,2,my-1,C.lip[0]);put(G,3,my-2,C.sk[1]);put(G,-1,my+1,C.lip[0]);}
+  else if(mo==='open'||mo==='shout'){const w=mo==='shout'?6:4,h=mo==='shout'?4:3,x0=-w/2;rect(G,x0,my-1,w,h,(i,j,W,H)=>j===0||j===H-1?C.lip[1]:i===0||i===W-1?C.lip[0]:'#2a0608');if(mo==='shout')rect(G,x0+1,my,w-2,1,()=>'#e8e0d8');}
+  else{for(let d=-2;d<=1;d++)put(G,d,my,C.lip[0]);}
+  for(let k=0;k<(o.cry||0)*2;k++){put(G,-4,fy+2+k,C.P.r[k%2?1:2]);put(G,3,fy+2+k,C.P.b[k%2?1:2]);}
+  if(o.crk)for(const[a,b,c2,d]of[[-2,fy-6,-1,fy-4],[-1,fy-4,1,fy-3],[5,fy+1,6,fy+4],[-6,fy+4,-4,fy+6],[-4,fy+6,-3,fy+8]])line(G,a,b,c2,d,'#5a3a2a');},{ol:null});
+ /* her black lace cap with pearls, dark curls at the temples, pearl drops */
+ part(G,G=>{ell(G,0,fy-8.4,8.4,5.2,(i,j,u,v,w)=>{if(v>.45)return null;const lace=(i+j)%3===0&&v>-.25;return lace?C.hr[3]:shade(C.hr,lit(u,v,w,.3),i,j,.3);});
+  for(let k=-4;k<=4;k++)put(G,k*1.6,fy-6.4+(Math.abs(k)>3?.8:0),C.pe);put(G,0,fy-12,C.pe);put(G,0,fy-11,C.gd[3]);
+  for(const sd of[-1,1])ell(G,sd<0?-8.6:8.6,fy-3,1.6,2.6,(i,j,u,v)=>shade(C.hr,.55-v*.3,i,j,0));
+  for(const sd of[-1,1]){put(G,7.6*sd-.5,fy+3,C.gd[3]);put(G,7.6*sd-.5,fy+4,C.pe);}},{ol:C.hr[0]});
+ part(G,G=>{for(let k=-5;k<=5;k++)put(G,k*1.5,-25.2+Math.abs(k)*.12,C.pe);},{ol:null});}
+/* ---- the pencil underdrawing the painter laid down three hundred years ago, found when the paint slides off: a real study of her, not
+   a blank egg. Light construction lines (a centre line and the eye line), then the drawing in a darker lead: the cap with its pearls
+   and lace edge, the curls at her temples, arched brows, almond eyes with irises and lids, the nose and nostrils, her lips with the bow
+   of the upper lip, the earrings, the neck, the pleated ruff, the gown, the stomacher with its bows, her folded hands, a few strokes for
+   the drape, and hatching on the shadow side. ---- */
+function sketch(){return memo(M,'sk',()=>{const G=grid(64,52,32,60),D='#5e584c',L='#9a9282',fy=FY;
+ const pt=(x,y,c)=>put(G,x,y,c),ln=(a,b,c2,d,c,gap)=>line(G,a,b,c2,d,(i,j,k)=>gap&&hs(i*7+j,k+3)<gap?null:c);
+ const ring=(cx,cy,rx,ry,c,a0=0,a1=6.283,gap)=>{const n=Math.ceil((rx+ry)*4);let px=null,py=null;for(let k=0;k<=n;k++){const a=a0+(a1-a0)*k/n,x=Math.round(cx+Math.cos(a)*rx-.5),y=Math.round(cy+Math.sin(a)*ry-.5);if(x===px&&y===py)continue;px=x;py=y;if(!(gap&&hs(x*5+y,k)<gap))pt(x,y,c);}};
+ /* construction: just the line of the eyes, very light, running past the face */
+ ln(-11,fy-1,-8,fy-1,L,.3);ln(8,fy-1,11,fy-1,L,.3);
+ /* the drape: a few long strokes behind her shoulder */
+ for(const k of[0,1,2,3])ln(1+k*7,-60,6+k*7,-47+k*1.5,L,.3);ln(-1,-47,29,-38,L,.35);
+ /* the face */
+ ring(0,fy+.5,7.2,9,D);
+ /* the cap: its crown hatched so it reads as a dark mass, the lace edge as a row of small loops, the pearls and the jewel */
+ ring(0,fy-8.4,8.4,5.2,D,3.3,6.15);
+ for(let k=-9;k<=9;k+=2){for(let y=fy-13;y<=fy-7;y++){const x=k+(y-(fy-13))*.6;if(((x/8.2)**2+((y+.5-(fy-8.4))/5)**2)<1&&!(Math.abs(x)<7&&y>fy-8))pt(x,y,L);}}
+ for(let k=-4;k<=4;k++)pt(k*1.7,fy-6.6+(Math.abs(k)>3?.8:0),D);
+ pt(0,fy-12,D);pt(-1,fy-12,L);pt(1,fy-12,L);
+ /* curls at the temples: a loop each side */
+ for(const sd of[-1,1])ring(sd*8.6,fy-3,1.4,2.4,D);
+ /* brows: light arcs */for(const[x,y]of[[-6,fy-4],[-5,fy-5],[-4,fy-5],[3,fy-5],[4,fy-5],[5,fy-4]])pt(x,y,L);
+ /* eyes: the upper lid with a flick at the outer corner, the iris under it */
+ for(const cx of[-5,1]){for(let d=0;d<4;d++)pt(cx+d,fy-2,D);pt(cx===-5?cx-1:cx+4,fy-3,D);pt(cx+1+(cx<0?1:0),fy-1,D);pt(cx+1+(cx<0?0:1),fy-1,L);}
+ /* the nose: two light cells down its side, one nostril */
+ pt(1,fy+1,L);pt(1,fy+2,L);pt(0,fy+3,D);
+ /* the mouth: the line between the lips, turned up at the corners in her smile */
+ const my=fy+6;pt(-3,my-1,D);for(let x=-2;x<=1;x++)pt(x,my,D);pt(2,my-1,D);
+ /* a little hatching on the shadow side of the cheek */
+ for(let k=0;k<3;k++)ln(4+k,fy+2+k,5+k,fy+1+k,L);
+ /* earrings */for(const sd of[-1,1]){pt(sd*7.6-.5,fy+3,D);pt(sd*7.6-.5,fy+5,D);}
+ /* the neck */ln(-2,fy+8,-2,-31,D);ln(2,fy+8,2,-31,D);ln(1,-33,1,-31,L);
+ /* the ruff: its scalloped outline, the neck opening, short pleat marks round the edge */
+ for(let k=0;k<48;k++){const a=k/48*6.283,w=1+.07*Math.cos(k*2*Math.PI/3);pt(Math.round(Math.cos(a)*14.5*w-.5),Math.round(-28.5+Math.sin(a)*4.4*w-.5),D);}
+ ring(0,-28.7,4.6,1.8,D);for(let k=0;k<16;k++){const a=k/16*6.283;pt(Math.round(Math.cos(a)*11.5-.5),Math.round(-28.5+Math.sin(a)*3.4-.5),L);}
+ /* the gown: shoulders and sleeves, the stomacher with its bows, folds hatched */
+ ln(-14,-26,-22,-25,D);ln(-22,-25,-27,-19,D);ln(-27,-19,-30,-12,D);ln(14,-26,22,-25,D);ln(22,-25,27,-19,D);ln(27,-19,30,-12,D);
+ ln(-5,-25,-3,-12,D);ln(5,-25,3,-12,D);for(const y of[-22,-17]){pt(-1,y,D);pt(0,y,D);pt(-2,y-1,D);pt(1,y-1,D);pt(-2,y+1,D);pt(1,y+1,D);}
+ for(const sd of[-1,1])for(let k=0;k<4;k++)ln(sd*(10+k*4),-23+k,sd*(12+k*4),-13,L,.3);
+ /* the hands folded at the waist: the left over the right, fingers marked */
+ ring(4,-13.4,4.2,2,D);ring(-3,-12.6,3.8,1.8,D,1.2,5.4);for(const x of[2,4,6])pt(x,-13,L);
+ return G;});}
 function lady(o={}){const key='l'+JSON.stringify(o);return memo(M,key,()=>{const mt=o.melt||0;
  if(!mt){const G=grid(64,52,32,60);paintLady(G,o);return bake(G,{fade:o.fade});}
- /* beaten: the whole painting slides off the canvas in runs, and under it there was only ever the drawing */
- const P0=grid(64,52,32,60);paintLady(P0,Object.assign({},o,{melt:0}));const G=grid(64,52,32,60);part(G,G=>{sketch(G);
-  if(mt<7)for(let i=X0;i<X1;i++){const i3=Math.floor(i/3)*3+1,run=[-23,-14,-5,4,13,22].reduce((a,c)=>a+Math.exp(-(((i3-c)/3)**2)),0),sh=Math.round(mt*7.6*(1+.1*Math.sin(i3*.21+1))-mt*2.4*(1-Math.min(1,run)));
-   for(let j=Y0;j<Y1;j++){const s2=j-sh;if(s2>=Y0){const c=K.get(P0,i,s2);if(c)put(G,i,j,c);}else if(run>.75&&s2>=Y0-Math.round(4+mt*1.4)&&hs(i,3)<.8){const c=K.get(P0,i,Y0+1);if(c&&s2>Y0-3)put(G,i,j,c);}}}},{ol:null});
+ /* melting (beaten): the whole painting slides down the canvas. Above it the bare canvas and a pencil sketch of her; streaks of colour left behind */
+ const SKG=sketch(),P0=grid(64,52,32,60);paintLady(P0,Object.assign({},o,{melt:0}));const G=grid(64,52,32,60),SH=i=>Math.round(mt*8.4*(1+.22*Math.sin(i*.33+1)+.1*Math.sin(i*.8))+mt*2.6*[-22,-9,4,17,26].reduce((a,c)=>a+Math.exp(-(((i-c)/1.7)**2)),0)),top=i=>Y0+SH(i);
+ part(G,G=>{for(let i=X0;i<X1;i++){const t=top(i),sh=SH(i);for(let j=Y0;j<Y1;j++){if(j>=t){const c=K.get(P0,i,j-sh+(j>=Y1-2&&mt>=4?Math.floor((j-Y1+3)*2):0));if(c)put(G,i,j,c);continue;}
+    const fy=FY,sk=((j===fy-1||j===fy-2)&&(i===-4||i===-3||i===2||i===3)||j===fy+5&&i>=-2&&i<=1||j===fy+4&&(i===-3||i===2)||Math.abs(Math.hypot(i/7.2,(j-fy)/9)-1)<.09||Math.abs(Math.hypot(i/14.5,(j+28.5)/4.4)-1)<.08||(j>-27&&Math.abs(Math.abs(i)-20-(j+27)*.6)<.45))&&mt>=2;
+    /* streaks: the paint dragged down leaves thin runs of its colour above where it now sits */
+    const st=hs(i,5)<.1&&j>t-2-Math.floor(3+hs(i,9)*sh*.45);
+    const pc=mt>=2?K.get(SKG,i,j):0;put(G,i,j,st?K.get(P0,i,Math.min(Y1-1,j-sh+4)):pc?pc:shade(C.cv,.72-(j-Y0)*.004+(hs(i,j)<.1?-.12:0),i,j,.3));}}},{ol:null});
  return bake(G,{fade:o.fade});});}
-/* ---- the dust sheet (redrawn 23 Dec): 0 hangs over the whole frame from its corners and the shell, 1 to 3 it is dragged off to her right, 4 a heap. Each is drawn from its own top edge, hem and folds ---- */
-function cloth(f){return memo(M,'c'+f,()=>{const G=grid(116,92,66,84),SR=['#5e584e','#8a8476','#b4ac9a','#d6cebc','#ece6d6'];
- const D=[
-  {a:-43,b:43,t:x=>{const u=Math.abs(x);return u<13?-80+Math.pow(u/13,2)*7:u<37?-73+Math.sin((u-13)/24*Math.PI)*3+(u-13)/24*4:-69+(u-37)*2.4;},h:x=>-3+Math.round(Math.sin(x*.42)*1.6),w:x=>Math.sin(x*.46+Math.sin(x*.09)*1.4)},
-  {a:-52,b:33,t:x=>x<-38?-66+(-38-x)*1.6:x<0?-70+(x+38)*.12:-65+Math.pow(x/33,2)*30,h:x=>-3+Math.round(Math.sin(x*.4)*1.7),w:x=>Math.sin(x*.4+1)},
-  {a:-60,b:8,t:x=>x<-44?-52+(-44-x)*1.5:-52+Math.pow((x+44)/52,2)*34,h:x=>-2+Math.round(Math.sin(x*.44)*1.6),w:x=>Math.sin(x*.44+2)},
-  {a:-65,b:-20,t:x=>x<-52?-28+(-52-x)*1.4:-28+Math.pow((x+52)/32,2)*19,h:x=>-1+Math.round(Math.sin(x*.5)*1.4),w:x=>Math.sin(x*.55)},
-  {a:-65,b:-24,t:x=>-Math.max(1,11*(1-Math.pow((x+51)/14.5,2)),8.5*(1-Math.pow((x+35)/12,2)),5*(1-Math.pow((x+44)/22,4))),h:x=>0,w:x=>Math.sin(x*.8+Math.sin(x*.3)*2)}][f];
- part(G,G=>{for(let x=D.a;x<=D.b;x++){const t=Math.round(D.t(x)),h=D.h(x);for(let y=t;y<=h;y++){const d=(y-t)/Math.max(8,h-t),sw=Math.sin((y-D.t(x))*.55-Math.abs(x)*.06)*Math.max(0,.5-d)*.5;
-   let L=.62+D.w(x+(y-t)*(f&&f<4?-.14:0))*.26*Math.min(1,.3+d*1.2)+sw-(x>20?.06:0)-(h-y<2?.14:0)+(y===t?.16:0);if(f===4)L=.6+Math.sin(Math.hypot(x+(x<-42?52:34),(y+1)*1.7)*1.25)*.26-(y>-2?.2:0)-(x>-30?.1:0);put(G,x,y,shade(SR,L,x,y,.16));}}
-  /* old paint wiped on it, in her three colours */
-  for(const[x,y,q]of[[-22,-46,'r'],[15,-58,'b'],[-7,-24,'y'],[27,-32,'r'],[-33,-60,'b']]){const X=x-f*10,Y=y+f*f*3;for(const[a,b2,k]of[[0,0,2],[1,0,2],[2,0,1],[1,1,2],[2,1,2],[3,1,1],[2,2,1]])if(has(G,X+a,Y+b2)&&Y<-4)put(G,X+a,Y+b2,C.P[q][k]);}},{ol:'#2e2a24'});
+/* ---- the dust sheet over the frame (entrance): 0 hangs over it all, 1..3 slides off to the left, 4 a heap on the floor ---- */
+function cloth(f){return memo(M,'c'+f,()=>{const G=grid(96,80,48,74);
+ const shapes=[[[-40,-70],[40,-70],[42,-50],[41,-4],[-41,-4],[-42,-50]],[[-46,-64],[28,-72],[38,-52],[34,-4],[-44,-4],[-48,-40]],
+  [[-56,-50],[2,-60],[14,-40],[8,-4],[-50,-4],[-58,-26]],[[-62,-26],[-34,-34],[-24,-18],[-28,-4],[-58,-4],[-66,-12]],[[-62,-12],[-36,-16],[-28,-8],[-30,-2],[-60,-2],[-66,-6]]];
+ part(G,G=>{poly(G,shapes[f],(i,j,u,v)=>{const fold=Math.sin(i*.45+j*.02*(f+1)+f)*.2+Math.sin(i*.17+f)*.1;return shade(C.sh,.66+fold-v*.12,i,j,.25);});
+  /* old paint smears on the sheet: a few, each a few cells */for(const[x,y,c2]of[[-20,-40,'r'],[14,-55,'b'],[-6,-20,'y'],[24,-30,'r'],[-30,-60,'b']]){const X=x-f*9,Y=y+f*f*2.2;if(has(G,X,Y)&&has(G,X+2,Y+1)){put(G,X,Y,C.P[c2][2]);put(G,X+1,Y,C.P[c2][2]);put(G,X+1,Y+1,C.P[c2][1]);put(G,X+2,Y+1,C.P[c2][2]);}}},{ol:'#3a3630'});
  return bake(G);});}
-/* ---- her arm out of the canvas (redrawn 23 Dec): shoulder at 0,0, the tip of the brush at dx,dy (cells). A puffed, slashed upper sleeve, a real elbow that swings out to her side, a close forearm laced in gold, a lace cuff, and a hand drawn whole for each pose, so the brush always points down at the fruit:
-   carry = the brush held clear, dab = pressed in, the bristles splayed, drag = pulled to the right, the bristles trailing ---- */
-const HAND={carry:[`
-.......1111......kHk..
-......145551....kHUk..
-......1455541...kHUk..
-.....14555541..kHUk...
-.....145555441.kHUk...
-....1455555441kHUk....
-....1455555444kHUk....
-...14555554444HU41....
-...1455535544kHU441...
-...145535534kHUk4431..
-...14542553kkHUk5431..
-...14431452kHUk15431..
-....1442145kHUk1543...
-....1443214kUk1543....
-.....143214kU15431....
-.....1132113kk431.....
-.......11.14431.......
-.........kHUk1........
-.........kHUk.........
-........kHUk..........
-........kffk..........
-.......kfFFk..........
-.......kfffk..........
-......qq321qq.........
-......q3221qq.........
-.....q32211q..........
-.....q3221q...........
-.....q321q............
-.....qq1q.............
-......q...............`,6,29],dab:[`
-......11111.......kHk.
-.....1455541.....kHUk.
-.....14555541....kHUk.
-....145555541...kHUk..
-....1455555441.kHUk...
-...14555555444kHUk....
-...14555554444kHU1....
-...14555535544HU441...
-...1455345534kHU4431..
-...145524553kHUk5431..
-...144314552kHUk5431..
-....14421453kUk15431..
-....14432143kU1543....
-.....1443214k15431....
-.....1144321k4431.....
-.......1111144311.....
-.........kHUk11.......
-.........kHUk.........
-.........kffk.........
-........kfFFk.........
-........kfffk.........
-.......q32211q........
-......q3322211q.......
-.....q332222111q......
-....q33222222111q.....
-...q3322q22q22111q....
-....qq2qqq2qqq1qq.....`,10,25],drag:[`
-.....1111.......kHk...
-....145551......kHUk..
-...14555541....kHUk...
-...145555541...kHUk...
-..1455555544..kHUk....
-..1455555544.kHUk.....
-..14555535544kHU11....
-..1455345534kHU4431...
-..145524552kHUk54431..
-..144314553kHUk55431..
-...14421453kUk15543...
-...14432143kU15443....
-....1443214k1543......
-....1144321k431.......
-......111114431.......
-........kHUk11........
-........kHUk..........
-.......kffk...........
-.......kfFFk..........
-.......kfffk..........
-......q32211q.........
-.....q332211q.........
-...qq332221q..........
-.qq33322211q..........
-q333222211q...........
-qq2222111q............
-..qqqqqqq.............`,3,24]};
-const WR={carry:[8.5,-29],dab:[8,-25],drag:[6,-24]}; /* the wrist, from the brush tip, in each pose (filled in from the grids below) */
-for(const k in HAND){const[g,tx,ty]=HAND[k],r=g.trim().split('\n')[0],a=r.indexOf('1'),b=r.lastIndexOf('1');WR[k]=[(a+b)/2+.5-tx,1-ty];}
-/* a sleeve: capsules through pts, lit as a round form from the upper left; f(L, t cells along, n across, i, j) returns the colour */
-function tube(G,pts,f){let a=0;for(let k=0;k+1<pts.length;k++){const[x0,y0,r0]=pts[k],[x1,y1,r1]=pts[k+1],l=Math.hypot(x1-x0,y1-y0)||1,nx=(y1-y0)/l,ny=-(x1-x0)/l,a0=a;cap(G,x0,y0,r0,x1,y1,r1,(i,j,s,n,d)=>f(lit(nx*n,ny*n,Math.sqrt(Math.max(0,1-n*n)),.2),a0+s*l,n,i,j));a+=l;}}
+/* ---- her arm out of the canvas: shoulder at 0,0 to the hand at dx,dy (cells). It is drawn as a real arm, never a cone: a puffed velvet
+   upper sleeve slashed with gold, a bent elbow (always bent, pushed out and down), a fitted forearm, a gold band and a fall of lace at
+   the wrist, and a full-size hand (as long as her face is wide) gripping a long brush: four fingers curled round the handle, the
+   thumb pressed along it, the end of the handle showing behind the fist. Brush poses: up|flick|side|drip ---- */
 function arm(dx,dy,b,col){dx=Math.round(dx/2)*2;dy=Math.round(dy/2)*2;const key='a'+dx+','+dy+b+col;return memo(M,key,()=>{
- const[wx0,wy0]=WR[b]||WR.carry,wx=dx+wx0,wy=dy+wy0,L=Math.hypot(wx,wy)||1,G=grid(Math.abs(dx)+76,Math.abs(dy)+80,38-Math.min(0,dx),40-Math.min(0,dy));
- /* the elbow: out to her side (left) and a little low, always clearly off the line from shoulder to wrist */
- const off=Math.min(17,9+L*.09),px=-wy/L,py=wx/L,sg=(px*-1+py*.35)>0?1:-1,ex=wx*.46+px*off*sg,ey=wy*.46+py*off*sg,B=C.P[col]||C.P.r;
- const vx=wx-ex,vy=wy-ey,vl=Math.hypot(vx,vy)||1,ux=vx/vl,uy=vy/vl;
- /* the forearm first (it passes under the elbow puff): close crimson velvet, a gold lace down it, ring folds at the elbow */
- part(G,G=>tube(G,[[ex,ey,4.6],[ex+vx*.35,ey+vy*.35,4.2],[wx-ux*3,wy-uy*3,3]],(l,t,n,i,j)=>{if(Math.abs(n+.05)<.17)return C.gd[(Math.floor(t)%4<2)?4:2];if(Math.abs(n)<.5&&Math.floor(t)%4===0)return C.gd[2];return shade(C.gw,l*.98-(t<7&&Math.floor(t)%3===0?.2:0),i,j,.2);}),{ol:'#1c0408'});
- /* the upper sleeve: a great puff at the shoulder and another above the elbow, slashed to show white silk, bound in gold between */
- const mx=ex*.52,my=ey*.52,ul=Math.hypot(ex,ey)||1,puff=(a,bb,r)=>part(G,G=>tube(G,[[a[0],a[1],r*.72],[(a[0]+bb[0])/2,(a[1]+bb[1])/2,r],[bb[0],bb[1],r*.66]],(l,t,n,i,j)=>{const q=n<-.12?Math.abs(n+.42):Math.abs(n-.3),e=t/r;if(q<.13&&e>.35&&e<2.6)return shade(C.rf,l+.15,i,j,0);if(q<.27&&n>-.42&&e>.35&&e<2.6)return C.gw[0];return shade(C.gw,l*.95,i,j,.2);}),{ol:'#1c0408'});
- puff([mx,my],[ex,ey],6.4);puff([0,0],[mx,my],7.2);
- part(G,G=>{const ax=ex/ul,ay=ey/ul,w=5.6,h=1.7;poly(G,[[mx-ax*h-ay*w,my-ay*h+ax*w],[mx+ax*h-ay*w,my+ay*h+ax*w],[mx+ax*h+ay*w,my+ay*h-ax*w],[mx-ax*h+ay*w,my-ay*h-ax*w]],(i,j)=>{const n=((i+.5-mx)*ay-(j+.5-my)*ax)/w;return shade(C.gd,lit(ay*n,-ax*n,Math.sqrt(Math.max(0,1-n*n)),.25),i,j,.15);});},{ol:C.gd[0]});
- part(G,G=>ell(G,ex,ey,5,4.8,(i,j,u,v)=>{const w=Math.sqrt(Math.max(0,1-u*u-v*v));return shade(C.gw,lit(u,v,w,.22)-(Math.abs((u*ux+v*uy)*4)%2<.55?.2:0),i,j,.2);}),{ol:'#1c0408'});
- /* the hand and the brush, then the lace cuff over the wrist */
- const[g,tx,ty]=HAND[b]||HAND.carry;part(G,G=>grd(G,g,dx-tx,dy-ty,{k:'#1a0c08',1:'#4a2c2a',2:C.sk[1],3:C.sk[2],4:C.sk[3],5:C.sk[4]}),{ol:null});
- part(G,G=>{g.trim().split('\n').forEach((r,y)=>{if(!r.includes('q'))return;for(let x=0;x<r.length;x++){const q=r[x];if(q==='q')put(G,dx-tx+x,dy-ty+y,B[0]);else if('123'.includes(q)&&y>16)put(G,dx-tx+x,dy-ty+y,B[+q]);}});},{ol:null});
- part(G,G=>{for(let k=-6;k<=6;k++)for(let q=-2;q<4;q++){const w=4.6+q*.55;if(Math.abs(k)>w||q===3&&(k&1))continue;const X=wx-uy*0+k,Y=wy-1+q-Math.round(Math.abs(k)*-.12);put(G,X,Y,q<0?C.gd[(k+20)%3?4:2]:shade(C.rf,.95-Math.abs(k+1)*.07-((k+20)%2?.22:0),X,Y,0));}},{ol:'#4e463c'});
- return bake(G);},60);}
+ const L=Math.hypot(dx,dy)||1,ux=dx/L,uy=dy/L,G=grid(Math.abs(dx)+60,Math.abs(dy)+60,30-Math.min(0,dx),30-Math.min(0,dy));
+ /* the elbow: off the shoulder-hand line, to the side that points down (or out to the viewer's left when she reaches straight down) */
+ let px=-uy,py=ux;if(py<-.2||(Math.abs(py)<=.2&&px>0)){px=-px;py=-py;}
+ const bend=Math.min(10,Math.max(5,L*.3)),ex=dx*.47+px*bend,ey=dy*.47+py*bend;
+ const fl=Math.hypot(dx-ex,dy-ey)||1,fx=(dx-ex)/fl,fy=(dy-ey)/fl,wx=dx-fx*4.2,wy=dy-fy*4.2;
+ const vel=(i,j,s,n,L0)=>oil(C.gw,L0-n*.34+(n<-.55?.14:0),i,j);
+ /* the upper arm: a puffed sleeve, widest at the shoulder, gathered toward the elbow, with two gold slashes showing the lining */
+ part(G,G=>{chain(G,[[0,0,3.7],[ex*.5,ey*.5,3.4],[ex,ey,2.8]],(i,j,s,n)=>vel(i,j,s,n,.56));
+  const el=Math.hypot(ex,ey)||1,qx=-ey/el,qy=ex/el;for(const o of[-1.5,1.3]){line(G,ex*.1+qx*o,ey*.1+qy*o,ex*.42+qx*o*.85,ey*.42+qy*o*.85,C.gd[3]);line(G,ex*.1+qx*(o+.9),ey*.1+qy*(o+.9),ex*.42+qx*(o+.8)*.85,ey*.42+qy*(o+.8)*.85,C.gw[0]);}},{ol:C.gw[0]});
+ /* the forearm: a fitted sleeve, narrower, its own part so the elbow joint shows as a fold over it */
+ part(G,G=>{chain(G,[[ex,ey,2.5],[wx,wy,2]],(i,j,s,n)=>vel(i,j,s,n,.5+(s<.15?-.1:0)));},{ol:C.gw[0]});
+ /* the elbow: the upper sleeve laps over the forearm, a crease on the inside of the bend */
+ part(G,G=>{disc(G,ex,ey,2.4,(i,j,u,v)=>oil(C.gw,.6-v*.25-u*.15,i,j));},{ol:C.gw[0]});
+ {const ix=ex-px*1.6,iy=ey-py*1.6;put(G,ix,iy,C.gw[0]);put(G,ix+fx,iy+fy,C.gw[1]);}
+ /* the cuff: a gold band, then a fall of lace flaring over the wrist */
+ part(G,G=>{cap(G,wx-fx*1.4,wy-fy*1.4,2.5,wx,wy,2.6,(i,j,s,n)=>shade(C.gd,.78-n*.3,i,j,0));},{ol:C.gd[0]});
+ part(G,G=>{cap(G,wx,wy,2.7,wx+fx*1.8,wy+fy*1.8,3.4,(i,j,s,n,d)=>{const sc=(Math.round((n+1)*3)+Math.round(s*2))%2;return shade(C.rf,(sc?.85:.55)-s*.15-n*.12,i,j,0);});},{ol:'#6a645a'});
+ /* the brush: the handle runs right through the fist; the butt shows behind, the ferrule and the loaded tip in front */
+ const T={up:[5,-15],flick:[13,8],side:[16,-2],drip:[2,14]}[b]||[5,-15],tl=Math.hypot(T[0],T[1]),tx=T[0]/tl,ty=T[1]/tl,hx=dx+fx*1.2,hy=dy+fy*1.2;
+ const BR=C.P[col]||null,tip=BR?BR:[C.um[1],C.um[2],C.um[3],C.um[4]];
+ part(G,G=>{const bx=hx-tx*5.5,by=hy-ty*5.5,fx2=hx+tx*(tl-3.5),fy2=hy+ty*(tl-3.5);
+  cap(G,bx,by,1.1,fx2,fy2,.9,(i,j,s,n)=>n<0?'#b07a40':'#7a4a20');
+  cap(G,fx2,fy2,1.1,fx2+tx*2,fy2+ty*2,1.2,(i,j,s,n)=>n<0?'#e8e8f0':'#9a9aa8');
+  cap(G,fx2+tx*2,fy2+ty*2,1.4,fx2+tx*4.4,fy2+ty*4.4,.6,(i,j,s,n)=>shade(tip,.7-n*.3,i,j,0));},{ol:'#2a1608'});
+ /* the hand: a fist round the handle, drawn cell by cell for each way the brush can point (never turned or flipped): the back of the
+    hand toward you, a band per finger with its knuckle lit, the creases between them, the thumb pressed along the handle */
+ const FI={h:{o:[5,4],m:[".kkkkkkkk.","k33333333k","k43434343k","k32323232k","k32323232k","k3232kkkkk","k22k34444k",".kkkkkkkk."]},
+  u:{o:[4,5],m:[".kkkkkkk.","k4333kk4k","k3222k34k","k4333k34k","k3222k34k","k4333k33k","k3222kkkk","k4333332k","k3222222k",".kkkkkkk."]},
+  d:{o:[4,5],m:[".kkkkkkk.","k4444443k","k3222222k","k4333kkkk","k3222k43k","k4333k43k","k3222k33k","k4333k33k","k3222kk3k",".kkkkkkk."]}};
+ const fi=FI[{up:'u',drip:'d'}[b]||'h'],SK={k:'#1a0c06','1':C.sk[1],'2':C.sk[2],'3':C.sk[3],'4':C.sk[4]};
+ part(G,G=>{fi.m.forEach((r,j)=>{for(let i=0;i<r.length;i++){const ch=r[i];if(ch!=='.')put(G,Math.round(hx)-fi.o[0]+i,Math.round(hy)-fi.o[1]+j,SK[ch]);}});},{ol:null});
+ return bake(G);},40);}
 return{C,frame,lady,cloth,arm};})();
 window.DUC=DUC; /* for contact sheets */
 /* ---------- her jar scene ---------- */
@@ -450,8 +253,8 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=(v,to,k,dt)=>v+(to-v)*Math.min(1,dt*k),sm=u=>
 const BR_T=.6,BR_H=.25,BR_B=.45,SW_T=.9; /* the stroke's timing: the same as PNR, PNH, PNB and PNS in engine.js */
 const SAY={dab:['THERE.','MUCH BETTER.','HOLD STILL.'],mix:['MUD. WORTHLESS.','NOTHING FOR THAT.','HOW VULGAR.'],match:['EXQUISITE!','A MASTERPIECE.','YES! YES!'],stripe:['WRONG!','ALL OF IT. AGAIN.','STAND STILL!']};
 const CN={r:'A TOUCH OF RED.',b:'BLUE SUITS YOU.',y:'YELLOW. OBVIOUSLY.'};
-/* the anchor is the middle of the jar, 3 cells above the rim; her right shoulder (the viewer's left) sits on the canvas here */
-const AY=-3,SHO=[-20,-17];
+/* the anchor is the middle of the jar, 2 cells above the rim; her right shoulder (the viewer's left) sits on the canvas here */
+const AY=-2,SHO=[-17,-21];
 FXS.B_paint={
  lay(g){const Q=fxBP(g),x0=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q);return{Q,x0,rim,ay:rim+AY*Q,k:g.W+'x'+g.H+':'+Q+':'+Math.round(rim)};},
  /* ---- the attic (redrawn 23 Dec), as wide and tall as the boss zoom shows: a plank wall under slanting rafters, a skylight with a cold moon and its shaft of light, the pale patch
@@ -461,11 +264,16 @@ FXS.B_paint={
   const WD=['#170d08','#24150c','#332014','#432b1b','#553824','#6a4a31'],RF=['#0c0604','#1e120a','#332012','#4a301c','#644428'],WO=['#4a2a12','#7a4a22','#a87038','#d09a58','#f0c888'],CO=['#8a7e68','#b8ac92','#dcd2ba','#f2ead6'],ME=['#26262e','#4a4a56','#787888','#b0b0c0'],GI=['#3a2008','#7a5014','#b88428','#e8c050','#fff0a0'];
   /* the wall: boards seven wide, each its own shade, grain, knots, nail heads; light from the skylight falls across it in a dithered shaft */
   K.part(G,G=>{for(let y=-UP;y<FL;y++)for(let x=-HW;x<HW;x++){const X=x+700,bd=Math.floor(X/7),m=X%7;if(m===0){K.put(G,x,y,WD[0]);continue;}
-    const px=x>-36&&x<37&&y>-65&&y<-7,ed=Math.min(x+36,37-x,y+65,-7-y),pale=px&&(ed>2||((x+y)&1)); /* the clean patch behind her */
     const s=x+y*-.62,sh=s>-22&&s<14&&y>-78&&x>-58,shE=sh&&(s<-17||s>9)?((x+y)&1):sh;
     let L=.44+(hs(bd,3)-.5)*.2+(m===1?.08:m===6?-.08:0)+(hs(bd*7+m,y>>3)<.16?-.09:0)-Math.pow(Math.abs(x)/90,2)*.3-Math.max(0,(-y-70)*.006);
-    if(pale)L+=.17;if(shE)L+=.13;const kn=hs(bd,Math.floor(y/17)+90)<.2,kd=kn?Math.hypot(m-3.5,((y%17)+17)%17-8):9;if(kd<1.2)L=.05;else if(kd<2.3)L-=.14;
+    if(shE)L+=.13;const kn=hs(bd,Math.floor(y/17)+90)<.2,kd=kn?Math.hypot(m-3.5,((y%17)+17)%17-8):9;if(kd<1.2)L=.05;else if(kd<2.3)L-=.14;
     if((((y+bd*5)%29)+29)%29===4&&m===2){K.put(G,x,y,'#5c4c40');continue;}K.put(G,x,y,K.shade(WD,L,x,y,.18));}},{ol:null});
+  /* the clean patch of wall where she has hung for three hundred years: the same boards, paler and warmer, a ring of old dust where the frame's edge met the wall, soft at the corners,
+     in the frame's own outline (moulding, corner scrolls, the shell); only seen when she drifts off it */
+  {const CL=['#2a1c12','#46301e','#5e4228','#785638','#94704a'],DU=['#140c06','#22150c'],inF=(x,y)=>(x>=-37&&x<37&&y>=-66&&y<-5)||(y<-66&&((x+.5)/9)**2+((y+.5+67)/4.5)**2<1)||[[-35,-64],[34,-64],[-35,-8],[34,-8]].some(([a,b])=>((x+.5-a)/4.6)**2+((y+.5-b)/4)**2<1);
+   K.part(G,G=>{for(let y=-73;y<-2;y++)for(let x=-41;x<41;x++){if(!inF(x,y)||y+AY>=FL)continue;const Y0=y+AY,X=x+700,bd=Math.floor(X/7),m=X%7,ed=!inF(x-1,y)||!inF(x+1,y)||!inF(x,y-1)||!inF(x,y+1),e2=!ed&&(!inF(x-2,y)||!inF(x+2,y)||!inF(x,y-2)||!inF(x,y+2)),o=(x+y)&1;
+    if(ed){K.put(G,x,Y0,(x+y+300)%3===0?DU[1]:DU[0]);continue;}if(m===0){K.put(G,x,Y0,e2&&o?DU[1]:CL[0]);continue;}if(e2&&!o){K.put(G,x,Y0,CL[1]);continue;}
+    const kn=hs(bd,Math.floor(Y0/17)+90)<.2&&Math.hypot(m-3.5,((Y0%17)+17)%17-8)<1.6;K.put(G,x,Y0,kn?CL[1]:K.shade(CL,.52+(hs(bd,3)-.5)*.18-(y<-58?(-58-y)*.01:0),x,Y0,.35));}},{ol:null});}
   /* the skylight up on her left: a four pane window, a thin moon, frost on the glass */
   const wx=-57,wy=-69;K.part(G,G=>{K.rect(G,wx-9,wy-10,19,20,(i,j)=>{const x=i-9,y=j-10;if(i<2||i>16||j<2||j>17||x===0||y===0)return K.shade(WO,(i<2||j<2?.6:.34)-(x===0||y===0?.1:0),i,j,0);const mo=Math.hypot(x-4,y+4)<2.7&&Math.hypot(x-5.4,y+4.8)>2.3;if(mo)return'#fff8dc';if(hs(i,j)<.04)return'#e8f0ff';return K.shade(['#1c2c50','#2c4470','#46659a','#7a9ac8'],.72-j*.03-(x+y>12?.2:0)+((x-y)%7===0?.18:0),i,j,.2);});},{ol:OLK});
   /* the rafters: two heavy beams from the corners up to the ridge, a tie beam between them, pegs and a cobweb */
@@ -501,14 +309,14 @@ FXS.B_paint={
   K.part(G,G=>K.poly(G,[[tx-10,50],[tx+10,50],[tx+8,64],[tx-8,64]],(i,j,u,v)=>j===53||j===60?ME[2]:K.shade(WO,.55-u*.35+(i%4===0?-.18:0),i,j,0)),{ol:OLK});
   K.part(G,G=>{K.rect(G,tx-11,86,23,18,(i,j)=>{if(i<2||i>20||j<2||j>15)return K.shade(GI,.5-(i>20||j>15?.2:0),i,j,0);if(j===6)return OLK;if(i>8&&i<14&&j>4&&j<11)return i===11&&j>6&&j<9?OLK:K.shade(GI,.8-(i-8)*.08,i,j,0);return K.shade(['#2a1420','#4a2234','#68304a'],.7-j*.02-((i+3)%6===0?.3:0),i,j,.2);});},{ol:OLK});
   K.part(G,G=>{K.ell(G,tx-.5,84,9.5,4.2,(i,j,u,v)=>(u-.55)**2*2+(v-.1)**2<.09?null:K.shade(WO,.75-u*.15-v*.3,i,j,0));for(const[a,b,q]of[[-7,83,'r'],[-4,81,'y'],[0,81,'b'],[-5,86,'g'],[-1,86,'p']])for(const[c,d,k]of[[0,0,2],[1,0,2],[0,1,1],[1,1,1],[0,0,3]])K.put(G,tx+a+c,b+d,C.P[q][k]);},{ol:OLK});
-  /* her nail, on the clean patch */
-  K.part(G,G=>{K.rect(G,0,-82+AY,2,2,(i,j)=>i+j?'#7a7a88':'#e0e0ec');},{ol:OLK});
+  /* her nail, left in the wall where the wire hung */
+  K.part(G,G=>{K.put(G,0,-74+AY,'#9a9aa8');K.put(G,1,-73+AY,'#0c0704');K.put(G,0,-73+AY,'#4a4a54');},{ol:null});
   const b=K.bake(G);b.k=Y.k;b.cd=[(sx+1),sy-11];return F.S0=b;},
  tick(s,g,dt,A){bossT(s,dt);const l=s.l,F=FXS.B_paint,Y=F.lay(g),Q=Y.Q,dead=s.dnt!=null,p2=s.p2t!=null,a=s.age,R=Math.random;
-  if(!s.tx||a<s.a0){Object.assign(s,{tx:[],pt:[],blink:3,lk:0,say:0,smk:0,mad:0,joy:0,cry:0,mt:0,fx:0,fy:0,gx:0,gy:0,gT:1,i0:0,i1:0,i2:0,h2:0,d0:0,d1:0,d2:0,band:null,out:0,hx:Y.x0+SHO[0]*Q,hy:Y.ay+(SHO[1]+30)*Q});}s.a0=a;
+  if(!s.tx||a<s.a0){Object.assign(s,{tx:[],pt:[],blink:3,lk:0,say:0,smk:0,mad:0,joy:0,cry:0,mt:0,fx:0,fy:0,gx:0,gy:0,gT:1,i0:0,i1:0,i2:0,h2:0,d0:0,d1:0,d2:0,band:null,out:0,hx:Y.x0+SHO[0]*Q,hy:Y.ay+SHO[1]*Q});}s.a0=a;
   const pt=o=>{if(s.pt.length<140)s.pt.push(Object.assign({t:0,sp:1},o));};
   /* the entrance: the sheet over the frame, it slides off and falls, her eyes open, she looks you over */
-  s.sheet=a<.6?0:a<1.5?1+Math.min(3,Math.floor((a-.6)/.18)):5;
+  s.sheet=a<.6?0:a<1.5?1+Math.min(3,Math.floor((a-.6)/.22)):5;
   if(a>.6&&!s.i0){s.i0=1;for(let k=0;k<26;k++)pt({x:Y.x0+(R()-.5)*74*Q,y:Y.ay-(10+R()*60)*Q,vx:(R()-.5)*40,vy:-10-R()*30,t:-R()*.6,c:k%2?'#d8ccb0':'#a89a80',g:30});}
   if(a>1.2&&!s.i1){s.i1=1;A.shakeJar(1.5,.12);for(let k=0;k<14;k++)pt({x:Y.x0+(-60+R()*36)*Q,y:Y.ay-2*Q,vx:(R()-.3)*80,vy:-20-R()*50,c:'#c8bca0',g:60});}
   if(a<3){s.eyes=a<1.8?'closed':a<2.05?'half':'open';s.lk=a<2.25?0:a<2.55?-1:a<2.9?1:0;}
@@ -522,23 +330,23 @@ FXS.B_paint={
   /* her eyes follow the fruit you hold, then the one she means to paint, then her brush; a blink and a smirk now and then */
   const br=l&&l.br;if(a>3&&!dead){const tx=br?br.x:l&&l.gl&&Math.floor(a/1.3)%2?l.gl.x:l&&l.hx!=null?l.hx:Y.x0;s.lk=ez(s.lk,cl((tx-Y.x0-OX)/(g.W*.28),-1,1),6,dt);}
   s.blink-=dt;if(s.blink<-.13)s.blink=2.2+R()*3;if(a>4&&!dead&&s.smk<=0&&R()<dt*.15)s.smk=1.4;for(const k of['smk','mad','joy','say'])if(s[k]>0)s[k]-=dt;
-  /* the brush: hx,hy is its tip. It starts where her own hand holds it, swings out of the canvas, dabs and goes home; the stripe crosses the whole jar */
-  const sx=Y.x0+OX+(SHO[0]-5)*Q,sy=Y.ay+OY+(SHO[1]+28)*Q;let tx=sx,ty=sy,pose='carry';s.out=0;
+  /* her arm: hx,hy is her hand. It starts at her shoulder, stretches out of the canvas, dabs and goes home; the stripe crosses the whole jar */
+  const sx=Y.x0+OX+SHO[0]*Q,sy=Y.ay+OY+SHO[1]*Q;let tx=sx,ty=sy,pose='up';s.out=0;
   if(br&&!dead){s.out=1;const t=br.t;
-   if(br.k==='dab'){const fx=br.x,fy=br.y-br.r*.62,up=fy-5*Q;if(t<BR_T){const u=sm(t/BR_T);tx+=(fx-tx)*u;ty+=(up-ty)*u-Math.sin(u*Math.PI)*5*Q;}
-     else if(t<BR_T+BR_H){tx=fx+(Math.floor((t-BR_T)/.07)%3-1)*Q;ty=fy;pose='dab';}else{const u=sm((t-BR_T-BR_H)/BR_B);tx=fx+(tx-fx)*u;ty=up+(ty-up)*u;s.out=u<.97?1:0;}}
-   else{const y=br.y,x0=br.x0+7*Q,x1=br.x1-7*Q;if(t<BR_T){const u=sm(t/BR_T);tx+=(x0-tx)*u;ty+=(y-3*Q-ty)*u;}
-     else if(t<BR_T+SW_T){const u=(t-BR_T)/SW_T;tx=x0+(x1-x0)*u;ty=y+Math.round(Math.sin(u*15)*2.4)*Q;pose='drag';s.band={y:br.y,h:br.h,c:br.c,x0:br.x0,x1:br.x0+(br.x1-br.x0)*u+4*Q,t:0};if(R()<dt*30)pt({x:tx-4*Q,y:ty,vx:-20-R()*50,vy:-20-R()*60,c:PC[br.c][2],g:300});}
-     else{const u=sm((t-BR_T-SW_T)/BR_B);tx=x1+(tx-x1)*u;ty=y+(ty-y)*u;s.out=u<.97?1:0;}}}
+   if(br.k==='dab'){const fx=br.x-2*Q,fy=br.y-br.r-12*Q;if(t<BR_T){const u=sm(t/BR_T);tx+=(fx-tx)*u;ty+=(fy-ty)*u-Math.sin(u*Math.PI)*10*Q;if(u>.8)pose='drip';}
+     else if(t<BR_T+BR_H){tx=fx;ty=fy+Q*(Math.floor((t-BR_T)/.08)%2);pose='drip';}else{const u=sm((t-BR_T-BR_H)/BR_B);tx=fx+(tx-fx)*u;ty=fy+(ty-fy)*u;s.out=u<.98?1:0;}}
+   else{const y=br.y+2*Q,x0=br.x0-12*Q,x1=br.x1-20*Q;pose='side';if(t<BR_T){const u=sm(t/BR_T);tx+=(x0-tx)*u;ty+=(y-ty)*u;}
+     else if(t<BR_T+SW_T){const u=(t-BR_T)/SW_T;tx=x0+(x1-x0)*u;ty=y+Math.round(Math.sin(u*14))*Q;s.band={y:br.y,h:br.h,c:br.c,x0:br.x0,x1:Math.min(br.x1,tx+15*Q),t:0};if(R()<dt*30)pt({x:tx+16*Q,y:ty-2*Q,vx:(R()-.5)*60,vy:-20-R()*60,c:PC[br.c][2],g:300});}
+     else{const u=sm((t-BR_T-SW_T)/BR_B);tx=x1+(tx-x1)*u;ty=y+(ty-y)*u;pose='up';s.out=u<.98?1:0;}}}
   s.hx=tx;s.hy=ty;s.pose=pose;s.bc=br?br.c:l&&l.c||s.bc||'r';if(s.band&&!(br&&br.k==='sweep')){s.band.t+=dt;if(s.band.t>1||dead)s.band=null;}
   /* phase 2: WRONG! ALL WRONG!: the gilt splits, the varnish crazes, the paint runs from her eyes */
   if(p2&&!s.h2&&!dead){s.h2=1;s.tx=[{s:'WRONG! ALL WRONG!',t:0,c:'#ff5a4a',sz:20}];s.say=2.4;A.shakeJar(5,.4);for(let k=0;k<18;k++)pt({x:Y.x0+(R()<.5?-1:1)*(30+R()*8)*Q,y:Y.ay-R()*64*Q,vx:(R()-.5)*90,vy:-30-R()*70,c:k%3?'#ecc44c':'#f4ecdc',g:300});}
   s.hot=p2&&!dead;if(s.hot)s.cry=Math.min(3,(s.cry||0)+dt*1.2);
   /* beaten: all her paint slides off the canvas and runs down the frame, and there was only ever a drawing under it; the frame slips on its nail */
-  if(dead){const d=s.dnt;s.mt=cl(Math.floor((d-.12)/.14)+1,0,7);
+  if(dead){const d=s.dnt;s.mt=cl(Math.floor((d-.12)/.2)+1,0,5);
    if(!s.d0){s.d0=1;s.tx=[{s:'NO... NOT MY FACE...',t:0,c:'#ff8a7a',sz:18}];A.shakeJar(4,.35);}
    if(d>.1&&d<2.4&&R()<dt*(RMO?6:26)){const cols=[C.gw[3],C.gw[2],C.um[3],C.dr[2],C.sk[2],C.rf[2],PC.r[2],PC.b[2],PC.y[2]];pt({x:Y.x0+(-30+R()*60)*Q,y:Y.ay-6*Q,vx:0,vy:10,c:cols[Math.floor(R()*cols.length)],g:260,dr:1,lf:2});}
-   if(d>1.5&&!s.d1){s.d1=1;A.shakeJar(3,.2);}if(d>1.9&&!s.d2){s.d2=1;s.tx=[{s:'...just a sketch.',t:0,c:'#3a2a1a',sh:'#f4eedc',sz:14,up:1}];}}
+   if(d>1.5&&!s.d1){s.d1=1;A.shakeJar(3,.2);}if(d>1.9&&!s.d2){s.d2=1;s.tx=[{s:'...just a sketch.',t:0,c:'#efe4cc',sz:15,up:1}];}}
   for(const q of s.tx)q.t+=dt;s.tx=s.tx.filter(q=>q.t<1.8);for(const p of s.pt){p.t+=dt;if(p.t<0)continue;p.vy+=(p.g||300)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}s.pt=s.pt.filter(p=>p.t<(p.lf||1)&&!(p.dr&&p.y>Y.rim-Q));},
  ev(s,n,o,A,g){if(!s.tx)return;const R=Math.random,splat=(x,y,c,k,sp)=>{for(let i=0;i<k&&s.pt.length<160;i++){const a=R()*6.3,v=40+R()*(sp||90);s.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,t:0,c:(c==='m'?MUD:PC[c])[1+Math.floor(R()*3)],g:400,sp:1});}};
   if(n==='pwash'){for(const[x,y,r,c]of o.p)splat(x,y,c,6,60);return;}
@@ -557,15 +365,15 @@ FXS.B_paint={
   c.restore();},
  /* the frame, the painting and the dust sheet */
  bg(c,g,s,t,A){if(!s.tx)return;const F=FXS.B_paint,Y=F.lay(g),Q=Y.Q,l=s.l,dead=s.dnt!=null,d=s.dnt||0,al=s.p;
-  const fd=dead&&d>1.45?(d<1.57?Math.round((d-1.45)/.12*3):d<1.65?2:3):0,OX=s.OX||0,OY=s.OY||0,fy=Y.ay+OY+fd*Q,fx=Y.x0+OX,hg=(s.age<3.4||dead)&&Math.abs(OX)+Math.abs(OY)<Q*1.5;
-  /* her shadow on the wall while she floats */if(!hg&&!dead){const f=DUC.frame({});c.globalAlpha=al*.3;c.fillStyle='#000000';c.fillRect(fx+(f.ax+9)*Q,fy+(f.ay+20)*Q,(f.w-12)*Q,(f.h-19)*Q);c.globalAlpha=al;}
-  const eyes=s.blink<0&&!s.hot?'closed':s.mad>0?'half':s.joy>0?'wide':s.eyes||'open',mouth=s.hot?(s.say>0||Math.floor(t*3)%3?'shout':'open'):s.mad>0?'flat':s.joy>0?'open':s.smk>0?'smirk':'smile';
-  const o=dead?{eyes:'sad',mouth:'open',look:0,arm:0,melt:s.mt}:{eyes,mouth,look:Math.round(s.lk),arm:s.out?0:1,col:s.bc,cry:s.hot?Math.floor(s.cry):0,crk:s.hot?1:0,hot:s.hot?1:0};
-  if(dead&&s.mt>=7){o.eyes='open';o.mouth='smile';}K.draw(c,DUC.lady(o),fx,fy,Q,al);K.draw(c,DUC.frame({crack:s.h2?(s.p2t!=null&&s.p2t>.6?2:1):0,hang:hg?1:0}),fx,fy,Q,al);
+  const fd=dead&&d>1.45?(d<1.57?Math.round((d-1.45)/.12*3):d<1.65?2:3):0,OX=s.OX||0,OY=s.OY||0,fy=Y.ay+OY+fd*Q,fx=Y.x0+OX,hg=(s.age<3.4||dead)&&!fd&&Math.abs(OX)+Math.abs(OY)<Q*1.5;
+  /* her shadow on the wall while she floats */if(!hg&&!dead){c.globalAlpha=al*.3;c.fillStyle='#000000';c.fillRect(fx-34*Q,fy-62*Q,74*Q,60*Q);c.globalAlpha=al;}
+  const eyes=s.hot?'wide':s.blink<0?'closed':s.mad>0?'half':s.joy>0?'wide':s.eyes||'open',mouth=s.hot?(s.say>0||Math.floor(t*3)%3?'shout':'open'):s.mad>0?'flat':s.joy>0?'open':s.smk>0?'smirk':'smile';
+  const o=dead?{eyes:'closed',mouth:'open',look:0,arm:1,melt:s.mt}:{eyes,mouth,look:Math.round(s.lk),arm:s.out?0:1,cry:s.hot?Math.floor(s.cry):0,crk:s.hot?1:0,hot:s.hot?1:0};
+  K.draw(c,DUC.frame({crack:s.h2?(s.p2t!=null&&s.p2t>.6?2:1):0,drop:hg?0:1}),fx,fy,Q,al);K.draw(c,DUC.lady(o),fx,fy,Q,al);s.fd=fd;
   /* where her arm leaves the canvas: a ring of torn canvas and wet paint */
-  if(s.out){const x=fx+(SHO[0]+.5)*Q,y=fy+(SHO[1]+.5)*Q;for(let k=0;k<22;k++){const a=k/22*6.283,r=k%3?1:1.18;c.fillStyle=k%3===0?C.cv[2]:k%3===1?C.gw[0]:C.gw[3];c.fillRect(fq(x+Math.cos(a)*8.4*r*Q,Q),fq(y+Math.sin(a)*7.2*r*Q,Q),Q,Q);}}
+  if(s.out)for(let k=0;k<14;k++){const a=k/14*6.283;c.fillStyle=k%2?C.um[0]:C.gw[4];c.fillRect(fq(fx+SHO[0]*Q+Math.cos(a)*5*Q,Q),fq(fy+SHO[1]*Q+Math.sin(a)*4*Q,Q),Q,Q);}
   /* the dust sheet: over the frame, dragged off to one side, then down behind the rim */
-  if(s.age<2.2){c.save();c.beginPath();c.rect(-g.W,-g.H,3*g.W,g.H+Y.rim);c.clip();const f=Math.min(4,s.sheet),fall=s.age>1.3?(s.age-1.3)**2*700:0;K.draw(c,DUC.cloth(f),Y.x0,fq(Y.ay+fall,Q),Q,al);c.restore();}
+  if(s.age<2.2){c.save();c.beginPath();c.rect(-g.W,-g.H,3*g.W,g.H+Y.rim);c.clip();const f=Math.min(4,s.sheet),fall=s.age>1.26?(s.age-1.26)**2*900:0;K.draw(c,DUC.cloth(f),Y.x0,fq(Y.ay+fall,Q),Q,al);c.restore();}
   c.globalAlpha=1;},
  /* on the glass, behind the fruit: the stripe itself, dry brush marks that fade in a second */
  back(c,g,s){const b=s.band;if(!b)return;const Y=FXS.B_paint.lay(g),Q=Y.Q,R=PC[b.c],n=Math.round(b.h/Q/2),y0=fq(b.y,Q),a=Math.ceil((1-b.t)*4)/4*.62*s.p;c.save();c.beginPath();c.rect(g.L,g.top,g.R-g.L,g.bot-g.top);c.clip();c.globalAlpha=a;
@@ -578,9 +386,13 @@ FXS.B_paint={
   if(l&&l.mk&&s.dnt==null){const m=l.mk,R=PC[m.c],o=RMO?0:Math.floor(t*8)%6;for(const b of[-1,1]){const y=fq(m.y+b*m.h/2,h);for(let x=g.L+6,k=0;x<g.R-8;x+=h*2,k++){if((k+(b<0?o:6-o))%6>3)continue;c.fillStyle='#1a0c08';c.fillRect(fq(x,h),y-h,h*2,h*3);c.fillStyle=R[2];c.fillRect(fq(x,h),y,h*2,h);}}for(const q of m.tg||[])mark(q,R);}
   if(s.out){const ax=Y.x0+(s.OX||0)+SHO[0]*Q,ay=Y.ay+(s.OY||0)+SHO[1]*Q;K.draw(c,DUC.arm(Math.round((fq(s.hx,Q)-ax)/Q),Math.round((fq(s.hy,Q)-ay)/Q),s.pose,s.bc),ax,ay,Q);}
   for(const p of s.pt){if(p.t<0)continue;c.fillStyle=p.c;if(p.dr)c.fillRect(fq(p.x,Q),fq(p.y,Q)-Q,Q,Q*2);else{const w=(p.sp||1)*Q;c.fillRect(fq(p.x,Q),fq(p.y,Q),w,w);}}c.restore();},
- /* what she says, across the foot of the canvas and moving with it, in thick paint so it reads on anything */
- top(c,g,s){const F=FXS.B_paint,Y=F.lay(g),Q=Y.Q;if(!s.tx)return;c.save();for(const q of s.tx){const u=q.t,sz=Math.round(q.sz*(g.K||1)*(u<.08?.7+u*3.7:1)/Math.max(.72,g.z||1)*.92),x=Y.x0+(s.OX||0),y=Y.ay+(s.OY||0)-(q.up?52:14)*Q,o=q.sh||'#14060a';c.globalAlpha=s.p*(u<1.4?1:Math.max(0,Math.ceil((1.8-u)/.4*3)/3));
-   for(const[a,b]of[[-2,0],[2,0],[0,-2],[0,2],[-2,-2],[2,-2],[-2,2],[2,2],[0,4],[2,4],[-2,4]])T(c,q.s,x+a,y+b,sz,o,'center',FD);T(c,q.s,x,y,sz,q.c,'center',FD);}c.restore();}
+ /* her lines: each on a plate that grows out of the name plate at the foot of her frame, dark umber in a gilt rim with cut corners, so the words never sit on the gilt or the paint. It moves
+    with the frame; a long line shrinks to 70 cells. q.up: over the shell instead, clear of the Jar cleared box */
+ top(c,g,s){const F=FXS.B_paint,Y=F.lay(g),Q=Y.Q;if(!s.tx)return;c.save();const px=Y.x0+(s.OX||0),MW=70*Q,B=(q,a,b,w,h)=>{c.fillStyle=q;c.fillRect(a,b,w,h);};for(const q of s.tx){const u=q.t,al=s.p*(u<1.4?1:Math.max(0,Math.ceil((1.8-u)/.4*3)/3)),pop=u<.08?.7+u*3.7:1;
+   let sz=q.sz*(g.K||1)/Math.max(.72,g.z||1)*.92;c.font=`800 ${sz*FS}px ${FD}`;let w=c.measureText(q.s).width;if(w>MW-6*Q){sz*=(MW-6*Q)/w;w=MW-6*Q;}
+   const bw=Math.ceil((w*pop+6*Q)/Q/2)*2*Q,bh=Math.ceil((sz*FS*pop+4*Q)/Q)*Q,py=Y.ay+(s.OY||0)+((s.fd||0)-(q.up?66:7))*Q,x=fq(px-bw/2,Q),y=fq(py-bh/2,Q);c.globalAlpha=al;
+   B('#120804',x+Q,y,bw-2*Q,bh);B('#120804',x,y+Q,bw,bh-2*Q);B(C.gd[2],x+Q,y+Q,bw-2*Q,bh-2*Q);B(C.gd[4],x+Q,y+Q,bw-3*Q,Q);B(C.gd[4],x+Q,y+Q,Q,bh-3*Q);B(C.gd[0],x+2*Q,y+bh-2*Q,bw-3*Q,Q);B(C.gd[0],x+bw-2*Q,y+2*Q,Q,bh-3*Q);B('#24140a',x+2*Q,y+2*Q,bw-4*Q,bh-4*Q);B('#2e1a0e',x+2*Q,y+2*Q,bw-4*Q,Q);
+   T(c,q.s,px+Q*.5,y+bh/2+Q*.5,sz*pop,'#0a0402','center',FD);T(c,q.s,px,y+bh/2,sz*pop,q.c,'center',FD);}c.restore();}
 };
 /* ---------- the paint on a fruit (engine.js drawF): a thick coat over the crown and round the edge, its face left clear so its size is still plain. Each colour is laid on in its own way,
    so they read without colour: red runs in long drips, blue is lapped on in waves, yellow is slashed on in points. One pixel of paint = one pixel of the fruit; it turns with the fruit ---------- */
@@ -648,7 +460,7 @@ const C={cv:['#f2ead8','#e6dcc4','#d4c6a8','#b8a888'],pen:['#8a8478','#6a645a','
  path:['#e8c890','#d6b07a','#c09464','#a47a50','#86603c'],red:['#f05a4a','#d03a34','#a02428'],blu:['#5a8ae8','#3a64c8','#284aa0'],yel:['#ffe060','#f4c030','#c89020'],
  wd:['#d8a468','#b8844c','#946436','#6e4824','#4a2e16'],tin:['#e8e8ec','#b8bcc8','#8a8e9c','#5e6270'],gls:['#e4f4f8','#b4dce8','#84b8cc'],
  wh:['#ffffff','#e8e8f0'],rag:['#e8dcc8','#c8b898'],bird:['#f04848','#b82c34','#ffc040']};
-const sp=sprs(),R=.6,OX=68,OY=134,SHO=[-20,-17];
+const sp=sprs(),R=.6,OX=68,OY=134,SHO=[-17,-21];
 /* the painted grass: short strokes of mixed greens, laid in rows */
 function stroke(x,y,S,v){const k=Math.floor((x+(y%3)*2)/4),h=hs(k,y),i=h<.18?0:h<.4?1:h<.7?2:h<.88?3:5;return v<2&&h>.5?S[4]:v>2&&h<.5?S[3]:S[i];}
 /* -------- still world -------- */
@@ -719,7 +531,7 @@ const bird=(P,cut)=>{const k='pb'+P.join('')+cut;return sp(k,13,8,G=>{ob(G);grid
 /* her idle on a whole 8 s loop at 6 frames a second: the arm out, a bird painted in the air, the bird away */
 function idle(q){const s=q/6;let arm=null,eyes='open',mouth='smile';
  if(s>=1.83&&s<2)eyes='closed';
- if(s>=2.5&&s<2.84)arm=[-8,16,'carry'];else if(s>=2.84&&s<3.17)arm=[-26,18,'carry'];else if(s>=3.17&&s<3.5)arm=[-42,14,'carry'];else if(s>=3.5&&s<4.5)arm=[-44+(q%2)*4,16,q%2?'drag':'dab'];else if(s>=4.5&&s<4.84)arm=[-26,18,'carry'];else if(s>=4.84&&s<5)arm=[-8,16,'carry'];
+ if(s>=2.5&&s<2.84)arm=[-6,-4,'up'];else if(s>=2.84&&s<3.17)arm=[-16,-10,'up'];else if(s>=3.17&&s<3.5)arm=[-26,-14,'up'];else if(s>=3.5&&s<4.5)arm=[-30+(q%2)*4,-16,'up'];else if(s>=4.5&&s<4.84)arm=[-16,-10,'up'];else if(s>=4.84&&s<5)arm=[-6,-4,'up'];
  if(s>=4.5&&s<6.5)mouth='smirk';return{o:{eyes,look:-1,mouth,arm:arm?0:1},arm};}
 function wake(ea){/* sheet 0..4 then off, eyes, a look */const sht=ea<.3?0:ea<.45?1:ea<.6?2:ea<.75?3:ea<.9?4:5;
  const o={eyes:ea<1.5?'closed':ea<1.6?'half':'open',look:ea<1.8?0:-1,mouth:ea<1.9?'smile':'smirk',arm:1};return{o,sht};}
@@ -741,7 +553,7 @@ MAPS.paint={world,fore,sign,
   if(arm){const a=armS(...arm),sx=Math.round(OX+SHO[0]*R),sy=Math.round(OY+SHO[1]*R);b.push({k:'parm',x:sx-a.ox,y:sy-a.oy,w:a.w,h:a.h,cv:a.cv,z:z+.03});
    b.push({k:'prg',x:sx-3,y:sy-2,w:7,h:5,z:z+.025,cv:sp('prg',7,5,G=>{for(let k=0;k<12;k++){const t2=k/12*Math.PI*2;px(G,Math.round(3+Math.cos(t2)*3),Math.round(2+Math.sin(t2)*2),k%2?'#140c08':'#c84a54');}})});}
   /* the little red bird she paints: brushed in from the beak back, then it flaps and flies away up over the garden */
-  if(bq>=0){const s=bq/6,tx=Math.round(OX+(SHO[0]-44)*R)-11,ty=Math.round(OY+(SHO[1]+16)*R)-5;
+  if(bq>=0){const s=bq/6,tx=Math.round(OX+(SHO[0]-24)*R)-9,ty=Math.round(OY+(SHO[1]-30)*R)-6;
    if(s>=3.67&&s<4.67){const cut=s<4?4:s<4.33?8:11;b.push({k:'pbd',x:tx,y:ty,w:13,h:8,cv:bird(BN,cut)});}
    else if(s>=4.67&&s<6.6){const u=(s-4.67)/1.93,x=Math.round(tx-u*58),y=Math.round(ty-u*44-Math.sin(u*Math.PI)*6);b.push({k:'pbd',x,y,w:13,h:8,cv:bird(bq%2?BU:BD,11)});}}}};};
 })();
