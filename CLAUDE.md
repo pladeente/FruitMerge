@@ -25,7 +25,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [ ] The Hardcore set: picture, frame and the new title Bare Bones (same notes; its look `tx-hbb` is in `art/profile/titles.css`)
   - [ ] Awards for the 14 new bosses (the user, 23 Dec): 24 drafted in `DESIGN.md` "Awards for the 14 new bosses", waiting on the user's pick
 - [ ] **4. The rest of the Duet branch** (`claude/awesome-heisenberg-64yxr6`, never merge it whole):
-  - [x] 24 Dec, v1.198, on `claude/beautiful-brahmagupta-e9qm20`, to main when the user says: the 12 older backgrounds redrawn as pixel art (`backs.js`). To ask: the Animated label for the six that did not move before
+  - [x] 24 Dec, v1.198, on main: the 12 older backgrounds redrawn as pixel art (`backs.js`). To ask: the Animated label for the six that did not move before
   - [ ] The fruit fly mascot: tips at Ripeness 1 only, no name yet, ask (`art/mascot/fruit-fly-notes.md`)
   - [ ] Dee's mechanic ideas (end of `art/bosses/README.md`): list first
   - [ ] Boss music: the Maestro's two songs (102 and 136 bpm, `music/README.md`; the player `MAEM` is in the game) and Anansi's song. Waits on the user's files, none is in the repo
@@ -35,7 +35,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** main has v1.197 (14 new bosses, the user to judge, as are v1.190 to v1.195). `claude/beautiful-brahmagupta-e9qm20` has v1.198 (pixel backgrounds, the user to judge, not on main), the boss award draft and the boss test. `claude/nifty-brown-ojoa6f` has v1.195 plus v1.196 (item buffs, being measured): merge main into it before it is released, its `LOG` entry goes under v1.197. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** main has v1.198.1 (14 new bosses, pixel backgrounds, stronger vibration: the user to judge, as are v1.190 to v1.195), the boss award draft and the boss test. Its results land on `claude/beautiful-brahmagupta-e9qm20` first. `claude/nifty-brown-ojoa6f` has v1.195 plus v1.196 (item buffs, being measured): merge main into it before it is released, its `LOG` entry goes under v1.198.1. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **v1.197, to judge on a real phone:** the sounds (nobody has heard them), the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. The user published `database.rules.json` on 22 Dec.
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
