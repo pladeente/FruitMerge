@@ -124,7 +124,7 @@ root.ANS=ANS;
 (function(){
 const S=ANS,MM=S.M;
 ARENA.B_collect={sky:['#05071a','#1a1438'],gr:'#07080e',wx:'dust',wn:.55,wc:['#e4ff74','#8ee05a'],dk:.12,jar:['#2c3a62',.07],vg:.62};
-FXBD.collect=4.2;if(typeof OVY!=='undefined')OVY.collect=94; /* the map row the game over picture starts at */
+FXBD.collect=4.2;if(typeof OVY!=='undefined')OVY.collect=74; /* the map row the game over picture starts at */
 const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=(v,to,k,dt)=>v+(to-v)*Math.min(1,dt*k),sm=u=>{u=cl(u,0,1);return u*u*(3-2*u);},L=(a,b,u)=>a+(b-a)*u,
  LP=(a,b,u)=>a.map((p,k)=>[L(p[0],b[k][0],u),L(p[1],b[k][1],u)]),
  bk=u=>{u=cl(u,0,1);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2);},hs=S.hs,pulse=(T,d)=>T==null?0:Math.sin(Math.PI*cl(T/d,0,1));
@@ -154,7 +154,8 @@ FXS.B_collect={
  rig(g,Y,s,t){const mp=!!(s.l&&s.l.map),dead=s.dnt!=null,dn=dead?s.dnt:0,a=s.age,w=s.w12,c3=s.c3,burst=c3>=.62,u3=burst?bk((c3-.62)/.38):0,R={};
   const br=Math.sin(t*1.7),lean=s.lean,lk=s.lk||0; /* breathing; lean toward the held fruit (-1..1); a laugh's shake */
   /* the whole body's lift: the descent at the start, the escape up the thread when beaten */
-  let yo=0;if(a<1.35&&!dead&&!mp)yo=-120*(1-bk(a/1.35));if(dead)yo=-Math.pow(sm((dn-.9)/1.9),1.6)*170;
+  /* with The Orchard Queen he looms from behind the jar, so her face over him stays in view (sk) */
+  const sk=s.qn?L(16,25,w):0;let yo=sk;if(a<1.35&&!dead&&!mp)yo=sk-120*(1-bk(a/1.35));if(dead)yo=sk-Math.pow(sm((dn-.9)/1.9),1.6)*170;
   R.yo=yo;R.dead=dead;R.burst=burst;R.u3=u3;
   /* the body: a human torso and head (forms 1 and 2) */
   const hipY=L(3,-11,w),chY=L(-29,-38,w)+br*.4+lk,nkY=L(-41,-49,w)+br*.5+lk+yo,lx=lean*2.2,cov=pulse(s.cvT,1.8)*(s.cvS||0);
@@ -191,7 +192,7 @@ FXS.B_collect={
     /* form 3 holds the cocoon up on its right front leg */
     if(burst&&k===0&&sx>0){const hp=[[8,-17],[25,-42],[36,-54],[41,-52-hug*6]];pts=LP(pts,hp,sm((c3-.7)/.3));}
     /* the legs breathe with the body; form 2's sit higher when he laughs */
-    pts=pts.map((p,n)=>[sx*p[0]+(n<2?lx*.4:0),p[1]+(n===0?yo:k===0&&(mp||a<1.25&&!dead)?0:n===1?yo*.8+br*.3:n===2?yo*.4:yo*.15)]);
+    pts=pts.map((p,n)=>[sx*p[0]+(n<2?lx*.4:0),p[1]+(n===0?yo:k===0&&(mp||a<1.25&&!dead)?0:n===1?yo*.8+br*.3:n===2?yo*.4:(yo-sk)*.15)]);
     if(k===0)pts[0][1]=L(chY+9+yo,pts[0][1],w);
     /* beaten: the legs curl in under him as he climbs */
     if(dead){const u=sm((dn-.5)/.8),c=pts[0];pts=pts.map((p,n)=>n?[L(p[0],c[0]+sx*(4+n*2),u*.85),L(p[1],c[1]+n*3,u*.85)]:p);}
@@ -260,7 +261,7 @@ FXS.B_collect={
  /* doubles the knee and the ankle so the leg bends sharply there */
  kink(p){return[p[0],p[1],[p[1][0]+.01,p[1][1]+.01],p[2],[p[2][0]+.01,p[2][1]+.01],p[3]];},
  /* patterns */
- fLeg(clipT,clipB){return(q,v,i,j,s)=>{if(clipT!=null&&j<clipT)return null;if(clipB!=null&&j>clipB)return null;const f=q.u-Math.floor(q.u),n=Math.floor(q.u);
+ fLeg(clipT,clipB){return(q,v,i,j,s)=>{if(clipT!=null&&(j<clipT||q.u<2.5))return null; /* only the shin and the tip lie over the rim, never the thigh */ if(clipB!=null&&j>clipB)return null;const f=q.u-Math.floor(q.u),n=Math.floor(q.u);
    if(q.s>.93)return[MM.CL,Math.min(3,s)];const u=q.u;if(u>.93&&u<2.06||u>2.94&&u<4.06)return[MM.GB,Math.min(4,s+1)];if(u>4.5&&u<4.56)return[MM.GB,s];return undefined;};},
  fAb(t,gl){return(nx,ny,i,j,s,q)=>{if(q>.8)s=Math.max(0,s-1);const ax=Math.abs(nx);
    const wf=.34*Math.cos((ny+.15)*1.45)*(1+.18*Math.sin(ny*11));
@@ -343,7 +344,7 @@ FXS.B_collect={
   return{lx:s.lx||0,ly:s.ly||0,lid,mood,ang:R.ru>.3?1:0,rub:R.ru||0,tw:Math.sin(t*9)*.5,cap:(R.tip||0)*3.2,capX:(R.tip||0)*1.6,t};},
  /* ---- the clock: poses and beats ---- */
  tick(s,g,dt,A){bossT(s,dt);const l=s.l,F=FXS.B_collect;F.cur=s;const Y=F.lay(g),{Q,x0,rim}=Y,K=g.K||1,dead=s.dnt!=null,p2=s.p2t!=null,a=s.age,hp=l.hp!=null?l.hp:1;
-  if(a<=dt*1.01||s.lean==null){Object.assign(s,{lean:0,lx:0,ly:0,hl:0,blk:0,bt:3,ruT:null,rt:5,laT:null,lt:8,cvT:null,gtT:null,p2T:null,w12:p2?1:0,c3:!p2||hp>.25?0:1,f3:0,cg:0,
+  if(a<=dt*1.01||s.lean==null){Object.assign(s,{lean:0,lx:0,ly:0,hl:0,blk:0,bt:3,ruT:null,rt:5,laT:null,lt:8,cvT:null,gtT:null,p2T:null,w12:p2?1:0,c3:!p2||hp>.25||l.qn?0:1,f3:0,qn:l.qn?1:0,cg:0,
     tap:[[0,0],[0,0],[0,0],[0,0]],drm:[[0,0,0],[0,0,0]],tq:0,flash:0,glow:0,want:l.l,got:l.got,bigL:l.big?l.big.l:0,mote:[],husk:[],shake:{},cast:null,eyeC:'gold'});}
   /* the landing: his lower hands slap onto the rim */
   const say=n=>{if(!l.map)snd(n);};if(!l.map&&!s.shake.sil&&!dead&&a<1){s.shake.sil=1;say('ansil');}
@@ -354,10 +355,10 @@ FXS.B_collect={
   s.lean=ez(s.lean,dead?0:l.map?Math.sin(a*Math.PI/3+.6)*.5:cl((hx-x0)/(g.W*.42),-1,1),2.4,dt);s.lx=ez(s.lx,l.map?Math.sin(a*Math.PI/3)*.7:cl((hx-x0)/(g.W*.28),-1,1),7,dt);s.ly=ez(s.ly,cl((hy-headY)/(g.H*.12),-1,1),7,dt);
   s.hl=ez(s.hl,s.lean*.8,3,dt);
   /* the change to form 2 when the rule changes (phase 2); to form 3 when a quarter of his health is left */
-  if(p2&&s.w12<1){if(s.p2T==null&&s.w12===0){s.p2T=0;if(!dead)say('angro');}s.w12=Math.min(1,s.w12+dt/1.9);if(!s.shake.p2&&s.w12>.55){s.shake.p2=1;if(!RMO)A.shakeJar(5*K,.5);}}
+  if(p2&&s.w12<1&&!(dead&&s.w12===0)){if(s.p2T==null&&s.w12===0){s.p2T=0;if(!dead)say('angro');}s.w12=Math.min(1,s.w12+dt/1.9);if(!s.shake.p2&&s.w12>.55){s.shake.p2=1;if(!RMO)A.shakeJar(5*K,.5);}}
   if(s.p2T!=null){s.p2T+=dt;if(s.p2T>3)s.p2T=null;}
   if(l.l!==s.want&&!s.got&&!l.got){s.want=l.l;s.flash=Math.max(s.flash,.7);s.cg=.35;}
-  if(s.w12>=1&&hp<=.25&&!dead&&!s.f3){s.f3=1;if(s.c3<1)say('anspn');}if(s.f3&&s.c3<1&&!dead){s.c3=Math.min(1,s.c3+dt/2.9);if(s.c3>=.62&&!s.shake.burst){s.shake.burst=1;s.flash=1;say('anbst');s.eyeC='red';if(!RMO)A.shakeJar(9*K,.7);F.huskBurst(s,Y);}}
+  if(s.w12>=1&&hp<=.25&&!dead&&!s.f3&&!s.qn){s.f3=1;if(s.c3<1)say('anspn');}if(s.f3&&s.c3<1&&!dead){s.c3=Math.min(1,s.c3+dt/2.9);if(s.c3>=.62&&!s.shake.burst){s.shake.burst=1;s.flash=1;say('anbst');s.eyeC='red';if(!RMO)A.shakeJar(9*K,.7);F.huskBurst(s,Y);}}
   if(dead&&s.c3>0&&s.c3<1){if(s.c3<.62){s.flash=1;F.huskBurst(s,Y);}s.c3=1;}
   if(s.c3>=.62)s.eyeC=dead?s.eyeC:'red';
   /* you made his fruit: he hugs the cocoon and laughs */
@@ -425,7 +426,7 @@ FXS.B_collect={
   for(let k=0;k<22;k++){const side=k%2,i0=side?wr+1+Math.floor(hs(k,5)*(w-wr-2)):Math.floor(hs(k,5)*(wl-1)),j0=bj+2-Math.floor(hs(k,6)*40),ln=6+Math.floor(hs(k,7)*8),dir=hs(k,8)<.5?-1:1;
    for(let r=0;r<ln;r++){const i=i0+Math.round(dir*r*.7),j=j0-Math.round(r*.9-r*r*.03);px(i,j,'#1c4a2a');if(r%2===0){px(i-1,j+1,'#123620');px(i+1,j+1,'#123620');}if(r===ln-1)px(i,j-1,'#2e6a3a');}}
   F.L.yard={cv,ox,oy,w:w*Q,h:h*Q,brJ,wx,wy};return F.L.yard;},
- bg0(c,g,s,t){if(!s.l)return;FXS.B_collect.cur=s;const F=FXS.B_collect,Y=F.lay2(g),{Q,x0,rim}=Y,yd=F.yard(g),dead=s.dnt!=null;c.save();c.globalAlpha=s.p;c.imageSmoothingEnabled=false;c.drawImage(yd.cv,yd.ox,yd.oy,yd.w,yd.h);
+ bg0(c,g,s,t){if(!s.l||s.qn)return; /* with The Orchard Queen it is her orchard, not his forest */FXS.B_collect.cur=s;const F=FXS.B_collect,Y=F.lay2(g),{Q,x0,rim}=Y,yd=F.yard(g),dead=s.dnt!=null;c.save();c.globalAlpha=s.p;c.imageSmoothingEnabled=false;c.drawImage(yd.cv,yd.ox,yd.oy,yd.w,yd.h);
   const cell=(i,j,col)=>{c.fillStyle=col;c.fillRect(yd.ox+i*Q,yd.oy+j*Q,Q,Q);},IJ=(x,y)=>[Math.floor((x-yd.ox)/Q),Math.floor((y-yd.oy)/Q)];
   /* twinkling stars */for(let k=0;k<14;k++){const i=Math.floor(hs(k,11)*yd.w/Q),j=Math.floor(hs(k,12)*(yd.brJ-4));if(((t*1.5+hs(k,13)*9)|0)%5===0)cell(i,j,'#ffffff');}
   /* dew on the web, catching the light now and then */for(let k=0;k<6;k++){const an=Math.PI*(.06+.07*k),r=6+k*3;if(((t*1.1+k*.7)|0)%4===0)cell(Math.round(yd.wx+Math.cos(an)*r),Math.round(yd.wy+Math.sin(an)*r),'#e8f4ff');}
@@ -561,7 +562,7 @@ function world(){const G=cg();sky(G,C.sky,{pw:1.1});
  /* the top ledge: the gum doll, ferns, a toadstool */
  doll(G,12,48);fern(G,4,58,5);fern(G,18,54,4,.8);toad(G,44,48);fern(G,62,52,4,.8);
  /* the middle ledge: the odum with the hornets' gourd, ferns */
- odum(G);fern(G,14,102,5);fern(G,48,100,4,.8);toad(G,58,96);
+ odum(G);fern(G,14,102,5);fern(G,48,100,4,.8);toad(G,42,92);
  /* the floor: the python's log, ferns where Osebo hides */
  log(G);fern(G,6,136,6,1.2);fern(G,14,128,5);fern(G,6,150,5);toad(G,20,152);tufts(G,40,140,C.fern,3);
  return MK.cv(G);}
@@ -578,7 +579,7 @@ function thread(D,ow,oh){let c=-1;for(let j=0;j<oh&&c<0;j++)for(let i=0;i<ow;i++
   let r=0;while(j+r<oh&&D[((j+r)*ow+c)*4+3]&&!isTh(D,((j+r)*ow+c)*4))r++;if(r>=4)break;j+=r;}
  /* above his cap the thread is one cell wide: a second thread cell beside it (the line landing across two map cells) goes */
  for(let y=0;y<j;y++)for(const i of[c-1,c+1]){if(i<0||i>=ow)continue;const q=(y*ow+i)*4;if(isTh(D,q))D[q+3]=0;}}
-const AN=boss({id:'B_collect',box:[10,8,76,80],at:[35,TY],q:5,z:159.5,lay:['bg','front'],lv:()=>({map:1,hp:.95}),n:36,hx:48,bk:1,post:thread});
+const AN=boss({id:'B_collect',box:[10,8,76,80],at:[35,TY],q:5,z:159.5,lay:['bg','front'],lv:()=>({map:1,hp:.95,l:6}),n:36,hx:48,bk:1,post:thread});
 const BR=sp('anbr',14,8,G=>{branch(G,TX-7,TY-5,TX-3,TX+3);for(let y=0;y<8;y++)if(gt(G,7,y)){px(G,7,y,C.silk[y%2?1:3]);if(y%2)px(G,6,y,C.silk[3]);else px(G,8,y,C.silk[3]);}});
 const DROP=1.3;
 MAPS.collect={world,fore,sign,
