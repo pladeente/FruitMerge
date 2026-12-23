@@ -177,7 +177,7 @@ FXS.B_collect={
   const hang=mp?1:a<1.5&&!dead?1:a<1.9&&!dead?1-sm((a-1.5)/.4):0,tip=!dead&&!mp?pulse(a-1.75,.9):0;
   bl(0,[hx-6,hy+2],mp?[hx-.3,hy-16]:[hx-1.5,hy-12],hang);bl(1,[hx+6,hy+2],[hx+1.5,hy-14],mp?0:hang);bl(1,[S1[0]+5,hy+4],[hx+5,hy-6],tip);
   /* hug: when you make his fruit he clutches the cocoon to his chest */
-  const hug=pulse(s.gtT,2.4);bl(0,[S0[0]-5,S0[1]+9],[lx-4,chY+yo-1],hug);bl(1,[S1[0]+5,S1[1]+9],[lx+5,chY+yo-1],hug);
+  const hug=pulse(s.gtT,2.4);bl(0,[S0[0]-7,S0[1]+8],[lx-11,chY+yo+6],hug);bl(1,[S1[0]+7,S1[1]+8],[lx+13,chY+yo+6],hug);
   /* beaten: both hands up the thread */
   if(dead){const u=sm(dn/.6);bl(0,[hx-6,hy+2],[hx-1.5,hy-12],u);bl(1,[hx+6,hy+2],[hx+1.5,hy-15],u);}
   R.arm=A;R.cov=pulse(s.cvT,1.8);R.lau=lau;R.ru=ru;R.hug=hug;R.tip=tip;R.hang=hang;
@@ -301,7 +301,7 @@ FXS.B_collect={
    const o=F.look(s,R,t);
    const armK=k=>{const ch=k===0&&R.ru>.15,sh=C(R.sh[k]),el=C(R.arm[k][0]),hd=C(R.arm[k][1]),Sx2=S.samples([sh,el,hd]);
     S.tube(B,Sx2,{r0:2.5,r1:1.6,m:MM.CH,p:k||ch?P_AR:P_AL,f:(q,v,i,j,s)=>q.s>.84&&q.s<.9?[MM.GB,Math.min(4,s+1)]:q.s>.27&&q.s<.33?[MM.GB,s]:undefined});
-    const dir=Math.atan2(hd[1]-el[1],hd[0]-el[0]);F.hand(B,hd[0],hd[1],{p:k||ch?P_AR+2:P_AL+2,dir:ch?-.9:dir,sx:k?1:-1,curl:k===1&&!R.hang?.85:R.hang>.5?.9:ch?.35:.15,pt:k===0&&R.cov>.3?1:0,tap:[0,0,0]});};
+    const dir=Math.atan2(hd[1]-el[1],hd[0]-el[0]);if(!(R.hug>.85&&R.coc.on>0))F.hand(B,hd[0],hd[1],{p:k||ch?P_AR+2:P_AL+2,dir:ch?-.9:dir,sx:k?1:-1,curl:k===1&&!R.hang?.85:R.hang>.5?.9:ch?.35:.15,pt:k===0&&R.cov>.3?1:0,tap:[0,0,0]});};
    if(R.ru<=.15)armK(0);armK(1);F.head(B,cx+R.head.x,cy+R.head.y,o);if(R.ru>.15)armK(0);}
   else{const o=F.look(s,R,t);F.face3(B,cx+R.ct.x,cy+R.ct.y+2,o);}
   /* the molt: silk spirals wrap him (form 2 -> 3), a cocoon closes over him, swells, shakes and splits */
@@ -314,18 +314,20 @@ FXS.B_collect={
    if(!R.hug||R.hug<.5)F.line(B,cx+cc.hx,cy+cc.hy+1,ccx,ccy-r*1.3,P_TH);
    S.ell(B,ccx,ccy,r,r*1.3,{m:MM.SL,p:P_CO,top:1,f:(nx,ny,i,j,s,q)=>q<.7?[MM.SL,0]:undefined});F.L.cocAt=[Math.round(ccx),Math.round(ccy),r];}else F.L.cocAt=null;
   /* his hands over the cocoon while he hugs it: in the front layer, with a line round them */
-  if(!burst&&R.hug>.5&&cc.on>0)for(const sx of[-1,1]){const hx=cx+cc.x+sx*7.6,hy=cy+cc.y+1;for(const[r2,m,p]of[[1,MM.PU,P_HG],[0,MM.CH,P_HG+4]])F.hand(Fg,hx,hy,{p,dir:sx<0?.15:Math.PI-.15,sx,curl:.2,tap:[0,0,0],fat:r2,m});}
+  if(!burst&&R.hug>.85&&cc.on>0)for(const sx of[-1,1]){const hx=cx+cc.x+(sx<0?-10:12),hy=cy+cc.y+4;for(const[r2,m,p]of[[1,MM.PU,P_HG],[0,MM.CH,P_HG+4]])F.hand(Fg,hx,hy,{p,dir:sx<0?.35:Math.PI-.35,sx,curl:.5,tap:[0,0,0],fat:r2,m});}
   /* his thread: down from the sky while he lowers himself, and up again when he runs */
   if(R.hang>0||dead){const hd=R.head,top=-200;F.line(B,cx+hd.x+.5,cy+top,cx+hd.x+.5,burst?cy+R.ab.y-R.ab.ry-1:cy+hd.y-14,P_TH);}
   /* nothing of his shows inside the jar below the rim, except what grips the rim in front */
   if(!(s.l&&s.l.map)){const i0=Math.ceil((g.L-Y.ox)/Y.Q),i1=Math.floor((g.R-Y.ox)/Y.Q)-1;for(let j=rimJ+1;j<B.h;j++){const k0=j*B.w;for(let i=i0;i<=i1;i++)B.m[k0+i]=0;}}
+  /* no lone cell sticks out of a leg's or an arm's side */
+  {const w=B.w,m=B.m,b=S.box(B);if(b)for(let j=b[1]+1;j<b[3];j++)for(let i=b[0]+1;i<b[2];i++){const k=j*w+i;if(m[k]&&([1,2,3,6].includes(B.p[k]>>3)||B.p[k]===P_AL||B.p[k]===P_AR)&&!m[k-w]&&!m[k+w]&&(!m[k-1]!==!m[k+1]))m[k]=0;}}
   S.outline(B,null,P_TH);S.outline(Fg,B,P_TH);
   const pp={eye:s.eyeC||'gold',pale:dead?sm((s.dnt-.3)/1.2):0,flash:s.flash||0,glow:s.glow||0};
   for(const Ly of[Lb,Lf]){const b=S.paint(Ly.G,Ly.img,pp),pb=Ly.G.pb;if(pb)Ly.x.clearRect(pb[0],pb[1],pb[2]-pb[0]+1,pb[3]-pb[1]+1);if(b)Ly.x.putImageData(Ly.img,0,0,b[0],b[1],b[2]-b[0]+1,b[3]-b[1]+1);}},
  /* the fruit he wants, inside the silk (drawFruit, so it is as crisp as the fruit you drop), with two bands of silk wound across it until you make it */
  prize(c,g,s,Y){const F=FXS.B_collect,q=F.L.cocAt;if(!q)return;const[ci,cj,r]=q,Q=Y.Q,X=Y.ox+(ci+.5)*Q,Z=Y.oy+(cj+.5)*Q;drawFruit(c,X,Z,r*.82*Q,s.want);if(s.got)return;
   const ri=Math.round(r*1.3),rr=Math.round(r);for(let j=-ri;j<=ri;j++)for(let i=-rr;i<=rr;i++){const e=(i/r)**2+(j/(r*1.3))**2;if(e>=.72)continue;
-   for(const[k,o2]of[[.55,-r*.42],[-.5,r*.38]]){const dd=j-(i*k+o2);if(dd>=-.5&&dd<.5)c.fillStyle=e>.4?'#b8b8d4':'#eeeefa';else if(dd>=.5&&dd<1.5)c.fillStyle='rgba(20,16,40,.45)';else continue;c.fillRect(Y.ox+(ci+i)*Q,Y.oy+(cj+j)*Q,Q,Q);}}},
+   for(const[k,o2]of[[-.5,-r*.42],[-.5,r*.5]]){const dd=j-(i*k+o2);if(dd>=-.5&&dd<.5)c.fillStyle=e>.4?'#b8b8d4':'#eeeefa';else if(dd>=.5&&dd<1.5)c.fillStyle='rgba(20,16,40,.45)';else continue;c.fillRect(Y.ox+(ci+i)*Q,Y.oy+(cj+j)*Q,Q,Q);}}},
  /* a hand: a palm and three long fingers with claws; curl closes them, tap lifts each in turn (the drum) */
  hand(G,x,y,o){const sx=o.sx||1,d=o.dir,cu=o.curl||0,ux=Math.cos(d),uy=Math.sin(d),p=o.p;
   const ft=o.fat||0,hm=o.m||MM.CH;S.ell(G,x,y,1.9+ft,1.9+ft,{m:hm,p,top:1});
@@ -354,7 +356,7 @@ FXS.B_collect={
   /* the change to form 2 when the rule changes (phase 2); to form 3 when a quarter of his health is left */
   if(p2&&s.w12<1){if(s.p2T==null&&s.w12===0){s.p2T=0;if(!dead)say('angro');}s.w12=Math.min(1,s.w12+dt/1.9);if(!s.shake.p2&&s.w12>.55){s.shake.p2=1;if(!RMO)A.shakeJar(5*K,.5);}}
   if(s.p2T!=null){s.p2T+=dt;if(s.p2T>3)s.p2T=null;}
-  if(l.l!==s.want){s.want=l.l;s.flash=Math.max(s.flash,.7);s.cg=.35;}
+  if(l.l!==s.want&&!s.got&&!l.got){s.want=l.l;s.flash=Math.max(s.flash,.7);s.cg=.35;}
   if(s.w12>=1&&hp<=.25&&!dead&&!s.f3){s.f3=1;if(s.c3<1)say('anspn');}if(s.f3&&s.c3<1&&!dead){s.c3=Math.min(1,s.c3+dt/2.9);if(s.c3>=.62&&!s.shake.burst){s.shake.burst=1;s.flash=1;say('anbst');s.eyeC='red';if(!RMO)A.shakeJar(9*K,.7);F.huskBurst(s,Y);}}
   if(dead&&s.c3>0&&s.c3<1){if(s.c3<.62){s.flash=1;F.huskBurst(s,Y);}s.c3=1;}
   if(s.c3>=.62)s.eyeC=dead?s.eyeC:'red';
