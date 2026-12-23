@@ -473,6 +473,7 @@ const BOSS={
  dark:{n:'The Blackout',d:'The lights go out. They come back on for a moment every 3 to 5 drops. You can still see the fruit you drop.',d2:'They come on every 4 to 6 drops, for less time.',min:3},
  collect:{n:'The Collector',d:'The jar only clears once you have also made a Pear (7).',d2:'If you have not made it yet, it must now be a Pineapple (8).',nb:'With Bite Size or Snack Pack it asks for one size smaller.',min:3}, /* nb = a note for the Almanac only. In a run the text comes from RG.bt */
  slick:{n:'The Slick',d:'Every fruit is Slippery: it slides with almost no grip. Every 5 drops it spits tar on a fruit near the top: a Tarred fruit can\'t merge for 3 drops.',d2:'It spits every 3 drops, and the jar shakes every 6 drops.',min:4},
+ lodes:{n:'The Lodestone',d:'Every 4 drops he plays the next of 3 magnet tricks. Clump: 4 different fruit drag together and can\'t merge. Flip: 4 fruit of one kind shove everything near them away. Slam: every fruit is pinned and can\'t merge for 2 drops.',d2:'A trick every 3 drops, stronger, on 6 fruit. A Slam holds for 3 drops.',min:4},
  lid:{n:'The Lid',d:'The line sits lower, by 14% of the jar.',d2:'The line sits lower still, by 22% of the jar.',min:4},
  audit:{n:'The Auditor',d:'Mult above ×6 counts only half.',d2:'Mult above ×4 counts only a quarter.',min:4,q:.45},
  vise:{n:'The Vise',d:'The walls close in with every drop. Making a size 6 fruit or bigger opens them again.',d2:'They close twice as fast.',min:4},
