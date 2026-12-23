@@ -34,3 +34,8 @@ Built 23 Dec from Dee's spec with the user's answers. Full entry: `BOSSES.md` "T
 
 ## Seen, not touched
 - The Orchard Queen with The Vise in her pair draws at about 72 ms a frame headless with any partner (measured with The Taxman and with The Negative). It is on main already.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 12, 15, 19, 23, 29, 36, 43 (mean 25.2). The old bosses' mean is 12.3.
+- First depth now 4, suggested 4. Details: `BALANCE.md` "Boss placement".

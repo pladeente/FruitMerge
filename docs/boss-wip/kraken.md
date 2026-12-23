@@ -42,5 +42,10 @@ A fall to the floor of an empty jar takes 0.85 s at 412x839, so a phase 1 fruit 
 
 ## To judge
 
-- Difficulty: gentle on purpose, a wrong size can still merge. No run bot result.
+- Difficulty: gentle on purpose, a wrong size can still merge. Run bot: at the end of this file.
 - The sounds were written without being heard.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 0, 1, 0, 4, 13, 21, 26 (mean 9.3). The old bosses' mean is 12.3.
+- First depth now 3, suggested 2. Details: `BALANCE.md` "Boss placement".

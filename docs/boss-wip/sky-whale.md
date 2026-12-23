@@ -34,3 +34,8 @@ Both phases, all 21 starting jars to the last drop, the Queen's pair with The St
 
 ## For the release
 Version, `LOG`, `CACHE`, the ticks in `CLAUDE.md`, "30 bosses" to 31. The `BOSS`, `CLASH`, `BSKYB`, `ARCH.md` and `RULES.md` lines sit beside those of other boss branches: keep both sides in a merge. A new boss changes which bosses an old seed draws, and the Know-It-All award (meet every boss) now needs this one too.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 6, 4, 6, 15, 27, 43, 49 (mean 21.6). The old bosses' mean is 12.3.
+- First depth now 3, suggested 3. Details: `BALANCE.md` "Boss placement".

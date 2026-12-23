@@ -42,3 +42,8 @@ Built 23 Dec from the spec (`art/bosses/README.md` section 11) with the five cha
 - Awards that ask for every boss now need her too.
 - Paint is not saved: closing the game in the middle of her jar brings the pile back clean.
 - `CLASH`, `BOSS`, `BSKYB`, the end of `icons.js` and the badge rows sit beside those of other boss branches: keep both sides in a merge.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 2, 3, 2, 5, 13, 23, 35 (mean 11.8). The old bosses' mean is 12.3.
+- First depth now 3, suggested 3. Details: `BALANCE.md` "Boss placement".

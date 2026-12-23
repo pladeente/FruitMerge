@@ -33,3 +33,8 @@ Arrival, cap tip, idle, chin, laugh, point left and right, hug in and out, form 
 - Nobody has heard the seven sounds: they were only checked for errors.
 - His song is the user's to write. None is wired in.
 - Version, `LOG`, `CACHE` and `CLAUDE.md` are untouched.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 27, 38, 33, 33, 31, 31, 33 (mean 32.3). The old bosses' mean is 12.3.
+- First depth now 3, suggested 3. Details: `BALANCE.md` "Boss placement".

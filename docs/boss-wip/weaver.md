@@ -23,3 +23,8 @@ Built 23 Dec from the spec (`art/bosses/README.md` section 9) with the changes t
 - No version, `LOG`, `CACHE` or `CLAUDE.md` change is in this branch.
 - Awards that ask for every boss now need her too.
 - Silk is not saved: closing the game in the middle of her jar brings the pile back without strands.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 1, 1, 2, 3, 9, 18, 17 (mean 7.3). The old bosses' mean is 12.3.
+- First depth now 3, suggested 2. Details: `BALANCE.md` "Boss placement".

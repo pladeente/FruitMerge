@@ -35,3 +35,8 @@ The user's go (23 Dec): "Sure, but again, I do want her to be difficult." Build 
 - A merge touching a held fruit that makes a fruit at least as big as it tears the root off. Stone frees everything (Sticky too) and stuns her 3 drops.
 - Magnet pulls a held fruit of its size free; Black Hole takes held fruit too; Heavy and Anchored are never taken, Lead Weight on a held fruit tears it free; Charged -2% and she drops it; Mouldy -2%, kept; Glass shatters in her grip, no gain; Frozen never taken, one landing by a held fruit makes that root skip its next drink; Balloon not while floating; Double Yolk drinks twice; Overripe grows while held; Candied and Pollinated +2%; Brittle still crumbles; Seedpod drops a Cherry when taken; double variants follow the active half; Coin, Glowing, Treat, Slippery plain; Golden Apple as gold; Evil Cherry as a rock. Sticky holds against everything but stone.
 - She goes for a Boom or a Thorny first on the drop it lands (bait). A Thorny landing on a held fruit pricks her too.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 8, 4, 10, 21, 35, 54, 60 (mean 27.4). The old bosses' mean is 12.3.
+- First depth now 4, suggested 4. Details: `BALANCE.md` "Boss placement".

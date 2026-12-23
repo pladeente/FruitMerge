@@ -40,3 +40,9 @@ Version, `LOG`, `CACHE`, the ticks in `CLAUDE.md`, "30 bosses" to 31 where `CLAU
 
 ## Seen, not his, not touched
 One exception in one of about 45 random-build jars, in The Gambler's scene (`fx.js` `B_gamble`, the last loop of `bg`): `F.SYK[f%5]` gets a negative index if a slot spins in the first 0.16 s of the scene's clock (`t+ex*.01` with `ex` = -16). Read from the code, not reproduced.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 0, 2, 2, 4, 15, 19, 29 (mean 10.3). The old bosses' mean is 12.3.
+- Never aims at a Black fruit: 6, 11, 9, 17, 35, 39, 50 (mean 23.8).
+- First depth now 3, suggested 3. Details: `BALANCE.md` "Boss placement".

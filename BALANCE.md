@@ -292,6 +292,82 @@ Depths cleared, wins in brackets. The difference is paired by seed, with its 95%
 - **Nerfs too small:** Abacus still wins more than the Rare target (15 to 25%), Treasure Hunter more than the Fusion target (25 to 40%).
 - **Next (its own window):** a second pass on the nine, a look at why Hat Trick fell, and a stronger nerf for the two. The bends change how the items play, so the user's own play counts too.
 
+## Boss placement (night of 23 to 24 Dec, v1.197, seeded)
+
+Share of boss jars LOST, in %. 78,109 jars, no script errors, none stuck. 700 seeded bot runs (tools on, the bosses of v1.195) saved every boss jar at its start, then every boss was put on the same saved jars: 252 a depth (218 at depth 7). Bold = new, italic = a new boss played another way, Min = the first depth in the game now. Margins (95%) for one depth: about 2 points at 2%, 4 at 10%, 6 at 50%. For the mean: 1 to 2. Counts and reasons: `tools/bot/res-2026-12-24-bosses.json`. How it runs: `tools/bot/README.md`.
+
+| Boss | Min | d1 | d2 | d3 | d4 | d5 | d6 | d7 | Mean |
+|---|---|---|---|---|---|---|---|---|---|
+| The Auditor | 4 | 0 | 0 | 0 | 0 | 1 | 2 | 8 | 1.6 |
+| The Swarm | 2 | 1 | 1 | 1 | 4 | 6 | 7 | 10 | 4.2 |
+| The Storm | 3 | 0 | 0 | 0 | 2 | 6 | 12 | 17 | 5.3 |
+| The Wilt | 3 | 0 | 0 | 0 | 2 | 6 | 14 | 17 | 5.8 |
+| **The Maestro** | 3 | 0 | 0 | 0 | 2 | 8 | 12 | 19 | 6.0 |
+| The Leech | 5 | 0 | 0 | 1 | 2 | 8 | 16 | 19 | 6.7 |
+| *The Maestro, 90% of taps on the beat* |  | 0 | 0 | 0 | 2 | 9 | 15 | 21 | 6.8 |
+| **The Weaver** | 3 | 1 | 1 | 2 | 3 | 9 | 18 | 17 | 7.3 |
+| *The Maestro, 50% of taps* |  | 1 | 0 | 0 | 3 | 10 | 16 | 22 | 7.6 |
+| The Clock | 2 | 2 | 0 | 2 | 2 | 9 | 18 | 22 | 7.8 |
+| The Blackout | 3 | 0 | 0 | 1 | 2 | 9 | 22 | 22 | 8.1 |
+| The Fog | 1 | 1 | 1 | 2 | 3 | 10 | 21 | 24 | 8.7 |
+| **The Masks** | 4 | 0 | 2 | 2 | 6 | 10 | 20 | 22 | 8.8 |
+| The Vise | 4 | 0 | 1 | 1 | 5 | 11 | 19 | 25 | 8.9 |
+| The Taxman | 2 | 1 | 2 | 2 | 4 | 12 | 19 | 22 | 9.0 |
+| **The Kraken** | 3 | 0 | 1 | 0 | 4 | 13 | 21 | 26 | 9.3 |
+| The Tide | 3 | 0 | 1 | 1 | 6 | 12 | 21 | 27 | 9.6 |
+| The Padlock | 1 | 1 | 2 | 2 | 5 | 11 | 21 | 25 | 9.6 |
+| *The Masks, aims only at the pile on screen* |  | 1 | 1 | 2 | 6 | 15 | 21 | 26 | 10.2 |
+| **The Grandmaster** | 3 | 0 | 2 | 2 | 4 | 15 | 19 | 29 | 10.3 |
+| The Miser | 2 | 1 | 1 | 1 | 5 | 14 | 23 | 27 | 10.3 |
+| The Mirror | 1 | 0 | 2 | 1 | 6 | 12 | 20 | 32 | 10.5 |
+| The Slick | 4 | 0 | 1 | 1 | 4 | 11 | 21 | 37 | 10.6 |
+| **The Lodestone** | 4 | 1 | 1 | 2 | 4 | 15 | 23 | 30 | 10.7 |
+| The Rot | 2 | 1 | 3 | 3 | 6 | 12 | 24 | 27 | 10.8 |
+| The Lid | 4 | 2 | 2 | 3 | 7 | 11 | 21 | 33 | 11.3 |
+| The Syrup | 1 | 2 | 4 | 3 | 6 | 15 | 24 | 26 | 11.4 |
+| **The Portrait** | 3 | 2 | 3 | 2 | 5 | 13 | 23 | 35 | 11.8 |
+| The Gambler | 2 | 2 | 2 | 4 | 6 | 15 | 25 | 34 | 12.6 |
+| **Slime Mould** | 5 | 2 | 4 | 2 | 6 | 18 | 29 | 33 | 13.3 |
+| The Twins | 2 | 2 | 2 | 4 | 8 | 18 | 29 | 36 | 14.0 |
+| The Glutton | 1 | 1 | 2 | 3 | 7 | 17 | 32 | 38 | 14.3 |
+| **The Sky Whale** | 3 | 6 | 4 | 6 | 15 | 27 | 43 | 49 | 21.6 |
+| The Quarry | 3 | 6 | 7 | 8 | 17 | 29 | 45 | 48 | 22.7 |
+| *The Grandmaster, never aims at a Black fruit* |  | 6 | 11 | 9 | 17 | 35 | 39 | 50 | 23.8 |
+| The Hourglass | 2 | 7 | 6 | 8 | 16 | 33 | 46 | 55 | 24.4 |
+| **Bleak Night** | 4 | 11 | 9 | 13 | 16 | 29 | 44 | 52 | 24.9 |
+| **The Negative** | 4 | 12 | 15 | 19 | 23 | 29 | 36 | 43 | 25.2 |
+| *Mooleywonk, waits out every swim* |  | 10 | 10 | 12 | 18 | 33 | 43 | 52 | 25.4 |
+| **Helix** | 4 | 8 | 4 | 10 | 21 | 35 | 54 | 60 | 27.4 |
+| The Pruner | 3 | 10 | 8 | 14 | 22 | 38 | 49 | 56 | 28.1 |
+| The Thief | 3 | 3 | 5 | 10 | 22 | 41 | 59 | 69 | 29.8 |
+| **Anansi** | 3 | 27 | 38 | 33 | 33 | 31 | 31 | 33 | 32.3 |
+| Cold Snap | 3 | 12 | 8 | 10 | 27 | 48 | 62 | 66 | 33.2 |
+| **Mooleywonk** | 3 | 34 | 33 | 43 | 50 | 64 | 74 | 79 | 53.8 |
+
+Finals at depth 8 (89 jars each, about 10 points either way): The Reaper 25, The Orchard Queen 40, The Melon Queen 51.
+
+**Suggested first depths (nothing changed yet, the user picks).** A first depth only keeps a boss out of early jars: every boss gets harder with depth.
+
+| Boss | Now | Suggested | Why |
+|---|---|---|---|
+| The Maestro | 3 | 2 | Easiest of the new ones even at half the taps. A real player's tapping is not measured |
+| The Weaver | 3 | 2 | 1% lost at depth 2 |
+| The Kraken | 3 | 2 | 1% lost at depth 2 |
+| The Lodestone | 4 | 3 | 2% lost at depth 3 |
+| The Masks | 4 | 3 | 2% lost at depth 3. Two jars at once is a lot to learn, 4 is fine too |
+| Slime Mould | 5 | 4 | 6% lost at depth 4, about average |
+| Mooleywonk | 3 | 4 | The hardest boss from depth 3 on if you drop through his swims, 43% lost at depth 3 |
+| The Portrait, The Grandmaster | 3 | 3 | 2% lost at depth 3 |
+| The Sky Whale | 3 | 3 | Level with The Quarry (3) |
+| Anansi | 3 | 3 | See below |
+| Bleak Night, The Negative, Helix | 4 | 4 | 16, 23 and 21% lost at depth 4, beside The Quarry, The Thief and Cold Snap (17 to 27%) |
+
+- **Anansi's flat 33% is the bot.** It never aims for his Pear or Pineapple: 399 of his 558 losses had the full target. Without those, 1, 1, 2, 5, 11, 20 and 27% at depths 1 to 7, about like The Tide.
+- **Mooleywonk:** 54% lost dropping through his swims, 25% waiting them out. Even waiting, he is as hard as The Hourglass. A person lands between.
+- **Losing after the target:** Helix's bar and the Grandmaster's fill on a drop or right after it, before that fruit has merged. The pile keeps scoring while they celebrate, so the score passed the target in 49 of Helix's 384 wins and 13 of the Grandmaster's 85. Seen by replaying. Not changed: ask the user whether those jars should count as cleared.
+- **Against each boss's own notes** (`docs/boss-wip`): agree for The Sky Whale (The Quarry), The Grandmaster, The Maestro, The Masks (The Fog, The Tide) and The Lodestone. **Bleak Night is harder than noted:** level with The Glutton there, here 35% against 23% at depths 4 to 7, mostly overflow. **Helix too:** she wins 34% of jars at depths 4 to 7 (19, 29, 42, 48), the aim was 1 in 4 and her notes had 26%. The Negative wins the race about 21% of the time at each depth from 4 to 7, the notes had 9 to 30%. The Weaver is a little easier than The Syrup, the notes had them level. The Portrait is a little harder than noted, level with The Rot.
+- **Limits:** the bot does not plan around a boss, so a careful person loses less, most of all to Bleak Night, Anansi and Mooleywonk. The jar's zoom ran on the real clock that night, so about 1 jar in 10 would go the other way on a repeat. That is noise, it favours no boss. Fixed in `bosses.js` since: 114 of 114 jars now repeat exactly. `rbot.js` still has it.
+
 ## Item sweep, first half (22 Dec, v1.189, 175 of 352 items, 20 runs each, about 0.4 either way)
 
 `res-2026-12-22-items-1.json`. Pets on, tools and active charms never used, old coins. Nothing = 3.8. The overnight sweep of 22 Dec replaces it (all 352 items, v1.190 or later, fixed bot): use that one, this is only here so nothing is lost.

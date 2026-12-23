@@ -25,3 +25,8 @@ Done 23 Dec 2026, waiting on `claude/confident-maxwell-o4yz6c`. Full description
 - A new boss changes which bosses an old seed or a run in progress draws for depths not reached yet.
 - The award Know-It-All ("Meet every boss") now needs this one too.
 - The Orchard Queen with The Vise is slow headless (about 90 ms a frame) with or without this boss: an old problem, not looked into.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 2, 4, 2, 6, 18, 29, 33 (mean 13.3). The old bosses' mean is 12.3.
+- First depth now 5, suggested 4. Details: `BALANCE.md` "Boss placement".

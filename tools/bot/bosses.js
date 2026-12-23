@@ -7,8 +7,9 @@ const {chromium}=require('playwright');const fs=require('fs'),path=require('path
 const src=fs.readFileSync(path.join(__dirname,'rbot.js'),'utf8'),inPage=src.slice(src.indexOf('function inPage(){'),src.indexOf('(async()=>{const b='));
 const NEW=['slime','lodes','kraken','bleak','masks','neg','moo','beat','web','rival','paint','whale','helix'],VAR={beat90:'beat',beat50:'beat',moowait:'moo',masksforget:'masks',rivalskip:'rival'};
 const [,,mode,...a]=process.argv,PORT=process.env.PORT||8123,STOP=process.env.STOP?Date.parse(process.env.STOP):Infinity;
-function playPage(){let WHY='';{const e=window.rgEv;window.rgEv=function(R,n,d){if(n==='end')WHY=d.why;return e.apply(this,arguments);};}window.bossJar=function(st,v,boss,seed){
- const R=JSON.parse(st);R.dev=1;R.seed=seed;WHY='';const MR=Math.random;Math.random=mb32(sdH(seed));try{return jar(R,v,boss);}finally{Math.random=MR;}};
+function playPage(){let WHY='',CK=0;{const e=window.rgEv;window.rgEv=function(R,n,d){if(n==='end')WHY=d.why;return e.apply(this,arguments);};}window.bossJar=function(st,v,boss,seed){
+ const R=JSON.parse(st);R.dev=1;R.seed=seed;WHY='';const MR=Math.random,PN=performance.now;Math.random=mb32(sdH(seed));CK=1e6;performance.now=()=>CK; /* the jar's zoom runs on the real clock, which moved the drops a little from one play to the next: here it runs on game time */
+ try{return jar(R,v,boss);}finally{Math.random=MR;performance.now=PN;}};
  const jar=(R,v,boss)=>{G.over=null;rgStart(R);RUN.bs[RUN.depth-1]=boss;rgGo();const q=RUN.cfg.quota,PACE=1.7;let fr=0,T=0,err='',ph=1,js=0,dl=0;
  const SK=new Set(['sling','moon','knife','hibachi','rewind','reach','tilt','anchor','lead','petrify','medusa','shears']),PILE=new Set(['shake','whirl','rumble','cyclone','harvest']);
  const tools=()=>{const pk=G.g.peek(),sn=G.g.snap(),Wd=G.W,top=sn.reduce((m,f)=>Math.max(m,f[1]),0)*Wd,hi=top/Math.max(1,pk.bot-pk.line);for(const c of R.ch)if(CH[c.id].act&&RG.ac(c)>=CH[c.id].act)G.g.act(c.id);
@@ -20,7 +21,7 @@ function playPage(){let WHY='';{const e=window.rgEv;window.rgEv=function(R,n,d){
   if(v==='rivalskip'){const bk=pk.blk;sn=sn.map(f=>bk.some(b=>Math.abs(b[0]-f[0])<.004&&Math.abs(b[1]-f[1])<.004)?[f[0],f[1],-1,'stone']:f);}
   let bx=null,by=-1;for(const f of sn)if(f[2]===cur&&f[1]>by){by=f[1];bx=f[0];}if(bx==null){const H=new Array(12).fill(0);for(const f of sn){const c=Math.min(11,Math.max(0,Math.floor(f[0]*12)));H[c]=Math.max(H[c],f[1]+.05*(Math.max(0,f[2])+1));}let m=1e9;for(let c=0;c<12;c++)if(H[c]<m){m=H[c];bx=(c+.5)/12;}}G.g.up(pk.L+bx*(pk.Rw-pk.L));};
  const on=v==='beat90'?.9:v==='beat50'?.5:.75;let w=PACE*.6,go=0,sk=0;
- while(fr<30000&&G.state==='play'&&!G.over){try{G.g.update(.016);}catch(e){err=e.message;break;}fr++;T+=.016;if(G.state!=='play'||G.over||(w-=.016)>0&&!go)continue;const pk=G.g.peek();ph=pk.ph;js=pk.js;dl=pk.dl;
+ while(fr<30000&&G.state==='play'&&!G.over){try{G.g.update(.016);}catch(e){err=e.message;break;}fr++;T+=.016;CK+=16;if(G.state!=='play'||G.over||(w-=.016)>0&&!go)continue;const pk=G.g.peek();ph=pk.ph;js=pk.js;dl=pk.dl;
   if(pk.pkO&&pk.alt){drop();w=.1;continue;}if(pk.ng&&(pk.ng.st||pk.ng.due)){w=.1;continue;}if(v==='moowait'&&pk.moo&&pk.moo.s>=0&&pk.moo.s<4.6){w=.1;continue;}
   if(pk.be&&boss==='beat'){if(!go){go=1;sk=Math.random()<on?T+4:0;}const u=(pk.be.bp-Math.floor(pk.be.bp))*60/pk.be.bpm;if(sk&&T<sk&&(pk.be.rest||!(u>.02&&u<.06)))continue;go=0;}
   tools();if(G.state!=='play'||G.over)break;drop();w=PACE;}

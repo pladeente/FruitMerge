@@ -38,3 +38,8 @@ All 19 jars with Shake, Whirl and Rumble, as a mini boss, under the Orchard Quee
 ## For the user to judge
 - How often the pile overflows. If it feels unfair, let glancing hits slide off (`.4` to `.8` in `bkS` and the two landing checks in the contact loop): at full target that cut overflows from 17 to 4.
 - No music yet.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 11, 9, 13, 16, 29, 44, 52 (mean 24.9). The old bosses' mean is 12.3.
+- First depth now 4, suggested 4. Details: `BALANCE.md` "Boss placement".

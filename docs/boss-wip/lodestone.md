@@ -39,3 +39,8 @@ First depth 4, normal target. Every 4 drops (3 in phase 2) the next of three tri
 - Pull and shove strength (`att`, `rep`, `reach`) are the first values, never played by hand.
 - Beside a Whirlpool, a Slam can pin fruit that are in the air, as they had landed before.
 - When there is no room over his head (magnet raised, short screens) his words sit to his left.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 1, 1, 2, 4, 15, 23, 30 (mean 10.7). The old bosses' mean is 12.3.
+- First depth now 4, suggested 3. Details: `BALANCE.md` "Boss placement".

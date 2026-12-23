@@ -24,3 +24,5 @@ Old against new, step by step: put the same setups with `seeded:1` in one JSON f
 ## Boss placement test (`bosses.js`, 23 Dec)
 
 Which boss is how hard at which depth, on the same builds. `collect` plays whole bot runs on seeds `bot0`, `bot1`... and saves every boss jar at its start. `play` puts every boss on the same saved jars, seeded: same fruit order, curses and dice for each. `table` prints the share of jars lost. Commands and the player variants are at the top of the file. Before a long run, check that a jar with an impossible target counts as lost: the first version read every loss as a win, because `G.over` is only set after the defeat scene.
+
+The jar's zoom runs on `performance.now()`, so a jar played twice drifted a little. `bosses.js` now runs that clock on game time and repeats exactly (114 of 114 jars). `rbot.js` does not yet: put the same three lines in before the next old against new test, it makes the pairing by seed tighter. Results of the night of 23 to 24 Dec: `res-2026-12-24-bosses.json`, `{boss:{depth:[jars, lost, {reason: jars}]}}`, table in `BALANCE.md` "Boss placement".

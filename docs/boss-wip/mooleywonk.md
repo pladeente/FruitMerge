@@ -35,3 +35,9 @@ Done 23 Dec 2026, waiting on `claude/lucid-galileo-ck9v6n`. Full description: `B
 ## To check at the release
 - A new boss changes which bosses an old seed or a run in progress draws for depths not reached yet.
 - The award for meeting every boss now needs this one too.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 34, 33, 43, 50, 64, 74, 79 (mean 53.8). The old bosses' mean is 12.3.
+- Waits out every swim: 10, 10, 12, 18, 33, 43, 52 (mean 25.4).
+- First depth now 3, suggested 4. Details: `BALANCE.md` "Boss placement".

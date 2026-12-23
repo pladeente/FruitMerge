@@ -45,3 +45,9 @@ Boss id `masks`, first depth 4, target x.75 (`q`), never a final boss.
 
 - The map pair stands further left (`CX` 62, was 73): Comedy was cut off at the right edge. The light pools no longer draw over the players.
 - The crest sits lower so the phase tag does not cover it. The curtain and blackout stay inside the jar.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 0, 2, 2, 6, 10, 20, 22 (mean 8.8). The old bosses' mean is 12.3.
+- Aims only at the pile on screen: 1, 1, 2, 6, 15, 21, 26 (mean 10.2).
+- First depth now 4, suggested 3. Details: `BALANCE.md` "Boss placement".

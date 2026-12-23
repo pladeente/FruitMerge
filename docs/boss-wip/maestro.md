@@ -53,3 +53,9 @@ The beat runs silently with a soft tick. `MAEM` already holds the player for the
 - The timing windows and the 0.03 s lag have never been tried by hand on a phone.
 - On a 360 px wide phone the top of his horn is behind the score bar. His face is clear.
 - Beside The Orchard Queen he covers part of her face.
+
+## Placement test (24 Dec, every boss on the same saved jars)
+
+- Jars lost in % at depths 1 to 7: 0, 0, 0, 2, 8, 12, 19 (mean 6.0). The old bosses' mean is 12.3.
+- 50% of taps: 1, 0, 0, 3, 10, 16, 22 (mean 7.6).
+- First depth now 3, suggested 2. Details: `BALANCE.md` "Boss placement".
