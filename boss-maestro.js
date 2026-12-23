@@ -79,7 +79,7 @@ root.NBK={grid,part,put,get,has,ell,disc,rect,poly,cap,chain,line,shade,lit,by,h
                   dent 0..1 (beaten: the lip buckles, keys missing), fade 0..1
      MAE.neck(dy) the brass neck from the tone arm up into the bell, dy = the bell's bob in cells
      MAE.cab(o)   o: lamp 0..3 (the lit lamp) or -1, flash 0..1, rec 0..7 (record spin frame), crank 0..7, arm 'play'|'lift'|'scratch', hot 0..1, dead 0..1
-     MAE.hand(o)  o: side -1 left | 1 right, pose 'baton'|'tap'|'open'|'hush'|'point'|'fist'|'clap'|'limp'|'bow', bat [dx,dy] baton tip direction,
+     MAE.hand(o)  o: side -1 left | 1 right, pose 'baton'|'tap'|'open'|'hush'|'up' (thumbs up)|'limp', bat [dx,dy] baton tip direction,
                   fade 0..1 */
 (function(root){
 if(typeof NBK==='undefined')return;
@@ -133,17 +133,19 @@ function bell(o={}){const k='b'+JSON.stringify(o);return memo(M,k,()=>{
  part(G,G=>{for(let j=-16;j<=18;j++)for(let i=-18;i<=18;i++){const x=i+.5-ox,y=j+.5-oy;if(!hole(m,x,y))continue;
    const d=Math.hypot(x/jrx,y/8);put(G,i,j,shade(C.th,.62-d*.55+(hot*.3),i,j));}},{ol:null});
  /* the eyes, in the dark of the throat's upper part */
- const ey=o.eyes||'open',eY=m==='grin'||m==='grimace'?-1.2:-3.4;
+ const ey=o.eyes||'open',eY=m==='grin'||m==='grimace'?-1.2:m==='slack'?-2.2:m==='o'?-2.6:-3.4;
+ const AN=['a....','aba..','abpba','.cbb.']; /* angry: a hard brow line falling to the nose, drawn for the left eye and mirrored */
  if(ey!=='none')for(const sx of[-1,1]){const ex=ox+sx*(m==='o'?2.8:3.8)+lk[0]*.8,eyy=oy+eY+lk[1]*.6;
   part(G,G=>{if(ey==='closed'||ey==='happy'){for(let i=-2;i<=1;i++){const jj=ey==='happy'?(i===-2||i===1?.5:-.5):(i===-2||i===1?-.5:.5);put(G,ex+i,eyy+jj,C.ey[1]);}put(G,ex+(ey==='happy'?-2:-2),eyy+(ey==='happy'?1.5:-1.5),C.ey[0]);put(G,ex+1,eyy+(ey==='happy'?1.5:-1.5),C.ey[0]);return;}
    if(ey==='x'){for(const q of[-1,0,1]){put(G,ex+q-.5,eyy+q,C.ey[0]);put(G,ex-q-.5,eyy+q,C.ey[0]);}return;}
+   if(ey==='angry'){AN.forEach((r,j)=>{for(let q=0;q<5;q++){const ch=r[q];if(ch!=='.')put(G,Math.round(ex)+(sx<0?q-3:2-q),Math.round(eyy)-2+j,ch==='p'?'#3a0a10':ch==='a'?C.ey[2]:ch==='b'?C.ey[1]:C.ey[0]);}});return;}
    const rw=ey==='shock'?2.6:2.2,rh=ey==='half'?1.4:ey==='wince'?1:ey==='shock'?3:2.6;
-   ell(G,ex,eyy,rw,rh,(i,j,u,v)=>{if(ey==='angry'&&v<-.25+u*sx*.85)return null;if(ey==='half'&&v<-.15)return null;
+   ell(G,ex,eyy,rw,rh,(i,j,u,v)=>{if(ey==='half'&&v<-.15)return null;
     const pu=(u-lk[0]*.45)**2+(v-lk[1]*.35-.15)**2<(ey==='shock'?.08:.16);if(pu&&ey!=='wince')return '#3a0a10';return shade(C.ey,.95-v*.3-Math.hypot(u,v)*.45,i,j,.2);});},{ol:null});}
  return bake(G,{fade:o.fade});},500);}
 /* ---- the neck: from the tone arm's knuckle (17,-25) up behind the bell into its throat ---- */
 function neck(dy=0){return memo(M,'n'+dy,()=>{const G=grid(36,80,12,76);
- part(G,G=>chain(G,[[17,-25.5,1.7],[18.6,-29.5,2.1],[16.5,-33+dy*.6,2.7],[10,-36.5+dy,3.6],[2,-39+dy,4.8]],(i,j,t,n)=>shade(C.br,.6-n*.38+(t>.85?-.15:0)+(Math.abs(n)<.2&&t>.2&&t<.8?.15:0),i,j,.3)));
+ part(G,G=>chain(G,[[17,-25.5,1.7],[18.4,-29.5,2.4],[16.5,-33+dy*.6,2.7],[10,-36.5+dy,3.6],[2,-39+dy,4.8]],(i,j,t,n)=>shade(C.br,.6-n*.38+(t>.85?-.15:0)+(Math.abs(n)<.2&&t>.2&&t<.8?.15:0),i,j,.3)));
  /* two brass bands round it */part(G,G=>{for(const[x,y,r]of[[18.4,-29.4,2.3],[13.4,-35+dy*.8,3.3]])disc(G,x,y,r,(i,j,u,v)=>Math.abs(u)<.3?shade(C.br,.85-v*.3,i,j,0):null);},{ol:null});
  return bake(G);});}
 /* ---- the cabinet: mahogany, a gold-trimmed front with four beat lamps over a lyre grille, a crank on the right, the record on top ---- */
@@ -175,15 +177,18 @@ function cab(o={}){const k='c'+JSON.stringify(o);return memo(M,k,()=>{const G=gr
 function glove(G,o,sx){const ps=o.pose||'baton',W2=C.gl,S=2,sh=(i,j,u,v)=>shade(W2,.74-v*.32-u*.28*sx,i,j,.3),fing=(x0,y0,x1,y1,r)=>cap(G,x0*S,y0*S,r*S,x1*S,y1*S,r*S*.92,(i,j,s,n)=>shade(W2,.8-n*.3*sx-s*.1,i,j,.3));
  const cuff=(cy=5,cx=0)=>{part(G,G=>{ell(G,cx*S,cy*S,3.6*S,1.7*S,(i,j,u,v)=>shade(W2,.66-v*.25-u*.22,i,j,.3));});part(G,G=>{ell(G,cx*S,(cy+1.5)*S,2.9*S,1*S,(i,j,u,v)=>shade(W2,.42-u*.2,i,j,.3));});};
  const stitch=(y0=-.6)=>part(G,G=>{for(const f of[-1.2,0,1.2])line(G,f*S,y0*S,f*S,(y0+2)*S,W2[0]);},{ol:null});
- if(ps==='limp'){/* hanging from the wrist, fingers drooping */part(G,G=>{ell(G,0,0,3.6*S,3.2*S,sh);for(let f=0;f<4;f++)fing(-2.4+f*1.6,2,-2.2+f*1.45,6.2+(f===1||f===2?.7:0),1);fing(-3.2*sx,0,-4.6*sx,3.4,1);});cuff(-3.6);stitch(-1.6);return;}
- if(ps==='open'||ps==='bow'||ps==='clap'){/* palm to us, fingers up and spread, thumb out to the side */const sp=ps==='clap'?.3:1,lean=ps==='bow'?1.4*sx:0;
-  cuff();part(G,G=>{ell(G,0,0,3.8*S,3.4*S,sh);for(let f=0;f<4;f++){const fx=(-2.4+f*1.6);fing(fx,-2,fx*(1+.42*sp)+lean,-6.6+Math.abs(f-1.5)*.9,1.05);}fing(-3.1*sx,.8,-5.8*sx,-1.6,1.05);});
+ if(ps==='limp'){/* hanging from the wrist, fingers drooping */part(G,G=>{ell(G,0,0,3.6*S,3.2*S,sh);for(let f=0;f<4;f++)fing(-2.4+f*1.6,2,-2.2+f*1.45,6+(f===1||f===2?1:0),1);fing(-3.2*sx,0,-4.6*sx,3.4,1);});cuff(-3.6);stitch(-1.6);return;}
+ if(ps==='open'){/* palm to us, fingers up and spread, thumb out to the side */
+  cuff();part(G,G=>{ell(G,0,0,3.8*S,3.4*S,sh);for(let f=0;f<4;f++){const fx=(-2.4+f*1.6);fing(fx,-2,fx*1.42,-6.6+Math.abs(f-1.5)*.9,1.05);}fing(-3.1*sx,.8,-5.8*sx,-1.6,1.05);});
   part(G,G=>{for(const f of[-1,1])line(G,f*1.2*S,0,f*1.2*S,2.6*S,W2[1]);line(G,-2*S,3*S,2*S,3*S,W2[1]);},{ol:null});return;}
  if(ps==='hush'){/* flat and level, palm down, fingers together pointing in */cuff(3.6,-1.2*sx);part(G,G=>{ell(G,-.4*sx*S,0,3.8*S,2.6*S,sh);for(let f=0;f<4;f++)fing(1*sx,-1.6+f*1.05,6.2*sx-Math.abs(f-1.4)*.5*sx,-1.4+f*1.05,.62);fing(-1*sx,-2.2,1.2*sx,-3.6,.9);});stitch(-1.2);return;}
- if(ps==='point'){cuff();part(G,G=>{disc(G,0,0,3.5*S,sh);for(let f=0;f<3;f++)disc(G,(-1.8+f*1.4)*sx*S,-2.2*S,1.1*S,sh);fing(1.6*sx,-1.6,5.8*sx,-4.6,1);fing(-2.6*sx,-.4,-3.8*sx,-3.2,1);});stitch(0);return;}
- /* a fist (baton, tap, fist): knuckles toward us, the thumb over the top */
- cuff();part(G,G=>{ell(G,0,0,3.8*S,3.4*S,sh);for(let f=0;f<4;f++)disc(G,(-2.3+f*1.55)*S,-2.4*S,1.1*S,sh);});
- part(G,G=>{fing(-2.8*sx,-.2,1.4*sx,-2.8,1.05);});stitch(-.2);}
+ if(ps==='up'){/* thumbs up, seen from the finger side: four curled fingers stacked, the thumb straight up, the cuff out to the side */
+  part(G,G=>ell(G,5.1*sx*S,.9*S,1*S,2.6*S,(i,j,u,v)=>shade(W2,.42-u*.2,i,j,.3)));part(G,G=>ell(G,3.9*sx*S,.9*S,1.4*S,3.1*S,(i,j,u,v)=>shade(W2,.66-v*.3-u*.2,i,j,.3)));
+  part(G,G=>ell(G,.5*sx*S,.8*S,3.4*S,3.4*S,sh));part(G,G=>{fing(1.2*sx,-1.4,.5*sx,-5.4,1.2);});
+  for(let f=3;f>=0;f--)part(G,G=>{const y=-1.3+f*1.45;fing(1.2*sx,y,(-2.6+(f===3?.5:f===0?.2:0))*sx,y,.95);});return;}
+ /* a fist from the palm side (baton, tap): four fingers curled down over the palm, the thumb closed across them */
+ cuff();part(G,G=>ell(G,0,.2*S,3.9*S,3.3*S,sh));for(let f=3;f>=0;f--)part(G,G=>{const x=(-2.45+f*1.62)*sx;fing(x,-2.3+(f===0||f===3?.35:0),x*.92,.8,.98);});
+ part(G,G=>{fing(-3.5*sx,1.7,.9*sx,1.1,1.1);});}
 function hand(o={}){const k='h'+JSON.stringify(o);return memo(M,k,()=>{const sx=o.side||1,G=grid(50,50,25,25),ps=o.pose||'baton';
  if(ps==='baton'||ps==='tap'){/* the baton first, so the fist closes over it: a cork grip, a white shaft */const[bx,by_]=o.bat||[1,-1],L=Math.hypot(bx,by_)||1,ux=bx/L,uy=by_/L,len=ps==='tap'?16:21,y0=-4;
   part(G,G=>{for(const q of[0,1]){const px=-uy*q*.6,py=ux*q*.6;line(G,px+ux*3,y0+py+uy*3,px+ux*len,y0+py+uy*len,q?'#e6dccb':'#fff6e0');}});
@@ -335,7 +340,7 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=(v,to,k,dt)=>v+(to-v)*Math.min(1,dt*k),sm=u=>
  bk=u=>{u=cl(u,0,1);const c1=1.7,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2);},hs=NBK.hs,K=NBK,C=MAE.C;
 /* the conducting pattern for 4/4, the right hand's place on each beat (cells from its home) */
 const PAT=[[0,6],[-8,2],[7,1.5],[1,-6]];
-const SAY={on:['BRAVO!','BELLISSIMO!','YES!','ON BEAT!'],off:['TSK!','LATE!','NO NO NO','SLOPPY!'],rest:['SHH!','REST!'],big:['MAGNIFICO!','FORTISSIMO!']};
+const SAY={on:['BRAVO!','BELLISSIMO!','YES!','ON BEAT!'],off:['TSK!','LATE!','NO NO NO','SLOPPY!'],rest:['SHH!','SILENCE!','NOT YET!'],big:['MAGNIFICO!','FORTISSIMO!']};
 FXS.B_beat={
  lay(g){const Q=fxBP(g),x0=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q);return{Q,x0,rim,k:g.W+'x'+g.H+':'+Q};},
  /* ---- the ballroom, built once per size on the boss grid: origin on the rim under his middle, wide enough for the zoomed out strips beside the jar and tall enough for the sky behind the HUD ---- */
@@ -350,8 +355,8 @@ FXS.B_beat={
   /* the wainscot: dark panels under a gold rail */
   K.part(G,G=>{K.rect(G,-hw,-26,hw*2,12,(i,j)=>{const m=((i-hw)%14+14)%14;if(j===0)return'#8a6a2a';if(j===1)return'#5a4018';if(j===11)return'#120808';const fr=j===3||j===9?(m>1&&m<12):(m===2||m===11)&&j>3&&j<9;return K.shade(['#1a0c0c','#2a1410','#3a1c14','#4a2818'],(m===0?.1:.34)+(fr?(j===3||m===2?.4:-.2):0),i,j,0);});},{ol:null});
   /* the floor: boards running to the back wall, wider as they come forward, down past the jar on both sides */
-  K.part(G,G=>{K.rect(G,-hw,-14,hw*2,dn+13,(i,j)=>{const x=i-hw+.5,d=j+7,w=x/d*9,b=Math.floor(w),fr=w-b,sm2=Math.abs(fr*d/9)<.75;if(j===0)return'#0e0710';const nl=j>3&&K.hs(b,Math.floor(Math.log(d)*5))<.12&&Math.floor(Math.log(d)*5)!==Math.floor(Math.log(d-1)*5);
-     return K.shade(FL,sm2||nl?.1:.36+K.hs(b,3)*.22+(j<6?.12:0)-Math.min(.2,j/dn*.3),i,j,.35);});},{ol:null});
+  K.part(G,G=>{K.rect(G,-hw,-14,hw*2,dn+13,(i,j)=>{const x=i-hw+.5,d=j+26,w=x/d*8,b=Math.floor(w),fr=w-b,sm2=Math.abs(fr*d/8)<.75;if(j===0)return'#0e0710';const nl=j>3&&K.hs(b,Math.floor(Math.log(d)*5))<.12&&Math.floor(Math.log(d)*5)!==Math.floor(Math.log(d-1)*5);
+     return K.shade(FL,sm2||nl?.1:.36+K.hs(b,3)*.22+(j<6?.12:0)-Math.min(.2,j/dn*.3),i,j,.08);});},{ol:null});
   /* two tall arched windows: a moonlit sky, the moon in the left one, clouds in the right, a few broken panes */
   for(const sd of[-1,1]){const mx=sd*WX,a=mx-WW,b=mx+WW,left=sd<0;
    K.part(G,G=>{for(let j=WT;j<WB;j++)for(let i=a;i<b;i++){const x=i+.5-mx,y=j+.5-WS;if(j<WS&&x*x+y*y>WW*WW)continue;
@@ -360,7 +365,7 @@ FXS.B_beat={
      const u=(j-WT)/(WB-WT);let col=K.shade(['#1a2450','#243266','#30427c','#3e5490','#5068a4'],.15+u*.7,i,j,.6);
      const pn=(x<0?0:1)+Math.floor((j-WS)/10)*2;if(K.hs(pn,left?3:8)<.22&&j>WS){const sx=((i-a)%9)-4,sy=((j-WS)%10)-5;if(Math.abs(sx)+Math.abs(sy)<3.4+K.hs(i,j)*1.6)col='#0c0816';else if(Math.abs(sx)+Math.abs(sy)<5.2)col='#8aa0d0';}
      else if(K.hs(i*7,j*3)<.02)col='#e8f0ff';K.put(G,i,j,col);}});
-   if(left)K.part(G,G=>{K.disc(G,mx-4,WS+4.5,3.2,(i,j,u,v)=>{const cr=(u+.3)**2+(v+.1)**2<.06||(u-.25)**2+(v-.35)**2<.04;return K.shade(['#8890b8','#b8c0e0','#e2e6f8','#ffffff'],.95-u*.35-v*.35+(cr?-.35:0),i,j,0);});},{ol:'#3a3a6a'});
+   if(left)K.part(G,G=>{['..aaa..','.aaaab.','aacaabb','aaaabbb','aabacbd','.bbbbd.','..bdd..'].forEach((r,j)=>{for(let q=0;q<7;q++)if(r[q]!=='.')K.put(G,mx-8+q,WS+1+j,{a:'#ffffff',b:'#dfe4f6',c:'#b4bcdc',d:'#a8b0d4'}[r[q]]);});},{ol:'#3a3a6a'});
    else K.part(G,G=>{for(const[cx,cy,w]of[[4.5,3,3],[-4.5,7,2.6],[4.5,17,2.4]])K.ell(G,mx+cx,WS+cy,w,1.2,(i,j,u,v)=>K.shade(['#2a3460','#3a4676','#4c5a8c'],.75-v*.4,i,j,.3));},{ol:null});
    /* the sill */K.part(G,G=>K.rect(G,a-1,WB,b-a+2,2,(i,j)=>j?'#5a3a18':'#9a6e34'));
    /* a cobweb in the arch's inner corner */K.part(G,G=>{const x=left?b-2:a+1,q=left?-1:1;for(const[dx,dy]of[[0,0],[1,0],[2,0],[3,0],[0,1],[0,2],[0,3],[0,4],[1,1],[2,2],[1,3],[2,0],[3,1]])K.put(G,x+dx*q,WS+1+dy,'#7a7aa0');},{ol:null});
@@ -370,14 +375,14 @@ FXS.B_beat={
     K.part(G,G=>{const w=4;K.rect(G,e<0?x0-w+1:x0-1,-45,w,2,(i,j)=>j?'#a8782a':'#f0c050');});}
    K.part(G,G=>{K.rect(G,a-8,WT-5,b-a+16,2,(i,j)=>j?'#7a5424':'#dcae3e');for(const e of[a-9,b+7])K.disc(G,e+1,WT-4,1.6,(i,j,u,v)=>K.shade(['#7a5424','#dcae3e','#f6dc78'],.8-v*.4-u*.2,i,j,0));});}
   /* the sconces: a brass back plate, a curled arm and two candles each, on the pilasters */
-  F.sc=[-35,36].map(x=>{K.part(G,G=>{K.ell(G,x,-54,1.8,3.4,(i,j,u,v)=>K.shade(['#5a3a14','#8a5e20','#c89a3e'],.7-v*.4-u*.2,i,j,0));K.rect(G,x-4,-52,9,1,'#b07a22');for(const q of[-4,4]){K.rect(G,x+q-1,-53,3,1,'#dcae3e');K.rect(G,x+q,-56,1,3,'#f6e6c0');}});return x;});
+  F.sc=[-35,36].map(x=>{K.part(G,G=>{['..a..','.aba.','.aba.','.bcb.','abcba','.bcb.','.bcb.','..c..','..d..'].forEach((r,j)=>{for(let q=0;q<5;q++)if(r[q]!=='.')K.put(G,x-2+q,-60+j,{a:'#f6dc78',b:'#c89a3e',c:'#8a5e20',d:'#5a3a14'}[r[q]]);});K.rect(G,x-4,-52,9,1,'#b07a22');for(const q of[-4,4]){K.rect(G,x+q-1,-53,3,1,'#dcae3e');K.rect(G,x+q,-56,1,3,'#f6e6c0');}});return x;});
   /* moonlight: each window lies on the floor as a slanted patch of panes, dithered, and a faint shaft crosses the wainscot to it */
   for(const sd of[-1,1])for(let j=-24;j<-1;j++){const fl=j>-13,o=(j+28)*.95;for(let q=-WW+1;q<WW-1;q++){const x=Math.round(sd*(WX-o)+q+.5);if(fl&&(Math.abs(q+.5)<1||j===-7))continue;const v=K.get(G,x,j);if(v&&K.by(x,j)<(fl?.5:.2))K.put(G,x,j,fl?'#4c4470':'#3e2c50');}}
   const b=K.bake(G);b.k=Y.k;return F.H0=b;},
- say(s,txt,o={}){s.tx.push({s:txt,t:0,big:o.big||1,col:o.col||'#fff6e0',x:o.x,y:o.y,T:o.T||1.1});},
+ say(s,txt,o={}){if(o.x==null)s.tx=s.tx.filter(q=>q.at);/* one word at a time beside him */s.tx.push({s:txt,t:0,big:o.big||1,col:o.col||'#fff6e0',x:o.x,y:o.y,T:o.T||1.1,at:o.x!=null});},
  bits(s,x,y,n,o){for(let i=0;i<n;i++){const a=(o.a0==null?0:o.a0)+Math.random()*(o.a1==null?6.28:o.a1),v=(o.v||60)*(.4+Math.random()*.8);s.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(o.up||0),t:0,T:(o.T||.7)*(.6+Math.random()*.6),c:o.c[i%o.c.length],w:o.w||1,h:o.h||1,gv:o.gv||0,fy:o.fy});}},
  tick(s,g,dt,A){bossT(s,dt);const l=s.l,F=FXS.B_beat,Y=F.lay(g),Q=Y.Q,K2=g.K||1,dead=s.dnt!=null,p2=s.p2t!=null;
-  if(s.age<=dt*1.01||s.tx==null){Object.assign(s,{tx:[],pt:[],nt:[],rise:34,bob:0,lastN:null,lit:-1,fl:0,ex:null,exT:0,bl:0,bk:3,rh:[0,0],lh:[0,0],lhT:null,rec:0,cr:0,sag:0,hot:0,scr:0,hand:'open',fb:null,gh:[{x:.12,a:0,v:1},{x:.87,a:4,v:-1}],hot:0,inRest:0,run:0,hit:null,dd:0,d2:0,dx:0,cnt:0,tw:0,turn:0,blkS:0,bat:null});}
+  if(s.age<=dt*1.01||s.tx==null){Object.assign(s,{tx:[],pt:[],nt:[],rise:34,bob:0,lastN:null,lit:-1,fl:0,ex:null,exT:0,bl:0,bk:3,rh:[0,0],lh:[0,0],lhT:null,rec:0,cr:0,sag:0,hot:0,scr:0,hand:'open',fb:null,gh:[{x:-49,a:0,v:1},{x:49,a:4,v:-1}],hot:0,inRest:0,run:0,hit:null,dd:0,d2:0,dx:0,cnt:0,tw:0,turn:0,blkS:0,bat:null});}
   const t=s.age;
   /* ---- the beat ---- */
   const spb=60/(l.bpm||102),bp=l.bp!=null?l.bp:(t-1.8)/spb,intro=s.intro=!dead&&bp<4,n=Math.floor(bp),f=bp-n,bar=((n%4)+4)%4,rest=!!l.rest&&!dead,fast=l.bpm>103;
@@ -408,9 +413,9 @@ FXS.B_beat={
    const dx=b[0]-a[0],dy=b[1]-a[1];s.bat=[Math.round(cl(dx*.5+(bar===3?-2:2),-1,1)),Math.round(cl(dy*.3-.8+(bar===0?.6:0),-1,1))];if(!s.bat[0]&&!s.bat[1])s.bat=[1,-1];}
   else if(rest){s.rh=[ez(s.rh[0],-4,9,dt),ez(s.rh[1],-12,9,dt)];}
   else if(intro){const tap=t>1.4&&t<1.8;s.rh=[ez(s.rh[0],tap?-9:0,10,dt),ez(s.rh[1],tap?(Math.floor(t*10)%2?14:11):0,12,dt)];}
-  if(rest||l.nr&&!dead)s.lh=[ez(s.lh[0],4,9,dt),ez(s.lh[1],-12,9,dt)];else s.lh=[ez(s.lh[0],s.lhT!=null&&s.hand==='point'?6:0,6,dt),ez(s.lh[1],s.lhT!=null&&s.hand==='point'?6:0,6,dt)];
+  if(rest||l.nr&&!dead)s.lh=[ez(s.lh[0],4,9,dt),ez(s.lh[1],-12,9,dt)];else s.lh=[ez(s.lh[0],s.lhT!=null&&s.hand==='up'?6:0,6,dt),ez(s.lh[1],s.lhT!=null&&s.hand==='up'?6:0,6,dt)];
   /* ---- the ghost dancers drift as they turn, one step a beat ---- */
-  for(const q of s.gh){q.a=(q.a+dt*(l.bpm||100)/60*(dead?0:1)*2)%8;q.x+=q.v*dt*.012*(dead?0:1);if(q.x<.06||q.x>.24&&q.x<.5)q.v=Math.abs(q.v)*(q.x<.5&&q.x<.06?1:-1);if(q.x>.94||q.x<.76&&q.x>.5)q.v=q.x>.9?-Math.abs(q.v):Math.abs(q.v);}
+  for(const q of s.gh){q.a=(q.a+dt*(l.bpm||100)/60*(dead?0:1)*2)%8;q.x+=q.v*dt*1.3*(dead?0:1);const ax=Math.abs(q.x);if(ax<43)q.v=q.x<0?-1:1;if(ax>56)q.v=q.x<0?1:-1;}
   /* ---- the defeat ---- */
   if(dead){const d=s.dnt;if(!s.dd){s.dd=1;s.scr=.6;s.ex={mouth:'wide',eyes:'shock'};s.exT=.5;F.say(s,'SKRRRRK!',{big:1.5,col:'#ff6a6a'});if(!RMO)A.shakeJar(6*K2,.6);s.lit=-1;}
    if(d>1.2&&!s.d2){s.d2=1;/* keys knocked out of his mouth */F.bits(s,Y.x0,Y.rim-50*Q+s.sag*Q,16,{c:['#fff6e0','#e6dccb','#1a1420'],v:140,a0:Math.PI*1.1,a1:Math.PI*.8,T:1.4,gv:420,w:Q,h:2*Q,fy:Y.rim});
@@ -422,7 +427,7 @@ FXS.B_beat={
   for(const q of s.tx)q.t+=dt;s.tx=s.tx.filter(q=>q.t<q.T);},
  ev(s,n,o,A,g){const F=FXS.B_beat,Y=F.lay(g),Q=Y.Q;if(s.dnt!=null||!s.tx)return;const pick=a=>a[Math.floor(Math.random()*a.length)];
   /* he judges the tap: a burst off the held fruit every time, words on the first of a run of good taps and every 4th after it, always on a bad one */
-  const up=o.y-(o.r||20)-12;if(n==='mon'){s.ex={mouth:'grin',eyes:'happy'};s.exT=.45;s.hand='point';s.lhT=.45;s.hit={x:o.x,y:o.y,r:o.r||20,t:0,c:0};if(s.run++%4===0)F.say(s,pick(SAY.on),{col:'#ffd43b'});F.bits(s,o.x,o.y,10,{c:['#ffd43b','#fff0a0','#ffffff'],v:150,T:.45});}
+  const up=o.y-(o.r||20)-12;if(n==='mon'){s.ex={mouth:'grin',eyes:'happy'};s.exT=.45;s.hand='up';s.lhT=.45;s.hit={x:o.x,y:o.y,r:o.r||20,t:0,c:0};if(s.run++%4===0)F.say(s,pick(SAY.on),{col:'#ffd43b'});F.bits(s,o.x,o.y,10,{c:['#ffd43b','#fff0a0','#ffffff'],v:150,T:.45});}
   if(n==='moff'){s.run=0;s.ex={mouth:'grimace',eyes:'wince'};s.exT=.8;s.hand='hush';s.lhT=.8;s.hit={x:o.x,y:o.y,r:o.r||20,t:0,c:1};F.say(s,pick(SAY.off),{col:'#c9c3d4',x:o.x,y:up});}
   if(n==='mrest'){s.run=0;s.ex={mouth:'o',eyes:'angry'};s.exT=.8;s.hand='hush';s.lhT=.8;s.hit={x:o.x,y:o.y,r:o.r||20,t:0,c:2};F.say(s,pick(SAY.rest),{col:'#ff9ad0',x:o.x,y:up});}
   if(n==='mbig'){s.ex={mouth:'wide',eyes:'shock'};s.exT=.7;F.say(s,pick(SAY.big),{big:1.3,col:'#ffd43b'});for(let k=0;k<3;k++)s.nt.push({x:Y.x0+(k-1)*20*Q,y:Y.rim-(66-Math.abs(k-1)*6)*Q,t:0,vx:(k-1)*30,s:1,pair:k===1,c:'#ffd43b',T:1.4});}},
@@ -434,7 +439,7 @@ FXS.B_beat={
    c.fillStyle=p2?'#ff6a3a':'#ffd43b';for(const[a,b]of sh){c.fillRect(fx+a*Q,fy+b*Q,Q,Q);}c.fillStyle='#fff6c8';c.fillRect(fx,fy-Q,Q,Q);}
   /* the waltzing ghosts, on the floor line just above the rim */
   const ga=dead?Math.max(0,1-Math.max(0,dn-1.6)/1.2):Math.min(1,s.age/2.5);if(ga>0)for(const q of s.gh){const bw=dead?sm((dn-.4)/.8):0,b=MAE.ghost({fr:Math.floor(q.a)%8,p2:p2?1:0,bow:bw>.5?1:0});
-   const x=Y.x0+(q.x-.5)*g.W;c.globalAlpha=s.p*.6*Math.ceil(ga*4)/4;NBK.draw(c,b,x,Y.rim-(q.x<.5?5:3)*Q,Q);}
+   const x=Y.x0+Math.round(q.x)*Q;c.globalAlpha=s.p*.8*Math.ceil(ga*4)/4;NBK.draw(c,b,x,Y.rim-(q.x<0?5:3)*Q,Q);}
   if(s.rise>2)F.face(c,g,s,1);
   c.restore();},
  /* the horn alone, behind the jar and the cabinet while it rises out of the gramophone */
