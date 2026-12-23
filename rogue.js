@@ -476,6 +476,7 @@ const BOSS={
  lid:{n:'The Lid',d:'The line sits lower, by 14% of the jar.',d2:'The line sits lower still, by 22% of the jar.',min:4},
  audit:{n:'The Auditor',d:'Mult above ×6 counts only half.',d2:'Mult above ×4 counts only a quarter.',min:4,q:.45},
  vise:{n:'The Vise',d:'The walls close in with every drop. Making a size 6 fruit or bigger opens them again.',d2:'They close twice as fast.',min:4},
+ whale:{n:'The Sky Whale',d:'Every 4 drops it blows a Cloud into the jar. A Cloud swells a size every 2 drops, up to size 6. A merge that touches a Cloud bursts it but scores nothing.',d2:'A Cloud every 3 drops, and every 6 drops it sings: every Cloud swells another size, up to size 7.',min:3},
  vamp:{n:'The Leech',d:'Your jar score drains away: 0.5% of the target every second.',d2:'It drains twice as fast.',min:5,q:.7},
  melon:{n:'The Melon Queen',d:'A Watermelon (11) drops into your jar and stays. It never counts as over the line.',d2:'A big rock drops into the lowest gap as well. It never counts as over the line either.',fin:1,q:1.1},
  queen:{n:'The Orchard Queen',d:'Two bosses at once.',d2:'Both step up.',fin:1},
@@ -736,7 +737,7 @@ const USB={pick:{n:"Picker's Choice",r:1,c:3,mx:1,d:'In the shop, choose which c
 const ICN={sk_detour:'bribe',sk_rare:'crate_rare',sk_curse:'crate_curse',worms:'mould',frost:'ice',sk_roll:'dice',sk_boss:'crate_gold',sk_drops:'bag',lode:'magnet',boom:'bomb',pet:'cat',rot:'b_rot',stone:'rock',storm:'b_storm',melon:'king',gamble:'b_gamble',twins:'b_twins',ice:'b_ice'}; /* things that share another icon (icons.js) */
 const icn=id=>ICN[id]||id,skIc=k=>k==='crate'?'crate_wood':icn('sk_'+k),T0=t=>CRT[t].lg||0,T0s=t=>CRT[t].sk||0;
 /* boss rules that may not share a jar (The Orchard Queen's pair, the second rule on Ripeness 8): The Swarm drops only tiny fruit, so it can not sit with a rule that needs or only pays for bigger fruit */
-const CLASH=[['swarm','gamble'],['swarm','prune'],['swarm','collect']],clash=(a,b)=>a!==b&&CLASH.some(p=>p.includes(a)&&p.includes(b));
+const CLASH=[['swarm','gamble'],['swarm','prune'],['swarm','collect'],['whale','stone']],clash=(a,b)=>a!==b&&CLASH.some(p=>p.includes(a)&&p.includes(b));
 const nice=q=>{const m=Math.pow(10,Math.max(1,Math.floor(Math.log10(q))-1));return Math.round(q*(1+1e-9)/m)*m;};
 const RG={
  /* nd = how many depths (v1.73: 4 for the short daily run, R.nd; missing = DEPTHS). RG.ed = the normal depth a depth counts as for boss min depths and the shop's seed sizes */

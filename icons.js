@@ -9550,3 +9550,17 @@ const CRSP={
 ................................
 ................................`},
 };
+/* The Sky Whale: seen from the side, the island and its pine on its back, the pale grooved throat */
+Object.assign(PXD,{whale:`
+......kk....
+.....kggk...
+....kgllgk..
+.....kgGk...
+.....kNkk...
+...kkgnggkk.
+.kkBBBBBBBBk
+kBkBBBBBwkBk
+.kBBBBBBBBBk
+kBkswswswswk
+.k.kkwwkkkk.
+....kwk.....`});
