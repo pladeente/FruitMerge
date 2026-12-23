@@ -471,6 +471,7 @@ const BOSS={
  tide:{n:'The Tide',d:'The line moves up and down, by up to 13% of the jar.',d2:'It swings up to 24% of the jar.',min:3},
  wilt:{n:'The Wilt',d:'Every 4 drops your biggest fruit shrinks one size and is Parched for 3 drops: half as heavy and it cannot merge.',d2:'It shrinks every 3 drops.',min:3},
  dark:{n:'The Blackout',d:'The lights go out. They come back on for a moment every 3 to 5 drops. You can still see the fruit you drop.',d2:'They come on every 4 to 6 drops, for less time.',min:3},
+ rival:{n:'The Grandmaster',d:'Every 3rd drop he drops a Black fruit the size of yours. Two Black fruit merging score their new size for him, and at 15 he wins and the run ends. Merge your fruit into a Black one to take it back, but that merge scores nothing.',d2:'He moves every 2nd drop, and each Black merge turns up to 3 smaller fruit touching it Black.',nb:'Safety Net and Phoenix do not stop his win.',min:3,t:15}, /* t = what his bar needs */
  collect:{n:'The Collector',d:'The jar only clears once you have also made a Pear (7).',d2:'If you have not made it yet, it must now be a Pineapple (8).',nb:'With Bite Size or Snack Pack it asks for one size smaller.',min:3}, /* nb = a note for the Almanac only. In a run the text comes from RG.bt */
  slick:{n:'The Slick',d:'Every fruit is Slippery: it slides with almost no grip. Every 5 drops it spits tar on a fruit near the top: a Tarred fruit can\'t merge for 3 drops.',d2:'It spits every 3 drops, and the jar shakes every 6 drops.',min:4},
  lid:{n:'The Lid',d:'The line sits lower, by 14% of the jar.',d2:'The line sits lower still, by 22% of the jar.',min:4},
@@ -736,7 +737,7 @@ const USB={pick:{n:"Picker's Choice",r:1,c:3,mx:1,d:'In the shop, choose which c
 const ICN={sk_detour:'bribe',sk_rare:'crate_rare',sk_curse:'crate_curse',worms:'mould',frost:'ice',sk_roll:'dice',sk_boss:'crate_gold',sk_drops:'bag',lode:'magnet',boom:'bomb',pet:'cat',rot:'b_rot',stone:'rock',storm:'b_storm',melon:'king',gamble:'b_gamble',twins:'b_twins',ice:'b_ice'}; /* things that share another icon (icons.js) */
 const icn=id=>ICN[id]||id,skIc=k=>k==='crate'?'crate_wood':icn('sk_'+k),T0=t=>CRT[t].lg||0,T0s=t=>CRT[t].sk||0;
 /* boss rules that may not share a jar (The Orchard Queen's pair, the second rule on Ripeness 8): The Swarm drops only tiny fruit, so it can not sit with a rule that needs or only pays for bigger fruit */
-const CLASH=[['swarm','gamble'],['swarm','prune'],['swarm','collect']],clash=(a,b)=>a!==b&&CLASH.some(p=>p.includes(a)&&p.includes(b));
+const CLASH=[['swarm','gamble'],['swarm','prune'],['swarm','collect'],['swarm','rival']],clash=(a,b)=>a!==b&&CLASH.some(p=>p.includes(a)&&p.includes(b));
 const nice=q=>{const m=Math.pow(10,Math.max(1,Math.floor(Math.log10(q))-1));return Math.round(q*(1+1e-9)/m)*m;};
 const RG={
  /* nd = how many depths (v1.73: 4 for the short daily run, R.nd; missing = DEPTHS). RG.ed = the normal depth a depth counts as for boss min depths and the shop's seed sizes */
