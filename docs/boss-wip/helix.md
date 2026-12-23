@@ -1,6 +1,6 @@
 # Helix (id `helix`): handover
 
-Status: claimed, art and notes read, mechanics being settled with the user (23 Dec), waiting for their go. No game code yet.
+Status: claimed, art and notes read, go given 23 Dec, being built.
 
 Art (never commit it): `art/bosses/helix*` and `art/maps/helix-map.js` on `origin/claude/awesome-heisenberg-64yxr6`, icon `b_helix` in `art/icons/boss-icons.js` on `origin/claude/overripe-art-pack`.
 
@@ -20,4 +20,7 @@ Found while reading the code:
 
 Code facts: a Boom explodes 1.3 s after landing and a Thorny turns plain at its first fruit contact (`thX`), so she can only take either on the drop it lands. A bouncy fruit turns plain after 4 bounces.
 
-Open: the other variants (proposed to the user), and whether a big merge touching a held fruit also tears it free.
+The user's go (23 Dec): "Sure, but again, I do want her to be difficult." Build with this list and the big-merge counter:
+- A merge touching a held fruit that makes a fruit at least as big as it tears the root off. Stone frees everything (Sticky too) and stuns her 3 drops.
+- Magnet pulls a held fruit of its size free; Black Hole takes held fruit too; Heavy and Anchored are never taken, Lead Weight on a held fruit tears it free; Charged -2% and she drops it; Mouldy -2%, kept; Glass shatters in her grip, no gain; Frozen never taken, one landing by a held fruit makes that root skip its next drink; Balloon not while floating; Double Yolk drinks twice; Overripe grows while held; Candied and Pollinated +2%; Brittle still crumbles; Seedpod drops a Cherry when taken; double variants follow the active half; Coin, Glowing, Treat, Slippery plain; Golden Apple as gold; Evil Cherry as a rock. Sticky holds against everything but stone.
+- She goes for a Boom or a Thorny first on the drop it lands (bait). A Thorny landing on a held fruit pricks her too.
