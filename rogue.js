@@ -471,7 +471,7 @@ const BOSS={
  tide:{n:'The Tide',d:'The line moves up and down, by up to 13% of the jar.',d2:'It swings up to 24% of the jar.',min:3},
  wilt:{n:'The Wilt',d:'Every 4 drops your biggest fruit shrinks one size and is Parched for 3 drops: half as heavy and it cannot merge.',d2:'It shrinks every 3 drops.',min:3},
  dark:{n:'The Blackout',d:'The lights go out. They come back on for a moment every 3 to 5 drops. You can still see the fruit you drop.',d2:'They come on every 4 to 6 drops, for less time.',min:3},
- collect:{n:'The Collector',d:'The jar only clears once you have also made a Pear (7).',d2:'If you have not made it yet, it must now be a Pineapple (8).',nb:'With Bite Size or Snack Pack it asks for one size smaller.',min:3}, /* nb = a note for the Almanac only. In a run the text comes from RG.bt */
+ collect:{n:'Anansi',d:'The jar only clears once you have also made a Pear (7).',d2:'If you have not made it yet, it must now be a Pineapple (8).',nb:'A bigger fruit counts too, and so does one that grows to that size. With Bite Size or Snack Pack he asks for one size smaller.',min:3}, /* nb = a note for the Almanac only. In a run the text comes from RG.bt */
  slick:{n:'The Slick',d:'Every fruit is Slippery: it slides with almost no grip. Every 5 drops it spits tar on a fruit near the top: a Tarred fruit can\'t merge for 3 drops.',d2:'It spits every 3 drops, and the jar shakes every 6 drops.',min:4},
  lid:{n:'The Lid',d:'The line sits lower, by 14% of the jar.',d2:'The line sits lower still, by 22% of the jar.',min:4},
  audit:{n:'The Auditor',d:'Mult above ×6 counts only half.',d2:'Mult above ×4 counts only a quarter.',min:4,q:.45},
@@ -817,7 +817,7 @@ const RG={
  bossD(R,b,d=R.depth,two){if(b===RG.boss(R,d)&&!RG.has(R,'flag')){const[e,o,f]=RG.curse(R,d);return RG.bossD0(R,b,d,two)+(two?(CUR[o]?` ${CUR[o].n}: ${CUR[o].d()}${R.up.hardy?' (Hardy: no effect.)':''}`:''):(CUR[e]?` ${CUR[e].n}: ${CUR[e].d(f)}`:''));}return RG.bossD0(R,b,d,two);},
  bossD0(R,b,d=R.depth,two){const k=two?'d2':'d',r=RG.rules(R,b,d),x=R.stake>=8&&BOSS[b].fin?r[r.length-1]:null,xt=x?` Also ${BOSS[x].n}: ${RG.bt(R,x,k,d)}`:'';if(b!=='queen')return RG.bt(R,b,k,d)+xt;
   const q=r.slice(0,2);return (two?BOSS.queen.d2+' '+q.map(i=>RG.bt(R,i,'d2',d)).join(' '):`${BOSS[q[0]].n} and ${BOSS[q[1]].n} at once. `+q.map(i=>RG.bt(R,i,'d',d)).join(' '))+xt;},
- /* one rule's text in this run: The Collector asks for one size smaller while the run holds Bite Size or Snack Pack (RG.cs = how many sizes smaller) */
+ /* one rule's text in this run: Anansi asks for one size smaller while the run holds Bite Size or Snack Pack (RG.cs = how many sizes smaller) */
  cs:R=>RG.has(R,'bite')||RG.has(R,'snack')?1:0,
  /* The Pruner (v1.184): two different families of the four pairs drawn once per depth, the first from the start, the second in phase 2 (a contract or minion stays at the first). Pineapple and the Melons are never drawn */
  pz(R,d=R.depth){if(!R.pz)R.pz={};if(!R.pz[d]){const a=['st','be','ci','po'],i=rint(4);let j=rint(3);if(j>=i)j++;R.pz[d]=[a[i],a[j]];}return R.pz[d];},
