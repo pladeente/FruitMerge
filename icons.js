@@ -9550,3 +9550,17 @@ const CRSP={
 ................................
 ................................`},
 };
+/* The Portrait: the Duchess in her gilt frame, black hair under a gold coronet, a white ruff, crimson gown */
+Object.assign(PXD,{paint:`
+kkkkkrrkkkkk
+kyyyyyyyyyYk
+kykkyyyykkYk
+kykkkkkkkkYk
+kykkcccckkYk
+kykckcckckYk
+kykpccccpkYk
+kykkcrrckkYk
+kykwswwswkYk
+kykrRyyRrkYk
+kyYYYYYYYYYk
+kkkkkkkkkkkk`});

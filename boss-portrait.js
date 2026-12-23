@@ -445,7 +445,7 @@ return{C,frame,lady,cloth,arm};})();
 window.DUC=DUC; /* for contact sheets */
 /* ---------- her jar scene ---------- */
 ARENA.B_paint={sky:['#1a120c','#33231a'],gr:'#1c120c',wx:'dust',wn:.2,wc:['#fff0c8','#d8c8a0'],dk:0,jar:['#ffe8c0',.05],vg:.4,stay:1}; /* the attic itself is the scene's bg0; stay: she is left hanging in it, a drawing */
-if(typeof FXBD!=='undefined')FXBD.paint=4.4;
+if(typeof FXBD!=='undefined')FXBD.paint=3.8; /* the melt is done by the time Jar cleared comes up (1.1 s), the drawing looks out over the top of it */
 const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=(v,to,k,dt)=>v+(to-v)*Math.min(1,dt*k),sm=u=>{u=cl(u,0,1);return u*u*(3-2*u);},hs=NBK.hs,K=NBK,C=DUC.C,PC=C.P,MUD=['#2a1a0a','#5a3a1a','#8a5a2a','#b08a5a'];
 const BR_T=.6,BR_H=.25,BR_B=.45,SW_T=.9; /* the stroke's timing: the same as PNR, PNH, PNB and PNS in engine.js */
 const SAY={dab:['THERE.','MUCH BETTER.','HOLD STILL.'],mix:['MUD. WORTHLESS.','NOTHING FOR THAT.','HOW VULGAR.'],match:['EXQUISITE!','A MASTERPIECE.','YES! YES!'],stripe:['WRONG!','ALL OF IT. AGAIN.','STAND STILL!']};
@@ -535,10 +535,10 @@ FXS.B_paint={
   if(p2&&!s.h2&&!dead){s.h2=1;s.tx=[{s:'WRONG! ALL WRONG!',t:0,c:'#ff5a4a',sz:20}];s.say=2.4;A.shakeJar(5,.4);for(let k=0;k<18;k++)pt({x:Y.x0+(R()<.5?-1:1)*(30+R()*8)*Q,y:Y.ay-R()*64*Q,vx:(R()-.5)*90,vy:-30-R()*70,c:k%3?'#ecc44c':'#f4ecdc',g:300});}
   s.hot=p2&&!dead;if(s.hot)s.cry=Math.min(3,(s.cry||0)+dt*1.2);
   /* beaten: all her paint slides off the canvas and runs down the frame, and there was only ever a drawing under it; the frame slips on its nail */
-  if(dead){const d=s.dnt;s.mt=cl(Math.floor((d-.35)/.36)+1,0,7);
+  if(dead){const d=s.dnt;s.mt=cl(Math.floor((d-.12)/.14)+1,0,7);
    if(!s.d0){s.d0=1;s.tx=[{s:'NO... NOT MY FACE...',t:0,c:'#ff8a7a',sz:18}];A.shakeJar(4,.35);}
-   if(d>.4&&d<2.9&&R()<dt*(RMO?5:16)){const cols=[C.gw[3],C.gw[2],C.um[3],C.dr[2],C.sk[2],C.rf[2],PC.r[2],PC.b[2],PC.y[2]];pt({x:Y.x0+(-30+R()*60)*Q,y:Y.ay-6*Q,vx:0,vy:10,c:cols[Math.floor(R()*cols.length)],g:260,dr:1,lf:2});}
-   if(d>3.05&&!s.d1){s.d1=1;A.shakeJar(3,.2);}if(d>3.3&&!s.d2){s.d2=1;s.tx=[{s:'...just a sketch.',t:0,c:'#3a2a1a',sh:'#f4eedc',sz:15}];}}
+   if(d>.1&&d<2.4&&R()<dt*(RMO?6:26)){const cols=[C.gw[3],C.gw[2],C.um[3],C.dr[2],C.sk[2],C.rf[2],PC.r[2],PC.b[2],PC.y[2]];pt({x:Y.x0+(-30+R()*60)*Q,y:Y.ay-6*Q,vx:0,vy:10,c:cols[Math.floor(R()*cols.length)],g:260,dr:1,lf:2});}
+   if(d>1.5&&!s.d1){s.d1=1;A.shakeJar(3,.2);}if(d>1.9&&!s.d2){s.d2=1;s.tx=[{s:'...just a sketch.',t:0,c:'#3a2a1a',sh:'#f4eedc',sz:14,up:1}];}}
   for(const q of s.tx)q.t+=dt;s.tx=s.tx.filter(q=>q.t<1.8);for(const p of s.pt){p.t+=dt;if(p.t<0)continue;p.vy+=(p.g||300)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;}s.pt=s.pt.filter(p=>p.t<(p.lf||1)&&!(p.dr&&p.y>Y.rim-Q));},
  ev(s,n,o,A,g){if(!s.tx)return;const R=Math.random,splat=(x,y,c,k,sp)=>{for(let i=0;i<k&&s.pt.length<160;i++){const a=R()*6.3,v=40+R()*(sp||90);s.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,t:0,c:(c==='m'?MUD:PC[c])[1+Math.floor(R()*3)],g:400,sp:1});}};
   if(n==='pwash'){for(const[x,y,r,c]of o.p)splat(x,y,c,6,60);return;}
@@ -557,7 +557,7 @@ FXS.B_paint={
   c.restore();},
  /* the frame, the painting and the dust sheet */
  bg(c,g,s,t,A){if(!s.tx)return;const F=FXS.B_paint,Y=F.lay(g),Q=Y.Q,l=s.l,dead=s.dnt!=null,d=s.dnt||0,al=s.p;
-  const fd=dead&&d>3?(d<3.12?Math.round((d-3)/.12*3):d<3.2?2:3):0,OX=s.OX||0,OY=s.OY||0,fy=Y.ay+OY+fd*Q,fx=Y.x0+OX,hg=(s.age<3.4||dead)&&Math.abs(OX)+Math.abs(OY)<Q*1.5;
+  const fd=dead&&d>1.45?(d<1.57?Math.round((d-1.45)/.12*3):d<1.65?2:3):0,OX=s.OX||0,OY=s.OY||0,fy=Y.ay+OY+fd*Q,fx=Y.x0+OX,hg=(s.age<3.4||dead)&&Math.abs(OX)+Math.abs(OY)<Q*1.5;
   /* her shadow on the wall while she floats */if(!hg&&!dead){const f=DUC.frame({});c.globalAlpha=al*.3;c.fillStyle='#000000';c.fillRect(fx+(f.ax+9)*Q,fy+(f.ay+20)*Q,(f.w-12)*Q,(f.h-19)*Q);c.globalAlpha=al;}
   const eyes=s.blink<0&&!s.hot?'closed':s.mad>0?'half':s.joy>0?'wide':s.eyes||'open',mouth=s.hot?(s.say>0||Math.floor(t*3)%3?'shout':'open'):s.mad>0?'flat':s.joy>0?'open':s.smk>0?'smirk':'smile';
   const o=dead?{eyes:'sad',mouth:'open',look:0,arm:0,melt:s.mt}:{eyes,mouth,look:Math.round(s.lk),arm:s.out?0:1,col:s.bc,cry:s.hot?Math.floor(s.cry):0,crk:s.hot?1:0,hot:s.hot?1:0};
@@ -579,7 +579,7 @@ FXS.B_paint={
   if(s.out){const ax=Y.x0+(s.OX||0)+SHO[0]*Q,ay=Y.ay+(s.OY||0)+SHO[1]*Q;K.draw(c,DUC.arm(Math.round((fq(s.hx,Q)-ax)/Q),Math.round((fq(s.hy,Q)-ay)/Q),s.pose,s.bc),ax,ay,Q);}
   for(const p of s.pt){if(p.t<0)continue;c.fillStyle=p.c;if(p.dr)c.fillRect(fq(p.x,Q),fq(p.y,Q)-Q,Q,Q*2);else{const w=(p.sp||1)*Q;c.fillRect(fq(p.x,Q),fq(p.y,Q),w,w);}}c.restore();},
  /* what she says, across the foot of the canvas and moving with it, in thick paint so it reads on anything */
- top(c,g,s){const F=FXS.B_paint,Y=F.lay(g),Q=Y.Q;if(!s.tx)return;c.save();for(const q of s.tx){const u=q.t,sz=Math.round(q.sz*(g.K||1)*(u<.08?.7+u*3.7:1)/Math.max(.72,g.z||1)*.92),x=Y.x0+(s.OX||0),y=Y.ay+(s.OY||0)-14*Q,o=q.sh||'#14060a';c.globalAlpha=s.p*(u<1.4?1:Math.max(0,Math.ceil((1.8-u)/.4*3)/3));
+ top(c,g,s){const F=FXS.B_paint,Y=F.lay(g),Q=Y.Q;if(!s.tx)return;c.save();for(const q of s.tx){const u=q.t,sz=Math.round(q.sz*(g.K||1)*(u<.08?.7+u*3.7:1)/Math.max(.72,g.z||1)*.92),x=Y.x0+(s.OX||0),y=Y.ay+(s.OY||0)-(q.up?52:14)*Q,o=q.sh||'#14060a';c.globalAlpha=s.p*(u<1.4?1:Math.max(0,Math.ceil((1.8-u)/.4*3)/3));
    for(const[a,b]of[[-2,0],[2,0],[0,-2],[0,2],[-2,-2],[2,-2],[-2,2],[2,2],[0,4],[2,4],[-2,4]])T(c,q.s,x+a,y+b,sz,o,'center',FD);T(c,q.s,x,y,sz,q.c,'center',FD);}c.restore();}
 };
 /* ---------- the paint on a fruit (engine.js drawF): a thick coat over the crown and round the edge, its face left clear so its size is still plain. Each colour is laid on in its own way,
@@ -593,10 +593,18 @@ function pnCoat(l,p){const k=l+p;let b=PNC.get(k);if(b)return b;const w=typeof A
  for(let j=0;j<w;j++)for(let i=0;i<w;i++){if(!in_(i,j))continue;const u=(i-m)/rr,v=(j-m)/rr,r=Math.hypot(u,v);if(v<lo(u)||r>.8+(p==='y'?.05*Math.sin(Math.atan2(v,u)*14):p==='b'?.05*Math.sin(Math.atan2(v,u)*7):.03*Math.sin(Math.atan2(v,u)*5)))on[j*w+i]=1;}
  const px=(i,j,h)=>{const q=(j*w+i)*4;im.data[q]=parseInt(h.slice(1,3),16);im.data[q+1]=parseInt(h.slice(3,5),16);im.data[q+2]=parseInt(h.slice(5,7),16);im.data[q+3]=255;},O=(i,j)=>i>=0&&j>=0&&i<w&&j<w&&on[j*w+i];
  for(let j=0;j<w;j++)for(let i=0;i<w;i++){if(!on[j*w+i])continue;const ed=!in_(i-1,j)||!in_(i+1,j)||!in_(i,j-1)||!in_(i,j+1),inn=!ed&&(!O(i,j+1)||!O(i+1,j)||!O(i-1,j)||!O(i,j-1)),u=(i-m)/rr,v=(j-m)/rr;
-  if(ed||inn){px(i,j,R[0]);continue;}const lt=-u*.55-v*.75;px(i,j,lt>.62&&(i+j*2)%5<2?'#ffffff':lt>.38?R[3]:lt>-.3?R[2]:R[1]);}
+  if(ed||inn){px(i,j,p==='y'?'#5a3e00':R[0]);continue;}const lt=-u*.55-v*.75;px(i,j,lt>.62&&(i+j*2)%5<2?'#ffffff':lt>.38?R[3]:lt>-.3?R[2]:R[1]);}
  x.clearRect(0,0,w,w);x.putImageData(im,0,0);PNC.set(k,b=cv);return b;}
 window.pntF=(c,f,r,t)=>{const l=f.l,b=pnCoat(l,f.pnt),q=r*(SPR[l]?ARS[l]||1:1),u=f.pnT==null||RMO?1:Math.min(1,Math.max(.1,(t-f.pnT)/.3)),h=Math.max(1,Math.round(b.height*u)),sm=c.imageSmoothingEnabled;c.save();c.translate(f.x,f.y);c.rotate(f.a||0);c.imageSmoothingEnabled=false;c.drawImage(b,0,0,b.width,h,-q,-q,q*2,q*2*h/b.height);c.imageSmoothingEnabled=sm;c.restore();};
-if(typeof OVY!=='undefined')OVY.paint=92; /* the map row the game over picture starts at */
+/* ---- her sounds: silk and canvas as the arm comes out, a wet dab, the long stroke, mud, a matching pair, and all of it running off her ---- */
+if(typeof SFX!=='undefined')Object.assign(SFX,{pnreach(){noise(.34,{vol:.055,type:'bandpass',f:700,f2:2400,q:1.4});tone(196,.3,{type:'triangle',vol:.045,slide:1.5});},
+ pndab(){noise(.07,{vol:.12,type:'lowpass',f:900,f2:260,q:3});tone(310,.09,{type:'sine',vol:.13,slide:.5});tone(620,.06,{type:'triangle',vol:.05,at:.05,slide:1.5});},
+ pnstripe(){[392,466,554].forEach((f,i)=>tone(f,.22,{type:'sawtooth',vol:.03,at:i*.05}));noise(.9,{vol:.09,type:'bandpass',f:1500,f2:480,q:1.6,at:.6});noise(.9,{vol:.04,type:'highpass',f:3800,at:.6});},
+ pnmud(){tone(150,.34,{type:'triangle',vol:.16,slide:.5});tone(158,.3,{type:'sawtooth',vol:.035,slide:.55,at:.03});noise(.2,{vol:.09,type:'lowpass',f:420,f2:140,q:2});},
+ pnmatch(){[523,659,784,1047].forEach((f,i)=>tone(f,.26,{type:'triangle',vol:.075,at:i*.055}));},
+ pnwash(){noise(1.1,{vol:.1,type:'lowpass',f:2200,f2:240,q:1.5});[660,587,494,392,294].forEach((f,i)=>tone(f,.3,{type:'triangle',vol:.06,at:i*.13,slide:.86}));}});
+if(typeof HAP!=='undefined')Object.assign(HAP,{pndab:10,pnstripe:[15,30,40],pnmud:[20,30,20]});
+if(typeof OVY!=='undefined')OVY.paint=83; /* the map row the game over picture starts at */
 const NBM=(()=>{const C={},mem=(k,f)=>C[k]||(C[k]=f());
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);return c;};
 /* parts: [baked, x, y] (x,y where the part's anchor goes, in cells from the boss origin); returns {cv,w,h,ox,oy}: the origin sits at (ox,oy) in the canvas */
@@ -639,7 +647,7 @@ const C={cv:['#f2ead8','#e6dcc4','#d4c6a8','#b8a888'],pen:['#8a8478','#6a645a','
  path:['#e8c890','#d6b07a','#c09464','#a47a50','#86603c'],red:['#f05a4a','#d03a34','#a02428'],blu:['#5a8ae8','#3a64c8','#284aa0'],yel:['#ffe060','#f4c030','#c89020'],
  wd:['#d8a468','#b8844c','#946436','#6e4824','#4a2e16'],tin:['#e8e8ec','#b8bcc8','#8a8e9c','#5e6270'],gls:['#e4f4f8','#b4dce8','#84b8cc'],
  wh:['#ffffff','#e8e8f0'],rag:['#e8dcc8','#c8b898'],bird:['#f04848','#b82c34','#ffc040']};
-const sp=sprs(),R=.6,OX=68,OY=134,SHO=[-17,-21];
+const sp=sprs(),R=.6,OX=68,OY=134,SHO=[-20,-17];
 /* the painted grass: short strokes of mixed greens, laid in rows */
 function stroke(x,y,S,v){const k=Math.floor((x+(y%3)*2)/4),h=hs(k,y),i=h<.18?0:h<.4?1:h<.7?2:h<.88?3:5;return v<2&&h>.5?S[4]:v>2&&h<.5?S[3]:S[i];}
 /* -------- still world -------- */
@@ -704,13 +712,13 @@ const sh=(b,k)=>NBM.mem('pt'+k,()=>NBM.shrink(NBM.comp([[b(),0,0]]),R,{dw:1.2}))
 const frame=()=>sh(()=>DUC.frame({}),'f');
 const lady=o=>sh(()=>DUC.lady(o),'l'+JSON.stringify(o));
 const cloth=f=>sh(()=>DUC.cloth(f),'c'+f);
-const armS=(dx,dy,b)=>sh(()=>DUC.arm(dx,dy,b,'#f04848'),'a'+dx+','+dy+b);
+const armS=(dx,dy,b)=>sh(()=>DUC.arm(dx,dy,b,'r'),'a'+dx+','+dy+b);
 const BN=['...hh......','..hrrr.....','.ykrrrrrr..','..rrrRRRrrr','...rrRRRr.r','....rrr....'],BU=['......RR...','.....RRR...','..hh.RR....','.hrrrrr....','ykrrrrrrrr.','..rrrrr..rr'],BD=['...hh......','..hrrr.....','.ykrrrrrrr.','..rrrRRRr.r','.....RRR...','......RR...'];
 const bird=(P,cut)=>{const k='pb'+P.join('')+cut;return sp(k,13,8,G=>{ob(G);grid(P.map(r=>r.slice(0,cut).padEnd(r.length,'.')),{r:C.bird[0],R:C.bird[1],y:C.bird[2],h:'#ff9a88',k:'#2a1a1a'},G,1,1);ol(G);});};
 /* her idle on a whole 8 s loop at 6 frames a second: the arm out, a bird painted in the air, the bird away */
 function idle(q){const s=q/6;let arm=null,eyes='open',mouth='smile';
  if(s>=1.83&&s<2)eyes='closed';
- if(s>=2.5&&s<2.84)arm=[-6,-8,'up'];else if(s>=2.84&&s<3.17)arm=[-14,-18,'up'];else if(s>=3.17&&s<3.5)arm=[-24,-30,'up'];else if(s>=3.5&&s<4.5)arm=[-24+(q%2)*2,-30,q%2?'flick':'side'];else if(s>=4.5&&s<4.84)arm=[-14,-18,'up'];else if(s>=4.84&&s<5)arm=[-6,-8,'up'];
+ if(s>=2.5&&s<2.84)arm=[-8,16,'carry'];else if(s>=2.84&&s<3.17)arm=[-26,18,'carry'];else if(s>=3.17&&s<3.5)arm=[-42,14,'carry'];else if(s>=3.5&&s<4.5)arm=[-44+(q%2)*4,16,q%2?'drag':'dab'];else if(s>=4.5&&s<4.84)arm=[-26,18,'carry'];else if(s>=4.84&&s<5)arm=[-8,16,'carry'];
  if(s>=4.5&&s<6.5)mouth='smirk';return{o:{eyes,look:-1,mouth,arm:arm?0:1},arm};}
 function wake(ea){/* sheet 0..4 then off, eyes, a look */const sht=ea<.3?0:ea<.45?1:ea<.6?2:ea<.75?3:ea<.9?4:5;
  const o={eyes:ea<1.5?'closed':ea<1.6?'half':'open',look:ea<1.8?0:-1,mouth:ea<1.9?'smile':'smirk',arm:1};return{o,sht};}
@@ -732,7 +740,7 @@ MAPS.paint={world,fore,sign,
   if(arm){const a=armS(...arm),sx=Math.round(OX+SHO[0]*R),sy=Math.round(OY+SHO[1]*R);b.push({k:'parm',x:sx-a.ox,y:sy-a.oy,w:a.w,h:a.h,cv:a.cv,z:z+.03});
    b.push({k:'prg',x:sx-3,y:sy-2,w:7,h:5,z:z+.025,cv:sp('prg',7,5,G=>{for(let k=0;k<12;k++){const t2=k/12*Math.PI*2;px(G,Math.round(3+Math.cos(t2)*3),Math.round(2+Math.sin(t2)*2),k%2?'#140c08':'#c84a54');}})});}
   /* the little red bird she paints: brushed in from the beak back, then it flaps and flies away up over the garden */
-  if(bq>=0){const s=bq/6,tx=Math.round(OX+(SHO[0]-24)*R)-9,ty=Math.round(OY+(SHO[1]-30)*R)-6;
+  if(bq>=0){const s=bq/6,tx=Math.round(OX+(SHO[0]-44)*R)-11,ty=Math.round(OY+(SHO[1]+16)*R)-5;
    if(s>=3.67&&s<4.67){const cut=s<4?4:s<4.33?8:11;b.push({k:'pbd',x:tx,y:ty,w:13,h:8,cv:bird(BN,cut)});}
    else if(s>=4.67&&s<6.6){const u=(s-4.67)/1.93,x=Math.round(tx-u*58),y=Math.round(ty-u*44-Math.sin(u*Math.PI)*6);b.push({k:'pbd',x,y,w:13,h:8,cv:bird(bq%2?BU:BD,11)});}}}};};
 })();
