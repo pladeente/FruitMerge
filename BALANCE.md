@@ -245,7 +245,7 @@ The ladder now falls evenly (4.9 to 3.3 depths) and no level loses more than 4% 
 
 **New bosses, new seeds (v1.197):** the 14 new bosses change which bosses a seed brings, so runs from before v1.197 are not comparable with later ones, even on the same seeds. For old against new, both versions need the same bosses: merge main into the branch first, then measure the old and the new item again.
 
-**Approved by the user 23 Dec, built as v1.196 on `claude/nifty-brown-ojoa6f` (not on main), results in the section "Item buffs, old against new".** Buffs: Chimera (variants merge a size up or down too), The Splice (every variant a double), Séance (that merge goes up two sizes), Kintsugi (halves join into one gold fruit, a gold merge), Triple Yolk (pulls until none of the size are left), Hat Trick (a third nearby jumps in when two merge), Mimic (copies any size), Zen Garden (two touching rocks join into a boulder worth three), Old Henhouse (pulls in two), Citrus Blast (destroyed Citrus count as merges), Briar Patch (popped fruit count as merges), Bloom Bomb (the Boom turns into a Wildcard). Nerfs: Abacus +0.35 a seed level (was 0.5), Treasure Hunter +1 a gold fruit (was 1.5). Test each old against new with `seeded:1`.
+**Approved by the user 23 Dec, built as v1.196, on main since v1.201, results in the section "Item buffs, old against new".** Buffs: Chimera (variants merge a size up or down too), The Splice (every variant a double), Séance (that merge goes up two sizes), Kintsugi (halves join into one gold fruit, a gold merge), Triple Yolk (pulls until none of the size are left), Hat Trick (a third nearby jumps in when two merge), Mimic (copies any size), Zen Garden (two touching rocks join into a boulder worth three), Old Henhouse (pulls in two), Citrus Blast (destroyed Citrus count as merges), Briar Patch (popped fruit count as merges), Bloom Bomb (the Boom turns into a Wildcard). Nerfs: Abacus +0.35 a seed level (was 0.5), Treasure Hunter +1 a gold fruit (was 1.5). Test each old against new with `seeded:1`.
 
 ### Every item, by tier (mean depth / wins %)
 
@@ -268,7 +268,7 @@ The ladder now falls evenly (4.9 to 3.3 depths) and no level loses more than 4% 
 
 ## Item buffs, old against new (23 Dec, v1.196, 100 shared seeds each, Ripeness 1, item held from the first jar)
 
-Depths cleared, wins in brackets. The difference is paired by seed, with its 95% margin. Raw runs: `tools/bot/res-2026-12-23-buffs.json`. No errors in 2,800 runs. Measured before the 14 new bosses (v1.197) and not on main: the code is on `claude/nifty-brown-ojoa6f`.
+Depths cleared, wins in brackets. The difference is paired by seed, with its 95% margin. Raw runs: `tools/bot/res-2026-12-23-buffs.json`. No errors in 2,800 runs. Measured before the 14 new bosses (v1.197). On main since v1.201.
 
 | Item | Old | New | Difference |
 |---|---|---|---|
