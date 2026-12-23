@@ -243,7 +243,9 @@ The ladder now falls evenly (4.9 to 3.3 depths) and no level loses more than 4% 
 
 **Seeded runs** (`seeded:1` in a setup, the user's idea, 23 Dec): run i of every setup gets the same shops, crates, bosses and fruit order. No item against itself on the same 100 seeds: correlation 0.37, so the gap between two setups is 21% less noisy, worth about a third fewer runs. No item against Abacus: 0.12, so it helps little once a strong item changes the run. Best for old against new of the same item. A gap at 200 runs each: about 0.35 either way unseeded, 0.27 seeded. Abacus again, seeded: 6.86 and 51% wins against 5.04 and 8%.
 
-**Proposed to the user 23 Dec, not approved yet.** Buffs: Chimera (variants merge a size up or down too), The Splice (every variant a double), Séance (that merge goes up two sizes), Kintsugi (halves join into one gold fruit, a gold merge), Triple Yolk (pulls until none of the size are left), Hat Trick (a third nearby jumps in when two merge), Mimic (copies any size), Zen Garden (two touching rocks join into a boulder worth three), Old Henhouse (pulls in two), Citrus Blast (destroyed Citrus count as merges), Briar Patch (popped fruit count as merges), Bloom Bomb (the Boom turns into a Wildcard). Nerfs: Abacus +0.35 a seed level (was 0.5), Treasure Hunter +1 a gold fruit (was 1.5). Test each old against new with `seeded:1`.
+**New bosses, new seeds (v1.197):** the 14 new bosses change which bosses a seed brings, so runs from before v1.197 are not comparable with later ones, even on the same seeds. For old against new, both versions need the same bosses: merge main into the branch first, then measure the old and the new item again.
+
+**Approved by the user 23 Dec, built as v1.196 on `claude/nifty-brown-ojoa6f` (not on main), results in the section "Item buffs, old against new".** Buffs: Chimera (variants merge a size up or down too), The Splice (every variant a double), Séance (that merge goes up two sizes), Kintsugi (halves join into one gold fruit, a gold merge), Triple Yolk (pulls until none of the size are left), Hat Trick (a third nearby jumps in when two merge), Mimic (copies any size), Zen Garden (two touching rocks join into a boulder worth three), Old Henhouse (pulls in two), Citrus Blast (destroyed Citrus count as merges), Briar Patch (popped fruit count as merges), Bloom Bomb (the Boom turns into a Wildcard). Nerfs: Abacus +0.35 a seed level (was 0.5), Treasure Hunter +1 a gold fruit (was 1.5). Test each old against new with `seeded:1`.
 
 ### Every item, by tier (mean depth / wins %)
 
@@ -263,6 +265,32 @@ The ladder now falls evenly (4.9 to 3.3 depths) and no level loses more than 4% 
 - **Fusion I, Orchard:** Lizard Thicket 5.3/4, Haunted Glasshouse 5.2/4, Bush Garden 4.8/4, Fortune Teller 4.8/12, Puffball Vine 4.7/9, Old Henhouse 4.5/4.
 - **Fusion II, charm:** Golden Age 7.4/76, Supercell 7.3/64, Eden 7.1/76, Powder Keg 7.0/69, Wheel of Fortune 6.9/51, Hanging Gardens 6.5/31, Masquerade Ball 6.4/24, Singularity 6.1/11, Stonehenge 5.8/11.
 - **Fusion II, Orchard:** Spectral Orchard 5.6/18, Sanctuary 5.1/7.
+
+## Item buffs, old against new (23 Dec, v1.196, 100 shared seeds each, Ripeness 1, item held from the first jar)
+
+Depths cleared, wins in brackets. The difference is paired by seed, with its 95% margin. Raw runs: `tools/bot/res-2026-12-23-buffs.json`. No errors in 2,800 runs. Measured before the 14 new bosses (v1.197) and not on main: the code is on `claude/nifty-brown-ojoa6f`.
+
+| Item | Old | New | Difference |
+|---|---|---|---|
+| Briar Patch | 3.95 (1%) | 4.93 (3%) | **+0.98 ±0.41** |
+| Bloom Bomb | 4.13 (1%) | 4.64 (0%) | **+0.50 ±0.32** |
+| Chimera | 4.49 (2%) | 4.84 (2%) | +0.34 ±0.34 |
+| Zen Garden | 5.10 (5%) | 5.24 (8%) | +0.14 ±0.38 |
+| Triple Yolk | 4.52 (2%) | 4.64 (1%) | +0.11 ±0.33 |
+| Old Henhouse | 5.19 (6%) | 5.30 (7%) | +0.11 ±0.38 |
+| Mimic | 5.36 (8%) | 5.45 (10%) | +0.09 ±0.34 |
+| Citrus Blast | 5.12 (2%) | 5.12 (3%) | 0.00 ±0.26 |
+| The Splice | 4.64 (2%) | 4.62 (0%) | -0.02 ±0.36 |
+| Kintsugi | 4.78 (1%) | 4.76 (3%) | -0.02 ±0.25 |
+| Séance | 4.79 (3%) | 4.60 (3%) | -0.19 ±0.34 |
+| Hat Trick | 4.62 (3%) | 4.22 (0%) | -0.40 ±0.35 |
+| Abacus (nerf) | 7.07 (45%) | 6.87 (36%) | -0.20 ±0.38 |
+| Treasure Hunter (nerf) | 7.54 (77%) | 7.45 (74%) | -0.13 ±0.31 |
+
+- **Clearly better:** Briar Patch and Bloom Bomb. Chimera probably.
+- **No change the bot can show:** the other nine buffs. Hat Trick may be worse (at the edge of the noise, one of 14 tests).
+- **Nerfs too small:** Abacus still wins more than the Rare target (15 to 25%), Treasure Hunter more than the Fusion target (25 to 40%).
+- **Next (its own window):** a second pass on the nine, a look at why Hat Trick fell, and a stronger nerf for the two. The bends change how the items play, so the user's own play counts too.
 
 ## Item sweep, first half (22 Dec, v1.189, 175 of 352 items, 20 runs each, about 0.4 either way)
 

@@ -18,3 +18,5 @@ Setups: `sAll.json` every charm, pet and Orchard item alone (333); `sT.json` too
 Overnight sweep: `python3 tools/bot/night.py 2026-12-22T21:00` (stop time in UTC) runs every setup in `sAll.json` with tools, active charms and aimed Booms (`aim:1`) in small chunks until then, or for 108 minutes a call (a command here can last 2 hours), and picks up where it stopped. State in `tools/bot/night/` (`res.json`, `sha` = the commit measured).
 
 `seeded:1` in a setup plays run i on seed `bot<i>` (`from` = the first seed), the same for every setup: use it for old against new (`BALANCE.md` "Seeded runs").
+
+Old against new, step by step: put the same setups with `seeded:1` in one JSON file, unpack each version into its own folder (`git archive <commit> | tar -x -C <folder>`), serve each on its own port (`srv.js`), run `rbot.js` once per version with `PORT` set to it, then compare run i with run i (same seed). Both versions must have the same bosses: v1.197 added 14, so older runs do not compare with newer ones, even on the same seeds.
