@@ -12,5 +12,6 @@ Each folder has its own notes with the format and the wiring steps. Dee picks th
 | `backgrounds/` | Twelve new unlockable backgrounds, 6 static and 6 animated | `backgrounds/NEW-BACKGROUNDS-NOTES.md`, `backgrounds/new-backgrounds-preview.html` |
 | `fruit-skins/` | Four new fruit skins, all 11 fruit redrawn for each (Fresh Cut, Sweet Tooth, Low Tide, Rogues' Gallery), and a proposed new Watermelon | `fruit-skins/NOTES.md`, live `fruit-skins/preview.html` |
 | `fruit-skins-game/` | The seven fruit skins already in the game, all 11 fruit redrawn for each (Silverware, Mutant, Solid Gold, Past It, Black and White, Eden, Spectral), to swap in under the same ids | `fruit-skins-game/NOTES.md`, live `fruit-skins-game/preview.html` |
+| `maps/` | New boss run maps, drawn after the v1.188 set: the Mooleywonk (`moo-map.js`) | `maps/NOTES.md`, `maps/moo-map.png`, `maps/moo-stop.gif` |
 
 The global names, CSS classes and ids in `profile/` were checked against the game's own so they paste in without clashes; each notes file says what to paste where.
