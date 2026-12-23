@@ -476,7 +476,7 @@ const BOSS={
  lid:{n:'The Lid',d:'The line sits lower, by 14% of the jar.',d2:'The line sits lower still, by 22% of the jar.',min:4},
  audit:{n:'The Auditor',d:'Mult above ×6 counts only half.',d2:'Mult above ×4 counts only a quarter.',min:4,q:.45},
  vise:{n:'The Vise',d:'The walls close in with every drop. Making a size 6 fruit or bigger opens them again.',d2:'They close twice as fast.',min:4},
- whale:{n:'The Sky Whale',d:'Every 4 drops it blows a Cloud into the jar. A Cloud swells a size every 2 drops, up to size 6. A merge that touches a Cloud bursts it but scores nothing.',d2:'A Cloud every 3 drops, and every 6 drops it sings: every Cloud swells another size, up to size 7.',min:3},
+ whale:{n:'The Sky Whale',d:'Every 4 drops it blows a Cloud into the jar. A Cloud swells a size every 2 drops, up to size 6. If a merge\'s new fruit touches a Cloud, the Cloud bursts and that merge scores nothing.',d2:'A Cloud every 3 drops, and every 6 drops it sings: every Cloud swells another size, up to size 7.',min:3},
  vamp:{n:'The Leech',d:'Your jar score drains away: 0.5% of the target every second.',d2:'It drains twice as fast.',min:5,q:.7},
  melon:{n:'The Melon Queen',d:'A Watermelon (11) drops into your jar and stays. It never counts as over the line.',d2:'A big rock drops into the lowest gap as well. It never counts as over the line either.',fin:1,q:1.1},
  queen:{n:'The Orchard Queen',d:'Two bosses at once.',d2:'Both step up.',fin:1},

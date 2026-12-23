@@ -368,24 +368,24 @@ FXS.B_whale={
   else if(n==='whsong')F.say(s,SAY.song[FL(Math.random()*3)],'#a8fff0',22,1.8,1);},
  /* ---- behind the jar ---- */
  bg(c,g,s,t){const F=FXS.B_whale,Y=F.lay(g),Q=Y.Q;if(!s.tx)return;const dead=s.dnt!=null,d=s.dnt||0,p2=s.p2t!=null;c.save();c.globalAlpha=s.p;c.imageSmoothingEnabled=false;
-  const X0=-Y.PD*Q;K.draw(c,F.sky(g),X0,Y.rim,Q);
+  const X0=-Y.PD*Q,qn=!!(s.l&&s.l.q);if(!qn)K.draw(c,F.sky(g),X0,Y.rim,Q); /* on The Orchard Queen's jar her orchard stays: only the whale and one bank of cloud are drawn */
   /* the aurora comes up over a second of phase 2, and goes when it is beaten */
-  if(s.h2&&(!dead||d<1)){const u=dead?1-d:Math.min(1,s.p2t/1.2),dn=Math.min(2,FL(u*3));if(u>.05)K.draw(c,F.aur(RMO?0:FL(t*2.5)%4,dn,g),X0,Y.rim-108*Q,Q);}
+  if(s.h2&&!qn&&(!dead||d<1)){const u=dead?1-d:Math.min(1,s.p2t/1.2),dn=Math.min(2,FL(u*3));if(u>.05)K.draw(c,F.aur(RMO?0:FL(t*2.5)%4,dn,g),X0,Y.rim-108*Q,Q);}
   /* a few big stars that come and go */
-  for(let k=0;k<9;k++){if(Math.sin(t*(1.3+k*.37)+k*2.1)>.6)continue;const x=fq(Y.x0+(hs(k,1)-.5)*g.W*1.15,Q),y=Y.rim-RN(66+hs(k,2)*34)*Q;c.fillStyle='#8a80c8';c.fillRect(x-Q,y,3*Q,Q);c.fillRect(x,y-Q,Q,3*Q);c.fillStyle='#ffffff';c.fillRect(x,y,Q,Q);}
-  /* the sun comes up a cell every five seconds, out of the far cloud */K.draw(c,F.sun(),Y.x0-36*Q,Y.rim-Math.min(34,22+FL(t/5))*Q,Q);
+  if(!qn)for(let k=0;k<9;k++){if(Math.sin(t*(1.3+k*.37)+k*2.1)>.6)continue;const x=fq(Y.x0+(hs(k,1)-.5)*g.W*1.15,Q),y=Y.rim-RN(66+hs(k,2)*34)*Q;c.fillStyle='#8a80c8';c.fillRect(x-Q,y,3*Q,Q);c.fillRect(x,y-Q,Q,3*Q);c.fillStyle='#ffffff';c.fillRect(x,y,Q,Q);}
+  /* the sun comes up a cell every five seconds, out of the far cloud */if(!qn)K.draw(c,F.sun(),Y.x0-36*Q,Y.rim-Math.min(34,22+FL(t/5))*Q,Q);
   c.fillStyle='#3a2448';for(const b of s.bd){const x=fq(Y.x0+(b.x-.5)*g.W*1.3,Q),y=Y.rim-RN(b.y+Math.sin(b.ph*.3))*Q,up=FL(b.ph)%2?Q:0;c.fillRect(x,y,Q,Q);c.fillRect(x-Q,y-up,Q,Q);c.fillRect(x+Q,y-up,Q,Q);c.fillRect(x-2*Q,y-(up?2*Q:-Q),Q,Q);c.fillRect(x+2*Q,y-(up?2*Q:-Q),Q,Q);}
   /* the cloud layers drift left, a whole cell at a time */
   const x1=g.W+Y.PD*Q,lay=(st,sp,by)=>{const w=st.per*Q,y=by-st.base*Q;for(let x=X0-(FL((RMO?0:t)*sp)%st.per)*Q;x<x1;x+=w)K.draw(c,st,x,y,Q);};
-  lay(F.strip('far',150,7,4,8,11),.5,Y.rim-20*Q);lay(F.strip('mid',190,6,5,10,23),.9,Y.rim-13*Q);
-  const G=F.crag(g);K.draw(c,G,Y.x0,Y.rim,Q);K.draw(c,F.flag(RMO?0:FL(t*6)%3),Y.x0+(-G.hw+2)*Q,Y.rim-31*Q,Q);
+  const G=F.crag(g);if(!qn){lay(F.strip('far',150,7,4,8,11),.5,Y.rim-20*Q);lay(F.strip('mid',190,6,5,10,23),.9,Y.rim-13*Q);
+  K.draw(c,G,Y.x0,Y.rim,Q);K.draw(c,F.flag(RMO?0:FL(t*6)%3),Y.x0+(-G.hw+2)*Q,Y.rim-31*Q,Q);}
   /* the whale, cut off at the cloud line, so it rises out of the cloud and sinks into it; the near cloud hides the cut */
   c.save();c.beginPath();c.rect(X0,-3*g.H,x1-X0,Y.rim+3*g.H+(CLY+1)*Q);c.clip();
   for(const q of s.P)F.whale(c,g,s,t,q,Y,Q,dead,d,p2&&!dead);
   if(s.sp>=0){const f=Math.min(7,FL(s.sp)),b=s.spA||s.bh;if(b)K.draw(c,SWH.spout(f),fq(b[0],Q),fq(b[1],Q),Q);}
   c.restore();
   /* the near cloud, and three more banks that roll round the mountain below it */
-  lay(F.strip('near',230,8,5,9,37,24,12),1.4,Y.rim+CLY*Q);const lo=F.strip('low',170,5,4,8,53,12,8);for(const[y,v]of[[46,1.1],[82,1.7],[Y.DN-9,2.3]])lay(lo,v,Y.rim+y*Q);
+  lay(F.strip('near',230,8,5,9,37,24,12),1.4,Y.rim+CLY*Q);if(qn){c.restore();return;}const lo=F.strip('low',170,5,4,8,53,12,8);for(const[y,v]of[[46,1.1],[82,1.7],[Y.DN-9,2.3]])lay(lo,v,Y.rim+y*Q);
   c.restore();},
  whale(c,g,s,t,q,Y,Q,dead,d,p2){const sing=s.sng||dead&&s.ring>0,bl=s.blink<0;
   if(q.k==='side'){const Fc=q.F,wx=Y.x0+q.X*Q,wy=Y.rim+(q.Y+(q.bob||0))*Q;if(Math.abs(q.X)>150)return;const dd=dead?d-s.dp.rise:0,cy=FL((RMO?0:t)/(dead?1.2:.7))%4;
