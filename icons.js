@@ -9550,3 +9550,17 @@ const CRSP={
 ................................
 ................................`},
 };
+/* The Weaver: head down on her web, gold banded legs, her two big eyes under the silver carapace */
+Object.assign(PXD,{web:`
+....kcyk....
+...kcyyYk...
+D..kyyYYk..D
+.D.kyYyYk.D.
+.Y.kYyYYk.Y.
+..D.kYYk.D..
+DY.DksdkD.YD
+..DDksdkDD..
+...DkdDkD...
+.YD.DkkD.DY.
+D..YD..DY..D
+..D......D..`});
