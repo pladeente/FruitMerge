@@ -8,6 +8,7 @@ Written 27 Nov 2026 (v1.88) so that a new context window can find and adjust any
 - **Scenes** live in `fx.js` as `FXS.B_<flag>` entries (search `B_<flag>:{`). The comment line just above each entry describes the scene in words; keep it in step with the code.
 - **Live state** comes from the engine every frame: `fxLv()` in `engine.js` builds `B_<flag>:{p, ph, done, ...}` (search `B_<flag>:{p:` in `engine.js`). `p` = the boss is on, `ph` = phase (2 = phase 2), `done` = beaten, plus anything the scene needs (positions, counts). `bossT(s,dt)` turns that into clocks on the scene state: `s.age` (seconds since it arrived), `s.p2t` (seconds since phase 2, null before), `s.dnt` (seconds since beaten, null before).
 - **Events**: the engine calls `fx.ev(name, o)` at the moment a rule acts; every scene's `ev(s,n,o,A,g)` hears all of them. Boss events in use: `act`, `audit`, `boom`, `charge`, `cuckoo`, `drop`, `freeze`, `glut`, `grow`, `hcoin`, `hornd`, `jar`, `kill`, `mag`, `mould`, `mrock`, `prune`, `reap`, `save`, `slick`, `storm`, `tar` (The Slick's spit: `x`,`y`,`r`,`f`), `tarhit` (the fruit it Tarred), `tax`, `twins`, `viseo`, `whcl`, `whgr`, `whpop`, `whsong`, `whrain` (The Sky Whale), `wilt`.
+- **Sounds** (v1.199): `boss-snd.js`, one block per boss (search `def('<flag>'`), see "Sounds" below.
 - **Layers**, in drawing order (engine `draw`):
   1. `fx.arena` (v1.88): the boss's place behind the jar (see Arenas), right after `drawBg`, before `drawJar`.
   2. `fx.back`: over the jar glass, behind the fruit. The arena's jar tint and in-jar weather go first, then every scene's `back` (wall ooze, floor mould, frost...), then particles with `ly:0`.
@@ -22,6 +23,21 @@ Written 27 Nov 2026 (v1.88) so that a new context window can find and adjust any
 - **Rim spots**: anything standing on the rim books a spot with `fxRX(id, pref, width, g)` so it never overlaps charms. Arena scenery and the Volcano draw behind without booking.
 - **Defeat length** (v1.107): Jar cleared waits until every beaten boss scene's `s.dnt` passes `FXBD[rule]` in `fx.js` (default `FXBD0`=2.7 s, the arena's fade; longer for collect 5, glut and hour 3.7, twins, storm and reaper 3.3, tax 3.1, clock 3), at most 6 s. Give a boss an entry when its defeat runs longer than 2.7 s.
 - **Testing**: every boss has a card in `fxlab.html` under the Bosses filter (`b<flag>`: it plays arrival, phase 1 with its events, phase 2 and beaten on a loop). Render frames with a Playwright script that steps `frame(c,1/60)` (see `CLAUDE.md`, Making animations), then play the boss in the game with `?dev` (set the boss for the jar) and check the console.
+
+## Sounds (`boss-snd.js`, v1.199)
+
+Every boss has its own set, drawn from its character, what it does and where it lives. The comment above each `def('<flag>',{...})` says the idea. A set holds:
+
+- `in` arrival, `p2` phase 2 (replaces the shared warning and boom), `end` defeat, `id` its voice now and then (every `it` seconds), `am` its setting now and then (every `at` seconds), `rm` the room it echoes in, and its own actions.
+- `w(s,R,p,dt)` watches the scene state `s` and plays with `p('name')`. `R` remembers per jar: `e` just became true, `k` a countdown was wound up, `d` a clock restarted, `n` a value changed, `o` once a jar, `g` at most every so many seconds. `ev` ties an engine event to a sound.
+
+Rules:
+
+- The setting is single quiet sounds, never a loop or a pulse, so a boss song can play over it and The Maestro's beat stays clear. The Kraken has no voice.
+- Where the engine has a shared sound for something a boss does, it asks `bsOn(fx,'<flag>')` first. Contract minions are not the boss and keep the shared sounds. Under the Orchard Queen her pair plays at half volume with no setting of its own.
+- `BSV` holds a measured level for each sound and `VT` one for each pick of a sound that chooses between two or three. A new or changed sound needs measuring: render it in an `OfflineAudioContext`, and judge it above 300 Hz, because phone speakers have nothing below that. Loudness aims at about -22 dB for `in`, `p2` and `end`, -25 for actions, -31 for `id`, -38 for `am`.
+- Vibration for the big hits is in `HV`. A phase 2 buzzes 150 ms unless it says otherwise.
+- The sounds inside the 14 newer bosses' own files are kept and pass through the same rooms and levels. Seven weak ones were replaced (`angro`, `anhee`, `anooh`, `mooroar`, `nglaugh`, `whsong`, `whend`).
 
 ## Boss layer cache (v1.143, off since v1.144.4)
 

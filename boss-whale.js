@@ -339,7 +339,7 @@ FXS.B_whale={
   const song=l.song!=null&&!dead;if(song){if(!s.sgOn){s.sgOn=1;s.ring=SONG_T-.3;}}else s.sgOn=0;s.sng=song||s.ring>0&&!dead;
   if(s.ring>0){s.ring-=dt;s.rt-=dt;if(s.rt<=0&&s.mo){s.rt=.38;s.rg.push({t:0,x:s.mo[0],y:s.mo[1],b:p2?1:0});}}
   for(const r of s.rg)r.t+=dt;s.rg=s.rg.filter(r=>r.t<1.5);
-  if(p2&&!s.h2&&!dead){s.h2=1;F.say(s,SAY.p2,'#a8fff0',26,2.4,1);s.ring=2;snd('whsong');if(!RMO)A.shakeJar(4,.35);}
+  if(p2&&!s.h2&&!dead){s.h2=1;F.say(s,SAY.p2,'#a8fff0',26,2.4,1);s.ring=2;if(!RMO)A.shakeJar(4,.35);}
   /* beaten: one low song, its eye closes, it sinks; the island breaks up and falls into the cloud. It dies where it swims if you can see it, else it surfaces in the middle first */
   if(dead){const d=s.dnt;if(!s.d0){s.d0=1;const sd=s.P.find(q=>q.k==='side'&&Math.abs(q.X)<58&&q.Y<BY+20);s.dp=sd?{X:sd.X,Y:sd.Y,F:sd.F,rise:0,TX:WXO*sd.F}:{X:WXO,Y:BY,F:1,rise:.5,TX:WXO};s.dgo=s.P.filter(q=>q.k!=='side').map(q=>Object.assign({},q));}
    const D=s.dp,d2=d-D.rise,sk=d2<0?RN(62*(1-sm(d/D.rise))):d2<.9?0:RN(70*Math.pow(sm((d2-.9)/2.8),1.3));
