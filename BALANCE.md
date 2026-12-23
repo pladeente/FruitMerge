@@ -292,6 +292,49 @@ Depths cleared, wins in brackets. The difference is paired by seed, with its 95%
 - **Nerfs too small:** Abacus still wins more than the Rare target (15 to 25%), Treasure Hunter more than the Fusion target (25 to 40%).
 - **Next (its own window):** a second pass on the nine, a look at why Hat Trick fell, and a stronger nerf for the two. The bends change how the items play, so the user's own play counts too.
 
+## One jar at a time: why the item buffs did not show (24 Dec, v1.201)
+
+`tools/bot/jar.js`: one jar, 60 shared seeds (40 for the lower table), the item with the Orchard item it needs, against the same Orchard without it. Score at depth 3, with its 95% margin. It repeats exactly, so it sees what whole runs cannot. It says nothing about builds.
+
+| Item | Without | Old rule | New rule | New against without | Fires a jar |
+|---|---|---|---|---|---|
+| Hat Trick | 206 | 204 | 189 | **-17 ±8** | 1.8 |
+| Séance | 204 | 206 | 205 | +1 ±5 | 0.17 |
+| Kintsugi | 206 | 206 | 208 | +2 ±3 | 0.13 |
+| Triple Yolk | 213 | 214 | 216 | +3 ±5 | 0.5 |
+| Mimic | 308 | 318 | 331 | **+22 ±19** | 1.4 |
+| The Splice (Ghost, Chameleon) | 301 | 287 | 231 | **-70 ±18** | every variant |
+| Zen Garden | 206 | 211 | 222 | **+15 ±13** | 1.0 boulder |
+| Old Henhouse | 206 | 219 | 219 | **+13 ±9** | 0.95 second pull |
+
+| The Splice, one source | Without | New against without |
+|---|---|---|
+| Ghost only | 203 | -7 ±8 |
+| Chameleon only | 312 | **-62 ±29** |
+| Balloon only | 201 | +5 ±12 |
+| Double Yolk only | 211 | +3 ±8 |
+| Citrus Blast (Fireworks, Citrus Grove held) | 256 | **+434 ±42** |
+
+- **Hat Trick costs points.** Three fruit become one in one merge. Four fruit in three merges is what two sizes up normally takes, so each Hat Trick skips merges that would have scored, 1.7 fewer a jar. The buff made it fire more, so it lost more.
+- **The Splice costs points through the Chameleon.** The best variant becomes a Bramble Lizard, whose thorn pops 1.75 of your own fruit a jar for nothing.
+- **Séance and Kintsugi almost never fire** (once in 6 to 8 jars): a Ghost nearly always meets its size on the way down, and Glass only shatters under a bigger falling fruit.
+- **Citrus Blast is strong.** It read 0.00 in whole runs because it brings no Boom fruit of its own and the run started without any.
+
+### Second pass, proposed 24 Dec (waiting on the user's go, nothing built)
+
+| Item | Change |
+|---|---|
+| Hat Trick | The merge happens twice: the three make the size between first, then the next one up. Both score and both count as merges |
+| The Splice | A double plays the variant it was first, then the other. A Chameleon stays a Chameleon until it merges, its thorn comes after |
+| Séance | Every Ghost sinks to the floor, past its own size too, then pulls the nearest fruit of its size: two sizes up. From 1 in 6 jars to every Ghost |
+| Kintsugi | Glass shatters under any fruit that lands on it, not only a bigger one |
+| Triple Yolk | When no fruit of its size is left, it takes the nearest one a size smaller, so the chain goes on |
+| Old Henhouse | Pulls until none of its size are left (Triple Yolk's rule today), not twice |
+| Zen Garden | A boulder swallows every rock it touches: a size up and 3 more rocks counted each time |
+| Mimic, Citrus Blast | Leave them: both work |
+| Abacus | +0.2 Mult a seed level (now 0.35). A guess from two points: about 20 to 25% wins |
+| Treasure Hunter | +0.5 Mult a gold fruit (now 1). 1.5 to 1 only took off 3 points, so the gold itself may be the strength: test before trusting it |
+
 ## Boss placement (night of 23 to 24 Dec, v1.197, seeded)
 
 **How hard each boss is, at a glance (start here; v1.200 depths).** The number is the share of jars the bot loses, mean of depths 1 to 7. ↑ = harder for a person than the bot says (it hides things or rushes you), ↓ = easier for a person (the bot does not plan around it).

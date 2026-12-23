@@ -2,35 +2,58 @@
 const {chromium}=require('playwright');const fs=require('fs');
 const [,,SF,RUNS='30',WK='4',OUT='res.json']=process.argv;const setups=JSON.parse(fs.readFileSync(SF,'utf8'));
 const jobs=[];for(const s of setups)for(let i=0;i<+RUNS;i++)jobs.push(s.seeded?{...s,seed:'bot'+(i+(s.from||0))}:s); /* seeded:1 (23 Dec, the user's idea): run i of every setup uses the same seed, so all setups get the same shops, crates, bosses and fruit order. from: the first seed */
+let KN={};try{const d=JSON.parse(fs.readFileSync(require('path').join(__dirname,'res-2026-12-23-items.json'),'utf8'));for(const k in d){const a=(Array.isArray(d[k])?d[k]:[]).filter(Array.isArray);if(a.length>19)KN[k.replace(/^T:/,'')]=a.reduce((x,r)=>x+r[0],0)/a.length;}}catch(e){}
 const res={};let done=0;const t0=Date.now();
 function inPage(){
  cancelAnimationFrame(G.raf);window.requestAnimationFrame=()=>0;window.snd=()=>{};for(const k in LOCK)PF.d.unlocked[k]=1;PF.save=()=>{};window.cloudPush=()=>{};RG.bmOff=1; /* v1.182: no boss memory, so the numbers stay comparable */
- window.botRun=async function(S){
+ /* skill (24 Dec, the user): 1 simple = a new player (aims loosely, misses pairs, buys on a whim, no tools), 2 average = the bot of every result before 24 Dec, 3 great = plans each drop (pairs, chains, the next fruit, the pile's height), swaps its weakest charm, rerolls, picks the best of a crate */
+ window.botRun=async function(S){const MR=Math.random,PN=performance.now;let CK=1e6;if(S.seed){Math.random=mb32(sdH('mr'+S.seed));performance.now=()=>CK;} /* 24 Dec: a seeded run repeats exactly. The dice and the jar's zoom ran on their own before */
+  const up=()=>{CK+=16;G.g.update(.016);};try{return await botGo(S,up);}finally{Math.random=MR;performance.now=PN;}};
+ const botGo=async function(S,up){const SK=S.skill||2,rn=mb32(sdH('skill'+(S.seed||Math.random()))),keep=new Set(S.start||[]);
   const q=s=>document.querySelector('#ui '+s),clk=e=>{if(e){e.click();return 1}return 0},bt=a=>q('button[data-a="'+a+'"]:not([disabled])');
   const R=RG.new(S.jar||'classic',S.stake||1,S.seed);rgStart(R);
   for(const id of S.start||[]){if(TL[id])R.tl.push({id,c:0});else if(CH[id].o)R.or.push({id});else RG.chAdd(R,{id});} /* 22 Dec: Orchard items go in the Orchard, before that they took a charm slot */
   const noPet=!!S.noPet,ban=new Set(S.ban||[]),brP=S.br||'',brs=T=>brP?[...T.br].sort((x,y)=>(y.id===brP)-(x.id===brP)):T.br; /* br: a pet branch to learn first (the pet review, 16 Dec) */
   // value of a charm: mean score of merges of sizes 0..6 with combo 0..2, n=14
+  const kn=id=>SK>2&&window.KN&&KN[id]?Math.max(0,KN[id]-5.2)*.14:0; /* great: knows which items did well in the sweep of 23 Dec (their mean depth) */
   const val=Rr=>{let t=0;for(let l=0;l<7;l++)for(let cb=0;cb<3;cb++){const s=RG.score(Rr,(l+1)*(l+2)/2*3,{l,combo:cb,n:14,jd:8,dl:16,jm:6,mis:{n:0}});t+=s.p*s.m;}return t;};
   const learn=()=>{for(const o of R.ch){if(!PLK[o.id])continue;let g=0;while(RG.pp(o)>0&&g++<20){const T=PTR[RG.tk(o)];let ok=0;for(const b of brs(T)){for(let j=1;j<=b.nd.length;j++){const id=b.id+j;if(RG.skl(o,id))continue;if(RG.learn(R,o,id)){ok=1;}break;}if(ok)break;}if(!ok)break;}}
    for(const t of R.tl){if(!TLT[t.id])continue;let g=0;while(RG.pp(t)>0&&g++<20){const T=PTR[t.id];if(!T)break;let ok=0;for(const b of T.br){for(let j=1;j<=b.nd.length;j++){const id=b.id+j;if(RG.skl(t,id))continue;if(RG.learn(R,t,id))ok=1;break;}if(ok)break;}if(!ok)break;}}};
-  const shop=()=>{let g=0;while(g++<12){learn();const S2=R.shop;if(!S2)break;let best=null,bv=0;const base=val(R);
+  const whim=()=>{learn();for(let n=1+Math.floor(rn()*3);n>0;n--){const S2=R.shop;if(!S2)break;const o=[];(S2.ch||[]).forEach((id,i)=>{if(id&&!ban.has(id)&&!(noPet&&PLK[id])&&RG.pr(R,'ch',i)<=R.coins)o.push(['rbuy',i]);});(S2.or||[]).forEach((id,i)=>{if(id&&!ban.has(id)&&RG.pr(R,'or',i)<=R.coins)o.push(['robuy',i]);});const p=o[Math.floor(rn()*o.length)],b=p&&q(`button[data-a="${p[0]}"][data-i="${p[1]}"]:not([disabled])`);if(!b)break;b.click();}clk(bt('rhub'));}; /* simple: 1 to 3 random things it can pay for */
+  const wth=id=>{const C=JSON.parse(JSON.stringify(R));if(CH[id]&&!CH[id].o)RG.chAdd(C,{id});return val(C);};
+  const swap=()=>{const S2=R.shop;if(!S2||!RG.slots||R.ch.length<RG.slots(R))return 0;const base=val(R);let b=null,bv=.15;
+   (S2.ch||[]).forEach((id,i)=>{if(!id||ban.has(id)||noPet&&PLK[id]||R.ch.some(c=>c.id===id))return;const p=RG.pr(R,'ch',i);R.ch.forEach((c,j)=>{if(keep.has(c.id)||PLK[c.id]||CH[c.id].fu||c.et||R.coins+Math.floor(CH[c.id].c/2)<p)return;const C=JSON.parse(JSON.stringify(R));C.ch.splice(j,1);RG.chAdd(C,{id});const v=val(C)/base-1+kn(id)-kn(c.id);if(v>bv){bv=v;b=[i,j];}});});
+   if(!b)return 0;RG.sell(R,b[1]);const e=q(`button[data-a="rbuy"][data-i="${b[0]}"]`);if(e){e.disabled=false;e.click();}return 1;}; /* great: sells the charm that adds least for one that adds 15% more */
+  const shop=()=>{if(SK===1)return whim();let g=0,rl=0;while(g++<(SK>2?24:12)){learn();if(SK>2&&swap())continue;const S2=R.shop;if(!S2)break;let best=null,bv=0;const base=val(R);
     (S2.ch||[]).forEach((id,i)=>{if(!id||ban.has(id))return;if(noPet&&PLK[id])return;const p=RG.pr(R,'ch',i);if(p>R.coins)return;if(RG.slots&&R.ch.length>=RG.slots(R)&&!(CH[id].st&&R.ch.some(c=>c.id===id)))return;
-     const C=JSON.parse(JSON.stringify(R));RG.chAdd(C,{id});let v=val(C)/base-1;if(PLK[id])v+=.12;if(CH[id].x)v*=1.3;v=v/Math.max(1,p)*5;if(v>.03&&v>bv){bv=v;best=['rbuy',i];}});
+     const C=JSON.parse(JSON.stringify(R));RG.chAdd(C,{id});let v=val(C)/base-1;if(PLK[id])v+=.12;if(CH[id].x)v*=1.3;v+=kn(id);v=v/Math.max(1,p)*5;if(v>.03&&v>bv){bv=v;best=['rbuy',i];}});
     if(best){const b=q(`button[data-a="${best[0]}"][data-i="${best[1]}"]`);if(b&&!b.disabled){b.click();continue;}}
     let did=0;(S2.or||[]).forEach((id,i)=>{if(did||!id||ban.has(id))return;const p=RG.pr(R,'or',i);if(R.coins-p>=3){const b=q(`button[data-a="robuy"][data-i="${i}"]`);if(b&&!b.disabled){b.click();did=1;}}});if(did)continue;
     for(const b of document.querySelectorAll('#ui button[data-a="rup"]:not([disabled])')){const p=+(b.textContent.match(/\d+/)||[99])[0];if(R.coins-p>=8){b.click();did=1;break;}}if(did)continue;
     for(const b of document.querySelectorAll('#ui button[data-a="rsd"]:not([disabled])')){const p=+(b.textContent.match(/\d+/)||[99])[0];if(R.coins-p>=5){b.click();did=1;break;}}if(did)continue;
+    if(SK>2&&rl<3&&R.coins-RG.rrCost(R)>=6&&clk(bt('rroll'))){rl++;continue;}
     break;}
    clk(bt('rhub'));};
+  /* great: where the fruit would land from 49 spots, rolling off what it hits, then the worth of the merge and the chain it could start, else low, by its own size or one bigger, never on a smaller fruit or on a pair for the next fruit. Tested on single jars (24 Dec): in a jar of 27 drops good aim adds next to nothing, the shop is where runs are won */
+  const w={m:6,of:2,h:14,y:4,n1:4,up:2,nx:2,sm:1,ch:.8,nb:.5},plan=(pk,sn,cur)=>{const rd=l=>FRUIT[l][1],WX=(pk.Rw-pk.L)/G.W,F=sn.map(f=>({x:f[0]*WX,y:f[1],l:f[2],r:rd(f[2]),st:f[3]==='stone'})).sort((a,b)=>a.y-b.y),R0=rd(cur),nx=pk.nxt,H=(pk.bot-pk.line)/G.W,wl=pk.curSp==='wild',ok=f=>!f.st&&(f.l===cur||wl)&&f.l<10;let bx=.5,bv=-1e9;
+ for(let i=0;i<F.length;i++){const f=F[i];let y=f.r;for(let j=0;j<i;j++){const o=F[j],dx=Math.abs(o.x-f.x),s=o.r+f.r;if(dx<s*.98)y=Math.max(y,o.y+Math.sqrt(s*s-dx*dx));}if(f.y-y>.03)f.y=y;} /* fruit still in the air count as landed */
+ const chain=(x,y,l,used)=>{const r=rd(l);let v=(l+1)*(l+2)/2,m=null,md=.05;if(l>=10)return v;for(const f of F)if(!used.has(f)&&!f.st&&f.l===l){const d=Math.hypot(f.x-x,f.y-y)-f.r-r;if(d<md){md=d;m=f;}}if(m){used.add(m);v+=w.ch*chain((x+m.x)/2,Math.min(y,m.y),l+1,used);}else for(const f of F)if(!f.st&&f.l===l+1&&Math.hypot(f.x-x,f.y-y)-f.r-r<.05){v+=(l+1)*w.nb;break;}return v;};
+ /* falls straight, then rolls off what it lands on until it rests between two things or meets its own size */
+ const land=x=>{let X=x,Y=9,t=null;for(let k=0;k<6;k++){let y=R0,n=null;for(const f of F){if(f===t)continue;const dx=Math.abs(f.x-X),s=f.r+R0;if(dx<s-1e-6){const q=f.y+Math.sqrt(s*s-dx*dx);if(q>y&&q<=Y+1e-6){y=q;n=f;}}}Y=y;if(!n)return{x:X,y:Y,t:null};t=n;if(ok(n))return{x:X,y:Y,t:n,m:1};
+  const s=n.r+R0,sg=X>=n.x?1:-1;let a=Math.asin(Math.max(-1,Math.min(1,(X-n.x)/s)));let st=0;for(let j=0;j<24;j++){a+=sg*.07;const px=n.x+Math.sin(a)*s,py=n.y+Math.cos(a)*s;if(px<R0||px>WX-R0||py<R0){st=1;break;}let u=null;for(const f of F)if(f!==n&&Math.hypot(f.x-px,f.y-py)<f.r+R0-.002){u=f;break;}if(u){if(ok(u))return{x:px,y:py,t:u,m:1};st=1;break;}X=px;Y=py;if(Math.abs(a)>1.45)break;}if(st)return{x:X,y:Y,t:n};}return{x:X,y:Y,t};};
+ for(let c=0;c<=48;c++){const x=R0+(WX-2*R0)*c/48,q=land(x);let v;if(q.m)v=w.m+2*chain((q.x+q.t.x)/2,Math.min(q.y,q.t.y),q.t.l+1,new Set([q.t]))-Math.abs(x-q.t.x)*w.of;
+  else{v=-Math.pow((q.y+R0)/H,2)*w.h-q.y*w.y;let near=1,up=0,sm=0;for(const f of F){if(f.st)continue;const d=Math.hypot(f.x-q.x,f.y-q.y)-f.r-R0;if(f.l===cur&&d<near)near=d;if(f.l===cur+1&&d<.05)up=1;if(d<.03&&f.y<q.y&&f.l<cur)sm=Math.max(sm,cur-f.l);if(d<.03&&f.y<q.y&&f.l===nx)sm=Math.max(sm,w.nx);}v+=(near<.06?w.n1:near<.15?w.n1/3:0)+up*w.up-sm*w.sm;}
+  if(v>bv){bv=v;bx=x;}}return bx/WX;};
   const drop=()=>{const pk=G.g.peek(),cur=pk.cur,sn=G.g.snap();
    if(pk.pkO&&pk.alt){const m=l=>sn.filter(f=>f[2]===l&&f[3]!=='stone').length;G.g.draw(ctx,.3);G.g.pk(m(pk.alt[0])>m(cur)?'2':'1');return;} /* 23 Dec: Pick Your Own holds play until one is picked: the size with more of its kind in the jar. Its timer runs in draw, so one frame is drawn first */
 let bx=null,by=-1;
+   if(SK===1){let x;const m=sn.filter(f=>f[2]===cur&&f[3]!=='stone').sort((a,b)=>b[1]-a[1])[0];x=m&&rn()<.7?m[0]:rn();x+=(rn()+rn()-1)*.12;G.g.up(pk.L+Math.max(0,Math.min(1,x))*(pk.Rw-pk.L));return;}
+   if(SK>2&&pk.curSp!=='bomb'){G.g.up(pk.L+plan(pk,sn,cur)*(pk.Rw-pk.L));return;}
    if(S.aim&&pk.curSp==='bomb'&&sn.length){let bn=-1;for(let c=0;c<24;c++){const x=(c+.5)/24;let top=0;for(const f of sn){const w=FRUIT[f[2]][1],d=Math.abs(f[0]-x);if(d<w)top=Math.max(top,f[1]+w);}let n=0;for(const f of sn){const w=FRUIT[f[2]][1];if(f[2]<6&&f[3]!=='stone'&&Math.hypot(f[0]-x,f[1]-top)<w+FRUIT[cur][1]+.06)n+=1+f[2]*.3;}if(n>bn){bn=n;bx=x;}}G.g.up(pk.L+bx*(pk.Rw-pk.L));return;} /* v1.190 aim: a Boom goes where the most small fruit sit under it */for(const f of sn)if(f[2]===cur&&f[1]>by){by=f[1];bx=f[0];}
    if(bx==null){const H=new Array(12).fill(0);for(const f of sn){const c=Math.min(11,Math.max(0,Math.floor(f[0]*12)));H[c]=Math.max(H[c],f[1]+.05*(f[2]+1));}let m=1e9;for(let c=0;c<12;c++)if(H[c]<m){m=H[c];bx=(c+.5)/12;}}
    const L=pk.L,Rw=pk.Rw;G.g.up(L+bx*(Rw-L));};
   const SKIPT=new Set(['sling','moon','knife','hibachi','rewind','reach','tilt','anchor','lead','petrify','medusa','shears']),PILE=new Set(['shake','whirl','rumble','cyclone','harvest']);
-  const tools=()=>{if(!S.tools)return;const pk=G.g.peek(),sn=G.g.snap(),Wd=G.W,top=sn.reduce((m,f)=>Math.max(m,f[1]),0)*Wd,hi=top/Math.max(1,pk.bot-pk.line);
+  const tools=()=>{if(!S.tools||SK===1)return;const pk=G.g.peek(),sn=G.g.snap(),Wd=G.W,top=sn.reduce((m,f)=>Math.max(m,f[1]),0)*Wd,hi=top/Math.max(1,pk.bot-pk.line);
    for(const c of R.ch)if(CH[c.id].act&&RG.ac(c)>=CH[c.id].act)G.g.act(c.id);
    R.tl.forEach((t,i)=>{if(G.state!=='play'||SKIPT.has(t.id)||t.c<RG.need(R,t.id))return;const d=TL[t.id];
     if(PILE.has(t.id)){if(hi>.55)G.g.use(t.id,i);return;}
@@ -45,12 +68,12 @@ let bx=null,by=-1;
   let steps=0,shopK='';
   while(steps++<4000){
    if(G.over||!RUN||RUN!==R)break;
-   if(G.state==='play'){for(let k=0;k<40&&G.state==='play';k++)G.g.update(.016);if(G.state==='play'){tools();for(let k=0;k<4&&G.state==='play';k++)G.g.update(.016);}if(G.state==='play')drop();continue;}
+   if(G.state==='play'){for(let k=0;k<(SK>2&&RUN.bs&&RUN.bs[RUN.depth-1]!=='clock'?66:40)&&G.state==='play';k++)up();if(G.state==='play'){tools();for(let k=0;k<4&&G.state==='play';k++)up();}if(G.state==='play')drop();continue;}
    // screens
    if(bt('rbank')){R.won=1;break;}
    if(bt('rpt')){/* skill tree prompt: learn directly */learn();}
    const tk=[...document.querySelectorAll('#ui button[data-a="rtake"]:not([disabled])')];
-   if(tk.length){learn();const fu=tk.find(b=>R.crate&&R.crate.opts[+b.dataset.i]&&R.crate.opts[+b.dataset.i].k==='fu');let pick=fu||tk.find(b=>{const o=R.crate.opts[+b.dataset.i];return o&&!(noPet&&PLK[o.id])&&!ban.has(o.id);})||null;if(pick){pick.click();continue;}if(clk(bt('rleave')))continue;}
+   if(tk.length){learn();const fu=tk.find(b=>R.crate&&R.crate.opts[+b.dataset.i]&&R.crate.opts[+b.dataset.i].k==='fu');let pick=fu||tk.find(b=>{const o=R.crate.opts[+b.dataset.i];return o&&!(noPet&&PLK[o.id])&&!ban.has(o.id);})||null;if(SK===1)pick=tk[Math.floor(rn()*tk.length)];else if(SK>2&&!fu){let bv=0;for(const b of tk){const o=R.crate.opts[+b.dataset.i];if(!o||!CH[o.id]||CH[o.id].o||ban.has(o.id)||noPet&&PLK[o.id]||R.ch.length>=RG.slots(R))continue;const v=wth(o.id)*(1+kn(o.id));if(v>bv){bv=v;pick=b;}}}if(pick){pick.click();continue;}if(clk(bt('rleave')))continue;}
    if(clk(bt('rcr')))continue;
    const key=R.depth+'.'+R.jar;
    if(R.at==='shop'&&q('button[data-a="rhub"]')){if(shopK!==key){shopK=key;shop();}else clk(bt('rhub'));continue;}
@@ -70,7 +93,7 @@ let bx=null,by=-1;
 }
 (async()=>{const b=await chromium.launch();
  const worker=async w=>{const c=await b.newContext({viewport:{width:412,height:915},serviceWorkers:'block'});let p=null;
-  const fresh=async()=>{if(p)await p.close();p=await c.newPage();p.on('pageerror',e=>{(res._err=res._err||[]).push(e.message.slice(0,200));});for(let i=0;i<4;i++){try{await p.goto('http://localhost:'+(process.env.PORT||8123)+'/',{waitUntil:'domcontentloaded'});break}catch(e){}}await p.waitForTimeout(2000);await p.evaluate(inPage);if(process.env.PRE)await p.evaluate(process.env.PRE);};
+  const fresh=async()=>{if(p)await p.close();p=await c.newPage();p.on('pageerror',e=>{(res._err=res._err||[]).push(e.message.slice(0,200));});for(let i=0;i<4;i++){try{await p.goto('http://localhost:'+(process.env.PORT||8123)+'/',{waitUntil:'domcontentloaded'});break}catch(e){}}await p.waitForTimeout(2000);await p.evaluate(inPage);await p.evaluate(k=>{window.KN=k;},KN);if(process.env.PRE)await p.evaluate(process.env.PRE);};
   let n=0;while(jobs.length){const s=jobs.shift();if(n++%10===0)await fresh();let r;try{r=await p.evaluate(S=>botRun(S),s);}catch(e){r={err:String(e).slice(0,200)};await fresh();}
    const k=s.name;(res[k]=res[k]||[]).push(r);done++;if(done%10===0){fs.writeFileSync(OUT,JSON.stringify(res));process.stderr.write(`${done} done ${((Date.now()-t0)/1000).toFixed(0)}s\n`);}}
  };

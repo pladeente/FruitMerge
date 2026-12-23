@@ -21,8 +21,16 @@ Overnight sweep: `python3 tools/bot/night.py 2026-12-22T21:00` (stop time in UTC
 
 Old against new, step by step: put the same setups with `seeded:1` in one JSON file, unpack each version into its own folder (`git archive <commit> | tar -x -C <folder>`), serve each on its own port (`srv.js`), run `rbot.js` once per version with `PORT` set to it, then compare run i with run i (same seed). Both versions must have the same bosses: v1.197 added 14, so older runs do not compare with newer ones, even on the same seeds.
 
+## Three bots (24 Dec, the user) and one-jar tests
+
+`skill` in a setup picks the player. **1 simple:** a new player, aims loosely, misses pairs, buys on a whim, no tools. **2 average** (the default): the bot of every result before 24 Dec. **3 great:** plans each drop (the merge, the chain it could start, the next fruit, the height), swaps its weakest charm for a better one, rerolls, takes the best charm of a crate. Put the same setup in three times with a different `skill` and `seeded:1`: all three play the same seeds, in one run of `rbot.js`. They get the same shops, crates, bosses and fruit order, then their choices part ways. `skills.json` is the three with no start item. First check, no start item, Ripeness 1: simple 2.3 depths and 0 wins of 20, average 5.3 and 5 of 40, great 5.7 and 11 of 40. Great against average on the same 40 seeds: +0.36 ±0.72 depths, so its lead is not proven yet: it needs more seeds, and probably a better shop. All three on 20 seeds take about 4 minutes with 4 workers.
+
+Since 24 Dec a seeded run repeats exactly (the dice and the jar's zoom follow the seed), so older seeded results do not pair with new ones: measure old and new again together.
+
+`node jar.js <port> <seeds> <out.json> [sets.json]` measures what an item does to one jar (`BALANCE.md` "One jar at a time"). Use it first: it shows in minutes if an item fires at all or costs points.
+
 ## Boss placement test (`bosses.js`, 23 Dec)
 
 Which boss is how hard at which depth, on the same builds. `collect` plays whole bot runs on seeds `bot0`, `bot1`... and saves every boss jar at its start. `play` puts every boss on the same saved jars, seeded: same fruit order, curses and dice for each. `table` prints the share of jars lost. Commands and the player variants are at the top of the file. Before a long run, check that a jar with an impossible target counts as lost: the first version read every loss as a win, because `G.over` is only set after the defeat scene.
 
-The jar's zoom runs on `performance.now()`, so a jar played twice drifted a little. `bosses.js` now runs that clock on game time and repeats exactly (114 of 114 jars). `rbot.js` does not yet: put the same three lines in before the next old against new test, it makes the pairing by seed tighter. Results of the night of 23 to 24 Dec: `res-2026-12-24-bosses.json`, `{boss:{depth:[jars, lost, {reason: jars}]}}`, table in `BALANCE.md` "Boss placement".
+The jar's zoom runs on `performance.now()`, so a jar played twice drifted a little. `bosses.js` now runs that clock on game time and repeats exactly (114 of 114 jars). `rbot.js` does too since 24 Dec. Results of the night of 23 to 24 Dec: `res-2026-12-24-bosses.json`, `{boss:{depth:[jars, lost, {reason: jars}]}}`, table in `BALANCE.md` "Boss placement".
