@@ -604,6 +604,7 @@ if(typeof SFX!=='undefined')Object.assign(SFX,{pnreach(){noise(.34,{vol:.055,typ
  pnmatch(){[523,659,784,1047].forEach((f,i)=>tone(f,.26,{type:'triangle',vol:.075,at:i*.055}));},
  pnwash(){noise(1.1,{vol:.1,type:'lowpass',f:2200,f2:240,q:1.5});[660,587,494,392,294].forEach((f,i)=>tone(f,.3,{type:'triangle',vol:.06,at:i*.13,slide:.86}));}});
 if(typeof HAP!=='undefined')Object.assign(HAP,{pndab:10,pnstripe:[15,30,40],pnmud:[20,30,20]});
+if(typeof FXS!=='undefined'&&FXS.B_queen&&FXS.B_queen.EVS)FXS.B_queen.EVS.push('pdab','pstripe'); /* the Orchard Queen turns to look when her painter acts */
 if(typeof OVY!=='undefined')OVY.paint=83; /* the map row the game over picture starts at */
 const NBM=(()=>{const C={},mem=(k,f)=>C[k]||(C[k]=f());
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);return c;};
