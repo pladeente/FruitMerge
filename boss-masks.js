@@ -204,7 +204,7 @@ FXS.B_masks={
    R(f,i,er+1,GD[1]);R(f,i,er+2,(i&1)?GD[2]:GD[3]);if((i&1)===0)R(f,i,er+3,GD[3]);
    if(loc===-9)for(let d=1;d<=6;d++)for(let k=-1;k<=1;k++)R(f,i+k,er+d,d===6&&k?GD[4]:k<0?GD[1]:k>0?GD[3]:GD[2]);}
   /* the crest over the stage: a gold oval with the two masks */
-  {const cy=vr+5,ow=8,oh=6; /* low on the valance, clear of the status line under the HUD */for(let j=-oh;j<=oh;j++)for(let i=-ow;i<=ow;i++){const e=(i/ow)**2+(j/oh)**2;if(e>1.05)continue;R(f,ci+i,cy-oh+j,e>.72?(j<0&&i<2?GD[1]:GD[3]):(j<-2?GD[2]:GD[3]));}
+  {const cy=Math.max(vr-1,Math.min(vr+5,fR-50)),ow=8,oh=6; /* low on the valance, clear of the status line under the HUD */for(let j=-oh;j<=oh;j++)for(let i=-ow;i<=ow;i++){const e=(i/ow)**2+(j/oh)**2;if(e>1.05)continue;R(f,ci+i,cy-oh+j,e>.72?(j<0&&i<2?GD[1]:GD[3]):(j<-2?GD[2]:GD[3]));}
    for(const[k,ox,oy]of[['t',2,-2],['c',-3,-1]])MINI[k].forEach((r,j)=>{for(let i=0;i<5;i++){const ch=r[i];R(f,ci+ox+i-2,cy-oh+oy+j,ch==='.'?(k==='c'?'#6d1424':'#1a3576'):ch==='k'?OK:(j===0&&i<3?MC[ch.toUpperCase()]:MC[ch]));}});}
   return this._t={k:Y.k,Y,bk,fr,d1,d2,mc};},
  /* a spotlight: a cone from the flies down to a pool round the feet, flat light with a dithered edge, cached per colour */
@@ -310,10 +310,10 @@ FXS.B_masks={
   /* phase 2: a blackout, not the curtain. The lights snap off over the jar mid-drop and come up on the other game; a follow spot keeps the falling fruit in view */
   let rf=null;
   if(s.tc&&s.tc.ph>1){const tc=s.tc,[a,b,d]=tc.d,tt=tc.t,lv=tt<a?Math.ceil(tt/a*4):tt<a+b?4:Math.ceil((1-(tt-a-b)/d)*4);
-   if(lv>0){const B=F.bo(g);c.imageSmoothingEnabled=false;c.drawImage(B.c[lv-1],B.x,B.y);if(lv>=4){c.fillStyle='#0c0612';c.fillRect(g.L-5,B.y,g.R-g.L+10,g.bot-B.y+5);}if(lv>=4){const m=PQ[tc.to?'t':'c'];F.pcv=F.pcv||{};fxBlobI(c,Y.cx,B.y+Math.round(B.h*.5)*Q,Q,m,F.pcv);}
+   if(lv>0){const B=F.bo(g);c.imageSmoothingEnabled=false;c.save();c.beginPath();c.rect(g.L,B.y,g.R-g.L,g.bot-B.y);c.clip();c.drawImage(B.c[lv-1],B.x,B.y);c.restore();if(lv>=4){c.fillStyle='#0c0612';c.fillRect(g.L,B.y,g.R-g.L,g.bot-B.y);}if(lv>=4){const m=PQ[tc.to?'t':'c'];F.pcv=F.pcv||{};fxBlobI(c,Y.cx,B.y+Math.round(B.h*.5)*Q,Q,m,F.pcv);}
     rf=(s.l&&s.l.df)||[];for(const o of rf){const ci=Math.round((o.f.x-B.x)/Q),cj=Math.round((o.f.y-B.y)/Q),rc=Math.ceil(o.r/Q);
      for(let j=-rc-2;j<=rc+2;j++)for(let i=-rc-2;i<=rc+2;i++){const dd=Math.hypot(i,j);if(dd<=rc+.9||(dd<=rc+1.9&&BY(ci+i,cj+j)<8)){c.fillStyle=dd<=rc+.9?'#fff1c8':'#d8b878';c.fillRect(B.x+(ci+i)*Q,B.y+(cj+j)*Q,Q,Q);}}}}}
-  else if(s.tc){const tc=s.tc,[a,b,d]=tc.d,tt=tc.t,e=tt<a?sm(tt/a):tt<a+b?1:1-sm((tt-a-b)/d),J=F.jc(g),L=g.L+Q,R0=g.R-Q,hw=Math.round((Y.cx-L)/Q),cl0=Math.round(hw*e);
+  else if(s.tc){const tc=s.tc,[a,b,d]=tc.d,tt=tc.t,e=tt<a?sm(tt/a):tt<a+b?1:1-sm((tt-a-b)/d),J=F.jc(g),L=g.L,R0=g.R,hw=Math.round((Y.cx-L)/Q),cl0=Math.round(hw*e);
    if(cl0>0){c.save();c.beginPath();c.rect(L,J.y,R0-L,J.h*Q);c.clip();c.imageSmoothingEnabled=false;c.drawImage(J.l,L+(cl0-J.w)*Q,J.y);c.drawImage(J.r,R0-cl0*Q,J.y);
     if(e>=1){const m=PQ[tc.to?'t':'c'];F.pcv=F.pcv||{};fxBlobI(c,Y.cx,J.y+Math.round(J.h*.42)*Q,Q,m,F.pcv);}c.restore();}}
   /* the plaque on the rim: whose game the next drop goes to. It turns edge-on for a moment when that changes */
@@ -352,7 +352,7 @@ const C={house:['#0b0414','#120620','#160826','#1c0b30','#250f39','#2c1242','#34
  glint:'#ffffff',leaf:['#51cf66','#2f9e44','#1d6a2c'],iron:['#7a6a8a','#54476a','#3a2f4c']};
 const sp=sprs();
 /* ---- the back of the house: cornice, boxes with drapes and a dark audience, the chandelier ---- */
-const BOX=[4,20,36,60,76,92],SP=[[47,142],[77,142]];
+const BOX=[4,20,36,60,76,92],SP=[[50,142],[74,142]];
 function boxes(G){for(let x=0;x<W;x++){const hz=mT(x);
   /* the cornice: gold mouldings with dentils, then a frieze of velvet */
   px(G,x,0,C.gold[3]);px(G,x,1,C.gold[1]);px(G,x,2,x%3===0?C.gold[4]:C.gold[2]);px(G,x,3,C.gold[3]);for(let y=4;y<6;y++)px(G,x,y,(x+y)%4===0?C.velvet[5]:C.velvet[6]);px(G,x,6,C.gold[2]);px(G,x,7,C.gold[4]);
@@ -408,9 +408,10 @@ function world(){const G=cg();
  wall(G,2,[C.gold[1],C.gold[2],C.gold[3],C.gold[4],'#3a220a'],{st:'block',moss:[C.velvet[2],C.velvet[4]]});
  wall(G,4,C.wood,{st:'plank',moss:[C.gold[2],C.gold[3]]});
  /* the spot pools on the stage: lighter boards in a dithered ellipse under each player */
+ const lit=(x,y,col)=>{const k=y*W+x,o=G.o[k];px(G,x,y,col);G.o[k]=o;}; /* light on the boards: it stays ground, so it never draws over the players */
  for(const[cx,cy]of SP){const y0=zt(5,cx)+1;for(let y=y0;y<=cy+5;y++){const pool=y>cy-4,hw=pool?18:4+(y-y0)/(cy-4-y0)*12;for(let x=Math.floor(cx-hw);x<=cx+hw;x++){if(zz(x,y)!==5)continue;const g=gt(G,x,y),line=g===C.board[4];
-   if(pool){const u=(x+.5-cx)/18,v=(y+.5-cy)/(y<cy?4:5.5),d=u*u+v*v;if(d>1)continue;const q=1-d;if(q*1.5>by(x,y))px(G,x,y,line?C.board[1]:q>.6?C.spot[0]:q>.3?C.spot[1]:C.spot[2]);}
-   else{const e=1-Math.abs(x+.5-cx)/hw;if(e*.7>by(x,y))px(G,x,y,line?C.board[2]:C.spot[2]);}}}}
+   if(pool){const u=(x+.5-cx)/18,v=(y+.5-cy)/(y<cy?4:5.5),d=u*u+v*v;if(d>1)continue;const q=1-d;if(q*1.5>by(x,y))lit(x,y,line?C.board[1]:q>.6?C.spot[0]:q>.3?C.spot[1]:C.spot[2]);}
+   else{const e=1-Math.abs(x+.5-cx)/hw;if(e*.7>by(x,y))lit(x,y,line?C.board[2]:C.spot[2]);}}}}
  /* the aisle runner: red carpet with gold edges */
  lane(G,{p:[C.velvet[1],C.velvet[2],C.velvet[3],C.velvet[5],C.velvet[6]],f:C.velvet,st:'none',stp:[C.velvet[1],C.velvet[2],C.velvet[3],C.velvet[4],C.velvet[6]]});
  for(let y=26;y<H;y++)for(let x=0;x<W;x++){const z=zz(x,y);if(z!==1&&z!==3&&z!==5)continue;const d=mpd(x,y);if(d>1.75&&d<=2.15)px(G,x,y,(x+y)%3===0?C.gold[1]:C.gold[2]);}
@@ -431,7 +432,7 @@ const sign=signs({post:C.wood,board:C.wood,cloth:C.velvet,
  orn:G=>{px(G,13,1,C.gold[1]);px(G,14,1,C.gold[0]);px(G,15,2,C.gold[2]);},
  born:G=>{px(G,15,2,C.red[1]);px(G,16,2,C.red[0]);px(G,17,3,C.blue[1]);px(G,16,3,C.blue[0]);}});
 /* ---- Comedy and Tragedy, drawn from their jar sprites: one cached image a pose and gaze ---- */
-const PC={},CX=73,FY=142,ST={c:12,t:-12},PW=44,PH=54,OX=22,OY=51;
+const PC={},CX=62,FY=142,ST={c:12,t:-12},PW=44,PH=54,OX=22,OY=51;
 function pose(k,pn,g){const q=k+pn+g;if(PC[q])return PC[q];const m=TMK.body(k,pn,null),c=document.createElement('canvas');c.width=PW;c.height=PH;const x=c.getContext('2d');
  fxBlobI(x,OX,OY,1,m,{});x.fillStyle=C.glint;for(const[i,j]of TMK.eyes(k,pn,g,null))x.fillRect(OX+i,OY+j,1,1);return PC[q]={cv:c,hx:m.hx,hy:m.hy,mk:m.mk};}
 const SPK=['.a.','aba','.a.'],PET=['ab','b.'];
