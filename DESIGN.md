@@ -1518,3 +1518,34 @@ Idea to keep (the user, 16 Dec): charms that give usables, new or by changing ol
 
 Until v1.181 a Chameleon shifted between one size smaller, its size and one bigger every 0.2 s while it fell and kept the size it first touched with. As a player item it only made the game harder, so it now belongs to a boss: for example a chameleon boss whose rule makes some of your drops (every 4th, every 3rd in phase 2) shift like that, or your held fruit shift until you drop it. The code is kept in `vTick` (`engine.js`): give the fruit `shf=1`, `cb` (its base size) and `ct` (the time it starts), and clear `shf` when it lands. Not built: options first, like every boss.
 
+
+## Awards for the 14 new bosses (draft 23 Dec, waiting on the user's pick, nothing built)
+
+Counting rules proposed: only the boss jar at the end of a depth (no mini bosses, no Orchard Queen pair), never with White Flag. The numbers are guesses until the bot measures them. All but Rogues' Gallery need a new counter in `engine.js` or the profile. Names and titles checked against `rogue.js`: all free.
+
+| Boss | Award | What you do | Title | Tier | Opens |
+|---|---|---|---|---|---|
+| Mooleywonk | Swim Between the Flags | Beat him without dropping a fruit while he swims (2 swims or more) | River Rat | Rare | |
+| Kraken | Shape Up | Merge 3 shifting fruit with the first fruit they touch, in one jar | Sea Legs | Rare | frame Kraken's Grip |
+| Sky Whale | Rainmaker | Burst 3 Clouds with one merge and still beat it | Rainmaker | Rare | |
+| Portrait | Keep It Clean | Beat her without merging two different paints (4 painted fruit or more) | Colour Theorist | Rare | |
+| Bleak Night | Chin Up | Give 3 fruit their faces back in one jar and beat it | Ray of Sunshine | Rare | |
+| Helix | Weed Killer | Tear 5 held fruit free in one jar and beat her | Weed Killer | Rare | |
+| Lodestone | Pinned Down | Make 2 merges during one Slam | Magnetic Personality | Epic | |
+| Masks | Double Act | Beat them with each jar scoring at least 40% of your points | Two-Faced | Epic | |
+| Negative | By a Feather | Beat it when it has 90% or more of the target | Paparazzo | Epic | |
+| Weaver | Dead Weight | Snap 4 strands by weight in one jar and beat her | Silk Cutter | Epic | |
+| Grandmaster | Gambit | Take back 6 Black fruit in one jar and beat him | Gambiteer | Epic | |
+| Anansi | Tall Tale | Make the Pineapple (8) after he raises his price, and beat him | Storyteller | Epic | frame Anansi's Web |
+| Maestro | On the Beat | 12 taps on the beat in a row | First Chair | Epic | |
+| Slime Mould | Clean Hands | Beat it with 3 merges or fewer inside the slime | Stump Grinder | Epic | |
+| Slime Mould | Not a Crumb | Beat it with no merge inside the slime (10 merges or more) | Slime Proof | Legendary | |
+| Kraken | All Hands on Deck | Beat it with every shifting fruit (5 or more) merging with the first fruit it touches | Kraken Tamer | Legendary | skin Low Tide |
+| Negative | Camera Shy | Beat it before its second turn | Camera Shy | Legendary | |
+| Mooleywonk | The One That Got Away | Beat him in 12 drops or more without losing a fruit | Myth Buster | Legendary | |
+| Maestro | Perfect Pitch | Beat him with every tap on the beat (12 or more) | Virtuoso | Legendary | picture Metronome |
+| Grandmaster | Shutout | Beat him before he scores a single point | Checkmate | Legendary | |
+| Sky Whale | Silver Lining | Beat it without bursting a Cloud (4 blown or more) | Cloud Walker | Legendary | |
+| Helix | Root Rot | Beat her without her bar ever passing 25% | Evergreen | Legendary | frame Overgrowth |
+| Set | Sudden Death | Beat The Negative, The Grandmaster and Helix on Ripeness 8 (over all runs) | Cold Blooded | Legendary | frame Victory Laurel |
+| Set | Rogues' Gallery | Beat every boss, finals included (past wins count, `boss.<id>.win`) | Most Wanted | Legendary | skin Rogues' Gallery |
