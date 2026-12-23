@@ -9576,3 +9576,17 @@ knkwkwwkwkDk
 krrrrrrrrwwk
 kRRRRRRRRssk
 .kkkkkkkkkk.`});
+/* The Kraken: the bulb of its mantle, heavy brows over two yellow slit eyes, eight arms */
+Object.assign(PXD,{kraken:`
+...kkkkkk...
+..kPwPPPPk..
+.kPwPPPPPVk.
+.kPPPPPPPVk.
+kPkkkPPkkkPk
+kVyyykkyyyVk
+kVykkVVkkyVk
+kVVyyVVyyVVk
+.kVVPVVPVVk.
+kVkPkVVkPkVk
+kPkPkPPkPkPk
+kk.kkkkkk.kk`});

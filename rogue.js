@@ -472,6 +472,7 @@ const BOSS={
  wilt:{n:'The Wilt',d:'Every 4 drops your biggest fruit shrinks one size and is Parched for 3 drops: half as heavy and it cannot merge.',d2:'It shrinks every 3 drops.',min:3},
  dark:{n:'The Blackout',d:'The lights go out. They come back on for a moment every 3 to 5 drops. You can still see the fruit you drop.',d2:'They come on every 4 to 6 drops, for less time.',min:3},
  collect:{n:'The Collector',d:'The jar only clears once you have also made a Pear (7).',d2:'If you have not made it yet, it must now be a Pineapple (8).',nb:'With Bite Size or Snack Pack it asks for one size smaller.',min:3}, /* nb = a note for the Almanac only. In a run the text comes from RG.bt */
+ kraken:{n:'The Kraken',d:'Every 4th fruit shifts as it falls, between one size smaller and one size bigger. It keeps the size it has when it first touches a fruit or the floor.',d2:'Every 3rd fruit shifts, and it starts in your hand.',min:3},
  slick:{n:'The Slick',d:'Every fruit is Slippery: it slides with almost no grip. Every 5 drops it spits tar on a fruit near the top: a Tarred fruit can\'t merge for 3 drops.',d2:'It spits every 3 drops, and the jar shakes every 6 drops.',min:4},
  lodes:{n:'The Lodestone',d:'Every 4 drops he plays the next of 3 magnet tricks. Clump: 4 different fruit drag together and can\'t merge. Flip: 4 fruit of one kind shove everything near them away. Slam: every fruit is pinned and can\'t merge for 2 drops.',d2:'A trick every 3 drops, stronger, on 6 fruit. A Slam holds for 3 drops.',min:4},
  lid:{n:'The Lid',d:'The line sits lower, by 14% of the jar.',d2:'The line sits lower still, by 22% of the jar.',min:4},
@@ -809,8 +810,8 @@ const RG={
  mid(R,d=R.depth){if((R.nd?d%4!==2:d%8!==4)&&!(R.stake>=6&&RG.ed(R,d)>=5))return null;if(!R.ms[d]){const b=RG.boss(R,d),k=Object.keys(BOSS).filter(k=>!BOSS[k].fin&&k!==b&&BOSS[k].min<=RG.ed(R,d)&&k!=='hour');R.ms[d]=RG.bpick(k,RG.bmOn(R),R.id);}return R.ms[d];},
  /* the rule flags a boss switches on. The Orchard Queen runs two other bosses, picked once per depth */
  rules(R,b,d=R.depth){let r=[b];if(b==='queen'){if(R.bq[d]&&clash(R.bq[d][0],R.bq[d][1]))delete R.bq[d]; /* a pair drawn before v1.38 that is no longer allowed is drawn again */
-  if(!R.bq[d]){const k=Object.keys(BOSS).filter(k=>!BOSS[k].fin&&k!=='hour'),on=RG.bmOn(R),a=RG.bpick(k,on,R.id),c=k.filter(x=>x!==a&&!clash(a,x));R.bq[d]=[a,RG.bpick(c,on,R.id)];}r=R.bq[d];}
-  if(R.stake>=8&&BOSS[b].fin){if(R.bx[d]&&r.some(x=>clash(x,R.bx[d])))delete R.bx[d];if(!R.bx[d]){const k=Object.keys(BOSS).filter(k=>!BOSS[k].fin&&k!=='hour'&&!r.includes(k)&&!r.some(x=>clash(x,k)));R.bx[d]=RG.bpick(k,RG.bmOn(R),R.id);}r=r.concat(R.bx[d]);}return r;},
+  if(!R.bq[d]){const k=Object.keys(BOSS).filter(k=>!BOSS[k].fin&&k!=='hour'&&k!=='kraken'),on=RG.bmOn(R),a=RG.bpick(k,on,R.id),c=k.filter(x=>x!==a&&!clash(a,x));R.bq[d]=[a,RG.bpick(c,on,R.id)];}r=R.bq[d];}
+  if(R.stake>=8&&BOSS[b].fin){if(R.bx[d]&&r.some(x=>clash(x,R.bx[d])))delete R.bx[d];if(!R.bx[d]){const k=Object.keys(BOSS).filter(k=>!BOSS[k].fin&&k!=='hour'&&k!=='kraken'&&!r.includes(k)&&!r.some(x=>clash(x,k)));R.bx[d]=RG.bpick(k,RG.bmOn(R),R.id);}r=r.concat(R.bx[d]);}return r;},
  /* a boss jar's target multiplier: the boss's own q, times the biggest discount among the other rules in the jar (the Queen's pair, the Ripeness 8 extra). Without it the Queen ran The Auditor's Mult cap against a full target */
  bq:(b,rules)=>b?(BOSS[b].q||1)*Math.min(1,...rules.filter(k=>k!==b&&BOSS[k]).map(k=>BOSS[k].q||1)):1,
  /* the curses on this depth's boss jar: [drop curse, Orchard curse, Blight family] */
