@@ -16,7 +16,8 @@ Built 23 Dec from the spec (`art/bosses/README.md` section 9) with the changes t
 ## Measured
 - Difficulty: a simple bot, 50 seeded jars each at depth 3 with 4 random charms, targets at 35%. Clears: Weaver 36%, Syrup 36%, Rot 32%, Slick 32%, Swarm 42%, Storm 44%, Quarry 14%, Cold Snap 4%. No jar lost to the line. The bot does not plan round the silk.
 - Cost: scene 0.7 ms, whole frame 1.6 ms (The Slick 1.6, The Tide 1.4), update 0.6 ms, headless at 412 wide, both phases.
-- Every starting jar run to the end in both phases, no page errors.
+- Every starting jar run to the end in both phases, no page errors. Also checked: with The Vise under the Orchard Queen, a 360 px phone, a build with fusion set pieces, Thorny, Boom, Ghost, Sticky, rock and balloon fruit on silk, Shake as a cut, two matching fruit held apart on silk and merging one frame after it is cut, and her waiting (badge !) when the pile is too near the line.
+- Not checked: a real phone, sound by ear, Whirl and The Storm as cuts (same call as Shake).
 
 ## At the release
 - No version, `LOG`, `CACHE` or `CLAUDE.md` change is in this branch.
