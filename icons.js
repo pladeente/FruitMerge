@@ -9562,3 +9562,17 @@ const CRSP={
 ................................
 ................................`},
 };
+/* The Lodestone: his filings hair, the wide grin, riding the red magnet */
+Object.assign(PXD,{lodes:`
+.kk.kkkk.kk.
+kskskssksksk
+kdkdkddkdkdk
+kDDDDDDDDDDk
+kwwwDDDDwwwk
+kwwkDDDDkwwk
+koDDDDDDDDDk
+knkwkwwkwkDk
+.kDkkkkkkDk.
+krrrrrrrrwwk
+kRRRRRRRRssk
+.kkkkkkkkkk.`});
