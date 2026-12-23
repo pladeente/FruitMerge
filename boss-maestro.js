@@ -328,7 +328,7 @@ root.MAEM=M;
    When he is beaten the dancers stop, bow and fade.
    Live state (engine fxLv), B_beat:{p,ph,done,on,bp,bpm,rest,nr,wait,wm,can,win,hx,hy,hr}
      bp  the beat clock in beats (beat n falls at bp = n, bar beat = n % 4; 0 to 3 are his count-in)   bpm  the tempo now   rest  1 in a rest bar   nr  1 when the next beat is in a rest
-     wait  1 while your fruit waits for the beat, wm what its merges will count   can  1 when a tap would drop   win  how far from the beat still counts, in seconds   hx,hy,hr  the held fruit
+     qn  1 on The Orchard Queen's jar   wait  1 while your fruit waits for the beat, wm what its merges will count   can  1 when a tap would drop   win  how far from the beat still counts, in seconds   hx,hy,hr  the held fruit
    Events: mon {x,y,r} a tap on the beat; moff a tap off it; mrest a tap in a rest; mbig {x,y} a merge of size 6 or more from a drop on the beat.
    Art: every pose is a whole drawn cell map from MAE, cached and drawn with one blit at a grid-snapped spot. His place, the hands' conducting pattern and the bell's rise and sag are floats eased every frame and snapped only when drawn; poses change on the beat. */
 (function(){
@@ -365,7 +365,7 @@ FXS.B_beat={
      const u=(j-WT)/(WB-WT);let col=K.shade(['#1a2450','#243266','#30427c','#3e5490','#5068a4'],.15+u*.7,i,j,.6);
      const pn=(x<0?0:1)+Math.floor((j-WS)/10)*2;if(K.hs(pn,left?3:8)<.22&&j>WS){const sx=((i-a)%9)-4,sy=((j-WS)%10)-5;if(Math.abs(sx)+Math.abs(sy)<3.4+K.hs(i,j)*1.6)col='#0c0816';else if(Math.abs(sx)+Math.abs(sy)<5.2)col='#8aa0d0';}
      else if(K.hs(i*7,j*3)<.02)col='#e8f0ff';K.put(G,i,j,col);}});
-   if(left)K.part(G,G=>{['..aaa..','.aaaab.','aacaabb','aaaabbb','aabacbd','.bbbbd.','..bdd..'].forEach((r,j)=>{for(let q=0;q<7;q++)if(r[q]!=='.')K.put(G,mx-8+q,WS+1+j,{a:'#ffffff',b:'#dfe4f6',c:'#b4bcdc',d:'#a8b0d4'}[r[q]]);});},{ol:'#3a3a6a'});
+   if(left)K.part(G,G=>{['..aaa..','.aaaab.','aacaabb','aaaabbb','aabacbd','.bbbbd.','..bdd..'].forEach((r,j)=>{for(let q=0;q<7;q++)if(r[q]!=='.')K.put(G,mx-8+q,WS+1+j,{a:'#ffffff',b:'#dfe4f6',c:'#b4bcdc',d:'#a8b0d4'}[r[q]]);});},{ol:null});
    else K.part(G,G=>{for(const[cx,cy,w]of[[4.5,3,3],[-4.5,7,2.6],[4.5,17,2.4]])K.ell(G,mx+cx,WS+cy,w,1.2,(i,j,u,v)=>K.shade(['#2a3460','#3a4676','#4c5a8c'],.75-v*.4,i,j,.3));},{ol:null});
    /* the sill */K.part(G,G=>K.rect(G,a-1,WB,b-a+2,2,(i,j)=>j?'#5a3a18':'#9a6e34'));
    /* a cobweb in the arch's inner corner */K.part(G,G=>{const x=left?b-2:a+1,q=left?-1:1;for(const[dx,dy]of[[0,0],[1,0],[2,0],[3,0],[0,1],[0,2],[0,3],[0,4],[1,1],[2,2],[1,3],[2,0],[3,1]])K.put(G,x+dx*q,WS+1+dy,'#7a7aa0');},{ol:null});
@@ -433,9 +433,9 @@ FXS.B_beat={
   if(n==='mbig'){s.ex={mouth:'wide',eyes:'shock'};s.exT=.7;F.say(s,pick(SAY.big),{big:1.3,col:'#ffd43b'});for(let k=0;k<3;k++)s.nt.push({x:Y.x0+(k-1)*20*Q,y:Y.rim-(66-Math.abs(k-1)*6)*Q,t:0,vx:(k-1)*30,s:1,pair:k===1,c:'#ffd43b',T:1.4});}},
  /* ---- behind the jar: the ballroom and its dancers ---- */
  bg(c,g,s,t){if(!s.tx)return;const F=FXS.B_beat,Y=F.lay(g),Q=Y.Q,H=F.hall(g),dead=s.dnt!=null,dn=dead?s.dnt:0,p2=s.p2t!=null&&s.hot;c.save();c.globalAlpha=Math.ceil(s.p*4)/4;c.imageSmoothingEnabled=false;
-  NBK.draw(c,H,Y.x0,Y.rim,Q);
+  const qn=s.l.qn;if(!qn)NBK.draw(c,H,Y.x0,Y.rim,Q); /* on The Orchard Queen's jar the room is hers: only the dancers come with him */
   /* candle flames: 3 drawn shapes at 6 fps, never the same twice in a row on both */
-  for(const x of F.sc||[])for(const sx of[-4,4]){const fr=(fst(t,6)+(sx>0?1:0)+(x>0?1:0))%3,fx=Y.x0+(x+sx)*Q,fy=Y.rim-56*Q;const sh=[[[0,-1],[0,-2]],[[0,-1],[-1,-2],[0,-3]],[[0,-1],[1,-2]]][fr];
+  if(!qn)for(const x of F.sc||[])for(const sx of[-4,4]){const fr=(fst(t,6)+(sx>0?1:0)+(x>0?1:0))%3,fx=Y.x0+(x+sx)*Q,fy=Y.rim-56*Q;const sh=[[[0,-1],[0,-2]],[[0,-1],[-1,-2],[0,-3]],[[0,-1],[1,-2]]][fr];
    c.fillStyle=p2?'#ff6a3a':'#ffd43b';for(const[a,b]of sh){c.fillRect(fx+a*Q,fy+b*Q,Q,Q);}c.fillStyle='#fff6c8';c.fillRect(fx,fy-Q,Q,Q);}
   /* the waltzing ghosts, on the floor line just above the rim */
   const ga=dead?Math.max(0,1-Math.max(0,dn-1.6)/1.2):Math.min(1,s.age/2.5);if(ga>0)for(const q of s.gh){const bw=dead?sm((dn-.4)/.8):0,b=MAE.ghost({fr:Math.floor(q.a)%8,p2:p2?1:0,bow:bw>.5?1:0});
@@ -490,6 +490,7 @@ Object.assign(SFX,{betick(b,p2){if(b<0){noise(.09,{vol:.018,type:'highpass',f:52
  bescr(){noise(.13,{vol:.16,type:'bandpass',f:900,f2:4200,q:5});noise(.17,{vol:.14,type:'bandpass',f:3600,f2:700,q:5,at:.14});tone(170,.3,{type:'sawtooth',vol:.04,slide:2.4});},
  beend(){noise(.2,{vol:.14,type:'bandpass',f:3200,f2:600,q:5});[[392,0],[330,.03],[262,.06]].forEach(([f,at])=>bsw([[0,f],[1.7,f*.16]],{type:'triangle',vol:.055,at:.15+at,vib:7,vr:5}));}});
 Object.assign(HAP,{bewait:m=>m?14:[20,30,20],bescr:[30,25,45]});
+if(typeof FXS!=='undefined'&&FXS.B_queen&&FXS.B_queen.EVS)FXS.B_queen.EVS.push('moff','mrest'); /* The Orchard Queen stirs when he marks a tap down */
 if(typeof OVY!=='undefined')OVY.beat=95; /* the map row the game over picture starts at (OVY, rogue-ui.js) */
 
 /* ---- NBM, helpers for a boss drawn on its map from its own sprite parts (from the Duet branch, shared like NBK). comp puts baked parts on one canvas, shrink redraws a boss smaller cell by cell (dark cells win close votes, the outline is redrawn), mem caches ---- */
