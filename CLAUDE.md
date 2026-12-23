@@ -24,9 +24,14 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [ ] 12 map players (`art/players/NOTES.md`)
   - [ ] 31 profile pictures, 19 of them for a Ripeness 8 win with each jar, and 9 frames (`art/profile/NOTES.md`)
   - [ ] The Hardcore set: picture, frame and the new title Bare Bones (same notes; its look `tx-hbb` is in `art/profile/titles.css`)
-- [ ] **4. The rest of the Duet branch:** Dee's mechanic ideas (list first), jar backgrounds, the fruit fly mascot.
+  - [ ] Awards for the 14 new bosses (the user, 23 Dec): none has one of its own yet, each needs a title. Looks already drawn that fit one: the frames Anansi's Web (`art/profile`) and Kraken's Grip (`art/social`), the skin Low Tide (Kraken)
+- [ ] **4. The rest of the Duet branch** (`claude/awesome-heisenberg-64yxr6`, never merge it whole):
+  - [ ] The 12 older backgrounds redrawn as pixel art, same ids and awards, so no unlocks to pick (`art/backgrounds/BACKGROUNDS-NOTES.md`)
+  - [ ] The fruit fly mascot: tips at Ripeness 1 only, no name yet, ask (`art/mascot/fruit-fly-notes.md`)
+  - [ ] Dee's mechanic ideas (end of `art/bosses/README.md`): list first
+  - [ ] Boss music: the Maestro's two songs (102 and 136 bpm, `music/README.md`; the player `MAEM` is in the game) and Anansi's song. Waits on the user's files, none is in the repo
 - [ ] **5. Items** ("Items after that" in "Now").
-- [ ] **6. Social, after all the content above (the user, 23 Dec):** challenge a friend, a weekly boss, gifts and curses, emoji pop-ups, social frames (`DESIGN.md` "Step 15, social").
+- [ ] **6. Social, after all the content above (the user, 23 Dec):** challenge a friend, a weekly boss, gifts and curses, 26 emoji pop-ups and 5 social frames, both drawn (`art/social/NOTES.md` on the Duet branch) (`DESIGN.md` "Step 15, social").
 - [ ] **7. PC and Steam:** on the shelf, no rush (the user, 23 Dec). Plan: `docs/pc-steam-plan.md`.
 
 ## Now
