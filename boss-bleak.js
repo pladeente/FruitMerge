@@ -160,13 +160,15 @@ const BATC={k:'#1e1e25',d:'#2c2c35'};
 const FACE=['..lllll..','.lpppppl.','lpppppppl','lpkpppkpl','lpkpppkpl','lkpppppkl','lpkkkkkpl','.lpppppl.','..l.l.l..'];
 const FACE5=['.ppp.','pkpkp','kpppk','.kkk.'];
 const FACEC={l:'#9c9ca6',p:'#f0f0f4',k:'#3a3a44'};
+/* the seed a merge drops: a plump pip, pointed at the top, lit from the upper left, 7 x 9 */
+const SEEDG=['...k...','..kwk..','..kwk..','.kwlmk.','.kwlmk.','kwllmdk','klllmdk','klmmddk','.kkkkk.'],SEEDC={k:'#1c1c24',w:'#f4f4f8',l:'#c8c8d2',m:'#9a9aa6',d:'#6a6a76'};let SDC=null;const SEED=()=>SDC||(SDC=grid(SEEDG,SEEDC));
 function grid(rows,cols){const h=rows.length,w=rows[0].length,cv=canvas(w,h),x=cv.getContext('2d');for(let j=0;j<h;j++)for(let i=0;i<w;i++){const ch=rows[j][i];if(ch!=='.'&&cols[ch]){x.fillStyle=cols[ch];x.fillRect(i,j,1,1);}}return cv;}
 /* a fruit with its face taken: its own outline, filled smooth and blank like wax, lit as a ball from the upper left. Built from the sprite's
    shape only (no pixel of its face is kept), at the sprite's own size, then scaled 8x like SPR. Cached per size. */
 const BL={},BLC=['#26262c','#5e5e66','#8c8c94','#b2b2ba','#d0d0d6','#e8e8ec'].map(rgb);
 function blank(l){if(BL[l])return BL[l];if(typeof artIm==='undefined'||!artIm||!artIm.complete||typeof ARW==='undefined')return null;
  let o=0;for(let k=0;k<l;k++)o+=ARW[k];const w=ARW[l],s=canvas(w,w),sx=s.getContext('2d');sx.drawImage(artIm,o,0,w,w,0,0,w,w);const sd=sx.getImageData(0,0,w,w).data,on0=(i,j)=>i>=0&&j>=0&&i<w&&j<w&&sd[(j*w+i)*4+3]>128;
- let n=0,mx=0,my=0;for(let j=0;j<w;j++)for(let i=0;i<w;i++)if(on0(i,j)){n++;mx+=i;my+=j;}mx=mx/n+.5;my=my/n+.5;const R=Math.sqrt(n/Math.PI),on=(i,j)=>on0(i,j)&&Math.hypot(i+.5-mx,j+.5-my)<R+.9; /* a stem or a leaf that sticks out is not part of the ball */
+ let n=0,mx=0,my=0;for(let j=0;j<w;j++)for(let i=0;i<w;i++)if(on0(i,j)){n++;mx+=i;my+=j;}mx=mx/n+.5;my=my/n+.5;const R=Math.sqrt(n/Math.PI),on=(i,j)=>on0(i,j)&&Math.hypot(i+.5-mx,j+.5-my)<R+.55; /* a stem or a leaf that sticks out is not part of the ball */
  const out=sx.createImageData(w,w),d=out.data;
  for(let j=0;j<w;j++)for(let i=0;i<w;i++){if(!on(i,j))continue;let k;
   if(!on(i-1,j)||!on(i+1,j)||!on(i,j-1)||!on(i,j+1))k=0;
@@ -174,7 +176,7 @@ function blank(l){if(BL[l])return BL[l];if(typeof artIm==='undefined'||!artIm||!
    const hu=(u+.38)/.2,hv=(v+.42)/.13;if(hu*hu+hv*hv<1)k=5;} /* a dull sheen */
   const c=BLC[k],p=(j*w+i)*4;d[p]=c[0];d[p+1]=c[1];d[p+2]=c[2];d[p+3]=255;}
  const big=canvas(w*8,w*8),bx=big.getContext('2d');bx.imageSmoothingEnabled=false;const t=canvas(w,w);t.getContext('2d').putImageData(out,0,0);bx.drawImage(t,0,0,w*8,w*8);BL[l]=big;return big;}
-root.BKN={by,hs,cl,rgb,ML,MD,CR,MA,SLOT,moon,halo,eye,EYE,pine,PINE,BAT,BATC,FACE,FACE5,FACEC,grid,blank,canvas};
+root.BKN={SEED,by,hs,cl,rgb,ML,MD,CR,MA,SLOT,moon,halo,eye,EYE,pine,PINE,BAT,BATC,FACE,FACE5,FACEC,grid,blank,canvas};
 })(typeof window!=='undefined'?window:globalThis);
 
 /* ---- the scene ----
@@ -311,15 +313,14 @@ FXS.B_bleak={
   if(l.df&&!dead){const[x,y,r]=l.df,k=Math.floor(t*20);c.fillStyle='#d8d8e0';for(const o of[-.55,0,.55]){const lx=fq(x+o*r,Q),n=4+((k+Math.round(o*4))%3);for(let j=0;j<n;j++)if(j%3!==2||o===0)c.fillRect(lx,fq(y-r-(j+2)*Q*1.6,Q),Q,Q*(j<n-2?2:1));}}
   for(const q of s.du){c.globalAlpha=s.p*Math.ceil((1-q.t/.55)*3)/3;c.fillStyle=q.c;c.fillRect(fq(q.x,Q),fq(q.y,Q),Q*q.s,Q*q.s);}c.globalAlpha=s.p;
   /* every merge scores at your lowest seed level: a small grey seed with its level drops out of the merge, heavy */
-  for(const q of s.sd){const al=q.t<.8?1:Math.ceil((1.1-q.t)/.3*3)/3;c.globalAlpha=s.p*al;const x=fq(q.x,Q),y=fq(q.y,Q);c.fillStyle='#16161c';c.fillRect(x-Q,y-2*Q,3*Q,4*Q);c.fillRect(x,y-3*Q,Q,Q);c.fillRect(x,y+2*Q,Q,Q);c.fillStyle='#b8b8c2';c.fillRect(x,y-2*Q,Q,3*Q);c.fillStyle='#e8e8ee';c.fillRect(x,y-2*Q,Q,Q);
-   if(typeof T==='function')T(c,'Lv '+q.lv,x+3*Q,y,Math.round(13*(g.K||1)),'#e8e8ee','left');}
+  for(const q of s.sd){const al=q.t<.8?1:Math.ceil((1.1-q.t)/.3*3)/3;c.globalAlpha=s.p*al;const x=fq(q.x,Q),y=fq(q.y,Q);c.drawImage(BKN.SEED(),x-3*Q,y-5*Q,7*Q,9*Q);const z=Math.round(15*(g.K||1)),tx=x+5*Q,ty=y+Q;for(const[a,b]of[[-2,0],[2,0],[0,-2],[0,2],[-2,-2],[2,-2],[-2,2],[2,2]])T(c,'Lv '+q.lv,tx+a,ty+b,z,'#1c1c24','left');T(c,'Lv '+q.lv,tx,ty,z,'#f4f4f8','left');}
   c.restore();},
  /* the black and white: everything drawn so far loses its colour, inside a ring that spreads out from the moon as it rises (and shrinks back to it when beaten, like dawn). Its edge is dithered on the boss grid.
     The engine calls it once, over the pets and the held fruit; hud = the boxes on screen that keep their colour (the score strip, the tag). It draws the golden fruit again after it. A fruit whose face just came home flashes in colour */
  grey(c,g,s,hud){if(!s||!s.l||s.rot==null)return;const F=FXS.B_bleak,Y=F.lay(g),{Q,x0,cy}=Y,dead=s.dnt!=null,dn=dead?s.dnt:0,a=s.age,RM=Math.hypot(g.W*1.6,g.H*1.3);
   let gr=dead?(1-sm((dn-.9)/2.1))*RM:sm((a-.5)/1.9)*RM;if(gr<=0)return;gr*=s.p;const mc=cy+(s.sink+s.slump)*Q;
-  c.save();if(hud&&hud.length){const p=new Path2D(),z=g.z||1;p.rect(-g.W,-2*g.H,3*g.W,5*g.H);for(const[x,y,w,h]of hud){const q=g.sw(x,y);p.rect(q[0],q[1],w/z,h/z);}c.clip(p,'evenodd');}
-  c.globalCompositeOperation='saturation';c.fillStyle='#808080';const X0=Y.sl-2*Q,Y0=Y.st-2*Q,XW=Y.sr-Y.sl+4*Q,YH=g.H-Y.st+4*Q;
+  c.save();if(hud&&hud.length){const p=new Path2D(),z=g.z||1;p.rect(-g.W,-2*g.H,3*g.W,5*g.H);for(const[x,y,w,h]of hud){const q=g.sw(x,y);const R=(h>30?12:7)/z;p.moveTo(q[0]+R,q[1]);p.arcTo(q[0]+w/z,q[1],q[0]+w/z,q[1]+h/z,R);p.arcTo(q[0]+w/z,q[1]+h/z,q[0],q[1]+h/z,R);p.arcTo(q[0],q[1]+h/z,q[0],q[1],R);p.arcTo(q[0],q[1],q[0]+w/z,q[1],R);p.closePath();}c.clip(p,'evenodd');}
+  c.globalCompositeOperation='saturation';c.fillStyle='#808080';const[ax,ay]=g.sw(-2*Q,-2*Q),X0=ax,Y0=ay,XW=g.W/(g.z||1)+8*Q,YH=g.H/(g.z||1)+8*Q; /* the whole view at this zoom (the Queen's is wider) */
   if(gr>=RM*.999)c.fillRect(X0,Y0,XW,YH);
   else{c.save();c.beginPath();c.arc(x0,mc,gr,0,7);c.clip();c.fillRect(X0,Y0,XW,YH);c.restore();
    /* the dithered edge: three cells deep, on the boss grid, only where it is on screen */
