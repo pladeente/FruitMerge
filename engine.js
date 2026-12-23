@@ -388,7 +388,7 @@ function makeGame(W,H,wild,onOver,ro){ /* ro = rogue run hooks (RG.ro), null in 
   if(done&&fr.some(f=>f.blk)){const p=[];for(const f of fr)if(f.blk){f.blk=0;if(!f.dead)p.push([f.x,f.y,rad(f.l)]);}if(fx)fx.ev('gshed',{p});}
   if(done&&hz&&hz.R.some(q=>q.f))for(const q of hz.R)if(q.f){q.f.hld=0;q.f=null;}
   if(B.masks&&(done||over))tmTick(dt);if(!J||done||over)return;if(B.rival){rvTick(dt);if(over||rv.won!=null)return;}if(B.helix){hzTick(dt);if(over||hz.won!=null)return;}if(J.p2&&ph<2&&js>=J.quota*(B.masks?tmPt(2):.5+ro.up('thick')*.1))phase2();if(B.masks)tmTick(dt);
-  if(B.collect)for(const f of fr){if(f.cl!=null&&f.l>f.cl&&f.l>=cT()&&!f.dead&&f.sp!=='stone')colG();f.cl=f.l;} /* Anansi: a fruit that grows to the size counts, as a merge does (the user, 23 Dec). cl = its size a frame ago */
+  if(B.collect)for(const f of fr){if(f.agl!=null&&f.l>f.agl&&f.l>=cT()&&!f.dead&&f.sp!=='stone')colG();f.agl=f.l;} /* Anansi: a fruit that grows to the size counts, as a merge does (the user, 23 Dec). cl = its size a frame ago */
   if(B.vamp&&jd>0){const v0=js;js=Math.max(0,js-J.quota*(B.vamp>1?.01:.005)*dt);vdr+=v0-js;} /* vdr (v1.103): what The Leech drank this jar, for its bloat */
   if((B.clock||JK==='clock')&&cool<=0&&!arm&&!tmBk()&&!(B.moo&&moS>=0&&moS<MOO.SW)&&!beQ&&(dl>0||free>0)){ck+=dt;if(ck>=(B.clock>1?2:B.clock?3:2)){if(fx&&B.clock)fx.ev('cuckoo');api.up(null,null,0,1);}}}
   const dkTick=dt=>{dkT=Math.max(0,dkT-dt);const to=!B.dark||dkT>0||done||over?1:0;dk=to>dk?Math.min(1,dk+dt*8):to<dk?Math.max(0,dk-dt*3):dk;};
