@@ -413,7 +413,6 @@ FXS.B_helix={
   if(s.ov&&!dead)c.drawImage(s.ov.cv,g.L,g.bot-(s.ov.h-2)*Q,s.ov.w*Q,s.ov.h*Q);
   /* falling leaves and bits */
   for(const p of s.pt){const u=p.t/p.T;if(u>.85&&by(Math.round(p.x/Q),Math.round(p.y/Q))<(u-.85)/.15)continue;c.fillStyle=p.c;if(p.lf){const f=Math.floor((p.t+p.ph)*6)%2;c.fillRect(fq(p.x,Q),fq(p.y,Q),f?2*Q:Q,f?Q:2*Q);}else c.fillRect(fq(p.x,Q),fq(p.y,Q),Q,Q);}
-  c.restore();
   c.restore();},
  ev(s,n,o,A,g){if(!s.l||!s.l.p||s.dnt!=null||!s.rt)return;const F=FXS.B_helix,K=g.K||1;
   if(n==='hgrab'){const R=s.rt[o.k];if(R){R.stn=0;R.jab=null;}}

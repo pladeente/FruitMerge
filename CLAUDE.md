@@ -35,7 +35,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** main has v1.200 (tiers, defeats, Skins, boss sounds, 14 new bosses, pixel backgrounds, stronger vibration: the user to judge, as are v1.190 to v1.195), the boss award draft. `claude/nifty-brown-ojoa6f` has v1.195 plus v1.196 (item buffs, measured, second pass next): merge main into it before it is released, its `LOG` entry goes under v1.200. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/beautiful-brahmagupta-e9qm20` has v1.200.1 (Helix drawing fix, tap to skip a boss ending), to main when the user says. main has v1.200 (tiers, defeats, Skins, boss sounds, 14 new bosses, pixel backgrounds, stronger vibration: the user to judge, as are v1.190 to v1.195), the boss award draft. `claude/nifty-brown-ojoa6f` has v1.195 plus v1.196 (item buffs, measured, second pass next): merge main into it before it is released, its `LOG` entry goes under v1.200. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. The user published `database.rules.json` on 22 Dec.
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
@@ -56,7 +56,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 | `ART.md` | The animation and art standard in full, jar art rules, boss sky and zoom, the wider world, the fxlab and Playwright workflow, the boss rework history. |
 | `BOSSES.md` | Every boss: rule, scene, arena, code locations. Read before changing a boss. |
 | `DESIGN.md` | Builds, power budget, item measurements, run bot results, candidate items. Read before proposing items. |
-| `BALANCE.md` | Run bot results per item and what is still to measure. Read before any balance change. |
+| `BALANCE.md` | Run bot results per item and per boss ("Boss placement": how hard each boss is, by depth), and what is still to measure. Read before any balance change. |
 | `HISTORY.md` | Old session notes (v1.131 to v1.144.4). Rarely needed. |
 | `README.md` | Player and host notes, Firebase setup. |
 

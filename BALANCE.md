@@ -294,79 +294,74 @@ Depths cleared, wins in brackets. The difference is paired by seed, with its 95%
 
 ## Boss placement (night of 23 to 24 Dec, v1.197, seeded)
 
-Share of boss jars LOST, in %. 78,109 jars, no script errors, none stuck. 700 seeded bot runs (tools on, the bosses of v1.195) saved every boss jar at its start, then every boss was put on the same saved jars: 252 a depth (218 at depth 7). Bold = new, italic = a new boss played another way, Min = the first depth in the game now. Margins (95%) for one depth: about 2 points at 2%, 4 at 10%, 6 at 50%. For the mean: 1 to 2. Counts and reasons: `tools/bot/res-2026-12-24-bosses.json`. How it runs: `tools/bot/README.md`.
+**How hard each boss is, at a glance (start here; v1.200 depths).** The number is the share of jars the bot loses, mean of depths 1 to 7. ↑ = harder for a person than the bot says (it hides things or rushes you), ↓ = easier for a person (the bot does not plan around it).
 
-| Boss | Min | d1 | d2 | d3 | d4 | d5 | d6 | d7 | Mean |
+- **Easy, depths 1 to 4 (8):** Auditor 1.6, Swarm 4.2, Storm 5.3, Wilt 5.8, Weaver 7.3, Fog 8.7, Vise 8.9, Taxman 9.
+- **Medium, from 1 or 2 to 7 (21):** Maestro 6↑, Leech 6.7↑, Clock 7.8↑, Blackout 8.1↑, Kraken 9.3, Tide 9.6, Padlock 9.6, Grandmaster 10.3, Miser 10.3, Mirror 10.5, Slick 10.6, Lodestone 10.7, Rot 10.8, Lid 11.3, Syrup 11.4, Portrait 11.8, Gambler 12.6, Slime Mould 13.3, Twins 14, Glutton 14.3, Anansi 32.3↓.
+- **Hard, from 3 or 4 to 7 (11):** Masks 8.8↑, Sky Whale 21.6, Quarry 22.7, Hourglass 24.4, Bleak Night 24.9↓, Negative 25.2, Helix 27.4, Pruner 28.1, Thief 29.8, Cold Snap 33.2, Mooleywonk 53.8↓.
+- **Final bosses, depth 8 only:** Reaper 25, Orchard Queen 40, Melon Queen 51 (measured at depth 8, 89 jars each).
+- **By depth, all regular bosses:** the targets climb, so one boss goes from about 1% lost at depth 1 to 30% or more at depth 7. Compare bosses in the same column of the table.
+- **A changed boss is not measured any more:** say so here, and run it again with `tools/bot/bosses.js`. The Pruner was measured as it is since v1.184.
+
+Share of boss jars LOST, in %. 78,109 jars, no script errors, none stuck. 700 seeded bot runs (tools on, the bosses of v1.195) saved every boss jar at its start, then every boss was put on the same saved jars: 252 a depth (218 at depth 7). Bold = new, italic = a new boss played another way, Depths = where the game brings a boss since v1.200 (every boss was tested at every depth). Margins (95%) for one depth: about 2 points at 2%, 4 at 10%, 6 at 50%. For the mean: 1 to 2. Counts and reasons: `tools/bot/res-2026-12-24-bosses.json`. How it runs: `tools/bot/README.md`.
+
+| Boss | Depths | d1 | d2 | d3 | d4 | d5 | d6 | d7 | Mean |
 |---|---|---|---|---|---|---|---|---|---|
-| The Auditor | 4 | 0 | 0 | 0 | 0 | 1 | 2 | 8 | 1.6 |
-| The Swarm | 2 | 1 | 1 | 1 | 4 | 6 | 7 | 10 | 4.2 |
-| The Storm | 3 | 0 | 0 | 0 | 2 | 6 | 12 | 17 | 5.3 |
-| The Wilt | 3 | 0 | 0 | 0 | 2 | 6 | 14 | 17 | 5.8 |
-| **The Maestro** | 3 | 0 | 0 | 0 | 2 | 8 | 12 | 19 | 6.0 |
-| The Leech | 5 | 0 | 0 | 1 | 2 | 8 | 16 | 19 | 6.7 |
+| The Auditor | 1 to 4 | 0 | 0 | 0 | 0 | 1 | 2 | 8 | 1.6 |
+| The Swarm | 1 to 4 | 1 | 1 | 1 | 4 | 6 | 7 | 10 | 4.2 |
+| The Storm | 1 to 4 | 0 | 0 | 0 | 2 | 6 | 12 | 17 | 5.3 |
+| The Wilt | 1 to 4 | 0 | 0 | 0 | 2 | 6 | 14 | 17 | 5.8 |
+| **The Maestro** | 2 to 7 | 0 | 0 | 0 | 2 | 8 | 12 | 19 | 6.0 |
+| The Leech | 2 to 7 | 0 | 0 | 1 | 2 | 8 | 16 | 19 | 6.7 |
 | *The Maestro, 90% of taps on the beat* |  | 0 | 0 | 0 | 2 | 9 | 15 | 21 | 6.8 |
-| **The Weaver** | 3 | 1 | 1 | 2 | 3 | 9 | 18 | 17 | 7.3 |
+| **The Weaver** | 1 to 4 | 1 | 1 | 2 | 3 | 9 | 18 | 17 | 7.3 |
 | *The Maestro, 50% of taps* |  | 1 | 0 | 0 | 3 | 10 | 16 | 22 | 7.6 |
-| The Clock | 2 | 2 | 0 | 2 | 2 | 9 | 18 | 22 | 7.8 |
-| The Blackout | 3 | 0 | 0 | 1 | 2 | 9 | 22 | 22 | 8.1 |
-| The Fog | 1 | 1 | 1 | 2 | 3 | 10 | 21 | 24 | 8.7 |
-| **The Masks** | 4 | 0 | 2 | 2 | 6 | 10 | 20 | 22 | 8.8 |
-| The Vise | 4 | 0 | 1 | 1 | 5 | 11 | 19 | 25 | 8.9 |
-| The Taxman | 2 | 1 | 2 | 2 | 4 | 12 | 19 | 22 | 9.0 |
-| **The Kraken** | 3 | 0 | 1 | 0 | 4 | 13 | 21 | 26 | 9.3 |
-| The Tide | 3 | 0 | 1 | 1 | 6 | 12 | 21 | 27 | 9.6 |
-| The Padlock | 1 | 1 | 2 | 2 | 5 | 11 | 21 | 25 | 9.6 |
+| The Clock | 2 to 7 | 2 | 0 | 2 | 2 | 9 | 18 | 22 | 7.8 |
+| The Blackout | 2 to 7 | 0 | 0 | 1 | 2 | 9 | 22 | 22 | 8.1 |
+| The Fog | 1 to 4 | 1 | 1 | 2 | 3 | 10 | 21 | 24 | 8.7 |
+| **The Masks** | 4 to 7 | 0 | 2 | 2 | 6 | 10 | 20 | 22 | 8.8 |
+| The Vise | 1 to 4 | 0 | 1 | 1 | 5 | 11 | 19 | 25 | 8.9 |
+| The Taxman | 1 to 4 | 1 | 2 | 2 | 4 | 12 | 19 | 22 | 9.0 |
+| **The Kraken** | 2 to 7 | 0 | 1 | 0 | 4 | 13 | 21 | 26 | 9.3 |
+| The Tide | 2 to 7 | 0 | 1 | 1 | 6 | 12 | 21 | 27 | 9.6 |
+| The Padlock | 1 to 7 | 1 | 2 | 2 | 5 | 11 | 21 | 25 | 9.6 |
 | *The Masks, aims only at the pile on screen* |  | 1 | 1 | 2 | 6 | 15 | 21 | 26 | 10.2 |
-| **The Grandmaster** | 3 | 0 | 2 | 2 | 4 | 15 | 19 | 29 | 10.3 |
-| The Miser | 2 | 1 | 1 | 1 | 5 | 14 | 23 | 27 | 10.3 |
-| The Mirror | 1 | 0 | 2 | 1 | 6 | 12 | 20 | 32 | 10.5 |
-| The Slick | 4 | 0 | 1 | 1 | 4 | 11 | 21 | 37 | 10.6 |
-| **The Lodestone** | 4 | 1 | 1 | 2 | 4 | 15 | 23 | 30 | 10.7 |
-| The Rot | 2 | 1 | 3 | 3 | 6 | 12 | 24 | 27 | 10.8 |
-| The Lid | 4 | 2 | 2 | 3 | 7 | 11 | 21 | 33 | 11.3 |
-| The Syrup | 1 | 2 | 4 | 3 | 6 | 15 | 24 | 26 | 11.4 |
-| **The Portrait** | 3 | 2 | 3 | 2 | 5 | 13 | 23 | 35 | 11.8 |
-| The Gambler | 2 | 2 | 2 | 4 | 6 | 15 | 25 | 34 | 12.6 |
-| **Slime Mould** | 5 | 2 | 4 | 2 | 6 | 18 | 29 | 33 | 13.3 |
-| The Twins | 2 | 2 | 2 | 4 | 8 | 18 | 29 | 36 | 14.0 |
-| The Glutton | 1 | 1 | 2 | 3 | 7 | 17 | 32 | 38 | 14.3 |
-| **The Sky Whale** | 3 | 6 | 4 | 6 | 15 | 27 | 43 | 49 | 21.6 |
-| The Quarry | 3 | 6 | 7 | 8 | 17 | 29 | 45 | 48 | 22.7 |
+| **The Grandmaster** | 2 to 7 | 0 | 2 | 2 | 4 | 15 | 19 | 29 | 10.3 |
+| The Miser | 2 to 7 | 1 | 1 | 1 | 5 | 14 | 23 | 27 | 10.3 |
+| The Mirror | 1 to 7 | 0 | 2 | 1 | 6 | 12 | 20 | 32 | 10.5 |
+| The Slick | 2 to 7 | 0 | 1 | 1 | 4 | 11 | 21 | 37 | 10.6 |
+| **The Lodestone** | 2 to 7 | 1 | 1 | 2 | 4 | 15 | 23 | 30 | 10.7 |
+| The Rot | 2 to 7 | 1 | 3 | 3 | 6 | 12 | 24 | 27 | 10.8 |
+| The Lid | 2 to 7 | 2 | 2 | 3 | 7 | 11 | 21 | 33 | 11.3 |
+| The Syrup | 1 to 7 | 2 | 4 | 3 | 6 | 15 | 24 | 26 | 11.4 |
+| **The Portrait** | 2 to 7 | 2 | 3 | 2 | 5 | 13 | 23 | 35 | 11.8 |
+| The Gambler | 2 to 7 | 2 | 2 | 4 | 6 | 15 | 25 | 34 | 12.6 |
+| **Slime Mould** | 2 to 7 | 2 | 4 | 2 | 6 | 18 | 29 | 33 | 13.3 |
+| The Twins | 2 to 7 | 2 | 2 | 4 | 8 | 18 | 29 | 36 | 14.0 |
+| The Glutton | 1 to 7 | 1 | 2 | 3 | 7 | 17 | 32 | 38 | 14.3 |
+| **The Sky Whale** | 3 to 7 | 6 | 4 | 6 | 15 | 27 | 43 | 49 | 21.6 |
+| The Quarry | 3 to 7 | 6 | 7 | 8 | 17 | 29 | 45 | 48 | 22.7 |
 | *The Grandmaster, never aims at a Black fruit* |  | 6 | 11 | 9 | 17 | 35 | 39 | 50 | 23.8 |
-| The Hourglass | 2 | 7 | 6 | 8 | 16 | 33 | 46 | 55 | 24.4 |
-| **Bleak Night** | 4 | 11 | 9 | 13 | 16 | 29 | 44 | 52 | 24.9 |
-| **The Negative** | 4 | 12 | 15 | 19 | 23 | 29 | 36 | 43 | 25.2 |
+| The Hourglass | 3 to 7 | 7 | 6 | 8 | 16 | 33 | 46 | 55 | 24.4 |
+| **Bleak Night** | 4 to 7 | 11 | 9 | 13 | 16 | 29 | 44 | 52 | 24.9 |
+| **The Negative** | 4 to 7 | 12 | 15 | 19 | 23 | 29 | 36 | 43 | 25.2 |
 | *Mooleywonk, waits out every swim* |  | 10 | 10 | 12 | 18 | 33 | 43 | 52 | 25.4 |
-| **Helix** | 4 | 8 | 4 | 10 | 21 | 35 | 54 | 60 | 27.4 |
-| The Pruner | 3 | 10 | 8 | 14 | 22 | 38 | 49 | 56 | 28.1 |
-| The Thief | 3 | 3 | 5 | 10 | 22 | 41 | 59 | 69 | 29.8 |
-| **Anansi** | 3 | 27 | 38 | 33 | 33 | 31 | 31 | 33 | 32.3 |
-| Cold Snap | 3 | 12 | 8 | 10 | 27 | 48 | 62 | 66 | 33.2 |
-| **Mooleywonk** | 3 | 34 | 33 | 43 | 50 | 64 | 74 | 79 | 53.8 |
+| **Helix** | 4 to 7 | 8 | 4 | 10 | 21 | 35 | 54 | 60 | 27.4 |
+| The Pruner | 3 to 7 | 10 | 8 | 14 | 22 | 38 | 49 | 56 | 28.1 |
+| The Thief | 4 to 7 | 3 | 5 | 10 | 22 | 41 | 59 | 69 | 29.8 |
+| **Anansi** | 2 to 7 | 27 | 38 | 33 | 33 | 31 | 31 | 33 | 32.3 |
+| Cold Snap | 4 to 7 | 12 | 8 | 10 | 27 | 48 | 62 | 66 | 33.2 |
+| **Mooleywonk** | 4 to 7 | 34 | 33 | 43 | 50 | 64 | 74 | 79 | 53.8 |
 
 Finals at depth 8 (89 jars each, about 10 points either way): The Reaper 25, The Orchard Queen 40, The Melon Queen 51.
 
-**The tiers, built in v1.200 (24 Dec), in place of the table below.** The user: bosses should get harder as the depths go on. A first depth alone does not do that, easy bosses never leave the draw. So each boss gets a last depth too:
+**The tiers, built in v1.200 (24 Dec).** The user: bosses should get harder as the depths go on. A first depth alone does not do that, easy bosses never leave the draw. So each boss gets a last depth too:
 - Easy, depths 1 to 4: Auditor, Swarm, Storm, Wilt, Fog, Vise, Taxman, Weaver.
 - Medium, depths 2 to 7: Rot, Gambler, Twins, Miser, Tide, Slick, Lid, Clock, Blackout, Leech, Kraken, Grandmaster, Lodestone, Portrait, Slime Mould, Anansi, Maestro. Glutton, Syrup, Padlock and Mirror from depth 1.
 - Hard, to depth 7: Sky Whale, Quarry, Hourglass, Pruner from 3. Masks, Bleak Night, Negative, Helix, Thief, Cold Snap, Mooleywonk from 4. The user set The Pruner (3) and Mooleywonk (4).
 - Drawn over 2,000 runs: a hard boss at depths 1 to 7 in 0, 0, 13, 29, 36, 35 and 36% of runs. Win rates with the tiers in whole runs are not measured yet.
 
-**First suggestion, first depths only (nothing changed).** A first depth only keeps a boss out of early jars: every boss gets harder with depth.
-
-| Boss | Now | Suggested | Why |
-|---|---|---|---|
-| The Maestro | 3 | 2 | Easiest of the new ones even at half the taps. A real player's tapping is not measured |
-| The Weaver | 3 | 2 | 1% lost at depth 2 |
-| The Kraken | 3 | 2 | 1% lost at depth 2 |
-| The Lodestone | 4 | 3 | 2% lost at depth 3 |
-| The Masks | 4 | 3 | 2% lost at depth 3. Two jars at once is a lot to learn, 4 is fine too |
-| Slime Mould | 5 | 4 | 6% lost at depth 4, about average |
-| Mooleywonk | 3 | 4 | The hardest boss from depth 3 on if you drop through his swims, 43% lost at depth 3 |
-| The Portrait, The Grandmaster | 3 | 3 | 2% lost at depth 3 |
-| The Sky Whale | 3 | 3 | Level with The Quarry (3) |
-| Anansi | 3 | 3 | See below |
-| Bleak Night, The Negative, Helix | 4 | 4 | 16, 23 and 21% lost at depth 4, beside The Quarry, The Thief and Cold Snap (17 to 27%) |
+**Read with the table:**
 
 - **Anansi's flat 33% is the bot.** It never aims for his Pear or Pineapple: 399 of his 558 losses had the full target. Without those, 1, 1, 2, 5, 11, 20 and 27% at depths 1 to 7, about like The Tide.
 - **Mooleywonk:** 54% lost dropping through his swims, 25% waiting them out. Even waiting, he is as hard as The Hourglass. A person lands between.
