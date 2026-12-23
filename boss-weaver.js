@@ -88,7 +88,7 @@ const C={
  lg:['#3a2606','#7c5a16','#c09a2c','#e8cc62','#fff0a0'],               /* leg gold */
  lk:['#0e0a10','#221a24','#3a3040','#56485a'],                         /* leg black */
  ch:['#180808','#3a1410','#62261a','#92442c','#c0704a'],               /* fangs and chelicerae */
- ey:['#06040a','#1c1224','#3e2a4c','#6a4a7a'],eyA:['#2a0406','#7a0c10','#d0202a','#ff6a4a'],gl:'#ffffff',
+ ey:['#0a0612','#2a1a3a','#6a4a92','#b490e0'],eyA:['#2a0406','#7a0c10','#d0202a','#ff6a4a'],gl:'#ffffff',
  fg:['#c8b89a','#fff4dc'],k:'#2a1a3a'};
 const M=new Map(),cl=(v,a,b)=>v<a?a:v>b?b:v,R=Math.PI/180;
 /* the legs: where each joins the carapace (right side), and its three lengths (femur, shin, foot) */
@@ -142,21 +142,29 @@ function body(o={}){const L=o.legs||pose('rest'),key='b'+L.map(a=>a.map(v=>Math.
   for(const sd of[-1,1]){part(G,G=>{const sx=sd<0?-1:0;put(G,1.3*sd+sx,5.4,E[1]);put(G,1.3*sd+sx+(sd<0?1:-1)*0,6.4,E[0]);put(G,5.2*sd+sx,8.2,E[1]);put(G,5.2*sd+sx,9.2,E[0]);put(G,5.6*sd+sx,6.4,E[1]);},{ol:null});
    if(ey==='x'){part(G,G=>{for(const d of[-1.5,-.5,.5,1.5]){put(G,2.45*sd+d-.5,9.9+d,C.k);put(G,2.45*sd-d-.5,9.9+d,C.k);}},{ol:null});continue;}
    part(G,G=>{disc(G,2.45*sd,9.9,2.05,(i,j,u,v)=>{const gx=-.32+lk[0]*.34,gy=-.36+lk[1]*.3,g=(u-gx)**2+(v-gy)**2,g2=(u+gx*.8)**2+(v+gy*.9)**2,r=u*u+v*v;
-     if(ey==='shock'?g<.2:g<.09)return C.gl;if(g2<.03&&ey!=='shock')return E[3];if(ey==='glad'&&v>.25)return E[2];if(r>.62)return E[2];return shade(E,.35-v*.4,i,j,0);});},{ol:C.k});}
+     if(ey==='shock'?g<.2:g<.13)return C.gl;if(g2<.03&&ey!=='shock')return E[3];if(ey==='glad'&&v>.25)return E[2];if(r>.62)return E[2];return shade(E,.35-v*.4,i,j,0);});},{ol:C.k});}
   return bake(G,{fade:o.fade});},220);}
 /* ---- a little male: about a tenth of her size, as real orb-weavers are. Brown, long front legs ---- */
-function male(f=0,sc=0){return memo(M,'m'+f+sc,()=>{const G=grid(14,10,7,5),st=[[0,1],[1,0],[0,-1],[-1,0]][f%4];
- part(G,G=>{for(const sd of[-1,1]){line(G,sd*1,0,sd*(4+st[0]),-2+st[1],C.lk[2]);line(G,sd*1,1,sd*(4-st[0]),3-st[1],C.lk[2]);line(G,sd*1,0,sd*(5),1+(sc?-2:0),C.lk[3]);}
-  ell(G,0,-1.2,1.3,1.6,(i,j,u,v)=>shade(['#3a2410','#6a4a1c','#9a7230'],.6-v*.4,i,j,0));ell(G,0,1.2,1.1,1.1,(i,j,u,v)=>shade(C.ce,.6-v*.3,i,j,0));
-  if(sc){put(G,-1,2,'#ffffff');put(G,0,2,'#ffffff');}},{ol:C.k});return bake(G);});}
+function male(f=0,sc=0){f=((f%4)+4)%4;return memo(M,'m'+f+sc,()=>{const G=grid(21,17,10,8),
+ /* each leg is a line of single cells, hip, knee, foot, right side I to IV (I at the head end, below). The four frames swing I and III against II and IV, so it creeps */
+ LG=[[[1,2],[4,4],[5,7]],[[1,1],[5,2],[8,4]],[[1,0],[4,-1],[6,-1]],[[1,-1],[4,-4],[5,-7]]],SW=[[0,0],[1,-1],[0,0],[-1,1]][f];
+ part(G,G=>{for(const sd of[-1,1])LG.forEach(([h,k,e],q)=>{const w=((q+(sd>0?0:1))%2?1:-1),dy=SW[0]*w,up=sc?-1:0,mx=v=>sd>0?v:-v-1;line(G,mx(h[0]),h[1],mx(k[0]),k[1]+dy+up,C.lk[2]);line(G,mx(k[0]),k[1]+dy+up,mx(e[0]),e[1]+dy*2+up,C.lk[1]);put(G,mx(k[0]),k[1]+dy+up,C.lg[2]);});},{ol:null});
+ part(G,G=>{ell(G,0,-2.4,1.9,2.6,(i,j,u,v)=>shade(['#5a3414','#8a5a20','#c08a34','#e8bc5c'],.8-v*.35-u*.3,i,j,0));},{ol:C.k});
+ part(G,G=>{ell(G,0,1.6,1.7,1.5,(i,j,u,v)=>shade(C.ce,.75-v*.3-u*.2,i,j,0));put(G,-1,2,sc?'#ffffff':C.k);put(G,0,2,sc?'#ffffff':C.k);},{ol:C.k});return bake(G);});}
 root.WV={C,body,male,pose,mix,P,ATT,LEN};
 })(X);
-const WV=X.WV;
+const WV=window.WVX=X.WV;
 /* ---------- her jar scene ---------- */
 (function(){
 /* a dewy dawn: lilac sky to peach at the horizon, petals in the air */
 ARENA.B_web={sky:['#5a6aa8','#ffd8b0'],gr:'#3e6a34',wx:'petals',wn:.25,wc:['#ffc8d4','#ffe6ee'],dk:0,jar:['#f0c070',.04],vg:.25};
 if(typeof FXBD!=='undefined')FXBD.web=3.4;
+if(FXS.B_queen&&FXS.B_queen.EVS)FXS.B_queen.EVS.push('wcast','wreel');
+if(typeof OVY!=='undefined')OVY.web=92; /* the map row the game over picture starts at */
+if(typeof SFX!=='undefined')Object.assign(SFX,{wvcast(){noise(.28,{vol:.09,type:'bandpass',f:900,f2:5200,q:2});tone(520,.26,{type:'triangle',vol:.07,slide:2.2});[784,988,1175].forEach((f,i)=>tone(f,.3,{type:'triangle',vol:.05,at:.3+i*.05}));}, /* a line thrown across the jar, then it is plucked tight */
+ wvwrap(){noise(.09,{vol:.06,type:'bandpass',f:2600,f2:1500,q:2});tone(330,.1,{type:'triangle',vol:.07,slide:1.3});}, /* wound up */
+ wvsnap(){noise(.07,{vol:.22,type:'highpass',f:2200});tone(880,.22,{type:'sawtooth',vol:.07,slide:.25});tone(294,.35,{type:'triangle',vol:.12,slide:.5,at:.03});}, /* a string breaks */
+ wvreel(){for(let i=0;i<4;i++)noise(.03,{vol:.05,type:'bandpass',f:1500+i*260,q:4,at:i*.055});tone(196,.24,{type:'triangle',vol:.05,slide:1.35});}}); /* ratcheted up */
 const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=(v,to,k,dt)=>v+(to-v)*Math.min(1,dt*k),sm=u=>{u=cl(u,0,1);return u*u*(3-2*u);},
  bk=u=>{u=cl(u,0,1);const c1=1.4,c3=c1+1;return 1+c3*Math.pow(u-1,3)+c1*Math.pow(u-1,2);},hs=NBK.hs,K=NBK,C=WV.C;
 const SAY={catch:['CAUGHT!','MINE.','HOLD STILL','LOVELY'],snap:['MY SILK!','HOW RUDE','TCH!'],big:['DELICIOUS','OH MY']};
@@ -232,7 +240,9 @@ FXS.B_web={
  /* the dew: fixed spots on the spiral, a few twinkle each moment */
  dew(g){const F=FXS.B_web,Y=F.lay(g);if(F.D0&&F.D0.k===Y.k)return F.D0.d;const d=[];for(let n=1;n<12;n++)for(let k=0;k<21;k++){if(hs(k*3,n)>.16)continue;const a=(k+.5)/21*Math.PI*2,r=8+n*3.4;d.push([Math.round(Math.cos(a)*r),Math.round(Math.sin(a)*r),hs(n,k)]);}
   F.D0={k:Y.k,d};return d;},
- say(s,txt,o={}){s.tx.push({s:txt,t:0,big:o.big||1,col:o.col||'#fff6e0',x:o.x,y:o.y,T:o.T||1.1});},
+ /* where the males end up when she is beaten: in a row on top of the tall sunflower, clear of the Jar cleared box. Cells from the hub */
+ perch(g,k){const Y=FXS.B_web.lay(g);return[Math.round(g.R/Y.Q)+9-Math.round(Y.x0/Y.Q)+(k-1)*9,HB-72-(k===1?11:7)];},
+ say(s,txt,o={}){if(o.x==null)s.tx=s.tx.filter(q=>q.x!=null);else if(s.tx.some(q=>q.x!=null&&Math.abs(q.x-o.x)<90&&Math.abs(q.y-o.y)<30))return;s.tx.push({s:txt,t:0,big:o.big||1,col:o.col||'#fff6e0',x:o.x,y:o.y,T:o.T||1.1});},
  bits(s,x,y,n,o){for(let i=0;i<n;i++){const a=(o.a0==null?0:o.a0)+Math.random()*(o.a1==null?6.28:o.a1),v=(o.v||60)*(.4+Math.random()*.8);s.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(o.up||0),t:0,T:(o.T||.7)*(.6+Math.random()*.6),c:o.c[i%o.c.length],gv:o.gv||0});}},
  tick(s,g,dt,A){bossT(s,dt);const l=s.l,F=FXS.B_web,Y=F.lay(g),Q=Y.Q,K2=g.K||1,dead=s.dnt!=null,p2=s.p2t!=null;
   if(s.age<=dt*1.01||s.tx==null){Object.assign(s,{tx:[],pt:[],cs:[],legs:WV.pose('tuck'),dy:-110,rip:-1,ripT:0,ripA:0,ex:null,exT:0,palp:'rest',palpT:0,look:[0,1],br:0,tear:0,fall:0,fv:0,hot:0,fang:0,thr:0,
@@ -244,7 +254,7 @@ FXS.B_web={
   /* ---- which drawn pose her legs ease toward ---- */
   let tp='rest';if(intro)tp=t<1.5?'tuck':t>1.95&&t<2.35?'pluck':'rest';
   if(!intro&&!dead){if(s.thr>0)tp='throw';else if(s.flT>0)tp='tuck';else if(p2&&s.p2t<1.6)tp='threat';else if(s.plT>0)tp='pluck';}
-  if(dead)tp=s.dnt<.5?'tuck':'curl';
+  if(dead)tp=s.dnt<.35?'tuck':'curl';
   let tgt=WV.pose(tp);
   /* her patrol: she never sits still for long; she walks her web from one spot to the next (head down, always), quicker in phase 2,
      runs down toward a fruit that lands on her silk, and backs off to the hub when a strand snaps */
@@ -268,47 +278,47 @@ FXS.B_web={
   /* ---- phase 2: she rears up, her spots go red, fangs out; the males run for it ---- */
   if(p2&&!dead){const q=s.p2t;if(q<dt*1.5){F.say(s,'NO ESCAPE.',{big:1.5,col:'#ff6a5a'});if(!RMO)A.shakeJar(4*K2,.5);s.ripT=.9;s.ripA=1;}if(q>.35)s.hot=1;s.fang=q<2.2||Math.floor(t/3)%3===0?1:0;}
   /* ---- the males: they creep round the edge of the web; in phase 2 they flee, when she falls they come back and dance ---- */
-  for(const m of s.ml){if(dead&&s.dnt>1.6){m.r=ez(m.r,12+(m.v>0?0:4),1.5,dt);m.a+=dt*.8*(m.v>0?1:-1);}else if(p2){m.r=ez(m.r,64,.8,dt);m.a+=m.v*dt*2;}else{m.a+=m.v*dt;if(Math.random()<dt*.3)m.v=-m.v;}m.f=(m.f||0)+dt*8;}
+  for(const[k,m]of s.ml.entries()){if(dead){if(!m.p)m.p=[Math.cos(m.a)*m.r,Math.sin(m.a)*m.r*.9];if(s.dnt>.5){const T=F.perch(g,k);m.p=[ez(m.p[0],T[0],3.2,dt),ez(m.p[1],T[1],3.2,dt)];}}else if(p2){m.r=ez(m.r,64,.8,dt);m.a+=m.v*dt*2;}else{m.a+=m.v*dt;if(Math.random()<dt*.3)m.v=-m.v;}m.f=(m.f||0)+dt*8;}
   /* ---- the defeat: the strands snap, the web tears, she curls up and drops away behind the jar ---- */
   if(dead){const d=s.dnt;if(!s.dd){s.dd=1;s.ex='shock';s.exT=9;F.say(s,'MY WEB!',{big:1.5,col:'#ff6a5a'});if(!RMO)A.shakeJar(5*K2,.5);s.ripT=.9;s.ripA=1;}
-   s.tear=Math.min(4,Math.floor(d/.3));if(d>1.3){s.fv+=900*dt;s.fall+=s.fv*dt/Q;}if(d>1.25&&!s.d2){s.d2=1;F.bits(s,Y.x0+s.wx*Q,Y.hub+s.wy*Q,14,{c:['#fff4c8','#f6dc84','#cdeeff'],v:120,T:.9,gv:250});}
-   if(d>2.4&&!s.d3){s.d3=1;F.say(s,'hooray!',{col:'#ffe0a0',x:Y.x0,y:Y.hub-10*Q,T:1.2});}}
+   s.tear=Math.min(4,Math.floor(d/.2));if(d>.85){s.fv+=900*dt;s.fall+=s.fv*dt/Q;}if(d>.8&&!s.d2){s.d2=1;F.bits(s,Y.x0+s.wx*Q,Y.hub+s.wy*Q,14,{c:['#fff4c8','#f6dc84','#cdeeff'],v:120,T:.9,gv:250});}
+   if(d>1.9&&!s.d3){s.d3=1;const T=F.perch(g,0);F.say(s,'hooray!',{col:'#ffe0a0',x:Y.x0+(T[0]-14)*Q,y:Y.hub+(T[1]+4)*Q,T:1.4});}}
   /* ---- particles, text ---- */
   for(const q of s.pt){q.t+=dt;q.vy+=q.gv*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;}s.pt=s.pt.filter(q=>q.t<q.T);
   for(const q of s.tx)q.t+=dt;s.tx=s.tx.filter(q=>q.t<q.T);},
  ev(s,n,o,A,g){const F=FXS.B_web,Y=F.lay(g),Q=Y.Q;if(s.dnt!=null||!s.tx)return;const pick=a=>a[Math.floor(Math.random()*a.length)];
   if(n==='wcast'){s.thr=.55;s.cs.push({t:-(o.n||0)*.12,y:o.y,id:o.id,k:s.cs.length,wx:s.wx,wy:s.wy});s.ripT=.9;s.ripA=.8;s.ex='glad';s.exT=.6;}
-  if(n==='wcatch'){s.palp='rub';s.palpT=1.2;s.ex='glad';s.exT=1;s.gx=cl(Math.round((o.x-Y.x0)/Q*.7),-28,28);s.gy=4;s.gt=2.6;s.rush=1.2;if(Math.random()<.35)F.say(s,pick(SAY.catch),{col:'#fff0c0',x:o.x,y:o.y-34});}
+  if(n==='wcatch'){s.palp='rub';s.palpT=1.2;s.ex='glad';s.exT=1;s.gx=cl(Math.round((o.x-Y.x0)/Q*.7),-28,28);s.gy=4;s.gt=2.6;s.rush=1.2;if(Math.random()<.35)F.say(s,pick(SAY.catch),{col:'#ffb52e',x:o.x,y:o.y-34});}
   if(n==='wreel'){s.thr=.3;s.ripT=.9;s.ripA=.7;if(Math.random()<.4)F.say(s,pick(['COME HERE.','CLOSER...','UP YOU COME.']),{col:'#ff9a8a'});}
-  if(n==='wsnap'){s.flT=.4;s.gx=0;s.gy=-6;s.gt=2.4;s.rush=.8;s.ex='shock';s.exT=.7;s.ripT=.9;s.ripA=1;F.say(s,pick(SAY.snap),{col:'#ff9a8a',x:o.x,y:o.y-30});F.bits(s,o.x,o.y,10,{c:['#fff4c8','#f6dc84','#cdeeff'],v:150,T:.7,gv:300});}
+  if(n==='wsnap'){s.flT=.4;s.gx=0;s.gy=-6;s.gt=2.4;s.rush=.8;s.ex='shock';s.exT=.7;s.ripT=.9;s.ripA=1;F.say(s,pick(SAY.snap),{col:'#ff7a5a',x:o.x,y:o.y-30});F.bits(s,o.x,o.y,10,{c:['#fff4c8','#f6dc84','#cdeeff'],v:150,T:.7,gv:300});}
   if(n==='big'){s.ex='shock';s.exT=.6;F.say(s,pick(SAY.big),{big:1.3,col:'#ffd43b'});}},
  /* ---- behind the jar: the garden, the web, her ---- */
  /* a fruit wrapped in silk (it can't merge until its strand snaps): three bands of silk wound round it, the far side of each band in shadow,
     a tuft where she tied it off; drawn on the boss grid, cached per size. u 0..1 winds it on over 0.3 s, band by band */
  wrap(c,f,u,Q){const F=FXS.B_web;F.WR=F.WR||new Map();const st=Math.min(4,Math.floor(u*4.4)),k=f.l+':'+Math.round(f.r)+':'+Q+':'+st;let b=F.WR.get(k);
-  /* silk wound round it every which way: thin strands criss-crossing (two directions, wound on one at a time), a thicker band round its middle,
-     lit on the upper left; where strands cross they bunch up white; a tuft on top where she tied it off. Cached per size */
-  if(!b){const r=f.r/Q,n=Math.ceil(r*2+6),G=NBK.grid(n,n),SW=['#8a7e60','#d8d0b8','#f4f0e0','#ffffff'];
-   NBK.part(G,G=>{for(let i=-n/2;i<n/2;i++)for(let j=-n/2;j<n/2;j++){const x=i+.5,y=j+.5,d=Math.hypot(x,y);if(d>r+.3)continue;
-     const sp=Math.max(3,Math.round(r*.55)),a1=((Math.round(x*.8+y)%sp)+sp)%sp===0,a2=((Math.round(x*.8-y)%sp)+sp)%sp===0,band=Math.abs(y-x*.25)<1.1;
-     const on=(st>=1&&a1&&(x+y<r*.3||st>=2))||(st>=3&&a2)||(st>=4&&band);if(!on)continue;const lit=x+y<-r*.3?3:x+y<r*.4?2:1;NBK.put(G,i,j,(a1&&a2)||band&&a1?SW[3]:d>r-.7?SW[0]:SW[lit]);}
-    if(st>=4)for(const[a,bq]of[[0,-1],[1,-1],[-1,-2],[1,-2],[0,-2],[0,-3]])NBK.put(G,a,Math.round(-r)+bq,bq<=-2?SW[3]:SW[2]);},{ol:null});
+  /* silk wound round it from the bottom up: tilted bands that curve with the fruit, each with a lit top and a shaded underside, the fruit showing between them; one thread crosses back over the bands,
+     and it is tied off with a little bow on top. Bands and gaps are whole cells, so it stays clean on a Cherry */
+  if(!b){const r=f.r/Q,n=Math.ceil(r*2+8),G=NBK.grid(n,n),sp=r<7?4:r<11?5:r<16?6:8,th=r<11?2:3;
+   NBK.part(G,G=>{for(let i=-n/2;i<n/2;i++)for(let j=-n/2;j<n/2;j++){const x=i+.5,y=j+.5,d=Math.hypot(x,y);if(d>r+.2)continue;const u=x/r,v=y+x*.32+(1-u*u)*r*.22,B=Math.floor(v+r*2),m=((B%sp)+sp)%sp,up=(r-v)/(2*r);
+     if(m<th&&up<st/4+.05){const e=d>r-1;NBK.put(G,i,j,m===th-1?(e?'#8a7e60':'#c4b890'):e?'#d8d0b8':u<.15?'#ffffff':'#f0ead4');}}
+    if(st>=4)for(let q=-r+1;q<r-1;q+=.5){const x=q,y=q*.75-r*.1;if(Math.hypot(x,y)<r-1){NBK.put(G,x,y,'#fffdf4');}}
+    if(st>=4)for(const[a,bq,c]of[[0,0,1],[-1,-1,0],[1,-1,1],[-2,-2,0],[2,-2,1],[-2,-1,1],[2,-1,1]])NBK.put(G,a,Math.round(-r)+bq,c?'#c4b890':'#ffffff');},{ol:null});
    b=NBK.bake(G);F.WR.set(k,b);}
   if(b)NBK.draw(c,b,f.x,f.y,Q);},
  bg(c,g,s,t){if(!s.tx)return;const F=FXS.B_web,Y=F.lay(g),Q=Y.Q,dead=s.dnt!=null,dn=dead?s.dnt:0;c.save();c.globalAlpha=s.p;c.imageSmoothingEnabled=false;
   const G0=F.garden(g);c.drawImage(G0.cv,G0.ax*Q,Y.rim+G0.ay*Q,G0.w*Q,G0.h*Q);
   /* the web (it fades as it tears away at the end) */
-  const W0=F.web(g,s.ripA>.7||s.ripT>.5?s.rip:(s.ripT>0?s.rip:-1),s.tear);const wf=dead?cl((dn-1.6)/1.2,0,1):0;c.globalAlpha=s.p*.85*(1-Math.round(wf*4)/4);c.drawImage(W0.cv,W0.ax*Q,Y.rim+W0.ay*Q,W0.w*Q,W0.h*Q);
+  const W0=F.web(g,s.ripA>.7||s.ripT>.5?s.rip:(s.ripT>0?s.rip:-1),s.tear);const wf=dead?cl((dn-1.2)/1.2,0,1):0;c.globalAlpha=s.p*.85*(1-Math.round(wf*4)/4);c.drawImage(W0.cv,W0.ax*Q,Y.rim+W0.ay*Q,W0.w*Q,W0.h*Q);
   /* dew on the silk: a soft blue drop, and a white glint that wanders round the web */
   if(s.tear<2){const D=F.dew(g),tw=Math.floor(t*5);for(const[x,y,h]of D){const px=Y.x0+x*Q,py=Y.hub+y*Q;c.fillStyle='#bfe6ff';c.fillRect(px,py,Q,Q);if(Math.floor(h*37+tw)%11===0){c.fillStyle='#ffffff';c.fillRect(px,py,Q,Q);c.fillRect(px-Q,py,Q,Q);c.fillRect(px+Q,py,Q,Q);c.fillRect(px,py-Q,Q,Q);c.fillRect(px,py+Q,Q,Q);}}}
   c.globalAlpha=s.p;
   /* the males, small on the edge of her web */
-  for(const m of s.ml){const x=Y.x0+Math.cos(m.a)*m.r*Q,y=Y.hub+Math.sin(m.a)*m.r*Q*.9-(dead&&dn>2.2&&Math.floor(t*6)%2?Q:0);if(y<Y.rim-2*Q&&Math.abs(x-Y.x0)<60*Q)K.draw(c,WV.male(Math.floor(m.f),s.hot&&!dead?1:0),x,y,Q);}
+  for(const m of s.ml){const x=Y.x0+(m.p?m.p[0]:Math.cos(m.a)*m.r)*Q,y=Y.hub+(m.p?m.p[1]:Math.sin(m.a)*m.r*.9)*Q-(dead&&dn>1.7&&(Math.floor(dn*6)+Math.round(m.r))%2?2*Q:0);if(y<Y.rim-2*Q&&Math.abs(x-Y.x0)<80*Q)K.draw(c,WV.male(Math.floor(m.f),s.hot&&!dead?1:0),x,y,Q);}
   /* her dragline from the top of the sky in the entrance, and when she falls */
   const hx=Y.x0+fq(s.wx*Q,Q),hy=Y.hub+fq((s.wy||0)*Q,Q);
-  if(s.dy<-1||dead&&dn<1.3){c.fillStyle='#fff4c8';const y1=hy+(s.dy-22)*Q;for(let y=0;y<y1;y+=Q)c.fillRect(hx,fq(y,Q),Q,Q);}
+  if(s.dy<-1||dead&&dn<.85){c.fillStyle='#fff4c8';const y1=hy+(s.dy-22)*Q;for(let y=0;y<y1;y+=Q)c.fillRect(hx,fq(y,Q),Q,Q);}
   /* her */
-  const ey=dead?(dn>1.3?'x':'shock'):s.hot&&!s.ex?'angry':s.ex||'look',fade=dead&&dn>2.6?Math.min(1,Math.round((dn-2.6)/.6*4)/4):0;
+  const ey=dead?(dn>.85?'x':'shock'):s.hot&&!s.ex?'angry':s.ex||'look',fade=dead&&dn>2.6?Math.min(1,Math.round((dn-2.6)/.6*4)/4):0;
   const B=WV.body({legs:s.legs,eyes:ey,look:s.look,fang:s.fang||ey==='angry'&&s.thr>0?1:0,palp:s.palp==='rub'?(Math.floor(t*6)%2?'rub':'rub2'):s.hot&&!dead?'up':'rest',br:s.br,hot:s.hot,fade:fade||undefined});
   K.draw(c,B,hx,hy+(s.dy+s.fall)*Q,Q);
   c.restore();},
@@ -334,8 +344,8 @@ FXS.B_web={
  /* over everything: her words */
  top(c,g,s,t){if(!s.tx)return;const F=FXS.B_web,Y=F.lay(g),Q=Y.Q;
   /* what each strand holds and what it takes to snap it */
-  if(s.dnt==null)for(const st of s.l.st||[]){if(st.br||st.t<.6)continue;const m=s.l.mx||10,[x,y]=st.p[2],hot=st.ld>=m*.8,tx=Math.min(st.ld,m)+'/'+m;c.globalAlpha=s.p;T(c,tx,x+6*(g.K||1)+1.5,y-15*(g.K||1)+1.5,16*(g.K||1),'#3b2346','center',FB,900);T(c,tx,x+6*(g.K||1),y-15*(g.K||1),16*(g.K||1),hot?'#ff5a4a':'#c07a10','center',FB,900);}
-  for(const q of s.tx){const u=q.t/q.T,sz=Math.round((18+7*(q.big-1)*2)*(g.K||1)*(u<.1?.6+u/.1*.4:1)),x=q.x!=null?cl(q.x,g.L+60,g.R-60):Y.x0,y=(q.y!=null?q.y:Y.rim-5*Q)-u*24;
+  if(s.dnt==null)for(const st of s.l.st||[]){if(st.br||st.t<.6)continue;const m=s.l.mx||10,K1=g.K||1,[x,y]=st.p[2],hot=st.ld>=m*.8,tx=Math.min(st.ld,m)+'/'+m,lx=x+12*K1,ly=y-17*K1,z=21*K1;c.globalAlpha=s.p;for(const[a,b]of[[-1.5,0],[1.5,0],[0,-1.5],[0,1.5]])T(c,tx,lx+a*K1,ly+b*K1,z,'#3b2346','center',FD);T(c,tx,lx,ly,z,hot?'#ff7a5a':'#ffd860','center',FD);}
+  for(const q of s.tx){const u=q.t/q.T,sz=Math.round((18+7*(q.big-1)*2)*(g.K||1)*(u<.1?.6+u/.1*.4:1)),x=q.x!=null?cl(q.x,g.L+60,g.R-60):Y.x0,y=(q.y!=null?q.y:Y.rim-12*Q)-u*24;
    c.globalAlpha=s.p*Math.min(1,(1-u)*3);T(c,q.s,x+2,y+2,sz,'#1a1420','center',FD);T(c,q.s,x,y,sz,q.col,'center',FD);}c.globalAlpha=1;}
 };
 })();
@@ -466,16 +476,18 @@ const sign=signs({post:C.wood,board:C.wood,cloth:[C.coc[1],C.coc[0],C.coc[2],C.c
 const BF=[['ww.ww','wwkww','.w.w.'],['..w..','.wkw.','..k..']];
 const L0=WV.pose('pluck'),L1=WV.pose('pluck','rest'),LT=WV.pose('tuck');
 const spi=(o)=>NBM.mem('wv'+JSON.stringify(o),()=>NBM.shrink(NBM.comp([[WV.body(o),0,0]]),R,{dw:1.1}));
-const male=(f,sc)=>NBM.mem('wm'+f+sc,()=>NBM.shrink(NBM.comp([[WV.male(f,sc),0,0]]),R));
+const MG=[['d..ggg..d','.d.gGo.d.','..dgood..','dddkskddd','..dsSsd..','.d.ksk.d.','d.......d'],['.d.ggg..d','.d.gGo.d.','d.dgoodd.','.ddkskd.d','.ddsSsd..','d..ksk.dd','......d..']],
+ male=(f,sc)=>({cv:sp('wm'+f%2,9,7,G=>grid(MG[f%2],{d:'#2a1a3a',k:'#2a1a3a',g:'#e8bc5c',G:'#fff0a0',o:'#a8762a',s:'#9a94a8',S:'#d8d4e4'},G,0,0)),w:9,h:7,ox:4,oy:5});
 /* her idle on a whole 8 s loop at 6 frames a second: breathing every second, one leg reaching out on the web, her feelers rubbing */
 function idle(q){const s=q/6,mx=s<3?0:s<3.34?.5:s<4.5?1:s<4.84?.5:0,palp=s>=5.5&&s<6.5?(q%2?'rub2':'rub'):'rest';return{legs:mx===0?L0:mx===1?L1:WV.mix(L0,L1,.5),eyes:'look',look:[-1,1],palp,br:Math.floor(s)%2};}
+/* the web is one object that reaches row 152, so what lives on it stands at row 153 and is drawn over it */
 MAPS.web={world,fore,sign,
  fx(b,t,P,st){const q=Math.floor(t*6);
   clouds(b,t,[[0,5,.5,0],[2,12,-.35,40],[1,19,.4,70]],C.cl,sp,'wcl');
   /* dew glints along the threads, each on its own whole 4 s cycle */
-  for(let i=0;i<DEW.length;i++){const u=(t/4+DEW[i][2])%1;if(u>.1)continue;b.push({k:'wd'+i,x:DEW[i][0],y:DEW[i][1],w:1,h:1,z:141.5,cv:sp('wdw',1,1,G=>px(G,0,0,'#ffffff'))});}
+  for(let i=0;i<DEW.length;i++){const u=(t/4+DEW[i][2])%1;if(u>.1)continue;b.push({k:'wd'+i,x:DEW[i][0],y:DEW[i][1],w:1,h:1,z:153,cv:sp('wdw',1,1,G=>px(G,0,0,'#ffffff'))});}
   /* the little male creeps along the top thread and back, every 16 s */
-  {const u=(t/16)%1,tr=u<.5?u*2:2-u*2,x=Math.round(88-tr*26),y=Math.round(FA[1]+(x-FA[0])*(FB[1]-FA[1])/(FB[0]-FA[0]))-2,s=male(q%4,u>=.5&&MK.ST.ea>=0?1:0);b.push({k:'wml',x:x-s.ox,y:y-s.oy,w:s.w,h:s.h,cv:s.cv,z:141.5});}
+  {const u=(t/16)%1,tr=u<.5?u*2:2-u*2,x=Math.round(88-tr*26),y=Math.round(FA[1]+(x-FA[0])*(FB[1]-FA[1])/(FB[0]-FA[0]))-2,s=male(q%4,u>=.5&&MK.ST.ea>=0?1:0);b.push({k:'wml',x:x-s.ox,y:y-s.oy,w:s.w,h:s.h,cv:s.cv,z:153});}
   /* cabbage whites flutter round the garden on closed loops */
   for(let n=0;n<3;n++){const P2=[9,12,10][n],a=(t/P2+n/3)*Math.PI*2,cx=[24,40,12][n],cy=[64,80,112][n],x=Math.round(cx+Math.cos(a)*10),y=Math.round(cy+Math.sin(a*2)*4+Math.sin(t*5+n)*1),fl=Math.floor(t*8+n)%2;b.push({k:'wbf'+n+fl,x:x-2,y,w:5,h:3,cv:sp('wbf'+fl,5,3,G=>grid(BF[fl],{w:C.bfly[0],k:C.bfly[2]},G,0,0))});}
   /* chimney smoke from the far farmhouse: three puffs rising and thinning on a whole 6 s loop */
@@ -489,9 +501,9 @@ MAPS.web={world,fore,sign,
   else o=idle(q%48);
   const s=spi(o),bx=HX-s.ox,byy=HY+dy-s.oy;
   /* the dragline she came down on, from the tallest sunflower's head */
-  {const y1=HY+dy-Math.round(19*R)-1,kk='wdl'+y1;if(y1>70)b.push({k:kk,x:74,y:70,w:1,h:y1-70,z:146,cv:sp(kk,1,y1-70,G=>{for(let y=0;y<y1-70;y++)px(G,0,y,y%5===4?C.silk[2]:C.silk[0]);})});}
-  b.push({k:'wboss',x:bx,y:byy,w:s.w,h:s.h,cv:s.cv,z:146});
+  {const y1=HY+dy-Math.round(19*R)-1,kk='wdl'+y1;if(y1>70)b.push({k:kk,x:74,y:70,w:1,h:y1-70,z:153.5,cv:sp(kk,1,y1-70,G=>{for(let y=0;y<y1-70;y++)px(G,0,y,y%5===4?C.silk[2]:C.silk[0]);})});}
+  b.push({k:'wboss',x:bx,y:byy,w:s.w,h:s.h,cv:s.cv,z:153.5});
   /* when she reaches out (2.5 to 4.5 s of her loop), a tremor runs out along the thread under her leg */
-  if(ea>=2.6){const s2=(q%48)/6;if(s2>=3.34&&s2<4.5){const k=Math.floor((s2-3.34)*6),e=RAYS[8],p=lerp([HX,HY],e,.35+k*.09);b.push({k:'wtr',x:Math.round(p[0]),y:Math.round(p[1]),w:1,h:1,z:146.5,cv:sp('wdw',1,1,G=>px(G,0,0,'#ffffff'))});}}}};
+  if(ea>=2.6){const s2=(q%48)/6;if(s2>=3.34&&s2<4.5){const k=Math.floor((s2-3.34)*6),e=RAYS[8],p=lerp([HX,HY],e,.35+k*.09);b.push({k:'wtr',x:Math.round(p[0]),y:Math.round(p[1]),w:1,h:1,z:154,cv:sp('wdw',1,1,G=>px(G,0,0,'#ffffff'))});}}}};
 };
 })();

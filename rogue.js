@@ -475,7 +475,7 @@ const BOSS={
  slick:{n:'The Slick',d:'Every fruit is Slippery: it slides with almost no grip. Every 5 drops it spits tar on a fruit near the top: a Tarred fruit can\'t merge for 3 drops.',d2:'It spits every 3 drops, and the jar shakes every 6 drops.',min:4},
  lid:{n:'The Lid',d:'The line sits lower, by 14% of the jar.',d2:'The line sits lower still, by 22% of the jar.',min:4},
  audit:{n:'The Auditor',d:'Mult above ×6 counts only half.',d2:'Mult above ×4 counts only a quarter.',min:4,q:.45},
- web:{n:'The Weaver',d:'Every 4th drop she spins a strand of silk across the jar. Fruit that land on it are Wrapped: they can\'t merge until it snaps, under 10 sizes of fruit or after 6 drops.',d2:'She spins 2 strands at a time, and every drop she reels them up towards the line.',min:3,q:.9},
+ web:{n:'The Weaver',d:'After 4 drops with no silk in the jar, she spins a strand across it. Fruit that land on it are Wrapped: they can\'t merge until it snaps. It snaps when the sizes it holds add up to 10, or after 6 drops.',d2:'She spins 2 strands at a time, and every drop she reels them up 4% of the jar.',min:3,q:.9},
  vise:{n:'The Vise',d:'The walls close in with every drop. Making a size 6 fruit or bigger opens them again.',d2:'They close twice as fast.',min:4},
  vamp:{n:'The Leech',d:'Your jar score drains away: 0.5% of the target every second.',d2:'It drains twice as fast.',min:5,q:.7},
  melon:{n:'The Melon Queen',d:'A Watermelon (11) drops into your jar and stays. It never counts as over the line.',d2:'A big rock drops into the lowest gap as well. It never counts as over the line either.',fin:1,q:1.1},
