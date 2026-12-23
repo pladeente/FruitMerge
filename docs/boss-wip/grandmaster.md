@@ -11,21 +11,25 @@ Rules, scene and code locations: `BOSSES.md` "The Grandmaster". Built from main 
 - `rogue.js` `BOSS.rival`, `CLASH`. `core.js` `BSKYB.rival`, `teleRun`. `rogue-ui.js` game over reason `mate`. `icons.js` `PXD.rival`. `fxlab.html` card `brival`.
 
 ## Numbers
-Run bot, seeds `bot0` to `bot59`, tools on, him forced on every boss jar of depths 3 to 7, 1.7 s between drops on boss jars (the bot's usual 0.7 s is faster than a person), his bar at 8:
+Run bot, seeds `bot0` to `bot59`, tools on, him forced on every boss jar of depths 3 to 7, 1.7 s between drops on boss jars (the bot's usual 0.7 s is faster than a person), both kinds of bot:
 
 | | Jars | He wins | Jar lost in any way | Average depth |
 |---|---|---|---|---|
 | Other bosses, same seeds | 205 | | 11% | 5.54 |
-| Him, the bot takes Black fruit back | 213 | 0.9% | 9% | 5.57 |
-| Him, the bot never aims at Black fruit | 195 | 8.7% | 14% | 5.26 |
+| **Every 2nd drop, then every drop, bar 10 (in the game)**, bot takes Black fruit back | 209 | 3.8% | 10.5% | 5.54 |
+| the same, bot never aims at Black fruit | 186 | 18.8% | 21% | 4.98 |
+| Every 2nd, then every drop, bar 8: takes back / never aims | 184 / 153 | 7.6% / 26.1% | 14% / 27% | 5.08 / 4.39 |
+| Every 2nd drop in both phases, bar 8 | 223 / 196 | 4.0% / 11.2% | 8.5% / 15% | 5.82 / 5.23 |
+| Every 3rd, then every 2nd drop, bar 8 (the first build) | 213 / 195 | 0.9% / 8.7% | 9% / 14% | 5.57 / 5.26 |
 
-The aim was about 1 in 10. Only the second bot gets there. A bar of 6 gave an estimated 3% and 21%, but two Black size 5 fruit would then win in one merge. He drops about 4 times a jar.
+The aim (the user, 23 Dec, asked if the first build was too easy): about 1 in 20 against careful play and 1 in 6 against careless play, with careful play losing no more jars than on other bosses.
 
 Frame time (update and draw, headless, 412x839): 2.1 ms, 2.4 ms with a crowded rim. The Collector 3.9, The Gambler 4.2 in the same test.
 
 ## Changed since the go
-- His bar needs 8, not 15 (measured, the estimate was far too high).
+- He moves every 2nd drop, then after every drop in phase 2 (was every 3rd, then every 2nd), and his bar needs 10 (was 15).
 - He plays faster while he owes more than one move: his move takes about 2.4 s, so quick drops used to starve him.
+- The "Taken back" label shows at most once a second, since phase 2 gives more to take back.
 - The mouse leaves the cabinet and climbs onto his head when he is beaten: Jar cleared hides the cabinet.
 
 ## Audit (every sprite frame at 6x to 12x, 23 Dec)

@@ -231,7 +231,7 @@ const GM=Z.GM;
    His rule (a race): every 3rd fruit you drop, he drops one of his own: a Black fruit, lacquered ebony with a gold crown, the size of the fruit you
    just dropped, aimed at his own Black fruit of that size if he can reach one, else between your best pair to block it. Two Black fruit merging score
    their new size for HIM (his bar under yours, 15 wins). Merge a fruit of yours into a Black one and the new fruit is yours, but the merge scores
-   nothing. If his bar fills before yours, the run ends. Phase 2 (CHECK.): every 2nd drop, and a Black merge turns up to 3 smaller fruit of yours
+   nothing. If his bar fills before yours, the run ends. Phase 2 (CHECK.): every drop, and a Black merge turns up to 3 smaller fruit of yours
    touching the new one Black (they flip, like Othello).
    The secret: when he is beaten his gears jam, his head drops and the cabinet door swings open: a mouse in a powdered wig was running a wheel inside. It climbs up him and sits on his bald head.
    Live state (engine fxLv): B_rival:{p,ph,done,on,hx,hy,hr,mv,nl,his,hisT,cap}
