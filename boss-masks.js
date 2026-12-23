@@ -243,9 +243,9 @@ FXS.B_masks={
   /* phase 3 starting: they turn to each other and take hands */
   if(s.p3!=null&&s.p3<=dt*1.01&&!dead)for(const p of s.P)F.act(p,'duet',0);
   /* the curtain call */
-  if(dead){const t=s.dnt;for(const p of s.P){const want=t<.4?'shock':t<.9?'crack':'cbow';if(p.act!==want)F.act(p,want,0);}
-   if(t>.9&&t<2&&s.ro.length<9&&Math.random()<dt*8){const Y=F.lay(g);s.ro.push({x:(Math.random()*2-1)*30,y:Y.fr+10,vx:(Math.random()-.5)*14,vy:-60-Math.random()*16,land:0,k:s.ro.length});}
-   for(const r of s.ro){if(r.land)continue;r.vy+=150*dt;r.x+=r.vx*dt;r.y+=r.vy*dt;const Y=F.lay(g);if(r.vy>0&&r.y>=Y.fr-1-(r.k%3)){r.y=Y.fr-1-(r.k%3);r.land=1;}}}
+  if(dead){const t=s.dnt;for(const p of s.P){const want=t<.18?'shock':t<.4?'crack':'cbow'/* quick: Jar cleared covers the stage 1.1 s after the target */;if(p.act!==want)F.act(p,want,0);}
+   if(t>.12&&t<1.4&&s.ro.length<9&&Math.random()<dt*14){const Y=F.lay(g);s.ro.push({x:(Math.random()*2-1)*30,y:Y.fr+10,vx:(Math.random()-.5)*14,vy:-118-Math.random()*26,land:0,k:s.ro.length});}
+   for(const r of s.ro){if(r.land)continue;r.vy+=290*dt;r.x+=r.vx*dt;r.y+=r.vy*dt;const Y=F.lay(g);if(r.vy>0&&r.y>=Y.fr-1-(r.k%3)){r.y=Y.fr-1-(r.k%3);r.land=1;}}}
   /* the intro: both frozen behind the main curtain; it rises; Tragedy's light comes on and she weeps, then Comedy's and she laughs */
   if(intro){const a=s.P[1],c=s.P[0];if(age>1.5&&a.act==='frozen'&&age<2.7)F.act(a,'intro',1.2);if(age>1.9&&c.act==='frozen'&&age<2.7)F.act(c,'intro',.8);
    if(age>=2.7&&age-dt<2.7){const on=s.P[gi],off=s.P[1-gi];F.act(off,'frozen',0);F.act(on,'in',.7);}}
@@ -300,7 +300,7 @@ FXS.B_masks={
   /* roses on the stage at the end */
   for(const r of s.ro){const rx=Y.cx+Math.round(r.x)*Q,ry=Y.oy+Math.round(r.y)*Q;for(const[a,b,col]of[[0,0,'#e63946'],[1,0,'#a3202c'],[0,-1,'#ff6b6b'],[1,-1,'#e63946'],[0,1,'#2f9e44'],[0,2,'#2f9e44'],[-1,1,'#51cf66']]){c.fillStyle=col;c.fillRect(rx+a*Q,ry+b*Q,Q,Q);}}
   /* the main curtain: down at the start, rises; falls again at the end */
-  let mu=0;if(!dead&&age<1.5)mu=age<.4?1:1-sm((age-.4)/1.1);if(dead&&s.dnt>1.7)mu=sm((s.dnt-1.7)/.8);
+  let mu=0;if(!dead&&age<1.5)mu=age<.4?1:1-sm((age-.4)/1.1);if(dead&&s.dnt>1.2)mu=sm((s.dnt-1.2)/.8);
   if(mu>0){const lift=Math.round((1-mu)*(Y.fr-Y.vr+14));c.save();c.beginPath();c.rect(Y.ox,Y.oy+(Y.vr-12)*Q,Y.gw*Q,(Y.fr-Y.vr+14)*Q);c.clip();c.drawImage(T.mc,Y.ox,Y.oy-lift*Q);c.restore();}
   c.drawImage(T.fr,Y.ox,Y.oy);
   c.imageSmoothingEnabled=sm0;c.restore();},
