@@ -270,7 +270,7 @@ FXS.B_helix={
   /* ---- the roots ---- */
   const nr=dead||won?8:Math.min(8,l.nr||2),stun=!!l.st&&!dead;if(!p2)s.nrP=nr;
   for(let k=0;k<8;k++){const R=s.rt[k];if(k<nr&&(!p2||s.p2t>1.3||k<(s.nrP||2)))R.on=true;if(!R.on)continue;
-   const gt=dead?R.g:a<2.2?0:stun?.35:1;R.g=ez(R.g,gt,stun?4:a<3.2?3.2:1.6,dt);if(!dead&&a>2.2&&a<3.2)R.g=Math.max(R.g,cl((a-2.2)/.9,0,1));
+   const gt=dead?R.g:a<2.2?0:stun?.92:1;R.g=ez(R.g,gt,stun?4:a<3.2?3.2:1.6,dt);if(!dead&&a>2.2&&a<3.2)R.g=Math.max(R.g,cl((a-2.2)/.9,0,1));
    const ro=l.ro&&l.ro[k];R.trn=Math.max(0,R.trn-dt);R.ice=ez(R.ice,l.sk&&l.sk[k]&&!dead?1:0,8,dt);
    /* a jab: she reaches for something nasty, is stung, and flinches back empty */
    if(R.jab&&(ro||stun||dead))R.jab=null;
@@ -363,7 +363,7 @@ FXS.B_helix={
   const O=new Float32Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const d=Math.hypot((i-xi)/w*1.3,(j-ri)/h*1.1),sky=j<ri-30&&!(j>ri-60&&Math.abs(i-xi)<w*.2);O[j*w+i]=sky?.3+(ri-30-j)/(ri-30)*.85+by(i,j)*.1:d*1.5+by(i,j)*.12+hs(i>>2,j>>2)*.14;}
   F.L.yard={D,Al,M,O,w,h,ox,oy,step:-1,dd:IM[0],ad:IM[1],bx:Math.round(ci(sl)+11),by:ri+16};return F.L.yard;},
  /* the mixed hillside for her life now (rebuilt when it moves a 32nd) */
- yardMix(g,lf){const F=FXS.B_helix,yd=F.yard(g),st=Math.round(lf*32);if(st===yd.step)return yd.M;yd.step=st;const u=st/32*1.35,{w,h,O}=yd,c=yd.M.getContext('2d'),im=c.createImageData(w,h),d=new Uint32Array(im.data.buffer),
+ yardMix(g,lf){const F=FXS.B_helix,yd=F.yard(g),st=Math.round(lf*32);if(st===yd.step)return yd.M;yd.step=st;const v=st/32,u=v*1.35+Math.max(0,v-.8)*1.25,{w,h,O}=yd,c=yd.M.getContext('2d'),im=c.createImageData(w,h),d=new Uint32Array(im.data.buffer),
   dd=new Uint32Array(yd.dd.data.buffer),ad=new Uint32Array(yd.ad.data.buffer);for(let k=0;k<w*h;k++)d[k]=O[k]<u?ad[k]:dd[k];c.putImageData(im,0,0);return yd.M;},
  bg0(c,g,s,t){if(!s.l||s.lf==null)return;const F=FXS.B_helix,Y=F.lay2(g),{Q,sl,sr,rim,x0,st}=Y,yd=F.yard(g),M=F.yardMix(g,s.lf);c.save();c.globalAlpha=s.p;c.imageSmoothingEnabled=false;
   c.drawImage(M,yd.ox,yd.oy,yd.w*Q,yd.h*Q);
@@ -383,7 +383,7 @@ FXS.B_helix={
    if(live&&hs(i,5)>.84)P(i,top-1,['#fff6e8','#f0a0c0','#f0d050'][i%3]);if(!live&&hs(i,6)>.8){P(i,top-1,'#8a5a2a');P(i+1,top-1,'#6a4220');}}
   F.L.bed={cv,w,h,st};return F.L.bed;},
  /* ---- the layers ---- */
- back(c,g,s,t){if(!s.l||!s.rt)return;const F=FXS.B_helix,Y=F.lay2(g),{Q,x0,rim,sl,sr,st}=Y,T=F.L.t,dead=s.dnt!=null,dn=dead?s.dnt:0,al=dead&&dn>4.4?Math.max(0,1-(dn-4.4)/.4):1;
+ back(c,g,s,t){if(!s.l||!s.rt)return;const F=FXS.B_helix,Y=F.lay2(g),{Q,x0,rim,sl,sr,st}=Y,T=F.L.t,dead=s.dnt!=null,dn=dead?s.dnt:0,al=1; /* the small dead tree stays */
   c.save();c.globalAlpha=s.p*Math.ceil(al*3)/3;c.imageSmoothingEnabled=false;
   const bd=F.bed(g,s.lf);c.save();c.globalAlpha*=sm(s.age/1.2);c.drawImage(bd.cv,g.L,g.bot-bd.h+2*Q);c.restore();
   /* the tree stands behind the jar: nothing of it shows in front of the glass below the rim, and while it rises or sinks nothing below the rim at all */
@@ -391,7 +391,7 @@ FXS.B_helix={
   const sk=(s.sink||0)*Q,bb=HLX.box(T.G)||T.G.pb;if(bb){const w=bb[2]-bb[0]+1,h=bb[3]-bb[1]+1;c.drawImage(T.cv,bb[0],bb[1],w,h,x0+(bb[0]-GOX)*Q,rim+(bb[1]-GOY)*Q+sk,w*Q,h*Q);}
   if(F.L.d.done)c.drawImage(F.L.d.cv,0,0,GW,GH,x0-GOX*Q,rim-GOY*Q,GW*Q,GH*Q);
   c.restore();},
- front(c,g,s,t){if(!s.l||!s.rt)return;const F=FXS.B_helix,Y=F.lay2(g),{Q,x0,rim}=Y,l=s.l,Rl=F.L.r,dead=s.dnt!=null,dn=dead?s.dnt:0,al=dead&&dn>4.4?Math.max(0,1-(dn-4.4)/.4):1,P=(x,y,col,n=1)=>{c.fillStyle=col;c.fillRect(fq(x,Q),fq(y,Q),Q*n,Q*n);};
+ front(c,g,s,t){if(!s.l||!s.rt)return;const F=FXS.B_helix,Y=F.lay2(g),{Q,x0,rim}=Y,l=s.l,Rl=F.L.r,dead=s.dnt!=null,dn=dead?s.dnt:0,al=1,P=(x,y,col,n=1)=>{c.fillStyle=col;c.fillRect(fq(x,Q),fq(y,Q),Q*n,Q*n);};
   c.save();c.globalAlpha=s.p*Math.ceil(al*3)/3;c.imageSmoothingEnabled=false;
   /* the fruit she drinks: its colour drains to grey, cell by cell, the longer she holds it */
   for(let k=0;k<8;k++){const R=s.rt[k],ro=l.ro&&l.ro[k];if(!ro||R.cg<.5||!R.on)continue;const[x,y,r]=ro,dr=R.stn>0?0:Math.min(.62,.12+R.th/3.5),stn=R.stn>0;
@@ -416,7 +416,7 @@ FXS.B_helix={
   c.restore();
   c.restore();},
  ev(s,n,o,A,g){if(!s.l||!s.l.p||s.dnt!=null||!s.rt)return;const F=FXS.B_helix,K=g.K||1;
-  if(n==='hgrab'){s.hgT=0;}
+  if(n==='hgrab'){const R=s.rt[o.k];if(R){R.stn=0;R.jab=null;}}
   if(n==='hjab'){const R=s.rt[o.k],Y=F.lay(g);if(R)R.jab={tg:[(o.x-Y.x0)/Y.Q,(o.y-Y.rim)/Y.Q,o.r/Y.Q],t:0,w:o.w};}
   if(n==='htear'){const R=s.rt[o.k];if(R&&o.w!=='stone'&&o.w!=='limp'){R.hold=0;if(o.w!=='gone'){R.trn=.7;F.bits(s,o.x,o.y-o.r*.5,16,{c:o.w==='blast'?['#2e2826','#e8590c','#95602c']:o.w==='rock'?['#8f8a99','#95602c','#5f5a6b']:['#95602c','#693a1a','#a6e454'],v:130,up:60,gv:380,T:.7});}else F.bits(s,o.x,o.y,5,{c:['#95602c','#693a1a'],v:60,up:20,gv:240,T:.5});}}
   if(n==='hfrost'){const R=s.rt[o.k],S=s.rS&&s.rS[o.k];if(R&&S){const Y=F.lay(g),q=S[Math.floor(S.length*.8)];if(q)F.bits(s,Y.x0+q.x*Y.Q,Y.rim+q.y*Y.Q,10,{c:['#e8f8ff','#bfefff','#4cc9f0'],v:70,up:10,gv:60,T:.8});}}
