@@ -15,7 +15,7 @@ function vn(x,y){const xi=Math.floor(x),yi=Math.floor(y),fx=x-xi,fy=y-yi,u=fx*fx
  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v;}
 const fbm=(x,y)=>vn(x,y)*.62+vn(x*2.1+17,y*2.1+5)*.38;
 /* materials */
-const BARK=1,CUT=2,HOLE=3,EYE=4,PUP=5,VEIN=6,MAT=7,SPS=8,SPH=9,GLOB=10,HOL=11; /* HOL: a gap in the blob's net. The fruit shows through it, and it counts as part of the shape so no outline runs round it */
+const BARK=1,CUT=2,HOLE=3,EYE=4,PUP=5,VEIN=6,MAT=7,SPS=8,SPH=9,GLOB=10,HOL=11; /* HOL: a gap in the blob's net. The fruit shows through it under a thin wash, and it counts as part of the shape so no outline runs round it */
 const rgb=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)],P=a=>a.map(rgb);
 /* palettes, dark to light */
 const PAL={bark:P(['#1c1008','#3a2412','#5e3c1e','#86582c','#ad7a42']),cut:P(['#4a2a12','#865a2c','#b48244','#d8ac6a','#f0d29a']),
@@ -157,28 +157,32 @@ function spores(G,ci,cj,o,rx,ry){const L=o.L,t=o.t;if(L<.3||(o.dry||0)>1.3)retur
 
 /* ---- the blob in the jar: a net of slime (Physarum): veins run out from its middle to a thick bright growing edge, finer ones tie them together and the gaps show the fruit under it ----
    cx,cy,R in cells: the edge is drawn on the circle the rule uses, so a merge you see inside it is a merge it eats. o: t, sd seed, vx vy its crawl (the edge bulges the way it is going), dry 0..1, br how near each vein has been fed (0..1, a steal makes it swell) */
-function blob(G,cx,cy,R,o){if(R<1.5)return;const t=o.t,sd=o.sd||0,dry=o.dry||0,fd=o.fd||0,N=R>10?9:7,mv=cl(Math.hypot(o.vx||0,o.vy||0),0,1),ma=Math.atan2(o.vy||0,o.vx||1),ps=[];
- for(let k=0;k<N;k++)ps.push([(k+.5)/N*6.2832+.22*Math.sin(k*2.7+sd)+.1*Math.sin(t*.8+k*1.9),.5+.5*Math.sin(t*(.7+.11*k)+k*2.3+sd)]);
- const ex=R*1.18+1,bw=Math.max(1.5,R*.13);
+function blob(G,cx,cy,R,o){if(R<1.5)return;const t=o.t,sd=o.sd||0,dry=o.dry||0,fd=o.fd||0,N=R>13?8:R>9?7:6,mv=cl(Math.hypot(o.vx||0,o.vy||0),0,1),ma=Math.atan2(o.vy||0,o.vx||1),ps=[],H=(k,q)=>hs(k+sd*3.1+.5,q);
+ /* the pods: uneven round the edge, some long, some short, each reaching and pulling back in its own time; its vein curls on the way out */
+ for(let k=0;k<N;k++){const a=(k+.5+(H(k,1)-.5)*.75)/N*6.2832+.1*Math.sin(t*.8+k*1.9);ps.push([a,.35+.45*H(k,2)+.2*Math.sin(t*(.7+.12*k)+k*2.3+sd),(H(k,3)-.5)*1.5,.75+H(k,4)*.7]);}
+ const hx=-R*.14,hy=-R*.16,ex=R*1.3+4,bw=Math.max(1.7,R*.13);
  for(let j=Math.floor(cy-ex);j<=Math.ceil(cy+ex);j++)for(let i=Math.floor(cx-ex);i<=Math.ceil(cx+ex);i++){
-  const x=i+.5-cx,y=j+.5-cy,r=Math.hypot(x,y);if(r>ex)continue;const a=Math.atan2(y,x);let lob=0,vd=99;
-  /* every vein pushes the edge out where it ends; it wanders on the way, thick at the root and forked at the tip */
-  for(const[pa,pu]of ps){let da=a-pa-.16*Math.sin(r*.45+pa*5);da=Math.atan2(Math.sin(da),Math.cos(da));lob=Math.max(lob,Math.exp(-da*da*N*N/5.5)*(.75+.25*pu));if(Math.abs(da)<1.2){const w=Math.abs(da)*r,f=r>R*.62?Math.abs(w-(r-R*.62)*.42):w;vd=Math.min(vd,f);}}
-  const lim=R*(.84+.18*lob+.13*mv*Math.max(0,Math.cos(a-ma)))*(1-dry*.12);if(r>lim)continue;
-  const edge=lim-r,lit=(-x*.55-y*.8)/R,web=Math.abs(vn(x*.34+sd*7+20,y*.34+3+t*.06)-.5)*2;let m=HOL,s=0;
-  if(edge<bw*.55){m=VEIN;s=lit>-.1?4:3;}
-  else if(edge<bw){m=VEIN;s=lit>.1?3:2;}
-  else if(r<R*.2){m=VEIN;s=lit>.02?4:lit>-.1?3:2;} /* the heart, where the veins meet */
-  else if(vd<.62+fd*.5){m=VEIN;s=lit>0?3:2;}
-  else if(web<.075+fd*.06){m=VEIN;s=2;}
-  else if(vd<1.5||web<.17||edge<bw+1){m=MAT;s=lit>.1?3:2;}
+  const x=i+.5-cx,y=j+.5-cy,r=Math.hypot(x,y);if(r>ex)continue;const a=Math.atan2(y,x),px=x-hx,py=y-hy,pr=Math.hypot(px,py),pa=Math.atan2(py,px);let lob=0,vd=99;
+  for(const[va,ln,cu,w0]of ps){let da=a-va;da=Math.atan2(Math.sin(da),Math.cos(da));lob=Math.max(lob,ln*Math.exp(-da*da*N*N/(3.2*w0)));
+   let dv=pa-va-cu*(pr/R-.9)-.12*Math.sin(pr*.6+va*5);dv=Math.atan2(Math.sin(dv),Math.cos(dv));if(Math.abs(dv)<1)vd=Math.min(vd,Math.abs(dv)*pr-(1-pr/R)*.45);}
+  const lim=R*(.8+.33*lob+.14*mv*Math.max(0,Math.cos(a-ma))+.03*Math.sin(a*11+t))*(1-dry*.12);if(r>lim)continue;
+  const edge=lim-r,lit=(-x*.55-y*.8)/R,web=Math.abs(vn(x*.36+sd*7+20,y*.36+3+t*.06)-.5)*2;let m=HOL,s=0;
+  if(edge<bw*(.55+lob*.6)){m=VEIN;s=lit>.42&&edge<1.6?4:lit>-.3||edge<.9?3:2;}
+  else if(pr<R*(.2+.06*Math.sin(pa*3+1))){m=VEIN;s=px<-.5&&py<-.5?4:py<R*.1?3:2;} /* the heart, up and to one side, where the veins meet */
+  else if(vd<.55+fd*.5){m=VEIN;s=lit>0?3:2;}
+  else if(web<.045+fd*.06&&R>8){m=VEIN;s=2;}
+  else if(y>R*.32&&vn(x*.3+40+sd,y*.3+9)>.5-(y/R-.32)*.35){m=MAT;s=y>R*.62?1:2;} /* the film pools along its lower side */
   if(dry>.5&&m===HOL&&web<.3){m=MAT;s=1;}
-  put(G,i,j,m,s,20,r,0);}}
+  put(G,i,j,m,s,20,r,0);}
+ /* drips hanging off its lower edge, each swelling and drawing back */
+ if(R>5&&dry<.4)for(let k=0;k<3;k++){const dx=Math.round(R*(-.52+k*.5+(H(k,7)-.5)*.25)),len=R*(.16+.2*H(k,8))*(.65+.35*Math.sin(t*(.9+k*.23)+k*2)),y0=cy+Math.sqrt(Math.max(0,R*R*.62-dx*dx))-1;
+  for(let q=0;q<=len+1;q++){put(G,cx+dx,Math.floor(y0+q),VEIN,q>len-1?4:3,20,R+q,0);if(R>9&&q>len-1.6)put(G,cx+dx+1,Math.floor(y0+q),VEIN,2,20,R+q,0);}}}
 
 /* ---- the feelers: thin veins creeping over the pile from the blob to where its next crawl would end, forked at the tip ----
    pts in cells, u 0..1 how far they have grown */
-function feel(G,pts,u,t){const S=samples(pts),L=S.len*u;for(const[k,am]of[[0,0],[1,1.6]]){let last=null;for(const q of S){if(q.L>L*(k?.72:1))break;const w=am*Math.sin(q.L*.3+1)+.7*Math.sin(q.L*.55+k*2+t*1.4),x=q.x-q.ty*w,y=q.y+q.tx*w-k;put(G,Math.floor(x),Math.floor(y),VEIN,k?2:3,20,q.L*.8,0);if(!k)put(G,Math.floor(x),Math.floor(y)+1,VEIN,2,20,q.L*.8,0);last=[x,y,q];}
-  if(last&&u>.25&&!k){const[x,y,q]=last,a=Math.atan2(q.ty,q.tx);for(const d of[-.8,0,.8])for(let r=0;r<=2.6;r+=.6)put(G,Math.floor(x+Math.cos(a+d)*r),Math.floor(y+Math.sin(a+d)*r),VEIN,r>1.7?4:3,20,r+L,0);}}}
+function feel(G,pts,u,t){const S=samples(pts),L=S.len*u;for(const[k,am,ln]of[[0,.4,1],[1,1.7,.8],[2,-1.7,.62]]){let e=null;for(const q of S){if(q.L>L*ln)break;const w=am*Math.min(1,q.L*.12)+.8*Math.sin(q.L*.5+k*2+t*1.4),x=q.x-q.ty*w,y=q.y+q.tx*w-1;put(G,Math.floor(x),Math.floor(y),VEIN,k?2:3,20,q.L*.8,0);e=[x,y,q];}
+  /* a bright bead at each growing tip */
+  if(e&&u>.2){const X=Math.floor(e[0]),Y=Math.floor(e[1]);for(const[i,j]of k?[[0,0],[0,-1]]:[[0,0],[1,0],[0,-1],[1,-1]])put(G,X+i,Y+j,VEIN,j?4:3,20,L,0);}}}
 
 /* ---- a slime thread: a strand from a to b sagging under its own weight, with globs of your score running along it ----
    o: sag (cells, + droops), r0 r1 girth, t, gl [0..1 positions of globs], p part, wob (wobble) */
@@ -190,13 +194,15 @@ function thread(G,a,b,o){const sag=o.sag||0,mx=(a[0]+b[0])/2+Math.sin(o.t*1.3)*(
  return pt;}
 
 /* ---- the crust on your score bar: a small fan of the same mould hanging under the bar's end, bigger the more it has eaten (never over the number in the bar) ---- */
-function fan(G,cx,cy,R,t){if(R<1)return;for(let j=Math.floor(cy-1);j<=Math.ceil(cy+R*1.3);j++)for(let i=Math.floor(cx-R*1.6);i<=Math.ceil(cx+R*1.6);i++){
+function fan(G,cx,cy,R,t){if(R<1)return;const jb=Math.floor(cy)+2;for(let j=Math.floor(cy-1);j<=jb;j++)for(let i=Math.floor(cx-R*1.6);i<=Math.ceil(cx+R*1.6);i++){
   const x=i+.5-cx,y=j+.5-cy,a=Math.atan2(y,x),r=Math.hypot(x/1.45,y),lim=R*(.72+.28*Math.sin(a*5+1.3+Math.sin(t*.8)*.3))*(y<0?.55:1);if(r>lim)continue;
   const rv=Math.abs(vn(x*.5+40,y*.5+12)-.5)*2,edge=lim-r;let m=MAT,s=2;if(edge<.9){m=VEIN;s=4;}else if(rv<.2){m=VEIN;s=3;}
   put(G,i,j,m,s,30,r*2,0);}
  /* drips hanging under it */
- for(let k=0;k<3;k++){const dx=(k-1)*R*.7,len=R*(.5+.4*Math.sin(t*1.4+k*2));for(let q=0;q<len;q+=.5)put(G,Math.floor(cx+dx),Math.floor(cy+R*.9+q),VEIN,q>len-1?4:3,30,0,0);}}
+ for(let k=0;k<3;k++){const dx=(k-1)*R*.7,len=R*(.5+.4*Math.sin(t*1.4+k*2));for(let q=0;q<len;q+=.5)put(G,Math.floor(cx+dx),Math.min(jb,Math.floor(cy+R*.5+q)),VEIN,q>len-1?4:3,30,0,0);}}
 
+/* nothing past the jar's walls and floor: called before outline, which then closes the edge along the glass */
+function trim(G,i0,i1,j1){const b=box(G);if(!b)return;for(let j=b[1];j<=b[3];j++)for(let i=b[0];i<=b[2];i++)if(i<i0||i>i1||j>j1)G.m[j*G.w+i]=0;}
 /* the dried blob flakes off: its cells drop out in clumps, u 0..1 */
 function crumb(G,u){if(u<=0)return;const b=box(G);if(!b)return;for(let j=b[1];j<=b[3];j++)for(let i=b[0];i<=b[2];i++)if(vn(i*.45+9,j*.45+4)*.7+by(i,j)*.3<u*1.02){const k=j*G.w+i;G.m[k]=0;G.o[k]=0;}}
 
@@ -213,7 +219,7 @@ function paint(G,img,o){const{w,m,s,d,e,o:ol}=G,D=img.data,b=box(G);if(!b)return
  const VE=PAL.vein,MA=PAL.mat,DR=PAL.dry;
  for(let j=b[1];j<=b[3];j++)for(let i=b[0];i<=b[2];i++){const k=j*w+i,q=k*4,mm=m[k];
   if(!mm){if(ol[k]){D[q]=OUT[0];D[q+1]=OUT[1];D[q+2]=OUT[2];D[q+3]=255;}else D[q+3]=0;continue;}
-  if(mm===HOL){D[q+3]=0;continue;}
+  if(mm===HOL){const z=dry>by(i,j);D[q]=z?150:238;D[q+1]=z?134:176;D[q+2]=z?100:0;D[q+3]=z?46:84;continue;} /* a thin wash of slime over the gaps, so they never read as bare jar */
   let c,a=255,sh=s[k];
   if(ol[k]===2)c=OUT;
   else if(mm===BARK)c=PAL.bark[sh];else if(mm===CUT)c=PAL.cut[sh];else if(mm===HOLE)c=PAL.hole[sh];
@@ -221,12 +227,12 @@ function paint(G,img,o){const{w,m,s,d,e,o:ol}=G,D=img.data,b=box(G);if(!b)return
   else if(mm===EYE){const bd=by(i,j);c=dim>bd?PAL.eyeD[sh]:e2>bd?PAL.eye2[sh]:PAL.eye[sh];}
   else if(mm===SPH){c=dry>by(i,j)?DR[Math.min(4,sh)]:PAL.sph[sh];}
   else{ /* the mould: veins pulse as the slime streams through them */
-   const pul=Math.sin(d[k]*.55+e[k]*.35-t*sp);if(mm===VEIN||mm===GLOB||mm===SPS){if(pul>.55&&sh<4)sh++;else if(pul<-.7&&sh>0)sh--;}
+   const pul=Math.sin(d[k]*.55+e[k]*.35-t*sp);if(mm===VEIN||mm===GLOB||mm===SPS){if(pul>.55&&sh<(o.top||4))sh++;else if(pul<-.7&&sh>0)sh--;}
    const dz=dry>by(i>>1,j>>1);
    if(mm===MAT){c=dz?DR[Math.max(0,sh-1)]:MA[sh];a=ma;}else c=dz?DR[sh]:VE[sh];}
   D[q]=c[0];D[q+1]=c[1];D[q+2]=c[2];D[q+3]=a;}
  return b;}
-const SMK={grid,clear,box,put,samples,limb,stump,blob,feel,thread,fan,crumb,outline,paint,by,hs,vn,PAL,YT,YB,YE,YM,hwAt};
+const SMK={grid,clear,box,put,samples,limb,stump,blob,feel,thread,fan,trim,crumb,outline,paint,by,hs,vn,PAL,YT,YB,YE,YM,hwAt};
 root.SMK=SMK;
 })(typeof window!=='undefined'?window:globalThis);
 
@@ -293,7 +299,9 @@ FXS.B_slime={
   /* beaten: flakes of dried mould fall away */
   if(dead){const d=s.dnt;if(d>1.5&&d<2.7&&Math.random()<dt*28)s.par.push({k:'f',x:s.x+(Math.random()-.5)*24*Q,y:rim-(6+Math.random()*28)*Q,vx:(Math.random()-.5)*20,vy:-10,g:160,t:0,T:1.2});}
   /* drips off its fingers and the corners of its mouth */
-  if(!dead&&a>2.4&&Math.random()<dt*(s.ch>0?3:.9)){const sd=Math.random()<.5?-1:1,hand=Math.random()<.5;s.par.push({k:'d',x:s.x+sd*(hand?17.5:3.5)*Q,y:rim-(hand?10:12)*Q,vx:0,vy:0,g:220,t:0,T:1.1,hang:.35+Math.random()*.4});}
+  if(!dead&&a>2.4&&Math.random()<dt*(s.ch>0?3:.9)){const sd=Math.random()<.5?-1:1,hand=Math.random()<.5;s.par.push({k:'d',x:s.x+sd*(hand?17.5:3.5)*Q,y:rim-(hand?10:12)*Q,vx:0,vy:0,g:220,t:0,T:1.1,hang:.35+Math.random()*.4,sd,hand});}
+  /* a drip that has not let go yet rides on the hand or the mouth it hangs from, as last drawn */
+  if(s.so)for(const q of s.par)if(q.hang&&q.t<q.hang){const o=s.so,h=o.arms[q.sd<0?'l':'r'][2],by=(o.sink||0)-Math.round(o.bob);q.x=Y.ox+(s.sci+(q.hand?h[0]:q.sd*3))*Q;q.y=rim+((q.hand?h[1]+2:-12)+by)*Q;}
   for(const q of s.par){q.t+=dt;if(q.hang&&q.t<q.hang)continue;q.vy+=q.g*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;if(q.k==='s')q.vx+=Math.sin(q.t*3+q.y)*12*dt;}
   s.par=s.par.filter(q=>q.t<q.T);
   F.life(s,g,Y,dt);s.rt=null;},
@@ -348,18 +356,18 @@ FXS.B_slime={
   if(s.jk!==jk){s.jk=jk;SMK.clear(Lj.G);const jt=jf/(p2?12:10);
    for(const b of s.blobs)if(b.pth&&b.fu>.05&&!dead)SMK.feel(Lj.G,b.pth.map(q=>C(q[0],q[1])),sm(b.fu),jt);
    for(const b of s.blobs)if(b.r>=Q){const[cx,cy]=C(b.x,b.y);SMK.blob(Lj.G,Math.round(cx),Math.round(cy),qn(b.r/Q,2)*(b.fd>0?1+.05*Math.sin(b.fd*9):1),{t:jt*(p2?1.6:1),sd:b.sd,vx:qn(b.vx,4),vy:qn(b.vy,4),fd:qn(b.fd,3),dry:qn(dry,3)});}
-   SMK.outline(Lj.G);if(dead)SMK.crumb(Lj.G,cl((dn-1.3)/1.7,0,1));
-   SMK.paint(Lj.G,Lj.img,{t:jt,sp:p2?6.5:3.2,e2:0,dim:0,dry,mat:150});const bb=SMK.box(Lj.G)||Lj.G.pb;if(bb)Lj.x.putImageData(Lj.img,0,0,bb[0],bb[1],bb[2]-bb[0]+1,bb[3]-bb[1]+1);}
+   SMK.trim(Lj.G,Math.ceil((g.L-ox)/Q)+1,Math.floor((g.R-ox)/Q)-2,Math.floor((g.bot-oy)/Q)-2);SMK.outline(Lj.G);if(dead)SMK.crumb(Lj.G,cl((dn-1.3)/1.7,0,1));
+   SMK.paint(Lj.G,Lj.img,{t:jt,sp:p2?6.5:3.2,e2:0,dim:0,dry,mat:150,top:3});const bb=SMK.box(Lj.G)||Lj.G.pb;if(bb)Lj.x.putImageData(Lj.img,0,0,bb[0],bb[1],bb[2]-bb[0]+1,bb[3]-bb[1]+1);}
   const b0=s.blobs[0];
-  if(b0&&b0.r>Q*3&&s.thr>.02&&!(dead&&dn>1.1)){const A0=C(hand[0],hand[1]),B0=C(b0.x,b0.y-b0.r*.3);
+  if(b0&&b0.r>Q*3&&s.thr>.02&&!(dead&&dn>1.1)){const A0=C(hand[0],hand[1]),B0=C(b0.x,b0.y-b0.r*.82);
    if(!dead){const e=sm(s.thr),Bx=[lerp(A0[0],B0[0],e),lerp(A0[1],B0[1],e)];SMK.thread(Lf.G,A0,Bx,{sag:6*e,r0:1.15,r1:.85,t,wob:1.2,gl:s.gl.filter(q=>!(q.lk>0)).map(q=>1-q.u),p:22});
     /* phase 2: a strand ties the second blob to the first, what it eats runs along it */
-    const b1=s.blobs[1];if(b1&&Math.abs(b1.x-b0.x)>b0.r)SMK.thread(Lf.G,C(b1.x,b1.y-b1.r*.3),C(b0.x,b0.y-b0.r*.3),{sag:3,r0:.85,r1:.85,t:t+3,wob:.8,gl:s.gl.filter(q=>q.lk>0).map(q=>1-q.lk),p:22});}
+    const b1=s.blobs[1];if(b1){const dx=b0.x-b1.x,dy=b0.y-b1.y,D=Math.hypot(dx,dy)||1,e1=b1.r*.9/D,e0=b0.r*.9/D;if(D>b0.r+b1.r)SMK.thread(Lf.G,C(b1.x+dx*e1,b1.y+dy*e1),C(b0.x-dx*e0,b0.y-dy*e0),{sag:3,r0:.85,r1:.85,t:t+3,wob:.8,gl:s.gl.filter(q=>q.lk>0).map(q=>1-q.lk),p:22});}}
    else if(dn<.35)SMK.thread(Lf.G,A0,B0,{sag:6,r0:1.15,r1:.85,t,wob:.4,p:22});
    else{const u=sm((dn-.35)/.6),mx=(A0[0]+B0[0])/2,my=(A0[1]+B0[1])/2+3;/* it snaps in the middle and both ends whip back */
     SMK.thread(Lf.G,A0,[lerp(mx,A0[0],u),lerp(my,A0[1],u)+5*(1-u)],{sag:2,r0:1.1,r1:.7,t,p:22});SMK.thread(Lf.G,B0,[lerp(mx,B0[0],u),lerp(my,B0[1],u)+7*(1-u)],{sag:2,r0:1,r1:.6,t,p:22});}}
   const l=s.l,sw=g.sw||((x,y)=>[x,y]);
-  if(s.thr2>.02&&!(dead&&dn>1.2)){const hb=l.hb||[54,26,g.W-158,20],[bx,by]=sw(hb[0]+hb[2]*cl(l.pg||0,.04,.96),hb[1]+hb[3]+3),A1=C(crown[0],crown[1]),B1=C(bx,by),e=sm(s.thr2)*(dead?1-sm((dn-.35)/.7):1);
+  if(s.thr2>.02&&!(dead&&dn>1.2)){const hb=l.hb||[54,26,g.W-158,20],[bx,by]=sw(Math.min(hb[0]+hb[2]*.97,hb[0]+hb[2]*cl(l.pg||0,.04,1)+9),hb[1]+hb[3]+3),A1=C(crown[0],crown[1]),B1=C(bx,by),e=sm(s.thr2)*(dead?1-sm((dn-.35)/.7):1);
    if(e>.02)SMK.thread(Lt.G,A1,[lerp(A1[0],B1[0],e),lerp(A1[1],B1[1],e)],{sag:9*e,r0:1.05,r1:.7,t:t*.8+1,wob:1.6,p:22});
    const fr=(1.6+s.crL*1.5)*(dead?1-sm((dn-.3)/.9):1);if(s.crL>.05&&fr>.6)SMK.fan(Lt.G,B1[0],B1[1],fr,t);}
   const sp=p2?6.5:3.2,e2=s.e2,dim=dead?sm((dn-.5)/1.1):0;
@@ -454,7 +462,7 @@ FXS.B_slime={
 Object.assign(SFX,{squelch(){tone(120,.22,{vol:.12,slide:1.5});noise(.2,{vol:.07,type:'lowpass',f:420,f2:900});tone(95,.16,{vol:.09,slide:.7,at:.2});noise(.12,{vol:.05,type:'lowpass',f:800,f2:260,at:.2});},
  slurp(){noise(.22,{vol:.09,type:'bandpass',f:500,f2:1900,q:3});tone(190,.2,{vol:.12,slide:2.1});tone(150,.12,{vol:.14,slide:.6,at:.2});}});
 /* the map row the game over picture starts at (OVY, rogue-ui.js) */
-if(typeof OVY!=='undefined')OVY.slime=92;
+if(typeof OVY!=='undefined')OVY.slime=95;
 
 /* ---------- Slime Mould's map (from art/maps/slime-map.js, 18 Dec 2026): a dank pine forest at night under a sickly green moon. Tall black pines hung with moss, mist lying in the hollows, fallen logs crusted with yellow mould, slime trails glistening beside the path, clumps of glowing mushrooms, ferns, and an old owl watching from a dead branch.
  The mouldy stump waits at the boss stop, drawn by its own jar scene (FXS.B_slime) at its true size. Its thread to the score bar is left off the map.
