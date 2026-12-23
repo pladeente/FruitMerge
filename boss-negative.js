@@ -58,12 +58,12 @@ const NGV=(()=>{
  /* the lyre: the left lyrate's path for each tail shape (out low, in at the middle, out and curled at the top); w widens the bow */
  const LY=(ry,w,t)=>[[[1,ry],[10+w,ry-4],[13+w,ry-14]],[[13+w,ry-14],[16+w,ry-24],[7+w/2,ry-32],[9+w/2,ry-42]],[[9+w/2,ry-42],[10+w/2,ry-50],[16+w+t,ry-54],[20+w+t,ry-52]]];
  /* the filament spray: twelve plumes from the rump, fanned between the lyrates, tips on a low arch; sway shifts the tips a cell */
- const SPRAY=(fl,ry,sp,hgt,sw,ph)=>{for(let n=0;n<12;n++){const a=-1+n/11*2,s=Math.abs(a),tx=a*sp+(sw&&n%3===1?(a<0?-1:1):0),ty=ry-hgt+s*s*8;
-   filament(fl,[[a*2,ry-2],[a*sp*.3,ry-hgt*.4],[a*sp*.9,ry-hgt*.75],[tx,ty]],ph?n+1:n,n%2);}};
+ const SPRAY=(fl,ry,sp,hgt,sw,ph,dr=8)=>{for(let n=0;n<12;n++){const a=-1+n/11*2,s=Math.abs(a),tx=a*sp+(sw&&n%3===1?(a<0?-1:1):0),ty=ry-hgt+s*s*dr;
+   filament(fl,[[a*2,ry-2],[a*sp*(dr>8?.7:.3),ry-hgt*.4],[a*sp*.9,ry-hgt*.75+(dr>8?s*s*dr*.5:0)],[tx,ty]],ph?n+1:n,n%2);}};
  const TAIL={
   /* raised and spread behind him, the moment before the display */
   fan:(o)=>{const ry=o.ry,q=o.q|0,fl=new Map(),md=new Map(),ly=new Map(),wo=o.wide||0;
-   SPRAY(fl,ry,15+wo,50,q,0);
+   SPRAY(fl,ry,11+wo/2,50,q,0,24); /* the outer plumes are shorter, so no ends poke out past the lyrates */
    median(md,[[-1,ry-2],[-4,ry-24],[5,ry-40],[3,ry-52]]);median(md,[[1,ry-2],[4,ry-24],[-5,ry-40],[-3,ry-52]]);
    for(const sd of[-1,1])lyrate(ly,LY(ry,wo,q),sd,{lit:o.lit});
    return[{m:fl,nol:1},{m:md,nol:1},{m:ly}];},
@@ -523,4 +523,4 @@ MAPS.neg={world,fore,sign,go:{dur:.95},
   /* Start jar: the flash, then the shutter */
   if(go>=0&&go<.95){if(go<.18)b.push({k:'nfl'+(go<.09?.8:.45),x:0,y:0,w:W,h:H,z:200,cv:FL(go<.09?.8:.45)});
    else{const r=Math.max(0,Math.round(20*(1-Math.pow(Math.min(1,(go-.18)/.6),1.4)))*6);b.push({k:'nsh'+r,x:0,y:0,w:W,h:H,z:200,cv:SHT(r)});}}}};
-};if(typeof MPF!=='undefined')MPF.neg=f;else f();})();
+};if(typeof MPF!=='undefined')MPF.neg=f;})();
