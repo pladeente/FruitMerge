@@ -180,7 +180,7 @@ function makeGame(W,H,wild,onOver,ro){ /* ro = rogue run hooks (RG.ro), null in 
  function sbTop(x,r){let y=bot-r*.7;for(const f of fr)if(sbOk(f)&&Math.abs(f.x-x)<rad(f.l)+r*.5)y=Math.min(y,f.y-rad(f.l)*.35);return Math.max(line+r*.5,y);}
  function sbPick(n,r){const F=fr.filter(f=>sbOk(f)&&f.sp!=='stone'),sg=2*(80*K)**2,out=[],S=F.map(c=>F.reduce((a,f)=>a+rad(f.l)**2*Math.exp(-((f.x-c.x)**2+(f.y-c.y)**2)/sg),0));
   for(let k=0;k<n;k++){let b=-1;F.forEach((f,i)=>{if((!out.length||Math.abs(f.x-out[0])>=r*2.2)&&(b<0||S[i]>S[b]))b=i;});out.push(b>=0?F[b].x:out.length?out[0]+(out[0]>W/2?-1:1)*r*2.4:W/2);}
-  if(n>1&&sbB.length>1&&Math.abs(sbB[0].x-out[0])+Math.abs(sbB[1].x-out[1])>Math.abs(sbB[0].x-out[1])+Math.abs(sbB[1].x-out[0]))out.reverse(); /* each blob takes the cluster nearer to it, so they never swap over */
+  if(n>1&&sbB.length>1&&sbB[0].x!==sbB[1].x&&sbB[0].x<sbB[1].x!==out[0]<out[1])out.reverse(); /* the left blob takes the left cluster, so they never cross */
   return out.map(x=>clampN(x,L+r*.6,Rw-r*.6));}
  function sbTick(dt){const p2=B.slime>1,n=p2?2:1,r=(34+30*Math.min(1,js/J.quota))*K*(p2?.85:1),st=(Rw-L)*(p2?.35:.2),to=(b,x)=>b.x+clampN(x-b.x,-st,st);
   if(!done){if(sbB.length&&sbB.length<n){sbB.push({...sbB[0],pth:null});sbP=sbP||time;sbL=9;}
