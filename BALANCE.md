@@ -346,7 +346,12 @@ Share of boss jars LOST, in %. 78,109 jars, no script errors, none stuck. 700 se
 
 Finals at depth 8 (89 jars each, about 10 points either way): The Reaper 25, The Orchard Queen 40, The Melon Queen 51.
 
-**Suggested first depths (nothing changed yet, the user picks).** A first depth only keeps a boss out of early jars: every boss gets harder with depth.
+**Draft tiers, 24 Dec, replacing the table below (not built, waiting on the user).** The user: bosses should get harder as the depths go on. A first depth alone does not do that, easy bosses never leave the draw. So each boss gets a last depth too:
+- Easy, depths 1 to 4: Auditor, Swarm, Storm, Wilt, Fog, Vise, Taxman, Weaver.
+- Medium, depths 2 to 7: Rot, Gambler, Twins, Miser, Tide, Slick, Lid, Clock, Blackout, Leech, Kraken, Grandmaster, Lodestone, Portrait, Slime Mould, Anansi, Maestro. Glutton, Syrup, Padlock and Mirror from depth 1.
+- Hard, to depth 7: Sky Whale, Quarry, Hourglass from 3. Masks, Bleak Night, Negative, Helix, Pruner, Thief, Cold Snap from 4. Mooleywonk from 5.
+
+**First suggestion, first depths only (nothing changed).** A first depth only keeps a boss out of early jars: every boss gets harder with depth.
 
 | Boss | Now | Suggested | Why |
 |---|---|---|---|
@@ -366,6 +371,7 @@ Finals at depth 8 (89 jars each, about 10 points either way): The Reaper 25, The
 - **Mooleywonk:** 54% lost dropping through his swims, 25% waiting them out. Even waiting, he is as hard as The Hourglass. A person lands between.
 - **Losing after the target:** Helix's bar and the Grandmaster's fill on a drop or right after it, before that fruit has merged. The pile keeps scoring while they celebrate, so the score passed the target in 49 of Helix's 384 wins and 13 of the Grandmaster's 85. Seen by replaying. Not changed: ask the user whether those jars should count as cleared.
 - **Against each boss's own notes** (`docs/boss-wip`): agree for The Sky Whale (The Quarry), The Grandmaster, The Maestro, The Masks (The Fog, The Tide) and The Lodestone. **Bleak Night is harder than noted:** level with The Glutton there, here 35% against 23% at depths 4 to 7, mostly overflow. **Helix too:** she wins 34% of jars at depths 4 to 7 (19, 29, 42, 48), the aim was 1 in 4 and her notes had 26%. The Negative wins the race about 21% of the time at each depth from 4 to 7, the notes had 9 to 30%. The Weaver is a little easier than The Syrup, the notes had them level. The Portrait is a little harder than noted, level with The Rot.
+- **What the bot cannot measure (the user, 24 Dec: The Masks are meant to be difficult):** it reads the whole pile at all times and drops every 1.7 s without hurry. So bosses that hide things or rush you read too easy: The Masks (it sees both piles, `masksforget` too), The Blackout, The Maestro, The Clock, The Leech, a little The Fog. Place those by feel, not by this table. The Masks' target was also cut to x.75 to match The Fog and The Tide for a bot: at the full target it beat them in 18% of hard jars against The Fog's 32%.
 - **Limits:** the bot does not plan around a boss, so a careful person loses less, most of all to Bleak Night, Anansi and Mooleywonk. The jar's zoom ran on the real clock that night, so about 1 jar in 10 would go the other way on a repeat. That is noise, it favours no boss. Fixed in `bosses.js` since: 114 of 114 jars now repeat exactly. `rbot.js` still has it.
 
 ## Item sweep, first half (22 Dec, v1.189, 175 of 352 items, 20 runs each, about 0.4 either way)
