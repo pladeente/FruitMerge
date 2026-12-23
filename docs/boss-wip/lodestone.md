@@ -31,11 +31,11 @@ First depth 4, normal target. Every 4 drops (3 in phase 2) the next of three tri
 ## Measured (headless)
 
 - Whole frame at 412x839: 5.4 ms phase 1, 5.6 phase 2 (Vise 4.7 and 6.1, Hourglass 5.9 and 8.0, Queen 11.0 and 13.0). His scene alone averaged 0.3 to 4.6 ms.
-- A bot with no build, about 50 jars each: mean score 156 against 173 on The Audit and 119 on The Stone's rule. No line deaths from an empty jar. From a nearly full jar the bot lasted 22 to 23 drops against 18 on The Audit, since the line waits during a Flip. Small samples: not a balance verdict.
+- A bot with no build, about 50 jars each: mean score 156 against 173 on The Auditor and 119 on The Quarry. No line deaths from an empty jar. From a nearly full jar the bot lasted 22 to 23 drops against 18 on The Auditor, since the line waits during a Flip. Small samples: not a balance verdict.
 - Checked: both phases, 412x839 and 360x740, big build, Queen pair (Whirlpool), out of drops, beaten mid-Slam, game over, Almanac. No page errors.
 
 ## To judge
 
 - Pull and shove strength (`att`, `rep`, `reach`) are the first values, never played by hand.
 - Beside a Whirlpool, a Slam can pin fruit that are in the air, as they had landed before.
-- On short screens his words sit to his left, not over his head.
+- When there is no room over his head (magnet raised, short screens) his words sit to his left.
