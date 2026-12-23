@@ -407,7 +407,7 @@ if(typeof SFX!=='undefined')Object.assign(SFX,{
  gmwin(){[[196,0],[185,.28],[165,.56],[98,.9]].forEach(([f,at],i)=>{tone(f,i===3?1.4:.3,{type:'sawtooth',vol:.045,at});tone(f*1.5,i===3?1.2:.26,{type:'square',vol:.02,at});tone(f/2,i===3?1.4:.3,{type:'triangle',vol:.14,at});});noise(.4,{vol:.14,type:'lowpass',f:500,at:.9});}, /* checkmate */
  gmjam(){noise(.3,{vol:.14,type:'bandpass',f:900,f2:300,q:2});for(let i=0;i<8;i++)tone(520-i*52,.05,{type:'square',vol:.035,at:.08+i*(.05+i*.012)});tone(90,.4,{vol:.2,slide:.5,at:.9});}, /* the gears jam and run down */
  gmsq(){tone(2100,.07,{vol:.05,slide:1.4});tone(2500,.06,{vol:.04,slide:.8,at:.1});}});
-if(typeof OVY!=='undefined')OVY.rival=60;
+if(typeof OVY!=='undefined')OVY.rival=98;
 FXS.B_rival.GM=GM; /* the sprite sheet, for contact sheets and audits */
 const NBM=(()=>{const C={},mem=(k,f)=>C[k]||(C[k]=f());
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);return c;};
