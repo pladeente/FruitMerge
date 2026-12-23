@@ -491,7 +491,7 @@ Object.assign(SFX,{betick(b,p2){if(b<0){noise(.09,{vol:.018,type:'highpass',f:52
  beend(){noise(.2,{vol:.14,type:'bandpass',f:3200,f2:600,q:5});[[392,0],[330,.03],[262,.06]].forEach(([f,at])=>bsw([[0,f],[1.7,f*.16]],{type:'triangle',vol:.055,at:.15+at,vib:7,vr:5}));}});
 Object.assign(HAP,{bewait:m=>m?14:[20,30,20],bescr:[30,25,45]});
 if(typeof FXS!=='undefined'&&FXS.B_queen&&FXS.B_queen.EVS)FXS.B_queen.EVS.push('moff','mrest'); /* The Orchard Queen stirs when he marks a tap down */
-if(typeof OVY!=='undefined')OVY.beat=95; /* the map row the game over picture starts at (OVY, rogue-ui.js) */
+if(typeof OVY!=='undefined')OVY.beat=89; /* the map row the game over picture starts at (OVY, rogue-ui.js) */
 
 /* ---- NBM, helpers for a boss drawn on its map from its own sprite parts (from the Duet branch, shared like NBK). comp puts baked parts on one canvas, shrink redraws a boss smaller cell by cell (dark cells win close votes, the outline is redrawn), mem caches ---- */
 window.NBM=window.NBM||(()=>{const C={},mem=(k,f)=>C[k]||(C[k]=f());
