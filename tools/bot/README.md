@@ -18,3 +18,7 @@ Setups: `sAll.json` every charm, pet and Orchard item alone (333); `sT.json` too
 Overnight sweep: `python3 tools/bot/night.py 2026-12-22T21:00` (stop time in UTC) runs every setup in `sAll.json` with tools, active charms and aimed Booms (`aim:1`) in small chunks until then, or for 108 minutes a call (a command here can last 2 hours), and picks up where it stopped. State in `tools/bot/night/` (`res.json`, `sha` = the commit measured).
 
 `seeded:1` in a setup plays run i on seed `bot<i>` (`from` = the first seed), the same for every setup: use it for old against new (`BALANCE.md` "Seeded runs").
+
+## Boss placement test (`bosses.js`, 23 Dec)
+
+Which boss is how hard at which depth, on the same builds. `collect` plays whole bot runs on seeds `bot0`, `bot1`... and saves every boss jar at its start. `play` puts every boss on the same saved jars, seeded: same fruit order, curses and dice for each. `table` prints the share of jars lost. Commands and the player variants are at the top of the file. Before a long run, check that a jar with an impossible target counts as lost: the first version read every loss as a win, because `G.over` is only set after the defeat scene.
