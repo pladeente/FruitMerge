@@ -2,6 +2,8 @@
 const $=s=>document.querySelector(s);
 const KEY='fruitMerge.v1';
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(KEY+'.'+k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+'.'+k,JSON.stringify(v))}catch(e){}}};
+/* v1.206 (the user): the Paring Knife and Hibachi cut with a press of their button, or the older swipe (Options, store key knife: 1 = button). The item text follows the choice */
+let KNO=store.get('knife',1);function kwTx(){for(const[k,n]of[['knife',2],['hibachi',3]]){const D=TL[k];if(!D.d0)D.d0=D.d;D.d=KNO?D.d0.replace('Tap it, then swipe through a falling fruit (size 2 or bigger) to cut it into two fruit one size smaller. '+n+' swipes a charge.','Tap it to cut the lowest falling fruit (size 2 or bigger) into two fruit one size smaller. '+n+' cuts a charge.'):D.d0;}}kwTx();
 const MAXS=10,SKEY={classic:'scores2',wild:'scoresWild2',rogue:'scoresRogue'},MNAME={classic:'Classic',wild:'Wild',rogue:'Rogue'},GOC={classic:'',wild:' wild',rogue:' rogue'};
 const SC={classic:store.get('scores2',[]),wild:store.get('scoresWild2',[]),rogue:store.get('scoresRogue',[])};
 let VOL=Math.max(0,Math.min(1,+store.get('vol',store.get('snd2',true)?1:0)||0)),sndOn=VOL>0,lastName=store.get('name',''); /* VOL = volume 0 to 1 (store key vol), 0 is muted. snd2 was the old on/off flag */
