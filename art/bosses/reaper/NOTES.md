@@ -1,6 +1,40 @@
 # The Reaper, redrawn: notes for building him in
 
-Art and notes only. Nothing here is in the game yet: adding him waits for Dee's go. Line numbers are from v1.209.1. "Dee" marks what Dee decided on 24 Dec 2026. "Suggested" marks a default nobody has agreed to.
+**Where things stand (25 Dec):** he is in the game since v1.212, built in Claude Code, and `BOSSES.md` has him as built (the mark lasts 3 drops since v1.212.1). The sections below are the hand-over he was built from, with line numbers from v1.209.1. **New and not in the game: his run map and his icon**, next section. "Dee" marks what Dee decided on 24 Dec 2026. "Suggested" marks a default nobody has agreed to.
+
+## His run map and icon (25 Dec, not in the game yet)
+Dee, 25 Dec: "if you change the bosses you'll need to change the map that include reaper". The game's map still puts the new Reaper in the old wheat field. `reaper-map.js` replaces it.
+
+- **The place:** the Keeper's graveyard at night, in his jar's colours. A vault chained shut with a great gold lock, a dead tree hung with padlocks, lost keys in the grass, grave lights, a ruined chapel. Nothing on it depends on which cursed items exist.
+- **On the walk:** the small Reaper stands on the wall over the last stop and watches the player.
+- **At the boss stop:** after half a second the moon goes black and he grows into the giant behind the wall, his hand coming down over the steps.
+- **Start jar:** he swings, the player's soul goes up into his lock and the dark closes in (`go:{dur:1.7}`).
+- **How:** it is his own jar scene at true size, one jar cell to one map cell, with the wall as the rim. So any later change to him shows on the map by itself. `as()` lends him the map's place and brings his scythe in closer so his fist stays on the map.
+
+**Wiring**
+1. In `mapset.js`, replace the whole `MPF.reaper=()=>{...};` block, its comment included, with `reaper-map.js`. Nothing else in that file changes.
+2. `rogue-ui.js`, `OVY`: `reaper:86` to `reaper:34`. That is the game over picture. At 86 it shows his lock and hand, at 34 his face.
+3. His icon: the plain skull no longer looks like him. The new one is his skull in the hood with the crown (`reaper-icon-now-and-new.png`). Add it to `icons.js` as `b_reaper` and point to it from `ICN` in `rogue.js` (`reaper:'b_reaper'`), as the Gambler's and the Twins' are. The plain skull stays for the Bosses tab of the Almanac (`ALI`), so check that tab after.
+
+```
+b_reaper:`
+..y..yy..y..
+..Yy.yy.yY..
+..yyyYYyyy..
+.kPVVVVVVVk.
+kPVkkkkkkVVk
+kPkcccccskVk
+kVkkkcckkkVk
+kVkkqccqkkVk
+kVkcckkcskVk
+kVVkcccskVVk
+kVkkckckkkVk
+.kkkkkkkkkk.`,
+```
+
+**Checked:** v1.212.1's own map code in Node, the walk through all three stops, the growth, the gag, the game over picture and the three biggest map players at the stops. About 2.5 ms a frame there, against 1 ms for the old map. His coming poses are drawn ahead while the shop is open (`MK.ST.L`, about .6 s in small slices).
+The map kit, his scene and `mapset.js` are the same in v1.213.
+**Not checked:** a browser, a phone, the sideways map screen and reduced motion. If the map opens without a visit to the shop, the growth may stutter once.
 
 ## Who he is
 Death, the keeper of the cursed items (Dee). Mouth shut. Nothing on him depends on which cursed items exist, because more may be added (Dee). Look B, the darkest (Dee). He starts small and grows into the giant, with three phases like Anansi (Dee).
@@ -51,8 +85,8 @@ Keep both numbers as single values that are easy to change, for example `MOD={n:
 - `RULES.md` boss phases, `BOSSES.md` "The Reaper (final boss)", `ART.md` if it lists him, `BALANCE.md` once measured (today the bot wins 25% against him at depth 8).
 - The award Cheat Death says only "Beat The Reaper", so it needs no change. An award for never missing a mark is an idea, not asked for.
 - `fxlab.html` card `breaper`: its text and timings describe the old one.
-- `mapset.js` (`rp=boss({id:'B_reaper'...`): the run map draws only `front`, and needs `map:1` in his state, which gives the small form. Not tested.
-- To match him later: the Tiny Reaper map player (`maps.js`), his icon (`icons.js`).
+- `mapset.js`: his run map, see "His run map and icon" above.
+- To match him later: the Tiny Reaper map player (`maps.js`).
 - `boss-snd.js` `reaper` (sounds are off now): new moments are the growth's three surges (.64, 1.02, 1.55 s), the hand (2.22 s), the lock bursting (.95 s), mark, save and take.
 
 ## Speed (Node on a server, software canvas, 824 x 1374)
