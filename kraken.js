@@ -333,7 +333,7 @@ FXS.B_kraken={
   /* kelp in the side strips: a stalk with blades and floats, swaying on slow sines */
   for(const sd of[-1,1])for(let k=0;k<2;k++){const bx=sd<0?5+k*8:w-7-k*8,b0=Math.round((g.bot-yd.oy)/Q)+4,n=k?74:56,C2=k?['#3f8a4e','#2a6a3e','#184a30']:['#2f7044','#205636','#123c28'];for(let j=0;j<n;j++){const sx=Math.round(Math.sin(t*.8+j*.09+k*2+sd)*j*.05),y=b0-j;x.fillStyle=C2[1];x.fillRect(bx+sx,y,1,1);x.fillStyle=C2[2];x.fillRect(bx+sx+1,y,1,1);
     if(j%7===3&&j<n-4){const z=(j/7|0)%2?1:-1,b1=bx+sx+(z>0?2:-1);x.fillStyle=C2[0];x.fillRect(b1,y,1,1);for(let q=1;q<5;q++){x.fillStyle=C2[q<3?0:1];x.fillRect(b1+z*q,y-q,1,1);x.fillStyle=C2[2];x.fillRect(b1+z*q,y-q+1,1,1);}}}}
-  c.drawImage(yd.lv,yd.ox,yd.oy,yd.w,yd.h);fxSide(c,g,'kraken',Y.k,Q,yd.ox,yd.ox+yd.w,yd.oy,yd.ch,Y.z,F.side(R,Math.round((g.bot-yd.oy)/Q)));c.restore();},
+  c.drawImage(yd.lv,yd.ox,yd.oy,yd.w,yd.h);fxSide(c,g,'kraken',Y.k,Q,yd.ox,yd.ox+yd.w,yd.oy,yd.ch,Y.z,F.side(R,Math.round((g.bot-yd.oy)/Q)),7);c.restore();},
  /* landscape: the trench goes on. The wall beside the jar is a pillar of rock; past it more open water, a kelp forest, a second pillar further off with lit vents, and far rock in the murk */
  side(R,B){return(P,sd,n,h)=>{const WL=['#2a5a62','#17383f','#0e252b','#081519'],s0=sd>0?40:0,H=(a,b)=>hs(a+(sd>0?313:0),b);
   /* far rock, flat, two planes */
@@ -343,7 +343,7 @@ FXS.B_kraken={
   /* the kelp forest: stalks from the seabed with floats and paired blades */
   for(let k=0;k<n/7;k++){const x=20+k*7+H(k,5)*5,nn=70+Math.floor(H(k,6)*80),C=k%3?['#2f7044','#205636','#123c28']:['#1c5040','#143c30','#0c2a24'];for(let j=0;j<nn;j++){const X=x+Math.sin(j*.07+k*1.7)*(2+j*.02),y=B+4-j;P(X,y,C[1]);P(X+1,y,C[2]);if(j%8===3&&j<nn-3){const z=(j>>3)%2?1:-1;P(X+z*2,y,'#6a9a4a');for(let q=1;q<7;q++){P(X+z*(q+1),y-Math.round(q*.8),C[0]);P(X+z*(q+1),y-Math.round(q*.8)+1,C[2]);}}}}
   /* a pillar: ledges every 13 rows with a lit lip, noise in four shades, its foot flaring into the seabed */
-  const pil=(c0,w0,m)=>{for(let j=0;j<h;j++){const lg=(j+s0+m*5)%13,fl=j>B-26?Math.pow((j-B+26)/26,2)*9:0,wv=5*Math.sin((j+s0)*.11+m)+3*Math.sin((j+s0)*.37+m),a=m?Math.round(c0-w0-wv-(lg<5?3-lg*.6:0)-fl):0,b=Math.round(c0+w0+wv*.8+(lg<5?3-lg*.6:0)+fl);
+  const pil=(c0,w0,m)=>{for(let j=0;j<h;j++){const lg=(j+s0+m*5)%13,fl=j>B-26?Math.pow((j-B+26)/26,2)*9:0,wv=5*Math.sin((j+s0)*.11+m)+3*Math.sin((j+s0)*.37+m),a=m?Math.round(c0-w0-wv-(lg<5?3-lg*.6:0)-fl):-Math.round(3.2+1.6*Math.sin((j+s0)*.23)+1.3*Math.sin((j+s0)*.71)+(lg<5?1.4-lg*.3:0)),b=Math.round(c0+w0+wv*.8+(lg<5?3-lg*.6:0)+fl);
     for(let d=a;d<=b;d++){const e=Math.min(m?d-a:99,b-d);let q=e<=0?1:e<=3?((d*3+j)%5===0?1:2):2+(vn2(d*.14+m*9,j*.18)>.55?1:0);if(lg===0&&e<9&&H(d>>1,j)>.25)q=e<3?0:1;else if(lg===0&&H(d>>2,j)>.45)q=1;else if(lg===1&&e>8)q=3;P(d,j,WL[q]);}}};
   pil(4,9,0);for(let k=1;18+k*58<n+40;k++){pil(4+k*58,12+H(k,8)*6,k);}
   /* vents: cracks that glow, with a smoke of bubbles over each */

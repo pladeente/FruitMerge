@@ -225,6 +225,7 @@ FXS.B_masks={
    /* the pilaster and its lamp */
    const px=x+25;R(px,vr-2,6,ar-vr+2,(i,j)=>i===0?GD[4]:i===5?GD[4]:i===1?GD[1]:i===2?GD[2]:i===3?GD[3]:GD[2]);R(px-1,vr-2,8,3,(i,j)=>j===0?GD[0]:GD[j+1]);R(px-1,ar-4,8,4,(i,j)=>j===0?GD[1]:GD[3]);
    const ly=T1+hh+2;for(let j=-7;j<=7;j++)for(let i=-7;i<=7;i++)if(i*i+j*j<50&&(i+j)%2===0)P(px+3+i,ly+j,i*i+j*j<20?'#a86a1a':'#6a3e0e');R(px+1,ly-2,4,5,(i,j)=>j===0||j===4?GD[2]:(i===1||i===2)?'#fffbe0':'#ffe08a');R(px+2,ly+3,2,3,GD[3]);}
+  /* the pilaster the stage is set between */R(0,vr-3,6,ar-vr+7,(i,j)=>i===5?GD[4]:i===0?GD[4]:i===4?GD[1]:i===3?GD[2]:GD[3]);R(0,vr-3,7,4,(i,j)=>j===0?GD[0]:GD[Math.min(4,j+1)]);R(0,ar-2,7,6,(i,j)=>j===0?GD[1]:j===5?GD[4]:GD[3]);R(0,ar+4,4,gh,(i,j)=>i===3?GD[4]:W[i?1:0]);
   /* the stalls, row behind row, heads against the glow off the stage */
   for(let y=ar+12,r=0;y<gh+8;y+=11,r++){for(let k=-1;k*9<n;k++){const x=k*9+(r%2?4:0)+Math.round(H(k,r)*2),C=[['#5a3040','#3a1c2a','#241018'],['#4a3a56','#30243c','#1c1426'],['#5e4432','#3e2a20','#281a14']][Math.floor(H(k,r+9)*3)];R(x,y,5,5,(i,j)=>(i===0||i===4)&&(j===0||j===4)?null:(sd<0?i<2:i>2)?C[0]:C[1]);R(x-1,y+5,7,3,(i,j)=>C[1]);R(x-2,y+7,9,6,(i,j)=>j===0?VR[1]:i===0||i===8?VR[4]:j<3?VR[2]:VR[3]);}}};},
  /* a spotlight: a cone from the flies down to a pool round the feet, flat light with a dithered edge, cached per colour */

@@ -199,8 +199,8 @@ const BATS=[[30,8,1,2,.3,1.1,-8],[22,6,2,1,2.2,.4,-17],[34,10,1,1,4.1,2.6,-3],[1
 FXS.B_bleak={
  lay(g){const Q=fxBP(g),W=g.W,H=g.H,l0=g.l0!=null?g.l0:g.top,sk=BSKYB.bleak,
    z=Math.min(g.z0||ZBS,H/(sk*W+H-l0)),sl=W/2-(W/2)/z,sr=W/2+(W/2)/z,st=H-H/z,hb=H+(60-H)/z,
-   x0=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q),hz=fq(fxRim(g)+6,Q),cy=rim-MY*Q,ox=fq(sl-8*Q,Q),oy=fq(st-8*Q,Q),gw=Math.ceil((sr-sl+16*Q)/Q),gh=Math.ceil((g.H+8*Q-oy)/Q);
-  return{Q,z,sl,sr,st,hb,x0,rim,hz,cy,ox,oy,gw,gh,k:W+'x'+H+':'+Q+':'+Math.round(sl)};},
+   x0=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q),hz=fq(fxRim(g)+6,Q),cy=rim-MY*Q,pc=Math.ceil(fxPad(g,z)/Q),ox=fq(sl-(8+pc)*Q,Q),oy=fq(st-8*Q,Q),gw=Math.ceil((sr-sl+(16+2*pc)*Q)/Q),gh=Math.ceil((g.H+8*Q-oy)/Q);
+  return{Q,z,sl:sl-pc*Q,sr:sr+pc*Q,st,hb,x0,rim,hz,cy,ox,oy,gw,gh,pc,k:W+'x'+H+':'+Q+':'+Math.round(sl)+(pc?':'+pc:'')};},
  L:null,
  lay2(g){const F=FXS.B_bleak,Y=F.lay(g);if(!F.L||F.L.k!==Y.k){const ew=2*(EX+EE+2),eh=2*(EE+2),ecv=BKN.canvas(ew,eh);
    F.L={k:Y.k,m:[BKN.moon(MR,{E:EE,ex:EX,ey:EY}),BKN.moon(MR,{dim:1,E:EE,ex:EX,ey:EY})],h:[[0,1,2,3].map(k=>BKN.halo(MR,k)),[0,1,2,3].map(k=>BKN.halo(MR,k,1))],
@@ -214,6 +214,7 @@ FXS.B_bleak={
    for(let j=hzj-Math.max(0,hh);j<h;j++)G.set(i,j,j<=hzj+1||out>0?5:0);}
   for(const[pi,pk]of PINES)BKN.pine(G,ci+pi,hzj,pk);
   for(const[pi,pk]of[[wl-6,'L'],[wl-17,'M'],[wr+7,'L'],[wr+18,'M']])BKN.pine(G,pi,hzj-Math.round(Math.min(9,Math.abs(pi<wl?wl-pi:pi-wr)*.45))+1,pk);
+  /* landscape: the wood goes on over the hills, pines of every size in loose groups */if(Y.pc)for(const sd of[-1,1])for(let q=0,o=29;o<Y.pc+34;q++,o+=7+Math.floor(hs(q,sd+81)*13)){const i=sd<0?wl-o:wr+o;let j=hzj;while(j>0&&m[(j-1)*w+Math.max(0,Math.min(w-1,i))]===5)j--;BKN.pine(G,i,j+1,'SML'[Math.floor(hs(q,sd+82)*3)]);}
   const cv=BKN.canvas(w,h),x=cv.getContext('2d'),img=x.createImageData(w,h),d=img.data,C=['','#0d1610','#1e140d','#060a07','#4a6a52','#0c110d'].map(c=>c&&BKN.rgb(c)),HL=BKN.rgb('#26342b');
   const at=(i,j)=>i<0||j<0||i>=w||j>=h?0:m[j*w+i];
   for(let j=0;j<h;j++)for(let i=0;i<w;i++){const v=at(i,j);if(!v)continue;let c=C[v];
@@ -317,10 +318,10 @@ FXS.B_bleak={
   c.restore();},
  /* the black and white: everything drawn so far loses its colour, inside a ring that spreads out from the moon as it rises (and shrinks back to it when beaten, like dawn). Its edge is dithered on the boss grid.
     The engine calls it once, over the pets and the held fruit; hud = the boxes on screen that keep their colour (the score strip, the tag). It draws the golden fruit again after it. A fruit whose face just came home flashes in colour */
- grey(c,g,s,hud){if(!s||!s.l||s.rot==null)return;const F=FXS.B_bleak,Y=F.lay(g),{Q,x0,cy}=Y,dead=s.dnt!=null,dn=dead?s.dnt:0,a=s.age,RM=Math.hypot(g.W*1.6,g.H*1.3);
+ grey(c,g,s,hud){if(!s||!s.l||s.rot==null)return;const F=FXS.B_bleak,Y=F.lay(g),{Q,x0,cy}=Y,dead=s.dnt!=null,dn=dead?s.dnt:0,a=s.age,we=G.wd?fxWE(g):null,RM=we?Math.max(Math.hypot(g.W*1.6,g.H*1.3),Math.hypot(we[1]-x0,g.H*1.3)):Math.hypot(g.W*1.6,g.H*1.3);
   let gr=dead?(1-sm((dn-.9)/2.1))*RM:sm((a-.5)/1.9)*RM;if(gr<=0)return;gr*=s.p;const mc=cy+(s.sink+s.slump)*Q;
   c.save();if(hud&&hud.length){const p=new Path2D(),z=g.z||1;p.rect(-4*g.W,-2*g.H,9*g.W,5*g.H);for(const[x,y,w,h]of hud){const q=g.sw(x,y);const R=(h>30?12:7)/z;p.moveTo(q[0]+R,q[1]);p.arcTo(q[0]+w/z,q[1],q[0]+w/z,q[1]+h/z,R);p.arcTo(q[0]+w/z,q[1]+h/z,q[0],q[1]+h/z,R);p.arcTo(q[0],q[1]+h/z,q[0],q[1],R);p.arcTo(q[0],q[1],q[0]+w/z,q[1],R);p.closePath();}c.clip(p,'evenodd');}
-  c.globalCompositeOperation='saturation';c.fillStyle='#808080';const[ax,ay]=g.sw(-2*Q,-2*Q),X0=ax,Y0=ay,XW=g.W/(g.z||1)+8*Q,YH=g.H/(g.z||1)+8*Q; /* the whole view at this zoom (the Queen's is wider) */
+  c.globalCompositeOperation='saturation';c.fillStyle='#808080';const[ax,ay]=g.sw(-2*Q,-2*Q),X0=we?we[0]-2*Q:ax,Y0=we?ay-G.ovY/(g.z||1):ay,XW=we?we[1]-we[0]+4*Q:g.W/(g.z||1)+8*Q,YH=g.H/(g.z||1)+8*Q+(ay-Y0); /* the whole view at this zoom (the Queen's is wider) */
   if(gr>=RM*.999)c.fillRect(X0,Y0,XW,YH);
   else{c.save();c.beginPath();c.arc(x0,mc,gr,0,7);c.clip();c.fillRect(X0,Y0,XW,YH);c.restore();
    /* the dithered edge: three cells deep, on the boss grid, only where it is on screen */
