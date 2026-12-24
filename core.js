@@ -51,7 +51,7 @@ function dlyBoard(el,d,sub){if(!el)return;const td=d===dayN();el.innerHTML=`<p c
    Only when the player has switched it on. Store key tele: 1 on, 0 off, unset = not asked yet (the Run over screen asks once). A signed-in player's username goes with it.
    teleRun builds the record into G.teleP, teleSend posts it. Dev runs never send. A refused write (rules not published yet) only shows as "Last run: not sent" in Options */
 let TELE=store.get('tele',null);
-function teleRun(R,why){G.teleP=null;if(!LB||!R||R.dev)return;const c=R.cfg||{},lost=why==='over'||why==='drops'||why==='race'||why==='mate'||why==='drain',ids=a=>a.map(x=>x.id).join(','),st=R.st||{};
+function teleRun(R,why){G.teleP=null;if(!LB||!R||R.dev)return;const c=R.cfg||{},lost=why==='over'||why==='drops'||why==='race'||why==='mate'||why==='drain'||why==='toxin'||why==='plague',ids=a=>a.map(x=>x.id).join(','),st=R.st||{};
  const o={t:{'.sv':'timestamp'},v:LOG[0].v,k:R.stake||1,j:R.jarId||'classic',d:R.depth,a:R.jar,w:why,s:R.total,wn:R.won?1:0,c:R.coins,ch:ids(R.ch),or:ids(R.or),tl:ids(R.tl),up:Object.keys(R.up).filter(k=>R.up[k]).map(k=>k+':'+R.up[k]).join(','),sd:R.sd.join(','),jc:st.jars||0,tu:st.tools||0,sk:st.skips||0,cc:st.cts||0};
  if(lost){o.b=c.boss||'';o.q=c.quota||0;o.js=G.g?G.g.jarScore:0;o.ph=G.g?G.g.phase:1;if(c.en)o.en=c.en;if(c.de)o.de=c.de;if(c.ct)o.ct=c.ct;}G.teleP=o;if(TELE===1)teleSend();}
 function teleSend(){const o=G.teleP;G.teleP=null;if(!o||!LB)return;const post=tok=>lbReq('/runs.json'+(tok?'?auth='+tok:''),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(tok&&AU&&AU.name?{...o,n:AU.name}:o)});

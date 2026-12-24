@@ -25,6 +25,7 @@ Moved out of CLAUDE.md on 7 Dec 2026 to cut token use. Read the part a task need
 | `boss-anansi.js` | Anansi (rule `collect`): his drawing kit `ANS`, scene, arena, sounds and map. |
 | `boss-reaper.js` | The Reaper (rule `reaper`): his parts `RPR`, scene in three forms, arena, the marked fruit. Needs `NBK` (`boss-maestro.js`) and `CRGH` (`rogue-ui.js`). |
 | `boss-queen.js` | The Orchard Queen's war head: her pieces `OQN` and the parts of `FXS.B_queen` that draw and time it. Her canopy, arms and hands stay in `fx.js`. Needs `NBK`. |
+| `boss-spawn.js` | Spawn (rule `spawn`) whole but for his rule (`engine.js`, `spw*`): drawing kit `CTD`, the plague `PLG`, scene, arena, map. Needs `NBK`. |
 | `boss-melon.js` | The Melon Queen whole but for her rule: her pieces `MQN`, her timings `MLQ` (read by `engine.js` for the late drops and the camera), `FXS.B_melon`. Needs `NBK`. |
 | `mapset.js` | The maps (Anansi's is in his own file), `MPF.<boss id>` each (v1.188). This is the copy the game uses: the files in `art/maps` (Duet branch) are the originals, change maps here. |
 | `boss-weaver.js` | The Weaver, whole except her rule (`engine.js`, `wvSpin` and round it): her drawing kit, sprites, scene, arena, sounds and map (`MPF.web`). One closure, only `WVX` (her sprites, for contact sheets) is global. |
