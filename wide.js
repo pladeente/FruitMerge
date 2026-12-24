@@ -4,7 +4,7 @@
    Loaded after rogue-ui.js; every call into it is made at run time. */
 let LFT=store.get('lefty',0);const lefB=()=>`<button class="go alt sm" data-a="lefty">Left hand: ${LFT?'On':'Off'}</button>`; /* v1.207 (the user): the two sides swap, the slider under the left thumb and Drop under the right */
 const WDQ=[matchMedia('(pointer:coarse)'),matchMedia('(orientation:landscape)')];
-const wdOn=()=>WDQ[0].matches&&WDQ[1].matches&&G.mode==='rogue'&&(!!G.rs||!!G.g);
+const wdOn=()=>WDQ[0].matches&&trnL()&&G.mode==='rogue'&&(!!G.rs||!!G.g);
 let WU=1,WL=null,WDE=null; /* WU: css px a cell. WL: the layout, in cells. WDE: the parts of #wd by id */
 const WPC={k:'#1a1028',rg:'#57447a',pl:'#2f1e47',hd:'#3a2a56',cy:'#4cc9f0',br:'#f4bb4a',co:'#f0705f',cr:'#fff2d8'},WRC=['#8f8a99','#35c2b4','#f4bb4a','#ff4d8d','#ffd43b','#e63946','#b388eb'];
 /* ---- painted pieces, one canvas pixel a cell ---- */

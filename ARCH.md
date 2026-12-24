@@ -28,6 +28,7 @@ Moved out of CLAUDE.md on 7 Dec 2026 to cut token use. Read the part a task need
 | `pets.js` | Skill tree portraits of the pets and levelling tools (v1.163.1, hand-drawn): `pkRen` composes parts `{g:rows, L:legend, x, y, ol, no, d2}` on a 48x36 grid (a legend maps a character to an `FXP` letter or a [light, mid, dark] material), adds the `k` outline; helpers `pkM` (mirror a half), `pkO` (oval), `pkR` (flip), `pkLn` (line); `PZB[k]` = `{v:2, L, f(b,t)}`, frames cached in `PZC`, drawn with `pzDraw`; `PZB.pkGrass` is the shared grass strip. |
 | `boss-rival.js` | The Grandmaster: his art, scene, arena, Black fruit, sounds and map in one file (rules in `engine.js`, `rv*`). Loads after `rogue-ui.js`. |
 | `rogue-ui.js` | Almanac, every Rogue screen (`rgIntro`, `rgSetup`, `rgHub`, `rgShop`, `rgCrate`, `rgClear`, `rgInfo`, `rgMap`, `rgEnd`, `jarSum`...), `ANIM`, `MECH`, tip cards, the click dispatcher (`ui` click listener, `rgAct`). |
+| `turn.js` | Screen direction (v1.208): Auto, Vertical or Horizontal. Turns the page itself when the phone is held the other way. See "Screen direction" below. Loads right after `core.js`. |
 | `wide.js`, `wide.css` | Mobile landscape (v1.205, layout 3 of `docs/pc-layout/LAYOUT-NOTES.md`): a touch device held sideways in a Rogue run (`G.wd`). See "Mobile landscape" below. Loads after `rogue-ui.js`. |
 | `lodestone.js` | The Lodestone (rule `lodes`): his sprites `LDS`, scene, arena, sounds and map. Rules in `engine.js` (`lo*`). Loads before `rogue-ui.js`. |
 | `kraken.js` | The Kraken: its sprites `KRK`, scene, arena, defeat, sounds and map. Rules in `engine.js` (`kk*`). Loads before `rogue-ui.js`. |
@@ -146,6 +147,14 @@ Only for the user's accounts (`AU.name` "Dee" or "Sare" since v1.182, `isDee` in
 ## UI size and opacity (v1.206)
 
 `UIS` (.85, 1, 1.2; store key `uis`) and `UIO` (1 to .2; store key `uio`) in `draw.js` after `TZ`; `uiSet()` puts `--us`, `--uo` and the classes `uis`, `uof` on the root (no class at Normal and 100%, so nothing changes there). Upright, `style.css` scales the charm row and the bars under the jar, `fit()` gives the jar what is left, and the opacity is the shade behind the charm row. Sideways, `wdSz` picks the cell size (a quarter smaller or bigger, half steps down until both columns fit what the run holds, else Normal and `G.uiN`), `wdPb` fades each panel's backing, `wide.css` the buttons' and gives the words a dark edge. The score and Next panels drawn on the canvas upright do not scale.
+
+## Screen direction (v1.208, `turn.js`)
+
+Options, Screen: Auto, Vertical, Horizontal (`TNO` 0 to 2, store key `turn`, touch only). An installed Android app may be locked by the browser (`screen.orientation.lock`). Everywhere else, and always on iPhones, `trnSet()` gives `body` the swapped size and a quarter turn (`ROT` 90 or -90, `.rt` on the root), fixed to the phone. `fit()` calls it first.
+
+- While turned, `clientX`, `clientY`, `getBoundingClientRect`, `innerWidth` and `innerHeight` answer in the game's own coordinates (getters replaced in `turn.js`), so other files use them as always. `trnL()` says whether the game is wide: never ask `matchMedia('(orientation:landscape)')`.
+- CSS: use `var(--vw,1vw)`, `var(--vh,1vh)` and `var(--sat,env(safe-area-inset-top,0px))` (`--sar`, `--sab`, `--sal`), never the bare units. `max-width` and `max-height` queries are swapped by `trnMq` while turned. Other query kinds (`min-`, `orientation`) are not: do not add them.
+- While a text box has focus (`TRT`) the page stands the way the phone does, because the phone's keyboard does not turn. It turns back half a second after.
 
 ## Mobile landscape (v1.205, `wide.js`, `wide.css`)
 

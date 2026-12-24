@@ -1,4 +1,4 @@
-/* The phone held sideways: the screens that are only drawn so far (24 Dec 2026). Runs inside the live game page after ui.js (see phone-run.js), in the same cells as wide.js. Pictures: docs/pc-layout/mobile-landscape 6 to 11. NOT BUILT: Dee has to say yes first */
+/* The phone held sideways: the screens that are only drawn so far (24 Dec 2026). Runs inside the live game page after ui.js (see phone-run.js), in the same cells as wide.js. Pictures: docs/pc-layout/mobile-landscape 6 to 16. Approved by Dee 24 Dec, to be built: DUET-BRIEF.md */
 var SKW=['#e8b478','#d0915a','#a9713a','#7a4c24'];
 function gimg(v,x,y){U.c.drawImage(v,Math.round(x),Math.round(y));}
 function dimP(a){U.c.globalAlpha=a;bx(0,0,U.W+1,U.H+1,'#120a1f');U.c.globalAlpha=1;}

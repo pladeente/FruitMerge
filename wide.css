@@ -1,7 +1,7 @@
 /* Overripe, a phone or tablet held sideways (wide.js puts .wd on #app and does the measuring; --u is one cell). Only this layout: PC and Steam Deck get their own (docs/pc-layout/LAYOUT-NOTES.md). */
 #app.wd{display:block;position:relative;padding:0!important;overflow:hidden}
 #wd[hidden]{display:none}
-#wd{position:absolute;inset:0;z-index:2;pointer-events:none;padding:0 env(safe-area-inset-right,0px) 0 env(safe-area-inset-left,0px);font-family:var(--body);color:var(--cream)}
+#wd{position:absolute;inset:0;z-index:2;pointer-events:none;padding:0 var(--sar,env(safe-area-inset-right,0px)) 0 var(--sal,env(safe-area-inset-left,0px));font-family:var(--body);color:var(--cream)}
 #wd,#wd *{text-transform:none!important;letter-spacing:0!important}
 #app.wd #stage::after{display:none}
 #wd>*{position:absolute;box-sizing:border-box;pointer-events:auto;touch-action:none}

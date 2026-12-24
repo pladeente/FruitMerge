@@ -14,7 +14,7 @@ There are four layouts. Three are in this folder and they are **separate**: do n
 
 How to pick, in this order:
 1. The console or Steam Deck build: layout 2.
-2. The main input is touch (`pointer: coarse`) and the screen is wider than tall: layout 3. Never pick it by width alone, a phone sideways has as many pixels as a PC.
+2. The main input is touch (`pointer: coarse`) and the screen is wider than tall: layout 3. Never pick it by width alone, a phone sideways has as many pixels as a PC. Options can hold the game upright or sideways whatever the phone does (v1.208, `turn.js`): ask `trnL()`, not the browser.
 3. The window is at least 426 x 256 cells: layout 1.
 4. Anything else: layout 4.
 
