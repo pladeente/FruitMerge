@@ -2160,7 +2160,7 @@ function fore(){const G=cg();pumpkin(G,4,158);return MK.cv(G);}
 const sign=signs({post:C.wood,board:C.wood,cloth:C.cloth,
  orn:G=>{px(G,13,0,C.stone[0]);px(G,14,0,C.stone[0]);px(G,15,1,C.stone[0]);px(G,15,2,C.stone[1]);px(G,13,1,C.wood[2]);px(G,12,2,C.wood[2]);},
  born:G=>{px(G,16,3,C.wheat[0]);px(G,17,4,C.wheat[1]);px(G,16,5,C.wheat[0]);}});
-const rp=boss({id:'B_reaper',box:[50,24,46,62],keep:[[62,35,85,75]],at:[45,85],lay:['front'],n:69,hx:48,bk:1});
+const rp=boss({id:'B_reaper',box:[50,24,50,62],keep:[[62,35,85,75]],at:[45,85],lay:['front'],lv:()=>({map:1}),n:120,hx:48,bk:1});
 /* the wheat: 8 cached frames per field, the ears nodding in a wave that travels across */
 const WH={};
 function wheatF(f,k){const key=f+'_'+k;if(WH[key])return WH[key];const[x0,y0,w,h]=FIELDS[f],G=cg(w,h+4);

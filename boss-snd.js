@@ -589,7 +589,7 @@ def('reaper',{rm:'deep',at:[7,12],it:[9,14],
  souls(){for(let i=0;i<6;i++)V('ua',[[0,330+i*70],[1.2,620+i*110]],{at:i*.09,v:.055,br:1,vb:35,vr:5+i*.4,a:.3,pn:-.7+i*.28});[0,4,7,12,16,19,24].forEach((n,i)=>B('box',392*Math.pow(2,n/12),1.1,{at:.05+i*.1,v:.07}));},
  id(){V('u',[[0,260],[.5,330],[1.3,210]],{v:.1,br:1.6,vb:30,vr:4.5,a:.4});},
  am(){if(I(2))for(const q of[0,.42,.8])V('ax',[[0,330],[.06,390],[.26,290]],{at:q,v:.07,sz:1.1,gl:[61,.9,'q'],br:.7});else for(const q of[0,1.05]){N(.22,{at:q,v:.12,a:.03,f:['bp',[[0,2600],[.22,1300]],1.6]});mt(1700,q,.03,.12);N(.3,{at:q+.5,v:.09,a:.02,f:['bp',[[0,1100],[.3,450]],1]});}},/* a grave being dug */
- w(s,R,p){if(s.rel&&R.o('r',1))p('souls');},ev:{reap:'reap'}});
+ w(s,R,p){if(s.dq&&s.dq.sl&&R.o('r',1))p('souls');},ev:{reap:'reap'}});
 
 /* ---- playing them ---- */
 /* measured levels (23 Dec, v1.199): each sound rendered on its own and evened out, judged mostly above 300 Hz because a phone speaker has nothing below it. Arrival, phase 2 and defeat loudest, then actions, the voice, the setting. _ is the newer bosses' own sounds */
