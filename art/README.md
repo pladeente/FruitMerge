@@ -13,5 +13,6 @@ Each folder has its own notes with the format and the wiring steps. Dee picks th
 | `fruit-skins/` | Four new fruit skins, all 11 fruit redrawn for each (Fresh Cut, Sweet Tooth, Low Tide, Rogues' Gallery), and a proposed new Watermelon | `fruit-skins/NOTES.md`, live `fruit-skins/preview.html` |
 | `fruit-skins-game/` | The seven fruit skins already in the game, all 11 fruit redrawn for each (Silverware, Mutant, Solid Gold, Past It, Black and White, Eden, Spectral), to swap in under the same ids | `fruit-skins-game/NOTES.md`, live `fruit-skins-game/preview.html` |
 | `maps/` | New boss run maps, drawn after the v1.188 set: the Mooleywonk (`moo-map.js`) and the Negative (`neg-map.js`) | `maps/NOTES.md`, `maps/moo-map.png`, `maps/moo-stop.gif`, `maps/neg-map.png`, `maps/neg-stop.gif` |
+| `mascot/cockatoo/` | The mascot, a small red-tailed black cockatoo in place of the fruit fly: 25 sprites and their timings (`cocky.js`) for talking, blinking, headbanging, flying, biting, hovering, a backflip and a parrot hop | `mascot/cockatoo/NOTES.md`, `mascot/cockatoo/red-tailed-cockatoo-sheet.png` |
 
 The global names, CSS classes and ids in `profile/` were checked against the game's own so they paste in without clashes; each notes file says what to paste where.
