@@ -9,7 +9,7 @@ There are four layouts. Three are in this folder and they are **separate**: do n
 |---|---|---|---|---|
 | **1. PC** | Desktop and laptop windows at least 426 x 256 cells | Mouse and keyboard | `pc/` | Approved by Dee, 23 Dec |
 | **2. Steam Deck and consoles** | Steam Deck, and the same layout for Xbox, PlayStation and Switch (Dee, 24 Dec) | Controller | `deck-and-consoles/` | Deck jar picture approved by Dee, 23 Dec |
-| **3. Mobile landscape** | A phone or tablet held sideways (Dee, 24 Dec) | Touch | `mobile-landscape/` | Jar, boss jar and item card approved by Dee, 24 Dec. Thumb controls (Dee's idea, pictures 4 and 5) drawn 24 Dec, waiting for Dee's yes. Other screens not drawn |
+| **3. Mobile landscape** | A phone or tablet held sideways (Dee, 24 Dec) | Touch | `mobile-landscape/` | Jar, boss jar, item card and thumb controls (pictures 4 and 5) approved by Dee, 24 Dec. Other screens not drawn |
 | **4. Mobile upright** | A phone held upright, and narrow windows | Touch | none, it is today's game | Keep the layout as it is. The quick slice below applies here too |
 
 How to pick, in this order:
@@ -139,7 +139,7 @@ Avalanche (the fusion) slides down inside the jar as its effect, so it stays. Cr
 - Checked at 2400x1080 (with and without the browser bar), 2532x1170 and 1334x750. Tablets were not drawn.
 - **Not drawn yet:** shop, map, title and menus. Draw them and get Dee's yes before building them.
 
-### Thumb controls (Dee, 24 Dec)
+### Thumb controls (Dee, approved 24 Dec, not built)
 Mobile landscape only. Pictures `4-slider-and-drop.png` and `5-slingshot-stick.png`. Pictures 1 to 3 are from before this and do not show the controls.
 
 **What Dee asked for**
