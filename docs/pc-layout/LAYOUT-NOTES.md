@@ -21,6 +21,7 @@ How to pick, in this order:
 A controller plugged into a PC keeps layout 1 and only swaps the key pictures for controller buttons. Turning a phone switches between 3 and 4, and must not move the pile.
 
 ## The same in all three
+- **Weather runs edge to edge behind the panels** (Dee, 24 Dec, see "Weather goes across the whole screen").
 - **Places:** target board top centre, your build on the left (Charms, Orchard, Bag), the numbers on the right (Next and Drops, Mult, Tools, coins and Run Info, the boss of the depth and its rule). Jar in the middle at full height, scenery to both edges.
 - **Physics and jar shape never change**, so scores stay fair: `G.W` stays 480, `G.H = height * .94 * 4 / round(height / 216)`.
 - All panels, icons and gaps are in whole cells. A cell is a number of screen pixels, and it is worked out differently in layout 3.
@@ -36,6 +37,61 @@ A controller plugged into a PC keeps layout 1 and only swaps the key pictures fo
 - **Everywhere, with a switch in Options (Dee, 24 Dec):** all four layouts get the quick slice, upright phones included, and Options lets the player change between the quick slice and today's swipe. So keep the swipe code.
 - **The switch (Claude's suggestions, not Dee's):** call it "Knife: Button / Swipe", start on Button, and save it with the other Options. With a controller it is always Button, since there is nothing to swipe. The item text should match the choice.
 - **Other tools that need an answer for a controller (not raised by Dee, ask first):** Slingshot (pull back and let go), Long Arm (tap where the fruit drops) and every tool that says "Tap a fruit" (`tg:1` in `TL`).
+
+## Weather goes across the whole screen
+**Dee, 24 Dec, about the phone landscape look: "I want the weather conditions to go across the whole screen".** Not built, and the pictures do not show it.
+
+How Claude reads it (not Dee's words): edge to edge **behind** the panels, so text stays readable, in all three wide layouts. Only the drawing spreads. Physics, water level, freezing and everything else that touches fruit stay inside the jar. Upright phones stay as they are.
+
+Checked in the code at v1.203.1 (`fx.js` unless said). `W` is `g.W`, 480.
+
+**Where it stops today**
+- `fxWx(c,g,a,t,p2,clip)` draws the weather of every boss arena, twice. Behind the jar it covers `-.3 W` to `1.3 W`, so 1.6 W. A phone in landscape shows about 4 W, and more on a boss jar because of the zoom. Over the glass (`fxArJar`) it is a second set of drops, clipped to the jar.
+- `fxClo` (clouds) wraps at about the same width. The lightning fork (`a.fl` in `fxArena`) only strikes between `.1 W` and `.9 W`.
+- `g.sw(0,0)` and `g.sw(g.W,0)` give the edges of the 480 wide view, not of the window. Boss scenes that use them stop there too.
+
+**One fix covers every boss arena**
+1. Add one helper that gives the window's left and right edges in world units, after the zoom. Use it wherever this section says "window edges".
+2. `fxWx`: `x0` and `x1` become the window edges. Scale the count `n` with the width so it stays as thick as now.
+3. Use one field of drops for both passes, and clip the second pass to the jar. Then rain runs on through the glass instead of changing at the jar's side.
+4. `fxClo`: wrap at the window edges and scale the count. Lightning: pick `L.x` across the window, and take the flash to the edges.
+5. Measure it. The Storm in phase 2 would draw about three to four times the drops on a phone (limit: 5 ms a frame, `CLAUDE.md`). Keep the reduced motion checks (`RMO`).
+
+**Bosses, by what falls or drifts**
+
+| Weather | Bosses | More to change than the one fix |
+|---|---|---|
+| Rain | The Storm, The Tide, The Taxman, The Slick (oily) | The Storm and The Tide also have lightning. The Storm's water, whirlpool and ripples stay in the jar |
+| Snow | Cold Snap | The mist at the mountain's foot stops at `g.sw`: take it to the window edges. The mountain (`prof`) ends about 1.1 W either side of the middle: carry its ridge on. Snow on the rim, frost and the phase 2 avalanche stay in the jar |
+| Fog | The Fog | Always nine banks (`if(i>8)break`): wider needs more banks or it goes thin. The mist between the fruit and the fog on the Next box and your fruit are its rule: they stay |
+| Sandstorm | The Hourglass | Has its own code (`B_hour.bg`), not `fxWx`. Its clip is `-W` to `2 W` and its dust wraps at `W + 400`: both to the window edges, with more dust. The sand on the glass (`back`) stays clipped |
+| Heat haze | The Wilt | When beaten, its rain and rain clouds use `g.sw`: take them to the window edges. The dust devil and cracked floor stay |
+| Petals | The Melon Queen, The Twins, The Orchard Queen, The Weaver | None |
+| Leaves | The Glutton, The Pruner | None |
+| Ash | The Reaper | None |
+| Dust | The Clock, The Padlock, The Lid, The Vise, Anansi, Helix, The Maestro, Mooleywonk, The Portrait, The Grandmaster, The Sky Whale, The Kraken (drifting specks in the water), The Lodestone | None |
+| Not weather, but the same code | The Gambler (coins), The Miser (sparks), The Quarry (pebbles), The Mirror (sparkles), The Syrup and The Leech (drips), The Rot and Slime Mould (spores), The Auditor (paper), The Swarm (gnats) | None. They widen with it |
+| Drawn by the boss's own file | The Sky Whale (cloud banks), Bleak Night and The Negative (low mist) | Each is a strip that repeats, so draw more copies. Their painted scenes stop first (see "Making the scenes wide") |
+
+The Blackout's moths circle the middle of the jar, so they stay. The Thief has clouds only. The Masks have no weather.
+
+**Items**
+
+| Item | Today | What has to change |
+|---|---|---|
+| Frost Pocket (snow), Wind Sock (wind), Tropical Breeze (petals and wind), Seed Rain (falling seeds), Firefly Glade (fireflies) | Part of the orchard picture on the jar's back wall (`orDio`), an image the size of the jar | **Cannot just be widened.** See below |
+| Morning Dew (mist on the grass), Golden Hour (low sun and warm light) | Same picture | **Cannot just be widened.** The mist and the sun sit on the jar's own hills, so they stay. Golden Hour's warm tint can go across the screen |
+| Four Seasons (petals, sun glints, leaves, snow) | Loose pieces that start between `g.L` and `g.R` | Start them across the window. The tree and its hill stay in the jar |
+| Snowball (snow when it grows) | Same, for 2.8 seconds | Start the flakes across the window |
+| Golden Rain (falling coins, when used) | Same | Start the coins across the window. Only fruit in the jar turns gold |
+| Supercell (rain, lightning, embers) | Rain about 30 cells wide under its own cloud on the rim | **Cannot just be widened.** It needs a new screen wide rain behind the jar while fruit burns. The cloud and the bolts to merges stay |
+| Cyclone (whirlwind, 6 seconds) | Circles inside the jar | **Cannot just be widened.** The whirlwind stays. Add wind streaks and leaves outside the jar |
+
+Avalanche (the fusion) slides down inside the jar as its effect, so it stays. Crop Rotation and Rich Soil use the same code as the orchard weather but are ground, so they stay.
+
+**The orchard items need a new layer.** Their snow, wind and petals are drawn into the jar's back wall and then faded by a wash of the jar's colour. Outside the jar there is another place altogether (a notebook, a rainforest). So leave the picture in the jar and draw only the moving bits (`wx2`) again in a new layer over the backdrop, behind the jar and the panels, from window edge to window edge. No hills, sun or ground outside. Two items at once both show. On a boss jar, keep them thinner so the boss's own weather reads first.
+
+**Backdrop:** Thunderhead has one rain curtain far off on the right. It is painted as a place in the picture, so widening it would be a redraw. Its lightning is over the middle. Leave both unless Dee asks.
 
 ## 1. PC
 - Cell = `floor(window height / 256)`: 3 at 1366x768, 4 at 1080p, 5 at 1440p, 8 at 4K. Under 768 px tall use half steps (2.5 at 720p).
