@@ -91,7 +91,7 @@
 /* game over */
 .wugo{--o:calc(var(--u)*1);text-shadow:var(--o) 0 #b3262e,calc(0px - var(--o)) 0 #b3262e,0 var(--o) #b3262e,0 calc(0px - var(--o)) #b3262e,var(--o) var(--o) #b3262e,calc(0px - var(--o)) var(--o) #b3262e,var(--o) calc(0px - var(--o)) #b3262e,calc(0px - var(--o)) calc(0px - var(--o)) #b3262e}
 #app .wus .ovc{position:absolute;display:block;object-fit:fill}.wuoj{position:absolute;display:grid;place-items:center;overflow:hidden}.wuoj>*{max-height:100%;height:100%;width:auto}
-#app .wus .tile.wut{pointer-events:auto;cursor:pointer}.wuou{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*2);line-height:1;white-space:nowrap;overflow:hidden}.wuou b{font-weight:400;font-size:calc(var(--u)*12)}.wuou .ttl{font-size:calc(var(--u)*9);font-weight:400}
+.wuti{position:absolute;display:grid;place-items:center;margin:0;padding:0;border:0;background:none;box-shadow:none;pointer-events:auto;cursor:pointer}.wuou{position:absolute;display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*2);line-height:1;white-space:nowrap;overflow:hidden}.wuou b{font-weight:400;font-size:calc(var(--u)*12)}.wuou .ttl{font-size:calc(var(--u)*9);font-weight:400}
 #app .wus input{position:absolute;pointer-events:auto;margin:0;padding:0 calc(var(--u)*6);border:calc(var(--u)*1) solid #35c2b4;border-radius:0;background:#0d0716;color:#fff2d8;font:400 max(16px,calc(var(--u)*12))/1 var(--body);box-shadow:none;text-align:left;box-sizing:border-box;min-width:0;max-width:none}
 #app .wus .nmE{position:absolute;color:#ff9a8c;font-size:calc(var(--u)*8.5)}
 /* a page with tabs */
