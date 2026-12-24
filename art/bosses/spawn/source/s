@@ -1,0 +1,2 @@
+#!/bin/bash
+cd /home/user/w; export EXTRA=${X:-art/spawn.js}; node "$@" 2>&1 | grep -v ^font | head -20

@@ -1,0 +1,12 @@
+/* out scale : the fight, a set pile. env N = how many toads, NT tadpoles, BAR his bar, STUN share stunned, HOT how many are hunting */
+const R=require('./rig2');R.ready((E,ev)=>{const[,,o,sc]=process.argv,Z=process.env;ev(`boss('spawn',{seed:9,W:${Z.PW||412},H:${Z.PH||687}});RUN.cfg.quota=4200;SEED(3);step(150)`);
+for(let i=0;i<12;i++)ev(`dropAt(${150+(i%3)*30});step(42)`);
+ev(`G.g.load(${Z.PILE||'[[0.2,0.14,5],[0.52,0.12,7],[0.85,0.12,4],[0.75,0.33,6],[0.3,0.36,4],[0.1,0.34,2],[0.95,0.4,2],[0.5,0.38,3]]'});step(150);SPN_N=${Z.BAR||0};G.g.move&&G.g.move(${Z.MX||110});step(2)`);
+ev(`(()=>{const fr=FXC.S.B_spawn.l.fr,g=window.GG,N=${Z.N||0},P=3,J=[],hw=22,hh=39,H=(a,b)=>NBK.hs(a,b),ov=(x,y,q=.62)=>J.some(t=>Math.abs(t[0]-x)<hw*2*q&&Math.abs(t[1]-y)<hh*q),inF=(x,y,s)=>fr.some(f=>f!==s&&Math.hypot(f.x-x,f.y-y)<f.r*.72);
+ /* each toad is let fall at a spot across the jar and rests on what it meets first: the fruit, another toad's back or the pool */
+ const top=x=>{let y=650,on=-1;for(let i=0;i<fr.length;i++){const f=fr[i],R=f.r+11,dx=Math.abs(x-f.x);if(dx<R){const t=f.y-Math.sqrt(R*R-dx*dx);if(t<y){y=t;on=i;}}}for(const t of J){const dx=Math.abs(t[0]-x),W=${Z.TW||35};if(dx<W){const q=t[5]-Math.sqrt(1-dx*dx/W/W)*30;if(q<y){y=q;on=-1;}}}return[y,on];};
+ let n=0;for(let m=0;n<N&&m<900;m++){let x=36+H(m,3)*340;for(let q=0;q<60;q++){const y=top(x)[0],l=x>36?top(x-2)[0]:-1,r=x<376?top(x+2)[0]:-1;if(l>y+.4&&l>=r)x-=2;else if(r>y+.4)x+=2;else break;}
+  const[y,on]=top(x);if(y<${Z.TOPY||320})continue;const k=H(n,7);J.push([x,y+15,k<.55?'sit':'side',H(n,8)<.5?1:0,on,y]);n++;}
+ const hot=${Z.HOT||0},st=${Z.STUN||0};let h=0,q=0;for(const t of J){if((t[4]>=0||H(t[0],3)<.25)&&h<hot&&H(t[0],2)<.6){t[2]='hot';h++;}else if(q<st&&H(t[1],5)<.5){t[2]='stun';q++;}}
+ for(const t of J)t.length=4;J.sort((a,b)=>a[1]-b[1]);const X=${Z.XTRA||'{}'};window.SPJ=Object.assign({sky:${(Z.BAR||0)/100}},X,{toads:J.concat(X.toads||[])});const T=SPJ.tads||(SPJ.tads=[]);for(let k=0;k<${Z.NT||0};k++)T.push([34+(k+.5)/${Z.NT||1}*344+(H(k,9)-.5)*20,668-H(k,11)*22,['tad0','tad1','tad2','tad0','tad3'][k%5],k%2]);console.log('toads',J.length,'hot',h,'stun',q);})()`.replace('g=window.GG,',''));
+ev('step(1)');const c=R.shot(ev,+sc);E.fs.writeFileSync('out/'+o+'.png',c.toBuffer('image/png'));if(Z.COST){console.log(ev(`(()=>{const n=60,a=Date.now();for(let i=0;i<n;i++)G.g.draw(SCX,1/60);return (Date.now()-a)/n})()`),'ms a frame');}process.exit();});
