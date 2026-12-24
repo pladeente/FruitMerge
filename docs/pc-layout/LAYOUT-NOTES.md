@@ -28,6 +28,14 @@ A controller plugged into a PC keeps layout 1 and only swaps the key pictures fo
 - The jar pauses while an item card is open, as on phones today.
 - Take the HUD off the canvas (`if(J){const sj=...` in `engine.js`).
 
+## Tools that need a swipe or an aim
+**Dee, 24 Dec: Paring Knife and its associated tools change from a swipe to a quick action that slices when a button is pressed and on screen.** Not built. Today both work the same way: tap the tool, then swipe through a falling fruit.
+- **Which tools:** Paring Knife (`knife`) and its fusion Hibachi (`hibachi`). In code: `isKn`, `kSn`, `kOk` and `cutF` in `engine.js`, item text in `TL` in `rogue.js`.
+- **The button:** the tool's own button. PC: its number key or a click. Steam Deck and consoles: the button shown on the tool. Mobile landscape: its big button on the right.
+- **To settle when it is built (Claude's suggestions, not Dee's):** one press is one cut, and cuts per charge stay as they are (2, and 3 for Hibachi). A press with nothing in the air to cut does nothing and uses no cut. With several fruit falling, cut the lowest one that is size 2 or bigger. The two item texts say "swipe" and need rewording.
+- **To decide by Dee:** whether upright phones change too, or keep the swipe. The leaderboards are shared and a button is easier to hit than a swipe.
+- **Other tools that need an answer for a controller (not raised by Dee, ask first):** Slingshot (pull back and let go), Long Arm (tap where the fruit drops) and every tool that says "Tap a fruit" (`tg:1` in `TL`).
+
 ## 1. PC
 - Cell = `floor(window height / 256)`: 3 at 1366x768, 4 at 1080p, 5 at 1440p, 8 at 4K. Under 768 px tall use half steps (2.5 at 720p).
 - Side columns 106 cells wide, 6 from the edge, 4 between panels. Icons 12 cells in a 16 cell tile, charm rows 18 cells.
@@ -78,7 +86,9 @@ A controller plugged into a PC keeps layout 1 and only swaps the key pictures fo
 - `bgCel` (`draw.js`): column range from `-.45 W, 1.9 W` to `-2.2 W, 5.4 W`, and skip the two edge smears.
 - `fx.js`: full width fills from `-2 W` over `5 W`, `fxScnC` mirrors the whole strip instead of 30%, the arena vignette uses the real window edges. Past about 2.5 to 1 (a phone with its browser bar, an ultrawide) the fills stop short on boss jars and the backdrop shows in a strip: work the width out from the window instead.
 - `BSKY` .7 to .82 and each `BSKYB` value up .1 (`vise` .95) in layouts 1 to 3, so the target board never covers a boss.
-- Still need side art of their own: The Hourglass and The Mirror.
+- **Jar backgrounds need no wider versions.** All 15 in v1.203 and the 12 new ones on `claude/overripe-art-pack` were looked at on a 20:9 screen: sky, walls and ground carry on by code. Small strips that stop short and need repeating or finishing: the waves in Great Wave, the wires in Daybreak, the leaves in Treehouse, the tree line in Thunderhead, the rocks in the new volcano one. The plain cream fill needs to be made wider too.
+- **Bosses:** most of the older arenas carry on by code. All 43 in v1.203 were looked at on a 20:9 screen without panels. These have a painted room or scene that stops just outside the jar, so they need their sides drawn wider: The Mirror, The Masks, The Grandmaster, The Portrait, Anansi, The Kraken, The Maestro, The Lodestone, The Weaver, The Sky Whale, Helix, Mooleywonk. Slime Mould, The Negative, Bleak Night and the final bosses' borrowed scenes have a softer edge: check them in the real layout first. The Hourglass only needs its desert colours carried out to the edges.
+- Extend a room, do not redraw it. It shows most on PC and Deck, where there is open space between the jar and the panels. On a phone the panels cover most of the sides.
 - `art/backgrounds/bg-orchard.js` and `bg-clock.js` declare `ORP` and `CKB`, which the game already uses. Rename them when wiring in.
 
 ## About the pictures
@@ -88,4 +98,4 @@ A controller plugged into a PC keeps layout 1 and only swaps the key pictures fo
 
 ## Not checked
 - The real page in a browser or on a device: focus order, controller input, touch and speed are untested.
-- 12 of the 35 bosses in v1.195 were looked at with the PC panels, 2 with the mobile panels. Bosses added since were not looked at.
+- 12 of the 35 bosses in v1.195 were looked at with the PC panels, 2 with the mobile panels. The bosses added since were looked at on a wide screen, but not with the panels.
