@@ -457,9 +457,9 @@ function fxStar(c,x,y,P,n,col='h'){x=fq(x,P);y=fq(y,P);c.fillStyle=FXP.w;c.fillR
 let FXMS=.75,FXMA=.5; /* v1.183.5 (the user: merge effects like the Abacus felt 30 to 50% too big): every charm merge effect drawn at 3/4 size, scaled round a point half a radius above the fruit's centre; a wash that rides its fruit (Vintage, Keepsake, Heirloom) keeps the fruit's size */
 function fxPP(c,g,pp,t,ly){const P=g.P;for(const q of pp){if((q.ly==null?1:q.ly)!==ly||(q.dl&&q.t<q.dl))continue;const u=q.t/q.T,fa=q.fa==null?.6:q.fa,a=u<fa?1:Math.max(0,Math.ceil((1-(u-fa)/(1-fa))*3)/3);c.save();c.globalAlpha*=a;if(q.ms&&FXMS!==1){const[mx,my]=q.ms;c.translate(mx,my);c.scale(FXMS,FXMS);c.translate(-mx,-my);}const x=q.x+(q.sw?Math.sin(q.t*(q.sf||3)+(q.ph||0))*q.sw:0);
  if(q.k==='sq'){c.fillStyle=FXP[q.col]||q.col;const s=(q.s||1)*P;c.fillRect(fq(x,P),fq(q.y,P),s,s);}else if(q.k==='spr')fxS(c,q.sp,x,q.y,q.P||P,{ay:.5,r:q.spin?Math.floor(q.t*q.spin)%4:q.r||0,fl:q.fl});else if(q.k==='star')fxStar(c,x,q.y,P,[0,1,2,3,2,1,0][Math.min(6,Math.floor(u*7))],q.col);else if(q.d)q.d(c,q,g,t,x);c.restore();}}
-const FXBD0=3,FXBD={ice:3.6,thief:3.1,stone:3.2,queen:3.9,miser:3,melon:3,mirror:3.5,wilt:3.6,glut:4,hour:3.7,twins:3.3,storm:4,clock:3,tax:4.4,audit:3.3}; /* v1.107, the user's ask: how long each boss's defeat plays (s.dnt), measured in the game: the arena fades over 2.6 s, these run longer (The Glutton's fall...). A new or reworked boss with a longer defeat needs an entry. v1.200: Jar cleared waits for these again, all 43 filmed and the short ones raised */
-/* v1.215: is the Orchard Queen in this jar. Her two bosses' own rooms would cover her face, so she draws after every bg0, The Mirror's glass goes behind her, and The Negative, The Grandmaster and The Weaver leave their rooms out */
-const fxQn=()=>!!(FXC&&FXC.S.B_queen&&FXC.S.B_queen.p>0);
+const FXBD0=3,FXBD={ice:3.6,thief:3.1,stone:3.2,queen:3.9,miser:3,mirror:3.5,wilt:3.6,glut:4,hour:3.7,twins:3.3,storm:4,clock:3,tax:4.4,audit:3.3}; /* v1.107, the user's ask: how long each boss's defeat plays (s.dnt), measured in the game: the arena fades over 2.6 s, these run longer (The Glutton's fall...). A new or reworked boss with a longer defeat needs an entry. v1.200: Jar cleared waits for these again, all 43 filmed and the short ones raised */
+/* v1.215: is one of the two Queens in this jar. Another boss's own room would cover her, so The Negative, The Grandmaster and The Weaver leave theirs out (The Maestro and The Sky Whale read it from the engine). The Orchard Queen draws after every bg0 with The Mirror's glass behind her, and the Melon Queen's is the only bg0 drawn */
+const fxQn=()=>!!(FXC&&['B_queen','B_melon'].some(k=>FXC.S[k]&&FXC.S[k].p>0));
 function fxNew(){const S={},pp=[];let t=0;
  const A={pp,S,g:null,F:[],SD:{},rim:{},bk:{},fr:0,hf:{},fq:[],pops:[],get t(){return t},
   add(q){q.t=0;q.vx=q.vx||0;q.vy=q.vy||0;q.ly=q.ly==null?1:q.ly;pp.push(q);return q;},
@@ -467,7 +467,7 @@ function fxNew(){const S={},pp=[];let t=0;
   tick(dt,g,lv){A.g=g;A.F=lv._f||[];A.SD=lv._sd||{};if(A.aqs&&A.aqs.length){for(const q of A.aqs)fxAura(A,q.o.x,q.o.y,q.o.r||20,q.ids,q.o.f);A.aqs=[];A.aq=null;}t+=dt;FXC=A;A.fr++;if(A.fq.length){const q0=A.fq;A.fq=[];for(const q of q0){if(A.hf[q.id]!=null&&A.hf[q.id]>=q.t)continue;const p=q.at?q.at(q.id):{x:g.W/2,y:g.top-60};fxPop(A,q.id,p.x,p.y);}}for(const id in FXS){const sc=FXS[id],s=S[id]||(S[id]={p:0,o:0,on:false,ton:9}),l=lv[id]||{},on=!!(l.p&&l.on);s.l=l;if(on!==s.on){s.on=on;s.ton=0;}else s.ton+=dt;s.p=fxA(s.p,l.p?1:0,dt*4);s.o=fxA(s.o,on?1:0,dt*(on?5:3));if(sc.tick&&(s.p>0||l.p)){const a=PERF&&performance.now();sc.tick(s,fxSG(A,id,g),dt,A);if(PERF)fxPT(id,a);}}if(typeof bsTk==='function')bsTk(A,dt); /* v1.199 the bosses' sounds (boss-snd.js) */fxRimSolve(A,g,dt);fxBkSolve(A,g,dt);
    for(let i=pp.length-1;i>=0;i--){const q=pp[i];q.t+=dt;if(q.dl&&q.t<q.dl)continue;if(q.t>=q.T){pp.splice(i,1);if(q.end)q.end(A,g,q);continue;}const d=dt;q.vy+=(q.g||0)*d;q.x+=q.vx*d;q.y+=q.vy*d;if(q.dr){q.vx*=1-q.dr*d;q.vy*=1-q.dr*d;}if(q.fy!=null&&q.y>q.fy){q.y=q.fy;q.vy=-q.vy*(q.bo||0);q.vx*=.6;}}},
   arena(c,g){FXC=A;const id=fxArPick(S),b0=[],b1=[];for(const k in FXS){const s=S[k];if(s&&s.p>0){if(FXS[k].bg0)b0.push(k);if(FXS[k].bg)b1.push(k);}}if(!id&&!b0.length&&!b1.length){if(G.wd)orWide(c,g,A,t,0);return;}
-   const dr=x=>{if(id)fxArena(x,g,A,id,S[id],t);if(fxQn()){const m=b1.indexOf('B_mirror'),q=b0.indexOf('B_queen');if(q>=0)b0.push(b0.splice(q,1)[0]);if(m>=0){b1.splice(m,1);FXS.B_mirror.bg(x,g,S.B_mirror,t,A);}}for(const h of['bg0','bg'])for(const k of(h==='bg0'?b0:b1)){if(h==='bg'&&(FXFR.has(k)&&k!=='B_miser'||FXMD.has(k)&&k!=='B_stone'))continue;const a=PERF&&performance.now();A.bgp=0;FXS[k][h](x,g,S[k],t,A);if(PERF)fxPT(k,a);}};if(FXLC)fxLC(A,c,'ar',t,[id+':'+b0+':'+b1],x=>dr(x));else dr(c);if(G.wd)orWide(c,g,A,t,1);}, /* v1.143: the arena and every scene's bg0 and bg (only bosses have them) as one 15 fps cached layer */ /* bg (v1.92): a scene's part behind the jar (The Blackout's beast) */
+   const dr=x=>{if(id)fxArena(x,g,A,id,S[id],t);if(b0.includes('B_melon'))b0.splice(0,b0.length,'B_melon');const q=b0.indexOf('B_queen');if(q>=0){const m=b1.indexOf('B_mirror');b0.push(b0.splice(q,1)[0]);if(m>=0){b1.splice(m,1);FXS.B_mirror.bg(x,g,S.B_mirror,t,A);}}for(const h of['bg0','bg'])for(const k of(h==='bg0'?b0:b1)){if(h==='bg'&&(FXFR.has(k)&&k!=='B_miser'||FXMD.has(k)&&k!=='B_stone'))continue;const a=PERF&&performance.now();A.bgp=0;FXS[k][h](x,g,S[k],t,A);if(PERF)fxPT(k,a);}};if(FXLC)fxLC(A,c,'ar',t,[id+':'+b0+':'+b1],x=>dr(x));else dr(c);if(G.wd)orWide(c,g,A,t,1);}, /* v1.143: the arena and every scene's bg0 and bg (only bosses have them) as one 15 fps cached layer */ /* bg (v1.92): a scene's part behind the jar (The Blackout's beast) */
   jsh(){if(!(A.jsT>0)||RMO)return null;const a=A.jsA*A.jsT/.5,k=Math.floor(t*30);A.jsT-=1/60;return[Math.round((fhs(k,1)-.5)*2*a),Math.round((fhs(k,2)-.5)*2*a*.6)];},shakeJar(a,d=.5){A.jsA=A.jsT>0?Math.max(A.jsA||0,a):a;A.jsT=d;},
   back(c,g){FXC=A;{const aid=fxArPick(S);if(aid)fxArJar(c,g,A,aid,S[aid],t);}orLay(A,g,1/60);orDio(c,g,A,t); /* v1.133 the Orchard diorama, behind every other scene */fxPass(A,c,g,'back','b',t);for(const k of FXFR){const s=S[k];if(!s||!(s.p>0))continue;const a=PERF&&performance.now();A.bgp=1;c.save();c.beginPath();c.rect(-4*g.W,-g.H,9*g.W,g.H+fxRim(g));c.clip();FXS[k].bg(c,g,s,t,A);c.restore();if(PERF)fxPT(k,a);}fxPP(c,g,pp,t,0);},
   front(c,g){FXC=A;fxPass(A,c,g,'front','f',t);fxPP(c,g,pp,t,1);},
@@ -3893,7 +3893,6 @@ const ARENA={
  B_storm:{sky:['#161a2c','#353e58'],gr:'#1c2134',sc:'hills',sk:['#2a3149','#181c2c'],cl:{n:18,v:-300,c:['#4a5372','#232840'],y:[-.05,.85],s:1.9},wx:'rain',wn:2.2,dk:.38,jar:['#1b2240',.22],fl:1,vg:.7},
  B_ice:{sky:['#26344f','#7f9cc0'],gr:'#cfe0f2',sc:'mounts',sk:['#5d6f8f','#3e4c68'],o:{snow:1},cl:{n:6,v:-42,c:['#4a5a78','#33405a'],y:[.02,.32],s:1.4},wx:'snow',wn:1.4,dk:.1,jar:['#bfe3ff',.14]},
  B_thief:{sky:['#141832','#352f5e'],gr:'#1a1a2e',sc:'city',sk:['#2a2a4e','#15152a'],o:{win:['#ffd43b'],chim:1},st:1,cl:{n:3,v:-14,c:['#2a2a4a','#1e1e38'],y:[.1,.4],s:1},dk:.22,jar:['#2a2350',.1],vg:.5},
- B_melon:{sky:['#ff9e6b','#ffe4bf'],gr:'#e9b47c',sc:'castle',sk:['#e8a87a','#b97a4c'],o:{flag:'#e63946'},cl:{n:5,v:-16,c:['#ffd0a8','#f0a87a'],y:[.05,.4],s:1.3},wx:'petals',wn:.8,wc:['#ff4d8d','#ff8fab','#ffd43b'],sun:['#fff2a8',.78,.55,9],jar:['#ffd8a8',.06]},
  B_clock:{sky:['#2f2b52','#7d6494'],gr:'#2f2b48',sc:'gears',sk:['#4d4673','#332e52'],wx:'dust',wn:.7,wc:['#ffd43b','#fff2a8'],st:1,dk:.12,jar:['#4d4673',.08]},
  B_fog:{sky:['#5f6b73','#a7b2b6'],gr:'#59636a',sc:'trees',sk:['#6f7a80','#4c555b'],o:{k:'dead'},wx:'fog',wn:1,dk:.14,jar:['#c9d2d4',.16]},
  B_hour:{sky:['#f0a24c','#fde2ae'],gr:'#e6b267',sc:'dunes',sk:['#e2a45a','#c3863d'],sun:['#fff6c8',.2,.3,10],jar:['#f5d29a',.1],stay:1},
@@ -4024,15 +4023,15 @@ function fxWx(c,g,a,t,p2,clip){const k=a.wx;if(!k)return;const W=g.W,H=g.H,P=g.P
   else if(k==='moths'){if(i>8)break;const cx=g.W*.5,cy=fxRim(g)-80*g.K,a2=t*(1+i*.2)+i;R(cx+Math.cos(a2)*(20+i*6),cy+Math.sin(a2*1.3)*(12+i*3),'#c9c3d4',fst(t*8+i,8)%2?2:1,1);}
   else if(k==='fog'){const nb=G.wd?Math.max(9,Math.round(9*(sw+360)/(1.6*W+360))):9;if(i>=nb)break;/* v1.138 (the user: only the clouds on the left moved): nine banks spaced evenly round a loop wider than the screen, all drifting at one speed, so both sides always carry fog; thicker, two-tone */const L2=sw+360,bw=120+(i%3)*30,fy=y0+sh*(.18+(i%5)*.15),fx=x0-180+((((i/nb)*L2+t*18)%L2)+L2)%L2;for(let yy=-4;yy<=4;yy++)for(let xx=0;xx<bw;xx+=P){const e=Math.abs(yy)/4.5+Math.abs(xx-bw/2)/(bw/2)*.7,dz=FBY[((Math.round((fx+xx)/P))&3)*4+((yy+8)&3)]/16;if(dz>.95-e)continue;R(fx+xx,fy+yy*P+Math.round(Math.sin((fx+xx)*.02+t*.8)*1)*P,dz<.5-e?'#f4f6f6':'#d6dcdd');}}}}
 /* the arena behind the jar */
-function fxArena(c,g,A,id,s,t){const a=ARENA[id],u=a&&a.stay&&s.dnt!=null?Math.min(1,s.age/1.6)*s.p:fxArU(s); /* stay (v1.102): the place stays when the boss is beaten (the Hourglass's dunes) */if(!a||u<=0)return;const p2=s.p2t!=null,hz=fq(fxRim(g)+6,fxBP(g));c.save();c.globalAlpha=Math.ceil(u*3)/3;
- const N=9;for(let k=0;k<N;k++){c.fillStyle=fxHx(a.sky[0],a.sky[1],k/(N-1));const y=k?Math.floor(hz*k/N):-400;c.fillRect(-4*g.W,y,9*g.W,Math.ceil(hz/N)+1+(k?0:400));}c.fillStyle=a.gr||a.sky[1];c.fillRect(-4*g.W,hz,9*g.W,g.H-hz+20); /* v1.101.1: sky and ground run a jar width past each side, for the boss zoom */
+function fxArena(c,g,A,id,s,t){const a=ARENA[id],u=a&&a.stay&&s.dnt!=null?Math.min(1,s.age/1.6)*s.p:fxArU(s); /* stay (v1.102): the place stays when the boss is beaten (the Hourglass's dunes) */if(!a||u<=0)return;const p2=s.p2t!=null,SU=Math.ceil(2*g.H+3*(g.ovY||0)),hz=fq(fxRim(g)+6,fxBP(g));c.save();c.globalAlpha=Math.ceil(u*3)/3;
+ const N=9;for(let k=0;k<N;k++){c.fillStyle=fxHx(a.sky[0],a.sky[1],k/(N-1));const y=k?Math.floor(hz*k/N):-SU;c.fillRect(-4*g.W,y,9*g.W,Math.ceil(hz/N)+1+(k?0:SU));}c.fillStyle=a.gr||a.sky[1];c.fillRect(-4*g.W,hz,9*g.W,g.H-hz+20); /* v1.101.1: sky and ground run a jar width past each side, for the boss zoom */
  if(a.st){const Q=g.P;const[sx0,sx1]=G.wd?fxWE(g):[-g.W*.25,g.W*1.25];for(let i=0;i<(G.wd?50*(sx1-sx0)/(1.5*g.W):50);i++){const x=fhs(i,11)*(sx1-sx0)+sx0,y=fhs(i,12)*hz*.75;if(fst(t*.8+fhs(i,13)*5,3)%3===0)continue;c.fillStyle=i%7?'#e3f3ff':'#fff2a8';c.fillRect(fq(x,Q),fq(y,Q),Q,Q);}}
  if(a.sun){const[sc,sx,sy,r]=a.sun,Q=fxBP(g),cx=fq(g.W*sx,Q),cy=fq(hz*sy,Q);for(let j=-r-2;j<=r+2;j++)for(let i=-r-2;i<=r+2;i++){const d=i*i+j*j;if(d<=r*r){c.fillStyle=sc;c.fillRect(cx+i*Q,cy+j*Q,Q,Q);}else if(d<=(r+2)*(r+2)&&FBY[((i+40)&3)*4+((j+40)&3)]<6){c.fillStyle=sc;c.globalAlpha*=.5;c.fillRect(cx+i*Q,cy+j*Q,Q,Q);c.globalAlpha/=.5;}}}
  fxClo(c,g,a,t,p2);fxScnC(c,g,a,t,id);
  fxWx(c,g,a,t,p2,0);
- const dk=(a.dk||0)+(p2?.08:0);if(dk>0){c.globalAlpha=Math.ceil(u*3)/3*dk;c.fillStyle='#0a0c18';c.fillRect(-4*g.W,-400,9*g.W,g.H+420);}
- if(a.vg){const[lx,rx]=fxWE(g);c.fillStyle='#05060c';for(let k=0;k<4;k++){c.globalAlpha=u*a.vg*.12;const w=(4-k)*10*g.K;c.fillRect(lx-g.W,-400,w+g.W,g.H+420);c.fillRect(rx-w,-400,w+g.W,g.H+420);c.fillRect(-4*g.W,-400,9*g.W,w*.6+400);}} /* the vignette sits on the screen's edges, wherever the boss zoom puts them */
- if(a.fl){const L=A.lt||(A.lt={n:2,f:0,x:0});L.n-=1/60;if(L.n<=0&&!RMO){L.n=2+Math.random()*(p2?2:4);L.f=.22;{const[x0,x1]=G.wd?fxWE(g):[0,g.W];L.x=x0+(x1-x0)*(.1+Math.random()*.8);}L.sd=Math.random()*99;}if(L.f>0){L.f-=1/60;const Q=fxBP(g);c.globalAlpha=u*(L.f>.12?.45:.2);c.fillStyle='#e3f3ff';c.fillRect(-4*g.W,-400,9*g.W,hz+400);c.globalAlpha=u;let x=L.x;for(let y=0;y<hz-10*g.K;y+=Q){x+=(fhs(Math.round(y/Q),L.sd)-.5)*3*Q;c.fillStyle='#ffffff';c.fillRect(fq(x,Q),fq(y,Q),Q,Q);c.fillStyle='#ffd43b';c.fillRect(fq(x,Q)+Q,fq(y,Q),Q,Q);}}}
+ const dk=(a.dk||0)+(p2?.08:0);if(dk>0){c.globalAlpha=Math.ceil(u*3)/3*dk;c.fillStyle='#0a0c18';c.fillRect(-4*g.W,-SU,9*g.W,g.H+SU+20);}
+ if(a.vg){const[lx,rx]=fxWE(g);c.fillStyle='#05060c';for(let k=0;k<4;k++){c.globalAlpha=u*a.vg*.12;const w=(4-k)*10*g.K;c.fillRect(lx-g.W,-SU,w+g.W,g.H+SU+20);c.fillRect(rx-w,-SU,w+g.W,g.H+SU+20);c.fillRect(-4*g.W,-SU,9*g.W,w*.6+SU);}} /* the vignette sits on the screen's edges, wherever the boss zoom puts them */
+ if(a.fl){const L=A.lt||(A.lt={n:2,f:0,x:0});L.n-=1/60;if(L.n<=0&&!RMO){L.n=2+Math.random()*(p2?2:4);L.f=.22;{const[x0,x1]=G.wd?fxWE(g):[0,g.W];L.x=x0+(x1-x0)*(.1+Math.random()*.8);}L.sd=Math.random()*99;}if(L.f>0){L.f-=1/60;const Q=fxBP(g);c.globalAlpha=u*(L.f>.12?.45:.2);c.fillStyle='#e3f3ff';c.fillRect(-4*g.W,-SU,9*g.W,hz+SU);c.globalAlpha=u;let x=L.x;for(let y=0;y<hz-10*g.K;y+=Q){x+=(fhs(Math.round(y/Q),L.sd)-.5)*3*Q;c.fillStyle='#ffffff';c.fillRect(fq(x,Q),fq(y,Q),Q,Q);c.fillStyle='#ffd43b';c.fillRect(fq(x,Q)+Q,fq(y,Q),Q,Q);}}}
  c.restore();}
 /* over the glass, behind the fruit: the arena's tint and its weather falling into the jar */
 function fxArJar(c,g,A,id,s,t){const a=ARENA[id],u=fxArU(s);if(!a||u<=0)return;const p2=s.p2t!=null;c.save();if(a.jar){c.globalAlpha=Math.ceil(u*3)/3*(a.jar[1]+(p2?.04:0));c.fillStyle=a.jar[0];c.fillRect(g.L,fxRim(g),g.R-g.L,g.bot-fxRim(g));}c.globalAlpha=u*.55;c.beginPath();c.rect(g.L,fxRim(g),g.R-g.L,g.bot-fxRim(g));c.clip();if(a.wx&&a.wx!=='fog'&&a.wx!=='moths'&&a.wx!=='gnats')fxWx(c,g,a,t,p2,1);if(a.wx==='fog')fxWx(c,g,a,t,p2,1);if(A.lt&&A.lt.f>0&&ARENA[id].fl){c.globalAlpha=u*(A.lt.f>.12?.25:.1);c.fillStyle='#e3f3ff';c.fillRect(g.L,fxRim(g),g.R-g.L,g.bot-fxRim(g));}c.restore();}
@@ -4563,109 +4562,7 @@ Object.assign(FXS,{
    if(s.st!=='run'){const bz=Math.round(Math.min(6,s.bag)),bx=x+(fl?5:-5)*P,by=y-(fr==='thC'?7:9)*P-bz*.3*P;fxSack(c,bx,by,P,bz,0);}
    fxS(c,fr,x,y,P,{fl});if(s.st==='jump'&&s.vy<0&&!RMO){c.globalAlpha=s.p*.5;for(let k=1;k<4;k++)fxR(c,x+(k%2?-3:3)*P,y+k*5*P,P,'s',1,3);}c.restore();
    if(s.st==='jump'&&s.y<-rim+10){c.save();for(let k=0;k<3;k++)fxStar(c,x+(k-1)*14,6+(k%2)*8,g.P,[1,2,3,2][fst(t,12)%4],'y');c.restore();}},
-  ev(){}},
-  /* The Melon Queen (v1.113, the user's pick of four: a queen on a throne behind the jar, no rule change): a towering watermelon-headed queen sits on a tufted gold throne, a lace fan collar behind her head, an ermine stole on a rind-green gown with a watermelon stomacher, a jewelled crown; her eyes follow your fruit. Over the rim she holds a ruby sceptre in one gloved hand and points the other at her Watermelon as it drops in, trailing gold. The jar becomes her throne room (banners, a red carpet). Phase 2: her rind splits into a seed-toothed maw, her eyes burn, the crown and the orb glow red-hot, the jar shakes and she hurls her rock. Beaten: the crown pops off and rolls into the jar, the sceptre drops, her head cracks open in a burst of seeds and she sinks behind the jar with her throne */
-  B_melon:{
-  pal(hot,t){const f=hot&&!RMO&&fst(t,6)%2;return{G:hot?(f?'#ff9a2e':'#ffb84a'):'#f2c230',g:hot?'#c2410c':'#b8860b',Y:hot?'#ffe08a':'#fff0a0',V:'#b3203a',v:'#7a1028',M:'#7cd65a',m:'#3fa03a',D:'#1f6a2a',H:'#c4f59a',x:'#2c7a2e',F:'#ff4d6a',f:'#a8182e',S:'#1d1020',W:'#ffffff',w:'#d9d4e4',E:'#f8f6f0',L:'#fdf6e6',l:'#d8c8a8',I:'#1d1020',q:'#ff3030',P:'#ff8fab',R:'#e63946',r:'#8a1424',J:hot?(f?'#ff5a1f':'#ff3030'):'#e63946',B:'#4cc9f0',N:'#40c057',T:'#24713a',t:'#164a26',U:'#3c9a4e',p:'#e8f5c8',y:'#ffe066',A:'#f2c230',a:'#b8860b',Z:'#fff0a0'};},
-  /* where everything is this frame, in cells from the jar centre on the rim (j up; dy = the rise and the sink, so = her bob) */
-  pose(s,g,t){const Q=fxBP(g),x0=fq(g.L+(g.R-g.L)*.5,Q),rim=fq(fxRim(g),Q),l=s.l,dead=s.dnt!=null,dn=dead?s.dnt:0,p2=s.p2t!=null&&!dead,ea=v=>v<=0?0:v>=1?1:v*v*(3-2*v),
-    rs=s.rs||0,sk=dead&&dn>1.1?Math.min(1,(dn-1.1)/1.6):0,dy=Math.round(Math.pow(1-rs,2)*52+sk*sk*56),bob=RMO||dead?0:fst(t,1.1)%2,so=bob,
-    th=s.th!=null&&s.th>=0?s.th:-1,rg=(p2&&s.p2t<1.2)||th>=0,shk=((p2&&s.p2t<.5)||(dead&&dn>.9&&dn<1.3))&&!RMO?(fst(t,12)%2?1:-1):0,hc=24,LS=[-12,12],RS=[12,12],
-    tw=l.hx!=null?l.hx:g.W/2,look=dead?0:Math.max(-1,Math.min(1,Math.round((tw-x0)/Q/12))),toC=(x,y)=>[(x-x0)/Q,(rim-y)/Q+dy-so];
-   let RH=[16,3+(RMO?0:fst(t,2.5)%3===0?1:0)];
-   if(s.qx!=null&&s.pt>0){const tc=toC(s.qx,s.qy),v=[tc[0]-RS[0],tc[1]-RS[1]],d=Math.hypot(v[0],v[1])||1,k=Math.min(1,18/d),Hp=[RS[0]+v[0]*k,RS[1]+v[1]*k],a=ea(s.pt);RH=[RH[0]+(Hp[0]-RH[0])*a,RH[1]+(Hp[1]-RH[1])*a];}
-   if(th>=0&&s.tx!=null){const tc=toC(s.tx,s.ty),v=[tc[0]-RS[0],tc[1]-RS[1]],d=Math.hypot(v[0],v[1])||1,Hf=[RS[0]+v[0]/d*18,RS[1]+v[1]/d*18],Hu=[17,23];
-    RH=th<.12?[RH[0]+(Hu[0]-RH[0])*ea(th/.12),RH[1]+(Hu[1]-RH[1])*ea(th/.12)]:th<.26?[Hu[0]+(Hf[0]-Hu[0])*ea((th-.12)/.14),Hu[1]+(Hf[1]-Hu[1])*ea((th-.12)/.14)]:[Hf[0]+(RH[0]-Hf[0])*ea((th-.26)/.5),Hf[1]+(RH[1]-Hf[1])*ea((th-.26)/.5)];}
-   if(dead){const a=ea(dn/.3);RH=[RH[0]+(19-RH[0])*a,RH[1]+(24-RH[1])*a];}
-   const LH=dead?[-19+0,24*ea(dn/.3)+3*(1-ea(dn/.3))]:[-16,3+(RMO?0:(fst(t,1.1)%2))];
-   return{Q,x0,rim,l,dead,dn,p2,dy,so,shk,hc,look,LS,RS,LH,RH,sk,rg,ag:p2||rg,shock:dead&&dn<2.2,crk:dead&&dn>.9,hot:p2||(dead&&dn<.3&&s.p2t!=null),toC};},
-  /* the throne and her body, behind the jar (fx.arena calls bg before the jar is drawn): only what is above the rim shows */
-  bg(c,g,s,t){if(!(s.rs>.02))return;const F=FXS.B_melon,P0=F.pose(s,g,t),{Q,x0,rim,dy,so,shk,hc,look,dead,dn,ag,shock,crk,p2}=P0,pl=F.pal(P0.hot,t),m=new Map(),
-    setT=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j-dy)),r),set=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j+so-dy)),r),hx=shk;
-   /* the throne: a tufted velvet back in an arched gold frame, posts with ball finials */
-   for(let i=-22;i<=22;i++){const a=Math.abs(i);if(a>=20){for(let j=-3;j<=33;j++)setT(i,j,a===22?'a':a===20?(i<0?'Z':'a'):j%6===0?'a':'A');for(let jj=-2;jj<=2;jj++)for(let ii=-2;ii<=2;ii++)if(ii*ii+jj*jj<=4.3)setT(Math.sign(i)*21+ii,36+jj,ii<0&&jj>0?'Z':ii>0||jj<-1?'a':'A');setT(Math.sign(i)*21,39,'A');continue;}
-    const top=Math.round(36+4*Math.cos(i/19*Math.PI/2));for(let j=-3;j<=top;j++){const u=i+60,v=j+60,c1=(u+v)%6===0,c2=(u-v+120)%6===0;let r;
-     if(top-j<2||a>=18)r=top-j===0||a===19?'a':a===18||top-j===1?(i<0?'Z':'A'):'A';else r=c1&&c2?'A':c1||c2?'v':'V';setT(i,j,r);}}
-   for(let k=-1;k<=1;k++)setT(k,41,'A');setT(0,42,'V');
-   /* the lace fan collar behind her head */
-   for(let j=15;j<=hc+5;j++)for(let i=-15;i<=15;i++){const d=Math.hypot(i,j-(hc-7));if(d>14.5)continue;const an=Math.atan2(j-(hc-7),i),rb=Math.abs(((an*180/Math.PI)%14+14)%14-7)<1.2;set(i+hx*.5,j,d>13.5?(Math.round(an*9)%2?'G':'g'):rb?'l':(i+j)%3===0&&d>9?'l':'L');}
-   /* the gown: rind green with wavy stripes, an ermine stole, a watermelon stomacher with seeds, a gold necklace with a ruby */
-   for(let j=-3;j<=15;j++){const w=j>=13?(j>=15?13:15):Math.min(16,12+Math.floor((j+3)/4)),v=1+(j+3)*.3;for(let i=-w;i<=w;i++){const a=Math.abs(i);let r;
-     if(a<=v&&j<=12)r=a>v-1?'f':((i*7+j*3+77)%9===0)?'S':'F';else if(a<=v+1&&j<=12)r='G';
-     else if(j>=9&&a>=7)r=((i*3+j*5+99)%7===0)&&j<14?'S':i>=w-1?'w':'E';
-     else r=i<=-w+1?'U':i>=w-1?'t':((i+Math.round(Math.sin(j*.6)*1.3)+60)%5===0)?'t':'T';set(i,j,r);}}
-   for(let i=-6;i<=6;i++){const a=Math.abs(i);set(i,12-Math.round(a<=5?(5-a)*.5:0)+(a>5?0:0),a%2?'G':'Y');}for(const[i,j,r]of[[0,9,'J'],[-1,9,'g'],[1,9,'g'],[0,8,'J'],[0,7,'g']])set(i,j,r);
-   for(let j=14;j<=17;j++)for(let i=-2;i<=2;i++)set(i+(j>15?hx:0),j,i===2?'x':'m');
-   /* the head: a watermelon, stripes along its meridians, a highlight top left */
-   for(let dj=-10;dj<=10;dj++){const rw=10.4*Math.sqrt(Math.max(0,1-(dj/10.6)**2));for(let i=-11;i<=11;i++){if(Math.abs(i)>rw+.45)continue;const u=Math.asin(Math.max(-1,Math.min(1,i/(rw+.6))))/(Math.PI/2),sp=u*2.1+Math.sin(dj*.75)*.07+.5,st=((sp%1)+1)%1<.3,fc=(i/7.8)**2+((dj+2)/7.6)**2<1;
-     let r=st?(fc?'m':'D'):'M';if(!st&&(i+5)*(i+5)+(dj-6)*(dj-6)<=4)r='H';if(i>=rw-1.2)r=st?'D':'m';if(i>=rw-.4)r='x';set(i+hx,hc+dj,r);}}
-   /* the face */
-   const E=(i,j,r)=>set(i+hx,hc+j,r);
-   for(const sd of[-1,1]){const st=(sd<0?-5:2)+1+look;
-    if(shock){for(let a=2;a<=6;a++)for(let j=-1;j<=2;j++)E(sd*a,j,'W');E(st,0,'I');E(st+1,0,'I');E(st,1,'I');E(st+1,1,'I');for(let a=1;a<=6;a++)E(sd*a,a===1||a===6?5:6,'I');}
-    else{const sq=(sd<0?-5:3)+look;for(let a=2;a<=6;a++){E(sd*a,-1,p2?'y':'W');E(sd*a,0,p2?'y':'W');E(sd*a,1,'x');E(sd*a,2,'I');}for(const q of[sq,sq+1]){E(q,-1,p2?'r':'I');E(q,0,p2?'q':'I');}if(!p2)E(sq,0,'W');E(sd*7,2,'I');E(sd*7,3,'I');E(sd*8,3,'I');E(sd*1,1,'I');
-     for(let a=1;a<=7;a++)E(sd*a,ag?4+Math.round((a-1)*.55):a<=1?5:a<=5?6:5,'I');}
-    E(sd*7,-3,'P');E(sd*8,-3,'P');E(sd*7,-4,'P');E(sd*8,-4,'P');}
-   E(0,-2,'x');E(1,-2,'x');E(1,-3,'x');E(0,-3,'D');E(5,-5,'S');
-   if(shock){for(const[i,j]of[[-1,-5],[0,-5],[1,-5],[-2,-6],[2,-6],[-2,-7],[2,-7],[-1,-8],[0,-8],[1,-8]])E(i,j,'r');for(const[i,j]of[[-1,-6],[0,-6],[1,-6],[-1,-7],[0,-7],[1,-7]])E(i,j,'S');}
-   else if(p2){for(let i=-7;i<=7;i++){const h=Math.round(2.8*Math.sqrt(Math.max(0,1-(i/7.6)**2)));for(let j=-6-h;j<=-6+h;j++){const e=j===-6-h||j===-6+h||Math.abs(i)===7;E(i,j,e?'p':Math.abs(j+6)<=1&&Math.abs(i)<5?'f':'F');}
-     if(i%2===0&&h>0){E(i,-6+h-1,'S');}else if(h>1)E(i,-6-h+1,'S');}}
-   else{for(let i=-3;i<=2;i++)E(i,-6,'R');E(3,-5,'R');E(4,-4,'r');E(-4,-6,'r');for(let i=-2;i<=1;i++)E(i,-7,'r');for(let i=-2;i<=1;i++)E(i,-8,'R');E(-1,-7,'P');E(0,-6,'r');}
-   if(crk){const o2=Math.min(2,(dn-.9)*3);for(let dj=-10;dj<=10;dj++){const ci=Math.round(Math.sin(dj*1.3)*1.4);for(let w=0;w<=o2;w++){E(ci-w,dj,w===Math.floor(o2)?'p':'F');E(ci+w,dj,w===Math.floor(o2)?'p':'F');}E(ci,dj,'f');if(dj%3===0)E(ci+1,dj,'S');}}
-   /* the crown: a velvet cap, five points with pearls, a band of jewels (off once she is beaten) */
-   if(!dead){const cb=hc+9;for(let i=-5;i<=5;i++)for(let j=cb+3;j<=cb+5-Math.floor(Math.abs(i)/3);j++)E(i-hx+hx,j-hc,'V');
-    const PT=[[-6,4],[-3,5],[0,6],[3,5],[6,4]];for(let i=-7;i<=7;i++){let h=0;for(const[p,hp]of PT)h=Math.max(h,hp-Math.abs(i-p)*1.7);h=Math.round(h);for(let j=cb+3;j<=cb+2+h;j++)E(i,j-hc,i===-7||i<0&&j===cb+3?'Y':i===7?'g':'G');}
-    for(const[p,hp]of PT)E(p,cb+3+hp-hc,'W');E(0,cb+10-hc,'J');
-    for(let i=-7;i<=7;i++){E(i,cb-hc,'g');E(i,cb+1-hc,i%5===0?['J','B','N'][((i/5)+1)|0]:Math.abs(i)%5===3?'W':'G');E(i,cb+2-hc,i<0?'Y':'G');}}
-   const o=new Map();for(const[k,v]of m){if(+k.split(',')[1]>2)continue;o.set(k,pl[v]||v);}
-   c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,s.age/.9)*(P0.sk>0?Math.max(0,1-P0.sk*1.15):1)),s.cvb=s.cvb||{});c.restore();},
-  /* the jar becomes her throne room: a stone wall, two banners with her melon, a red carpet up the floor */
-  back(c,g,s,t){const u=fxArU(s);if(u<=0)return;const P=g.P,w=Math.ceil((g.R-g.L)/P),h=Math.ceil((g.bot-g.top)/P),key=w+','+h;
-   if(s.lk!==key){s.lk=key;const cv=document.createElement('canvas');cv.width=w;cv.height=h;const x=cv.getContext('2d'),R=(c0,y0,ww,hh,col)=>{x.fillStyle=col;x.fillRect(c0,y0,ww,hh);};R(0,0,w,h,'#f0e0c8');
-    for(let j=0;j<h;j+=7){R(0,j,w,1,'#d8c0a0');for(let i=((j/7)%2)*6;i<w;i+=12)R(i,j,1,7,'#d8c0a0');}
-    const bw=Math.max(10,Math.floor(w*.17)),bh=Math.floor(h*.36);for(const sd of[0,1]){const b0=sd?w-6-bw:6;R(b0-2,2,bw+4,2,'#b8860b');for(let j=4;j<4+bh;j++){const cut=j>4+bh-Math.floor(bw/2)?j-(4+bh-Math.floor(bw/2)):0;for(let i=0;i<bw;i++){if(Math.abs(i-(bw-1)/2)<cut)continue;const e=i<2||i>=bw-2||j>=4+bh-1-0;R(b0+i,j,1,1,e?'#f2c230':i===2||i===bw-3?'#7a1028':'#b3203a');}}
-     const ex=b0+bw/2,ey=4+bh*.42,er=bw*.3;for(let jj=-Math.ceil(er);jj<=er;jj++)for(let ii=-Math.ceil(er);ii<=er;ii++){const d=Math.hypot(ii,jj);if(d>er||jj<0)continue;R(Math.round(ex+ii-.5),Math.round(ey+jj),1,1,d>er-1.2?'#2f8a3a':d>er-2?'#e8f5c8':(ii*3+jj*5)%7===0?'#1d1020':'#ff4d6a');}}
-    const ch=Math.floor(h*.2);for(let j=0;j<ch;j++){const hw=Math.round(w*(.15+.12*j/ch));R(Math.floor(w/2)-hw,h-ch+j,hw*2,1,'#b3203a');R(Math.floor(w/2)-hw,h-ch+j,2,1,'#f2c230');R(Math.floor(w/2)+hw-2,h-ch+j,2,1,'#f2c230');}
-    s.tcv=cv;}
-   c.save();c.globalAlpha=Math.ceil(u*3)/3*.3;c.imageSmoothingEnabled=false;c.drawImage(s.tcv,g.L,g.top,w*P,h*P);c.restore();},
-  /* the arms, the sceptre and the pointing hand, over the jar; pennants on the rim corners; the crown once it pops off */
-  front(c,g,s,t){const P=g.P,rim0=fxRim(g),F=FXS.B_melon;c.save();c.globalAlpha=s.p;
-   for(const sd of[-1,1]){const px=sd<0?g.L-2:g.R+2,len=Math.round(14*Math.min(1,s.age/.9)*(s.dnt!=null?Math.max(0,1-s.dnt):1));fxR(c,px-P,rim0-24*P,P,'k',3,24);fxR(c,px,rim0-24*P,P,'Y',1,24);fxR(c,px-P,rim0-26*P,P,'y',3,2);for(let i=0;i<len;i++){const w=Math.round(8*(1-i/16)),dy=Math.round(Math.sin(i*.5-fst(t,6)*.9)*1);for(let j=0;j<w;j++){const x=px-sd*(i+2)*P,y=rim0-22*P+(j+dy)*P;fxR(c,x,y,P,j===0||j===w-1||i===len-1?'k':(j<w/2?'r':'R'));}if(i%4===1)fxR(c,px-sd*(i+2)*P,rim0-22*P+(Math.round(w/2)+dy)*P,P,'y');}}
-   if(s.cr)fxS(c,'crown',s.cr.x,s.cr.y,2*P,{ay:.5,r:Math.floor(s.cr.r)%4});c.restore();
-   if(!(s.rs>.5))return;const P0=F.pose(s,g,t),{Q,x0,rim,dy,so,LS,RS,LH,RH,dead,dn,sk}=P0,pl=F.pal(P0.hot,t),m=new Map(),set=(i,j,r)=>m.set(Math.round(i)+','+(-Math.round(j+so-dy)),r),
-    disc=(cx,cj,r,f)=>{const ri=Math.ceil(r);for(let jj=-ri;jj<=ri;jj++)for(let ii=-ri;ii<=ri;ii++)if(ii*ii+jj*jj<=r*r+.3)set(cx+ii,cj+jj,typeof f==='function'?f(ii,jj):f);},
-    seg=(a,b2,r,f)=>{const n=Math.max(2,Math.round(Math.hypot(b2[0]-a[0],b2[1]-a[1])*1.5));for(let k=0;k<=n;k++)disc(a[0]+(b2[0]-a[0])*k/n,a[1]+(b2[1]-a[1])*k/n,r,f);},
-    ik=(S,Hh,L1)=>{let dx=Hh[0]-S[0],dz=Hh[1]-S[1],d=Math.hypot(dx,dz)||1;if(d>2*L1-.3){const k=(2*L1-.3)/d;dx*=k;dz*=k;d=2*L1-.3;}const a=d/2,h=Math.sqrt(Math.max(0,L1*L1-a*a)),nx=-dz/d,ny=dx/d,E1=[S[0]+dx/2+nx*h,S[1]+dz/2+ny*h],E2=[S[0]+dx/2-nx*h,S[1]+dz/2-ny*h];return[E1[1]<E2[1]?E1:E2,[S[0]+dx,S[1]+dz]];},
-    sleeve=(ii,jj)=>jj>.9?'U':jj<-.9?'t':'T',glove=(ii,jj)=>jj<0||ii>0?'w':'W',
-    arm=(S,Hh)=>{const[E,H2]=ik(S,Hh,11),Wr=[H2[0]-(H2[0]-E[0])*.2,H2[1]-(H2[1]-E[1])*.2];disc(S[0],S[1]+.5,3,(ii,jj)=>(ii+jj+40)%3===0?'t':jj>1?'U':'T');seg(S,E,2,sleeve);seg(E,Wr,1.6,sleeve);disc(E[0],E[1],1.8,sleeve);disc(Wr[0],Wr[1],1.9,(ii,jj)=>(ii*2+jj+40)%4===0?'S':'E');return[H2,E];};
-   /* the sceptre arm: a gold rod with a ruby orb and a cross, held upright */
-   const[LH2]=arm(LS,LH);if(!dead){const sx=LH2[0],b=LH2[1];for(let j=-5;j<=17;j++){set(sx,b+j,j%5===0?'Y':'G');set(sx+1,b+j,'g');}for(const j of[-5,9,16])for(const i of[-1,2])set(sx+i,b+j,'g');
-    disc(sx+.5,b+20,2.3,(ii,jj)=>ii<0&&jj>0?'W':ii>0||jj<-1?'f':'J');for(let i=-1;i<=2;i++)set(sx+i,b+18,'G');set(sx,b+23,'G');set(sx+1,b+23,'G');set(sx,b+24,'G');set(sx+1,b+24,'g');set(sx-1,b+23,'G');set(sx+2,b+23,'g');}
-   disc(LH2[0]+.5,LH2[1],1.6,glove);
-   /* the pointing arm: a gloved hand, the forefinger out toward her melon or her rock */
-   const[RH2,RE]=arm(RS,RH);disc(RH2[0],RH2[1],1.6,glove);if(!dead&&(s.pt>.3||(s.th!=null&&s.th>=.12&&s.th<.5))){const v=[RH2[0]-RE[0],RH2[1]-RE[1]],d=Math.hypot(v[0],v[1])||1;for(let k=1;k<=3;k++)set(RH2[0]+v[0]/d*(1.2+k),RH2[1]+v[1]/d*(1.2+k),k===3?'w':'W');}
-   if(s.th!=null&&s.th>=0&&s.th<.2){const o2=Math.min(1,s.th/.12);s.rkh=[x0+RH2[0]*Q,rim-(RH2[1]+so-dy)*Q];if(typeof drawStone==='function'){c.save();c.globalAlpha=s.p;drawStone(c,s.rkh[0],s.rkh[1]-3*Q,(s.tr||20)*(.4+.4*o2));c.restore();}}
-   else s.rkh=[x0+RH2[0]*Q,rim-(RH2[1]+so-dy)*Q];
-   const o=new Map();for(const[k,v]of m){if((dead||s.rs<1)&&+k.split(',')[1]>2)continue;o.set(k,pl[v]||v);}
-   c.save();c.globalAlpha=s.p;fxBlobI(c,x0,rim,Q,fxFade(o,Math.min(1,s.age/.9)*(sk>0?Math.max(0,1-sk*1.4):1)),s.cvf=s.cvf||{});c.restore();
-   /* the gold trail from her fingertip to the melon while it drops in */
-   if(!dead&&s.pt>.5&&s.qx!=null&&!RMO){const a=[x0+RH2[0]*Q,rim-(RH2[1]+so-dy)*Q],n=Math.max(2,Math.round(Math.hypot(s.qx-a[0],s.qy-a[1])/(3*P)));c.save();c.globalAlpha=s.p*Math.ceil((s.pt-.5)*2*3)/3*.8;for(let k=1;k<n;k++){if((k+fst(t,14))%3)continue;fxR(c,a[0]+(s.qx-a[0])*k/n,a[1]+(s.qy-a[1])*k/n,P,k%2?'y':'Y');}c.restore();}},
-  tick(s,g,dt,A){bossT(s,dt);const l=s.l,q=l.q,dead=s.dnt!=null,F=FXS.B_melon;
-   if(s.a0==null||s.age<s.a0){s.rs=0;s.pt=0;s.th=-1;s.cr=null;s.ff={};s.sm=0;s.sp=0;s.qx=null;s.tx=null;}s.a0=s.age;
-   if(q){s.qx=q.x;s.qy=q.y;s.qr=q.r;}s.rs=fxA(s.rs,1,dt/1.3);s.pt=fxA(s.pt,!dead&&q&&s.age<2.4?1:0,dt*4);
-   const pz=()=>F.pose(s,g,A.t),wp=(P0,i,j)=>[P0.x0+i*P0.Q,P0.rim-(j+P0.so-P0.dy)*P0.Q];
-   /* gold sparkles round her melon as it drops in */
-   if(q&&!dead&&s.age<2.2&&!RMO){s.sp-=dt;if(s.sp<=0){s.sp=.05;A.add({k:'sq',x:q.x+(Math.random()-.5)*q.r*1.7,y:q.y+(Math.random()-.5)*q.r*1.7,vx:0,vy:-30,T:.5,col:Math.random()<.5?'y':'Y',s:2,fa:.6});}}
-   /* the rock: she raises it, then hurls it into the gap */
-   if(s.th>=0){s.th+=dt;if(s.th>=.2&&!s.thr&&s.tx!=null){s.thr=1;const h=s.rkh||[g.W/2,fxRim(g)-80],T=.3,tx=s.tx,ty=s.ty,tr=s.tr||20;A.add({k:'fn',x:h[0],y:h[1],vx:(tx-h[0])/T,vy:(ty-h[1]-.5*1300*T*T)/T,g:1300,T,fa:1,d:(c,q2)=>{if(typeof drawStone==='function')drawStone(c,q2.x,q2.y,tr);},end:A2=>A2.burst(tx,ty,['d','D','s'],12,{v:160,T:.5,s:2})});}if(s.th>.8)s.th=-1;}
-   /* phase 2: her rind splits, the jar shakes, seeds fly from her maw */
-   if(s.p2t!=null&&!dead&&!s.sm){s.sm=1;if(!RMO){A.jsA=3*g.K;A.jsT=.45;}const P0=pz(),mo=wp(P0,0,P0.hc-6);A.burst(mo[0],mo[1],['#1d1020','#ff4d6a','#a8182e'],16,{v:200,T:.6});}
-   if(dead){const dn=s.dnt;if(!s.ff.go){s.ff.go=1;const P0=pz(),cw=wp(P0,P0.shk,P0.hc+10),sc=wp(P0,P0.LH[0],P0.LH[1]+10);s.cr={x:cw[0],y:cw[1],vx:120,vy:-320,r:0};A.burst(cw[0],cw[1],['y','Y','w'],14,{v:200,T:.6});
-     A.add({k:'fn',x:sc[0],y:sc[1],vx:-30,vy:-120,g:900,T:1.2,fa:.8,d:(c,q2,g2)=>{const P=fxBP(g2),f=Math.floor(q2.t*8)%4,dx=[0,1,1,1][f],dz=[1,1,0,-1][f];for(let k=-6;k<=6;k++)fxR(c,q2.x+k*dx*P,q2.y+k*dz*P,P,k===6?'r':k===5?'r':'y');}});}
-    if(dn>.9&&!s.ff.ck){s.ff.ck=1;const P0=pz(),hp=wp(P0,0,P0.hc);if(!RMO){A.jsA=2*g.K;A.jsT=.3;}A.burst(hp[0],hp[1],['#1d1020','#ff4d6a','#a8182e','#e8f5c8'],24,{v:240,T:.8});}}
-   if(s.cr){const c=s.cr;c.vy+=900*dt;c.x+=c.vx*dt;c.y+=c.vy*dt;if(c.y>g.bot-8*g.P){c.y=g.bot-8*g.P;c.vy=-c.vy*.35;c.vx*=.85;}if(c.x>g.R-8*g.P){c.x=g.R-8*g.P;c.vx=-c.vx*.6;}c.r+=c.vx*dt/14;}
-   if(s.age<.05)for(let k=0;k<20;k++)A.add({k:'sq',x:g.L+Math.random()*(g.R-g.L),y:fxRim(g)-60-Math.random()*60,vx:(Math.random()-.5)*60,vy:40+Math.random()*60,T:2+Math.random(),col:['y','r','m','b','g'][k%5],sw:6,sf:3,ph:k,fa:.7,dl:.6+Math.random()*.6});},
-  ev(s,n,o,A,g){if(n!=='mrock'||!s.l.p||s.dnt!=null)return;s.th=0;s.thr=0;s.tx=o.x;s.ty=o.y;s.tr=o.r;}}});
+  ev(){}}}); /* The Melon Queen: boss-melon.js */
 const fxBP=g=>g._bp||Math.round(g.P*4/3); /* boss characters: a 4px grid, a third chunkier than the charm scenes */
 function fxIcon(c,id,x,y,P){const k=typeof icn==='function'?icn(id):id;if(!PXD[k])return;const key='ic_'+k;if(!FXI[key])FXI[key]=fxGrid(PXD[k],PXP);const im=FXI[key];c.save();c.imageSmoothingEnabled=false;c.fillStyle=FXP.k;c.fillRect(fq(x-7*P/1.5,P),fq(y-7*P/1.5,P),Math.round(14*P/1.5),Math.round(14*P/1.5));c.drawImage(im,fq(x-6*P/1.5,P),fq(y-6*P/1.5,P),Math.round(12*P/1.5),Math.round(12*P/1.5));c.restore();}
 /* ---------- bosses, batch 2 (v1.79) ---------- */
@@ -8717,7 +8614,7 @@ Object.assign(FXS,{
 const FXLCT=1/15;let FXLC=0; // off since v1.144.4 (the user: the smooth movement looked much better than 15 fps)
 let FXO=null; /* the front pass order: scenes marked fb first */
 const FXXL=new Set(F2I.map(i=>'f'+i)); /* v1.188.2 (the user's drawing): the layers behind the jar, back to front: XL charms (the Fusion II set pieces, their own back row), larger charms (the other set pieces, A.bk), small charms (the rim scenes, A.rim) */
-const FXFR=new Set(['B_fog','B_collect','B_audit','B_miser','B_melon','B_gamble']); /* v1.189.1 (the user: The Fog's arm went through a charm): bosses with their body in bg and their arms in front stand whole in front of the charm scenes, as The Twins and The Rot do: back draws their bg after the charms (A.bgp 1), not arena. The Miser's horde stays in the arena (A.bgp 0) */
+const FXFR=new Set(['B_fog','B_collect','B_audit','B_miser','B_gamble']); /* v1.189.1 (the user: The Fog's arm went through a charm): bosses with their body in bg and their arms in front stand whole in front of the charm scenes, as The Twins and The Rot do: back draws their bg after the charms (A.bgp 1), not arena. The Miser's horde stays in the arena (A.bgp 0) */
 const FXMD=new Set(['B_tax','B_thief','B_slick','B_glut','B_vamp','B_dark','B_stone']); /* v1.189.1 (the user's drawing: background, XL charms, boss, larger charms, small charms, jar): bosses drawn behind the jar by bg stand between the XL row and the larger row. The smaller bosses only (the user): the giants (Wilt, Ice, Hourglass, Vise, Mirror) are the background, or the XL charms would never be seen. The Quarry's cliff, mine and cart stay in the arena, only the foreman comes forward (A.bgp 1) */
 function fxMid(A,c,g,t){for(const k of FXMD){const s=A.S[k];if(!s||!(s.p>0))continue;const a=PERF&&performance.now(),x=g.L-6,y=fxRim(g),w=g.R-g.L+12,h=g.bot-y+6;c.save();c.beginPath();c.rect(-4*g.W,-g.H,9*g.W,3*g.H);if(c.roundRect)c.roundRect(x,y,w,h,14);else c.rect(x,y,w,h);c.clip('evenodd');A.bgp=1;FXS[k].bg(c,g,s,t,A);c.restore();if(PERF)fxPT(k,a);}} /* behind the jar still: clipped out of its frame */
 function fxBO(A){const a=FXO.all,o=[];for(const i of a)if(FXXL.has(i))o.push(i);for(const i of a)if(!FXXL.has(i)&&A.bk[i])o.push(i);for(const i of a)if(!FXXL.has(i)&&!A.bk[i])o.push(i);return o;} /* the back pass: XL first, then the larger set pieces, then the rest */

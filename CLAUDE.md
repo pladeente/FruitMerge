@@ -18,7 +18,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [ ] **0c. The four Horsemen** (the user, 25 Dec), from `art/bosses/` on `claude/overripe-art-pack` (take the folder, never merge the branch; each has a `NOTES.md`), in this order, all in v1.215:
   - [x] The Reaper: new run map, icon, game over picture
   - [x] The Orchard Queen (War): new face, run map, hidden-face fix. Rule unchanged
-  - [ ] The Melon Queen (Conquest): new look and run map. Rule unchanged. Ask about the later drop timing first
+  - [x] The Melon Queen (Conquest): new look and run map. Rule unchanged, both drops fall later (the user: later, keep playing)
   - [ ] Spawn (Famine): a new stage 8 boss. Settle "Not settled" with the user one question at a time, then build with map and icon
 - [ ] **1. Balance, what is left:** whole runs old against new with the three bots (`skill` in `tools/bot/README.md`) on the same seeds, then a full seeded sweep, overnight. Drumroll (Uncommon) won 42% alone but 13% at +0.15: measure it on more runs before a nerf.
 - [ ] **2. One last new boss** (the user, 24 Dec), in place of The Chef, who is shelved for now (his art stays in section 15 of `art/bosses/README.md`: do not build or delete it). Waiting on the user's idea. Agree the mechanics first, then Duet draws and animates, then build with `/boss`. It needs its own 12x12 icon and map.
