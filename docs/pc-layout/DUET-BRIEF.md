@@ -80,10 +80,11 @@ Branch `claude/sideways-phone-screens-9fv9az`, from main at `0e22941` (v1.208). 
 - New run shows the Ripeness wins under each jar, and the rule text opens the full list.
 - Main menu: with no saved run the card says Start and Daily run is full width. With no background equipped it is the plain cream one, as upright, not the orchard of the drawing.
 - Options from the main menu has one tab on top.
+- The fullest shop on a small phone (9 charm slots, 6 specials, Void and Keep on the plate): the last shelf's taps are 27 cells wide, not 30, and the item's text scrolls in a narrow box.
 - Large uses the small phone layout on a normal phone, because the drawn one does not fit.
 
 **Not built, opens as before:** everything under "Draw only". So the other Run Info and Options tabs change look when tapped, until those are built.
 
-**Tested** in Chromium with touch: 914x411, 844x390, 667x375, 914x331 and 1180x820, all three UI sizes, both hands (every button on the screen, uncovered and big enough). Turned on every screen, by the phone and by Screen direction. A run from New run to a win at depth 8 by touch at 914x411, and one to game over at 667x375 left handed: jars were won by setting the score, not by play. The whole tutorial. 9 and 11 charms, a full bag, 3 coins, a fusion for sale, sold out shelves, a contract. Upright and PC compared with main, element by element, on 11 and 8 screens: no difference. Classic and Wild sideways: no difference. No page errors.
+**Tested** in Chromium with touch: 914x411, 844x390, 667x375, 914x331 and 1180x820, all three UI sizes, both hands (every button checked to be on the screen, uncovered and big enough). Every button of every screen tapped by real touch at 914x411 and 667x375. Turned on every screen, by the phone and by Screen direction. A run from New run to a win at depth 8 by touch at 914x411, and one to game over at 667x375 left handed: jars were won by setting the score, not by play. The whole tutorial. 9 and 10 charm slots, a full bag, 3 coins, a fusion for sale, sold out shelves, a contract. Upright and PC compared with main, element by element, on 11 and 8 screens: no difference. Classic and Wild sideways: no difference. No page errors.
 
 **Not tested:** a real phone, Safari, the frame rate on a phone, signed in accounts (friend badge, title beside the name), sending a score (the test machine can not reach the database), and the daily run past its first tab.
