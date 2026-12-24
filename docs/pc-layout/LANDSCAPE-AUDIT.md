@@ -4,7 +4,7 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 
 ## How to work
 
-1. Go through the areas below in order, one at a time. Play each as the user does, by taps, at **411x844 touch with Screen direction on Horizontal** (`TNO=2;trnRe()`. 1 is Vertical: easy to test the wrong one). Then 844x411 and 667x375 (small), and once with Left hand on (`LFT=1`), UI size Large and the biggest text size.
+1. Go through the areas below in order, one at a time. Play each as the user does, by taps, at **411x844 touch with Screen direction on Horizontal** (`TNO=2;trnRe()`. 1 is Vertical: easy to test the wrong one). **Always with `deviceScaleFactor` 2.625** (the Pixel's: the layout snaps to whole device pixels, so 1 or 2 give other sizes). Then 844x411 and 667x375 (small), and once with Left hand on (`LFT=1`), UI size Large and the biggest text size.
 2. **Film it, do not photograph it** (script below), next to the same thing upright. For every screen ask: does it open where it was tapped from, does it say something true, is anything the upright one shows missing, does anything overlap, get cut off or sit in a big empty panel, can the text be read on a phone, does every button work, does Back go where it should, and does each animation run at the right size and place.
 3. **Write every fault down here first** (under its area), then plan the fix, then fix it at its cause. One fault means the whole of that area is looked at again.
 4. A fault seen upright too is fixed there too, but upright layout, PC, Classic and Wild do not change.
@@ -13,9 +13,9 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 
 ## Areas
 
-- [ ] **Main menu:** Continue, New run, Runs, Daily run, every icon, the award card, the notices and update banners. With no run, one run, four runs.
-- [ ] **New run:** jars, Ripeness, locked jars, seed entry (the keyboard turns the page), the Daily tab.
-- [ ] **Your runs** (`wuRuns`, new in v1.209.1, not drawn by Duet: the user to judge).
+- [x] **Main menu:** Continue, New run, Runs, Daily run, every icon, the award card, the notices and update banners. With no run, one run, four runs.
+- [x] **New run:** jars, Ripeness, locked jars, seed entry (the keyboard turns the page), the Daily tab.
+- [x] **Your runs** (`wuRuns`, new in v1.209.1, not drawn by Duet: the user to judge).
 - [ ] **Map:** the walk, taps on each stop, contract, skip ticket (what it pays), curses, Orchard Queen, endless.
 - [ ] **A jar:** the start banner, slider, Drop, aiming in the jar, combo and score pop-ups, fever, warnings at the line, every tool in use (tap to pick a fruit, swap, slice, the Slingshot), the Bag, pets, pause, quit and continue.
 - [ ] **A boss jar:** intro, moves, phase 2 and 3, defeat, side bars and special HUDs (The Negative, Grandmaster, The Maestro), for all 43.
@@ -30,6 +30,13 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 - [ ] **Over everything:** toasts, award banners, keyword pop-ups, tips, the tutorial from start to end, turning the phone on each screen, reloading on each screen.
 - [ ] **Words:** every sentence on every sideways screen is true in every state it can show in.
 
+## Fixed in the audit (24 Dec, on `claude/dreamy-wozniak-c0xj3u`)
+
+- **Main menu:** the What's new button said "New" (now News); Daily run had lost its jar, Ripeness and time left; Your best was nowhere; an award whose reward did not fit beside its name dropped it without a word (now after the text, all 236 awards measured); with no award left the column sat too high.
+- **New run:** the picker's tab said "Your run", like the saved runs (now New run, sideways only); the Daily tab's buttons covered its text and Full board; long jar texts were cut (every jar at every Ripeness measured. Large UI with Large text still scrolls one or two lines on the longest).
+- **Your runs:** with all four slots full the items vanished from every card.
+- **Undrawn screens:** their text was about a third too small when opened sideways, right only after a turn (`tzSet` measured the panel before it widened). A second Back under the page is hidden, the arrow does it.
+
 ## Seen, not fixed yet
 
 - Item text on crate cards is small (9.5 cells) with most of the card empty.
@@ -42,10 +49,12 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 
 ## Filming script
 
+While the page is turned, `getBoundingClientRect` gives turned coordinates (`turn.js`) but Playwright taps and `elementFromPoint` want the real ones: x = clientWidth - y, y = x. 
+
 Serve the repo on 8123 first (`CLAUDE.md` "Run and test"). Turned frames need `convert x.jpg -rotate -90`, then `montage` a sheet of about 18 frames at 660 px each.
 
 ```js
-const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:411,height:844},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:'block'}),p=await c.newPage(),F=[];p.on('pageerror',e=>console.log('ERR',e.stack));
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:411,height:844},deviceScaleFactor:2.625,hasTouch:true,isMobile:true,serviceWorkers:'block'}),p=await c.newPage(),F=[];p.on('pageerror',e=>console.log('ERR',e.stack));
 await p.goto('http://localhost:8123/',{waitUntil:'domcontentloaded'});await p.waitForTimeout(700);
 await p.evaluate(()=>{const s=document.querySelector('#spl');if(s)s.remove();for(const k in LOCK)PF.d.unlocked[k]=1;TNO=2;trnRe();const R=RG.new('classic',1);R.dev=1;R.ch=['magpie','goose'].map(id=>({id}));R.coins=90;rgStart(R);RUN.depth=4;RUN.jar=0;rgGo();});
 const cd=await c.newCDPSession(p);cd.on('Page.screencastFrame',f=>{F.push([f.metadata.timestamp,f.data]);cd.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{});});
