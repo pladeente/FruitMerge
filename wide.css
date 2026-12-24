@@ -21,7 +21,7 @@
 #app.wd #hd .slot .px{width:calc(var(--u)*24);height:calc(var(--u)*24);margin:0}
 .wnn{display:none}
 #app.wnm .wnn{display:flex;align-items:center;position:absolute;left:100%;top:0;bottom:0;width:calc(var(--cp) - var(--u)*31);padding-left:calc(var(--u)*5);box-sizing:border-box;font:400 calc(var(--u)*9)/calc(var(--u)*9.5) var(--body);text-align:left;white-space:normal;overflow:hidden;color:var(--wn)}
-#app.wd #hd .orc{position:absolute;left:var(--ox);top:var(--oy);display:grid!important;grid-template-columns:repeat(8,var(--op));padding:0!important;margin:0!important;border-radius:0;background:none!important;box-shadow:none!important;clip-path:none!important;width:auto;height:auto}
+#app.wd #hd .orc{position:absolute;left:var(--ox);top:var(--oy);display:grid!important;grid-template-columns:repeat(8,var(--op));gap:0!important;padding:0!important;margin:0!important;border-radius:0;background:none!important;box-shadow:none!important;clip-path:none!important;width:auto;height:auto}
 #app.wd #hd .orc .slot{margin:0!important}
 #app.wd .slot,#wd .wt{--wt:var(--wt0);--wn:#fff2d8}
 #app.wd .slot.r1,#wd .wt.r1{--wt:var(--wt1);--wn:#5fe0d2}#app.wd .slot.r2,#wd .wt.r2{--wt:var(--wt2);--wn:#f4bb4a}#app.wd .slot.r3,#wd .wt.r3{--wt:var(--wt3);--wn:#ff7fb0}#app.wd .slot.r4,#wd .wt.r4{--wt:var(--wt4);--wn:#ffd43b}#app.wd .slot.r5,#wd .wt.r5{--wt:var(--wt5);--wn:#ff5d6a}#app.wd .slot.r6,#wd .wt.r6{--wt:var(--wt6);--wn:#c9a6ff}#app.wd .slot.e,#wd .wt.e{--wt:var(--wte)}
@@ -39,6 +39,7 @@
 #app.wd #iB{position:absolute;z-index:3;display:block;color:#1f1430}#app.wd #iB:disabled{opacity:1}#app.wd #iB>*{display:none}#app.wd #iB::before{content:'Run Info'}
 #app.wd #coins{position:absolute;z-index:3;box-sizing:border-box;min-width:0;border-radius:0;box-shadow:none!important;background-color:transparent!important;background-repeat:no-repeat!important;background-position:0 0!important;clip-path:none!important;image-rendering:pixelated;padding:0 calc(var(--u)*5);gap:calc(var(--u)*4);font:400 calc(var(--u)*16)/1 var(--body);color:#ffd43b}
 #app.wd #coins .coin{width:calc(var(--u)*12);height:calc(var(--u)*12);flex:none}
+#app.wd #coins.up{animation:wcup .35s ease-out}@keyframes wcup{40%{transform:scale(1.12)}}
 /* the target board */
 #wdT .r1{position:absolute;left:calc(var(--u)*7);right:calc(var(--u)*6);top:calc(var(--u)*3);height:calc(var(--u)*11);display:flex;align-items:baseline;gap:calc(var(--u)*5);overflow:hidden;white-space:nowrap}
 #wdT.bs .r1,#wdT.bs .wbr,#wdT.bs .wb2{left:calc(var(--u)*29)}
@@ -91,6 +92,7 @@
 /* the slider */
 #wdA>b{font-size:calc(var(--u)*9.5);line-height:calc(var(--u)*11);top:calc(var(--u)*3)}#wdAt{position:absolute;background:0 0/100% 100% no-repeat;image-rendering:pixelated}#wdAh{position:absolute;box-sizing:border-box}#wdAh canvas{position:absolute;left:calc(var(--u)*3);top:calc(var(--u)*2.5);width:calc(var(--u)*28);height:calc(var(--u)*28)}#wdAh.dn canvas{top:calc(var(--u)*4)}
 #wdAh::before,#wdAh::after{content:'';position:absolute;top:50%;margin-top:calc(var(--u)*-4.5);width:calc(var(--u)*4);height:calc(var(--u)*7);background:#fff2d8}#wdAh::before{left:calc(var(--u)*-7);clip-path:polygon(100% 0,100% 100%,75% 100%,75% 86%,50% 86%,50% 71%,25% 71%,25% 57%,0 57%,0 43%,25% 43%,25% 29%,50% 29%,50% 14%,75% 14%,75% 0)}#wdAh::after{right:calc(var(--u)*-7);clip-path:polygon(0 0,0 100%,25% 100%,25% 86%,50% 86%,50% 71%,75% 71%,75% 57%,100% 57%,100% 43%,75% 43%,75% 29%,50% 29%,50% 14%,25% 14%,25% 0)}
+#wdAh.l0::before,#wdAh.r0::after{display:none}
 /* the card a tap opens */
 /* the item it belongs to, in brackets round its icon and name */
 #app.wd .wsel::before{content:'';position:absolute;z-index:4;pointer-events:none;inset:calc(var(--u)*-2);--c:#4cc9f0;--l:calc(var(--u)*7);--t:calc(var(--u)*2);background:linear-gradient(var(--c) 0 0) 0 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 0/var(--t) var(--l),linear-gradient(var(--c) 0 0) 100% 0/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 0/var(--t) var(--l),linear-gradient(var(--c) 0 0) 0 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 0 100%/var(--t) var(--l),linear-gradient(var(--c) 0 0) 100% 100%/var(--l) var(--t),linear-gradient(var(--c) 0 0) 100% 100%/var(--t) var(--l);background-repeat:no-repeat}
@@ -104,3 +106,7 @@
 .wnp #wdD,.wnp #wdS,.wnp #wdM,.wnp #wdT,.wnp #wdG,.wnp #wdN,.wnp #wdX,.wnp #wdL,.wnp #wdR,.wnp #wdA,#app.wnp #tb,#app.wnp #cuB{display:none!important}
 #app.wd #ui{z-index:5;left:var(--wl);right:var(--wr);clip-path:inset(0 calc(0px - var(--wr)) 0 0)} /* the stall's awning is wider than the shop: it stops at the build */
 #app.wd #toast{left:var(--wg);right:var(--wg);z-index:6}
+/* the tutorial's cards: under the target board in a jar, over the Orchard and the Bag beside a screen */
+#app.wd~.coach{font-size:calc(var(--u)*9.2);line-height:1.15;transform:none;animation:none;padding:calc(var(--u)*6) calc(var(--u)*7)}#app.wd~.coach.cj{left:var(--wg);right:var(--wg);width:auto;top:calc(var(--u)*46);bottom:auto}#app.wd~.coach:not(.cj){left:var(--wx0);width:var(--wcw);top:auto;bottom:calc(var(--u)*46)}#app.wd~.coach .lnk{font-size:calc(var(--u)*8);text-align:left}
+/* a screen's one button stays in view while the rest scrolls */
+#app.wd .msg:not(.stall)>button.go:only-of-type:not(.alt){position:sticky;bottom:0;z-index:3}

@@ -24,7 +24,7 @@ function tutStock(){const R=RUN,S=R.shop;if(!S||S.tut===R.jar)return;R.shop={ch:
 function coachX(){const c=$('#coach');if(c)c.remove();document.querySelectorAll('.coachT').forEach(e=>e.classList.remove('coachT'));}
 function tutGo(){coachX();if(!RUN||!RUN.tut)return;const k=tutKey(),st=TUT[k];if(!st)return;const i=RUN.tc[k]||0,m=ui.querySelector('.msg'),inJ=k[0]==='j';
  if(i>=st.length){if(inJ&&G.state==='pause'&&G.tutP){G.tutP=0;G.state='play';G.last=0;}return;}
- const [t,sel,al]=st[i],el=sel&&(document.querySelector('#ui '+sel)||document.querySelector(sel));if(inJ&&G.state==='play'){G.state='pause';G.tutP=1;}
+ const [t,sel,al]=wdTut(st[i]),el=sel&&(document.querySelector('#ui '+sel)||document.querySelector(sel));if(inJ&&G.state==='play'){G.state='pause';G.tutP=1;}
  if(m&&!inJ)m.querySelectorAll('[data-a]').forEach(b=>{const a=b.dataset.a,ok=a==='menu'||el&&(el===b||el.contains(b)||b.contains(el))&&(!al||al.includes(a))||al&&al.includes(a)&&(!sel||b.matches(sel)||a!==st[i][2][0]);b.classList.toggle('tdis',!ok);});
  if(el){const dd=el.closest('details');if(dd)dd.open=true;el.classList.add('coachT');if(m&&m.contains(el))el.scrollIntoView({block:'center'});}
  const c=document.createElement('div');c.id='coach';c.className='coach'+(inJ?' cj':'');c.innerHTML=`<p>${t}</p><div class="cb"><button class="lnk" data-c="skip">Skip tutorial</button>${al?'':'<button class="go sm" data-c="ok">Got it</button>'}</div><small>${Object.keys(TUT).indexOf(k)+1} / ${Object.keys(TUT).length}</small>`;document.body.appendChild(c);

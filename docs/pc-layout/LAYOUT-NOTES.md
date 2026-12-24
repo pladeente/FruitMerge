@@ -39,7 +39,7 @@ A controller plugged into a PC keeps layout 1 and only swaps the key pictures fo
 - **Other tools that need an answer for a controller (not raised by Dee, ask first):** Slingshot (pull back and let go, see "Thumb controls" for a stick that does it), Long Arm (tap where the fruit drops) and every tool that says "Tap a fruit" (`tg:1` in `TL`).
 
 ## Weather goes across the whole screen
-**Dee, 24 Dec, about the phone landscape look: "I want the weather conditions to go across the whole screen".** Not built, and the pictures do not show it.
+**Dee, 24 Dec, about the phone landscape look: "I want the weather conditions to go across the whole screen".** Built for boss jars in v1.205 (sky, ground, rain, snow, sand, fog); the painted boss rooms and the orchard's own weather are not done, and the pictures do not show it.
 
 How Claude reads it (not Dee's words): edge to edge **behind** the panels, so text stays readable, in all three wide layouts. Only the drawing spreads. Physics, water level, freezing and everything else that touches fruit stay inside the jar. Upright phones stay as they are.
 
@@ -139,7 +139,7 @@ Avalanche (the fusion) slides down inside the jar as its effect, so it stays. Cr
 - Checked at 2400x1080 (with and without the browser bar), 2532x1170 and 1334x750. Tablets were not drawn.
 - **Not drawn yet:** shop, map, title and menus. Draw them and get Dee's yes before building them.
 
-### Thumb controls (Dee, approved 24 Dec, not built)
+### Thumb controls (Dee, approved 24 Dec, built in v1.205)
 Mobile landscape only. Pictures `4-slider-and-drop.png` and `5-slingshot-stick.png`. Pictures 1 to 3 are from before this and do not show the controls.
 
 **What Dee asked for**

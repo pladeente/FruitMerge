@@ -44,7 +44,7 @@ const wdPb=(e,x,y,w,h,o)=>{wdPlc(e,x,y,w,h);e.style.backgroundImage=wdPan(w,h,o)
 const wdBb=(e,x,y,w,h,rgb)=>{wdPlc(e,x,y,w,h);e.style.setProperty('--bu',wdBtn(w,h,rgb,'up'));e.style.setProperty('--bd',wdBtn(w,h,rgb,'dn'));};
 function wdLay(w,h,DR){const pr=getComputedStyle(WDE.wd),in0=Math.max(30,parseFloat(pr.paddingLeft)||0,parseFloat(pr.paddingRight)||0),A=$('#app'),jw=G.W*G.vk;
  const lo=Math.max(1,Math.round(1.4*DR));let n=Math.max(lo,Math.floor(h*DR/270)),W,H,sf,cw;for(;;n--){W=Math.floor(w*DR/n);H=Math.floor(h*DR/n);sf=Math.ceil(in0*DR/n);cw=Math.floor(Math.min(180,(W-jw*DR/n)/2-sf-6));if(cw>=170||n<=lo)break;} /* a cell is at least 1.4 css px, so 32 cells are a finger wide. A tablet has room for more, smaller cells */
- cw=Math.max(92,cw);WU=n/DR;const nar=cw<170,low=H<240,CT=low?54:60,PT=32,X=sf,XR=W-sf-cw;WL={W,H,sf,cw,nar,low,CT,X,XR,PT};A.style.setProperty('--u',WU+'px');A.style.setProperty('--wl',(X+cw+8)*WU+'px');A.style.setProperty('--wr',sf*WU+'px');A.style.setProperty('--wg',(X+cw+6)*WU+'px');A.style.setProperty('--wcy',CT*WU+'px');
+ cw=Math.max(92,cw);WU=n/DR;const nar=cw<170,low=H<240,CT=low?54:60,PT=32,X=sf,XR=W-sf-cw;WL={W,H,sf,cw,nar,low,CT,X,XR,PT};{const v=document.documentElement.style,o={u:1,wl:X+cw+8,wr:sf,wg:X+cw+6,wcy:CT,wx0:X,wcw:cw};for(const k in o)v.setProperty('--'+k,o[k]*WU+'px');} /* on the root: the tutorial's cards are outside #app */
  /* text on the canvas shrinks with the jar: G.wdT brings it back to a readable size, inside the gap between the columns (G.wdG, in world units) */
  const gap=(W-2*(X+cw)-8)*WU;G.wdG=gap/G.vk;G.wdT=Math.max(1,11/(13*FS*G.vk));G.wdH=36*WU/G.vk-G.ovY;WL.gap=gap;
  A.classList.toggle('wnar',nar);G.wdK={};wdCols();}
@@ -75,7 +75,7 @@ function wdCols(){const E=WDE,L=WL,{X,XR,cw,nar,low,CT,H,W,PT}=L,A=$('#app'),R=R
 const wdS=(k,v,fn)=>{if(G.wdK[k]!==v){G.wdK[k]=v;fn(v);}};
 function wdFru(cv,L,z){const n=Math.round(cv.clientWidth*2),h=Math.round(cv.clientHeight*2);if(!n)return;if(cv.width!==n||cv.height!==h){cv.width=n;cv.height=h;}const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,n,h);const u=WU*2;c.setTransform(u,0,0,u,0,0);for(const[l,sp,x,y,r0,o]of L){const r=Math.min(r0,z?z:99);if(o.fog){T(c,'?',x,y+1,r*1.5,'#fff2d8','center',FD);continue;}if(sp==='stone')drawStone(c,x,y,r);else drawFruit(c,x,y,r,l,'',sp==='gapl'||!!o.g);if(sp)drawSp(c,{sp,seed:1,l},x,y,r,o.t);if(o.mg&&sp==='ghost')drawSp(c,{sp:'magnet',seed:1,l},x,y,r,o.t);}}
 const wdRd=l=>Math.min(13,6+l*1.5); /* a fruit's size in the Next panel: grows with its tier, to the panel's height */
-function wdSync(){if(!G.wd||!WL||!RUN||!WDE)return;const E=WDE,L=WL,A=$('#app'),sh=G.state==='play'||G.state==='pause'&&!!(G.tipP||G.bgP),np=!sh;
+function wdSync(){if(!G.wd||!WL||!RUN||!WDE)return;const E=WDE,L=WL,A=$('#app'),sh=G.state==='play'||G.state==='pause'&&!!(G.tipP||G.bgP||G.tutP),np=!sh;
  if(A.classList.contains('wnp')!==np){A.classList.toggle('wnp',np);if(np)wdEnd();wdCols();}
  {const cs=Math.max(1,RG.slots(RUN)),os=Math.max(RG.os(RUN),RUN.or.length),ts=Math.max(RG.ts(RUN),RUN.tl.length)+RUN.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;if(L.key!==[cs,os,ts,np].join())wdCols();
   wdS('c',RUN.ch.length+' / '+cs,v=>E.wdC.querySelector('em').textContent=v);wdS('o',RUN.or.length+' / '+RG.os(RUN),v=>E.wdO.querySelector('em').textContent=v);
@@ -95,7 +95,7 @@ function wdSync(){if(!G.wd||!WL||!RUN||!WDE)return;const E=WDE,L=WL,A=$('#app'),
  const an=(s.nxtSp||s.alt||s.cel&&s.cel[1]||s.fq.some(q=>q[1]))&&!RMO?Math.floor(s.time*12):0,nr=L.nar;
  wdS('n',[s.nxt,s.nxtSp,s.nxG,s.nxtMg,s.fq.join('/'),s.alt,s.cel,s.hasC,s.fog,an,L.nw,WU].join(),()=>{const N=E.wdN,pk=!!s.alt,o={t:s.time,fog:s.fog};N.classList.toggle('pk',pk);N.classList.toggle('hd',s.hasC);N.classList.toggle('nq',!s.fq.length);
   E.wdN1.firstChild.textContent=pk?'Pick':s.nxtSp&&!s.fog&&SPN[s.nxtSp]||'Next';const c1=E.wdN1.lastChild;
-  if(pk){const r=Math.min(8.5,wdRd(s.cur)),r2=Math.min(8.5,wdRd(s.alt[0]));wdFru(c1,[[s.cur,s.curSp,8.5,12,r,o],[s.alt[0],s.alt[1],25,18,r2,o]]);}else wdFru(c1,[[s.nxt,s.nxtSp,17,15,wdRd(s.nxt),{...o,g:s.nxG,mg:s.nxtMg}]]);
+  if(pk){const r=Math.min(7.5,wdRd(s.cur)),r2=Math.min(7.5,wdRd(s.alt[0]));wdFru(c1,[[s.cur,s.curSp,9,10,r,o],[s.alt[0],s.alt[1],22,20,r2,o]]);}else wdFru(c1,[[s.nxt,s.nxtSp,17,15,wdRd(s.nxt),{...o,g:s.nxG,mg:s.nxtMg}]]);
   const f=s.fq.slice(0,3);wdFru(E.wdN2.lastChild,f.map(([l,sp],i)=>[l,sp,s.hasC?5+i*9:f.length>2?5+i*9.5:7+i*12,7,s.hasC||f.length>2?4.4:5.6,o]));if(s.hasC)wdFru(E.wdN3.lastChild,s.cel?[[s.cel[0],s.cel[1],13,12,Math.min(11,wdRd(s.cel[0])),o]]:[]);});
  const d=G.g.dr();if(d){const[dl,dm,fr,dn,ck]=d,q=ck?dl/2.5:dl,lo=q<=5&&!fr&&!dn;wdS('d',dl+'|'+dm+'|'+fr+lo+!!ck,()=>{E.wdN4.classList.toggle('lo',lo);E.wdN4.firstChild.textContent=ck?'Time':'Drops';E.wdN4.querySelector('strong').innerHTML=dl+(ck?'<small>s</small>':'')+(fr?`<small class="fr">+${fr}</small>`:'');E.wdN4.querySelector('u').style.width=100*clampN(dl/dm,0,1)+'%';});}
  wdS('m','×'+(s.m<10?s.m.toFixed(1):s.m<1e4?Math.round(s.m):shortN(s.m)),v=>{const e=E.wdX.lastChild;e.textContent=v;e.style.fontSize=(L.nar?19:v.length>5?24*5/v.length:24)*WU+'px';});
@@ -111,7 +111,7 @@ function wdBoss(s){const e=WDE.wdR,L=WL,on=!!s.boss,id=s.boss||RG.boss(RUN),k=[i
 const WC={sl:null,sk:null}; /* the finger on the slider and the one on the stick, by pointerId */
 function wdCtl(s){const E=WDE,L=WL,skO=s.sl,tap=!!s.arm&&!s.knf;wdS('sk',skO,v=>{$('#app').classList.toggle('wsk',!!v);if(!v)wdEnd();});
  wdS('off',(tap||s.lock)+'|'+s.beQ,()=>{E.wdD.classList.toggle('off',tap||s.lock);E.wdS.classList.toggle('off',tap||s.lock);});
- const a=s.L+s.r,b=s.Rw-s.r,u=clampN((s.aim-a)/Math.max(1,b-a),0,1),x=Math.round(u*(L.aw-L.kw));if(x!==L.au){L.au=x;E.wdAh.style.left=(6+x)*WU+'px';}
+ const a=s.L+s.r,b=s.Rw-s.r,u=clampN((s.aim-a)/Math.max(1,b-a),0,1),x=Math.round(u*(L.aw-L.kw));if(x!==L.au){L.au=x;E.wdAh.style.left=(6+x)*WU+'px';E.wdAh.classList.toggle('l0',x<1);E.wdAh.classList.toggle('r0',x>=L.aw-L.kw);}
  const an=s.curSp&&!RMO?Math.floor(s.time*12):0;wdS('hf',[s.kl,s.curSp,s.curG,s.curMg,s.fog1>1,an,WU,L.kh].join(),()=>wdFru(E.wdAh.firstChild,[[s.kl,s.curSp,14,14,Math.min(12.5,7+s.kl*1.4),{t:s.time,g:s.curG,mg:s.curMg,fog:s.fog1>1}]]));
  if(skO)wdStk();}
 function wdStk(){const L=WL,R=L.R,q=WC.sk,px=q?q.kx:0,py=q?q.ky:0,p=q?q.p:0,k=[R,Math.round(px*R),Math.round(py*R),p<.5?0:p<.85?1:2,q?1:0].join();if(L.sk===k)return;L.sk=k;const c=WDE.wdS.firstChild.getContext('2d'),cx=R+1,cy=R+1,col=!q?'#57447a':p<.5?'#7bc950':p<.85?'#fb8500':'#e63946';c.clearRect(0,0,2*R+2,2*R+4);
@@ -145,6 +145,9 @@ const wdTipOn=el=>!!(G.wd&&WL&&el&&el.closest('#hd,#wd'));
 function wdTip(t,el){const L=WL,z=TZ,cw=Math.min(150,Math.round(L.W-L.X-L.cw-L.sf-10)),b=el.getBoundingClientRect(),a=$('#app').getBoundingClientRect(),y0=(G.state==='rogue'?5:36)*WU,mh=L.H*WU-y0-5*WU,st=t.style;t.classList.add('wtp');el.classList.add('wsel');st.setProperty('--wu',WU+'px');st.setProperty('--wz',z);st.setProperty('--wn',getComputedStyle(el).getPropertyValue('--wn')||'#fff2d8');st.width=cw*WU/z+'px';st.maxHeight=mh/z+'px';
  for(const g of t.querySelectorAll('.tb .go')){const gd=!/tipx|sell/.test(g.dataset.a||'')&&!g.disabled,w=Math.max(20,Math.round(g.offsetWidth*z/WU));g.classList.toggle('gd',gd);g.style.setProperty('--bu',wdBtn(w,30,gd?[244,187,74]:[91,63,140],'up'));g.style.setProperty('--bd',wdBtn(w,30,gd?[244,187,74]:[91,63,140],'dn'));}
  const ch=Math.round(t.offsetHeight*z/WU),y=clampN(b.top-a.top-5*WU,y0,Math.max(y0,(L.H-ch-5)*WU));st.setProperty('--wf',wdPan(cw,ch,{fill:'#241636',ring:WPC.cy}));st.left=(a.left+(L.X+L.cw+8)*WU)/z+'px';st.top=(a.top+y)/z+'px';}
+/* the tutorial says and points at where things are in this layout */
+const WDT=[['Drag to aim, let go to drop.','Slide to aim, then press Drop.'],['They sit in the row at the top, 5 at most.','They sit on the left, 5 at most.'],['Your tools are at the bottom.','In a jar your tools are on the right.']],WDP={'#dr':'#wdN4','#hd':'#wdC'};
+const wdTut=([t,sel,al])=>[G.wd?WDT.reduce((q,[a,b])=>q.replace(a,b),t):t,G.wd&&WDP[sel]||sel,al];
 /* a charm's name beside its icon */
 const wdNm=c=>G.wd?`<em class="wnn">${CH[c.id].n}</em>`:'';
 WDQ.forEach(q=>q.addEventListener&&q.addEventListener('change',()=>fit()));
