@@ -361,7 +361,7 @@ FXS.B_lodes={
   const x=fq(g.W*.02,P),y=fq(fxRim(g)-20*P,P);c.fillStyle='#24161e';c.fillRect(x+P,y-P,P,2*P);c.drawImage(cv,x,y-2*P);},
  bg(c,g,s,t){if(!s.l||!s.crane)return;const P=fxBP(g),rim=fq(fxRim(g),P),F=FXS.B_lodes,cv=F.yard(g),u=s.p*(s.dnt!=null?Math.max(0,Math.min(1,(2.6-s.dnt)/.9)):Math.min(1,s.age/.5));if(u<=0)return;c.save();c.globalAlpha=Math.ceil(u*4)/4;c.drawImage(cv,cv._x0,rim-cv._h);
   /* phase 2: the sky and the yard redden, in steps */
-  if(s.p2t!=null){c.fillStyle='rgba(230,40,30,'+(Math.ceil(Math.min(1,s.p2t)*4)/4*.2)+')';c.fillRect(-g.W,-g.H,3*g.W,g.H+rim+3*P);}
+  if(s.p2t!=null){c.fillStyle='rgba(230,40,30,'+(Math.ceil(Math.min(1,s.p2t)*4)/4*.2)+')';c.fillRect(-4*g.W,-g.H,9*g.W,g.H+rim+3*P);}
   /* the crane's electromagnet on its chain: it takes the colour of his trick and swings */
   {const ax=fq(g.W*.1+27*P,P),ay=rim-58*P,L=14,a=s.crane.a,B=(i,j,w,h,col)=>{c.fillStyle=col;c.fillRect(ax+i*P,ay+j*P,w*P,h*P);};let ex=0;for(let j=0;j<L;j++){ex=Math.round(Math.sin(a)*j);B(ex,j,1,1,j%2?'#9a94ac':'#544c62');}
    const on=s.pol||(s.pinT!=null?2:0)||(s.warnT!=null?(s.wmv==='mag'?1:s.wmv==='rep'?-1:2):0),q=on===1?['#ffb0b0','#e63946','#a02030']:on===-1?['#d6e0ff','#4c6ef5','#2b3fb0']:on===2?['#fff6c0','#ffd43b','#d08a18']:['#a8a0b8','#6e6680','#4a4258'],fl=on&&Math.floor(t*10)%2;

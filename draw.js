@@ -130,11 +130,11 @@ function flm(c,x,y,w,r,t,ps=3,k=1){const R=Math.min(r,4),H=(5+R*11)*k,tq=RMO?0:M
 function ovkGo(){document.querySelectorAll('canvas.ovk:not([data-on])').forEach(cv=>{cv.dataset.on=1;const r=+cv.dataset.r,dp=Math.min(2,devicePixelRatio||1),W=cv.clientWidth||300,Hh=cv.clientHeight||90;cv.width=W*dp;cv.height=Hh*dp;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;const f=()=>{if(!cv.isConnected)return;c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,W,Hh);flm(c,0,Hh,W,r,performance.now()/1000,4,2.4);if(!RMO)requestAnimationFrame(f);};f();});}
 const DMG=[[2.4,'#fffbd0','#ff9a1f','#4a1d00'],[3.1,'#ffe9ef','#ff3d6e','#4a0a22'],[3.9,'#f6e6ff','#a53cff','#2d0a55'],[4.8,'#fffbe0','#ffc21a','#5a2a00']]; /* tier 3 (v1.73): a merge worth half the jar's target */
 function dmg(n,x,y,tier=0,sub='',k=1){const d=DMG[tier];FLOAT.push({s:(typeof n==='number'?shortN(n):n)+(tier===3?'!!':tier===2?'!':''),x:x+(Math.random()-.5)*10,y,t:1.2,T:1.2,sc:d[0]*k,ks:k,top:d[1],bot:d[2],out:d[3],num:1,sub,up:24});}
-function drawFloats(c,dt,W){c.imageSmoothingEnabled=false;for(let i=FLOAT.length-1;i>=0;i--){const f=FLOAT[i];f.t-=dt;f.y-=f.up*dt;if(!f.cv)f.cv=pxSprite(f.s,f.top,f.bot,f.out,f.num);
-  if(f.lu){const p=1-f.t/f.T,e=p<.16?1.3*Math.sin(p/.16*Math.PI/2):p<.3?1.3-.3*(p-.16)/.14:p>.82?Math.max(0,1-(p-.82)/.18):1,a=RMO?0:Math.sin(p*Math.PI*4)*15*Math.PI/180,k=f.sc*e,w=f.cv.width*k,h=f.cv.height*k;c.save();c.translate(clampN(f.x,w/2+2,W-w/2-2),f.y);c.rotate(a);c.drawImage(f.cv,-w/2,-h/2,w,h);
+function drawFloats(c,dt,W){const wz=G.wd?G.wdT:1,xl=G.wd?W/2-G.wdG/2:0,xr=W-xl;c.imageSmoothingEnabled=false;for(let i=FLOAT.length-1;i>=0;i--){const f=FLOAT[i];f.t-=dt;f.y-=f.up*dt;if(!f.cv)f.cv=pxSprite(f.s,f.top,f.bot,f.out,f.num);
+  if(f.lu){const p=1-f.t/f.T,e=p<.16?1.3*Math.sin(p/.16*Math.PI/2):p<.3?1.3-.3*(p-.16)/.14:p>.82?Math.max(0,1-(p-.82)/.18):1,a=RMO?0:Math.sin(p*Math.PI*4)*15*Math.PI/180,k=(wz>1?Math.min(f.sc*wz,(xr-xl)*.96/f.cv.width):f.sc)*e,w=f.cv.width*k,h=f.cv.height*k;c.save();c.translate(clampN(f.x,xl+w/2+2,xr-w/2-2),f.y);c.rotate(a);c.drawImage(f.cv,-w/2,-h/2,w,h);
    if(f.sub){if(!f.cv2)f.cv2=pxSprite(f.sub,f.st||'#d8ffb0',f.sb||'#3fae2a','#000000',0);const k2=Math.max(1.6,k*.45),w2=f.cv2.width*k2;c.drawImage(f.cv2,-w2/2,h/2,w2,f.cv2.height*k2);}c.restore();if(f.t<=0)FLOAT.splice(i,1);continue;}
-  const k=f.sc*(1+.8*Math.max(0,1-(f.T-f.t)/.13)),w=f.cv.width*k,h=f.cv.height*k,x=clampN(f.x,w/2+2,W-w/2-2);c.globalAlpha=clampN(f.t*3,0,1);c.drawImage(f.cv,x-w/2,f.y-h/2,w,h);
-  if(f.sub){if(!f.cv2)f.cv2=pxSprite(f.sub,'#f6e6ff','#b06cff','#2d0a55',1);const k2=Math.max(1.6*(f.ks||1),f.sc*.6),w2=f.cv2.width*k2;c.drawImage(f.cv2,clampN(f.x,w2/2+2,W-w2/2-2)-w2/2,f.y+h/2-2,w2,f.cv2.height*k2);}
+  const k=f.sc*wz*(1+.8*Math.max(0,1-(f.T-f.t)/.13)),w=f.cv.width*k,h=f.cv.height*k,x=clampN(f.x,xl+w/2+2,xr-w/2-2);c.globalAlpha=clampN(f.t*3,0,1);c.drawImage(f.cv,x-w/2,f.y-h/2,w,h);
+  if(f.sub){if(!f.cv2)f.cv2=pxSprite(f.sub,'#f6e6ff','#b06cff','#2d0a55',1);const k2=Math.max(1.6*(f.ks||1),f.sc*.6)*wz,w2=f.cv2.width*k2;c.drawImage(f.cv2,clampN(f.x,xl+w2/2+2,xr-w2/2-2)-w2/2,f.y+h/2-2,w2,f.cv2.height*k2);}
   c.globalAlpha=1;if(f.t<=0)FLOAT.splice(i,1);}c.imageSmoothingEnabled=true;}
 
 /* ---------- fruit art (second value = radius as a fraction of jar width) ---------- */
@@ -249,15 +249,15 @@ let LOOK=store.get('look',{}),FSK=null;const LK={};
 function lookSync(){const was=LK.fs;for(const k in COS){const id=LOOK[k];LK[k]=id&&COS[k][id]&&!PF.lk(k+'.'+id)?COS[k][id]:undefined;}if(LK.fs!==was){skinBuild();frIcons();}}
 const hsh=i=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x);},RMO=matchMedia('(prefers-reduced-motion:reduce)').matches; /* RMO: looks hold still */
 /* the backdrop behind the jar. ly = the height of the jar's line, t = seconds (clouds, stars and bubbles move), u = pattern scale */
-function drawBg(c,W,H,t,ly,u=W/400){const b=LK.bg;if(RMO)t=2;if(!b){c.fillStyle='#fff3e6';c.fillRect(-W,-400,3*W,H+420);return;}
+function drawBg(c,W,H,t,ly,u=W/400){const b=LK.bg;if(RMO)t=2;if(!b){c.fillStyle='#fff3e6';c.fillRect(-4*W,-400,9*W,H+420);return;}
  BGF[b.k](c,W,H,t,ly,u);} /* every background is pixel art since v1.198 and draws everything itself: BGF here and in backs.js */
 /* v1.176 the Fusion II backgrounds (Treehouse from Sanctuary, Thunderhead from Supercell, Babylon from Hanging Gardens): pixel art on a grid of Q, built once per animation frame into a canvas of one pixel a cell
    (bgCel), anchored on the line so a moving line never rebuilds it, blown up with no smoothing; its outer columns stretch out to the wider world. j counts cells down from the line (negative is up), i columns from the cache's left edge, ix(f) the column of a share of the width.
    bgSky fills the cache with dithered bands (stops [j, colour]); bgPx and bgSp draw the live parts (birds, lightning, leaves) on the same grid. */
 const BGC={},BY4=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],bgRGB=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
-function bgCel(c,key,W,H,ly,u,fr,fn){const Q=W<150?1:Math.max(3,Math.round(4*u)),A=Math.ceil((H*.8+420)/Q),B=Math.ceil(H/Q)+2,i0=Math.floor(-.45*W/Q),nx=Math.ceil(1.9*W/Q)+2,k=[W,H,Q].join(),id=key+fr,ix=f=>Math.round(f*W/Q)-i0;let e=BGC[id];
+function bgCel(c,key,W,H,ly,u,fr,fn){const Q=W<150?1:Math.max(3,Math.round(4*u)),A=Math.ceil((H*.8+420)/Q),B=Math.ceil(H/Q)+2,wx=W<150?0:G.wd,i0=Math.floor((wx?G.wdX0:-.45*W)/Q),nx=wx?Math.ceil((G.wdX1-G.wdX0)/Q)+2:Math.ceil(1.9*W/Q)+2,k=[W,H,Q,i0,nx].join(),id=key+fr,ix=f=>Math.round(f*W/Q)-i0;let e=BGC[id];
  if(!e||e.k!==k){const cv=document.createElement('canvas');cv.width=nx;cv.height=A+B;const g=cv.getContext('2d');fn(g,{Q,A,B,nx,ix,W,fr});e=BGC[id]={k,cv};}
- const X0=i0*Q,L0=Math.round(ly/Q)*Q,Y0=L0-A*Q,hh=(A+B)*Q,cv=e.cv,sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(cv,X0,Y0,nx*Q,hh);c.drawImage(cv,0,0,1,A+B,-W,Y0,X0+W,hh);c.drawImage(cv,nx-1,0,1,A+B,X0+nx*Q,Y0,2*W-X0-nx*Q,hh);c.imageSmoothingEnabled=sm;
+ const X0=i0*Q,L0=Math.round(ly/Q)*Q,Y0=L0-A*Q,hh=(A+B)*Q,cv=e.cv,sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(cv,X0,Y0,nx*Q,hh);if(!wx){c.drawImage(cv,0,0,1,A+B,-W,Y0,X0+W,hh);c.drawImage(cv,nx-1,0,1,A+B,X0+nx*Q,Y0,2*W-X0-nx*Q,hh);}c.imageSmoothingEnabled=sm;
  return{Q,X0,L0,ix,nx};}
 function bgSky(g,nx,A,B,st,fx){const im=g.createImageData(nx,A+B),d=im.data,S=st.map(([j,h])=>[j,bgRGB(h)]);
  for(let r=0;r<A+B;r++){const j=r-A;let k=0;while(k<S.length-2&&j>S[k+1][0])k++;const[ja,ca]=S[k],[jb,cb]=S[k+1],f=Math.max(0,Math.min(1,(j-ja)/(jb-ja||1)));

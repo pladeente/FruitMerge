@@ -361,7 +361,7 @@ FXS.B_paint={
   const[cx,cy]=b.cd,X=Y.x0+cx*Q,Z=Y.rim+cy*Q,h=s.p2t!=null&&s.dnt==null,w=[0,1,0,-1][ft%4],P=(i,j,q)=>{c.fillStyle=q;c.fillRect(X+i*Q,Z+j*Q,Q,Q);};
   for(const[i,j]of[[0,-1],[-1,-2],[0,-2],[1,-2],[0,-3]])P(i,j,h?'#ff5a3a':'#ffb03a');P(0,-2,'#fff2b0');P(w,-4,h?'#e83a3a':'#ff8a2a');if(ft%3)P(w,-5,h?'#a01a24':'#d0601a');P(0,0,'#2a1a10');
   if(!RMO)for(let k=0;k<12;k++){const u=(hs(k,4)+t*(.012+hs(k,5)*.02))%1,x=-46+u*30+Math.sin(t*.7+k)*2+hs(k,6)*14,y=-66+u*58;c.fillStyle=k%3?'#b8c4d8':'#fff4d8';c.globalAlpha=al*(.35+.4*Math.abs(Math.sin(t*.9+k*2)));c.fillRect(Y.x0+Math.round(x)*Q,Y.rim+Math.round(y)*Q,Q,Q);}
-  if(h){c.globalAlpha=al*(RMO?.13:.11+.03*(ft&1));c.fillStyle='#c01020';c.fillRect(-g.W,-g.H,3*g.W,2*g.H+400);} /* phase 2: the light goes red */
+  if(h){c.globalAlpha=al*(RMO?.13:.11+.03*(ft&1));c.fillStyle='#c01020';c.fillRect(-4*g.W,-g.H,9*g.W,2*g.H+400);} /* phase 2: the light goes red */
   c.restore();},
  /* the frame, the painting and the dust sheet */
  bg(c,g,s,t,A){if(!s.tx)return;const F=FXS.B_paint,Y=F.lay(g),Q=Y.Q,l=s.l,dead=s.dnt!=null,d=s.dnt||0,al=s.p;
@@ -373,7 +373,7 @@ FXS.B_paint={
   /* where her arm leaves the canvas: a ring of torn canvas and wet paint */
   if(s.out)for(let k=0;k<14;k++){const a=k/14*6.283;c.fillStyle=k%2?C.um[0]:C.gw[4];c.fillRect(fq(fx+SHO[0]*Q+Math.cos(a)*5*Q,Q),fq(fy+SHO[1]*Q+Math.sin(a)*4*Q,Q),Q,Q);}
   /* the dust sheet: over the frame, dragged off to one side, then down behind the rim */
-  if(s.age<2.2){c.save();c.beginPath();c.rect(-g.W,-g.H,3*g.W,g.H+Y.rim);c.clip();const f=Math.min(4,s.sheet),fall=s.age>1.26?(s.age-1.26)**2*900:0;K.draw(c,DUC.cloth(f),Y.x0,fq(Y.ay+fall,Q),Q,al);c.restore();}
+  if(s.age<2.2){c.save();c.beginPath();c.rect(-4*g.W,-g.H,9*g.W,g.H+Y.rim);c.clip();const f=Math.min(4,s.sheet),fall=s.age>1.26?(s.age-1.26)**2*900:0;K.draw(c,DUC.cloth(f),Y.x0,fq(Y.ay+fall,Q),Q,al);c.restore();}
   c.globalAlpha=1;},
  /* on the glass, behind the fruit: the stripe itself, dry brush marks that fade in a second */
  back(c,g,s){const b=s.band;if(!b)return;const Y=FXS.B_paint.lay(g),Q=Y.Q,R=PC[b.c],n=Math.round(b.h/Q/2),y0=fq(b.y,Q),a=Math.ceil((1-b.t)*4)/4*.62*s.p;c.save();c.beginPath();c.rect(g.L,g.top,g.R-g.L,g.bot-g.top);c.clip();c.globalAlpha=a;

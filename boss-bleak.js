@@ -264,7 +264,7 @@ FXS.B_bleak={
   c.save();c.globalAlpha=s.p;c.imageSmoothingEnabled=false;
   /* is it in its dim (phase 2) light? It flickers between the two while its light goes out */
   let dim=p2?1:0;if(p2&&s.p2t>=.5&&s.p2t<1.2)dim=[0,1,0,0,1,0,1,1][Math.floor((s.p2t-.5)/.09)%8];
-  c.save();c.beginPath();c.rect(-g.W,-g.H,3*g.W,hz+g.H);c.clip();
+  c.save();c.beginPath();c.rect(-4*g.W,-g.H,9*g.W,hz+g.H);c.clip();
   /* the glow: four breath steps on an 8 s sine, faded right down while it sighs */
   {const br=Math.round((Math.sin(t*Math.PI*2/8)+1)*1.5),k=s.sgT!=null?Math.max(0,br-2):br,H=F.L.h[dim][k];c.drawImage(H.cv,x0-H.c0*Q,cy-H.c0*Q+sk,H.n*Q,H.n*Q);}
   const M=F.L.m[dim];c.drawImage(M.cv,x0-M.c0*Q,cy-M.c0*Q+sk,M.n*Q,M.n*Q);
@@ -319,7 +319,7 @@ FXS.B_bleak={
     The engine calls it once, over the pets and the held fruit; hud = the boxes on screen that keep their colour (the score strip, the tag). It draws the golden fruit again after it. A fruit whose face just came home flashes in colour */
  grey(c,g,s,hud){if(!s||!s.l||s.rot==null)return;const F=FXS.B_bleak,Y=F.lay(g),{Q,x0,cy}=Y,dead=s.dnt!=null,dn=dead?s.dnt:0,a=s.age,RM=Math.hypot(g.W*1.6,g.H*1.3);
   let gr=dead?(1-sm((dn-.9)/2.1))*RM:sm((a-.5)/1.9)*RM;if(gr<=0)return;gr*=s.p;const mc=cy+(s.sink+s.slump)*Q;
-  c.save();if(hud&&hud.length){const p=new Path2D(),z=g.z||1;p.rect(-g.W,-2*g.H,3*g.W,5*g.H);for(const[x,y,w,h]of hud){const q=g.sw(x,y);const R=(h>30?12:7)/z;p.moveTo(q[0]+R,q[1]);p.arcTo(q[0]+w/z,q[1],q[0]+w/z,q[1]+h/z,R);p.arcTo(q[0]+w/z,q[1]+h/z,q[0],q[1]+h/z,R);p.arcTo(q[0],q[1]+h/z,q[0],q[1],R);p.arcTo(q[0],q[1],q[0]+w/z,q[1],R);p.closePath();}c.clip(p,'evenodd');}
+  c.save();if(hud&&hud.length){const p=new Path2D(),z=g.z||1;p.rect(-4*g.W,-2*g.H,9*g.W,5*g.H);for(const[x,y,w,h]of hud){const q=g.sw(x,y);const R=(h>30?12:7)/z;p.moveTo(q[0]+R,q[1]);p.arcTo(q[0]+w/z,q[1],q[0]+w/z,q[1]+h/z,R);p.arcTo(q[0]+w/z,q[1]+h/z,q[0],q[1]+h/z,R);p.arcTo(q[0],q[1]+h/z,q[0],q[1],R);p.arcTo(q[0],q[1],q[0]+w/z,q[1],R);p.closePath();}c.clip(p,'evenodd');}
   c.globalCompositeOperation='saturation';c.fillStyle='#808080';const[ax,ay]=g.sw(-2*Q,-2*Q),X0=ax,Y0=ay,XW=g.W/(g.z||1)+8*Q,YH=g.H/(g.z||1)+8*Q; /* the whole view at this zoom (the Queen's is wider) */
   if(gr>=RM*.999)c.fillRect(X0,Y0,XW,YH);
   else{c.save();c.beginPath();c.arc(x0,mc,gr,0,7);c.clip();c.fillRect(X0,Y0,XW,YH);c.restore();
