@@ -1,0 +1,55 @@
+# Landscape audit (the user, 24 Dec 2026)
+
+Why: "It seems like there is *a lot* of errors and over sites throughout this thing." The sideways screens were checked as still pictures and against Duet's drawings, never in motion and never against what the upright screen does. The faults the user then found in minutes: New run opened the runs list in a tiny upright box, the crate opening was far too big, the reels had lost their frames, "Pick one, free" on a crate that was paid for. All were in plain sight on a first run.
+
+## How to work
+
+1. Go through the areas below in order, one at a time. Play each as the user does, by taps, at **411x844 touch with Screen direction on Horizontal** (`TNO=2;trnRe()`. 1 is Vertical: easy to test the wrong one). Then 844x411 and 667x375 (small), and once with Left hand on (`LFT=1`), UI size Large and the biggest text size.
+2. **Film it, do not photograph it** (script below), next to the same thing upright. For every screen ask: does it open where it was tapped from, does it say something true, is anything the upright one shows missing, does anything overlap, get cut off or sit in a big empty panel, can the text be read on a phone, does every button work, does Back go where it should, and does each animation run at the right size and place.
+3. **Write every fault down here first** (under its area), then plan the fix, then fix it at its cause. One fault means the whole of that area is looked at again.
+4. A fault seen upright too is fixed there too, but upright layout, PC, Classic and Wild do not change.
+5. Tick an area only after a full pass over it finds nothing. Commit after each area. At the end: upright jars compared pixel for pixel with main, random play with the phone turning, all bosses, no page errors.
+6. Do not build drawings 17 to 33 in the audit (that is the next task). An undrawn screen only has to open full height, read well and work (`wuPlain`).
+
+## Areas
+
+- [ ] **Main menu:** Continue, New run, Runs, Daily run, every icon, the award card, the notices and update banners. With no run, one run, four runs.
+- [ ] **New run:** jars, Ripeness, locked jars, seed entry (the keyboard turns the page), the Daily tab.
+- [ ] **Your runs** (`wuRuns`, new in v1.209.1, not drawn by Duet: the user to judge).
+- [ ] **Map:** the walk, taps on each stop, contract, skip ticket (what it pays), curses, Orchard Queen, endless.
+- [ ] **A jar:** the start banner, slider, Drop, aiming in the jar, combo and score pop-ups, fever, warnings at the line, every tool in use (tap to pick a fruit, swap, slice, the Slingshot), the Bag, pets, pause, quit and continue.
+- [ ] **A boss jar:** intro, moves, phase 2 and 3, defeat, side bars and special HUDs (The Negative, Grandmaster, The Maestro), for all 43.
+- [ ] **Jar cleared:** the count-up, boss and final boss versions, award and unlock pop-ups over it, few and many pay lines.
+- [ ] **Crate:** all crate kinds, voids, blocked picks, leaving it, coming back from Run Info mid-crate, tapping to stop a reel.
+- [ ] **Shop:** buy, buy when full, swap, sell, reroll, lock, crates, upgrades, seeds, specials, tickets, held items, no money, a fusion being made.
+- [ ] **Item card and skill tree:** every kind of item, long texts, learning, choosing a favourite, Back.
+- [ ] **Run Info:** all tabs, from a jar, the map, the shop and a crate, and back again.
+- [ ] **Game over and You win:** score count, share, revive, new run, daily result.
+- [ ] **Options:** every tab, from the menu and mid-run. Every setting changes at once and stays.
+- [ ] **Undrawn screens:** Profile, Edit profile, Sign in, Leaderboard, daily board, Almanac (every tab, an open entry), Skins, What's new, Report bug.
+- [ ] **Over everything:** toasts, award banners, keyword pop-ups, tips, the tutorial from start to end, turning the phone on each screen, reloading on each screen.
+- [ ] **Words:** every sentence on every sideways screen is true in every state it can show in.
+
+## Seen, not fixed yet
+
+- Item text on crate cards is small (9.5 cells) with most of the card empty.
+- Jar cleared: with few pay lines the lower half of the panel is empty.
+
+## Fixed so far (v1.209.1)
+
+- Crate opening sized by the window's height. Reels: frame, bulbs and icons at the right size, the border no longer gives the rarity away, a fusion's reel centred, one or two picks in the middle, a fusion's part names at normal size.
+- "Pick one, free" is now "Pick one", upright too. New run opens the jar picker, Runs opens the list. Your runs has its own layout. Undrawn menu screens fill the height.
+
+## Filming script
+
+Serve the repo on 8123 first (`CLAUDE.md` "Run and test"). Turned frames need `convert x.jpg -rotate -90`, then `montage` a sheet of about 18 frames at 660 px each.
+
+```js
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:411,height:844},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:'block'}),p=await c.newPage(),F=[];p.on('pageerror',e=>console.log('ERR',e.stack));
+await p.goto('http://localhost:8123/',{waitUntil:'domcontentloaded'});await p.waitForTimeout(700);
+await p.evaluate(()=>{const s=document.querySelector('#spl');if(s)s.remove();for(const k in LOCK)PF.d.unlocked[k]=1;TNO=2;trnRe();const R=RG.new('classic',1);R.dev=1;R.ch=['magpie','goose'].map(id=>({id}));R.coins=90;rgStart(R);RUN.depth=4;RUN.jar=0;rgGo();});
+const cd=await c.newCDPSession(p);cd.on('Page.screencastFrame',f=>{F.push([f.metadata.timestamp,f.data]);cd.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{});});
+await cd.send('Page.startScreencast',{format:'jpeg',quality:80});
+await p.evaluate(()=>{RUN.at='crate';RUN.crate=RG.crate(RUN,'gold','shop');rgCrate(1);}); /* what to film: use taps where a tap would do it */
+await p.waitForTimeout(8000);await cd.send('Page.stopScreencast');F.forEach(([t,d])=>fs.writeFileSync(`f-${String(Math.round((t-F[0][0])*1000)).padStart(5,'0')}.jpg`,Buffer.from(d,'base64')));await b.close();})();
+```
