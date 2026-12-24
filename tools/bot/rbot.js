@@ -88,13 +88,13 @@ let bx=null,by=-1;
    return {depth:R.depth+R.jar/3,win:0,err:'stuck '+[...document.querySelectorAll('#ui button[data-a]')].map(b=>b.dataset.a).join(',')};
   }
   const d=R.won?9:(R.depth-1)+R.jar/3+ (G.over?0:0);
-  return {seed:S.seed,depth:R.won?8:(R.depth-1)+R.jar/3,win:R.won?1:0,coins:R.coins,ch:R.ch.map(c=>c.id),qs:R.ch.filter(c=>c.q>1).map(c=>c.id+'x'+c.q).join(' '),sk:((R.ch.find(c=>PLK[c.id])||{}).sk||[]).join('')};
+  return {seed:S.seed,bs:(R.bs||[])[R.depth-1],jar:R.jar,depth:R.won?8:(R.depth-1)+R.jar/3,win:R.won?1:0,coins:R.coins,ch:R.ch.map(c=>c.id),qs:R.ch.filter(c=>c.q>1).map(c=>c.id+'x'+c.q).join(' '),sk:((R.ch.find(c=>PLK[c.id])||{}).sk||[]).join('')};
  };
 }
 (async()=>{const b=await chromium.launch();
- const worker=async w=>{const c=await b.newContext({viewport:{width:412,height:915},serviceWorkers:'block'});let p=null;
-  const fresh=async()=>{if(p)await p.close();p=await c.newPage();p.on('pageerror',e=>{(res._err=res._err||[]).push(e.message.slice(0,200));});for(let i=0;i<4;i++){try{await p.goto('http://localhost:'+(process.env.PORT||8123)+'/',{waitUntil:'domcontentloaded'});break}catch(e){}}await p.waitForTimeout(2000);await p.evaluate(inPage);await p.evaluate(k=>{window.KN=k;},KN);if(process.env.PRE)await p.evaluate(process.env.PRE);};
-  let n=0;while(jobs.length){const s=jobs.shift();if(n++%10===0)await fresh();let r;try{r=await p.evaluate(S=>botRun(S),s);}catch(e){r={err:String(e).slice(0,200)};await fresh();}
+ const worker=async w=>{let c=null,p=null,cur='';
+  const fresh=async()=>{if(c)await c.close();c=await b.newContext({viewport:{width:412,height:915},serviceWorkers:'block'});p=await c.newPage();p.on('pageerror',e=>{(res._err=res._err||[]).push(e.message.slice(0,200)+' ['+cur+']');});for(let i=0;i<4;i++){try{await p.goto('http://localhost:'+(process.env.PORT||8123)+'/',{waitUntil:'domcontentloaded'});break}catch(e){}}await p.waitForFunction("typeof G!=='undefined'&&typeof PF!=='undefined'&&!!PF.d&&typeof rgStart==='function'",null,{timeout:20000});await p.waitForTimeout(300);await p.evaluate(inPage);await p.evaluate(k=>{window.KN=k;},KN);if(process.env.PRE)await p.evaluate(process.env.PRE);};
+  let n=0;while(jobs.length){const s=jobs.shift();let r;try{if(n++%10===0||s.seeded)await fresh(); /* 25 Dec: a clean browser context for every seeded run. A seed played twice on one page (by two of the three bots) did not repeat: the first run leaked into the second */cur=s.name+' '+(s.seed||'');r=await Promise.race([p.evaluate(S=>botRun(S),s),new Promise((_,j)=>setTimeout(()=>j('over 5 min'),3e5).unref())]);}catch(e){r={seed:s.seed,err:String(e).slice(0,200)};n=0;}
    const k=s.name;(res[k]=res[k]||[]).push(r);done++;if(done%10===0){fs.writeFileSync(OUT,JSON.stringify(res));process.stderr.write(`${done} done ${((Date.now()-t0)/1000).toFixed(0)}s\n`);}}
  };
  await Promise.all(Array.from({length:+WK},(_,i)=>worker(i)));fs.writeFileSync(OUT,JSON.stringify(res));
