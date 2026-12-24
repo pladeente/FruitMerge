@@ -110,6 +110,12 @@
 .wupr{position:absolute;margin:0;padding:0;border:0;background:none;box-shadow:none;border-radius:0;pointer-events:auto;cursor:pointer}.wupv{position:absolute;left:calc(var(--u)*5);top:calc(var(--u)*4);width:44px;height:44px;transform-origin:0 0;transform:scale(calc(var(--u)/1px*24/44))}
 .wum1{gap:calc(var(--u)*2)}.wum1 .px{width:calc(var(--u)*12);height:calc(var(--u)*12)}.wum1 small{display:block;font-size:calc(var(--u)*8.5);margin-top:calc(var(--u)*1)}
 .wuatk{position:absolute;font:400 calc(var(--u)*10)/1 var(--body);margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background-color:transparent;background-repeat:no-repeat;image-rendering:pixelated;text-align:left;pointer-events:auto;cursor:pointer;color:#fff2d8}.wuatk .wur,.wuatk .wur.sc{pointer-events:none}
+/* new run */
+.wujr,.wurr,.wusg{position:absolute;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none 0 0/100% 100% no-repeat;image-rendering:pixelated;pointer-events:auto;cursor:pointer;touch-action:manipulation;font:400 calc(var(--u)*11)/1 var(--body);color:#fff2d8}
+.wujp{position:absolute;display:block}.wujp .jan,.wujp .jas{display:block;width:1em;height:1em;font-size:inherit;margin:0;filter:none}.wujp .jas .px{width:100%;height:100%}.wujr.lk .jan{filter:brightness(.4)}
+.wujr b{position:absolute;left:0;right:0;text-align:center;font-weight:400;white-space:nowrap}.wulk{position:absolute;left:0;right:0;top:calc(50% - var(--u)*14);text-align:center}.wulk .px{width:calc(var(--u)*12);height:calc(var(--u)*12)}
+.wupi{position:absolute;left:0;right:0;bottom:calc(var(--u)*3);display:flex;justify-content:center;gap:calc(var(--u)*1)}.wupi u{width:calc(var(--u)*3);height:calc(var(--u)*3)}.wual{color:#5fe0d2;text-decoration:underline}
+#app .wus .rpf{margin:0}
 /* the card */
 #wuAr{position:fixed;z-index:61;background-size:100% 100%;image-rendering:pixelated;pointer-events:none}
 .tip.wuc{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;animation:none;scrollbar-width:thin;scrollbar-color:#35c2b4 #0d0716;--u:var(--v)}
