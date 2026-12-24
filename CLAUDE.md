@@ -17,7 +17,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [x] 25 Dec, v1.214, on main: **0b. The other sideways screens** (drawings 17 to 33, with Duet's four ideas). How they work: `ARCH.md` "Mobile landscape".
 - [ ] **0c. The four Horsemen** (the user, 25 Dec), from `art/bosses/` on `claude/overripe-art-pack` (take the folder, never merge the branch; each has a `NOTES.md`), in this order, all in v1.215:
   - [x] The Reaper: new run map, icon, game over picture
-  - [ ] The Orchard Queen (War): new face, run map, hidden-face fix. Rule unchanged
+  - [x] The Orchard Queen (War): new face, run map, hidden-face fix. Rule unchanged
   - [ ] The Melon Queen (Conquest): new look and run map. Rule unchanged. Ask about the later drop timing first
   - [ ] Spawn (Famine): a new stage 8 boss. Settle "Not settled" with the user one question at a time, then build with map and icon
 - [ ] **1. Balance, what is left:** whole runs old against new with the three bots (`skill` in `tools/bot/README.md`) on the same seeds, then a full seeded sweep, overnight. Drumroll (Uncommon) won 42% alone but 13% at +0.15: measure it on more runs before a nerf.

@@ -2058,9 +2058,8 @@ MAPS.melon={world,fore,sign,
   {const f=king.frame(t);if(f){b.push(f);b.push({k:'mthl',x:39,y:120,w:56,h:19,cv:THL,z:145.6});}b.push({k:'mds',x:38,y:136,w:56,h:10,cv:DS,z:145});}}};
 };
 
-/* ---------- The Orchard Queen's map (art/maps/queen-map.js, 18 Dec 2026): an ancient orchard in autumn at twilight, gnarled fruit trees heavy with apples, lanterns strung in the branches, drifts of fallen leaves, a fairy ring of toadstools and a mossy stone wall round each terrace.
- The Queen's carved face looks out from the crown of the great tree at the boss stop, drawn by her own jar scene (FXS.B_queen) at her true size; her trunk, roots and reaching branch arms are drawn here to carry her down to the ground.
- Leaves fall and drift and wrap, lanterns glow, fireflies and a robin fly closed loops, her branches creak on a whole cycle: nothing visibly restarts. ---------- */
+/* ---------- The Orchard Queen's map with her new head as War (25 Dec 2026). The world, trunk, branches, lanterns, leaves and robin are as they were in v1.212.1, but for one lantern moved off the jar 2 sign (LANT).
+ Her head is drawn from her jar parts (OQN, boss-queen.js) at 7/10 of its jar size with NBM.shrink, the way the game puts its other giants on their maps. Needs boss-queen.js and NBM. ---------- */
 MPF.queen=()=>{const{W,H,K,hs,by,vn,cg,px,gt,own,ob,ol,ball,rope,rect,grid,sprs,sky,ridge,terraces,wall,lane,tufts,signs,clouds,boss,rock,shroom,bush,drift}=MK;
 const C={sky:['#2a1e34','#3a2438','#4c2c3a','#62343a','#7a3e38','#924a36','#a85a34','#bc6c34','#cc8038'],
  cloud:['#e0905a','#c0704a','#9a5640','#744236'],far:['#4a2e30','#3c2428','#2e1c20'],
@@ -2083,7 +2082,7 @@ function queenTree(G){ob(G);for(let y=122;y<=143;y++){const u=(y-122)/21,w=Math.
  ob(G);rope(G,[[42,130,2.2],[28,126,1.7],[14,118,1.2],[5,108,.8],[2,102,.5]],C.bark);rope(G,[[54,130,2.2],[68,126,1.7],[82,118,1.2],[91,108,.8],[94,102,.5]],C.bark);ol(G);
  ob(G);[[3,100],[93,100],[15,114],[81,114]].forEach(([x,y])=>ball(G,x,y,4,3,[C.crown[0],C.crown[1],C.crown[2],C.crown[3]]));ol(G);
  for(const[x,y]of[[5,102],[91,102],[15,116],[79,115]]){px(G,x,y,C.apple[0]);px(G,x+1,y,C.apple[1]);px(G,x,y-1,C.apple[2]);}}
-const LANT=[[30,30],[72,38],[18,72],[90,74]];
+const LANT=[[30,30],[72,38],[36,75],[90,74]];
 function world(){const G=cg();sky(G,C.sky,{pw:1.1,lx:48,ly:30,lr:44,la:1.4});
  ridge(G,x=>4+vn(x/5,2)*5+(hs(Math.floor(x/4),1)>.7?2:0),C.far,{lit:1});
  terraces(G,{g1:C.g1,g2:C.g2,g3:C.g3,nx:8,ny:4,tint:(x,y,z,col,v,d)=>hs(x,y)>.975&&mpd(x,y)>3?C.leaf[(x+y)%3]:null});
@@ -2102,8 +2101,20 @@ function fore(){const G=cg();leaves(G,0,158,20);leaves(G,76,158,20);return MK.cv
 const sign=signs({post:C.bark,board:['#a07a52','#866440','#6a4e30','#503a22','#36261a'],cloth:C.cloth,
  orn:G=>{px(G,14,1,C.apple[0]);px(G,15,1,C.apple[1]);px(G,14,0,C.apple[2]);px(G,15,0,C.crown[0]);},
  born:G=>{px(G,16,3,C.leaf[1]);px(G,17,4,C.leaf[0]);px(G,16,5,C.leaf[3]);}});
-/* her hood of leaves is cut from the jar's canopy along a ragged leafy line, her blossom crown kept whole (18 Dec, the user's second review: the jar's top edge cut her flat) */
-const qn=boss({id:'B_queen',box:[26,-24,54,58],at:[21,70],cut:(X,Y)=>{const u=(X-52.5)/24,v=(Y-6)/27;return u*u+v*v>1+(hs(X,Y)-.5)*.3;},enc:{k:'drop',dur:1.4},lay:['bg0'],n:24,hx:48,bk:1});
+/* one loop is 8 s: she breathes, her mane stirs, her eyes sweep the path, one blink, one snarl. Every beat is a whole number of cycles, so nothing restarts */
+const HR=.7,HX=48,HY=87,ORD=OQN.ORD,lay=(k,o)=>NBM.mem('oq'+k+JSON.stringify(o),()=>OQN.layer(k,o));
+/* at this size the shrink loses her fangs and pupils, so both are drawn by hand over it, half a face each and mirrored */
+const FNG=['llllll.....','ttvtttvtl..','tvvtttvttvl','vvvvtvvvtvl','ttvvvvtvvvl','ttvttvttvvl','LLLLLLLLLLL'];
+function hand(h,open,look){const cv=NBM.mk(h.w,h.h),x=cv.getContext('2d'),S=OQN.SK.g,p=(s,i,j,c)=>{x.fillStyle=c;x.fillRect(h.ox+(s>0?i:-1-i),h.oy+j,1,1);};x.drawImage(h.cv,0,0);
+ for(const s of[-1,1]){FNG.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]!=='.')p(s,i,21+j,r[i]==='v'?S.v:r[i]==='t'?S.t[s<0?2:1]:S.lp[r[i]==='l'?(s<0?2:1):(s<0?1:0)]);});
+  if(!open)continue;const px=9+look*2*s;for(let i=4;i<16;i++){const m=Math.round(12.4-(i-4)*.4),e=i<5||i>14;for(let d=-1;d<2;d++){if(e&&d)continue;p(s,i,m+d,S.E[d<0?1:d?(i<8?0:1):2]);}}
+  for(const[a,c]of[[-1,S.E[3]],[0,S.v],[1,S.E[3]]]){const i=px+a,m=Math.round(12.4-(i-4)*.4);p(s,i,m,c);p(s,i,m-1,c);}}
+ return{...h,cv};}
+const head=(sw,fl,m,nf,open,look,up,dy)=>NBM.mem('oqh'+[sw,fl,m,nf,open,look,up],()=>{const O={mane:{sw,fl},horns:{},face:{m,nf},eyes:{open,look},brows:{up},crown:{}};return hand(NBM.shrink(NBM.comp(ORD.map(k=>[lay(k,O[k]),0,0])),HR,{dw:1.2}),open,look);});
+function queenHead(t){const u=((t%8)+8)%8,f=RMO?0:Math.floor(u*6),q=f/6,sw=RMO?0:[0,1,2,1][Math.floor(u*2)%4],sn=q>=5&&q<6.2,open=q>=2.5&&q<2.67?0:1,look=q<1.5?0:q<2.6?-1:q<3.8?0:q<4.8?1:0;
+ const c=head(sw,sn&&q<5.8?1:0,sn&&q>=5.15?1:0,sn?1:0,open,RMO?0:look,sn?-1:0);return MK.enc({k:'drop',dur:1.4},{k:'queen',x:HX-c.ox,y:HY-c.oy+(RMO?0:Math.floor(u)%2),w:c.w,h:c.h,cv:c.cv,bk:1,z:HY-c.oy+c.h-1},t);}
+/* every pose of the loop, painted a slice at a time while the shop is open (mpWarm asks for ms at a time; true once done) */
+let wq=0;MK.ST.L.push(ms=>{const a=performance.now();do{queenHead(wq++/6+.01);}while(wq<48&&performance.now()-a<ms);return wq>=48;});
 const ROB=[['.bb.','brrb','.rr.','..k.'],['.bb.','brr.','.rrb','..k.']];
 MAPS.queen={world,fore,sign,
  fx(b,t,P,st){
@@ -2116,7 +2127,7 @@ MAPS.queen={world,fore,sign,
   for(let i=0;i<6;i++){const a=t*(.7+i*.1)+i,x=Math.round(63+Math.cos(a)*(6+i%3)),y=Math.round(88+Math.sin(a*1.3)*4),lit=Math.sin(t*2+i*2)>0;if(lit)b.push({k:'ff'+(i%2),x,y,w:1,h:1,cv:sp('ff'+(i%2),1,1,G=>px(G,0,0,C.fly[i%2]))});}
   /* a robin hops between the top terrace trees on a closed loop */
   {const a=t*.6,x=Math.round(48+Math.cos(a)*20),y=Math.round(46+Math.abs(Math.sin(t*4))*-2),fr=Math.sin(a)>0?0:1;b.push({k:'rb'+fr,x,y,w:4,h:4,cv:sp('rb'+fr,4,4,G=>grid(ROB[fr],{b:C.robin[0],r:C.robin[1],k:C.robin[2]},G,0,0))});}
-  b.push(qn.frame(t));}};
+  b.push(queenHead(t));}};
 };
 
 /* ---------- The Reaper's map (25 Dec 2026, the user: his map has to match his new look; takes the place of the wheat field): the Keeper's graveyard at night, in his jar's colours.

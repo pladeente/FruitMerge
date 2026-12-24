@@ -312,7 +312,7 @@ FXS.B_web={
    b=NBK.bake(G);F.WR.set(k,b);}
   if(b)NBK.draw(c,b,f.x,f.y,Q);},
  bg(c,g,s,t){if(!s.tx)return;const F=FXS.B_web,Y=F.lay(g),Q=Y.Q,dead=s.dnt!=null,dn=dead?s.dnt:0;c.save();c.globalAlpha=s.p;c.imageSmoothingEnabled=false;
-  const G0=F.garden(g);c.drawImage(G0.cv,G0.ax*Q,Y.rim+G0.ay*Q,G0.w*Q,G0.h*Q);
+  const G0=F.garden(g);if(!fxQn())c.drawImage(G0.cv,G0.ax*Q,Y.rim+G0.ay*Q,G0.w*Q,G0.h*Q);
   /* the web (it fades as it tears away at the end) */
   const W0=F.web(g,s.ripA>.7||s.ripT>.5?s.rip:(s.ripT>0?s.rip:-1),s.tear);const wf=dead?cl((dn-1.2)/1.2,0,1):0;c.globalAlpha=s.p*.85*(1-Math.round(wf*4)/4);c.drawImage(W0.cv,W0.ax*Q,Y.rim+W0.ay*Q,W0.w*Q,W0.h*Q);
   /* dew on the silk: a soft blue drop, and a white glint that wanders round the web */

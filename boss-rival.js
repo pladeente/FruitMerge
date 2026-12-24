@@ -354,10 +354,10 @@ FXS.B_rival={
   else if(n==='drop'){s.tap=s.tap||0;}},
  /* the room and him: everything behind the jar */
  bg(c,g,s,t){const F=FXS.B_rival,Y=F.lay(g),Q=Y.Q;if(!s.tx)return;const S=F.salon(g),dead=s.dnt!=null,d=s.dnt||0,ff=Math.floor(t*8);
-  K.draw(c,S,Y.ox*Q,Y.oy*Q,Q);
+  const qn=fxQn();if(!qn)K.draw(c,S,Y.ox*Q,Y.oy*Q,Q);
   /* the room darkens to the candles before he wakes */
-  if(s.lit<1){c.globalAlpha=(1-s.lit)*.7;c.fillStyle='#0a0408';c.fillRect(-4*g.W,Y.st-20,g.W*9,g.H-Y.st+40);c.globalAlpha=1;}
-  const cx=Math.round(Y.x0/Q);for(const sd of[-1,1])for(const k of[-1,0,1]){const lit=s.age>.4+(sd+1)*.25+(k+1)*.12;F.flame(c,(cx+sd*39+k*4)*Q-Q*.0,Y.rim-(k?42:44)*Q,ff+k+sd,Q,!lit);}
+  if(s.lit<1&&!qn){c.globalAlpha=(1-s.lit)*.7;c.fillStyle='#0a0408';c.fillRect(-4*g.W,Y.st-20,g.W*9,g.H-Y.st+40);c.globalAlpha=1;}
+  const cx=Math.round(Y.x0/Q);if(!qn)for(const sd of[-1,1])for(const k of[-1,0,1]){const lit=s.age>.4+(sd+1)*.25+(k+1)*.12;F.flame(c,(cx+sd*39+k*4)*Q-Q*.0,Y.rim-(k?42:44)*Q,ff+k+sd,Q,!lit);}
   /* the automaton: body behind the cabinet; head, eyes, jaw and arm from his state */
   const sl=dead?(d<.5?1:2):0,jaw=dead?(d>.5?2:1):(s.jaw>0?1:s.shock>0?1:0);
   const eyes=dead?(d>.3?'dead':'check'):s.wn!=null&&s.wn<2.2?'check':s.blink<0?'closed':s.shock>0?'check':(s.eyes||'open');

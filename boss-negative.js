@@ -350,7 +350,7 @@ FXS.B_neg={
  /* the lunules lit: your drops since the last spin, out of four steps; all lit while the jar is on his side */
  lit(s){const l=s.l||{};if(s.dnt!=null)return 0;if(s.side||s.sp||s.win!=null)return 4;const cm=l.cm||4;return Math.round(4*cl(l.cd|0,0,cm)/cm);},
  bg(c,g,s,t,A){if(!s.ini)return;const F=this,T=F.ar(g),Y=T.Y,Q=Y.Q,u=U(s);if(u<=0)return;const dead=s.dnt!=null,dn=dead?s.dnt:0;
-  c.save();c.globalAlpha=u;const sm0=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(T.B,Y.ox,Y.oy);
+  c.save();c.globalAlpha=u;const sm0=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;if(!fxQn())c.drawImage(T.B,Y.ox,Y.oy);
   /* the mist, low, drifting a cell every 0.4 s */
   const mo=Math.floor(s.t/.4)%64;for(let k=-1;k*64<Y.gw+64;k++)c.drawImage(T.M,Y.ox+(k*64-mo)*Q,Y.oy+(Y.fr-9)*Q);
   /* the leaf: two drawn turns, flat and edge on */
