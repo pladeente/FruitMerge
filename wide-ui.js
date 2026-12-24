@@ -160,3 +160,16 @@ function wuMap(J,bk){const g=wuBeg({c:'mapm wum',bk:'map',dim:.62}),{W,H,sf,x0,l
 wuWrap('rgHub',()=>rgHub());
 /* the tutorial's steps where this layout works another way: the jar starts with one press, the tools stand with the build */
 function wuTut(s){const[t,sel]=s;if(sel==='.mpgo'){const L=Object.values(TUT).find(a=>a.includes(s)),n=L[L.indexOf(s)+1];return[(/boss/.test(t)?'Next is the boss. Tap it under Ahead to read what it does. ':'')+n[0].replace(' here, on its sign',' here'),n[1],/boss/.test(t)?['rgo','rbx']:n[2]];}return[t,{'#tb':'#wdK','.it li':'.wupl','.fub':'.wupl','.wl':'.wupy'}[sel]||sel,s[2]];}
+/* ==== 3. the card of an item, between jars ==== */
+/* called by wdTip. It stands beside the thing it belongs to and points at it; a tap anywhere else closes it, so it has no Close */
+function wuTip(t,el){const g=WG,z=TZ,A=$('#app').getBoundingClientRect(),b=el.getBoundingClientRect(),col=!!el.closest('#hd,#wd'),st=t.style,cw=Math.min(g.nar?172:196,g.W-2*g.sf);
+ t.classList.add('wtp','wuc');el.classList.add('wsel');t.querySelectorAll('[data-a="tipx"]').forEach(e=>e.remove());const c=el.dataset.i!=null&&col&&RUN?RUN.ch[+el.dataset.i]:null;
+ if(c&&PTR[PLK[c.id]]&&!t.querySelector('.wlv')){const q=t.querySelector('.th .chip');if(q)q.insertAdjacentHTML('afterend',` <small class="chip r2 wlv">Level ${RG.plv(c)}</small>`);}
+ st.setProperty('--wu',WU+'px');st.setProperty('--wz',z);st.setProperty('--wn',(m=>m&&t.querySelector('.th')?WTX[+m[1]]:'#fff2d8')(/\bnr(\d)/.exec((t.querySelector('.th b')||{}).className)));st.width=cw*WU/z+'px';st.maxHeight=(g.H-12)*WU/z+'px';
+ for(const e of t.querySelectorAll('.go')){e.classList.add('nopx');const a=e.dataset.a||'',gd=!/sell|rmv/.test(a)&&!e.disabled;e.classList.toggle('gd',gd);e.classList.toggle('ar',a==='rmv');if(a==='rmv'&&!e.querySelector('.wua'))e.innerHTML=wuAr(e.dataset.d<0?'l':'');}
+ for(const e of t.querySelectorAll('.go')){const w=Math.max(20,Math.round(e.offsetWidth*z/WU)),q=wuRg(e.classList.contains('gd')?'#f4bb4a':'#5b3f8c');e.style.setProperty('--bu',wdBtn(w,32,q,'up'));e.style.setProperty('--bd',wdBtn(w,32,q,'dn'));}
+ const ch=Math.min(g.H-12,Math.round(t.offsetHeight*z/WU)),L=(b.left-A.left)/WU,R=(b.right-A.left)/WU,T=(b.top-A.top)/WU,B=(b.bottom-A.top)/WU,rt=col?!LFT:L<g.W-R;let x=col?(LFT?g.W-g.x0-2-cw:g.x0+2):rt?R+8:L-8-cw;const sd=x>=4&&x+cw<=g.W-4;x=clampN(x,g.sf,g.W-g.sf-cw);
+ let y=col?6:T-6;if(!sd)y=B+ch+6<=g.H?B+4:T-ch-4;y=clampN(y,6,Math.max(6,g.H-ch-6));if(col)y=clampN(y,Math.min(6,T),Math.max(6,(T+B)/2-ch+14));const ay=clampN(Math.round((T+B)/2-y),10,ch-12);
+ const rg=col?WPC.br:WPC.cy;st.setProperty('--wf',wdPan(cw,ch,{fill:'#241636',ring:rg}));st.left=(A.left+x*WU)/z+'px';st.top=(A.top+y*WU)/z+'px';
+ let r=$('#wuAr');if(r)r.remove();if(sd){r=document.createElement('i');r.id='wuAr';const pl=rt?x-4:x+cw;r.style.cssText=`left:${A.left+pl*WU}px;top:${A.top+(y+ay-5)*WU}px;width:${wuPx(5)};height:${wuPx(11)};background-image:${wdImg('ar'+rt+rg,5,11,q=>{for(let k=0;k<4;k++){const X=rt?3-k:1+k;q.fillStyle=k<3?rg:WPC.k;q.fillRect(X,1+k,1,9-2*k);}})}`;document.body.appendChild(r);}
+ const o=new MutationObserver(()=>{if(!t.isConnected){if(r)r.remove();o.disconnect();}});o.observe(document.body,{childList:true});}
