@@ -13,7 +13,7 @@ function wdImg(k,w,h,fn){if(!WIM.has(k)){if(WIM.size>300)WIM.clear();const cv=do
 /* a box with stepped corners: r 0 square, 1 one cell off, 2 three steps */
 function wdBx(c,x,y,w,h,col,r){c.fillStyle=col;if(!r)return c.fillRect(x,y,w,h);if(r===1){c.fillRect(x+1,y,w-2,h);c.fillRect(x,y+1,w,h-2);return;}c.fillRect(x+3,y,w-6,h);c.fillRect(x+1,y+1,w-2,h-2);c.fillRect(x,y+3,w,h-6);}
 /* a panel w x h with its shadow (the image is 1 wider and 2 taller); hd: the height of its title band */
-function wdPan(w,h,o={}){return wdImg(['p',w,h,o.ring,o.fill,o.hd].join(),w+1,h+2,c=>{c.globalAlpha=.35;wdBx(c,1,2,w,h,'#120a1f',2);c.globalAlpha=1;wdBx(c,0,0,w,h,WPC.k,2);wdBx(c,1,1,w-2,h-2,o.ring||WPC.rg,2);wdBx(c,2,2,w-4,h-4,o.fill||WPC.pl,1);if(o.hd){c.fillStyle=WPC.hd;c.fillRect(3,2,w-6,o.hd);c.fillRect(2,3,w-4,o.hd-1);c.fillStyle=WPC.k;c.fillRect(2,2+o.hd,w-4,1);}});}
+function wdPan(w,h,o={}){return wdImg(['p',w,h,o.ring,o.fill,o.hd,o.fa].join(),w+1,h+2,c=>{c.globalAlpha=.35;wdBx(c,1,2,w,h,'#120a1f',2);c.globalAlpha=1;wdBx(c,0,0,w,h,WPC.k,2);wdBx(c,1,1,w-2,h-2,o.ring||WPC.rg,2);wdBx(c,2,2,w-4,h-4,o.fill||WPC.pl,1);if(o.hd){c.fillStyle=WPC.hd;c.fillRect(3,2,w-6,o.hd);c.fillRect(2,3,w-4,o.hd-1);c.fillStyle=WPC.k;c.fillRect(2,2+o.hd,w-4,1);}if(o.fa<1){c.globalCompositeOperation='destination-in';c.globalAlpha=o.fa;c.fillRect(0,0,w+1,h+2);}});} /* fa: UI opacity, the whole backing at once */
 /* the 28 cell item tile, ring by rarity */
 function wdTile(col,bg){return wdImg('t'+col+bg,28,28,c=>{wdBx(c,0,0,28,28,WPC.k,1);if(col==='r4')for(let y=1;y<27;y++)for(let x=1;x<27;x++){c.fillStyle=PXR4[Math.floor((x+y)/3)%3];c.fillRect(x,y,1,1);}else wdBx(c,1,1,26,26,col,1);c.fillStyle=bg;c.fillRect(2,2,24,24);});}
 const wdTileE=()=>wdImg('te',28,28,c=>{wdBx(c,0,0,28,28,'#4a3a66',1);wdBx(c,1,1,26,26,'#241636',1);});
@@ -41,14 +41,19 @@ function wdBuild(){if(WDE)return;const e=document.createElement('div');e.id='wd'
  <div class="wpn" id="wdA"><b>Slide to aim</b><div id="wdAt"></div><div id="wdAh"><canvas></canvas></div></div>`;
  $('#app').insertBefore(e,$('#hd'));WDE={wd:e};{const s=$('#app').style;WRC.forEach((c,i)=>s.setProperty('--wt'+i,wdTile(i===4?'r4':c,i===5?'#3b2650':i===6?'#c6ccd6':'#f1e2c6')));s.setProperty('--wte',wdTileE());s.setProperty('--wtt',wdTile(WPC.cy,'#f1e2c6'));}e.querySelectorAll('[id]').forEach(x=>WDE[x.id]=x);wdBind();}
 const wdPlc=(e,x,y,w,h)=>{e.style.left=x*WU+'px';e.style.top=y*WU+'px';e.style.width=w*WU+'px';e.style.height=h*WU+'px';};
-const wdPb=(e,x,y,w,h,o)=>{wdPlc(e,x,y,w,h);e.style.backgroundImage=wdPan(w,h,o);e.style.backgroundSize=`${(w+1)*WU}px ${(h+2)*WU}px`;};
+const wdPb=(e,x,y,w,h,o)=>{wdPlc(e,x,y,w,h);e.style.backgroundImage=wdPan(w,h,{...o,fa:UIO});e.style.backgroundSize=`${(w+1)*WU}px ${(h+2)*WU}px`;};
 const wdBb=(e,x,y,w,h,rgb)=>{wdPlc(e,x,y,w,h);e.style.setProperty('--bu',wdBtn(w,h,rgb,'up'));e.style.setProperty('--bd',wdBtn(w,h,rgb,'dn'));};
 function wdLay(w,h,DR){const pr=getComputedStyle(WDE.wd),in0=Math.max(30,parseFloat(pr.paddingLeft)||0,parseFloat(pr.paddingRight)||0),A=$('#app'),jw=G.W*G.vk;
- const lo=Math.max(1,Math.round(1.4*DR));let n=Math.max(lo,Math.floor(h*DR/270)),W,H,sf,cw;for(;;n--){W=Math.floor(w*DR/n);H=Math.floor(h*DR/n);sf=Math.ceil(in0*DR/n);cw=Math.floor(Math.min(180,(W-jw*DR/n)/2-sf-6));if(cw>=170||n<=lo)break;} /* a cell is at least 1.4 css px, so 32 cells are a finger wide. A tablet has room for more, smaller cells */
+ const lo=Math.max(1,Math.round(1.4*DR));let n=Math.max(lo,Math.floor(h*DR/270)),W,H,sf,cw;for(;;n--){W=Math.floor(w*DR/n);H=Math.floor(h*DR/n);sf=Math.ceil(in0*DR/n);cw=Math.floor(Math.min(180,(W-jw*DR/n)/2-sf-6));if(cw>=170||n<=lo)break;}
+ if(UIS!==1){const m=wdSz(n,w,h,DR,in0,jw);G.uiN=m===n;if(m!==n){n=m;W=Math.floor(w*DR/n);H=Math.floor(h*DR/n);sf=Math.ceil(in0*DR/n);cw=Math.floor(Math.min(180,(W-jw*DR/n)/2-sf-6));}} /* a cell is at least 1.4 css px, so 32 cells are a finger wide. A tablet has room for more, smaller cells */
  cw=Math.max(92,cw);WU=n/DR;const nar=cw<170,low=H<240,CT=low?54:60,PT=32,X=LFT?W-sf-cw:sf,XR=LFT?sf:W-sf-cw,E0=sf+cw;WL={W,H,sf,cw,nar,low,CT,X,XR,PT,E0};{const v=document.documentElement.style,o={u:1,wl:LFT?sf:E0+8,wr:LFT?E0+8:sf,wg:E0+6,wcy:CT,wx0:X,wcw:cw};for(const k in o)v.setProperty('--'+k,o[k]*WU+'px');} /* on the root: the tutorial's cards are outside #app */
  /* text on the canvas shrinks with the jar: G.wdT brings it back to a readable size, inside the gap between the columns (G.wdG, in world units) */
  const gap=(W-2*E0-8)*WU;G.wdG=gap/G.vk;G.wdT=Math.max(1,11/(13*FS*G.vk));G.wdH=36*WU/G.vk-G.ovY;WL.gap=gap;
  A.classList.toggle('wnar',nar);A.classList.toggle('wlf',!!LFT);G.wdK={};wdCols();}
+/* UI size: Small is a cell a quarter smaller, never under 1 css px. Large is a quarter bigger, or the biggest half step on which both columns and the target board still fit with what this run holds; the normal size if none does */
+function wdSz(n,w,h,DR,in0,jw){const s=Math.max(1,Math.round(n/4));if(UIS<1)return Math.max(Math.min(n,Math.ceil(DR)),n-s);const R=RUN;if(!R)return n;const cs=Math.max(1,RG.slots(R)),ts=Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;
+ for(let m=n+s;m>n;m-=.5){const W=Math.floor(w*DR/m),H=Math.floor(h*DR/m),sf=Math.ceil(in0*DR/m),cw=Math.floor(Math.min(180,(W-jw*DR/m)/2-sf-6)),nar=cw<170;if(cw<92||W-2*(sf+cw)-10<112)continue;
+  if(68+32*Math.ceil(cs/Math.floor((cw-6)/32))+(nar?104:52)>H-8||115+(nar?29:0)+36*Math.ceil(ts/(ts>2?3:2))>H-8-(H<240?54:60)-4)continue;return m;}return n;}
 /* the two columns: again when the number of slots, tools or bag places changes */
 function wdCols(){const E=WDE,L=WL,{X,XR,cw,nar,low,CT,H,W,PT,E0}=L,A=$('#app'),R=RUN;if(!R)return;const np=A.classList.contains('wnp'),cs=Math.max(1,RG.slots(R)),os=Math.max(RG.os(R),R.or.length),ts=Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;
  L.key=[cs,os,ts,np].join();let y=6;
@@ -78,7 +83,7 @@ function wdFru(cv,L,z){const n=Math.round(cv.clientWidth*2),h=Math.round(cv.clie
 const wdRd=l=>Math.min(13,6+l*1.5); /* a fruit's size in the Next panel: grows with its tier, to the panel's height */
 function wdSync(){if(!G.wd||!WL||!RUN||!WDE)return;const E=WDE,L=WL,A=$('#app'),sh=G.state==='play'||G.state==='pause'&&!!(G.tipP||G.bgP||G.tutP),np=!sh;
  if(A.classList.contains('wnp')!==np){A.classList.toggle('wnp',np);if(np)wdEnd();wdCols();}
- {const cs=Math.max(1,RG.slots(RUN)),os=Math.max(RG.os(RUN),RUN.or.length),ts=Math.max(RG.ts(RUN),RUN.tl.length)+RUN.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;if(L.key!==[cs,os,ts,np].join())wdCols();
+ {const cs=Math.max(1,RG.slots(RUN)),os=Math.max(RG.os(RUN),RUN.or.length),ts=Math.max(RG.ts(RUN),RUN.tl.length)+RUN.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;if(L.key!==[cs,os,ts,np].join())UIS>1?wdLay(A.clientWidth,A.clientHeight,window.devicePixelRatio||1):wdCols();
   wdS('c',RUN.ch.length+' / '+cs,v=>E.wdC.querySelector('em').textContent=v);wdS('o',RUN.or.length+' / '+RG.os(RUN),v=>E.wdO.querySelector('em').textContent=v);
   const B=RUN.bag||{},u=Object.keys(USB).flatMap(k=>Array(B[k]>0?B[k]:0).fill(k)).slice(0,BAGN);wdS('b',u.join()+'|'+BAGN,()=>{E.wdB.querySelector('em').textContent=u.length+' / '+BAGN;E.wdB.querySelector('span').innerHTML=Array.from({length:BAGN},(_,i)=>u[i]?`<button class="wt r${USB[u[i]].r}" data-k="${u[i]}" style="left:calc(var(--bp)*${i})" aria-label="${USB[u[i]].n}">${ic('us_'+u[i])}</button>`:`<i class="wt e" style="left:calc(var(--bp)*${i})"></i>`).join('');});}
  if(np)return;const s=G.g&&G.g.hs?G.g.hs():null;if(!s)return;const bs=s.boss,T0=E.wdT,[d0,d1]=s.tag.split(' · ');

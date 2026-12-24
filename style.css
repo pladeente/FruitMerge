@@ -730,3 +730,9 @@ canvas.pxm{display:block;width:100%;height:20px;image-rendering:pixelated}
 @media(prefers-reduced-motion:reduce){.mft .nwt{animation:none}}
 .mfl{container-type:inline-size}@container(max-width:165px){.mfq li{padding:0 6px;font-size:12px;gap:4px}.mfq b{font-size:13px}.ddm small{display:none}.ddm>button,.ddl button{font-size:14px;padding-left:7px;padding-right:6px}.skw{gap:6px}.skw b{font-size:15px}.skw .ttl{font-size:12px}}
 @media(max-height:700px){.mft button{height:20px}.mft button.on{height:23px}.mfq li{height:22px}.msg.mfr>.lbh{height:28px}.mfr .lbh h3{font-size:23px;line-height:25px}}
+/* v1.206 UI size, upright (--us; only when it is not Normal): the charm row and the bars under the jar. Sideways it is wide.js wdSz */
+.uis #app:not(.wd) #hd .t.ch .slot{flex-basis:calc(34px*var(--us));max-height:calc(34px*var(--us))}.uis #app:not(.wd) #hd .t.ch .slot .px{zoom:var(--us)}
+.uis #app:not(.wd) #pw.rg{--cw:calc(70px*var(--us))}.uis #app:not(.wd) #pw.rg #iB{height:calc(32px*var(--us));font-size:calc(14px*var(--us));line-height:calc(12px*var(--us))}.uis #app:not(.wd) #pw.rg #iB .px{width:calc(20px*var(--us));height:calc(20px*var(--us))}
+.uis #app:not(.wd) #pw.rg .db{height:calc(26px*var(--us))}.uis #app:not(.wd) #pw.rg .db span{font-size:calc(17px*var(--us));line-height:calc(26px*var(--us))}
+.uis #app:not(.wd) #pw.rg .tlb{font-size:calc(clamp(14px,4.2vw,17px)*var(--us))}.uis #app:not(.wd) #pw.rg .tlb b .px{width:calc(24px*var(--us));height:calc(24px*var(--us))}
+.uis #app:not(.wd) #pw.rg .coins{font-size:calc(clamp(20px,6.2vw,25px)*var(--us))}.uis #app:not(.wd) #pw.rg #bagB{height:calc(30px*var(--us));min-width:calc(52px*var(--us))}.uis #app:not(.wd) #pw.rg #bagB .px{width:calc(24px*var(--us));height:calc(24px*var(--us))}

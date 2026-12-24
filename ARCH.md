@@ -143,6 +143,10 @@ Icons (v1.170.4): `PXD` icons, look previews (`cosIcons`) and profile pictures (
 
 Only for the user's accounts (`AU.name` "Dee" or "Sare" since v1.182, `isDee` in `rogue-ui.js`): a small "Run report" link at the end of a run (`ovEnd`) and in the in-run Options tab. It shows a code, `OVR1:` + base64 of deflate-raw JSON (`OVR0:` + plain base64 JSON without CompressionStream) holding the version, the whole run object, `G.over` (taken in `rgEnd` as `G.over.rep`), the jar score, phase and pile in a run, and the last error (`err`, the store's `lerr`: `{m, at, v, t}`; before v1.182 it held the logger's source by mistake). Decode: `python3 -c "import sys,zlib,base64,json;print(json.dumps(json.loads(zlib.decompress(base64.b64decode(sys.argv[1][5:]),-15)),indent=1))" CODE`.
 
+## UI size and opacity (v1.206)
+
+`UIS` (.85, 1, 1.2; store key `uis`) and `UIO` (1 to .2; store key `uio`) in `draw.js` after `TZ`; `uiSet()` puts `--us`, `--uo` and the classes `uis`, `uof` on the root (no class at Normal and 100%, so nothing changes there). Upright, `style.css` scales the charm row and the bars under the jar, `fit()` gives the jar what is left, and the opacity is the shade behind the charm row. Sideways, `wdSz` picks the cell size (a quarter smaller or bigger, half steps down until both columns fit what the run holds, else Normal and `G.uiN`), `wdPb` fades each panel's backing, `wide.css` the buttons' and gives the words a dark edge. The score and Next panels drawn on the canvas upright do not scale.
+
 ## Mobile landscape (v1.205, `wide.js`, `wide.css`)
 
 - **On** when `wdOn()`: coarse pointer, landscape, Rogue mode and a run (`G.g`, or `G.rs` while one starts). `fit()` asks `wdFit()` first, which puts `.wd` on `#app` and sets `G.wd`. Everything else (the main menu, Classic, Wild, a PC window) is as before. PC and Steam Deck are layouts 1 and 2, not built: they must not share these sizes.
