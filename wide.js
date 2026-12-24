@@ -55,7 +55,7 @@ function wdSz(n,w,h,DR,in0,jw){const s=Math.max(1,Math.round(n/4));if(UIS<1)retu
  for(let m=n+s;m>n;m-=.5){const W=Math.floor(w*DR/m),H=Math.floor(h*DR/m),sf=Math.ceil(in0*DR/m),cw=Math.floor(Math.min(180,(W-jw*DR/m)/2-sf-6)),nar=cw<170;if(cw<92||W-2*(sf+cw)-10<112)continue;
   if(68+32*Math.ceil(cs/Math.floor((cw-6)/32))+(nar?104:52)>H-8||115+(nar?29:0)+36*Math.ceil(ts/(ts>2?3:2))>H-8-(H<240?54:60)-4)continue;return m;}return n;}
 /* the two columns: again when the number of slots, tools or bag places changes */
-function wdCols(){const E=WDE,L=WL,{X,XR,cw,nar,low,CT,H,W,PT,E0}=L,A=$('#app'),R=RUN;if(!R)return;const np=A.classList.contains('wnp'),cs=Math.max(1,RG.slots(R)),os=Math.max(RG.os(R),R.or.length),ts=Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;
+function wdCols(){if(wuCol())return;const E=WDE,L=WL,{X,XR,cw,nar,low,CT,H,W,PT,E0}=L,A=$('#app'),R=RUN;if(!R)return;const np=A.classList.contains('wnp'),cs=Math.max(1,RG.slots(R)),os=Math.max(RG.os(R),R.or.length),ts=Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;
  L.key=[cs,os,ts,np].join();let y=6;
  /* charms: names beside the icons when there is room for them */
  let nm=!nar&&!low,cl=nm?2:Math.max(1,Math.floor((cw-6)/PT)),cp=nm?(cw-8)/2:PT,rows=Math.ceil(cs/cl);const need=r=>6+16+r*PT+2+4+(nar?2*(16+PT+4):16+PT+4)+38;if(nm&&need(rows)>H-8){nm=false;cl=Math.floor((cw-6)/PT);cp=PT;rows=Math.ceil(cs/cl);}
@@ -147,7 +147,7 @@ function wdBind(){const E=WDE,on=(e,t,f)=>e.addEventListener(t,f),cap=(e,ev)=>{t
  on(E.wdN1,'click',()=>{if(play())G.g.pick();});on(E.wdN3,'click',()=>{if(play())G.g.hud(-1e5,0);});
  on(E.wdB,'click',e=>{const b=e.target.closest('[data-k]');if(!b||!RUN)return;if(G.tipSkip){G.tipSkip=0;return;}if(G.state==='play'){G.state='pause';G.tipP=1;}else if(G.state!=='rogue'&&G.state!=='pause')return;snd('ui');const u=USB[b.dataset.k],kp=G.tipP;G.tipP=0;tipClose();G.tipP=kp;tipShow(b,`<div class="th">${tile('us_'+b.dataset.k,'r'+u.r)}<div><b class="nr${u.r}">${u.n}</b><br>${chip(u.r)}</div></div><p>${kwH(u.s)}</p><div class="tb"></div>`);});}
 /* the item card beside the column its item is in, under the target board */
-const wdTipOn=el=>!!(G.wd&&WL&&el&&el.closest('#hd,#wd'));
+const wdTipOn=el=>!!(G.wd&&WL&&el&&el.closest('#hd,#wd,.wus'));
 function wdTip(t,el){const L=WL,z=TZ,cw=Math.min(150,Math.round(L.W-L.E0-L.sf-10)),b=el.getBoundingClientRect(),a=$('#app').getBoundingClientRect(),y0=(G.state==='rogue'?5:36)*WU,mh=L.H*WU-y0-5*WU,st=t.style;t.classList.add('wtp');el.classList.add('wsel');st.setProperty('--wu',WU+'px');st.setProperty('--wz',z);st.setProperty('--wn',getComputedStyle(el).getPropertyValue('--wn')||'#fff2d8');st.width=cw*WU/z+'px';st.maxHeight=mh/z+'px';
  for(const g of t.querySelectorAll('.tb .go')){const gd=!/tipx|sell/.test(g.dataset.a||'')&&!g.disabled,w=Math.max(20,Math.round(g.offsetWidth*z/WU));g.classList.toggle('gd',gd);g.style.setProperty('--bu',wdBtn(w,30,gd?[244,187,74]:[91,63,140],'up'));g.style.setProperty('--bd',wdBtn(w,30,gd?[244,187,74]:[91,63,140],'dn'));}
  const ch=Math.round(t.offsetHeight*z/WU),y=clampN(b.top-a.top-5*WU,y0,Math.max(y0,(L.H-ch-5)*WU));st.setProperty('--wf',wdPan(cw,ch,{fill:'#241636',ring:WPC.cy}));st.left=(a.left+(LFT?L.X-8-cw:L.E0+8)*WU)/z+'px';st.top=(a.top+y)/z+'px';}
