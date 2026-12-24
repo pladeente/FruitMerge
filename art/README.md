@@ -6,6 +6,7 @@ Each folder has its own notes with the format and the wiring steps. Dee picks th
 | Folder | What it is | Notes |
 |---|---|---|
 | `profile/` | 31 profile pictures (12 from items, a Ripeness 8 picture for each of the 18 jars, the Hardcore one), 9 profile frames, 13 animated titles (12 Legendary titles get their own look, plus Bare Bones), the Hardcore set | `profile/NOTES.md`, live `profile/preview.html` |
+| `profile/horsemen/` | Four animated profile pictures for the Horsemen award (beat that boss 5 times): Conquest (The Melon Queen), War (The Orchard Queen), Famine (Spawn, once he is in the game), Death (The Reaper) | `profile/horsemen/NOTES.md`, `profile/horsemen/horsemen.gif`, `profile/horsemen/horsemen-beside-current.png` |
 | `jar-picker/` | 32x32 animated jar-picker art for all 19 jars (Dee's chosen style), plus the Jester 64x64 sample | `jar-picker/NOTES.md` |
 | `icons/` | 12x12 map icons for the 14 Duet bosses, Anansi replacing the Collector | the header of `icons/boss-icons.js`, `icons/boss-icons.png` |
 | `players/` | Twelve new animated map players | `players/NOTES.md` |
