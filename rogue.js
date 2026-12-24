@@ -450,7 +450,7 @@ const JTW=1.5,FWC=2,FWO=5,GJQ=1.5,GBQ=[3.5,3.2,3,2.8,2.6,2.4,2.2,2.1],JT={terra:
 /* Bosses. d = the rule, d2 = what phase 2 adds (at half the target), min = first depth it can show up at, max = last (none = any later one; v1.200 the tiers: easy bosses leave after depth 4, hard ones start at 3 or 4, BALANCE.md "Boss placement"), q = score target multiplier,
    fin = a final boss, only met at depth 8 and every 8th depth after. Every rule is a flag in makeGame's B, worth 1 in phase 1 and 2 in phase 2. */
 /* The Reaper's Mark of Death (phase 3): n = drops to merge the marked fruit in, take = drops he takes when you do not, w = drops between one mark and the next. Change them here only: the rule, the texts, the flames and the badge all read them */
-const RPMK={n:5,take:2,w:2};
+const RPMK={n:3,take:2,w:2};
 const BOSS={
  fog:{n:'The Fog',d:'The Next box is hidden.',d2:'Your own fruit is hidden too.',min:1,max:4},
  glut:{n:'The Glutton',d:'A caterpillar eats one of your fruits every 3 drops.',d2:'It eats every 2 drops.',min:1},

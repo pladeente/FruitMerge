@@ -413,6 +413,17 @@ Share of boss jars LOST, in %. 78,109 jars, no script errors, none stuck. 700 se
 
 Finals at depth 8 (89 jars each, about 10 points either way): The Reaper 25, The Orchard Queen 40, The Melon Queen 51.
 
+**The Reaper's Mark of Death (v1.212, 24 Dec, seeded).** 31 whole-run builds saved at depth 8, each played with 4 seeds (124 jars), same jars and fruit order for every row. He takes 2 drops in all but the first row.
+
+| Drops to merge it | Jars lost | Marks made, saved, taken | Wins turned into losses | Lost by a bot that aims for the mark |
+|---|---|---|---|---|
+| marks that cost nothing | 25.8 | 49, 5, 6 | | 25.0 |
+| 5 | 25.8 | 49, 5, 6 | 0 | 25.0 |
+| 4 | 26.6 | 50, 5, 7 | 1 | 25.8 |
+| **3 (the user's pick, v1.212.1)** | 27.4 | 53, 4, 13 | 2 | 26.6 |
+
+The Mark hardly costs jars at any of these: 70 of the 124 reach phase 3, and most of those end before the count runs out. The differences are too small to rank 4 against 3. Taking more than 2 drops was not measured.
+
 **The tiers, built in v1.200 (24 Dec).** The user: bosses should get harder as the depths go on. A first depth alone does not do that, easy bosses never leave the draw. So each boss gets a last depth too:
 - Easy, depths 1 to 4: Auditor, Swarm, Storm, Wilt, Fog, Vise, Taxman, Weaver.
 - Medium, depths 2 to 7: Rot, Gambler, Twins, Miser, Tide, Slick, Lid, Clock, Blackout, Leech, Kraken, Grandmaster, Lodestone, Portrait, Slime Mould, Anansi, Maestro. Glutton, Syrup, Padlock and Mirror from depth 1.
