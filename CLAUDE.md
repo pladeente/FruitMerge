@@ -13,7 +13,7 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
-- [x] 25 Dec, v1.213, on the dev branch, waits for the user's word to merge: **0. Landscape audit**, all 16 areas. What was found and what was left: `docs/pc-layout/LANDSCAPE-AUDIT.md`.
+- [x] 25 Dec, v1.213, on main: **0. Landscape audit**, all 16 areas. What was found and what was left: `docs/pc-layout/LANDSCAPE-AUDIT.md`.
 - [ ] **0b. The sideways screens not built yet (next, the audit is done):** Duet drew the other screens (24 Dec), `docs/pc-layout/mobile-landscape` 17 to 33 and `DUET-BRIEF.md` "Drawn, waiting for Dee's yes" (4 new ideas to say yes or no to). The user says they look fine (24 Dec) but plays v1.209 first: build after that. **Built here, not by Duet** (the user, 24 Dec: Duet only does design and animations), as `DUET-BRIEF.md` "Round two" says. Keep the layouts separate.
 - [x] 25 Dec, v1.212.1, on main: **0d. The Mark's numbers:** 3 drops (the user's pick, was 5), still takes 2. `BALANCE.md` "The Reaper's Mark of Death".
 - [ ] **1. Balance, what is left:** whole runs old against new with the three bots (`skill` in `tools/bot/README.md`) on the same seeds, then a full seeded sweep, overnight. Drumroll (Uncommon) won 42% alone but 13% at +0.15: measure it on more runs before a nerf.
@@ -37,7 +37,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/dreamy-wozniak-c0xj3u` holds v1.213 (landscape audit done, not merged), main is at v1.212.1. For the user to judge: v1.190 to v1.213. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/dreamy-wozniak-c0xj3u` and main are at v1.213 (landscape audit done). For the user to judge: v1.190 to v1.213. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. The user published `database.rules.json` on 22 Dec.
