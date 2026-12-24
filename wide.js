@@ -31,7 +31,7 @@ function wdFit(){const on=wdOn(),app=$('#app');if(!on){if(G.wd)wdOff();return fa
 /* the wide sky: a boss jar zooms out a little more, so the target board never covers a boss */
 function wdSky(d){BSKY+=.12*d;for(const k in BSKYB)BSKYB[k]+=.1*d;}
 function wdGo(){G.wd=1;wdSky(1);wdBuild();$('#app').classList.add('wd');WDE.wd.hidden=false;G.wdK={};G.wdT=1;G.wdG=G.W;G.wdH=58;tipClose();bagClose();if(RUN&&G.chKey!=null)rgHead();}
-function wdOff(){G.wd=0;wdSky(-1);wdEnd();const a=$('#app');a.classList.remove('wd','wnp');WDE.wd.hidden=true;for(const e of [cv,st])e.style.width='';WL=null;tipClose();if(RUN&&G.chKey!=null)rgHead();}
+function wdOff(){G.wd=0;wdSky(-1);wdEnd();const a=$('#app');a.classList.remove('wd','wnp');WDE.wd.hidden=true;for(const e of [cv,st])e.style.width='';for(const q of ['#bossB','#cuB','#coins','#iB','#tb','#hd .t']){const e=$(q);for(const k of ['left','top','right','width','height','background-image','background-size','--bu','--bd'])if(e)e.style.removeProperty(k);} /* v1.207: what this layout placed goes back to the upright rules (the boss badge sat on the Next panel after a turn) */WL=null;tipClose();if(RUN&&G.chKey!=null)rgHead();}
 function wdBuild(){if(WDE)return;const e=document.createElement('div');e.id='wd';e.hidden=true;
  e.innerHTML=`<div class="wpn" id="wdC"><b>Charms</b><em></em></div><div class="wpn" id="wdO"><b>Orchard</b><em></em></div><div class="wpn" id="wdB"><b>Bag</b><em></em><span></span></div>
  <button class="wbn" id="wdM">Menu</button><button class="wbn" id="wdD" aria-label="Drop the fruit">Drop</button><div id="wdS" role="button" aria-label="Slingshot: pull back and let go"><canvas></canvas></div>
