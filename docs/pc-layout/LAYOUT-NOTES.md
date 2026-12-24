@@ -10,7 +10,7 @@ There are four layouts. Three are in this folder and they are **separate**: do n
 | **1. PC** | Desktop and laptop windows at least 426 x 256 cells | Mouse and keyboard | `pc/` | Approved by Dee, 23 Dec |
 | **2. Steam Deck and consoles** | Steam Deck, and the same layout for Xbox, PlayStation and Switch (Dee, 24 Dec) | Controller | `deck-and-consoles/` | Deck jar picture approved by Dee, 23 Dec |
 | **3. Mobile landscape** | A phone or tablet held sideways (Dee, 24 Dec) | Touch | `mobile-landscape/` | Jar, boss jar and item card approved by Dee, 24 Dec. Other screens not drawn |
-| **4. Mobile upright** | A phone held upright, and narrow windows | Touch | none, it is today's game | Do not change it |
+| **4. Mobile upright** | A phone held upright, and narrow windows | Touch | none, it is today's game | Keep the layout as it is. The quick slice below applies here too |
 
 How to pick, in this order:
 1. The console or Steam Deck build: layout 2.
@@ -33,7 +33,8 @@ A controller plugged into a PC keeps layout 1 and only swaps the key pictures fo
 - **Which tools:** Paring Knife (`knife`) and its fusion Hibachi (`hibachi`). In code: `isKn`, `kSn`, `kOk` and `cutF` in `engine.js`, item text in `TL` in `rogue.js`.
 - **The button:** the tool's own button. PC: its number key or a click. Steam Deck and consoles: the button shown on the tool. Mobile landscape: its big button on the right.
 - **To settle when it is built (Claude's suggestions, not Dee's):** one press is one cut, and cuts per charge stay as they are (2, and 3 for Hibachi). A press with nothing in the air to cut does nothing and uses no cut. With several fruit falling, cut the lowest one that is size 2 or bigger. The two item texts say "swipe" and need rewording.
-- **To decide by Dee:** whether upright phones change too, or keep the swipe. The leaderboards are shared and a button is easier to hit than a swipe.
+- **Everywhere, with a switch in Options (Dee, 24 Dec):** all four layouts get the quick slice, upright phones included, and Options lets the player change between the quick slice and today's swipe. So keep the swipe code.
+- **The switch (Claude's suggestions, not Dee's):** call it "Knife: Button / Swipe", start on Button, and save it with the other Options. With a controller it is always Button, since there is nothing to swipe. The item text should match the choice.
 - **Other tools that need an answer for a controller (not raised by Dee, ask first):** Slingshot (pull back and let go), Long Arm (tap where the fruit drops) and every tool that says "Tap a fruit" (`tg:1` in `TL`).
 
 ## 1. PC
