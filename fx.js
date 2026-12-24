@@ -5615,7 +5615,7 @@ kgkknnnnnnk..
   dpos(s,g){const d=s.ds,t=d.t,pa=[d.sx,d.sy],A2=[d.a.f&&!d.a.f.dead?d.a.f.x:d.a.x,d.a.f&&!d.a.f.dead?d.a.f.y:d.a.y],B2=[d.b.f&&!d.b.f.dead?d.b.f.x:d.b.x,d.b.f&&!d.b.f.dead?d.b.f.y:d.b.y],pe=[d.ex,d.ey],L=(p,q,u)=>[p[0]+(q[0]-p[0])*u,p[1]+(q[1]-p[1])*u-Math.sin(u*Math.PI)*30*g.K];return t<.3?L(pa,A2,t/.3):t<.62?L(A2,B2,(t-.3)/.32):L(B2,pe,Math.min(1,(t-.62)/.38));},
   bg(c,g,s,t,A){const W=FXS.B_mirror,o=W.geo(g),Q=o.Q,h=W.hall(g,o),dead=s.dnt!=null,p2=s.p2t!=null,u=Math.min(1,s.age/.6)*s.p*(dead?Math.max(0,Math.min(1,(3.2-s.dnt)/.6)):1);if(u<=0||!s.mm)return;const l=s.l;c.save();c.globalAlpha=Math.ceil(u*3)/3;
    c.fillStyle='#5e5690';c.fillRect(-g.W,-400,3*g.W,h.y0+400);c.drawImage(h.B,h.x0,h.y0);
-   o.ms.forEach((m,i)=>{const st=s.mm[i],sh=dead&&s.shd&&s.shd[i];c.save();c.clip(m.clip);
+   o.ms.forEach((m,i)=>{const st=s.mm[i]||{wl:-1,wt:2,gl:0},sh=dead&&s.shd&&s.shd[i];c.save();c.clip(m.clip);
     if(sh){c.fillStyle='#1a0d26';c.fillRect(m.x-(o.w2+2)*Q,m.gy,(2*o.w2+4)*Q,m.gh*Q);m.rows.forEach((hw,j)=>{if(hw==null)return;for(const sd of[-1,1])for(let k=0;k<3;k++)if(fhs(i*7+j,k+sd*3)>.4+k*.2)fxR(c,m.x+sd*(hw-k)*Q,m.gy+j*Q,Q,k?'#7a72aa':'#c8c2e2');});c.restore();return;}
     const ph=(t*.35+i*.37)%1.6;if(ph<1)m.rows.forEach((hw,j)=>{if(hw==null)return;const x=m.x+Math.round((-hw-6+ph*(2*hw+12)-j*.5))*Q;c.globalAlpha=Math.ceil(u*3)/3*.35;c.fillStyle='#ffffff';c.fillRect(x,m.gy+j*Q,3*Q,Q);}); /* a shine sweeps the glass */
     c.globalAlpha=Math.ceil(u*3)/3;const isC=s.cm===i&&!s.ds;

@@ -338,7 +338,15 @@ Same test, 60 seeds. Rules: `RULES.md` "Second pass, v1.203".
 - **Séance** needed `canM` changed: a Ghost merges there with its own size before the Ghost rule is read.
 - **Kintsugi** is undercounted: of 44 Glass in 24 jars only 5 had a fruit land on them, because the bot never aims for Glass. A player can.
 - 308 boss jars (43 bosses and none, 7 loadouts): no errors.
-- **The two nerfs on whole runs** (average bot, 50 seeds, item held from the first jar): **Abacus** at +0.2 wins 18% ±11 (6.33 depths), inside the Rare target of 15 to 25%. **Treasure Hunter** at +0.5 still wins 64% ±13 (6.98), Fusion target 25 to 40%: the Mult is not what wins, its gold is (1 in 6 drops, the magpie, two gold fruit skipping a size). Next lever: the gold itself, ask first.
+- **The two nerfs on whole runs** (average bot, 50 seeds, item held from the first jar): **Abacus** at +0.2 wins 18% ±11 (6.33 depths), inside the Rare target of 15 to 25%. **Treasure Hunter** at +0.5 still wins 64% ±13 (6.98), Fusion target 25 to 40%. What wins is its magpie, see the next section.
+
+### Treasure Hunter, part by part (24 Dec, average bot, held from the first jar, nothing merged)
+
+Gold drops 1 in 6 (as shipped) 64% ±13 (50 runs), 1 in 8 62% ±10 (100), 1 in 10 49% ±10 (100). With 1 in 10 and one part off (50 runs, the same seeds won 52% with all parts): no size skip 60%, no Mult 44%, no One for Joy 54%, **no magpie visits 12%** (-1.47 ±0.45 depths). Magpie slower, gold drops at 1 in 6: every 8 drops 57% ±10, **every 9 (a plain Magpie's pace) 42% ±10** (99 runs, one lost to a script error in The Mirror's scene, fixed).
+
+### Orchestra, part by part (24 Dec, same bot, 50 seeds, target 40 to 50%: the user)
+
+As it is 70% ±13. Without Metronome's longer combos 68%, the full tune 62%, Crescendo's x2 60%, Drumroll's Mult 54%. **Its four charms held separately 76%**: the fusion adds nothing over its parts, the combination is what is strong.
 
 ## Boss placement (night of 23 to 24 Dec, v1.197, seeded)
 
