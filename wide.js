@@ -1,5 +1,5 @@
 /* wide.js (24 Dec 2026): a phone or tablet held sideways (layout 3 in docs/pc-layout/LAYOUT-NOTES.md, "Mobile landscape"; the user's pictures are in docs/pc-layout/mobile-landscape). Touch only: a PC window and the Steam Deck are layouts 1 and 2, which are not built and must not share these sizes.
-   On for a Rogue run only (G.wd): the canvas fills the window, the jar stands in the middle at full height, the build is on the left (Charms, Orchard, Bag, Menu, Drop), the numbers on the right (Next, Drops, Mult, tools, coins, Run Info, the boss, the aim slider), the target board on top.
+   On for a Rogue run only (G.wd): the canvas fills the window, the jar stands in the middle at full height, the build is on the left (Charms, Orchard, Bag, Menu, Drop), the numbers on the right (Next, Drops, coins, Run Info, tools, on a boss jar its rule, the aim slider), the target board on top. v1.209 (the user: too cluttered): each thing is said once and only while it is needed, so no Mult, no names beside charms, no counts, no boss of the depth.
    Every length is in cells of WU css px. The live parts stay the same elements as upright (the charm slots in #hd .t, #tb, #coins, #iB, #bossB, #cuB), moved by CSS, so their code works in both; the rest is in #wd, built once. The menus and the shop have no landscape drawing yet: they open as they are upright, in the space right of the build (the user has to see drawings of them first).
    Loaded after rogue-ui.js; every call into it is made at run time. */
 let LFT=store.get('lefty',0);const lefB=()=>`<button class="go alt sm" data-a="lefty">Left hand: ${LFT?'On':'Off'}</button>`; /* v1.207 (the user): the two sides swap, the slider under the left thumb and Drop under the right */
@@ -28,17 +28,19 @@ function wdFit(){const on=wdOn(),app=$('#app');if(!on){if(G.wd)wdOff();return fa
  for(const[e,q]of[[st,h],[cv,h]]){e.style.width=w+'px';e.style.height=q+'px';}cv.style.top='0px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
  G.vk=k;G.vox=ox;G.voy=oy;G.ovY=oy/k;G.wx=[-ox/k,G.W+ox/k];const zm=.55;G.wdX0=G.W/2-(ox/k+G.W/2)/zm;G.wdX1=G.W/2+(ox/k+G.W/2)/zm; /* zm: the furthest a boss or a set piece zooms out, for the backdrop */
  G.ctxT=[dpr*k,0,0,dpr*k,dpr*ox,dpr*oy];ctx.setTransform(...G.ctxT);wdLay(w,h,DR);tzSet();return true;}
-/* the wide sky: a boss jar zooms out a little more, so the target board never covers a boss */
-function wdSky(d){BSKY+=.12*d;for(const k in BSKYB)BSKYB[k]+=.1*d;}
-function wdGo(){G.wd=1;wdSky(1);wdBuild();$('#app').classList.add('wd');WDE.wd.hidden=false;G.wdK={};G.wdT=1;G.wdG=G.W;G.wdH=58;tipClose();bagClose();if(RUN&&G.chKey!=null)rgHead();}
-function wdOff(){G.wd=0;wdSky(-1);wdEnd();const a=$('#app');a.classList.remove('wd','wnp');WDE.wd.hidden=true;for(const e of [cv,st])e.style.width='';for(const q of ['#bossB','#cuB','#coins','#iB','#tb','#hd .t']){const e=$(q);for(const k of ['left','top','right','width','height','background-image','background-size','--bu','--bd'])if(e)e.style.removeProperty(k);} /* v1.207: what this layout placed goes back to the upright rules (the boss badge sat on the Next panel after a turn) */WL=null;tipClose();if(RUN&&G.chKey!=null)rgHead();}
+/* the wide sky: a boss jar zooms out a touch more, as the target board reaches a little lower than the upright score strip (v1.209: was .12 and .1, the jar got too small) */
+function wdSky(d){BSKY+=.05*d;for(const k in BSKYB)BSKYB[k]+=.04*d;}
+/* the coins and the boss badge drop the pixel frame pxui.js made for the other layout, and are framed anew */
+function wdFrm(){for(const q of['#coins','#bossB']){const e=$(q);if(!e)continue;e._pf=e._pk=null;e.classList.remove('pxf','pxc');pxFrOne(e);}}
+function wdGo(){G.wd=1;wdSky(1);wdBuild();$('#app').classList.add('wd');wdFrm();WDE.wd.hidden=false;G.wdK={};G.wdT=1;G.wdG=G.W;G.wdH=58;tipClose();bagClose();if(RUN&&G.chKey!=null)rgHead();}
+function wdOff(){G.wd=0;wdSky(-1);wdEnd();const a=$('#app');a.classList.remove('wd','wnp');WDE.wd.hidden=true;for(const e of [cv,st])e.style.width='';for(const q of ['#bossB','#cuB','#coins','#iB','#tb','#hd .t']){const e=$(q);for(const k of ['left','top','right','width','height','background-image','background-size','--bu','--bd'])if(e)e.style.removeProperty(k);} /* v1.207: what this layout placed goes back to the upright rules (the boss badge sat on the Next panel after a turn) */WL=null;wdFrm();tipClose();if(RUN&&G.chKey!=null)rgHead();}
 function wdBuild(){if(WDE)return;const e=document.createElement('div');e.id='wd';e.hidden=true;
  e.innerHTML=`<div class="wpn" id="wdC"><b>Charms</b><em></em></div><div class="wpn" id="wdO"><b>Orchard</b><em></em></div><div class="wpn" id="wdB"><b>Bag</b><em></em><span></span></div>
  <button class="wbn" id="wdM">Menu</button><button class="wbn" id="wdD" aria-label="Drop the fruit">Drop</button><div id="wdS" role="button" aria-label="Slingshot: pull back and let go"><canvas></canvas></div>
- <div class="wpn" id="wdT"><div class="r1"><b></b><small></small><em></em></div><div class="wbr"><i></i><u></u><u></u><span></span></div><div class="wb2"><i></i><span></span></div></div><div id="wdG"></div>
- <div class="wpn" id="wdN"><button id="wdN1"><b></b><canvas></canvas></button><div id="wdN2"><small>then</small><canvas></canvas></div><button id="wdN3"><small>Hold</small><canvas></canvas></button><div id="wdN4"><b>Drops</b><strong></strong><i><u></u></i></div></div>
- <div class="wpn" id="wdX"><b>Mult</b><strong></strong></div><div class="wpn" id="wdL"><b>Tools</b></div><button class="wpn" id="wdR"><i></i><b></b><small></small><p></p></button>
- <div class="wpn" id="wdA"><b>Slide to aim</b><div id="wdAt"></div><div id="wdAh"><canvas></canvas></div></div>`;
+ <div class="wpn" id="wdT"><div class="r1"><b></b><em></em></div><div class="wbr"><i></i><u></u><u></u><span></span></div><div class="wb2"><i></i><span></span></div></div><div id="wdG"></div>
+ <div class="wpn" id="wdN"><button id="wdN1"><b></b><canvas></canvas></button><div id="wdN2"><small>then</small><canvas></canvas></div><button id="wdN3"><small>Hold</small><canvas></canvas></button><div id="wdN4"><b>Drops</b><strong></strong></div></div>
+ <div class="wpn" id="wdL"><b>Tools</b></div><button class="wpn" id="wdR"><p></p></button>
+ <div class="wpn" id="wdA" aria-label="Slide to aim"><div id="wdAt"></div><div id="wdAh"><canvas></canvas></div></div>`;
  $('#app').insertBefore(e,$('#hd'));WDE={wd:e};{const s=$('#app').style;WRC.forEach((c,i)=>s.setProperty('--wt'+i,wdTile(i===4?'r4':c,i===5?'#3b2650':i===6?'#c6ccd6':'#f1e2c6')));s.setProperty('--wte',wdTileE());s.setProperty('--wtt',wdTile(WPC.cy,'#f1e2c6'));}e.querySelectorAll('[id]').forEach(x=>WDE[x.id]=x);wdBind();}
 const wdPlc=(e,x,y,w,h)=>{e.style.left=x*WU+'px';e.style.top=y*WU+'px';e.style.width=w*WU+'px';e.style.height=h*WU+'px';};
 const wdPb=(e,x,y,w,h,o)=>{wdPlc(e,x,y,w,h);e.style.backgroundImage=wdPan(w,h,{...o,fa:UIO});e.style.backgroundSize=`${(w+1)*WU}px ${(h+2)*WU}px`;};
@@ -46,52 +48,52 @@ const wdBb=(e,x,y,w,h,rgb)=>{wdPlc(e,x,y,w,h);e.style.setProperty('--bu',wdBtn(w
 function wdLay(w,h,DR){const pr=getComputedStyle(WDE.wd),in0=Math.max(30,parseFloat(pr.paddingLeft)||0,parseFloat(pr.paddingRight)||0),A=$('#app'),jw=G.W*G.vk;
  const lo=Math.max(1,Math.round(1.4*DR));let n=Math.max(lo,Math.floor(h*DR/270)),W,H,sf,cw;for(;;n--){W=Math.floor(w*DR/n);H=Math.floor(h*DR/n);sf=Math.ceil(in0*DR/n);cw=Math.floor(Math.min(180,(W-jw*DR/n)/2-sf-6));if(cw>=170||n<=lo)break;}
  if(UIS!==1){const m=wdSz(n,w,h,DR,in0,jw);G.uiN=m===n;if(m!==n){n=m;W=Math.floor(w*DR/n);H=Math.floor(h*DR/n);sf=Math.ceil(in0*DR/n);cw=Math.floor(Math.min(180,(W-jw*DR/n)/2-sf-6));}} /* a cell is at least 1.4 css px, so 32 cells are a finger wide. A tablet has room for more, smaller cells */
- cw=Math.max(92,cw);WU=n/DR;const nar=cw<170,low=H<240,CT=low?54:60,PT=32,X=LFT?W-sf-cw:sf,XR=LFT?sf:W-sf-cw,E0=sf+cw;WL={W,H,sf,cw,nar,low,CT,X,XR,PT,E0};{const v=document.documentElement.style,o={u:1,wl:LFT?sf:E0+8,wr:LFT?E0+8:sf,wg:E0+6,wcy:CT,wx0:X,wcw:cw};for(const k in o)v.setProperty('--'+k,o[k]*WU+'px');} /* on the root: the tutorial's cards are outside #app */
+ cw=Math.max(92,cw);WU=n/DR;const nar=cw<170,low=H<240,CT=low?44:48,PT=32,X=LFT?W-sf-cw:sf,XR=LFT?sf:W-sf-cw,E0=sf+cw;WL={W,H,sf,cw,nar,low,CT,X,XR,PT,E0};{const v=document.documentElement.style,o={u:1,wl:LFT?sf:E0+8,wr:LFT?E0+8:sf,wg:E0+6,wcy:CT,wx0:X,wcw:cw};for(const k in o)v.setProperty('--'+k,o[k]*WU+'px');} /* on the root: the tutorial's cards are outside #app */
  /* text on the canvas shrinks with the jar: G.wdT brings it back to a readable size, inside the gap between the columns (G.wdG, in world units) */
  const gap=(W-2*E0-8)*WU;G.wdG=gap/G.vk;G.wdT=Math.max(1,11/(13*FS*G.vk));G.wdH=36*WU/G.vk-G.ovY;WL.gap=gap;
  A.classList.toggle('wnar',nar);A.classList.toggle('wlf',!!LFT);G.wdK={};wdCols();}
 /* UI size: Small is a cell a quarter smaller, never under 1 css px. Large is a quarter bigger, or the biggest half step on which both columns and the target board still fit with what this run holds; the normal size if none does */
 function wdSz(n,w,h,DR,in0,jw){const s=Math.max(1,Math.round(n/4));if(UIS<1)return Math.max(Math.min(n,Math.ceil(DR)),n-s);const R=RUN;if(!R)return n;const cs=Math.max(1,RG.slots(R)),ts=Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;
  for(let m=n+s;m>n;m-=.5){const W=Math.floor(w*DR/m),H=Math.floor(h*DR/m),sf=Math.ceil(in0*DR/m),cw=Math.floor(Math.min(180,(W-jw*DR/m)/2-sf-6)),nar=cw<170;if(cw<92||W-2*(sf+cw)-10<112)continue;
-  if(68+32*Math.ceil(cs/Math.floor((cw-6)/32))+(nar?104:52)>H-8||115+(nar?29:0)+36*Math.ceil(ts/(ts>2?3:2))>H-8-(H<240?54:60)-4)continue;return m;}return n;}
+  if(68+32*Math.ceil(cs/Math.floor((cw-6)/32))+(nar?104:52)>H-8||79+(nar?36:0)+36*Math.ceil(ts/(ts>6&&cw>=134?4:ts>2?3:2))>H-8-(H<240?44:48)-4)continue;return m;}return n;}
 /* the two columns: again when the number of slots, tools or bag places changes */
 function wdCols(){const E=WDE,L=WL,{X,XR,cw,nar,low,CT,H,W,PT,E0}=L,A=$('#app'),R=RUN;if(!R)return;const np=A.classList.contains('wnp'),cs=Math.max(1,RG.slots(R)),os=Math.max(RG.os(R),R.or.length),ts=Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;
- L.key=[cs,os,ts,np].join();let y=6;
- /* charms: names beside the icons when there is room for them */
- let nm=!nar&&!low,cl=nm?2:Math.max(1,Math.floor((cw-6)/PT)),cp=nm?(cw-8)/2:PT,rows=Math.ceil(cs/cl);const need=r=>6+16+r*PT+2+4+(nar?2*(16+PT+4):16+PT+4)+38;if(nm&&need(rows)>H-8){nm=false;cl=Math.floor((cw-6)/PT);cp=PT;rows=Math.ceil(cs/cl);}
- const ch=16+rows*PT+2;wdPb(E.wdC,X,y,cw,ch,{hd:13});A.classList.toggle('wnm',nm);const hs=$('#hd .t'),hy=y+17;Object.assign(hs.style,{left:(X+4)*WU+'px',top:(y+17)*WU+'px',width:(cw-6)*WU+'px'});hs.style.setProperty('--cp',cp*WU+'px');hs.style.setProperty('--cl',cl);
- y+=ch+4;const oh=16+PT,ow=nar?cw:Math.max(74,Math.min(Math.floor(cw*.5),8+os*PT));let op=PT;if(8+os*PT>ow)op=(ow-8-28)/Math.max(1,os-1);wdPb(E.wdO,X,y,ow,oh,{hd:13});hs.style.setProperty('--ox',WU+'px');hs.style.setProperty('--oy',(y+18-hy)*WU+'px');A.style.setProperty('--op',op*WU+'px');
- if(nar)y+=oh+4;const bx=nar?X:X+ow+4,bw=X+cw-bx,bp=Math.min(PT,(bw-8-28)/Math.max(1,BAGN-1));wdPb(E.wdB,bx,y,bw,oh,{hd:13});E.wdB.style.setProperty('--bp',bp*WU+'px');L.bag=bp;y+=oh+4;
+ const bu=wdBag().length,bn=np?BAGN:bu;L.key=[cs,os,ts,np,bu].join();let y=6;
+ const cl=Math.max(1,Math.floor((cw-6)/PT)),rows=Math.ceil(cs/cl),ch=16+rows*PT+2;wdPb(E.wdC,X,y,cw,ch,{hd:13});const hs=$('#hd .t'),hy=y+17;Object.assign(hs.style,{left:(X+4)*WU+'px',top:(y+17)*WU+'px',width:(cw-6)*WU+'px'});hs.style.setProperty('--cp',PT*WU+'px');hs.style.setProperty('--cl',cl);
+ /* the Orchard and the Bag share a row when they fit; in a jar the Bag is as wide as what is in it, and an empty one is not shown */
+ y+=ch+4;const oh=16+PT,o0=Math.max(62,8+os*PT),b0=bn?8+bn*PT:0,two=nar&&bn&&o0+4+b0>cw,bw=two?Math.min(cw,b0):Math.min(b0,Math.max(Math.floor(cw*.45),cw-4-o0)),ow=Math.min(o0,two||!bn?cw:cw-bw-4),op=Math.min(PT,(ow-8-28)/Math.max(1,os-1));wdPb(E.wdO,X,y,ow,oh,{hd:13});hs.style.setProperty('--ox',WU+'px');hs.style.setProperty('--oy',(y+18-hy)*WU+'px');A.style.setProperty('--op',op*WU+'px');
+ if(two)y+=oh+4;const bx=two?X:X+ow+4,bp=Math.min(PT,(bw-8-28)/Math.max(1,bn-1));E.wdB.hidden=!bn;if(bn)wdPb(E.wdB,bx,y,bw,oh,{hd:13});E.wdB.style.setProperty('--bp',bp*WU+'px');L.bag=bp;y+=oh+4;
  /* the thumb controls: Menu and Drop, or the Slingshot's stick where Drop is */
- const mw=nar?44:64,g=nar?6:12,dw=cw-mw-g,mx=LFT?X+cw-mw:X,dx=LFT?X:X+mw+g,dh=Math.min(CT+(nar?0:6),H-8-y-2),by=H-8;wdBb(E.wdM,mx,by-32,mw,32,[91,63,140]);wdBb(E.wdD,dx,by-dh,dw,dh,[58,160,240]);
+ const mw=nar?44:54,g=nar?6:12,dw=cw-mw-g,mx=LFT?X+cw-mw:X,dx=LFT?X:X+mw+g,dh=Math.min(low?54:nar?60:66,H-8-y-2),by=H-8;wdBb(E.wdM,mx,by-32,mw,32,[91,63,140]);wdBb(E.wdD,dx,by-dh,dw,dh,[58,160,240]);
  const R2=Math.max(16,Math.floor(Math.min(76,dw,by-y-1)/2));L.R=R2;wdPlc(E.wdS,dx+Math.round(dw/2)-R2-1,by-2*R2-3,2*R2+2,2*R2+4);const sc=E.wdS.firstChild;sc.width=2*R2+2;sc.height=2*R2+4;L.sk='';
  /* between jars the controls make way for the coins and Run Info */
- const cy0=by-32,cx=np?X:XR;
+ const cy0=by-32;
  /* the target board */
  const bw2=Math.min(180,W-2*E0-10),tx=Math.round(W/2-bw2/2);L.tw=bw2;L.tx=tx;wdPb(E.wdT,tx,4,bw2,28,{fill:'#241636'});const bb=$('#bossB'),cu=$('#cuB');wdPlc(bb,tx-5,3,29,29);bb.style.backgroundImage=wdImg('bb',29,29,c=>{wdBx(c,0,0,29,29,WPC.k,2);wdBx(c,1,1,27,27,WPC.co,2);wdBx(c,2,2,25,25,'#fff3e6',1);});cu.style.right=(W-tx-bw2+5)*WU+'px';cu.style.top=33*WU+'px';L.tb='';
  /* right column */
- let Y=6;const xw=nar?0:66,nw=cw-xw-(xw?4:0);wdPb(E.wdN,XR,Y,nw,48);L.nw=nw;if(xw)wdPb(E.wdX,XR+nw+4,Y,xw,48,{fill:'#3a2370',ring:'#8a5cf0'});Y+=52;if(!xw){wdPb(E.wdX,XR,Y,cw,25,{fill:'#3a2370',ring:'#8a5cf0'});Y+=29;}
- const c2=ts>2?3:2,tw=Math.floor((cw-6-(c2-1)*2)/c2),tr=Math.max(1,Math.ceil(ts/c2)),th=17+tr*36;wdPb(E.wdL,XR,Y,cw,th,{hd:13});const tb=$('#tb');Object.assign(tb.style,{left:(XR+3)*WU+'px',top:(Y+16)*WU+'px'});tb.style.setProperty('--tc',tw*WU+'px');tb.style.setProperty('--tn',c2);A.classList.toggle('wt3',c2>2||tw<54);A.classList.toggle('wts',tw<76);
+ let Y=6;const xw=nar?0:58,nw=cw-xw-(xw?4:0),co=$('#coins'),ib=$('#iB');wdPb(E.wdN,XR,Y,nw,48);L.nw=nw;if(!np&&xw){wdPb(co,XR+nw+4,Y,xw,20);wdBb(ib,XR+nw+4,Y+22,xw,26,[244,187,74]);}Y+=52;if(np||!xw){const ry=np?cy0:Y,cx=np?X:XR,kw=nar?46:60;wdPb(co,cx,ry,kw,32);wdBb(ib,cx+kw+4,ry,cw-kw-4,32,[244,187,74]);if(!np)Y+=36;}
+ let c2=ts>2?3:2;while(c2>2&&c2<5&&(ts>6&&c2<4||Y+17+Math.ceil(ts/c2)*36>H-8-CT-4)&&Math.floor((cw-6-c2*2)/(c2+1))>=30)c2++; /* more to a row when the rows would reach the slider, never under a tile's width */ const tw=Math.floor((cw-6-(c2-1)*2)/c2),tr=Math.max(1,Math.ceil(ts/c2)),th=17+tr*36;wdPb(E.wdL,XR,Y,cw,th,{hd:13});const tb=$('#tb');Object.assign(tb.style,{left:(XR+3)*WU+'px',top:(Y+16)*WU+'px'});tb.style.setProperty('--tc',tw*WU+'px');tb.style.setProperty('--tn',c2);A.classList.toggle('wt3',c2>2||tw<54);A.classList.toggle('wts',tw<76);
  const tl=(on,rg)=>wdImg(['tl',tw,on,rg].join(),tw,33,c=>{wdBx(c,0,0,tw,33,rg,1);wdBx(c,1,1,tw-2,31,on,0);});for(const[k,a,b]of[['n','#3a2a56',WPC.k],['r','#1f4a5e',WPC.cy],['a','#35c2b4','#e6fffb'],['o','#2f5a2a','#7bc950'],['g','#5a3a00','#ffd43b']])tb.style.setProperty(k==='n'?'--tn_':'--t'+k,tl(a,b));Y+=th+4;
- const co=$('#coins'),ib=$('#iB'),ry=np?cy0:Y,kw=nar?46:60;wdPb(co,cx,ry,kw,32);wdBb(ib,cx+kw+4,ry,cw-kw-4,32,[244,187,74]);if(!np)Y+=36;
- L.ry=Y;L.rl=H-8-CT-4;E.wdR.dataset.k='';wdPb(E.wdA,XR,H-8-CT,cw,CT,{fill:'#241636',ring:WPC.br});L.aw=cw-12;L.kw=34;const kh=low?33:36;L.kh=kh;L.ay=Math.round((CT-14-kh)/2)+13;
+ L.ry=Y;L.rl=H-8-CT-4;E.wdR.dataset.k='';wdPb(E.wdA,XR,H-8-CT,cw,CT,{fill:'#241636',ring:WPC.br});L.aw=cw-12;L.kw=34;const kh=low?33:36;L.kh=kh;L.ay=Math.round((CT-kh)/2);
  wdPlc(E.wdAt,6,L.ay+kh/2-6,L.aw,12);E.wdAt.style.backgroundImage=wdImg('at'+L.aw,L.aw,12,c=>{wdBx(c,0,0,L.aw,12,WPC.rg,1);wdBx(c,1,1,L.aw-2,10,'#0d0716',0);c.fillStyle=WPC.rg;for(let i=1;i<8;i++)c.fillRect(Math.round(L.aw*i/8),4,1,4);});
  wdBb(E.wdAh,0,L.ay,34,kh,[244,187,74]);L.au=-1;const hc=E.wdAh.firstChild;hc.width=hc.height=Math.round(28*WU*2);G.wdK={};}
+/* what is in the bag, one id for each */
+const wdBag=()=>{const B=RUN.bag||{};return Object.keys(USB).flatMap(k=>Array(B[k]>0?B[k]:0).fill(k)).slice(0,BAGN);};
 /* ---- every frame: only what changed is written ---- */
 const wdS=(k,v,fn)=>{if(G.wdK[k]!==v){G.wdK[k]=v;fn(v);}};
 function wdFru(cv,L,z){const n=Math.round(cv.clientWidth*2),h=Math.round(cv.clientHeight*2);if(!n)return;if(cv.width!==n||cv.height!==h){cv.width=n;cv.height=h;}const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,n,h);const u=WU*2;c.setTransform(u,0,0,u,0,0);for(const[l,sp,x,y,r0,o]of L){const r=Math.min(r0,z?z:99);if(o.fog){T(c,'?',x,y+1,r*1.5,'#fff2d8','center',FD);continue;}if(sp==='stone')drawStone(c,x,y,r);else drawFruit(c,x,y,r,l,'',sp==='gapl'||!!o.g);if(sp)drawSp(c,{sp,seed:1,l},x,y,r,o.t);if(o.mg&&sp==='ghost')drawSp(c,{sp:'magnet',seed:1,l},x,y,r,o.t);}}
 const wdRd=l=>Math.min(13,6+l*1.5); /* a fruit's size in the Next panel: grows with its tier, to the panel's height */
 function wdSync(){if(!G.wd||!WL||!RUN||!WDE)return;const E=WDE,L=WL,A=$('#app'),sh=G.state==='play'||G.state==='pause'&&!!(G.tipP||G.bgP||G.tutP),np=!sh;
  if(A.classList.contains('wnp')!==np){A.classList.toggle('wnp',np);if(np)wdEnd();wdCols();}
- {const cs=Math.max(1,RG.slots(RUN)),os=Math.max(RG.os(RUN),RUN.or.length),ts=Math.max(RG.ts(RUN),RUN.tl.length)+RUN.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;if(L.key!==[cs,os,ts,np].join())UIS>1?wdLay(A.clientWidth,A.clientHeight,window.devicePixelRatio||1):wdCols();
+ {const cs=Math.max(1,RG.slots(RUN)),os=Math.max(RG.os(RUN),RUN.or.length),ts=Math.max(RG.ts(RUN),RUN.tl.length)+RUN.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;if(L.key!==[cs,os,ts,np,wdBag().length].join())UIS>1?wdLay(A.clientWidth,A.clientHeight,window.devicePixelRatio||1):wdCols();
   wdS('c',RUN.ch.length+' / '+cs,v=>E.wdC.querySelector('em').textContent=v);wdS('o',RUN.or.length+' / '+RG.os(RUN),v=>E.wdO.querySelector('em').textContent=v);
-  const B=RUN.bag||{},u=Object.keys(USB).flatMap(k=>Array(B[k]>0?B[k]:0).fill(k)).slice(0,BAGN);wdS('b',u.join()+'|'+BAGN,()=>{E.wdB.querySelector('em').textContent=u.length+' / '+BAGN;E.wdB.querySelector('span').innerHTML=Array.from({length:BAGN},(_,i)=>u[i]?`<button class="wt r${USB[u[i]].r}" data-k="${u[i]}" style="left:calc(var(--bp)*${i})" aria-label="${USB[u[i]].n}">${ic('us_'+u[i])}</button>`:`<i class="wt e" style="left:calc(var(--bp)*${i})"></i>`).join('');});}
- if(np)return;const s=G.g&&G.g.hs?G.g.hs():null;if(!s)return;const bs=s.boss,T0=E.wdT,[d0,d1]=s.tag.split(' · ');
+  const u=wdBag(),bn=np?BAGN:u.length;wdS('b',u.join()+'|'+bn,()=>{E.wdB.querySelector('em').textContent=u.length+' / '+BAGN;E.wdB.querySelector('span').innerHTML=Array.from({length:bn},(_,i)=>u[i]?`<button class="wt r${USB[u[i]].r}" data-k="${u[i]}" style="left:calc(var(--bp)*${i})" aria-label="${USB[u[i]].n}">${ic('us_'+u[i])}</button>`:`<i class="wt e" style="left:calc(var(--bp)*${i})"></i>`).join('');});}
+ if(np)return;const s=G.g&&G.g.hs?G.g.hs():null;if(!s)return;const bs=s.boss,T0=E.wdT,d1=s.tag.split(' · ')[1];
  /* the board: jar or boss, the bar, what is left */
  wdS('tk',[bs,s.b2&&s.b2.k,L.tw].join(),()=>{const b2=!!s.b2;wdPb(T0,L.tx,4,L.tw,b2?41:28,{fill:'#241636',ring:bs?WPC.co:WPC.rg});T0.classList.toggle('bs',!!bs);T0.classList.toggle('two',b2);T0.dataset.b=b2?s.b2.k:'';E.wdG.style.top=(b2?48:35)*WU+'px';$('#cuB').style.top=(b2?47:34)*WU+'px';G.wdH=((b2?49:36)+(s.tags?0:0))*WU/G.vk-G.ovY;});
- wdS('tn',s.tag,()=>{T0.querySelector('.r1 b').textContent=bs?d1:d1.replace(/^Jar (\d)\/(\d)/,'Jar $1 of $2');T0.querySelector('.r1 small').textContent=/^D\d+$/.test(d0)?`Depth ${d0.slice(1)}${+d0.slice(1)>RG.nd(RUN)?'':' of '+RG.nd(RUN)}`:'Depth '+RUN.depth;});
- const js=Math.floor(s.js),lf=s.q-js,pt=q=>Math.abs(q-.5)<.001?'half':Math.abs(q-1/3)<.02?'a third':Math.abs(q-2/3)<.02?'two thirds':Math.round(q*100)+'%';
- wdS('te',s.done||lf<=0&&!s.gold?'Cleared':s.ph>1&&!s.mk.length?'Phase '+s.ph:s.mk.length&&bs?`Phase ${s.ph+1} at ${pt(s.mk[0])}`:lf>0?shortN(lf)+' to go':'',v=>{const e=T0.querySelector('.r1 em');e.textContent=v;e.className=/^Phase \d$/.test(v)?'on':'';wdTf();});
+ wdS('tn',s.tag,()=>{T0.querySelector('.r1 b').textContent=bs?d1:d1.replace(/^Jar (\d)\/(\d)/,'Jar $1 of $2');});
+ const js=Math.floor(s.js),lf=s.q-js;
+ wdS('te',s.done||lf<=0&&!s.gold?'Cleared':s.ph>1?'Phase '+s.ph:bs?'':'Depth '+RUN.depth,v=>{const e=T0.querySelector('.r1 em');e.textContent=v;e.className=/^Phase \d$/.test(v)?'on':'';wdTf();});
  wdS('tp',Math.round((L.tw-(bs?38:14))*clampN(s.js/s.q,0,1))+(s.done?'d':s.gold?'g':''),()=>{const i=T0.querySelector('.wbr>i');i.style.width=100*clampN(s.js/s.q,0,1)+'%';i.className=s.done?'d':s.gold?'g':'';});
  wdS('ts',shortN(js)+' / '+shortN(s.q),v=>T0.querySelector('.wbr span').textContent=v);
  wdS('tm',s.mk.join(),()=>T0.querySelectorAll('.wbr u').forEach((e,i)=>{e.hidden=s.mk[i]==null;if(!e.hidden)e.style.left=s.mk[i]*100+'%';}));
@@ -103,16 +105,13 @@ function wdSync(){if(!G.wd||!WL||!RUN||!WDE)return;const E=WDE,L=WL,A=$('#app'),
   E.wdN1.firstChild.textContent=pk?'Pick':s.nxtSp&&!s.fog&&SPN[s.nxtSp]||'Next';const c1=E.wdN1.lastChild;
   if(pk){const r=Math.min(7.5,wdRd(s.cur)),r2=Math.min(7.5,wdRd(s.alt[0]));wdFru(c1,[[s.cur,s.curSp,9,10,r,o],[s.alt[0],s.alt[1],22,20,r2,o]]);}else wdFru(c1,[[s.nxt,s.nxtSp,17,15,wdRd(s.nxt),{...o,g:s.nxG,mg:s.nxtMg}]]);
   const f=s.fq.slice(0,3);wdFru(E.wdN2.lastChild,f.map(([l,sp],i)=>[l,sp,s.hasC?5+i*9:f.length>2?5+i*9.5:7+i*12,7,s.hasC||f.length>2?4.4:5.6,o]));if(s.hasC)wdFru(E.wdN3.lastChild,s.cel?[[s.cel[0],s.cel[1],13,12,Math.min(11,wdRd(s.cel[0])),o]]:[]);});
- const d=G.g.dr();if(d){const[dl,dm,fr,dn,ck]=d,q=ck?dl/2.5:dl,lo=q<=5&&!fr&&!dn;wdS('d',dl+'|'+dm+'|'+fr+lo+!!ck,()=>{E.wdN4.classList.toggle('lo',lo);E.wdN4.firstChild.textContent=ck?'Time':'Drops';E.wdN4.querySelector('strong').innerHTML=dl+(ck?'<small>s</small>':'')+(fr?`<small class="fr">+${fr}</small>`:'');E.wdN4.querySelector('u').style.width=100*clampN(dl/dm,0,1)+'%';});}
- wdS('m','×'+(s.m<10?s.m.toFixed(1):s.m<1e4?Math.round(s.m):shortN(s.m)),v=>{const e=E.wdX.lastChild;e.textContent=v;e.style.fontSize=(L.nar?19:v.length>5?24*5/v.length:24)*WU+'px';});
+ const d=G.g.dr();if(d){const[dl,dm,fr,dn,ck]=d,q=ck?dl/2.5:dl,lo=q<=5&&!fr&&!dn;wdS('d',dl+'|'+dm+'|'+fr+lo+!!ck,()=>{E.wdN4.classList.toggle('lo',lo);E.wdN4.firstChild.textContent=ck?'Time':'Drops';E.wdN4.querySelector('strong').innerHTML=dl+(ck?'<small>s</small>':'')+(fr?`<small class="fr">+${fr}</small>`:'');});}
  wdBoss(s);wdCtl(s);}
 /* the board's name line shrinks to fit beside what is left on the right */
-function wdTf(){const r=WDE.wdT.querySelector('.r1');r.style.setProperty('--fz',1);r.classList.remove('sh');const over=()=>[...r.children].reduce((a,e)=>a+(getComputedStyle(e).display==='none'?0:e.scrollWidth+3*WU),0)>r.clientWidth;if(over())r.classList.add('sh');const b=r.firstChild;let z=1;while(over()&&z>.6){z-=.05;r.style.setProperty('--fz',z);}}
-/* the boss of this depth and its rule; if the rule does not fit, its name and "Tap for the rule"; if that does not fit either, nothing (the board opens it too) */
-function wdBoss(s){const e=WDE.wdR,L=WL,on=!!s.boss,id=s.boss||RG.boss(RUN),k=[id,on,s.ph>1,RUN.depth,L.ry,L.rl,L.cw].join();if(e.dataset.k===k)return;e.dataset.k=k;e.hidden=false;const B=BOSS[id],mini=on&&RUN.jar<2;
- pxE(icn(id));e.children[0].className='px px-'+icn(id);e.children[1].textContent=B.n;e.children[2].textContent=on?(mini?'Mini boss':'Boss')+(s.ph>1?', phase '+s.ph:''):'Boss of depth '+RUN.depth;const p=e.children[3];p.innerHTML=kwH(on&&s.ph>1?RG.bossD0(RUN,id,RUN.depth,1):RG.bossD0(RUN,id));
- const room=L.rl-L.ry;e.className='wpn'+(on?' on':'');wdPlc(e,L.XR,L.ry,L.cw,room);let h=Math.ceil((p.offsetTop+p.offsetHeight)/WU)+7;if(h>room){e.classList.add('sm');p.textContent='Tap for the rule';h=32;if(h>room){e.hidden=true;return;}}wdPb(e,L.XR,L.ry,L.cw,h,on?{ring:WPC.co,fill:'#4a1f33'}:{});
- const nb=e.children[1];nb.style.fontSize='';const mw=L.cw*WU-nb.offsetLeft-e.children[2].offsetWidth-9*WU;if(!e.classList.contains('sm')&&nb.scrollWidth>mw&&mw>0)nb.style.fontSize=Math.max(8,11*mw/nb.scrollWidth)*WU+'px';}
+function wdTf(){const r=WDE.wdT.querySelector('.r1');r.style.setProperty('--fz',1);const over=()=>[...r.children].reduce((a,e)=>a+(getComputedStyle(e).display==='none'?0:e.scrollWidth+3*WU),0)>r.clientWidth;const b=r.firstChild;let z=1;while(over()&&z>.6){z-=.05;r.style.setProperty('--fz',z);}}
+/* on a boss jar only (the user, v1.209): the rule of the boss, whose name and face are on the target board. If it does not fit, "Tap for the rule"; if that does not fit either, nothing (the board opens it too) */
+function wdBoss(s){const e=WDE.wdR,L=WL,id=s.boss,k=[id,s.ph>1,RUN.depth,L.ry,L.rl,L.cw].join();if(e.dataset.k===k)return;e.dataset.k=k;e.hidden=!id;if(!id)return;
+ const p=e.firstChild,room=L.rl-L.ry,h0=Math.min(24,room);p.innerHTML=kwH(s.ph>1?RG.bossD0(RUN,id,RUN.depth,1):RG.bossD0(RUN,id));wdPlc(e,L.XR,L.ry,L.cw,room);let h=Math.ceil((p.offsetTop+p.offsetHeight)/WU)+7;if(h>room){p.textContent='Tap for the rule';h=h0;if(h<20){e.hidden=true;return;}}wdPb(e,L.XR,L.ry,L.cw,h,{ring:WPC.co,fill:'#4a1f33'});}
 /* ---- the thumb controls (the user, 24 Dec): a slider that places the fruit, a Drop button, and with the Slingshot on a stick in Drop's place ---- */
 const WC={sl:null,sk:null}; /* the finger on the slider and the one on the stick, by pointerId */
 function wdCtl(s){const E=WDE,L=WL,skO=s.sl,tap=!!s.arm&&!s.knf;wdS('sk',skO,v=>{$('#app').classList.toggle('wsk',!!v);if(!v)wdEnd();});
@@ -154,6 +153,4 @@ function wdTip(t,el){const L=WL,z=TZ,cw=Math.min(150,Math.round(L.W-L.E0-L.sf-10
 /* the tutorial says and points at where things are in this layout */
 const WDT=[['Drag to aim, let go to drop.','Slide to aim, then press Drop.'],['They sit in the row at the top, 5 at most.','They sit on the left, 5 at most.'],['Your tools are at the bottom.','In a jar your tools are on the right.']],WDP={'#dr':'#wdN4','#hd':'#wdC'};
 const wdTut=([t,sel,al])=>[G.wd?WDT.reduce((q,[a,b])=>q.replace(a,LFT?b.replace(/on the (left|right)/,(m,d)=>'on the '+(d==='left'?'right':'left')):b),t):t,G.wd&&WDP[sel]||sel,al];
-/* a charm's name beside its icon */
-const wdNm=c=>G.wd?`<em class="wnn">${CH[c.id].n}</em>`:'';
 WDQ.forEach(q=>q.addEventListener&&q.addEventListener('change',()=>fit()));
