@@ -449,6 +449,8 @@ const JARS={
 const JTW=1.5,FWC=2,FWO=5,GJQ=1.5,GBQ=[3.5,3.2,3,2.8,2.6,2.4,2.2,2.1],JT={terra:['haunt','bvine','ggraft','lateh','monst','cplum','bhedge','podt','tstem','wisp','dfield','sglass','ftrap','krose','holly','sunf','squash','hvig','hvig2','hvig3'],green:['orch','zest','picker','pit','cider','medley','tiki'],kennel:['pet','bee','mole','hog','lady','bowl','treats','chrys','appetite','collar','dbag','pcount','truffle','wfed','pack','xpol','treat','hive'],quarry:['garg','ppol','geode','rgard','boom','compost','ash','bonfire','demo'],jester:['joker','wcard','masq','fsalad','medley','zest','picker','pit','cider','vine'],relay:['chain','metro','cresc','knock','fin','droll','dom','fsalad','rfire','glade','bbowl'],market:['scratch','piggy','coupon','wallet','bank','gold','pdirt','tjar','lchange','cint','spender','truffle','tpunch','mtree'],graft:['graft','root'],blend:['honey','crumbs','crowd','ash','wall','fshow','balc','ppol','picker','bbowl','stooth','fin','demo','treats','smaple'],kit:['juggle','spark','show','drive','crowd','encore','battery','dynamo','recyc','tsmith','jstart','tremor','linger','fright','kindl','csq','sbush'],see:['wall','low','cstage','fshow','balc','wire','ball'],clock:['quick','rfire','chain','metro','cresc','knock','fin','droll','dom','glade'],giant:['heavy','oak','fever','bbrk','ball','sky','lslide','gold','cider','tiki','tpunch','tbrz','gourd','hothouse'],moon:['trick','ricochet','curve','pinball','lob','bull','wsock','rubber'],hour:['fry','pip','bite','crumbs','nurs','psq','gberry','kindl','orch','picker','bbowl','corch','srain','berry']};
 /* Bosses. d = the rule, d2 = what phase 2 adds (at half the target), min = first depth it can show up at, max = last (none = any later one; v1.200 the tiers: easy bosses leave after depth 4, hard ones start at 3 or 4, BALANCE.md "Boss placement"), q = score target multiplier,
    fin = a final boss, only met at depth 8 and every 8th depth after. Every rule is a flag in makeGame's B, worth 1 in phase 1 and 2 in phase 2. */
+/* The Reaper's Mark of Death (phase 3): n = drops to merge the marked fruit in, take = drops he takes when you do not, w = drops between one mark and the next. Change them here only: the rule, the texts, the flames and the badge all read them */
+const RPMK={n:5,take:2,w:2};
 const BOSS={
  fog:{n:'The Fog',d:'The Next box is hidden.',d2:'Your own fruit is hidden too.',min:1,max:4},
  glut:{n:'The Glutton',d:'A caterpillar eats one of your fruits every 3 drops.',d2:'It eats every 2 drops.',min:1},
@@ -492,7 +494,7 @@ const BOSS={
  moo:{n:'Mooleywonk',d:'He takes 1 in 6 fruit as they fall. Drop another while he drags one out and it is 1 in 3, or 1 in 2 while he drags two. Every 6 drops he swims across the jar and takes every fruit you drop.',d2:'He takes 1 in 3, then 1 in 2, then 2 in 3, and each one costs you the points a merge of it would score. He swims across every 4 drops.',min:4},
  melon:{n:'The Melon Queen',d:'A Watermelon (11) drops into your jar and stays. It never counts as over the line.',d2:'A big rock drops into the lowest gap as well. It never counts as over the line either.',fin:1,q:1.1},
  queen:{n:'The Orchard Queen',d:'Two bosses at once.',d2:'Both step up.',fin:1},
- reaper:{n:'The Reaper',d:'Half the drops. Merges that make a size 4 fruit or bigger give 1 drop back.',d2:'Only a size 6 fruit or bigger gives a drop back.',fin:1,q:.9}
+ reaper:{n:'The Reaper',d:'Half the drops. Merges that make a size 4 fruit or bigger give 1 drop back.',d2:'Only a size 6 fruit or bigger gives a drop back.',d3:`He marks one of your fruit. Merge it within ${RPMK.n} drop${RPMK.n>1?'s':''} or he takes ${RPMK.take} drop${RPMK.take>1?'s':''}.`,fin:1,q:.9}
 };
 /* Upgrades. c = price, max = how many can be owned (none = no limit), now = used on the spot instead of owned.
    Owned ones cost 2 more each time. Effects are read through R.up[id] in RG and ro.up(id) in makeGame. */
@@ -880,7 +882,7 @@ const RG={
  sdCost:(R,l)=>R.tg&&R.tg.seed>0?0:RG.cost(R,SDC+Math.min(R.sd[l],RG.hz(R,'hfest')?2:RG.has(R,'sbank')?3:99)*SDS-(RG.has(R,'svault')?2:RG.has(R,'packet')?1:0)-(RG.has(R,'cbin')?Math.min(3,R.jst&&R.jst.kills||0):0)), /* Seed Bank and Harvest Festival stop the rise, Compost Bin reads the last jar's kills */
  intN:R=>R.up.ledger?3:5, /* coins held per coin of interest */
  crCost:(R,k)=>{const v=Math.max(1,RG.cost(R,CRP[k||R.shop.cr])-R.up.key*2);return R.shop.cro?Math.max(1,Math.round(v*.8)):v;}, /* the price of a crate on the shop's shelf (v1.179 Early Restock: 20% off) */
- p2at:(R,b)=>(b==='masks'?1/3:.5)+R.up.thick*.1,p3at:R=>Math.min(.95,2/3+R.up.thick*.1), /* the share of the target where a boss reaches phase 2 */
+ p2at:(R,b)=>(b==='masks'?1/3:.5)+R.up.thick*.1,p3at:(R,b)=>Math.min(.95,(b==='reaper'?.75:2/3)+R.up.thick*.1), /* the share of the target where a boss reaches phase 2 */
  sellV:(R,c,r)=>r===5?0:R.up.haggle||r===4?c:Math.floor(c/2), /* v1.155 a Cursed charm sells for nothing */ /* r = rarity: a Legendary sells for its full price */
  rrBase:R=>R.jarId==='market'?(R.up.dice&&!R.shop.rr?0:RG.cost(R,1)):R.up.dice?(R.shop.rr?RG.cost(R,1+R.shop.rr):0):RG.cost(R,2+R.shop.rr),
  rrCost:R=>R.tg.roll?0:RG.rrBase(R), /* Free Rolls (a skip reward) covers the rerolls that would cost coins */

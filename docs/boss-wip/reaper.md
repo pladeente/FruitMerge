@@ -1,5 +1,7 @@
 # The Reaper, redrawn: notes for building him in
 
+**Built in v1.211 (24 Dec 2026).** Dee accepted every point marked "suggested", with one change: the first mark comes as soon as phase 3 starts. The rule as built is in `BOSSES.md` "The Reaper"; what follows is the plan it was built from.
+
 Art and notes only. Nothing here is in the game yet: adding him waits for Dee's go. Line numbers are from v1.209.1. "Dee" marks what Dee decided on 24 Dec 2026. "Suggested" marks a default nobody has agreed to.
 
 ## Who he is

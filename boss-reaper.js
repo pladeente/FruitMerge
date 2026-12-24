@@ -128,8 +128,8 @@ root.RPR={sRobe,sKeys,sHood,sEyes,sArm,grow,eat,looseKey,lockBody,crv,tone,wrait
 /* The Reaper's jar scene: three forms. Sets FXS.B_reaper, ARENA.B_reaper and BSKYB.reaper.
    form 1, the small one: stands on the right end of the rim, a pale moon behind him.
    form 2, the giant: he grows when the rule changes (phase 2), the moon goes black.
-   form 3: at AT.last of the target left his hood burns off and the lock bursts; the Mark of Death (mark()) starts.
-   Reads l: p, ph, done, hx, hy, hr (as today), hp = 1 - jar score / target, qn = the Orchard Queen's jar (he stays small), map = his run map, mk = {x,y,r,n,of} the marked fruit and the drops it has left. */
+   form 3: phase 3, a quarter of the target left: his hood burns off and the lock bursts; the Mark of Death (mark()) starts.
+   Reads l: p, ph, done, hx, hy, hr, map = his run map, mk = {x,y,r,n,of} the marked fruit and the drops it has left. */
 (function(){
 RPR.tone(2); /* look B, Dee's pick */const {C,cl,lp}=RPR,K=NBK,{put,part,ell,cap,chain,by,hs,bake}=K,sm=(a,b,x)=>{x=cl((x-a)/(b-a),0,1);return x*x*(3-2*x);},st=(v,f)=>Math.floor(v*f+.001)/f;
 BSKYB.reaper=1.1;FXBD.reaper=4.4;
@@ -138,7 +138,7 @@ ARENA.B_reaper={sky:A1.sky,gr:'#060b12',sc:'grave',sk:A1.sk,cl:{n:6,v:-30,c:A1.c
 const TEAL=['#0f2c35','#1f5557','#4d9e8f','#d2fae6'],RED=['#3a0c1a','#7a1c24','#c8472c','#ffcf8a'],EMB=['#1f5557','#38c9a0','#a8ffe0','#ffffff'],EMR=['#7a1c24','#ff3b1f','#ffb03a','#fff6c8'];
 const CRT=[[-6,-4,4],[5,3,5],[-3,8,3],[8,-7,2.5]];
 const mk=(fn,d)=>{const G=K.grid(...(d||[160,240,80,96]));G.ol=C.ol;fn(G);return bake(G);},SG=[96,84,56,68],Z={ey:[56,26,28,66],hd:[80,76,40,94],lo:[78,54,39,40],rh:[54,38,58,14],arm:[112,96,26,66],la:[46,52,64,50],sc:[160,180,80,96],mane:[108,82,54,98],ch:[90,48,45,38],cape:[104,52,52,58],sun:[130,106,64,98]}; /* a grid no bigger than the part: a bake costs by its area */
-const F=FXS.B_reaper={L:null,AT:{last:.25},
+const F=FXS.B_reaper={L:null,
  /* seconds: the entrance, the growth, the change to form 3, a reap (small, giant) */
  IN:1.9,GT:3.3,BT:2.5,RS:.8,RT:1.25,
  X1:31, /* where the small one stands, cells right of the jar's middle */
@@ -210,7 +210,7 @@ const F=FXS.B_reaper={L:null,AT:{last:.25},
   if(!l.map&&!dead&&s.fm!=null){if(s.wfm!==s.fm||s.wk!==Y.k){s.wfm=s.fm;s.wk=Y.k;s.job=F.jobs(s.fm,s,g);s.wn0=0;}if(s.job.length&&s.ct==null&&++s.wn0%3===0)s.job.shift()();}
   if(s.age<=dt*1.01||s.fm==null)Object.assign(s,{fm:1,ct:null,rp:0,nx:0,ag:0,fl:0,bk:0,bt:3,dr:4,di:-1,q:{},wT:null,dgo:null,arp:null});
   /* which form the score calls for */
-  const hp=l.hp!=null?l.hp:1,want=l.qn||l.map?1:l.ph>=2?(hp<=F.AT.last?3:2):1;
+  const want=l.map?1:Math.min(3,l.ph||1);
   if(!dead){if(s.ct==null&&want>s.fm){s.fm++;s.ct=s.fm===2&&s.age<.3?1.45:0;s.q={};s.rp=0;s.nx=0;if(RMO)s.ct=9;} /* a jar that starts in phase 2 (Ripeness 8): he comes up already growing */
    if(s.ct!=null){s.ct+=dt;const k=s.ct,at=(n,T,fn)=>{if(k>=T&&!s.q[n]){s.q[n]=1;if(k<T+.3)fn();}};
     if(s.fm===2){at('butt',.44,()=>{shake(4,.3);A.burst(x0+(F.X1+13)*Q,rim,EMB,10,{v:150,vy:-60,s:2});s.fl=.4;});at('g1',.64,()=>shake(4,.25));at('g2',1.02,()=>shake(6,.3));at('g3',1.55,()=>{shake(9,.55);A.burst(x0,rim-30*Q,EMB,26,{v:300,vy:-40,g:60,s:2,T:1,w:60*Q});});at('hand',2.22,()=>{shake(7,.35);A.burst(x0-31*Q,rim+2*Q,['#ecdcb6','#8a6c70','#4d9e8f'],10,{v:140,vy:-70,s:2});});if(k>=F.GT)s.ct=null;}
