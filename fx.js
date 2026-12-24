@@ -7020,7 +7020,7 @@ function fxLockBar(c,W,H,s,t){const P=3,BP=4,age=s.age||0,u=Math.min(1,age/.8),d
 function fxLockSync(){const g=G.g,S0=g&&g.fx&&g.fx.S,s=S0&&(S0.B_lock&&S0.B_lock.p>0?S0.B_lock:S0.M_lock),pw=document.getElementById('pw'),tb=document.getElementById('tb');let cv=document.getElementById('lkc');
  if(!s||!(s.p>0)||(G.state!=='play'&&G.state!=='pause')||!tb||!pw){if(cv)cv.hidden=true;return;}
  if(!cv){cv=document.createElement('canvas');cv.id='lkc';cv.style.cssText='position:absolute;pointer-events:none;z-index:5';pw.appendChild(cv);if(getComputedStyle(pw).position==='static')pw.style.position='relative';}
- cv.hidden=false;const r=tb.getBoundingClientRect(),pr=pw.getBoundingClientRect(),dp=devicePixelRatio||1,w=Math.round(r.width),h=Math.round(r.height);if(!w||!h)return;cv.style.left=(r.left-pr.left)+'px';cv.style.top=(r.top-pr.top)+'px';cv.style.width=w+'px';cv.style.height=h+'px';if(cv.width!==w*dp||cv.height!==h*dp){cv.width=w*dp;cv.height=h*dp;}
+ cv.hidden=false;const r=tb.getBoundingClientRect(),pr=(cv.offsetParent||pw).getBoundingClientRect()/* sideways #pw has no box of its own */,dp=devicePixelRatio||1,w=Math.round(r.width),h=Math.round(r.height);if(!w||!h){cv.hidden=true;return;}cv.style.left=(r.left-pr.left)+'px';cv.style.top=(r.top-pr.top)+'px';cv.style.width=w+'px';cv.style.height=h+'px';if(cv.width!==w*dp||cv.height!==h*dp){cv.width=w*dp;cv.height=h*dp;}
  const c=cv.getContext('2d');c.setTransform(dp,0,0,dp,0,0);c.clearRect(0,0,w,h);c.imageSmoothingEnabled=false;fxLockBar(c,w,h,s,g.fx.t);}
 Object.assign(FXD,{swflA:`
 ...kk.kk..
