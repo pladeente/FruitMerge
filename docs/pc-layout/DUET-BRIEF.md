@@ -101,9 +101,9 @@ New ideas in them to say yes or no to:
 
 **Merging (24 Dec):** main moved to v1.208.1 after this branch started. Only one line conflicts, the top of `sw.js`: keep the new, higher `CACHE` number and this branch's `CORE` list (it adds `wide-ui.js` and `wide-ui.css`). The merged game has not been run.
 
-## Round two: building 17 to 33 (starts when Dee sends the go)
+## Round two: building 17 to 33 (starts when Dee has played v1.209)
 
-Main has the first 11 screens merged as v1.209. Start a new branch from the latest main, not from the old one.
+Built by Claude Code, not by Duet: Duet only does the design and animations (Dee, 24 Dec), and the design is done. Main has the first 11 screens merged as v1.209.
 
 **What the check of the first 11 found, so it does not come back:**
 - Continue from the sideways menu goes straight to the shop or map with no jar first. The menu's class (`wum`) stayed on and hid the charms. Test every screen by that way in too.
