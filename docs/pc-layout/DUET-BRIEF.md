@@ -88,3 +88,13 @@ Branch `claude/sideways-phone-screens-9fv9az`, from main at `0e22941` (v1.208). 
 **Tested** in Chromium with touch: 914x411, 844x390, 667x375, 914x331 and 1180x820, all three UI sizes, both hands (every button checked to be on the screen, uncovered and big enough). Every button of every screen tapped by real touch at 914x411 and 667x375. Turned on every screen, by the phone and by Screen direction. A run from New run to a win at depth 8 by touch at 914x411, and one to game over at 667x375 left handed: jars were won by setting the score, not by play. The whole tutorial. 9 and 10 charm slots, a full bag, 3 coins, a fusion for sale, sold out shelves, a contract. Upright and PC compared with main, element by element, on 11 and 8 screens: no difference. Classic and Wild sideways: no difference. No page errors.
 
 **Not tested:** a real phone, Safari, the frame rate on a phone, signed in accounts (friend badge, title beside the name), sending a score (the test machine can not reach the database), and the daily run past its first tab.
+
+## Drawn, waiting for Dee's yes (24 Dec 2026)
+
+`mobile-landscape` 17 to 33, each with a small phone version: Almanac, Skins, Scores, Profile, Daily run, Run Info (Boss, Odds, Scores, Upgrades, This run), Options (Sound, Game), Your run (after game over), You win, the crate opening, buying when full, the Contract offer. **None is built.** Source: `source/more-screens.js`, pictures by `source/more-run.js`. Names, scores and numbers in them are made up.
+
+New ideas in them to say yes or no to:
+- **Almanac and Skins:** a wall of icons, and the one you tap is explained on a plate under it (as in the shop), in place of today's long list.
+- **Buying when full:** your charms on the side get a price tag. Tap the one to sell, no card over the shop.
+- **Scores:** your own place stays in view at the foot.
+- **You win:** the final boss on the left, as on game over.
