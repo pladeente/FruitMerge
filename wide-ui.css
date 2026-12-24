@@ -52,3 +52,14 @@
 .wub.fb{padding:0 0 calc(var(--u)*3)}
 .wust canvas{position:absolute;image-rendering:pixelated}.wus #stall.wust{position:absolute;inset:0;pointer-events:none}
 .wus .nsp{color:#ff9a8c}
+/* the run map */
+#app .wum .mpv{position:absolute;margin:0;pointer-events:auto}#app .wum .mpc{border-radius:0;clip-path:none!important}#app .wum .mps{border-radius:0}
+.wldb{position:absolute;padding:0;border:0;background:none;pointer-events:auto;cursor:pointer}.wld{display:grid;place-items:center}.wld>.px{grid-area:1/1;width:calc(var(--u)*24);height:calc(var(--u)*24);margin:0}.wld.dn>.px:first-child{opacity:.45}.wld>.px-check{width:calc(var(--u)*12);height:calc(var(--u)*12);place-self:end;margin:0 calc(var(--u)*1) calc(var(--u)*1) 0}
+.wucn.s{font-size:calc(var(--u)*12);gap:calc(var(--u)*1)}.wucn.s .coin{width:calc(var(--u)*10)!important;height:calc(var(--u)*10)!important}
+.wub>b{font-weight:400;white-space:normal;line-height:.95}
+.wuah{position:absolute;display:flex;align-items:center;gap:calc(var(--u)*6);padding:0 0 0 calc(var(--u)*2);border:0;border-radius:0;background:none;box-shadow:none;clip-path:none!important;color:#ffb5aa;text-align:left;pointer-events:auto;cursor:pointer;font:400 calc(var(--u)*11)/1 var(--body)}.wuah>span{display:flex;flex-direction:column;gap:calc(var(--u)*2);min-width:0}.wuah b{font-weight:400;white-space:nowrap}.wuah small{font:400 calc(var(--u)*8.5)/1 var(--body);color:#c9b8dc}.wuah>.wut{flex:none}
+.wuah.wsel::before,.wub.wsel::after{content:none!important}.wuah.wsel{background:#ffffff14}
+#app .wus .wutk{position:absolute;display:block;padding:0;margin:0;border:0;border-radius:0;box-shadow:none;clip-path:none;background-color:transparent;background-repeat:no-repeat;image-rendering:pixelated;pointer-events:auto;cursor:pointer;color:#6e2a1a;font:400 calc(var(--u)*11)/1 var(--body);text-align:left;transform:none;filter:none;max-width:none;overflow:visible}.wutk::before,.wutk::after{display:none!important}.wutk>.px{position:absolute;left:calc(var(--u)*7);top:50%;margin:calc(var(--u)*-12) 0 0;width:calc(var(--u)*24);height:calc(var(--u)*24)}.wutk>span{position:absolute;left:calc(var(--u)*37);top:calc(var(--u)*4.5);white-space:nowrap}.wutk>small{position:absolute;right:calc(var(--u)*7);top:calc(var(--u)*6);font:400 calc(var(--u)*8.5)/1 var(--body);color:#7a5a3a}.wutk.sure>small{display:none}.wutk.sure>span{color:#c2182b}.wutt{pointer-events:none!important}.wutt b{color:inherit}
+.wub.ic2 small{font:inherit}
+/* a stop's sheet (the contract, the ticket) is not drawn for this shape yet: it opens as it is upright, over the map */
+#app .wum .mpsh .wpn{text-align:center}#app .wum .mpsh{left:50%;right:auto;width:360px;margin-left:-180px;bottom:8px;max-height:calc(100% - 16px);z-index:8;font:400 16px/1.25 var(--body);transform:translateY(130%);visibility:hidden}#app .wum .mpsh.on{transform:none;visibility:visible;pointer-events:auto}#app .wum .mpsh .coin{width:12px;height:12px}

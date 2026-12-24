@@ -153,7 +153,7 @@ function wdTip(t,el){const L=WL,z=TZ,cw=Math.min(150,Math.round(L.W-L.E0-L.sf-10
  const ch=Math.round(t.offsetHeight*z/WU),y=clampN(b.top-a.top-5*WU,y0,Math.max(y0,(L.H-ch-5)*WU));st.setProperty('--wf',wdPan(cw,ch,{fill:'#241636',ring:WPC.cy}));st.left=(a.left+(LFT?L.X-8-cw:L.E0+8)*WU)/z+'px';st.top=(a.top+y)/z+'px';}
 /* the tutorial says and points at where things are in this layout */
 const WDT=[['Drag to aim, let go to drop.','Slide to aim, then press Drop.'],['They sit in the row at the top, 5 at most.','They sit on the left, 5 at most.'],['Your tools are at the bottom.','In a jar your tools are on the right.']],WDP={'#dr':'#wdN4','#hd':'#wdC'};
-const wdTut=([t,sel,al])=>[G.wd?WDT.reduce((q,[a,b])=>q.replace(a,LFT?b.replace(/on the (left|right)/,(m,d)=>'on the '+(d==='left'?'right':'left')):b),t):t,G.wd&&WDP[sel]||sel,al];
+const wdTut=s=>wdTut0(G.wuO?wuTut(s):s),wdTut0=([t,sel,al])=>[G.wd?WDT.reduce((q,[a,b])=>q.replace(a,LFT?b.replace(/on the (left|right)/,(m,d)=>'on the '+(d==='left'?'right':'left')):b),t):t,G.wd&&WDP[sel]||sel,al];
 /* a charm's name beside its icon */
 const wdNm=c=>G.wd?`<em class="wnn">${CH[c.id].n}</em>`:'';
 WDQ.forEach(q=>q.addEventListener&&q.addEventListener('change',()=>fit()));
