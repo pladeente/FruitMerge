@@ -4,7 +4,7 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 
 ## How to work
 
-1. Go through the areas below in order, one at a time. Play each as the user does, by taps, at **411x844 touch with Screen direction on Horizontal** (`TNO=2;trnRe()`. 1 is Vertical: easy to test the wrong one). Then 844x411 and 667x375 (small), and once with Left hand on (`LFT=1`), UI size Large and the biggest text size.
+1. Go through the areas below in order, one at a time. Play each as the user does, by taps, at **411x844 touch with Screen direction on Horizontal** (`TNO=2;trnRe()`. 1 is Vertical: easy to test the wrong one). **Always with `deviceScaleFactor` 2.625** (the Pixel's: the layout snaps to whole device pixels, so 1 or 2 give other sizes). Then 844x411 and 667x375 (small), and once with Left hand on (`LFT=1`), UI size Large and the biggest text size.
 2. **Film it, do not photograph it** (script below), next to the same thing upright. For every screen ask: does it open where it was tapped from, does it say something true, is anything the upright one shows missing, does anything overlap, get cut off or sit in a big empty panel, can the text be read on a phone, does every button work, does Back go where it should, and does each animation run at the right size and place.
 3. **Write every fault down here first** (under its area), then plan the fix, then fix it at its cause. One fault means the whole of that area is looked at again.
 4. A fault seen upright too is fixed there too, but upright layout, PC, Classic and Wild do not change.
@@ -13,15 +13,15 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 
 ## Areas
 
-- [ ] **Main menu:** Continue, New run, Runs, Daily run, every icon, the award card, the notices and update banners. With no run, one run, four runs.
-- [ ] **New run:** jars, Ripeness, locked jars, seed entry (the keyboard turns the page), the Daily tab.
-- [ ] **Your runs** (`wuRuns`, new in v1.209.1, not drawn by Duet: the user to judge).
-- [ ] **Map:** the walk, taps on each stop, contract, skip ticket (what it pays), curses, Orchard Queen, endless.
-- [ ] **A jar:** the start banner, slider, Drop, aiming in the jar, combo and score pop-ups, fever, warnings at the line, every tool in use (tap to pick a fruit, swap, slice, the Slingshot), the Bag, pets, pause, quit and continue.
-- [ ] **A boss jar:** intro, moves, phase 2 and 3, defeat, side bars and special HUDs (The Negative, Grandmaster, The Maestro), for all 43.
-- [ ] **Jar cleared:** the count-up, boss and final boss versions, award and unlock pop-ups over it, few and many pay lines.
-- [ ] **Crate:** all crate kinds, voids, blocked picks, leaving it, coming back from Run Info mid-crate, tapping to stop a reel.
-- [ ] **Shop:** buy, buy when full, swap, sell, reroll, lock, crates, upgrades, seeds, specials, tickets, held items, no money, a fusion being made.
+- [x] **Main menu:** Continue, New run, Runs, Daily run, every icon, the award card, the notices and update banners. With no run, one run, four runs.
+- [x] **New run:** jars, Ripeness, locked jars, seed entry (the keyboard turns the page), the Daily tab.
+- [x] **Your runs** (`wuRuns`, new in v1.209.1, not drawn by Duet: the user to judge).
+- [x] **Map:** the walk, taps on each stop, contract, skip ticket (what it pays), curses, Orchard Queen, endless.
+- [x] **A jar:** the start banner, slider, Drop, aiming in the jar, combo and score pop-ups, fever, warnings at the line, every tool in use (tap to pick a fruit, swap, slice, the Slingshot), the Bag, pets, pause, quit and continue.
+- [x] **A boss jar:** intro, moves, phase 2 and 3, defeat, side bars and special HUDs (The Negative, Grandmaster, The Maestro), for all 43.
+- [x] **Jar cleared:** the count-up, boss and final boss versions, award and unlock pop-ups over it, few and many pay lines.
+- [x] **Crate:** all crate kinds, voids, blocked picks, leaving it, coming back from Run Info mid-crate, tapping to stop a reel.
+- [x] **Shop:** buy, buy when full, swap, sell, reroll, lock, crates, upgrades, seeds, specials, tickets, held items, no money, a fusion being made.
 - [ ] **Item card and skill tree:** every kind of item, long texts, learning, choosing a favourite, Back.
 - [ ] **Run Info:** all tabs, from a jar, the map, the shop and a crate, and back again.
 - [ ] **Game over and You win:** score count, share, revive, new run, daily result.
@@ -30,10 +30,23 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 - [ ] **Over everything:** toasts, award banners, keyword pop-ups, tips, the tutorial from start to end, turning the phone on each screen, reloading on each screen.
 - [ ] **Words:** every sentence on every sideways screen is true in every state it can show in.
 
+## Fixed in the audit (24 Dec, on `claude/dreamy-wozniak-c0xj3u`)
+
+- **Main menu:** the What's new button said "New" (now News); Daily run had lost its jar, Ripeness and time left; Your best was nowhere; an award whose reward did not fit beside its name dropped it without a word (now after the text, all 236 awards measured); with no award left the column sat too high.
+- **New run:** the picker's tab said "Your run", like the saved runs (now New run, sideways only); the Daily tab's buttons covered its text and Full board; long jar texts were cut (every jar at every Ripeness measured. Large UI with Large text still scrolls one or two lines on the longest).
+- **Your runs:** with all four slots full the items vanished from every card.
+- **Map:** the map picture was 160 cells high of 269 on a Pixel, now 240 (the panel beside it gave up 19 cells). The Run map, Jar skipped and every other undrawn screen between jars stood on a bare page with an empty jar's outline: they now get the full-height panel (`wuPlain` covers a run too). Two rewards (Hall Pass) or a long one were cut off on the skip card (every ticket measured). The Back under a contract hung over the edge.
+- **Run map, upright too (a real bug since v1.162):** it still said "Pick what you get" and offered both tickets. A tap on the second skipped the jar, gave nothing and left you on the map. Now the second is void there as well, and with a Hall Pass or a Skip Voucher it goes to the tickets.
+- **A jar:** on a small phone (667x375) a build with 10 charms, a full Orchard and a full Bag left no room for Drop: `pxPaint` threw and the whole layout stopped, with every panel in the top left corner. The charms now stand closer together when the rows would not leave room (`wdCols`). 12 of the 19 jars showed a second, faded frame beside the real one (the backdrop is the jar's art at 1.18 times, and its pillars are off the screen only upright): it stops at the rim now (`jaBgD`). "Tap a fruit" stood on the screen twice. Played: every tool, every pet, every jar, fever, the line, item cards, pause, quit, reload and continue. A dev run skips Game over on purpose (`rgEnd`): test that screen with `RUN.dev=0`.
+- **A boss jar** (all 43 driven through arrival, moves, phase 2, defeat; 12 mini bosses; the special HUDs on the small phone and left handed): The Padlock's chains, lock and key were missing altogether (`fxLockSync` measured from `#pw`, which has no box sideways: use `offsetParent`). Slime Mould's forest stopped just past the jar (`yard` in `boss-slime.js`, now through `fxPad`). The red rule box showed only the phase 2 half ("It drops 2 of them.") and never phase 3: it now keeps the rule and adds "Phase 2:" (`wdBoss`). "JAR CLEARED!" ran under the right column and lines covered each other: floating text stays inside the gap, a line goes under one it would cover, a new COMBO replaces the last (`drawFloats`). The Auditor's tag ran into the curse icons.
+- **Jar cleared:** the lower half was empty (tiles, flames and pay rows now take the height to spare), flames in a short box were a solid white band (`ovkGo`), You win! had the run score and both buttons below the fold (now the same page: Run score tile, Bank score, Crate then go deeper), award pop-ups covered the buttons (they drop in from the top on every sideways page).
+- **Crate:** item text was small on empty cards and a long fusion's text was cut off, because it was sized while the reels spun, with the picture out of the layout (`wuCrFit` measures the card at rest, text up to 12.5 cells, a long text puts the picture beside the name). Text that still scrolls shows a small arrow. The "Swap for" pop-up cut off the fourth charm (`.swb` kept its upright 78 px, in the shop too).
+- **Shop** (about 790 random taps, no errors): with 7 or 8 charms on the shelf (Shelf upgrades, the Market jar) tiles and names overlapped (small tiles, names on two lines); with 9 slots Continue covered Run Info; on a short screen (Large, big text) the item box covered the bottom prices and the Bag ran off the screen (`lo` in `wuShopD`, `sq` in `wuCol`); a ready fusion said "For your bag."; item text up to 12 cells.
+- **Size of everything** (v1.210, the user with Balatro beside it): see `ARCH.md` "Mobile landscape", Sizes. All screens shot at the new size on the user's setup, 667x375, left hand with Large, and Small; about 1,660 random actions with the phone turning, no errors; upright compared element by element with main on 13 screens, unchanged. The areas ticked above were first checked at the old size.
+- **Undrawn screens:** their text was about a third too small when opened sideways, right only after a turn (`tzSet` measured the panel before it widened). A second Back under the page is hidden, the arrow does it.
+
 ## Seen, not fixed yet
 
-- Item text on crate cards is small (9.5 cells) with most of the card empty.
-- Jar cleared: with few pay lines the lower half of the panel is empty.
 
 ## Fixed so far (v1.209.1)
 
@@ -42,10 +55,12 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 
 ## Filming script
 
+While the page is turned, `getBoundingClientRect` gives turned coordinates (`turn.js`) but Playwright taps and `elementFromPoint` want the real ones: x = clientWidth - y, y = x. 
+
 Serve the repo on 8123 first (`CLAUDE.md` "Run and test"). Turned frames need `convert x.jpg -rotate -90`, then `montage` a sheet of about 18 frames at 660 px each.
 
 ```js
-const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:411,height:844},deviceScaleFactor:1,hasTouch:true,isMobile:true,serviceWorkers:'block'}),p=await c.newPage(),F=[];p.on('pageerror',e=>console.log('ERR',e.stack));
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),c=await b.newContext({viewport:{width:411,height:844},deviceScaleFactor:2.625,hasTouch:true,isMobile:true,serviceWorkers:'block'}),p=await c.newPage(),F=[];p.on('pageerror',e=>console.log('ERR',e.stack));
 await p.goto('http://localhost:8123/',{waitUntil:'domcontentloaded'});await p.waitForTimeout(700);
 await p.evaluate(()=>{const s=document.querySelector('#spl');if(s)s.remove();for(const k in LOCK)PF.d.unlocked[k]=1;TNO=2;trnRe();const R=RG.new('classic',1);R.dev=1;R.ch=['magpie','goose'].map(id=>({id}));R.coins=90;rgStart(R);RUN.depth=4;RUN.jar=0;rgGo();});
 const cd=await c.newCDPSession(p);cd.on('Page.screencastFrame',f=>{F.push([f.metadata.timestamp,f.data]);cd.send('Page.screencastFrameAck',{sessionId:f.sessionId}).catch(()=>{});});

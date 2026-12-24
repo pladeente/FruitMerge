@@ -30,7 +30,7 @@
 #wd .wt .px{width:calc(var(--u)*24);height:calc(var(--u)*24);margin:0}
 /* buttons */
 #app.wd .wbn,#app.wd #iB,#wdAh{background:var(--bu) 0 0/100% 100% no-repeat!important;image-rendering:pixelated;border:0;border-radius:0;box-shadow:none;clip-path:none!important;padding:0 0 calc(var(--u)*3);color:#fff2d8;font:400 calc(var(--u)*11)/1 var(--body);text-align:center}
-#wdD{font-size:calc(var(--u)*19)!important;color:#fff!important}.wnar #wdD{font-size:calc(var(--u)*15)!important}
+#wdD{font-size:calc(var(--u)*17)!important;color:#fff!important}.wnar #wdD{font-size:calc(var(--u)*15)!important}
 #app.wd .wbn:active,#wdD.dn,#app.wd #iB:active,#wdAh.dn{background-image:var(--bd)!important}#wdM:active,#wdD.dn,#app.wd #iB:active{padding-top:calc(var(--u)*2)!important;padding-bottom:calc(var(--u)*1)!important}
 #wdD.off,#wdS.off{opacity:.45}
 #wdS{display:none;border-radius:50%}#wdS canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
@@ -81,7 +81,7 @@
 /* with three or more tools the lit tile says it is ready, so only the charge is written */
 .wt3 #tb .tlb.rdt em{display:none}.wt3 #tb .tlb span{display:none}#app.wt3 #tb .tlb em{left:0;right:0;top:auto;bottom:calc(var(--u)*1);text-align:center;font-size:calc(var(--u)*8);line-height:calc(var(--u)*9);background:#1a1028d9;z-index:2}#app.wd.wt3 #tb .tlb .fill{display:block;z-index:1}#app.wt3 #tb .tlb.arm em{color:#b9fff3}#app.wt3 #tb .tlb b{left:50%;margin-left:calc(var(--u)*-14)}#app.wd.wt3 #tb .tlb.rdy .fill,#app.wd.wt3 #tb .tlb.ton .fill{display:none}
 /* the boss's rule, on its own jar */
-#wdR{display:block;color:inherit}#wdR[hidden],#wdB[hidden]{display:none}#wdR>p{position:absolute;left:calc(var(--u)*7);right:calc(var(--u)*6);top:calc(var(--u)*7);margin:0;font:400 calc(var(--u)*8.5)/calc(var(--u)*10) var(--body);color:#fff2d8}
+#wdR{display:block;color:inherit}#wdR>p>i{font-style:normal;opacity:.72}#wdR>p>b{color:#ffd23f}#wdR[hidden],#wdB[hidden]{display:none}#wdR>p{position:absolute;left:calc(var(--u)*7);right:calc(var(--u)*6);top:calc(var(--u)*7);margin:0;font:400 calc(var(--u)*8.5)/calc(var(--u)*10) var(--body);color:#fff2d8}
 /* the slider */
 #wdAt{position:absolute;background:0 0/100% 100% no-repeat;image-rendering:pixelated}#wdAh{position:absolute;box-sizing:border-box}#wdAh canvas{position:absolute;left:calc(var(--u)*3);top:calc(var(--u)*2.5);width:calc(var(--u)*28);height:calc(var(--u)*28)}#wdAh.dn canvas{top:calc(var(--u)*4)}
 #wdAh::before,#wdAh::after{content:'';position:absolute;top:50%;margin-top:calc(var(--u)*-4.5);width:calc(var(--u)*4);height:calc(var(--u)*7);background:#fff2d8}#wdAh::before{left:calc(var(--u)*-7);clip-path:polygon(100% 0,100% 100%,75% 100%,75% 86%,50% 86%,50% 71%,25% 71%,25% 57%,0 57%,0 43%,25% 43%,25% 29%,50% 29%,50% 14%,75% 14%,75% 0)}#wdAh::after{right:calc(var(--u)*-7);clip-path:polygon(0 0,0 100%,25% 100%,25% 86%,50% 86%,50% 71%,75% 71%,75% 57%,100% 57%,100% 43%,75% 43%,75% 29%,50% 29%,50% 14%,25% 14%,25% 0)}

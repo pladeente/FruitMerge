@@ -376,16 +376,16 @@ FXS.B_slime={
  blit(c,L,Y){const b=SMK.box(L.G);if(!b)return;const Q=Y.Q,w=b[2]-b[0]+1,h=b[3]-b[1]+1;c.drawImage(L.cv,b[0],b[1],w,h,Y.ox+b[0]*Q,Y.oy+b[1]*Q,w*Q,h*Q);},
  ready(g,s){const F=FXS.B_slime;F.lay2(g);if(s.rt!==s.age)F.render(g,s);},
  /* the forest: painted once at one pixel a cell */
- yard(g){const F=FXS.B_slime,Y=F.lay2(g);if(F.L.yard)return F.L.yard;const{Q,sl,sr,st,rim}=Y,ox=fq(sl-8*Q,Q),oy=fq(st,Q),w=Math.ceil((sr-sl+16*Q)/Q)+1,h=Math.ceil((g.H-st+8)/Q)+1,
+ yard(g){const F=FXS.B_slime,Y=F.lay2(g),e=Math.ceil(fxPad(g,Y.z)/Y.Q);if(F.L.yard&&F.L.yard.e===e)return F.L.yard;const{Q,sl,sr,st,rim}=Y,ox=fq(sl-8*Q,Q)-e*Q,oy=fq(st,Q),w0=Math.ceil((sr-sl+16*Q)/Q)+1,w=w0+2*e/* sideways the forest runs on to the window's edges */,h=Math.ceil((g.H-st+8)/Q)+1,
    cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d'),by=SMK.by,vn=SMK.vn;
   const Rw=y=>Math.floor((y-oy)/Q),Cc=x=>Math.floor((x-ox)/Q),rr=Rw(rim),jl=Cc(g.L),jr=Cc(g.R),bt=Rw(g.bot);
   const px=(i,j,col)=>{c.fillStyle=col;c.fillRect(i,j,1,1);},row=(i0,i1,j,col)=>{if(i1>i0){c.fillStyle=col;c.fillRect(i0,j,i1-i0,1);}};
   /* sky: deep green-black, lighter toward the misty treeline, dithered between bands */
   const SK=['#04080a','#071010','#0b1814','#102018','#16291d','#1d3322'];
   for(let j=0;j<h;j++){const u=cl((j-4)/(rr-6),0,1)*(SK.length-1),k=Math.floor(u),f=u-k;for(let i=0;i<w;i++)px(i,j,SK[Math.min(SK.length-1,k+(by(i,j)<f?1:0))]);}
-  for(let k=0;k<40;k++){const i=Math.floor(hs(k,3)*w),j=Math.floor(8+hs(k,5)*(rr-30));px(i,j,hs(k,7)>.7?'#c8d8b0':'#5a6a50');}
+  for(let k=0;k<40*w/w0;k++){const i=Math.floor(hs(k,3)*w),j=Math.floor(8+hs(k,5)*(rr-30));px(i,j,hs(k,7)>.7?'#c8d8b0':'#5a6a50');}
   /* a sickly yellow-green moon with a dithered halo */
-  const mx=Math.round(w*.27),my=rr-40,mr=6;
+  const mx=e+Math.round(w0*.27),my=rr-40,mr=6;
   for(let j=-16;j<=16;j++)for(let i=-16;i<=16;i++){const d=Math.hypot(i,j);if(d<=mr){const sh=(i+j*.6)>3.5,cr=vn(i*.6+mx,j*.6)>.68;px(mx+i,my+j,sh?'#b4c07a':cr?'#c8d08c':'#e2eaae');}
    else if(d<mr+3&&by(mx+i,my+j)<.55*(1-(d-mr)/3))px(mx+i,my+j,'#3e4c30');else if(d<15&&by(mx+i,my+j)<.18*(1-(d-mr)/9))px(mx+i,my+j,'#2c3a26');}
   /* far pines on a ridge, mist, nearer pines darker */
@@ -407,7 +407,7 @@ FXS.B_slime={
   const tr=Math.min(w-3,jr+8);for(let j=0;j<h;j++)for(let i=tr-3;i<tr+5;i++){const u=(i-tr+3)/8;px(i,j,u<.25?'#2a1c14':u<.6?'#20160f':'#140d08');}
   F.L.mush=[[tl+4,bt+1,1],[tl+7,bt+2,0],[jl-2,bt+1,0],[tr-4,bt+1,1],[tr-7,bt+2,0],[jr+3,bt+1,0],[tl+5,rr-2,0]];
   for(const[i,j,big]of F.L.mush){const r=big?2:1;row(i,i+1,j,'#cfd8c0');row(i,i+1,j-1,'#cfd8c0');for(let q=-r;q<=r;q++)row(i-r-1+Math.abs(q),i+r+2-Math.abs(q),j-2-(r-Math.abs(q)),'#5ad0b0');px(i-r+1,j-3,'#bff8e8');}
-  return F.L.yard={cv,ox,oy,w,h};},
+  return F.L.yard={cv,ox,oy,w,h,e};},
  bg0(c,g,s,t){if(!s.l)return;const F=FXS.B_slime,Y=F.lay2(g),{Q}=Y,yd=F.yard(g),a=s.age;c.save();c.globalAlpha=s.p;c.imageSmoothingEnabled=false;
   c.drawImage(yd.cv,yd.ox,yd.oy,yd.w*Q,yd.h*Q);
   const cell=(x,y,col)=>{c.fillStyle=col;c.fillRect(fq(x,Q),fq(y,Q),Q,Q);};
