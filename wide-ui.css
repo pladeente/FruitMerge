@@ -163,3 +163,5 @@
 #app.wd #toast,#app.wu #toast{zoom:.72;left:50%;right:auto;width:300px;margin-left:-150px}
 .wti{zoom:calc(var(--tz,1)*.8)!important}
 .wunt{line-height:calc(var(--u)*11.5)}
+/* the boss card in a jar */
+.wubo .wur p{margin:0 0 calc(var(--u)*5);font-size:inherit;line-height:inherit}.wubo .wur p>i{color:#c9a6ff}
