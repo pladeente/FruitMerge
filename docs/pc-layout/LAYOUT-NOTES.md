@@ -9,7 +9,7 @@ There are four layouts. Three are in this folder and they are **separate**: do n
 |---|---|---|---|---|
 | **1. PC** | Desktop and laptop windows at least 426 x 256 cells | Mouse and keyboard | `pc/` | Approved by Dee, 23 Dec |
 | **2. Steam Deck and consoles** | Steam Deck, and the same layout for Xbox, PlayStation and Switch (Dee, 24 Dec) | Controller | `deck-and-consoles/` | Deck jar picture approved by Dee, 23 Dec |
-| **3. Mobile landscape** | A phone or tablet held sideways (Dee, 24 Dec) | Touch | `mobile-landscape/` | Jar drawn 24 Dec, waiting for Dee's yes. Other screens not drawn |
+| **3. Mobile landscape** | A phone or tablet held sideways (Dee, 24 Dec) | Touch | `mobile-landscape/` | Jar, boss jar and item card approved by Dee, 24 Dec. Other screens not drawn |
 | **4. Mobile upright** | A phone held upright, and narrow windows | Touch | none, it is today's game | Do not change it |
 
 How to pick, in this order:

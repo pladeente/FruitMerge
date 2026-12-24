@@ -8,7 +8,7 @@
 
 ## Step 1. A real wide layout (the biggest win, needed for everything else)
 Used when the window is wide enough. Phones held upright keep today's layout.
-**Pictures and notes: `docs/pc-layout/LAYOUT-NOTES.md`, read its first table before building.** It has separate layouts for PC, Steam Deck (the same one for Xbox, PlayStation and Switch) and mobile landscape (the user, 24 Dec). The user approved the PC look on 23 Dec. Build it only when the user asks.
+**Pictures and notes: `docs/pc-layout/LAYOUT-NOTES.md`, read its first table before building.** It has separate layouts for PC, Steam Deck (the same one for Xbox, PlayStation and Switch) and mobile landscape (the user, 24 Dec). The user approved the PC look on 23 Dec and the mobile landscape jar on 24 Dec. Build it only when the user asks.
 - **Middle:** the jar at full height, with bosses and scenery filling the sides instead of black bars.
 - **Left panel:** charms, Orchard and bag, with their names, always in view.
 - **Right panel:** target, Mult, next fruit, drops, tools with their key on them, coins, Run info.
