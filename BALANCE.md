@@ -338,6 +338,7 @@ Same test, 60 seeds. Rules: `RULES.md` "Second pass, v1.203".
 - **Séance** needed `canM` changed: a Ghost merges there with its own size before the Ghost rule is read.
 - **Kintsugi** is undercounted: of 44 Glass in 24 jars only 5 had a fruit land on them, because the bot never aims for Glass. A player can.
 - 308 boss jars (43 bosses and none, 7 loadouts): no errors.
+- **The two nerfs on whole runs** (average bot, 50 seeds, item held from the first jar): **Abacus** at +0.2 wins 18% ±11 (6.33 depths), inside the Rare target of 15 to 25%. **Treasure Hunter** at +0.5 still wins 64% ±13 (6.98), Fusion target 25 to 40%: the Mult is not what wins, its gold is (1 in 6 drops, the magpie, two gold fruit skipping a size). Next lever: the gold itself, ask first.
 
 ## Boss placement (night of 23 to 24 Dec, v1.197, seeded)
 

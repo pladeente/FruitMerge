@@ -174,6 +174,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.203.1',d:'24 Dec 2026',t:'Golden touch',i:['Fixed: Golden Hand\'s Midas Touch form never spread its gold. The first fruit your tapped fruit touches now turns gold too.']},
  {v:'1.203',d:'24 Dec 2026',t:'Second helping',i:['Balance: Hat Trick, The Splice, Séance, Kintsugi, Triple Yolk, Old Henhouse and Zen Garden (Stonehenge too) work better than before. Their cards say how.','Balance: Abacus and Treasure Hunter give less Mult.','Fixed: a bounced shot with Hibachi now shows its ×3 Mult. It always counted, it just never said so.']},
  {v:'1.202',d:'24 Dec 2026',t:'Quieter bosses',i:['The new boss sounds from 1.199 are switched off for now. Bosses go back to the sounds they had before, until new ones are made for them.']},
  {v:'1.201',d:'24 Dec 2026',t:'Twelve stronger items',i:['Stronger, read their cards again: Chimera, The Splice, Séance, Kintsugi, Triple Yolk, Hat Trick, Mimic, Zen Garden, Old Henhouse, Citrus Blast, Briar Patch and Bloom Bomb. Big Bang gets Bloom Bomb\'s change too, and Stonehenge gets Zen Garden\'s.','A little weaker: Abacus and Treasure Hunter.']},
