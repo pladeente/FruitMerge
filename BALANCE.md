@@ -340,15 +340,15 @@ Same test, 60 seeds. Rules: `RULES.md` "Second pass, v1.203".
 - 308 boss jars (43 bosses and none, 7 loadouts): no errors.
 - **The two nerfs on whole runs** (average bot, 50 seeds, item held from the first jar): **Abacus** at +0.2 wins 18% ±11 (6.33 depths), inside the Rare target of 15 to 25%. **Treasure Hunter** at +0.5 still wins 64% ±13 (6.98), Fusion target 25 to 40%. What wins is its magpie, see the next section.
 
-### Treasure Hunter, part by part (24 Dec, average bot, held from the first jar, nothing merged)
+### Treasure Hunter, part by part (24 Dec, average bot, held from the first jar)
 
-Gold drops 1 in 6 (as shipped) 64% ±13 (50 runs), 1 in 8 62% ±10 (100), 1 in 10 49% ±10 (100). With 1 in 10 and one part off (50 runs, the same seeds won 52% with all parts): no size skip 60%, no Mult 44%, no One for Joy 54%, **no magpie visits 12%** (-1.47 ±0.45 depths). Magpie slower, gold drops at 1 in 6: every 8 drops 57% ±10, **every 9 (a plain Magpie's pace) 42% ±10** (99 runs, one lost to a script error in The Mirror's scene, fixed).
+Gold drops 1 in 6 (as shipped) 64% ±13 (50 runs), 1 in 8 62% ±10 (100), 1 in 10 49% ±10 (100). With 1 in 10 and one part off (50 runs, the same seeds won 52% with all parts): no size skip 60%, no Mult 44%, no One for Joy 54%, **no magpie visits 12%** (-1.47 ±0.45 depths). Magpie slower, gold drops at 1 in 6: every 8 drops 57% ±10, **every 9 (a plain Magpie's pace) 42% ±10** (99 runs, one lost to a script error in The Mirror's scene, fixed). **Every 9 is in the game since v1.204.**
 
 ### Orchestra, part by part (24 Dec, same bot, 50 seeds, target 40 to 50%: the user)
 
 As it is 70% ±13. Without Metronome's longer combos 68%, the full tune 62%, Crescendo's x2 60%, Drumroll's Mult 54%. **Its four charms held separately 76%**: the fusion adds nothing over its parts, the combination is what is strong.
 Two fixes tried: Drumroll +0.1 everywhere: Orchestra 68% ±13, the four charms 70% ±13, Drumroll alone 12% ±9 (42% ±14 at +0.2, same 50 seeds: -1.16 ±0.43 depths, so 0.1 is too far). Only Orchestra weaker (half of Drumroll, combos x1.5): 66% ±9 (100 runs). Neither is enough.
-Second round (100 runs each): half of Drumroll, combos x1.5, the tune at x1: 61% ±10. **The same with combos alive for 1.75 s, not 2.5: 53% ±10**, the closest to 40 to 50%. Drumroll alone at +0.15: 13% ±9 (60 runs), as weak as at 0.1, so leave it at +0.2 until the full sweep measures it on more runs.
+Second round (100 runs each): half of Drumroll, combos x1.5, the tune at x1: 61% ±10. **The same with combos alive for 1.75 s, not 2.5: 53% ±10**, the closest to 40 to 50%. In the game since v1.204. Drumroll alone at +0.15: 13% ±9 (60 runs), as weak as at 0.1, so leave it at +0.2 until the full sweep measures it on more runs.
 
 ## Boss placement (night of 23 to 24 Dec, v1.197, seeded)
 
