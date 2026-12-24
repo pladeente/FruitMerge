@@ -165,3 +165,7 @@
 .wunt{line-height:calc(var(--u)*11.5)}
 /* the boss card in a jar */
 .wubo .wur p{margin:0 0 calc(var(--u)*5);font-size:inherit;line-height:inherit}.wubo .wur p>i{color:#c9a6ff}
+#app.wuz .ovs2 .ovb{align-items:stretch}#app.wuz .ovs2 .ovb .go{min-height:42px;margin-top:0;margin-bottom:0;font-size:19px}
+/* a form's main button stays above the fold: the account fields two abreast, a shorter box in Report bug, Edit profile's Done in its header */
+#app.wuz .acf:not(.fbk){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px}#app.wuz .acf:not(.fbk)>:not(label){grid-column:1/3}#app.wuz #fbT{min-height:0;height:88px}
+#app.wuz .msg>.go[data-a="pfdone"]{position:absolute;top:12px;left:12px;margin:0;z-index:3}
