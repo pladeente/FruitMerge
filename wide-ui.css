@@ -214,3 +214,5 @@
 #app .wusw.on{outline:calc(var(--u)*2) solid #fff2d8!important;outline-offset:0;z-index:5}.wusw.on .wutg{background:#ffdf85}
 .wuswb span{display:block;line-height:1.15;white-space:nowrap}#app .wus .wuswb{flex-direction:column}
 .wusl0{background:#120a1f;box-shadow:inset 0 0 0 calc(var(--u)*1) #57447a}#app .wus .wusar{background:none}.wubb[hidden]{display:none!important}
+/* the contract on the map */
+.wupar{position:absolute;inset:0;z-index:8;pointer-events:none}.wupar .wub{pointer-events:auto}.wuct0{color:#4a2f18!important;text-align:center}.wuct0 *{color:inherit!important}.wuct1{display:flex;align-items:center;justify-content:center;color:#8a5a00!important}.wuct1 .coin{display:inline-block;width:calc(var(--u)*13);height:calc(var(--u)*13);vertical-align:calc(var(--u)*-3);margin:0 calc(var(--u)*3) 0 0}.wuct2{position:absolute;padding:calc(var(--u)*3) calc(var(--u)*5);border:calc(var(--u)*2) solid #b3262e;color:#b3262e;transform:rotate(-10deg);font-weight:400;line-height:1}
