@@ -19,9 +19,23 @@ if __name__=='__main__':
         if not sum(p,[]):continue
         w=lambda D:'%.2f/%.0f%%'%(sum(r[0] for r in f(D))/len(f(D)),100*sum(r[1] for r in f(D))/len(f(D)))
         print(nm(i).ljust(18),w(old),'->',w(new),'all %+.2f ±%.2f (%d)'%ms(sum(p,[])),*['| %+.2f ±%.2f'%ms(x)[:2] for x in p])
-    print('\n## Items against no item, all bots | simple | average | great');rows=[]
+    # item effect: depth = item + seed (each bot on its own), solved together, no item = 0. Better than pairing with no item alone: that one run's luck would sit in every row
+    fr=int((sys.argv+[6,0])[2]) if len(sys.argv)>2 else 0;rows=[] # 2nd argument: only seeds from this one on (the extra seeds, chosen before they were played)
+    E={};V=C.defaultdict(list)
+    for k in(1,2,3):
+        D={i:{s:r[0] for s,r in g(new,i,k).items() if int(s)>=fr or i=='None'} for i in ['None',*IT]};D={i:d for i,d in D.items() if d};I=dict.fromkeys(D,0.)
+        for _ in range(60):
+            S=C.defaultdict(list)
+            for i,d in D.items():
+                for s,x in d.items():S[s].append(x-I[i])
+            S={s:sum(a)/len(a) for s,a in S.items()};I={i:sum(x-S[s] for s,x in d.items())/len(d) for i,d in D.items()};z=I['None'];I={i:x-z for i,x in I.items()}
+        E[k]=I
+        for i,d in D.items():V[i]+=[(x-S[s],k) for s,x in d.items()]
+    print('\n## Items against no item, all bots | simple | average | great')
     for i in IT:
-        G=[g(new,i,k) for k in(1,2,3)];p=[pair(G[k-1],N[k]) for k in(1,2,3)];a=sum(p,[])
-        if len(a)<int((sys.argv+[6])[1]):continue
-        v=[r for x in G for r in x.values()];rows.append((ms(a),i,[ms(x) for x in p],sum(r[1] for r in v)/len(v)))
-    for (m,e,n),i,p,w in sorted(rows,reverse=True):print(f"{nm(i)[:22].ljust(22)} r{IT[i]['r']}{'F' if IT[i]['fu'] else ' '} {m:+.2f} ±{e:.2f} n{n} win {100*w:.0f}% | "+' '.join(f'{x[0]:+.1f}' for x in p))
+        p=[E[k].get(i) for k in(1,2,3)]
+        if None in p or len(V[i])<int((sys.argv+[6])[1]):continue
+        sd=[ms([x for x,q in V[i] if q==k]) for k in(1,2,3)];e=math.sqrt(sum(x[1]**2 for x in sd))/3;v=[r for k in(1,2,3) for s,r in g(new,i,k).items() if int(s)>=fr]
+        rows.append((sum(p)/3,e,i,p,[100*sum(r[1] for s,r in g(new,i,k).items() if int(s)>=fr)/max(1,sum(int(s)>=fr for s in g(new,i,k))) for k in(1,2,3)],len(v)))
+    for m,e,i,p,w,n in sorted(rows,reverse=True):print(f"{nm(i)[:22].ljust(22)} r{IT[i]['r']}{'F' if IT[i]['fu'] else ' '} {m:+.2f} ±{e:.2f} n{n} | "+' '.join(f'{x:+.1f}' for x in p)+' | wins '+' '.join(f'{x:.0f}%' for x in w))
+    json.dump({i:[m,e,p,w,n] for m,e,i,p,w,n in rows},open(B+'/night3/items.json','w'))
