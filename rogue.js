@@ -82,7 +82,7 @@ const CH={
  magpie:{n:'Magpie',r:1,c:6,d:'A pet. +0.75 Mult for every gold fruit in the jar. Every 9 drops it flies off and brings back something shiny: a fruit of size 3 or less turns gold.',add:c=>(c.gold||0)*.75,x:c=>RG.skl(c.ch,'f3')?(c.gg?3:c.gm?2:1):1},
  ash:{n:'Ashes',r:1,c:6,d:'Every fruit that is destroyed (removed without merging) scores 15 points.'},
  crit:{n:'Sweet Spot',r:2,c:8,d:'Every 5th merge of a jar gets ×5 Mult.',x:c=>c.l>=0&&c.jm>0&&c.jm%5===0?5:1},
- abacus:{n:'Abacus',r:2,c:8,d:'+0.35 Mult for every seed level you hold.',add:c=>c.sdl*.35},
+ abacus:{n:'Abacus',r:2,c:8,d:'+0.2 Mult for every seed level you hold.',add:c=>c.sdl*.2},
  crew:{n:'Full House',r:2,c:9,d:'×2 Mult while every charm slot is filled.',x:c=>c.full?2:1},
  soil:{n:'Rich Soil',r:2,c:9,o:1,rv:'Every fruit you drop is one size smaller.',d:'Every fruit you drop is one size bigger.'},
  garg:{n:'Gargoyle',r:1,c:6,d:'Rocks never count as over the line. +0.5 Mult for every rock in the jar.',add:c=>(c.rk||0)*.5},
@@ -229,7 +229,7 @@ school:{n:'Boarding School',r:1,c:6,o:1,req:R=>R.ch.filter(c=>PLK[c.id]).length>
  /* v1.149 the double-variant fusions (the user's, 8 Dec): each keeps both halves' variants and adds a double, a fruit that is one variant, then the other */
  hglass:{n:'Haunted Glasshouse',r:3,c:12,o:1,fu:['haunt','ggraft'],rv:'About 1 in 4 fruit is a rock.',d:'1 in 9 fruit is a Ghost, 1 in 8 is Glass and 1 in 12 is a Wraithglass: it sinks like a Ghost, then turns to Glass when it turns solid.'},
  pufv:{n:'Puffball Vine',r:3,c:12,o:1,fu:['bvine','podt'],rv:'1 in 5 fruit is a rock.',d:'1 in 10 fruit is a Balloon, 1 in 10 is a Seedpod and 1 in 12 is a Puffball: it floats up like a Balloon, then pops into a Seedpod. It drops a Cherry when it merges, popped or not.'},
- hhen:{n:'Old Henhouse',r:3,c:12,o:1,fu:['lateh','tstem'],rv:'1 in 5 fruit is a rock.',d:'1 in 8 fruit is Overripe, 1 in 12 is a Double Yolk and 1 in 12 is a Rotten Egg: it grows by itself like an Overripe fruit, then turns into a Double Yolk. Both pull in 2 fruit when they merge, one after the other.'},
+ hhen:{n:'Old Henhouse',r:3,c:12,o:1,fu:['lateh','tstem'],rv:'1 in 5 fruit is a rock.',d:'1 in 8 fruit is Overripe, 1 in 12 is a Double Yolk and 1 in 12 is a Rotten Egg: it grows by itself like an Overripe fruit, then turns into a Double Yolk. After a Double Yolk merge, the new fruit keeps pulling in fruit of its size and merging, until none are left.'},
  lthick:{n:'Lizard Thicket',r:3,c:12,o:1,fu:['bhedge','cplum'],rv:'1 in 5 fruit is a rock.',d:'1 in 9 fruit is a Chameleon, 1 in 10 is Thorny and 1 in 12 is a Bramble Lizard: it pops the first fruit it touches like a Thorny fruit, then stays a Chameleon.'},
 tstem:{n:'Twin Stem',r:1,c:6,o:1,rv:'1 in 12 fruit is a rock.',d:'1 in 12 fruit is a Double Yolk: when it merges, the new fruit pulls in the nearest fruit of its size in the jar and merges again.'},
 wisp:{n:"Will-o'-Wisp",r:0,c:4,o:1,rv:'1 in 14 fruit is a rock.',d:'1 in 14 fruit is a Ghost (it sinks through other sizes until it meets its own).'},
@@ -275,7 +275,7 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  echo:{n:'Echo',r:1,c:6,d:'Every 5th merge in a jar scores twice.'}, /* v1.131 step 4: new verbs (retrigger, looser merges, growth on the fruit, destroy to grow, a different score, self-destruct), all in the engine or RG */
  dtake:{n:'Double Take',r:1,c:6,d:'A merge that makes the same fruit size as the merge before it scores twice.'},
  close:{n:'Close Enough',r:2,c:8,d:'A fruit you drop can merge with a fruit one size bigger or smaller on its first touch, making one size above the bigger one.'},
- htrick:{n:'Hat Trick',r:2,c:8,d:'When two fruit merge, a third of their size close by jumps in, and they make one fruit two sizes up.'},
+ htrick:{n:'Hat Trick',r:2,c:8,d:'When two fruit merge, a third of their size close by jumps in and they merge twice: one size up, then one more. Both merges score.'},
  ripe:{n:'Ripening',r:0,c:4,d:'Every fruit gains +2 points each drop it stays in the jar (up to +30). A merge scores the points of both fruit.'},
  fertile:{n:'Fertile Ground',r:1,c:6,d:'A fruit resting on the jar floor for 5 drops grows one size (once each, up to size 9).'},
  gobble:{n:'Gobbler',r:2,c:8,d:'When you sell another charm, Gobbler eats it: no coins, but +0.25 Mult for every coin it was worth.',add:c=>c.ch.v||0,live:1},
@@ -293,17 +293,17 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  /* v1.148 variant payoffs, each opened by a Variety award: Specimen Board (+Mult per variant kind this jar, c.vn), Chimera (a merge with a variant makes a variant) */
  spec:{n:'Specimen Board',r:0,c:4,d:'+0.5 Mult for each different fruit variant dropped in this jar.',add:c=>(c.vn||0)*.5},
  chim:{n:'Chimera',r:4,c:15,d:'Fruit variants can also merge with a fruit one size bigger or smaller. When a fruit variant merges, the fruit it makes is a variant too: one your Orchard makes.'},
- splice:{n:'The Splice',r:4,c:15,d:'Every fruit variant comes as a double: a Ghost or Glass as a Wraithglass, a Balloon or Seedpod as a Puffball, Overripe or a Double Yolk as a Rotten Egg, a Chameleon or Thorny as a Bramble Lizard. Doubles from your Orchard come twice as often.'} /* v1.149 */,
+ splice:{n:'The Splice',r:4,c:15,d:'Every fruit variant comes as a double: a Ghost or Glass as a Wraithglass, a Balloon or Seedpod as a Puffball, Overripe or a Double Yolk as a Rotten Egg, a Chameleon or Thorny as a Bramble Lizard. The variant it was comes first, then the other. Doubles from your Orchard come twice as often.'} /* v1.149 */,
  /* v1.148 variant bends, batch 1: each needs a source of its variant (or Mutagen) and is opened by tier 2 of that variant's award ladder */
- seance:{n:'Séance',r:2,c:8,req:['haunt','wisp','mutag'],d:'A Ghost that sinks to the floor without meeting its size rises to the nearest fruit of its size and merges with it into a fruit two sizes up.'},
+ seance:{n:'Séance',r:2,c:8,req:['haunt','wisp','mutag'],d:'Every Ghost sinks to the floor, past its own size too. Then it rises to the nearest fruit of its size and merges with it into a fruit two sizes up.'},
  popper:{n:'Party Popper',r:1,c:6,req:['bvine','dfield','mutag'],d:'When a Balloon pops, every fruit touching it grows one size.'},
- kintsugi:{n:'Kintsugi',r:2,c:8,req:['ggraft','sglass','mutag'],d:'When Glass shatters, its two halves turn gold and join back into one gold fruit. That counts as a merge.'},
+ kintsugi:{n:'Kintsugi',r:2,c:8,req:['ggraft','sglass','mutag'],d:'Glass shatters under any fruit that lands on it. Its two halves turn gold and join back into one gold fruit. That counts as a merge.'},
  compote:{n:'Compote',r:1,c:6,req:['lateh','ftrap','mutag','monst'],d:'An Overripe fruit that grows by itself scores as a merge and keeps your combo going.'},
  /* v1.148 variant bends, batch 2 */
  mimic:{n:'Mimic',r:2,c:8,req:['cplum','krose','mutag'],d:'When a Chameleon lands, it copies the biggest fruit it touches, whatever the size, and merges with it.'},
  briar:{n:'Briar Patch',r:1,c:6,req:['bhedge','holly','mutag'],d:'Thorny fruit pop up to 3 fruit instead of 1, one at a time. Each one popped counts as a merge.'},
  pea:{n:'Pea Shooter',r:1,c:6,req:['podt','sunf','mutag'],d:'The Cherry from a Seedpod is fired at the nearest Cherry in the jar.'},
- tyolk:{n:'Triple Yolk',r:2,c:8,req:['tstem','squash','mutag'],d:'After a Double Yolk merge, the new fruit keeps pulling in fruit of its size and merging, until none are left.'},
+ tyolk:{n:'Triple Yolk',r:2,c:8,req:['tstem','squash','mutag'],d:'After a Double Yolk merge, the new fruit keeps pulling in fruit of its size and merging. When none are left, it takes fruit one size smaller.'},
  /* v1.148 Hybrid Vigour: one charm that levels up in its slot (lvp), each level a rarity higher; it raises the variant ceiling (RG.vcap) */
  hvig:{n:'Hybrid Vigour',r:0,c:4,req:['!hvig2','!hvig3','!hvig4'],d:'Each fruit variant can be up to 40% of your drops, not 30%.'},
  hvig2:{n:'Hybrid Vigour II',r:1,c:6,req:'hvig',lvp:'hvig',d:'Takes the place of Hybrid Vigour. Each fruit variant can be up to 55% of your drops.'},
@@ -356,7 +356,7 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  slotm:{n:'Slot Machine',r:3,c:12,fu:['scratch','snake','tjar'],kp:1,d:'Does everything Scratch Card, Snake Eyes and Tip Jar do. Also, every 7th merge in a jar spins three reels: two of a kind pays 2 coins, three of a kind pays 7 coins and scores that merge ×7.',x:c=>CH.snake.x(c)}, /* v1.175 triple fusion: engine smN */
  picnic:{n:'Picnic',r:3,c:12,fu:['honey','crumbs','fshow'],kp:1,d:'Does everything Honey Pot, Crumbs and Floor Show do. Also, every merge adds +3 points to every merge after it in the jar, and merges touching the floor get ×2 Mult.',chip:c=>CH.honey.chip(c)+CH.crumbs.chip(c)+CH.fshow.chip(c)+(c.l>=0?3*(c.jm||0):0),x:c=>c.floor?2:1}, /* v1.175 triple fusion */
  orchs:{n:'Orchestra',r:3,c:12,fu:['metro','droll','cresc','echo'],kp:1,d:'Does everything Metronome, Drumroll, Crescendo and Echo do. Also, each merge in a combo plays the next note of a tune. A combo of 8 merges plays the whole tune and scores all 8 merges again at ×2.',add:c=>CH.droll.add(c),x:c=>CH.cresc.x(c)}, /* v1.175 the first quad fusion: engine orL */
- hunter:{n:'Treasure Hunter',r:3,c:12,fu:['prosp','magpie'],d:'1 in 6 fruit you drop is gold. +1 Mult for every gold fruit in the jar. Its magpie turns a fruit of size 3 or less gold every 6 drops.',add:c=>c.gold||0,x:c=>RG.skl(c.ch,'f3')?(c.gg?3:c.gm?2:1):1},
+ hunter:{n:'Treasure Hunter',r:3,c:12,fu:['prosp','magpie'],d:'1 in 6 fruit you drop is gold. +0.5 Mult for every gold fruit in the jar. Its magpie turns a fruit of size 3 or less gold every 6 drops.',add:c=>.5*(c.gold||0),x:c=>RG.skl(c.ch,'f3')?(c.gg?3:c.gm?2:1):1},
  still:{n:'Still Water',r:3,c:12,fu:['low','tidy'],d:'Merges in the bottom third of the jar get ×2.5 Mult. ×2 more while the jar holds 8 fruit or fewer. Fruit in the bottom third do not roll.',x:c=>(c.low?2.5:1)*(c.n<=8&&!c.idle?2:1)},
  ivy:{n:'Climbing Ivy',r:3,c:12,fu:['wall','wire'],d:'Merges touching a wall score +30 points and get ×1.5 Mult. ×3 Mult while the pile reaches the gold line near the top of the jar. Fruit touching a wall never count as over the line.',chip:c=>c.wall?10+20*RG.cq(c.ch,'wall'):0,x:c=>(c.wall?1.5:1)*(c.high?3:1)},
  /* rv = what it does while The Sour Graft has it working backwards (v1.37) */
@@ -388,7 +388,7 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  marm:{n:'Marmalade',r:3,c:12,fu:['zest','citrus'],d:'Lemons (4) drop twice as often. A Lemon and an Orange merge into an Apple. +0.5 Mult for every Citrus merge this jar.',add:c=>(c.fm&&c.fm.ci||0)*.5},
  jam:{n:'Jam',r:3,c:12,fu:['picker','berry'],d:'Strawberries (2) and Grapes (3) drop twice as often. Berry merges score +25 points and get ×1.5 Mult. A Strawberry and a Grape that touch merge into a Lemon (4).',chip:c=>(c.fa==='be'||c.wf)?25:0,x:c=>(c.fa==='be'||c.wf)?1.5:1},
  mill:{n:'Cider Mill',r:3,c:12,fu:['cider','hothouse'],d:'1 in 12 fruit you drop is an Apple (6). Pome merges get ×4 Mult. An Apple or Pear that lands on a Cherry or Strawberry crushes it: it scores its points and counts as destroyed.',x:c=>(c.fa==='po'||c.wf)?4:1},
- zen:{n:'Zen Garden',r:3,c:12,fu:['garg','rgard'],d:'Every 6th fruit is a rock. Rocks never count as over the line. Two rocks that touch join into a boulder, which counts as 3 rocks. Starts at ×1 Mult, +0.25 for every rock in the jar.',x:c=>1+.25*(c.rk||0)},
+ zen:{n:'Zen Garden',r:3,c:12,fu:['garg','rgard'],d:'Every 6th fruit is a rock. Rocks never count as over the line. Two rocks that touch join into a boulder, which counts as 3 rocks. A boulder swallows every rock it touches: a size up, and 3 more rocks. Starts at ×1 Mult, +0.25 for every rock in the jar.',x:c=>1+.25*(c.rk||0)},
  alpha:{n:'Alpha',r:3,c:12,fu:['pack','collar'],d:'Starts at ×1 Mult, +0.35 for every pet you hold. Your pets gain levels three times as fast. Once a drop, when a pet eats, pollinates or steals, the next pet you hold comes too.',x:c=>1+.35*(c.npt||0)},
  feast:{n:'Feast',r:3,c:12,fu:['wfed','dbag'],d:'+0.15 Mult for every fruit your pets have eaten this jar. Once they have eaten 3, ×2.5 Mult for the rest of the jar.',add:c=>(c.ml||0)*.15,x:c=>(c.ml||0)>=3?2.5:1},
  hcomb:{n:'Honeycomb',r:3,c:12,fu:['pcount','xpol'],d:'+0.6 Mult for every pollinated fruit in the jar. The first 2 pollinated merges of each jar give the seed of the size they make +1 level. A pollinated merge leaves the new fruit pollinated (once).',add:c=>(c.pn||0)*.6},

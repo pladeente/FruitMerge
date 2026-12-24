@@ -320,20 +320,24 @@ Depths cleared, wins in brackets. The difference is paired by seed, with its 95%
 - **Séance and Kintsugi almost never fire** (once in 6 to 8 jars): a Ghost nearly always meets its size on the way down, and Glass only shatters under a bigger falling fruit.
 - **Citrus Blast is strong.** It read 0.00 in whole runs because it brings no Boom fruit of its own and the run started without any.
 
-### Second pass, proposed 24 Dec (waiting on the user's go, nothing built)
+### Second pass, built 24 Dec, v1.203 (the user's go)
 
-| Item | Change |
-|---|---|
-| Hat Trick | The merge happens twice: the three make the size between first, then the next one up. Both score and both count as merges |
-| The Splice | A double plays the variant it was first, then the other. A Chameleon stays a Chameleon until it merges, its thorn comes after |
-| Séance | Every Ghost sinks to the floor, past its own size too, then pulls the nearest fruit of its size: two sizes up. From 1 in 6 jars to every Ghost |
-| Kintsugi | Glass shatters under any fruit that lands on it, not only a bigger one |
-| Triple Yolk | When no fruit of its size is left, it takes the nearest one a size smaller, so the chain goes on |
-| Old Henhouse | Pulls until none of its size are left (Triple Yolk's rule today), not twice |
-| Zen Garden | A boulder swallows every rock it touches: a size up and 3 more rocks counted each time |
-| Mimic, Citrus Blast | Leave them: both work |
-| Abacus | +0.2 Mult a seed level (now 0.35). A guess from two points: about 20 to 25% wins |
-| Treasure Hunter | +0.5 Mult a gold fruit (now 1). 1.5 to 1 only took off 3 points, so the gold itself may be the strength: test before trusting it |
+Same test, 60 seeds. Rules: `RULES.md` "Second pass, v1.203".
+
+| Item | v1.201 against without | v1.203 against without | Fires a jar |
+|---|---|---|---|
+| Hat Trick (merges twice, both score) | -17 ±8 | **+9 ±9** | 1.8 |
+| The Splice (its own variant first; Ghost, Chameleon) | -70 ±18 | +5 ±16 | every variant |
+| Séance (every Ghost sinks and calls) | +1 ±5 | **+11 ±8** | 1.5 (was 0.17) |
+| Kintsugi (shatters under any landing) | +2 ±3 | +4 ±4 | 0.18 (was 0.13) |
+| Triple Yolk (then one size smaller) | +3 ±5 | +7 ±8 | 1.5 extra pulls |
+| Old Henhouse (pulls until none are left) | +13 ±9 | +13 ±9 | 1.6 extra pulls |
+| Zen Garden (a boulder swallows rocks) | +15 ±13 | +18 ±14 | 1.4 joins |
+
+- **The Splice** no longer costs points, but the double is worth little on top: only Thorny gains clearly (about +60, it becomes a Chameleon). A thorn after a Chameleon's merge, as first built, still cost 44: it broke the Chameleon chain. Now it pops at once, only smaller fruit.
+- **Séance** needed `canM` changed: a Ghost merges there with its own size before the Ghost rule is read.
+- **Kintsugi** is undercounted: of 44 Glass in 24 jars only 5 had a fruit land on them, because the bot never aims for Glass. A player can.
+- 308 boss jars (43 bosses and none, 7 loadouts): no errors.
 
 ## Boss placement (night of 23 to 24 Dec, v1.197, seeded)
 
