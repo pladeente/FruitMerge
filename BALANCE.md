@@ -348,6 +348,7 @@ Gold drops 1 in 6 (as shipped) 64% ±13 (50 runs), 1 in 8 62% ±10 (100), 1 in 1
 
 As it is 70% ±13. Without Metronome's longer combos 68%, the full tune 62%, Crescendo's x2 60%, Drumroll's Mult 54%. **Its four charms held separately 76%**: the fusion adds nothing over its parts, the combination is what is strong.
 Two fixes tried: Drumroll +0.1 everywhere: Orchestra 68% ±13, the four charms 70% ±13, Drumroll alone 12% ±9 (42% ±14 at +0.2, same 50 seeds: -1.16 ±0.43 depths, so 0.1 is too far). Only Orchestra weaker (half of Drumroll, combos x1.5): 66% ±9 (100 runs). Neither is enough.
+Second round (100 runs each): half of Drumroll, combos x1.5, the tune at x1: 61% ±10. **The same with combos alive for 1.75 s, not 2.5: 53% ±10**, the closest to 40 to 50%. Drumroll alone at +0.15: 13% ±9 (60 runs), as weak as at 0.1, so leave it at +0.2 until the full sweep measures it on more runs.
 
 ## Boss placement (night of 23 to 24 Dec, v1.197, seeded)
 
