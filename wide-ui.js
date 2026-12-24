@@ -199,3 +199,23 @@ function wuCrate(m,C){const hd=m.querySelector('.crhd'),img=hd.querySelector('im
  const by=H-8-32,b1=nar?104:120,F=(a,b)=>LFT?x+w-(a-x)-b:a;wuBt('data-a="rleave"',lv,F(x,b1),by,b1,32,'#5b3f8c',nar?11:12);const rw=66;wuBt('data-a="rinfo"','Run Info',F(x+w-rw,rw),by,rw,32,'#f4bb4a',11);if(!nar)wuTx('Tap an item on the side to see what you hold.',x+(LFT?rw+10+(w-rw-b1-20):b1+10),by+19,wuZ('Tap an item on the side to see what you hold.',9.5,w-rw-b1-20),{col:WMU,ol:1,al:LFT?'r':'l'});
  return wuEnd();}
 wuWrap('rgCrate',()=>rgCrate());
+/* ==== 6. the skill tree ==== */
+function wuPet(m,i){const t=q=>(e=>e?e.textContent.trim():'')(m.querySelector(q)),k=m.querySelector('.psc').dataset.k,lk=m.querySelector('.psc').dataset.lk,T=PTR[k],[lv,xp='',mx]=t('.mode').split(' · '),pts=t('.ptp b'),nd=[...m.querySelectorAll('.pnd')].map(b=>({n:b.dataset.n,h:b.querySelector('.px').outerHTML,t:b.querySelector('small').textContent,c:b.className})),sel=G.pnS&&G.pnS[0]===i?G.pnS[1]:null,dt=m.querySelector('.ptd'),tg=dt.querySelector('.tg:last-child'),fv=[...dt.querySelectorAll('.pfv button')].map(b=>[b.outerHTML.match(/data-\w+="[^"]*"/g).join(' ')+` aria-label="${b.getAttribute('aria-label')}"`,b.innerHTML,b.className]);
+ const g=wuBeg({c:'wupe',bk:'sky',dim:.5,full:1}),{W,H,sf,nar}=g,h=H-14,y=6,s=Math.min(1,Math.floor(((nar?130:W-2*sf-330)/192)*WU*g.D)/(WU*g.D)),pw=Math.round(192*s),ph=Math.round(144*s),lw=pw+14,x=wuFl(sf,lw);
+ wuPn(x,y,lw,h);wuTx(T.n,x+lw/2,y+20,wuZ(T.n,nar?16:19,lw-12),{col:'#f4bb4a',al:'c'});let Y=y+27;wuBx(x+6,Y-1,pw+2,ph+2,'#1a1028');wuA(`<canvas class="psc wuq wupc" data-k="${k}" data-lk="${lk}" style="${wuPos(x+7,Y,pw,ph)}background:#fff3e2"></canvas>`);Y+=ph+(nar?12:9);
+ const q=/(\d+)\/(\d+)/.exec(xp),f=q?Math.min(1,q[1]/q[2]):1;wuTx(lv,x+9,Y+7,12);wuTx(mx?mx[0].toUpperCase()+mx.slice(1):xp.replace('/',' / '),x+lw-9,Y+7,10,{col:WMU,al:'r'});wuBx(x+8,Y+11,lw-16,9,'#0d0716');wuBx(x+9,Y+12,Math.round((lw-18)*f),7,'#7bc950');wuBx(x+9,Y+12,Math.round((lw-18)*f),1,'#aee886');Y+=25;
+ {const a=y+h-Y-6,hh=Math.max(20,Math.min(34,a));wuWl(x+7,Y,lw-14,hh);wuTx('Ability points',x+15,Y+hh/2+4,nar?10:12);wuTx(pts,x+lw-15,Y+hh/2+6,18,{col:WGO,al:'r'});}
+ const w=W-2*sf-lw-5,X=LFT?sf:sf+lw+5,F=(a,b)=>LFT?X+w-(a-X)-b:a;wuPn(X,y,w,h);wuBt('data-a="rback" aria-label="Back"',wuAr('l'),F(X+w-46,40),y+5,40,30,'#5b3f8c');wuTx('Skill tree',LFT?X+w-10:X+10,y+22,13,{al:LFT?'r':'l'});
+ const cw=Math.floor((w-14)/3),rh=nar?34:36,ty=y+38,mxn=Math.max(...T.br.map(b=>b.nd.length)),vh=3*rh+(mxn>3?8:1),CC=k==='sling'?['#35c2b4','#b388eb','#c9a06a']:k==='stopw'?['#4cc9f0','#ffd43b','#c9c3d4']:['#fb8500','#7bc950','#ff7fb0'],DK=['#5a3510','#2c4a22','#5a2340'];
+ T.br.forEach((b,c)=>wuTx(b.n,X+7+c*cw+cw/2,ty+9,wuZ(b.n,11.5,cw-6),{col:CC[c],al:'c'}));
+ wuA(`<div class="wutr${mxn>3?' wusc':''}" style="${wuPos(X+7,ty+12,w-10,vh)}">`);T.br.forEach((b,c)=>b.nd.forEach((n,j)=>{const N=nd.find(e=>e.n===b.id+(j+1)),own=/ own/.test(N.c),ok=/ ok/.test(N.c),a=c*cw,Q=2+j*rh;if(j)wuBx(a+cw/2-1,Q-rh+32,3,rh-32,own?CC[c]:'#57447a');
+  const dk=mxn>3?'#3a2a56':DK[c],bg=wdImg(['nd',cw,own,ok,CC[c],dk].join(),cw-4,32,q=>{wdBx(q,0,0,cw-4,32,WPC.k,1);wdBx(q,1,1,cw-6,30,own?CC[c]:ok?WPC.br:'#57447a',0);q.fillStyle=own?dk:'#2a1b40';q.fillRect(2,2,cw-8,28);}),wd=n.n.split(' '),z=Math.min(...wd.map(e=>wuZ(e,9.5,cw-41)));
+  wuA(`<button class="wun${own||ok?'':' lk'}" data-a="rpn" data-i="${i}" data-n="${N.n}" style="${wuPos(a+2,Q,cw-4,32)}background-image:${bg}">${N.h}<span style="font-size:${wuPx(z)}">${n.n}</span>${sel===N.n?`<u class="wurg" style="left:${wuPx(-1)};right:${wuPx(-1)};top:${wuPx(-1)};bottom:${wuPx(-1)};width:auto"></u>`:''}</button>`);}));wuA('</div>');
+ const dy=ty+14+vh,dh=y+h-dy-6;wuPn(X+6,dy,w-12,dh,{fill:'#241636',ring:WPC.cy,sh:0});const ln=dt.querySelector('[data-a="rpl"]');
+ if(sel){const b=T.br.find(e=>e.id===sel[0]),n=b.nd[+sel.slice(1)-1],bw=ln?nar?66:88:0,e=wuTx(n.n,(LFT&&bw?X+bw+18:X+14),dy+15,12.5,{col:'#f4bb4a'});let cx=wuCh(b.n+' '+sel.slice(1),e+6,dy+6.5);const st=ln?'':tg?tg.textContent:'';
+  const l=LFT&&bw?X+bw+18:X+14,tw=w-(bw?bw+32:28),fh=fv.length?33:0;wuR(n.d+(st?` <span style="color:${st==='Learned.'?'#aee886':WMU}">${st}</span>`:''),l,dy+19,tw,dh-23-fh,9.5);
+  if(ln)wuBt(`data-a="rpl" data-i="${i}" data-n="${sel}"`,'Learn',F(X+w-12-bw,bw),Math.round(dy+dh/2-16),bw,32,'#f4bb4a',14);
+  if(fh){const n=fv.length,p=Math.min(36,Math.floor((w-24)/n));fv.forEach(([at,h,c],j)=>wuBt(at,h,X+12+j*p,dy+dh-34,p-2,31,c==='on'?'#35c2b4':'#5b3f8c',10,'wupf'));}}
+ else wuR(dt.textContent.trim(),X+14,dy+8,w-28,dh-14,10,{col:WMU});
+ const r=wuEnd();setTimeout(petGo,0);return r;}
+wuWrap('rgPet',i=>rgPet(i,1));
