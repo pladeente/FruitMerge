@@ -163,3 +163,7 @@
 #app.wd #toast,#app.wu #toast{zoom:.72;left:50%;right:auto;width:300px;margin-left:-150px}
 .wti{zoom:calc(var(--tz,1)*.8)!important}
 .wunt{line-height:calc(var(--u)*11.5)}
+/* the shop's card of the chosen item (wuShCard) */
+.wushc{position:absolute;z-index:6;box-sizing:border-box;padding:calc(var(--u)*6) calc(var(--u)*7) calc(var(--u)*7);background-repeat:no-repeat;image-rendering:pixelated;pointer-events:auto;font:400 calc(var(--u)*10)/calc(var(--u)*11.5) var(--body);color:#fff2d8;text-align:left}
+.wushc .wuh{position:static;display:block;line-height:calc(var(--u)*13);white-space:normal}.wushc .wuh b{font-weight:400;margin-right:calc(var(--u)*4)}.wushc>p{margin:calc(var(--u)*3) 0 0}.wushb{display:flex;gap:calc(var(--u)*3);margin-top:calc(var(--u)*6)}
+.wushc>p b,.wushc>p strong,.wushc>p i{font-weight:400;font-style:normal;color:#f4bb4a}.wushc.wusc{overflow-y:auto;touch-action:pan-y;scrollbar-width:thin}
