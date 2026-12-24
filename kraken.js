@@ -333,7 +333,27 @@ FXS.B_kraken={
   /* kelp in the side strips: a stalk with blades and floats, swaying on slow sines */
   for(const sd of[-1,1])for(let k=0;k<2;k++){const bx=sd<0?5+k*8:w-7-k*8,b0=Math.round((g.bot-yd.oy)/Q)+4,n=k?74:56,C2=k?['#3f8a4e','#2a6a3e','#184a30']:['#2f7044','#205636','#123c28'];for(let j=0;j<n;j++){const sx=Math.round(Math.sin(t*.8+j*.09+k*2+sd)*j*.05),y=b0-j;x.fillStyle=C2[1];x.fillRect(bx+sx,y,1,1);x.fillStyle=C2[2];x.fillRect(bx+sx+1,y,1,1);
     if(j%7===3&&j<n-4){const z=(j/7|0)%2?1:-1,b1=bx+sx+(z>0?2:-1);x.fillStyle=C2[0];x.fillRect(b1,y,1,1);for(let q=1;q<5;q++){x.fillStyle=C2[q<3?0:1];x.fillRect(b1+z*q,y-q,1,1);x.fillStyle=C2[2];x.fillRect(b1+z*q,y-q+1,1,1);}}}}
-  c.drawImage(yd.lv,yd.ox,yd.oy,yd.w,yd.h);c.restore();},
+  c.drawImage(yd.lv,yd.ox,yd.oy,yd.w,yd.h);fxSide(c,g,'kraken',Y.k,Q,yd.ox,yd.ox+yd.w,yd.oy,yd.ch,Y.z,F.side(R,Math.round((g.bot-yd.oy)/Q)));c.restore();},
+ /* landscape: the trench goes on. The wall beside the jar is a pillar of rock; past it more open water, a kelp forest, a second pillar further off with lit vents, and far rock in the murk */
+ side(R,B){return(P,sd,n,h)=>{const WL=['#2a5a62','#17383f','#0e252b','#081519'],s0=sd>0?40:0,H=(a,b)=>hs(a+(sd>0?313:0),b);
+  /* far rock, flat, two planes */
+  for(const[y0,am,col,f]of[[R-34,16,'#0c3038',.06],[R-8,12,'#0a262d',.1]])for(let d=0;d<n;d++){const t=y0-Math.round(am*Math.sin(d*f+sd)+am*.5*Math.sin(d*f*2.7+2));for(let j=t;j<h;j++)if(j>t+1||(d+j)%2)P(d,j,col);}
+  /* shafts of light between the pillars */
+  for(let r=0;r*34<n;r++)for(let j=0;j<R;j++){const u=j/R,x=30+r*34+(sd>0?j*.34:-j*.34)+H(r,2)*10,w=(4+H(r,3)*5)*(.6+u*.6);for(let i=Math.floor(x-w);i<=x+w;i++){const k=(1-Math.abs(i-x)/w)*1.4*(1-u*.8);if(k>.6||k>.25&&(i+j)%2===0)P(i,j,u<.25?'#1f7482':u<.5?'#175f6e':'#114c5a');}}
+  /* the kelp forest: stalks from the seabed with floats and paired blades */
+  for(let k=0;k<n/7;k++){const x=20+k*7+H(k,5)*5,nn=70+Math.floor(H(k,6)*80),C=k%3?['#2f7044','#205636','#123c28']:['#1c5040','#143c30','#0c2a24'];for(let j=0;j<nn;j++){const X=x+Math.sin(j*.07+k*1.7)*(2+j*.02),y=B+4-j;P(X,y,C[1]);P(X+1,y,C[2]);if(j%8===3&&j<nn-3){const z=(j>>3)%2?1:-1;P(X+z*2,y,'#6a9a4a');for(let q=1;q<7;q++){P(X+z*(q+1),y-Math.round(q*.8),C[0]);P(X+z*(q+1),y-Math.round(q*.8)+1,C[2]);}}}}
+  /* a pillar: ledges every 13 rows with a lit lip, noise in four shades, its foot flaring into the seabed */
+  const pil=(c0,w0,m)=>{for(let j=0;j<h;j++){const lg=(j+s0+m*5)%13,fl=j>B-26?Math.pow((j-B+26)/26,2)*9:0,wv=5*Math.sin((j+s0)*.11+m)+3*Math.sin((j+s0)*.37+m),a=m?Math.round(c0-w0-wv-(lg<5?3-lg*.6:0)-fl):0,b=Math.round(c0+w0+wv*.8+(lg<5?3-lg*.6:0)+fl);
+    for(let d=a;d<=b;d++){const e=Math.min(m?d-a:99,b-d);let q=e<=0?1:e<=3?((d*3+j)%5===0?1:2):2+(vn2(d*.14+m*9,j*.18)>.55?1:0);if(lg===0&&e<9&&H(d>>1,j)>.25)q=e<3?0:1;else if(lg===0&&H(d>>2,j)>.45)q=1;else if(lg===1&&e>8)q=3;P(d,j,WL[q]);}}};
+  pil(4,9,0);for(let k=1;18+k*58<n+40;k++){pil(4+k*58,12+H(k,8)*6,k);}
+  /* vents: cracks that glow, with a smoke of bubbles over each */
+  for(let k=0;k*58<n;k++){const x=k?4+k*58:5,y=R+20+Math.floor(H(k,9)*50);for(let i=-3;i<=3;i++){const t=Math.round(Math.abs(i)*.5);P(x+i,y+t,'#ffb04a');P(x+i,y+t+1,'#c4501e');P(x+i,y+t-1,WL[0]);}for(let q=0;q<9;q++)P(x+Math.round(Math.sin(q*1.3)*2),y-5-q*5,q%3?'#4a9aa0':'#8ed0cc');}
+  /* corals and tube sponges on the ledges and along the seabed */
+  const cor=(x,y,k)=>{const C=[['#ff8a8a','#d84a5a','#8a2438'],['#ffc070','#e08a3a','#8a4a1e'],['#d8a0f0','#9a5ac0','#54306e']][k%3];if(k%2)for(const[a,l]of[[0,8],[-3,5],[3,6],[-5,3],[5,4]])for(let q=0;q<l;q++){P(x+a+(q>l-3&&a?Math.sign(a):0),y-q,C[q>l-2?0:1]);P(x+a+1,y-q,C[2]);}
+   else for(const[a,l]of[[-3,6],[0,9],[3,5]]){for(let q=0;q<l;q++){P(x+a-1,y-q,C[0]);P(x+a,y-q,C[1]);P(x+a+1,y-q,C[2]);}P(x+a-1,y-l,C[1]);P(x+a,y-l,'#1a0a14');P(x+a+1,y-l,C[1]);}};
+  for(let k=0;k<n/16;k++)cor(9+k*16+H(k,12)*7,B+2-Math.floor(H(k,13)*4),k+(sd>0?1:0));for(let k=0;k*58<n;k++)cor((k?20:15)+k*58,R+46-(k%2)*24,k+1);
+  /* the seabed */
+  for(let d=0;d<n;d++){const t=B+Math.round(1.5*Math.sin(d*.13)+Math.sin(d*.4));for(let j=t;j<h;j++)P(d,j,j===t?'#4a7c80':j<t+3?'#24505a':H(d,j)>.9?'#24505a':'#12323a');}};},
  /* the jar's floor becomes seabed: sand, shells, a coral, a half-buried anchor (painted once per size) */
  bed(g){const F=FXS.B_kraken,Y=F.lay2(g);if(F.L.bed)return F.L.bed;const{Q}=Y,cw=Math.ceil((g.R-g.L)/Q),ch=26,cv=document.createElement('canvas');cv.width=cw;cv.height=ch;const c=cv.getContext('2d'),S=SPs(),top=i=>Math.round(17+1.4*Math.sin(i*.16)+.9*Math.sin(i*.41+1)),D=(k,u,y)=>c.drawImage(S[k],Math.round(cw*u-S[k].width/2),y);
   D('co',.3,5);D('an',.69,2);

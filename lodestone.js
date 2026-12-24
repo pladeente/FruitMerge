@@ -296,7 +296,7 @@ FXS.B_lodes={
  /* ---- the scrapyard at dusk: one cached picture (wider than the jar, the zoom shows its sides), then the pieces with a life of their own ----
     Everything is laid out in boss cells from the rim up: k(i,j,col) i = cells from the jar's left edge, j = rows above the rim */
  CR:[['#6fa8c8','#3e7a9e','#28556f','#183648'],['#d0d468','#98a038','#686e26','#3e4218'],['#e88a4c','#b85a30','#80381f','#4c2014'],['#e8e0d0','#b4a898','#7c7068','#484040'],['#e05a5a','#a83038','#701e2a','#44121e'],['#7cc08a','#4a8c5e','#305e40','#1c3a28']],
- yard(g){const P=fxBP(g),key='ldY2|'+g.W+'|'+g.H+'|'+P;if(FXSC[key])return FXSC[key];const F=FXS.B_lodes,WC=Math.ceil(g.W/P),X0=-Math.ceil(WC*.45),X1=WC-X0,HT=96,cv=document.createElement('canvas');cv.width=(X1-X0)*P;cv.height=(HT+3)*P;const x=cv.getContext('2d');cv._x0=X0*P;cv._h=HT*P;
+ yard(g){const P=fxBP(g),pc=Math.ceil(fxPad(g,Math.min(g.z0||(typeof ZBS!=='undefined'?ZBS:1),g.H/(((typeof BSKYB!=='undefined'&&BSKYB.lodes)||.85)*g.W+g.H-(g.l0!=null?g.l0:g.top))))/P),key='ldY2|'+g.W+'|'+g.H+'|'+P+(pc?'|'+pc:'');if(FXSC[key])return FXSC[key];const F=FXS.B_lodes,WC=Math.ceil(g.W/P),XE=-Math.ceil(WC*.45),X0=XE-pc,X1=WC-X0,HT=96,cv=document.createElement('canvas');cv.width=(X1-X0)*P;cv.height=(HT+3)*P;const x=cv.getContext('2d');cv._x0=X0*P;cv._h=HT*P;
   const k=(i,j,col)=>{x.fillStyle=col;x.fillRect((Math.round(i)-X0)*P,(HT-1-Math.round(j))*P,P,P);},R=(i,j,w,h,col)=>{for(let b=0;b<h;b++)for(let a=0;a<w;a++){const c=typeof col==='function'?col(a,b):col;if(c)k(i+a,j+h-1-b,c);}},h1=(a,b)=>fhs(a+71,b+13),K0='#1f1428';
   /* the far skyline: a refinery and stacks in two flat hazy planes */
   for(let i=X0;i<X1;i++){const b=Math.floor(i/9),t=22+Math.floor(h1(b,1)*13)+(Math.abs(i-WC/2)>WC*.36?8:0),e=((i%9)+9)%9;for(let j=0;j<t;j++)k(i,j,j===t-1&&e?'#d8764e':'#c0624a');if(e===4&&h1(b,2)>.55)for(let j=t;j<t+7;j++)k(i,j,'#c0624a');}
@@ -316,14 +316,15 @@ FXS.B_lodes={
    R(i0-7,58,Math.round(WC*.36)+7,1,K0);R(i0-7,59,Math.round(WC*.36)+7,1,Y[1]);for(let i=i0-7;i<i0+WC*.36;i++){const q=((i%6)+6)%6;k(i,60+(q<3?q:5-q),Y[2]);}R(i0-7,63,Math.round(WC*.36)+7,1,Y[0]);R(i0-7,64,Math.round(WC*.36)+7,1,K0);R(i0-10,55,6,6,(a,b)=>a===0||b===0||a===5||b===5?K0:b===1?'#9a94ac':'#5e586e');
    R(i0-2,50,10,8,(a,b)=>a===0||b===0||a===9||b===7?K0:b===1?Y[0]:a>1&&a<8&&b>1&&b<5?(a+b===6?'#e8f6fa':'#6fa8c8'):Y[1]);}
   /* the stacks: tall at the sides, the middle left open to the sky so he stands out */
-  stack(X0+1,0,17,8,1);stack(X0+19,0,16,6,2);stack(-13,0,15,5,3);stack(WC+3,0,17,7,4);stack(WC+22,0,17,8,5);stack(WC-34,0,34,4,6);
-  heap(Math.round(WC*.03),13,17,1);heap(Math.round(WC*.63),13,9,3);heap(WC+13,14,18,4);heap(X0+17,15,14,5);
-  put('fridge',Math.round(WC*.03)-9,12);put('washer',Math.round(WC*.03)+3,10);put('tyre',Math.round(WC*.03)-4,17);put('tv',Math.round(WC*.63)-3,8);put('tyre',WC+14,16);put('door',WC+4,14);put('pipe',Math.round(WC*.63)+6,4);put('spring',X0+10,12);put('fridge',X0+20,11);
+  /* landscape: the yard goes on, rows of stacks of every height and heaps between them */for(let d=2,q=0;d<pc;d+=19,q++)for(const sd of[0,1]){const w=16+q%2*2,n=3+Math.floor(h1(q,sd+51)*6);stack(sd?WC-XE+d:XE-d-w,0,w,n,11+q*2+sd);if((q+sd)%3===1){heap(sd?WC-XE+d+12:XE-d-6,13+q%3*2,13,21+q+sd);put(['tyre','washer','spring','tv'][(q+sd)%4],(sd?WC-XE+d+9:XE-d-10),13+q%3*2-2);}}
+  stack(XE+1,0,17,8,1);stack(XE+19,0,16,6,2);stack(-13,0,15,5,3);stack(WC+3,0,17,7,4);stack(WC+22,0,17,8,5);stack(WC-34,0,34,4,6);
+  heap(Math.round(WC*.03),13,17,1);heap(Math.round(WC*.63),13,9,3);heap(WC+13,14,18,4);heap(XE+17,15,14,5);
+  put('fridge',Math.round(WC*.03)-9,12);put('washer',Math.round(WC*.03)+3,10);put('tyre',Math.round(WC*.03)-4,17);put('tv',Math.round(WC*.63)-3,8);put('tyre',WC+14,16);put('door',WC+4,14);put('pipe',Math.round(WC*.63)+6,4);put('spring',XE+10,12);put('fridge',XE+20,11);
   /* the fence along the rim: posts, wire drawn as a clean diamond net, a barbed top */
   for(let i=X0;i<X1;i++){for(let j=1;j<12;j++){const a=((i+j)%6+6)%6,b=((i-j)%6+6)%6;if(a===0||b===0)k(i,j,'#6e5a70');}k(i,12,'#b8a0a8');if(((i%5)+5)%5===0){k(i,13,'#b8a0a8');k(i+1,14,'#6e5a70');k(i-1,14,'#6e5a70');}if(((i%22)+22)%22===0){for(let j=0;j<16;j++){k(i,j,'#d8c4c0');k(i+1,j,'#7a6474');k(i-1,j,K0);k(i+2,j,K0);}R(i-1,16,4,1,K0);}}
   /* the ground: packed dirt with a lit edge, oil and grit */
   for(let i=X0;i<X1;i++)for(let j=-3;j<3;j++)k(i,j,j===2?(h1(i>>1,9)>.3?'#a8684c':'#7a4840'):j===1?'#7a4840':h1(i>>1,j+20)>.85?'#7a4840':'#4c2c34');
-  for(let n=0;n<9;n++){const i=X0+Math.floor(h1(n,31)*(X1-X0));R(i,0,9,1,'#241a30');R(i+2,0,4,1,'#5a4a80');}
+  for(let n=0;n<(pc?30:9);n++){const i=X0+Math.floor(h1(n,31)*(X1-X0));R(i,0,9,1,'#241a30');R(i+2,0,4,1,'#5a4a80');}
   /* tyres half sunk along the fence */
   for(const i of[Math.round(WC*.2),Math.round(WC*.46),Math.round(WC*.78),-16,WC+10])put('tyre',i,1);
   return FXSC[key]=cv;},

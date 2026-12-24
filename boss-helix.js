@@ -334,21 +334,27 @@ FXS.B_helix={
    if(R.ice>.05)for(const q of S){if(q.s<1-.5*R.ice)continue;for(let w=-2;w<=2;w++){const i=Math.round(q.x-q.ty*w),j=Math.round(q.y+q.tx*w),I=HLX.idAt(Rl.G,i,j);if(I===id&&by(i,j)<.8)HLX.put(Rl.G,i,j,HLX.col(w<0?'#e8f8ff':w<1?'#bfefff':'#4cc9f0'),id);}}}
   HLX.outline(Rl.G);const b2=HLX.paint(Rl.G,Rl.img),pb2=Rl.G.pb;if(pb2)Rl.x.clearRect(pb2[0],pb2[1],pb2[2]-pb2[0]+1,pb2[3]-pb2[1]+1);if(b2)Rl.x.putImageData(Rl.img,0,0,b2[0],b2[1],b2[2]-b2[0]+1,b2[3]-b2[1]+1);},
  /* ---- the hillside of Mount Ida, painted once per size in two states, dead and living, then mixed cell by cell from her foot outward ---- */
- yard(g){const F=FXS.B_helix,Y=F.lay2(g);if(F.L.yard)return F.L.yard;const{Q,sl,sr,st,rim,x0}=Y,ox=fq(sl-8*Q,Q),oy=fq(st,Q),w=Math.ceil((sr-sl+16*Q)/Q)+1,h=Math.ceil((g.H-st+8)/Q)+1;
+ yard(g){const F=FXS.B_helix,Y=F.lay2(g);if(F.L.yard)return F.L.yard;const{Q,sl,sr,st,rim,x0}=Y,pc=Math.ceil(fxPad(g,Y.z)/Q),ox=fq(sl-(8+pc)*Q,Q),oy=fq(st,Q),W0=Math.ceil((sr-sl+16*Q)/Q)+1,w=W0+2*pc,h=Math.ceil((g.H-st+8)/Q)+1; /* pc: landscape, the hillside goes on to the window's edges */
   const mk=()=>{const cv=document.createElement('canvas');cv.width=w;cv.height=h;return cv;},D=mk(),Al=mk(),M=mk();
-  const ci=x=>Math.floor((x-ox)/Q),cj=y=>Math.floor((y-oy)/Q),ri=ci(rim),xi=ci(x0),Li=ci(g.L),Ri=ci(g.R),Bi=cj(g.bot);
+  const ci=x=>Math.floor((x-ox)/Q),cj=y=>Math.floor((y-oy)/Q),ri=pc?cj(rim):ci(rim),xi=ci(x0),Li=ci(g.L),Ri=ci(g.R),Bi=cj(g.bot);
   const IM=[];for(const[cv,live]of[[D,0],[Al,1]]){const im=new ImageData(w,h),d=new Uint32Array(im.data.buffer);IM.push(im);const P=(i,j,col)=>{if(i<0||j<0||i>=w||j>=h)return;d[j*w+i]=HLX.col(col);},row=(i0,i1,j,col)=>{for(let i=Math.max(0,i0);i<Math.min(w,i1);i++)P(i,j,col);};
    /* the sky: banded, dithered at the joins */
    const SK=live?['#6aaed4','#86c0dc','#a4d2e2','#c6e2e0','#e6f0d0','#f6eebc']:['#34323e','#3e3b48','#4a4652','#56515c','#625c64','#6e6768'];
    for(let j=0;j<h;j++){const u=cl(j/(ri-4),0,1)*(SK.length-1),b=Math.floor(u),f=u-b;for(let i=0;i<w;i++)P(i,j,SK[Math.min(SK.length-1,b+(by(i,j)<f?1:0))]);}
    /* a far mountain (Ida, snow on top when she lives) and the near hill */
-   for(let i=0;i<w;i++){const mh=Math.round(ri-22-16*Math.exp(-(((i-w*.72)/(w*.2))**2))-6*Math.sin(i*.07)-3*Math.sin(i*.19));
+   for(let i=0;i<w;i++){const mh=Math.round(ri-22-16*Math.exp(-(((i-pc-W0*.72)/(W0*.2))**2))-(pc?13*Math.exp(-(((i-pc+W0*.5)/(W0*.26))**2))+19*Math.exp(-(((i-pc-W0*1.7)/(W0*.24))**2)):0)-6*Math.sin((i-pc)*.07)-3*Math.sin((i-pc)*.19));
     for(let j=mh;j<ri;j++)P(i,j,j<mh+2&&live&&mh<ri-30?'#e8f0f4':live?(j-mh)%5===0&&hs(i,j)>.5?'#5a8a8e':'#6a9a9a':'#4a4756');
-    const hh=Math.round(ri-8-5*Math.sin(i*.045+1)-2*Math.sin(i*.17));for(let j=hh;j<h;j++){const dpth=j-hh;P(i,j,live?(dpth<1?'#8ac85a':dpth<4?'#5aa040':j>ri+30&&hs(i,j)>.6?'#3a6a2a':'#467e34'):(dpth<1?'#7a7060':dpth<4?'#5e5648':hs(i,j*2)>.85?'#3e3830':'#4a443a'));}}
+    const hh=Math.round(ri-8-5*Math.sin((i-pc)*.045+1)-2*Math.sin((i-pc)*.17));for(let j=hh;j<h;j++){const dpth=j-hh;P(i,j,live?(dpth<1?'#8ac85a':dpth<4?'#5aa040':j>ri+30&&hs(i,j)>.6?'#3a6a2a':'#467e34'):(dpth<1?'#7a7060':dpth<4?'#5e5648':hs(i,j*2)>.85?'#3e3830':'#4a443a'));}}
    /* cracked earth (dead) or grass tufts and flowers (living) on the near slope in the side strips */
-   for(let k=0;k<140;k++){const i=Math.floor(hs(k,1)*w),j=ri-6+Math.floor(hs(k,2)*(h-ri+6));if(i>Li-2&&i<Ri+2&&j>ri)continue;
+   for(let k=0;k<(pc?620:140);k++){const i=Math.floor(hs(k,1)*w),j=ri-6+Math.floor(hs(k,2)*(h-ri+6));if(i>Li-2&&i<Ri+2&&j>ri)continue;
     if(live){const f=hs(k,3);if(f<.25){P(i,j,['#f0a0c0','#fff6e8','#f0d050','#b080e0'][k%4]);P(i,j+1,'#2e6a26');}else{P(i,j,'#7ac04a');P(i-1,j+1,'#3a7a2a');P(i+1,j+1,'#3a7a2a');}}
     else{if(hs(k,4)<.5){P(i,j,'#2e2a24');P(i+1,j+1,'#2e2a24');P(i+2,j+1,'#2e2a24');}else{P(i,j,'#7a6e5a');P(i,j-1,'#8a7e66');}}}
+   /* landscape: old olive trees up the slope, bare and split when she is dead, silver green when she lives, and the rest of the colonnade lying among them */
+   if(pc)for(const sd of[-1,1]){const e=sd<0?ci(sl)-8:ci(sr)+8;for(let d=12,q=0;d<pc;d+=27,q++){const x=Math.round(e+sd*d),b=ri+4+((q*7)%3)*6;
+     if(q%3===1){for(let k=0;k<3;k++)for(let i=0;i<9;i++)for(let j=0;j<6;j++){const X=x+sd*(k*11-8)+i,Y2=b+10+k*2+j;if((i===0||i===8)&&(j===0||j===5))continue;P(X,Y2,j===5?'#5a5654':i===0||i===8?'#8a8480':j%2?'#c8c2ba':'#e4ded4');}continue;}
+     const T=live?['#8a7a62','#6a5a46','#4a3e30']:['#7a7062','#5a5248','#3e3830'],br=(x0,y0,x1,y1,r)=>{const n=Math.ceil(Math.hypot(x1-x0,y1-y0));for(let k=0;k<=n;k++){const u=k/n,R=r*(1-u*.6),X=x0+(x1-x0)*u+Math.sin(u*5+q)*.9,Y2=y0+(y1-y0)*u;for(let i=Math.round(-R);i<=R;i++)P(Math.round(X+i),Math.round(Y2),i<=-R+1?T[0]:i>=R-1?T[2]:T[1]);}};
+     br(x,b,x-1,b-17,3.2);br(x-1,b-15,x-10,b-30,2);br(x,b-16,x+9,b-32,2);br(x-1,b-17,x-1,b-35,1.6);br(x-6,b-24,x-14,b-26,1.2);br(x+6,b-26,x+14,b-27,1.2);for(let i=-6;i<=6;i++)if(hs(i,q)>.3)P(x+i,b+1,T[2]);
+     if(live)for(const[a,c2,r]of[[-10,-32,6],[0,-38,7],[10,-34,6],[-15,-27,4],[15,-28,4],[3,-29,5]])for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++){const m=i*i+j*j*1.5;if(m>r*r||hs(x+a+i,b+c2+j)<.13)continue;P(x+a+i,b+c2+j,j<-r*.3?'#a8c090':i<0?'#7a9a68':(i+j)%3?'#587a50':'#46643f');}}}
    /* the shrine: two broken marble columns on the slope, one each side, ivy on them when she lives */
    for(const[sx,ht]of[[-1,30],[1,22]]){const cx=sx<0?Math.round(ci(sl)+9):Math.round(ci(sr)-10),base=ri-4;
     for(let j=0;j<ht;j++){const y=base-j,brk=j>ht-4?Math.round(hs(j,sx)*3):0;for(let i=-3;i<=3-brk;i++){const fl=i===-2||i===1;P(cx+i,y,i===-3?'#9a9490':i===3?'#5a5654':fl?'#c8c2ba':'#e4ded4');}
@@ -360,7 +366,7 @@ FXS.B_helix={
    /* the ground under the jar's foot */
    for(let j=Bi-2;j<h;j++)row(0,w,j,live?(j===Bi-2?'#6aa840':'#3e6a2a'):(j===Bi-2?'#6a6252':'#3e382e'));cv.getContext('2d').putImageData(im,0,0);}
   /* the order she greens in: out from her foot, ragged, through the Bayer table so it spreads cell by cell */
-  const O=new Float32Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const d=Math.hypot((i-xi)/w*1.3,(j-ri)/h*1.1),sky=j<ri-30&&!(j>ri-60&&Math.abs(i-xi)<w*.2);O[j*w+i]=sky?.3+(ri-30-j)/(ri-30)*.85+by(i,j)*.1:d*1.5+by(i,j)*.12+hs(i>>2,j>>2)*.14;}
+  const O=new Float32Array(w*h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const d=pc?Math.min(.88,Math.hypot((i-xi)/W0*1.3,(j-ri)/h*1.1)):Math.hypot((i-xi)/w*1.3,(j-ri)/h*1.1),sky=j<ri-30&&!(j>ri-60&&Math.abs(i-xi)<W0*.2);O[j*w+i]=sky?.3+(ri-30-j)/(ri-30)*.85+by(i,j)*.1:d*1.5+by(i,j)*.12+hs(i>>2,j>>2)*.14;}
   F.L.yard={D,Al,M,O,w,h,ox,oy,step:-1,dd:IM[0],ad:IM[1],bx:Math.round(ci(sl)+11),by:ri+16};return F.L.yard;},
  /* the mixed hillside for her life now (rebuilt when it moves a 32nd) */
  yardMix(g,lf){const F=FXS.B_helix,yd=F.yard(g),st=Math.round(lf*32);if(st===yd.step)return yd.M;yd.step=st;const v=st/32,u=v*1.35+Math.max(0,v-.8)*1.25,{w,h,O}=yd,c=yd.M.getContext('2d'),im=c.createImageData(w,h),d=new Uint32Array(im.data.buffer),
@@ -368,7 +374,7 @@ FXS.B_helix={
  bg0(c,g,s,t){if(!s.l||s.lf==null)return;const F=FXS.B_helix,Y=F.lay2(g),{Q,sl,sr,rim,x0,st}=Y,yd=F.yard(g),M=F.yardMix(g,s.lf);c.save();c.globalAlpha=s.p;c.imageSmoothingEnabled=false;
   c.drawImage(M,yd.ox,yd.oy,yd.w*Q,yd.h*Q);
   /* clouds drift across, slow, and wrap round (dead: low grey; living: white) */
-  const lv=s.lf>.45;for(let k=0;k<4;k++){const sp=6+k*2.5,cw=(14+k*5)*Q,span=sr-sl+cw*2,x=sl-cw+((k*span*.37+t*sp)%span),y=st+(18+k*11)*Q;c.fillStyle=lv?'#ffffff':'#56525c';
+  const lv=s.lf>.45;const pw=fxPad(g,Y.z);for(let k=0;k<(pw?11:4);k++){const kk=k%4,sp=6+kk*2.5,cw=(14+kk*5)*Q,span=sr-sl+2*pw+cw*2,x=sl-pw-cw+((k*span*.37+t*sp)%span),y=st+(18+kk*11)*Q;c.fillStyle=lv?'#ffffff':'#56525c';
    for(let j=0;j<4;j++){const hw=cw*(j===0?.45:j===3?.7:1)/2;c.fillRect(fq(x-hw,Q),fq(y+j*Q,Q),fq(hw*2,Q),Q);}c.fillStyle=lv?'#d8e8f0':'#48444e';c.fillRect(fq(x-cw*.35,Q),fq(y+4*Q,Q),fq(cw*.7,Q),Q);}
   /* the spring runs when she lives: a falling ribbon of water, stepped */
   if(s.lf>.3){const ox=yd.ox,oy=yd.oy,bx=ox+yd.bx*Q,byy=oy+yd.by*Q,f=Math.floor(t*10)%4;for(let j=0;j<7;j++){c.fillStyle=(j+f)%4===0?'#e8f8ff':'#7ac0e0';c.fillRect(bx+3*Q,byy-(7-j)*Q,Q,Q);}c.fillStyle='#e8f8ff';c.fillRect(bx+(2+(f%2))*Q,byy+Q,Q,Q);}

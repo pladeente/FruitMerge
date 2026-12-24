@@ -261,6 +261,25 @@ const F=FXS.B_moo={
   for(const sd of[-1,1]){const iA=sd<0?I(sl):iR,iB=sd<0?iL:I(sr)+8;for(let i=iA-8;i<iB;i++){const top=jb-Math.round(5+3*Math.sin(i*.25+sd)+2*hs(i,7));for(let j=top;j<h;j++)P(i,j,j===top?'#4a3c22':j<top+2?'#30261a':by(i,j)<.3?'#1e170d':'#261d10');}
    const ic=sd<0?Math.round((iA+iL)/2)-1:Math.round((iR+iB-8)/2);for(let j=jb-9;j<h;j++){const hw=Math.max(1,Math.round(3-Math.abs(j-jb+3)*.12+Math.sin(j*.7)));row(ic-hw,ic+hw,j,'#050402');P(ic-hw-1,j,'#120e07');}}
   F.L.yard={cv,w:w*Q,h:h*Q};return F.L.yard;},
+ /* landscape: the banks of the gorge in section: sandstone in layers (the room's own ledges, every 14 rows, carry on), roots, burrows with something looking out, oysters, a buried anchor and bones; every so often a side channel of murky water */
+ side(jr,jb,jt){return(P,sd,n,h)=>{const H=(a,b)=>hs(a+(sd>0?217:0),b),S=['#241b0d','#2a2010','#32260f','#1e160a'];
+  const ch=d=>{const u=((d+18)%74)-52;return u<0?null:u;}; /* a channel 22 cells wide in every 74 */
+  for(let j=0;j<h;j++){const l=Math.floor((j-jt)/14),r=((j-jt)%14+14)%14;for(let d=0;d<n;d++){const u=ch(d+Math.round(2.4*Math.sin(j*.13)+1.6*Math.sin(j*.31)));
+    if(u!=null&&u<22&&j<jb-6){const e=Math.min(u,21-u);if(e<1)P(d,j,r===0?'#5c4a28':'#3a2c16');else if(e<3)P(d,j,(d+j)%2?'#17130a':'#0f0d08');continue;}
+    let c=r===0?'#4a3a1e':r===1?'#1a1309':S[((l%2)+2)%2];const v=H(d>>2,j>>1);if(r>1){if(v>.88)c='#35281a';else if(v<.1)c=S[3];else if(r===8&&H(d>>3,l)>.5)c='#3a2c16';}else if(r===0&&H(d>>1,l)>.72)c='#5c4a28';P(d,j,c);}}
+  /* ribbon weed standing in the channels */
+  for(let k=0;k*74<n+30;k++)for(let q=0;q<5;q++){const x=38+k*74+q*4,m=30+Math.floor(H(k*5+q,3)*60);for(let j=0;j<m;j++){const X=x+Math.round(Math.sin(j*.13+q*2)*2.2);P(X,jb-7-j,q%2?'#3a4a1e':'#2c3a18');if(j<m-5)P(X+1,jb-7-j,'#1e2810');}}
+  /* roots of the casuarinas down from the top */
+  for(let k=0;k<n/9;k++){let x=k*9+H(k,31)*7;const L=16+Math.floor(H(k,32)*34);for(let j=jt;j<jt+L;j++){x+=H(j,k)>.7?1:H(j,k+9)<.22?-1:0;P(x,j,'#1a140a');if(j<jt+L*.5)P(x+1,j,'#3a2c18');if(j%7===0){P(x+2,j+1,'#1a140a');P(x+3,j+2,'#1a140a');}}}
+  /* burrows, one in three with eyes in it */
+  for(let k=0;k<n/17;k++){const x=8+k*17+H(k,41)*6,y=jr+8+Math.floor(H(k,42)*(jb-jr-26));if(ch(x+4)!=null&&ch(x+4)<24||ch(x-4)!=null&&ch(x-4)<24)continue;const w=4+Math.round(H(k,43)*2);for(let j=-3;j<=3;j++)for(let i=-w;i<=w;i++){const e=(i/w)**2+(j/3.2)**2;if(e<=1)P(x+i,y+j,e>.62?(j<0?'#120d06':'#4a3a1e'):'#050402');}if(k%3===0){P(x-1,y,'#9ac21a');P(x+2,y,'#9ac21a');}}
+  /* oysters in clusters on the ledges */
+  for(let k=0;k<n/11;k++){const x=5+k*11+H(k,51)*6,l=2+Math.floor(H(k,52)*((h-jt)/14-3)),y=jt+l*14-1;if(ch(x)!=null&&ch(x)<24)continue;for(const[a,b]of[[0,0],[3,0],[1,-2]]){P(x+a,y+b,'#7c7666');P(x+a+1,y+b,'#5e594c');P(x+a,y+b-1,'#9a9484');P(x+a+1,y+b-1,'#7c7666');P(x+a+2,y+b,'#36332a');}}
+  /* set in the stone: an old anchor on one side, the ribs of something very big on the other */
+  if(sd<0){const x=17,y=jr+44,C=['#7a5a38','#54391f','#2e1e10'];for(let j=0;j<20;j++){P(x,y+j,C[0]);P(x+1,y+j,C[1]);P(x+2,y+j,C[2]);}for(let i=-5;i<=7;i++){P(x+i,y+4,C[0]);P(x+i,y+5,C[2]);}for(let q=-9;q<=9;q++){const v=y+20-Math.round(q*q*.09);P(x+1+q,v,C[1]);P(x+1+q,v+1,C[2]);}for(const s of[-1,1])for(let q=0;q<4;q++)P(x+1+s*(9-q),y+11+q,C[0]);for(const[a,b]of[[0,-3],[1,-4],[2,-3],[-1,-2],[3,-2],[0,-1],[2,-1]])P(x+a,y+b,C[1]);}
+  else for(let k=0;k<6;k++)for(let a=0;a<15;a++){const u=a/14,X=6+k*5+Math.sin(u*Math.PI)*4,Y2=jr+36+u*(20-Math.abs(k-2)*2);P(X,Y2,'#b0a688');P(X+1,Y2,'#6e6650');if(a===0)for(let i=-2;i<=3;i++){P(X+i,Y2-1,'#8e8468');P(X+i,Y2-2,'#c4ba9a');}}
+  /* the mud on the river's floor */
+  for(let d=0;d<n;d++){const t=jb-Math.round(5+3*Math.sin(d*.25+sd)+2*H(d,7));for(let j=t;j<h;j++)P(d,j,j===t?'#4a3c22':j<t+2?'#30261a':by(d,j)<.3?'#1e170d':'#261d10');}};},
  /* the weed in front of the shape in the murk: tall ribbon weed in the side strips, 6 drawn frames that loop (5 fps) */
  near(g,k){const Y=F.lay2(g);if(F.L.near[k])return F.L.near[k];const{Q,sl,sr,ox,oy}=Y,G=MWK.grid(Y.gw,Y.gh),I=x=>(x-ox)/Q,J=y=>(y-oy)/Q,ph=k/6*Math.PI*2;let p=1;
   for(let n=0;n<9;n++){const sd=n%2?1:-1,x0=sd<0?I(sl)+3+(n>>1)*3.6:I(sr)-4-(n>>1)*3.4,y0=J(g.bot)+2,H=34+hs(n,51)*40,pts=[];
@@ -376,6 +395,7 @@ const F=FXS.B_moo={
   {const span=sr-sl+200*Q;for(const[k,yy,sp,o]of[[1,-92,-.7,.15],[0,-64,1.4,0],[1,-36,-1,.45],[0,-14,.8,.75],[1,26,-.6,.3],[0,60,.9,.6]]){const V=F.veil(k),x=sl-100*Q+((o*span+sp*Q*t)%span+span)%span;c.globalAlpha=AU*.8;F.blit(c,V,x,rim+yy*Q,Q);}c.globalAlpha=AU;}
   /* the weed in front of the shape */
   c.drawImage(F.near(g,Math.floor(t*5)%6),ox,oy,Y.gw*Q,Y.gh*Q);
+  fxSide(c,g,'moo',Y.k,Q,ox,ox+yd.w,oy,Math.round(yd.h/Q),Y.z,F.side(Math.floor((rim-oy)/Q),Math.floor((g.bot-oy)/Q),Math.floor((Y.st-oy)/Q)));
   c.restore();},
  bg(c,g,s,t){if(!s.l||!s.bub)return;const Y=F.lay2(g),{Q,x0,rim}=Y,a=s.age,dead=s.dnt!=null,p2=s.p2t!=null,fr=F.fr(s,t),A0=F.al(s),m=s.m,tw=Math.floor(t*3)%4;c.save();c.globalAlpha=A0;c.imageSmoothingEnabled=false;
   const ag=p2?1:0,lid=s.blk>0?(s.blk>.08?1:2):0;

@@ -342,30 +342,31 @@ const cl=(v,a,b)=>v<a?a:v>b?b:v,ez=(v,to,k,dt)=>v+(to-v)*Math.min(1,dt*k),sm=u=>
 const PAT=[[0,6],[-8,2],[7,1.5],[1,-6]];
 const SAY={on:['BRAVO!','BELLISSIMO!','YES!','ON BEAT!'],off:['TSK!','LATE!','NO NO NO','SLOPPY!'],rest:['SHH!','SILENCE!','NOT YET!'],big:['MAGNIFICO!','FORTISSIMO!']};
 FXS.B_beat={
- lay(g){const Q=fxBP(g),x0=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q);return{Q,x0,rim,k:g.W+'x'+g.H+':'+Q};},
+ lay(g){const Q=fxBP(g),x0=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q);const pc=Math.ceil(fxPad(g,Math.min(g.z0||(typeof ZBS!=='undefined'?ZBS:1),g.H/(((typeof BSKYB!=='undefined'&&BSKYB.beat)||.97)*g.W+g.H-(g.l0!=null?g.l0:g.top))))/Q);return{Q,x0,rim,pc,k:g.W+'x'+g.H+':'+Q+':'+pc};}, /* pc: landscape, the ballroom goes on by whole bays of window and pilaster */
  /* ---- the ballroom, built once per size on the boss grid: origin on the rim under his middle, wide enough for the zoomed out strips beside the jar and tall enough for the sky behind the HUD ---- */
- hall(g){const F=FXS.B_beat,Y=F.lay(g);if(F.H0&&F.H0.k===Y.k)return F.H0;const Q=Y.Q,hw=Math.ceil(g.W*.74/Q)+2,up=Math.ceil((Y.rim-(g.H-g.H/.7)+90*g.K)/Q)+2,dn=Math.ceil((g.H-Y.rim)/Q)+2,G=K.grid(hw*2,up+dn,hw,up),
+ hall(g){const F=FXS.B_beat,Y=F.lay(g);if(F.H0&&F.H0.k===Y.k)return F.H0;const Q=Y.Q,hw=Math.ceil(g.W*.74/Q)+2+Y.pc,BN=Y.pc?Math.ceil(Y.pc/38):0,BAY=[[-1,0],[1,0]],up=Math.ceil((Y.rim-(g.H-g.H/.7)+90*g.K)/Q)+2,dn=Math.ceil((g.H-Y.rim)/Q)+2,G=K.grid(hw*2,up+dn,hw,up),
    WX=53,WW=9,WT=-75,WS=WT+WW,WB=-28,WA=['#120a1c','#1a0f28','#241536','#2e1c44','#3a2450'],FL=['#160d1c','#20131f','#2c1a26','#3a2230','#4a2e3c'];
   /* the wall: damask in two plums, darker toward the ceiling, a gold picture rail over the windows */
   K.part(G,G=>{K.rect(G,-hw,-up,hw*2,up-26,(i,j)=>{const x=i-hw,y=j-up,u=cl((y+90)/64,0,1),X=((x%12)+12)%12,Z=((y%14)+14)%14,q=Math.abs(X-(Z<7?3:9)),r=Math.abs(Z%7-3),dm=(r<3&&q===Math.floor((3-r)*.9))||(q===0&&r===0);
      return K.shade(WA,.14+u*.42+(dm?.17:0),i,j,.4);});
    for(const y of[-82,-81,-79])K.rect(G,-hw,y,hw*2,1,y===-82?'#8a6a2a':y===-81?'#5a4018':'#3a2810');},{ol:null});
   /* pilasters either side of the middle: fluted, with a gold capital */
-  for(const x of[-37,34])K.part(G,G=>{K.rect(G,x,-78,4,52,(i,j)=>K.shade(['#1a0f28','#2a1a40','#3c2858','#523a72'],[.72,.35,.6,.2][i]-(j<8?.15:0),i,j,.2));K.rect(G,x-1,-78,6,3,(i,j)=>K.shade(['#5a4018','#8a6a2a','#c89a3e'],[.9,.5,.25][j]-i*.05,i,j,0));});
+  for(let b=1;b<=BN;b++)BAY.push([-1,b],[1,b]);
+  for(const x of BAY.map(([d,b])=>d<0?-37-38*b:34+38*b))K.part(G,G=>{K.rect(G,x,-78,4,52,(i,j)=>K.shade(['#1a0f28','#2a1a40','#3c2858','#523a72'],[.72,.35,.6,.2][i]-(j<8?.15:0),i,j,.2));K.rect(G,x-1,-78,6,3,(i,j)=>K.shade(['#5a4018','#8a6a2a','#c89a3e'],[.9,.5,.25][j]-i*.05,i,j,0));});
   /* the wainscot: dark panels under a gold rail */
   K.part(G,G=>{K.rect(G,-hw,-26,hw*2,12,(i,j)=>{const m=((i-hw)%14+14)%14;if(j===0)return'#8a6a2a';if(j===1)return'#5a4018';if(j===11)return'#120808';const fr=j===3||j===9?(m>1&&m<12):(m===2||m===11)&&j>3&&j<9;return K.shade(['#1a0c0c','#2a1410','#3a1c14','#4a2818'],(m===0?.1:.34)+(fr?(j===3||m===2?.4:-.2):0),i,j,0);});},{ol:null});
   /* the floor: boards running to the back wall, wider as they come forward, down past the jar on both sides */
   K.part(G,G=>{K.rect(G,-hw,-14,hw*2,dn+13,(i,j)=>{const x=i-hw+.5,d=j+26,w=x/d*8,b=Math.floor(w),fr=w-b,sm2=Math.abs(fr*d/8)<.75;if(j===0)return'#0e0710';const nl=j>3&&K.hs(b,Math.floor(Math.log(d)*5))<.12&&Math.floor(Math.log(d)*5)!==Math.floor(Math.log(d-1)*5);
      return K.shade(FL,sm2||nl?.1:.36+K.hs(b,3)*.22+(j<6?.12:0)-Math.min(.2,j/dn*.3),i,j,.08);});},{ol:null});
   /* two tall arched windows: a moonlit sky, the moon in the left one, clouds in the right, a few broken panes */
-  for(const sd of[-1,1]){const mx=sd*WX,a=mx-WW,b=mx+WW,left=sd<0;
+  for(const[sd,bn]of BAY){const mx=sd*(WX+38*bn),a=mx-WW,b=mx+WW,left=sd<0;
    K.part(G,G=>{for(let j=WT;j<WB;j++)for(let i=a;i<b;i++){const x=i+.5-mx,y=j+.5-WS;if(j<WS&&x*x+y*y>WW*WW)continue;
      const fr=i===a||i===b-1||(j<WS&&x*x+y*y>(WW-1)*(WW-1))||j===WB-1,mu=Math.abs(x)<1||(j-WS)%10===0&&j>=WS;
      if(fr){K.put(G,i,j,K.shade(['#3a2410','#5a3a18','#7a5424','#9a6e34'],i===a||j<WS&&x<0?.8:.4,i,j,0));continue;}if(mu){K.put(G,i,j,Math.abs(x)<1&&x<0?'#5a3a18':'#3a2410');continue;}
      const u=(j-WT)/(WB-WT);let col=K.shade(['#1a2450','#243266','#30427c','#3e5490','#5068a4'],.15+u*.7,i,j,.6);
      const pn=(x<0?0:1)+Math.floor((j-WS)/10)*2;if(K.hs(pn,left?3:8)<.22&&j>WS){const sx=((i-a)%9)-4,sy=((j-WS)%10)-5;if(Math.abs(sx)+Math.abs(sy)<3.4+K.hs(i,j)*1.6)col='#0c0816';else if(Math.abs(sx)+Math.abs(sy)<5.2)col='#8aa0d0';}
      else if(K.hs(i*7,j*3)<.02)col='#e8f0ff';K.put(G,i,j,col);}});
-   if(left)K.part(G,G=>{['..aaa..','.aaaab.','aacaabb','aaaabbb','aabacbd','.bbbbd.','..bdd..'].forEach((r,j)=>{for(let q=0;q<7;q++)if(r[q]!=='.')K.put(G,mx-8+q,WS+1+j,{a:'#ffffff',b:'#dfe4f6',c:'#b4bcdc',d:'#a8b0d4'}[r[q]]);});},{ol:null});
+   if(left&&bn){if(bn%2)K.part(G,G=>{for(const[cx,cy,w]of[[-4.5,5,3],[4.5,16,2.6]])K.ell(G,mx+cx,WS+cy,w,1.2,(i,j,u,v)=>K.shade(['#2a3460','#3a4676','#4c5a8c'],.75-v*.4,i,j,.3));},{ol:null});}else if(left)K.part(G,G=>{['..aaa..','.aaaab.','aacaabb','aaaabbb','aabacbd','.bbbbd.','..bdd..'].forEach((r,j)=>{for(let q=0;q<7;q++)if(r[q]!=='.')K.put(G,mx-8+q,WS+1+j,{a:'#ffffff',b:'#dfe4f6',c:'#b4bcdc',d:'#a8b0d4'}[r[q]]);});},{ol:null});
    else K.part(G,G=>{for(const[cx,cy,w]of[[4.5,3,3],[-4.5,7,2.6],[4.5,17,2.4]])K.ell(G,mx+cx,WS+cy,w,1.2,(i,j,u,v)=>K.shade(['#2a3460','#3a4676','#4c5a8c'],.75-v*.4,i,j,.3));},{ol:null});
    /* the sill */K.part(G,G=>K.rect(G,a-1,WB,b-a+2,2,(i,j)=>j?'#5a3a18':'#9a6e34'));
    /* a cobweb in the arch's inner corner */K.part(G,G=>{const x=left?b-2:a+1,q=left?-1:1;for(const[dx,dy]of[[0,0],[1,0],[2,0],[3,0],[0,1],[0,2],[0,3],[0,4],[1,1],[2,2],[1,3],[2,0],[3,1]])K.put(G,x+dx*q,WS+1+dy,'#7a7aa0');},{ol:null});
@@ -375,9 +376,9 @@ FXS.B_beat={
     K.part(G,G=>{const w=4;K.rect(G,e<0?x0-w+1:x0-1,-45,w,2,(i,j)=>j?'#a8782a':'#f0c050');});}
    K.part(G,G=>{K.rect(G,a-8,WT-5,b-a+16,2,(i,j)=>j?'#7a5424':'#dcae3e');for(const e of[a-9,b+7])K.disc(G,e+1,WT-4,1.6,(i,j,u,v)=>K.shade(['#7a5424','#dcae3e','#f6dc78'],.8-v*.4-u*.2,i,j,0));});}
   /* the sconces: a brass back plate, a curled arm and two candles each, on the pilasters */
-  F.sc=[-35,36].map(x=>{K.part(G,G=>{['..a..','.aba.','.aba.','.bcb.','abcba','.bcb.','.bcb.','..c..','..d..'].forEach((r,j)=>{for(let q=0;q<5;q++)if(r[q]!=='.')K.put(G,x-2+q,-60+j,{a:'#f6dc78',b:'#c89a3e',c:'#8a5e20',d:'#5a3a14'}[r[q]]);});K.rect(G,x-4,-52,9,1,'#b07a22');for(const q of[-4,4]){K.rect(G,x+q-1,-53,3,1,'#dcae3e');K.rect(G,x+q,-56,1,3,'#f6e6c0');}});return x;});
+  F.sc=BAY.map(([d,b])=>d<0?-35-38*b:36+38*b).map(x=>{K.part(G,G=>{['..a..','.aba.','.aba.','.bcb.','abcba','.bcb.','.bcb.','..c..','..d..'].forEach((r,j)=>{for(let q=0;q<5;q++)if(r[q]!=='.')K.put(G,x-2+q,-60+j,{a:'#f6dc78',b:'#c89a3e',c:'#8a5e20',d:'#5a3a14'}[r[q]]);});K.rect(G,x-4,-52,9,1,'#b07a22');for(const q of[-4,4]){K.rect(G,x+q-1,-53,3,1,'#dcae3e');K.rect(G,x+q,-56,1,3,'#f6e6c0');}});return x;});
   /* moonlight: each window lies on the floor as a slanted patch of panes, dithered, and a faint shaft crosses the wainscot to it */
-  for(const sd of[-1,1])for(let j=-24;j<-1;j++){const fl=j>-13,o=(j+28)*.95;for(let q=-WW+1;q<WW-1;q++){const x=Math.round(sd*(WX-o)+q+.5);if(fl&&(Math.abs(q+.5)<1||j===-7))continue;const v=K.get(G,x,j);if(v&&K.by(x,j)<(fl?.5:.2))K.put(G,x,j,fl?'#4c4470':'#3e2c50');}}
+  for(const[sd,bn]of BAY)for(let j=-24;j<-1;j++){const fl=j>-13,o=(j+28)*.95;for(let q=-WW+1;q<WW-1;q++){const x=Math.round(sd*(WX+38*bn-o)+q+.5);if(fl&&(Math.abs(q+.5)<1||j===-7))continue;const v=K.get(G,x,j);if(v&&K.by(x,j)<(fl?.5:.2))K.put(G,x,j,fl?'#4c4470':'#3e2c50');}}
   const b=K.bake(G);b.k=Y.k;return F.H0=b;},
  say(s,txt,o={}){if(o.x==null)s.tx=s.tx.filter(q=>q.at);/* one word at a time beside him */s.tx.push({s:txt,t:0,big:o.big||1,col:o.col||'#fff6e0',x:o.x,y:o.y,T:o.T||1.1,at:o.x!=null});},
  bits(s,x,y,n,o){for(let i=0;i<n;i++){const a=(o.a0==null?0:o.a0)+Math.random()*(o.a1==null?6.28:o.a1),v=(o.v||60)*(.4+Math.random()*.8);s.pt.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(o.up||0),t:0,T:(o.T||.7)*(.6+Math.random()*.6),c:o.c[i%o.c.length],w:o.w||1,h:o.h||1,gv:o.gv||0,fy:o.fy});}},

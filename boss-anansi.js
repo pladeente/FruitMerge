@@ -398,17 +398,20 @@ FXS.B_collect={
   for(const h of c.hz){h.a+=dt*h.v*(p2?1.8:1);}},
  /* ---- drawing ---- */
  /* Nyame's sky and the forest, painted once per size at one pixel a cell */
- yard(g){const F=FXS.B_collect,Y=F.lay2(g);if(F.L.yard)return F.L.yard;const{Q,sl,sr,st,rim,x0}=Y,ox=fq(sl-8*Q,Q),oy=fq(st-8*Q,Q),w=Math.ceil((sr-sl+16*Q)/Q)+1,h=Math.ceil((g.H-st+16*Q)/Q)+1,cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');
+ yard(g){const F=FXS.B_collect,Y=F.lay2(g);if(F.L.yard)return F.L.yard;const{Q,sl,sr,st,rim,x0}=Y,pc=Math.ceil(fxPad(g,Y.z)/Q),ox=fq(sl-(8+pc)*Q,Q),oy=fq(st-8*Q,Q),w=Math.ceil((sr-sl+(16+2*pc)*Q)/Q)+1,h=Math.ceil((g.H-st+16*Q)/Q)+1,cv=document.createElement('canvas');cv.width=w;cv.height=h;const c=cv.getContext('2d');
   const I=x=>Math.floor((x-ox)/Q),J=y=>Math.floor((y-oy)/Q),px=(i,j,col)=>{c.fillStyle=col;c.fillRect(i,j,1,1);},row=(i0,i1,j,col)=>{if(i1>i0){c.fillStyle=col;c.fillRect(i0,j,i1-i0,1);}};
   const ci=I(x0),rj=J(rim),wl=I(g.L),wr=I(g.R),bj=J(g.bot);
   /* stars, a few twinkling ones are drawn live; a faint dithered band of the sky river */
-  for(let k=0;k<150;k++){const i=Math.floor(hs(k,1)*w),j=Math.floor(hs(k,2)*(rj-20));if(j<0)continue;const b=hs(k,3);px(i,j,b>.85?'#fff6d8':b>.5?'#a8b0e0':'#5a5c94');}
+  for(let k=0;k<(pc?560:150);k++){const i=Math.floor(hs(k,1)*w),j=Math.floor(hs(k,2)*(rj-20));if(j<0)continue;const b=hs(k,3);px(i,j,b>.85?'#fff6d8':b>.5?'#a8b0e0':'#5a5c94');}
   for(let j=0;j<rj-10;j++)for(let i=0;i<w;i++){const d=Math.abs((i-w*.15)-(j*.9))-12;if(d<0&&S.by(i,j)<.1*(1+d/12))px(i,j,'#2c2a5c');}
   /* the far tree line: two layers of rounded crowns either side, dark against the sky */
-  for(const[sd,col,hgt,amp]of[[0,'#10122a',24,5],[1,'#0a0b1c',14,6]])for(let i=0;i<w;i++){const top=rj-hgt-Math.round(amp*Math.abs(Math.sin(i*(.19+sd*.07)+sd*2))+3*Math.sin(i*.05+sd));for(let j=top;j<h;j++)px(i,j,col);}
+  for(const[sd,col,hgt,amp]of[[0,'#10122a',24,5],[1,'#0a0b1c',14,6]])for(let i=0;i<w;i++){const top=rj-hgt-Math.round(amp*Math.abs(Math.sin(i*(.19+sd*.07)+sd*2))+3*Math.sin(i*.05+sd));c.fillStyle=col;c.fillRect(i,top,1,h-top);}
+  /* landscape: more of his forest between the tree lines, tall trunks with lianas slung from one to the next */
+  if(pc)for(const sd of[-1,1]){const e=sd<0?I(sl)-2:I(sr)+4;let lx=null;for(let d=8,q=0;d<pc;d+=22+Math.floor(hs(q,sd+61)*9),q++){const wd=5+Math.floor(hs(q,sd+62)*5),x=e+sd*d-(sd<0?wd:0);for(let j=0;j<h;j++){const fl=j>bj-24?Math.round(Math.pow((j-bj+24)/24,1.8)*5):0;for(let i=-fl;i<wd+fl;i++){const f=wd+fl-1-i,col=i===-fl||f===0?'#05060c':i<2-fl?'#38323c':((i*3+(j>>2))%7===0)?'#17141e':f<3?'#1c1822':'#262029';px(x+i,j,col);}if(j%13===(q*5)%13){px(x+wd+fl-1,j,'#38323c');px(x+wd+fl,j,'#262029');}}
+   const mx=x+(wd>>1);if(lx!=null){const a=Math.min(lx,mx),b=Math.max(lx,mx),y0=rj-70+q*9%30;for(let i=a;i<=b;i++){const u=(i-a)/(b-a),y=Math.round(y0+Math.sin(u*Math.PI)*15);px(i,y,'#24402c');px(i,y+1,'#14281c');if(i%4===0){px(i,y+2,'#2e5a36');px(i+1,y+3,'#24402c');}}}lx=mx;}}
   /* the kapok: a huge pale-barked trunk on the left with flaring buttress roots, and a branch across the top */
   const tL=I(sl)-2,tR=wl-3,brJ=rj-84;
-  for(let j=brJ-6;j<h;j++){let a=tL,b=tR;const root=j>bj-30?Math.pow((j-(bj-30))/30,1.6)*10:0;b+=Math.round(root);
+  for(let j=pc?0:brJ-6;j<h;j++){let a=tL+(j<brJ-6?Math.round((brJ-6-j)*.12):0),b=tR-(j<brJ-6?Math.round((brJ-6-j)*.16):0);const root=j>bj-30?Math.pow((j-(bj-30))/30,1.6)*10:0;b+=Math.round(root);
    for(let i=a;i<=b;i++){const e=i-a,f=b-i,st=(e*3+Math.floor(j/5)*2)%11;let col=f<1?'#05060c':f<3?'#2c2426':st===0?'#241c1e':'#3e3436';if(f>=3&&f<6)col=S.by(i,j)<.5?'#5a4e4c':'#4a4042';if(S.by(i,j)<.05)col='#5a4e4c';px(i,j,col);}
    /* kapok thorns: little cones on the bark */
    if(j%9===4){const tx=b-1+((j/9|0)%2);px(tx+1,j,'#5a4e4c');px(tx+2,j,'#3e3436');px(tx+1,j+1,'#2c2426');}}
@@ -423,7 +426,7 @@ FXS.B_collect={
   /* hanging vines on the right */
   for(let k=0;k<4;k++){const i0=wr+3+k*5,ln=20+(k*13)%25;for(let j=0;j<ln;j++){const i=i0+Math.round(Math.sin(j*.3+k)*1.2);px(i,brJ+4+j,k%2?'#1c3424':'#24402c');if(j%5===2)px(i+1,brJ+4+j,'#2e5a36');}}
   /* the undergrowth: ferns and broad leaves along the foot, either side of the jar */
-  for(let k=0;k<22;k++){const side=k%2,i0=side?wr+1+Math.floor(hs(k,5)*(w-wr-2)):Math.floor(hs(k,5)*(wl-1)),j0=bj+2-Math.floor(hs(k,6)*40),ln=6+Math.floor(hs(k,7)*8),dir=hs(k,8)<.5?-1:1;
+  for(let k=0;k<22+(pc?Math.round(pc/2):0);k++){const side=k%2,i0=side?wr+1+Math.floor(hs(k,5)*(w-wr-2)):Math.floor(hs(k,5)*(wl-1)),j0=bj+2-Math.floor(hs(k,6)*40),ln=6+Math.floor(hs(k,7)*8),dir=hs(k,8)<.5?-1:1;
    for(let r=0;r<ln;r++){const i=i0+Math.round(dir*r*.7),j=j0-Math.round(r*.9-r*r*.03);px(i,j,'#1c4a2a');if(r%2===0){px(i-1,j+1,'#123620');px(i+1,j+1,'#123620');}if(r===ln-1)px(i,j-1,'#2e6a3a');}}
   F.L.yard={cv,ox,oy,w:w*Q,h:h*Q,brJ,wx,wy};return F.L.yard;},
  bg0(c,g,s,t){if(!s.l||s.qn)return; /* with The Orchard Queen it is her orchard, not his forest */FXS.B_collect.cur=s;const F=FXS.B_collect,Y=F.lay2(g),{Q,x0,rim}=Y,yd=F.yard(g),dead=s.dnt!=null;c.save();c.globalAlpha=s.p;c.imageSmoothingEnabled=false;c.drawImage(yd.cv,yd.ox,yd.oy,yd.w,yd.h);

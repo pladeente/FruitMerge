@@ -172,16 +172,16 @@ const SAY={catch:['CAUGHT!','MINE.','HOLD STILL','LOVELY'],snap:['MY SILK!','HOW
 const FR=[[-44,-5],[-38,-34],[-12,-46],[14,-47],[40,-36],[47,-3],[36,30],[8,40],[-10,40],[-33,31]];
 const HB=45;
 FXS.B_web={
- lay(g){const Q=fxBP(g),x0=fq((g.L0!=null?(g.L0+g.R0)/2:g.W/2),Q),rim=fq(fxRim(g),Q),hub=rim-HB*Q,z=Math.min(.94,g.H/((typeof BSKYB!=='undefined'?BSKYB.web||1:1)*g.W+g.H-rim));return{Q,x0,rim,hub,UP:Math.ceil((g.H/z-g.H+rim)/Q)+14,DN:Math.ceil((g.H-rim)/Q)+4,PD:Math.ceil((g.W/z-g.W)/2/Q)+16,k:g.W+'x'+g.H+':'+Q+':'+rim};}, /* HB: her hub's height over the rim. The garden is as big as the boss zoom can show, and some more */
+ lay(g){const Q=fxBP(g),x0=fq((g.L0!=null?(g.L0+g.R0)/2:g.W/2),Q),rim=fq(fxRim(g),Q),hub=rim-HB*Q,z=Math.min(.94,g.H/((typeof BSKYB!=='undefined'?BSKYB.web||1:1)*g.W+g.H-rim));return{Q,x0,rim,hub,UP:Math.ceil((g.H/z-g.H+rim)/Q)+14,DN:Math.ceil((g.H-rim)/Q)+4,PD:Math.ceil((g.W/z-g.W)/2/Q)+16+Math.ceil(fxPad(g,z)/Q),pc:Math.ceil(fxPad(g,z)/Q),k:g.W+'x'+g.H+':'+Q+':'+rim+':'+fxPad(g,z)};}, /* HB: her hub's height over the rim. The garden is as big as the boss zoom can show, and some more */
  /* ---- the garden at dawn, built once per size on the boss grid: x in cells from the canvas's left edge, y from the jar's rim (row 0). Wide and tall enough for the boss sky: the side strips are part of it ---- */
  garden(g){const F=FXS.B_web,Y=F.lay(g);if(F.G0&&F.G0.k===Y.k)return F.G0;const Q=Y.Q,cw=Math.round(g.W/Q),{UP,DN,PD}=Y,G=K.grid(cw+2*PD,UP+DN,PD,UP),cx=Math.round(Y.x0/Q),x0=-PD,x1=cw+PD,JL=Math.round(g.L/Q),JR=Math.round(g.R/Q);
   const SKY=['#4e5c9c','#6a72b4','#8e80c2','#b88cbe','#e09cb0','#f8b4a4','#ffcaa4','#ffe0b4'],TOP=84;
   K.part(G,G=>{K.rect(G,x0,-UP,x1-x0,UP,(i,j)=>K.shade(SKY,Math.pow(Math.max(0,(j-UP+TOP)/TOP),.85),i,j,.6));},{ol:null});
-  /* the last stars, high up where it is still night */for(let k=0;k<34;k++){const x=x0+Math.floor(hs(k,21)*(x1-x0)),y=-UP+Math.floor(hs(k,22)*(UP-62));K.put(G,x,y,hs(k,23)<.4?'#ffffff':'#b8c4f0');}
+  /* the last stars, high up where it is still night */for(let k=0;k<(Y.pc?120:34);k++){const x=x0+Math.floor(hs(k,21)*(x1-x0)),y=-UP+Math.floor(hs(k,22)*(UP-62));K.put(G,x,y,hs(k,23)<.4?'#ffffff':'#b8c4f0');}
   /* the sun coming up behind the hedge, right of the middle */
   K.part(G,G=>{K.disc(G,cx+25,-14,10,(i,j,u,v)=>{const r=u*u+v*v;return r>.8?'#ffe4a0':r>.45?'#fff0c0':'#fffae6';});},{ol:null});
   /* pink dawn clouds, flat-bottomed */
-  for(const[x,y,w]of[[-6,-60,18],[cw-26,-68,20],[cx-14,-36,11],[cw+4,-33,13],[14,-84,16],[cx+30,-92,15]])K.part(G,G=>{for(let k=0;k<4;k++)K.ell(G,x+(k-1.5)*w*.32,y-(k%2?1.5:0)-(k===1?1:0),w*.32,3+(k%2),(i,j,u,v)=>j>y+1?null:v<-.3?'#ffe0de':v<.3?'#f6b8c4':'#d89ab6');},{ol:null});
+  for(const[x,y,w]of[[-6,-60,18],[cw-26,-68,20],[cx-14,-36,11],[cw+4,-33,13],[14,-84,16],[cx+30,-92,15],...(Y.pc?[[-46,-78,16],[-70,-48,20],[-104,-66,15],[cw+44,-74,17],[cw+72,-50,20],[cw+108,-62,15]]:[])])K.part(G,G=>{for(let k=0;k<4;k++)K.ell(G,x+(k-1.5)*w*.32,y-(k%2?1.5:0)-(k===1?1:0),w*.32,3+(k%2),(i,j,u,v)=>j>y+1?null:v<-.3?'#ffe0de':v<.3?'#f6b8c4':'#d89ab6');},{ol:null});
   /* far hills in the mist, then the hedge and trees: a dark teal line with a bumpy top, lit at the edge */
   K.part(G,G=>{for(let i=x0;i<x1;i++){const top=-19-Math.round(4*Math.sin(i*.07+1)+2*Math.sin(i*.17));for(let j=top;j<0;j++)K.put(G,i,j,j===top?'#e8a8b0':K.shade(['#9a7aa0','#b88aa8','#d89cac'],.9-(j-top)/16,i,j,.5));}},{ol:null});
   K.part(G,G=>{for(let i=x0;i<x1;i++){const top=-10-Math.round(3*Math.sin(i*.23)+2*Math.sin(i*.61+1)+(Math.abs(i-cx+30)<7?4-Math.abs(i-cx+30)*.5:0));for(let j=top;j<0;j++){const d=j-top;K.put(G,i,j,d===0?'#5e8a64':d<2&&(i+j)%2?'#4a7458':K.shade(['#1e3a3a','#2a4a44','#36584c'],.7-d/12,i,j,.4));}}},{ol:null});
@@ -190,6 +190,8 @@ FXS.B_web={
   K.part(G,G=>{K.rect(G,x0,0,x1-x0,DN,(i,j)=>K.shade(LX,.35-j/DN*.25,i,j,.5));},{ol:null});
   const clump=(x,y,r,R)=>K.part(G,G=>{K.disc(G,x,y,r,(i,j,u,v,w)=>K.shade(R,K.lit(u,v,w,.15)+(hs(i,j)<.18?-.22:0),i,j,.4));},{ol:'#0a1610'});
   for(const sd of[0,1])for(let y=8;y<DN-8;y+=9)for(let q=0;q<4;q++){const x=(sd?JR+3:JL-3)+(sd?1:-1)*(q*7+hs(y,q+sd*5)*4);if(x>x0+3&&x<x1-3)clump(x,y+hs(q,y)*6,5+hs(y+q,sd)*2.5,y<DN*.35?LD:LX);}
+  /* landscape: the hedge goes on to the window's edges, clump by clump (each outlined as it is drawn: hundreds of parts would be slow) */
+  if(Y.pc){const c2=(x,y,r,R)=>{K.disc(G,x,y,r+1,()=>'#0a1610');K.disc(G,x,y,r,(i,j,u,v,w)=>K.shade(R,K.lit(u,v,w,.15)+(hs(i,j)<.18?-.22:0),i,j,.4));};for(const sd of[0,1])for(let y=8;y<DN-8;y+=9)for(let q=4;q<4+Y.pc/7;q++){const x=(sd?JR+3:JL-3)+(sd?1:-1)*(q*7+hs(y,q+sd*5)*4);if(x>x0-6&&x<x1+6)c2(x,y+hs(q,y)*6,5+hs(y+q,sd)*2.5,y<DN*.35?LD:LX);}}
   /* the lawn on the rim line, tufts and dew */
   K.part(G,G=>{K.rect(G,x0,-3,x1-x0,6,(i,j)=>K.shade(['#2a5a2a','#3e7a34','#5a9a40','#7ab84a'],.75-j*.13+(hs(i,3)<.3?.15:0),i,j,.3));for(let i=x0;i<x1;i+=3)if(hs(i,9)<.6){K.put(G,i,-4,'#5a9a40');if(hs(i,11)<.3)K.put(G,i,-5,'#7ab84a');if(hs(i,12)<.7){K.put(G,i,3,'#3e7a34');if(hs(i,13)<.5)K.put(G,i,4,'#2a5a2a');}}
    for(let i=x0+2;i<x1;i+=7)K.put(G,i+Math.floor(hs(i,2)*4),-3+Math.floor(hs(i,4)*3),'#e8faff');},{ol:null});
@@ -205,9 +207,13 @@ FXS.B_web={
   for(let y=14,q=0;y<DN-14;y+=19,q++){const x=tx+(q%2?-7:1);clump(x+1,y,6.5,q<2?LF:LD);clump(x-6,y+5,5,q<2?LF:LD);clump(x+4,y+6,3.6,q<2?LF:LD);}
   for(const[x,y]of[[-12,-10],[0,-9],[-20,-22],[-5,-22],[-13,-33],[-22,-41],[-3,-37],[4,-14],[-11,-47],[8,-4]])rose(x,y);
   for(let y=14,q=0;y<DN-14;y+=19,q++){const x=tx+(q%2?-7:1);rose(x+(q%2?2:-1),y+1);if(q%2)rose(x-6,y+7,2.6);else rose(x+4,y+7,2.2);}
+  /* landscape: more of the trellis, each bay with its own rose, and a birdhouse of old wood on every other post */
+  if(Y.pc){for(let x=tx-39;x>x0;x-=13)K.part(G,G=>{K.rect(G,x,-26,3,DN+26,(i,j)=>i===0?WD[3]:i===2?WD[0]:hs(j,x)<.12?WD[1]:WD[2]);},{ol:'#1e1008'});
+   for(let b=1;b*39<Y.pc+20;b++){const X=tx-26-b*39+13,h=hs(b,71);for(const[x,y,r]of[[0,-6,9],[9,-9,7],[-9,-12,7],[3,-19-h*4,8],[-6,-27-h*6,7],[5,-32-h*8,6]])clump(X+x,y,r,LF);for(const[x,y]of[[1,-8],[10,-12],[-8,-14],[3,-22-h*4],[-5,-30-h*6]])rose(X+x,y);
+    for(let y=14+h*9,q=b;y<DN-14;y+=19,q++){const x=X+(q%2?-9:3);clump(x+1,y,6.5,y<44?LF:LD);clump(x-6,y+5,5,y<44?LF:LD);clump(x+6,y+4,5,y<44?LF:LD);rose(x+(q%2?2:-1),y+1);if(q%2)rose(x-6,y+7,2.6);else rose(x+6,y+6,2.2);}cocoon(X+14,30+h*40,6,3.4,b%2);}}
   cocoon(tx+1,25,6,3.4,1);cocoon(tx-7,64,5,3,0);cocoon(tx,96,7,3.8,1);
   /* the right side: sunflowers, their stems run down the whole strip, leaves on both sides, beans winding up a pole */
-  const SF=[[JR+8,-72,6],[JR-4,-52,4.8],[JR+20,-46,5]];
+  const SF=[[JR+8,-72,6],[JR-4,-52,4.8],[JR+20,-46,5],...(Y.pc?Array.from({length:Math.ceil(Y.pc/13)},(_,b)=>[JR+33+b*13+Math.round(hs(b,75)*3),-44-Math.round(((b*7)%5)*7),4.6+hs(b,76)*1.6]):[])];
   K.part(G,G=>{for(let y=-30;y<DN;y++)K.rect(G,JR+14,y,2,1,(i)=>i?WD[0]:WD[2]);},{ol:'#1e1008'});
   K.part(G,G=>{for(let y=-28;y<DN;y++){const u=Math.sin(y*.32);if(Math.cos(y*.32)>-.35)K.rect(G,Math.round(JR+14.5+u*2.6),y,2,1,(i)=>i?'#2e6a28':'#5a9a40');if(y%13===4)K.ell(G,JR+15+(y%2?5:-3),y+1,2.6,1.7,(i,j,u,v)=>K.shade(LF,.8-v*.4,i,j,0));}},{ol:'#10241a'});
   for(const[x,top,hr]of SF){K.part(G,G=>{K.rect(G,x,top+hr,2,DN-top-hr,(i,j)=>i?'#2e5a22':'#4a8a30');for(let y=top+hr+9,q=0;y<DN-6;y+=12,q++){const sd=(q+x)%2?1:-1;K.ell(G,x+1+sd*4.5,y,4.4,2,(i,j,u,v)=>v>-.1&&v<.25?'#234a26':K.shade(y<20?LF:LD,.75-v*.4,i,j,0));}},{ol:'#10241a'});

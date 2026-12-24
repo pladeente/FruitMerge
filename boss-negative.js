@@ -245,26 +245,26 @@ FXS.B_neg={
  /* the frame in world units at the settled zoom, as the Masks do */
  lay(g){const Q=fxBP(g),W=g.W,H=g.H,l0=g.l0!=null?g.l0:g.top,sk=(typeof BSKYB!=='undefined'&&BSKYB.neg)||1,
    z=Math.min(g.z0||(typeof ZBS!=='undefined'?ZBS:1),H/(sk*W+H-l0)),sl=W/2-(W/2)/z,sr=W/2+(W/2)/z,st=H-H/z,
-   cx=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q),ox=fq(sl-4*Q,Q),oy=fq(st-4*Q,Q),gw=Math.ceil((sr-sl+8*Q)/Q),gh=Math.ceil((rim+4*Q-oy)/Q),
+   cx=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q),pc=Math.ceil(fxPad(g,z)/Q),ox=fq(sl-(4+pc)*Q,Q),oy=fq(st-4*Q,Q),gw=Math.ceil((sr-sl+(8+2*pc)*Q)/Q),gh=Math.ceil((rim+4*Q-oy)/Q),
    ci=Math.round((cx-ox)/Q),fr=Math.round((rim-oy)/Q),lc=Math.round((sl-ox)/Q),rc=Math.round((sr-ox)/Q);
-  return{Q,z,sl,sr,st,cx,rim,fy:rim-Q,ox,oy,gw,gh,ci,fr,lc,rc,k:[W,H,Q,Math.round(sl),g.L,g.R,g.bot].join('|')};},
+  return{Q,z,sl,sr,st,cx,rim,pc,fy:rim-Q,ox,oy,gw,gh,ci,fr,lc,rc,k:[W,H,Q,Math.round(sl),g.L,g.R,g.bot,pc].join('|')};},
  /* the arena, cached once per frame size */
  ar(g){const Y=this.lay(g);if(this._a&&this._a.k===Y.k)return this._a;const Q=Y.Q,B=document.createElement('canvas');B.width=Y.gw*Q;B.height=Y.gh*Q;const x=B.getContext('2d'),
    R=(i,j,col)=>{x.fillStyle=col;x.fillRect(i*Q,j*Q,Q,Q);};
   /* the sky: five bands, dithered into each other two cells deep */
   const bh=Y.fr/SK.length;for(let j=0;j<Y.gh;j++){const b=Math.min(SK.length-1,Math.floor(j/bh)),f=(j-b*bh)/bh;for(let i=0;i<Y.gw;i++){let k=b;if(b<SK.length-1&&f>.8&&BY(i,j)<(f-.8)*5*16)k=b+1;R(i,j,SK[k]);}}
   /* stars, a few, fixed */
-  for(let n=0;n<26;n++){const i=Math.floor(HS(n*7+1)*Y.gw),j=Math.floor(HS(n*11+3)*Y.fr*.45);R(i,j,n%4?'#3d5d70':'#8fb3c4');}
+  for(let n=0;n<(Y.pc?96:26);n++){const i=Math.floor(HS(n*7+1)*Y.gw),j=Math.floor(HS(n*11+3)*Y.fr*.45);R(i,j,n%4?'#3d5d70':'#8fb3c4');}
   /* the moonbeam: a pale shaft from the top down onto where he stands, a dither that thins out at its edges */
   for(let j=0;j<Y.fr;j++)for(let i=-16;i<=16;i++){const a=Math.abs(i)/16,d=(1-a)*(.35+.4*j/Y.fr);if(BY(Y.ci+i,j)<d*16*.55)R(Y.ci+i,j,MB);}
   /* mountain ash: tall pale trunks behind, with long ribbons of shed bark hanging */
-  for(const[ti,w,sh]of[[-30,5,2],[-50,4,3],[27,6,1],[47,4,3],[-12,3,3],[14,3,3]]){const i0=Y.ci+ti,sk=sh;for(let j=0;j<Y.fr;j++)for(let i=0;i<w;i++){const col=i===0?TR[Math.min(3,sk)]:i===w-1?TR[3]:TR[Math.min(3,sk-1+((i+j)%7===0?1:0))];R(i0+i,j,col);}
+  for(const[ti,w,sh]of[[-30,5,2],[-50,4,3],[27,6,1],[47,4,3],[-12,3,3],[14,3,3],...(Y.pc?Array.from({length:Math.ceil(Y.pc/8)},(_,k)=>[(k%2?1:-1)*(64+(k>>1)*17+Math.floor(HS(k*3+5)*7)),3+Math.floor(HS(k*5+2)*4),1+Math.floor(HS(k*9+4)*3)]):[])]){const i0=Y.ci+ti,sk=sh;for(let j=0;j<Y.fr;j++)for(let i=0;i<w;i++){const col=i===0?TR[Math.min(3,sk)]:i===w-1?TR[3]:TR[Math.min(3,sk-1+((i+j)%7===0?1:0))];R(i0+i,j,col);}
    for(let r=0;r<3;r++){const ri=i0+1+Math.floor(HS(ti*13+r)*(w-1)),rj=Math.floor(HS(ti*7+r)*Y.fr*.6),rl=6+Math.floor(HS(ti+r*5)*10);for(let j=0;j<rl;j++)R(ri+(j>rl*.6?1:0),rj+j,RB[sh>2?1:0]);}}
   /* tree ferns at the edges: dark trunks, crowns of arching fronds with leaflets */
   const fern=(fi,fj,sd)=>{for(let j=fj;j<Y.fr+4;j++){R(fi,j,FT);R(fi+1,j,FT);}
    for(let n=0;n<7;n++){const an=(-80+n*27)*Math.PI/180,L=14+(n%2)*4;let px=fi,py=fj;for(let s=0;s<L;s++){const u=s/L,dx=Math.sin(an)*1.1,dy=-Math.cos(an)*1.1+u*2.1,ii=Math.round(fi+dx*s*1.2),jj=Math.round(fj+(dy*s*.6+u*u*L*.6));
      R(ii,jj,FN[1]);if(s%2&&s>2){R(ii,jj+1,FN[2]);R(ii+(dx>0?1:-1),jj-1,FN[0]);}px=ii;py=jj;}R(px,py+1,FN[3]);}};
-  fern(Y.lc+3,Math.round(Y.fr*.5),1);fern(Y.rc-5,Math.round(Y.fr*.56),-1);fern(Y.lc-2,Math.round(Y.fr*.7),1);fern(Y.rc,Math.round(Y.fr*.74),-1);
+  fern(Y.lc+3,Math.round(Y.fr*.5),1);fern(Y.rc-5,Math.round(Y.fr*.56),-1);fern(Y.lc-2,Math.round(Y.fr*.7),1);fern(Y.rc,Math.round(Y.fr*.74),-1);if(Y.pc)for(let k=0;k*13<Y.pc;k++)for(const sd of[-1,1])fern((sd<0?Y.lc-18:Y.rc+16)+sd*(k*26+Math.floor(HS(k+sd*7+9)*8)),Math.round(Y.fr*(.52+HS(k*3+sd+4)*.24)),sd);
   /* the forest floor at the rim line */
   for(let j=Y.fr-2;j<Y.gh;j++)for(let i=0;i<Y.gw;i++)R(i,j,j===Y.fr-2?'#1a2a22':'#0c1612');
   this._a={B,Y,k:Y.k};

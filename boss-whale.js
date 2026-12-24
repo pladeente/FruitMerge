@@ -272,15 +272,15 @@ const SKY=['#ffc888','#f4a070','#e07a68','#c05a6e','#9a4a72','#7a3c72','#5a3470'
 const AIR=['#a888a8','#94789e','#806a96','#6c5c8c','#5a4e80','#4a4272','#3c3664','#302c56'];
 const SAY={intro:'HROOOOOOM',p2:'HOOOOOOOOM',song:['hooOOOM','mmmMMMM','OOOOooo'],pop:['PFFT','POOF','...hm.'],dead:'...hrooo.'};
 FXS.B_whale={
- lay(g){const Q=fxBP(g),x0=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q),z=Math.min(.94,g.H/((typeof BSKYB!=='undefined'?BSKYB.whale||1:1)*g.W+g.H-rim));return{Q,x0,rim,UP:Math.ceil((g.H/z-g.H+rim)/Q)+16,DN:Math.ceil((g.H-rim)/Q)+4,PD:Math.ceil((g.W/z-g.W)/2/Q)+18,k:g.W+'x'+g.H+':'+Q+':'+rim};}, /* as big as the boss zoom can show, and some more */
+ lay(g){const Q=fxBP(g),x0=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q),z=Math.min(.94,g.H/((typeof BSKYB!=='undefined'?BSKYB.whale||1:1)*g.W+g.H-rim));return{Q,x0,rim,UP:Math.ceil((g.H/z-g.H+rim)/Q)+16,DN:Math.ceil((g.H-rim)/Q)+4,PD:Math.ceil((g.W/z-g.W)/2/Q)+18+Math.ceil(fxPad(g,z)/Q),pc:Math.ceil(fxPad(g,z)/Q),k:g.W+'x'+g.H+':'+Q+':'+rim+':'+fxPad(g,z)};}, /* as big as the boss zoom can show, and some more */
  /* ---- the dawn sky, cached: bands with a dithered row between, stars, streaks of high cloud, three far peaks with a shrine on one ---- */
  sky(g){const F=FXS.B_whale,Y=F.lay(g);if(F.S0&&F.S0.k===Y.k)return F.S0;const cw=Math.ceil(g.W/Y.Q)+2*Y.PD,H=Y.UP,G=K.grid(cw,H,0,H),x0=RN(Y.x0/Y.Q)+Y.PD;
   K.part(G,G=>K.rect(G,0,-H,cw,H,(i,jj)=>{const d=H-jj,f=d/9.5,b=FL(f),fr=f-b;let k=Math.min(SKY.length-1,b);if(fr>.78&&(i+jj)%2===0&&k<SKY.length-1)k++;
     if(d>52&&hs(i,jj*3)<(d>70?.013:.005))return hs(i,jj)<.5?'#fff0e0':'#c8c0ff';return SKY[k];}),{ol:null});
   /* high streaks: long thin bars, lit on top, tapering at both ends */
-  K.part(G,G=>{for(let s=0;s<13;s++){const y=-32-FL(hs(s,5)*30),x=FL(hs(s,6)*cw),n=10+FL(hs(s,7)*26);for(let a=0;a<n;a++){const t=a/n;K.put(G,x+a,y,y<-48?'#c07a94':'#f0a0a0');if(t>.18&&t<.8)K.put(G,x+a+1,y+1,y<-48?'#8a4a7a':'#b85a7a');}}},{ol:null});
+  K.part(G,G=>{for(let s=0;s<13+(Y.pc?Y.pc/6:0);s++){const y=-32-FL(hs(s,5)*30),x=FL(hs(s,6)*cw),n=10+FL(hs(s,7)*26);for(let a=0;a<n;a++){const t=a/n;K.put(G,x+a,y,y<-48?'#c07a94':'#f0a0a0');if(t>.18&&t<.8)K.put(G,x+a+1,y+1,y<-48?'#8a4a7a':'#b85a7a');}}},{ol:null});
   /* the far peaks: lit from the sun on the left, snow above, violet haze below */
-  for(const[px,h,w]of[[x0-2,46,18],[x0+55,37,15],[x0-60,35,13]])K.part(G,G=>{for(let i=-w;i<=w;i++){const q=Math.abs(i)/w,top=RN(-h+h*.62*Math.pow(q,.95)+(hs(i>>1,h)-.5)*1.6);for(let j=top;j<-10;j++){const rd=i+RN((j+h)*.12*Math.sin(j*.6)),sn=j<top+3+hs(i,h)*4&&q<.72;
+  for(const[px,h,w]of[[x0-2,46,18],[x0+55,37,15],[x0-60,35,13],...(Y.pc?[[x0-96,42,17],[x0+92,44,17],[x0-134,33,14],[x0+130,34,14],[x0-172,40,16],[x0+168,38,16]]:[])])K.part(G,G=>{for(let i=-w;i<=w;i++){const q=Math.abs(i)/w,top=RN(-h+h*.62*Math.pow(q,.95)+(hs(i>>1,h)-.5)*1.6);for(let j=top;j<-10;j++){const rd=i+RN((j+h)*.12*Math.sin(j*.6)),sn=j<top+3+hs(i,h)*4&&q<.72;
      K.put(G,px+i,j,sn?(rd<0?'#fff0e4':'#c8a8c4'):rd<0?((i+j)%5===0?'#a86a8c':'#8c5684'):((i-j)%6===0?'#6a4278':'#583870'));}}},{ol:'#4a2e62'});
   /* a shrine on the second peak, with a light on */K.part(G,G=>{const X=x0+54,Y=-40;for(let k=0;k<2;k++){K.rect(G,X-1,Y+k*3+1,4,2,'#3c2450');K.rect(G,X-2-k,Y+k*3,6+2*k,1,'#5a2c50');}K.put(G,X,Y+5,'#ffd870');K.put(G,X+1,Y-1,'#5a2c50');},{ol:null});
   const b=K.bake(G);b.k=Y.k;return F.S0=b;},

@@ -207,6 +207,26 @@ FXS.B_masks={
   {const cy=Math.max(vr-1,Math.min(vr+5,fR-50)),ow=8,oh=6; /* low on the valance, clear of the status line under the HUD */for(let j=-oh;j<=oh;j++)for(let i=-ow;i<=ow;i++){const e=(i/ow)**2+(j/oh)**2;if(e>1.05)continue;R(f,ci+i,cy-oh+j,e>.72?(j<0&&i<2?GD[1]:GD[3]):(j<-2?GD[2]:GD[3]));}
    for(const[k,ox,oy]of[['t',2,-2],['c',-3,-1]])MINI[k].forEach((r,j)=>{for(let i=0;i<5;i++){const ch=r[i];R(f,ci+ox+i-2,cy-oh+oy+j,ch==='.'?(k==='c'?'#6d1424':'#1a3576'):ch==='k'?OK:(j===0&&i<3?MC[ch.toUpperCase()]:MC[ch]));}});}
   return this._t={k:Y.k,Y,bk,fr,d1,d2,mc};},
+ /* landscape: the house either side of the stage: crimson damask, gold pilasters with a lamp on each, two tiers of boxes with somebody watching from every one, and the heads of the stalls below */
+ house(Y){const{fr,vr,gh}=Y,ar=fr+1,W=['#1c0612','#2a0a1a','#3a1024','#4e1a30'];const dk=new Map(),dm=c=>{let v=dk.get(c);if(!v){const r=parseInt(c.slice(1),16),q=(x,k)=>Math.round(x*k).toString(16).padStart(2,'0');v='#'+q(r>>16,.56)+q(r>>8&255,.5)+q(r&255,.62);dk.set(c,v);}return v;}; /* the house lights are down: everything out here at about half the stage's brightness */return(P0,sd,n)=>{const P=(d,j,c)=>P0(d,j,dm(c)),H=(a,b)=>{const v=Math.sin(a*91.7+b*47.3+(sd>0?5:0))*43758.5453;return v-Math.floor(v);},R=(x,y,w,h,f)=>{for(let j=0;j<h;j++)for(let i=0;i<w;i++){const c=typeof f==='function'?f(i,j):f;if(c)P(x+i,y+j,c);}};
+  R(0,0,n,gh,(d,j)=>{const a=((d+j)%10+10)%10,b=((d-j)%10+10)%10,k=j<vr-6?0:a===0||b===0?2:(a===5&&b===5)?3:1;return W[j>ar?Math.max(0,k-1):k];});
+  /* the cornice the ceiling rests on, and the rail level with the stage */
+  for(const[y,h]of[[vr-8,5],[ar,4]])R(0,y,n,h,(d,j)=>j===0?GD[1]:j===h-1?GD[4]:j===1?GD[2]:(d%6<3?GD[3]:GD[2]));for(let d=0;d<n;d+=6)R(d,vr-3,4,2,(i,j)=>j?GD[4]:GD[2]);
+  /* a box: an arch of dark, a red swag and drapes, whoever sits there, a gold balcony with a mask on it */
+  const box=(x,y,w,h,q)=>{const m=(w-1)/2;R(x-1,y-1,w+2,h,(i,j)=>{const u=(i-1-m)/(m+1),top=Math.round(5*(1-Math.sqrt(Math.max(0,1-u*u))));return j<top?null:GD[(i<2||j-top<1)?1:3];});
+    R(x,y,w,h,(i,j)=>{const u=(i-m)/m,top=Math.round(5*(1-Math.sqrt(Math.max(0,1-u*u*.98))));if(j<top)return null;const e=Math.min(i,w-1-i),dr=Math.max(2,Math.round(6-j*.28));if(j<top+4+Math.round(2*Math.cos(u*4.5)))return VR[(i%4===0)?3:(i%4===2)?1:2];if(e<dr)return VR[[2,1,3][(e+(j>>3))%3]];return j<h*.45?'#0e0410':'#180818';});
+    /* the watchers: two heads and shoulders, one with opera glasses */
+    for(const[o,s]of[[-4,0],[4,1]]){const cx=Math.round(x+m+o),cy=y+h-9+s,C=(q+s)%3===0?['#6a4a6e','#48304e','#2e1c36']:(q+s)%3===1?['#4e5a7a','#343e5a','#20263c']:['#7a5040','#54342c','#34201e'];R(cx-2,cy-3,5,5,(i,j)=>(i===0||i===4)&&(j===0||j===4)?null:i<2?C[0]:C[1]);R(cx-3,cy+2,7,6,(i,j)=>j===0&&(i===0||i===6)?null:i<3?C[1]:C[2]);
+      if((q+s)%4===0){P(cx-1,cy-1,GD[1]);P(cx+1,cy-1,GD[1]);P(cx-1,cy,GD[3]);P(cx+1,cy,GD[3]);}else if((q+s)%4===2){R(cx-2,cy-5,5,2,C[2]);P(cx+2,cy-6,'#f06070');}else R(cx-2,cy-4,5,1,C[2]);}
+    /* the balcony bows out under them */
+    R(x-3,y+h-3,w+6,2,(i,j)=>j?GD[2]:GD[0]);R(x-2,y+h-1,w+4,8,(i,j)=>{if(j===7)return GD[4];const k=(i-Math.round(m)-2);if(Math.abs(k)<3&&j>0&&j<6)return Math.abs(k)===2&&(j===1||j===5)?GD[3]:(j===2&&Math.abs(k)===1)?OK:(j===4&&Math.abs(k)<2)?OK:GD[1];return i%5===0?GD[2]:i%5===1?GD[4]:VR[j<2?2:j<5?3:4];});R(x+1,y+h+7,w-2,1,GD[3]);};
+  const T1=vr+4,hh=Math.max(16,Math.min(26,Math.floor((ar-vr-14)/2)-7));
+  for(let k=0;k*36<n;k++){const x=9+k*36;box(x,T1,19,hh,k*2+(sd>0?1:0));box(x,T1+hh+13,19,Math.max(14,ar-(T1+hh+13)-9),k*2+3+(sd>0?1:0));
+   /* the pilaster and its lamp */
+   const px=x+25;R(px,vr-2,6,ar-vr+2,(i,j)=>i===0?GD[4]:i===5?GD[4]:i===1?GD[1]:i===2?GD[2]:i===3?GD[3]:GD[2]);R(px-1,vr-2,8,3,(i,j)=>j===0?GD[0]:GD[j+1]);R(px-1,ar-4,8,4,(i,j)=>j===0?GD[1]:GD[3]);
+   const ly=T1+hh+2;for(let j=-7;j<=7;j++)for(let i=-7;i<=7;i++)if(i*i+j*j<50&&(i+j)%2===0)P(px+3+i,ly+j,i*i+j*j<20?'#a86a1a':'#6a3e0e');R(px+1,ly-2,4,5,(i,j)=>j===0||j===4?GD[2]:(i===1||i===2)?'#fffbe0':'#ffe08a');R(px+2,ly+3,2,3,GD[3]);}
+  /* the stalls, row behind row, heads against the glow off the stage */
+  for(let y=ar+12,r=0;y<gh+8;y+=11,r++){for(let k=-1;k*9<n;k++){const x=k*9+(r%2?4:0)+Math.round(H(k,r)*2),C=[['#5a3040','#3a1c2a','#241018'],['#4a3a56','#30243c','#1c1426'],['#5e4432','#3e2a20','#281a14']][Math.floor(H(k,r+9)*3)];R(x,y,5,5,(i,j)=>(i===0||i===4)&&(j===0||j===4)?null:(sd<0?i<2:i>2)?C[0]:C[1]);R(x-1,y+5,7,3,(i,j)=>C[1]);R(x-2,y+7,9,6,(i,j)=>j===0?VR[1]:i===0||i===8?VR[4]:j<3?VR[2]:VR[3]);}}};},
  /* a spotlight: a cone from the flies down to a pool round the feet, flat light with a dithered edge, cached per colour */
  spot(g,k){const Y=this.lay(g),key=Y.k+k;this._s=this._s||{};if(this._s[key])return this._s[key];const Q=Y.Q,top=Y.vr+3,bot=Y.fr,h=bot-top+3,w=36,B=document.createElement('canvas');B.width=w*Q;B.height=h*Q;const x=B.getContext('2d'),
   col=k==='c'?'255,226,200':'214,230,255';
@@ -280,6 +300,7 @@ FXS.B_masks={
  mk(s,p,pn){if(s.p2t==null||s.dnt!=null)return null;const m=TMK.PO[p.k][pn].mk;if(p.k==='c'&&(m==='grin'||m==='laugh'))return'manic';if(p.k==='t'&&(m==='sob'||m==='hush'))return'wail';return null;},
  bg(c,g,s,t,A){if(!s.P)return;const F=this,T=F.th(g),Y=T.Y,Q=Y.Q,dead=s.dnt!=null,age=s.age;const u=U(s);if(u<=0)return;
   c.save();c.globalAlpha=Math.ceil(u*3)/3;const sm0=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;
+  fxSide(c,g,'masks',Y.k,Q,Y.ox,Y.ox+Y.gw*Q,Y.oy,Y.gh,Y.z,F.house(Y));
   c.drawImage(T.bk,Y.ox,Y.oy);
   /* the house lights: down in phase 2 and 3 */
   if(s.p2t!=null&&!dead){c.drawImage(s.p2t<.15?T.d1:T.d2,Y.ox,Y.oy);}

@@ -256,16 +256,16 @@ const CN={r:'A TOUCH OF RED.',b:'BLUE SUITS YOU.',y:'YELLOW. OBVIOUSLY.'};
 /* the anchor is the middle of the jar, 2 cells above the rim; her right shoulder (the viewer's left) sits on the canvas here */
 const AY=-2,SHO=[-17,-21];
 FXS.B_paint={
- lay(g){const Q=fxBP(g),x0=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q);return{Q,x0,rim,ay:rim+AY*Q,k:g.W+'x'+g.H+':'+Q+':'+Math.round(rim)};},
+ lay(g){const Q=fxBP(g),x0=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q),pc=Math.ceil(fxPad(g,Math.min(g.z0||(typeof ZBS!=='undefined'?ZBS:1),g.H/(((typeof BSKYB!=='undefined'&&BSKYB.paint)||BSKY)*g.W+g.H-(g.l0!=null?g.l0:g.top))))/Q);return{Q,x0,rim,pc,ay:rim+AY*Q,k:g.W+'x'+g.H+':'+Q+':'+Math.round(rim)+':'+pc};},
  /* ---- the attic (redrawn 23 Dec), as wide and tall as the boss zoom shows: a plank wall under slanting rafters, a skylight with a cold moon and its shaft of light, the pale patch
          and the nail where she has hung for two hundred years. On her left an easel with a half finished fruit, on her right a wooden lay figure pointing at her, small pictures above.
          In the strips beside the jar the floor runs down to the viewer: paint pots, a stool with a candle, books; rolled canvases, a trunk, a palette, splashes in her three colours ---- */
- attic(g){const F=FXS.B_paint,Y=F.lay(g);if(F.S0&&F.S0.k===Y.k)return F.S0;const Q=Y.Q,HW=Math.ceil(g.W*.78/Q),UP=Math.ceil((Y.rim+g.H*.42)/Q)+2,DN=Math.ceil((g.H-Y.rim)/Q)+4,G=K.grid(HW*2,UP+DN,HW,UP),FL=-3,OLK='#0c0604';
+ attic(g){const F=FXS.B_paint,Y=F.lay(g);if(F.S0&&F.S0.k===Y.k)return F.S0;const Q=Y.Q,H0=Math.ceil(g.W*.78/Q),HW=H0+Y.pc,UP=Math.ceil((Y.rim+g.H*.42)/Q)+2,DN=Math.ceil((g.H-Y.rim)/Q)+4,G=K.grid(HW*2,UP+DN,HW,UP),FL=-3,OLK='#0c0604';
   const WD=['#170d08','#24150c','#332014','#432b1b','#553824','#6a4a31'],RF=['#0c0604','#1e120a','#332012','#4a301c','#644428'],WO=['#4a2a12','#7a4a22','#a87038','#d09a58','#f0c888'],CO=['#8a7e68','#b8ac92','#dcd2ba','#f2ead6'],ME=['#26262e','#4a4a56','#787888','#b0b0c0'],GI=['#3a2008','#7a5014','#b88428','#e8c050','#fff0a0'];
   /* the wall: boards seven wide, each its own shade, grain, knots, nail heads; light from the skylight falls across it in a dithered shaft */
   K.part(G,G=>{for(let y=-UP;y<FL;y++)for(let x=-HW;x<HW;x++){const X=x+700,bd=Math.floor(X/7),m=X%7;if(m===0){K.put(G,x,y,WD[0]);continue;}
     const s=x+y*-.62,sh=s>-22&&s<14&&y>-78&&x>-58,shE=sh&&(s<-17||s>9)?((x+y)&1):sh;
-    let L=.44+(hs(bd,3)-.5)*.2+(m===1?.08:m===6?-.08:0)+(hs(bd*7+m,y>>3)<.16?-.09:0)-Math.pow(Math.abs(x)/90,2)*.3-Math.max(0,(-y-70)*.006);
+    let L=.44+(hs(bd,3)-.5)*.2+(m===1?.08:m===6?-.08:0)+(hs(bd*7+m,y>>3)<.16?-.09:0)-Math.pow(Math.min(Math.abs(x),H0)/90,2)*.3-Math.max(0,(-y-70)*.006);
     if(shE)L+=.13;const kn=hs(bd,Math.floor(y/17)+90)<.2,kd=kn?Math.hypot(m-3.5,((y%17)+17)%17-8):9;if(kd<1.2)L=.05;else if(kd<2.3)L-=.14;
     if((((y+bd*5)%29)+29)%29===4&&m===2){K.put(G,x,y,'#5c4c40');continue;}K.put(G,x,y,K.shade(WD,L,x,y,.18));}},{ol:null});
   /* the clean patch of wall where she has hung for three hundred years: the same boards, paler and warmer, a ring of old dust where the frame's edge met the wall, soft at the corners,
@@ -277,14 +277,28 @@ FXS.B_paint={
   /* the skylight up on her left: a four pane window, a thin moon, frost on the glass */
   const wx=-57,wy=-69;K.part(G,G=>{K.rect(G,wx-9,wy-10,19,20,(i,j)=>{const x=i-9,y=j-10;if(i<2||i>16||j<2||j>17||x===0||y===0)return K.shade(WO,(i<2||j<2?.6:.34)-(x===0||y===0?.1:0),i,j,0);const mo=Math.hypot(x-4,y+4)<2.7&&Math.hypot(x-5.4,y+4.8)>2.3;if(mo)return'#fff8dc';if(hs(i,j)<.04)return'#e8f0ff';return K.shade(['#1c2c50','#2c4470','#46659a','#7a9ac8'],.72-j*.03-(x+y>12?.2:0)+((x-y)%7===0?.18:0),i,j,.2);});},{ol:OLK});
   /* the rafters: two heavy beams from the corners up to the ridge, a tie beam between them, pegs and a cobweb */
-  for(const sd of[-1,1])K.part(G,G=>{for(let k=0;k<=92;k++)for(let q=0;q<6;q++){const x=sd*(HW-k)-(sd>0?1:0),y=-77-Math.round(k*.5)+q;K.put(G,x,y,K.shade(RF,.82-q*.14+((k+q*2)%13===0?-.2:0),x,y,.1));}},{ol:OLK});
+  for(const sd of[-1,1])K.part(G,G=>{for(let k=0;k<=92;k++)for(let q=0;q<6;q++){const x=sd*(H0-k)-(sd>0?1:0),y=-77-Math.round(k*.5)+q;K.put(G,x,y,K.shade(RF,.82-q*.14+((k+q*2)%13===0?-.2:0),x,y,.1));}},{ol:OLK});
   K.part(G,G=>{K.rect(G,-HW,-92,HW*2,5,(i,j)=>K.shade(RF,.8-j*.15+((i+j*3)%17===0?-.2:0),i,j,.1));},{ol:OLK});
-  K.part(G,G=>{const x0=HW-9,y0=-64;for(let k=0;k<5;k++){const a=1.75+k*.33;K.line(G,x0+6,y0-4,x0+6+Math.cos(a)*15,y0-4+Math.sin(a)*15,'#7a6e62');}for(let r=4;r<15;r+=3)for(let a=1.75;a<3.05;a+=.06)K.put(G,x0+6+Math.cos(a)*(r+Math.abs(Math.sin((a-1.75)*9.5))*-1),y0-4+Math.sin(a)*r,'#5e5248');},{ol:null});
+  K.part(G,G=>{const x0=H0-9,y0=-64;for(let k=0;k<5;k++){const a=1.75+k*.33;K.line(G,x0+6,y0-4,x0+6+Math.cos(a)*15,y0-4+Math.sin(a)*15,'#7a6e62');}for(let r=4;r<15;r+=3)for(let a=1.75;a<3.05;a+=.06)K.put(G,x0+6+Math.cos(a)*(r+Math.abs(Math.sin((a-1.75)*9.5))*-1),y0-4+Math.sin(a)*r,'#5e5248');},{ol:null});
+  /* landscape: the attic goes on under the eaves. A king post each side where the room used to end, the roof boards sloping down behind it, and what two hundred years left there */
+  if(Y.pc)for(const sd of[-1,1]){const X=(d,w=1)=>sd<0?-H0-d-w:H0+d,ry=d=>-77+Math.round(d*.42);
+   K.part(G,G=>{for(let d=0;d<Y.pc;d++){const x=X(d),r=ry(d);for(let y=-UP;y<r;y++){const m=((r-y)%8);K.put(G,x,y,m===0?RF[0]:K.shade(RF,.4-Math.min(.25,(r-y)*.004)+(hs(d>>4,(r-y)>>3)-.5)*.16,x,y,.15));}}},{ol:null});
+   K.part(G,G=>{for(let d=0;d<Y.pc;d++)for(let q=0;q<6;q++)K.put(G,X(d),ry(d)+q,K.shade(RF,.82-q*.14+((d+q*2)%13===0?-.2:0),d,q,.1));},{ol:OLK});
+   for(let d=0;d<Y.pc;d+=46)K.part(G,G=>K.rect(G,X(d,6),-UP,6,UP+FL,(i,j)=>K.shade(RF,.78-i*.13-(hs(i,j>>4)<.2?.12:0)+(j%31===0?.15:0),i,j,.1)),{ol:OLK});
+   for(let d=9,q=0;d<Y.pc;d+=46,q++){const k=(q+(sd>0?1:0))%2;
+    if(k===0){ /* canvases leaning with their backs to us: stretcher bars, a torn corner; a shelf of pigment jars above */
+     for(const[o,w,h]of[[15,17,30],[2,20,23]]){const x=X(d+o,w);K.part(G,G=>K.rect(G,x,FL+8-h,w,h,(i,j)=>{const bar=i<2||j<2||i>=w-2||j>=h-2,cr=Math.abs(i-(w>>1))<1||Math.abs(j-(h>>1))<1;return bar||cr?K.shade(WO,(cr?.38:.56)-j*.004-(i>=w-2?.15:0),i,j,.1):K.shade(CO,.42-j*.006-((i+j)%9===0?.12:0),i,j,.3);}),{ol:OLK});}
+     const sx=X(d+3,28),sy=-46;K.part(G,G=>{K.rect(G,sx,sy,28,2,(i,j)=>WO[j?0:2]);for(const e of[3,23])K.line(G,sx+e,sy+2,sx+e+2,sy+6,WO[1]);},{ol:OLK});
+     ['r','b','y','o','g'].forEach((c,i)=>{const R=C.P[c],h=5+((i*3)%4),x=sx+2+i*5;K.part(G,G=>{K.rect(G,x,sy-h,4,h,(a,b)=>b<2?(b?'#8a9aa0':'#c8d4d8'):K.shade([R[0],R[1],R[2]],.8-a*.2,a,b,0));K.rect(G,x,sy-h-1,4,1,()=>WO[1]);},{ol:OLK});});
+    }else{ /* a chair under a dust sheet, and a hat and smock on a peg */
+     const x=X(d+4,26);K.part(G,G=>{for(let j=0;j<34;j++){const w0=j<14?9:j<17?9+(j-13)*3:19+Math.round((j-17)*.28),l=0;for(let i=l;i<w0+2;i++){const f=Math.sin(i*.75+(j>16?j*.03:0)),e=j===33&&hs(i,3)<.35;if(e)continue;K.put(G,x+(sd<0?25-i:i),FL+10-34+j,K.shade(CO,.56+f*.22-(i/(w0+2))*.22-(j===17?-.2:0)-j*.004,i,j,.3));}}},{ol:OLK});
+     const px=X(d+14,1),py=-50;K.part(G,G=>{K.rect(G,px-7,py,15,2,(i,j)=>WO[j?0:2]);},{ol:OLK});K.part(G,G=>{K.ell(G,px-2,py+3,5.5,1.6,(i,j,u,v)=>K.shade(['#1a1020','#2e1c38','#483058'],.8-v*.4-u*.2,i,j,0));K.ell(G,px-2,py+.5,3,2.6,(i,j,u,v)=>K.shade(['#1a1020','#2e1c38','#483058'],.9-u*.35-v*.2,i,j,0));},{ol:OLK});
+     K.part(G,G=>{for(let j=0;j<19;j++){const w=2+Math.round(j*.22);for(let i=-w;i<=w;i++)K.put(G,px+5+i,py+2+j,hs(i>>1,j>>1)<.12?C.P['rby'[(j+9)%3]][1]:K.shade(['#2a3a4a','#3e5468','#587288'],.62+Math.sin(i*1.1)*.2-j*.01,i,j,.2));}},{ol:OLK});}}}
   /* a little picture she did not like: a cherry, crossed out */
   const pic=(x,y,w,h,f)=>K.part(G,G=>{K.rect(G,x,y,w,h,(i,j)=>{if(i<2||j<2||i>=w-2||j>=h-2)return K.shade(GI,(i<2||j<2?.7:.35)-((i===1||j===1||i===w-2||j===h-2)?.15:0),i,j,0);return f(i-2,j-2);});K.put(G,x+(w>>1),y-3,'#a8a8b4');},{ol:OLK});
   pic(51,-78,15,17,(i,j)=>{if(i===j-1||i===10-j+1)return C.P.r[1];const d=Math.hypot(i-5,j-7.5);if(d<3.4)return K.shade(['#6a0a1a','#b01a30','#e8405a'],.8-(i+j-10)*.09,i,j,0);if(j<6&&j>1&&i===5+(j<4?1:0))return'#4a8a3a';return'#2c2436';});
   /* the floor: boards running down to the viewer, darker with depth, splashed with sixty years of paint */
-  K.part(G,G=>{for(let y=FL;y<DN;y++)for(let x=-HW;x<HW;x++){const z=1+(y-FL)*.011,u=(x/z+700)/9,bd=Math.floor(u),e=u-bd,jn=((y+bd*37)%53)===0;let L=.5+(hs(bd,8)-.5)*.22-(y-FL)*.0016+(hs(bd*5+Math.floor(e*4),y>>4)<.18?-.1:0)-Math.pow(Math.abs(x)/95,2)*.12;if(e<1/(9*z)*1.05||jn)L=.02;if(y===FL)L=.92;if(y===FL+1)L=.7;K.put(G,x,y,K.shade(WD,L,x,y,.2));}
+  K.part(G,G=>{for(let y=FL;y<DN;y++)for(let x=-HW;x<HW;x++){const z=1+(y-FL)*.011,u=(x/z+700)/9,bd=Math.floor(u),e=u-bd,jn=((y+bd*37)%53)===0;let L=.5+(hs(bd,8)-.5)*.22-(y-FL)*.0016+(hs(bd*5+Math.floor(e*4),y>>4)<.18?-.1:0)-Math.pow(Math.min(Math.abs(x),H0)/95,2)*.12;if(e<1/(9*z)*1.05||jn)L=.02;if(y===FL)L=.92;if(y===FL+1)L=.7;K.put(G,x,y,K.shade(WD,L,x,y,.2));}
    for(let k=0;k<46;k++){const sd=k&1?1:-1,x=sd*(52+hs(k,1)*20),y=4+hs(k,2)*(DN-12),r=.7+hs(k,3)*2.1,R=C.P['rby'[k%3]];K.ell(G,x,y,r*1.5,r,(i,j,u,v)=>K.shade([R[0],R[1],R[2]],.45-v*.3,i,j,0));if(r>1.7)for(const[a,b]of[[3,-1],[-3,1],[4,1]])K.put(G,x+a*r*.6,y+b*r,R[1]);}},{ol:null});
   /* her left: the easel, with a half painted orange on it: the right half still pencil */
   const ex=-58,ey=12;K.part(G,G=>{for(const[a,b,c,d,r]of[[ex,ey-50,ex,ey-10,1],[ex-1,ey-62,ex-11,ey,1.3],[ex+1,ey-62,ex+11,ey,1.3]])K.cap(G,a,b,r,c,d,r,(i,j,s,n)=>K.shade(WO,.5-n*.25-(r===1?.3:0),i,j,0));K.rect(G,ex-12,ey-24,25,3,(i,j)=>K.shade(WO,.75-j*.2,i,j,0));},{ol:OLK});

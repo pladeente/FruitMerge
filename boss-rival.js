@@ -257,8 +257,8 @@ const MP=[[.95,0,-5],[1.2,-11,-19],[1.5,-14,-38],[1.85,-1,-55]];
 const CRW=['.k.k.k.','kYkWkYk','kGYWYgk','kGRWRgk','.kkkkk.'],CRC={k:'#0a0610',Y:'#f6dc78',W:'#fff6c8',G:'#dcae3e',g:'#b07a22',R:'#c0405a'};
 FXS.B_rival={
  lay(g){const Q=fxBP(g),x0=fq((g.L+g.R)/2,Q),rim=fq(fxRim(g),Q),W=g.W,H=g.H,l0=g.l0!=null?g.l0:g.top,z=Math.min(g.z0||(typeof ZBS!=='undefined'?ZBS:1),H/((typeof BSKYB!=='undefined'?BSKYB.rival:1)*W+H-l0)),
-   sl=W/2-(W/2)/z,sr=W/2+(W/2)/z,st=H-H/z,ox=Math.floor(sl/Q)-2,oy=Math.floor(st/Q)-2,cw=Math.ceil(sr/Q)+2-ox,rh=Math.round(rim/Q)-oy,rb=Math.ceil((g.H+12)/Q)-oy;
-  return{Q,x0,rim,z,sl,sr,st,ox,oy,cw,rh,rb,hud:Math.ceil((st+84/z)/Q)-oy,k:g.W+'x'+g.H+':'+Q+':'+ox+':'+oy+':'+rh};}, /* the room covers the whole screen at the boss zoom: ox, oy = its first cell, cw by rh cells down to the rim, hud = the row where the two score bars end */
+   sl=W/2-(W/2)/z,sr=W/2+(W/2)/z,st=H-H/z,pc=Math.ceil(fxPad(g,z)/Q),ox=Math.floor(sl/Q)-2-pc,oy=Math.floor(st/Q)-2,cw=Math.ceil(sr/Q)+2+pc-ox,rh=Math.round(rim/Q)-oy,rb=Math.ceil((g.H+12)/Q)-oy;
+  return{Q,x0,rim,z,sl,sr,st,pc,ox,oy,cw,rh,rb,hud:Math.ceil((st+84/z)/Q)-oy,k:g.W+'x'+g.H+':'+Q+':'+ox+':'+oy+':'+rh};}, /* the room covers the whole screen at the boss zoom: ox, oy = its first cell, cw by rh cells down to the rim, hud = the row where the two score bars end */
  /* ---- the salon: an oxblood damask wall, walnut wainscot, a velvet valance with gold fringe, two tall gilt mirrors, the candelabra stands ---- */
  salon(g){const F=FXS.B_rival,Y=F.lay(g);if(F.S0&&F.S0.k===Y.k)return F.S0;const Q=Y.Q,cw=Y.cw,RIM=Y.rh,VT=Math.max(0,Y.hud-8),G=K.grid(cw,Y.rb,0,0),cx=Math.round(Y.x0/Q)-Y.ox;
   const WALL=['#1e060c','#2e0a14','#42101c','#5a1a24'],DM=['#4a1420','#6a2230'];
@@ -270,7 +270,7 @@ FXS.B_rival={
   /* the wall: a damask of gold-edged diamonds with a fleur in each */
   K.part(G,G=>{K.rect(G,0,0,cw,RIM,(i,j)=>{const x=i-cx,y=j,a=((x+y)%12+12)%12,b=((x-y)%12+12)%12,edge=a===0||b===0;if(edge)return (i+j)%2?DM[1]:DM[0];
     const u=((x+y)%12+12)%12-6,v=((x-y)%12+12)%12-6,fl=Math.abs(u)+Math.abs(v)<3&&(u===0||v===0||Math.abs(u)+Math.abs(v)<2);if(fl)return DM[0];
-    return K.shade(WALL,.62-Math.abs(x)/180-(y<20?(20-y)*.02:0),i,j,.5);});},{ol:null});
+    return K.shade(WALL,.62-Math.min(Math.abs(x),72)/180-(y<20?(20-y)*.02:0),i,j,.5);});},{ol:null});
   /* the wainscot: walnut panels from the rim up, a dado rail with gold beading */
   K.part(G,G=>{const top=RIM-26;K.rect(G,0,top,cw,RIM-top,(i,j)=>{const x=i-cx;if(j===0||j===1)return j?C.br[2]:C.wn[4];const px=((x%14)+14)%14,py=j-3;
     if((px===1||px===12)&&py>0&&py<20||(py===1||py===20)&&px>0&&px<13)return C.wn[3];if((px===2||py===2)&&px>0&&px<13&&py>0&&py<20)return C.wn[0];return K.shade(C.wn,.48-j*.008+(hs(i,j)<.12?-.12:0),i,j,.3);});},{ol:null});
@@ -281,9 +281,18 @@ FXS.B_rival={
   K.part(G,G=>{const V=['#2a040e','#4a0a1a','#6e1426','#94203a'];for(let i=0;i<cw;i++){const fold=Math.sin(i*.52),hem=VT+11+Math.round(2.2*Math.abs(Math.sin(i*Math.PI/12)));for(let j=0;j<hem;j++)K.put(G,i,j,K.shade(V,.5+fold*.28-Math.max(0,j-VT)*.02,i,j,.3));
     for(let j=hem;j<hem+2;j++)K.put(G,i,j,(i+j)%2?C.br[3]:C.br[1]);if(i%3===0)K.put(G,i,hem+2,C.br[2]);}
    for(const sd of[-1,1]){const tx=cx+sd*24;K.rect(G,tx,VT+13,1,6,()=>C.br[2]);K.ell(G,tx+.5,VT+20,1.6,2.4,(i,j,u,v)=>K.shade(C.br,.75-v*.3-u*.2,i,j,0));}},{ol:null});
+  /* landscape: the salon goes on past its curtains, a bay at a time: a gilt frame with one of his chessmen painted in it, a brass sconce between the bays */
+  if(Y.pc){const M={K:['....#....','...###...','....#....','..#####..','.#######.','.#######.','..#####..','...###...','...###...','..#####..','.#######.','#########'],Q:['#...#...#','##.###.##','.#######.','.#######.','..#####..','...###...','...###...','...###...','..#####..','..#####..','.#######.','#########'],N:['...##....','..#####..','.#######.','####.####','######.##','##.#####.','...#####.','..#####..','..#####..','..######.','.#######.','#########'],B:['....#....','...###...','..##.##..','..#.###..','..#####..','...###...','....#....','...###...','...###...','..#####..','.#######.','#########']};
+   for(const sd of[-1,1])for(let b=0;b*34<Y.pc+10;b++){const e=sd<0?Y.pc:cw-Y.pc,fx=Math.round(e+sd*(20+b*34)),fy=Math.round((VT+16+RIM-28)/2),W2=11,H2=14,m=M['QNKB'[(b*2+(sd>0?1:0)+(b>>1))%4]],wh=(b+(sd>0?1:0))%2;
+    K.part(G,G=>{K.rect(G,fx-W2,fy-H2,W2*2+1,H2*2+1,(i,j)=>{const q=Math.min(i,j,W2*2-i,H2*2-j);if(q<3)return K.shade(C.br,(q===1?.95:q?.35:.6)-((i>W2*2-3||j>H2*2-3)?.22:0),i,j,0);if(q===3)return'#0c0408';
+       const v=Math.hypot((i-W2)/9,(j-H2)/12);return K.shade(wh?['#101a18','#1a2c26','#284036']:['#1a1010','#2c1c16','#40291e'],.85-v*.7,i,j,.5);});
+      m.forEach((r,j)=>{for(let i=0;i<9;i++)if(r[i]==='#')K.put(G,fx-4+i,fy-5+j,K.shade(wh?['#8a7a60','#c8b890','#ece0c0','#fffaf0']:['#1c0e12','#3a1e24','#5c343a','#86545a'],.85-i*.075-j*.01,i,j,.2));});
+      K.rect(G,fx-6,fy+7,13,1,()=>wh?'#0e1614':'#140a0a');K.rect(G,fx-3,fy+H2-1,7,1,()=>C.br[1]);},{ol:'#120408'});
+    K.part(G,G=>{K.line(G,fx,fy-H2-5,fx-5,fy-H2-1,C.br[1]);K.line(G,fx,fy-H2-5,fx+5,fy-H2-1,C.br[1]);K.put(G,fx,fy-H2-6,C.br[3]);},{ol:null});
+    const sx=fx+sd*17,sy=fy+2;K.part(G,G=>{K.rect(G,sx-1,sy,3,9,(i,j)=>K.shade(C.br,.8-i*.25-j*.03,i,j,0));K.rect(G,sx-4,sy+2,9,1,()=>C.br[2]);for(const q of[-4,4]){K.rect(G,sx+q,sy-2,1,4,()=>'#f0e8d8');K.put(G,sx+q,sy-3,'#ffc840');K.put(G,sx+q,sy-4,'#ff8a20');}},{ol:'#1a0a04'});}}
   /* side curtains: heavy velvet drapes down both edges, tied back with gold cord */
-  for(const sd of[-1,1])K.part(G,G=>{const V=['#2a040e','#4a0a1a','#6e1426','#94203a','#b03048'];for(let j=VT+6;j<RIM+18;j++){const tie=RIM-38,w=j<tie?11-Math.round((j-VT-6)/(tie-VT-6)*4):7+Math.round(Math.min(5,(j-tie)*.25))+(j>RIM+15?2:0);for(let i=0;i<w;i++){const x=sd<0?i:cw-1-i,fold=Math.sin(i*1.1+j*.04);K.put(G,x,j,K.shade(V,.48+fold*.3-i*.01,x,j,.3));}
-    if(j===RIM+16||j===RIM+17)for(let i=0;i<w;i++){const x=sd<0?i:cw-1-i;K.put(G,x,j,(i+j)%2?C.br[2]:C.br[1]);}if(j===tie||j===tie+1)for(let i=0;i<w+1;i++){const x=sd<0?i:cw-1-i;K.put(G,x,j,(i+j)%2?C.br[3]:C.br[2]);}}},{ol:'#14020a'});
+  for(const sd of[-1,1])K.part(G,G=>{const V=['#2a040e','#4a0a1a','#6e1426','#94203a','#b03048'];for(let j=VT+6;j<RIM+18;j++){const tie=RIM-38,w=j<tie?11-Math.round((j-VT-6)/(tie-VT-6)*4):7+Math.round(Math.min(5,(j-tie)*.25))+(j>RIM+15?2:0);for(let i=0;i<w;i++){const x=sd<0?Y.pc+i:cw-1-Y.pc-i,fold=Math.sin(i*1.1+j*.04);K.put(G,x,j,K.shade(V,.48+fold*.3-i*.01,x,j,.3));}
+    if(j===RIM+16||j===RIM+17)for(let i=0;i<w;i++){const x=sd<0?Y.pc+i:cw-1-Y.pc-i;K.put(G,x,j,(i+j)%2?C.br[2]:C.br[1]);}if(j===tie||j===tie+1)for(let i=0;i<w+1;i++){const x=sd<0?Y.pc+i:cw-1-Y.pc-i;K.put(G,x,j,(i+j)%2?C.br[3]:C.br[2]);}}},{ol:'#14020a'});
   const b=K.bake(G);b.k=Y.k;return F.S0=b;},
  /* a candle flame: three drawn frames, a dithered warm halo round it */
  flame(c,x,y,f,Q,dim){const F=[[[0,-3],[0,-2],[-1,-1],[0,-1],[1,-1],[-1,0],[0,0],[1,0]],[[1,-3],[0,-2],[1,-2],[-1,-1],[0,-1],[1,-1],[-1,0],[0,0],[1,0]],[[0,-4],[0,-3],[0,-2],[-1,-1],[0,-1],[-1,0],[0,0],[1,0]]][((f%3)+3)%3];
