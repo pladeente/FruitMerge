@@ -59,12 +59,12 @@ function wdSz(n,w,h,DR,in0,jw){const s=Math.max(1,Math.round(n/4));if(UIS<1)retu
 /* the two columns: again when the number of slots, tools or bag places changes */
 function wdCols(){WDE.wdB.hidden=false;if(wuCol())return;const E=WDE,L=WL,{X,XR,cw,nar,low,CT,H,W,PT,E0}=L,A=$('#app'),R=RUN;if(!R)return;const np=A.classList.contains('wnp'),cs=Math.max(1,RG.slots(R)),os=Math.max(RG.os(R),R.or.length),ts=Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;
  const bu=wdBag().length,bn=np?BAGN:bu;L.key=[cs,os,ts,np].join()+(np?'':'b'+bu);let y=6;
- const cl=Math.max(1,Math.floor((cw-6)/PT)),rows=Math.ceil(cs/cl),ch=16+rows*PT+2;wdPb(E.wdC,X,y,cw,ch,{hd:13});const hs=$('#hd .t'),hy=y+17;Object.assign(hs.style,{left:(X+4)*WU+'px',top:(y+17)*WU+'px',width:(cw-6)*WU+'px'});hs.style.setProperty('--cp',PT*WU+'px');hs.style.setProperty('--cl',cl);
+ const tw0=nar&&bn&&Math.max(62,8+os*PT)+12+bn*PT>cw;let cl=Math.max(1,Math.floor((cw-6)/PT));while(124+(tw0?52:0)+Math.ceil(cs/cl)*PT>H&&cl<cs)cl++; /* a big build on a small phone: the charms stand closer, or there was no room left for Drop and the whole layout stopped */const cp=Math.min(PT,Math.floor((cw-34)/Math.max(1,cl-1))),rows=Math.ceil(cs/cl),ch=16+rows*PT+2;wdPb(E.wdC,X,y,cw,ch,{hd:13});const hs=$('#hd .t'),hy=y+17;Object.assign(hs.style,{left:(X+4)*WU+'px',top:(y+17)*WU+'px',width:(cw-6)*WU+'px'});hs.style.setProperty('--cp',cp*WU+'px');hs.style.setProperty('--cl',cl);
  /* the Orchard and the Bag share a row when they fit; in a jar the Bag is as wide as what is in it, and an empty one is not shown */
  y+=ch+4;const oh=16+PT,o0=Math.max(62,8+os*PT),b0=bn?8+bn*PT:0,two=nar&&bn&&o0+4+b0>cw,bw=two?Math.min(cw,b0):Math.min(b0,Math.max(Math.floor(cw*.45),cw-4-o0)),ow=Math.min(o0,two||!bn?cw:cw-bw-4),op=Math.min(PT,(ow-8-28)/Math.max(1,os-1));wdPb(E.wdO,X,y,ow,oh,{hd:13});hs.style.setProperty('--ox',WU+'px');hs.style.setProperty('--oy',(y+18-hy)*WU+'px');A.style.setProperty('--op',op*WU+'px');
  if(two)y+=oh+4;const bx=two?X:X+ow+4,bp=Math.min(PT,(bw-8-28)/Math.max(1,bn-1));E.wdB.hidden=!bn;if(bn)wdPb(E.wdB,bx,y,bw,oh,{hd:13});E.wdB.style.setProperty('--bp',bp*WU+'px');L.bag=bp;y+=oh+4;
  /* the thumb controls: Menu and Drop, or the Slingshot's stick where Drop is */
- const mw=nar?44:54,g=nar?6:12,dw=cw-mw-g,mx=LFT?X+cw-mw:X,dx=LFT?X:X+mw+g,dh=Math.min(low?54:nar?60:66,H-8-y-2),by=H-8;wdBb(E.wdM,mx,by-32,mw,32,[91,63,140]);wdBb(E.wdD,dx,by-dh,dw,dh,[58,160,240]);
+ const mw=nar?44:54,g=nar?6:12,dw=cw-mw-g,mx=LFT?X+cw-mw:X,dx=LFT?X:X+mw+g,dh=Math.max(24,Math.min(low?54:nar?60:66,H-8-y-2)),by=H-8;wdBb(E.wdM,mx,by-32,mw,32,[91,63,140]);wdBb(E.wdD,dx,by-dh,dw,dh,[58,160,240]);
  const R2=Math.max(16,Math.floor(Math.min(76,dw,by-y-1)/2));L.R=R2;wdPlc(E.wdS,dx+Math.round(dw/2)-R2-1,by-2*R2-3,2*R2+2,2*R2+4);const sc=E.wdS.firstChild;sc.width=2*R2+2;sc.height=2*R2+4;L.sk='';
  /* between jars the controls make way for the coins and Run Info */
  const cy0=by-32;
