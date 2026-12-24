@@ -89,14 +89,14 @@ Branch `claude/sideways-phone-screens-9fv9az`, from main at `0e22941` (v1.208). 
 
 **Not tested:** a real phone, Safari, the frame rate on a phone, signed in accounts (friend badge, title beside the name), sending a score (the test machine can not reach the database), and the daily run past its first tab.
 
-## Drawn, waiting for Dee's yes (24 Dec 2026)
+## Drawn, Dee said yes (25 Dec 2026)
 
 `mobile-landscape` 17 to 33, each with a small phone version: Almanac, Skins, Scores, Profile, Daily run, Run Info (Boss, Odds, Scores, Upgrades, This run), Options (Sound, Game), Your run (after game over), You win, the crate opening, buying when full, the Contract offer. **None is built.** Source: `source/more-screens.js`, pictures by `source/more-run.js`. Names, scores and numbers in them are made up.
 
-New ideas in them to say yes or no to:
+New ideas in them, all four agreed by Dee on 25 Dec:
 - **Almanac and Skins:** a wall of icons, and the one you tap is explained on a plate under it (as in the shop), in place of today's long list.
-- **Buying when full:** your charms on the side get a price tag. Tap the one to sell, no card over the shop.
-- **Scores:** your own place stays in view at the foot.
+- **Buying when full:** your charms on the side get a price tag. Tap the one to sell, no card over the shop. The first tap picks the charm, a second tap on it sells and buys (agreed 25 Dec: one wrong tap must not sell).
+- **Scores:** your own place stays in view at the foot. If the exact place is not known, the row shows the best score without a number.
 - **You win:** the final boss on the left, as on game over.
 
 **Merging (24 Dec):** main moved to v1.208.1 after this branch started. Only one line conflicts, the top of `sw.js`: keep the new, higher `CACHE` number and this branch's `CORE` list (it adds `wide-ui.js` and `wide-ui.css`). The merged game has not been run.
