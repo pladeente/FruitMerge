@@ -145,25 +145,25 @@ Mobile landscape only. Pictures `4-slider-and-drop.png` and `5-slingshot-stick.p
 **What Dee asked for**
 - Bottom right: a slider you drag. It sets where the fruit is.
 - Bottom left, beside Menu: the drop button.
-- With the Slingshot on, the slider turns into a stick like a console's. You pull it and the fruit flies the other way: point it down and the fling line goes up into the air.
+- With the Slingshot on, **the Drop button is replaced by a stick** like a console's, in the same place. The slider stays as it is and still moves the fruit. You pull the stick and the fruit flies the other way: point it down and the fling line goes up into the air.
 
 **How it fits the engine (checked at v1.203.1)**
 - Slider: `G.g.move(x)`, with the handle's two ends at the jar's two walls. The handle shows the fruit you hold.
 - Drop: `G.g.up(x)`. The wait between drops (`cool`) stays.
-- Stick: the Slingshot already works by pulling back, so the stick feeds the same calls: `G.g.down(x,y)` when it is touched, `G.g.move(x + pull * SPM, y + pull * SPM)` while it is held, `G.g.up` when it is let go. The band, the dotted fling line, High Shot, Spike and The Mirror's flip then work with no new rules.
-- The slider, the stick and Drop are used at the same time, so follow each finger by its `pointerId`.
+- Stick: the Slingshot already works by pulling back, so the stick feeds the same calls: `G.g.down(x,y)` when it is touched, with `x` from the slider, `G.g.move(x + pull * SPM, y + pull * SPM)` while it is held, `G.g.up` when it is let go. The band, the dotted fling line, High Shot, Spike and The Mirror's flip then work with no new rules.
+- The slider is used at the same time as Drop or the stick, so follow each finger by its `pointerId`.
 
 **Claude's additions (not Dee's words)**
-- **A short slider stays beside the stick.** Today the press on the jar sets where the fruit starts. With only a stick there would be no way to move the fruit while the Slingshot is on. Asked, waiting for Dee.
-- Drop still drops straight down while the Slingshot is on, as a plain tap does today.
-- Letting the stick go near its middle cancels the shot. Today a pull that short (`d <= 18*K`) drops the fruit, so this needs its own check.
+- A tap on the stick, or a very short pull (`d <= 18*K`), drops the fruit straight down. That is the game's own rule today, so there is still a plain drop with no Drop button.
+- The slider does nothing while the stick is held, as the start point is fixed during a pull today. The knob stays inside the ring but the thumb can go past it.
+- The stick goes back to Drop when the Slingshot is switched off or runs out of charge.
 - The stick's ring is green, orange or red by power, the colours the game's band uses. Give the dotted line a dark edge, it is hard to see over a busy backdrop.
 - The slider moves by how far the thumb moves, not by jumping to it, so a touch never throws the aim off. Drop acts on the press, not on letting go: The Maestro is about timing.
 - Drop is greyed out while a tool waits for you to tap a fruit. Long Arm still needs a tap in the jar, because it uses the height (`up(x,y)`).
 
-**Sizes:** controls 60 cells tall, 8 from the bottom for the gesture bar. Slider the full column width, handle 34 x 36. Stick 60 across, short slider the rest. Menu 64 x 30, Drop the rest of the left column.
+**Sizes:** controls 60 cells tall, 8 from the bottom for the gesture bar. Slider the full column width, handle 34 x 36. Menu 64 x 30, Drop the rest of the left column. Stick up to 76 across, centred where Drop was.
 - Screens under 240 cells tall (a browser with its address bar): charms show icons only, the boss panel goes (tap the board at the top for the rule), controls 54 tall.
-- Checked at 2400x1080, 2400x870 and 1334x750. On the smallest one the short slider has little room to move, so a small thumb movement has to move the fruit further there.
+- Checked at 2400x1080, 2400x870 and 1334x750. On the smallest one the stick is only about 41 across, because the Bag is close above it, so letting the thumb go past the ring matters most there.
 
 **Ask Dee first:** a left handed switch in Options that swaps the two sides, and the same pull and let go on the right stick for the Slingshot in layout 2.
 
