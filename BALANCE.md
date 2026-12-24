@@ -292,6 +292,25 @@ Depths cleared, wins in brackets. The difference is paired by seed, with its 95%
 - **Nerfs too small:** Abacus still wins more than the Rare target (15 to 25%), Treasure Hunter more than the Fusion target (25 to 40%).
 - **Next (its own window):** a second pass on the nine, a look at why Hat Trick fell, and a stronger nerf for the two. The bends change how the items play, so the user's own play counts too.
 
+## The seven item changes in whole runs, three bots (24 Dec, v1.202 against v1.204)
+
+Same 30 seeds for each item and each bot (simple, average, great), 1440 runs, no errors. Item held from the first jar (Orchard item with it where it needs one: Splice, Séance, Kintsugi, Triple Yolk). Mean depth, all three bots together (90 runs), with the 95% margin.
+
+| Item | v1.202 | v1.204 | Change | Wins | v1.204 against no item (4.47, 11 wins) |
+|---|---|---|---|---|---|
+| Hat Trick | 3.97 | 4.40 | **+0.43 ±0.35** | 4 to 6 | -0.07 ±0.37 |
+| The Splice | 4.42 | 4.85 | **+0.43 ±0.34** | 9 to 13 | +0.38 ±0.38 |
+| Zen Garden | 4.53 | 4.76 | **+0.23 ±0.19** | 12 to 12 | +0.28 ±0.39 |
+| Kintsugi | 4.50 | 4.61 | +0.10 ±0.25 | 12 to 15 | +0.13 ±0.39 |
+| Triple Yolk | 4.24 | 4.28 | +0.04 ±0.31 | 7 to 9 | -0.20 ±0.37 |
+| Old Henhouse | 4.63 | 4.62 | -0.01 ±0.36 | 12 to 14 | +0.15 ±0.39 |
+| Séance | 4.37 | 4.31 | -0.06 ±0.33 | 8 to 8 | -0.16 ±0.33 |
+| All seven | 4.38 | 4.55 | **+0.17 ±0.12** | 64 to 77 of 630 | |
+
+Séance with the great bot alone fell (6.11 to 5.32, -0.79 ±0.74, 7 wins to 4): one of 21 splits, so it may be chance. Triple Yolk, Séance and Hat Trick still show nothing over an empty slot.
+
+The bots are clearly apart now (v1.204, 240 runs each): simple 0 wins, average 31 (13%), great 57 (24%, +0.47 ±0.27 depths over average).
+
 ## Fruit variants compared (24 Dec, v1.204)
 
 One jar, 60 shared seeds, two copies of the Orchard item that adds the variant, against a plain Orchard (206 points). Whole runs are the 23 Dec sweep grouped by variant (90 to 135 runs, one item held from the start, no item: 4.70 depths, 6%).
