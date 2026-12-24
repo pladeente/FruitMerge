@@ -68,7 +68,7 @@ function fit(){if(wdFit())return;const app=$('#app'),ov=G.mode==='rogue'&&!!G.g;
 const rawP=e=>{const r=st.getBoundingClientRect(),k=G.wd?1/G.vk:G.W/r.width;return[(e.clientX-r.left-(G.vox||0))*k,(e.clientY-r.top-(G.voy||0))*k];}; /* a touch in the jar's unzoomed units, in either layout */
 const pos=e=>{const [x,y]=rawP(e),z=G.g&&G.g.zm?G.g.zm():1;return z<1?[G.W/2+(x-G.W/2)/z,G.H+(y-G.H)/z]:[x,y]}; /* v1.101: a boss jar's zoom is mapped back to the world */
 let pressed=false;
-cv.addEventListener('pointerdown',e=>{e.preventDefault();if(G.state!=='play')return;if(G.g.hud){const q=rawP(e);if(G.wd&&(q[0]<-G.W*.12||q[0]>G.W*1.12)){G.g.skip();return;}if(G.g.hud(...q))return;} /* v1.132 the Next panel takes taps (Pick Your Own, Root Cellar) */pressed=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}G.g.down(...pos(e))});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();if(G.state!=='play')return;if(G.g.hud){const q=rawP(e);if(G.wd&&(q[0]<-G.W*.04||q[0]>G.W*1.04)){G.g.skip();return;}if(G.g.hud(...q))return;} /* v1.132 the Next panel takes taps (Pick Your Own, Root Cellar) */pressed=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}G.g.down(...pos(e))});
 let vs=[]; /* recent pointer x samples [time, x], for throwing (Slingshot) */
 const flick=()=>{const n=vs.length;if(n<2)return 0;const a=vs[0],b=vs[n-1],dt=(b[0]-a[0])/1000;return dt>.01?(b[1]-a[1])/dt:0;};
 cv.addEventListener('pointermove',e=>{if(G.state!=='play')return;const p=pos(e),t=performance.now();vs.push([t,p[0]]);while(vs.length&&t-vs[0][0]>90)vs.shift();G.g.move(...p)});
