@@ -21,7 +21,7 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 - [x] **A boss jar:** intro, moves, phase 2 and 3, defeat, side bars and special HUDs (The Negative, Grandmaster, The Maestro), for all 43.
 - [x] **Jar cleared:** the count-up, boss and final boss versions, award and unlock pop-ups over it, few and many pay lines.
 - [x] **Crate:** all crate kinds, voids, blocked picks, leaving it, coming back from Run Info mid-crate, tapping to stop a reel.
-- [ ] **Shop:** buy, buy when full, swap, sell, reroll, lock, crates, upgrades, seeds, specials, tickets, held items, no money, a fusion being made.
+- [x] **Shop:** buy, buy when full, swap, sell, reroll, lock, crates, upgrades, seeds, specials, tickets, held items, no money, a fusion being made.
 - [ ] **Item card and skill tree:** every kind of item, long texts, learning, choosing a favourite, Back.
 - [ ] **Run Info:** all tabs, from a jar, the map, the shop and a crate, and back again.
 - [ ] **Game over and You win:** score count, share, revive, new run, daily result.
@@ -41,6 +41,7 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 - **A boss jar** (all 43 driven through arrival, moves, phase 2, defeat; 12 mini bosses; the special HUDs on the small phone and left handed): The Padlock's chains, lock and key were missing altogether (`fxLockSync` measured from `#pw`, which has no box sideways: use `offsetParent`). Slime Mould's forest stopped just past the jar (`yard` in `boss-slime.js`, now through `fxPad`). The red rule box showed only the phase 2 half ("It drops 2 of them.") and never phase 3: it now keeps the rule and adds "Phase 2:" (`wdBoss`). "JAR CLEARED!" ran under the right column and lines covered each other: floating text stays inside the gap, a line goes under one it would cover, a new COMBO replaces the last (`drawFloats`). The Auditor's tag ran into the curse icons.
 - **Jar cleared:** the lower half was empty (tiles, flames and pay rows now take the height to spare), flames in a short box were a solid white band (`ovkGo`), You win! had the run score and both buttons below the fold (now the same page: Run score tile, Bank score, Crate then go deeper), award pop-ups covered the buttons (they drop in from the top on every sideways page).
 - **Crate:** item text was small on empty cards and a long fusion's text was cut off, because it was sized while the reels spun, with the picture out of the layout (`wuCrFit` measures the card at rest, text up to 12.5 cells, a long text puts the picture beside the name). Text that still scrolls shows a small arrow. The "Swap for" pop-up cut off the fourth charm (`.swb` kept its upright 78 px, in the shop too).
+- **Shop** (about 790 random taps, no errors): with 7 or 8 charms on the shelf (Shelf upgrades, the Market jar) tiles and names overlapped (small tiles, names on two lines); with 9 slots Continue covered Run Info; on a short screen (Large, big text) the item box covered the bottom prices and the Bag ran off the screen (`lo` in `wuShopD`, `sq` in `wuCol`); a ready fusion said "For your bag."; item text up to 12 cells.
 - **Undrawn screens:** their text was about a third too small when opened sideways, right only after a turn (`tzSet` measured the panel before it widened). A second Back under the page is hidden, the arrow does it.
 
 ## Seen, not fixed yet
