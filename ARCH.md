@@ -157,6 +157,6 @@ Only for the user's accounts (`AU.name` "Dee" or "Sare" since v1.182, `isDee` in
 - **Left hand** (v1.207, store `lefty`, `LFT`): `wdLay` swaps `WL.X` (your build, Menu, Drop) and `WL.XR` (score, tools, slider); `.wlf` on `#app` for the CSS. The item card and the tutorial's words follow it.
 - **Room sides** (v1.207): `fxPad(g,z)` is how far the window reaches past a room, 0 upright. A room on one grid adds it to its width; a room with walls (The Kraken, Mooleywonk, The Masks) paints a piece for each side with `fxSide`. Both cache by a rounded width.
 - **Item weather** (v1.207): the scenes in `ORWW` (`fx.js`) draw to the window's edges through `orWide`. Only the drawing spreads, never the physics.
-- **Drawn, not built:** the shop, map, jar cleared, crate, main menu and Options (`docs/pc-layout/mobile-landscape` 6 to 11).
+- **Drawn, not built:** the shop, map, menus and the rest of the screens (`docs/pc-layout/mobile-landscape` 6 to 16).
 - **`.wnp`** = a screen is up: numbers and controls hide, `#ui` opens right of the build. The screens have no landscape drawing yet. The tutorial's words and targets for this layout: `WDT`, `WDP`.
 - **Class names:** `style.css` already uses `.wp`, so the panels here are `.wpn` and the buttons `.wbn`.
