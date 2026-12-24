@@ -45,16 +45,18 @@ function wdBuild(){if(WDE)return;const e=document.createElement('div');e.id='wd'
 const wdPlc=(e,x,y,w,h)=>{e.style.left=x*WU+'px';e.style.top=y*WU+'px';e.style.width=w*WU+'px';e.style.height=h*WU+'px';};
 const wdPb=(e,x,y,w,h,o)=>{wdPlc(e,x,y,w,h);e.style.backgroundImage=wdPan(w,h,{...o,fa:UIO});e.style.backgroundSize=`${(w+1)*WU}px ${(h+2)*WU}px`;};
 const wdBb=(e,x,y,w,h,rgb)=>{wdPlc(e,x,y,w,h);e.style.setProperty('--bu',wdBtn(w,h,rgb,'up'));e.style.setProperty('--bd',wdBtn(w,h,rgb,'dn'));};
+/* the smallest normal cell, in device px: 1.1 css px (it was 1.4 up to v1.209.1: "ours compared to Balatro seems to be a lot larger", the user, 24 Dec). Small goes to .95, Large is the old size */
+const wdLo=(D,q=1.1)=>Math.max(1,Math.ceil(q*D*2)/2);
 function wdLay(w,h,DR){const pr=getComputedStyle(WDE.wd),in0=Math.max(30,parseFloat(pr.paddingLeft)||0,parseFloat(pr.paddingRight)||0),A=$('#app'),jw=G.W*G.vk;
- const lo=Math.max(1,Math.round(1.4*DR));let n=Math.max(lo,Math.floor(h*DR/270)),W,H,sf,cw;for(;;n--){W=Math.floor(w*DR/n);H=Math.floor(h*DR/n);sf=Math.ceil(in0*DR/n);cw=Math.floor(Math.min(180,(W-jw*DR/n)/2-sf-6));if(cw>=170||n<=lo)break;}
- if(UIS!==1){const m=wdSz(n,w,h,DR,in0,jw);G.uiN=m===n;if(m!==n){n=m;W=Math.floor(w*DR/n);H=Math.floor(h*DR/n);sf=Math.ceil(in0*DR/n);cw=Math.floor(Math.min(180,(W-jw*DR/n)/2-sf-6));}} /* a cell is at least 1.4 css px, so 32 cells are a finger wide. A tablet has room for more, smaller cells */
- cw=Math.max(92,cw);WU=n/DR;const nar=cw<170,low=H<240,CT=low?44:48,PT=32,X=LFT?W-sf-cw:sf,XR=LFT?sf:W-sf-cw,E0=sf+cw;WL={W,H,sf,cw,nar,low,CT,X,XR,PT,E0};{const v=document.documentElement.style,o={u:1,wl:LFT?sf:E0+8,wr:LFT?E0+8:sf,wg:E0+6,wcy:CT,wx0:X,wcw:cw};for(const k in o)v.setProperty('--'+k,o[k]*WU+'px');} /* on the root: the tutorial's cards are outside #app */
+ const lo=wdLo(DR);let n=Math.max(lo,Math.floor(h*DR/350)),W,H,sf,cw;for(;;n--){W=Math.floor(w*DR/n);H=Math.floor(h*DR/n);sf=Math.ceil(in0*DR/n);cw=Math.floor(Math.min(170,(W-jw*DR/n)/2-sf-6));if(cw>=170||n<=lo)break;}
+ if(UIS!==1){const m=wdSz(n,w,h,DR,in0,jw);G.uiN=m===n;if(m!==n){n=m;W=Math.floor(w*DR/n);H=Math.floor(h*DR/n);sf=Math.ceil(in0*DR/n);cw=Math.floor(Math.min(170,(W-jw*DR/n)/2-sf-6));}} /* a tablet has room for more, smaller cells */
+ if(cw<170&&cw>140)cw=140;/* four to a row and no wider */cw=Math.max(92,cw);WU=n/DR;const nar=cw<170,low=H<240,CT=low?44:42,PT=32,X=LFT?W-sf-cw:sf,XR=LFT?sf:W-sf-cw,E0=sf+cw;WL={W,H,sf,cw,nar,low,CT,X,XR,PT,E0};{const v=document.documentElement.style,o={u:1,wl:LFT?sf:E0+8,wr:LFT?E0+8:sf,wg:E0+6,wcy:CT,wx0:X,wcw:cw};for(const k in o)v.setProperty('--'+k,o[k]*WU+'px');} /* on the root: the tutorial's cards are outside #app */
  /* text on the canvas shrinks with the jar: G.wdT brings it back to a readable size, inside the gap between the columns (G.wdG, in world units) */
  const gap=(W-2*E0-8)*WU;G.wdG=gap/G.vk;G.wdT=Math.max(1,11/(13*FS*G.vk));G.wdH=36*WU/G.vk-G.ovY;WL.gap=gap;
  A.classList.toggle('wnar',nar);A.classList.toggle('wlf',!!LFT);G.wdK={};wdCols();}
-/* UI size: Small is a cell a quarter smaller, never under 1 css px. Large is a quarter bigger, or the biggest half step on which both columns and the target board still fit with what this run holds; the normal size if none does */
-function wdSz(n,w,h,DR,in0,jw){const s=Math.max(1,Math.round(n/4));if(UIS<1)return Math.max(Math.min(n,Math.ceil(DR)),n-s);const R=RUN;if(!R)return n;const cs=Math.max(1,RG.slots(R)),ts=Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;
- for(let m=n+s;m>n;m-=.5){const W=Math.floor(w*DR/m),H=Math.floor(h*DR/m),sf=Math.ceil(in0*DR/m),cw=Math.floor(Math.min(180,(W-jw*DR/m)/2-sf-6)),nar=cw<170;if(cw<92||W-2*(sf+cw)-10<112)continue;
+/* UI size: Small is a cell a quarter smaller, never under .95 css px. Large is a quarter bigger, or the biggest half step on which both columns and the target board still fit with what this run holds; the normal size if none does */
+function wdSz(n,w,h,DR,in0,jw){const s=Math.max(1,Math.round(n/4));if(UIS<1)return Math.max(Math.min(n,wdLo(DR,.95)),n-s);const R=RUN;if(!R)return n;const cs=Math.max(1,RG.slots(R)),ts=Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;
+ for(let m=n+s;m>n;m-=.5){const W=Math.floor(w*DR/m),H=Math.floor(h*DR/m),sf=Math.ceil(in0*DR/m),cw=Math.floor(Math.min(170,(W-jw*DR/m)/2-sf-6)),nar=cw<170;if(cw<92||W-2*(sf+cw)-10<112)continue;
   if(68+32*Math.ceil(cs/Math.floor((cw-6)/32))+(nar?104:52)>H-8||79+(nar?36:0)+36*Math.ceil(ts/(ts>6&&cw>=134?4:ts>2?3:2))>H-8-(H<240?44:48)-4)continue;return m;}return n;}
 /* the two columns: again when the number of slots, tools or bag places changes */
 function wdCols(){WDE.wdB.hidden=false;if(wuCol())return;const E=WDE,L=WL,{X,XR,cw,nar,low,CT,H,W,PT,E0}=L,A=$('#app'),R=RUN;if(!R)return;const np=A.classList.contains('wnp'),cs=Math.max(1,RG.slots(R)),os=Math.max(RG.os(R),R.or.length),ts=Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;
@@ -64,8 +66,8 @@ function wdCols(){WDE.wdB.hidden=false;if(wuCol())return;const E=WDE,L=WL,{X,XR,
  y+=ch+4;const oh=16+PT,o0=Math.max(62,8+os*PT),b0=bn?8+bn*PT:0,two=nar&&bn&&o0+4+b0>cw,bw=two?Math.min(cw,b0):Math.min(b0,Math.max(Math.floor(cw*.45),cw-4-o0)),ow=Math.min(o0,two||!bn?cw:cw-bw-4),op=Math.min(PT,(ow-8-28)/Math.max(1,os-1));wdPb(E.wdO,X,y,ow,oh,{hd:13});hs.style.setProperty('--ox',WU+'px');hs.style.setProperty('--oy',(y+18-hy)*WU+'px');A.style.setProperty('--op',op*WU+'px');
  if(two)y+=oh+4;const bx=two?X:X+ow+4,bp=Math.min(PT,(bw-8-28)/Math.max(1,bn-1));E.wdB.hidden=!bn;if(bn)wdPb(E.wdB,bx,y,bw,oh,{hd:13});E.wdB.style.setProperty('--bp',bp*WU+'px');L.bag=bp;y+=oh+4;
  /* the thumb controls: Menu and Drop, or the Slingshot's stick where Drop is */
- const mw=nar?44:54,g=nar?6:12,dw=cw-mw-g,mx=LFT?X+cw-mw:X,dx=LFT?X:X+mw+g,dh=Math.max(24,Math.min(low?54:nar?60:66,H-8-y-2)),by=H-8;wdBb(E.wdM,mx,by-32,mw,32,[91,63,140]);wdBb(E.wdD,dx,by-dh,dw,dh,[58,160,240]);
- const R2=Math.max(16,Math.floor(Math.min(76,dw,by-y-1)/2));L.R=R2;wdPlc(E.wdS,dx+Math.round(dw/2)-R2-1,by-2*R2-3,2*R2+2,2*R2+4);const sc=E.wdS.firstChild;sc.width=2*R2+2;sc.height=2*R2+4;L.sk='';
+ const mw=nar?44:50,g=nar?6:10,dw=Math.min(80,cw-mw-g),mx=LFT?X+cw-mw:X,dx=LFT?X+cw-mw-g-dw:X+mw+g,dh=Math.max(24,Math.min(low?46:50,H-8-y-2)),by=H-8;wdBb(E.wdM,mx,by-30,mw,30,[91,63,140]);wdBb(E.wdD,dx,by-dh,dw,dh,[58,160,240]);
+ const R2=Math.max(16,Math.floor(Math.min(76,cw-mw-g,by-y-1)/2));L.R=R2;wdPlc(E.wdS,dx+Math.round(dw/2)-R2-1,by-2*R2-3,2*R2+2,2*R2+4);const sc=E.wdS.firstChild;sc.width=2*R2+2;sc.height=2*R2+4;L.sk='';
  /* between jars the controls make way for the coins and Run Info */
  const cy0=by-32;
  /* the target board */

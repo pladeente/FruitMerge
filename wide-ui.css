@@ -53,7 +53,7 @@
 #app .wus .wsi.cb>.wut{left:calc(var(--u)*4);margin:0}.wsi.cb>em{left:calc(var(--u)*36);right:auto;top:calc(var(--u)*3);text-align:left;white-space:normal;color:#fff;text-shadow:none;line-height:1}.wsi.cb>.wtg{transform:translateX(calc(var(--u)*3))}.wsi.cb>p{position:absolute;left:calc(var(--u)*4);right:calc(var(--u)*3);overflow:hidden;color:#c9d3c9;font-size:calc(var(--u)*8.5);text-align:left}#app .wus .wsi.cb.cp>.wut{left:50%;margin-left:calc(var(--u)*-14)}.wsi.cb.cp>.wtg{transform:none}
 .wsi .sht{position:absolute;top:calc(var(--u)*-4);right:calc(var(--u)*-6);display:flex}.wsi .sht .px{width:calc(var(--u)*12);height:calc(var(--u)*12)}
 .wub.fb{padding:0 0 calc(var(--u)*3)}
-.wust canvas{position:absolute;image-rendering:pixelated}.wus #stall.wust{position:absolute;inset:0;pointer-events:none}
+.wusy{position:absolute;left:0;right:0;bottom:0}.wust canvas{position:absolute;image-rendering:pixelated}.wus #stall.wust{position:absolute;inset:0;pointer-events:none}
 .wus .nsp{color:#ff9a8c}
 /* the run map */
 #app .wum .mpv{position:absolute;margin:0;pointer-events:auto}#app .wum .mpc{border-radius:0;clip-path:none!important}#app .wum .mps{border-radius:0}
@@ -155,3 +155,11 @@
 #app.wuz .msg.sux{width:min(760px,calc(100% - 76px));display:flex;flex-direction:column;overflow:hidden}#app.wuz .sux>h3{display:none}#app.wuz .sux>.xb{position:absolute;top:8px;right:8px;margin:0}#app.wuz .sux>.sub{flex:1;min-height:0;overflow:auto;align-self:stretch}#app.wuz .sux>.sfoot{position:static;margin:0;padding:6px 0 0;background:none}
 /* the sheet of a stop has a cross: the Back under it did not fit */
 #app .wum .mpsh>.go.alt:last-child{display:none}
+/* v1.210: a screen with no sideways drawing yet is a box in the middle too, at the size of the drawn ones (their 11 cells of text are 12.6 px; these pages are 16 px) */
+#app.wuz .msg{zoom:calc(var(--tz,1)*.8);top:50%;bottom:auto;height:min(400px,calc(100% - 12px));transform:translate(-50%,-50%)}
+#app.wuz .mft button{height:32px;font-size:15px;width:126px}#app.wuz .mft button.on{height:34px;width:142px}#app.wuz .mft button .px{width:20px;height:20px}
+#app.wuz .mfq li{height:29px;font-size:15px}#app.wuz .mfq b{font-size:16px}
+/* what came up in a jar or over a screen: smaller than upright, where it is a third of the width */
+#app.wd #toast,#app.wu #toast{zoom:.72;left:50%;right:auto;width:300px;margin-left:-150px}
+.wti{zoom:calc(var(--tz,1)*.8)!important}
+.wunt{line-height:calc(var(--u)*11.5)}

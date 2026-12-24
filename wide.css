@@ -30,7 +30,7 @@
 #wd .wt .px{width:calc(var(--u)*24);height:calc(var(--u)*24);margin:0}
 /* buttons */
 #app.wd .wbn,#app.wd #iB,#wdAh{background:var(--bu) 0 0/100% 100% no-repeat!important;image-rendering:pixelated;border:0;border-radius:0;box-shadow:none;clip-path:none!important;padding:0 0 calc(var(--u)*3);color:#fff2d8;font:400 calc(var(--u)*11)/1 var(--body);text-align:center}
-#wdD{font-size:calc(var(--u)*19)!important;color:#fff!important}.wnar #wdD{font-size:calc(var(--u)*15)!important}
+#wdD{font-size:calc(var(--u)*17)!important;color:#fff!important}.wnar #wdD{font-size:calc(var(--u)*15)!important}
 #app.wd .wbn:active,#wdD.dn,#app.wd #iB:active,#wdAh.dn{background-image:var(--bd)!important}#wdM:active,#wdD.dn,#app.wd #iB:active{padding-top:calc(var(--u)*2)!important;padding-bottom:calc(var(--u)*1)!important}
 #wdD.off,#wdS.off{opacity:.45}
 #wdS{display:none;border-radius:50%}#wdS canvas{display:block;width:100%;height:100%;image-rendering:pixelated}
