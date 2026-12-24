@@ -101,7 +101,7 @@ New ideas in them, all four agreed by Dee on 25 Dec:
 
 **Merging (24 Dec):** main moved to v1.208.1 after this branch started. Only one line conflicts, the top of `sw.js`: keep the new, higher `CACHE` number and this branch's `CORE` list (it adds `wide-ui.js` and `wide-ui.css`). The merged game has not been run.
 
-## Round two: building 17 to 33 (starts when Dee has played v1.209)
+## Round two: building 17 to 33 (all built, v1.214)
 
 Built by Claude Code, not by Duet: Duet only does the design and animations (Dee, 24 Dec), and the design is done. Main has the first 11 screens merged as v1.209.
 
