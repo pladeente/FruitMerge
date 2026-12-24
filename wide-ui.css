@@ -148,3 +148,5 @@
 /* the arrow at the top goes back, so a second Back under the page only takes room */
 #app.wuz .msg>.bkd,#app.wuz .sfoot>.bkd{display:none}
 #app.wuz .msg.sux{width:min(760px,calc(100% - 76px));display:flex;flex-direction:column;overflow:hidden}#app.wuz .sux>h3{display:none}#app.wuz .sux>.xb{position:absolute;top:8px;right:8px;margin:0}#app.wuz .sux>.sub{flex:1;min-height:0;overflow:auto;align-self:stretch}#app.wuz .sux>.sfoot{position:static;margin:0;padding:6px 0 0;background:none}
+/* the sheet of a stop has a cross: the Back under it did not fit */
+#app .wum .mpsh>.go.alt:last-child{display:none}

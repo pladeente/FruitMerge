@@ -16,7 +16,7 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 - [x] **Main menu:** Continue, New run, Runs, Daily run, every icon, the award card, the notices and update banners. With no run, one run, four runs.
 - [x] **New run:** jars, Ripeness, locked jars, seed entry (the keyboard turns the page), the Daily tab.
 - [x] **Your runs** (`wuRuns`, new in v1.209.1, not drawn by Duet: the user to judge).
-- [ ] **Map:** the walk, taps on each stop, contract, skip ticket (what it pays), curses, Orchard Queen, endless.
+- [x] **Map:** the walk, taps on each stop, contract, skip ticket (what it pays), curses, Orchard Queen, endless.
 - [ ] **A jar:** the start banner, slider, Drop, aiming in the jar, combo and score pop-ups, fever, warnings at the line, every tool in use (tap to pick a fruit, swap, slice, the Slingshot), the Bag, pets, pause, quit and continue.
 - [ ] **A boss jar:** intro, moves, phase 2 and 3, defeat, side bars and special HUDs (The Negative, Grandmaster, The Maestro), for all 43.
 - [ ] **Jar cleared:** the count-up, boss and final boss versions, award and unlock pop-ups over it, few and many pay lines.
@@ -35,6 +35,8 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 - **Main menu:** the What's new button said "New" (now News); Daily run had lost its jar, Ripeness and time left; Your best was nowhere; an award whose reward did not fit beside its name dropped it without a word (now after the text, all 236 awards measured); with no award left the column sat too high.
 - **New run:** the picker's tab said "Your run", like the saved runs (now New run, sideways only); the Daily tab's buttons covered its text and Full board; long jar texts were cut (every jar at every Ripeness measured. Large UI with Large text still scrolls one or two lines on the longest).
 - **Your runs:** with all four slots full the items vanished from every card.
+- **Map:** the map picture was 160 cells high of 269 on a Pixel, now 240 (the panel beside it gave up 19 cells). The Run map, Jar skipped and every other undrawn screen between jars stood on a bare page with an empty jar's outline: they now get the full-height panel (`wuPlain` covers a run too). Two rewards (Hall Pass) or a long one were cut off on the skip card (every ticket measured). The Back under a contract hung over the edge.
+- **Run map, upright too (a real bug since v1.162):** it still said "Pick what you get" and offered both tickets. A tap on the second skipped the jar, gave nothing and left you on the map. Now the second is void there as well, and with a Hall Pass or a Skip Voucher it goes to the tickets.
 - **Undrawn screens:** their text was about a third too small when opened sideways, right only after a turn (`tzSet` measured the panel before it widened). A second Back under the page is hidden, the arrow does it.
 
 ## Seen, not fixed yet
