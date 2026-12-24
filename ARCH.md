@@ -163,6 +163,8 @@ Options, Screen: Auto, Vertical, Horizontal (`TNO` 0 to 2, store key `turn`, tou
 
 ## Mobile landscape (v1.205, `wide.js`, `wide.css`)
 
+- **Sizes (v1.210, the user: "ours compared to Balatro seems to be a lot larger"):** a cell is at least 1.1 css px (`wdLo`; 1.4 before), about H/350 on a tablet, in the jar (`wdLay`) and the screens (`wuCell`). Small is .95 at least, Large is the size before v1.210. `wuBeg({mw,mh})` limits a screen to that many cells and puts it in the middle (`o.oy`, wrapped in `.wusy` by `wuEnd`); inside it `WG.H` is the limited height, `WG.H0` the real one. The shop does its own: 272 cells high on the bottom edge. The build column holds 5 to a row from 640 cells across. Undrawn screens (`.wuz`), plain pop-ups (`.wti`) and toasts are zoomed to match (`wide-ui.css`, end).
+
 - **On** when `wdOn()`: coarse pointer, landscape, Rogue mode and a run (`G.g`, or `G.rs` while one starts). `fit()` asks `wdFit()` first, which puts `.wd` on `#app` and sets `G.wd`. Everything else (the main menu, Classic, Wild, a PC window) is as before. PC and Steam Deck are layouts 1 and 2, not built: they must not share these sizes.
 - **What a jar shows** (v1.209, the user: "cluttered and unintelligible"): aim, drop, the score, the tools, and nothing else. No Mult (it is in Run Info), no counts, no charm names, no "Ready", no next boss: `wdBoss` shows the rule on a boss jar only. Coins and Run Info sit beside Drops. The Bag hides when empty. Do not add a panel here without asking.
 - **Lengths** are in cells of `WU` css px (`--u`). `WL` is the layout in cells, `WDE` the parts of `#wd`. `wdLay` places on a resize, `wdCols` again when the slots, tools or bag change, `wdSync` runs every frame and writes only what changed (`wdS`).
