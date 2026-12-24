@@ -292,6 +292,23 @@ Depths cleared, wins in brackets. The difference is paired by seed, with its 95%
 - **Nerfs too small:** Abacus still wins more than the Rare target (15 to 25%), Treasure Hunter more than the Fusion target (25 to 40%).
 - **Next (its own window):** a second pass on the nine, a look at why Hat Trick fell, and a stronger nerf for the two. The bends change how the items play, so the user's own play counts too.
 
+## Fruit variants compared (24 Dec, v1.204)
+
+One jar, 60 shared seeds, two copies of the Orchard item that adds the variant, against a plain Orchard (206 points). Whole runs are the 23 Dec sweep grouped by variant (90 to 135 runs, one item held from the start, no item: 4.70 depths, 6%).
+
+| Variant | One jar | Whole runs |
+|---|---|---|
+| Chameleon | **+102 ±21** | 5.57, 13% |
+| Double Yolk | +7 ±7 | 5.07, 7% |
+| Overripe | +4 ±4 | 5.06, 7% |
+| Seedpod | +3 ±7 | 5.38, 7% |
+| Ghost | -2 ±5 | 5.26, 10% |
+| Balloon | -3 ±6 | 4.93, 3% |
+| Glass | -3 ±5 | 4.74, 2% |
+| Thorny | **-9 ±7** | 4.85, 6% |
+
+Thorny is the only one that costs points. Glass, Balloon and Ghost do nothing measurable in one jar. The bot never aims at Glass. No buff agreed yet (list first, the user picks).
+
 ## One jar at a time: why the item buffs did not show (24 Dec, v1.201)
 
 `tools/bot/jar.js`: one jar, 60 shared seeds (40 for the lower table), the item with the Orchard item it needs, against the same Orchard without it. Score at depth 3, with its 95% margin. It repeats exactly, so it sees what whole runs cannot. It says nothing about builds.
