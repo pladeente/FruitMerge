@@ -16,7 +16,7 @@ const TUT={
  hub2:[['Next is the boss. Tap the gold button to read what it does.','.mpgo',['rmst']],['From depth 2 a jar can come with a contract here, on its sign: sign it for a harder jar and a reward. Tap Start jar.','[data-a=rgo]',['rgo']]],
  j3:[['The Taxman takes a coin every 4 drops. At half the target every boss reaches phase 2 and gets worse: the black mark on the score bar.']]};
 const TUJ=[{quota:50,drops:16},{quota:110,drops:20},{quota:140,drops:22}];
-(f=>{RG.jarCfg=function(R,j=R.jar){const c=f.call(this,R,j);if(R.tut&&TUJ[j])Object.assign(c,TUJ[j],{en:'',de:'',crate:''});return c;};})(RG.jarCfg);
+(f=>{RG.jarCfg=function(R,j=R.jar){const c=f.call(this,R,j);if(R.tut&&TUJ[j])Object.assign(c,TUJ[j],{en:'',de:'',crate:'',rule:(c.rule||'').replace(/Score \S+ in \d+ drops/,`Score ${TUJ[j].quota} in ${TUJ[j].drops} drops`)});return c;};})(RG.jarCfg);
 function tutNew(){const R=RG.new('classic',1,0,1);Object.assign(R,{dev:1,tut:1,tc:{},bs:['tax'],sc:{1:['','',0]}});rgStart(R);}
 /* the step key for what is on screen now */
 function tutKey(){const R=RUN,at=R.at;if(G.state==='play'||G.state==='pause')return 'j'+(R.jar+1);if(at==='hub')return R.jar?'hub'+Math.min(R.jar,2):'hub';if(at==='crate')return 'cr';if(at==='shop'){if(G.tutC)return R.jar===1?'c1':'c2';return R.jar===1?(RG.has(R,'pet')?'sh1b':'sh1'):RG.has(R,'frenzy')?'sh2c':RG.has(R,'fry')?'sh2b':'sh2';}return '';}

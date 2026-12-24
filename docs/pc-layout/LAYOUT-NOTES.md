@@ -30,7 +30,7 @@ A controller plugged into a PC keeps layout 1 and only swaps the key pictures fo
 - Take the HUD off the canvas (`if(J){const sj=...` in `engine.js`).
 
 ## Tools that need a swipe or an aim
-**Dee, 24 Dec: Paring Knife and its associated tools change from a swipe to a quick action that slices when a button is pressed and on screen.** Not built. Today both work the same way: tap the tool, then swipe through a falling fruit.
+**Dee, 24 Dec: Paring Knife and its associated tools change from a swipe to a quick action that slices when a button is pressed and on screen.** Built in v1.207 (Options, Game, Knife: Button or Swipe, Button to start). Before that both were tapped, then swiped through a falling fruit.
 - **Which tools:** Paring Knife (`knife`) and its fusion Hibachi (`hibachi`). In code: `isKn`, `kSn`, `kOk` and `cutF` in `engine.js`, item text in `TL` in `rogue.js`.
 - **The button:** the tool's own button. PC: its number key or a click. Steam Deck and consoles: the button shown on the tool. Mobile landscape: its big button on the right.
 - **To settle when it is built (Claude's suggestions, not Dee's):** one press is one cut, and cuts per charge stay as they are (2, and 3 for Hibachi). A press with nothing in the air to cut does nothing and uses no cut. With several fruit falling, cut the lowest one that is size 2 or bigger. The two item texts say "swipe" and need rewording.
@@ -39,7 +39,7 @@ A controller plugged into a PC keeps layout 1 and only swaps the key pictures fo
 - **Other tools that need an answer for a controller (not raised by Dee, ask first):** Slingshot (pull back and let go, see "Thumb controls" for a stick that does it), Long Arm (tap where the fruit drops) and every tool that says "Tap a fruit" (`tg:1` in `TL`).
 
 ## Weather goes across the whole screen
-**Dee, 24 Dec, about the phone landscape look: "I want the weather conditions to go across the whole screen".** Built for boss jars in v1.205 (sky, ground, rain, snow, sand, fog); the painted boss rooms and the orchard's own weather are not done, and the pictures do not show it.
+**Dee, 24 Dec, about the phone landscape look: "I want the weather conditions to go across the whole screen".** Built for boss jars in v1.205 (sky, ground, rain, snow, sand, fog); the painted boss rooms and the orchard's own weather were not done in v1.205 and are built in v1.207 (`ARCH.md` "Mobile landscape"). The pictures do not show it.
 
 How Claude reads it (not Dee's words): edge to edge **behind** the panels, so text stays readable, in all three wide layouts. Only the drawing spreads. Physics, water level, freezing and everything else that touches fruit stay inside the jar. Upright phones stay as they are.
 
@@ -137,7 +137,7 @@ Avalanche (the fusion) slides down inside the jar as its effect, so it stays. Cr
 - No key or controller pictures. A tap opens the item card, with full size Skill tree and Close buttons. The card stays under the target board.
 - Aim and drop: the thumb controls below. Dragging over the jar and letting go still works too (Claude's suggestion).
 - Checked at 2400x1080 (with and without the browser bar), 2532x1170 and 1334x750. Tablets were not drawn.
-- **Not drawn yet:** shop, map, title and menus. Draw them and get Dee's yes before building them.
+- **Drawn, waiting on Dee's yes, not built:** shop, run map, jar cleared, crate, main menu and Options (`mobile-landscape/6-shop.png` to `11-options.png`, each with a `-small-phone` version at 1334x750). Source: `source/phone-screens.js`, drawn inside the live game by `source/phone-run.js`. Your items sit on the left as icons in every run screen. In the shop the chosen item and Buy are on one plate under the shelves, and on a small phone the shelves have no names and the specials move from the chalkboard to the third shelf. The run ladder beside the map and the full skip ticket are left off a small phone. How to play and Report bug would move from the main menu into Options. Not drawn: item cards and skill trees between jars, Run Info, Almanac, Skins, Scores, New run, the crate opening, game over.
 
 ### Thumb controls (Dee, approved 24 Dec, built in v1.205)
 Mobile landscape only. Pictures `4-slider-and-drop.png` and `5-slingshot-stick.png`. Pictures 1 to 3 are from before this and do not show the controls.
@@ -165,7 +165,7 @@ Mobile landscape only. Pictures `4-slider-and-drop.png` and `5-slingshot-stick.p
 - Screens under 240 cells tall (a browser with its address bar): charms show icons only, the boss panel goes (tap the board at the top for the rule), controls 54 tall.
 - Checked at 2400x1080, 2400x870 and 1334x750. On the smallest one the stick is only about 41 across, because the Bag is close above it, so letting the thumb go past the ring matters most there.
 
-**Ask Dee first:** a left handed switch in Options that swaps the two sides, and the same pull and let go on the right stick for the Slingshot in layout 2.
+**Left hand switch:** asked for by Dee and built in v1.207 (Options, Game). **Ask Dee first:** the same pull and let go on the right stick for the Slingshot in layout 2.
 
 ## Making the scenes wide (tried, works)
 - `bgCel` (`draw.js`): column range from `-.45 W, 1.9 W` to `-2.2 W, 5.4 W`, and skip the two edge smears.
