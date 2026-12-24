@@ -100,3 +100,21 @@ New ideas in them to say yes or no to:
 - **You win:** the final boss on the left, as on game over.
 
 **Merging (24 Dec):** main moved to v1.208.1 after this branch started. Only one line conflicts, the top of `sw.js`: keep the new, higher `CACHE` number and this branch's `CORE` list (it adds `wide-ui.js` and `wide-ui.css`). The merged game has not been run.
+
+## Round two: building 17 to 33 (starts when Dee sends the go)
+
+Main has the first 11 screens merged as v1.209. Start a new branch from the latest main, not from the old one.
+
+**What the check of the first 11 found, so it does not come back:**
+- Continue from the sideways menu goes straight to the shop or map with no jar first. The menu's class (`wum`) stayed on and hid the charms. Test every screen by that way in too.
+- Offers with no `ex` list (Wishing Well, Picker's Choice, Early Restock, held tickets) threw when tapped. Tap every kind of thing a screen can hold, not only the common ones.
+- A screen without `bk:'sky'` let the live jar show round its edges. Every screen has it now.
+- Dee plays on a Pixel held upright with Screen direction on Horizontal: 411x844, turned by the page. Test at that size as well as in a real sideways window.
+
+**The jar has changed since the drawings:** Mult, item names and counts are gone from it (Dee: cluttered). Where a drawing shows the old jar behind a card, keep the jar in the game. Keep these screens as calm: nothing on them that is not needed.
+
+**Order:** Run Info's other tabs, Options (Sound, Game), Almanac, Skins, Your run, You win, buying when full, the Contract, the crate opening, Daily run, Profile, Scores.
+
+**Buying when full:** a tap on one of your charms only picks it. The sale happens on a button on the plate that names both ("Sell Echo, buy Bell Miner"), so a wrong tap never sells a charm. Prices and rules stay exactly as they are upright.
+
+**Search boxes** (Almanac, Skins): the page turns upright while the phone's keyboard is open (`turn.js`) and turns back after. What is typed must survive both turns.
