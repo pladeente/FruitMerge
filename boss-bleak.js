@@ -321,12 +321,19 @@ FXS.B_bleak={
  grey(c,g,s,hud){if(!s||!s.l||s.rot==null)return;const F=FXS.B_bleak,Y=F.lay(g),{Q,x0,cy}=Y,dead=s.dnt!=null,dn=dead?s.dnt:0,a=s.age,we=G.wd?fxWE(g):null,RM=we?Math.max(Math.hypot(g.W*1.6,g.H*1.3),Math.hypot(we[1]-x0,g.H*1.3)):Math.hypot(g.W*1.6,g.H*1.3);
   let gr=dead?(1-sm((dn-.9)/2.1))*RM:sm((a-.5)/1.9)*RM;if(gr<=0)return;gr*=s.p;const mc=cy+(s.sink+s.slump)*Q;
   c.save();if(hud&&hud.length){const p=new Path2D(),z=g.z||1;p.rect(-4*g.W,-2*g.H,9*g.W,5*g.H);for(const[x,y,w,h]of hud){const q=g.sw(x,y);const R=(h>30?12:7)/z;p.moveTo(q[0]+R,q[1]);p.arcTo(q[0]+w/z,q[1],q[0]+w/z,q[1]+h/z,R);p.arcTo(q[0]+w/z,q[1]+h/z,q[0],q[1]+h/z,R);p.arcTo(q[0],q[1]+h/z,q[0],q[1],R);p.arcTo(q[0],q[1],q[0]+w/z,q[1],R);p.closePath();}c.clip(p,'evenodd');}
-  c.globalCompositeOperation='saturation';c.fillStyle='#808080';const[ax,ay]=g.sw(-2*Q,-2*Q),X0=we?we[0]-2*Q:ax,Y0=we?ay-G.ovY/(g.z||1):ay,XW=we?we[1]-we[0]+4*Q:g.W/(g.z||1)+8*Q,YH=g.H/(g.z||1)+8*Q+(ay-Y0); /* the whole view at this zoom (the Queen's is wider) */
-  if(gr>=RM*.999)c.fillRect(X0,Y0,XW,YH);
-  else{c.save();c.beginPath();c.arc(x0,mc,gr,0,7);c.clip();c.fillRect(X0,Y0,XW,YH);c.restore();
-   /* the dithered edge: three cells deep, on the boss grid, only where it is on screen */
-   const n=Math.ceil(gr*Math.PI*2/Q);
-   for(let b=0;b<3;b++){const R=gr+(b+.5)*Q,th=.75-b*.25;for(let k=0;k<n;k++){const an=k/n*Math.PI*2,x=x0+Math.cos(an)*R,y=mc+Math.sin(an)*R;if(x<X0||x>X0+XW||y<Y0||y>g.H+Q)continue;const i=Math.round(x/Q),j=Math.round(y/Q);if(by(i,j)<th)c.fillRect(i*Q,j*Q,Q,Q);}}}
+  const[ax,ay]=g.sw(-2*Q,-2*Q),X0=we?we[0]-2*Q:ax,Y0=ay-(G.ovY||0)/(g.z||1),XW=we?we[1]-we[0]+4*Q:g.W/(g.z||1)+8*Q,YH=g.H/(g.z||1)+8*Q+(ay-Y0); /* the whole view at this zoom (the Queen's is wider), up behind the charm row */
+  /* v1.208.1: one copy of the picture, turned grey by a filter and cut to the ring by a mask of one pixel a cell. It was a 'saturation' blend, up to 587 fills a frame along the ring's edge: 1 fps on the user's Pixel, and the finished grey never showed there. No blend modes here */
+  const full=gr>=RM*.999,i0=Math.floor(X0/Q),j0=Math.floor(Y0/Q),mw=Math.ceil(XW/Q)+2,mh=Math.ceil(YH/Q)+2;let M=null;
+  if(!full){M=F.gm&&F.gm.cv.width===mw&&F.gm.cv.height===mh?F.gm:null;if(!M){const cv=BKN.canvas(mw,mh),x=cv.getContext('2d');M=F.gm={cv,x,im:x.createImageData(mw,mh)};M.im.data.fill(128);}
+   /* its edge: three cells deep, dithered on the boss grid */
+   const d=M.im.data,r2=gr*gr,o2=(gr+3*Q)**2;for(let j=0,k=3;j<mh;j++){const dy=(j0+j+.5)*Q-mc;for(let i=0;i<mw;i++,k+=4){const dx=(i0+i+.5)*Q-x0,q=dx*dx+dy*dy;d[k]=q<=r2?255:q<o2&&by(i0+i,j0+j)<.75-Math.floor((Math.sqrt(q)-gr)/Q)*.25?255:0;}}
+   M.x.putImageData(M.im,0,0);}
+  c.imageSmoothingEnabled=false;c.globalAlpha=1;
+  if('filter'in c){const sc=c.canvas;let O=F.go;if(!O||O.cv.width!==sc.width||O.cv.height!==sc.height){const cv=BKN.canvas(sc.width,sc.height);O=F.go={cv,x:cv.getContext('2d')};}
+   const x=O.x;x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,sc.width,sc.height);x.filter='grayscale(1)';x.drawImage(sc,0,0);x.filter='none';
+   if(M){x.globalCompositeOperation='destination-in';x.imageSmoothingEnabled=false;x.setTransform(c.getTransform());x.drawImage(M.cv,i0*Q,j0*Q,mw*Q,mh*Q);}
+   c.setTransform(1,0,0,1,0,0);c.drawImage(O.cv,0,0);}
+  else{c.globalCompositeOperation='saturation';c.fillStyle='#808080';if(M)c.drawImage(M.cv,i0*Q,j0*Q,mw*Q,mh*Q);else c.fillRect(X0,Y0,XW,YH);} /* a browser without canvas filters: the old blend, in one piece */
   c.restore();
   for(const q of s.fl){const al=Math.ceil((1-q.t/.5)*3)/3;if(al<=0)continue;c.save();c.globalAlpha=al;drawFruit(c,q.x,q.y,q.r,q.l,0,q.gd);c.restore();}},
  ev(s,n,o,A,g){if(!s.l||!s.l.p||s.dnt!=null||s.rot==null)return;const F=FXS.B_bleak,Y=F.lay(g),Q=Y.Q,K=g.K||1;

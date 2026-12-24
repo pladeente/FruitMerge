@@ -394,7 +394,7 @@ A fall to the floor of an empty jar takes 0.85 s at 412x839, so a phase 1 fruit 
 
 ### Bleak Night
 **Rule (`bleak`), from depth 4, target x0.6.**
-- **Black and white:** everything but gold loses its colour. The score strip and the phase tag keep theirs.
+- **Black and white:** everything but gold loses its colour. The score strip and the phase tag keep theirs. Drawn with a grey canvas filter and a mask, one pass a frame (v1.208.1): never with a `saturation` blend, which gave 1 fps and no grey on a Pixel.
 - **Heavy drop:** a falling fruit falls 2.4 times faster (2600 against 1100, cap 1500, both x K) and stops dead on the first fruit or floor under it. No roll, no bounce, no added weight. Walls are not a landing. When what it rests on goes, it falls and stops dead again. Shake, Whirl, Rumble, Tilt, pets, blasts and a merge that grows into it still move it.
 - **Seeds:** every seed counts as the lowest seed level you own. A size with no seed still has none. Charms that count the seeds you hold are untouched.
 - **Phase 2, Anhedonia:** every 3rd drop (counted from the start of phase 2, badge "Face") it takes a settled fruit's face, 3 at most. That fruit is blank and cannot merge until a merge happens next to it (both radii plus 14 x K) or it turns gold. Never the fruit just dropped, a golden fruit, a rock, a special fruit or a Watermelon. Midas and Golden Hand can target a faceless fruit.
