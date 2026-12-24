@@ -19,3 +19,10 @@ M.ph_boss=[2400,1080,PCB,M.boss[3],2.625];M.ph_bar=[2400,870,PC,M.jar[3],2.625];
 
 M.tv_jar=[1920,1080,M.deck[2],M.deck[3]];M.tv_shop=[1920,1080,M.deck_shop[2],M.deck_shop[3]];M.sw_jar=[1280,720,M.deck[2],M.deck[3]];M.sw_shop=[1280,720,M.deck_shop[2],M.deck_shop[3]];
 M.ph_gam2=[2400,1080,PCB,M.b_gamble[3],2.625];
+
+/* thumb controls */
+const HOLD=x=>`;G.g.move(${x},300);window.HX=${x};live(8);window.HL=G.g.peek().cur`;
+const CT="ctl:1,fl:HL,fx:HX,";M.pc_boss=[2400,1080,PCB.replace('phScr({','phScr({'+CT),M.boss[3]+HOLD(150),2.625];M.pc_jar=[2400,1080,PC.replace('phScr({','phScr({'+CT),M.jar[3]+HOLD(150),2.625];
+const SLG=(x,a,b)=>HOLD(x)+`;{const t=RUN.tl[0];t.on=1;t.c=5;for(const q of G.g.tools||[])q;}live(4);G.g.down(${x},400);G.g.move(${x}+${a}*180,400+${b}*180);`,SJ=M.jar[3].replace('stage({',"stage({tl:['sling','shake'],");
+const SP=(a,b)=>PC.replace('phScr({','phScr({'+CT+`stick:[${a},${b}],`);
+M.pc_sling=[2400,1080,SP(-.38,.47),SJ+SLG(190,-.38,.47),2.625];M.pc_bar=[2400,870,M.pc_jar[2],M.pc_jar[3],2.625];M.pc_bars=[2400,870,SP(-.38,.47),SJ+SLG(190,-.38,.47),2.625];M.pc_se=[1334,750,M.pc_jar[2],M.pc_jar[3],2];M.pc_ses=[1334,750,SP(-.38,.47),SJ+SLG(190,-.38,.47),2];M.pc_gam=[2400,1080,M.pc_boss[2],M.b_gamble[3]+HOLD(150),2.625];

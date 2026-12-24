@@ -1,7 +1,7 @@
 /* Node stand-in for the browser: enough DOM for the game's scripts to load, real canvases from @napi-rs/canvas */
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const {createCanvas,loadImage,GlobalFonts,Image}=require('/opt/node-tools/node_modules/@napi-rs/canvas');
-const GD=path.join(__dirname,'../game/');
+const GD=path.join(__dirname,process.env.GDIR||'../game/');
 const css=fs.readFileSync(GD+'font.css','utf8'),b64=css.match(/base64,([A-Za-z0-9+\/=]+)/)[1];
 console.error('font',!!GlobalFonts.register(Buffer.from(b64,'base64'),'Jersey 15'));
 const canv=(w=300,h=150)=>{const c=createCanvas(w,h);c.style=sty();c.dataset={};c.classList=cl();c.getBoundingClientRect=()=>({left:0,top:0,width:c.width,height:c.height,right:c.width,bottom:c.height});c.addEventListener=()=>{};c.setAttribute=()=>{};c.remove=()=>{};c.toDataURL0=c.toDataURL;return c;};

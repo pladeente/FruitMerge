@@ -9,7 +9,7 @@ There are four layouts. Three are in this folder and they are **separate**: do n
 |---|---|---|---|---|
 | **1. PC** | Desktop and laptop windows at least 426 x 256 cells | Mouse and keyboard | `pc/` | Approved by Dee, 23 Dec |
 | **2. Steam Deck and consoles** | Steam Deck, and the same layout for Xbox, PlayStation and Switch (Dee, 24 Dec) | Controller | `deck-and-consoles/` | Deck jar picture approved by Dee, 23 Dec |
-| **3. Mobile landscape** | A phone or tablet held sideways (Dee, 24 Dec) | Touch | `mobile-landscape/` | Jar, boss jar and item card approved by Dee, 24 Dec. Other screens not drawn |
+| **3. Mobile landscape** | A phone or tablet held sideways (Dee, 24 Dec) | Touch | `mobile-landscape/` | Jar, boss jar and item card approved by Dee, 24 Dec. Thumb controls (Dee's idea, pictures 4 and 5) drawn 24 Dec, waiting for Dee's yes. Other screens not drawn |
 | **4. Mobile upright** | A phone held upright, and narrow windows | Touch | none, it is today's game | Keep the layout as it is. The quick slice below applies here too |
 
 How to pick, in this order:
@@ -36,7 +36,7 @@ A controller plugged into a PC keeps layout 1 and only swaps the key pictures fo
 - **To settle when it is built (Claude's suggestions, not Dee's):** one press is one cut, and cuts per charge stay as they are (2, and 3 for Hibachi). A press with nothing in the air to cut does nothing and uses no cut. With several fruit falling, cut the lowest one that is size 2 or bigger. The two item texts say "swipe" and need rewording.
 - **Everywhere, with a switch in Options (Dee, 24 Dec):** all four layouts get the quick slice, upright phones included, and Options lets the player change between the quick slice and today's swipe. So keep the swipe code.
 - **The switch (Claude's suggestions, not Dee's):** call it "Knife: Button / Swipe", start on Button, and save it with the other Options. With a controller it is always Button, since there is nothing to swipe. The item text should match the choice.
-- **Other tools that need an answer for a controller (not raised by Dee, ask first):** Slingshot (pull back and let go), Long Arm (tap where the fruit drops) and every tool that says "Tap a fruit" (`tg:1` in `TL`).
+- **Other tools that need an answer for a controller (not raised by Dee, ask first):** Slingshot (pull back and let go, see "Thumb controls" for a stick that does it), Long Arm (tap where the fruit drops) and every tool that says "Tap a fruit" (`tg:1` in `TL`).
 
 ## Weather goes across the whole screen
 **Dee, 24 Dec, about the phone landscape look: "I want the weather conditions to go across the whole screen".** Not built, and the pictures do not show it.
@@ -131,13 +131,41 @@ Avalanche (the fusion) slides down inside the jar as its effect, so it stays. Cr
 - **Touch size:** everything you tap is at least 30 cells, on a 32 cell pitch (about 43 to 49 CSS px). Icons are drawn at 2x (28 cell tile).
 - **Text:** 8 cells at the least (about 11 to 12 CSS px), 9 to 11 for names and headings.
 - **Columns:** up to 180 cells wide, kept 30 CSS px in from both sides for the camera and rounded corners (use `env(safe-area-inset-*)`, and the bigger of the two on both sides).
-- **Left:** Charms in two columns with names, Orchard and Bag side by side under it, Menu at the bottom. Under 170 cells wide, charms show icons only, and Orchard and Bag stack.
-- **Right:** Next, Drops and Mult in one row, Tools as two big buttons (blue when ready), coins and a full size Run Info, then the boss.
+- **Left:** Charms in two columns with names, Orchard and Bag side by side under it, Menu and the big Drop button at the bottom. Under 170 cells wide, charms show icons only, and Orchard and Bag stack.
+- **Right:** Next, Drops and Mult in one row, Tools as two big buttons (blue when ready), coins and a full size Run Info, then the boss, then the aim slider at the bottom.
 - If the boss rule does not fit (a browser with its address bar showing), show the name and "Tap for the rule".
 - No key or controller pictures. A tap opens the item card, with full size Skill tree and Close buttons. The card stays under the target board.
-- Aim and drop as today: drag over the jar, let go to drop.
+- Aim and drop: the thumb controls below. Dragging over the jar and letting go still works too (Claude's suggestion).
 - Checked at 2400x1080 (with and without the browser bar), 2532x1170 and 1334x750. Tablets were not drawn.
 - **Not drawn yet:** shop, map, title and menus. Draw them and get Dee's yes before building them.
+
+### Thumb controls (Dee, 24 Dec)
+Mobile landscape only. Pictures `4-slider-and-drop.png` and `5-slingshot-stick.png`. Pictures 1 to 3 are from before this and do not show the controls.
+
+**What Dee asked for**
+- Bottom right: a slider you drag. It sets where the fruit is.
+- Bottom left, beside Menu: the drop button.
+- With the Slingshot on, the slider turns into a stick like a console's. You pull it and the fruit flies the other way: point it down and the fling line goes up into the air.
+
+**How it fits the engine (checked at v1.203.1)**
+- Slider: `G.g.move(x)`, with the handle's two ends at the jar's two walls. The handle shows the fruit you hold.
+- Drop: `G.g.up(x)`. The wait between drops (`cool`) stays.
+- Stick: the Slingshot already works by pulling back, so the stick feeds the same calls: `G.g.down(x,y)` when it is touched, `G.g.move(x + pull * SPM, y + pull * SPM)` while it is held, `G.g.up` when it is let go. The band, the dotted fling line, High Shot, Spike and The Mirror's flip then work with no new rules.
+- The slider, the stick and Drop are used at the same time, so follow each finger by its `pointerId`.
+
+**Claude's additions (not Dee's words)**
+- **A short slider stays beside the stick.** Today the press on the jar sets where the fruit starts. With only a stick there would be no way to move the fruit while the Slingshot is on. Asked, waiting for Dee.
+- Drop still drops straight down while the Slingshot is on, as a plain tap does today.
+- Letting the stick go near its middle cancels the shot. Today a pull that short (`d <= 18*K`) drops the fruit, so this needs its own check.
+- The stick's ring is green, orange or red by power, the colours the game's band uses. Give the dotted line a dark edge, it is hard to see over a busy backdrop.
+- The slider moves by how far the thumb moves, not by jumping to it, so a touch never throws the aim off. Drop acts on the press, not on letting go: The Maestro is about timing.
+- Drop is greyed out while a tool waits for you to tap a fruit. Long Arm still needs a tap in the jar, because it uses the height (`up(x,y)`).
+
+**Sizes:** controls 60 cells tall, 8 from the bottom for the gesture bar. Slider the full column width, handle 34 x 36. Stick 60 across, short slider the rest. Menu 64 x 30, Drop the rest of the left column.
+- Screens under 240 cells tall (a browser with its address bar): charms show icons only, the boss panel goes (tap the board at the top for the rule), controls 54 tall.
+- Checked at 2400x1080, 2400x870 and 1334x750. On the smallest one the short slider has little room to move, so a small thumb movement has to move the fruit further there.
+
+**Ask Dee first:** a left handed switch in Options that swaps the two sides, and the same pull and let go on the right stick for the Slingshot in layout 2.
 
 ## Making the scenes wide (tried, works)
 - `bgCel` (`draw.js`): column range from `-.45 W, 1.9 W` to `-2.2 W, 5.4 W`, and skip the two edge smears.
