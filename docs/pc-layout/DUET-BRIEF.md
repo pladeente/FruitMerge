@@ -95,7 +95,7 @@ Branch `claude/sideways-phone-screens-9fv9az`, from main at `0e22941` (v1.208). 
 
 New ideas in them, all four agreed by Dee on 25 Dec:
 - **Almanac and Skins:** a wall of icons, and the one you tap is explained on a plate under it (as in the shop), in place of today's long list.
-- **Buying when full:** your charms on the side get a price tag. Tap the one to sell, no card over the shop. The first tap picks the charm, a second tap on it sells and buys (agreed 25 Dec: one wrong tap must not sell).
+- **Buying when full:** your charms on the side get a price tag. Tap the one to sell, no card over the shop. The first tap only picks the charm, the second is on a button that names both (agreed 25 Dec, "Round two" below).
 - **Scores:** your own place stays in view at the foot. If the exact place is not known, the row shows the best score without a number.
 - **You win:** the final boss on the left, as on game over.
 
