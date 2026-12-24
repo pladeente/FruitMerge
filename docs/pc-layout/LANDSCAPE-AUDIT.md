@@ -22,13 +22,13 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 - [x] **Jar cleared:** the count-up, boss and final boss versions, award and unlock pop-ups over it, few and many pay lines.
 - [x] **Crate:** all crate kinds, voids, blocked picks, leaving it, coming back from Run Info mid-crate, tapping to stop a reel.
 - [x] **Shop:** buy, buy when full, swap, sell, reroll, lock, crates, upgrades, seeds, specials, tickets, held items, no money, a fusion being made.
-- [ ] **Item card and skill tree:** every kind of item, long texts, learning, choosing a favourite, Back.
-- [ ] **Run Info:** all tabs, from a jar, the map, the shop and a crate, and back again.
-- [ ] **Game over and You win:** score count, share, revive, new run, daily result.
-- [ ] **Options:** every tab, from the menu and mid-run. Every setting changes at once and stays.
-- [ ] **Undrawn screens:** Profile, Edit profile, Sign in, Leaderboard, daily board, Almanac (every tab, an open entry), Skins, What's new, Report bug.
-- [ ] **Over everything:** toasts, award banners, keyword pop-ups, tips, the tutorial from start to end, turning the phone on each screen, reloading on each screen.
-- [ ] **Words:** every sentence on every sideways screen is true in every state it can show in.
+- [x] **Item card and skill tree:** every kind of item, long texts, learning, choosing a favourite, Back.
+- [x] **Run Info:** all tabs, from a jar, the map, the shop and a crate, and back again.
+- [x] **Game over and You win:** score count, share, revive, new run, daily result.
+- [x] **Options:** every tab, from the menu and mid-run. Every setting changes at once and stays.
+- [x] **Undrawn screens:** Profile, Edit profile, Sign in, Leaderboard, daily board, Almanac (every tab, an open entry), Skins, What's new, Report bug.
+- [x] **Over everything:** toasts, award banners, keyword pop-ups, tips, the tutorial from start to end, turning the phone on each screen, reloading on each screen.
+- [x] **Words:** every sentence on every sideways screen is true in every state it can show in.
 
 ## Fixed in the audit (24 Dec, on `claude/dreamy-wozniak-c0xj3u`)
 
@@ -44,12 +44,19 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 - **Shop** (about 790 random taps, no errors): with 7 or 8 charms on the shelf (Shelf upgrades, the Market jar) tiles and names overlapped (small tiles, names on two lines); with 9 slots Continue covered Run Info; on a short screen (Large, big text) the item box covered the bottom prices and the Bag ran off the screen (`lo` in `wuShopD`, `sq` in `wuCol`); a ready fusion said "For your bag."; item text up to 12 cells.
 - **Size of everything** (v1.210, the user with Balatro beside it): see `ARCH.md` "Mobile landscape", Sizes. All screens shot at the new size on the user's setup, 667x375, left hand with Large, and Small; about 1,660 random actions with the phone turning, no errors; upright compared element by element with main on 13 screens, unchanged. The areas ticked above were first checked at the old size.
 - **Shop and map after the user played v1.210** (v1.211, 25 Dec). The user: the shop's size and text are really good, but it should go from the top of the screen to the bottom, with the kinds clearly apart; recipe text too small; the map screen unorganized, and its ladder of bosses climbed while you travel down. All done. A shop with the item's text on a pop-up card and the build in a row along the top was built and dropped before release (commit `v1.211: the sideways shop laid out again`): do not bring it back unasked. Checked at four sizes, by taps through the tutorial's shops, and about 1,900 random actions with no errors.
+- **The boss card in a jar** (the user, 25 Dec): Keep playing covered the second curse and the page behind was flat grey, on every boss. It has its own sideways layout now (`wuBossM`, section 12 of `wide-ui.js`), measured on all 129 boss and phase combinations at three setups. Every page opened from a paused jar has the darkened jar behind it (`wuInJ`), menu pages the fruit wallpaper (`wuPap`), pages in a run the depth's map.
+- **Item card and skill tree:** all 357 charms, Orchard items and fusions in the shop and in a jar, 19 trees with 183 skills: nothing cut.
+- **Run Info, Options:** every tab from every place it opens from, every setting changed and reloaded. No faults beyond the grey page behind.
+- **Game over and You win:** the longest boss rules were squeezed to tiny text (the picture gives them room now, `wuOver`). Every boss, every way to lose, the daily, a deep endless run, the title picker, submit (outside requests blocked), the leaderboard, retry.
+- **Forms:** Report bug's Send, Create account's button and Edit profile's Done were below the fold.
+- **Over everything:** the tutorial played from start to end (26 cards) at three setups and upright. Its card covered the tools it points at, on a small phone, with Large, and on every upright phone (`wuCoach`); "Buy the Charm Crate" stayed up over the opening crate. Upright too: with several awards in a row the last one was gone after 64 ms (`toastTick`). 31 keyword pop-ups, the longest toasts and their cards, turning on 17 screens and back, a reload at 6 stops: no other fault.
+- **Words:** How to play put the tools under the jar, the Orchard at the top right and Run Info under the jar, all false sideways (reworded so they hold both ways). The tutorial's last card sent you to the Rogue screen, gone since v1.159. How to play's row of fruit was squashed flat sideways (drawn before the page widened, `wuLater` draws it again).
 - **Undrawn screens:** their text was about a third too small when opened sideways, right only after a turn (`tzSet` measured the panel before it widened). A second Back under the page is hidden, the arrow does it.
 
-## Seen, not fixed yet
+## Seen, left for item 0b (the screens not built yet)
 
-- **The boss card opened in a jar (every boss, v1.210, seen at 844x411):** with two curses, Keep playing covers the second one, and what is behind the card is a flat grey in place of the darkened jar.
-
+- The other tabs of Run Info keep the upright look, and the tab list moves when one is tapped (drawings 22 to 26).
+- With Large UI and Large text together, the three longest item cards in a jar (`keep`, `hunter`, `sanct`) scroll 3 to 5 px.
 
 ## Fixed so far (v1.209.1)
 
