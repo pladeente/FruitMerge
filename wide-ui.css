@@ -3,6 +3,8 @@
 #app.wu #wuK{display:block}#app.wu #stage{overflow:clip}
 #app.wu #ui{left:0!important;right:0!important;top:0;bottom:0;clip-path:none!important;z-index:5}
 #app.wu #coins,#app.wu #iB{display:none!important}
+/* an award drops in from the top on a page: the buttons are at the bottom */
+#app.wu #toast{top:4px;bottom:auto;animation-name:toastd}@keyframes toastd{0%{transform:translateY(-130%)}7%,90%{transform:none;opacity:1}100%{transform:translateY(-130%);opacity:0}}
 #wdK{display:none}#app.wu #wdK{display:block}#wdK>b{color:#8ddcff}#wdK>span{position:absolute;left:calc(var(--u)*5);top:calc(var(--u)*18)}#wdK .wt{--wt:var(--wtt)}#wdK .wt.r3{--wt:var(--wt3)}#wdK .wt.e{--wt:var(--wte)}
 #app.wuf #wd,#app.wuf #hd .t{display:none!important}
 /* the page: everything on it stands at a place in cells */
