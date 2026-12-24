@@ -22,7 +22,7 @@ A controller plugged into a PC keeps layout 1 and only swaps the key pictures fo
 
 ## The same in all three
 - **Weather runs edge to edge behind the panels** (Dee, 24 Dec, see "Weather goes across the whole screen").
-- **Places:** target board top centre, your build on the left (Charms, Orchard, Bag), the numbers on the right (Next and Drops, Mult, Tools, coins and Run Info, the boss of the depth and its rule). Jar in the middle at full height, scenery to both edges.
+- **Places:** target board top centre, your build on the left (Charms, Orchard, Bag), the numbers on the right (Next and Drops, coins and Run Info, Tools). The boss's rule shows on its own jar only (the user, 24 Dec: it was cluttered, so Mult, counts, names and the next boss left the jar). Jar in the middle at full height, scenery to both edges.
 - **Physics and jar shape never change**, so scores stay fair: `G.W` stays 480, `G.H = height * .94 * 4 / round(height / 216)`.
 - All panels, icons and gaps are in whole cells. A cell is a number of screen pixels, and it is worked out differently in layout 3.
 - Boss panel goes last on the right, because its text length varies (The Gambler has the longest).
@@ -132,7 +132,7 @@ Avalanche (the fusion) slides down inside the jar as its effect, so it stays. Cr
 - **Text:** 8 cells at the least (about 11 to 12 CSS px), 9 to 11 for names and headings.
 - **Columns:** up to 180 cells wide, kept 30 CSS px in from both sides for the camera and rounded corners (use `env(safe-area-inset-*)`, and the bigger of the two on both sides).
 - **Left:** Charms in two columns with names, Orchard and Bag side by side under it, Menu and the big Drop button at the bottom. Under 170 cells wide, charms show icons only, and Orchard and Bag stack.
-- **Right:** Next, Drops and Mult in one row, Tools as two big buttons (blue when ready), coins and a full size Run Info, then the boss, then the aim slider at the bottom.
+- **Right (changed by the user, 24 Dec, v1.209):** Next, Drops, coins and Run Info in one row, no Mult, then Tools (blue when ready), the boss's rule on a boss jar only, then the aim slider at the bottom.
 - If the boss rule does not fit (a browser with its address bar showing), show the name and "Tap for the rule".
 - No key or controller pictures. A tap opens the item card, with full size Skill tree and Close buttons. The card stays under the target board.
 - Aim and drop: the thumb controls below. Dragging over the jar and letting go still works too (Claude's suggestion).

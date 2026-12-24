@@ -60,3 +60,31 @@ Pictures are in `docs/pc-layout/mobile-landscape/`. Each has a `-small-phone` ve
 7. A short handover at the end of this file: what is built, what differs from the drawings and why, what is not tested. Leave the version number, `LOG`, `CACHE` and the merge to Claude Code.
 
 How to serve and drive the game: `CLAUDE.md` "Run and test".
+
+## Handover, the 11 screens (24 Dec 2026)
+
+Branch `claude/sideways-phone-screens-9fv9az`, from main at `0e22941` (v1.208). One commit a screen, then fixes. The version, `LOG` and `CACHE` are untouched. Pictures, drawing on the left and the game on the right: `mobile-landscape/built/`.
+
+**Built:** shop, run map, item card between jars, Jar cleared, crate, skill tree, game over (first page), Run Info (Items), main menu, New run (Your run), Options (Screen, with Screen direction).
+
+**How it works:** `wide-ui.js` and `wide-ui.css`. The upright function still runs in full, then hands its page over; the new file reads the texts, prices and `data-a` buttons from it and lays them out again. The hand-over lines are in `rogue-ui.js` (`rgShop`, `rgHub`, `rgClear`, `rgCrate`, `rgPet`, `ovPre`, `rgSetup`, `rgInfo`), `app.js` (`menu`), `menus.js` (`opts`), `maps.js` (`mpMount`) and `wide.js` (`wdCols`, `wdTip`, `wdTut`). Two lines do more than hand over: `ovShot`/`ovPlay` in `rogue-ui.js` can crop a sideways picture of the jar and draw a taller lair, and `opts` adds How to play, Report bug and Install to Game while sideways. `ARCH.md` does not list the new files yet.
+
+**Different from the drawings, and why**
+- Shop, map and crate have a Run Info button: it is the only way to Almanac, Options and Save & quit.
+- The map shows coins, Shop, Contract and held tickets, and the curse that starts in phase 2. Curses stand two to a row when space is short. The contract and ticket sheets open as they do upright.
+- The item card has no Close: a tap anywhere else closes it.
+- Jar cleared: with two or more pets to train, each gets a Skill tree button with its picture instead of a line of text.
+- Crates with many picks slide sideways. A fusion with two forms takes a double card; long form texts scroll on a small phone. The opening show and the reels keep today's art.
+- Skill trees of the Slingshot and Stopwatch have five rows, so the tree scrolls.
+- Game over has the name box or the name and title, which the drawing left out.
+- New run shows the Ripeness wins under each jar, and the rule text opens the full list.
+- Main menu: with no saved run the card says Start and Daily run is full width. With no background equipped it is the plain cream one, as upright, not the orchard of the drawing.
+- Options from the main menu has one tab on top.
+- The fullest shop on a small phone (9 charm slots, 6 specials, Void and Keep on the plate): the last shelf's taps are 27 cells wide, not 30, and the item's text scrolls in a narrow box.
+- Large uses the small phone layout on a normal phone, because the drawn one does not fit.
+
+**Not built, opens as before:** everything under "Draw only". So the other Run Info and Options tabs change look when tapped, until those are built.
+
+**Tested** in Chromium with touch: 914x411, 844x390, 667x375, 914x331 and 1180x820, all three UI sizes, both hands (every button checked to be on the screen, uncovered and big enough). Every button of every screen tapped by real touch at 914x411 and 667x375. Turned on every screen, by the phone and by Screen direction. A run from New run to a win at depth 8 by touch at 914x411, and one to game over at 667x375 left handed: jars were won by setting the score, not by play. The whole tutorial. 9 and 10 charm slots, a full bag, 3 coins, a fusion for sale, sold out shelves, a contract. Upright and PC compared with main, element by element, on 11 and 8 screens: no difference. Classic and Wild sideways: no difference. No page errors.
+
+**Not tested:** a real phone, Safari, the frame rate on a phone, signed in accounts (friend badge, title beside the name), sending a score (the test machine can not reach the database), and the daily run past its first tab.
