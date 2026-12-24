@@ -110,3 +110,9 @@
 #app.wd~.coach{font-size:calc(var(--u)*9.2);line-height:1.15;transform:none;animation:none;padding:calc(var(--u)*6) calc(var(--u)*7)}#app.wd~.coach.cj{left:var(--wg);right:var(--wg);width:auto;top:calc(var(--u)*46);bottom:auto}#app.wd~.coach:not(.cj){left:var(--wx0);width:var(--wcw);top:auto;bottom:calc(var(--u)*46)}#app.wd~.coach .lnk{font-size:calc(var(--u)*8);text-align:left}
 /* a screen's one button stays in view while the rest scrolls */
 #app.wd .msg:not(.stall)>button.go:only-of-type:not(.alt){position:sticky;bottom:0;z-index:3}
+/* UI opacity (v1.206): wide.js fades the panels' backing; here the buttons', and a dark edge on the words so they read over any room */
+.uof #app.wd .wbn,.uof #app.wd #iB{background:none!important}
+.uof #app.wd .wbn::before,.uof #app.wd #iB::after{content:'';position:absolute;inset:0;z-index:-1;background:var(--bu) 0 0/100% 100% no-repeat;image-rendering:pixelated;opacity:var(--uo)}
+.uof #app.wd .wbn:active::before,.uof #wdD.dn::before,.uof #app.wd #iB:active::after{background-image:var(--bd)}
+.uof #app.wd #iB{color:#fff2d8}
+.uof #wd .wpn>b,.uof #wd .wpn>em,.uof #wd .r1,.uof #wdN b,.uof #wdN small,.uof #wdN strong,.uof #wdR,.uof #app.wd .wnn,.uof #app.wd .wbn,.uof #app.wd #iB,.uof #app.wd #coins{--o:calc(var(--u)*.8);text-shadow:var(--o) 0 #1a1028,calc(0px - var(--o)) 0 #1a1028,0 var(--o) #1a1028,0 calc(0px - var(--o)) #1a1028,var(--o) var(--o) #1a1028,calc(0px - var(--o)) var(--o) #1a1028}
