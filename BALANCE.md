@@ -350,6 +350,124 @@ As it is 70% ±13. Without Metronome's longer combos 68%, the full tune 62%, Cre
 Two fixes tried: Drumroll +0.1 everywhere: Orchestra 68% ±13, the four charms 70% ±13, Drumroll alone 12% ±9 (42% ±14 at +0.2, same 50 seeds: -1.16 ±0.43 depths, so 0.1 is too far). Only Orchestra weaker (half of Drumroll, combos x1.5): 66% ±9 (100 runs). Neither is enough.
 Second round (100 runs each): half of Drumroll, combos x1.5, the tune at x1: 61% ±10. **The same with combos alive for 1.75 s, not 2.5: 53% ±10**, the closest to 40 to 50%. In the game since v1.204. Drumroll alone at +0.15: 13% ±9 (60 runs), as weak as at 0.1, so leave it at +0.2 until the full sweep measures it on more runs.
 
+## Three bots, seeded sweep (night of 24 to 25 Dec, v1.212.1, Ripeness 1)
+
+7,677 runs, no errors. Simple, average and great bot on the same seeds (`bot1000` on), tools and aimed Booms on (the simple bot uses no tools), the item held from the first jar. Raw: `tools/bot/night3/res.json` (every run with its last boss and end charms), every item's row: `night3/items.json`, tables: `python3 tools/bot/ana3.py`. No tools were measured as items, and no other Ripeness. Runs from before v1.197 do not compare.
+
+**No item, 80 seeds a bot:** simple 2.25 ±0.23 depths, 0% wins. Average 4.65 ±0.40, 5%. Great 5.26 ±0.40, 18%. Great against average +0.60 ±0.41: its lead is proven now, but small. 84% of the simple bot's lost runs end at depths 2 to 4.
+
+**Old (v1.202) against new (v1.212.1), 16 seeds a bot, 48 pairs.** No item played the same on both builds (0.00), so the gaps are the items.
+
+| Item | Old | New | Difference |
+|---|---|---|---|
+| Abacus | 5.35 (31%) | 4.55 (17%) | **-0.80 ±0.32** |
+| Orchestra | 6.49 (48%) | 5.72 (25%) | **-0.77 ±0.53** |
+| Treasure Hunter | 5.88 (46%) | 5.19 (25%) | **-0.69 ±0.57** |
+| Hat Trick | 3.08 (4%) | 3.54 (4%) | **+0.46 ±0.40** |
+| Kintsugi | 3.65 (4%) | 3.90 (8%) | +0.24 ±0.46 |
+| Séance | 3.47 (0%) | 3.55 (4%) | +0.08 ±0.51 |
+| The Splice | 3.42 (2%) | 3.49 (2%) | +0.07 ±0.11 |
+| Zen Garden | 3.99 (12%) | 4.05 (6%) | +0.06 ±0.34 |
+| Old Henhouse | 4.57 (21%) | 4.53 (15%) | -0.04 ±0.45 |
+| Triple Yolk | 3.85 (8%) | 3.71 (2%) | -0.15 ±0.41 |
+
+**By tier, all 352 items on the same 4 seeds** (depths, wins %):
+
+| Tier | Simple | Average | Great |
+|---|---|---|---|
+| Common (90) | 2.16, 0 | 4.47, 4 | 4.82, 11 |
+| Uncommon (136) | 2.21, 0 | 4.66, 6 | 4.92, 15 |
+| Rare (31) | 2.17, 0 | 4.54, 7 | 4.97, 15 |
+| Legendary (11) | 2.39, 0 | 5.54, 18 | 5.78, 36 |
+| Cursed (6) | 2.35, 0 | 5.03, 4 | 4.74, 8 |
+| Fusion I (66) | 2.85, 0 | 5.39, 15 | 5.59, 22 |
+| Fusion II (11) | 4.50, 11 | 6.45, 43 | 6.75, 52 |
+
+- **Rare is no stronger than Uncommon** for any bot (the same as on 23 Dec). Fusions and Legendaries stand clear of the rest.
+- **Fusion II breaks the game when held from the first jar:** with Eden the simple bot wins 86%, with Powder Keg 71%. It never won one of its 80 runs without an item. A real run gets them late, so this is the ceiling, not a normal run.
+- **The Legendaries split in two:** Golden Rain and Passerby win 50 to 86% with the average and great bot and add nothing for the simple one (it never uses actives). Phoenix, The Splice and Chimera add nothing for any bot.
+- **Drumroll,** all 19 seeds a bot: wins 0 / 26 / 11%, about +1.4 depths. Well above Uncommon, level with a Fusion I, but not the 42% once seen. At +0.15 it was as weak as at +0.1.
+- **Bloom Bomb** does worse than the Fireworks it starts with (-0.92 ±0.76, 12 pairs). **Masquerade** adds nothing to its Joker Seed (+0.03 ±0.40) and the pair is below no item.
+
+### The outliers, on seeds of their own
+
+59 items, picked by the first 3 seeds and the 23 Dec sweep, then measured on other seeds (`bot1004` on), so the pick does not flatter them. Depths against no item, 95% margin; at this many rows two or three will still be off by more than it. Wins at 12 to 15 runs a bot are rough (25 points either way).
+
+**Partners:** Chrysalis starts with a Pet Caterpillar (+1.59 alone, 12 runs; Chrysalis on top +1.03 ±0.60), Cross-Pollination with a Busy Bee (on top +1.22 ±0.93), Bloom Bomb with Fireworks, Masquerade with Joker Seed, Briar Patch with Bramble Hedge. **Without what they need, so not proven weak:** Honeycomb, Feast, Alpha, Citrus Blast, Cluster Bomb, Big Bang, Crystal Cave, Fondue, Geode, Gold Plating, Chimera, The Splice ("Fair test" above).
+
+| Item | Tier | Against no item | Simple / average / great | Wins % | Runs |
+|---|---|---|---|---|---|
+| Eden | Fusion II | +3.76 ±0.38 | +5.2 / +2.9 / +3.1 | 86 / 79 / 79 | 42 |
+| Powder Keg | Fusion II | +3.62 ±0.45 | +4.8 / +2.7 / +3.3 | 71 / 79 / 93 | 42 |
+| Supercell | Fusion II | +3.08 ±0.36 | +3.4 / +2.9 / +2.9 | 7 / 71 / 71 | 42 |
+| Avalanche | Fusion I | +2.69 ±0.34 | +2.5 / +2.9 / +2.7 | 0 / 36 / 57 | 42 |
+| Volcano | Fusion I | +2.49 ±0.43 | +3.2 / +2.3 / +2.0 | 7 / 43 / 29 | 42 |
+| Greenhouse | Fusion I | +2.49 ±0.45 | +2.4 / +2.4 / +2.6 | 7 / 50 / 57 | 42 |
+| Keepsake | Fusion I | +2.45 ±0.39 | +2.1 / +2.5 / +2.8 | 0 / 57 / 71 | 42 |
+| Golden Age | Fusion II | +2.39 ±0.36 | +1.2 / +2.9 / +3.1 | 0 / 64 / 79 | 42 |
+| Orchestra | Fusion I | +2.21 ±0.37 | +2.0 / +2.1 / +2.5 | 0 / 43 / 36 | 42 |
+| Picnic | Fusion I | +2.01 ±0.37 | +2.1 / +1.7 / +2.2 | 0 / 29 / 29 | 42 |
+| Wildfire | Fusion I | +1.99 ±0.37 | +2.3 / +1.8 / +1.9 | 0 / 21 / 29 | 42 |
+| Passerby | Legendary | +1.98 ±0.38 | +0.0 / +2.5 / +3.4 | 0 / 50 / 86 | 42 |
+| Chrysalis | Uncommon | +1.81 ±0.38 | +1.3 / +1.6 / +2.6 | 0 / 21 / 43 | 42 |
+| Golden Rain | Legendary | +1.79 ±0.33 | -0.2 / +2.5 / +3.1 | 0 / 57 / 71 | 42 |
+| Still Water | Fusion I | +1.79 ±0.35 | +1.5 / +1.4 / +2.5 | 0 / 7 / 57 | 42 |
+| Limbo | Rare | +1.78 ±0.37 | +1.4 / +1.8 / +2.1 | 0 / 29 / 21 | 42 |
+| Grand Finale | Fusion I | +1.72 ±0.32 | +1.6 / +1.7 / +1.9 | 0 / 7 / 29 | 42 |
+| Seed Vault | Fusion I | +1.72 ±0.29 | +1.2 / +2.0 / +2.0 | 0 / 21 / 36 | 42 |
+| Treasure Hunter | Fusion I | +1.71 ±0.38 | +0.9 / +2.0 / +2.2 | 0 / 29 / 36 | 42 |
+| Bird of Prey | Fusion I | +1.70 ±0.33 | +1.1 / +1.9 / +2.2 | 0 / 36 / 43 | 42 |
+| Glass Blade | Uncommon | +1.69 ±0.36 | +1.4 / +1.3 / +2.4 | 0 / 0 / 29 | 42 |
+| Drumroll | Uncommon | +1.54 ±0.34 | +1.8 / +1.8 / +1.0 | 0 / 27 / 7 | 45 |
+| Bell Miner | Common | +1.47 ±0.31 | +1.1 / +1.3 / +2.0 | 0 / 7 / 21 | 42 |
+| Cross-Pollination | Uncommon | +1.46 ±0.44 | +1.1 / +0.9 / +2.4 | 0 / 7 / 50 | 42 |
+| Sharpshooter | Fusion I | +1.41 ±0.30 | +1.1 / +1.1 / +2.0 | 0 / 7 / 21 | 42 |
+| Amphitheatre | Fusion I | +1.39 ±0.33 | +1.0 / +1.2 / +2.0 | 0 / 21 / 36 | 42 |
+| Melon Fever | Rare | +1.30 ±0.50 | +0.7 / +1.3 / +1.9 | 0 / 14 / 36 | 42 |
+| Headliner | Fusion I | +1.30 ±0.33 | -0.3 / +2.0 / +2.2 | 0 / 29 / 36 | 42 |
+| Rainbow Lorikeet | Common | +1.20 ±0.37 | +1.2 / +0.7 / +1.6 | 0 / 7 / 21 | 42 |
+| Hot Streak | Uncommon | +1.12 ±0.31 | +0.7 / +0.7 / +2.0 | 0 / 0 / 29 | 42 |
+| Melon Mania | Fusion I | +1.08 ±0.39 | +0.8 / +1.0 / +1.4 | 0 / 21 / 21 | 42 |
+| Chameleon Plum | Uncommon | +1.08 ±0.36 | +0.7 / +0.9 / +1.7 | 0 / 14 / 29 | 42 |
+| Full House | Rare | +1.02 ±0.39 | +0.7 / +0.7 / +1.6 | 0 / 14 / 29 | 42 |
+| Juicer | Common | +1.00 ±0.26 | +0.6 / +0.7 / +1.7 | 0 / 0 / 7 | 42 |
+| Magpie | Uncommon | +0.99 ±0.40 | +0.3 / +1.0 / +1.7 | 0 / 29 / 21 | 42 |
+| Old Henhouse | Fusion I | +0.93 ±0.46 | +0.3 / +0.6 / +1.9 | 0 / 17 / 42 | 36 |
+| Sweet Spot | Rare | +0.90 ±0.38 | +0.6 / +1.1 / +1.0 | 0 / 7 / 14 | 42 |
+| Abacus | Rare | +0.87 ±0.35 | -0.1 / +1.0 / +1.7 | 0 / 14 / 29 | 42 |
+| Golden Apple Tree | Rare | +0.85 ±0.36 | +0.5 / +1.4 / +0.6 | 0 / 14 / 7 | 42 |
+| Hoarder | Uncommon | +0.68 ±0.32 | +1.0 / +0.4 / +0.7 | 0 / 0 / 14 | 42 |
+| Zen Garden | Fusion I | +0.56 ±0.39 | +0.3 / -0.0 / +1.4 | 0 / 8 / 17 | 36 |
+| Harvest Festival | Fusion I | +0.40 ±0.41 | -0.2 / +0.6 / +0.8 | 0 / 7 / 14 | 42 |
+| Fondue | Fusion I | +0.29 ±0.43 | -0.2 / +0.2 / +0.9 | 0 / 0 / 21 | 42 |
+| Bloom Bomb | Uncommon | +0.26 ±0.39 | +0.0 / +0.4 / +0.3 | 0 / 7 / 7 | 42 |
+| Sanctuary | Fusion II | +0.24 ±0.50 | -0.2 / +0.4 / +0.6 | 0 / 21 / 14 | 42 |
+| Triple Yolk | Rare | +0.23 ±0.36 | +0.0 / +0.3 / +0.4 | 0 / 0 / 8 | 36 |
+| Big Bang | Fusion I | +0.22 ±0.46 | -0.1 / +0.1 / +0.7 | 0 / 0 / 21 | 42 |
+| Crystal Cave | Fusion I | +0.21 ±0.29 | -0.1 / -0.4 / +1.2 | 0 / 0 / 14 | 42 |
+| Kintsugi | Rare | +0.18 ±0.46 | +0.2 / -0.2 / +0.5 | 0 / 0 / 17 | 36 |
+| Hat Trick | Rare | +0.12 ±0.45 | +0.3 / +0.1 / -0.0 | 0 / 8 / 8 | 36 |
+| Cluster Bomb | Fusion I | +0.04 ±0.32 | -0.2 / +0.1 / +0.2 | 0 / 0 / 0 | 42 |
+| Tarot Deck | Cursed | +0.02 ±0.43 | +0.1 / -0.8 / +0.8 | 0 / 0 / 21 | 42 |
+| Phoenix | Legendary | -0.02 ±0.42 | +0.0 / -0.2 / +0.1 | 0 / 7 / 14 | 42 |
+| Séance | Rare | -0.04 ±0.25 | -0.4 / -0.5 / +0.8 | 0 / 0 / 8 | 36 |
+| Geode | Uncommon | -0.09 ±0.36 | +0.1 / -0.3 / -0.0 | 0 / 0 / 21 | 42 |
+| Briar Patch | Uncommon | -0.12 ±0.35 | +0.1 / -0.3 / -0.1 | 0 / 0 / 7 | 42 |
+| The Splice | Legendary | -0.13 ±0.31 | -0.2 / -0.2 / -0.0 | 0 / 0 / 7 | 42 |
+| Chimera | Legendary | -0.15 ±0.30 | -0.1 / -0.1 / -0.2 | 0 / 0 / 0 | 42 |
+| Alpha | Fusion I | -0.17 ±0.30 | -0.1 / -0.3 / -0.1 | 0 / 0 / 0 | 42 |
+| Feast | Fusion I | -0.19 ±0.30 | -0.2 / -0.3 / -0.1 | 0 / 0 / 0 | 42 |
+| Honeycomb | Fusion I | -0.19 ±0.30 | -0.2 / -0.3 / -0.1 | 0 / 0 / 0 | 42 |
+| Gold Plating | Uncommon | -0.22 ±0.31 | -0.1 / -0.6 / +0.0 | 0 / 0 / 0 | 42 |
+| Citrus Blast | Fusion I | -0.24 ±0.44 | -0.3 / -0.2 / -0.2 | 0 / 0 / 0 | 42 |
+| Rock Garden | Common | -0.38 ±0.39 | -0.3 / -0.6 / -0.2 | 0 / 0 / 14 | 42 |
+| Masquerade | Uncommon | -0.60 ±0.28 | -0.3 / -0.9 / -0.6 | 0 / 0 / 0 | 42 |
+
+### The rest, 12 runs an item: hints only
+
+- **High for their tier:** Birdseed +2.7, Change Ringing +2.6, Menagerie +2.2, Feeding Frenzy +2.0, Smoothie +2.0 (Fusion I), Stowaway +2.0 (Legendary), Pet Caterpillar +1.6 (Uncommon). Well Fed, Pet Treats, Pack Leader, Pet Bowl and Big Appetite read high because the caterpillar comes with them.
+- **Low for their tier:** Kindling -1.3, Mushroom Ring -0.9, Tip Jar -0.9, Hot Bed -0.8. Among the Fusion Is: Golden Goose, Carnival, Philosopher's Stone, Catapult, Fortune Teller, Fort Knox and Workshop, all level with no item.
+
 ## Boss placement (night of 23 to 24 Dec, v1.197, seeded)
 
 **How hard each boss is, at a glance (start here; v1.200 depths).** The number is the share of jars the bot loses, mean of depths 1 to 7. ↑ = harder for a person than the bot says (it hides things or rushes you), ↓ = easier for a person (the bot does not plan around it).

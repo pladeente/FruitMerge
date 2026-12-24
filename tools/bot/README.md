@@ -27,6 +27,10 @@ Old against new, step by step: put the same setups with `seeded:1` in one JSON f
 
 Since 24 Dec a seeded run repeats exactly (the dice and the jar's zoom follow the seed), so older seeded results do not pair with new ones: measure old and new again together.
 
+**Overnight with all three:** `python3 tools/bot/night3.py 2026-12-24T21:00` (stop time in UTC) plays `night3/plan.json` in order, on one or two builds, at about 0.33 runs a second, and picks up where it stopped (108 minutes a call). The plan can be changed while it runs. `ana3.py [min runs] [first seed]` prints the tables. For a new night move `night3/res.json` away first. Measured 25 Dec, 80 seeds: great against average +0.60 ±0.41 depths.
+
+Since 25 Dec every seeded run gets a clean browser context: a seed played twice on one page did not always repeat. Every run also saves its last boss (`bs`) and jar.
+
 `node jar.js <port> <seeds> <out.json> [sets.json]` measures what an item does to one jar (`BALANCE.md` "One jar at a time"). Use it first: it shows in minutes if an item fires at all or costs points.
 
 ## Boss placement test (`bosses.js`, 23 Dec)
