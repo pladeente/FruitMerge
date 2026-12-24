@@ -47,6 +47,8 @@ Why: "It seems like there is *a lot* of errors and over sites throughout this th
 
 ## Seen, not fixed yet
 
+- **The boss card opened in a jar (every boss, v1.210, seen at 844x411):** with two curses, Keep playing covers the second one, and what is behind the card is a flat grey in place of the darkened jar.
+
 
 ## Fixed so far (v1.209.1)
 
