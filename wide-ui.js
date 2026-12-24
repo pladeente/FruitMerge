@@ -162,7 +162,8 @@ function wuMap(J,bk){const g=wuBeg({c:'mapm wum',bk:'map',dim:.62}),{W,H,sf,x0,l
  wuA(`<div class="mpsh${G.mpSh?' on':''}">${G.mpSh?rgMst(G.mpSh.j,G.mpSh.v):''}</div>`);const m=wuEnd();mpMount(m);return m;}
 wuWrap('rgHub',()=>rgHub());
 /* the tutorial's steps where this layout works another way: the jar starts with one press, the tools stand with the build */
-function wuTut(s){const[t,sel]=s;if(sel==='.mpgo'){const L=Object.values(TUT).find(a=>a.includes(s)),n=L[L.indexOf(s)+1];return[(/boss/.test(t)?'Next is the boss. Tap it under Ahead to read what it does. ':'')+n[0].replace(' here, on its sign',' here'),n[1],/boss/.test(t)?['rgo','rbx']:n[2]];}return[t,{'#tb':'#wdK','.it li':'.wupl','.fub':'.wupl','.wl':'.wupy'}[sel]||sel,s[2]];}
+function wuTut(s){Promise.resolve().then(()=>{for(const e of[$('#app'),$('#stage'),ui])e.scrollTop=e.scrollLeft=0;}); /* the tutorial scrolls to what it points at; this page never scrolls */
+ const[t,sel]=s;if(sel==='.mpgo'){const L=Object.values(TUT).find(a=>a.includes(s)),n=L[L.indexOf(s)+1];return[(/boss/.test(t)?'Next is the boss. Tap it under Ahead to read what it does. ':'')+n[0].replace(' here, on its sign',' here'),n[1],/boss/.test(t)?['rgo','rbx']:n[2]];}return[t,{'#tb':'#wdK','.it li':'.wupl','.fub':'.wupl','.wl':'.wupy'}[sel]||sel,s[2]];}
 /* ==== 3. the card of an item, between jars ==== */
 /* called by wdTip. It stands beside the thing it belongs to and points at it; a tap anywhere else closes it, so it has no Close */
 function wuTip(t,el){const g=WG,z=TZ,A=$('#app').getBoundingClientRect(),b=el.getBoundingClientRect(),col=!!el.closest('#hd,#wd'),st=t.style,cw=Math.min(g.nar?172:196,g.W-2*g.sf);

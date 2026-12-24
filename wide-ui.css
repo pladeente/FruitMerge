@@ -1,6 +1,6 @@
 /* Overripe, the screens of a phone or tablet held sideways (wide-ui.js puts .wu on #app and writes every place and size in cells; --u is one cell). Only this layout: nothing here may match without .wu, .wus or #wuK. */
 #wuK{position:absolute;inset:0;width:100%;height:100%;z-index:1;display:none;image-rendering:pixelated;pointer-events:none}
-#app.wu #wuK{display:block}
+#app.wu #wuK{display:block}#app.wu #stage{overflow:clip}
 #app.wu #ui{left:0!important;right:0!important;top:0;bottom:0;clip-path:none!important;z-index:5}
 #app.wu #coins,#app.wu #iB{display:none!important}
 #wdK{display:none}#app.wu #wdK{display:block}#wdK>b{color:#8ddcff}#wdK>span{position:absolute;left:calc(var(--u)*5);top:calc(var(--u)*18)}#wdK .wt{--wt:var(--wtt)}#wdK .wt.r3{--wt:var(--wt3)}#wdK .wt.e{--wt:var(--wte)}
