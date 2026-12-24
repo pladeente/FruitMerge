@@ -16,5 +16,6 @@ Each folder has its own notes with the format and the wiring steps. Dee picks th
 | `maps/` | New boss run maps, drawn after the v1.188 set: the Mooleywonk (`moo-map.js`) and the Negative (`neg-map.js`) | `maps/NOTES.md`, `maps/moo-map.png`, `maps/moo-stop.gif`, `maps/neg-map.png`, `maps/neg-stop.gif` |
 | `mascot/cockatoo/` | The mascot, a small red-tailed black cockatoo in place of the fruit fly: 25 sprites and their timings (`cocky.js`) for talking, blinking, headbanging, flying, biting, hovering, a backflip and a parrot hop | `mascot/cockatoo/NOTES.md`, `mascot/cockatoo/red-tailed-cockatoo-sheet.png` |
 | `bosses/reaper/` | The Reaper redrawn in three forms (small, giant, unlocked), with his growth, scythe swing and defeat, and the Mark of Death, his new phase 3 rule | `bosses/reaper/NOTES.md`, the four GIFs and `reaper-mark-stages.png` beside it |
+| `bosses/melon-queen/` | The Melon Queen redrawn as Conquest, more than twice as tall, with her entrance, idle, two drops, phase 2 and defeat, and her new run map. Her rule is unchanged | `bosses/melon-queen/NOTES.md`, the five GIFs and `four-horsemen-side-by-side.png` beside it |
 
 The global names, CSS classes and ids in `profile/` were checked against the game's own so they paste in without clashes; each notes file says what to paste where.
