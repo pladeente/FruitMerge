@@ -32,3 +32,5 @@ function trnGo(){TNO=(TNO+1)%3;store.set('turn',TNO);trnLock();trnRe();}
  addEventListener('focusout',()=>{if(TRT)setTimeout(()=>{if(TRT&&!tx(document.activeElement)){TRT=0;trnRe();}},500);});}
 addEventListener('resize',()=>trnSet());
 trnLock();trnSet();
+/* a slider on a turned page (v1.214): Chrome reads its direction off the glass and lets the finger go, so while the page is turned the finger moves it here (its touch-action is none) */
+for(const ty of ['pointerdown','pointermove'])document.addEventListener(ty,e=>{const r=e.target;if(!ROT||!r||r.type!=='range'||e.pointerType==='mouse'||ty==='pointermove'&&!e.buttons)return;const b=r.getBoundingClientRect(),t=b.height*.6,lo=+r.min||0,hi=+r.max||100,s=+r.step||1,v=Math.round((lo+(hi-lo)*Math.max(0,Math.min(1,(e.clientX-b.left-t/2)/(b.width-t))))/s)*s;if(v!=r.value){r.value=v;r.dispatchEvent(new Event('input',{bubbles:true}));}});
