@@ -98,3 +98,5 @@ New ideas in them to say yes or no to:
 - **Buying when full:** your charms on the side get a price tag. Tap the one to sell, no card over the shop.
 - **Scores:** your own place stays in view at the foot.
 - **You win:** the final boss on the left, as on game over.
+
+**Merging (24 Dec):** main moved to v1.208.1 after this branch started. Only one line conflicts, the top of `sw.js`: keep the new, higher `CACHE` number and this branch's `CORE` list (it adds `wide-ui.js` and `wide-ui.css`). The merged game has not been run.
