@@ -12,3 +12,10 @@ module.exports=M;
 for(const k of['shop','map','title','almanac','boss']){const[w,h,c,p]=M[k];M['deck_'+k]=[1280,800,c.replace(/(jarScr|shopScr|mapScr|titleScr|almScr)\(\{/,'$1({deck:1,'),p];}
 for(const[n,w,h]of[['900',1600,900],['1440',2560,1440],['768',1366,768],['uw',3440,1440],['720',1280,720]])M['jar_'+n]=[w,h,M.jar[2],M.jar[3]];M.map_768=[1366,768,M.map[2],M.map[3]];M.shop_720=[1280,720,M.shop[2],M.shop[3]];
 for(const b of['fog','wilt','queen','gamble','vise','hour','mirror','storm','glut','collect','stone','melon'])M['b_'+b]=[1920,1080,M.boss[2],`stage({depth:${b==='queen'||b==='melon'?8:4},bs:Array(8).fill('${b}'),jar:2,quota:6800,at:.44,n:6,seed:4,intro:330,${CH5}})`];
+
+const PC="phScr({mult:'3.4',dl:17,chg:[5,4],cnt:{juicer:'+1',metro:'2.5 s'}})",PCB="phScr({mult:'5.2',dl:11,chg:[5,3],cnt:{juicer:'+1',metro:'2.5 s'}})";
+M.ph=[2400,1080,PC,M.jar[3],2.625];M.ph_card=[2400,1080,PC.replace('phScr({',"phScr({hl:'magpie',card:{id:'magpie',n:'Magpie',r:CH.magpie.r,txt:kwH(CH.magpie.d),chips:[[RAR[CH.magpie.r],...CHB[CH.magpie.r]]],act:[['Skill tree','#f4bb4a'],['Close','#5b3f8c']]},"),M.jar[3],2.625];
+M.ph_boss=[2400,1080,PCB,M.boss[3],2.625];M.ph_bar=[2400,870,PC,M.jar[3],2.625];M.ph_gam=[2400,870,PCB,M.b_gamble[3],2.625];M.ph_ios=[2532,1170,PC,M.jar[3],3];M.ph_se=[1334,750,PC,M.jar[3],2];
+
+M.tv_jar=[1920,1080,M.deck[2],M.deck[3]];M.tv_shop=[1920,1080,M.deck_shop[2],M.deck_shop[3]];M.sw_jar=[1280,720,M.deck[2],M.deck[3]];M.sw_shop=[1280,720,M.deck_shop[2],M.deck_shop[3]];
+M.ph_gam2=[2400,1080,PCB,M.b_gamble[3],2.625];
