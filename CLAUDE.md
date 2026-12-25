@@ -15,7 +15,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 - [x] 25 Dec, v1.213, on main: **0. Landscape audit**, all 16 areas. What was found and what was left: `docs/pc-layout/LANDSCAPE-AUDIT.md`.
 - [x] 25 Dec, v1.214, on main: **0b. The other sideways screens** (drawings 17 to 33, with Duet's four ideas). How they work: `ARCH.md` "Mobile landscape".
-- [x] 25 Dec, v1.215, on `claude/trusting-mayer-0cvxhi`: **0c. The four Horsemen** (the user, 25 Dec), from `art/bosses/` on `claude/overripe-art-pack` (take the folder, never merge the branch; each has a `NOTES.md`), in this order, all in v1.215:
+- [x] 25 Dec, v1.215, on main: **0c. The four Horsemen** (the user, 25 Dec), from `art/bosses/` on `claude/overripe-art-pack` (take the folder, never merge the branch; each has a `NOTES.md`), in this order, all in v1.215:
   - [x] The Reaper: new run map, icon, game over picture
   - [x] The Orchard Queen (War): new face, run map, hidden-face fix. Rule unchanged
   - [x] The Melon Queen (Conquest): new look and run map. Rule unchanged, both drops fall later (the user: later, keep playing)
@@ -42,7 +42,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** main is at v1.214. v1.215 (the four Horsemen) is on `claude/trusting-mayer-0cvxhi`, not on main yet. For the user to judge: v1.190 to v1.215. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/trusting-mayer-0cvxhi` and main are at v1.215 (the four Horsemen). For the user to judge: v1.190 to v1.215. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. The user published `database.rules.json` on 22 Dec.
