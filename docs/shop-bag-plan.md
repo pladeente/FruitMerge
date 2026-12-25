@@ -87,6 +87,8 @@ On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wi
 
 **Bag item icons**, 24x24, ids: `us_pick`, `us_rst`, `us_void`, `us_skv` (redrawn), then `us_salt`, `us_rust`, `us_spray`, `us_snip` (Secateurs), `us_torch`, `us_turp`, `us_plug`, `us_ears`, `us_rcpt`, `us_clear` (Clearance Sticker), `us_glue`, `us_copy`, `us_dip`, `us_slate`, `us_evict`, `us_iou`, and the upgrades `tote` and `scalp` (Unfair Scalper: the Scalper's own face, the user, 25 Dec). What each is: part 3. The rarity is shown by the tile behind the icon, so it is not drawn into the icon. The 9 counters are a set: well-used objects, as if they had already been to one fight.
 
+**Drawn 25 Dec:** `art/scalper` on `claude/vigilant-dirac-5jbiuc`, read its `NOTES.md` before building him in.
+
 **The Scalper, second version** (the user, 25 Dec, after seeing Duet's first: `art/scalper` at `d02bc96` on `claude/overripe-art-24-2wfkvg`). Still the red fox, the speech box, the name plate, the sizes and the map loops. What changes:
 - **Seedier.** "He's an invasive species known for stealing things (like chickens), you need to capture that personality. He's still charming, but mischievous and a little conniving." A thief who has just been in the henhouse.
 - **A cap, not the trilby,** in every pose and on the map.

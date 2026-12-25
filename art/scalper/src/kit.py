@@ -26,11 +26,20 @@ def curve(pts,closed=True,n=10):
     return out
 class Art:
     def __init__(s,w,h):
-        s.w,s.h=w,h;s.g=np.full((h,w),None,object)
+        s.w,s.h=w,h;s.tf=None;s.g=np.full((h,w),None,object)
+    def at(s,x,y): return s.tf(x,y) if s.tf else (x,y)
+    def pts(s,P): return [s.at(p[0],p[1])+tuple(p[2:]) for p in P] if s.tf else P
+    def turn(s,deg=0,px=0,py=0,dx=0,dy=0):
+        """everything drawn from now on is turned by deg round (px,py) and moved: the shapes are drawn again, the cells are not rotated"""
+        import math
+        c,q=math.cos(math.radians(deg)),math.sin(math.radians(deg))
+        s.tf=(lambda x,y:(px+(x-px)*c-(y-py)*q+dx,py+(x-px)*q+(y-py)*c+dy)) if deg or dx or dy else None
     def mask(s,pts,closed=True):
+        pts=s.pts(pts)
         im=Image.new('L',(s.w*SS,s.h*SS));ImageDraw.Draw(im).polygon([(x*SS,y*SS) for x,y in curve(pts,closed)],fill=1)
         a=np.asarray(im).reshape(s.h,SS,s.w,SS).mean((1,3));return a>=.5
     def ell(s,cx,cy,rx,ry):
+        cx,cy=s.at(cx,cy)
         y,x=np.mgrid[0:s.h,0:s.w];return ((x+.5-cx)/rx)**2+((y+.5-cy)/ry)**2<=1
     def part(s,m,col,bands=(),ol='#2a1422',cut=None):
         """m mask, bands [(mask,colour)], outline outside the mask."""
@@ -43,18 +52,21 @@ class Art:
             q=b[0] if isinstance(b[0],np.ndarray) else s.mask(b[0]); s.g[q&m]=b[1]
         return m
     def line(s,pts,col,on=None,closed=False,smooth=True):
-        P=curve(pts,closed) if smooth else pts
+        pts=s.pts(pts);P=curve(pts,closed) if smooth else pts
         for (x0,y0),(x1,y1) in zip(P,P[1:]):
             n=int(max(abs(x1-x0),abs(y1-y0))*2)+1
             for k in range(n+1):
                 x=int(np.floor(x0+(x1-x0)*k/n));y=int(np.floor(y0+(y1-y0)*k/n))
                 if 0<=x<s.w and 0<=y<s.h and (on is None or on[y,x]): s.g[y,x]=col
     def stamp(s,x,y,rows,pal):
+        if s.tf:
+            w,h=len(rows[0])/2,len(rows)/2;X,Y=s.at(x+w,y+h);x,y=int(round(X-w)),int(round(Y-h))
         for j,r in enumerate(rows):
             for i,c in enumerate(r):
                 if c in pal and 0<=x+i<s.w and 0<=y+j<s.h: s.g[y+j,x+i]=pal[c]
     def put(s,col,*xy):
         for x,y in xy:
+            if s.tf: x,y=(int(np.floor(v)) for v in s.at(x+.5,y+.5))
             if 0<=x<s.w and 0<=y<s.h: s.g[y,x]=col
     def tidy(s,*xy):
         """a lone cell left at the tip of a band takes the colour most of its neighbours have"""
