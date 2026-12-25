@@ -82,3 +82,21 @@ Does not fully meet the guide, left as it is because the guide says to keep the 
 - Cherry Orchard: the right cherry's stem touches the leaf and the cherry only through the outline, so on a dark ground it floats.
 
 Not checked: inside the real shop, since nothing is wired in.
+
+## Batch 3: charms (198), drawn 24 at a time
+
+Each pair of audit sheets is pushed as it is done, so a style note can still change what is left.
+
+### 1 to 24 (sheets 1 and 2, 25 Dec)
+A new object, so say no to any:
+- **Piggy Bank:** the whole pig from the side with a coin in its slot, not a face front on. It keeps a pig's eye and snout, since that is what the object is.
+- **Coupon:** the old one's percent sign, now on a red spot inside a dashed cutting line. It is a sign, not a letter, but it is the closest any icon comes to writing.
+- **Hall Pass:** the photo on the card is an apple. The old card had a face.
+- **Hoarder:** an open crate piled with fruit, not a shut crate with a cross.
+- **Fireworks:** a rocket, not a round bomb, so it no longer looks like Cherry Bomb.
+- **Lucky Clover:** four leaves, the old one had three.
+- **Fat Wallet:** banknotes sticking out, not coins.
+
+The caterpillar follows the jar's sheet: a big round lime head front on, red antenna tips, pink cheeks, darker body rounds.
+
+Found and fixed: the spark plug's electrode had no outline at the bottom, the coupon's dashes broke up when it was tilted, the cookie had no bite, the clover's leaves touched only by outline, the juggling balls were patchy, the bottle ran off the grid, the caterpillar's body was one dark lump, the rocket's fuse was a grey blob. On dark at 15 px the caterpillar's antennae are only two red dots, and the head still reads.
