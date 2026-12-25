@@ -87,36 +87,42 @@ On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wi
 
 **Bag item icons**, 24x24, ids: `us_pick`, `us_rst`, `us_void`, `us_skv` (redrawn), then `us_salt`, `us_rust`, `us_spray`, `us_snip` (Secateurs), `us_torch`, `us_turp`, `us_plug`, `us_ears`, `us_rcpt`, `us_clear` (Clearance Sticker), `us_glue`, `us_copy`, `us_dip`, `us_slate`, `us_evict`, `us_iou`, and the upgrades `tote` and `scalp` (Unfair Scalper: the Scalper's own face, the user, 25 Dec). What each is: part 3. The rarity is shown by the tile behind the icon, so it is not drawn into the icon. The 9 counters are a set: well-used objects, as if they had already been to one fight.
 
-**The Scalper.** An animal or plant that is invasive in Australia. Not the cane toad (Spawn is one). Suggested: a red fox in a long coat with goods pinned inside.
-- **Map sprite:** at most 18x17 cells, feet at the bottom middle, `ART.md` "Player sprites". He stands beside any of the 3 stops on any boss's map, so no ground and no shadow of the map's colour. Idle loop at 12 fps (blink, look both ways, a peek inside the coat), a "psst" beckon when the player reaches the stop, and a leave.
-- **Shop portrait:** waist up behind a counter or an open suitcase, on the boss grid, about 45 to 60 cells tall. Drawn poses: idle with blink, talking (3 mouths), the laugh, the coat or suitcase opened to show the goods (4 empty places, each 28 cells square, the game puts the items in), a sale (coins counted, pleased), no sale (offended), sold out, goodbye.
-- **Speech box** in pixel art, room for two lines, with a small name plate.
-- **Lines** (the user's first): "I found this on my way over here. I'm willing to part with it, but for a... *reasonable price*... Huehuehue..." Short, sly, 3 or 4 for each of: hello, hello again, a sale, no sale, too few coins, he sees you are rich, sold out, goodbye.
+**The Scalper, second version** (the user, 25 Dec, after seeing Duet's first: `art/scalper` at `d02bc96` on `claude/overripe-art-24-2wfkvg`). Still the red fox, the speech box, the name plate, the sizes and the map loops. What changes:
+- **Seedier.** "He's an invasive species known for stealing things (like chickens), you need to capture that personality. He's still charming, but mischievous and a little conniving." A thief who has just been in the henhouse.
+- **A cap, not the trilby,** in every pose and on the map.
+- **A smoother jacket:** no puffed sleeves, no lumps, one clean fall of cloth.
+- **The jacket really opens** ("doesn't actually open. It's a little weird"). Drawn step by step from shut to wide open, both sides. The suitcase goes: the goods are in the jacket.
+- **Then the camera zooms in** on the lining, a close-up drawing of its own, sideways and upright, with 4 empty places of 28x28 cells for the game's icons, a price under each and room for a Done button.
+- **Done** zooms back out, he shuts the jacket and says a parting line: "Pleasure doing business with you. Huehuehue..." and 3 or 4 more, with others for buying nothing.
+- **Map sprite:** at most 18x17 cells, feet at the bottom middle, no ground and no shadow. Idle, "psst", leave.
+- **Other poses:** idle with blink, talking (3 mouths), laugh, a sale, no sale, sold out, goodbye (he tips the cap).
+- **Lines** (the user's first): "I found this on my way over here. I'm willing to part with it, but for a... *reasonable price*... Huehuehue..." Duet's others in `SCP.L` stay.
+- **Unfair Scalper's icon** is his own face, front on, cap and collar showing, drawn once this sprite is approved.
 
 **When he comes** (the user, 25 Dec): a 1 in 12 chance at any stop on the map. A run has 24 stops, so twice a run on average, fewer if jars are skipped.
 
 **What he sells.** First what you sold him this run. If that is nothing, he needs something else (the user, 25 Dec). The user's answer (25 Dec): the rarest things you left behind this run (seen in a shop or a crate and not taken), upgrades included, 4 of them picked at random, and he sells up to 3. Read as: 4 on show, you can buy 3. Never a counter, never a voided item.
 
-**The bag pop-up.** It looks like an open bag, with your items inside. Two uses, one design: over the shop, and over a jar (which pauses).
+**The bag pop-up** (built in v1.221, `bag.js`). It looks like an open bag, with your items inside. Two uses, one design: over the shop, and over a jar (which pauses).
 - **Sizes:** held sideways the screen is about 738x359 cells, one art pixel a cell, icons at 24 cells. Upright is 411x844 CSS px. Draw both. It leaves some of the shop or jar in view round it.
 - **3 pockets, or 4 with the Tote Bag.** Each shows full, empty and chosen, and a count when one stacks (2 or 3, 4 with the Tote Bag).
 - **A chosen item** shows its icon, name, rarity, one or two lines of text (up to about 100 letters) and two buttons, Use and Discard. Use also has a greyed state with a short reason ("Use this in the shop"). Discard has a second state, "Sure?". With Unfair Scalper a third button, Sell, with its price.
 - **Motion:** opens, closes, an item lifts when chosen, an item is thrown away, the bag is empty.
 - **The small bag button** (`bag0` to `bag3`, and a `bag4`) at 24x24, to match.
 
-**The background of the end screens** (the user's notes, 25 Dec: "make an end of run bg, Jar cleared should fill the space"). One place in three moods: a jar cleared, a run won, a run lost. Suggested: the orchard's packing shed, where the crates are kept (day with sun through the slats; golden dusk with lanterns and bunting; night, rain, one lamp, fallen fruit).
+**The background of the end screens** (built in v1.221, `ends.js`, with drifting clouds, a shining sun and a storm; the user's notes, 25 Dec: "make an end of run bg, Jar cleared should fill the space"). One place in three moods: a jar cleared, a run won, a run lost. Suggested: the orchard's packing shed, where the crates are kept (day with sun through the slats; golden dusk with lanterns and bunting; night, rain, one lamp, fallen fruit).
 - Pixel art in the look of the newest bosses' places: quieter than what stands on it, close dull shades.
 - **Sideways** 246x120 art pixels (3 cells each) and **upright** 137x282, each drawn for its shape, never one cropped from the other. Add 12 art pixels on every side that can be cut off, for longer screens.
 - The score panel covers the left 60% sideways and the top 60% upright, so keep that part plain. The rest is a clear spot of floor, about 60 art pixels wide, where the crate stands. The interest goes round the edges and behind the crate.
 - One or two small loops (dust in the light, a lantern swinging, rain), 6 to 12 fps, and a still for reduced motion.
 
-**The crate's cracks.** On Jar cleared the crate stands on the screen shaking, and three taps open it. The crates are `CRSP` in `icons.js`, 32x32, one per tier. Each tier needs two new drawings between whole and burst: after tap 1 (a first crack, a nail out) and after tap 2 (split planks, light in the gaps, the lid lifting a corner), in its own material. Whole and burst stay as they are.
+**The crate's cracks** (built in v1.221, `CRK` in `icons.js`). On Jar cleared the crate stands on the screen shaking, and three taps open it. The crates are `CRSP` in `icons.js`, 32x32, one per tier. Each tier needs two new drawings between whole and burst: after tap 1 (a first crack, a nail out) and after tap 2 (split planks, light in the gaps, the lid lifting a corner), in its own material. Whole and burst stay as they are.
 
 ## 5. Wiring notes for the build
 
 - 24x24: `PXL` in `app.js` line 6 has 12 written in twice (canvas size and the letter loop). `fxIcon` and `orIc` (`fx.js`), `mIcon` (`maps.js`), the hourglass goods in `boss-reaper.js` and the menu pattern in `wide-ui.js` line 75 read `PXD` too: check each at both sizes, since kinds go in one at a time. Two palettes: `PXP24` must keep every `PXP` colour.
 - The Scalper: roll with `RG.at`, his stock is run data (a save version bump and a migration). "Left behind" needs a list of items seen and not taken.
-- "Use" from the bag is new: today nothing is used from the bag (`RULES.md` "Usables and the bag"), each has a button where it works. Keep those buttons, and have Use do the same thing where it can.
+- "Use" from the bag: done in v1.221. A new bag item needs its rule in `bagNo` and its case in `btn` (`bag.js`).
 
 ## Part 6. The shop in pages (the user's drawing, 25 Dec; built as v1.219)
 

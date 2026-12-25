@@ -184,6 +184,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.221',d:'25 Dec 2026',t:'The packing shed',i:['Jar cleared, You win and Game over have a new place behind them, each with its own weather.','Crates crack a little more with every tap, and crates from the shop crack too.','The bag opens as a real bag, in the shop, on a crate, on a skip and in a jar. Tap an item to Use or Discard it.','New icons for the bag and the four usables.']},
  {v:'1.220.3',d:'25 Dec 2026',t:'Picking in the shop',i:['Held sideways, tapping an item in the shop now lifts it and rings it in white. Nothing pops up over the other items.','Items in Specials, and any with more text than fits, still open.']},
  {v:'1.220.2',d:'25 Dec 2026',t:'Buy board fix',i:['Held sideways, the shop\'s Buy board was missing when you had 5 or more Orchard slots or a very big build. It is always there now.']},
  {v:'1.220.1',d:'25 Dec 2026',t:'UI size',i:['UI size in Options is now Small or Normal. Large is gone for now, because it left no room for the new shop. If you had it on, you are on Normal. Text size keeps its Large.']},

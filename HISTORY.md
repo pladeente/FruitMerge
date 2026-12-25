@@ -125,3 +125,7 @@ Reproduced in the real page unless marked (read). Worst first.
 Read only, small: contracts that borrow a boss rule earn Jailbreak, Cheese Course and Thaw. Fruit being carried by a possum or falcon is lost in a save, Passerby's at the end of a jar. `RG.miss` never steers to the third or fourth part of a fusion (offers: ask first): the only one not fixed.
 
 How v1.189 does it: `RG.swK` tries a swap on a copy of the run first; a kept map is rebuilt (`rgAct` `back`); `ACH` `old:1` marks the awards of deleted jars (`acOn`, `cosOn` hide them unless earned); a stack keeps its best edition and sells it with the last copy; `airF` in `engine.js` puts carried fruit in the save; `tzSet` shrinks panels where the game is under 296 px wide.
+
+## Now entry moved 25 Dec
+
+- **v1.187 (22 Dec, merged; the user to judge):** fusions keep every copy of a stackable half (`RULES.md` "Stacks inside fusions", save version 15), Yin and Tang Rare at 10 coins (the user's way to make a Fusion II harder; crate odds stay), Sanctuary swaps with either pet, Hanging Gardens and Skyscraper zoom out, the Oni jar's lag, Slot Machine's Scratch Card pays, Report bug / give feedback on the menu. The user published `database.rules.json` on 22 Dec.
