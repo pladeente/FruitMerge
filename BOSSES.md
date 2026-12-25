@@ -447,10 +447,10 @@ A fall to the floor of an empty jar takes 0.85 s at 412x839, so a phase 1 fruit 
 **Music, later.** The beat runs silently with a soft tick. `MAEM` already holds the player for the user's songs: load them with `MAEM.load` and pass an audio context to `MAEM.tick` in `beTick`. Turn `betick` down or off then.
 
 ### Spawn (final boss)
-- **Rule (`spawn`, `BOSS.spawn`, the user's answers 25 Dec):** Famine, a cane toad. His bar (0 to 100%, under yours) and his count of toads are both a loss: 100%, or 25 toads (`lim`). Safety Net and Phoenix do not help with either (they still work for the line). Everything counts in your drops, once the dropped fruit has landed.
-  - **Toxin:** a pool on the jar's floor, `pool[0]` = 13% of the jar's width deep. Each fruit touching it goes down a size every drop (`pe` 1), +0.5% (`vp`) each.
+- **Rule (`spawn`, `BOSS.spawn`, the user's answers 25 Dec, the toxin slowed after the balance test):** Famine, a cane toad. His bar (0 to 100%, under yours) and his count of toads are both a loss: 100%, or 25 toads (`lim`). Safety Net and Phoenix do not help with either (they still work for the line). Everything counts in your drops, once the dropped fruit has landed.
+  - **Toxin:** a pool on the jar's floor, `pool[0]` = 13% of the jar's width deep. Every 2nd drop (`pe`) each fruit touching it goes down a size, +1.5% (`vp`) each.
   - **Toads:** he lays on drops 1, 6, 11 and so on (`every` 5): eggs 2 drops (`egg`), tadpole 3 (`tad`), then 2 toads (`two`), so a toad is out on the 5th drop after the laying. Each toad lays once itself, 4 drops after growing up (`lay`), never while stunned: it owes the eggs until it wakes.
-  - **Strikes:** 1 in 4 of the awake toads (`per`, at least 1, at most 6 = `max`) turns red-brown with a green throat, and on the next drop jumps on a fruit: down a size, +1% (`vt`).
+  - **Strikes:** 1 in 4 of the awake toads (`per`, at least 1, at most 6 = `max`) turns red-brown with a green throat, and on the next drop jumps on a fruit: down a size, +3% (`vt`).
   - A size 1 fruit dissolves and still pays him. A shrink scores nothing and sets off no item, but two fruit that end up equal and touching merge as normal, score, and stun toads.
   - **Stun:** a merge touching a toad stuns it for 3 drops (`stun`) and calls off its strike. Eggs and tadpoles can not be stopped. Toads are not solid.
   - **Left alone:** rocks, pets, frozen, anchored, held or falling fruit (`spwOk`, the same list as Helix's, but Watermelons shrink).

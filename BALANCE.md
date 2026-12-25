@@ -439,7 +439,9 @@ The Mark hardly costs jars at any of these: 70 of the 124 reach phase 3, and mos
 - **What the bot cannot measure (the user, 24 Dec: The Masks are meant to be difficult):** it reads the whole pile at all times and drops every 1.7 s without hurry. So bosses that hide things or rush you read too easy: The Masks (it sees both piles, `masksforget` too), The Blackout, The Maestro, The Clock, The Leech, a little The Fog. Place those by feel, not by this table. The Masks' target was also cut to x.75 to match The Fog and The Tide for a bot: at the full target it beat them in 18% of hard jars against The Fog's 32%.
 - **Limits:** the bot does not plan around a boss, so a careful person loses less, most of all to Bleak Night, Anansi and Mooleywonk. The jar's zoom ran on the real clock that night, so about 1 jar in 10 would go the other way on a repeat. That is noise, it favours no boss. Fixed in `bosses.js` since: 114 of 114 jars now repeat exactly. `rbot.js` still has it.
 
-## Spawn (25 Dec, v1.215, before any change)
+## Spawn (25 Dec, v1.215)
+
+**The user's pick after this test: toxin every 2nd drop, 1.5% for the toxin, 3% for a toad (37% lost).** That is what v1.215 has. First agreed: every drop, 0.5% and 1%.
 
 The bot on 25 saved depth 8 runs (Ripeness 1, bosses of v1.195 on the way), each played 6 times with other dice, 150 jars a row, the same jars for every boss. Only 25 builds, so about 8 points either way.
 
