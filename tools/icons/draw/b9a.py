@@ -1,0 +1,76 @@
+from kit import *
+from kit import _in,_sh,seal
+def crate(fr,pl,met=None):
+    """a box seen from the front and a little above: lid, plank face, frame, corner plates"""
+    b(1,2,22,5,fr,'v');b(2,7,20,15,pl,'h');[l([(2,y+.5),(22,y+.5)],1,pl[0],o=0) for y in(11,16)]
+    b(1,6,4,17,fr,'h');b(19,6,4,17,fr,'h');b(4,19,16,4,fr,'v')
+    if met:
+        for x,y in((1,2),(19,2),(1,19),(19,19)):b(x,y,4,4,met,'b')
+I('crate_wood')
+crate('KNneE','KNn','LUuS');p('5,17 5,14.4 16.4,7 19,7 19,9.6 7.6,18.4 5,18.4','KNneE'[1:],'d');b(4,19,16,4,'KNneE','v');b(4,2,16,5,'KNneE','v');s(6,16,'K');s(17,8,'K')
+I('crate_rare')
+crate('KNneE','zXB','LUuS');p('8,10 10,7 14,7 16,10 12,17.4','XBbxw','d');l('8,10.5 16,10.5',1,'X',o=0);s(10,8,'w')
+I('crate_curse')
+crate('0WVv','0IW','IDds');e(12,12.4,4.6,4.4,'usSw');b(10,15,4,3,'uS','h');s(9,12,'kk..kk/kr..rk');s(11,14,'kk');s(10,17,'k..k')if 0 else None
+for x in(6,17):l([(x,8),(x,18)],1.2,'D',o=0)if 0 else None
+I('crate_gold')
+crate('fYyaw','RMfY'[2:],'fYya');star(12,12.8,5.4,2.4,'HRrh');s(5,3,'w');s(10,3,'ww')
+I('crate_melon')
+crate('jGgl','JjG','JjG');m=_in(lambda X,Y:math.hypot(X-12,Y-9)<=7.6 and Y>=9);lay(m,lambda x,y:'g');m=_in(lambda X,Y:math.hypot(X-12,Y-9)<=6.4 and Y>=9);lay(m,lambda x,y:'c',0);m=_in(lambda X,Y:math.hypot(X-12,Y-9)<=5.4 and Y>=9);lay(m,_sh('d','Rrh',m),0);dots('9,10 12,11 15,10 10,12 13,13','k')
+for x in(4,9,14,18):l([(x,2),(x+1,6)],1.4,'j',o=0)
+def crate2(ic_):
+    crate('KNneE','NnE','LUuS');m=_in(lambda X,Y:math.hypot(X-12,Y-12.8)<=5.8);lay(m,_sh('o','ecw'[1:] if 0 else 'Ccw',m));ic_()
+I('crate_ch')
+crate2(lambda:star(12,12.8,4.6,2,'WVPv'))
+I('crate_tl')
+def _w():l('9.4,15.6 13.6,11.4',2,'NnE');p('11,8.6 14.4,8.6 16.4,11 15.6,13.6 13.4,12','LUuS','d')
+crate2(_w)
+I('crate_sd')
+def _s():l('12,17 12,12.6',1.4,'jG');leaf(12,13.6,8,9.6,3.4);leaf(12,13.6,16,9.6,3.4)
+crate2(_s)
+def ticket(r,f):
+    p('3,5 21,5 21,9.6 19,12 21,14.4 21,19 3,19 3,14.4 5,12 3,9.6',r,'d');f()
+I('sk_amb')
+l('12,1 12,5',3.4,'KNne');b(9,4,6,4,'fYya','h');e(12,15,8.6,8,'fYyaw');e(12,16,6.4,5.4,'MoO','d',0);e(10,14,2,1.6,'a','f',0);s(6,11,'w/w');s(18,2,'.w./waw/.w.');s(2,4,'.w./waw/.w.')
+I('sk_juice')
+l('14,8 15.4,1.6 20.4,1.6',2,'HRrh');p('4,8 7,5 20,5 17,8','ZmpA','v');b(4,8,13,15,'MoOa','h');p('17,8 20,5 20,20 17,23','Mo','h');b(5,12,11,8,'cw','f',0);e(10.6,16,3.4,3.2,'MoO');e(10.6,16,1.7,1.6,'ya','f',0);leaf(11,13,15,11.6,2,rib=0)if 0 else None;s(5,9,'a/a');s(12,12,'gG')
+I('sk_dbl')
+for x,y in((8.4,8),(15.4,15.4)):e(x,y,7.4,7.2,'fYya');e(x,y,4.8,4.6,'Yy','d',0);ring(x,y,5.4,4.6,'f',1,'f',0);apple(x,y+.4,2.4,'fY',0);s(int(x)-4,int(y)-4,'ww/w')
+I('sk_seed')
+p([(3,3)]+[(3+i*2,2+(1.4 if i%2 else 0)) for i in range(8)]+[(18,3),(18,22),(3,22)],'GglY'[:3],'h');b(4,8,13,11,'cw','d',0);e(10.4,14.4,3.6,3.4,'HRrh');leaf(10.4,11.4,14,9.4,2.6);b(3,19,15,3,'jG','h',0)
+for x,y in((20.4,14),(21,19),(17,20.6)):e(x,y,1.7,2.3,'KNnE')
+I('sk_fine')
+p('7,13 3,23 7,21.4 10,23.4 11.6,16','XBb','d');p('17,13 21,23 17,21.4 14,23.4 12.4,16','XB','d');star(12,9.4,9.4,7.4,'XBbx',n=10);e(12,9.4,6,6,'fYya');s(9,7,'..ff../..ff../ffffff/.ffff./.f..f.')
+I('melon')
+e(12,12.8,10.8,10,'jGgl')
+for t in('5.6,5 3.4,12.6 6,20.4','10,3 8.4,12.6 10,23','14.4,3 16,12.6 14.4,23','18.6,5 20.8,12.6 18.4,20.4'):l(t,1.8,'j',on=1,c=1)
+l('12,3.4 11.4,1.4 14.4,.8',1.8,'Nn',c=1)
+I('coin')
+e(12,12,10.8,10.8,'fYya');e(12,12,8,8,'Yya','d',0);ring(12,12,8.7,7.9,'f',1,'f',0);apple(12,12.6,4.6,'fYy',0);leaf(12,8,16,6,2.6,'fYy',rib=0);s(6,5,'ww/w')
+I('trophy')
+l('6,5 2,5 2.6,10 7.6,12.6',2,'fYya',c=1);l('18,5 22,5 21.4,10 16.4,12.6',2,'fYy',c=1);p('5,1.6 19,1.6 18.4,9 15,14 9,14 5.6,9','fYyaw','h');b(10,14,4,4,'fYy','h');p('7,17.6 17,17.6 19,19 5,19','fYya','h');b(4,19,16,4,'KNne','h');star(12,7,3.6,1.6,'a','f',o=0);s(7,3,'w/w/w')
+def spk():p('2,8 7,8 13,2 13,22 7,16 2,16','LUuSw','d');b(1,8,5,8,'LUu','v')
+I('snd_on')
+p('1.4,8 5.4,8 10.6,2.6 10.6,21.4 5.4,16 1.4,16','LUuSw','d');b(1,8,4,8,'LUu','v')
+for r,w_ in((5.4,1),(11.4,1)):
+    m=_in(lambda X,Y:r-w_<=math.hypot(X-9.4,Y-12)<=r+w_ and abs(math.atan2(Y-12,X-9.4))<.8);lay(m,_sh('v','fYya',m))
+I('snd_off')
+spk();l('16,8.6 22,15.4',2.2,'HRrh');l('22,8.6 16,15.4',2.2,'HRrh')
+I('check')
+p('1.4,13 5,9.4 9.4,13.8 19,2.4 22.6,5.6 9.8,21.4','jGgl','d');l('5,11.4 9.6,16 19.4,4.4',1,'l',o=0)
+I('drop')
+p('12,1 16.6,8 19.4,13 19,18.6 15.6,22 12,23 8.4,22 5,18.6 4.6,13 7.4,8','XBbxw','o');s(8,13,'w/w/ww/.ww');s(12,20,'xxx')if 0 else None
+I('times')
+l('4.4,4.4 19.6,19.6',5,'fYya');l('19.6,4.4 4.4,19.6',5,'fYya');l('5,5 19,19',2,'y',o=0);l('19,5 5,19',2,'y',o=0);s(4,4,'aa/a')
+def pin_(r):
+    p('10.4,15 13.6,15 12.4,23.4 11.6,23.4','LUuS','h');b(7,1,10,4,r,'h');b(9,4,6,7,r,'h');p('9,10 15,10 19,15.6 5,15.6',r,'h');s(8,2,'w')
+I('pin')
+pin_('HRrh')
+I('pinx')
+pin_('IDds')
+I('yinyang')
+e(12,12,11,11,'MoOa');m=_in(lambda X,Y:math.hypot(X-12,Y-12)<=11 and ((X<12 and math.hypot(X-12,Y-6.5)>5.5) or math.hypot(X-12,Y-17.5)<=5.5));lay(m,_sh('o','IDds',m),0)
+L=[(x,y) for y in range(1,23) for x in range(1,23) if (x,y) in m and any((x+a,y+c_) not in m and math.hypot(x+a+.5-12,y+c_+.5-12)<10.6 for a,c_ in((1,0),(-1,0),(0,1),(0,-1)))]
+for x,y in L:s(x,y,'k')
+e(12,6.6,2.2,2.2,'IDd');e(12,17.4,2.2,2.2,'oOa')
+save('b9a.json')

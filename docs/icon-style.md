@@ -158,3 +158,12 @@ Kintsugi's gold seams are as fine as detail should ever get.
 | Mimic | the arms look odd | bent legs with feet gripping the branch, curled tail |
 
 What to learn from it: a crescent in yellow is a banana. An object with two halves needs its working parts (jaws, teeth) in view. Dice sides follow a real die. Check that anything in the middle is centred on the cells, not nearly.
+
+## Objects picked for the batches of 25 Dec (not yet judged by the user)
+
+Where the old icon was a face, a letter or too close to another, a new object was picked:
+- Tools: Rewind a cassette, Rumble a jackhammer, Cash Out a cash register, Doubles two cherries on parachutes, Sleight of Hand a cup and ball, Long Arm a scissor grabber.
+- Upgrades: Trade-In the pawnshop's three balls, Second Wind a pinwheel, Good Taste a silver cloche, Second Helping two slices of cake.
+- Fusions: Lizard Thicket a blue lizard on a vine, Marathon a medal, Dawn Chorus a blackbird at sunrise, Rottnest its lighthouse, Golden Age a trophy cup, Time Machine a machine with a seat and a dial, Orchestra a violin, Treasure Hunter a magpie with a coin, Alpha a crowned paw, Grand Finale a rocket, Harvest Festival a scarecrow, Amphitheatre a ruined arena, Fortune Teller a fortune cookie, All In stacks of chips, Jam on toast.
+- Bosses: each from a screenshot of it in its jar. The Swarm is a fly up close, The Lid the stone hand, The Padlock the gremlin with its key, The Thief the Den's masked face.
+- The bag shows 0 to 3 items sticking out, never a number.

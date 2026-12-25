@@ -18,7 +18,8 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [ ] **B. Every icon at 24x24, all of them built in** (the user, 25 Dec). Rules `docs/icon-style.md`, order `docs/icon-list.md`. Icons go in a whole kind at a time, into `icons24.js`.
   - [x] 25 Dec, v1.224, on main: **every charm** (204) and the audit page's pixel editor ("Edit this yourself", for the user's Tab S6 Lite)
   - [x] 25 Dec: the ten redrawn charms are all good, the user's own Mimic and Pinball are in `icons24.js`. The page's editor has zoom out, copy, cut and paste, and the whole system is in `tools/icons` (**`/iconeditor`** opens it, reads what the user did and saves it)
-  - [ ] **Draw the rest** (the user, 25 Dec), a batch at a time onto the page "Overripe icon audit". The user checks them there; a kind goes into the game once they have been through it. On the page: Orchard items (75). Being drawn: tools 33, upgrades 47, fusions 76, bosses and curses 52, crates and the rest 61
+  - [x] 25 Dec: **the rest drawn**, 344 icons, all on the page "Overripe icon audit" (Orchard 75, tools 33, upgrades 47, fusions 76, bosses and curses 52, crates and the rest 61). Drawing code: `tools/icons/draw`
+  - [ ] **The user checks them on the page**, any order. Then `/iconeditor`: fix the faults, take in the drawings, and put each kind they have been through into `icons24.js` (a release). To ask: Mimic's outline has a one-cell gap at J20 in the user's own drawing
   - [ ] Then the bag items' in-jar scenes (`docs/shop-bag-plan.md` part 3), then the skins' awards (3)
 - [ ] **S. Social, the first part** (the user, 25 Dec: moved up to right after the icons). Details in `DESIGN.md` "Social, the plan of 25 Dec", steps 1 to 4:
   - [ ] Profile and Inbox one tap from the main screen
