@@ -174,3 +174,31 @@ A new object, so say no to any:
 Passerby is the Russian Blue, sitting, with green eyes.
 
 Found and fixed: the mirror ball read as an egg, Tip Jar's coins as bricks, Supernova had blue lumps and then a square middle, the recycling arrows were scraps, the flag ran off the right edge, Curveball's trail read as a mug handle.
+
+### 145 to 198 (sheets 13 to 17, 25 Dec)
+The last of the charms. A new object, so say no to any:
+- **Quick Hands:** a stopwatch.
+- **Slow Cook:** a casserole pot.
+- **Crescendo:** a xylophone, its bars getting taller.
+- **Double Take:** a clapperboard.
+- **Close Enough:** a tape measure.
+- **Hat Trick:** a top hat holding three cherries.
+- **Ripening:** a mango going from green to red.
+- **Fertile Ground:** a worm in soil with a sprout.
+- **Momentum:** a Newton's cradle.
+- **Bonfire:** a fire in an iron brazier. Campfire has the logs.
+- **Brinkmanship:** an apple at the edge of a crumbling cliff.
+- **Family Tree:** a tree hung with three gold framed fruit portraits.
+- **Specimen Board:** four pinned fruit in a frame.
+- **Séance:** a crystal ball, no ghost.
+- **Compote:** a jar of preserves with a cloth lid.
+- **Zest:** a lemon with its peel coming off in a curl.
+- **Berry Picker:** a tin pail of berries.
+- **Medley:** five fruit on a skewer.
+- **Tiki Bar:** a coconut cup with a straw and an umbrella.
+- **Cracked Mirror:** an arched mirror, not a hand mirror.
+- **Lights Out:** a dead bulb.
+
+Gobbler keeps its face, since it is the purple critter in the jar. Stage Fright is a mask. Chimera is a lion with a goat's horn and a snake for a tail. Hybrid Vigour I to IV carry one, two, three and five fruit on a wider crown each time. Toolshed I to III hang one, two and three tools, under a red, green and purple roof.
+
+Found and fixed: Rabbit's Foot read as a sock, then a cork; the cracked hand mirror read as a magnifying glass; the Pressure Cooker's two puffs of steam read as the bells of an alarm clock; The Splice was a tangle; Tiki Bar was a second pineapple cup beside Party Punch; Family Tree and Hybrid Vigour III were too close at 15 px; Lights Out was too dim on the Cursed purple; Momentum's last two balls were one lump; Double Take ran off the top edge. All 198 were then looked at together for look-alikes.
