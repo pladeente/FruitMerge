@@ -154,7 +154,7 @@ Only for the user's accounts (`AU.name` "Dee" or "Sare" since v1.182, `isDee` in
 The user (25 Dec): menus were slow to open. A tap builds its page in one go, so all of it is felt as a freeze. What keeps it short:
 
 - `shPre()` just before the `show()` of a page that hands over to a sideways drawing (`mfS` does it by itself; pass `up:1` for a frame with no drawing). The upright page is built with `display:none`, only read, never laid out. Between that `show()` and the drawing nothing may read a size or a scroll. `wuLater` takes the hiding off if no drawing came.
-- `pxWarm()` (`app.js`, from `menu()`): in idle slices of 4 ms on the main menu it readies the map Continue opens (`mpWarm(R)`, shared with the shop), the looks worn, every icon, and the small looks owned. Backgrounds and profile pictures are left out: one can take 0.1 s or more on a phone.
+- `pxWarm()` (`app.js`, from `menu()`): in idle slices of 4 ms, only while the main menu itself is up (`pwMn`: run behind another page it slowed that page), it readies the map Continue opens (`mpWarm(R)`, shared with the shop), the looks worn, every icon, and the small looks owned. Backgrounds and profile pictures are left out: one can take 0.1 s or more on a phone.
 - `lzDraw()` (`rogue-ui.js`): the Awards tab paints a look's picture as its row comes near the screen. Never call `ic('cos_bg_...')` for a whole list.
 - `news()` shows 12 to 40 entries, `newsM` 30 more a tap.
 
