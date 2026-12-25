@@ -139,3 +139,20 @@ A new object, so say no to any:
 Doggy Bag has a paw print, not the old dog's face. Blue Ribbon (56) was drawn again: it looked like an astronaut's helmet, so it has pleats and a smaller medal now.
 
 Found and fixed: Doggy Bag read as a tissue box, Bloom Bomb as an apple (iron neck and darker green), Citrus Squeeze as a burger and then as a lemon on legs, Joker Seed's hat was three lumps, the sparks had no outline, Truffle's veins made a face.
+
+### 97 to 120 (sheets 9 and 10, 25 Dec)
+A new object, so say no to any:
+- **Fruit Salad:** half a watermelon for a bowl, so it never looks like Berry Bowl.
+- **Orchardist:** a straw hat. A tree would look like Old Oak.
+- **Ice Sculptor:** a swan carved in ice.
+- **Nursery:** a cherry tucked up in a cradle.
+- **Big Break:** the racked balls on a pool table.
+- **Ballast:** a balloon's sandbag. The old one was a falling apple.
+- **Pay Dirt:** a prospector's pan with nuggets.
+- **Gold Plating:** a pear dipped in gold.
+- **Gold Standard:** three gold bars, no scales.
+- **Seed Bank:** a safe with a sprout on its dial. The old jar looks like Pip Collector's.
+
+Doggy Bag (79) was fixed: its paw print, front on, had turned into a face. It is tilted now.
+
+Found and fixed: the first Orchardist was a tree with a tangled ladder, then a hat that read as a burger; Rapid Fire read as a kebab, then as maracas; Domino's pips read as writing; Nursery read as a basket; the drum's ropes were noise.
