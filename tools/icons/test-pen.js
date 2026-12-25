@@ -13,4 +13,7 @@ await try_('undo with a stroke stuck',async()=>{await line(9,'pen',9,null)();awa
 await p.waitForTimeout(3300);await try_('palm then pen: palm mark is dropped',async()=>{await fire('pointerdown',11,'touch',20,20);await line(12,'pen',12)();await fire('pointerup',11,'touch',20,20,0);});
 console.log('palm cell empty',await p.evaluate(()=>document.querySelector('#pv2 canvas').getContext('2d').getImageData(20,20,1,1).data[3]===0));
 await p.locator('#eo button',{hasText:'Finger draws'}).click();await try_('finger turned on by hand',line(13,'touch',13));await p.locator('#eo button',{hasText:'Finger draws'}).click();await p.waitForTimeout(3300);await try_('finger turned off by hand (should be NOTHING)',line(14,'touch',14));
+await p.locator('#ea button',{hasText:'Clear'}).click();await try_('pen stroke the tablet cancels',line(15,'pen',15,'pointercancel'));
+await try_('pen goes on after the cancel, no new press',async()=>{await fire('pointermove',15,'pen',8,15);await fire('pointermove',15,'pen',12,15);await fire('pointerup',15,'pen',12,15,0);});
+await try_('pen only hovers (should be NOTHING)',async()=>{await fire('pointermove',16,'pen',3,17,0);await fire('pointermove',16,'pen',9,17,0);});
 await b.close();})();
