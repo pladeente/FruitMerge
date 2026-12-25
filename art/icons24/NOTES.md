@@ -112,3 +112,16 @@ A new object, so say no to any:
 The animals follow their jar sprites and skill tree portraits: same markings, same colours, birds facing left. Flying Fox hangs upside down as in the jar, Ghost Bat flies, so the two never look alike. Whipbird and Bell Miner need olive, which the palette did not have, so `1`, `2` and `3` are now `#4c5a1e #84942c #bcc83e`.
 
 Found and fixed: Ghost Bat read as a rabbit (wide ears joined over the head now), the Safety Net's mesh was noise, Encore's star was cropped by the curtains, Quokka's tongue was too long, Swoop and Flock vanished on dark (lighter wings), Cockatoo's crest was one lump (three feathers now).
+
+### 49 to 72 (sheets 5 and 6, 25 Dec)
+A new object, so say no to any:
+- **High Wire:** a unicycle on the wire with a balancing pole. The old one had a person.
+- **Limbo:** the bar is on fire, and nothing stands under it.
+- **Low Tide:** a starfish. The old one was a down arrow over water, and the guide asks for objects over signs.
+- **Melon Fever:** the thermometer is stuck in the melon, one object instead of two.
+- **Seed Packet:** a carrot on the front.
+- **Wallflower:** the flower grows out of the bricks.
+
+Gargoyle keeps its face, since it is a statue of a creature and has one in the jar. Bee, Mole and Hedgehog follow their skill tree portraits.
+
+Found and fixed: Blue Ribbon's medal ran off the grid and its edge was ragged, Bite Size's leaf turned to flesh, the packet's carrot top ran into its header, the unicycle's wheel vanished on dark, the house's windows ran into the door, Melon Fever ran off the left edge.
