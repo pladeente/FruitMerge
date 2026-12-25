@@ -1366,6 +1366,17 @@ Kept word for word in meaning so later windows need not ask again. Items and sys
 - **Gifts and curses:** once a run, send a friend a small boost or a nasty rule.
 - **Emoji pop-ups:** as above, the quickest to build.
 
+**Social, the plan of 25 Dec** (the user's drawing; agreed as a list, not built). In build order:
+1. **Quick access from the main screen:** Profile and Inbox each one tap away, with the count on Inbox. Today the main screen has the Profile button (`soprof`, upright and sideways `wuMain`), and Inbox (`soin`) is only reached through Profile.
+2. **Challenge a friend:** "Would you like to challenge [name] to a challenge run?", yes or no, one or more friends. It goes to their inbox and pops up as "[name] sent you a challenge!" if the game is open. Both play the same seed, like the daily but only for the players picked, at the same time or later. Reuse the seeded run (`RG.new` with a seed, `jarCfg.fs`) and the `frs`/`freq` pattern; `beat()` polls once a minute, so an instant pop-up needs a live connection (Firebase streams over `EventSource`, no library needed).
+3. **The running log** (the user: more important than replays): a short list of key moments, such as shop buys, jars cleared, bosses met and beaten, fusions, big merges. Record it from `rgEv` and the shop actions as ids and numbers, never text, so new items need no extra work.
+4. **The winner screen,** once everyone has finished: pictures, stats, the log side by side ("At the Depth 3 shop Sare... while Dee..."), then the winner. Proposed, to confirm with the user: furthest wins, score breaks a tie.
+5. **The live race:** the other player's log shows during your run, with the 26 emojis as reactions.
+6. **Daily scores against friends,** easier to see (the Friends filter exists, it is a matter of placement).
+
+Low priority: push notifications (needs a small server, Pages can not send them). Dropped by the user: watching a friend's game afterwards.
+To know: luck rolled inside a jar (`Math.random` in `engine.js`) is not seeded, so two players on one seed can differ, as on the daily. Players must be on the same version, because new items change what a seed gives: a challenge has to carry its version. New database paths need new rules, published by hand.
+
 **Step 16, endgame.** Expand Endless for score chasers. Legendary charms for small-fruit and large-fruit builds. Hardcore mode with much harder bosses (a different idea from the Hardcore Jar).
 
 ## Cursed charms (v1.155, step 12, the user's go of 8 Dec)

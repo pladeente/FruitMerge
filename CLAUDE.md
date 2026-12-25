@@ -32,6 +32,8 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [ ] **5. Items** ("Items after that" in "Now").
   - [ ] Boss counter usables (the user, 24 Dec): a usable that stuns a boss for one jar, such as Salt (The Leech) and Rust (metal bosses: The Pruner, The Lodestone), and an upgrade for a bigger bag that lets one usable stack higher. Unlock: beat that boss a number of times (the user, 24 Dec), who worries it makes the game too easy. List first, more ideas to come from the user
 - [ ] **6. Social, after all the content above (the user, 23 Dec):** challenge a friend, a weekly boss, gifts and curses, 26 emoji pop-ups and 5 social frames, both drawn (`art/social/NOTES.md` on the Duet branch) (`DESIGN.md` "Step 15, social").
+  - [ ] The user's drawing of 25 Dec, details and build order in `DESIGN.md` "Social, the plan of 25 Dec": Profile and Inbox one tap from the main screen, challenges to friends (inbox and pop-up), the running log, the winner screen, the live race with emojis, daily scores against friends
+  - [ ] Low priority: push notifications (only two people play for now). Dropped: watching a friend's game afterwards
 - [ ] **7. PC and Steam:** on the shelf, no rush (the user, 23 Dec). Plan: `docs/pc-steam-plan.md`.
 - [ ] **1. Balance, on hold (the user, 25 Dec: too much of it lately; skip it until they bring it up).** What is left: whole runs old against new with the three bots (`skill` in `tools/bot/README.md`) on the same seeds, then a full seeded sweep, overnight. Drumroll (Uncommon) won 42% alone but 13% at +0.15: measure it on more runs before a nerf.
 
