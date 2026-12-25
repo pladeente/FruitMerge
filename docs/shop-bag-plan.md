@@ -81,21 +81,21 @@ Build notes: what he holds is new run data, so a save version bump and a migrati
 
 ## 4. What Duet draws (the user, 25 Dec 2026; drawing and animation only, no game code)
 
-On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wired in there: the building is done in Claude Code. Files go in `art/icons24/`, `art/scalper/` and `art/bag/`, each with a `NOTES.md` (what each file is, sizes, frame counts, anchors, the written audit) and a preview sheet. Read `ART.md` "The look now", "Icons at 24x24", "Sprite checklist" and "Animation standard" in full first.
+On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wired in there: the building is done in Claude Code. Files go in `art/icons24/`, `art/scalper/`, `art/bag/`, `art/endbg/` and `art/crates/`, each with a `NOTES.md` (what each file is, sizes, frame counts, anchors, the written audit) and a preview sheet. Read `ART.md` "The look now", "Icons at 24x24", "Sprite checklist" and "Animation standard" in full first.
 
-**Order** (the user: icons first). 1: the 12 test icons, then stop for the user. 2: all the bag item icons. 3: the other icons, a batch at a time, in the order of `docs/icon-list.md`. 4: the Scalper. 5: the bag pop-up.
+**Order** (the user: icons first). 1: the 12 test icons, then stop for the user. 2: all the bag item icons. 3: the other icons, a batch at a time, in the order of `docs/icon-list.md`. 4: the Scalper. 5: the bag pop-up. 6: the end screens' background and the crate's cracks.
 
 **Bag item icons**, 24x24, ids: `us_pick`, `us_rst`, `us_void`, `us_skv` (redrawn), then `us_salt`, `us_rust`, `us_spray`, `us_snip` (Secateurs), `us_torch`, `us_turp`, `us_plug`, `us_ears`, `us_rcpt`, `us_clear` (Clearance Sticker), `us_glue`, `us_copy`, `us_dip`, `us_slate`, `us_evict`, `us_iou`, and the upgrades `tote` and `scalp` (Unfair Scalper). What each is: part 3. The rarity is shown by the tile behind the icon, so it is not drawn into the icon. The 9 counters are a set: well-used objects, as if they had already been to one fight.
 
 **The Scalper.** An animal or plant that is invasive in Australia. Not the cane toad (Spawn is one). Suggested: a red fox in a long coat with goods pinned inside.
 - **Map sprite:** at most 18x17 cells, feet at the bottom middle, `ART.md` "Player sprites". He stands beside any of the 3 stops on any boss's map, so no ground and no shadow of the map's colour. Idle loop at 12 fps (blink, look both ways, a peek inside the coat), a "psst" beckon when the player reaches the stop, and a leave.
-- **Shop portrait:** waist up behind a counter or an open suitcase, on the boss grid, about 45 to 60 cells tall. Drawn poses: idle with blink, talking (3 mouths), the laugh, the coat opened to show the goods, a sale (coins counted, pleased), no sale (offended), sold out, goodbye.
+- **Shop portrait:** waist up behind a counter or an open suitcase, on the boss grid, about 45 to 60 cells tall. Drawn poses: idle with blink, talking (3 mouths), the laugh, the coat or suitcase opened to show the goods (4 empty places, each 28 cells square, the game puts the items in), a sale (coins counted, pleased), no sale (offended), sold out, goodbye.
 - **Speech box** in pixel art, room for two lines, with a small name plate.
 - **Lines** (the user's first): "I found this on my way over here. I'm willing to part with it, but for a... *reasonable price*... Huehuehue..." Short, sly, 3 or 4 for each of: hello, hello again, a sale, no sale, too few coins, he sees you are rich, sold out, goodbye.
 
 **When he comes** (the user, 25 Dec): a 1 in 12 chance at any stop on the map. A run has 24 stops, so twice a run on average, fewer if jars are skipped.
 
-**What he sells.** First what you sold him this run. If that is nothing, he needs something else (the user, 25 Dec). Put to the user: up to 3 things you left behind this run (seen in a shop or a crate and not taken), which is what his line says. Never a counter, never a voided item.
+**What he sells.** First what you sold him this run. If that is nothing, he needs something else (the user, 25 Dec). The user's answer (25 Dec): the rarest things you left behind this run (seen in a shop or a crate and not taken), upgrades included, 4 of them picked at random, and he sells up to 3. Read as: 4 on show, you can buy 3. Never a counter, never a voided item.
 
 **The bag pop-up.** It looks like an open bag, with your items inside. Two uses, one design: over the shop, and over a jar (which pauses).
 - **Sizes:** held sideways the screen is about 738x359 cells, one art pixel a cell, icons at 24 cells. Upright is 411x844 CSS px. Draw both. It leaves some of the shop or jar in view round it.
@@ -103,6 +103,14 @@ On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wi
 - **A chosen item** shows its icon, name, rarity, one or two lines of text (up to about 100 letters) and two buttons, Use and Discard. Use also has a greyed state with a short reason ("Use this in the shop"). Discard has a second state, "Sure?". With Unfair Scalper a third button, Sell, with its price.
 - **Motion:** opens, closes, an item lifts when chosen, an item is thrown away, the bag is empty.
 - **The small bag button** (`bag0` to `bag3`, and a `bag4`) at 24x24, to match.
+
+**The background of the end screens** (the user's notes, 25 Dec: "make an end of run bg, Jar cleared should fill the space"). One place in three moods: a jar cleared, a run won, a run lost. Suggested: the orchard's packing shed, where the crates are kept (day with sun through the slats; golden dusk with lanterns and bunting; night, rain, one lamp, fallen fruit).
+- Pixel art in the look of the newest bosses' places: quieter than what stands on it, close dull shades.
+- **Sideways** 246x120 art pixels (3 cells each) and **upright** 137x282, each drawn for its shape, never one cropped from the other. Add 12 art pixels on every side that can be cut off, for longer screens.
+- The score panel covers the left 60% sideways and the top 60% upright, so keep that part plain. The rest is a clear spot of floor, about 60 art pixels wide, where the crate stands. The interest goes round the edges and behind the crate.
+- One or two small loops (dust in the light, a lantern swinging, rain), 6 to 12 fps, and a still for reduced motion.
+
+**The crate's cracks.** On Jar cleared the crate stands on the screen shaking, and three taps open it. The crates are `CRSP` in `icons.js`, 32x32, one per tier. Each tier needs two new drawings between whole and burst: after tap 1 (a first crack, a nail out) and after tap 2 (split planks, light in the gaps, the lid lifting a corner), in its own material. Whole and burst stay as they are.
 
 ## 5. Wiring notes for the build
 
