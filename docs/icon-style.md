@@ -2,18 +2,19 @@
 
 How every icon in Overripe is drawn from now on. This file wins over anything older about icons. The order to draw them in is `docs/icon-list.md`. Creatures also follow `ART.md` "Sprite checklist", and `ART.md` "The look now" describes the bosses that icons have to sit beside.
 
-Numbers marked (measured) come from the 12 test icons on `claude/overripe-art-24-2wfkvg` (`art/icons24/icons24.js`, pictures in `batch1-old-new.png` and `batch1-sizes.png`). Those 12 are the reference for finish, apart from the four in "What the test taught us".
+Numbers marked (measured) come from the 12 test icons on `claude/overripe-art-24-2wfkvg` (`art/icons24/icons24.js`, pictures in `batch1-old-new.png` and `batch1-sizes.png`). The first try at those 12 is the reference for finish, with the fixes in section 10.
 
 ## In one line
 
-One bold object with a thick dark outline, lit from the upper left in flat bands, that you know at a glance and that has one touch only Overripe would give it.
+One bold object with a thick dark outline, lit from the upper left in flat bands, that you know at a glance drawn as a real, well-made thing. Not a cartoon character: **objects never have faces.**
 
 ## 1. Shape first
 
 - **One object, one idea.** Two or three things only when they are one idea: the cherries on their strip of ground, the bomb and its spark.
-- **It reads at 15 px.** Draw the shape as a flat silhouette first. If that is not clear, change the shape. Then add detail, and take out any detail that is gone at 15 px.
+- **The shape reads at 15 px.** Draw it as a flat silhouette first. If that is not clear, change the shape. Only the shape has to survive at 15 px. Finer detail (Kintsugi's seams, the orange wheel's segments) may fade there: icons are mostly seen at 24 cells and up, and that detail is why they were redrawn. Take detail out only when it muddles the shape.
 - **Parts that touch differ clearly** in colour or in brightness. A wing, a body and a tail in the same oranges become one blob.
 - **It holds without its outline.** On a dark ground the outline disappears, so the cells just inside it have to carry the shape, and no part may hang on by outline alone.
+- **Things that touch look joined.** Show how one part holds the other: a wedge of fruit has a slit and sits over the rim, with the glass in front of one half and behind the other. A straw goes into the drink, a handle into its socket, a stem into its dent. Nothing is just stuck on top.
 - **No letters, numbers or words.** Rarity and kind are shown by the tile, so never draw them in.
 - **No two alike.** Within a kind, no two icons share an outline and a main colour.
 
@@ -66,11 +67,12 @@ One bold object with a thick dark outline, lit from the upper left in flat bands
 
 ## 6. Personality
 
-- **Each icon has one odd or funny touch of its own:** the bent straw and orange wheel on the Juicer, the stem that is the fuse on the Cherry Bomb. One, not three.
-- It comes from what the item is or does, and it still has to read at 15 px. If it does not, it belongs in the item's scene.
+- **No faces, eyes, mouths, arms or legs on objects, fruit, plants or places** (the user, 25 Dec, who hated a whole batch drawn that way). Only animals, bosses, characters and masks have a face, as they do in the jar.
+- **Personality comes from choosing the thing well and drawing it well:** a bent striped straw, honey running over the lip, a stem that is the fuse. A true detail of that object, never a joke added to it.
+- Most icons need no special touch at all. If nothing comes naturally, draw the object beautifully and stop.
 - **The name comes first.** Hot Sauce is a bottle, not only a chilli. The picture may hint at what the item does. It must not need an explanation.
+- Do not add a second object to explain the item (a bee on the honey pot, a ball on the chain).
 - Lean to fruit, orchards, markets and Australian wildlife before swords, potions and gems.
-- Faces only on things that are alive or are characters. They have a mood, never two plain dots.
 - Do not show a fusion's recipe on purpose: players find those by playing.
 
 ## 7. Creatures
@@ -97,16 +99,18 @@ One bold object with a thick dark outline, lit from the upper left in flat bands
 - An old icon that was unclear may get a new object. Write that in the notes so the user can say no.
 - Some grids serve two items (listed at the top of `docs/icon-list.md`): the drawing has to suit both names.
 
-## 10. What the test taught us
+## 10. The 12 test icons
 
-Proposed to the user on 25 Dec, not yet confirmed:
+**The first try is the style** (commit `4929b30` on the art branch). The second try, with faces, was rejected by the user on 25 Dec: nothing from it is kept.
 
-- **Shears:** on dark, the blades float free of the handles. Join them with metal, not outline.
-- **Cherry Bomb:** reads as a tomato. Rounder, darker, more bomb.
-- **Hot Sauce:** a chilli does not say sauce. A bottle with a chilli on the label.
-- **Phoenix:** wings, body and tail are too close in colour. Separate them.
+- **Keep from the first try:** Honey Pot, Chain Reaction, Magpie, Kintsugi, Cherry Orchard, Midas, Volcano.
+- **Juicer:** keep, but the orange wheel looks stuck on (the user). Cut a slit in it and hang it over the rim, part in front of the glass and part behind.
+- **Shears:** keep the drawing, join the blades to the handles with metal, not outline.
+- **Cherry Bomb:** reads as a tomato. Rounder and darker, more bomb. No face.
+- **Hot Sauce:** a bottle with a chilli on the label. No face.
+- **Phoenix:** the same bird and pose. Give wings, body and tail clearly different colours.
 
-Best of the 12, to match: Juicer, Magpie, Volcano, Kintsugi. Kintsugi's gold seams are as fine as detail should ever get.
+Kintsugi's gold seams are as fine as detail should ever get.
 
 ## 11. Format
 
@@ -120,4 +124,5 @@ Best of the 12, to match: Juicer, Magpie, Volcano, Kintsugi. Kintsugi's gold sea
 2. By eye at 5x, beside the old icon: one light, clean bands, no stray cells, parts joined.
 3. As a black silhouette, then at 15, 24, 34 and 72 px, on cream and on dark.
 4. The whole batch on one sheet: the same finish on all, and no two alike.
-5. Write what was found and fixed in `art/icons24/NOTES.md`, and fix again until a pass finds nothing.
+5. An **audit sheet for the user**, who checks every batch by eye: 12 icons a sheet, numbered, each at 14 px a cell with columns A to X and rows 1 to 24 marked, so a fault can be named as "3, F7".
+6. Write what was found and fixed in `art/icons24/NOTES.md`, and fix again until a pass finds nothing.
