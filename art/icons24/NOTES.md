@@ -2,16 +2,16 @@
 
 Art only (the user, 25 Dec 2026). Nothing in the game loads this folder. **The rules are `docs/icon-style.md`, and nothing else.** Order: `docs/icon-list.md`.
 
-**State: batch 1 (the 12 test icons), first try, with the five fixes of `docs/icon-style.md` section 10. Waiting for the user's yes. Nothing else is drawn until then.**
+**State: batch 1 approved by the user on 25 Dec, with one change (the Phoenix's tail, done). The 22 bag items are drawn and waiting for the user's yes. Nothing after them is started.**
 
 A second try gave the objects faces. The user rejected it on 25 Dec. Nothing from it is kept.
 
 | File | What it is |
 |---|---|
 | `icons24.js` | `PXP24` (52 colours: the 28 of `PXP` unchanged, 24 new) and `PXD24` (24 rows of 24 letters, same ids as `PXD`, `.` is see-through) |
-| `audit-batch1.png` | the audit sheet: 14 px a cell, columns A to X, rows 1 to 24, so a fault can be named as "3, F7" |
-| `batch1-old-new.png` | each old icon beside its new one, 10 px a cell |
-| `batch1-sizes.png` | the new icons at 15, 24, 34 and 72 px on cream and dark, at a phone's 3x density |
+| `audit-batch1.png`, `audit-bag-1.png`, `audit-bag-2.png` | the audit sheets, 12 icons each: 14 px a cell, columns A to X, rows 1 to 24, so a fault can be named as "3, F7" |
+| `batch1-old-new.png`, `bag-old-new.png` | each old icon beside its new one, 10 px a cell |
+| `batch1-sizes.png`, `bag-sizes-1.png`, `bag-sizes-2.png` | the new icons at 15, 24, 34 and 72 px on cream and dark, at a phone's 3x density |
 
 Free letters for later batches: `Q` and the digits `1` to `9`.
 
@@ -23,7 +23,36 @@ Unchanged from the first try, cell for cell: `honey`, `chain`, `magpie`, `kintsu
 - `shears` steel shanks run from the brass pin into both handles, so metal meets handle with no dark line between.
 - `cbomb` a round dark red bomb with an iron neck. The green stem is still the fuse.
 - `sauce` new object: a sauce bottle, green cap, cream label with a chilli. The old grid was a chilli on its own.
-- `phoenix` same bird and pose: gold wings, crimson body, orange tail and crest. Wings and tail now join the body without a dark line.
+- `phoenix` same bird and pose: gold wings, crimson body, orange tail and crest. Wings and tail now join the body without a dark line. The user's change (25 Dec): the three tail feathers are wider, orange with a rounded crimson tip. Gold, blue and purple tips were tried: gold ran into the wings, the other two left the fire colours.
+
+## The bag items (22)
+
+Rarity is not drawn. The nine counters (`us_salt` to `us_rcpt`) are a set of used household things. The objects marked * are mine, not in the plan: say no to any of them.
+
+| Id | Name | Object |
+|---|---|---|
+| `us_pick` | Picker's Choice | gold arrow going into an open crate. The three gems of the old icon are gone * |
+| `us_rst` | Early Restock | the old three crates (purple, blue, green), now on a red hand trolley * |
+| `us_void` | Voided Voucher | the old cream ticket and red cross, both ends torn |
+| `us_skv` | Skip Voucher | the old teal ticket and two white chevrons |
+| `us_salt` | Salt | glass shaker, half used, a dent in the lid |
+| `us_rust` | Rust | steel bolt, rusted from the thread up * |
+| `us_spray` | Bug Spray | green can, a beetle on the label, label corner peeled |
+| `us_snip` | Secateurs | green handles, brass pin, rust specks on the blades |
+| `us_torch` | Torch | blue torch, the grip mended with tape |
+| `us_turp` | Turpentine | steel tin, a pine on the label, a dribble of purple paint * |
+| `us_plug` | Bath Plug | rubber plug, brass ring, ball chain |
+| `us_ears` | Earplugs | two orange plugs on a blue cord |
+| `us_rcpt` | Receipt | long till roll, torn at the end, bars for print |
+| `us_clear` | Clearance Sticker | red starburst, white arrow down, corner peeling * |
+| `us_glue` | Superglue | metal tube, yellow label, red nozzle |
+| `us_copy` | Carbon Copy | blue carbon sheet over a white page |
+| `us_dip` | Double Dip | a strawberry dipped in milk chocolate, then white * |
+| `us_slate` | Clean Slate | hanging slate, wiped, a piece of chalk on the ledge * |
+| `us_evict` | Eviction Notice | red-headed notice, held by a nail |
+| `us_iou` | IOU | yellow note, blue scribble, red pencil |
+| `tote` | Tote Bag | canvas bag with an orange printed on it * |
+| `scalp` | Unfair Scalper | a long coat held open, goods pinned to the purple lining * |
 
 ## Audit
 
@@ -36,6 +65,16 @@ The five fixes, found and fixed on the way:
 - Cherry Bomb: the neck leaned so far over that it flattened the right side of the ball. Turned more upright.
 - Hot Sauce: the cap hung on by outline alone, now it meets the glass. The chilli on the label was a smear, redrawn thicker.
 - Phoenix: three gaps in the tail's outline closed.
+
+The bag items, found and fixed on the way:
+- Off the grid: Skip Voucher at both sides, Rust, Earplugs, Superglue, Unfair Scalper.
+- Lit from the wrong side: Torch, the first Earplugs.
+- Did not read: Picker's Choice looked like a star (longer shaft, whole head). Rust looked like stacked jars, now a bolt with a thread. Earplugs went through mittens, horns and a butterfly before the ridged plugs. Clean Slate looked like a television, then like a graph (wipe redrawn as one stroke, chalk added). Eviction Notice looked like a clipboard (the nail moved onto the paper). Unfair Scalper looked like a pair of doors, then a vest (now flares out to the hem). Superglue looked like a crayon.
+- Looked like a face: the melon slice first printed on the Tote Bag had seeds for eyes, now an orange. Earplugs with pale stems did the same.
+- The beetle on Bug Spray looked like a bottle, redrawn.
+- Clearance Sticker: the peeled corner was as pale as the arrow and the two ran together at 15 px. The peel is grey now.
+- Parts held on by outline alone, joined with a dark shade of the material: 11 of the 22.
+- Too many colours: Early Restock 18, Bug Spray 16, Turpentine 17, Unfair Scalper 21. All 14 or fewer now.
 
 Does not fully meet the guide, left as it is because the guide says to keep the icon:
 - Cherry Orchard: the right cherry's stem touches the leaf and the cherry only through the outline, so on a dark ground it floats.
