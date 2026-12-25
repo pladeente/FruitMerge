@@ -100,3 +100,15 @@ A new object, so say no to any:
 The caterpillar follows the jar's sheet: a big round lime head front on, red antenna tips, pink cheeks, darker body rounds.
 
 Found and fixed: the spark plug's electrode had no outline at the bottom, the coupon's dashes broke up when it was tilted, the cookie had no bite, the clover's leaves touched only by outline, the juggling balls were patchy, the bottle ran off the grid, the caterpillar's body was one dark lump, the rocket's fuse was a grey blob. On dark at 15 px the caterpillar's antennae are only two red dots, and the head still reads.
+
+### 25 to 48 (sheets 3 and 4, 25 Dec)
+A new object, so say no to any:
+- **Encore:** the same stage and star, now with real curtains, a gold trim and a floor.
+- **Golden Touch:** a garden glove, all gold. The old gold ball with sparkles did not say touch.
+- **Dynamo:** an electric motor with its shaft and copper terminal, not a ring.
+- **Flock:** three galahs on the wing.
+- **Birdbath:** the bath with no bird in it, since the guide asks for one object.
+
+The animals follow their jar sprites and skill tree portraits: same markings, same colours, birds facing left. Flying Fox hangs upside down as in the jar, Ghost Bat flies, so the two never look alike. Whipbird and Bell Miner need olive, which the palette did not have, so `1`, `2` and `3` are now `#4c5a1e #84942c #bcc83e`.
+
+Found and fixed: Ghost Bat read as a rabbit (wide ears joined over the head now), the Safety Net's mesh was noise, Encore's star was cropped by the curtains, Quokka's tongue was too long, Swoop and Flock vanished on dark (lighter wings), Cockatoo's crest was one lump (three feathers now).
