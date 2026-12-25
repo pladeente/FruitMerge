@@ -75,7 +75,7 @@ Build notes: what he holds is new run data, so a save version bump and a migrati
 | Eviction Notice | Uncommon, 3, 1 | An item that can't be sold can be sold | the mark is torn off | Finish a run holding 3 items that can't be sold |
 | IOU | Common, 2, 2 | Buy one item you can't afford. The rest comes out of your next jar's pay | a scribbled note on the counter | Leave 3 shops in a row with 0 coins |
 
-**Upgrades.** Tote Bag (Uncommon, 6): the bag holds 1 more, and each usable can stack 1 higher (the user, 24 Dec). Unfair Scalper: price and rarity to agree.
+**Upgrades.** Tote Bag (Uncommon, 6): the bag holds 1 more, and each usable can stack 1 higher (the user, 24 Dec). Unfair Scalper: Uncommon, 5 (agreed, the user, 25 Dec).
 
 **The Scalper's prices.** 10 to 20% on a 2 to 6 coin item always rounds to 1 coin. So Common +1, Uncommon +2, Rare +3 is the minimum (the user, 25 Dec), and he asks for more when the run is going well or he sees you have a lot of coins. Steps put to the user on 25 Dec, no objection yet: 1 more for every 15 coins you hold (3 at most), 1 more if the last boss was beaten with 8 or more drops left, never more than double the shop price.
 
