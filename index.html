@@ -10,12 +10,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Overripe">
+<link rel="preload" as="image" href="logo.png">
 <link rel="stylesheet" href="font.css">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="wide.css">
 <link rel="stylesheet" href="wide-ui.css">
 </head><body>
-<div id="spl"><i></i></div>
+<div id="spl"><i><canvas></canvas></i></div>
 <div id="app">
  <div id="hd">
   <span class="t"><i class="logo" role="img" aria-label="Overripe"></i></span>
@@ -33,47 +34,18 @@
   <div id="tb"></div>
  </div>
 </div>
-<script src="icons.js"></script>
-<script src="rogue.js"></script>
-<script src="core.js"></script>
-<script src="turn.js"></script>
-<script src="draw.js"></script>
-<script src="backs.js"></script>
-<script src="jars.js"></script>
-<script src="fx.js"></script>
-<script src="engine.js"></script>
-<script src="app.js"></script>
-<script src="social.js"></script>
-<script src="menus.js"></script>
-<script src="pets.js"></script>
-<script src="maps.js"></script>
-<script src="mapkit.js"></script>
-<script src="mapset.js"></script>
-<script src="lodestone.js"></script>
-<script src="kraken.js"></script>
-<script src="rogue-ui.js"></script>
-<script src="wide.js"></script>
-<script src="boss-slime.js"></script>
-<script src="boss-bleak.js"></script>
-<script src="boss-masks.js"></script>
-<script src="boss-negative.js"></script>
-<script src="boss-moo.js"></script>
-<script src="boss-maestro.js"></script>
-<script src="boss-weaver.js"></script>
-<script src="boss-rival.js"></script>
-<script src="boss-portrait.js"></script>
-<script src="boss-whale.js"></script>
-<script src="boss-anansi.js"></script>
-<script src="boss-helix.js"></script>
-<script src="boss-reaper.js"></script>
-<script src="boss-queen.js"></script>
-<script src="boss-melon.js"></script>
-<script src="boss-spawn.js"></script>
-<script src="boss-snd.js"></script>
-<script src="pxui.js"></script>
-<script src="glue.js"></script>
-<script src="wide-ui.js"></script>
-<script src="tutorial.js"></script>
-<script src="dev.js"></script>
-<script src="boot.js"></script>
+<script>
+/* The splash and the loader (v1.216.1, the user: the splash is the loading screen and must not lag). The logo's 33 frames (logo.png, 124x46 each, 8 a row) are drawn once on a canvas and stepped by a CSS transform, which the phone's graphics process plays by itself: once it runs, no amount of loading can hold it up. So the game's scripts start only when its first frame is on the screen. boot.js takes the splash away (SPL) when the film is over and the menus are ready. The page is turned here as turn.js will turn it (same sums, trnSet) */
+const SPL=(()=>{const e=document.getElementById('spl'),b=e.firstChild,c=b.firstChild,W=124,H=46,N=33,F=83,S={e,t0:0,len:0,skip:0,on:1},mq=q=>matchMedia(q).matches,st=mq('(prefers-reduced-motion:reduce)');
+ const fit=()=>{if(!S.on)return;if(typeof ROT==='undefined'){let T=0;try{T=+localStorage.getItem('fruitMerge.v1.turn')||0;}catch(_){}const D=document.documentElement,B=document.body.style,l=mq('(orientation:landscape)'),o=screen.orientation,a=((o&&o.angle!=null?o.angle:window.orientation||0)+360)%360,R=!T||!mq('(pointer:coarse)')||l===(T===2)?0:l?(a===270?90:-90):a===180?-90:90,w=D.clientWidth,h=D.clientHeight;D.classList.toggle('rt',!!R);D.classList.toggle('rtl',R<0);B.width=R?h+'px':'';B.height=R?w+'px':'';B.transform=R?R>0?`translate(${w}px,0) rotate(90deg)`:`translate(0,${h}px) rotate(-90deg)`:'';}
+  const d=devicePixelRatio||1,z=Math.max(1,Math.floor(Math.min((e.clientWidth-32)/W,e.clientHeight*.6/H)*d))/d;b.style.cssText=`width:${W*z}px;height:${H*z}px`;c.style.cssText=`width:${W*8*z}px;height:${H*5*z}px`;};
+ const at=k=>`translate(${-(k%8)*12.5}%,${-(k>>3)*20}%)`,load=()=>{if(S.go)return;S.go=1;for(const f of S.js){const s=document.createElement('script');s.src=f+'.js';s.async=false;document.body.appendChild(s);}};
+ S.js='icons rogue core turn draw backs jars fx engine app social menus pets maps mapkit mapset lodestone kraken rogue-ui wide boss-slime boss-bleak boss-masks boss-negative boss-moo boss-maestro boss-weaver boss-rival boss-portrait boss-whale boss-anansi boss-helix boss-reaper boss-queen boss-melon boss-spawn boss-snd pxui glue wide-ui tutorial dev boot'.split(' ');for(const f of S.js){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=f+'.js';document.head.appendChild(l);}
+ if(/[?&]dev\b/.test(location.search)){S.on=0;e.remove();load();return S;}
+ fit();addEventListener('resize',()=>requestAnimationFrame(fit)); /* after turn.js has turned the page */const sk=()=>{S.skip=1;if(S.end)S.end();};e.onclick=sk;addEventListener('keydown',sk,{once:true});
+ const im=new Image();im.onload=()=>{c.width=W*8;c.height=H*5;c.getContext('2d').drawImage(im,0,0);S.t0=performance.now();
+  if(st||!c.animate){c.style.transform=at(N-1);S.len=1000;}else{S.len=N*F+320;c.animate(Array.from({length:N},(_,k)=>({transform:at(k),offset:k/N,easing:'step-end'})).concat({transform:at(N-1),offset:1}),{duration:N*F,fill:'forwards'});}
+  requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(load,0)));};
+ im.onerror=load;im.src='logo.png';setTimeout(load,1500);return S;})();
+</script>
 </body></html>

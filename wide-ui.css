@@ -226,3 +226,5 @@
 .wubd.nn{padding-left:calc(var(--u)*6)}
 #app.wuz .pcd.ed{gap:9px;padding:12px 12px 10px;margin:4px 0}#app.wuz .pcd.ed~.tg{margin:4px 0 0}
 .wudy .wub[data-sure]{font-size:calc(var(--u)*12)!important}
+/* a list on a turned page (v1.216.1, the user: Skins would not scroll). The browser reads a finger's direction off the glass, not off the turned page: touch-action's two directions swap, and an overflow hidden across the list stops the drag along it. So a turned list scrolls both ways as far as overflow goes, and touch-action keeps the finger to the one that is wanted. A new scrolling box in the sideways screens with pan-y or overflow-x:hidden belongs in this line */
+html.rt .wur.sc,html.rt .wusc,html.rt .wuls,html.rt .tip.wuc,html.rt .msg.stall{overflow:auto;touch-action:pan-x}html.rt .wucr.sl{overflow:auto;touch-action:pan-y}

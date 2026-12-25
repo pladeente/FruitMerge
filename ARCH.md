@@ -50,7 +50,7 @@ Moved out of CLAUDE.md on 7 Dec 2026 to cut token use. Read the part a task need
 | `glue.js` | Install to home screen, service worker registration, volume control, the i screen (`iGo`, `ITB`, `iHead`, `rsm`), drops bar (`syncDr`), page listeners. |
 | `tutorial.js` | The Rogue tutorial (see Tutorial under Architecture). |
 | `dev.js` | The `?dev` panel. |
-| `boot.js` | Startup: `PF.load`, `lookSync`, first `menu()`, the loop, the splash. Must stay the last script. |
+| `boot.js` | Startup: `PF.load`, `lookSync`, first `menu()`, the loop, the end of the splash (it starts in `index.html`). Must stay the last script. |
 | `rogue.js` | Rogue rules and data (`CH`, `BOSS`, `UPG`, `TL`, seeds, crates (`CRT`), `RG`, balance tables), the player profile (`PF`, `mergeProfile`), run events (`rgEv`) and awards (`ACH`, `LOCK`). Loaded before the main script. No DOM access. |
 | `icons.js` | Pixel art. `PXD` = 12x12 letter grids, `PXP` = palette, `PXF`/`PXFB` = score pop-up font. |
 | `skins/*.png` | The 11 fruit skins (v1.193), one strip each, laid out exactly like `fruits.png`. Sources and notes: `art/fruit-skins*` on `claude/overripe-art-pack`. |
@@ -69,7 +69,7 @@ Moved out of CLAUDE.md on 7 Dec 2026 to cut token use. Read the part a task need
 
 ## Working with the split files (23 Nov 2026, after v1.73.1)
 
-- The scripts are plain `<script src>` tags sharing one global scope: a top-level `const`/`let`/`function` in one file is visible in every file loaded after it, and from inside functions in any file once loading is done. Order in `index.html`: `icons.js`, `rogue.js`, `core.js`, `draw.js`, `backs.js`, `jars.js`, `fx.js`, `engine.js`, `app.js`, `social.js`, `pets.js`, `maps.js`, `rogue-ui.js`, `pxui.js`, `glue.js`, `tutorial.js`, `dev.js`, `boot.js`.
+- The scripts are listed in `index.html` (`S.js` in the splash's script, v1.216.1) and added in that order as plain scripts, once the splash is on the screen. They share one global scope: a top-level `const`/`let`/`function` in one file is visible in every file loaded after it, and from inside functions in any file once loading is done. Order in `index.html`: `icons.js`, `rogue.js`, `core.js`, `draw.js`, `backs.js`, `jars.js`, `fx.js`, `engine.js`, `app.js`, `social.js`, `pets.js`, `maps.js`, `rogue-ui.js`, `pxui.js`, `glue.js`, `tutorial.js`, `dev.js`, `boot.js`.
 - Function declarations are only hoisted within their own file now. Code that runs at load time (top-level calls, not code inside functions) can only use what earlier files and its own file define. Put new startup calls in `boot.js`. A ReferenceError on load means something ran too early.
 - Wrapping a screen function from a later file works (`tutorial.js` does it: `window.rgHub=...`), because top-level function declarations are properties of `window`.
 - A new file needs a `<script>` tag in order, an entry in `sw.js` `CORE`, a bump of `CACHE`, and a row in the Files table above.
@@ -158,6 +158,8 @@ The user (25 Dec): menus were slow to open. A tap builds its page in one go, so 
 - `lzDraw()` (`rogue-ui.js`): the Awards tab paints a look's picture as its row comes near the screen. Never call `ic('cos_bg_...')` for a whole list.
 - `news()` shows 12 to 40 entries, `newsM` 30 more a tap.
 
+- The splash (v1.216.1, the user: it is the loading screen and must not lag) plays from `index.html` before any game script loads: the 33 frames on one canvas, stepped by a CSS transform, which the browser's graphics process runs even while the page is busy. A timer or `background-position` would stutter. Behind it `pxWarm` works in long slices, and `boot.js` ends it (`SPL.end`) when the film is over and `pxRdy()`, at most 2.5 s later. To check it, record the screen (CDP `Page.startScreencast`) with the CPU slowed: a new picture every 83 ms.
+
 Measure with the CPU slowed 4 times from page load, first and second open: the first pays for painting, the second for the page itself.
 
 ## The phone's graphics path (v1.208.1)
@@ -172,6 +174,7 @@ Headless Chromium draws the canvas on the processor, so a fault of a phone's gra
 
 Options, Screen: Auto, Vertical, Horizontal (`TNO` 0 to 2, store key `turn`, touch only). An installed Android app may be locked by the browser (`screen.orientation.lock`). Everywhere else, and always on iPhones, `trnSet()` gives `body` the swapped size and a quarter turn (`ROT` 90 or -90, `.rt` on the root), fixed to the phone. `fit()` calls it first.
 
+- Scrolling on a turned page (v1.216.1): the browser reads a finger off the glass, so `touch-action:pan-y` or `overflow-x:hidden` stops a list from scrolling. Every such box is in the `html.rt` line at the end of `wide-ui.css`: add new ones there, and test with a touch drag, not by setting `scrollTop`.
 - While turned, `clientX`, `clientY`, `getBoundingClientRect`, `innerWidth` and `innerHeight` answer in the game's own coordinates (getters replaced in `turn.js`), so other files use them as always. `trnL()` says whether the game is wide: never ask `matchMedia('(orientation:landscape)')`.
 - CSS: use `var(--vw,1vw)`, `var(--vh,1vh)` and `var(--sat,env(safe-area-inset-top,0px))` (`--sar`, `--sab`, `--sal`), never the bare units. `max-width` and `max-height` queries are swapped by `trnMq` while turned. Other query kinds (`min-`, `orientation`) are not: do not add them.
 - While a text box has focus (`TRT`) the page stands the way the phone does, because the phone's keyboard does not turn. It turns back half a second after.
