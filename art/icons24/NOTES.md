@@ -125,3 +125,17 @@ A new object, so say no to any:
 Gargoyle keeps its face, since it is a statue of a creature and has one in the jar. Bee, Mole and Hedgehog follow their skill tree portraits.
 
 Found and fixed: Blue Ribbon's medal ran off the grid and its edge was ragged, Bite Size's leaf turned to flesh, the packet's carrot top ran into its header, the unicycle's wheel vanished on dark, the house's windows ran into the door, Melon Fever ran off the left edge.
+
+### 73 to 96 (sheets 7 and 8, 25 Dec)
+A new object, so say no to any:
+- **Big Appetite:** the caterpillar with its mouth wide open. The old one was a green face.
+- **Pollen Count:** a sunflower with pollen on it. The old jar had a face.
+- **Well Fed:** a tin of pet food with a heart on the label.
+- **Truffle Hunt:** a cut black truffle.
+- **Cross-Pollination:** two flowers with crossed stems.
+- **Citrus Squeeze:** a cut lemon with a drop falling from it, no squeezer.
+- **Tropical Punch:** a pineapple with a straw in it.
+
+Doggy Bag has a paw print, not the old dog's face. Blue Ribbon (56) was drawn again: it looked like an astronaut's helmet, so it has pleats and a smaller medal now.
+
+Found and fixed: Doggy Bag read as a tissue box, Bloom Bomb as an apple (iron neck and darker green), Citrus Squeeze as a burger and then as a lemon on legs, Joker Seed's hat was three lumps, the sparks had no outline, Truffle's veins made a face.
