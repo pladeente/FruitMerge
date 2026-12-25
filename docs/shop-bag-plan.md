@@ -118,8 +118,10 @@ On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wi
 - The Scalper: roll with `RG.at`, his stock is run data (a save version bump and a migration). "Left behind" needs a list of items seen and not taken.
 - "Use" from the bag is new: today nothing is used from the bag (`RULES.md` "Usables and the bag"), each has a button where it works. Keep those buttons, and have Use do the same thing where it can.
 
-## Part 6. The shop that spins (the user's drawing, 25 Dec, NOT agreed yet)
+## Part 6. The shop in pages (the user's drawing, 25 Dec; built as v1.219)
 
-What the drawing says: the shop turns left and right with a swipe, smooth. One kind of item a page (title such as "Charms", up to 6 cards in 2 columns, a bar at the bottom that shows where you are). The page's background has a slight hue of its kind (green for seeds). The pages either side show at the edges, slightly darkened. The SHOP sign does not move. The first page is Specials: a large crate sprite like the one on Jar cleared ("Feeling lucky?", the crate and its card), "SALE!" with a discounted item (the note reads "w/up", probably with an upgrade), and 4 bag items below.
+Built, on the branch, for the user to judge on their Pixel: four pages with tabs along the top and an arrow at each side, the next pages showing darkened at the edges, a hue for each kind, the SHOP sign still, Specials first with a large crate ("Feeling lucky?"). Options, Game, Shop goes back to the shelves.
 
-Raised with the user, waiting on answers: a swipe hides the rest of the stock, most of all after a reroll (offered: the bar at the bottom shows a small icon of every item, tap to jump); a sideways swipe and dragging a card to buy are the same movement (offered: hold a card to lift it); an Orchard page of its own would hold 1 item (offered: 4 pages: Specials, Charms, Orchard and Tools, Upgrades and Seeds); 4 bag items a shop against a bag of 3 (offered: 2, more with an upgrade); what SALE! discounts. Offered: build it beside today's cards with a switch in Options, so both can be played before one goes.
+The user's answers (25 Dec): tabs at the top to jump, not a strip of icons (a glance has to include the description); arrows, not a swipe, as holding a card to lift it "might get frustrating"; Orchard and Seeds share a page, "they're a bit synergistic"; the 4 bag items in the drawing were "just a placeholder", something else can go there, Juiced items maybe.
+
+Still open: what fills the rest of the Specials page (today 1 bag item a shop, so half of it is often bare), and what "SALE! discount item (w/up)" in the drawing means.
