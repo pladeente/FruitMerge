@@ -47,3 +47,35 @@ To confirm with the user:
 - Destroy needs a second tap, so a slip can not lose an item.
 
 Build notes: what he holds is new run data, so a save version bump and a migration (`RV`, `RG.saved`). Roll him through `RG.at` so seeded runs match.
+
+## 3. New bag items, draft (Claude, 25 Dec, waiting on the user's pick; nothing drawn or built)
+
+**Counters.** All Rare, 5 coins, hold 1. Used from the boss's card before the jar: its rule does nothing until phase 2, which plays as normal. Never on a final boss. Two or three bosses each, so one is not dead weight. Suggested: only offered while one of its bosses is ahead at this depth. Unlock: beat its bosses 3 times in all.
+
+| Item | Works on | Scene |
+|---|---|---|
+| Salt | The Leech, Slime Mould, Cold Snap | a fist of salt, they shrivel, the ice melts |
+| Rust | The Pruner, The Lodestone, The Vise, The Padlock | orange creeps over the metal, it seizes |
+| Bug Spray | The Swarm, The Glutton, Anansi | a green cloud, bugs on their backs |
+| Secateurs | Helix, The Weaver | two snips, roots and silk fall |
+| Torch | The Blackout, The Fog, Bleak Night | a beam swings over the jar |
+| Turpentine | The Portrait, The Slick, The Syrup | a rag wipes paint, tar and syrup off |
+| Bath Plug | The Tide, The Storm, The Kraken | the chain is pulled, the water spins away |
+| Earplugs | The Maestro, The Negative, The Clock | wax in, the sound waves stop short |
+| Receipt | The Taxman, The Miser, The Auditor, The Thief | a till roll unrolls to the floor |
+
+**The rest.**
+
+| Item | Rarity, coins, hold | What it does | Scene | Award idea |
+|---|---|---|---|---|
+| Clearance Sticker (the user's) | Rare, 4, 1 | One shop item costs 20% of its price, rounded up | a red sticker slapped on the card | Spend 60 coins in one shop |
+| Superglue | Rare, 6, 1 | Fuse two halves you hold, now, with no crate | glue strings between the two tiles | Make 4 fusions in one run |
+| Carbon Copy | Rare, 5, 1 | For the next jar one of your charms works twice | a blue sheet peels off the charm | Beat a boss holding 3 of one charm |
+| Double Dip | Uncommon, 4, 1 | Take 2 items from a crate instead of 1 | the lid stays propped open | Open 6 crates in one run |
+| Clean Slate | Uncommon, 4, 1 | Start the next jar with the pile gone | a squeegee clears the glass | Clear a jar with 3 fruit or fewer left |
+| Eviction Notice | Uncommon, 3, 1 | An item that can't be sold can be sold | the mark is torn off | Finish a run holding 3 items that can't be sold |
+| IOU | Common, 2, 2 | Buy one item you can't afford. The rest comes out of your next jar's pay | a scribbled note on the counter | Leave 3 shops in a row with 0 coins |
+
+**Upgrades.** Tote Bag (Uncommon, 6): the bag holds 1 more, and each usable can stack 1 higher (the user, 24 Dec). Unfair Scalper: price and rarity to agree.
+
+**The Scalper's prices.** 10 to 20% on a 2 to 6 coin item always rounds to 1 coin. Suggested, so rarity is felt: Common +1, Uncommon +2, Rare +3.
