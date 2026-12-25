@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="wide.css">
 <link rel="stylesheet" href="wide-ui.css">
 </head><body>
-<div id="spl"><i><canvas></canvas></i></div>
+<div id="spl"><i><canvas></canvas></i><u><b></b></u></div>
 <div id="app">
  <div id="hd">
   <span class="t"><i class="logo" role="img" aria-label="Overripe"></i></span>
@@ -38,8 +38,9 @@
 /* The splash and the loader (v1.216.1, the user: the splash is the loading screen and must not lag). The logo's 33 frames (logo.png, 124x46 each, 8 a row) are drawn once on a canvas and stepped by a CSS transform, which the phone's graphics process plays by itself: once it runs, no amount of loading can hold it up. So the game's scripts start only when its first frame is on the screen. boot.js takes the splash away (SPL) when the film is over and the menus are ready. The page is turned here as turn.js will turn it (same sums, trnSet) */
 const SPL=(()=>{const e=document.getElementById('spl'),b=e.firstChild,c=b.firstChild,W=124,H=46,N=33,F=83,S={e,t0:0,len:0,skip:0,on:1},mq=q=>matchMedia(q).matches,st=mq('(prefers-reduced-motion:reduce)');
  const fit=()=>{if(!S.on)return;if(typeof ROT==='undefined'){let T=0;try{T=+localStorage.getItem('fruitMerge.v1.turn')||0;}catch(_){}const D=document.documentElement,B=document.body.style,l=mq('(orientation:landscape)'),o=screen.orientation,a=((o&&o.angle!=null?o.angle:window.orientation||0)+360)%360,R=!T||!mq('(pointer:coarse)')||l===(T===2)?0:l?(a===270?90:-90):a===180?-90:90,w=D.clientWidth,h=D.clientHeight;D.classList.toggle('rt',!!R);D.classList.toggle('rtl',R<0);B.width=R?h+'px':'';B.height=R?w+'px':'';B.transform=R?R>0?`translate(${w}px,0) rotate(90deg)`:`translate(0,${h}px) rotate(-90deg)`:'';}
-  const d=devicePixelRatio||1,z=Math.max(1,Math.floor(Math.min((e.clientWidth-32)/W,e.clientHeight*.6/H)*d))/d;b.style.cssText=`width:${W*z}px;height:${H*z}px`;c.style.cssText=`width:${W*8*z}px;height:${H*5*z}px`;};
- const at=k=>`translate(${-(k%8)*12.5}%,${-(k>>3)*20}%)`,load=()=>{if(S.go)return;S.go=1;for(const f of S.js){const s=document.createElement('script');s.src=f+'.js';s.async=false;document.body.appendChild(s);}};
+  const d=devicePixelRatio||1,z=Math.max(1,Math.floor(Math.min((e.clientWidth-32)/W,e.clientHeight*.6/H)*d))/d;b.style.cssText=`width:${W*z}px;height:${H*z}px`;e.style.setProperty('--z',z+'px');c.style.cssText=`width:${W*8*z}px;height:${H*5*z}px`;};
+ S.n=0;S.bar=v=>{if(S.on)e.lastChild.firstChild.style.transform=`translateX(${Math.round(Math.max(0,Math.min(1,v))*66)/66*100-100}%)`;}; /* v1.218 the bar: the scripts are the first 60%, what the menus need (boot.js) the rest. They run one after the other with a frame let through every 70 ms, or the bar would stand still and then jump */
+ const at=k=>`translate(${-(k%8)*12.5}%,${-(k>>3)*20}%)`,load=()=>{if(S.go)return;S.go=1;let t=performance.now();const nx=()=>{const f=S.js[S.n];if(!f)return;const s=document.createElement('script');s.src=f+'.js';s.async=false;s.onload=s.onerror=()=>{S.bar(++S.n/S.js.length*.6);if(S.on&&performance.now()-t>70)requestAnimationFrame(()=>setTimeout(()=>{t=performance.now();nx();},0));else nx();};document.body.appendChild(s);};nx();};
  S.js='icons rogue core turn draw backs jars fx engine app social menus pets maps mapkit mapset lodestone kraken rogue-ui wide boss-slime boss-bleak boss-masks boss-negative boss-moo boss-maestro boss-weaver boss-rival boss-portrait boss-whale boss-anansi boss-helix boss-reaper boss-queen boss-melon boss-spawn boss-snd pxui glue wide-ui tutorial dev boot'.split(' ');for(const f of S.js){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=f+'.js';document.head.appendChild(l);}
  if(/[?&]dev\b/.test(location.search)){S.on=0;e.remove();load();return S;}
  fit();addEventListener('resize',()=>requestAnimationFrame(fit)); /* after turn.js has turned the page */const sk=()=>{S.skip=1;if(S.end)S.end();};e.onclick=sk;addEventListener('keydown',sk,{once:true});
