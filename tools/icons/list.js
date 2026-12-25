@@ -1,0 +1,4 @@
+/* node tools/icons/list.js <out.json>: every icon in docs/icon-list.md with its batch, name, text and old 12x12 grid */
+const fs=require('fs'),vm=require('vm');const c={};vm.createContext(c);vm.runInContext(fs.readFileSync(__dirname+'/../../icons.js','utf8')+';this.P=typeof PXP!=="undefined"?PXP:null;this.D=PXD',c);
+const L=fs.readFileSync(__dirname+'/../../docs/icon-list.md','utf8').split('\n');let b=0,rar=0;const o=[];for(const l of L){const m=l.match(/^## Batch (\d+)/);if(m)b=+m[1];if(/^\| grid/.test(l))rar=/rarity/.test(l);const r=l.match(/^\| `(\w+)` \|(.*)\|$/);if(r){const q=r[2].split(' | ').map(x=>x.trim());o.push({b,id:r[1],name:q[0]||r[1],r:rar?q[1]:'',d:(rar?q[2]:q[1])||'',o:(c.D[r[1]]||'').replace(/\s/g,'')});}}
+fs.writeFileSync(process.argv[2],JSON.stringify({P:c.P,I:o}));const n={};for(const i of o)n[i.b]=(n[i.b]||0)+1;console.log(n,o.filter(i=>i.o.length!==144).map(i=>i.id+':'+i.o.length).join(' '));

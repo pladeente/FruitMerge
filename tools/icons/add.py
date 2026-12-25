@@ -1,0 +1,27 @@
+# puts drawn icons into page/icons.json: add.py <batch>:<set letter>:<json,json> (json from draw/run.py in ICON_OUT). A changed grid keeps the old one as `b` and goes up a round (`rv`)
+import json,sys,os
+S=os.environ.get('ICON_OUT','/tmp/icons')+'/';H=os.path.dirname(os.path.abspath(__file__))+'/'
+L=json.load(open(S+'list.json'))['I'];J=json.load(open(H+'page/icons.json'));by={r['id']:r for r in J}
+# the user's own drawings win over ours
+for k,v in json.load(open(H+'saved/edits.json')).items():
+    if v['g'] and k in by:by[k]['g']=v['g']
+for a in sys.argv[1:]:
+    b,st,fs=a.split(':');G={}
+    for f in fs.split(','):G.update(json.load(open(S+f+'.json')))
+    n=0
+    for i in [i for i in L if i['b']==int(b)]:
+        n+=1
+        if i['id'] not in G:
+            if i['id'] not in by:print('missing',i['id'])
+            continue
+        r={'id':i['id'],'s':st,'n':n,'name':i['name'],'r':i.get('r',''),'d':i['d'],'g':G[i['id']]}
+        if len(i['o'])==144:r['o']=i['o']
+        if i['id'] in by:
+            o=by[i['id']]
+            if o['s']!=st:print('already on the page as',o['s'],i['id']);continue
+            if o['g']!=r['g']:r['b']=o['g'];r['rv']=o.get('rv',1)+1
+            elif 'rv' in o:r['rv']=o['rv'];r['b']=o.get('b')
+            o.clear();o.update(r)
+        else:J.append(r);by[i['id']]=r
+assert all(len(r['g'])==576 for r in J)
+open(H+'page/icons.json','w').write('[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in J)+'\n]\n');print(len(J))
