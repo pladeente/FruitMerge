@@ -195,3 +195,10 @@ They were made from ovals and boxes with automatic shading, looked at only on a 
 - White things are mostly their lightest shade, the shade only along the lower right.
 - `_sh()` in `tools/icons/draw/kit.py` shades to these shares on any shape. `python3 shade.py <json>` prints a batch beside the 232.
 
+
+### What the user changed in round 1 (25 Dec)
+
+- **The name must show.** Seedpod Tree was only a pod: the user gave it a trunk.
+- **Real things carry their real detail.** A red pad in the middle of the plaster (Grafting Vine), the true hazard sign on the drum (Mutagen).
+- **No holes where parts meet**: the gap between pick and fruit was closed (Prospector).
+- Faults: a strawberry with a crooked shape, a flytrap seen from the side that nobody could read. Hothouse is on fire because the user thought it would be funny: that is the humour to aim for.
