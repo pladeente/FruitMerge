@@ -398,7 +398,7 @@ Object.assign(T,{small,spr,eggs,coat,pop,SP,SM:S});
    fr: the fruit [{x,y,r,l,ref,air,no}] (no = he can't shrink it). hooks: shrink(ref,1) a toad has shrunk a fruit; ev(name,{x,y}). The numbers are BOSS.spawn's (rogue.js) ---------- */
 (function(root){
 const T=CTD,{small,cl,lp}=T,hs=NBK.hs;
-const SB=BOSS.spawn,R={egg:SB.egg[0],tad:SB.tad,lay:SB.lay,from:SB.two,stun:SB.stun,per:SB.per,max:SB.max};
+const SB=BOSS.spawn,R={get egg(){return SB.egg[0];},get tad(){return SB.tad;},get lay(){return SB.lay;},get from(){return SB.two;},get stun(){return SB.stun;},get per(){return SB.per;},get max(){return SB.max;}}; /* read as he arrives, so the bot can test other numbers */
 let ID=1;
 class Plague{
  constructor(po=52){this.po=po;this.t=0;this.toads=[];this.tads=[];this.eggs=[];this.fx=[];this.gone=null;this.R={...R};}

@@ -439,6 +439,33 @@ The Mark hardly costs jars at any of these: 70 of the 124 reach phase 3, and mos
 - **What the bot cannot measure (the user, 24 Dec: The Masks are meant to be difficult):** it reads the whole pile at all times and drops every 1.7 s without hurry. So bosses that hide things or rush you read too easy: The Masks (it sees both piles, `masksforget` too), The Blackout, The Maestro, The Clock, The Leech, a little The Fog. Place those by feel, not by this table. The Masks' target was also cut to x.75 to match The Fog and The Tide for a bot: at the full target it beat them in 18% of hard jars against The Fog's 32%.
 - **Limits:** the bot does not plan around a boss, so a careful person loses less, most of all to Bleak Night, Anansi and Mooleywonk. The jar's zoom ran on the real clock that night, so about 1 jar in 10 would go the other way on a repeat. That is noise, it favours no boss. Fixed in `bosses.js` since: 114 of 114 jars now repeat exactly. `rbot.js` still has it.
 
+## Spawn (25 Dec, v1.215, before any change)
+
+The bot on 25 saved depth 8 runs (Ripeness 1, bosses of v1.195 on the way), each played 6 times with other dice, 150 jars a row, the same jars for every boss. Only 25 builds, so about 8 points either way.
+
+| Boss | Lost | How |
+|---|---|---|
+| The Reaper | 27% | drops 40, over the line 1 |
+| The Orchard Queen | 41% | drops 42, over 10, her bosses 9 |
+| The Melon Queen | 54% | over 58, drops 23 (with her later drops of v1.215) |
+| **Spawn as first agreed** | **76%** | drops 64, 25 toads 50, his bar never |
+
+- **Why:** the toxin, not the toads. Fruit on the floor always touches it, so the whole bottom row loses a size every drop and nothing big can be built. Without the toxin he loses the bot 14% of its jars. The toad limit at 30: still 76%. Half as many strikes (`per` 8, `max` 3): still 76%.
+- **His bar never decides a jar:** 33% on average, 48% at most. The sums made before the build said 73 to 105%.
+- **Stuns:** 5.6 a jar, about 1 every 4 drops. The bot does not aim at toads. `spawnstun` tries to and got no more (5.5, 73% lost), so what a person can do with aimed merges is not measured.
+
+| Change tried | Lost | Bar, mean and highest | How |
+|---|---|---|---|
+| Toxin every 2nd drop | 37% | 21, 40 | drops 41, toads 14 |
+| Toxin every 3rd drop | 27% | 17, 34 | drops 32, toads 7, over 1 |
+| Toxin takes 1 fruit a drop | 17% | 13, 32 | drops 25, toads 1 |
+| Toxin takes 2 fruit a drop | 42% | 22, 36 | drops 48, toads 15 |
+| Every 2nd drop, toxin 1%, toad 2% | 38% | 42, 73 | drops 44, toads 13 |
+| **Every 2nd drop, toxin 1.5%, toad 3%** | **37%** | **64, 100** | drops 28, toads 14, bar 13 |
+| Every 2nd drop, toxin 2%, toad 4% | 45% | 76, 100 | bar 61, drops 6, toads 1 |
+
+`pe` in `BOSS.spawn` = the toxin works every that many drops.
+
 ## Item sweep, first half (22 Dec, v1.189, 175 of 352 items, 20 runs each, about 0.4 either way)
 
 `res-2026-12-22-items-1.json`. Pets on, tools and active charms never used, old coins. Nothing = 3.8. The overnight sweep of 22 Dec replaces it (all 352 items, v1.190 or later, fixed bot): use that one, this is only here so nothing is lost.
