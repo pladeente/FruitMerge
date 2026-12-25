@@ -126,4 +126,6 @@ The user's answers (25 Dec): tabs at the top to jump, not a strip of icons (a gl
 
 SALE! (the user, 25 Dec): the section shows only with the discount upgrade (Sale Rack), with the item it made half price. The Coupon charm does not count. Built in v1.219.1; the item also stays on its own page.
 
-Still open: what fills the rest of the Specials page (today 1 bag item a shop). The user says the design is close, what is left is style, and is sending a new draft.
+## Part 7. The storefront (the user's second drawing, 25 Dec; built as v1.220)
+
+Built: wood, not a hue; painted titles; the orange boards between sections; Specials lists the shop's Candied, Juiced and Ambrosia items by name ("Sorry! Nothing available!" with none), a tap opens the item; the Buy board on the left, pressed or dropped on; tabs along the bottom, dimmer when not selected; bigger text in the opened item. Added while it was built (the user): rarity easy to see by colour; "A quick gander", a scrolling list of everything that jumps to the item you tap; the can't be sold token on the item, no words in the description, a tap explains it.
