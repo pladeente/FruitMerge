@@ -1,6 +1,6 @@
 # Icon list for the 24x24 redraw (25 Dec 2026, v1.217)
 
-All 558 grids in `PXD` (`icons.js`), each listed once, in the order to draw them. The rules are in `ART.md` "Icons at 24x24". Made by script from the game's own tables. Do not show recipes to players: this file is for drawing only.
+All 558 grids in `PXD` (`icons.js`), each listed once, in the order to draw them. The rules are in `docs/icon-style.md`. Made by script from the game's own tables. Do not show recipes to players: this file is for drawing only.
 
 Some grids are shared, so the drawing has to suit every name: `bribe` (Bribe, Detour); `dice` (Loaded Dice, Free Rolls); `fog` (The Fog, Blindfold); `sticky` (The Syrup, Sticky Fingers); `lock` (The Padlock, Hands Off); `mirror` (The Mirror, Looking Glass); `clock` (The Clock, Rush Job); `rock` (The Quarry, Rubble); `prune` (The Pruner, Big Game); `lid` (The Lid, Low Ceiling); `crate_gold` (Gold crate, Bigger Haul).
 

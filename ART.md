@@ -21,18 +21,7 @@ What is out of date below: "three or more shades" is now four or five with the h
 
 ## Icons at 24x24 (the user, 25 Dec 2026)
 
-Every icon is redrawn from 12x12 to 24x24, in the look above. The list and the order: `docs/icon-list.md`. 24 and not 16, because the sideways shop shows an icon in 24 cells: 24x24 is one art pixel a cell, 16x16 would be uneven.
-
-- **Redrawn, never scaled up.** The old grid says what the object is. Doubling it and tidying the corners is not a redraw.
-- **Fill the box:** 22 to 24 cells on the longer side, centred. Nothing cut at an edge, the outline included.
-- **One object, one idea.** The extra detail goes into form and light, not into more objects. No letters or numbers in an icon.
-- **It must still read small.** The same icon is shown about 15 px wide in lists, about 24 cells in the shop and about 34 px on tiles. If it does not read at 15 px, the shape is wrong: fix the shape, not the detail.
-- **Shades:** 4 or 5 for the main material, 3 or 4 for the rest, the outline `k` (`#2a1a3a`), one glint.
-- **Tiles change colour by rarity and some places are dark.** Check every icon on a cream and a dark ground. White or cream objects need the full outline.
-- **Families match but do not blur together:** the same metal, wood, glass and gold across all icons, and no two outlines alike within one shop.
-- **Creatures** follow the Sprite checklist and match their jar sprite.
-- **Format:** `art/icons24/icons24.js`, `const PXD24={id:` then 24 rows of 24 letters in backticks, the same ids as `PXD`. `.` is see-through. One shared palette, `PXP24`: every letter in `PXP` keeps its colour, new shades take unused letters and digits. A letter that is not in the palette draws a hole: check for that by script, it happened to 11 old icons.
-- **Audit:** each icon at 5x beside its old one, then a sheet of the batch at 15, 24, 34 and 72 px on cream and dark. Write down what was found and fixed (`art/icons24/NOTES.md`).
+Every icon is redrawn from 12x12 to 24x24, in the look above. The rules, palette, format and checks are in **`docs/icon-style.md`**: read it in full before drawing an icon. The list and the order are in `docs/icon-list.md`. 24 and not 16, because the sideways shop shows an icon in 24 cells.
 
 ## Grid size and clipping (the user, 10 Dec 2026: applies to all artwork)
 

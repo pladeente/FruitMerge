@@ -81,7 +81,7 @@ Build notes: what he holds is new run data, so a save version bump and a migrati
 
 ## 4. What Duet draws (the user, 25 Dec 2026; drawing and animation only, no game code)
 
-On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wired in there: the building is done in Claude Code. Files go in `art/icons24/`, `art/scalper/`, `art/bag/`, `art/endbg/` and `art/crates/`, each with a `NOTES.md` (what each file is, sizes, frame counts, anchors, the written audit) and a preview sheet. Read `ART.md` "The look now", "Icons at 24x24", "Sprite checklist" and "Animation standard" in full first.
+On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wired in there: the building is done in Claude Code. Files go in `art/icons24/`, `art/scalper/`, `art/bag/`, `art/endbg/` and `art/crates/`, each with a `NOTES.md` (what each file is, sizes, frame counts, anchors, the written audit) and a preview sheet. Read `docs/icon-style.md` and `ART.md` "The look now", "Sprite checklist" and "Animation standard" in full first.
 
 **Order** (the user: icons first). 1: the 12 test icons, then stop for the user. 2: all the bag item icons. 3: the other icons, a batch at a time, in the order of `docs/icon-list.md`. 4: the Scalper. 5: the bag pop-up. 6: the end screens' background and the crate's cracks.
 
