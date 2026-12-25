@@ -124,4 +124,6 @@ Built, on main, for the user to judge on their Pixel: four pages with tabs along
 
 The user's answers (25 Dec): tabs at the top to jump, not a strip of icons (a glance has to include the description); arrows, not a swipe, as holding a card to lift it "might get frustrating"; Orchard and Seeds share a page, "they're a bit synergistic"; the 4 bag items in the drawing were "just a placeholder", something else can go there, Juiced items maybe.
 
-Still open: what fills the rest of the Specials page (today 1 bag item a shop, so half of it is often bare), and what "SALE! discount item (w/up)" in the drawing means.
+SALE! (the user, 25 Dec): the section shows only with the discount upgrade (Sale Rack), with the item it made half price. The Coupon charm does not count. Built in v1.219.1; the item also stays on its own page.
+
+Still open: what fills the rest of the Specials page (today 1 bag item a shop). The user says the design is close, what is left is style, and is sending a new draft.

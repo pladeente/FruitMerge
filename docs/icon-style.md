@@ -101,6 +101,8 @@ One bold object with a thick dark outline, lit from the upper left in flat bands
 
 ## 10. The 12 test icons
 
+**Done (Duet, `4b12c13`, 25 Dec):** the five fixes below are drawn. Waiting on the user's audit.
+
 **The first try is the style** (commit `4929b30` on the art branch). The second try, with faces, was rejected by the user on 25 Dec: nothing from it is kept.
 
 - **Keep from the first try:** Honey Pot, Chain Reaction, Magpie, Kintsugi, Cherry Orchard, Midas, Volcano.
