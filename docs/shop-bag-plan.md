@@ -49,7 +49,7 @@ Build notes: what he holds is new run data, so a save version bump and a migrati
 
 ## 3. New bag items (agreed by the user, 25 Dec: "those sound fine, I'll make more later on"; built in v1.222, awards agreed the same day; the icons are Duet's, the scenes below are still to draw)
 
-**Counters.** All Rare, 5 coins, hold 1. Used from the boss's card before the jar: its rule does nothing until phase 2, which plays as normal. Never on a final boss. Two or three bosses each, so one is not dead weight. Only offered while one of its bosses is ahead at this depth, at about 1 shop in 10, and each counter only once a run: skipped, it does not come back (the user, 25 Dec). Unlock: beat its bosses 5 times in all, counted from v1.222 (the user, 25 Dec).
+**Counters.** All Rare, 5 coins, hold 1. Used from the bag inside the boss's jar: he is stunned and grey for 5 drops (v1.222.1, the user: until phase 2 was far too strong). Never on a final boss. Two or three bosses each, so one is not dead weight. Only offered while one of its bosses is ahead at this depth, at about 1 shop in 10, and each counter only once a run: skipped, it does not come back (the user, 25 Dec). Unlock: beat its bosses 5 times in all, counted from v1.222 (the user, 25 Dec).
 
 | Item | Works on | Scene |
 |---|---|---|

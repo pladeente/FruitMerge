@@ -25,6 +25,8 @@ Written 27 Nov 2026 (v1.88) so that a new context window can find and adjust any
 - **Depths** (v1.200): `min` and `max` in `BOSS` are the first and last depth a boss can turn up at. The three tiers: `RULES.md` "Bosses", why: `BALANCE.md` "Boss placement".
 - **Testing**: every boss has a card in `fxlab.html` under the Bosses filter (`b<flag>`: it plays arrival, phase 1 with its events, phase 2 and beaten on a loop). Render frames with a Playwright script that steps `frame(c,1/60)` (see `CLAUDE.md`, Making animations), then play the boss in the game with `?dev` (set the boss for the jar) and check the console.
 
+- **Stunned (v1.222.1):** a counter from the bag sets `lv.B_x.stn` (engine `stL`), and `fxStD` in `fx.js` draws every layer of the scene and its arena in grey. The scene still ticks for `FXST` (1.4 s, or until water, tar and walls are gone: `bz`), then stands still as one kept picture per layer (`s.frz`). Scenes need nothing for this, but any new boss a counter works on needs his leftovers cleared in `stun()` (`engine.js`), and a look at him grey, sideways and upright.
+
 ## Sounds (`boss-snd.js`, v1.199, switched off in v1.202)
 
 **Off since v1.202 (the user, 24 Dec): `BSOFF=1` at the top of the file.** They sounded too often. What the user wants: a sound only when the boss does a move, never at random (no `id` voice, no `am` setting). The user is making the boss sounds. While off, the game sounds as in v1.198: the engine's shared sounds and the 14 newer bosses' own action sounds, unlevelled. The rest of this section describes the set for when it is on.
