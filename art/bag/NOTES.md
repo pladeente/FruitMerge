@@ -33,4 +33,4 @@ Found and fixed:
 - The upright bag's stitches ran over the outline: more leather at the sides.
 - The shut bag showed its lining under the flap, now its leather front.
 - Three buttons overlapped sideways: a thinner set.
-- The small button's items looked like books, now a ball, a block and a pointed one.
+- The small button's items looked like books, now a ball, a block and a pointed one. With its big handle and keyhole the empty one read as a padlock, and two buckles gave the next try a face: now a short handle and one strap.
