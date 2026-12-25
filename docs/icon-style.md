@@ -177,3 +177,11 @@ They were made from ovals and boxes with automatic shading, looked at only on a 
 - **Shading drawn for that object**, not one band recipe for all.
 - What the user changed in their own drawings: joined the stem to the fruit and the balloon to its vine, holes in the Monstera, eyes on the Will-o'-Wisp, a thin trunk with forks on the gum, skulls for lanterns on the Haunted tree.
 - Checked alone at 5x or more, then at 24 px on cream and dark, then beside the charms. Batches small enough to do that.
+
+### What the user said next (25 Dec)
+
+- **The first 232 (charms, bag items, first 12) are the standard.** The user likes them "with little bits of wit to them".
+- **"It's sometimes not even the content of the drawing, it's the clarity of the drawing."** Measured, a mean per icon: the 232 have 31 colour patches, 10 single cells and 33 dark cells inside the shape. The Orchard to boss batches had 37 to 50 patches, 14 to 22 single cells and 40 to 63 dark cells inside. So: fewer, bigger patches, and lines inside only where two parts meet. `clear()` in `tools/icons/draw/kit.py` prints this and says LOOK when an icon is far over. It finds mess, it does not judge a drawing: the eye still decides.
+- The first six redraws: Ripen, Lead Weight and Mint Condition "fine". Swap stays as it was. Sleight of Hand stays as it was, the ball further under the cup. Shatter was not understood at all.
+- Do not throw out an idea when only the drawing was unclear.
+

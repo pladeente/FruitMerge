@@ -235,6 +235,30 @@ def check(ids=None):
         if sm:w.append('specks '+str(sm))
         if w:print(id,'; '.join(w));bad+=1
     print(len(ids or ALL),'checked,',bad,'to look at')
+def clear(ids=None):
+    """how cleanly an icon reads, against the 232 the user passed (their means: 31 patches of 10 cells, 10 lone cells, 33 inner dark cells, 2 dark lumps). Prints what is far over"""
+    for id in ids or ALL:
+        g=ALL[id];at=lambda x,y:g[y][x] if 0<=x<24 and 0<=y<24 else '.';seen=set();sz=[]
+        for y in range(24):
+            for x in range(24):
+                c=at(x,y)
+                if c in '.k' or (x,y) in seen:continue
+                q=[(x,y)];seen.add((x,y));n=0
+                while q:
+                    a,b_=q.pop();n+=1
+                    for u,v in((1,0),(-1,0),(0,1),(0,-1)):
+                        if (a+u,b_+v) not in seen and at(a+u,b_+v)==c:seen.add((a+u,b_+v));q.append((a+u,b_+v))
+                sz.append(n)
+        lone=sz.count(1);ink=sum(at(x,y)=='k' and all(at(x+u,y+v)!='.' for u in(-1,0,1) for v in(-1,0,1)) for y in range(24) for x in range(24));lump=sum(all(at(x+u,y+v)=='k' for u in(0,1) for v in(0,1)) for y in range(23) for x in range(23))
+        w=[n for n,o in((f'{len(sz)} patches',len(sz)>45),(f'{lone} lone cells',lone>18),(f'{ink} inner dark',ink>55),(f'{lump} dark lumps',lump>5)) if o]
+        print(id.ljust(10),len(sz),lone,ink,lump,'  LOOK: '+', '.join(w) if w else '')
+def rows(t):
+    """a whole icon by hand: 24 rows of 24 letters"""
+    R=[r for r in t.strip().split('\n')]
+    for i,r in enumerate(R):
+        if len(r)!=24:print('ROW',cur,i+1,len(r))
+    for y,r in enumerate(R):
+        for x,c in enumerate(r[:24]):G[y][x]=c
 def rgb(h):return tuple(int(h[i:i+2],16) for i in(1,3,5))
 def img(g,bg):
     im=Image.new('RGB',(24,24),bg)
