@@ -120,7 +120,7 @@ On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wi
 
 ## Part 6. The shop in pages (the user's drawing, 25 Dec; built as v1.219)
 
-Built, on the branch, for the user to judge on their Pixel: four pages with tabs along the top and an arrow at each side, the next pages showing darkened at the edges, a hue for each kind, the SHOP sign still, Specials first with a large crate ("Feeling lucky?"). Options, Game, Shop goes back to the shelves.
+Built, on main, for the user to judge on their Pixel: four pages with tabs along the top and an arrow at each side, the next pages showing darkened at the edges, a hue for each kind, the SHOP sign still, Specials first with a large crate ("Feeling lucky?"). Options, Game, Shop goes back to the shelves.
 
 The user's answers (25 Dec): tabs at the top to jump, not a strip of icons (a glance has to include the description); arrows, not a swipe, as holding a card to lift it "might get frustrating"; Orchard and Seeds share a page, "they're a bit synergistic"; the 4 bag items in the drawing were "just a placeholder", something else can go there, Juiced items maybe.
 
