@@ -2,6 +2,38 @@
 
 Moved out of CLAUDE.md on 7 Dec 2026. Read before any scene, boss, jar art or icon work. The short checklist stays in CLAUDE.md.
 
+## The look now (25 Dec 2026, v1.217: read this first, it wins over older sections)
+
+Written after looking at the 18 newest boss scenes in real jars at phone size (Slime Mould to Spawn, and the Melon Queen, the Reaper and the Orchard Queen). The art has moved on since most of this file was written. New work of any size matches these, not the older bosses. The best to look at: **The Melon Queen** (`boss-melon.js`), **Spawn** (`boss-spawn.js`), **The Kraken** (`kraken.js`), **The Weaver**, **The Portrait**, **The Grandmaster**, **The Maestro** (`boss-*.js`).
+
+1. **Built from whole parts.** A figure is separate parts laid back to front (far arm, body, head, near arm), each with its own dark line where it crosses another, so overlaps read. The kit is `NBK` (`boss-maestro.js`): `part`, `ell`, `poly`, `cap`, `chain`, `bake`.
+2. **Five shades a material, and the hue moves.** Not one colour made darker: the shadows lean to purple, red or blue, the lights to yellow. Spawn's skin: `#3f2a18 #6b4a22 #9c7232 #c89c48 #e8c878`. The Kraken's purple: `#1e0c34 #3e1a60 #683092 #9a58c0 #cc94e0`. Four is the least, on small parts.
+3. **Flat bands of light from the upper left.** Big clean planes of one shade, one small near-white glint, the darkest shade on the lower right.
+4. **Dither is an edge, not a fill.** One or two rows of clean checker where two bands meet. A whole surface is dithered only when it is the subject (the Kraken changing colour).
+5. **The dark line is tinted, never pure black:** `#2a1a3a` by default, `#1c0f14` on warm skin, `#0e0718` on deep purple. One cell thick, closed all the way round. Inside lines are the material's own darkest shade.
+6. **The material shows.** Warts, bark, stitches, rivets, gilt, wet shine: a few marks placed on purpose, never scattered noise.
+7. **A face with a mood.** Heavy lids, a brow, an iris of three or four shades, a pupil with a shape of its own (level on the Kraken and Spawn) and one glint. Never two plain dots. Bosses scowl, sneer or stare.
+8. **Dressed for who they are.** Ruff, wig, gilt frame, gloves, waistcoat, candles: one or two props that tell the story, each drawn as a whole object.
+9. **The place is quieter than the figure.** Backdrops use close, dull shades in the boss's own colour, so the figure is the brightest and sharpest thing there.
+10. **Colour is saturated but limited:** two or three main colours and one accent (Spawn: ochre and cream, then lime).
+
+What is out of date below: "three or more shades" is now four or five with the hue moving, and icons are 24x24. Still true and still binding: the Sprite checklist, draw never derive, the written audit.
+
+## Icons at 24x24 (the user, 25 Dec 2026)
+
+Every icon is redrawn from 12x12 to 24x24, in the look above. The list and the order: `docs/icon-list.md`. 24 and not 16, because the sideways shop shows an icon in 24 cells: 24x24 is one art pixel a cell, 16x16 would be uneven.
+
+- **Redrawn, never scaled up.** The old grid says what the object is. Doubling it and tidying the corners is not a redraw.
+- **Fill the box:** 22 to 24 cells on the longer side, centred. Nothing cut at an edge, the outline included.
+- **One object, one idea.** The extra detail goes into form and light, not into more objects. No letters or numbers in an icon.
+- **It must still read small.** The same icon is shown about 15 px wide in lists, about 24 cells in the shop and about 34 px on tiles. If it does not read at 15 px, the shape is wrong: fix the shape, not the detail.
+- **Shades:** 4 or 5 for the main material, 3 or 4 for the rest, the outline `k` (`#2a1a3a`), one glint.
+- **Tiles change colour by rarity and some places are dark.** Check every icon on a cream and a dark ground. White or cream objects need the full outline.
+- **Families match but do not blur together:** the same metal, wood, glass and gold across all icons, and no two outlines alike within one shop.
+- **Creatures** follow the Sprite checklist and match their jar sprite.
+- **Format:** `art/icons24/icons24.js`, `const PXD24={id:` then 24 rows of 24 letters in backticks, the same ids as `PXD`. `.` is see-through. One shared palette, `PXP24`: every letter in `PXP` keeps its colour, new shades take unused letters and digits. A letter that is not in the palette draws a hole: check for that by script, it happened to 11 old icons.
+- **Audit:** each icon at 10x beside its old one, then a sheet of the batch at 15, 24, 34 and 72 px on cream and dark. Write down what was found and fixed (`art/icons24/NOTES.md`).
+
 ## Grid size and clipping (the user, 10 Dec 2026: applies to all artwork)
 
 Art never gets cut off to fit a grid: if a piece does not fit, make its grid bigger. The game is pixel art but does not hold to a fixed number of pixels per grid cell: a 16x16 piece can become 32x32 drawn at half size for a cooler, more extravagant look (a skin, a hard award's reward). Leave room for the outline and for anything that moves past the piece's box (bubbles, flames, bounces): the player sprites render with a margin of `PLM` cells for this. Check edges on a contact sheet: nothing may touch a canvas edge.
@@ -53,7 +85,7 @@ The user should never have to explain this again. Everything below is their bar,
 **TIME, EFFORT AND CARE IN EVERYTHING (the user, 1 Dec 2026, in capitals).** Every animation, scene, jar, icon and screen must look as if real time, effort and care went into it. The bosses are the bar for everything else, not a special case. Checklist before anything ships:
 - Fusions are hard to get, so their scenes show their power: a set piece on the scale of a boss (25 to 45 cells tall on `fxBP`, or a change to the whole jar), with its own moving parts and a big reaction when the rule fires. A 10-cell prop on the rim is not a fusion scene (v1.129 and v1.130 shipped those and the user called them pathetic).
 - Icon pass v1.188.1 (22 Dec): `docs/icon-audit.md` lists what was redrawn and what was left; boss icons are drawn from the boss itself, not from its rule.
-- Icons (`PXD`, 12x12) get the same care as the bosses: a clear silhouette, a dark outline, three or more shades per colour (light, mid, dark), highlights, and a shape that reads at a glance. Compare every new or redone icon on a contact sheet against the best ones and redraw any that look flat, empty or rushed.
+- Icons (24x24 from the redraw on, see "Icons at 24x24"; 12x12 until each kind is wired in) get the same care as the bosses: a clear silhouette, a dark outline, four or five shades per colour, highlights, and a shape that reads at a glance. Compare every new or redone icon on a contact sheet against the best ones and redraw any that look flat, empty or rushed.
 - Jar art (`JAB`/`JAF`) must fit the phone (nothing cut off at the screen edges at `ZBS`), match the pixel look of the fruit and read as designed, never as thin lines.
 - Look at it zoomed in, in the real game, at the user's phone size, and ask whether it looks crafted. If not, it is not done.
 - **Fusion forms** (v1.131, the user's ask: keep both sessions' bends and let the player choose): `FUV` in `rogue.js` lists the fusions with two forms (Keepsake Frame/Chain, Feast Leftovers/Seconds, Greenhouse Prize Bloom/Hothouse, Treasure Hunter Jackpot/Hoard, Golden Hand Midas Touch/Gold Rush). `RG.crate` offers a ready fusion that has forms as two picks (`fv` 'a' and 'b'), `RG.take` passes it to `RG.fuse(R,id,fv)`, the item keeps `fv`, `ro.fv(id)` tells the engine, `fvD(id,v)` writes the text (shared `d` plus the form's line; both forms when `v` is missing, as in the Almanac). Engine: `gk` (Gold Rush), `km` (Chain, scored by Keepsake's `chip` when `c.ch.fv==='b'`), `ghN` (Hothouse), `fdN` (Seconds). A new fusion with two forms needs an `FUV` entry, both rules behind `ro.fv`, and its scene must show either.

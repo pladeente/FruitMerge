@@ -32,7 +32,7 @@ The user's asks:
 - Duet redraws the current bag items with their rarity shown, draws the new ones with theirs, and draws a bag interface for a pop-up view.
 - A bag item can be destroyed, not sold.
 - An upgrade, Unfair Scalper: bag items can be sold for half price.
-- At certain shops, at random, maybe 1 in 12, you meet the Scalper and can buy back all the items you scalped.
+- At certain shops, at random, maybe 1 in 12, you meet the Scalper and can buy back all the items you scalped. (Changed later on 25 Dec: he is met on the map, part 4.)
 
 Steps: agree the list of new items (name, what it does, rarity, price, award) with the user; then Duet draws (drawing and animation only, never code); then build here. Fold in the boss counter usables from "To do next" 5 (Salt, Rust, the bigger bag upgrade).
 
@@ -42,7 +42,6 @@ Answered by the user (25 Dec):
 
 To confirm with the user:
 - He holds only what was sold to him this run. A destroyed item is gone.
-- He turns up only once something has been sold to him. At 1 in 12, over 12 shops left in a run, that is a 65% chance of meeting him at least once.
 - Half price rounds down: 2 coins gives 1, 3 gives 1, 4 gives 2.
 - Destroy needs a second tap, so a slip can not lose an item.
 
@@ -50,7 +49,7 @@ Build notes: what he holds is new run data, so a save version bump and a migrati
 
 ## 3. New bag items (agreed by the user, 25 Dec: "those sound fine, I'll make more later on"; nothing drawn or built, award ideas not discussed yet)
 
-**Counters.** All Rare, 5 coins, hold 1. Used from the boss's card before the jar: its rule does nothing until phase 2, which plays as normal. Never on a final boss. Two or three bosses each, so one is not dead weight. Only offered while one of its bosses is ahead at this depth (the user agreed, 25 Dec). Unlock: beat its bosses 3 times in all.
+**Counters.** All Rare, 5 coins, hold 1. Used from the boss's card before the jar: its rule does nothing until phase 2, which plays as normal. Never on a final boss. Two or three bosses each, so one is not dead weight. Only offered while one of its bosses is ahead at this depth, at about 1 shop in 10, and each counter only once a run: skipped, it does not come back (the user, 25 Dec). Unlock: beat its bosses 3 times in all.
 
 | Item | Works on | Scene |
 |---|---|---|
@@ -78,4 +77,35 @@ Build notes: what he holds is new run data, so a save version bump and a migrati
 
 **Upgrades.** Tote Bag (Uncommon, 6): the bag holds 1 more, and each usable can stack 1 higher (the user, 24 Dec). Unfair Scalper: price and rarity to agree.
 
-**The Scalper's prices.** 10 to 20% on a 2 to 6 coin item always rounds to 1 coin. So Common +1, Uncommon +2, Rare +3 is the minimum (the user, 25 Dec), and he asks for more when the run is going well or he sees you have a lot of coins. The exact steps are to be agreed.
+**The Scalper's prices.** 10 to 20% on a 2 to 6 coin item always rounds to 1 coin. So Common +1, Uncommon +2, Rare +3 is the minimum (the user, 25 Dec), and he asks for more when the run is going well or he sees you have a lot of coins. Steps put to the user on 25 Dec, no objection yet: 1 more for every 15 coins you hold (3 at most), 1 more if the last boss was beaten with 8 or more drops left, never more than double the shop price.
+
+## 4. What Duet draws (the user, 25 Dec 2026; drawing and animation only, no game code)
+
+On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wired in there: the building is done in Claude Code. Files go in `art/icons24/`, `art/scalper/` and `art/bag/`, each with a `NOTES.md` (what each file is, sizes, frame counts, anchors, the written audit) and a preview sheet. Read `ART.md` "The look now", "Icons at 24x24", "Sprite checklist" and "Animation standard" in full first.
+
+**Order.** 1: the 12 test icons, then stop for the user. 2: the bag items. 3: the Scalper. 4: the bag. 5: the other icons, a batch at a time, in the order of `docs/icon-list.md`. (The user's first order was every icon first. The bag and the Scalper can move after batch 9 if they still want that.)
+
+**Bag item icons**, 24x24, ids: `us_pick`, `us_rst`, `us_void`, `us_skv` (redrawn), then `us_salt`, `us_rust`, `us_spray`, `us_snip` (Secateurs), `us_torch`, `us_turp`, `us_plug`, `us_ears`, `us_rcpt`, `us_clear` (Clearance Sticker), `us_glue`, `us_copy`, `us_dip`, `us_slate`, `us_evict`, `us_iou`, and the upgrades `tote` and `scalp` (Unfair Scalper). What each is: part 3. The rarity is shown by the tile behind the icon, so it is not drawn into the icon. The 9 counters are a set: well-used objects, as if they had already been to one fight.
+
+**The Scalper.** An animal or plant that is invasive in Australia. Not the cane toad (Spawn is one). Suggested: a red fox in a long coat with goods pinned inside.
+- **Map sprite:** at most 18x17 cells, feet at the bottom middle, `ART.md` "Player sprites". He stands beside any of the 3 stops on any boss's map, so no ground and no shadow of the map's colour. Idle loop at 12 fps (blink, look both ways, a peek inside the coat), a "psst" beckon when the player reaches the stop, and a leave.
+- **Shop portrait:** waist up behind a counter or an open suitcase, on the boss grid, about 45 to 60 cells tall. Drawn poses: idle with blink, talking (3 mouths), the laugh, the coat opened to show the goods, a sale (coins counted, pleased), no sale (offended), sold out, goodbye.
+- **Speech box** in pixel art, room for two lines, with a small name plate.
+- **Lines** (the user's first): "I found this on my way over here. I'm willing to part with it, but for a... *reasonable price*... Huehuehue..." Short, sly, 3 or 4 for each of: hello, hello again, a sale, no sale, too few coins, he sees you are rich, sold out, goodbye.
+
+**When he comes** (the user, 25 Dec): a 1 in 12 chance at any stop on the map. A run has 24 stops, so twice a run on average, fewer if jars are skipped.
+
+**What he sells.** First what you sold him this run. If that is nothing, he needs something else (the user, 25 Dec). Put to the user: up to 3 things you left behind this run (seen in a shop or a crate and not taken), which is what his line says. Never a counter, never a voided item.
+
+**The bag pop-up.** It looks like an open bag, with your items inside. Two uses, one design: over the shop, and over a jar (which pauses).
+- **Sizes:** held sideways the screen is about 738x359 cells, one art pixel a cell, icons at 24 cells. Upright is 411x844 CSS px. Draw both. It leaves some of the shop or jar in view round it.
+- **3 pockets, or 4 with the Tote Bag.** Each shows full, empty and chosen, and a count when one stacks (2 or 3, 4 with the Tote Bag).
+- **A chosen item** shows its icon, name, rarity, one or two lines of text (up to about 100 letters) and two buttons, Use and Discard. Use also has a greyed state with a short reason ("Use this in the shop"). Discard has a second state, "Sure?". With Unfair Scalper a third button, Sell, with its price.
+- **Motion:** opens, closes, an item lifts when chosen, an item is thrown away, the bag is empty.
+- **The small bag button** (`bag0` to `bag3`, and a `bag4`) at 24x24, to match.
+
+## 5. Wiring notes for the build
+
+- 24x24: `PXL` in `app.js` line 6 has 12 written in twice (canvas size and the letter loop). `fxIcon` and `orIc` (`fx.js`), `mIcon` (`maps.js`), the hourglass goods in `boss-reaper.js` and the menu pattern in `wide-ui.js` line 75 read `PXD` too: check each at both sizes, since kinds go in one at a time. Two palettes: `PXP24` must keep every `PXP` colour.
+- The Scalper: roll with `RG.at`, his stock is run data (a save version bump and a migration). "Left behind" needs a list of items seen and not taken.
+- "Use" from the bag is new: today nothing is used from the bag (`RULES.md` "Usables and the bag"), each has a button where it works. Keep those buttons, and have Use do the same thing where it can.
