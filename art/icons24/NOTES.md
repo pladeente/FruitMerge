@@ -2,7 +2,7 @@
 
 Art only (the user, 25 Dec 2026). Nothing in the game loads this folder. **The rules are `docs/icon-style.md`, and nothing else.** Order: `docs/icon-list.md`.
 
-**State: batch 1 and the bag items are approved (25 Dec). Five bag icons and the Phoenix's tail tips were redrawn at the user's ask the same day (`audit-bag-redraw.png`). The other icons come after the Scalper, the bag, the end screens and the crate cracks.**
+**State: batch 1 and the bag items are approved (25 Dec). Five bag icons and the Phoenix's tail tips were redrawn at the user's ask the same day (`audit-bag-redraw.png`). The other icons come after the Scalper, the bag, the end screens and the crate cracks. Still to redo: `scalp` as the Scalper's own face, front on, once his sprite is approved.**
 
 A second try gave the objects faces. The user rejected it on 25 Dec. Nothing from it is kept.
 
@@ -32,7 +32,7 @@ Rarity is not drawn. The nine counters (`us_salt` to `us_rcpt`) are a set of use
 | Id | Name | Object |
 |---|---|---|
 | `us_pick` | Picker's Choice | three small crates in a row, the middle one gold and lifted out (the user) |
-| `us_rst` | Early Restock | three square crates in a stack, slats and corner posts (the user) |
+| `us_rst` | Early Restock | one tall, crooked stack of three crates, slats and corner posts (`docs/icon-style.md` section 10: the pyramid shared Picker's Choice's outline) |
 | `us_void` | Voided Voucher | the old cream ticket and red cross, both ends torn |
 | `us_skv` | Skip Voucher | the old teal ticket and two white chevrons |
 | `us_salt` | Salt | glass shaker, half used, a dent in the lid |
