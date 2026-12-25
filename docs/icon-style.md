@@ -6,7 +6,7 @@ Numbers marked (measured) come from the 12 test icons on `claude/overripe-art-24
 
 ## In one line
 
-One bold object with a thick dark outline, lit from the upper left in flat bands, that you know at a glance drawn as a real, well-made thing. Not a cartoon character: **objects never have faces.**
+One bold object with a thick dark outline, lit from the upper left in flat bands, that you know at a glance, drawn as a real, well-made thing. Not a cartoon character: **objects never have faces.**
 
 ## 1. Shape first
 
