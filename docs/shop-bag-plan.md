@@ -49,7 +49,7 @@ Build notes: what he holds is new run data, so a save version bump and a migrati
 
 ## 3. New bag items (agreed by the user, 25 Dec: "those sound fine, I'll make more later on"; built in v1.222, awards agreed the same day; the icons are Duet's, the scenes below are still to draw)
 
-**Counters.** All Rare, 5 coins, hold 1. Used from the bag inside the boss's jar: he is stunned and grey for 5 drops (v1.223.1, the user: until phase 2 was far too strong). Never on a final boss. Two or three bosses each, so one is not dead weight. Only offered while one of its bosses is ahead at this depth, at about 1 shop in 10, and each counter only once a run: skipped, it does not come back (the user, 25 Dec). Unlock: beat its bosses 5 times in all, counted from v1.222 (the user, 25 Dec).
+**Counters.** All Rare, 5 coins, hold 1. Used from the bag inside the boss's jar: he is stunned and grey for 5 drops (v1.224.1, the user: until phase 2 was far too strong). Never on a final boss. Two or three bosses each, so one is not dead weight. Only offered while one of its bosses is ahead at this depth, at about 1 shop in 10, and each counter only once a run: skipped, it does not come back (the user, 25 Dec). Unlock: beat its bosses 5 times in all, counted from v1.222 (the user, 25 Dec).
 
 | Item | Works on | Scene |
 |---|---|---|
@@ -122,7 +122,7 @@ On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wi
 
 ## 5. Wiring notes for the build
 
-- 24x24: `PXL` in `app.js` line 6 has 12 written in twice (canvas size and the letter loop). `fxIcon` and `orIc` (`fx.js`), `mIcon` (`maps.js`), the hourglass goods in `boss-reaper.js` and the menu pattern in `wide-ui.js` line 75 read `PXD` too: check each at both sizes, since kinds go in one at a time. Two palettes: `PXP24` must keep every `PXP` colour.
+- 24x24: done in v1.224 (`icons24.js`; `ARCH.md` file table says which places keep the 12x12 grid and why).
 - "Use" from the bag: done in v1.221. A new bag item needs its rule in `bagNo` and its case in `btn` (`bag.js`).
 
 ## Part 6. The shop in pages (the user's drawing, 25 Dec; built as v1.219)

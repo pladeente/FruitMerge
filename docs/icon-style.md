@@ -45,7 +45,7 @@ One bold object with a thick dark outline, lit from the upper left in flat bands
 ## 5. Colour
 
 - Saturated, with two or three main colours and one accent. The 12 use 5 to 14 colours each besides the outline (measured). Use fewer when fewer will do.
-- Only colours from `PXP24`, 52 letters: the 28 of the old `PXP`, unchanged, and 24 new. If a shade is really missing, `Q` and `1` to `9` are free. Never change what a letter means: other icons use it.
+- Only colours from `PXP24`, 52 letters: the 28 of the old `PXP`, unchanged, and 24 new. If a shade is really missing, `Q` and `4` to `9` are free (`1` `2` `3` are olive, `#4c5a1e #84942c #bcc83e`). Never change what a letter means: other icons use it.
 
 | Material | Letters, dark to light | Hex |
 |---|---|---|
@@ -126,9 +126,10 @@ Kintsugi's gold seams are as fine as detail should ever get.
 
 ## 11. Format
 
-- `art/icons24/icons24.js` on the art branch: `const PXD24={id:` then 24 rows of 24 letters in backticks. Same ids as `PXD` in `icons.js`. `.` is see-through.
+- `icons24.js` in the game: `const PXD24={id:` then 24 rows of 24 letters in backticks. Same ids as `PXD` in `icons.js`. `.` is see-through. Not in yet, waiting on `claude/overripe-art-24-2wfkvg` (`art/icons24/icons24.js`) until their kinds are drawn: `corch`, `shears`, `midas`, `cbomb`, `sauce`, `volcano`.
+- The user's own drawings and marks: `tools/icons/README.md`.
 - A letter that is not in the palette draws a hole.
-- Art only. The game still draws 12x12, and is changed in Claude Code a whole kind at a time, never a few icons at once, because old and new clash side by side.
+- A kind goes in whole, never a few icons at once, because old and new clash side by side.
 
 ## 12. Before showing the user
 
@@ -138,3 +139,22 @@ Kintsugi's gold seams are as fine as detail should ever get.
 4. The whole batch on one sheet: the same finish on all, and no two alike.
 5. An **audit sheet for the user**, who checks every batch by eye: 12 icons a sheet, numbered, each at 14 px a cell with columns A to X and rows 1 to 24 marked, so a fault can be named as "3, F7".
 6. Write what was found and fixed in `art/icons24/NOTES.md`, and fix again until a pass finds nothing.
+
+## 13. The user's marks on the charms (25 Dec, v1.224)
+
+187 of the 198 good, 10 faults, Short Fuse not marked. The ten were drawn again and wait on the audit page for a second look:
+
+| Icon | What the user said | Now |
+|---|---|---|
+| Lucky Clover | the back of a clover, stem in front, leaves not joined | front on, four heart leaves joined in the middle, stem behind |
+| Pet Caterpillar | the face looks in a weird direction | round head square to us, face centred, body off to the right |
+| Snake Eyes | two one sides on one die | each die: a red one on top, other numbers on the sides |
+| Ladybird | F20 up one space | done, and a stray shell cell at G8 closed |
+| Harvest Moon | looks like a banana | a full orange moon with craters, an ear of wheat in front |
+| Jump Start | coloured wings | two open clamps with teeth, red and black, on a twin lead |
+| Pinball | real pinball has a gap between the flippers | shorter flippers, a four cell gap |
+| Bonfire | the fire is not centred | a new fire, centred over the bowl |
+| Big Spender | "I don't know what this is" | two shopping bags with rope handles |
+| Mimic | the arms look odd | bent legs with feet gripping the branch, curled tail |
+
+What to learn from it: a crescent in yellow is a banana. An object with two halves needs its working parts (jaws, teeth) in view. Dice sides follow a real die. Check that anything in the middle is centred on the cells, not nearly.
