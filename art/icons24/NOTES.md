@@ -35,7 +35,7 @@ Free for later batches: `Q` and the digits `4` to `9`.
 |---|---|---|
 | `juicer` | tumbler and straw | the juice still has the Orange's smug grin |
 | `honey` | dripping pot | a bee is stuck in it head first |
-| `chain` | ball and chain | the ball is the purple size 3 fruit, with its big open grin |
+| `chain` | ball and chain | the ball is the Grape, with its big open grin |
 | `magpie` | magpie, side on | it has pinched a gold cherry |
 | `kintsugi` | bowl on a foot | the gold mend is its crooked grin |
 | `corch` | twin cherries on grass | one is pleased, the little one is not |
