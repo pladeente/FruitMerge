@@ -167,3 +167,13 @@ Where the old icon was a face, a letter or too close to another, a new object wa
 - Fusions: Lizard Thicket a blue lizard on a vine, Marathon a medal, Dawn Chorus a blackbird at sunrise, Rottnest its lighthouse, Golden Age a trophy cup, Time Machine a machine with a seat and a dial, Orchestra a violin, Treasure Hunter a magpie with a coin, Alpha a crowned paw, Grand Finale a rocket, Harvest Festival a scarecrow, Amphitheatre a ruined arena, Fortune Teller a fortune cookie, All In stacks of chips, Jam on toast.
 - Bosses: each from a screenshot of it in its jar. The Swarm is a fly up close, The Lid the stone hand, The Padlock the gremlin with its key, The Thief the Den's masked face.
 - The bag shows 0 to 3 items sticking out, never a number.
+
+## 14. Why the 344 of 25 Dec were not good enough (the user: "drafts, too basic")
+
+They were made from ovals and boxes with automatic shading, looked at only on a sheet, and skipped section 12. The charms are the bar. For every icon:
+- **Its own outline.** If the shape is an oval, a box or an arrow, pick a better object or a better view.
+- **The one detail that makes it real**, as on the charms: weave, stitching, feathers, a worn edge, a calyx, a cast band.
+- **No interface symbols** (arrows, circles, a plus). Show the thing itself: Ripen is tomatoes going from green to red.
+- **Shading drawn for that object**, not one band recipe for all.
+- What the user changed in their own drawings: joined the stem to the fruit and the balloon to its vine, holes in the Monstera, eyes on the Will-o'-Wisp, a thin trunk with forks on the gum, skulls for lanterns on the Haunted tree.
+- Checked alone at 5x or more, then at 24 px on cream and dark, then beside the charms. Batches small enough to do that.

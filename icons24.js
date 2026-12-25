@@ -5024,7 +5024,7 @@ kGGGGGGGkkGGrGGrkkk.kGgk
 ....kgGkgGk.kgGkGkkGGkk.
 ...kGgkkgGk.kgGkkGkkk...
 ...kgkkgGk.klgGk.kGk....
-.kkkkkgGk.klggkkkkkkkkk.
+.kkkkkgGkkklggkkkkkkkkk.
 kEEEkggGkEkgggkEEEEEEEEk
 keeeekkkeeekkkeeeeeeeeek
 knnnnnnnnnnnnnnnnnnnnnnk
