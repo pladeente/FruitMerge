@@ -11,7 +11,7 @@ if(/[?&]dev\b/.test(location.search))(function(){
 <label>Tool <select id="dvT">${opt(TL)}</select></label><button data-d="tool">Add</button><br>
 <label>Upgrade <select id="dvU">${opt(UPG)}</select></label><button data-d="up">Add</button><br>
 <label>Seed <select id="dvS">${[1,2,3,4,5,6,7,8,9,10].map(l=>`<option value="${l}">${fnm(l)}</option>`).join('')}</select></label><button data-d="seed">+1 level</button><br>
-<label>Crate <select id="dvK">${opt(CRT)}</select></label><button data-d="crate">Open</button><button data-d="lcrate">Legendary</button><br>
+<label>Crate <select id="dvK">${opt(CRT)}</select></label><button data-d="crate">Open</button><button data-d="lcrate">Legendary</button><button data-d="scp">Scalper</button><br>
 <label>Contract <select id="dvQ">${opt(CT)}</select></label><button data-d="ct">Offer</button><br>
 <label>Skip reward <select id="dvR">${opt(SKR)}</select></label><button data-d="tag">Give</button><br>
 <label>Jar <select id="dvA">${opt(JARS)}</select></label><label>Ripeness <input id="dvK2" type="number" min="1" max="8" value="1"></label><br>
@@ -36,6 +36,7 @@ if(/[?&]dev\b/.test(location.search))(function(){
   else if(a==='charm'){const id=v('#dvC'),e=v('#dvE'),o=e?{id,e}:{id};if(RG.has(RUN,id))return say('Already owned.');if(CH[id].o){if(RUN.or.length>=RG.os(RUN))RUN.or.shift();RUN.or.push(o);}else{if(RUN.ch.length>=RG.slots(RUN))RUN.ch.shift();RUN.ch.push(o);}}
   else if(a==='tool'){const id=v('#dvT'),e=v('#dvE');if(RUN.tl.some(t=>t.id===id))return say('Already owned.');if(RUN.tl.length>=RG.ts(RUN))RUN.tl.shift();const t=RG.tool(id,RUN);if(e)t.e=e;RUN.tl.push(t);}
   else if(a==='up'){const id=v('#dvU');if(!RG.upOk(RUN,id)&&id!=='scrub'&&id!=='clean')return say('Not available now.');if(id==='scrub'||id==='clean')G.g[id]();else if(id==='bribe')RG.bribe(RUN);else RUN.up[id]++;}
+  else if(a==='scp'){RUN.at='hub';if(!RG.scRoll(RUN,1))return say('He has nothing to sell yet: open a shop or a crate first.');RUN.dev=1;rgHub();return say('He is on the map.');}
   else if(a==='seed')RUN.sd[+v('#dvS')]++;
   else if(a==='crate'||a==='lcrate'){RUN.dev=1;RUN.crate=a==='crate'?RG.crate(RUN,v('#dvK'),RUN.at==='shop'?'shop':'hub'):RG.crate(RUN,'wood',RUN.at==='shop'?'shop':'hub','ch',1);rgHead();rgCrate();return say('Crate opened.');}
   RUN.dev=1;redraw();say('Done. This run no longer counts.');});})();
