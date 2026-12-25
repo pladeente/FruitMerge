@@ -108,3 +108,5 @@
 .uof #app.wd .wbn:active::before,.uof #wdD.dn::before,.uof #app.wd #iB:active::after{background-image:var(--bd)}
 .uof #app.wd #iB{color:#fff2d8}
 .uof #wd .wpn>b,.uof #wd .wpn>em,.uof #wd .r1,.uof #wdN b,.uof #wdN small,.uof #wdN strong,.uof #wdR,.uof #app.wd .wbn,.uof #app.wd #iB,.uof #app.wd #coins{--o:calc(var(--u)*.8);text-shadow:var(--o) 0 #1a1028,calc(0px - var(--o)) 0 #1a1028,0 var(--o) #1a1028,0 calc(0px - var(--o)) #1a1028,var(--o) var(--o) #1a1028,calc(0px - var(--o)) var(--o) #1a1028}
+/* v1.218.1 a tool that is still charging is darker; its charge stays bright */
+#app.wd #tb .tlb:disabled:not(.e,.rdy,.arm,.ton,.run){filter:brightness(.58)}#app.wd #tb .tlb:disabled:not(.e,.rdy,.arm,.ton,.run) em{filter:brightness(1.7)}#app.wd #tb .tlb:disabled:not(.e,.rdy,.arm,.ton,.run) b{filter:none}
