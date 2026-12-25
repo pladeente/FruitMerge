@@ -149,6 +149,17 @@ Icons (v1.170.4): `PXD` icons, look previews (`cosIcons`) and profile pictures (
 
 Only for the user's accounts (`AU.name` "Dee" or "Sare" since v1.182, `isDee` in `rogue-ui.js`): a small "Run report" link at the end of a run (`ovEnd`) and in the in-run Options tab. It shows a code, `OVR1:` + base64 of deflate-raw JSON (`OVR0:` + plain base64 JSON without CompressionStream) holding the version, the whole run object, `G.over` (taken in `rgEnd` as `G.over.rep`), the jar score, phase and pile in a run, and the last error (`err`, the store's `lerr`: `{m, at, v, t}`; before v1.182 it held the logger's source by mistake). Decode: `python3 -c "import sys,zlib,base64,json;print(json.dumps(json.loads(zlib.decompress(base64.b64decode(sys.argv[1][5:]),-15)),indent=1))" CODE`.
 
+## Menu speed (v1.216)
+
+The user (25 Dec): menus were slow to open. A tap builds its page in one go, so all of it is felt as a freeze. What keeps it short:
+
+- `shPre()` just before the `show()` of a page that hands over to a sideways drawing (`mfS` does it by itself; pass `up:1` for a frame with no drawing). The upright page is built with `display:none`, only read, never laid out. Between that `show()` and the drawing nothing may read a size or a scroll. `wuLater` takes the hiding off if no drawing came.
+- `pxWarm()` (`app.js`, from `menu()`): in idle slices of 4 ms on the main menu it readies the map Continue opens (`mpWarm(R)`, shared with the shop), the looks worn, every icon, and the small looks owned. Backgrounds and profile pictures are left out: one can take 0.1 s or more on a phone.
+- `lzDraw()` (`rogue-ui.js`): the Awards tab paints a look's picture as its row comes near the screen. Never call `ic('cos_bg_...')` for a whole list.
+- `news()` shows 12 to 40 entries, `newsM` 30 more a tap.
+
+Measure with the CPU slowed 4 times from page load, first and second open: the first pays for painting, the second for the page itself.
+
 ## The phone's graphics path (v1.208.1)
 
 Headless Chromium draws the canvas on the processor, so a fault of a phone's graphics chip does not show there: Bleak Night's 1 fps and missing grey (the user's Pixel) passed every test. To draw as a phone does, with the chip emulated: `chromium.launch({executablePath:'/opt/pw-browsers/chromium',headless:false,args:['--headless=new','--no-sandbox','--use-gl=angle','--use-angle=vulkan','--use-vulkan=swiftshader','--enable-features=Vulkan,DefaultANGLEVulkan','--enable-gpu-rasterization','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']})`. Time a frame up to its finished pixels: draw `cv` into a 1x1 canvas and `getImageData` it. A plain jar is about 115 ms a frame, so compare, never read it as fps. The non-separable blends (`saturation`, `color`, `hue`, `luminosity`) are the danger, above all as many small fills.
