@@ -44,13 +44,18 @@ function wuSize(){const A=$('#app'),w=A.clientWidth,h=A.clientHeight,D=window.de
  WG={W:Math.floor(w*D/n),H:Math.floor(h*D/n),sf:Math.ceil(in0*D/n),w,h,D,o:G.wuO};WG.nar=WG.W<540;WG.x0=WG.sf;return WG;}
 /* the build between jars: Charms, Orchard, Tools and Bag down one side, icons only. Called by wdCols while one of these screens is up; true if it did the work */
 function wuCol(){const o=G.wuO;if(!o||!WL)return false;const g=wuSize(),A=$('#app'),R=RUN,E=WDE;WL.key=[Math.max(1,RG.slots(R)),Math.max(RG.os(R),R.or.length),Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length,true].join();
- A.classList.remove('wnm','wunm');WL.by=null;if(o.full){g.lw=0;return true;}
+ A.classList.remove('wnm','wunm','wubs');WL.by=null;if(o.full){g.lw=0;return true;}
  const cs=Math.max(1,RG.slots(R)),os=Math.max(RG.os(R),R.or.length),ts=Math.max(RG.ts(R),R.tl.length);if(!g.nar&&wuColN(g,cs,os,ts))return true;let cl=g.W>=640?5:4;while(6+18+32*Math.ceil(cs/cl)+3*52>g.H-4&&cl<6)cl++;const cp=g.nar&&cl>4?29:32,lw=g.lw=8+cp*cl,x=LFT?g.W-g.sf-lw:g.sf,sv=(e,k,v)=>e.style.setProperty(k,v);g.x0=g.sf+lw+7;g.cl=cl;
  Object.assign(WL,{W:g.W,H:g.H,sf:g.sf,cw:lw,X:x,E0:g.sf+lw,XR:LFT?g.sf:g.W-g.sf-lw});sv(document.documentElement,'--wx0',wuPx(x));sv(document.documentElement,'--wcw',wuPx(lw));
  let y=6;const rows=Math.ceil(cs/cl),ch=18+32*rows,sq=y+ch+4+156>g.H,dh=sq?47:48,dg=sq?1:4,/* no room: the boxes stand close */hs=$('#hd .t'),hy=(sq?3:y)+17,op=n=>Math.min(32,(lw-8-28)/Math.max(1,n-1));if(sq)y=3;wdPb(E.wdC,x,y,lw,ch,{hd:13});Object.assign(hs.style,{left:wuPx(x+4),top:wuPx(hy),width:wuPx(lw-6)});sv(hs,'--cp',wuPx(cp));sv(hs,'--cl',cl);y+=ch+(sq?2:4);
  wdPb(E.wdO,x,y,lw,dh,{hd:13});sv(hs,'--ox',WU+'px');sv(hs,'--oy',wuPx(y+18-hy));sv(A,'--op',wuPx(op(os)));y+=dh+dg;
  const k=wuToB();wdPb(k,x,y,lw,dh,{hd:13});sv(k,'--bp',wuPx(op(ts)));wuToH(k,ts);y+=dh+dg;
- wdPb(E.wdB,x,y,lw,dh,{hd:13});sv(E.wdB,'--bp',wuPx(op(BAGN)));g.cy=y+dh+dg;G.wdK={};return true;}
+ /* the Buy board under the bag (v1.220.2: a build too full for names had none, the user's Pixel). No room: the bag is its small button with Buy beside it. No room for that either: Buy is in the opened item (wuShP) */
+ const sp=wuBySp(g),rm=g.H-4-(y+dh+6);if(sp&&rm<34&&y+34<=g.H-2){A.classList.add('wubs');wuBgB(x,y,62,1);WL.by={x:x+66,y,w:lw-66,h:34,sp:1};g.cy=y+38;G.wdK={};return true;}
+ if(sp&&rm>=34)WL.by={x,y:y+dh+6,w:lw,h:Math.min(74,rm)};wdPb(E.wdB,x,y,lw,dh,{hd:13});sv(E.wdB,'--bp',wuPx(op(BAGN)));g.cy=y+dh+dg;G.wdK={};return true;}
+const wuBySp=g=>G.wuO.c==='wush'&&SHP&&g.H>=WPH&&g.W>=540;
+/* the bag as one button: its picture and count, and its name if it is wide */
+function wuBgB(x,y,w,hf){let b=$('#wdBg');if(!b){b=document.createElement('button');b.id='wdBg';WDE.wd.appendChild(b);b.addEventListener('click',()=>{if(!RUN||G.state!=='rogue')return;if(G.tipSkip){G.tipSkip=0;return;}snd('ui');wuBag(b);});}const n=Math.min(BAGN,RG.bagN(RUN));wdBb(b,x,y,w,34,wuRg('#5b3f8c'));b.innerHTML=ic('bag'+n)+(hf?'':'<b>Bag</b>')+`<em>${n} / ${BAGN}</em>`;b.setAttribute('aria-label',`Bag, ${n} of ${BAGN}`);}
 /* v1.217 (the user's drawing, 25 Dec: a bought item lost its name): the same boxes with a name under every tile, four across, and the bag as one button at the foot (wuBag). False when the screen is too low for it: then the boxes stay as they were, with no names */
 function wuColN(g,cs,os,ts){const A=$('#app'),R=RUN,E=WDE,rows=Math.ceil(cs/4),rh=45,cp=41,lw=8+cp*4,ch=18+rh*rows,dh=18+rh,y0=4;if(y0+ch+2*(dh+4)+4+34>g.H-4||os>4||ts>4)return false;
  g.lw=lw;const x=LFT?g.W-g.sf-lw:g.sf,sv=(e,k,v)=>e.style.setProperty(k,v),hs=$('#hd .t'),hy=y0+17;g.x0=g.sf+lw+7;g.cl=4;A.classList.add('wunm');
@@ -58,8 +63,7 @@ function wuColN(g,cs,os,ts){const A=$('#app'),R=RUN,E=WDE,rows=Math.ceil(cs/4),r
  let y=y0;wdPb(E.wdC,x,y,lw,ch,{hd:13});Object.assign(hs.style,{left:wuPx(x+4),top:wuPx(hy),width:wuPx(lw-6)});sv(hs,'--cp',wuPx(cp));sv(hs,'--cl',4);y+=ch+4;
  wdPb(E.wdO,x,y,lw,dh,{hd:13});sv(hs,'--ox','0px');sv(hs,'--oy',wuPx(y+17-hy));sv(A,'--op',wuPx(cp));y+=dh+4;
  const k=wuToB();wdPb(k,x,y,lw,dh,{hd:13});sv(k,'--bp',wuPx(cp));wuToH(k,ts);y+=dh+4;
- let b=$('#wdBg');if(!b){b=document.createElement('button');b.id='wdBg';E.wd.appendChild(b);b.addEventListener('click',()=>{if(!RUN||G.state!=='rogue')return;if(G.tipSkip){G.tipSkip=0;return;}snd('ui');wuBag(b);});}
- const n=Math.min(BAGN,RG.bagN(R)),sp=G.wuO.c==='wush'&&SHP&&g.H>=WPH,rm=g.H-4-(y+40),hf=sp&&rm<34,bl=hf?62:lw;WL.by=!sp?null:hf?{x:x+bl+4,y,w:lw-bl-4,h:34,sp:1}:{x,y:y+40,w:lw,h:Math.min(74,rm)};wdBb(b,x,y,bl,34,wuRg('#5b3f8c'));b.innerHTML=ic('bag'+n)+(hf?'':'<b>Bag</b>')+`<em>${n} / ${BAGN}</em>`;b.setAttribute('aria-label',`Bag, ${n} of ${BAGN}`);g.cy=y+38;G.wdK={};return true;}
+ const sp=wuBySp(g),rm=g.H-4-(y+40),hf=sp&&rm<34,bl=hf?62:lw;WL.by=!sp?null:hf?{x:x+bl+4,y,w:lw-bl-4,h:34,sp:1}:{x,y:y+40,w:lw,h:Math.min(74,rm)};wuBgB(x,y,bl,hf);g.cy=y+38;G.wdK={};return true;}
 const wuToB=()=>{let k=$('#wdK');if(!k){k=document.createElement('div');k.className='wpn';k.id='wdK';k.innerHTML='<b>Tools</b><em></em><span></span>';WDE.wd.appendChild(k);k.addEventListener('click',e=>{const b=e.target.closest('[data-tl]');if(!b||!RUN||G.state!=='rogue')return;if(G.tipSkip){G.tipSkip=0;return;}snd('ui');tipOpen(b,'tl',+b.dataset.tl);});}return k;};
 const wuToH=(k,ts)=>{const R=RUN;k.children[1].textContent=R.tl.length+' / '+RG.ts(R);k.lastChild.innerHTML=Array.from({length:ts},(_,i)=>{const t=R.tl[i],l=`style="left:calc(var(--bp)*${i})"`;return t?`<button class="wt tl${TL[t.id].fu?' r3':''}${edc(t)}" data-tl="${i}" ${l} aria-label="${TL[t.id].n}">${ic(icn(t.id))}</button>`:`<i class="wt e" ${l}></i>`;}).join('');};
 /* the bag, opened from its button: what is in it and what each does */
