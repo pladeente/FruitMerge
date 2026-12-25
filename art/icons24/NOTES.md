@@ -2,7 +2,7 @@
 
 Art only (the user, 25 Dec 2026). Nothing in the game loads this folder. **The rules are `docs/icon-style.md`, and nothing else.** Order: `docs/icon-list.md`.
 
-**State: batch 1 approved by the user on 25 Dec, with one change (the Phoenix's tail, done). The 22 bag items are drawn and waiting for the user's yes. Nothing after them is started.**
+**State: batch 1 and the bag items are approved (25 Dec). Five bag icons and the Phoenix's tail tips were redrawn at the user's ask the same day (`audit-bag-redraw.png`). The other icons come after the Scalper, the bag, the end screens and the crate cracks.**
 
 A second try gave the objects faces. The user rejected it on 25 Dec. Nothing from it is kept.
 
@@ -23,7 +23,7 @@ Unchanged from the first try, cell for cell: `honey`, `chain`, `magpie`, `kintsu
 - `shears` steel shanks run from the brass pin into both handles, so metal meets handle with no dark line between.
 - `cbomb` a round dark red bomb with an iron neck. The green stem is still the fuse.
 - `sauce` new object: a sauce bottle, green cap, cream label with a chilli. The old grid was a chilli on its own.
-- `phoenix` same bird and pose: gold wings, crimson body, orange tail and crest. Wings and tail now join the body without a dark line. The user's change (25 Dec): the three tail feathers are wider, orange with a rounded crimson tip. Gold, blue and purple tips were tried: gold ran into the wings, the other two left the fire colours.
+- `phoenix` same bird and pose: gold wings, crimson body, orange tail and crest. Wings and tail now join the body without a dark line. The user's change (25 Dec): the three tail feathers are wider, orange with a crimson tip, pointed like a flame (first rounded, changed by the user). Gold, blue and purple tips were tried: gold ran into the wings, the other two left the fire colours.
 
 ## The bag items (22)
 
@@ -31,13 +31,13 @@ Rarity is not drawn. The nine counters (`us_salt` to `us_rcpt`) are a set of use
 
 | Id | Name | Object |
 |---|---|---|
-| `us_pick` | Picker's Choice | gold arrow going into an open crate. The three gems of the old icon are gone * |
-| `us_rst` | Early Restock | the old three crates (purple, blue, green), now on a red hand trolley * |
+| `us_pick` | Picker's Choice | three small crates in a row, the middle one gold and lifted out (the user) |
+| `us_rst` | Early Restock | three square crates in a stack, slats and corner posts (the user) |
 | `us_void` | Voided Voucher | the old cream ticket and red cross, both ends torn |
 | `us_skv` | Skip Voucher | the old teal ticket and two white chevrons |
 | `us_salt` | Salt | glass shaker, half used, a dent in the lid |
 | `us_rust` | Rust | steel bolt, rusted from the thread up * |
-| `us_spray` | Bug Spray | green can, a beetle on the label, label corner peeled |
+| `us_spray` | Bug Spray | green can, a red beetle with a black head and a wing line on the label (the user) |
 | `us_snip` | Secateurs | green handles, brass pin, rust specks on the blades |
 | `us_torch` | Torch | blue torch, the grip mended with tape |
 | `us_turp` | Turpentine | steel tin, a pine on the label, a dribble of purple paint * |
@@ -45,14 +45,14 @@ Rarity is not drawn. The nine counters (`us_salt` to `us_rcpt`) are a set of use
 | `us_ears` | Earplugs | two orange plugs on a blue cord |
 | `us_rcpt` | Receipt | long till roll, torn at the end, bars for print |
 | `us_clear` | Clearance Sticker | red starburst, white arrow down, corner peeling * |
-| `us_glue` | Superglue | metal tube, yellow label, red nozzle |
+| `us_glue` | Superglue | metal tube on the diagonal: crimped flat end, thin white nozzle, a drop of glue (the user) |
 | `us_copy` | Carbon Copy | blue carbon sheet over a white page |
 | `us_dip` | Double Dip | a strawberry dipped in milk chocolate, then white * |
 | `us_slate` | Clean Slate | hanging slate, wiped, a piece of chalk on the ledge * |
 | `us_evict` | Eviction Notice | red-headed notice, held by a nail |
 | `us_iou` | IOU | yellow note, blue scribble, red pencil |
 | `tote` | Tote Bag | canvas bag with an orange printed on it * |
-| `scalp` | Unfair Scalper | a long coat held open, goods pinned to the purple lining * |
+| `scalp` | Unfair Scalper | a long coat with a collar and sleeves, one side held open to show the goods (the user) |
 
 ## Audit
 
@@ -75,6 +75,8 @@ The bag items, found and fixed on the way:
 - Clearance Sticker: the peeled corner was as pale as the arrow and the two ran together at 15 px. The peel is grey now.
 - Parts held on by outline alone, joined with a dark shade of the material: 11 of the 22.
 - Too many colours: Early Restock 18, Bug Spray 16, Turpentine 17, Unfair Scalper 21. All 14 or fewer now.
+
+The redraws, found and fixed on the way: crates with thin gaps read as ladders, now wide boards between lighter posts. The first upright glue tube read as a goblet, and its drop as a spoon, so the drop hangs free. The coat's open side was a square and read as a locker, now it hangs from the raised sleeve and slants in.
 
 Does not fully meet the guide, left as it is because the guide says to keep the icon:
 - Cherry Orchard: the right cherry's stem touches the leaf and the cherry only through the outline, so on a dark ground it floats.
