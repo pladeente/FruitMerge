@@ -114,6 +114,14 @@ One bold object with a thick dark outline, lit from the upper left in flat bands
 
 Kintsugi's gold seams are as fine as detail should ever get.
 
+**Then (25 Dec, `9419fa1`):** Duet's notes say the user approved all 12, with a new Phoenix tail, done. The 22 bag item icons are drawn. They pass the script checks and were looked at on the shop's own tiles at the user's phone size. Suggested redos, waiting on the user:
+
+- **Unfair Scalper:** no sleeves, so it reads as a vest or a pair of doors.
+- **Picker's Choice:** an arrow into a box is the download symbol on every phone.
+- **Superglue:** a red cone on a tube reads as a crayon.
+- **Early Restock:** three flat bars read as a stack of books, not crates.
+- **Bug Spray:** the beetle is a black blob with spikes at tile size.
+
 ## 11. Format
 
 - `art/icons24/icons24.js` on the art branch: `const PXD24={id:` then 24 rows of 24 letters in backticks. Same ids as `PXD` in `icons.js`. `.` is see-through.
