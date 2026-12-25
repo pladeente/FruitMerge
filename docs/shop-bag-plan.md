@@ -47,9 +47,9 @@ To confirm with the user:
 
 Build notes: what he holds is new run data, so a save version bump and a migration (`RV`, `RG.saved`). Roll him through `RG.at` so seeded runs match.
 
-## 3. New bag items (agreed by the user, 25 Dec: "those sound fine, I'll make more later on"; nothing drawn or built, award ideas not discussed yet)
+## 3. New bag items (agreed by the user, 25 Dec: "those sound fine, I'll make more later on"; built in v1.222, awards agreed the same day; the icons are Duet's, the scenes below are still to draw)
 
-**Counters.** All Rare, 5 coins, hold 1. Used from the boss's card before the jar: its rule does nothing until phase 2, which plays as normal. Never on a final boss. Two or three bosses each, so one is not dead weight. Only offered while one of its bosses is ahead at this depth, at about 1 shop in 10, and each counter only once a run: skipped, it does not come back (the user, 25 Dec). Unlock: beat its bosses 3 times in all.
+**Counters.** All Rare, 5 coins, hold 1. Used from the boss's card before the jar: its rule does nothing until phase 2, which plays as normal. Never on a final boss. Two or three bosses each, so one is not dead weight. Only offered while one of its bosses is ahead at this depth, at about 1 shop in 10, and each counter only once a run: skipped, it does not come back (the user, 25 Dec). Unlock: beat its bosses 5 times in all, counted from v1.222 (the user, 25 Dec).
 
 | Item | Works on | Scene |
 |---|---|---|
@@ -75,7 +75,7 @@ Build notes: what he holds is new run data, so a save version bump and a migrati
 | Eviction Notice | Uncommon, 3, 1 | An item that can't be sold can be sold | the mark is torn off | Finish a run holding 3 items that can't be sold |
 | IOU | Common, 2, 2 | Buy one item you can't afford. The rest comes out of your next jar's pay | a scribbled note on the counter | Leave 3 shops in a row with 0 coins |
 
-**Upgrades.** Tote Bag (Uncommon, 6): the bag holds 1 more, and each usable can stack 1 higher (the user, 24 Dec). Unfair Scalper: Uncommon, 5 (agreed, the user, 25 Dec).
+**Upgrades.** Tote Bag (Uncommon, 6): the bag holds 1 more, and each usable can stack 1 higher (the user, 24 Dec). Unfair Scalper: Uncommon, 5 (agreed, the user, 25 Dec); award: meet the Scalper 3 times (agreed). It waits for him, so v1.222 leaves it out.
 
 **The Scalper's prices.** 10 to 20% on a 2 to 6 coin item always rounds to 1 coin. So Common +1, Uncommon +2, Rare +3 is the minimum (the user, 25 Dec), and he asks for more when the run is going well or he sees you have a lot of coins. Steps put to the user on 25 Dec, no objection yet: 1 more for every 15 coins you hold (3 at most), 1 more if the last boss was beaten with 8 or more drops left, never more than double the shop price.
 
