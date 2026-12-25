@@ -116,6 +116,8 @@ Kintsugi's gold seams are as fine as detail should ever get.
 
 **Then (25 Dec, `9419fa1`):** Duet's notes say the user approved all 12, with a new Phoenix tail, done. The 22 bag item icons are drawn. They pass the script checks and were looked at on the shop's own tiles at the user's phone size. Suggested redos, waiting on the user:
 
+**Those five are redrawn (`c3bd0db`). Two go again (25 Dec):** Unfair Scalper becomes the Scalper's own face, front on, with his coat collar (the user), drawn after his sprite is approved so they match. Early Restock is one tall stack of three crates, slats and corner posts kept, because it shares Picker's Choice's outline. What was wrong the first time:
+
 - **Unfair Scalper:** no sleeves, so it reads as a vest or a pair of doors.
 - **Picker's Choice:** an arrow into a box is the download symbol on every phone.
 - **Superglue:** a red cone on a tube reads as a crayon.

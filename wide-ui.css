@@ -265,3 +265,6 @@ html.rt .wur.sc,html.rt .wusc,html.rt .wuls,html.rt .tip.wuc,html.rt .msg.stall{
 .wus .nsb.wuns{left:calc(var(--u)*-5);bottom:calc(var(--u)*-5);width:calc(var(--u)*17.333);height:calc(var(--u)*17.333);pointer-events:auto;cursor:pointer}.wus .w3>.nsb.wuns{width:calc(var(--u)*21.667);height:calc(var(--u)*21.667)}.wuns::after{content:'';position:absolute;inset:calc(var(--u)*-6)}
 .tip.wuc .nsc,.tip.wuc:not(.nso) p.nsp{display:none}.tip.wuc .nsb{cursor:pointer;pointer-events:auto}.tip.wuc .nsb::after{content:'';position:absolute;inset:-9px}
 #app.wu.wunm #hd .slot>.nsb{bottom:1px;left:-6px}
+/* v1.220.3 the picked slate: it lifts off the wall. No pop out over it (sfPop) */
+.sfsl{position:absolute;inset:0;pointer-events:none;z-index:2;animation:sfsl .14s steps(3) backwards}@keyframes sfsl{from{transform:translateY(calc(var(--u)*3))}}.rmo .sfsl{animation:none}
+.sfcm{color:#c9b8a4}.wub.sfx{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);z-index:3}.wub.sfx .px{width:calc(var(--u)*12);height:calc(var(--u)*12);margin:0}.wub.sfx::after{content:'';position:absolute;inset:calc(var(--u)*-6) 0 0}
