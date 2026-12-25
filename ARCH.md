@@ -166,6 +166,13 @@ Measure with the CPU slowed 4 times from page load, first and second open: the f
 
 Headless Chromium draws the canvas on the processor, so a fault of a phone's graphics chip does not show there: Bleak Night's 1 fps and missing grey (the user's Pixel) passed every test. To draw as a phone does, with the chip emulated: `chromium.launch({executablePath:'/opt/pw-browsers/chromium',headless:false,args:['--headless=new','--no-sandbox','--use-gl=angle','--use-angle=vulkan','--use-vulkan=swiftshader','--enable-features=Vulkan,DefaultANGLEVulkan','--enable-gpu-rasterization','--ignore-gpu-blocklist','--enable-unsafe-swiftshader']})`. Time a frame up to its finished pixels: draw `cv` into a 1x1 canvas and `getImageData` it. A plain jar is about 115 ms a frame, so compare, never read it as fps. The non-separable blends (`saturation`, `color`, `hue`, `luminosity`) are the danger, above all as many small fills.
 
+## The shop held sideways (v1.217, `wide-ui.js`)
+
+- `wuShopD` has two layouts. With at least 540 x 300 cells (`wuCv`) it is cards: `wuShC` draws three shelves (Charms; Orchard, Tools, Upgrades; Seeds, Specials), `wuShF` fits each card's text (9 cells down to 8, then dots; about 3 cards in 100 are cut), `wuShP` opens the tapped item beside its card (`G.wuSel`, closed by a tap beside it, a purchase or a reroll). Smaller screens and Large UI size keep the shelves with the plate.
+- Dragging (`wuDg`): `pointerdown` on a `.wsi`, the finger is matched to boxes by their places, never by `elementFromPoint`, so it works on a turned page. Dropped anywhere on the build it presses the item's own button; with full slots it opens the swap (`G.wuSw`, `wuSwP`), which never sells without its button. `.wush .wsi` needs `touch-action:none`.
+- The build column has names when it fits (`wuColN`, class `wunm`, names by CSS from `aria-label`) and the bag as one button (`#wdBg`, `wuBag`). `#wdG` is taken: it is a jar part in `wide.js`.
+- In the tutorial an item is always open, because its steps point at Buy.
+
 ## UI size and opacity (v1.206)
 
 `UIS` (.85, 1, 1.2; store key `uis`) and `UIO` (1 to .2; store key `uio`) in `draw.js` after `TZ`; `uiSet()` puts `--us`, `--uo` and the classes `uis`, `uof` on the root (no class at Normal and 100%, so nothing changes there). Upright, `style.css` scales the charm row and the bars under the jar, `fit()` gives the jar what is left, and the opacity is the shade behind the charm row. Sideways, `wdSz` picks the cell size (a quarter smaller or bigger, half steps down until both columns fit what the run holds, else Normal and `G.uiN`), `wdPb` fades each panel's backing, `wide.css` the buttons' and gives the words a dark edge. The score and Next panels drawn on the canvas upright do not scale.

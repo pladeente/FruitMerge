@@ -1,6 +1,6 @@
 # Shop redesign, bag items and the Scalper (the user, 25 Dec 2026)
 
-Nothing here is built. Order: the shop first, then the bag, before the other unlockables. **Read this whole file before starting either.** "To confirm" lines are Claude's reading or suggestion, not the user's decision.
+Part 1 is built (v1.217, not yet judged by the user), part 2 is not. Order: the shop first, then the bag, before the other unlockables. **Read this whole file before starting either.** "To confirm" lines are Claude's reading or suggestion, not the user's decision.
 
 ## 1. The shop, held sideways (the user's pen drawing, "Shop draft notes, 25/12/26, Landscape")
 
@@ -15,13 +15,11 @@ What the drawing says, word for word where it matters:
 
 Now (v1.216.1, `wuShop` in `wide-ui.js`): the left column shows bare tiles with no names, and the Bag as a fourth box with 3 slots. The description panel (`.wupl` kind) takes the full width under the shelves, about a quarter of the height. Icons are 12x12 cells, not 16x16.
 
-To confirm with the user:
-- "The box that is too big" is read as the description panel along the bottom. It goes, the pop-up card takes its place, and the shelves get its height.
-- "Names disappear" is read as bought items losing their name in the left column. Suggested: a name under every tile, held ones too, in the room the Bag box frees.
-- Icons: names, bigger tiles, tap and drag first. Redrawing every item icon larger is a job of its own: judge it after playing the new shop.
-- Dragging onto a held item, or with full slots: a swap, and nothing is sold until a button names both items (that rule is from v1.214).
-- The fusions tags show only fusions already made (standing rule: recipes are never shown in advance).
-- Upright keeps its layout.
+Answered by the user (25 Dec):
+- The box that is too big is the description panel. A pop-up alone is not enough: "then you can't glance at the items and know what's in store and their usage which makes it annoying for first time players". So each item's effect is printed on its own shelf card, under its name, and the pop-up is for the full text and buying.
+- Dragging onto a held item, or with full slots: "a swap is fine with a confirmation screen unless you try swapping it for an item you can't sell".
+
+Claude's calls, not yet judged by the user: names under held items too; the fusions tag shows only fusions already made (standing rule); upright keeps its layout; redrawing every icon larger waits until the new shop has been played.
 
 Watch for: a drag has to work on a page turned by Screen direction (`ARCH.md` "Screen direction": the browser reads the finger off the glass, so test with real touch drags), and must not start when the finger only taps. Every price through the `RG` helpers. `tutorial.js` points at the shop. Do not change what is offered.
 
@@ -38,8 +36,11 @@ The user's asks:
 
 Steps: agree the list of new items (name, what it does, rarity, price, award) with the user; then Duet draws (drawing and animation only, never code); then build here. Fold in the boss counter usables from "To do next" 5 (Salt, Rust, the bigger bag upgrade).
 
+Answered by the user (25 Dec):
+- The Scalper charges full price plus 10 to 20% by the usable's rarity, "because he's a scalper". Prices are 2 to 5 coins, so 10 to 20% has to round up to at least 1 coin more than the shop, or it shows as nothing.
+- Counters for the bosses are Rare. A discount voucher: use it on one item to get it for 20% of the full price.
+
 To confirm with the user:
-- Buy-back price: the full shop price, so selling and buying back costs half and can not make coins.
 - He holds only what was sold to him this run. A destroyed item is gone.
 - He turns up only once something has been sold to him. At 1 in 12, over 12 shops left in a run, that is a 65% chance of meeting him at least once.
 - Half price rounds down: 2 coins gives 1, 3 gives 1, 4 gives 2.
