@@ -2,8 +2,8 @@
 import json,sys,os
 S=os.environ.get('ICON_OUT','/tmp/icons')+'/';H=os.path.dirname(os.path.abspath(__file__))+'/'
 L=json.load(open(S+'list.json'))['I'];J=json.load(open(H+'page/icons.json'));by={r['id']:r for r in J}
-# locked: what the user marked good (at the round shown) or drew. Never replaced, whatever a batch holds
-M=json.load(open(H+'saved/marks.json'));E=json.load(open(H+'saved/edits.json'));LOCK={k for k,r in by.items() if k in E and E[k]['g'] or M.get(k,{}).get('v')=='ok' and M[k]['rv']>=r.get('rv',1)}
+# locked: the 232 originals from the design branch with the user's fixes (charms c, bag items b, first set f: "I want the originals from the other branch back", 25 Dec), and what the user marked good (at the round shown) or drew. Never replaced, whatever a batch holds
+M=json.load(open(H+'saved/marks.json'));E=json.load(open(H+'saved/edits.json'));LOCK={k for k,r in by.items() if r['s'] in 'cbf' or k in E and E[k]['g'] or M.get(k,{}).get('v')=='ok' and M[k]['rv']>=r.get('rv',1)}
 # the user's own drawings win over ours
 for k,v in json.load(open(H+'saved/edits.json')).items():
     if v['g'] and k in by:by[k]['g']=v['g']
