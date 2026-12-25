@@ -49,7 +49,7 @@ Build notes: what he holds is new run data, so a save version bump and a migrati
 
 ## 3. New bag items (agreed by the user, 25 Dec: "those sound fine, I'll make more later on"; built in v1.222, awards agreed the same day; the icons are Duet's, the scenes below are still to draw)
 
-**Counters.** All Rare, 5 coins, hold 1. Used from the bag inside the boss's jar: he is stunned and grey for 5 drops (v1.222.1, the user: until phase 2 was far too strong). Never on a final boss. Two or three bosses each, so one is not dead weight. Only offered while one of its bosses is ahead at this depth, at about 1 shop in 10, and each counter only once a run: skipped, it does not come back (the user, 25 Dec). Unlock: beat its bosses 5 times in all, counted from v1.222 (the user, 25 Dec).
+**Counters.** All Rare, 5 coins, hold 1. Used from the bag inside the boss's jar: he is stunned and grey for 5 drops (v1.223.1, the user: until phase 2 was far too strong). Never on a final boss. Two or three bosses each, so one is not dead weight. Only offered while one of its bosses is ahead at this depth, at about 1 shop in 10, and each counter only once a run: skipped, it does not come back (the user, 25 Dec). Unlock: beat its bosses 5 times in all, counted from v1.222 (the user, 25 Dec).
 
 | Item | Works on | Scene |
 |---|---|---|
@@ -75,7 +75,7 @@ Build notes: what he holds is new run data, so a save version bump and a migrati
 | Eviction Notice | Uncommon, 3, 1 | An item that can't be sold can be sold | the mark is torn off | Finish a run holding 3 items that can't be sold |
 | IOU | Common, 2, 2 | Buy one item you can't afford. The rest comes out of your next jar's pay | a scribbled note on the counter | Leave 3 shops in a row with 0 coins |
 
-**Upgrades.** Tote Bag (Uncommon, 6): the bag holds 1 more, and each usable can stack 1 higher (the user, 24 Dec). Unfair Scalper: Uncommon, 5 (agreed, the user, 25 Dec); award: meet the Scalper 3 times (agreed). It waits for him, so v1.222 leaves it out.
+**Upgrades.** Tote Bag (Uncommon, 6): the bag holds 1 more, and each usable can stack 1 higher (the user, 24 Dec). Unfair Scalper: Uncommon, 5 (agreed, the user, 25 Dec); award: meet the Scalper 3 times (agreed). Built in v1.223 with him.
 
 **The Scalper's prices.** 10 to 20% on a 2 to 6 coin item always rounds to 1 coin. So Common +1, Uncommon +2, Rare +3 is the minimum (the user, 25 Dec), and he asks for more when the run is going well or he sees you have a lot of coins. Steps put to the user on 25 Dec, no objection yet: 1 more for every 15 coins you hold (3 at most), 1 more if the last boss was beaten with 8 or more drops left, never more than double the shop price.
 
@@ -86,6 +86,8 @@ On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wi
 **Order** (the user: icons first). 1: the 12 test icons, then stop for the user. 2: all the bag item icons. 3: the other icons, a batch at a time, in the order of `docs/icon-list.md`. 4: the Scalper. 5: the bag pop-up. 6: the end screens' background and the crate's cracks.
 
 **Bag item icons**, 24x24, ids: `us_pick`, `us_rst`, `us_void`, `us_skv` (redrawn), then `us_salt`, `us_rust`, `us_spray`, `us_snip` (Secateurs), `us_torch`, `us_turp`, `us_plug`, `us_ears`, `us_rcpt`, `us_clear` (Clearance Sticker), `us_glue`, `us_copy`, `us_dip`, `us_slate`, `us_evict`, `us_iou`, and the upgrades `tote` and `scalp` (Unfair Scalper: the Scalper's own face, the user, 25 Dec). What each is: part 3. The rarity is shown by the tile behind the icon, so it is not drawn into the icon. The 9 counters are a set: well-used objects, as if they had already been to one fight.
+
+**Drawn and built 25 Dec, v1.223:** `scalper.js`, rules in `RULES.md` "The Scalper". The drawing tools and notes are in git at `7f56208:art/scalper` (`git show 7f56208:art/scalper/NOTES.md`).
 
 **The Scalper, second version** (the user, 25 Dec, after seeing Duet's first: `art/scalper` at `d02bc96` on `claude/overripe-art-24-2wfkvg`). Still the red fox, the speech box, the name plate, the sizes and the map loops. What changes:
 - **Seedier.** "He's an invasive species known for stealing things (like chickens), you need to capture that personality. He's still charming, but mischievous and a little conniving." A thief who has just been in the henhouse.
@@ -121,7 +123,6 @@ On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wi
 ## 5. Wiring notes for the build
 
 - 24x24: `PXL` in `app.js` line 6 has 12 written in twice (canvas size and the letter loop). `fxIcon` and `orIc` (`fx.js`), `mIcon` (`maps.js`), the hourglass goods in `boss-reaper.js` and the menu pattern in `wide-ui.js` line 75 read `PXD` too: check each at both sizes, since kinds go in one at a time. Two palettes: `PXP24` must keep every `PXP` colour.
-- The Scalper: roll with `RG.at`, his stock is run data (a save version bump and a migration). "Left behind" needs a list of items seen and not taken.
 - "Use" from the bag: done in v1.221. A new bag item needs its rule in `bagNo` and its case in `btn` (`bag.js`).
 
 ## Part 6. The shop in pages (the user's drawing, 25 Dec; built as v1.219)
