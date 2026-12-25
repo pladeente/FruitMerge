@@ -54,6 +54,8 @@ Feedback (v1.187) uses the same database: Report bug / give feedback on the menu
 
 Daily runs, profiles and friends (v1.53) use the same database: `daily/<day>/<uid>` (one score per account per day, day = days since 1 Jan 1970 UTC), `pub/<uid>` (each player's public profile: username, title, three stats, best scores), `freq` (friend requests) and `frd` (friend lists, written in pairs when a request is accepted). Paste `database.rules.json` into the Rules tab again and publish, or none of them can be written. Old days' daily boards stay in the database; delete `daily/<day>` nodes in the console to tidy up.
 
+Challenges (v1.225) use the same database: `chal/<id>` (one challenge, readable only by its players) and `chin/<uid>` (each player's list). Paste `database.rules.json` into the Rules tab again and publish. Until then the Inbox says challenges are not switched on yet, and everything else works as before.
+
 The inbox and online status (v1.57) add `frs` (requests you sent, so the Inbox can show them) and three fields on `pub/<uid>`: `on` (last time the game was open, refreshed every minute), `m` (Rogue, Classic, Wild or menus) and `run` (the Rogue run in progress: jar, Ripeness, depth, score and items). Publish the rules again for them. Until then the game falls back to the v1.53 fields, sent requests do not show and nobody shows as online.
 
 ## Accounts (Firebase Authentication, email and password)

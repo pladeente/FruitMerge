@@ -429,7 +429,7 @@
             ".write": "auth != null && auth.uid === $u && newData.exists() && !data.child('w').exists() && root.child('chal').child($c).child('p').hasChild($u) && root.child('chal').child($c).child('t').val() > now - 604800000",
             ".validate": "newData.hasChildren(['t', 'd', 'a', 's'])",
             "t": {
-              ".validate": "newData.val() === now || newData.val() === data.val()"
+              ".validate": "newData.val() === (data.exists() ? data.val() : now)"
             },
             "f": {
               ".validate": "newData.val() === now"
