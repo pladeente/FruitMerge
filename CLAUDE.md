@@ -15,9 +15,9 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 - [x] 25 Dec, v1.223, on main: **the Scalper** built in, with Unfair Scalper (`scalper.js`, rules in `RULES.md` "The Scalper"). The user will add lines and poses later (how: top of the file). The user loves the hen: keep her in everything.
 - [ ] **B. Every icon at 24x24, all of them built in** (the user, 25 Dec). Rules `docs/icon-style.md`, order `docs/icon-list.md`. Icons go in a whole kind at a time, into `icons24.js`.
-  - [x] 25 Dec, v1.224, on the dev branch: **every charm** (204) and the audit page's pixel editor ("Edit this yourself", for the user's Tab S6 Lite)
+  - [x] 25 Dec, v1.224, on main: **every charm** (204) and the audit page's pixel editor ("Edit this yourself", for the user's Tab S6 Lite)
   - [ ] **Start each window here:** read the user's marks and own drawings from the page "Overripe icon audit" (https://claude.ai/artifact/Rf6iror3dx7u5X7m7H3hLF) as `tools/icons/README.md` says: put the drawings in, redraw the faults. Ten redrawn charms wait there for a second look (`docs/icon-style.md` part 13)
-  - [ ] Orchard items (75), then tools 33, upgrades 47, fusions 76, bosses and curses 52, crates and the rest 61. Each kind goes on the audit page too
+  - [ ] **Next window (the user, 25 Dec): draw the rest, in batches**, each put on the audit page as it is done, where the user checks it and fixes what they want with the S Pen. A kind goes into the game once they have been through it. Order: Orchard items (75), then tools 33, upgrades 47, fusions 76, bosses and curses 52, crates and the rest 61.
   - [ ] Then the bag items' in-jar scenes (`docs/shop-bag-plan.md` part 3), then the skins' awards (3)
 - [ ] **S. Social, the first part** (the user, 25 Dec: moved up to right after the icons). Details in `DESIGN.md` "Social, the plan of 25 Dec", steps 1 to 4:
   - [ ] Profile and Inbox one tap from the main screen
@@ -45,7 +45,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/determined-ritchie-c0s34s` (v1.224, not on main yet: waiting on the user's word). Main is at v1.223 (UI size Large is out for now, the user). For the user to judge: v1.190 to v1.224. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/determined-ritchie-c0s34s` (level with main). Main is at v1.224 (UI size Large is out for now, the user). For the user to judge: v1.190 to v1.224. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
