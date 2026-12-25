@@ -185,3 +185,13 @@ They were made from ovals and boxes with automatic shading, looked at only on a 
 - The first six redraws: Ripen, Lead Weight and Mint Condition "fine". Swap stays as it was. Sleight of Hand stays as it was, the ball further under the cup. Shatter was not understood at all.
 - Do not throw out an idea when only the drawing was unclear.
 
+### Shading, measured on the 232 (the user, 25 Dec: "look at the shading on that previous 230")
+
+- **One main colour covers about half of a surface** (56% on average), always the strong one of the ramp: `r`, `y`, `o`, `g`. Never the pale one: an orange is `o`, not `O`.
+- **The light is a narrow cap against the upper left outline**, about 15%. A big pale patch in the middle looks washed out.
+- **A dark crescent at the lower right, about a quarter, with the deepest shade against the outline**, under 10%.
+- **The glint is 1 to 4 white cells** inside the light, on shiny things only (fruit, glass, metal). Wood, soil, cloth and paper have none.
+- Boxes and cylinders: a thin light strip at the left edge, the main colour, one or two dark strips at the right. No light stripe in the middle.
+- White things are mostly their lightest shade, the shade only along the lower right.
+- `_sh()` in `tools/icons/draw/kit.py` shades to these shares on any shape. `python3 shade.py <json>` prints a batch beside the 232.
+

@@ -47,12 +47,50 @@ def lay(m,shade,o=1,on=0):
                 if c=='.':G[q[1]][q[0]]='k'
                 elif o==1 and c!='k':G[q[1]][q[0]]=OC[0]
     if not on:M=m if o!=2 else M|m
+# how much of a surface each tone covers, dark to light, measured on the 232 the user passed (shade.py): one main colour, a narrow light cap against the outline, a dark crescent, the deepest at the lower right
+SHARE={1:[1],2:[.36,.64],3:[.3,.54,.16],4:[.09,.24,.52,.15],5:[.07,.2,.42,.2,.11]}
+def _tones(r):
+    """(letters, shares, glint colour)"""
+    if len(r)>3 and r.endswith('Sw') and r[0]!='L':return r,{4:[.1,.17,.28,.45],5:[.06,.12,.2,.27,.35]}[len(r)],''
+    if r in('nCcw','nEcw'):return r,[.08,.22,.42,.28],''
+    g='' if set(r)&set('nNKc') else 'w'
+    if len(r)>4 and r[-1]=='w':r=r[:-1]
+    if len(r)==5 and r[-1]=='i':r=r[:-1]
+    if r in('MoOa','MoO','MoOy'):r='fMoO'
+    if r=='LUuS':return r,[.1,.2,.33,.37],g
+    return r,SHARE[len(r)],g
+def _rank(m,val,r,sh):
+    """gives each cell its tone by its place in the order, so the shares hold on any shape"""
+    L=sorted(m,key=lambda q:val(q[0]+.5,q[1]+.5));n=len(L);T={};i=0;c=0
+    cut=[];acc=0
+    for q in sh:acc+=q;cut.append(acc*n)
+    for k,q in enumerate(L):
+        while i<len(r)-1 and k>=cut[i]-.001:i+=1
+        T[q]=r[i]
+    return T
 def _sh(s,r,m):
-    x0,y0,x1,y1=_box(m);w=x1-x0;h=y1-y0
-    if s=='o':return lambda x,y:band(r,_sph((x-(x0+x1)/2)/(w/2+.6),(y-(y0+y1)/2)/(h/2+.6)))
-    if s=='d':return lambda x,y:band(r,1-((x-x0)/w*.5+(y-y0)/h*.5)*1.05)
-    if s=='h':return lambda x,y:band(r,1-abs((x-x0)/w-.27)*1.35)
-    if s=='v':return lambda x,y:band(r,1-(y-y0)/h)
+    x0,y0,x1,y1=_box(m);w=max(1,x1-x0);h=max(1,y1-y0)
+    if s in('o','d','h','v') and len(r)>1:
+        r,sh,g=_tones(r);cx,cy=(x0+x1)/2,(y0+y1)/2;R=(w+h)/4+.6
+        if s=='o':val=lambda x,y:-.5*(x-cx)/(w/2+.6)-.58*(y-cy)/(h/2+.6)+.16*math.sqrt(max(0,1-((x-cx)/(w/2+.6))**2-((y-cy)/(h/2+.6))**2))
+        elif s=='d':val=lambda x,y:-(x-x0)/w-(y-y0)/h
+        elif s=='h':val=lambda x,y:-(x-x0)
+        else:val=lambda x,y:-(y-y0)
+        if s in 'hv':   # whole columns or rows, no ragged edge
+            k0,k1=(x0,x1) if s=='h' else (y0,y1);C=[sum(sh[:i+1]) for i in range(len(sh))];N=k1-k0;L=[];
+            for k in range(N):
+                q=1-(k+.5)/N;i=0
+                while i<len(r)-1 and q>C[i]:i+=1
+                L.append(r[i])
+            if len(r)>2 and N>4 and r[-1] not in L:L[0]=r[-1]
+            T={(x,y):L[(x-x0) if s=='h' else (y-y0)] for x,y in m}
+        else:T=_rank(m,val,r,sh)
+        if s=='o' and g and len(m)>=26 and len(r)>2:
+            gx,gy=int(cx-.42*w*.62),int(cy-.46*h*.62)
+            for a,b in(((0,0),) if len(m)<34 else ((0,0),(1,0),(0,1)) if len(m)<130 else ((1,0),(0,1),(1,1),(0,2))):
+                q=(gx+a,gy+b)
+                if q in T:T[q]=g
+        return lambda x,y:T.get((int(x),int(y)),r[0])
     if s=='b':
         def f(x,y):
             a,b=int(x),int(y);n=len(r)

@@ -25,7 +25,7 @@ Set `ICON_OUT` to a folder in the scratchpad: sheets and json go there, never in
 ## Draw and send icons
 
 1. `node tools/icons/list.js $ICON_OUT/list.json`, then `python3 tools/icons/draw/old.py 7` for a sheet of a batch's old icons.
-2. Write a file in `draw/` (`b5.py` is a good example): `I('id')`, then its parts from back to front. In that folder, `python3 run.py b5 sheet.png` closes outlines, checks size, centre and stray cells, and draws the sheet. `run.py b5 sheet.png id,id 9` draws only those, larger. **Look at every sheet** and fix until nothing is wrong.
+2. Write a file in `draw/` (`b5.py` is a good example): `I('id')`, then its parts from back to front. In that folder, `python3 run.py b5 sheet.png` closes outlines, checks size, centre and stray cells, and draws the sheet. `run.py b5 sheet.png id,id 9` draws only those, larger. **Look at every sheet** and fix until nothing is wrong. `clear()` in `kit.py` flags a messy icon, `python3 shade.py $ICON_OUT/done.json` compares the shading with the 232 the user passed. 12 to 24 icons a round, then wait for the user.
 3. `run.py` leaves `done.json` in `ICON_OUT`: copy it to a name, then `python3 tools/icons/add.py 5:t:<name>` (batch, set letter, json). Sets: `o` Orchard, `t` tools, `u` upgrades, `x` fusions, `e` bosses and curses, `r` crates and the rest, `c` charms, `b` bag, `f` first 12 (`SN` and `SP` in `index.html`).
 4. Publish `page/icons.json` alone (`publish_files` with the slug and live version): the user's marks and drawings stay. An icon that changed shows as "Drawn again, please check" beside the one before, with the user's old note.
 
