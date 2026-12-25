@@ -156,3 +156,21 @@ A new object, so say no to any:
 Doggy Bag (79) was fixed: its paw print, front on, had turned into a face. It is tilted now.
 
 Found and fixed: the first Orchardist was a tree with a tangled ladder, then a hat that read as a burger; Rapid Fire read as a kebab, then as maracas; Domino's pips read as writing; Nursery read as a basket; the drum's ropes were noise.
+
+### 121 to 144 (sheets 11 and 12, 25 Dec)
+A new object, so say no to any:
+- **Recycler:** a kerbside bin with a yellow lid. It has the arrows on its side.
+- **Floor Show:** a mirror ball.
+- **Pebble Polish:** three polished stones, stacked.
+- **Centre Stage:** a stage microphone, since Encore already has the stage.
+- **Tip Jar:** a jar of coins with a note in it. The old jar had a face.
+- **Compound Interest:** three stacks of coins, each taller. The old one was a rising line.
+- **Double or Nothing:** a casino chip.
+- **Lob:** a tennis racquet and ball.
+- **Trick Shot:** a basketball coming off the backboard.
+- **Ricochet:** a bouncy ball coming off a wall.
+- **Curveball:** a baseball with a bent trail.
+
+Passerby is the Russian Blue, sitting, with green eyes.
+
+Found and fixed: the mirror ball read as an egg, Tip Jar's coins as bricks, Supernova had blue lumps and then a square middle, the recycling arrows were scraps, the flag ran off the right edge, Curveball's trail read as a mug handle.
