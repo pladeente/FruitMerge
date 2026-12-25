@@ -1,0 +1,68 @@
+from kit import *
+from kit import _in,_sh
+# Bosses again, batch 1. Each from its picture in the jar
+def eyes(xl,xr,y,c='y',p='k',k=1):
+    """a pair of evil eyes, 4 wide, slanting down to the middle; k=1 with a line round them"""
+    if k:s(xl-1,y-1,'kk..../kkkkk./kkkkkk/kkkkkk/.kkkk.');s(xr-1,y-1,'....kk/.kkkkk/kkkkkk/kkkkkk/.kkkk.')
+    s(xl,y,f'{c}.../{c}{c}{c}./.{c}{p}{c}');s(xr,y,f'...{c}/.{c}{c}{c}/{c}{p}{c}.')
+def two(t,r,s_='d',o=1):
+    """a part and its mirror image"""
+    for g in(-1,1):p([(12+g*x,y) for x,y in pts(t)],r,s_,o)
+I('fog')
+p('12,1 17.6,4 20.4,10 20.6,15 23,19 23,22 20,21 18,23 15,21.4 12,23 9,21.4 6,23 4,21 1,22 1,19 3.4,15 3.6,10 6.4,4','LUuS','d')
+p('12,5.4 16.8,8.4 17.4,14 14.6,18.6 9.4,18.6 6.6,14 7.2,8.4','0','f');s(8,10,'b.....b/xbb.bbx/.xx.xx.')
+I('glut')
+for x,y in((3.6,18),(3,13),(4.8,8.2),(8.6,4.6),(13.4,3.6),(18,5),(21,8.6)):e(x,y,2.9,2.9,'HRr')
+for x,y in((0,10),(2,4),(6,0),(12,0),(19,1),(22,4)):s(x,y,'y/Y') if x else None
+e(14,15,8,7,'HRrh');l('9.4,10 8,6.6',1.2,'y');l('18.6,10 20,6.6',1.2,'y');s(7,11,'yyy...../yyyyyy../.yykkyy./..yyyyy.');s(15,11,'....yyy/.yyyyyy' if 0 else '.....yy/..yyyyy/yykkyy./yyyyy..') if 0 else None
+s(7,11,'kkk...../kyykkk../kyyyyykk/kkyykkyk/.kkyyyyk/...kkkkk');s(14,11,'.....kkk/..kkkyyk/kkyyyyyk/kykkyykk/kyyyykk./kkkkk...')
+p('10,18 18,18 17,21.4 11,21.4','0','f',0);p('8.6,17 11.4,18 11.4,22.6 8,20','Yya','h');p('19.4,17 16.6,18 16.6,22.6 20,20','Yya','h')
+I('sticky')
+p('9,16 15,16 17,18 17,22.8 7,22.8 7,18','usSw','h');b(9,18,6,4,'oO','h',0);s(11,19,'rr/rr')
+l('8,12.6 3.4,14 2,10.6',2.4,'MoO',c=1);l('16,12.6 20.6,11.4 22,7.6',2.4,'MoO',c=1)
+p('10,16 10,12 5.4,10 4,5 6.4,2 9.4,3 12,1 14.8,3 18,2 20,5 18.6,10 14,12 14,16','MoOa','d')
+eyes(7,13,4,'w');s(7,9,'kkkkkkkkkk/kwkwkwkwkk/.kwkwkwkk.')
+I('lock')    # the gremlin is inside, with the key
+l('7,12 7,6 9,2.8 12,2 15,2.8 17,6 17,12',3,'LUuS',c=1)
+b(3,10,18,13,'fYya','h');b(4,11,1,1,'n','f',0);s(19,11,'n');s(4,21,'n');s(19,21,'n')
+e(12,15,5.6,3,'0','f');p('10.6,17 13.4,17 14.4,21.4 9.6,21.4','0','f',0)
+s(8,13,'l..../lll../.lkl') ;s(13,13,'...l/.lll/lkl.');s(10,19,'wkkw')if 0 else None
+I('mirror')
+for x,y,c in((4.4,8.6,PNK),(19.6,8.6,BLU),(3.8,14,GOLD),(20.2,14,GRN)):e(x,y,3.6,3.5,c)
+e(12,14,7.4,8,'usSw');p('12,.8 17,8 7,8','Ttq','d');s(11,5,'yy');s(9,7,'y.y.yy')
+for x in(8,14):l([(x+.5,8.8),(x+.5,13.4)],1.8,'b',o=0);s(x,10,'k/k')
+p('6.6,16 17.4,16 15.6,20 12,21.4 8.4,20','Rr','v');s(8,17,'wwwwwwww');e(12,14.2,2,1.9,'HRrh')
+I('hour')
+b(3,1,18,3,'fYya','h');b(3,20,18,3,'fYya','h')
+p('5.6,4 18.4,4 18,9 13.4,12 18,15 18.4,20 5.6,20 6,15 10.6,12 6,9','x','f')
+p('6,4 18,4 17.6,8.8 12,12.4 6.4,8.8','fYya','d',0);p('12,15 17.6,19.9 6.4,19.9','fYya','d',0);b(12,12,1,4,'y','f',0)
+s(7,5,'k.../kkk./.krk');s(13,5,'...k/.kkk/krk.')
+b(3,4,2,16,'KNn','h');b(19,4,2,16,'KNn','h')
+I('swarm')
+two('2,9 7,6.4 11,8 11.4,12 5,13.6 1.6,12','bxw')
+for t in('8,15 3,14.6','8,18 3.4,20','9,20 7,22.6'):
+    for g in(-1,1):l([(12+g*(12-a),y) for a,y in pts(t)],1,'I',o=1)
+e(12,16.6,5,6,'0IDd');e(8.8,10.4,3.4,3.6,'HRrh');e(15.2,10.4,3.4,3.6,'HRrh');b(9,18,6,1,'D','f',0);b(9,20,6,1,'D','f',0)
+for x,y in((3,3),(18,2),(11,1)):s(x,y,'w.w/kkk')
+I('b_rot')
+for x,y,c in((6,5,RED),(17.6,5.4,PUR),(12,3.6,RED)):b(int(x)-1,int(y),3,5,'Cc','h');p([(x-4,y+1),(x-3,y-2.4),(x,y-3.4 if y>4 else .8),(x+3,y-2.4),(x+4,y+1)],c,'o');s(int(x)-1,int(y)-2,'w')
+p('3,9 8,7.6 16,7.6 21,9 22,15 20,21 16,22.8 8,22.8 4,21 2,15','jGgl','o')
+eyes(6,14,10,'y');b(5,16,14,5,'HR','v');s(5,16,'w.ww.ww.ww.w.w');s(6,20,'w.ww.w.ww.w')
+I('tax')
+l('12,6 12,1',1,'S');b(13,1,7,4,'zX','h');s(13,1,'wr/rw');s(17,3,'w')
+b(1,9,5,14,'LUu','h');b(18,9,5,14,'LUu','h');b(4,6,16,17,'LUuS','h')
+for y in(11,14,17,20):s(2,y,'yy');s(20,y,'yy')
+b(5,7,14,6,'0','f');s(6,8,'.y..yyy.yyy/y.y..y..y.y/yyy..y..y.y/y.y..y..yyy')
+s(6,14,'yy..../yyyy../.yyy..');s(12,14,'....yy/..yyyy/..yyy.');s(6,18,'kkkkkkkkkkkk/kSwSwSwSwSwk/.kkkkkkkkkk.')
+I('clock')
+two('6,10 10.8,8 11,12.6 9.4,15 6,18','fYya')
+p('3,1.4 8,3 16,3 21,1.4 19.6,6 19,10.6 16,13 8,13 5,10.6 4.4,6','KNne','d')
+for x in(8,16):e(x,7.6,3.2,3,'ya','d');b(x-1,7,2,2,'k','f',0)
+s(5,3,'kkk..../.kkkk../...kkk.');s(12,3,'....kkk/..kkkk./.kkk...');p('10.8,9 13.2,9 12,12.4','MoO','v')
+e(12,17.4,5.6,5.2,'fYya');e(12,17.4,3.6,3.4,'Ccw','d',0);s(12,15,'k/k/k/.r')
+I('b_gamble')
+b(2,7,18,16,'HRrh','h');p('2,7 4,1 19,1 21,7','LUuS','h');b(5,2,13,4,'0','f',0);s(6,2,'yyy.yyy.yyy/..y...y...y/.y...y...y./.y...y...y.')
+s(4,8,'kk....../wwkkk.../wyywwk../wykyww..' if 0 else 'k......./wkkk..../wwwwk.../wykw..../wwww....');s(11,8,'.......k/....kkkw/...kwwww/....wkyw/....wwww')
+b(3,14,16,7,'0','f');s(3,14,'wwkwwkwwkwwkwwkw/ww.ww.ww.ww.ww.w');s(3,19,'w.ww.ww.ww.ww.ww/wwkwwkwwkwwkwwkw');s(5,17,'rr...rr...rr')
+l('21,16 21,10',1.8,'uS');e(21,7.6,2,2.2,'HRrh')
+save('e1.json')

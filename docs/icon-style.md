@@ -202,3 +202,10 @@ They were made from ovals and boxes with automatic shading, looked at only on a 
 - **Real things carry their real detail.** A red pad in the middle of the plaster (Grafting Vine), the true hazard sign on the drum (Mutagen).
 - **No holes where parts meet**: the gap between pick and fruit was closed (Prospector).
 - Faults: a strawberry with a crooked shape, a flytrap seen from the side that nobody could read. Hothouse is on fire because the user thought it would be funny: that is the humour to aim for.
+
+### Round 2 marks and round 3 (25 Dec)
+
+- The user drew over seven tools: a plain anchor without the rope, straight fingers together on the glove, a real cut with the slice opening (Paring Knife), "FREE" in letters on the tub (Free Sample). **A word on the object is welcome when it is the name.**
+- Faults: Watering Can "Bad" (thin parts, loose bits), Fine Mesh "Looks really close to seive". Check a new icon against the others of its kind for the same outline.
+- Round 3 objects that are new, not yet judged: Fine Mesh a garden riddle, Lizard Thicket a chameleon, Marathon a worn trainer, The Mint a coin with mint on it, Keepsake a cherry locket, Seed Vault a safe outgrown by its seed, Sharpshooter a dart, Dive Bomb a bird as a bomb, Time Machine an alarm clock with rocket fins, Treasure Hunter a map, Cider Mill a windmill, Gold Digger a mole in a miner's hat, Hedge Fund hedges rising in steps, Fortune Teller a crystal ball, The Padlock a padlock with eyes in the keyhole, Ambrosia Ticket an amphora.
+- `add.py` never replaces an icon the user marked good or drew.
