@@ -204,3 +204,9 @@ Gobbler keeps its face, since it is the purple critter in the jar. Stage Fright 
 Found and fixed: Rabbit's Foot read as a sock, then a cork; the cracked hand mirror read as a magnifying glass; the Pressure Cooker's two puffs of steam read as the bells of an alarm clock; The Splice was a tangle; Tiki Bar was a second pineapple cup beside Tropical Punch; Family Tree and Hybrid Vigour III were too close at 15 px; Lights Out was too dim on the Cursed purple; Momentum's last two balls were one lump; Double Take ran off the top edge. All 198 were then looked at together for look-alikes.
 
 Three of the first 12 were fixed after their report: Bullseye's rings joined into a spiral (now one white ring round a red centre), Early Bird's beak and worm floated off the face, Lucky Clover's stem was cut off from the leaves. `charms-all.png` has all 198 in order.
+
+## Where this stands (25 Dec)
+- **Drawn, in `icons24.js` (232):** batch 1 (12), the bag items (22), batch 3, charms 1 to 198 (last id `hstone`). Charms are not yet approved by Dee.
+- **Next in `docs/icon-list.md`:** batch 4, Orchard items (75), from its first row. Then batches 5 to 9: tools 33, upgrades 47, fusions 76, bosses and curses 52, crates and the rest 61.
+- **Later:** `scalp` (Unfair Scalper) becomes the Scalper's own face, once Dee approves him.
+- **Not wired in:** no game file uses any of this yet.
