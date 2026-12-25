@@ -83,7 +83,7 @@ Build notes: what he holds is new run data, so a save version bump and a migrati
 
 On its own branch, started from `claude/beautiful-faraday-wuosa4`. Nothing is wired in there: the building is done in Claude Code. Files go in `art/icons24/`, `art/scalper/` and `art/bag/`, each with a `NOTES.md` (what each file is, sizes, frame counts, anchors, the written audit) and a preview sheet. Read `ART.md` "The look now", "Icons at 24x24", "Sprite checklist" and "Animation standard" in full first.
 
-**Order.** 1: the 12 test icons, then stop for the user. 2: the bag items. 3: the Scalper. 4: the bag. 5: the other icons, a batch at a time, in the order of `docs/icon-list.md`. (The user's first order was every icon first. The bag and the Scalper can move after batch 9 if they still want that.)
+**Order** (the user: icons first). 1: the 12 test icons, then stop for the user. 2: all the bag item icons. 3: the other icons, a batch at a time, in the order of `docs/icon-list.md`. 4: the Scalper. 5: the bag pop-up.
 
 **Bag item icons**, 24x24, ids: `us_pick`, `us_rst`, `us_void`, `us_skv` (redrawn), then `us_salt`, `us_rust`, `us_spray`, `us_snip` (Secateurs), `us_torch`, `us_turp`, `us_plug`, `us_ears`, `us_rcpt`, `us_clear` (Clearance Sticker), `us_glue`, `us_copy`, `us_dip`, `us_slate`, `us_evict`, `us_iou`, and the upgrades `tote` and `scalp` (Unfair Scalper). What each is: part 3. The rarity is shown by the tile behind the icon, so it is not drawn into the icon. The 9 counters are a set: well-used objects, as if they had already been to one fight.
 
