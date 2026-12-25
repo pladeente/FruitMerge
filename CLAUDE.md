@@ -38,7 +38,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/beautiful-faraday-wuosa4` and main are at v1.221 (UI size Large is out for now, the user). For the user to judge: v1.190 to v1.221. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/vigilant-dirac-5jbiuc` (task A, the Scalper's drawing). `claude/beautiful-faraday-wuosa4` is building the bag items (task B) in another window at the same time: do not touch its files. Main is at v1.221 (UI size Large is out for now, the user). For the user to judge: v1.190 to v1.221. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
