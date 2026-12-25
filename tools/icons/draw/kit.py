@@ -182,6 +182,13 @@ def trunk(x,y,w,y2=23,fl=2.5,ramp=BARK):p([(x-w/2,y),(x+w/2,y),(x+w/2+.3,y2-3),(
 def pot(x,y,w,h,ramp='FMoO'):
     p([(x-w*.4,y+2),(x+w*.4,y+2),(x+w*.3,y+h),(x-w*.3,y+h)],ramp,'h');b(round(x-w/2),y,w,2,ramp,'h')
 def bone(x,y):s(x,y,'.kk....kk./kcEk..kEEk/kEEEkkEEEek/.kEEEEEEek./kEEEkkEEeek/keek..keek/.kk....kk.')
+def ring(x,y,R,r,ramp,sq=1,s='o',o=1):
+    m=_in(lambda X,Y:r<=math.hypot(X-x,(Y-y)/sq)<=R);lay(m,_sh(s,ramp,m),o)
+def star(cx,cy,R,r,ramp,s='d',n=5,a0=-90,o=1):p([(cx+(R if i%2==0 else r)*math.cos(math.radians(a0+180/n*i)),cy+(R if i%2==0 else r)*math.sin(math.radians(a0+180/n*i))) for i in range(2*n)],ramp,s,o)
+def flame(x,y,w,h,ramp='RMoO',core='Oya'):
+    """a flame standing on (x,y)"""
+    q=lambda k:[(x+a*w*k,y-b_*h*k) for a,b_ in((-.3,0),(-.5,.28),(-.34,.55),(-.2,.42),(.05,1),(.3,.62),(.34,.5),(.5,.3),(.3,0))]
+    p(q(1),ramp,'d');p(q(.55),core,'v',0)
 # ---- checks and sheets
 def seal(ids=None):
     """closes every outline: colour on the grid's edge becomes line, see-through cells beside colour become line"""
