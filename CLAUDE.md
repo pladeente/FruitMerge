@@ -16,7 +16,11 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [x] 25 Dec, v1.222, on main: **16 bag items and Tote Bag**, each behind its award (`RULES.md` "Usables and the bag"). No in-jar scenes yet: they are drawn with task A's window or after it (`docs/shop-bag-plan.md` part 3 has each scene).
 - [x] 25 Dec, v1.223, on main: **the Scalper** built in, with Unfair Scalper (`scalper.js`, rules in `RULES.md` "The Scalper"). The user will add lines and poses later (how: top of the file). The user loves the hen: keep her in everything.
 - [ ] **B. Every icon at 24x24, all of them built in** (the user, 25 Dec: next, in its own window). Read `docs/icon-list.md` (order) and `docs/shop-bag-plan.md` part 5 (what still assumes 12x12). Art on `claude/overripe-art-24-2wfkvg` (never merge it whole): 198 charm icons and the rest. **First** read the user's marks on the private page "Overripe icon audit" (https://claude.ai/artifact/Rf6iror3dx7u5X7m7H3hLF, collection `marks`: `db_list`): put in what is not marked, redraw what is. Icons go in a whole kind at a time. After that: the bag items' in-jar scenes (`docs/shop-bag-plan.md` part 3), then the skins' awards (3).
-- [ ] **2. One last new boss** (the user, 24 Dec), in place of The Chef, who is shelved for now (his art stays in section 15 of `art/bosses/README.md`: do not build or delete it). Waiting on the user's idea. Agree the mechanics first, then Duet draws and animates, then build with `/boss`. It needs its own 12x12 icon and map.
+- [ ] **S. Social, the first part** (the user, 25 Dec: moved up to right after the icons). Details in `DESIGN.md` "Social, the plan of 25 Dec", steps 1 to 4:
+  - [ ] Profile and Inbox one tap from the main screen
+  - [ ] Challenges to friends (inbox and pop-up)
+  - [ ] The running log
+  - [ ] The winner screen
 - [ ] **2b. Music and sounds (the user is composing, 23 Dec):** a track for every boss, sounds for each boss's moves (only on a move, never at random; the v1.199 set is off), crates (one sound for each part and rarity) and new merge sounds and sound sets. The user works from a private page of clips and timings (Overripe music desk, https://claude.ai/artifact/KAdAWmCKcevXJMumnjS486). One song a boss, playing straight through phase 2 (the user, 23 Dec: no fades, and it can be an OST), named after the clip (`kraken`). Only The Maestro has a second file, his faster phase 2. When files arrive: a music player in the game, files loaded only when needed, a music volume in Options. Full songs that loop, not clips. Made so far: Bleak Night 2:46, The Weaver 3:02, The Maestro 2:11 plus a faster phase 2. The Maestro's tempo is fixed: 102 bpm, then 136 (`music/README.md` on the Duet branch; his player `MAEM` is in the game).
 - [ ] **3. The new unlockables (the user, 23 Dec; no longer waiting on balance, 25 Dec).** Drawn, not wired in, on `claude/overripe-art-pack` (never merge it whole). Each folder's notes have the ids, wiring steps and unlock ideas. The user picks the award for each first: list them, wait for the go. A look can also go in locked with no award through `SOON`.
   - [ ] Awards for the four skins already in the game: Fresh Cut, Sweet Tooth, Low Tide, Rogues' Gallery (`art/fruit-skins/NOTES.md`)
@@ -30,13 +34,15 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [ ] The mascot: tips at Ripeness 1 only, named Cocky (24 Dec). The red-tailed black cockatoo replaces the fruit fly (Dee, 23 Dec): ten sprites and wiring notes on `claude/project-thread-3kxrss` (`art/mascot/cockatoo/NOTES.md`), art only; the older plan is `art/mascot/fruit-fly-notes.md`
   - [ ] Dee's mechanic ideas (end of `art/bosses/README.md`): list first
 - [ ] **5. Items** ("Items after that" in "Now").
-- [ ] **6. Social, after all the content above (the user, 23 Dec):** challenge a friend, a weekly boss, gifts and curses, 26 emoji pop-ups and 5 social frames, both drawn (`art/social/NOTES.md` on the Duet branch) (`DESIGN.md` "Step 15, social").
+- [ ] **6. The rest of Social, after all the content above (the user, 23 Dec):** a weekly boss, gifts and curses, 26 emoji pop-ups and 5 social frames, both drawn (`art/social/NOTES.md` on the Duet branch) (`DESIGN.md` "Step 15, social").
+  - [ ] The live race with emojis, and daily scores against friends (steps 5 and 6 of the plan of 25 Dec)
+  - [ ] Low priority: push notifications (only two people play for now). Dropped: watching a friend's game afterwards
 - [ ] **7. PC and Steam:** on the shelf, no rush (the user, 23 Dec). Plan: `docs/pc-steam-plan.md`.
 - [ ] **1. Balance, on hold (the user, 25 Dec: too much of it lately; skip it until they bring it up).** What is left: whole runs old against new with the three bots (`skill` in `tools/bot/README.md`) on the same seeds, then a full seeded sweep, overnight. Drumroll (Uncommon) won 42% alone but 13% at +0.15: measure it on more runs before a nerf.
 
 ## Now
 
-- **Branch:** `claude/vigilant-dirac-5jbiuc` (level with main). Main is at v1.223 (UI size Large is out for now, the user). For the user to judge: v1.190 to v1.223. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/determined-ritchie-c0s34s` (main plus the social plan of 25 Dec, notes only). Main is at v1.223 (UI size Large is out for now, the user). For the user to judge: v1.190 to v1.223. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
@@ -45,7 +51,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - **To judge** (all merged; the user plays everything after the queue, do not wait): v1.144.6 onwards, latest v1.173.1 balance, v1.178 pets, v1.179 usables, v1.181 Chameleon, v1.182 boss memory, v1.183 award tracker, v1.183.5 pop-ups at 3/4, v1.184 Pruner, v1.185 crates, v1.186 pixel frames, v1.186.1 to .3 crate show. Details: `HISTORY.md` "Now entries moved 22 Dec" and the topic files.
 - **Balance:** on hold. When it comes back, its own window (`BALANCE.md` "Still to measure", bot in `tools/bot`). The pet share of shop offers stays (the user, 15 Dec).
 - **Run reports:** the user may paste an `OVR1:` code (account Dee): decode as `ARCH.md` "Run report" says and analyse it for balance.
-- **Do not:** turn the boss layer cache back on (`FXLC=0`); change how items are offered (crates, shop, steering) without being asked.
+- **Do not:** turn the boss layer cache back on (`FXLC=0`); change how items are offered (crates, shop, steering) without being asked; build or delete The Chef (shelved, the user may use him later: art in section 15 of `art/bosses/README.md` on `claude/awesome-heisenberg-64yxr6`).
 
 ## Where things are documented
 
