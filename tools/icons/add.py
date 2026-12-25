@@ -2,6 +2,8 @@
 import json,sys,os
 S=os.environ.get('ICON_OUT','/tmp/icons')+'/';H=os.path.dirname(os.path.abspath(__file__))+'/'
 L=json.load(open(S+'list.json'))['I'];J=json.load(open(H+'page/icons.json'));by={r['id']:r for r in J}
+# locked: what the user marked good (at the round shown) or drew. Never replaced, whatever a batch holds
+M=json.load(open(H+'saved/marks.json'));E=json.load(open(H+'saved/edits.json'));LOCK={k for k,r in by.items() if k in E and E[k]['g'] or M.get(k,{}).get('v')=='ok' and M[k]['rv']>=r.get('rv',1)}
 # the user's own drawings win over ours
 for k,v in json.load(open(H+'saved/edits.json')).items():
     if v['g'] and k in by:by[k]['g']=v['g']
@@ -18,6 +20,9 @@ for a in sys.argv[1:]:
         if len(i['o'])==144:r['o']=i['o']
         if i['id'] in by:
             o=by[i['id']]
+            if i['id'] in LOCK:
+                if o['g']!=r['g']:print('LOCKED, kept the approved one:',i['id'])
+                continue
             if o['s']!=st:print('already on the page as',o['s'],i['id']);continue
             if o['g']!=r['g']:r['b']=o['g'];r['rv']=o.get('rv',1)+1
             elif 'rv' in o:r['rv']=o['rv'];r['b']=o.get('b')
