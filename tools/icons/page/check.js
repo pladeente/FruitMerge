@@ -41,7 +41,7 @@ const kinds=()=>Object.keys(SP).filter(k=>I.some(r=>r.s===k)),first=()=>{$('set'
 const boot=async h=>{
  try{const [a,b]=await Promise.all(['icons.json','pal.json'].map(f=>fetch(f).then(r=>r.json())));I=a;P=b;}catch(e){$('cnt').textContent='The icons did not load. Close the page and open it again.';return;}
  AUD=P.audit||1;try{AUD=Math.max(AUD,+localStorage.getItem(LS+'-n')||1);}catch(e){}
- WM=Math.max(0,...I.map(r=>r.w||0));for(const r of I)RV[r.id]=r.rv||1;for(const id in D)if(!okG(D[id].g))delete D[id];
+ WM=Math.max(0,...I.map(r=>r.w||0));for(const r of I)RV[r.id]=r.rv||1;for(const r of I)if(r.z&&(r.z===r.g||!okG(r.z)))delete r.z;for(const id in D)if(!okG(D[id].g))delete D[id];
  for(const k of kinds()){const o=el('option','',`${SP[k]}, ${I.filter(r=>r.s===k).length}`);o.value=k;$('set').append(o);}
  first();let moved=0;$('set').addEventListener('change',()=>{moved=1;});edReady();
  for(const r of I)card(r);if(h&&h.set!=null){$('set').value=h.set;$('show').value=h.show;}count();list();

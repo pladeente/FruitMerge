@@ -31,6 +31,8 @@ Set `ICON_OUT` to a folder in the scratchpad: sheets and json go there, never in
 3. `run.py` leaves `done.json` in `ICON_OUT`: copy it to a name, then `python3 tools/icons/add.py 5:t:<name>` (batch, set letter, json). Sets: `o` Orchard, `t` tools, `u` upgrades, `x` fusions, `e` bosses and curses, `r` crates and the rest, `c` charms, `b` bag, `f` first 12 (`SN` and `SP` in `index.html`).
 4. Publish `page/icons.json` alone (`publish_files` with the slug and live version): the user's marks and drawings stay. An icon that changed shows as "Drawn again, please check" beside the one before, with the user's old note.
 
+**Reset** in the editor goes back to the original sprite: `z` in `icons.json` (what the icon was before any drawing of the user's; `pull.js` and `add.py` set it), else `g`. What was there goes to Versions.
+
 **Locked:** `add.py` never replaces an icon in `saved/passed.json`, one marked good or one the user drew, until the user marks it a fault in the check going on.
 
 A change to the page: edit the files in `page/`, run `test.js`, look at its pictures, publish the changed files. The pointer code at the end of `edit.js` holds the fixes for the user's pen: do not simplify it.
