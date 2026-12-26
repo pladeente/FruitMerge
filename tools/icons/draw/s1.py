@@ -16,9 +16,8 @@ l('14,9 21.4,1.8',2.6,'KNne')
 p('7.6,7.6 15.4,15.8 14.6,19 11,22.8 1.2,12.6 4.6,9','fYya','d')
 for t in('3.6,12.6 7.4,9.6','5.8,15.4 10,11.6','8,18 12.2,14','10.4,20.6 13.8,16.6'):l(t,1,'f',o=0)
 p('8.4,7 11,5 18,12 16,15.2','HRrh','d')
-I('key') # a regular key
-m=_in(lambda x,y:abs((x-y))<=1.9 and 21<=x+y<=43 or abs(x+y-37)<=1.7 and 0<=x-y<=8 or abs(x+y-29.6)<=1.7 and 0<=x-y<=7)
-lay(m,_sh('d','fYya',m));ring(7.4,7.4,6.4,2.7,'fYya',1,'d')
+I('key') # a regular key, every cell by hand
+s(4,0,'/'.join(['....kkkkkkk....','..kkaaayyyykk..','.kaaayyyyyyYYk.','kaaayyyyyyyyYYk','kaayyykkkyyYYYk','kaayyk...kyYYYk','kayyyk...kyYYYk','kyyyyk...kYYYfk','kyyyyykkkYYYYfk','.kyyyyyyYYYYfk.','..kkyyyYYYfkk..','...kkkkkkkkk...','...kayyyYYfk...','....kkkkkkk....','.....kayYkkkk..','.....kayyYYYfk.','.....kayyYYYfk.','.....kayYkkkk..','.....kayYkkkkk.','.....kayyYYYYfk','.....kayyYYYYfk','.....kayYkkkkk.','.....kayYk.....','......kkk......']))
 I('haggle') # full price
 l('5.4,11 2.4,8 2.6,3.6 6,2.4 8.6,5',1.3,'ne',c=1)
 p('8.4,5 22.6,5 22.6,20.6 8.4,20.6 2.6,14.4 2.6,11','fYya','d');s(5,12,'kk/kk')
@@ -39,13 +38,12 @@ l('3,19.4 8,20.4 15,19.4 20.4,15.6',3,'jGgl',c=1);l('2.6,11.6 8,14.6 14,14 19,10
 e(19,4.6,3.6,2.9,'jGgl');s(20,4,'yk');s(17,4,'yk');s(18,8,'r/rr') if 0 else None
 for x,y in((6,13),(11,14),(16,12),(8,20),(13,19),(18,17)):s(x,y,'j')
 s(22,6,'r') if 0 else None
-I('fdeck') # all of it
-for a,c,d in((-34,'r','R'),(-17,'b','B'),(0,'g','G'),(17,'o','M'),(34,'P','V')):
-    q=math.radians(a);R_=lambda u,v:(12+u*math.cos(q)-v*math.sin(q),21+u*math.sin(q)+v*math.cos(q))
-    p([R_(*z) for z in((-3.4,-18),(3.4,-18),(3.4,.6),(-3.4,.6))],'w','f')
-    for v in(-15,):x,y=R_(-1.3,v);e(x,y,1.6,1.6,c,'f',0)
-    p([R_(*z) for z in((1.6,-18),(3.4,-18),(3.4,.6),(1.6,.6))],'s','f',0)
-x,y=R_(0,-7);p([(x,y-3.4),(x+2.6,y),(x,y+3.4),(x-2.6,y)],'WVP','d',0)
+I('fdeck') # the box is full: three cards on their way out
+p('1,5 7.6,3 10,12 4,12','sw','d');p('23,5 16.4,3 14,12 20,12','usw','d')
+s(4,6,'rr/rR');s(18,6,'bb/bB')
+b(8,1,8,11,'sw','h');e(12,5.6,2.2,2.4,'Gg','d',0)
+b(3,11,18,12,'WVP','h');b(4,11,16,1,'v','f',0)
+s(7,12,'....kk/...kryk/..krryyk/.krrryyYk/krrrryyyYk/kbbbbgggGk/.kbbbggGk/..kbbggk/...kbgk/....kk')
 I('skyscr') # it does
 blob('16,12,2.4 19.6,11,2.8 21.6,12.4,1.8','usSw')
 b(5,14,14,9,'zXBb','h');b(8,5,8,18,'zXBb','h');b(10,3,4,2,'zXB','h');l('12,3 12,1',1,'I');s(11,1,'rr')
