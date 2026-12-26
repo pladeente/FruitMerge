@@ -329,6 +329,8 @@ FXS.B_slime={
    o.lidB=.55*Math.sin(cl(u/1.05,0,1)*Math.PI);o.smile=.5;o.ang=.35;o.mo=.55*Math.sin(cl((u-.25)/.45,0,1)*Math.PI);o.lean-=.25*Math.sin(cl(u/.5,0,1)*Math.PI);}
   if(s.ch>0){const u=1-s.ch/.75;o.mo=Math.max(o.mo,.5*Math.abs(Math.sin(u*Math.PI*3.5))*(1-u*.3));o.bob+=.4*Math.abs(Math.sin(u*Math.PI*3.5));}
   if(s.happy>0){const h=Math.min(1,s.happy*2);o.lidB=Math.max(o.lidB,.6*h);o.smile=lerp(o.smile,.9,h);}
+  /* shocked (a Charged merge inside it): arms flung out, eyes wide, shivering */
+  if(s.shT>0&&!dead){const u=sm((1-s.shT)/.12)*(1-sm((.3-s.shT)/.3));L=mixP(L,AR.shock,u);R=mixP(R,mir(AR.shock),u);fl=fr=1;o.mo=Math.max(o.mo,.8*u);o.ang=-1;o.smile=-.6;o.lid=o.lidB=0;o.lean+=Math.sin(t*50)*.3*u;o.bob+=u;}
   /* phase 2: it roars with its arms up, then stays angry with its claws half raised */
   if(p2){const u=s.p2t,up=sm(u/.3)*(1-sm((u-1)/.4));L=mixP(mixP(L,AR.claw,sm((u-.9)/.5)),AR.up,up);R=mixP(mixP(R,mir(AR.claw),sm((u-.9)/.5)),mir(AR.up),up);
    o.ang=lerp(o.ang,1,sm(u/.3));o.mo=Math.max(o.mo,up*(.85+.15*Math.sin(u*40)),.12);o.smile=lerp(o.smile,.35,sm(u/.5));fl=fr=up>.5?1:.7;

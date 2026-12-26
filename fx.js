@@ -5197,7 +5197,22 @@ gk.knnnnnk.kg
 kgknnnnnnnkgk
 .kknnnnnnnkk.
 ...kgggggk...
-....kkkkk....`,C:`
+....kkkkk....`,H:`
+.............
+.............
+.............
+kk.........kk
+kpk.kkkkk.kpk
+.kpkgkgkgkpk.
+.kkgkgkgkgkk.
+kggkkkkkkkggk
+kgkgyygyygkgk
+.kkgkygykgkk.
+..kggNNNggk..
+..kGkwwwkGk..
+.knnkkkkknnk.
+.kgknnnnnkgk.
+.kkkkkkkkkkk.`,C:`
 k...........k
 kk.........kk
 kpk.kkkkk.kpk
@@ -5246,7 +5261,7 @@ kgkknnnnnnk..
    if(bt>=0){LH=bt<.3?[Hc[0]+(Hm[0]-Hc[0])*ea(bt/.3),Hc[1]+(Hm[1]-Hc[1])*ea(bt/.3)]:bt<.7?Hm:[Hm[0]+(LH[0]-Hm[0])*ea((bt-.7)/.4),Hm[1]+(LH[1]-Hm[1])*ea((bt-.7)/.4)];}
    if(roar)LH=[-19,14];if(dead){const a=ea(dn/.3);LH=[LH[0]+(-20-LH[0])*a,LH[1]+(22-LH[1])*a];}
    const RH=dead?[20,22]:[10,5+(roar&&s.p2t>.4&&s.p2t<.6?2:0)];
-   const mo=dead&&dn<1.6?'shock':roar?'roar':bt>=.25&&bt<.7?'bite':ck?'cackle':'grin';
+   const mo=dead&&dn<1.6||s.sk2>0?'shock':roar?'roar':bt>=.25&&bt<.7?'bite':ck?'cackle':'grin';
    return{Q,x0,rim,dead,dn,p2,dy,so,shk,hc,look,LH,RH,mo,sk,hot:p2||(dead&&dn<.3&&s.p2t!=null),coin:bt>=0&&bt<.55||(s.cw>0)};},
   /* the goblin army on the horizon: two rows of silhouettes with yellow eyes, spears and torches, cached in two frames */
   horde(c,g,s,t){const P=fxBP(g),W=g.W,w=Math.ceil(1.7*W/P),key=w+','+P;if(s.hk!==key){s.hk=key;s.hcv=[0,1].map(f=>{const cv=document.createElement('canvas');cv.width=w;cv.height=24;const x=cv.getContext('2d'),R=(a,b,ww,hh,col)=>{x.fillStyle=col;x.fillRect(a,b,ww,hh);};
@@ -5357,9 +5372,9 @@ kgkknnnnnnk..
     else if(b.st==='idle'){b.j=0;b.fr='S';b.fl=(l.hx!=null?l.hx:g.W/2)>b.x;const per=p2?.7:3.2+fhs(b.h*100,1)*2;if(((b.t+fhs(b.h*50,2)*per)%per)<.36&&!RMO){const v=((b.t+fhs(b.h*50,2)*per)%per)/.36;b.j=Math.round(Math.sin(v*Math.PI)*(p2?16:10)*g.K);b.fr='J';}}
     else if(b.st==='catch'){const v=Math.min(1,b.t/.3);b.j=Math.round(Math.sin(v*Math.PI)*16*g.K);b.fr='J';if(b.t>=.18&&b.it==='spark'){b.it=null;F.fly(A,b.x,rim-b.j-14*fxBP(g),s.jm?s.jm[0]:g.L+W*.62,s.jm?s.jm[1]:rim-60,.4,'spark',()=>{s.n++;s.jg=.25;});}if(b.t>=.3){b.st='idle';b.t=0;}}
     else if(b.st==='leap'){const v=Math.min(1,b.t/.35);b.x=b.lx+(-30*g.K)*v;b.j=Math.round(-Math.pow(v,2)*90*g.K+Math.sin(v*Math.PI)*14*g.K);b.fr='J';b.a=1-Math.max(0,(v-.6)/.4);if(v>=1){b.st='away';b.t=0;b.a=0;}}
-    else if(b.st==='away'){if(b.t>=.4){b.st='back';b.t=0;b.it='coin';b.a=1;}}
+    else if(b.st==='away'){if(b.t>=.4){b.st='back';b.t=0;b.it=b.ld||'coin';b.a=1;}}
     else if(b.st==='back'){const v=Math.min(1,b.t/.35);b.x=b.lx-30*g.K*(1-v);b.j=Math.round(-Math.pow(1-v,2)*90*g.K+Math.sin(v*Math.PI)*14*g.K);b.fr='C';b.fl=true;b.a=Math.min(1,v/.3);if(v>=1){b.st='toss';b.t=0;b.j=0;}}
-    else if(b.st==='toss'){b.fr=b.t<.15?'C':'J';b.j=Math.round(Math.sin(Math.min(1,b.t/.3)*Math.PI)*10*g.K);if(b.t>=.15&&b.it==='coin'){b.it=null;const tx=s.lh?s.lh[0]:g.L+W*.3,ty=s.lh?s.lh[1]:rim-40;s.cw=.45;F.fly(A,b.x,rim-b.j-8*fxBP(g),tx,ty-3*P,.45,'coin',()=>{s.bt=0;s.bit=0;});}if(b.t>=.35){b.st='run';b.t=0;b.tx=null;}}}
+    else if(b.st==='toss'){b.fr=b.t<.15?'C':'J';b.j=Math.round(Math.sin(Math.min(1,b.t/.3)*Math.PI)*10*g.K);if(b.t>=.15&&b.it==='spark'){b.it=null;F.fly(A,b.x,rim-b.j-8*fxBP(g),s.jm?s.jm[0]:g.L+W*.62,s.jm?s.jm[1]:rim-60,.5,'spark',()=>{s.n+=2;s.jg=.5;s.ck=1.2;});} /* phase 2: a charge off one of your tools goes into his jar */if(b.t>=.15&&b.it==='coin'){b.it=null;const tx=s.lh?s.lh[0]:g.L+W*.3,ty=s.lh?s.lh[1]:rim-40;s.cw=.45;F.fly(A,b.x,rim-b.j-8*fxBP(g),tx,ty-3*P,.45,'coin',()=>{s.bt=0;s.bit=0;});}if(b.t>=.35){b.st='run';b.t=0;b.tx=null;}}}
    /* a pickpocket run: the leftmost free goblin runs to the corner, leaps off and comes back with your coin */
    if(s.pk&&!dead){const b=s.pk;if(b.st==='idle'&&b.pq){b.pq=0;b.st='run';b.tx=g.L+2*P;b.nx='lp';}if(b.st==='lp'){b.st='leap';b.t=0;b.lx=b.x;}if(b.st==='idle'&&!b.pq)s.pk=null;}},
   ev(s,n,o,A,g){if(!s.l.p||s.dnt!=null||!s.gb)return;const F=FXS.B_miser,P=g.P,rim=fxRim(g);
@@ -5736,6 +5751,7 @@ Object.assign(FXS,{
    else if(p2&&s.p2t<1.6){md='roar';ty-=8;tx+=2;}
    else if(l.n===1&&l.gn){md='rear';ty-=6;tx+=3;}
    else if(s.lf>0)md='laugh';
+   if(s.spT>0&&!dead){md='spit';if(!ct){ty-=5;tx+=2;}} /* a Thorny in his mouth: he spits it out (boss-react.js) */
    if(s.lf>0)s.lf-=dt;s.md=md;if(s.hx==null||!s.age||s.age<dt*1.5){s.hx=tx;s.hy=ty;}const sp=(ct?240:md==='dead'?14:30)*dt;s.hx=fxA(s.hx,tx,sp);s.hy=fxA(s.hy,ty,sp);
    const mx=o.x0+Math.round(s.hx)*Q,my=o.rim+(Math.round(s.hy)+13)*Q;
    /* the gulp: a lump runs from the head to the tail, a burp once it is down the neck */
@@ -5758,8 +5774,8 @@ Object.assign(FXS,{
    const K1=[S[0]+4,Math.min(Y-3,-14)],qz=v=>{const a=1-v;return[a*a*S[0]+2*a*v*K1[0]+v*v*X,a*a*S[1]+2*a*v*K1[1]+v*v*Y];};let Ln=0,qp=S;for(let k=1;k<=24;k++){const p=qz(k/24);Ln+=Math.hypot(p[0]-qp[0],p[1]-qp[1]);qp=p;}
    const SP=7.2,nN=Math.max(4,Math.ceil(Ln/4.4)),all=[];for(let d=Ls-SP;d>-1;d-=SP)all.unshift({p:at(Math.max(0,d)),r:3.4+2.7*Math.min(1,d/(3*SP)),dh:Ln+Ls-d,b:1});all.push({p:S,r:6.2,dh:Ln,b:0,S:1});for(let k=1;k<nN;k++){const v=k/nN;all.push({p:qz(v),r:5.8-1.1*v,dh:(1-v)*Ln,b:0});}
    let lx=0,ly=0;{let tx2=null,ty2=null;if(md==='dive'||md==='eat'){ly=1;}else if(l.cat&&!l.cat.gi){tx2=l.cat.x;ty2=l.cat.y;}else if(l.hx!=null){tx2=l.hx;ty2=l.hy;}if(tx2!=null){const dx=(tx2-(o.x0+X*Q))/Q,dy=(ty2-(o.rim+Y*Q))/Q;lx=dx<-8?-1:dx>8?1:0;ly=dy>4?1:0;}}
-   const gl=s.gl!=null?s.gl*62:-99,cr=dead?s.cr||0:0,Cc=[.45*Wc,-6],wig=RMO?0:fst(t,3),op=md==='dive'||md==='roar'?1:md==='eat'?(chw?0:.9):md==='rear'?(RMO||fst(t,6)%2?1:.5):md==='laugh'?(lau?.6:.15):md==='back'?0:md==='dead'?(dn<.7?1:.35):.2+.2*(RMO?0:fst(t,1.3)%2),sw=RMO?0:fst(t,2)%2,fl=dead&&dn<.7&&!RMO&&fst(t,10)%2,sr=Math.round(shr*6);
-   /* rebuilt only when something in them changes, so a still pose makes no garbage (a map a frame cost 50 to 100 ms GC pauses) */const ak=[bob,ten,wig,p2,hk,cr,sr,gl>Ln-8?Math.round(gl):-1].join(),fk=[cr,hk,sr,p2,wig,ten,X,Y,md,op,sw,lx,ly,RMO?0:fst(t,4)%2,fl,gl<Ln+8?Math.round(gl):-1].join(),nA=s.ak!==ak,nF=s.fk!==fk,bm=nA?new Map():s.bm0,fm=nF?new Map():s.fm0;s.ak=ak;s.fk=fk;s.bm0=bm;s.fm0=fm;
+   const gl=s.gl!=null?s.gl*62:-99,cr=dead?s.cr||0:0,Cc=[.45*Wc,-6],wig=RMO?0:fst(t,3),op=md==='dive'||md==='roar'||md==='spit'?1:md==='eat'?(chw?0:.9):md==='rear'?(RMO||fst(t,6)%2?1:.5):md==='laugh'?(lau?.6:.15):md==='back'?0:md==='dead'?(dn<.7?1:.35):.2+.2*(RMO?0:fst(t,1.3)%2),sw=RMO?0:fst(t,2)%2,fl=dead&&dn<.7&&!RMO&&fst(t,10)%2,sr=Math.round(shr*6);
+   /* rebuilt only when something in them changes, so a still pose makes no garbage (a map a frame cost 50 to 100 ms GC pauses) */const ak=[bob,ten,wig,p2,hk,cr,sr,gl>Ln-8?Math.round(gl):-1].join(),fk=[cr,hk,sr,p2,wig,ten,X,Y,md,op,sw,lx,ly,s.sug?fst(t,10)%3:-1,RMO?0:fst(t,4)%2,fl,gl<Ln+8?Math.round(gl):-1].join(),nA=s.ak!==ak,nF=s.fk!==fk,bm=nA?new Map():s.bm0,fm=nF?new Map():s.fm0;s.ak=ak;s.fk=fk;s.bm0=bm;s.fm0=fm;
    const disc=(m,q,k)=>{const r=Math.max(2,q.r*(1-shr*.18)+1.8*Math.max(0,1-Math.abs(q.dh-gl)/7)),cx=q.p[0],cy=q.p[1];
     fxMD(m,cx,cy,r,(i,j)=>{const dd=i*i+j*j;return dd>(r-1)*(r-1)?C.K:i+j<-r*.6?C.H:j>r*.42?C.S:C.C;});
     const sx=Math.round(cx-r*.25),sy=Math.round(cy+r*.12);if(r>=4.5){for(const[i,j]of[[0,-1],[-1,0],[1,0],[0,1]])st(m,sx+i,sy+j,C.Y);st(m,sx,sy,C.X);}else st(m,sx,sy,C.Y);
@@ -5774,9 +5790,12 @@ Object.assign(FXS,{
     for(const[i,j]of[[0,-8],[-1,-8],[0,-7],[-1,-7],[0,-6],[-1,-6],[0,-5],[-1,-5],[-2,-4],[1,-4],[-3,-3],[2,-3],[-4,-2],[3,-2]])st(m,X+i,Y+j,C.O);
     const shut=hk>=.66,fl=dead&&dn<.7&&!RMO&&fst(t,10)%2;for(const sd of[-1,1]){const e=(i,j,v)=>st(m,X+(sd<0?i:-i-1),Y+j,v);
      for(let i=-9;i<=-5;i++)e(i,-3,C.X);e(-4,-2,C.X);e(-3,-1,C.X);
-     if(shut){for(let i=-8;i<=-4;i++)e(i,-1,C.X);}else{const E=fl?C.w:C.E;for(let i=-8;i<=-5;i++)e(i,-2,E);for(let i=-8;i<=-4;i++)e(i,-1,E);for(let i=-7;i<=-4;i++)e(i,0,E);const pc=-6+(sd<0?lx:-lx);e(pc,ly?-1:-2,C.X);e(pc,ly?0:-1,C.X);if(!hk)e(-8,-2,p2?'#ffd0c0':C.w);}
+     if(md==='spit'){for(const[i,j]of[[-9,-3],[-8,-3],[-7,-2],[-6,-2],[-5,-1],[-4,-1],[-5,0],[-6,0],[-7,1],[-8,1],[-9,2]])e(i,j,C.X);for(const[i,j]of[[-9,-2],[-8,-2],[-9,-1],[-8,-1],[-7,-1],[-6,-1],[-9,0],[-8,0],[-7,0],[-9,1]])e(i,j,C.j);} /* eyes screwed shut */
+     else if(s.sug&&!shut){const pq=fst(t,10)%3;for(let j=-5;j<=2;j++)for(let i=-10;i<=-3;i++){const d=(i+6.5)**2+(j+1.5)**2;if(d<=16)e(i,j,d>9.5?C.X:d>6?C.E:'#ffffff');}const px=-7+(pq===1?1:0),py=-2+(pq===2?1:0);e(px,py,C.X);e(px+1,py,C.X);e(px,py+1,C.X);e(px+1,py+1,C.X);for(const i of[-9,-8,-7])e(i,4,'#ff9ea0');} /* sugar rush: wide ringed eyes, pink cheeks */
+     else if(shut){for(let i=-8;i<=-4;i++)e(i,-1,C.X);}else{const E=fl?C.w:C.E;for(let i=-8;i<=-5;i++)e(i,-2,E);for(let i=-8;i<=-4;i++)e(i,-1,E);for(let i=-7;i<=-4;i++)e(i,0,E);const pc=-6+(sd<0?lx:-lx);e(pc,ly?-1:-2,C.X);e(pc,ly?0:-1,C.X);if(!hk)e(-8,-2,p2?'#ffd0c0':C.w);}
      e(-9,2,shut?C.X:C.e);e(-8,3,shut?C.X:C.e);e(-9,4,shut?C.X:C.e);}
-    if(op>.3){const mh=Math.round(op*3);for(let j=7;j<=9+mh;j++){const w=j===9+mh?2:j===7?3:4;for(let i=-w;i<w;i++)st(m,X+i,Y+j,C.M);}st(m,X-3,Y+9+mh,C.G);st(m,X-3,Y+10+mh,C.G);if(!RMO&&fst(t,4)%2)st(m,X-3,Y+11+mh,C.G);st(m,X+2,Y+9+mh,C.G);}
+    if(op>.3){const mh=Math.round(op*3);for(let j=7;j<=9+mh;j++){const w=j===9+mh?2:j===7?3:4;for(let i=-w;i<w;i++)st(m,X+i,Y+j,C.M);}st(m,X-3,Y+9+mh,C.G);st(m,X-3,Y+10+mh,C.G);if(!RMO&&fst(t,4)%2)st(m,X-3,Y+11+mh,C.G);st(m,X+2,Y+9+mh,C.G);
+     if(md==='spit'){const T0=[[-3,3],[-3,3],[-3,3],[-3,3],[-3,2],[-2,2],[-2,1]];T0.forEach(([a,b],k)=>{for(let i=a;i<=b;i++)st(m,X+i,Y+9+k,i===a||i===b||k===6?C.X:i===0?'#b03a5a':i<0?'#ff9eb4':'#e8607e');});}} /* tongue out */
     const cl=[[-7,6],[-7,8],[-6,10],[-5,12],[-3,13],[-2,14]],on=[[-7,6],[-9,8],[-10,10],[-10,12],[-9,14],[-7,15]],wd=[3,3,3,2,2,1];for(const sd of[-1,1])for(let k=0;k<6;k++){const px=Math.round(cl[k][0]+(on[k][0]-cl[k][0])*op),py=Math.round(cl[k][1]+(on[k][1]-cl[k][1])*op),b=(i,j,v)=>st(m,X+(sd<0?i:-i-1),Y+j,v);for(let q=0;q<wd[k];q++)for(const dj of[0,1])b(px+q,py+dj,q===0||dj===1&&k<5?C.m:C.n);if(k>=1&&k<=4&&op>.15)b(px+wd[k],py+1,C.w);if(k===5)b(px,py+1,C.w);}}
    s.bf=t;return s.bv={bm,fm,x0:o.x0,rim:o.rim,Q};},
   /* behind the jar: the arch */
