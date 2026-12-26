@@ -135,6 +135,9 @@
         "s": {
           ".validate": "newData.isString() && newData.val().length <= 12000 && newData.val().matches(/^[A-Za-z0-9_.,:;+*$~#-]*$/)"
         },
+        "y": {
+          ".validate": "newData.isString() && newData.val().length <= 12000 && newData.val().matches(/^[A-Za-z0-9_.,:;+*$~#-]*$/)"
+        },
         "x": {
           ".validate": "newData.val() === 1"
         },

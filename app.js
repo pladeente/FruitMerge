@@ -193,6 +193,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.235',d:'27 Dec 2026',t:'Better together',i:['Run summaries (Options, if you switched them on) now also send which of your items worked together, your biggest merges, and how often your throws, cuts and tools paid off.']},
  {v:'1.234',d:'27 Dec 2026',t:'The whole story',i:['Run summaries (Options, if you switched them on) now also send how each jar went and what you were offered, picked up and sold.','Fixed: a run ended by The Negative, The Grandmaster, Helix or Spawn in their own way was never sent.']},
  {v:'1.233.3',d:'27 Dec 2026',t:'Windfalls',i:['Fixed: Windfall gave nothing back for fruit removed by Sieve, Harvest, Fine Mesh, Safety Net, Phoenix or Helix. Now it does.']},
  {v:'1.233.2',d:'27 Dec 2026',t:'A better grip',i:['Golden Hand, Medusa and Fine Mesh now keep the Mult of the charm they are made from. Fine Mesh keeps what the charm had already grown.','Fixed: the Ringtail Possum\'s Tail Grip skill did nothing. It now works as written, and Nimble only does its own job.','Fixed: Jar cleared called Eden\'s seed levels Gardener\'s.']},

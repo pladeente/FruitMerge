@@ -956,6 +956,7 @@ The user's note of 10 Dec: the Ringtail made it pointless. Measured used (`tools
 
 ## Still to measure (the next balance window)
 
+0. **Items that take skill (the user, 27 Dec):** the Slingshot, the Paring Knife and others that must be aimed or timed "need to be a little higher", since using them takes an action that can fail. Set them by hit rate from real runs (`tools/synergy/plays.js`, "TOOLS": share of a target a try and a hit), not by the bot, which hardly aims them.
 1. Read the item sweep above; re-run the outliers at 100 runs (`node rbot.js` with a setups file of just those) before changing anything, since 20 runs carry about ±0.4.
 2. `sF2.json`, 40 runs: each v1.175 fusion against its parts (Fusion II must beat its two Fusion Is; Wheel of Fortune and Supercell are the likeliest to be too strong; Sanctuary measured 6.36 against Bush Garden 6.29 in v1.173, so it needs a buff).
 3. `sT.json`, 20 runs: tools and active charms (the item sweep never uses them, so they read as weak there).
