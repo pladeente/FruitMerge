@@ -45,6 +45,9 @@ wrap('B_hour',{
   /* the fruit he will undo: a ring of sand running backwards, his own glass over it, a grain a drop left */
   const M=s.l.mk;if(M){const f=st(t,10),r=M.r+(2+Math.max(0,Math.round((.3-s.mkA)*30)))*P;for(const w of[2,1,0])ringC(c,M.x,M.y,r+(w-1)*P,P,i=>{const v=(i+f)%12;return v>8?0:w===2||w===0&&v<8?K:v<2?'#fff0c0':v<5?'#ffc23a':'#d8741c';});/* a band of sand with a dark line each side, running backwards */
    const y=M.y-M.r-10*P,Z=P,v=spr('hrgi',HGI,HGP),tip=M.n<=1&&st(t,6)%2;im(c,v,M.x+(tip?P:0),y,Z,0,.5,.5);for(let k=0;k<M.n;k++)pip(c,M.x+(k-(M.n-1)/2)*5*P,y-10*P,P,'#ffd43b');}
+  /* the two halves of an undone fruit: sand lies on them and runs off, their next merge scores nothing */
+  for(const q of s.l.ru||[]){const w=Math.max(3,Math.round(q.r/P*.72));for(let i=-w-1;i<=w+1;i++){const e=i/(q.r/P),top=-Math.sqrt(Math.max(0,1-e*e))*q.r/P,h=Math.max(1,Math.round((1-(i/(w+1))**2)*w*.42+fhs(i+40,2)*1.6)),b=Math.round(fhs(i+40,5)*2);cell(c,q.x+i*P,q.y+(top-2)*P,P,K,1,h+b+2);if(Math.abs(i)<=w)for(let j=0;j<h+b;j++)cell(c,q.x+i*P,q.y+(top-1+j)*P,P,j<1?'#fff0c0':j>=h+b-1?'#a9713a':(i+j)%5===0?'#c98a48':i>w*.35?'#d8a050':'#e6b267');}
+   for(let k=0;k<3;k++){const u=(t*.9+k/3)%1,e=k===1?-1:1;cell(c,q.x+e*(w+1)*P,q.y+(-q.r*.6+u*q.r*1.5),P,u<.6?'#e6b267':'#a9713a',1,2);}}
   c.restore();},
  ev(s,n,o,A,g){const a=hgAt(s,g),P=g.P;
   if(n==='hrsand'){const F=FRUIT[o.l][0];s.fdT=1.6;sandUp(A,o,a,[F,F,'#a9713a','#e6b267']);

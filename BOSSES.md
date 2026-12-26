@@ -199,7 +199,7 @@ The user: reactions must not make a boss easier. One fruit is the way out, the o
 
 | Boss | Way out | Feeds the boss | New in phase 2 |
 |---|---|---|---|
-| The Hourglass | Sticky: its merge makes the next drop free | Brittle: crumbled, it is sand, 1 drop gone. Glass: broken, 3% of the target off your score | Turns over every 4 drops: the biggest fruit made since (marked 2 drops ahead, `hrM`) splits in two unless it was merged on |
+| The Hourglass | Sticky: its merge makes the next drop free | Brittle: crumbled, it is sand, 1 drop gone. Glass: broken, 3% of the target off your score | Turns over every 4 drops: the biggest fruit made since (marked 2 drops ahead, `hrM`) splits in two unless it was merged on. The halves (`f.hru`, sand on them) score nothing on their next merge |
 | The Clock | Magnet: its merge stops the timer for 2 drops | Charged: the next 2 fruit get 1 s less. Heavy in the jar: 0.5 s less. Never under 0.8 s | The big hand moves an hour a drop and strikes every 3rd: fruit under it can't merge for 2 drops (`f.ckz`) |
 | The Tide | Balloon: while it floats, half the swing (phase 2: a quarter less) | Glowing: 5% more swing. Treat: the line runs to its lowest at once | A current pushes falling fruit sideways and turns every 3 drops |
 | The Lid | Boom: the line is back up for 2 drops | Rock: 2% lower each, 3 at most. Balloon: pops when it reaches his palm | A hand covers a third of the mouth, moves every 3 drops, shown a drop ahead |

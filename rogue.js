@@ -457,7 +457,7 @@ const BOSS={
  sticky:{n:'The Syrup',d:'Every 3rd fruit is Sticky and stays where it lands.',d2:'Every 2nd fruit is Sticky.',min:1},
  lock:{n:'The Padlock',d:'Tools are locked.',d2:'Every tool loses all its charge.',min:1},
  mirror:{n:'The Mirror',d:'Your aim is flipped left to right, and every 6 drops a clown swaps two fruits across the jar.',d2:'The Next box is hidden too, and he swaps every 4 drops.',min:1},
- hour:{n:'The Hourglass',d:'6 fewer drops.',d2:'2 more drops are taken away. Every 4 drops it turns over: the biggest fruit you made since then splits back in two.',min:3},
+ hour:{n:'The Hourglass',d:'6 fewer drops.',d2:'2 more drops are taken away. Every 4 drops it turns over: the biggest fruit you made since then splits back in two, and those two score nothing on their next merge.',min:3},
  swarm:{n:'The Swarm',d:'Only the two smallest fruits drop, whatever your Orchard says.',d2:'Only the smallest fruit drops.',min:1,max:4,q:.6},
  rot:{n:'The Rot',d:'Fruit of size 6 or smaller that rest on the floor for 12 seconds go mouldy and stop merging.',d2:'One fruit goes mouldy at once. Every 3 drops each mouldy fruit passes it to a fruit of size 6 or smaller touching it.',min:2},
  tax:{n:'The Taxman',d:'Takes a coin every 4 drops.',d2:'Takes a coin every 2 drops.',min:1,max:4},

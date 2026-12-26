@@ -944,7 +944,7 @@
 : Slingshot throws are flipped as well.
 ## hour
 . You can never have fewer than 8 drops in a jar.
-. In phase 2 he turns over every 4 drops: the biggest fruit made since his last turn splits into two, a size smaller. It is marked 2 drops ahead, and the points stay.
+. In phase 2 he turns over every 4 drops: the biggest fruit made since his last turn splits into two, a size smaller. It is marked 2 drops ahead. You keep its points, but the two halves score nothing on their next merge.
 : Merge the marked fruit on before he turns and nothing is undone.
 > Sticky | Its merge gums up his neck: your next drop is free.
 < Brittle | When it crumbles, the dust is sand for him: one drop gone.

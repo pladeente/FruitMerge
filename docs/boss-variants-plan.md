@@ -85,7 +85,7 @@ Bug scan first, six faults fixed (v1.239): the Hourglass gave a drop back when p
 | **The Blackout** | Glowing (as today): stays lit. New: it also lights the fruit touching it | Charged: its merge blows the bulb, his next light does not come. Chameleon: takes the colour of the dark, you can't see it even when the lights are on |
 
 **Phase 2 moves (today's numbers all stay, the move comes on top):**
-- **The Hourglass:** takes 2 drops, as now, and turns himself over every 4 drops: the biggest fruit made since his last turn, marked, splits back into two a size smaller. Merge it on in time and nothing is undone. The points stay.
+- **The Hourglass:** takes 2 drops, as now, and turns himself over every 4 drops: the biggest fruit made since his last turn, marked, splits back into two a size smaller. Merge it on in time and nothing is undone. The points stay, but the two halves score nothing on their next merge (added after measuring: scoring them twice made him easier).
 - **The Clock:** 2 seconds, as now, and the big hand on the jar's clock face moves on an hour each drop, back and forth over the lower half. Every 3rd drop it strikes: the fruit under it can't merge for 2 drops.
 - **The Tide:** 24%, as now, and a current runs across the jar: a falling fruit drifts to one side. It turns every 3 drops. The streaks in the water show which way.
 - **The Lid:** 22%, as now, and one hand lies over a third of the jar's mouth: nothing can be dropped there. It moves every 3 drops, its fingers show where a drop ahead.

@@ -4827,9 +4827,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Fruit variants (uses it): In phase 2 he only turns plain fruit Black.
 - The Hold box (uses it): Keep the fruit that merges into his Black one.
 
-**The Hourglass** (Depth 3 and later): 6 fewer drops. Phase 2: 2 more drops are taken away. Every 4 drops it turns over: the biggest fruit you made since then splits back in two.
+**The Hourglass** (Depth 3 and later): 6 fewer drops. Phase 2: 2 more drops are taken away. Every 4 drops it turns over: the biggest fruit you made since then splits back in two, and those two score nothing on their next merge.
 - Rule: You can never have fewer than 8 drops in a jar.
-- Rule: In phase 2 he turns over every 4 drops: the biggest fruit made since his last turn splits into two, a size smaller. It is marked 2 drops ahead, and the points stay.
+- Rule: In phase 2 he turns over every 4 drops: the biggest fruit made since his last turn splits into two, a size smaller. It is marked 2 drops ahead. You keep its points, but the two halves score nothing on their next merge.
 - Rule: Merge the marked fruit on before he turns and nothing is undone.
 - Rule: Helps you, Sticky fruit: Its merge gums up his neck: your next drop is free.
 - Rule: Feeds the boss, Brittle fruit: When it crumbles, the dust is sand for him: one drop gone.
