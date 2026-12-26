@@ -136,7 +136,7 @@ function chPlay(b){const V=G.chV,sv=chSv();if(!V||b.disabled)return;const s=chSt
 function chCont(){const sv=chSv();if(!sv)return menu();const drop=()=>{store.set('runc',null);cloudPush();chOpen(sv.chl);};if(nowS()>sv.cht+CHT)return drop();
  idTok().then(t=>lbReq(`/chal/${sv.chl}/r/${sv.chu}/w.json?auth=${t}`,{to:2500})).then(w=>w?drop():1,()=>1).then(ok=>{if(ok&&G.state==='menu'&&!RUN){const s=chSv();if(s)rgStart(s);}});}
 /* the row for it on the main menu, while a challenge run is saved */
-function chCard(){const r=soOk()&&tgSv();if(r)return{a:'sogc',t:'Race',s:`Depth ${r.depth} · still going`};const s=soOk()&&chSv();return s?{a:'sochc',t:'Challenge',s:`Depth ${s.depth} · ${chLeft(s.cht+CHT-nowS())}`}:null;}
+function chCard(){const r=soOk()&&tgSv();if(r)return{a:'sogc',t:r.tgc?'Co-op':'Race',s:`Depth ${r.depth} · still going`};const s=soOk()&&chSv();return s?{a:'sochc',t:'Challenge',s:`Depth ${s.depth} · ${chLeft(s.cht+CHT-nowS())}`}:null;}
 /* ---- pages: chPg draws one, upright or held sideways, from the same parts. A stays put (on the left held sideways), B scrolls, F = the buttons ---- */
 function chPg(o){const old=ui.querySelector('.msg .chb'),sb=old&&old.dataset.p===o.p&&ui.querySelector('.chB'),y=sb?sb.scrollTop:0,bt=(o.F||[]).filter(Boolean),re=o.re;let m;
  if(wuOn()){const g=wuBeg({c:'wuch',bk:'sky',dim:.5,full:1,mw:620,mh:284}),{W,H,sf,nar}=g,w=W-2*sf,Y=wuTabs(o.tb?o.tb.map(([n,a,on,c])=>[n+(c?`<i class="ibc">${c}</i>`:''),a,on]):[[o.t,'data-a="sochz"',1]],`data-a="${o.bk}" aria-label="Back"`,sf,6,w,H-14),h=H-14-29,lw=Math.floor((w-18)*(o.lw||.46)),x=LFT?sf+w-lw-6:sf+6,X=LFT?sf+6:x+lw+6,W1=w-lw-18,fh=bt.length?39:0;

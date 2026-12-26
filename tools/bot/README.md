@@ -38,3 +38,10 @@ Which boss is how hard at which depth, on the same builds. `collect` plays whole
 The jar's zoom runs on `performance.now()`, so a jar played twice drifted a little. `bosses.js` now runs that clock on game time and repeats exactly (114 of 114 jars). `rbot.js` does too since 24 Dec. Results of the night of 23 to 24 Dec: `res-2026-12-24-bosses.json`, `{boss:{depth:[jars, lost, {reason: jars}]}}`, table in `BALANCE.md` "Boss placement".
 
 The Reaper's Mark of Death (24 Dec 2026): `MARK=n,take node bosses.js play <states> <per depth> <workers> <out.json> reaper,reapmark` plays his jars with other numbers than `RPMK` (`MARK=5,0` = marks that cost nothing, the baseline). `reapmark` drops a match on the marked fruit, `reaper` ignores the mark. Each result has `mk` = `[marked, saved, taken]`. To get more jars from few builds, repeat the states in the file: each copy plays its own seed.
+
+## Item check (`check.js` and `unit.js`, 26 Dec)
+
+- `node check.js <port> <seeds> <out.json> [ids or i/n]` plays the same seeded jars with and without each item and lists the ones that change nothing. `KITS=gold,rocks,pets,boom,high,over,big,odd,throw,fast` picks jars that suit an item, `WITH=id,id` adds partners to both sides, `SEC=60` stops after a minute (run it again to go on). An item listed as "nothing changed" usually needs the right kit: try that before calling it broken.
+- `node unit.js <port>` tests shop prices, coins, levels, growth and caps directly. Run both after any change to items.
+- Never set `R.dev` in a jar that tests items: a dev run counts no events, so Gold Standard, Fort Knox and Compound Interest look dead (`bosses.js` and `jar.js` still set it).
+- A skill node can also point at the wrong id (Tail Grip, v1.233.2): compare every `ro.sk('kind','id')` with `PTR`.

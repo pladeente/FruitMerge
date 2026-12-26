@@ -7,7 +7,7 @@ const S=(R,o={})=>RG.score(R,10,{l:4,nr:1,fa:'x',fm:{},combo:0,bull:false,n:8,jd
 t('coupon','price',()=>T('coupon','shop price 1 less',RG.cost(N(['coupon']),6),RG.cost(N(),6)-1));
 t('packet','seed',()=>T('packet','seed 1 less',RG.sdCost(N(['packet']),3),RG.sdCost(N(),3)-1));
 t('sbank','seed',()=>{const a=N(['sbank']),c=N(['sbank']);a.sd[3]=3;c.sd[3]=6;T('sbank','price stops at level 3',RG.sdCost(c,3),RG.sdCost(a,3));});
-t('cbin','seed',()=>{const a=N(['cbin']);a.jst={kills:9};T('cbin','3 less at most',RG.sdCost(a,3),Math.max(0,RG.sdCost(N(),3)-3));});
+t('cbin','seed',()=>{const a=N(['cbin']);a.jst={kills:9};T('cbin','3 less at most',RG.sdCost(a,3),Math.max(1,RG.sdCost(N(),3)-3));});
 t('bank','interest',()=>{const a=N(['bank'],{coins:90}),c=N([],{coins:90}),cf=RG.jarCfg(a);RG.payout(a,cf,8);RG.payout(c,cf,8);T('bank','8 against 4',[a.lint,c.lint],[8,4]);});
 t('snow','grow',()=>{const a=N(['snow']);RG.snow(a,5);const v=a.ch[0].v;RG.snow(a,4);T('snow','+.04 at 5 left, none at 4',[v,a.ch[0].v],[.04,.04]);T('snow','x1.04',+(S(a)/S(N())).toFixed(2),1.04);});
 t('tnote','skip',()=>{const a=N(['tnote']);a.jar=0;RG.skip(a);T('tnote','+.12 a skip',a.ch[0].v,.12);});
@@ -20,7 +20,7 @@ t('alpha','xp',()=>{const a=N(['alpha','pet']);RG.pxp(a,a.ch[1],4);T('alpha','th
 t('vcap','caps',()=>T('hvig','30 40 55 70 90',[[],['hvig'],['hvig2'],['hvig3'],['hvig4']].map(x=>RG.vcap(N(x))),[.3,.4,.55,.7,.9]));
 t('tsh','caps',()=>T('tsh','1 2 3 4',[[],['tsh'],['tsh2'],['tsh3']].map(x=>RG.tcap(N(x),'shake')),[1,2,3,4]));
 t('graft','fusion',()=>{const a=N(['graft','volcano']),c=N(['volcano']);T('graft','+2 for a fusion',CH.graft.add({ch:{},nfu:1}),2);T('graft','counted in play',S(a)>S(c),true);});
-t('root','fuse',()=>{const a=N(['root',...CH.volcano.fu]),s0=a.sd.reduce((x,y)=>x+y,0);const o={k:'fu',id:'volcano'};a.crate={o:[o],n:1};let ok=RG.take(a,0);T('root','+2 levels',a.sd.reduce((x,y)=>x+y,0)-s0,2);});
+t('root','fuse',()=>{const a=N(['root',...CH.volcano.fu]),s0=a.sd.reduce((x,y)=>x+y,0);const o={k:'fu',id:'volcano'};a.crate={opts:[o],tier:'wood'};let ok=RG.take(a,0);T('root','+2 levels',a.sd.reduce((x,y)=>x+y,0)-s0,2);});
 t('crew','full',()=>{const k=Object.keys(CH).filter(k=>!CH[k].o&&!CH[k].fu&&!CH[k].req&&!CH[k].x&&!CH[k].add&&!CH[k].chip&&!PLK[k]&&CH[k].r<2);const a=N(['crew']);const n=RG.slots(a);while(a.ch.length<n)a.ch.push({id:k[a.ch.length]});T('crew','x2 when full',RG.ro(a).full&&!!RG.ro(a).full(),true);T('crew','x2',CH.crew.x({full:1}),2);});
 t('spender','spent',()=>T('spender','up to x2',[0,2,10,20,40].map(q=>CH.spender.x({spt:q})),[1,1.1,1.5,2,2]));
 t('cint','interest',()=>{const a=N(['cint'],{coins:40}),cf=RG.jarCfg(a);const k0=JSON.stringify([a.intc,a.st]);T('cint','+.05 a coin, up to 5',[CH.cint.add({intc:10}),CH.cint.add({intc:999})],[.5,5]);});
