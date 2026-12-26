@@ -1,0 +1,36 @@
+// Direct tests (26 Dec) of what jars can not show: shop prices, coins, levels, growth, drop rates, and items inside a Fusion II. Usage: node unit.js port. Prints FAIL lines, then a count
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');(async()=>{const b=await chromium.launch();const p=await(await b.newContext({serviceWorkers:'block'})).newPage();await p.goto('http://localhost:'+process.argv[2]+'/',{waitUntil:'domcontentloaded'});await p.waitForTimeout(1500);
+const r=await p.evaluate(()=>{for(const k in LOCK)PF.d.unlocked[k]=1;PF.save=()=>{};const O=[],T=(id,w,got,want)=>{O.push({id,w,got,want,ok:typeof want==='function'?!!want(got):JSON.stringify(got)===JSON.stringify(want)});};
+const N=(ids=[],o={})=>{const R=RG.new('classic',1,'unit');R.dev=1;R.ch=[];R.or=[];R.coins=30;Object.assign(R,o);for(const id of ids)CH[id].o?R.or.push({id}):R.ch.push({id});return R;};
+const t=(id,w,f)=>{try{f();}catch(e){O.push({id,w,ok:false,got:String(e).slice(0,140)});}};
+const S=(R,o={})=>RG.score(R,10,{l:4,nr:1,fa:'x',fm:{},combo:0,bull:false,n:8,jd:6,dl:12,jm:3,sm:1,pu:0,tu:0,gold:0,rk:0,high:false,first:false,wb:0,pin:0,wt:0,...o}).m;
+t('coupon','price',()=>T('coupon','shop price 1 less',RG.cost(N(['coupon']),6),RG.cost(N(),6)-1));
+t('packet','seed',()=>T('packet','seed 1 less',RG.sdCost(N(['packet']),3),RG.sdCost(N(),3)-1));
+t('sbank','seed',()=>{const a=N(['sbank']),c=N(['sbank']);a.sd[3]=3;c.sd[3]=6;T('sbank','price stops at level 3',RG.sdCost(c,3),RG.sdCost(a,3));});
+t('cbin','seed',()=>{const a=N(['cbin']);a.jst={kills:9};T('cbin','3 less at most',RG.sdCost(a,3),Math.max(0,RG.sdCost(N(),3)-3));});
+t('bank','interest',()=>{const a=N(['bank'],{coins:90}),c=N([],{coins:90}),cf=RG.jarCfg(a);RG.payout(a,cf,8);RG.payout(c,cf,8);T('bank','8 against 4',[a.lint,c.lint],[8,4]);});
+t('snow','grow',()=>{const a=N(['snow']);RG.snow(a,5);const v=a.ch[0].v;RG.snow(a,4);T('snow','+.04 at 5 left, none at 4',[v,a.ch[0].v],[.04,.04]);T('snow','x1.04',+(S(a)/S(N())).toFixed(2),1.04);});
+t('tnote','skip',()=>{const a=N(['tnote']);a.jar=0;RG.skip(a);T('tnote','+.12 a skip',a.ch[0].v,.12);});
+t('hpass','skip',()=>{const a=N(['hpass']);a.jar=0;RG.skip(a);T('hpass','takes both',!!RG.skipTake(a,'both'),true);});
+t('gobble','sell',()=>{const a=N(['gobble','juicer']),v=RG.sv(a,a.ch[1]),c0=a.coins;RG.sell(a,1);T('gobble','eats it, no coins',[a.ch[0].v,a.coins],[.25*v,c0]);});
+t('lchange','sell',()=>{const a=N(['lchange','juicer']),v=RG.sv(a,a.ch[1]),c0=a.coins;RG.sell(a,1);T('lchange','2 more',a.coins-c0,v+2);});
+t('gard','boss',()=>T('gard','1 level',RG.garden(N(['gard'])).length,1));
+t('collar','xp',()=>{const a=N(['collar','pet']),c=N(['pet']);RG.pxp(a,a.ch[1],4);RG.pxp(c,c.ch[0],4);T('collar','twice',a.ch[1].x,2*c.ch[0].x);});
+t('alpha','xp',()=>{const a=N(['alpha','pet']);RG.pxp(a,a.ch[1],4);T('alpha','three times',a.ch[1].x,12);T('alpha','x1.35 a pet',S(a)/S(N(['pet'])),x=>x>1.3&&x<1.75);});
+t('vcap','caps',()=>T('hvig','30 40 55 70 90',[[],['hvig'],['hvig2'],['hvig3'],['hvig4']].map(x=>RG.vcap(N(x))),[.3,.4,.55,.7,.9]));
+t('tsh','caps',()=>T('tsh','1 2 3 4',[[],['tsh'],['tsh2'],['tsh3']].map(x=>RG.tcap(N(x),'shake')),[1,2,3,4]));
+t('graft','fusion',()=>{const a=N(['graft','volcano']),c=N(['volcano']);T('graft','+2 for a fusion',CH.graft.add({ch:{},nfu:1}),2);T('graft','counted in play',S(a)>S(c),true);});
+t('root','fuse',()=>{const a=N(['root',...CH.volcano.fu]),s0=a.sd.reduce((x,y)=>x+y,0);const o={k:'fu',id:'volcano'};a.crate={o:[o],n:1};let ok=RG.take(a,0);T('root','+2 levels',a.sd.reduce((x,y)=>x+y,0)-s0,2);});
+t('crew','full',()=>{const k=Object.keys(CH).filter(k=>!CH[k].o&&!CH[k].fu&&!CH[k].req&&!CH[k].x&&!CH[k].add&&!CH[k].chip&&!PLK[k]&&CH[k].r<2);const a=N(['crew']);const n=RG.slots(a);while(a.ch.length<n)a.ch.push({id:k[a.ch.length]});T('crew','x2 when full',RG.ro(a).full&&!!RG.ro(a).full(),true);T('crew','x2',CH.crew.x({full:1}),2);});
+t('spender','spent',()=>T('spender','up to x2',[0,2,10,20,40].map(q=>CH.spender.x({spt:q})),[1,1.1,1.5,2,2]));
+t('cint','interest',()=>{const a=N(['cint'],{coins:40}),cf=RG.jarCfg(a);const k0=JSON.stringify([a.intc,a.st]);T('cint','+.05 a coin, up to 5',[CH.cint.add({intc:10}),CH.cint.add({intc:999})],[.5,5]);});
+t('net','save',()=>{const a=N(['net']);T('net','works once',[RG.net(a),RG.net(a)],[true,false]);});
+t('vintage','grow',()=>T('vintage','reads its growth',CH.vintage.add({ch:{v:.16}}),.16));
+/* Fusion II and other keep-all fusions: every part's own scoring must still be there */
+const lost=[];for(const id in CH){const d=CH[id];if(!d.kp)continue;const parts=[],go=x=>{for(const q of CH[x]&&CH[x].fu||[]){parts.push(q);if(CH[q]&&CH[q].kp)go(q);}};go(id);const R=N([id]);for(const q of parts)if(CH[q]&&!RG.hz(R,q))lost.push(id+'<'+q);}T('kp','every part still counts as held',lost,[]);
+const KP={};for(const id in CH)if(CH[id].kp){const go=x=>{for(const q of CH[x]&&CH[x].fu||[]){(KP[q]=KP[q]||[]).push(id);if(CH[q]&&CH[q].kp)go(q);}};go(id);}
+return{O,KP};});
+const bad=r.O.filter(x=>!x.ok);bad.forEach(x=>console.log('FAIL',x.id,x.w,'got',JSON.stringify(x.got),'want',typeof x.want==='undefined'?'(test)':JSON.stringify(x.want)));console.log(r.O.length,'tests,',bad.length,'fail');
+/* rules that ask RG.has (the item itself) for a part a keep-all fusion holds: each is a rule the fusion may have lost */
+const src=['rogue.js','rogue-ui.js','app.js','bag.js','menus.js','wide-ui.js','shopfront.js'];const hit={};for(const f of src)fs.readFileSync(path.join(__dirname,'..','..',f),'utf8').replace(/\/\*[\s\S]*?\*\//g,m=>m.replace(/[^\n]/g,'')).split('\n').forEach((l,i)=>{for(const m of l.matchAll(/RG\.has\(\w+,'(\w+)'\)/g))if(r.KP[m[1]])(hit[m[1]]=hit[m[1]]||[]).push(f+':'+(i+1));});
+console.log('asked by name although a keep-all fusion can hold it:');for(const k in hit)console.log(' ',k,'in',r.KP[k].join(','),'|',[...new Set(hit[k])].join(' '));await b.close();})();

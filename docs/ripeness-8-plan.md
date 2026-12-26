@@ -2,24 +2,37 @@
 
 **The aim (the user, 26 Dec):** genuinely hard, won by knowing the game and building creatively, not by luck, and not set by a win percentage. The model is Balatro's Gold Stake.
 
-**How far to trust this:** made from web search summaries. The pages themselves could not be opened from the cloud session. Player posts are opinions.
+**How far to trust this:** third pass, 26 Dec. **[read]** = the whole page, talk slides or transcript was read. **[summary]** = only a search summary. Blocked to us: the Hades, Dead Cells and Slay the Spire wikis and the GMTK article. Still wanted: the full Slay the Spire and Into the Breach talks, and Monster Train's makers on Covenant.
 
-## What other games show
-- **Balatro replaced flat penalties with decisions.** Update 1.0.1 took out Gold Stake's 1 card smaller hand and Orange Stake's rising pack prices. In their place: charms that die after 5 rounds (Perishable) and charms that cost $3 a round (Rental). It also lowered score scaling on several stakes. [Update notes](https://store.steampowered.com/news/app/2379780/view/4208127528883891675)
-- **A tight economy is the common complaint.** Players say less money means fewer shop decisions, so they restart until they get lucky. [Thread](https://steamcommunity.com/app/2379780/discussions/0/4293691486113242157/?ctp=3)
-- **What guides say wins Gold Stake:** do not force a build, get the economy going early, have the multiplying part ready by the middle of the run. All knowledge. [Guide](https://hardcoregamer.com/ten-tips-for-dominating-gold-stake-in-balatro/), [guide](https://balatrohq.com/guides/gold-stake-guide/)
-- **Its bosses punish narrow builds, but can be planned for.** Some have an answer you must know: selling a Joker switches Verdant Leaf off. [Bosses](https://balatrowiki.org/w/Blinds_and_Antes)
-- **Slay the Spire shows skill as a gap between players.** On its hardest level, players report 40 to 63% wins for the best, and a streak of 20 with changing characters. [Win rates](https://steamcommunity.com/app/646570/discussions/0/1649917420738438378), [streaks](https://www.resetera.com/threads/slay-the-spire-streamer-lifecoach-going-for-50th-win-in-record-breaking-streak-as-watcher-a20-heart.771584/)
-- **Its makers: "data is evidence, but not a conclusion".** One card looked strong only because it turned up in winning decks. The same trap as our item sweep. [Slides](https://media.gdcvault.com/gdc2019/presentations/Giovannetti_Anthony_SlayTheSpire.pdf), [article](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder)
-- **Luck before a choice feels fair, luck after it does not.** [Article](https://www.gamedeveloper.com/game-platforms/the-2-types-of-randomness-and-how-to-apply-them-to-your-board-game)
+## What the makers say
 
-### Wider than Balatro (second pass, 26 Dec)
-- **Hades:** its Extreme Measures option changes the boss fights themselves: all three Furies at once, a chariot for Theseus, a third phase for Hades. Players choose which difficulty rules to switch on. Some still call the last one artificial. [Wiki](https://hades.fandom.com/wiki/Pact_of_Punishment), [thread](https://steamcommunity.com/app/1145360/discussions/0/2980782118455128257)
-- **Dead Cells:** harder levels bring more kinds of enemies and change early boss phases. Its first step up was too steep and was later flattened. [Wiki](https://deadcells.wiki.gg/wiki/Boss_Stem_Cells), [notes](https://tvtropes.org/pmwiki/pmwiki.php/YMMV/DeadCells)
-- **The Binding of Isaac:** one analysis calls it won mainly by knowing how items interact, and Spelunky mainly by execution. Overripe wants to be the first kind. [Analysis](https://a327ex.com/posts/roguelite-design-analysis)
-- **Vampire Survivors:** evolutions are hidden pairs the player finds, as our fusions are. Nothing useful found on its harder modes. [Review](https://www.nme.com/reviews/game-reviews/vampire-survivors-review-3332668)
-- **More health is the weak way to make a boss harder:** it makes the fight longer and asks nothing new. [Essay](https://onemanmmo.com/difficulty-is-a-conversation-not-a-slider/), [article](https://gameruckus.com/the-unforgivable-laziness-of-bullet-sponge-enemies/)
-- **Still missing:** the developers' own words on Hades, Dead Cells, Vampire Survivors and Monster Train. Enough to start the work, not to settle Ripeness 8.
+### Hard through decisions, not size
+- **Balatro 1.0.1 [read]:** Gold Stake's 1 card smaller hand and Orange Stake's rising pack prices were scrapped for Rental and Perishable jokers. Both make you choose, where the old ones only took something away. [Notes](https://store.steampowered.com/news/app/2379780/view/4208127528883891675)
+- **The same patch moved the difficulty later [read]:** on Purple Stake, antes 2 to 4 got easier (10,000 to 9,000 at ante 4) and antes 6 to 8 harder (180,000 to 200,000 at ante 8). White Stake's antes 3 and 4 were lowered.
+- **Into the Breach [read]:** flooding the board with enemies was "the only way to make it difficult" with the old rules, and its makers called that "needlessly complex". They changed what the enemies attack instead, so every turn became a choice. [Article](https://www.gamedeveloper.com/design/reimagining-failure-in-strategy-game-design-in-i-into-the-breach-i-)
+- **The Binding of Isaac [read]:** Edmund McMillen used no difficulty setting. The game gets harder by adding new bosses, chapters and items as you win. [Postmortem](https://www.gamedeveloper.com/business/postmortem-mcmillen-and-himsl-s-i-the-binding-of-isaac-i-)
+- **Hades [summary]:** Extreme Measures gives bosses new fights. Its maker says the whole system came from Slay the Spire's Ascension [read]. So did Balatro's stakes, by its maker's own account [read]. [Interview](https://www.tomsguide.com/features/hades-exclusive-interview-supergiant), [Balatro timeline](https://localthunk.com/blog/balatro-timeline-3aarh)
+
+### Fair when it is hard
+- **Dead Cells [read]:** "You need to know why it was your fault." And punishing a player for something they could not have known does not feel fair. [Interview](https://gameinformer.com/interview/2018/12/30/dead-cells-designer-discusses-scrapped-ideas-roguelikes-and-the-potential-for), [article](https://www.gamedeveloper.com/business/tuning-i-dead-cells-i-to-appeal-to-players-both-fast-and-slow)
+- **Balatro 1.0.1 [read]:** upcoming blinds can be seen in the shop as soon as the boss is beaten, so the player shops knowing what is next.
+- **Hades [read]:** roguelikes have to "live by their own rules and feel fair", because dying has to make you want to start again.
+
+### Skill against luck
+- **Balatro's maker [read]:** the deeper strategy is "mitigating risk and having a build that can't be easily countered while still being powerful enough to win". [Interview](https://rogueliker.com/balatro-interview/)
+- **He also says** play past ante 8 is "a lot more shallow" in play styles [read, podcast transcript]. Very high targets leave few builds standing. The warning for our late depths. [Transcript](https://sozai.app/transcript/balatro-creator-localthunk-inspirations-jokers/)
+- **Bosses that shut down one build are the risky kind [summary]:** Slay the Spire's Time Eater and Awakened One each punish one style, and players still argue about whether that is fair. A boss should have a way out inside your build. [Thread](https://steamcommunity.com/app/646570/discussions/0/1620600279658242722/)
+
+### Many builds
+- **Slay the Spire [read]:** "Every card should have a place", and nothing too warping. They watched two numbers: how often a card is picked when offered, and how often it is in winning decks. [Slides](https://media.gdcvault.com/gdc2019/presentations/Giovannetti_Anthony_SlayTheSpire.pdf), [article](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder)
+- **Their trap [read]:** the card Madness looked too strong because it turns up late, when the weak runs are already dead. [Article](https://www.pcgamesn.com/slay-the-spire/slay-the-spire-balance)
+- **Vampire Survivors [read]:** "I want everything to be viable." Its maker does not mind a broken weapon if it is fun. [Interview](https://www.pcgamer.com/vampire-survivors-creator-didnt-have-a-vision-when-he-started-making-the-game-that-allowed-him-to-quit-his-job/)
+
+### What this means for Overripe
+1. **Our wall is early and our end is soft.** In the real runs up to 22 Dec, depths 2 to 4 killed most Ripeness 1 runs, and a run past depth 6 nearly always won. Balatro had to fix the same shape. Check it on newer runs.
+2. **New moves, not faster ones** (next section).
+3. **Every boss needs a way out you can find:** a variant, a tool, a way of playing.
+4. **Count picks and wins from real runs** as well as bots: the run reports already hold the builds.
 
 ## Our own bosses: phase 2 is mostly the same rule, faster
 Read from the rule texts in `rogue.js`. Ripeness 8 starts every boss in phase 2, so this decides how it feels. Our version of more health is a higher target.
