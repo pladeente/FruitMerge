@@ -508,7 +508,7 @@ const UPG={
  belt:{n:'Tool Belt',c:6,max:2,d:'+1 tool slot (up to 4).'},
  pouch:{n:'Charm Pouch',c:10,max:1,d:'+1 charm slot.'},
  bed:{n:'Raised Bed',c:10,max:1,d:'+1 Orchard slot.'},
- hardy:{n:'Hardy',c:6,max:1,d:'Bosses can not switch off or sour your Orchard.'},
+ hardy:{n:'Hardy',c:12,max:1,r:4,d:'Bosses can not switch off or sour your Orchard.'},
  pesti:{n:'Pesticide',c:5,max:1,d:'Your fruit never go mouldy.'},
  shelf:{n:'Bigger Shelf',c:5,max:1,d:'The shop offers 1 more charm.'},
  seedbag:{n:'Seed Bag',c:4,max:1,d:'The shop offers 1 more seed.'},
@@ -551,7 +551,7 @@ const UPG={
  well:{n:'Wishing Well',c:10,max:1,r:2,d:'Once per run, tap Wish in the shop: the next charm, Orchard item, tool or upgrade you take is free.'},
  rim:{n:'Raised Rim',c:6,max:1,r:1,d:'The line sits higher, by 5% of the jar.'}
 };
-const UPW=[1,.4,.12]; /* an upgrade's weight on the shop shelf by its rarity r (0 when not set): an Uncommon one is picked 0.4 times as often */
+const UPW=[1,.4,.12,0,.04]; /* an upgrade's weight on the shop shelf by its rarity r (0 when not set): an Uncommon one is picked 0.4 times as often. 4 is Legendary (v1.236, Hardy the first), a third as often as a Rare: about 1 run in 20 without rerolls */
 /* Seeds level up one fruit size for the run. R.sd[l] = level for the fruit of tier l (1 to 10, shown to the player as size l+1).
    Each level: making that fruit scores sdP(l) more points and +SDM Mult. A seed costs SDC plus SDS per level already held. */
 const SDC=3,SDS=2,SDM=.25,sdP=l=>4+2*l,sdD=l=>`Making ${fna(l)} scores +${sdP(l)} points and +${SDM} Mult.`;

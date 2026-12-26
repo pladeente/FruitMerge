@@ -652,7 +652,8 @@
 * spender gobble ribbon crew orch
 * taste: Buy it twice and a Rare charm goes from 1.5% to 2.7% a slot, an Uncommon from 28.5% to 42.3%.
 . Most upgrades have a limit. One you can buy again costs 2 coins more each time.
-. An Uncommon upgrade turns up 0.4 times as often as a Common one, a Rare one 0.12 times.
+. An Uncommon upgrade turns up 0.4 times as often as a Common one, a Rare one 0.12 times, a Legendary one 0.04 times.
+. Hardy is the only Legendary upgrade, and the only Legendary thing the shop sells.
 . A starting jar makes its own kind of item 1.5 times as likely.
 . A Legendary sells for its full price.
 - wallet cint
@@ -769,7 +770,7 @@
 * nurs: Overgrowth sends you Cherries.
 * bcheese: Worms sends you mouldy pairs.
 * isculpt: Frost sends you frozen fruit.
-= hardy: Stops the Orchard curses.
+= hardy: Stops the Orchard curses. It is a Legendary upgrade.
 = pesti: Stops Worms.
 = flag: No curses at all.
 ## t.pact | Contracts | The run | sign
