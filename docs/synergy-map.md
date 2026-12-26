@@ -4937,7 +4937,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Spark Bush: The charge from a Charged merge goes into his jar, not your tools.
 - Receipt: Used in this boss's jar, it stuns the boss for 5 drops.
 - Using tools (works against it): Tools charge at half speed, then not at all.
-- Coins you keep (works against it): His goblins steal a coin every 6 drops, then every 4.
+- Coins you keep (works against it): His goblins steal a coin every 6 drops, and in phase 2 only when no tool has a charge to take.
 - The Miser's goblins (makes it)
 - Charms with a Use button (uses it): They charge at full speed.
 
@@ -6633,7 +6633,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, The Scalper: He charges 1 more for every 15 coins you hold, up to 3.
 - Uses it: Hedge Fund, Golden Hand, Fat Wallet, Compound Interest.
 - Works against it, The Taxman: Takes a coin every 4 drops, then every 2.
-- Works against it, The Miser: His goblins steal a coin every 6 drops, then every 4.
+- Works against it, The Miser: His goblins steal a coin every 6 drops, and in phase 2 only when no tool has a charge to take.
 - Works against it, Ripeness 2: Every jar pays 1 coin less.
 - Works against it, Hardcore Jar: You earn half, and prices are double.
 - Works against it: Big Spender.

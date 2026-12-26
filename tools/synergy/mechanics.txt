@@ -635,7 +635,7 @@
 * hfund ghand
 * who.scalper: He charges 1 more for every 15 coins you hold, up to 3.
 - tax: Takes a coin every 4 drops, then every 2.
-- miser: His goblins steal a coin every 6 drops, then every 4.
+- miser: His goblins steal a coin every 6 drops, and in phase 2 only when no tool has a charge to take.
 - rp.2: Every jar pays 1 coin less.
 - jar.hard: You earn half, and prices are double.
 ## t.shop | The shop and rarity | Money and the shop | coupon
