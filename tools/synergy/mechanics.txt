@@ -202,7 +202,7 @@
 + lori.Technicolour: Every fruit a lorikeet sits on becomes one.
 * fdeck mball carnival circus
 * rival: Merge one with a Black fruit of any size to take it back.
-* collect: One Wildcard and an Apple make the Pear he wants.
+- collect: He sees through it, so what it makes does not count.
 * vise: One Wildcard and an Orange make an Apple, which opens the walls.
 * lori.Rainbow: The ones they make score in full.
 - helix: She gains 2% extra when she grabs one.
@@ -836,7 +836,7 @@
 + ct.lock ct.fog ct.mirror ct.clock ct.lid ct.sticky ct.prune ct.stone
 - flag: White Flag stops boss curses, but not a Cursed charm's own rule.
 ## who.goblins | The Miser's goblins | Characters | miser
-~ They steal a coin every 6 drops, then every 4.
+~ They steal a coin every 6 drops. In phase 2 they come every 4 drops and take a charge from your fullest tool first.
 . They only take coins you hold, so an empty purse is safe.
 + miser
 - wallet: Each coin they take is 0.1 Mult.
@@ -892,6 +892,10 @@
 . He eats fruit of size 5 or smaller: rocks, gold and Boom fruit too.
 . He leaves Sticky, frozen and pinned fruit alone, and anything that landed in the last second.
 . Every fruit he eats counts as destroyed.
+. In phase 2 his jaws hold the fruit he will eat next. Merge it in time and he takes the nearest fruit he can eat instead.
+> Thorny | He spits it out, and that meal is wasted.
+< Candied or Treat | He goes for it first, and eats again on the next drop.
+< Double Yolk | He eats a second fruit of that size too.
 ## sticky
 . His Sticky fruit still merge. They only stop rolling.
 . With his Sticky fruit due, any other special fruit due on that drop waits.
@@ -922,6 +926,10 @@
 ## miser
 . All charge is halved, wherever it comes from.
 . Legendary charms are not tools and charge at full speed.
+. In phase 2 his goblins take a charge from your fullest tool, and only take a coin when no tool has a charge.
+> Boom | When one goes off, his goblins are too scared for their next raid.
+< Gold | Each raid also strips the gold off one gold fruit.
+< Charged | Its charge goes into his jar, not your tools.
 ## ice
 . His freezing is real freezing: Ice Sculptor and Fondue both work on it.
 . Thawing cures mould. A Cherry that thaws is gone, but not counted as destroyed.
@@ -966,7 +974,10 @@
 ## collect
 . Growing a fruit to the size counts as making it: Late Harvest, Ripener, Balloon Popper and Bloom Bomb all work.
 . The target still has to be met too.
-. Bite Size and Snack Pack make her ask for one size smaller. So does Bug Spray, her counter.
+. Bite Size and Snack Pack make him ask for one size smaller. So does Bug Spray, his counter.
+. In phase 2 the web and the gold spider show the half he wants it made in.
+> Chameleon | A merge one size too small still counts.
+< Wildcard | He sees through it, so what it makes does not count.
 ## kraken
 . It cycles every 0.2 seconds: same size, one bigger, same, one smaller.
 . Rocks never shift. The turn waits for your next fruit.
@@ -1008,10 +1019,16 @@
 . A burst Cloud counts as destroyed.
 . Shatter turns a Cloud into a fruit of its size. The Quarry Jar does not break Clouds.
 . No Cloud comes on your last 2 drops.
+> Thorny | It pops the Cloud it lands on, and no merge is lost.
+< Charged | Its merge is lightning, and every Cloud swells a size.
+< Balloon | A Cloud touching it is lifted up towards the line.
 ## helix
-. She drinks 5% from fruit of size 1 to 4, 6% from 5 to 7, and 7% from 8 to 10. A Double Yolk feeds her twice.
-. She gains 2% extra when she grabs a gold, pollinated, Wildcard, Chameleon or Candied fruit.
-. She loses 5% on a Boom fruit, and 2% on a Thorny, Charged or mouldy one. She cannot hold any but the mouldy one.
+> Boom | She loses 5% when she grabs it, and cannot hold it.
+> Thorny or Charged | She loses 2% when she grabs it, and cannot hold it.
+> Mouldy | She loses 2% when she grabs it.
+< Gold, pollinated, Wildcard, Chameleon or Candied | She gains 2% extra when she grabs it.
+< Double Yolk | It feeds her twice.
+. She drinks 5% from fruit of size 1 to 4, 6% from 5 to 7, and 7% from 8 to 10.
 . Glass shatters in her grip. A Seedpod drops a Cherry when grabbed.
 . She never takes rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost, a floating Balloon or a Watermelon.
 . A held fruit comes free when a rock, a Heavy fruit or a Thorny fruit lands on the root, when a blast goes off near it, or when a Magnet or a black hole of its size pulls it.
@@ -1025,10 +1042,16 @@
 ## slime
 . Only merges score less. Charge, coins, combos and points that are not a merge's are untouched.
 . Rocks do not count towards the biggest cluster.
+> Charged | Its merge inside the slime scores in full, and the slime shrinks for 2 drops.
+< Mouldy | The slime crawls to it and grows for 3 drops.
+< Overripe | It never grows while the slime is on it.
 ## moo
 . He never takes rocks, free extra fruit, or a fruit the Passerby carries.
 . Fruit he takes do not count as destroyed, and Rewind cannot bring them back.
 . Merge it, or drop from below his catch, and it is safe.
+> Boom | It goes off in his hand, and he drops everything he is dragging.
+< Gold | He always takes it.
+< Chameleon | In phase 2, losing it costs what its Chameleon merge would have scored.
 ## melon
 . Her Watermelon is the biggest fruit in the jar, so Chameleons score as Watermelons.
 . The rock is size 7, and rock items work on it.

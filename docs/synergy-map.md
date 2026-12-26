@@ -556,6 +556,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Sky Whale: A blast pops Clouds.
 - The Weaver: Drop a Boom fruit beside the strand to cut it.
 - Helix: A blast near a root makes it let go, and she loses 2%.
+- Mooleywonk: Any blast makes him drop everything he is dragging.
+- The Miser: A Boom going off scares his goblins off their next raid.
 - Rocks (works against it)
 - Boom fruit (makes it)
 - Destroyed fruit (makes it)
@@ -739,6 +741,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bleak Night: Turning a faceless fruit gold gives it its face back.
 - The Slick: Gold is not a variant, so it still works on Slippery fruit.
 - The Auditor: Gold is ×2 after Mult, so his cut misses it.
+- Against The Miser: Each raid strips the gold off one gold fruit.
 - Gold fruit (makes it)
 - States only a boss causes (uses it): Gives a faceless fruit its face back.
 - Bonuses The Auditor cannot touch (makes it)
@@ -1751,6 +1754,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Slick: Every fruit is Slippery, so no Boom fruit drops.
 - The Weaver: A blast in reach cuts the strand.
 - Helix: A blast near a root makes it let go, and she loses 2%.
+- Mooleywonk: A Boom fruit goes off in his hand, and he drops everything he is dragging.
+- The Miser: A Boom going off scares his goblins off their next raid.
 - Rocks (works against it)
 - Boom fruit (makes it)
 - Lots of merges (makes it)
@@ -2216,7 +2221,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Masquerade: A Wildcard every 10th drop that counts as any family.
 - The Gambler: A Wildcard fits any size he sends.
 - The Grandmaster: A Wildcard merges with any Black fruit and takes it back.
-- Anansi: One Wildcard and an Apple make a Pear.
+- Against Anansi: He sees through a Wildcard: what it makes does not count.
 - Against The Slick: Every fruit is Slippery, so no Wildcard drops.
 - The Vise: A Wildcard and an Orange make an Apple, which opens the walls.
 - Against Helix: She gains 2% extra from each Wildcard.
@@ -3283,6 +3288,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Slick: Every fruit is Slippery, so no Balloon drops.
 - Helix: She never takes a floating Balloon.
 - Spawn: A floating Balloon is out of the toxin's reach.
+- Against The Sky Whale: A Cloud touching a Balloon is lifted up towards the line.
 - Balloons (makes it)
 - Pile height (makes it)
 - Fruit variants (makes it)
@@ -3325,6 +3331,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Hybrid Vigour: Up to 40% Thorny fruit instead of 30%.
 - The Weaver: A Thorny fruit that lands on her silk cuts the strand.
 - Helix: A Thorny fruit landing on a root makes it let go, and she loses 2%.
+- The Glutton: He spits out a Thorny fruit, and that meal is wasted.
+- The Sky Whale: A Thorny fruit pops the Cloud it lands on, and no merge is lost.
 - Thorny fruit (makes it)
 - Destroyed fruit (makes it)
 - Fruit variants (makes it)
@@ -3353,6 +3361,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Auditor: The colour's × comes after Mult, so his cut misses it.
 - Against Helix: She gains 2% extra from each Chameleon.
 - The Melon Queen: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon.
+- Against Mooleywonk: In phase 2 a stolen Chameleon costs what its big merge would have scored.
+- Anansi: A Chameleon merge one size too small still counts.
 - Balloons (works against it): Waiting Balloons do not count towards a Chameleon's colour.
 - Chameleons (makes it)
 - Bonuses The Auditor cannot touch (makes it)
@@ -3401,6 +3411,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Dandelion Field** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): 1 in 14 fruit is a Balloon (it floats up under the line for 5 drops, then pops).
 - High Wire: A Balloon under the line counts as the pile reaching the gold line.
 - Party Popper: Every Balloon ends in a pop, and the fruit around it grow.
+- Against The Sky Whale: A Cloud touching a Balloon is lifted up towards the line.
 - Balloons (makes it)
 - Pile height (makes it)
 - Fruit variants (makes it)
@@ -3452,6 +3463,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Fruit Fly Trap** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): 1 in 14 fruit is Overripe (it grows a size by itself if it has not merged 4 drops after landing).
 - Compote: It scores and keeps your combo when it grows.
+- Against Slime Mould: An Overripe fruit never grows under the slime.
 - Overripe (makes it)
 - Leaving fruit alone (makes it)
 - Fruit variants (makes it)
@@ -3471,6 +3483,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Anansi: You need to make a Pear, and a gold Apple is half of one.
 - Gardener's Almanac: Every 11th fruit is a gold Apple.
 - Against Helix: She gains 2% extra from a gold fruit, and it is a big one.
+- Against Mooleywonk: He always takes a gold fruit.
+- Against The Miser: Each raid strips the gold off one gold fruit.
 - Gold fruit (makes it)
 - Big fruit (makes it)
 
@@ -3480,13 +3494,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Hallmark: 4 gold fruit to finish the jar.
 - Photo Finish: Your last drops are gold and ×2.5.
 - The Hourglass: The last 4 of only 18 drops are gold.
+- Against Mooleywonk: He always takes a gold fruit, and your last 4 are gold.
+- Against The Miser: Each raid strips the gold off one gold fruit.
 - Gold fruit (makes it)
 - Drops (uses it)
 
 **Gourd Vine** (Rare, 8 coins. shop 1 in 340 (6.6% of runs), Charm Crate 1 in 350, gold crate 1 in 840, melon crate 1 in 880, wooden crate 1 in 870): Every 15th fruit is a Pear (7).
 - Doubles: Two Pears for one drop.
 - Cider Press: Pears from the vine, and two of them are ×3.
-- Anansi: Two dropped Pears make a Pineapple, which also counts.
+- Anansi: Two dropped Pears make a Pineapple, which also counts, and is what he wants in phase 2.
 - Against Hourglass Jar: Pears pile up above the neck.
 - The six fruit families (makes it)
 - Big fruit (makes it)
@@ -3494,6 +3510,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Grafting Vine** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Every 12th fruit is a Wildcard: it merges with a fruit of any size and makes one size up from the bigger, for half the points.
 - Masquerade: A Wildcard every 12th drop that counts as every family.
 - Wild Card: A Wildcard every 12th drop, scoring in full.
+- Against Anansi: He sees through a Wildcard: what it makes does not count.
 - Wildcards (makes it)
 
 **Gum Tree** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Possums, flying foxes, cockatoos and lorikeets get 1 more skill point. Only turns up with Brushtail Possum or Ringtail Possum or Flying Fox or Cockatoo or Rainbow Lorikeet.
@@ -3511,6 +3528,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gardener's Almanac: Every 6th fruit is a Boom fruit.
 - The Sky Whale: Blasts pop Clouds.
 - The Weaver: A blast in reach cuts the strand.
+- Mooleywonk: A Boom fruit goes off in his hand, and he drops everything he is dragging.
+- The Miser: A Boom going off scares his goblins off their next raid.
 - Rocks (works against it)
 - Boom fruit (makes it)
 - Lots of merges (makes it)
@@ -3545,6 +3564,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Ashes: 15 points a pop.
 - The Weaver: A Thorny fruit that lands on her silk cuts the strand.
 - Helix: A Thorny fruit landing on a root makes it let go, and she loses 2%.
+- The Glutton: He spits out a Thorny fruit, and that meal is wasted.
+- The Sky Whale: A Thorny fruit pops the Cloud it lands on, and no merge is lost.
 - Thorny fruit (makes it)
 - Destroyed fruit (makes it)
 - Fruit variants (makes it)
@@ -3572,6 +3593,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - High Wire: A high pile turns Chameleons red and gives ×3 Mult.
 - Mimic: It copies the biggest fruit it touches and merges with it.
 - The Melon Queen: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon.
+- Against Mooleywonk: In phase 2 a stolen Chameleon costs what its big merge would have scored.
+- Anansi: A Chameleon merge one size too small still counts.
 - Chameleons (makes it)
 - Bonuses The Auditor cannot touch (makes it)
 - Pile height (uses it)
@@ -3580,6 +3603,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Late Harvest** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): 1 in 8 fruit is Overripe: if it has not merged 4 drops after landing, it grows one size by itself (up to a Pear (7)).
 - Compote: It scores and keeps your combo when it grows.
 - Anansi: It grows fruit up to exactly the Pear he wants.
+- Against Slime Mould: An Overripe fruit never grows under the slime.
 - Overripe (makes it)
 - Leaving fruit alone (makes it)
 - Fruit variants (makes it)
@@ -3632,6 +3656,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Compote: Overripe fruit that score as they grow.
 - Old Oak: Fruit that grow by themselves reach size 7 merges sooner.
 - Anansi: A fruit that grows to a Pear counts.
+- Against Slime Mould: An Overripe fruit never grows under the slime.
 - Overripe (makes it)
 - Big fruit (makes it)
 - Leaving fruit alone (makes it)
@@ -3654,6 +3679,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Helix: A mouldy fruit makes her lose 2%.
 - Worms: Two sources of mould make mouldy pairs far more likely.
 - Uproot: Turns off the mould if you no longer want it.
+- Against Slime Mould: The slime crawls to mouldy fruit and grows for 3 drops.
 - Mould (makes it)
 
 **Mutagen** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Every 10th fruit is a random fruit variant, any of the 8. Opened by Botanical Garden.
@@ -3707,6 +3733,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Slick: Gold still drops here.
 - Bleak Night: He never takes a gold fruit's face.
 - Against Helix: She gains 2% extra from each gold fruit she grabs.
+- Against Mooleywonk: He always takes a gold fruit.
+- Against The Miser: Each raid strips the gold off one gold fruit.
 - Gold fruit (makes it)
 - Bonuses The Auditor cannot touch (makes it)
 
@@ -3823,6 +3851,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Siamese Squash** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): 1 in 14 fruit is a Double Yolk (its merge pulls in a fruit of the new size and merges again).
 - Triple Yolk: The Double Yolk keeps pulling and merging until nothing is left.
 - Crescendo: One drop is a combo of 2 or more, all doubled after the first.
+- Against The Glutton: Eating a Double Yolk, he eats a second fruit of that size too.
 - Double Yolks (makes it)
 - Combos (makes it)
 - Fruit variants (makes it)
@@ -3839,6 +3868,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Free Sample: Charged fruit refill it, and free drops bring more of them.
 - Gardener's Almanac: Every 7th fruit is Charged.
 - Helix: A Charged fruit shocks her: she loses 2% and cannot hold it.
+- Against The Sky Whale: A Charged merge is lightning, and every Cloud swells a size.
+- Slime Mould: A Charged merge in the slime scores in full and shrinks it for 2 drops.
+- Against The Miser: The charge from a Charged merge goes into his jar, not your tools.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it)
 - Using tools (makes it)
 
@@ -3867,6 +3899,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Sugar Maple** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): Every 10th fruit is Candied: when it merges, the merge scores +40 points.
 - Double Down: Quadruples a merge with a Candied fruit's 40 points in it.
 - Against Helix: She gains 2% extra from each Candied fruit.
+- Against The Glutton: He goes for Candied fruit first and eats again on the next drop.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it)
 - Scoring a merge again (uses it)
 
@@ -3893,6 +3926,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Treat Tree** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Every 8th fruit is a Treat. Your pets eat Treats first, and every Treat eaten gives that pet 1 XP towards its next level. Only turns up with a pet that eats fruit.
 - Pet Caterpillar: Food your pets take first, and XP for it.
 - Kennel Jar: Every Treat is worth more XP.
+- Against The Glutton: He goes for a Treat first and eats again on the next drop.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it)
 - Pets (uses it)
 - Pet meals (makes it)
@@ -3912,6 +3946,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Whipbird: A Double Yolk merge inside its 2 seconds gets ×2 for each part.
 - Hybrid Vigour: Up to 40% Double Yolks instead of 30%.
 - Against Helix: She drinks twice as much from a Double Yolk.
+- Against The Glutton: Eating a Double Yolk, he eats a second fruit of that size too.
 - Double Yolks (makes it)
 - Combos (makes it)
 - Lots of merges (makes it)
@@ -4235,7 +4270,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Bug Spray** (Rare, 5 coins, hold 1. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Swarm, The Glutton or Anansi. The boss is stunned for 5 drops (Anansi asks for one size smaller). Opened by Pest Control.
 - The Swarm: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Glutton: Used in this boss's jar, it stuns the boss for 5 drops.
-- Anansi: Used in her jar, she asks for one size smaller.
+- Anansi: Used in his jar, he asks for one size smaller.
 - How bosses work (makes it)
 
 **Carbon Copy** (Rare, 5 coins, hold 1. shop 1 in 84 (24% of runs)): Pick a charm you hold. It scores twice in the next jar. Opened by Three of a Kind.
@@ -4328,10 +4363,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 ### Bosses
 
-**Anansi** (Depth 2 and later): The jar only clears once you have also made a Pear (7). Phase 2: If you have not made it yet, it must now be a Pineapple (8).
+**Anansi** (Depth 2 and later): The jar only clears once you have also made a Pear (7). Phase 2: If you have not made it yet, it must now be a Pineapple (8), made in the half of the jar he points at. He switches sides every 4 drops.
 - Rule: Growing a fruit to the size counts as making it: Late Harvest, Ripener, Balloon Popper and Bloom Bomb all work.
 - Rule: The target still has to be met too.
-- Rule: Bite Size and Snack Pack make her ask for one size smaller. So does Bug Spray, her counter.
+- Rule: Bite Size and Snack Pack make him ask for one size smaller. So does Bug Spray, his counter.
+- Rule: In phase 2 the web and the gold spider show the half he wants it made in.
+- Rule: Helps you, Chameleon fruit: A merge one size too small still counts.
+- Rule: Feeds the boss, Wildcard fruit: He sees through it, so what it makes does not count.
 - Twin: You need to make a Pear. Copy an Apple and merge the pair.
 - Hothouse: You need to make a Pear, and two Apples do it.
 - Golden Apple Tree: You need to make a Pear, and a gold Apple is half of one.
@@ -4341,16 +4379,19 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Late Harvest: It grows fruit up to exactly the Pear he wants.
 - Party Popper: Growth counts, so a Balloon popping against an Apple makes the Pear.
 - Big Bang: Growth counts, and it grows fruit 2 sizes.
-- Joker Seed: One Wildcard and an Apple make a Pear.
+- Against Joker Seed: He sees through a Wildcard: what it makes does not count.
 - Brushtail Possum: It finds the pair of Apples for you.
-- Gourd Vine: Two dropped Pears make a Pineapple, which also counts.
+- Gourd Vine: Two dropped Pears make a Pineapple, which also counts, and is what he wants in phase 2.
 - Bite Size: He asks for one size smaller.
 - Snack Pack: He asks for one size smaller.
 - Against Morning Dew: 6 Cherries is a slow start towards a Pear.
 - Against Overgrowth: Cherries slow you down on the way to a Pear.
-- Bug Spray: Used in her jar, she asks for one size smaller.
+- Chameleon Plum: A Chameleon merge one size too small still counts.
+- Kaleidoscope Rose: A Chameleon merge one size too small still counts.
+- Against Grafting Vine: He sees through a Wildcard: what it makes does not count.
+- Bug Spray: Used in his jar, he asks for one size smaller.
 - Overripe (uses it): Growing to the size he wants counts as making it.
-- Wildcards (uses it): One Wildcard and an Apple make the Pear he wants.
+- Wildcards (works against it): He sees through it, so what it makes does not count.
 - Small fruit (works against it): He wants a Pear.
 - Big fruit (uses it): He wants a Pear, then a Pineapple.
 - Co-op (uses it): One of you making his fruit counts for both.
@@ -4396,9 +4437,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Small fruit (makes it): Fruit he freezes thaw a size smaller.
 
 **Helix** (Depth 4 and later): Every 3rd drop her roots drink 5 to 7% from each fruit they hold, then take another. At 100% the run ends. Free a held fruit by making one at least as big against it. If you turn one to stone, she drops them all and is stunned for 3 drops. Phase 2: She swallows every fruit she holds, grows 2 more roots and acts every 2nd drop.
-- Rule: She drinks 5% from fruit of size 1 to 4, 6% from 5 to 7, and 7% from 8 to 10. A Double Yolk feeds her twice.
-- Rule: She gains 2% extra when she grabs a gold, pollinated, Wildcard, Chameleon or Candied fruit.
-- Rule: She loses 5% on a Boom fruit, and 2% on a Thorny, Charged or mouldy one. She cannot hold any but the mouldy one.
+- Rule: Helps you, Boom fruit: She loses 5% when she grabs it, and cannot hold it.
+- Rule: Helps you, Thorny or Charged fruit: She loses 2% when she grabs it, and cannot hold it.
+- Rule: Helps you, Mouldy fruit: She loses 2% when she grabs it.
+- Rule: Feeds the boss, Gold, pollinated, Wildcard, Chameleon or Candied fruit: She gains 2% extra when she grabs it.
+- Rule: Feeds the boss, Double Yolk fruit: It feeds her twice.
+- Rule: She drinks 5% from fruit of size 1 to 4, 6% from 5 to 7, and 7% from 8 to 10.
 - Rule: Glass shatters in her grip. A Seedpod drops a Cherry when grabbed.
 - Rule: She never takes rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost, a floating Balloon or a Watermelon.
 - Rule: A held fruit comes free when a rock, a Heavy fruit or a Thorny fruit lands on the root, when a blast goes off near it, or when a Magnet or a black hole of its size pulls it.
@@ -4471,6 +4515,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: He never takes rocks, free extra fruit, or a fruit the Passerby carries.
 - Rule: Fruit he takes do not count as destroyed, and Rewind cannot bring them back.
 - Rule: Merge it, or drop from below his catch, and it is safe.
+- Rule: Helps you, Boom fruit: It goes off in his hand, and he drops everything he is dragging.
+- Rule: Feeds the boss, Gold fruit: He always takes it.
+- Rule: Feeds the boss, Chameleon fruit: In phase 2, losing it costs what its Chameleon merge would have scored.
 - Slow Cook: Wait until he is done dragging. He takes far fewer that way.
 - Against Quick Hands: Drop while he is dragging one out and he takes 1 in 3, not 1 in 6.
 - White Flag: He keeps to 1 in 6, and never swims more often.
@@ -4483,6 +4530,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - High Shot: He only decides about it when it comes back down.
 - Against Rapid Fire: Drop fast and he takes up to 1 in 2.
 - Against Hothouse: In phase 2 a stolen Apple costs you what merging two would score.
+- Gunpowder Tree: A Boom fruit goes off in his hand, and he drops everything he is dragging.
+- Fireworks: A Boom fruit goes off in his hand, and he drops everything he is dragging.
+- Cherry Bomb: Any blast makes him drop everything he is dragging.
+- Against Prospector: He always takes a gold fruit.
+- Against Golden Hour: He always takes a gold fruit, and your last 4 are gold.
+- Against Golden Apple Tree: He always takes a gold fruit.
+- Against Chameleon Plum: In phase 2 a stolen Chameleon costs what its big merge would have scored.
+- Against Kaleidoscope Rose: In phase 2 a stolen Chameleon costs what its big merge would have scored.
 - Combos (works against it): Drop fast and he takes more fruit.
 - Destroyed fruit (works against it): Fruit he takes do not count.
 - A tidy jar (makes it): He takes fruit away as they fall.
@@ -4491,6 +4546,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Slime Mould** (Depth 2 and later): A blob of slime sits on your biggest cluster of fruit and crawls after it every drop. Merges inside the blob score half. Phase 2: It splits into two faster blobs. Merges inside them score nothing.
 - Rule: Only merges score less. Charge, coins, combos and points that are not a merge's are untouched.
 - Rule: Rocks do not count towards the biggest cluster.
+- Rule: Helps you, Charged fruit: Its merge inside the slime scores in full, and the slime shrinks for 2 drops.
+- Rule: Feeds the boss, Mouldy fruit: The slime crawls to it and grows for 3 drops.
+- Rule: Feeds the boss, Overripe fruit: It never grows while the slime is on it.
 - Ashes: These points are not a merge's, so the slime does not halve them.
 - Pet Treats: Pet meals are not merges, so the slime does not halve them.
 - Finisher: The bonus for ending a combo is not a merge, so it is safe.
@@ -4498,6 +4556,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Overdrive: Merges in the slime still charge your tools in full.
 - Clean Plate: He sits on your biggest cluster, so do not build one.
 - Against Hoarder: A big cluster is exactly where he sits.
+- Spark Bush: A Charged merge in the slime scores in full and shrinks it for 2 drops.
+- Against Mushroom Ring: The slime crawls to mouldy fruit and grows for 3 drops.
+- Against Monstera: An Overripe fruit never grows under the slime.
+- Against Late Harvest: An Overripe fruit never grows under the slime.
+- Against Fruit Fly Trap: An Overripe fruit never grows under the slime.
 - Salt: Used in this boss's jar, it stuns the boss for 5 drops.
 - Scoring a merge again (works against it): A merge inside his blob scores half, repeats included.
 - Pets (uses it): Points from pet meals are not merges, so his blob does not touch them.
@@ -4641,10 +4704,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Coins you keep (makes it): 777 pays 3 coins.
 - Fruit variants (uses it): The reels pick the size, but your variants still drop.
 
-**The Glutton** (Depth 1 and later): A caterpillar eats one of your fruits every 3 drops. Phase 2: It eats every 2 drops.
+**The Glutton** (Depth 1 and later): A caterpillar eats one of your fruits every 3 drops. Phase 2: He marks a fruit a drop ahead, then eats it and every fruit of size 5 or smaller touching it.
 - Rule: He eats fruit of size 5 or smaller: rocks, gold and Boom fruit too.
 - Rule: He leaves Sticky, frozen and pinned fruit alone, and anything that landed in the last second.
 - Rule: Every fruit he eats counts as destroyed.
+- Rule: In phase 2 his jaws hold the fruit he will eat next. Merge it in time and he takes the nearest fruit he can eat instead.
+- Rule: Helps you, Thorny fruit: He spits it out, and that meal is wasted.
+- Rule: Feeds the boss, Candied or Treat fruit: He goes for it first, and eats again on the next drop.
+- Rule: Feeds the boss, Double Yolk fruit: He eats a second fruit of that size too.
 - Ashes: 15 points for every fruit he eats.
 - Bonfire: Each meal of his lights your next 3 merges.
 - Demolition: Every fruit he eats is 3 more points on every merge.
@@ -4660,6 +4727,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Nursery: He eats the Cherries it counts.
 - Against Pet Caterpillar: They want the same small fruit.
 - Frost: He cannot eat a frozen fruit.
+- Bramble Hedge: He spits out a Thorny fruit, and that meal is wasted.
+- Holly Bush: He spits out a Thorny fruit, and that meal is wasted.
+- Against Sugar Maple: He goes for Candied fruit first and eats again on the next drop.
+- Against Treat Tree: He goes for a Treat first and eats again on the next drop.
+- Against Siamese Squash: Eating a Double Yolk, he eats a second fruit of that size too.
+- Against Twin Stem: Eating a Double Yolk, he eats a second fruit of that size too.
 - Bug Spray: Used in this boss's jar, it stuns the boss for 5 drops.
 - Sticky fruit (uses it): He cannot eat it.
 - Freezing (uses it): He cannot eat a frozen fruit.
@@ -4838,9 +4911,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Slingshot throws (works against it): Your aim is flipped left to right.
 - Stone and anchored fruit (uses it): He never swaps either kind.
 
-**The Miser** (Depth 2 and later): Tools charge at half speed. Every 6 drops his goblins steal a coin. Phase 2: Tools stop charging. They steal a coin every 4 drops.
+**The Miser** (Depth 2 and later): Tools charge at half speed. Every 6 drops his goblins steal a coin. Phase 2: Tools stop charging. Every 4 drops they steal a charge from your fullest tool, or a coin if no tool has one.
 - Rule: All charge is halved, wherever it comes from.
 - Rule: Legendary charms are not tools and charge at full speed.
+- Rule: In phase 2 his goblins take a charge from your fullest tool, and only take a coin when no tool has a charge.
+- Rule: Helps you, Boom fruit: When one goes off, his goblins are too scared for their next raid.
+- Rule: Feeds the boss, Gold fruit: Each raid also strips the gold off one gold fruit.
+- Rule: Feeds the boss, Charged fruit: Its charge goes into his jar, not your tools.
 - Against Fat Wallet: Each coin his goblins steal is Mult gone.
 - Battery: Double of half is normal speed, until phase 2.
 - Spark Plug: Tools start full, so you begin with one use of each.
@@ -4850,6 +4927,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gold Standard: It counts coins gold has paid, not coins you hold.
 - Against Dynamo: Its charge is halved, then stops.
 - Against Overdrive: Far fewer tool uses.
+- Gunpowder Tree: A Boom going off scares his goblins off their next raid.
+- Fireworks: A Boom going off scares his goblins off their next raid.
+- Cherry Bomb: A Boom going off scares his goblins off their next raid.
+- Against Prospector: Each raid strips the gold off one gold fruit.
+- Against Midas: Each raid strips the gold off one gold fruit.
+- Against Golden Apple Tree: Each raid strips the gold off one gold fruit.
+- Against Golden Hour: Each raid strips the gold off one gold fruit.
+- Against Spark Bush: The charge from a Charged merge goes into his jar, not your tools.
 - Receipt: Used in this boss's jar, it stuns the boss for 5 drops.
 - Using tools (works against it): Tools charge at half speed, then not at all.
 - Coins you keep (works against it): His goblins steal a coin every 6 drops, then every 4.
@@ -5005,6 +5090,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: A burst Cloud counts as destroyed.
 - Rule: Shatter turns a Cloud into a fruit of its size. The Quarry Jar does not break Clouds.
 - Rule: No Cloud comes on your last 2 drops.
+- Rule: Helps you, Thorny fruit: It pops the Cloud it lands on, and no merge is lost.
+- Rule: Feeds the boss, Charged fruit: Its merge is lightning, and every Cloud swells a size.
+- Rule: Feeds the boss, Balloon fruit: A Cloud touching it is lifted up towards the line.
 - Cherry Bomb: A blast pops Clouds.
 - Fireworks: Blasts pop Clouds.
 - Gunpowder Tree: Blasts pop Clouds.
@@ -5020,6 +5108,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Shrapnel: One blast pops more Clouds.
 - Zen Garden: Clouds count for its ×, but never join a boulder.
 - Against Clean Plate: Every Cloud takes one of your 6 places.
+- Bramble Hedge: A Thorny fruit pops the Cloud it lands on, and no merge is lost.
+- Holly Bush: A Thorny fruit pops the Cloud it lands on, and no merge is lost.
+- Against Spark Bush: A Charged merge is lightning, and every Cloud swells a size.
+- Against Balloon Vine: A Cloud touching a Balloon is lifted up towards the line.
+- Against Dandelion Field: A Cloud touching a Balloon is lifted up towards the line.
 - Rocks (makes it): Clouds count as rocks for as long as you leave them alone.
 - Boom fruit (uses it): A blast pops Clouds without costing you a merge.
 - Destroyed fruit (makes it): Every Cloud that bursts counts as destroyed.
@@ -7327,10 +7420,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Technicolour: Every fruit a lorikeet sits on becomes one.
 - Makes it: Full Deck, Circus, Sleight of Hand, Joker Seed, Grafting Vine, Tarot Deck, Rainbow Lorikeet, Bloom Bomb.
 - Uses it, The Grandmaster: Merge one with a Black fruit of any size to take it back.
-- Uses it, Anansi: One Wildcard and an Apple make the Pear he wants.
 - Uses it, The Vise: One Wildcard and an Orange make an Apple, which opens the walls.
 - Uses it, Rainbow: The ones they make score in full.
 - Uses it: Full Deck, Masquerade Ball, Carnival, Circus, Masquerade, Wild Card, Medley, Fruit Salad, Old Oak, Heavyweight.
+- Works against it, Anansi: He sees through it, so what it makes does not count.
 - Works against it, Helix: She gains 2% extra when she grabs one.
 - Works against it, The Pruner: Even with Masquerade, the merge scores nothing if the new fruit comes from a cut family.
 
@@ -7342,7 +7435,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it: Hands Off, Blindfold, Looking Glass, Rush Job, Low Ceiling, Sticky Fingers, Big Game, Rubble.
 - Works against it, White Flag: White Flag stops boss curses, but not a Cursed charm's own rule.
 
-**The Miser's goblins** (Characters): They steal a coin every 6 drops, then every 4.
+**The Miser's goblins** (Characters): They steal a coin every 6 drops. In phase 2 they come every 4 drops and take a charge from your fullest tool first.
 - Rule: They only take coins you hold, so an empty purse is safe.
 - Makes it: The Miser.
 - Works against it, Fat Wallet: Each coin they take is 0.1 Mult.

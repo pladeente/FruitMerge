@@ -954,9 +954,9 @@ monst collect: A fruit that grows to a Pear counts.
 lateh collect: It grows fruit up to exactly the Pear he wants.
 popper collect: Growth counts, so a Balloon popping against an Apple makes the Pear.
 bigbang collect: Growth counts, and it grows fruit 2 sizes.
-joker collect: One Wildcard and an Apple make a Pear.
+joker x collect: He sees through a Wildcard: what it makes does not count.
 bpos collect: It finds the pair of Apples for you.
-gourd collect: Two dropped Pears make a Pineapple, which also counts.
+gourd collect: Two dropped Pears make a Pineapple, which also counts, and is what he wants in phase 2.
 bite collect: He asks for one size smaller.
 snack collect: He asks for one size smaller.
 dew x collect: 6 Cherries is a slow start towards a Pear.
@@ -1359,3 +1359,39 @@ bribe x queen: It never swaps a final boss.
 shelf taste: One more charm rolled at its better odds.
 dice taste: A free reroll in every shop, at its better odds.
 trade taste: Every charm you sell gives a free reroll at its better odds.
+# How fruit variants set off the first six bosses (27 Dec): one fruit is the way out, the others feed the boss
+bhedge glut: He spits out a Thorny fruit, and that meal is wasted.
+holly glut: He spits out a Thorny fruit, and that meal is wasted.
+smaple x glut: He goes for Candied fruit first and eats again on the next drop.
+treat x glut: He goes for a Treat first and eats again on the next drop.
+squash x glut: Eating a Double Yolk, he eats a second fruit of that size too.
+tstem x glut: Eating a Double Yolk, he eats a second fruit of that size too.
+gtree moo: A Boom fruit goes off in his hand, and he drops everything he is dragging.
+boom moo: A Boom fruit goes off in his hand, and he drops everything he is dragging.
+cbomb moo: Any blast makes him drop everything he is dragging.
+prosp x moo: He always takes a gold fruit.
+ghour x moo: He always takes a gold fruit, and your last 4 are gold.
+gapple x moo: He always takes a gold fruit.
+cplum x moo: In phase 2 a stolen Chameleon costs what its big merge would have scored.
+krose x moo: In phase 2 a stolen Chameleon costs what its big merge would have scored.
+bhedge whale: A Thorny fruit pops the Cloud it lands on, and no merge is lost.
+holly whale: A Thorny fruit pops the Cloud it lands on, and no merge is lost.
+sbush x whale: A Charged merge is lightning, and every Cloud swells a size.
+bvine x whale: A Cloud touching a Balloon is lifted up towards the line.
+dfield x whale: A Cloud touching a Balloon is lifted up towards the line.
+sbush slime: A Charged merge in the slime scores in full and shrinks it for 2 drops.
+mring x slime: The slime crawls to mouldy fruit and grows for 3 drops.
+monst x slime: An Overripe fruit never grows under the slime.
+lateh x slime: An Overripe fruit never grows under the slime.
+ftrap x slime: An Overripe fruit never grows under the slime.
+cplum collect: A Chameleon merge one size too small still counts.
+krose collect: A Chameleon merge one size too small still counts.
+vine x collect: He sees through a Wildcard: what it makes does not count.
+gtree miser: A Boom going off scares his goblins off their next raid.
+boom miser: A Boom going off scares his goblins off their next raid.
+cbomb miser: A Boom going off scares his goblins off their next raid.
+prosp x miser: Each raid strips the gold off one gold fruit.
+midas x miser: Each raid strips the gold off one gold fruit.
+gapple x miser: Each raid strips the gold off one gold fruit.
+ghour x miser: Each raid strips the gold off one gold fruit.
+sbush x miser: The charge from a Charged merge goes into his jar, not your tools.
