@@ -11,6 +11,7 @@ Open it with **`/iconeditor`**. The page is "Overripe icon audit" (https://claud
 | `add.py` | Drawn icons onto the page |
 | `list.js` | The icon list with batches and old grids, as json |
 | `draw/` | The drawing kit (`kit.py`), its runner (`run.py`), and the source of every batch drawn with it |
+| `draw/anim.py` | The icons that move in the game (skip tickets): run it with `--write` after a change to one of them |
 | `test.js`, `test-pen.js` | Drives the editor in a browser: copy, cut, paste, undo, zoom; pen and finger, with a missed lift |
 
 Set `ICON_OUT` to a folder in the scratchpad: sheets and json go there, never in the repo.
