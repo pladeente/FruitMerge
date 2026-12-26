@@ -31,6 +31,8 @@
 - boom gtree cbomb
 - tidy: Each rock takes one of your 6 places.
 - dark: You cannot see where the rocks are.
+* vise: A rock touching a wall jams it for 3 drops, then it is crushed.
+- lid: Each rock presses the line 2% lower, up to 6%.
 ## t.gold | Gold fruit | Fruit you can get | midas | gold
 ~ Merges for ×2 and pays 2 coins.
 . A merge of a gold fruit with a plain one counts as gold.
@@ -89,6 +91,8 @@
 * spawn: The toxin and toads leave a floating Balloon alone.
 - cplum: Waiting Balloons do not count towards a Chameleon's colour.
 * wilt: A parasol: it takes his next beam. In phase 2 he fires again a drop later.
+* tide: A buoy: while it floats the line swings half as far, or a quarter less in phase 2.
+- lid: It pops against his palm at once.
 ## t.glass | Glass | Fruit you can get | ggraft | glass
 ~ Drop a bigger fruit on it and it breaks into two, a size smaller.
 . A Glass Cherry just breaks, which counts as destroyed.
@@ -100,6 +104,8 @@
 * helix: Glass breaks in her grip, so she cannot hold it.
 * soil: Bigger drops break more Glass.
 - wilt: A lens: when he fires, the fruit touching it are Parched too.
+- hour: When it breaks, he takes 3% of the target off your score.
+- vise: It shatters when a closing wall touches it.
 ## t.over | Overripe | Fruit you can get | monst | ovr
 ~ Grows a size by itself if it has not merged 4 drops after landing.
 . Late Harvest grows them up to a Pear, Monstera up to a Pineapple.
@@ -126,6 +132,7 @@
 * audit: The colour bonus is not Mult, so he cannot cut it.
 - tidy: A low pile keeps it green.
 - helix: She gains 2% extra when she grabs one.
+- dark: You can't see it at all there, even with the lights on.
 ## t.thorn | Thorny fruit | Fruit you can get | bhedge | thorn
 ~ Pops the smallest fruit it first lands on.
 . What it pops counts as destroyed. It never pops a rock, a gold fruit, or an anchored or petrified one.
@@ -178,6 +185,8 @@
 - helix: She only lets go of a Sticky fruit when it turns to stone.
 - shake: Stuck fruit do not move.
 - whirl: Stuck fruit do not move.
+* hour: Its merge gums up his neck: your next drop is free.
+- vise: It glues a wall it touches, which stays shut the next time they open.
 ## t.mag | Magnets | Fruit you can get | lode | magnet
 ~ Pulls in fruit of its own size.
 + lode lodestar sharp
@@ -188,6 +197,7 @@
 * mirror: It forgives a flipped aim.
 * helix: Tears a fruit of its size out of her roots.
 - stone: It pulls his rocks onto itself too.
+* clock: Its merge stops his works: no timer for 2 drops.
 ## t.boom | Boom fruit | Fruit you can get | boom | bomb
 ~ Goes off 1.3 seconds after landing and destroys up to 3 fruit around it.
 . It does not use up a drop, and it never merges.
@@ -202,6 +212,7 @@
 * rival: A blast clears Black fruit off the board.
 * twins: A blast clears Evil Cherries.
 - paint: She never paints one, but it can blow up your clean pairs.
+* lid: A blast makes him pull his hand away: the line is back up for 2 drops.
 ## t.wild | Wildcards | Fruit you can get | joker | wild
 ~ Merges with any size and makes one size up from the bigger of the two.
 . Its merge scores half, unless you hold Wild Card, Full Deck or Circus, or play the Jester Jar.
@@ -237,20 +248,25 @@
 * gamble: He takes a Coin fruit's coin, then spins his next bad result again.
 - storm: A Charged merge calls a bolt onto the fruit touching it, and Candied fruit melt after 3 seconds in the water.
 - rot: Candied fruit go mouldy anywhere in the pile.
+- hour: A Brittle fruit that crumbles is sand for him, and costs you a drop.
+- clock: A Charged merge winds him up: your next 2 fruit get 1 second less.
+- tide: He lunges for a Treat, and the line drops to its lowest at once.
+- dark: A Charged merge blows his bulb, so his next light does not come.
 ## t.glow | Glowing fruit | Fruit you can get | glade | glow
 ~ A merge with one always counts as part of a combo, however long it has been.
-. The Blackout: glowing fruit stay lit in the dark, with a faint light around them. It is the only fruit you can still see there.
+. The Blackout: glowing fruit stay lit in the dark, with a faint light around them. They light what they touch too.
 + glade
 * chain: You never have to hurry to keep a combo.
 * cresc: The combo ×2 without the rush.
 * gbat: Glow merges get ×1.75, the same as Ghosts.
 * bat.Poltergeist: Glow merges get ×2.25.
-* dark: They stay lit, so you can see where to drop.
+* dark: They stay lit, and light the fruit touching them, so you can see where to drop.
 * lout: The dark pays ×3, and glowing fruit show you where to merge.
 * clock: You can keep a combo without beating his timer.
 * jar.relay: A merge outside a combo scores half there. A Glow merge never is.
 - slick: Every fruit is Slippery there, so none of yours glow.
 * rot: Where it lands, its light cures every mouldy fruit it touches.
+- tide: A second moon: the line swings 5% further while one is in the jar.
 ## t.heavy | Heavy and bouncy fruit | Fruit you can get | lead | hv
 ~ Heavy fruit sink and push others aside. Bouncy ones spring 4 times.
 . Heavy is 8 times the weight. It lasts until the fruit merges or the jar ends.
@@ -265,6 +281,7 @@
 * spawn: The toxin does not touch them.
 * pinball: Bouncy fruit collect wall bounces.
 - bleak: Nothing rolls or bounces there.
+- clock: A weight for his works: half a second less while one is in the jar.
 ## t.pol | Pollinated fruit | Fruit you can get | bee | pol
 ~ Scores ×3 when it merges.
 . Your pets leave pollinated fruit alone, unless you hold Nectar.
@@ -327,6 +344,7 @@
 . Tarred (The Slick): cannot merge for 3 drops.
 . Parched (The Wilt): half the weight, cannot merge for 3 drops.
 . Struck (The Storm): cannot merge for 3 drops, or 2 when a Charged merge called the bolt.
+. Struck (The Clock, phase 2): cannot merge for 2 drops.
 . Hooked (The Twins, phase 2): cannot merge until a merge touches either Evil Cherry on the stem.
 . Wrapped (The Weaver): cannot merge until the strand snaps.
 . Faceless (Bleak Night): cannot merge until a merge happens beside it or it turns gold.
@@ -335,7 +353,7 @@
 . Slippery (The Slick): slides, with almost no grip.
 . Black (The Grandmaster): his, until you merge into it.
 . A counter from your bag clears paint, tar, silk, slime, roots and water out of the jar at once.
-+ slick wilt web bleak ice paint rival storm twins
++ slick wilt web bleak ice paint rival storm twins clock
 * lady.Aphid_Patrol: Cleans mouldy, frozen, Tarred and Parched fruit.
 * midas: Gives a faceless fruit its face back.
 * turp: Wipes off paint and tar.
@@ -926,6 +944,11 @@
 : Slingshot throws are flipped as well.
 ## hour
 . You can never have fewer than 8 drops in a jar.
+. In phase 2 he turns over every 4 drops: the biggest fruit made since his last turn splits into two, a size smaller. It is marked 2 drops ahead, and the points stay.
+: Merge the marked fruit on before he turns and nothing is undone.
+> Sticky | Its merge gums up his neck: your next drop is free.
+< Brittle | When it crumbles, the dust is sand for him: one drop gone.
+< Glass | When it breaks, he mends a crack with it: 3% of the target off your score.
 ## swarm
 . Your special fruit still drop: he only picks the size.
 . His target is 40% lower than other bosses'.
@@ -941,6 +964,10 @@
 . At 0 coins he takes nothing.
 ## clock
 . The timer stops while you aim a tool.
+. In phase 2 the big hand moves on an hour each drop, back and forth over the lower half of the jar. Every 3rd drop it strikes: fruit under it can't merge for 2 drops.
+> Magnet | Its merge stops his works: no timer for 2 drops.
+< Charged | Its merge winds him up: your next 2 fruit get 1 second less.
+< Heavy | Half a second less while one is in the jar.
 ## gamble
 . Each spin: Skull 30%, Bust 25%, Lemon 25%, Cherry 14%, 777 6%.
 . The size is his. Your special fruit still drop.
@@ -990,8 +1017,16 @@
 : Move a cheap charm to the left end.
 ## tide
 . The gold line moves with the line.
+. In phase 2 a current pushes falling fruit to one side. It turns every 3 drops, and the arrows in the water show which way.
+> Balloon | A buoy: while it floats the line swings half as far, or a quarter less in phase 2.
+< Glowing | A second moon: the line swings 5% further while one is in the jar.
+< Treat | Bait: when it lands, the line drops to its lowest at once.
 ## lid
 . The gold line moves with the line, so it is easier to reach.
+. In phase 2 a hand lies over a third of the jar's mouth, and nothing can be dropped there. It moves every 3 drops, and shows where a drop ahead.
+> Boom | He pulls his hand away: the line is back up for 2 drops.
+< Rock | Each rock presses the line 2% lower, up to 6%.
+< Balloon | It pops against his palm.
 ## wilt
 . He goes for the biggest fruit from size 2 to size 10. Rocks and Cherries are safe.
 : Aphid Patrol, the ladybird's skill, cures Parched fruit.
@@ -1003,6 +1038,10 @@
 . The lights come on for about 1.5 seconds, or 0.9 in phase 2.
 . Glowing fruit stay lit the whole time, with a faint light around them.
 . Bats come a drop sooner in his dark.
+. In phase 2, every 3 drops made in the dark he swaps two fruit, taking one away from its match. Red eyes blink where he did it.
+> Glowing | It stays lit, and lights the fruit touching it.
+< Charged | Its merge blows the bulb: his next light does not come.
+< Chameleon | You can't see it, even with the lights on.
 ## masks
 . The pile you bring in goes to Comedy. Tragedy starts empty.
 . Only fruit in the same jar can merge, and tools reach the jar you are playing.
@@ -1061,6 +1100,10 @@
 . Ghosts sink straight through. Rocks, petrified fruit and floating Balloons are never wrapped.
 ## vise
 . Each drop closes the walls 1.2% of the jar, then 2.4%, up to 15% a side.
+. In phase 2 each wall only opens for a size 6 or bigger made in its own half.
+> Rock | Jams a wall it touches for 3 drops, then it is crushed.
+< Glass | It shatters when a closing wall touches it.
+< Sticky | It glues a wall it touches, which stays shut the next time they open.
 ## neg
 . It copies the sizes of your last drops. Your special fruit are plain ones for it, but a rock stays a rock.
 . It uses your charms and your pets. It has no tools, and its pile never goes over the line.
