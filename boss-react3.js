@@ -223,7 +223,7 @@ kggggGkkggggGk
 .kGGGk.kGGGk.
 ..kkk...kkk..`,CHP={k:K,l:'#c8f0a0',g:'#7bc950',G:'#3f8a3a'};
 wrap('B_dark',{
- tick(s,g,dt){if(s.blT>0)s.blT-=dt;for(const q of s.rd||[])q.t+=dt;s.rd=(s.rd||[]).filter(q=>q.t<1.25);},
+ tick(s,g,dt){if(s.blT>0)s.blT-=dt;for(const q of s.rd||[])q.t+=dt;s.rd=(s.rd||[]).filter(q=>q.t<2.3);},
  front(c,g,s,t){if(s.dnt!=null||!s.l.bb)return;/* the bulb is blown: a dark hollow with teeth of glass, a wire still glowing, smoke */const Q=fxBP(g),x=fq(g.L+(g.R-g.L)*.62,Q),y=fq(fxRim(g)-62*g.K,Q);c.save();c.globalAlpha=s.p;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(i*i+j*j<=10)cell(c,x+i*Q,y+j*Q,Q,'#160c22');
   for(const[i,j]of[[-3,-1],[-3,0],[-2,1],[-2,2],[-1,1],[0,2],[1,1],[1,0],[2,1],[3,0],[3,-1],[2,-2],[-2,-2]])cell(c,x+i*Q,y+j*Q,Q,(i+j)&1?'#e4f4ff':'#8fb8d8');cell(c,x-Q,y-2*Q,Q,'#8a92a8');cell(c,x+Q,y-2*Q,Q,'#8a92a8');if(st(t,9)%4)cell(c,x,y-Q,Q,st(t,9)%2?'#ff7a2a':'#c4203a');
   for(let k=0;k<4;k++){const f=(t*.4+k/4)%1;if(by(k*3,Math.floor(f*9))>f)cell(c,x+Math.sin(f*7+k)*2*Q,y-(3+f*16)*Q,Q,f<.4?'#8f8a99':'#5f5a6b',f>.5?2:1,1);}c.restore();},
@@ -231,7 +231,7 @@ wrap('B_dark',{
   /* a Chameleon you can not see: only its two eyes, now and then */
   for(const q of s.l.ch||[]){const f=(t*.37+q.x*.013)%1;if(f>.3)continue;c.globalAlpha=s.p*(f<.04||f>.26?.4:.9);const v=spr('dkche',CHE,CHP);im(c,v,q.x,q.y,P);const lk=f<.15?-1:1;for(const e of[-1,1])cell(c,q.x+(e*3.5+lk)*P-P,q.y-P,P,K,2,2);}
   /* red eyes blink where he has been */
-  for(const q of s.rd||[])for(const o of q.p){const u=q.t,sh=u<.1||u>.5&&u<.58||u>1.1,cv=spr('dkred',RED,RDP);c.globalAlpha=s.p;if(sh){for(const e of[-1,1])cell(c,o.x+(e<0?-7:2)*P,o.y,P,'#ff5a4a',5,1);continue;}for(let k=0;k<40;k++){const a=k*.157,r=(8+k%3)*P;if(by(k,k*3)<.5)cell(c,o.x+Math.cos(a)*r*1.15,o.y+Math.sin(a)*r*.7,P,'#e0183066');}im(c,cv,o.x,o.y,P);}
+  for(const q of s.rd||[])for(const o of q.p){const u=q.t,sh=u<.1||u>.8&&u<.9||u>2.15,cv=spr('dkred',RED,RDP);c.globalAlpha=s.p;if(sh){for(const e of[-1,1])cell(c,o.x+(e<0?-7:2)*P,o.y,P,'#ff5a4a',5,1);continue;}for(let k=0;k<40;k++){const a=k*.157,r=(8+k%3)*P;if(by(k,k*3)<.5)cell(c,o.x+Math.cos(a)*r*1.15,o.y+Math.sin(a)*r*.7,P,'#e0183066');}im(c,cv,o.x,o.y,P);}
   c.restore();},
  ev(s,n,o,A,g){const Q=fxBP(g),x=g.L+(g.R-g.L)*.62,y=fxRim(g)-62*g.K;
   if(n==='dkblow'){addBolt(A,jag(o.x,o.y,x,y,g.P));addBolt(A,jag(o.x,o.y,x,y,g.P),.1);A.burst(x,y,['#ffffff','#fff6c0','#bfe6ff','#ffd43b'],26,{v:260,g:500,T:.8});addBoom(A,x,y,7*Q,.08);}
