@@ -13,7 +13,9 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
-- [ ] **S2. Challenges, bigger (the user, 26 Dec: "I want it to be fun when my girlfriend and I try it tomorrow", so 27 Dec).** The Inbox button stays and gets a Friends tab. Proposed, waiting on the go: a live race (both ready, 3-2-1, their progress on screen), the 26 emojis in it, sabotage (earned by beating bosses), a stake for the loser from a list, short or full length, a head to head record. No new database rules: live lines and emojis go in the log `l`, the options in the challenge's id.
+- [ ] **S2. Play together (the user, 26 Dec, to be fun on 27 Dec).** The whole plan and its pictures: `docs/together-plan.md`, **waiting on the go**. Build it as planned so the hub is never redone.
+  - [ ] Hub (Play, Friends, Inbox, Ranks), lobby, live race, emojis, sabotage, 4 or 8 depths or Endless, Elo, head to head. New database rules for the user to publish, once
+  - [ ] Co-op (a jar each, one target), its own window
 - [ ] **B. Every icon at 24x24** (the user, 25 Dec). Rules `docs/icon-style.md`, list `docs/icon-list.md`, workshop `tools/icons` (its `README.md`; **`/iconeditor`** opens the page, reads what the user did and saves it). **Upgrades are the normal object, no joke; charms and fusions can be a little silly. Every icon the user passed or drew is locked in `add.py`: never redraw one unless they fault it**
   - [x] 26 Dec, v1.231, on main: all 577 icons in `icons24.js` (the 11 faults passed, `times` stays the user's own drawing), and art no longer covers the frames of small squares
   - [x] 26 Dec: **the second check** (the user: "reset the icon checker"): all 577 unchecked again, and a full pixel editor for the Tab S6 Lite and pen (`tools/icons/page/edit.js`), on main. Its Reset goes back to the original sprite (`z` in `icons.json` once a drawing of the user's is in the game)
@@ -66,6 +68,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 | `DESIGN.md` | Builds, power budget, item measurements, run bot results, candidate items. Read before proposing items. |
 | `BALANCE.md` | Run bot results per item and per boss ("Boss placement": how hard each boss is, by depth), and what is still to measure. Read before any balance change. |
 | `HISTORY.md` | Old session notes (v1.131 to v1.144.4). Rarely needed. |
+| `docs/together-plan.md` | The hub, lobby, race, co-op and ranks: the plan and its pictures. |
 | `README.md` | Player and host notes, Firebase setup. |
 
 # Overripe
