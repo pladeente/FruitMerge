@@ -1099,7 +1099,7 @@
 - hour: Fewer drops, fewer merges to charge them.
 - reaper: Half the drops, so fewer merges to charge them.
 ## taste
-. You can buy it twice: 8 coins, then 10.
+. You can buy it twice: 10 coins, then 12.
 . Charms in the shop, for each slot. None: 70% Common, 28.5% Uncommon, 1.5% Rare. One: 62.5%, 35.4%, 2.1%. Two: 55%, 42.3%, 2.7%.
 . Orchard items in the shop. None: 55% Common, 42.5% Uncommon, 2.5% Rare. One: 47.5%, 49%, 3.5%. Two: 40%, 55.5%, 4.5%.
 . Orchard items in crates. None: 4% Rare. One: 7%. Two: 10%.

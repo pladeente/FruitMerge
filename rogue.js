@@ -516,7 +516,7 @@ const UPG={
  dice:{n:'Loaded Dice',c:5,max:1,d:'The first reroll in every shop is free.'},
  yin:{n:'Yin',c:10,max:1,r:2,d:'1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.'},
  tang:{n:'Tang',c:10,max:1,r:2,d:'1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.'},
- taste:{n:'Good Taste',c:8,max:2,r:1,d:'Each shop after you buy it, rarer charms turn up a little more often. After 6 shops the odds are Common 62.5%, Uncommon 35.4%, Rare 2.1% (from 70%, 28.5%, 1.5%). With two: 55%, 42.3%, 2.7%.'},
+ taste:{n:'Good Taste',c:10,max:2,r:2,d:'Each shop after you buy it, rarer charms turn up a little more often. After 6 shops the odds are Common 62.5%, Uncommon 35.4%, Rare 2.1% (from 70%, 28.5%, 1.5%). With two: 55%, 42.3%, 2.7%.'},
  haggle:{n:'Haggler',c:4,max:1,d:'Charms and tools sell for their full price.'},
  vault:{n:'Vault',c:5,max:2,d:'Interest can pay 2 more coins per jar.'},
  lunch:{n:'Packed Lunch',c:5,max:3,d:'+1 coin every time you clear a jar.'},
