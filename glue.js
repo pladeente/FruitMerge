@@ -4,7 +4,7 @@ let instPrompt=null;
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 function installBtn(){return standalone()?'':'<button class="go inst" data-a="install">Install as app</button>'} /* every device until it runs installed: the browser's own prompt when it has one, else the steps */
-function syncInstall(){const s=$('#instSlot');if(s)s.innerHTML=installBtn()}
+function syncInstall(){const s=$('#instSlot');if(s){s.innerHTML=installBtn();mnFit();}}
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();instPrompt=e;syncInstall()});
 window.addEventListener('appinstalled',()=>{instPrompt=null;syncInstall()});
 function install(){if(instPrompt){const p=instPrompt;instPrompt=null;p.prompt();(p.userChoice||Promise.resolve()).finally(syncInstall);return}
