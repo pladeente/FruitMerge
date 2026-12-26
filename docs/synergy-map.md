@@ -4739,7 +4739,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Golden Apple Tree: Merging your own gold takes the wins out of his next spin.
 - Against Midas: Merging your own gold takes the wins out of his next spin.
 - Rocks (makes it): Skulls are its most common spin, and each drops a rock.
-- Gold fruit (makes it): Cherries make your next fruit gold, and 777 drops in 2 gold fruit.
+- Gold fruit (makes it): Cherries make your next fruit gold, and 777 drops in 2 gold fruit. Merging gold of your own takes both out of his next spin.
+- Wildcards (works against it): He calls it cheating: its merge makes him spin at once.
+- Treats, Charged, Coin, Candy and Brittle fruit (uses it): He takes a Coin fruit's coin, then spins his next bad result again.
 - Drops (works against it): Bust takes 2 drops.
 - Picking your moment (works against it): Every fruit is a random size.
 - Coins you keep (makes it): 777 pays 3 coins.
@@ -5082,6 +5084,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Golden Apple Tree: Gold in the jar brings his rocks a drop sooner.
 - Against Midas: Gold in the jar brings his rocks a drop sooner.
 - Rocks (makes it): Every 5th drop is a rock. In phase 2 every 3rd, and each bursts into 3 small ones after 4 drops.
+- Gold fruit (works against it): While one is in the jar, his rocks come a drop sooner.
+- Magnets (works against it): It pulls his rocks onto itself too.
+- Treats, Charged, Coin, Candy and Brittle fruit (uses it): A Charged merge splits one of his rocks into two small ones.
 - A tidy jar (works against it): A rock every 5th drop.
 
 **The Reaper** (Final boss): Half the drops. Merges that make a size 4 fruit or bigger give 1 drop back. Phase 2: Only a size 6 fruit or bigger gives a drop back. Phase 3: He marks one of your fruit. Merge it within 3 drops or he takes 2 drops.
@@ -5142,7 +5147,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Monstera: Overripe fruit go mouldy as soon as they rest on the floor.
 - Against Fruit Fly Trap: Overripe fruit go mouldy as soon as they rest on the floor.
 - Ghosts (works against it): They end up on the floor, where fruit go mouldy.
-- Mould (makes it): Fruit of size 6 or smaller go mouldy on the floor.
+- Overripe (works against it): It goes mouldy the moment it rests on the floor.
+- Treats, Charged, Coin, Candy and Brittle fruit (works against it): Candied fruit go mouldy anywhere in the pile.
+- Glowing fruit (uses it): Where it lands, its light cures every mouldy fruit it touches.
+- Mould (makes it): Fruit of size 6 or smaller go mouldy on the floor. In phase 2 every mouldy fruit passes it on every 3 drops.
 - The bottom of the jar (works against it): Fruit go mouldy after 12 seconds on the floor.
 - Leaving fruit alone (works against it): Waiting on the floor means mould.
 - Pet meals (uses it): They eat fruit off the floor before it goes mouldy.
@@ -5224,7 +5232,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Sugar Maple: Candied fruit melt in the water.
 - Sunflower Row: A Seedpod merge soaks up a third of the water.
 - Bath Plug: Used in this boss's jar, it stuns the boss for 5 drops.
+- Seedpods (uses it): Its merge soaks up a third of the water.
+- Treats, Charged, Coin, Candy and Brittle fruit (works against it): A Charged merge calls a bolt onto the fruit touching it, and Candied fruit melt after 3 seconds in the water.
 - Heavy and bouncy fruit (uses it): It sinks in his water while everything else floats.
+- States only a boss causes (makes it)
 - Pile height (works against it): Everything floats up towards the line.
 - The bottom of the jar (works against it): Fruit float off the floor.
 
@@ -5330,7 +5341,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Sunflower Row: The Cherry from each Seedpod is an Evil one.
 - Against Siamese Squash: A Double Yolk merges twice and drops an Evil Cherry each time.
 - Rocks (makes it): Every merge that makes a size 3 or bigger drops an Evil Cherry.
+- Seedpods (works against it): The Cherry it drops is an Evil one.
+- Double Yolks (works against it): Its second merge drops one Evil Cherry more.
 - Boom fruit (uses it): A blast clears Evil Cherries.
+- Treats, Charged, Coin, Candy and Brittle fruit (uses it): They fight over a Candied fruit, so its merge drops no Evil Cherry.
+- States only a boss causes (makes it)
 - A tidy jar (works against it): An Evil Cherry with almost every merge.
 
 **The Vise** (Depth 1 to 4): The walls close in with every drop. Making a size 6 fruit or bigger opens them again. Phase 2: They close twice as fast.
@@ -5406,6 +5421,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Sugar Glass Pear: Glass turns his beam onto the fruit touching it.
 - Against Monstera: Overripe fruit shrink here where they would have grown.
 - Against Fruit Fly Trap: Overripe fruit shrink here where they would have grown.
+- Balloons (uses it): A parasol: it takes his next beam. In phase 2 he fires again a drop later.
+- Glass (works against it): A lens: when he fires, the fruit touching it are Parched too.
+- Overripe (works against it): It shrinks a size where it would have grown.
 - States only a boss causes (makes it)
 - Big fruit (works against it): He shrinks your biggest fruit every 4 drops, every 3 in phase 2.
 - Leaving fruit alone (works against it): The biggest fruit shrinks every 4 drops, every 3 in phase 2.
@@ -6640,6 +6658,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Helix: She never grabs a floating Balloon.
 - Uses it, The Weaver: Her silk never wraps one, but it adds no weight to snap a strand either.
 - Uses it, Spawn: The toxin and toads leave a floating Balloon alone.
+- Uses it, The Wilt: A parasol: it takes his next beam. In phase 2 he fires again a drop later.
 - Uses it: Climbing Ivy, Medusa.
 - Works against it, Chameleon Plum: Waiting Balloons do not count towards a Chameleon's colour.
 
@@ -6816,6 +6835,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Helix: Double-edged: she drinks twice as much from one.
 - Uses it, Anchor: The fruit it wants stays where you left it.
 - Uses it: Domino.
+- Works against it, The Twins: Its second merge drops one Evil Cherry more.
 
 **Double variants** (Fruit you can get): Two fruit variants in one: Wraithglass, Puffball, Rotten Egg and Bramble Lizard.
 - Rule: Wraithglass: Ghost, then Glass. Puffball: Balloon, then Seedpod.
@@ -6937,6 +6957,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Small Fry: The halves are smaller, and small merges are ×2.
 - Uses it, Helix: Glass breaks in her grip, so she cannot hold it.
 - Uses it, Rich Soil: Bigger drops break more Glass.
+- Works against it, The Wilt: A lens: when he fires, the fruit touching it are Parched too.
 
 **Glowing fruit** (Fruit you can get): A merge with one always counts as part of a combo, however long it has been.
 - Rule: The Blackout: glowing fruit stay lit in the dark, with a faint light around them. It is the only fruit you can still see there.
@@ -6949,6 +6970,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Lights Out: The dark pays ×3, and glowing fruit show you where to merge.
 - Uses it, The Clock: You can keep a combo without beating his timer.
 - Uses it, Relay Jar: A merge outside a combo scores half there. A Glow merge never is.
+- Uses it, The Rot: Where it lands, its light cures every mouldy fruit it touches.
 - Works against it, The Slick: Every fruit is Slippery there, so none of yours glow.
 
 **Gold fruit** (Fruit you can get): Merges for ×2 and pays 2 coins.
@@ -6957,7 +6979,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Golden Hand, Golden Rain and the Golden Apple Tree make a better gold: ×3 and 4 coins.
 - Rule: The Bleak Night cannot take a gold fruit's face, and turning a faceless fruit gold gives its face back.
 - Rule: Helix gains 2% more when she grabs a gold fruit.
-- Makes it, The Gambler: Cherries make your next fruit gold, and 777 drops in 2 gold fruit.
+- Makes it, The Gambler: Cherries make your next fruit gold, and 777 drops in 2 gold fruit. Merging gold of your own takes both out of his next spin.
 - Makes it, Gold Vein: Every 3rd meal in a jar turns the nearest fruit gold.
 - Makes it, Strike Gold: Every 2nd meal leaves a gold fruit behind.
 - Makes it, Seven Spot: Every 7th hop turns the fruit gold.
@@ -6973,6 +6995,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, Helix: She gains 2% extra from each gold fruit she grabs.
 - Works against it, Worms contract: A drop that arrives mouldy loses its gold.
 - Works against it, Petrify: Turning a gold fruit to stone takes the gold off.
+- Works against it, The Quarry: While one is in the jar, his rocks come a drop sooner.
 
 **Growing all run** (The run): Charms that gain a little every jar or boss, so earlier is better.
 - Rule: A run is 8 depths of 3 jars: two normal, then a boss. That is 24 jars.
@@ -7043,14 +7066,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, The Blackout: It finds its matches in the dark for you.
 - Uses it, The Mirror: It forgives a flipped aim.
 - Uses it, Helix: Tears a fruit of its size out of her roots.
+- Works against it, The Quarry: It pulls his rocks onto itself too.
 
 **Mould** (Trouble that can pay): A mouldy fruit cannot merge.
 - Rule: A fruit that arrives mouldy loses its gold.
-- Rule: Thawing cures it. So does a ladybird with Aphid Patrol.
+- Rule: Thawing cures it. So does a ladybird with Aphid Patrol, and under The Rot a Glowing fruit landing on it.
 - Rule: Pesticide stops every kind of mould, the helpful kinds too.
 - Makes it, Worms: Every 12th drop arrives mouldy.
 - Makes it, Worms contract: Worms for one jar, for 4 coins.
-- Makes it, The Rot: Fruit of size 6 or smaller go mouldy on the floor.
+- Makes it, The Rot: Fruit of size 6 or smaller go mouldy on the floor. In phase 2 every mouldy fruit passes it on every 3 drops.
 - Makes it, Sour Graft: Beehive, Golden Hour and Prospector send mouldy fruit when they work backwards.
 - Makes it: Mushroom Ring.
 - Uses it, Fondue: Mouldy fruit merge with any fruit of their size, at ×2.
@@ -7071,6 +7095,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Slow Cook: Waiting lets them grow, and each second adds Mult.
 - Uses it, Skyline: They grow into the big sizes by themselves.
 - Works against it, The Reaper: You have half the drops, so half the time to grow.
+- Works against it, The Rot: It goes mouldy the moment it rests on the floor.
+- Works against it, The Wilt: It shrinks a size where it would have grown.
 
 **Pet meals** (Pets): Pets that eat fruit, food for them, and charms that count the meals.
 - Rule: Caterpillar: any fruit up to size 3. Mole: up to size 4, on the floor. Hedgehog: the highest fruit up to size 6.
@@ -7228,8 +7254,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Nursery: Every Cherry is Mult.
 - Uses it, Cherry Pit: Free Cherries for Stone fruit merges.
 - Uses it, Helix: If she grabs one, it still drops a Cherry.
+- Uses it, The Storm: Its merge soaks up a third of the water.
 - Works against it, Weeding: The free Cherries still come, but you have none for them to match.
 - Works against it, Clean Plate: Every merge leaves one more fruit behind.
+- Works against it, The Twins: The Cherry it drops is an Evil one.
 
 **Seeds** (Money and the shop): Each level makes one fruit size worth more whenever you make it.
 - Rule: A level gives that size +0.25 Mult and between 6 and 24 points, more for bigger fruit.
@@ -7333,6 +7361,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **States only a boss causes** (Trouble that can pay): Things a boss does to a fruit, and what gets it back.
 - Rule: Tarred (The Slick): cannot merge for 3 drops.
 - Rule: Parched (The Wilt): half the weight, cannot merge for 3 drops.
+- Rule: Struck (The Storm): cannot merge for 3 drops, or 2 when a Charged merge called the bolt.
+- Rule: Hooked (The Twins, phase 2): cannot merge until a merge touches either Evil Cherry on the stem.
 - Rule: Wrapped (The Weaver): cannot merge until the strand snaps.
 - Rule: Faceless (Bleak Night): cannot merge until a merge happens beside it or it turns gold.
 - Rule: Frostbite (Cold Snap, phase 2): shatters if hit hard by something it cannot merge with.
@@ -7340,7 +7370,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Slippery (The Slick): slides, with almost no grip.
 - Rule: Black (The Grandmaster): his, until you merge into it.
 - Rule: A counter from your bag clears paint, tar, silk, slime, roots and water out of the jar at once.
-- Makes it: The Slick, The Wilt, The Weaver, Bleak Night, Cold Snap, The Portrait, The Grandmaster.
+- Makes it: The Slick, The Wilt, The Weaver, Bleak Night, Cold Snap, The Portrait, The Grandmaster, The Storm, The Twins.
 - Uses it, Aphid Patrol: Cleans mouldy, frozen, Tarred and Parched fruit.
 - Uses it, Midas: Gives a faceless fruit its face back.
 - Uses it, Turpentine: Wipes off paint and tar.
@@ -7480,6 +7510,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Helix: Charged fruit cost her 2%, and she cannot hold one.
 - Uses it, Ashes: A Brittle fruit that crumbles is worth 15 points.
 - Uses it, Battery: Charged fruit give double.
+- Uses it, The Quarry: A Charged merge splits one of his rocks into two small ones.
+- Uses it, The Twins: They fight over a Candied fruit, so its merge drops no Evil Cherry.
+- Uses it, The Gambler: He takes a Coin fruit's coin, then spins his next bad result again.
+- Works against it, The Storm: A Charged merge calls a bolt onto the fruit touching it, and Candied fruit melt after 3 seconds in the water.
+- Works against it, The Rot: Candied fruit go mouldy anywhere in the pile.
 
 **Using tools** (Tools): Faster charging, and charms that pay each time you use one.
 - Rule: Every merge gives every tool 1 charge. Charge carries over to the next jar.
@@ -7522,6 +7557,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, Anansi: He sees through it, so what it makes does not count.
 - Works against it, Helix: She gains 2% extra when she grabs one.
 - Works against it, The Pruner: Even with Masquerade, the merge scores nothing if the new fruit comes from a cut family.
+- Works against it, The Gambler: He calls it cheating: its merge makes him spin at once.
 
 ### Characters
 
