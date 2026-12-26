@@ -14,12 +14,12 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
-- [x] **S2. Play together** (the user, 26 Dec): `docs/together-plan.md`. Hub, race, ranks v1.232 (`together.js`), co-op v1.233 (`coop.js`), 26 Dec; awards only in solo runs and the daily. Both on main. To judge on two real phones: a race, a co-op run, whether co-op's targets feel right. `database.rules.json` is published (27 Dec)
 - [ ] **B. Every icon at 24x24** (the user, 25 Dec). Rules `docs/icon-style.md`, list `docs/icon-list.md`, workshop `tools/icons` (its `README.md`; **`/iconeditor`** opens the page, reads what the user did and saves it). **Upgrades are the normal object, no joke; charms and fusions can be a little silly. Every icon the user passed or drew is locked in `add.py`: never redraw one unless they fault it**
   - [x] 26 Dec: **the second check** (the user: "reset the icon checker"): all 577 unchecked again, and a full pixel editor for the Tab S6 Lite and pen (`tools/icons/page/edit.js`), on main. Its Reset goes back to the original sprite (`z` in `icons.json` once a drawing of the user's is in the game)
   - [ ] The user goes through them in their own time: `/iconeditor` brings in drawings and faults. The crates match the opening animation (`CRSP`, `icons.js`): change one, change the other. Seven skip tickets move (`PXA24`, `tools/icons/draw/anim.py`)
   - [ ] Then the skins' awards (3)
 - **The order (the user, 26 Dec: go):** C, the synergy map, bosses six at a time (new phase 2 moves and E), D, then balance. No new items or bosses until it is done; looks, music and co-op may go on (`docs/ripeness-8-plan.md`, "Order of work").
+- To judge on two real phones: a race, a co-op run, whether co-op's targets feel right (`docs/together-plan.md`)
 - [x] 27 Dec, v1.236, on main: **Hardy is the first Legendary upgrade** (12 coins, `UPW[4]`=.04) and **Good Taste is Rare** (10 then 12 coins, still two copies). `DESIGN.md` "Upgrades with rarity", the wiki page updated
 - [ ] **C. Item check, then the synergy map (the user, 26 Dec).** Tools: `tools/bot/check.js` and `unit.js` (`tools/bot/README.md`)
   - For the balance step (item check of 26 Dec): Treasure Hunter (Magpie 0.75 to 0.5 a gold fruit), Cyclone (Metronome's long combos only while it runs), Sleight of Hand (Juggler only when it is used itself), Bloom (no Sprout), Greenhouse (Abacus capped at +5)

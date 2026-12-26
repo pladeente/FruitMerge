@@ -6,7 +6,7 @@
 
 **Rules:** a reaction follows from what the fruit is, so a player can guess it. One helps, the others hurt (the user, 26 Dec). Each is drawn and heard on the boss, in both screen directions. None is explained in the update notes. Helix's list is the model.
 
-## First batch, second draft (26 Dec; a proposal, waits on the user's go)
+## First batch (built 27 Dec, v1.237; the user's go 26 Dec)
 **The user turned down the first draft (26 Dec): nearly every reaction made its boss easier** (16 of 17). From now on, for every boss: **one fruit is the way out, the others feed the boss**, and phase 2 is never softer than it is today. Knowing what not to drop is the skill.
 
 | Boss | Way out (helps you) | Feeds the boss (hurts you) |
@@ -23,7 +23,7 @@
 - Anansi's Wildcard ends a way to win that works today (`links.txt`, joker and collect): change that line in the same commit.
 - A Charged fruit has no zap of its own in the game, only a charge for the tools when it merges.
 
-## New phase 2 moves for the first batch, second draft (a proposal)
+## New phase 2 moves for the first batch (built 27 Dec, v1.237)
 The Sky Whale, Slime Mould and Mooleywonk already have a new move in phase 2 and keep it. For the other three, never softer than today:
 - **The Glutton:** eats every 3 drops, but his meal is marked a drop ahead and he also eats every fruit of size 5 or smaller touching it. Merge the marked one and he takes the nearest instead.
 - **Anansi:** wants a Pineapple, as now, and it must be made in the half of the jar he points at. He switches sides every 4 drops.
@@ -32,3 +32,9 @@ The Sky Whale, Slime Mould and Mooleywonk already have a new move in phase 2 and
 **The check before release:** no boss may come out easier than it is today, played with builds that drop these fruits as well as without them.
 
 Each one changes how hard its boss is: run `tools/bot/bosses.js` old against new after the batch.
+
+## Art audit of the first batch (27 Dec)
+All 17 reactions filmed in the real jar, upright (411x844) and sideways (844x411), at 2x, looked at frame by frame. Pictures in `boss-react.js`, whole-body poses in `fx.js` and `boss-slime.js`.
+- **Fixed:** the Glutton's jaws round his marked meal (each pincer redrawn whole, closed outline, thorns on the outside); the red rings round the fruit he will eat too (no cells over the marked fruit); spit drops that were hollow rings; hairline seams between cells (each cell overlaps its neighbour a little); the hiding goblins' hands, which came out as a chequer; float texts too long for the jar.
+- **Checked and left:** gold claws and dust, the lightning to the Clouds, the balloon's string, Anansi's pointing hand and side panel, the red cross on his Wildcard, the charge that flies to the Miser's jar.
+- **Frame cost, old and new, same jar, Ripeness 8, median ms headless:** Glutton 1.8 and 1.6, Mooleywonk 0.7 and 0.8, Sky Whale 0.8 and 0.8, Slime Mould 2.7 and 2.9, Anansi 0.6 and 1.2, Miser 0.8 and 0.8.
