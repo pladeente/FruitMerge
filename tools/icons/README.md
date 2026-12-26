@@ -1,25 +1,26 @@
 # The icon workshop
 
-Open it with **`/iconeditor`**. The page is "Overripe icon audit" (https://claude.ai/artifact/Rf6iror3dx7u5X7m7H3hLF, private to the user): every icon with its name and text, Good and Fault buttons, notes, and a pixel editor made for the user's Samsung Tab S6 Lite and pen. **What the user draws there wins over ours.** Rules for drawing: `docs/icon-style.md`. The list: `docs/icon-list.md`.
+Open it with **`/iconeditor`**. The page is "Overripe icon audit" (https://claude.ai/artifact/Rf6iror3dx7u5X7m7H3hLF, private to the user): all the icons (577) with name and text, Good and Fault buttons, notes, and a full pixel editor made for the user's Samsung Tab S6 Lite and pen. The same page also runs from this folder on its own (any static server, or GitHub Pages at `tools/icons/page/` once on main): then it saves on that device only, and More, Copy a backup gives the work as text. **What the user draws there wins over ours.** Rules for drawing: `docs/icon-style.md`. The list: `docs/icon-list.md`.
 
 | Here | What it is |
 |---|---|
-| `page/` | The page itself: `index.html`, `icons.json` (every icon on it), `pal.json` |
-| `saved/` | A copy of the user's own drawings (`edits.json`) and marks (`marks.json`), from the page's database |
-| `save.js` | Page database to `saved/` |
+| `page/` | The page itself: `index.html`, `page.css`, `check.js` (the checker), `edit.css`, `edit.js` (the editor), `icons.json` (every icon on it), `pal.json` (the palettes and the number of the check, `audit`) |
+| `saved/` | A copy of the user's own drawings (`edits.json`) and marks (`marks.json`), from the page's database, for the check going on. `passed.json`: every icon passed so far. `check-1/`: all marks and drawings of the first check (26 Dec) |
+| `save.js` | Page database (or the page's own backup) to `saved/` |
 | `pull.js` | The user's drawings into `icons24.js` |
 | `add.py` | Drawn icons onto the page |
 | `list.js` | The icon list with batches and old grids, as json |
 | `draw/` | The drawing kit (`kit.py`), its runner (`run.py`), and the source of every batch drawn with it |
 | `draw/anim.py` | The icons that move in the game (skip tickets): run it with `--write` after a change to one of them |
-| `test.js`, `test-pen.js` | Drives the editor in a browser: copy, cut, paste, undo, zoom; pen and finger, with a missed lift |
+| `test.js` | Serves the page and drives every tool in a browser at the tablet's size, the pen and fingers too (a missed lift, a cancelled stroke, a palm), and the other screen sizes: `NODE_PATH=$(npm root -g) node tools/icons/test.js [folder for pictures]`. About a minute |
 
 Set `ICON_OUT` to a folder in the scratchpad: sheets and json go there, never in the repo.
 
 ## Read what the user did
 
-- Collection `edits`: one document per icon, `{g, t}`. `g` is 576 letters of `PXP24` row by row, or `''` when the icon is back to our drawing.
-- Collection `marks`: `{v: 'ok' | 'fault' | '', cells, note, rv}`. `rv` is the round it was marked in: a mark older than the icon's own `rv` in `icons.json` is for the drawing before.
+- Collection `edits`: one document per icon, `{g, t, rv, l}`. `g` is 576 letters of `PXP24` row by row (all shown layers as one), or `''` when the icon is back to ours. `l` is there only with more than one layer. No `rv`, or one below the icon's, means an older drawing already dealt with: skip it.
+- Collection `marks`: `{v: 'ok' | 'fault' | '', cells, note, rv, a}`. `rv` is the round it was marked in: a mark older than the icon's own `rv` in `icons.json` is for the drawing before. `a` is the check: lower than the current one counts as no mark.
+- `meta/audit` `{n}`: the current check, when the user started one with More, Start a new check. `vers/<id>`: up to 12 older versions the page keeps for the user.
 - `db_list` for each with `limit: 1000`, `as_file: true`, then `node tools/icons/save.js <edits file> <marks file>` (`-` skips one).
 - **Drawings into the game:** `node tools/icons/pull.js <edits file>` to look, again with `--write`. It names any gap in an outline: ask before closing one.
 
@@ -30,8 +31,12 @@ Set `ICON_OUT` to a folder in the scratchpad: sheets and json go there, never in
 3. `run.py` leaves `done.json` in `ICON_OUT`: copy it to a name, then `python3 tools/icons/add.py 5:t:<name>` (batch, set letter, json). Sets: `o` Orchard, `t` tools, `u` upgrades, `x` fusions, `e` bosses and curses, `r` crates and the rest, `c` charms, `b` bag, `f` first 12 (`SN` and `SP` in `index.html`).
 4. Publish `page/icons.json` alone (`publish_files` with the slug and live version): the user's marks and drawings stay. An icon that changed shows as "Drawn again, please check" beside the one before, with the user's old note.
 
-A change to the page: edit `page/index.html`, run `test.js` against a small static server on `page/`, publish it alone.
+**Locked:** `add.py` never replaces an icon in `saved/passed.json`, one marked good or one the user drew, until the user marks it a fault in the check going on.
+
+A change to the page: edit the files in `page/`, run `test.js`, look at its pictures, publish the changed files. The pointer code at the end of `edit.js` holds the fixes for the user's pen: do not simplify it.
+
+**A new check** (everything unchecked again): the user can start one on the page. From here: raise `audit` in `pal.json`, copy `saved/marks.json` and `saved/edits.json` to `saved/check-<n>/`, empty both to `{}`, publish `pal.json`.
 
 ## If the page is lost
 
-Publish the three files in `page/` as a new artifact (icon `Checklist`), with the page's database as `describe_capabilities` says (collections `edits` and `marks`, the owner writes). Then write each entry of `saved/edits.json` and `saved/marks.json` back as a document with the same id. Change the link here, in `.claude/commands/iconeditor.md` and in `CLAUDE.md`.
+Publish every file in `page/` as a new artifact (icon `Checklist`), with the page's database as `describe_capabilities` says (collections `edits`, `marks`, `vers` and `meta`, the owner writes). Then write each entry of `saved/edits.json` and `saved/marks.json` back as a document with the same id. Change the link here, in `.claude/commands/iconeditor.md` and in `CLAUDE.md`.
