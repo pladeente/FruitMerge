@@ -6129,6 +6129,226 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Watermelon** (Melons): Two Rockmelons merge into it, for 66 points. It leaves the jar when you make it.
 
+### Skins and looks
+
+**Babylon** (background): Opened by Hanging Gardens: Make Hanging Gardens. Opened by Hanging Gardens.
+
+**Balloon** (profile picture): Opened by Zeppelin: Drop 1,000 Balloon fruit (over all your runs). Opened by Zeppelin.
+
+**Bee Cherry** (player): Opened by Pollinator: Your bees pollinate 30 fruit (over all your runs). Opened by Pollinator.
+
+**Bell Miner** (profile picture): Opened by Bell Tower: Raise a Bell Miner to level 5. Opened by Bell Tower.
+
+**Black and White** (fruit skin): Opened by Bare Hands: Beat the depth 3 boss, or a deeper one, holding no charms. Opened by Bare Hands.
+
+**Blue Moon** (profile picture): Opened by Once in a Blue Moon: Take a Legendary charm from a crate. Opened by Once in a Blue Moon.
+
+**Boom Bap** (sound set): Opened by C.R.E.A.M: Use Cash Out 4 times between two drops. Opened by C.R.E.A.M.
+
+**Bramble** (profile picture): Opened by Crown of Thorns: Drop 1,000 Thorny fruit (over all your runs). Opened by Crown of Thorns.
+
+**Bramble Lizard** (profile picture): Opened by Thorny Devil: Drop 100 Bramble Lizard fruit (over all your runs). Opened by Thorny Devil.
+
+**Brushtail Possum** (profile picture): Opened by Bin Raider: Raise a Brushtail Possum to level 5. Opened by Bin Raider.
+
+**Butterfly** (profile picture): Opened by Butterfly Effect: Chrysalis reaches +5 Mult in one run. Opened by Butterfly Effect.
+
+**Cannonade** (sound set): Opened by Powder Keg: Make Powder Keg. Opened by Powder Keg.
+
+**Carnival** (sound set): Opened by Wheel of Fortune: Make Wheel of Fortune. Opened by Wheel of Fortune.
+
+**Cash Rules** (profile picture): Opened by C.R.E.A.M: Use Cash Out 4 times between two drops. Opened by C.R.E.A.M.
+
+**Chameleon** (profile picture): Opened by Master of Disguise: Drop 1,000 Chameleon fruit (over all your runs). Opened by Master of Disguise.
+
+**Cherry in a Box** (player): Opened by Unboxed: Win a run with the Crate Jar. Opened by Unboxed.
+
+**Chiptune** (sound set): Opened by Warming Up: Make 1,500 merges (over all your runs). Opened by Warming Up.
+
+**Church Bells** (sound set): Opened by Ding Ding: Ring 5 Peals in one jar. Opened by Ding Ding.
+
+**Cobblestone** (jar skin): Opened by You Rock!: Win a run holding 5 rock items: Rock Garden, Gargoyle, Pebble Polish, Geode, Petrify, Shatter. A fusion counts once for each of them in it. Opened by You Rock!.
+
+**Cockatoo** (profile picture): Opened by Sulphur Crest: Raise a Cockatoo to level 5. Opened by Sulphur Crest.
+
+**Contract** (profile picture): Opened by Signed and Sealed: Clear a jar with a contract signed. Opened by Signed and Sealed.
+
+**Cool Cherry** (player): Opened by Close Shave: Clear a jar while the pile is over the line. Opened by Close Shave.
+
+**Crown** (profile picture): Opened by Winning Streak: Win 25 runs. Opened by Winning Streak.
+
+**Crystal** (jar skin): Opened by Encyclopedia: Fill the whole Almanac. Opened by Encyclopedia.
+
+**Currawong** (profile picture): Opened by Dawn Caller: Raise a Currawong to level 5. Opened by Dawn Caller.
+
+**Daybreak** (background): Opened by Birding: Hold every kind of bird in one run: Magpie, Cockatoo, Lorikeet, Falcon, Currawong, Whipbird, Bell Miner and Early Bird. Opened by Birding.
+
+**Deep Diver** (player): Opened by Pressure: Beat the depth 12 boss. Opened by Pressure.
+
+**Deep Glass** (jar skin): Opened by Deep End: Win a run with the Deep Jar. Opened by Deep End.
+
+**Double Yolk** (profile picture): Opened by Clutch of Eggs: Drop 1,000 Double Yolk fruit (over all your runs). Opened by Clutch of Eggs.
+
+**Eden** (fruit skin): Opened by Eden: Make Eden. Opened by Eden.
+
+**Event Horizon** (jar skin): Opened by Singularity: Make Singularity. Opened by Singularity.
+
+**Flying Fox** (profile picture): Opened by Night Feeder: Raise a Flying Fox to level 5. Opened by Night Feeder.
+
+**Fresh Cut** (fruit skin): Not open to anyone yet: it has no award.
+
+**Fruit Fly** (profile picture): Opened by Fruit Fly: Keep a fruit in the air for 2.5 seconds without it touching anything. Opened by Fruit Fly.
+
+**Fusion II** (profile frame): Opened by Ascended: Make every Fusion II, over all your runs. Opened by Ascended.
+
+**Ghost** (profile picture): Opened by Never Give Up: Lose 500 runs. Opened by Never Give Up.
+
+**Ghost Bat** (profile picture): Opened by Moonlighter: Raise a Ghost Bat to level 5. Opened by Moonlighter.
+
+**Ghost Cherry** (player): Opened by Haunted: Drop 200 Ghost fruit (over all your runs). Opened by Haunted.
+
+**Gilded** (jar skin): Opened by Golden Age: Make Golden Age. Opened by Golden Age.
+
+**Glass Fruit** (profile picture): Opened by Hall of Mirrors: Drop 1,000 Glass fruit (over all your runs). Opened by Hall of Mirrors.
+
+**Golden** (jar skin): Opened by Seasoned: Win a run on Ripeness 4 or higher. Opened by Seasoned.
+
+**Golden Cherry** (player): Opened by Gold Reserve: Merge 500 gold fruit (over all your runs). Opened by Gold Reserve.
+
+**Golden Melon** (profile picture): Opened by Golden Melon: Make a Watermelon (11) out of a gold Rockmelon (10). Opened by Golden Melon.
+
+**Grape Gang** (player): Opened by Chain Gang: Reach a combo of 10. Opened by Chain Gang.
+
+**Great Wave** (background): Opened by Teppanyaki: Win a run holding the Paring Knife (or Hibachi) and the Slingshot. Opened by Teppanyaki.
+
+**Grumpy Rock** (player): Opened by You Rock!: Win a run holding 5 rock items: Rock Garden, Gargoyle, Pebble Polish, Geode, Petrify, Shatter. A fusion counts once for each of them in it. Opened by You Rock!.
+
+**Grumpy Rock** (profile picture): Opened by Rock Bottom: Have 6 rocks in the jar at once. Opened by Rock Bottom.
+
+**Gum Tree** (jar skin): Opened by Wildlife Warrior: Hold 5 Australian pets at once. Opened by Wildlife Warrior.
+
+**Hex Eye** (profile picture): Opened by Full Coven: Clear a jar holding each Cursed charm (over all your runs). Opened by Full Coven.
+
+**Little Devil** (player): Opened by Deal with the Devil: Win a run holding a Cursed charm. Opened by Deal with the Devil.
+
+**Low Tide** (fruit skin): Not open to anyone yet: it has no award.
+
+**MC Cherry** (player): Opened by C.R.E.A.M: Use Cash Out 4 times between two drops. Opened by C.R.E.A.M.
+
+**Magpie** (profile picture): Opened by Morning Carol: Raise a Magpie to level 5. Opened by Morning Carol.
+
+**Marimba** (sound set): Opened by In the Groove: Make 6,000 merges (over all your runs). Opened by In the Groove.
+
+**Masked** (profile picture): Opened by Masquerade Ball: Make Masquerade Ball. Opened by Masquerade Ball.
+
+**Melon Patch** (background): Opened by Melon Farmer: Make 10 Watermelons (over all your runs). Opened by Melon Farmer.
+
+**Melon Rind** (jar skin): Opened by Juiced: Win a run on Ripeness 8. Opened by Juiced.
+
+**Midnight** (background): Opened by Cheat Death: Beat The Reaper. Opened by Cheat Death.
+
+**Monolith** (jar skin): Opened by Stonehenge: Make Stonehenge. Opened by Stonehenge.
+
+**Munky** (player): Opened by Back to Monkey: Win a run after selling a Toolshed locked all your tools. Opened by Back to Monkey.
+
+**Mutant** (fruit skin): Opened by Hybrid Swarm: Win a run where at least 40% of the fruit you dropped were variants. Opened by Hybrid Swarm.
+
+**Night Owl** (profile picture): Opened by Night Owl: Beat The Blackout. Opened by Night Owl.
+
+**Notebook** (background): Opened by Bookworm: Fill half of the Almanac. Opened by Bookworm.
+
+**Oni** (jar skin): Opened by Teppanyaki: Win a run holding the Paring Knife (or Hibachi) and the Slingshot. Opened by Teppanyaki.
+
+**Oni Mask** (profile picture): Opened by Teppanyaki: Win a run holding the Paring Knife (or Hibachi) and the Slingshot. Opened by Teppanyaki.
+
+**Orange** (player): Opened by Fruit Salad: Make every size from 2 to 8 in a single jar. Opened by Fruit Salad.
+
+**Orchard Sky** (background): Opened by Windfall: Beat The Orchard Queen. Opened by Windfall.
+
+**Overripe** (profile picture): Opened by Compost Heap: Drop 1,000 Overripe fruit (over all your runs). Opened by Compost Heap.
+
+**Past It** (fruit skin): Opened by Past Its Best: Let 25 fruit go mouldy (over all your runs). Opened by Past Its Best.
+
+**Peach** (player): Opened by Jungle Floor: Grow an Overripe fruit into a Peach (9). Opened by Jungle Floor.
+
+**Pegboard** (background): Opened by That's Illegal!: Hold 4 of the same tool. Opened by That's Illegal!.
+
+**Peregrine Falcon** (profile picture): Opened by Falconer: Raise a Peregrine Falcon to level 5. Opened by Falconer.
+
+**Pineapple Punk** (player): Opened by Pineapple Express: Make 3 Pineapples (8) in one run. Opened by Pineapple Express.
+
+**Pink Ceramic** (jar skin): Opened by Piggy Banked: Win a run with the Piggy Jar. Opened by Piggy Banked.
+
+**Planks** (jar skin): Opened by Unboxed: Win a run with the Crate Jar. Opened by Unboxed.
+
+**Puffball** (profile picture): Opened by Puff Piece: Drop 100 Puffball fruit (over all your runs). Opened by Puff Piece.
+
+**Quokka** (profile picture): Opened by Say Cheese: Raise a Quokka to level 5. Opened by Say Cheese.
+
+**Rainbow Lorikeet** (profile picture): Opened by Nectar Lover: Raise a Rainbow Lorikeet to level 5. Opened by Nectar Lover.
+
+**Rainforest Canopy** (background): Opened by Under Glass: Win a run with the Terrarium Jar on Ripeness 4 or higher. Opened by Under Glass.
+
+**Ringtail Possum** (profile picture): Opened by Up a Gum Tree: Raise a Ringtail Possum to level 5. Opened by Up a Gum Tree.
+
+**Rock Concert** (background): Opened by Rock and/or Roll!: Win a run on Ripeness 4 or higher holding 5 rock items (as in You Rock!). Opened by Rock and/or Roll!.
+
+**Rock Star** (profile picture): Opened by Rock and Roll Hall of Fame, you!: Win a run on Ripeness 8 holding 5 rock items (as in You Rock!). Opened by Rock and Roll Hall of Fame, you!.
+
+**Rogues' Gallery** (fruit skin): Not open to anyone yet: it has no award.
+
+**Rotten Egg** (profile picture): Opened by Rotten to the Core: Drop 100 Rotten Egg fruit (over all your runs). Opened by Rotten to the Core.
+
+**Sad Pear** (profile picture): Opened by Pear-Shaped: Lose a run with a Pear (7) over the line. Opened by Pear-Shaped.
+
+**Seedpod** (profile picture): Opened by Sower: Drop 1,000 Seedpod fruit (over all your runs). Opened by Sower.
+
+**Silverware** (fruit skin): Opened by Hoarder: Have your magpie gild 30 fruit in one run. Opened by Hoarder.
+
+**Skip Ticket** (profile picture): Opened by Express Lane: Win a run having skipped 8 jars or more. Opened by Express Lane.
+
+**Solid Gold** (fruit skin): Opened by Gilded: Merge 200 gold fruit (over all your runs). Opened by Gilded.
+
+**Sour Lemon** (player): Opened by Back for More: Lose 50 runs. Opened by Back for More.
+
+**Specimen Jar** (jar skin): Opened by Pure Strain: Clear a jar of 15 drops or more where 90% of the fruit you dropped were one variant. Opened by Pure Strain.
+
+**Spectral** (fruit skin): Opened by Spectral Orchard: Make Spectral Orchard. Opened by Spectral Orchard.
+
+**Speedster** (player): Opened by Early Finish: Beat a boss at depth 3 or deeper with 8 or more drops left. Opened by Early Finish.
+
+**Steel** (jar skin): Opened by Right Tool: Win a run with the Tool Kit. Opened by Right Tool.
+
+**Strawberry Kid** (player): Opened by Small Wonders: Make 15 Strawberries (2) or Grapes (3) in one jar. Opened by Small Wonders.
+
+**Sunset** (background): Opened by Old Hand: Win 10 runs. Opened by Old Hand.
+
+**Sweet Tooth** (fruit skin): Not open to anyone yet: it has no award.
+
+**The Deep** (background): Opened by Pressure: Beat the depth 12 boss. Opened by Pressure.
+
+**The Watermelon** (player): Opened by Costume Party: Unlock 12 players (not counting this one). Opened by Costume Party.
+
+**Throne Room** (background): Opened by Regicide: Beat The Melon Queen. Opened by Regicide.
+
+**Thunderhead** (background): Opened by Supercell: Make Supercell. Opened by Supercell.
+
+**Tiny Reaper** (player): Opened by Cheat Death: Beat The Reaper. Opened by Cheat Death.
+
+**Treehouse** (background): Opened by Sanctuary: Make Sanctuary. Opened by Sanctuary.
+
+**Ultra Instinct Cherry** (profile picture): Opened by Ascended: Make every Fusion II, over all your runs. Opened by Ascended.
+
+**Usurper** (player): Opened by Regicide: Beat The Melon Queen. Opened by Regicide.
+
+**Velvet** (jar skin): Opened by Charmed Life: Win a run with the Charm Jar. Opened by Charmed Life.
+
+**Whipbird** (profile picture): Opened by Whip Smart: Raise a Whipbird to level 5. Opened by Whip Smart.
+
+**Wood Block** (sound set): Opened by Unpacker: Get 50 crates (over all your runs). Opened by Unpacker.
+
+**Wraithglass** (profile picture): Opened by Through the Looking Glass: Drop 100 Wraithglass fruit (over all your runs). Opened by Through the Looking Glass.
+
 ### Mechanics
 
 **"1 in" chances** (How scoring works): Chances, and items that change what a hit or a miss is worth.
@@ -7081,275 +7301,275 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 ## Awards
 
-- **Pinch of Salt**: Beat The Leech, Slime Mould or Cold Snap 5 times in total. Opens Salt.
-- **Rust Belt**: Beat The Pruner, The Lodestone, The Vise or The Padlock 5 times in total. Opens Rust.
-- **Pest Control**: Beat The Swarm, The Glutton or Anansi 5 times in total. Opens Bug Spray.
-- **Loose Ends**: Beat Helix or The Weaver 5 times in total. Opens Secateurs.
-- **Leave the Light On**: Beat The Blackout, The Fog or Bleak Night 5 times in total. Opens Torch.
-- **Paint Stripper**: Beat The Portrait, The Slick or The Syrup 5 times in total. Opens Turpentine.
-- **Down the Drain**: Beat The Tide, The Storm or The Kraken 5 times in total. Opens Bath Plug.
-- **Noise Complaint**: Beat The Maestro, The Negative or The Clock 5 times in total. Opens Earplugs.
-- **Itemised**: Beat The Taxman, The Miser, The Auditor or The Thief 5 times in total. Opens Receipt.
-- **Retail Therapy**: Spend 60 coins in one shop. Opens Clearance Sticker.
-- **Stick Together**: Make 4 fusions in one run. Opens Superglue.
-- **Three of a Kind**: Beat a boss while holding 3 of one charm. Opens Carbon Copy.
-- **Box Office**: Open 6 crates in one run. Opens Double Dip.
-- **Sparkling Clean**: Clear a jar with 3 fruit or fewer left in it. Opens Clean Slate.
-- **No Refunds**: Finish a run holding 3 charms that can't be sold. Opens Eviction Notice.
-- **Stony Broke**: Leave 3 shops in a row with 0 coins. Opens IOU.
-- **Regular Customer**: Meet the Scalper 3 times. Opens Unfair Scalper.
-- **Bags Packed**: Clear a jar with a full bag. Opens Tote Bag.
-- **First Harvest**: Beat a boss. Opens Twin.
-- **Watermelon!**: Make a watermelon in a Rogue run. Opens Charm Pouch.
-- **Nest Egg**: Hold 40 coins at once. Opens Cash Out.
-- **High Roller**: Reroll the same shop 4 times. Opens Crowbar.
-- **Alchemist**: Make a fusion. Opens Golden Hand.
-- **Green Fingers**: Raise one seed to level 5. Opens Abacus.
-- **Fruit Salad**: Make every size from 2 to 8 in a single jar. Opens Snake Eyes, orange.
-- **Chain Gang**: Reach a combo of 10. Opens Wildfire, grape.
-- **Dead Eye**: Land 5 merges in one jar where the dropped fruit touched nothing else first. Opens Sharpshooter.
-- **Busy Hands**: Use tools 10 times in one jar. Opens Dynamo.
-- **Handyman**: Use 4 different tools in one jar. Opens Overdrive.
-- **No Hands**: Beat a boss at depth 2 or deeper without using a tool in that jar. Opens Rewind.
-- **Early Finish**: Beat a boss at depth 3 or deeper with 8 or more drops left. Opens relay, speed.
-- **Travelling Light**: Beat the depth 4 boss, or a deeper one, holding 3 charms or fewer. Opens Whetstone.
-- **Shortcut**: Skip both jars of a depth, then beat its boss. Opens Midas.
-- **Fully Loaded**: Hold 5 charms and 4 tools at once. Opens Full House.
-- **Master Blender**: Hold 2 fusions at once. Opens Cyclone.
-- **Gold Rush**: Merge 3 gold fruit in one jar. Opens Magpie.
-- **Scorched Earth**: Destroy 20 fruit in one jar. Opens Ashes.
-- **Jackpot**: Score 5,000 points with a single merge. Opens Sweet Spot.
-- **Overkill**: Finish a jar with 3 times its target. Opens Double Down.
-- **Sanctuary**: Make Sanctuary. Opens tree.
-- **Golden Age**: Make Golden Age. Opens gild.
-- **Supercell**: Make Supercell. Opens thunder.
-- **Eden**: Make Eden. Opens Eden.
-- **Singularity**: Make Singularity. Opens Voided Voucher.
-- **Wheel of Fortune**: Make Wheel of Fortune. Opens carn.
-- **Hanging Gardens**: Make Hanging Gardens. Opens babylon.
-- **Masquerade Ball**: Make Masquerade Ball. Opens mask.
-- **Spectral Orchard**: Make Spectral Orchard. Opens Specimen Board.
-- **Stonehenge**: Make Stonehenge. Opens Monoculture.
-- **Powder Keg**: Make Powder Keg. Opens cann.
-- **Ascended**: Make every Fusion II, over all your runs. Opens f2, uich.
-- **Double Melon**: Make 2 Watermelons in one jar. Opens Melon Mania.
-- **Window Shopper**: Beat the depth 3 boss having bought nothing in any shop. Opens bare.
-- **Even Keel**: Beat a boss with exactly as many drops on the left half of the jar as on the right (12 drops or more). Opens see.
-- **Quick Draw**: Beat a boss at depth 2 or deeper using 12 drops or fewer. Opens The Clock.
-- **Big Leagues**: Clear a jar with 10 or more merges without making a Strawberry (2) or a Grape (3). Opens giant.
-- **Lift-off**: Score 3 Trick Shots in one run. Opens Moon Boots.
-- **Pineapple Express**: Make 3 Pineapples (8) in one run. Opens The Hourglass, pine.
-- **Picky Eaters**: Your pets eat 40 fruit (over all your runs). Opens Big Appetite.
-- **Pollinator**: Your bees pollinate 30 fruit (over all your runs). Opens Butterfly Garden, Busy Bee.
-- **Petting Zoo**: Hold 3 pets at once. Opens Menagerie.
-- **Treasure Trove**: Merge 6 gold fruit in one jar. Opens Philosopher's Stone.
-- **Small Wonders**: Make 15 Strawberries (2) or Grapes (3) in one jar. Opens Snack Pack, straw.
-- **Orchard**: Hold 15 seed levels at once. Opens Seed Vault.
-- **Night Owl**: Beat The Blackout. Opens owl.
-- **Bank Shot**: Score a Trick Shot.
-- **To the Bottom**: Win a run. Opens market.
-- **Still Going**: Beat the depth 10 boss. Opens Grafter.
-- **Green Fingers**: Hold 4 Orchard items at once. Opens Greenhouse.
-- **Best in Show**: Get a pet to level 6. Opens kennel.
-- **Rock Solid**: Beat a boss holding Gargoyle, Pebble Polish or Geode. Opens quarry.
-- **Full Motley**: Make 5 Wildcard merges in one jar. Opens jester.
-- **Mixologist**: Make 3 Watermelons in one run. Opens Blender.
-- **Giant Slayer**: Beat 15 different bosses. Opens kit.
-- **Know-It-All**: Meet every boss.
-- **Seasoned**: Win a run on Ripeness 4 or higher. Opens Golden Touch.
-- **Juiced**: Win a run on Ripeness 8. Opens The Melon Queen.
-- **Bugtest**: Hold Pet Caterpillar, Pet Bowl, Pet Treats, Chrysalis and Big Appetite at once. Their fusions count.
-- **Butterfly Effect**: Chrysalis reaches +5 Mult in one run. Opens Butterfly Garden.
-- **Rainbow Jar**: Have one of every fruit from Cherry (1) to Rockmelon (10) in the jar at once.
-- **Golden Melon**: Make a Watermelon (11) out of a gold Rockmelon (10). Opens gmel.
-- **Exact Change**: Reach a jar's target exactly, not a point over.
-- **Close Shave**: Clear a jar while the pile is over the line. Opens cool.
-- **Southpaw**: Clear a jar of 10 or more drops with every fruit dropped in the left half.
-- **Full Ladder**: Make every fruit from Strawberry (2) to Watermelon (11) in one combo.
-- **Clean Sheet**: Win a run on Ripeness 4 or higher without your pile ever going over the line. Opens Spare Jar.
-- **Shopaholic**: Buy 30 things in one run. Opens Wishing Well.
-- **Untouchable**: Beat a boss at depth 5 or deeper without the pile ever going over the line.
-- **Medusa's Garden**: Petrify 5 Oranges (5) in one run.
-- **Rock Bottom**: Have 6 rocks in the jar at once. Opens rock.
-- **Mouldy Oldie**: Let 3 fruit go mouldy in one jar and still clear it.
-- **Seller's Remorse**: Sell a charm, then buy the same charm back before the next jar.
-- **Empty Pockets**: Beat a final boss holding 0 coins.
-- **Not Interested**: Leave 5 crates unopened in one run.
-- **Pear-Shaped**: Lose a run with a Pear (7) over the line. Opens pear.
-- **Fruit Fly**: Keep a fruit in the air for 2.5 seconds without it touching anything. Opens fly.
-- **Piggy Banked**: Win a run with the Piggy Jar. Opens Piggy Bank.
-- **Deep End**: Win a run with the Deep Jar. Opens tall.
-- **Charmed Life**: Win a run with the Charm Jar. Opens wide.
-- **Right Tool**: Win a run with the Tool Kit. Opens kit.
-- **Toughened Up**: Win a run on Ripeness 3 or higher. Opens hard.
-- **Jar Hopper**: Win runs with 3 different jars. Opens rand.
-- **From Nothing**: Win a run with the Hardcore Jar.
-- **Iron Stomach**: Win a run with the Hardcore Jar on Ripeness 4 or higher.
-- **Pot Luck**: Win a run with the Random Jar.
-- **Loaded Dice**: Win a run with the Random Jar on Ripeness 4 or higher.
-- **Unboxed**: Win a run with the Crate Jar. Opens bare, box.
-- **Regicide**: Beat The Melon Queen. Opens throne, crown.
-- **Windfall**: Beat The Orchard Queen. Opens orchard.
-- **Cheat Death**: Beat The Reaper. Opens night, The Reaper.
-- **Pressure**: Beat the depth 12 boss. Opens deep, diver.
-- **Melon Farmer**: Make 10 Watermelons (over all your runs). Opens patch.
-- **Old Hand**: Win 10 runs. Opens sunset.
-- **Gilded**: Merge 200 gold fruit (over all your runs). Opens Golden Touch.
-- **Past Its Best**: Let 25 fruit go mouldy (over all your runs). Opens The Rot.
-- **Bare Hands**: Beat the depth 3 boss, or a deeper one, holding no charms. Opens Monoculture.
-- **Warming Up**: Make 1,500 merges (over all your runs). Opens chip.
-- **In the Groove**: Make 6,000 merges (over all your runs). Opens mar.
-- **Unpacker**: Get 50 crates (over all your runs). Opens wood.
-- **Bookworm**: Fill half of the Almanac. Opens note.
-- **Encyclopedia**: Fill the whole Almanac. Opens crystal.
-- **Once in a Blue Moon**: Take a Legendary charm from a crate. Opens Moon Boots.
-- **Signed and Sealed**: Clear a jar with a contract signed. Opens scroll.
-- **Fine Print**: Clear 6 jars with a contract signed in one run.
-- **Jailbreak**: Beat The Padlock or The Miser. Opens Stage Fright.
-- **Big Night Out**: Spend 30 coins in one shop. Opens Big Spender.
-- **On the Brink**: The pile goes over the line in 5 different jars of one run. Opens Brinkmanship.
-- **Superstitious**: Hold Lucky Clover, Snake Eyes and Horseshoe at once. Opens Rabbit's Foot.
-- **Family Reunion**: Merge 5 different families in one jar. Opens Family Tree.
-- **Good Boy**: Clear a jar while holding a pet. Opens Pet Collar.
-- **The Very Hungry Caterpillar**: Raise a Pet Caterpillar to level 5. Opens Well Fed.
-- **Moonlighter**: Raise a Ghost Bat to level 5. Opens Ghost Bat.
-- **Night Feeder**: Raise a Flying Fox to level 5. Opens Flying Fox.
-- **Bin Raider**: Raise a Brushtail Possum to level 5. Opens Brushtail Possum.
-- **Up a Gum Tree**: Raise a Ringtail Possum to level 5. Opens Ringtail Possum.
-- **Sulphur Crest**: Raise a Cockatoo to level 5. Opens Cockatoo.
-- **Nectar Lover**: Raise a Rainbow Lorikeet to level 5. Opens Rainbow Lorikeet.
-- **Falconer**: Raise a Peregrine Falcon to level 5. Opens Peregrine Falcon.
-- **Dawn Caller**: Raise a Currawong to level 5. Opens Currawong.
-- **Whip Smart**: Raise a Whipbird to level 5. Opens Whipbird.
-- **Morning Carol**: Raise a Magpie to level 5. Opens Magpie.
-- **Bell Tower**: Raise a Bell Miner to level 5. Opens Bell Miner.
-- **Say Cheese**: Raise a Quokka to level 5. Opens Quokka.
-- **Top of the Food Chain**: Hold 4 level 5 pets at once. Opens Alpha.
-- **Golden Thread**: Keep a fruit gold through 6 merges in a row. Opens Gold Standard.
-- **Kaboom**: Destroy 5 fruit with a single Boom (chain blasts count). Opens Chain Blast.
-- **Wild Night**: Make 3 Wildcard merges in one jar. Opens Masquerade.
-- **Cheese Course**: Beat The Rot. Opens Blue Cheese.
-- **Thaw**: Beat Cold Snap. Opens Ice Sculptor.
-- **Tiny Army**: Make 20 fruit of size 2 to 4 in one jar. Opens Nursery.
-- **High Rise**: Have 3 fruit of size 8 or bigger in the jar at once. Opens Skyline.
-- **Domino Effect**: Reach a combo of 7. Opens Domino.
-- **Winning Streak**: Win 25 runs. Opens crown.
-- **Half Century**: Win 50 runs.
-- **Centurion**: Win 100 runs.
-- **Back for More**: Lose 50 runs. Opens lemon.
-- **Glutton for Punishment**: Lose 200 runs.
-- **Never Give Up**: Lose 500 runs. Opens ghost.
-- **Regular**: Start 25 Rogue runs.
-- **Frequent Flyer**: Start 100 Rogue runs.
-- **Lifer**: Start 250 Rogue runs.
-- **No Days Off**: Start 500 Rogue runs.
-- **Merge Machine**: Make 20,000 merges (over all your runs).
-- **Fifty Thousand**: Make 50,000 merges (over all your runs).
-- **Melon Patch**: Make 50 Watermelons (over all your runs).
-- **Melon Empire**: Make 150 Watermelons (over all your runs).
-- **Melon Legend**: Make 500 Watermelons (over all your runs).
-- **Gold Reserve**: Merge 500 gold fruit (over all your runs). Opens Golden Touch.
-- **El Dorado**: Merge 1,500 gold fruit (over all your runs).
-- **Crate Collector**: Get 150 crates (over all your runs).
-- **Warehouse**: Get 400 crates (over all your runs).
-- **Feeding Time**: Your pets eat 200 fruit (over all your runs).
-- **Banquet**: Your pets eat 750 fruit (over all your runs).
-- **Wrecking Crew**: Destroy 250 fruit (over all your runs).
-- **Demolition Derby**: Destroy 1,000 fruit (over all your runs).
-- **Scorched Orchard**: Destroy 3,000 fruit (over all your runs).
-- **Mad Scientist**: Make 25 fusions (over all your runs).
-- **Grand Alchemist**: Make 100 fusions (over all your runs).
-- **Boss Rush**: Beat 50 bosses (over all your runs).
-- **Big Game**: Beat 200 bosses (over all your runs).
-- **Monster Hunter**: Beat 500 bosses (over all your runs).
-- **Teppanyaki**: Win a run holding the Paring Knife (or Hibachi) and the Slingshot. Opens wave, oni, oni.
-- **You Rock!**: Win a run holding 5 rock items: Rock Garden, Gargoyle, Pebble Polish, Geode, Petrify, Shatter. A fusion counts once for each of them in it. Opens cobble, rock.
-- **Rock and/or Roll!**: Win a run on Ripeness 4 or higher holding 5 rock items (as in You Rock!). Opens rock.
-- **Rock and Roll Hall of Fame, you!**: Win a run on Ripeness 8 holding 5 rock items (as in You Rock!). Opens rstar.
-- **Fast Forward**: Skip a jar.
-- **Double or Nothing**: Take Double Up while holding 20 coins or more.
-- **Golden Ticket**: Buy the Ambrosia charm an Ambrosia Ticket gives you.
-- **Juice Bar**: Buy both Juiced charms from one Juice Box.
-- **Seed Money**: Buy 3 free seeds from a Seed Sale in a single shop.
-- **The Long Way Round**: Take Detour twice in one run.
-- **Pocketful**: Hold 3 skip rewards at once.
-- **Truant**: Skip 5 jars in one run. Opens Truant's Note.
-- **Lucky Find**: Take a Legendary from a Rare Find.
-- **Hexed**: Buy a Cursed charm.
-- **Bad Omen**: Take a charm from a Cursed Crate.
-- **Back to Monkey**: Win a run after selling a Toolshed locked all your tools. Opens munky.
-- **That's Illegal!**: Hold 4 of the same tool. Opens pegs.
-- **Jungle Floor**: Grow an Overripe fruit into a Peach (9). Opens peach.
-- **C.R.E.A.M**: Use Cash Out 4 times between two drops. Opens cream, Fireworks, mc.
-- **Haunted**: Clear a jar holding 3 Cursed charms.
-- **Deal with the Devil**: Win a run holding a Cursed charm. Opens devil.
-- **Seven Years' Bad Luck**: Clear 7 jars in one run holding Cracked Mirror.
-- **Ironclad**: Clear a jar holding Iron Pact and 4 tools.
-- **Night Vision**: Make 20 merges in the dark in one jar holding Lights Out.
-- **The Fool**: Merge 5 Wildcards in one jar holding Tarot Deck.
-- **Boiling Point**: Make 10 merges in the top half of the jar in one jar holding Pressure Cooker.
-- **Stone Cold**: Have 8 rocks in the jar at once holding Heart of Stone.
-- **Full Coven**: Clear a jar holding each Cursed charm (over all your runs). Opens hexeye.
-- **Ticket Collector**: Take every skip reward at least once (over all your runs).
-- **Playing Hooky**: Skip 50 jars (over all your runs).
-- **Absent Without Leave**: Skip 250 jars (over all your runs).
-- **Express Lane**: Win a run having skipped 8 jars or more. Opens ticket, Hall Pass.
-- **No Show**: Win a run on Ripeness 4 or higher without playing a jar you could have skipped.
-- **Spooked**: Drop 25 Ghost fruit (over all your runs).
-- **Haunted**: Drop 200 Ghost fruit (over all your runs). Opens Séance, ghost.
-- **Poltergeist**: Drop 1,000 Ghost fruit (over all your runs).
-- **Hot Air**: Drop 25 Balloon fruit (over all your runs).
-- **Up, Up and Away**: Drop 200 Balloon fruit (over all your runs). Opens Party Popper.
-- **Zeppelin**: Drop 1,000 Balloon fruit (over all your runs). Opens balloon.
-- **Fragile**: Drop 25 Glass fruit (over all your runs).
-- **Glass Act**: Drop 200 Glass fruit (over all your runs). Opens Kintsugi.
-- **Hall of Mirrors**: Drop 1,000 Glass fruit (over all your runs). Opens Glass Blade.
-- **Past Its Best**: Drop 25 Overripe fruit (over all your runs).
-- **Fermenting**: Drop 200 Overripe fruit (over all your runs). Opens Compote.
-- **Compost Heap**: Drop 1,000 Overripe fruit (over all your runs). Opens ovr.
-- **Now You See Me**: Drop 25 Chameleon fruit (over all your runs).
-- **Shapeshifter**: Drop 200 Chameleon fruit (over all your runs). Opens Mimic.
-- **Master of Disguise**: Drop 1,000 Chameleon fruit (over all your runs). Opens cham.
-- **Prickly**: Drop 25 Thorny fruit (over all your runs).
-- **Thicket**: Drop 200 Thorny fruit (over all your runs). Opens Briar Patch.
-- **Crown of Thorns**: Drop 1,000 Thorny fruit (over all your runs). Opens thorn.
-- **Podcast**: Drop 25 Seedpod fruit (over all your runs).
-- **Seed Bank**: Drop 200 Seedpod fruit (over all your runs). Opens Pea Shooter.
-- **Sower**: Drop 1,000 Seedpod fruit (over all your runs). Opens pod.
-- **Double Take**: Drop 25 Double Yolk fruit (over all your runs).
-- **Scrambled**: Drop 200 Double Yolk fruit (over all your runs). Opens Triple Yolk.
-- **Clutch of Eggs**: Drop 1,000 Double Yolk fruit (over all your runs). Opens yolk.
-- **Mixed Bag**: Drop 3 different fruit variants in one jar. Opens Specimen Board.
-- **Botanical Garden**: Drop 5 different fruit variants in one jar. Opens Mutagen.
-- **Full Catalogue**: Drop 8 different fruit variants in one jar. Opens Chimera.
-- **Hybrid**: Win a run where at least 15% of the fruit you dropped were variants. Opens Hybrid Vigour IV.
-- **Hybrid Strain**: Win a run where at least 25% of the fruit you dropped were variants. Opens terra.
-- **Hybrid Swarm**: Win a run where at least 40% of the fruit you dropped were variants. Opens mutant.
-- **Full Bloom**: Hold Hybrid Vigour IV.
-- **Pure Strain**: Clear a jar of 15 drops or more where 90% of the fruit you dropped were one variant. Opens Specimen Board.
-- **Under Glass**: Win a run with the Terrarium Jar on Ripeness 4 or higher. Opens canopy.
-- **Glass Ghost**: Drop 6 Ghost and 6 Glass fruit in one jar. Opens Haunted Glasshouse.
-- **Up and Away**: Drop 6 Balloon and 6 Seedpod fruit in one jar. Opens Puffball Vine.
-- **Bad Eggs**: Drop 6 Overripe and 6 Double Yolk fruit in one jar. Opens Old Henhouse.
-- **Spiky Customer**: Drop 6 Chameleon and 6 Thorny fruit in one jar. Opens Lizard Thicket.
-- **Double Trouble**: Drop a double variant.
-- **Strange Hybrids**: Drop 2 different double variants in one jar.
-- **Menagerie**: Drop all 4 double variants in one run.
-- **Spliced**: Drop 250 double variants (over all your runs). Opens The Splice.
-- **Through the Looking Glass**: Drop 100 Wraithglass fruit (over all your runs). Opens wgl.
-- **Puff Piece**: Drop 100 Puffball fruit (over all your runs). Opens puf.
-- **Rotten to the Core**: Drop 100 Rotten Egg fruit (over all your runs). Opens regg.
-- **Thorny Devil**: Drop 100 Bramble Lizard fruit (over all your runs). Opens blz.
-- **Costume Party**: Unlock 12 players (not counting this one). Opens The Melon Queen.
-- **Birds of a Feather**: Hold 5 Rainbow Lorikeets at once.
-- **Birding**: Hold every kind of bird in one run: Magpie, Cockatoo, Lorikeet, Falcon, Currawong, Whipbird, Bell Miner and Early Bird. Opens Dawn Chorus.
-- **Headbanger**: Make 40 cockatoo bites in one run.
-- **Terminal Velocity**: Make a falcon dive merge on 3 drops in a row.
-- **Encore Encore**: Make two Encore ×3 merges in a row.
-- **Ding Ding**: Ring 5 Peals in one jar. Opens bell.
-- **Crack of Dawn**: Make 4 merges in one whipbird crack in the first 6 drops of a jar.
-- **Happiest Animal**: Make 10 merges in a row in the quokka's patch.
-- **Hoarder**: Have your magpie gild 30 fruit in one run. Opens silver.
-- **Bird Bath Time**: Give your birds 15 baths in one jar.
-- **Wildlife Warrior**: Hold 5 Australian pets at once. Opens gum.
-- **Crikey!**: Win a run holding 5 Australian pets.
+- **Pinch of Salt**: Beat The Leech, Slime Mould or Cold Snap 5 times in total. Opens Salt. Title: Salty.
+- **Rust Belt**: Beat The Pruner, The Lodestone, The Vise or The Padlock 5 times in total. Opens Rust. Title: Rust Bucket.
+- **Pest Control**: Beat The Swarm, The Glutton or Anansi 5 times in total. Opens Bug Spray. Title: Exterminator.
+- **Loose Ends**: Beat Helix or The Weaver 5 times in total. Opens Secateurs. Title: Topiarist.
+- **Leave the Light On**: Beat The Blackout, The Fog or Bleak Night 5 times in total. Opens Torch. Title: Night Light.
+- **Paint Stripper**: Beat The Portrait, The Slick or The Syrup 5 times in total. Opens Turpentine. Title: Stain Remover.
+- **Down the Drain**: Beat The Tide, The Storm or The Kraken 5 times in total. Opens Bath Plug. Title: Plumber.
+- **Noise Complaint**: Beat The Maestro, The Negative or The Clock 5 times in total. Opens Earplugs. Title: Light Sleeper.
+- **Itemised**: Beat The Taxman, The Miser, The Auditor or The Thief 5 times in total. Opens Receipt. Title: Bean Counter.
+- **Retail Therapy**: Spend 60 coins in one shop. Opens Clearance Sticker. Title: Compulsive Buyer.
+- **Stick Together**: Make 4 fusions in one run. Opens Superglue. Title: Glue Stick.
+- **Three of a Kind**: Beat a boss while holding 3 of one charm. Opens Carbon Copy. Title: Copy Machine.
+- **Box Office**: Open 6 crates in one run. Opens Double Dip. Title: Box Cutter.
+- **Sparkling Clean**: Clear a jar with 3 fruit or fewer left in it. Opens Clean Slate. Title: Neat Freak.
+- **No Refunds**: Finish a run holding 3 charms that can't be sold. Opens Eviction Notice. Title: Landlord.
+- **Stony Broke**: Leave 3 shops in a row with 0 coins. Opens IOU. Title: In the Red.
+- **Regular Customer**: Meet the Scalper 3 times. Opens Unfair Scalper. Title: Fence.
+- **Bags Packed**: Clear a jar with a full bag. Opens Tote Bag. Title: Pack Mule.
+- **First Harvest**: Beat a boss. Opens Twin. Title: Farmhand.
+- **Watermelon!**: Make a watermelon in a Rogue run. Opens Charm Pouch. Title: Melon Head.
+- **Nest Egg**: Hold 40 coins at once. Opens Cash Out. Title: Tycoon.
+- **High Roller**: Reroll the same shop 4 times. Opens Crowbar. Title: High Roller.
+- **Alchemist**: Make a fusion. Opens Golden Hand. Title: Mixologist.
+- **Green Fingers**: Raise one seed to level 5. Opens Abacus. Title: Green Thumb.
+- **Fruit Salad**: Make every size from 2 to 8 in a single jar. Opens Snake Eyes, Orange (player). Title: Salad Chef.
+- **Chain Gang**: Reach a combo of 10. Opens Wildfire, Grape Gang (player). Title: Combo Artist.
+- **Dead Eye**: Land 5 merges in one jar where the dropped fruit touched nothing else first. Opens Sharpshooter. Title: Sniper.
+- **Busy Hands**: Use tools 10 times in one jar. Opens Dynamo. Title: Tinkerer.
+- **Handyman**: Use 4 different tools in one jar. Opens Overdrive. Title: Jack of All Trades.
+- **No Hands**: Beat a boss at depth 2 or deeper without using a tool in that jar. Opens Rewind. Title: Purist.
+- **Early Finish**: Beat a boss at depth 3 or deeper with 8 or more drops left. Opens Relay Jar, Speedster (player). Title: Speedrunner.
+- **Travelling Light**: Beat the depth 4 boss, or a deeper one, holding 3 charms or fewer. Opens Whetstone. Title: Minimalist.
+- **Shortcut**: Skip both jars of a depth, then beat its boss. Opens Midas. Title: Corner Cutter.
+- **Fully Loaded**: Hold 5 charms and 4 tools at once. Opens Full House. Title: Packrat.
+- **Master Blender**: Hold 2 fusions at once. Opens Cyclone. Title: Blendmaster.
+- **Gold Rush**: Merge 3 gold fruit in one jar. Opens Magpie. Title: Gold Rusher.
+- **Scorched Earth**: Destroy 20 fruit in one jar. Opens Ashes. Title: Pyro.
+- **Jackpot**: Score 5,000 points with a single merge. Opens Sweet Spot. Title: Jackpot.
+- **Overkill**: Finish a jar with 3 times its target. Opens Double Down. Title: Overachiever.
+- **Sanctuary**: Make Sanctuary. Opens Treehouse (background). Title: Keeper.
+- **Golden Age**: Make Golden Age. Opens Gilded (jar skin). Title: Midas.
+- **Supercell**: Make Supercell. Opens Thunderhead (background). Title: Stormcaller.
+- **Eden**: Make Eden. Opens Eden (fruit skin). Title: First Gardener.
+- **Singularity**: Make Singularity. Opens Event Horizon (jar skin). Title: Event Horizon.
+- **Wheel of Fortune**: Make Wheel of Fortune. Opens Carnival (sound set). Title: High Roller.
+- **Hanging Gardens**: Make Hanging Gardens. Opens Babylon (background). Title: Babylon.
+- **Masquerade Ball**: Make Masquerade Ball. Opens Masked (profile picture). Title: The Masked.
+- **Spectral Orchard**: Make Spectral Orchard. Opens Spectral (fruit skin). Title: Phantom.
+- **Stonehenge**: Make Stonehenge. Opens Monolith (jar skin). Title: Druid.
+- **Powder Keg**: Make Powder Keg. Opens Cannonade (sound set). Title: Demolitionist.
+- **Ascended**: Make every Fusion II, over all your runs. Opens Fusion II (profile frame), Ultra Instinct Cherry (profile picture). Title: Ascended.
+- **Double Melon**: Make 2 Watermelons in one jar. Opens Melon Mania. Title: Melon Magnate.
+- **Window Shopper**: Beat the depth 3 boss having bought nothing in any shop. Opens Crate Jar. Title: Window Shopper.
+- **Even Keel**: Beat a boss with exactly as many drops on the left half of the jar as on the right (12 drops or more). Opens Seesaw Jar. Title: Level-Headed.
+- **Quick Draw**: Beat a boss at depth 2 or deeper using 12 drops or fewer. Opens Clockwork Jar. Title: Quick Draw.
+- **Big Leagues**: Clear a jar with 10 or more merges without making a Strawberry (2) or a Grape (3). Opens Giant Jar. Title: Big Leagues.
+- **Lift-off**: Score 3 Trick Shots in one run. Opens Moon Jar. Title: Moonwalker.
+- **Pineapple Express**: Make 3 Pineapples (8) in one run. Opens Hourglass Jar, Pineapple Punk (player). Title: Pineapple Express.
+- **Picky Eaters**: Your pets eat 40 fruit (over all your runs). Opens Big Appetite. Title: Animal Friend.
+- **Pollinator**: Your bees pollinate 30 fruit (over all your runs). Opens Butterfly Garden, Bee Cherry (player). Title: Beekeeper.
+- **Petting Zoo**: Hold 3 pets at once. Opens Menagerie. Title: Zookeeper.
+- **Treasure Trove**: Merge 6 gold fruit in one jar. Opens Philosopher's Stone. Title: Goldsmith.
+- **Small Wonders**: Make 15 Strawberries (2) or Grapes (3) in one jar. Opens Snack Pack, Strawberry Kid (player). Title: Small Wonder.
+- **Orchard**: Hold 15 seed levels at once. Opens Seed Vault. Title: Head Gardener.
+- **Night Owl**: Beat The Blackout. Opens Night Owl (profile picture). Title: Night Owl.
+- **Bank Shot**: Score a Trick Shot. Title: Hotshot.
+- **To the Bottom**: Win a run. Opens Market Jar. Title: Champion.
+- **Still Going**: Beat the depth 10 boss. Opens Graft Jar. Title: Deep Diver.
+- **Green Fingers**: Hold 4 Orchard items at once. Opens Greenhouse Jar. Title: Green Thumb.
+- **Best in Show**: Get a pet to level 6. Opens Kennel Jar. Title: Top Dog.
+- **Rock Solid**: Beat a boss holding Gargoyle, Pebble Polish or Geode. Opens Quarry Jar. Title: Quarryman.
+- **Full Motley**: Make 5 Wildcard merges in one jar. Opens Jester Jar. Title: Court Jester.
+- **Mixologist**: Make 3 Watermelons in one run. Opens Blender Jar. Title: Mixologist.
+- **Giant Slayer**: Beat 15 different bosses. Opens Tool Kit. Title: Giant Slayer.
+- **Know-It-All**: Meet every boss. Title: Boss Hunter.
+- **Seasoned**: Win a run on Ripeness 4 or higher. Opens Golden (jar skin). Title: Veteran.
+- **Juiced**: Win a run on Ripeness 8. Opens Melon Rind (jar skin). Title: Overripe.
+- **Bugtest**: Hold Pet Caterpillar, Pet Bowl, Pet Treats, Chrysalis and Big Appetite at once. Their fusions count. Title: Bugtester.
+- **Butterfly Effect**: Chrysalis reaches +5 Mult in one run. Opens Butterfly (profile picture). Title: Lepidopterist.
+- **Rainbow Jar**: Have one of every fruit from Cherry (1) to Rockmelon (10) in the jar at once. Title: Rainbow.
+- **Golden Melon**: Make a Watermelon (11) out of a gold Rockmelon (10). Opens Golden Melon (profile picture). Title: Golden.
+- **Exact Change**: Reach a jar's target exactly, not a point over. Title: Accountant.
+- **Close Shave**: Clear a jar while the pile is over the line. Opens Cool Cherry (player). Title: Daredevil.
+- **Southpaw**: Clear a jar of 10 or more drops with every fruit dropped in the left half. Title: Southpaw.
+- **Full Ladder**: Make every fruit from Strawberry (2) to Watermelon (11) in one combo. Title: Climber.
+- **Clean Sheet**: Win a run on Ripeness 4 or higher without your pile ever going over the line. Opens Spare Jar. Title: Spotless.
+- **Shopaholic**: Buy 30 things in one run. Opens Wishing Well. Title: Shopaholic.
+- **Untouchable**: Beat a boss at depth 5 or deeper without the pile ever going over the line. Title: Untouchable.
+- **Medusa's Garden**: Petrify 5 Oranges (5) in one run. Title: Medusa.
+- **Rock Bottom**: Have 6 rocks in the jar at once. Opens Grumpy Rock (profile picture). Title: Geologist.
+- **Mouldy Oldie**: Let 3 fruit go mouldy in one jar and still clear it. Title: Mouldy Oldie.
+- **Seller's Remorse**: Sell a charm, then buy the same charm back before the next jar. Title: Indecisive.
+- **Empty Pockets**: Beat a final boss holding 0 coins. Title: Pauper.
+- **Not Interested**: Leave 5 crates unopened in one run. Title: Not Interested.
+- **Pear-Shaped**: Lose a run with a Pear (7) over the line. Opens Sad Pear (profile picture). Title: Pear-Shaped.
+- **Fruit Fly**: Keep a fruit in the air for 2.5 seconds without it touching anything. Opens Fruit Fly (profile picture). Title: Fruit Fly.
+- **Piggy Banked**: Win a run with the Piggy Jar. Opens Pink Ceramic (jar skin). Title: Piggy Banker.
+- **Deep End**: Win a run with the Deep Jar. Opens Deep Glass (jar skin). Title: Deep Sea.
+- **Charmed Life**: Win a run with the Charm Jar. Opens Velvet (jar skin). Title: Charmer.
+- **Right Tool**: Win a run with the Tool Kit. Opens Steel (jar skin). Title: Toolmaster.
+- **Toughened Up**: Win a run on Ripeness 3 or higher. Opens Hardcore Jar. Title: Toughened.
+- **Jar Hopper**: Win runs with 3 different jars. Opens Random Jar. Title: Jar Hopper.
+- **From Nothing**: Win a run with the Hardcore Jar. Title: Self-Made.
+- **Iron Stomach**: Win a run with the Hardcore Jar on Ripeness 4 or higher. Title: Iron Stomach.
+- **Pot Luck**: Win a run with the Random Jar. Title: Lucky Dip.
+- **Loaded Dice**: Win a run with the Random Jar on Ripeness 4 or higher. Title: Dice Roller.
+- **Unboxed**: Win a run with the Crate Jar. Opens Planks (jar skin), Cherry in a Box (player). Title: Unboxer.
+- **Regicide**: Beat The Melon Queen. Opens Throne Room (background), Usurper (player). Title: Queenslayer.
+- **Windfall**: Beat The Orchard Queen. Opens Orchard Sky (background). Title: Usurper.
+- **Cheat Death**: Beat The Reaper. Opens Midnight (background), Tiny Reaper (player). Title: Deathless.
+- **Pressure**: Beat the depth 12 boss. Opens The Deep (background), Deep Diver (player). Title: Abyssal.
+- **Melon Farmer**: Make 10 Watermelons (over all your runs). Opens Melon Patch (background). Title: Melon Farmer.
+- **Old Hand**: Win 10 runs. Opens Sunset (background). Title: Old Hand.
+- **Gilded**: Merge 200 gold fruit (over all your runs). Opens Solid Gold (fruit skin). Title: Bullion.
+- **Past Its Best**: Let 25 fruit go mouldy (over all your runs). Opens Past It (fruit skin). Title: Cheesemonger.
+- **Bare Hands**: Beat the depth 3 boss, or a deeper one, holding no charms. Opens Black and White (fruit skin). Title: Bare Knuckle.
+- **Warming Up**: Make 1,500 merges (over all your runs). Opens Chiptune (sound set). Title: Warmed Up.
+- **In the Groove**: Make 6,000 merges (over all your runs). Opens Marimba (sound set). Title: Grinder.
+- **Unpacker**: Get 50 crates (over all your runs). Opens Wood Block (sound set). Title: Crate Digger.
+- **Bookworm**: Fill half of the Almanac. Opens Notebook (background). Title: Bookworm.
+- **Encyclopedia**: Fill the whole Almanac. Opens Crystal (jar skin). Title: Professor.
+- **Once in a Blue Moon**: Take a Legendary charm from a crate. Opens Blue Moon (profile picture). Title: Legend.
+- **Signed and Sealed**: Clear a jar with a contract signed. Opens Contract (profile picture). Title: Signatory.
+- **Fine Print**: Clear 6 jars with a contract signed in one run. Title: Contractor.
+- **Jailbreak**: Beat The Padlock or The Miser. Opens Stage Fright. Title: Escape Artist.
+- **Big Night Out**: Spend 30 coins in one shop. Opens Big Spender. Title: Shopaholic.
+- **On the Brink**: The pile goes over the line in 5 different jars of one run. Opens Brinkmanship. Title: Edge Walker.
+- **Superstitious**: Hold Lucky Clover, Snake Eyes and Horseshoe at once. Opens Rabbit's Foot. Title: Superstitious.
+- **Family Reunion**: Merge 5 different families in one jar. Opens Family Tree. Title: Matchmaker.
+- **Good Boy**: Clear a jar while holding a pet. Opens Pet Collar. Title: Pet Parent.
+- **The Very Hungry Caterpillar**: Raise a Pet Caterpillar to level 5. Opens Well Fed. Title: Very Hungry.
+- **Moonlighter**: Raise a Ghost Bat to level 5. Opens Ghost Bat (profile picture). Title: Moonlighter.
+- **Night Feeder**: Raise a Flying Fox to level 5. Opens Flying Fox (profile picture). Title: Night Feeder.
+- **Bin Raider**: Raise a Brushtail Possum to level 5. Opens Brushtail Possum (profile picture). Title: Bin Raider.
+- **Up a Gum Tree**: Raise a Ringtail Possum to level 5. Opens Ringtail Possum (profile picture). Title: Up a Gum Tree.
+- **Sulphur Crest**: Raise a Cockatoo to level 5. Opens Cockatoo (profile picture). Title: Sulphur Crest.
+- **Nectar Lover**: Raise a Rainbow Lorikeet to level 5. Opens Rainbow Lorikeet (profile picture). Title: Nectar Lover.
+- **Falconer**: Raise a Peregrine Falcon to level 5. Opens Peregrine Falcon (profile picture). Title: Falconer.
+- **Dawn Caller**: Raise a Currawong to level 5. Opens Currawong (profile picture). Title: Dawn Caller.
+- **Whip Smart**: Raise a Whipbird to level 5. Opens Whipbird (profile picture). Title: Whip Smart.
+- **Morning Carol**: Raise a Magpie to level 5. Opens Magpie (profile picture). Title: Caroller.
+- **Bell Tower**: Raise a Bell Miner to level 5. Opens Bell Miner (profile picture). Title: Bell Ringer.
+- **Say Cheese**: Raise a Quokka to level 5. Opens Quokka (profile picture). Title: Say Cheese.
+- **Top of the Food Chain**: Hold 4 level 5 pets at once. Opens Alpha. Title: Apex.
+- **Golden Thread**: Keep a fruit gold through 6 merges in a row. Opens Gold Standard. Title: Gold Weaver.
+- **Kaboom**: Destroy 5 fruit with a single Boom (chain blasts count). Opens Chain Blast. Title: Demolitionist.
+- **Wild Night**: Make 3 Wildcard merges in one jar. Opens Masquerade. Title: Joker.
+- **Cheese Course**: Beat The Rot. Opens Blue Cheese. Title: Fromager.
+- **Thaw**: Beat Cold Snap. Opens Ice Sculptor. Title: Icebreaker.
+- **Tiny Army**: Make 20 fruit of size 2 to 4 in one jar. Opens Nursery. Title: Tiny Tyrant.
+- **High Rise**: Have 3 fruit of size 8 or bigger in the jar at once. Opens Skyline. Title: Architect.
+- **Domino Effect**: Reach a combo of 7. Opens Domino. Title: Toppler.
+- **Winning Streak**: Win 25 runs. Opens Crown (profile picture). Title: Victor.
+- **Half Century**: Win 50 runs. Title: Conqueror.
+- **Centurion**: Win 100 runs. Title: Immortal.
+- **Back for More**: Lose 50 runs. Opens Sour Lemon (player). Title: Persistent.
+- **Glutton for Punishment**: Lose 200 runs. Title: Stubborn.
+- **Never Give Up**: Lose 500 runs. Opens Ghost (profile picture). Title: Unbreakable.
+- **Regular**: Start 25 Rogue runs. Title: Regular.
+- **Frequent Flyer**: Start 100 Rogue runs. Title: Devotee.
+- **Lifer**: Start 250 Rogue runs. Title: Lifer.
+- **No Days Off**: Start 500 Rogue runs. Title: Fruit Fanatic.
+- **Merge Machine**: Make 20,000 merges (over all your runs). Title: Machine.
+- **Fifty Thousand**: Make 50,000 merges (over all your runs). Title: Unstoppable.
+- **Melon Patch**: Make 50 Watermelons (over all your runs). Title: Melon Tycoon.
+- **Melon Empire**: Make 150 Watermelons (over all your runs). Title: Melon Mogul.
+- **Melon Legend**: Make 500 Watermelons (over all your runs). Title: Watermelon Royalty.
+- **Gold Reserve**: Merge 500 gold fruit (over all your runs). Opens Golden Cherry (player). Title: Gold Hoarder.
+- **El Dorado**: Merge 1,500 gold fruit (over all your runs). Title: El Dorado.
+- **Crate Collector**: Get 150 crates (over all your runs). Title: Quartermaster.
+- **Warehouse**: Get 400 crates (over all your runs). Title: Warehouse Keeper.
+- **Feeding Time**: Your pets eat 200 fruit (over all your runs). Title: Pet Whisperer.
+- **Banquet**: Your pets eat 750 fruit (over all your runs). Title: Beastmaster.
+- **Wrecking Crew**: Destroy 250 fruit (over all your runs). Title: Wrecker.
+- **Demolition Derby**: Destroy 1,000 fruit (over all your runs). Title: Destroyer.
+- **Scorched Orchard**: Destroy 3,000 fruit (over all your runs). Title: Fruit Reaper.
+- **Mad Scientist**: Make 25 fusions (over all your runs). Title: Mad Scientist.
+- **Grand Alchemist**: Make 100 fusions (over all your runs). Title: Transmuter.
+- **Boss Rush**: Beat 50 bosses (over all your runs). Title: Boss Breaker.
+- **Big Game**: Beat 200 bosses (over all your runs). Title: Big Game Hunter.
+- **Monster Hunter**: Beat 500 bosses (over all your runs). Title: Bane of Bosses.
+- **Teppanyaki**: Win a run holding the Paring Knife (or Hibachi) and the Slingshot. Opens Great Wave (background), Oni (jar skin), Oni Mask (profile picture). Title: Teppan Chef.
+- **You Rock!**: Win a run holding 5 rock items: Rock Garden, Gargoyle, Pebble Polish, Geode, Petrify, Shatter. A fusion counts once for each of them in it. Opens Cobblestone (jar skin), Grumpy Rock (player). Title: Stonemason.
+- **Rock and/or Roll!**: Win a run on Ripeness 4 or higher holding 5 rock items (as in You Rock!). Opens Rock Concert (background). Title: Rolling Stone.
+- **Rock and Roll Hall of Fame, you!**: Win a run on Ripeness 8 holding 5 rock items (as in You Rock!). Opens Rock Star (profile picture). Title: Rock Star.
+- **Fast Forward**: Skip a jar. Title: Skipper.
+- **Double or Nothing**: Take Double Up while holding 20 coins or more. Title: Double Dealer.
+- **Golden Ticket**: Buy the Ambrosia charm an Ambrosia Ticket gives you. Title: Ticket Holder.
+- **Juice Bar**: Buy both Juiced charms from one Juice Box. Title: Bartender.
+- **Seed Money**: Buy 3 free seeds from a Seed Sale in a single shop. Title: Bargain Hunter.
+- **The Long Way Round**: Take Detour twice in one run. Title: Wanderer.
+- **Pocketful**: Hold 3 skip rewards at once. Title: Pack Rat.
+- **Truant**: Skip 5 jars in one run. Opens Truant's Note. Title: Truant.
+- **Lucky Find**: Take a Legendary from a Rare Find. Title: Fortune Seeker.
+- **Hexed**: Buy a Cursed charm. Title: Hexed.
+- **Bad Omen**: Take a charm from a Cursed Crate. Title: Omen.
+- **Back to Monkey**: Win a run after selling a Toolshed locked all your tools. Opens Munky (player). Title: Garn Munky Mode.
+- **That's Illegal!**: Hold 4 of the same tool. Opens Pegboard (background). Title: Clone.
+- **Jungle Floor**: Grow an Overripe fruit into a Peach (9). Opens Peach (player). Title: Canopy.
+- **C.R.E.A.M**: Use Cash Out 4 times between two drops. Opens Cash Rules (profile picture), Boom Bap (sound set), MC Cherry (player). Title: For the Children.
+- **Haunted**: Clear a jar holding 3 Cursed charms. Title: Haunted.
+- **Deal with the Devil**: Win a run holding a Cursed charm. Opens Little Devil (player). Title: Warlock.
+- **Seven Years' Bad Luck**: Clear 7 jars in one run holding Cracked Mirror. Title: Unlucky.
+- **Ironclad**: Clear a jar holding Iron Pact and 4 tools. Title: Ironclad.
+- **Night Vision**: Make 20 merges in the dark in one jar holding Lights Out. Title: Nocturnal.
+- **The Fool**: Merge 5 Wildcards in one jar holding Tarot Deck. Title: The Fool.
+- **Boiling Point**: Make 10 merges in the top half of the jar in one jar holding Pressure Cooker. Title: Hothead.
+- **Stone Cold**: Have 8 rocks in the jar at once holding Heart of Stone. Title: Stone Cold.
+- **Full Coven**: Clear a jar holding each Cursed charm (over all your runs). Opens Hex Eye (profile picture). Title: Coven.
+- **Ticket Collector**: Take every skip reward at least once (over all your runs). Title: Ticket Collector.
+- **Playing Hooky**: Skip 50 jars (over all your runs). Title: Hooky Player.
+- **Absent Without Leave**: Skip 250 jars (over all your runs). Title: Absentee.
+- **Express Lane**: Win a run having skipped 8 jars or more. Opens Skip Ticket (profile picture), Hall Pass. Title: Fast Tracker.
+- **No Show**: Win a run on Ripeness 4 or higher without playing a jar you could have skipped. Title: No Show.
+- **Spooked**: Drop 25 Ghost fruit (over all your runs). Title: Ghost Spotter.
+- **Haunted**: Drop 200 Ghost fruit (over all your runs). Opens Séance, Ghost Cherry (player). Title: Ghost Hunter.
+- **Poltergeist**: Drop 1,000 Ghost fruit (over all your runs). Title: Exorcist.
+- **Hot Air**: Drop 25 Balloon fruit (over all your runs). Title: Party Guest.
+- **Up, Up and Away**: Drop 200 Balloon fruit (over all your runs). Opens Party Popper. Title: Balloonist.
+- **Zeppelin**: Drop 1,000 Balloon fruit (over all your runs). Opens Balloon (profile picture). Title: Aeronaut.
+- **Fragile**: Drop 25 Glass fruit (over all your runs). Title: Window Shopper.
+- **Glass Act**: Drop 200 Glass fruit (over all your runs). Opens Kintsugi. Title: Glassblower.
+- **Hall of Mirrors**: Drop 1,000 Glass fruit (over all your runs). Opens Glass Fruit (profile picture). Title: Glazier.
+- **Past Its Best**: Drop 25 Overripe fruit (over all your runs). Title: Bargain Hunter.
+- **Fermenting**: Drop 200 Overripe fruit (over all your runs). Opens Compote. Title: Brewer.
+- **Compost Heap**: Drop 1,000 Overripe fruit (over all your runs). Opens Overripe (profile picture). Title: Vintner.
+- **Now You See Me**: Drop 25 Chameleon fruit (over all your runs). Title: Lizard Spotter.
+- **Shapeshifter**: Drop 200 Chameleon fruit (over all your runs). Opens Mimic. Title: Changeling.
+- **Master of Disguise**: Drop 1,000 Chameleon fruit (over all your runs). Opens Chameleon (profile picture). Title: Mimic.
+- **Prickly**: Drop 25 Thorny fruit (over all your runs). Title: Prickly.
+- **Thicket**: Drop 200 Thorny fruit (over all your runs). Opens Briar Patch. Title: Hedge Trimmer.
+- **Crown of Thorns**: Drop 1,000 Thorny fruit (over all your runs). Opens Bramble (profile picture). Title: Thornlord.
+- **Podcast**: Drop 25 Seedpod fruit (over all your runs). Title: Podcaster.
+- **Seed Bank**: Drop 200 Seedpod fruit (over all your runs). Opens Pea Shooter. Title: Seed Banker.
+- **Sower**: Drop 1,000 Seedpod fruit (over all your runs). Opens Seedpod (profile picture). Title: Sower of Seeds.
+- **Double Take**: Drop 25 Double Yolk fruit (over all your runs). Title: Yolk Folk.
+- **Scrambled**: Drop 200 Double Yolk fruit (over all your runs). Opens Triple Yolk. Title: Egghead.
+- **Clutch of Eggs**: Drop 1,000 Double Yolk fruit (over all your runs). Opens Double Yolk (profile picture). Title: Egg Whisperer.
+- **Mixed Bag**: Drop 3 different fruit variants in one jar. Opens Specimen Board. Title: Collector.
+- **Botanical Garden**: Drop 5 different fruit variants in one jar. Opens Mutagen. Title: Botanist.
+- **Full Catalogue**: Drop 8 different fruit variants in one jar. Opens Chimera. Title: Curator.
+- **Hybrid**: Win a run where at least 15% of the fruit you dropped were variants. Opens Hybrid Vigour IV. Title: Cross-Breeder.
+- **Hybrid Strain**: Win a run where at least 25% of the fruit you dropped were variants. Opens Terrarium Jar. Title: Breeder.
+- **Hybrid Swarm**: Win a run where at least 40% of the fruit you dropped were variants. Opens Mutant (fruit skin). Title: Geneticist.
+- **Full Bloom**: Hold Hybrid Vigour IV. Title: In Full Bloom.
+- **Pure Strain**: Clear a jar of 15 drops or more where 90% of the fruit you dropped were one variant. Opens Specimen Jar (jar skin). Title: Purist.
+- **Under Glass**: Win a run with the Terrarium Jar on Ripeness 4 or higher. Opens Rainforest Canopy (background). Title: Glasshouse Keeper.
+- **Glass Ghost**: Drop 6 Ghost and 6 Glass fruit in one jar. Opens Haunted Glasshouse. Title: Medium.
+- **Up and Away**: Drop 6 Balloon and 6 Seedpod fruit in one jar. Opens Puffball Vine. Title: Dandelion Puffer.
+- **Bad Eggs**: Drop 6 Overripe and 6 Double Yolk fruit in one jar. Opens Old Henhouse. Title: Henkeeper.
+- **Spiky Customer**: Drop 6 Chameleon and 6 Thorny fruit in one jar. Opens Lizard Thicket. Title: Herpetologist.
+- **Double Trouble**: Drop a double variant. Title: Hybridist.
+- **Strange Hybrids**: Drop 2 different double variants in one jar. Title: Splicer.
+- **Menagerie**: Drop all 4 double variants in one run. Title: Zookeeper.
+- **Spliced**: Drop 250 double variants (over all your runs). Opens The Splice. Title: Gene Splicer.
+- **Through the Looking Glass**: Drop 100 Wraithglass fruit (over all your runs). Opens Wraithglass (profile picture). Title: Glass Medium.
+- **Puff Piece**: Drop 100 Puffball fruit (over all your runs). Opens Puffball (profile picture). Title: Puffball.
+- **Rotten to the Core**: Drop 100 Rotten Egg fruit (over all your runs). Opens Rotten Egg (profile picture). Title: Bad Egg.
+- **Thorny Devil**: Drop 100 Bramble Lizard fruit (over all your runs). Opens Bramble Lizard (profile picture). Title: Lizard King.
+- **Costume Party**: Unlock 12 players (not counting this one). Opens The Watermelon (player). Title: Quick Change.
+- **Birds of a Feather**: Hold 5 Rainbow Lorikeets at once. Title: Rainbow.
+- **Birding**: Hold every kind of bird in one run: Magpie, Cockatoo, Lorikeet, Falcon, Currawong, Whipbird, Bell Miner and Early Bird. Opens Daybreak (background). Title: Twitcher.
+- **Headbanger**: Make 40 cockatoo bites in one run. Title: Headbanger.
+- **Terminal Velocity**: Make a falcon dive merge on 3 drops in a row. Title: 390 km/h.
+- **Encore Encore**: Make two Encore ×3 merges in a row. Title: Encore!.
+- **Ding Ding**: Ring 5 Peals in one jar. Opens Church Bells (sound set). Title: Ting!.
+- **Crack of Dawn**: Make 4 merges in one whipbird crack in the first 6 drops of a jar. Title: Whipcrack.
+- **Happiest Animal**: Make 10 merges in a row in the quokka's patch. Title: Smile!.
+- **Hoarder**: Have your magpie gild 30 fruit in one run. Opens Silverware (fruit skin). Title: Shiny!.
+- **Bird Bath Time**: Give your birds 15 baths in one jar. Title: Splish Splash.
+- **Wildlife Warrior**: Hold 5 Australian pets at once. Opens Gum Tree (jar skin). Title: Wildlife Warrior.
+- **Crikey!**: Win a run holding 5 Australian pets. Title: Crikey!.
