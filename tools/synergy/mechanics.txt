@@ -8,7 +8,7 @@
 . Windfall never gives a rock back.
 + blight: Every 3rd Cherry, Strawberry or Grape (one of the three) is a rock, for the whole boss jar.
 + sour: Most Orchard items send rocks when they work backwards. A full Orchard can make 1 drop in 3 a rock.
-+ stone: Every 5th drop is a rock, then every 3rd.
++ stone: Every 5th drop is a rock. In phase 2 every 4th, and each bursts into 3 small ones after 4 drops.
 + ct.stone: Every 5th drop is a rock, for one jar, and you are paid a crate for it.
 + ct.cblight: Blight for one jar, for 3 coins.
 + twins: Every merge that makes a size 3 or bigger drops an Evil Cherry.
@@ -887,7 +887,7 @@
 
 # ---- What each boss does in detail (blocks with only rule lines add to the boss, curse or item of that id) ----
 ## fog
-. Forecast, Magnifying Glass and Fortune Teller are hidden with Next. Root Cellar and Pick Your Own still work.
+: Forecast, Magnifying Glass and Fortune Teller are hidden with Next. Root Cellar and Pick Your Own still work.
 ## glut
 . He eats fruit of size 5 or smaller: rocks, gold and Boom fruit too.
 . He leaves Sticky, frozen and pinned fruit alone, and anything that landed in the last second.
@@ -905,7 +905,7 @@
 ## mirror
 . He only swaps pairs within 3 sizes of each other.
 . He never swaps an anchored, petrified or held fruit.
-. Slingshot throws are flipped as well.
+: Slingshot throws are flipped as well.
 ## hour
 . You can never have fewer than 8 drops in a jar.
 ## swarm
@@ -913,7 +913,8 @@
 . His target is 40% lower than other bosses'.
 ## rot
 . Rocks and frozen fruit never go mouldy.
-. A mouldy fruit counts in the jar but cannot merge. Caterpillars and moles go for mouldy fruit first.
+. A mouldy fruit counts in the jar but cannot merge.
+: Caterpillars and moles go for mouldy fruit first.
 . In phase 2 it spreads to the biggest fruit it can: size 6 or smaller, touching, anywhere in the pile.
 > Glowing | Where it lands, its light cures every mouldy fruit it touches.
 < Overripe | It goes mouldy the moment it rests on the floor.
@@ -930,7 +931,8 @@
 < Gold | Merging gold of your own takes Cherries and 777 out of his next spin. Gold he gave you is safe.
 < Wildcard | He calls it cheating: its merge makes him spin at once.
 ## twins
-. Evil Cherries are rocks: they count in the jar, can go over the line, and any rock item works on them.
+. Evil Cherries are rocks: they count in the jar and can go over the line.
+: Any rock item works on Evil Cherries.
 . In phase 2 the pair hangs on one stem and hooks onto the first fruit it touches. 3 pairs at most; while 3 hang, a merge drops 2 loose ones instead.
 . A merge touching either Evil Cherry snaps the stem. So does breaking one.
 > Candied | The heads fight over it, so its merge drops no Evil Cherry.
@@ -944,11 +946,11 @@
 < Gold | Each raid also strips the gold off one gold fruit.
 < Charged | Its charge goes into his jar, not your tools.
 ## ice
-. His freezing is real freezing: Ice Sculptor and Fondue both work on it.
+: His freezing is real freezing: Ice Sculptor and Fondue both work on it.
 . Thawing cures mould. A Cherry that thaws is gone, but not counted as destroyed.
 . The avalanche does not touch rocks. A fruit or a rock that hits a frostbitten fruit it cannot merge with shatters it.
 ## stone
-. Every rock item works on his rocks.
+: Every rock item works on his rocks.
 . In phase 2 every rock you drop has a fuse. Its 3 small rocks have none, and never go over the line as they land.
 > Charged | Its merge splits one rock touching it.
 < Gold | While a gold fruit is in the jar, his rocks come a drop sooner.
@@ -960,20 +962,21 @@
 ## storm
 . Rocks and Heavy fruit sink. Everything else floats.
 . A fruit in water already counts as touching something.
-. The whirlpool also cuts The Weaver's silk.
+: The whirlpool also cuts The Weaver's silk.
 . In phase 2 his bolt goes for the fruit highest in the pile.
 > Seedpod | Its merge soaks up a third of the water.
 < Charged | Its merge calls a bolt down: the fruit touching it can't merge for 2 drops.
 < Candied | After 3 seconds in the water it melts: it loses its bonus and the water rises.
 ## thief
-. The leftmost charm is off: its Mult, its effect and its pet. Move a cheap one there.
+. The leftmost charm is off: its Mult, its effect and its pet.
+: Move a cheap charm to the left end.
 ## tide
 . The gold line moves with the line.
 ## lid
 . The gold line moves with the line, so it is easier to reach.
 ## wilt
 . He goes for the biggest fruit from size 2 to size 10. Rocks and Cherries are safe.
-. Aphid Patrol, the ladybird's skill, cures Parched fruit.
+: Aphid Patrol, the ladybird's skill, cures Parched fruit.
 . In phase 2 every fruit of size 2 or bigger that the middle of the beam goes through is hit.
 > Balloon | A parasol while it floats: his next beam pops it and hits nothing else.
 < Glass | A lens: when he fires, the fruit touching it are Parched too.
@@ -991,22 +994,23 @@
 . A Wildcard merges with any Black fruit and takes it back.
 . In phase 2 only plain fruit turn Black. Special fruit are safe.
 . When the jar is done, the Black fruit left turn back into yours.
-. Safety Net and Phoenix do not stop his win.
+: Safety Net and Phoenix do not stop his win.
 ## paint
 . She paints the highest fruit of size 2 to 10, special fruit included. Never a Cherry, a rock, a Boom fruit or a petrified one.
 . The new fruit keeps the paint. A painted and a plain fruit merge as normal.
 . Red drips, blue makes waves and yellow has points, so you can tell them apart by shape.
 ## collect
-. Growing a fruit to the size counts as making it: Late Harvest, Ripener, Balloon Popper and Bloom Bomb all work.
+. Growing a fruit to the size counts as making it.
+: Late Harvest, Ripener, Balloon Popper and Bloom Bomb all grow one for him.
 . The target still has to be met too.
-. Bite Size and Snack Pack make him ask for one size smaller. So does Bug Spray, his counter.
+: Bite Size and Snack Pack make him ask for one size smaller. So does Bug Spray, his counter.
 . In phase 2 the web and the gold spider show the half he wants it made in.
 > Chameleon | A merge one size too small still counts.
 < Wildcard | He sees through it, so what it makes does not count.
 ## kraken
 . It cycles every 0.2 seconds: same size, one bigger, same, one smaller.
 . Rocks never shift. The turn waits for your next fruit.
-. Rewind takes the drop back and gives him his turn back.
+: Rewind takes the drop back and gives him his turn back.
 ## beat
 . Every merge that follows counts with your last tap, tools and pets included.
 . The first 4 beats of the jar are free.
@@ -1022,16 +1026,19 @@
 ## bleak
 . Seeds score at your lowest level, so an even garden loses nothing. Charms that count seeds still see your real levels.
 . He never takes the face of a gold fruit, a special fruit, a rock, a Watermelon, a petrified fruit or your last drop.
-. Shake, Tilt and Whirl still loosen the pile.
+: Shake, Tilt and Whirl still loosen the pile.
 . His target is 40% lower than other bosses'.
 ## audit
 . He cuts only the Mult from your charms, tools and editions.
-. Gold, pollen, Double Down, clean cuts and everything that "scores twice" come after him.
+. Gold, pollen and everything that "scores twice" come after him.
+: Double Down and clean cuts come after him too.
 . Points are never cut.
 . His target is 55% lower than other bosses'.
 ## web
 . Her target is 10% lower than other bosses'.
-. Cut by: a Thorny fruit landing on it, a Slingshot Spike, a Boom blast in reach, Shake, Whirl, or The Storm's whirlpool.
+: Her silk is also cut by a Slingshot Spike, Shake, Whirl and The Storm's whirlpool.
+> Thorny | It cuts her silk where it lands.
+> Boom | A blast in reach cuts her silk.
 . A Heavy fruit counts 8 times its size on the strand. Rocks count too. A floating Balloon counts nothing.
 . Ghosts sink straight through. Rocks, petrified fruit and floating Balloons are never wrapped.
 ## vise
@@ -1040,9 +1047,10 @@
 . It copies the sizes of your last drops. Your special fruit are plain ones for it, but a rock stays a rock.
 . It uses your charms and your pets. It has no tools, and its pile never goes over the line.
 ## whale
-. Clouds count as rocks. They never go over the line with Gargoyle, and Boom fruit pop them.
+. Clouds count as rocks, and Boom fruit pop them.
+: Clouds never go over the line with Gargoyle.
 . A burst Cloud counts as destroyed.
-. Shatter turns a Cloud into a fruit of its size. The Quarry Jar does not break Clouds.
+: Shatter turns a Cloud into a fruit of its size. The Quarry Jar does not break Clouds.
 . No Cloud comes on your last 2 drops.
 > Thorny | It pops a Cloud of size 3 and takes a size off a bigger one. No merge is lost.
 < Charged | Its merge is lightning, and every Cloud swells a size.
@@ -1060,7 +1068,7 @@
 . A Sticky fruit only comes free by turning to stone.
 . When she holds nothing she loses 5% a drop. Held fruit never count over the line.
 . She starts with 2 roots and grows one for every fifth of the target you score, up to 4.
-. Safety Net and Phoenix do not stop her.
+: Safety Net and Phoenix do not stop her.
 ## vamp
 . It runs from your first drop, by the second. Your score never goes below 0.
 . The Leech's target is 30% lower than other bosses'.
@@ -1071,15 +1079,18 @@
 < Mouldy | The slime crawls to it and grows for 3 drops.
 < Overripe | It never grows while the slime is on it.
 ## moo
-. He never takes rocks, free extra fruit, or a fruit the Passerby carries.
-. Fruit he takes do not count as destroyed, and Rewind cannot bring them back.
+. He never takes rocks or free extra fruit.
+: He never takes a fruit the Passerby carries.
+. Fruit he takes do not count as destroyed.
+: Rewind cannot bring back what he takes.
 . Merge it, or drop from below his catch, and it is safe.
 . He takes a Boom fruit like any other.
 < Gold | He always takes it.
 < Chameleon | In phase 2, losing it costs what its Chameleon merge would have scored.
 ## melon
 . Her Watermelon is the biggest fruit in the jar, so Chameleons score as Watermelons.
-. The rock is size 7, and rock items work on it.
+. The rock is size 7.
+: Rock items work on her rock.
 . Her target is 10% higher than other bosses'.
 ## queen
 . She brings two regular bosses, never a pair that would be unfair together.
@@ -1088,7 +1099,7 @@
 . A merge touching toads stuns them.
 . He cannot shrink rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost or a floating Balloon.
 . A fruit the toxin finishes off does not count as destroyed.
-. Safety Net and Phoenix do not stop him.
+: Safety Net and Phoenix do not stop him.
 ## reaper
 . He never marks a size 1 or 2, a Watermelon, a rock, a Ghost, or a mouldy, frozen, stuck or anchored fruit.
 . Any merge of the marked fruit saves it, a pet's or a tool's too. If it is destroyed, the mark goes with it.

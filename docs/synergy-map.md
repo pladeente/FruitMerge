@@ -4394,7 +4394,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 ### Bosses
 
 **Anansi** (Depth 2 and later): The jar only clears once you have also made a Pear (7). Phase 2: If you have not made it yet, it must now be a Pineapple (8), made in the half of the jar he points at. He switches sides every 4 drops.
-- Rule: Growing a fruit to the size counts as making it: Late Harvest, Ripener, Balloon Popper and Bloom Bomb all work.
+- Rule: Growing a fruit to the size counts as making it.
+- Rule: Late Harvest, Ripener, Balloon Popper and Bloom Bomb all grow one for him.
 - Rule: The target still has to be met too.
 - Rule: Bite Size and Snack Pack make him ask for one size smaller. So does Bug Spray, his counter.
 - Rule: In phase 2 the web and the gold spider show the half he wants it made in.
@@ -4542,8 +4543,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Black holes (uses it): It pulls every fruit of its size out of her roots.
 
 **Mooleywonk** (Depth 4 and later): He takes 1 in 6 fruit as they fall. Drop another while he drags one out and it is 1 in 3, or 1 in 2 while he drags two. Every 6 drops he swims across the jar and takes every fruit you drop. Phase 2: He takes 1 in 3, then 1 in 2, then 2 in 3, and each one costs you the points a merge of it would score. He swims across every 4 drops.
-- Rule: He never takes rocks, free extra fruit, or a fruit the Passerby carries.
-- Rule: Fruit he takes do not count as destroyed, and Rewind cannot bring them back.
+- Rule: He never takes rocks or free extra fruit.
+- Rule: He never takes a fruit the Passerby carries.
+- Rule: Fruit he takes do not count as destroyed.
+- Rule: Rewind cannot bring back what he takes.
 - Rule: Merge it, or drop from below his catch, and it is safe.
 - Rule: He takes a Boom fruit like any other.
 - Rule: Feeds the boss, Gold fruit: He always takes it.
@@ -4624,7 +4627,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **The Auditor** (Depth 1 to 4): Mult above ×6 counts only half. Phase 2: Mult above ×4 counts only a quarter.
 - Rule: He cuts only the Mult from your charms, tools and editions.
-- Rule: Gold, pollen, Double Down, clean cuts and everything that "scores twice" come after him.
+- Rule: Gold, pollen and everything that "scores twice" come after him.
+- Rule: Double Down and clean cuts come after him too.
 - Rule: Points are never cut.
 - Rule: His target is 55% lower than other bosses'.
 - Honey Pot: He cuts Mult, not points.
@@ -4912,7 +4916,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **The Melon Queen** (Final boss): A Watermelon (11) drops into your jar and stays. It never counts as over the line. Phase 2: A big rock drops into the lowest gap as well. It never counts as over the line either.
 - Rule: Her Watermelon is the biggest fruit in the jar, so Chameleons score as Watermelons.
-- Rule: The rock is size 7, and rock items work on it.
+- Rule: The rock is size 7.
+- Rule: Rock items work on her rock.
 - Rule: Her target is 10% higher than other bosses'.
 - Gargoyle: The rock she drops in phase 2 is +0.5 Mult.
 - Heart of Stone: The rock she drops in phase 2 is at least ×1.2.
@@ -5076,7 +5081,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Golden Hour: Gold in the jar brings his rocks a drop sooner.
 - Against Golden Apple Tree: Gold in the jar brings his rocks a drop sooner.
 - Against Midas: Gold in the jar brings his rocks a drop sooner.
-- Rocks (makes it): Every 5th drop is a rock, then every 3rd.
+- Rocks (makes it): Every 5th drop is a rock. In phase 2 every 4th, and each bursts into 3 small ones after 4 drops.
 - A tidy jar (works against it): A rock every 5th drop.
 
 **The Reaper** (Final boss): Half the drops. Merges that make a size 4 fruit or bigger give 1 drop back. Phase 2: Only a size 6 fruit or bigger gives a drop back. Phase 3: He marks one of your fruit. Merge it within 3 drops or he takes 2 drops.
@@ -5114,7 +5119,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **The Rot** (Depth 2 and later): Fruit of size 6 or smaller that rest on the floor for 12 seconds go mouldy and stop merging. Phase 2: One fruit goes mouldy at once. Every 3 drops each mouldy fruit passes it to a fruit of size 6 or smaller touching it.
 - Rule: Rocks and frozen fruit never go mouldy.
-- Rule: A mouldy fruit counts in the jar but cannot merge. Caterpillars and moles go for mouldy fruit first.
+- Rule: A mouldy fruit counts in the jar but cannot merge.
+- Rule: Caterpillars and moles go for mouldy fruit first.
 - Rule: In phase 2 it spreads to the biggest fruit it can: size 6 or smaller, touching, anywhere in the pile.
 - Rule: Helps you, Glowing fruit: Where it lands, its light cures every mouldy fruit it touches.
 - Rule: Feeds the boss, Overripe fruit: It goes mouldy the moment it rests on the floor.
@@ -5142,7 +5148,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pet meals (uses it): They eat fruit off the floor before it goes mouldy.
 
 **The Sky Whale** (Depth 3 and later): Every 4 drops it blows a Cloud into the jar. A Cloud swells a size every 2 drops, up to size 6. If a merge's new fruit touches a Cloud, the Cloud bursts and that merge scores nothing. Phase 2: A Cloud every 3 drops, and every 6 drops it sings: every Cloud swells another size, up to size 7.
-- Rule: Clouds count as rocks. They never go over the line with Gargoyle, and Boom fruit pop them.
+- Rule: Clouds count as rocks, and Boom fruit pop them.
+- Rule: Clouds never go over the line with Gargoyle.
 - Rule: A burst Cloud counts as destroyed.
 - Rule: Shatter turns a Cloud into a fruit of its size. The Quarry Jar does not break Clouds.
 - Rule: No Cloud comes on your last 2 drops.
@@ -5277,7 +5284,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Coins you keep (works against it): Takes a coin every 4 drops, then every 2.
 
 **The Thief** (Depth 4 and later): Your leftmost charm does nothing. Phase 2: Your leftmost 2 charms do nothing.
-- Rule: The leftmost charm is off: its Mult, its effect and its pet. Move a cheap one there.
+- Rule: The leftmost charm is off: its Mult, its effect and its pet.
+- Rule: Move a cheap charm to the left end.
 - Juicer: A cheap charm to put on the left for him to take.
 - Charm Pouch: One more slot is room for a charm you do not mind losing.
 - Blue Ribbon: It still counts the charms he switched off.
@@ -5296,7 +5304,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pile height (makes it): The line swings, and the gold line swings with it.
 
 **The Twins** (Depth 2 and later): Every merge that makes a size 3 fruit or bigger drops an Evil Cherry into the jar: a rock the size of a Cherry that never merges. Phase 2: It drops 2 on one stem. They hook onto a fruit, and it can't merge until a merge touches them.
-- Rule: Evil Cherries are rocks: they count in the jar, can go over the line, and any rock item works on them.
+- Rule: Evil Cherries are rocks: they count in the jar and can go over the line.
+- Rule: Any rock item works on Evil Cherries.
 - Rule: In phase 2 the pair hangs on one stem and hooks onto the first fruit it touches. 3 pairs at most; while 3 hang, a merge drops 2 loose ones instead.
 - Rule: A merge touching either Evil Cherry snaps the stem. So does breaking one.
 - Rule: Helps you, Candied fruit: The heads fight over it, so its merge drops no Evil Cherry.
@@ -5345,7 +5354,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **The Weaver** (Depth 1 to 4): After 4 drops with no silk in the jar, she spins a strand across it. Fruit that land on it are Wrapped: they can't merge until it snaps. It snaps when the sizes it holds add up to 10, or after 6 drops. Phase 2: She spins 2 strands at a time, and every drop she reels them up 4% of the jar.
 - Rule: Her target is 10% lower than other bosses'.
-- Rule: Cut by: a Thorny fruit landing on it, a Slingshot Spike, a Boom blast in reach, Shake, Whirl, or The Storm's whirlpool.
+- Rule: Her silk is also cut by a Slingshot Spike, Shake, Whirl and The Storm's whirlpool.
+- Rule: Helps you, Thorny fruit: It cuts her silk where it lands.
+- Rule: Helps you, Boom fruit: A blast in reach cuts her silk.
 - Rule: A Heavy fruit counts 8 times its size on the strand. Rocks count too. A floating Balloon counts nothing.
 - Rule: Ghosts sink straight through. Rocks, petrified fruit and floating Balloons are never wrapped.
 - Lead Weight: A weighted fruit counts 8 times on the silk, so the strand snaps.
@@ -7172,7 +7183,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Windfall never gives a rock back.
 - Makes it, Blight: Every 3rd Cherry, Strawberry or Grape (one of the three) is a rock, for the whole boss jar.
 - Makes it, Sour Graft: Most Orchard items send rocks when they work backwards. A full Orchard can make 1 drop in 3 a rock.
-- Makes it, The Quarry: Every 5th drop is a rock, then every 3rd.
+- Makes it, The Quarry: Every 5th drop is a rock. In phase 2 every 4th, and each bursts into 3 small ones after 4 drops.
 - Makes it, Rubble: Every 5th drop is a rock, for one jar, and you are paid a crate for it.
 - Makes it, Blight contract: Blight for one jar, for 3 coins.
 - Makes it, The Twins: Every merge that makes a size 3 or bigger drops an Evil Cherry.
