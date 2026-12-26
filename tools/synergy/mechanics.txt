@@ -641,7 +641,8 @@
 ## t.shop | The shop and rarity | Money and the shop | coupon
 ~ Opens after every jar: charms, Orchard items, tools, seeds, upgrades, a crate and sometimes a bag item.
 . 5 charms, 1 Orchard item, 2 tools, 2 upgrades, 2 seeds and 1 crate.
-. Charm slots roll Common 70%, Uncommon 28.5%, Rare 1.5%, with at most one Rare a visit.
+. Charm slots roll Common 70%, Uncommon 28.5%, Rare 1.5%. The Orchard slot rolls 55%, 42.5% and 2.5%.
+. At most one Rare a visit, charm or Orchard item, rerolls included.
 . A Cursed charm turns up in about 1 shop in 150. Legendary charms never do.
 . Rerolls start at 2 coins and cost 1 more each time in the same shop.
 . Things sell for half their price. Haggler makes it full. Cursed charms sell for nothing.
@@ -649,7 +650,11 @@
 + trade coupon sale dice haggle lchange scalp packet shelf seedbag cata taste mintc lay well clear iou void pick rst key
 + jar.market: 2 more charms on the shelf, and rerolls cost 1 coin.
 * spender gobble ribbon crew orch
-* taste: From 1.5% to 2.1% for a Rare after 6 shops.
+* taste: Buy it twice and a Rare charm goes from 1.5% to 2.7% a slot, an Uncommon from 28.5% to 42.3%.
+. Most upgrades have a limit. One you can buy again costs 2 coins more each time.
+. An Uncommon upgrade turns up 0.4 times as often as a Common one, a Rare one 0.12 times.
+. A starting jar makes its own kind of item 1.5 times as likely.
+. A Legendary sells for its full price.
 - wallet cint
 - jar.bare: No charms in the shop at all.
 - jar.hard: Everything costs double.
@@ -678,7 +683,8 @@
 . A crate offers it when you hold every part. Superglue does it at any time.
 . A fusion keeps what its parts have grown. It keeps the better edition too.
 . Five fusions have two forms, and you pick one when you make it.
-. Holding one half makes the other turn up more often.
+. Holding one half makes the other turn up more often, a little more with each shop: up to 2 times for a charm, 5 times for an Orchard item.
+. A charm fused with a tool becomes a tool, so it frees the charm slot.
 . A Fusion II is made from two Fusion Is, and does everything both did.
 . Once fused, the parts are not offered again unless another fusion needs one.
 + glue yin tang tk.boss jar.graft
@@ -768,7 +774,8 @@
 = flag: No curses at all.
 ## t.pact | Contracts | The run | sign
 ~ A handicap you can sign for one jar, for pay.
-. From depth 2, every jar without a boss offers one. Signing is always up to you.
+. From depth 2, every jar without a boss offers one, and each kind is equally likely. Signing is always up to you.
+. Ones that copy a boss's rule only come once that boss can.
 . Coins, a seed level or a crate if you clear the jar.
 . Many of them hand you something a build wants: rocks, Sticky fruit, mould, Cherries, ice.
 + ct.short ct.high ct.lock ct.fog ct.mirror ct.clock ct.thin ct.lid ct.sticky ct.prune ct.stone ct.cblight ct.covg ct.cworms ct.cfrost ct.cbramble
@@ -986,6 +993,7 @@
 . Points are never cut.
 . His target is 55% lower than other bosses'.
 ## web
+. Her target is 10% lower than other bosses'.
 . Cut by: a Thorny fruit landing on it, a Slingshot Spike, a Boom blast in reach, Shake, Whirl, or The Storm's whirlpool.
 . A Heavy fruit counts 8 times its size on the strand. Rocks count too. A floating Balloon counts nothing.
 . Ghosts sink straight through. Rocks, petrified fruit and floating Balloons are never wrapped.
@@ -1089,3 +1097,72 @@
 * t.many: More merges, more uses.
 - hour: Fewer drops, fewer merges to charge them.
 - reaper: Half the drops, so fewer merges to charge them.
+## taste
+. You can buy it twice: 8 coins, then 10.
+. Charms in the shop, for each slot. None: 70% Common, 28.5% Uncommon, 1.5% Rare. One: 62.5%, 35.4%, 2.1%. Two: 55%, 42.3%, 2.7%.
+. Orchard items in the shop. None: 55% Common, 42.5% Uncommon, 2.5% Rare. One: 47.5%, 49%, 3.5%. Two: 40%, 55.5%, 4.5%.
+. Orchard items in crates. None: 4% Rare. One: 7%. Two: 10%.
+. A shelf of 5 charms shows a Rare in about 7% of shops with none, 10% with one and 13% with two, before any reroll.
+. The odds climb over the next 6 shops, so buy it early. Two climb twice as fast as one.
+. Rerolls and Voided Voucher use the better odds too.
+. It does nothing for charms in crates, tools, upgrades or bag items, or for Legendary and Cursed charms.
+. A shop shows at most one Rare, however good the odds. A Rare charm on the shelf means no Rare Orchard item that visit.
+## thick
+. Not offered on Ripeness 8, or while you hold White Flag.
+## bribe
+. Not offered when the next boss is the final one.
+## bowls
+. Only offered while you have a pet that eats.
+## scrub
+. Not offered in the shop right after a boss.
+## clean
+. Not offered in the shop right after a boss.
+## scoop
+. Not offered in the shop right after a boss.
+## t.stack | Stacking | Growing your build | juicer
+~ Items you can have more than once.
+. Nine charms stack: Juicer, Honey Pot, Scratch Card, Piggy Bank, Big Basket, Wallflower, Floor Show and Tip Jar up to 3, Rainbow Lorikeet up to 5.
+. Copies share one slot, so you can buy one with a full row. Each copy pays in full.
+. The shop and crates keep offering it until you have them all.
+. You sell one copy at a time. The stack keeps the best edition of its copies.
+. Fuse a stack and every copy goes in. You can keep adding copies to the fusion until it has them all, with no slot needed.
+. If another fusion still needs that charm, the spare copies stay out in their own slot.
+. A stackable charm can always be sold, on Ripeness 4 and up too.
+. Hybrid Vigour has 4 levels and Toolshed has 3. The next level takes the place of the last one, in the same slot.
+. With Toolshed you can hold 2, then 3, then 4 of the same tool. Never two Slingshots or two Stopwatches.
+. Many upgrades can be bought again, for 2 coins more each time. Their pages say how often.
++ juicer honey scratch piggy bag lori wall fshow tjar hvig hvig2 hvig3 hvig4 tsh tsh2 tsh3
+* pack: Every Lorikeet counts as a pet.
+* alpha: Every Lorikeet counts as a pet.
+* circus: Counts its Lorikeets, 5 in all.
+* smoothie: Holds every copy of its stackable half.
+* goose: Holds every copy of its stackable half.
+* mint: Holds every copy of its stackable half.
+* slotm: Holds every copy of its stackable half.
+* picnic: Holds every copy of its stackable half.
+* ivy: Holds every copy of its stackable half.
+* amph: Holds every copy of its stackable half.
+* hfund: Holds every copy of its stackable half.
+* sauce: No limit on how many you buy.
+* fert: No limit on how many you buy.
+* trellis: No limit on how many you buy.
+* can: No limit on how many you buy.
+## t.slots | Slots | Growing your build | pouch
+~ How much you can hold, and what makes room.
+. Charms: 5 slots, never fewer than 2.
+. Orchard: 2 slots.
+. Tools: 2 slots, never more than 4.
+. Bag: 3 items.
+. Stowaway, Phoenix and Passerby bring their own charm slot. Stowaway brings an Orchard slot too.
+. Copies of a stackable charm share one slot, and fusing two items frees one.
+. Row full? Sell something first, or fuse two things you hold.
++ pouch bed shed belt tote stow phoenix passer
++ jar.kit: A third tool slot, for a charm slot.
++ jar.green: 2 more Orchard slots, for a charm slot.
++ jar.hour: 1 more Orchard slot.
++ jar.graft: Your first charm fusion takes no charm slot.
+* t.stack: More of an item with no more room.
+* t.fuse: Every fusion frees a slot.
+- jar.hard: 3 charm slots and 1 Orchard slot.
+- jar.kennel: 1 charm slot fewer.
+- jar.rand: 1 charm slot fewer.

@@ -1356,3 +1356,6 @@ who.scalper trade: Selling gives a free reroll, and he keeps what you sold.
 who.scalper lchange: Sell for 2 more coins now, buy back later.
 who.scalper void: He never sells a voided item.
 bribe x queen: It never swaps a final boss.
+shelf taste: One more charm rolled at its better odds.
+dice taste: A free reroll in every shop, at its better odds.
+trade taste: Every charm you sell gives a free reroll at its better odds.

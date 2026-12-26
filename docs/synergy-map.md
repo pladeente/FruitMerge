@@ -1052,10 +1052,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Alpha** (Fusion I, 12 coins. Made by fusing Pack Leader and Pet Collar): Starts at ×1 Mult, +0.35 for every pet you hold. Your pets gain levels three times as fast. Once a drop, when a pet eats, pollinates or steals, the next pet you hold comes too. Opened by Top of the Food Chain.
 - Pets (uses it)
+- Stacking (uses it): Every Lorikeet counts as a pet.
 
 **Amphitheatre** (Fusion I, 12 coins. Made by fusing Centre Stage and Floor Show): Merges in the middle third of the jar get ×2.5 Mult. Merges touching the floor score +25 points. A merge in the middle third that touches the floor gets a standing ovation: it scores twice.
 - Scoring a merge again (makes it)
 - The bottom of the jar (uses it)
+- Stacking (uses it): Holds every copy of its stackable half.
 
 **Ashes** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every fruit that is destroyed (removed without merging) scores 15 points. Opened by Scorched Earth.
 - Cherry Bomb: Every fruit it destroys is 15 points.
@@ -1140,7 +1142,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Boom fruit (uses it)
 - Big fruit (uses it)
 
-**Big Basket** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +3 drops in every jar.
+**Big Basket** (Common, 5 coins, stacks to 3. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +3 drops in every jar.
 - Snowball: 3 more drops makes it easier to have 5 left.
 - Ripening: A longer jar, so fruit gain more points.
 - Overtime: More drops to have left over, and more coins for them.
@@ -1150,6 +1152,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Lots of merges (makes it)
 - Leaving fruit alone (makes it)
 - Drops (makes it)
+- Stacking (makes it)
 
 **Big Break** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): The first merge of each jar that makes a size 7 fruit or bigger gets ×3 Mult.
 - Ripen: Line up the first size 7 merge of the jar for ×3.
@@ -1392,6 +1395,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Wildcards (uses it)
 - Pets (makes it)
 - Birds (makes it)
+- Stacking (uses it): Counts its Lorikeets, 5 in all.
 
 **Citrus Blast** (Fusion I, 12 coins. Made by fusing Zest Bomb and Citrus Squeeze): Boom fruit only hit Citrus, up to 3 anywhere in the blast. Every Citrus destroyed counts as a merge and gives +0.4 Mult for the rest of the jar and every tool +1 charge. Citrus merges give every tool +1 charge.
 - Boom fruit (uses it)
@@ -1441,6 +1445,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pile height (uses it)
 - Pile height (keeps you safe): Fruit touching a wall never count.
 - The walls (uses it)
+- Stacking (uses it): Holds every copy of its stackable half.
 
 **Close Enough** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): A fruit you drop can merge with a fruit one size bigger or smaller on its first touch, making one size above the bigger one.
 - Rewind: Take back a fruit that rolled the wrong way before it merged.
@@ -1757,7 +1762,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Combos (makes it)
 - Birds (uses it)
 
-**Floor Show** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Merges touching the floor score +15 points.
+**Floor Show** (Common, 4 coins, stacks to 3. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Merges touching the floor score +15 points.
 - Lead Weight: Gets a fruit down to the floor for 15 more points.
 - Long Arm: Reach past the pile to the floor.
 - Haunted Orchard: A Ghost with no twin goes all the way to the floor.
@@ -1765,6 +1770,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Storm: Few fruit touch the floor.
 - Ghosts (uses it): They sink to the floor.
 - The bottom of the jar (uses it)
+- Stacking (makes it)
 
 **Flying Fox** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A pet. Every 6 drops a flying fox licks your next fruit: it drops Sticky. Sticky merges get ×2 Mult.
 - Sweet Tooth: The fox's Sticky merges are ×2 and 20 points more.
@@ -1930,6 +1936,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Golden Goose** (Fusion I, 12 coins. Made by fusing Piggy Bank and Savings Account): +4 coins every time you clear a jar. Interest can pay up to 10 coins per jar. Every 10th fruit is a golden egg: when it merges it pays half the new fruit's size in coins, rounded up.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it): Every 10th fruit is a golden egg.
 - Coins you keep (makes it)
+- Stacking (uses it): Holds every copy of its stackable half.
 
 **Golden Rain** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Active (tap it in a jar, then Use; 10 charge, 1 per merge): every fruit in the jar turns gold. Each scores ×3 and pays 4 coins when it merges.
 - Golden Hand: With Golden Rain, everything is gold and Golden Hand's coins feed its own Mult.
@@ -2056,6 +2063,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Lots of merges (uses it)
 - Coins you keep (makes it)
 - Coins you keep (uses it)
+- Stacking (uses it): Holds every copy of its stackable half.
 
 **Hedgehog** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every 7 drops a hedgehog climbs the pile and eats the highest fruit (size 6 or less) for 40 points. It also comes when the pile reaches the gold line, at most once every 3 drops.
 - High Wire: It eats the top fruit, so it keeps a tall pile safe.
@@ -2125,12 +2133,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - A tidy jar (works against it)
 - Leaving fruit alone (uses it)
 
-**Honey Pot** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every merge scores +8 points.
+**Honey Pot** (Common, 5 coins, stacks to 3. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every merge scores +8 points.
 - The Auditor: He cuts Mult, not points.
 - Early Bird: 8 points before the ×2.
 - Blender Jar: Points count as much as Mult here.
 - Points and Mult (makes it)
 - Growing all run (uses it)
+- Stacking (makes it)
 
 **Honeycomb** (Fusion I, 12 coins. Made by fusing Pollen Count and Cross-Pollination): +0.6 Mult for every pollinated fruit in the jar. The first 2 pollinated merges of each jar give the seed of the size they make +1 level. A pollinated merge leaves the new fruit pollinated (once).
 - Pollinated fruit (uses it): +0.6 Mult each, and a pollinated merge stays pollinated once.
@@ -2164,17 +2173,21 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Hybrid Vigour II: The next level: up to 55%.
 - Terrarium Jar: Not needed: this jar already allows 95%.
 - Fruit variants (uses it)
+- Stacking (makes it)
 
 **Hybrid Vigour II** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Takes the place of Hybrid Vigour. Each fruit variant can be up to 55% of your drops. Only turns up with Hybrid Vigour.
 - Hybrid Vigour: The next level: up to 55%.
 - Hybrid Vigour III: The next level: up to 70%.
+- Stacking (makes it)
 
 **Hybrid Vigour III** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): Takes the place of Hybrid Vigour II. Each fruit variant can be up to 70% of your drops. Only turns up with Hybrid Vigour II.
 - Hybrid Vigour II: The next level: up to 70%.
 - Hybrid Vigour IV: The next level: up to 90%.
+- Stacking (makes it)
 
 **Hybrid Vigour IV** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Takes the place of Hybrid Vigour III. Each fruit variant can be up to 90% of your drops. Only turns up with Hybrid Vigour III. Opened by Hybrid.
 - Hybrid Vigour III: The next level: up to 90%.
+- Stacking (makes it)
 
 **Ice Sculptor** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A fruit that has been frozen gets ×2 Mult on its next merge. Opened by Thaw.
 - Frost Pocket: A frozen fruit every 10th drop, each ×2 once.
@@ -2217,13 +2230,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Using tools (makes it)
 - Using tools (uses it)
 
-**Juicer** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +1 Mult.
+**Juicer** (Common, 5 coins, stacks to 3. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +1 Mult.
 - Early Bird: Doubles your starting Mult, and the first 6 drops double it again.
 - High Wire: Its +1 is there before the ×3, so it is really worth +3.
 - The Thief: A cheap charm to put on the left for him to take.
 - Juice Box: A Juiced Juicer is +2.5 Mult.
 - Points and Mult (makes it)
 - Growing all run (uses it)
+- Stacking (makes it)
 
 **Jump Start** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): The first merge of each jar gives every tool +2 charge.
 - Pressure Cooker: The same first merge scores ×3 and gives every tool 2 charge.
@@ -2507,6 +2521,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Kennel Jar: You start with a pet.
 - Pets (uses it)
 - Birds (uses it)
+- Stacking (uses it): Every Lorikeet counts as a pet.
 
 **Party Popper** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): When a Balloon pops, every fruit touching it grows one size. Only turns up with Balloon Vine or Dandelion Field or Mutagen. Opened by Up, Up and Away.
 - Balloon Vine: Every Balloon ends in a pop, and the fruit around it grow.
@@ -2524,6 +2539,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Drops (makes it)
 - The Passerby (uses it)
 - Charms with a Use button (makes it)
+- Slots (makes it)
 
 **Pay Dirt** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): The first gold merge of each jar pays 3 more coins.
 - Midas: Makes sure there is a gold merge every jar, for 3 more coins.
@@ -2606,6 +2622,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Destroyed fruit (makes it)
 - Pile height (keeps you safe)
 - Growing all run (uses it)
+- Slots (makes it)
 
 **Photo Finish** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): ×2.5 Mult for your last 5 drops of each jar.
 - Swap: Save the fruit with a match for your last 5 drops.
@@ -2627,12 +2644,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Lots of merges (uses it)
 - Small fruit (uses it)
 - The bottom of the jar (uses it)
+- Stacking (uses it): Holds every copy of its stackable half.
 
-**Piggy Bank** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +3 coins every time you clear a jar.
+**Piggy Bank** (Common, 4 coins, stacks to 3. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +3 coins every time you clear a jar.
 - Fat Wallet: Coins every jar, and each is Mult.
 - Ripeness 2: Makes up for the coin each jar loses.
 - Coins you keep (makes it)
 - Skipping jars (works against it)
+- Stacking (makes it)
 
 **Pinball** (Rare, 9 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): A thrown fruit gets ×1.25 Mult for every wall bounce (up to 4) if it merges before it comes to rest. Only turns up with Slingshot.
 - Slingshot: ×1.25 for every bounce before the merge.
@@ -2716,7 +2735,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Lots of merges (uses it)
 - "1 in" chances (uses it)
 
-**Rainbow Lorikeet** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): A pet. You can hold up to 5. +1 Mult for each. Every 7 drops each lorikeet turns a fruit of size 3 or less into a Wildcard.
+**Rainbow Lorikeet** (Common, 4 coins, stacks to 5. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): A pet. You can hold up to 5. +1 Mult for each. Every 7 drops each lorikeet turns a fruit of size 3 or less into a Wildcard.
 - Pack Leader: Up to 5 pets on their own.
 - Pet Collar: Five birds, all learning twice as fast.
 - Bottlebrush: They come 1 drop sooner, so there are more Wildcards.
@@ -2725,6 +2744,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Small fruit (uses it)
 - Pets (makes it)
 - Birds (makes it)
+- Stacking (makes it)
 
 **Rapid Fire** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Drop 3 fruit within 2 seconds: +0.3 Mult for the rest of the jar.
 - Blender: Gets the small fruit from fast drops back out of the way.
@@ -2797,10 +2817,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Double Up: More coins held, more interest.
 - Coins you keep (makes it)
 
-**Scratch Card** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): 1 in 6 merges pays 1 coin.
+**Scratch Card** (Common, 4 coins, stacks to 3. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): 1 in 6 merges pays 1 coin.
 - Horseshoe: A coin twice as often.
 - Coins you keep (makes it)
 - "1 in" chances (makes it)
+- Stacking (makes it)
 
 **Seed Bank** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Seed prices stop rising once a seed reaches level 3.
 - Harvest Moon: Level 3 seeds stay cheap.
@@ -2865,6 +2886,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Lots of merges (uses it)
 - Coins you keep (makes it)
 - "1 in" chances (uses it)
+- Stacking (uses it): Holds every copy of its stackable half.
 
 **Slow Cook** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.5 Mult for every second you waited before your last drop (up to +2).
 - Against Stopwatch: One wants speed, the other wants you to wait.
@@ -2893,6 +2915,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Smoothie** (Fusion I, 12 coins. Made by fusing Juicer and Honey Pot): +1.5 Mult. Every merge scores +12 points. Each merge blends in the smallest fruit touching it, if it is size 3 or less: it adds twice its points and counts as destroyed.
 - Destroyed fruit (makes it)
+- Stacking (uses it): Holds every copy of its stackable half.
 
 **Snack Pack** (Fusion I, 12 coins. Made by fusing Bite Size and Hoarder): Fruit you drop are never bigger than size 3. +0.25 Mult for every fruit in the jar. Every merge scores +6 points. Every 8th drop, every Cherry in the jar is eaten for 20 points each. Opened by Small Wonders.
 - The Swarm: The jar fills with small fruit, and each is Mult.
@@ -2967,6 +2990,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Ambrosia: A second ×1.5 if it sits at the right end.
 - Points and Mult (uses it): Your rightmost charm counts twice.
 - Scoring a merge again (makes it)
+- Slots (makes it)
 
 **Supercell** (Fusion II, 15 coins. Made by fusing Wildfire and Grand Finale): Does everything Wildfire and Grand Finale do. Also, a combo never ends while a fruit is burning, and the combo is scored again at full points, not half.
 - Combos (makes it)
@@ -3047,6 +3071,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it): Stamps the smallest fruit next to a big merge into a coin fruit.
 - Coins you keep (makes it)
 - "1 in" chances (uses it)
+- Stacking (uses it): Holds every copy of its stackable half.
 
 **The Splice** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Every fruit variant comes as a double: a Ghost or Glass as a Wraithglass, a Balloon or Seedpod as a Puffball, Overripe or a Double Yolk as a Rotten Egg, a Chameleon or Thorny as a Bramble Lizard. The variant it was comes first, then the other. Doubles from your Orchard come twice as often. Opened by Spliced.
 - Chimera: Double variants that merge with neighbours and stay variants.
@@ -3067,13 +3092,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Drops (uses it)
 - Picking your moment (makes it)
 
-**Tip Jar** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every 10th merge of a jar pays 1 coin.
+**Tip Jar** (Common, 4 coins, stacks to 3. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every 10th merge of a jar pays 1 coin.
 - Blender: 2 or 3 merges a use, towards every 10th.
 - Cornucopia: Longer jars reach more 10th merges.
 - Compound Interest: Coins held earn the interest that it grows on.
 - The Taxman: Earns coins back while he takes them.
 - Lots of merges (uses it)
 - Coins you keep (makes it)
+- Stacking (makes it)
 
 **Toolshed** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): You can hold 2 of the same tool, and tools you hold can turn up in the shop. Sell it while holding 2 of a tool and every tool locks for the rest of the run.
 - Cash Out: Two or three of them together are a steady wage.
@@ -3081,13 +3107,16 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Overdrive: More tools held is more uses a jar.
 - Toolshed II: The next level: 3 of the same tool.
 - Using tools (makes it)
+- Stacking (makes it)
 
 **Toolshed II** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Takes the place of Toolshed. You can hold 3 of the same tool. Sell it while holding 2 of a tool and every tool locks for the rest of the run. Only turns up with Toolshed.
 - Toolshed: The next level: 3 of the same tool.
 - Toolshed III: The next level: 4 of the same tool.
+- Stacking (makes it)
 
 **Toolshed III** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): Takes the place of Toolshed II. You can hold 4 of the same tool. Sell it while holding 2 of a tool and every tool locks for the rest of the run. Only turns up with Toolshed II and 4 tool slots.
 - Toolshed II: The next level: 4 of the same tool.
+- Stacking (makes it)
 
 **Toolsmith** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Tools you aim at a fruit (Ripen, Twin, Midas, Anchor, Lead Weight, Shears, Petrify...) need 2 less charge, never less than 2.
 - Midas: 7 charge instead of 9.
@@ -3158,7 +3187,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Destroyed fruit (uses it)
 - Growing all run (uses it)
 
-**Wallflower** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Merges touching a wall score +20 points.
+**Wallflower** (Common, 4 coins, stacks to 3. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Merges touching a wall score +20 points.
 - Anchor: Pin it against a wall, and every merge there is 20 points more.
 - Slingshot: Throw at a wall and merge there for 20 points.
 - Tilt: Piles everything against one wall, for 20 points a merge.
@@ -3171,6 +3200,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Sticky fruit (uses it): Stick one to the wall and every merge on it scores.
 - The walls (uses it)
 - Slingshot throws (uses it)
+- Stacking (makes it)
 
 **Well Fed** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Once your pets have eaten 3 fruit in a jar, ×2 Mult for the rest of the jar. Only turns up with a pet that eats fruit. Opened by The Very Hungry Caterpillar.
 - Whistle: Reach 3 meals sooner for ×2 Mult.
@@ -3934,48 +3964,54 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 ### Upgrades
 
-**Back Road** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Skipping a jar pays 3 coins.
+**Back Road** (Common, 4 coins, buy once. shop 1 in 19.2 (71% of runs)): Skipping a jar pays 3 coins.
 - Truant's Note: Every skip is Mult and 3 coins.
 - Skipping jars (makes it)
 
-**Big Scoop** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Right now: takes every rock out of the jar.
+**Big Scoop** (Common, 4 coins, buy as often as you like. shop 1 in 19.2 (71% of runs)): Right now: takes every rock out of the jar.
+- Rule: Not offered in the shop right after a boss.
 - Rocks (works against it)
 
-**Bigger Bowls** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): Your pets can eat fruit one size bigger.
+**Bigger Bowls** (Uncommon, 6 coins, buy once. shop 1 in 53 (36% of runs)): Your pets can eat fruit one size bigger.
+- Rule: Only offered while you have a pet that eats.
 - Pet meals (makes it)
 
-**Bigger Shelf** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): The shop offers 1 more charm.
+**Bigger Shelf** (Common, 5 coins, buy once. shop 1 in 19.2 (71% of runs)): The shop offers 1 more charm.
+- Good Taste: One more charm rolled at its better odds.
 - The shop and rarity (makes it)
 
-**Bribe** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Right now: swaps the next boss for a different one.
+**Bribe** (Common, 4 coins, buy as often as you like. shop 1 in 19.2 (71% of runs)): Right now: swaps the next boss for a different one.
+- Rule: Not offered when the next boss is the final one.
 - Classic Jar: Nothing special to protect, so you can build any way you like.
 - Detour: Two ways to change a boss that beats your build.
 - Against The Orchard Queen: It never swaps a final boss.
 - How bosses work (makes it): Swaps the next boss for another.
 
-**Catalogue** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): The shop offers 1 more upgrade.
+**Catalogue** (Common, 5 coins, buy once. shop 1 in 19.2 (71% of runs)): The shop offers 1 more upgrade.
 - The shop and rarity (makes it)
 
-**Charm Pouch** (Common, 10 coins. shop 1 in 19.2 (71% of runs)): +1 charm slot. Opened by Watermelon!.
+**Charm Pouch** (Common, 10 coins, buy once. shop 1 in 19.2 (71% of runs)): +1 charm slot. Opened by Watermelon!.
 - The Thief: One more slot is room for a charm you do not mind losing.
+- Slots (makes it)
 
-**Crate Key** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): The crate in the shop costs 2 coins less.
+**Crate Key** (Common, 4 coins, buy once. shop 1 in 19.2 (71% of runs)): The crate in the shop costs 2 coins less.
 - The shop and rarity (makes it)
 - Crates (uses it): The shop's crate costs 2 less.
 
-**Crowbar** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): Every crate offers 1 more choice. Opened by High Roller.
+**Crowbar** (Common, 5 coins, buy once. shop 1 in 19.2 (71% of runs)): Every crate offers 1 more choice. Opened by High Roller.
 - Crate Jar: One more choice in every crate, and a crate comes every jar.
 - Rare Find: A Rare at once is worth more than a jar's pay early on.
 - Melon crate: One more choice where the Legendaries are.
 - Gold crate: One more choice from a crate with better odds.
 - Crates (uses it): 1 more choice in every crate.
 
-**Fertiliser** (Common, 3 coins. shop 1 in 19.2 (71% of runs)): Every merge scores +2 points for the rest of the run.
+**Fertiliser** (Common, 3 coins, buy as often as you like, 2 coins more each time. shop 1 in 19.2 (71% of runs)): Every merge scores +2 points for the rest of the run.
 - The Auditor: He cuts Mult, not points.
 - Points and Mult (makes it)
 - Growing all run (makes it)
+- Stacking (uses it): No limit on how many you buy.
 
-**Gardener's Almanac** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): Orchard items that act on every so many fruit act one fruit sooner (every 8th becomes every 7th).
+**Gardener's Almanac** (Uncommon, 6 coins, buy once. shop 1 in 53 (36% of runs)): Orchard items that act on every so many fruit act one fruit sooner (every 8th becomes every 7th).
 - Money Tree: Every 9th fruit carries a coin.
 - Spark Bush: Every 7th fruit is Charged.
 - Rock Garden: Every 7th fruit is a rock.
@@ -3983,23 +4019,35 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Golden Apple Tree: Every 11th fruit is a gold Apple.
 - Beehive: Every 5th fruit arrives pollinated.
 
-**Gold Scales** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): A gold fruit pays 1 more coin when it merges.
+**Gold Scales** (Common, 4 coins, buy up to 2 times, 2 coins more each time. shop 1 in 19.2 (71% of runs)): A gold fruit pays 1 more coin when it merges.
 - Midas: 3 coins a use instead of 2.
 - Gold fruit (uses it)
 - Coins you keep (makes it)
 
-**Good Taste** (Uncommon, 8 coins. shop 1 in 53 (36% of runs)): Each shop after you buy it, rarer charms turn up a little more often. After 6 shops the odds are Common 62.5%, Uncommon 35.4%, Rare 2.1% (from 70%, 28.5%, 1.5%). With two: 55%, 42.3%, 2.7%.
+**Good Taste** (Uncommon, 8 coins, buy up to 2 times, 2 coins more each time. shop 1 in 53 (36% of runs)): Each shop after you buy it, rarer charms turn up a little more often. After 6 shops the odds are Common 62.5%, Uncommon 35.4%, Rare 2.1% (from 70%, 28.5%, 1.5%). With two: 55%, 42.3%, 2.7%.
+- Rule: You can buy it twice: 8 coins, then 10.
+- Rule: Charms in the shop, for each slot. None: 70% Common, 28.5% Uncommon, 1.5% Rare. One: 62.5%, 35.4%, 2.1%. Two: 55%, 42.3%, 2.7%.
+- Rule: Orchard items in the shop. None: 55% Common, 42.5% Uncommon, 2.5% Rare. One: 47.5%, 49%, 3.5%. Two: 40%, 55.5%, 4.5%.
+- Rule: Orchard items in crates. None: 4% Rare. One: 7%. Two: 10%.
+- Rule: A shelf of 5 charms shows a Rare in about 7% of shops with none, 10% with one and 13% with two, before any reroll.
+- Rule: The odds climb over the next 6 shops, so buy it early. Two climb twice as fast as one.
+- Rule: Rerolls and Voided Voucher use the better odds too.
+- Rule: It does nothing for charms in crates, tools, upgrades or bag items, or for Legendary and Cursed charms.
+- Rule: A shop shows at most one Rare, however good the odds. A Rare charm on the shelf means no Rare Orchard item that visit.
 - Market Jar: More charm slots for its better odds.
+- Bigger Shelf: One more charm rolled at its better odds.
+- Loaded Dice: A free reroll in every shop, at its better odds.
+- Trade-In: Every charm you sell gives a free reroll at its better odds.
 - The shop and rarity (makes it)
-- The shop and rarity (uses it): From 1.5% to 2.1% for a Rare after 6 shops.
+- The shop and rarity (uses it): Buy it twice and a Rare charm goes from 1.5% to 2.7% a slot, an Uncommon from 28.5% to 42.3%.
 
-**Haggler** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Charms and tools sell for their full price.
+**Haggler** (Common, 4 coins, buy once. shop 1 in 19.2 (71% of runs)): Charms and tools sell for their full price.
 - Gobbler: Charms are worth their full price, so each meal is bigger.
 - Hardcore Jar: Selling is not halved, so full price is worth more here.
 - The Scalper: Sell at full price, and buy it back if you change your mind.
 - The shop and rarity (makes it)
 
-**Hardy** (Common, 6 coins. shop 1 in 19.2 (71% of runs)): Bosses can not switch off or sour your Orchard.
+**Hardy** (Common, 6 coins, buy once. shop 1 in 19.2 (71% of runs)): Bosses can not switch off or sour your Orchard.
 - Uproot: Your Orchard stays on.
 - Sour Graft: Your Orchard keeps working the right way round.
 - Pest: No Orchard item gets switched off.
@@ -4007,89 +4055,94 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Growing all run (makes it)
 - Curses (keeps you safe): Stops the Orchard curses.
 
-**Hot Sauce** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): +0.25 Mult for the rest of the run.
+**Hot Sauce** (Common, 4 coins, buy as often as you like, 2 coins more each time. shop 1 in 19.2 (71% of runs)): +0.25 Mult for the rest of the run.
 - Points and Mult (makes it)
 - Growing all run (makes it)
+- Stacking (uses it): No limit on how many you buy.
 
-**Late Bloomer** (Rare, 8 coins. shop 1 in 160 (14% of runs)): From depth 5 on, every seed you buy gives 2 levels.
+**Late Bloomer** (Rare, 8 coins, buy once. shop 1 in 160 (14% of runs)): From depth 5 on, every seed you buy gives 2 levels.
 - Seeds (makes it)
 
-**Layaway** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Tap Keep on a charm, Orchard item or tool in the shop: it waits on the shelf for the next shop at the same price.
+**Layaway** (Common, 4 coins, buy once. shop 1 in 19.2 (71% of runs)): Tap Keep on a charm, Orchard item or tool in the shop: it waits on the shelf for the next shop at the same price.
 - The shop and rarity (makes it)
 
-**Ledger** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): Interest pays 1 coin per 3 coins held instead of per 5.
+**Ledger** (Common, 5 coins, buy once. shop 1 in 19.2 (71% of runs)): Interest pays 1 coin per 3 coins held instead of per 5.
 - Cash Out: Interest every 3 coins, so each use counts for more.
 - Coins you keep (makes it)
 
-**Loaded Dice** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): The first reroll in every shop is free.
+**Loaded Dice** (Common, 5 coins, buy once. shop 1 in 19.2 (71% of runs)): The first reroll in every shop is free.
+- Good Taste: A free reroll in every shop, at its better odds.
 - The shop and rarity (makes it)
 
-**Magnifying Glass** (Common, 3 coins. shop 1 in 19.2 (71% of runs)): You see one more fruit after Next.
+**Magnifying Glass** (Common, 3 coins, buy once. shop 1 in 19.2 (71% of runs)): You see one more fruit after Next.
 - Against The Fog: He hides the extra fruit too.
 - Against Bramble: It hides the extra fruit too.
 - Picking your moment (makes it)
 
-**Mint Condition** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): Candied, Juiced and Ambrosia items turn up twice as often in the shop and in crates.
+**Mint Condition** (Uncommon, 6 coins, buy once. shop 1 in 53 (36% of runs)): Candied, Juiced and Ambrosia items turn up twice as often in the shop and in crates.
 - The shop and rarity (makes it)
 - Editions (makes it): Twice as often.
 
-**Overtime** (Common, 3 coins. shop 1 in 19.2 (71% of runs)): Unused drops can pay up to 5 coins instead of 3.
+**Overtime** (Common, 3 coins, buy once. shop 1 in 19.2 (71% of runs)): Unused drops can pay up to 5 coins instead of 3.
 - Big Basket: More drops to have left over, and more coins for them.
 - Against Market Jar: Unused drops pay nothing here.
 - A tidy jar (uses it)
 - Drops (uses it)
 - Coins you keep (makes it)
 
-**Packed Lunch** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): +1 coin every time you clear a jar.
+**Packed Lunch** (Common, 5 coins, buy up to 3 times, 2 coins more each time. shop 1 in 19.2 (71% of runs)): +1 coin every time you clear a jar.
 - Coins you keep (makes it)
 - Skipping jars (works against it)
 
-**Pesticide** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): Your fruit never go mouldy.
+**Pesticide** (Common, 5 coins, buy once. shop 1 in 19.2 (71% of runs)): Your fruit never go mouldy.
 - The Rot: Your fruit never go mouldy, so he can do nothing.
 - Worms: No mould from the curse.
 - Worms contract: Your fruit never go mouldy, so the coins are free.
 - Mould (works against it): Nothing goes mouldy, so nothing pays either.
 - Curses (keeps you safe): Stops Worms.
 
-**Potting Shed** (Uncommon, 8 coins. shop 1 in 53 (36% of runs)): +1 Orchard slot.
+**Potting Shed** (Uncommon, 8 coins, buy once. shop 1 in 53 (36% of runs)): +1 Orchard slot.
 - Orchardist: One more Orchard slot is +0.5 Mult.
 - Seeds (makes it)
+- Slots (makes it)
 
-**Pressure Cooker** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): The first merge of every jar gets ×3 Mult.
+**Pressure Cooker** (Uncommon, 6 coins, buy once. shop 1 in 53 (36% of runs)): The first merge of every jar gets ×3 Mult.
 - Swap: Pick the better fruit for the first merge of the jar, which gets ×3.
 - Double Down: ×4 on the first merge of the jar, which already gets ×3.
 - Jump Start: The same first merge scores ×3 and gives every tool 2 charge.
 - High Bar: One big first merge covers much of the extra target.
 - Scoring a merge again (uses it)
 
-**Raised Bed** (Common, 10 coins. shop 1 in 19.2 (71% of runs)): +1 Orchard slot.
+**Raised Bed** (Common, 10 coins, buy once. shop 1 in 19.2 (71% of runs)): +1 Orchard slot.
 - Orchardist: One more Orchard slot is +0.5 Mult.
+- Slots (makes it)
 
-**Raised Rim** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): The line sits higher, by 5% of the jar.
+**Raised Rim** (Uncommon, 6 coins, buy once. shop 1 in 53 (36% of runs)): The line sits higher, by 5% of the jar.
 - The Tide: Raises the line he swings.
 - The Lid: Takes back 5 of the 14%.
 - Pile height (keeps you safe)
 
-**Sale Rack** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): In every shop, one charm, Orchard item or tool is half price.
+**Sale Rack** (Common, 4 coins, buy once. shop 1 in 19.2 (71% of runs)): In every shop, one charm, Orchard item or tool is half price.
 - The shop and rarity (makes it)
 
-**Scrub** (Common, 3 coins. shop 1 in 19.2 (71% of runs)): Right now: clears every Cherry (1) and Strawberry (2) out of the jar.
+**Scrub** (Common, 3 coins, buy as often as you like. shop 1 in 19.2 (71% of runs)): Right now: clears every Cherry (1) and Strawberry (2) out of the jar.
+- Rule: Not offered in the shop right after a boss.
 - Destroyed fruit (makes it)
 - A tidy jar (makes it)
 
-**Second Wind** (Rare, 9 coins. shop 1 in 160 (14% of runs)): The first time each jar your pile goes over the line, the line rises by 5% of the jar for the next 3 drops.
+**Second Wind** (Rare, 9 coins, buy once. shop 1 in 160 (14% of runs)): The first time each jar your pile goes over the line, the line rises by 5% of the jar for the next 3 drops.
 - Brinkmanship: The line moves up just as you cross it.
 - Pile height (keeps you safe)
 
-**Seed Bag** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): The shop offers 1 more seed.
+**Seed Bag** (Common, 4 coins, buy once. shop 1 in 19.2 (71% of runs)): The shop offers 1 more seed.
 - The shop and rarity (makes it)
 - Seeds (makes it)
 
-**Signing Bonus** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Every contract you clear pays 2 more coins.
+**Signing Bonus** (Common, 4 coins, buy up to 2 times, 2 coins more each time. shop 1 in 19.2 (71% of runs)): Every contract you clear pays 2 more coins.
 - Coins you keep (makes it)
 - Contracts (uses it): 2 more coins for each one you clear.
 
-**Slow Fuse** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): The pile can sit over the line 1 second longer before the run ends.
+**Slow Fuse** (Common, 4 coins, buy up to 2 times, 2 coins more each time. shop 1 in 19.2 (71% of runs)): The pile can sit over the line 1 second longer before the run ends.
 - Harvest: A second longer over the line to let more pile up first.
 - Brinkmanship: One more second over the line.
 - The Masks: One more second before either jar ends the run.
@@ -4098,24 +4151,26 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Thin Ice: Gives back the second it takes.
 - Pile height (keeps you safe)
 
-**Spare Jar** (Rare, 10 coins. shop 1 in 160 (14% of runs)): Once per run, when your pile would end the run by going over the line, the top half of the jar is cleared instead. Opened by Clean Sheet.
+**Spare Jar** (Rare, 10 coins, buy once. shop 1 in 160 (14% of runs)): Once per run, when your pile would end the run by going over the line, the top half of the jar is cleared instead. Opened by Clean Sheet.
 - Pile height (keeps you safe)
 - Growing all run (makes it)
 
-**Spring Clean** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): Right now: clears the top half of the jar.
+**Spring Clean** (Common, 5 coins, buy as often as you like. shop 1 in 19.2 (71% of runs)): Right now: clears the top half of the jar.
+- Rule: Not offered in the shop right after a boss.
 - Destroyed fruit (makes it)
 - Pile height (keeps you safe)
 - A tidy jar (makes it)
 
-**Tambourine** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Combos stay alive 0.5 seconds longer.
+**Tambourine** (Common, 4 coins, buy up to 2 times, 2 coins more each time. shop 1 in 19.2 (71% of runs)): Combos stay alive 0.5 seconds longer.
 - Relay Jar: 2.5 seconds between merges with both.
 - Combos (makes it)
 
-**Tang** (Rare, 10 coins. shop 1 in 160 (14% of runs)): 1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.
+**Tang** (Rare, 10 coins, buy once. shop 1 in 160 (14% of runs)): 1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.
 - Crates (uses it): The first pick is a fusion half you are missing, 1 time in 2.
 - Fusions (makes it)
 
-**Thick Skin** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Bosses reach phase 2 later: at 60% of the target instead of 50% (70% with two).
+**Thick Skin** (Common, 4 coins, buy up to 2 times, 2 coins more each time. shop 1 in 19.2 (71% of runs)): Bosses reach phase 2 later: at 60% of the target instead of 50% (70% with two).
+- Rule: Not offered on Ripeness 8, or while you hold White Flag.
 - Against White Flag: White Flag already stops phase 2, so Thick Skin is not even offered.
 - The Negative: Its faster second phase starts later.
 - The Orchard Queen: Both bosses step up later.
@@ -4124,144 +4179,149 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Growing all run (makes it)
 - How bosses work (makes it): Phase 2 starts at 60% of the target instead of 50%.
 
-**Tool Belt** (Common, 6 coins. shop 1 in 19.2 (71% of runs)): +1 tool slot (up to 4).
+**Tool Belt** (Common, 6 coins, buy up to 2 times, 2 coins more each time. shop 1 in 19.2 (71% of runs)): +1 tool slot (up to 4).
 - Iron Pact: One more tool is another ×1.5.
 - Showman: +1 Mult for each different tool, so one more slot is one more Mult.
 - Using tools (makes it)
+- Slots (makes it)
 
-**Tote Bag** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): Your bag holds 1 more item, and 1 more of each kind. Opened by Bags Packed.
+**Tote Bag** (Uncommon, 6 coins, buy once. shop 1 in 53 (36% of runs)): Your bag holds 1 more item, and 1 more of each kind. Opened by Bags Packed.
 - The bag (makes it): 1 more in the bag, and 1 more of each kind.
+- Slots (makes it)
 
-**Trade-In** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): Selling a charm also gives you a free reroll.
+**Trade-In** (Uncommon, 6 coins, buy once. shop 1 in 53 (36% of runs)): Selling a charm also gives you a free reroll.
 - The Scalper: Selling gives a free reroll, and he keeps what you sold.
+- Good Taste: Every charm you sell gives a free reroll at its better odds.
 - The shop and rarity (makes it)
 
-**Trellis** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Merges that make a size 7 fruit or bigger score +30 points for the rest of the run.
+**Trellis** (Common, 4 coins, buy as often as you like, 2 coins more each time. shop 1 in 19.2 (71% of runs)): Merges that make a size 7 fruit or bigger score +30 points for the rest of the run.
 - Big fruit (uses it)
+- Stacking (uses it): No limit on how many you buy.
 
-**Unfair Scalper** (Uncommon, 5 coins. shop 1 in 53 (36% of runs)): You can sell the items in your bag for half their price. Opened by Regular Customer.
+**Unfair Scalper** (Uncommon, 5 coins, buy once. shop 1 in 53 (36% of runs)): You can sell the items in your bag for half their price. Opened by Regular Customer.
 - The Scalper: Sells your bag items, which he can then sell back.
 - The shop and rarity (makes it)
 - The bag (uses it): Sell them for half price.
 
-**Vault** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): Interest can pay 2 more coins per jar.
+**Vault** (Common, 5 coins, buy up to 2 times, 2 coins more each time. shop 1 in 19.2 (71% of runs)): Interest can pay 2 more coins per jar.
 - Coins you keep (makes it)
 
-**Watering Can** (Common, 3 coins. shop 1 in 19.2 (71% of runs)): +2 drops in every jar for the rest of the run.
+**Watering Can** (Common, 3 coins, buy as often as you like, 2 coins more each time. shop 1 in 19.2 (71% of runs)): +2 drops in every jar for the rest of the run.
 - The Hourglass: 2 drops back for each one you own.
 - Lots of merges (makes it)
 - Leaving fruit alone (makes it)
 - Drops (makes it)
+- Stacking (uses it): No limit on how many you buy.
 
-**Whetstone** (Common, 6 coins. shop 1 in 19.2 (71% of runs)): Every tool needs 1 less charge (never less than 2). Opened by Travelling Light.
+**Whetstone** (Common, 6 coins, buy up to 2 times, 2 coins more each time. shop 1 in 19.2 (71% of runs)): Every tool needs 1 less charge (never less than 2). Opened by Travelling Light.
 - Recycler: Cheap tools and a free one every 4 uses.
 - Using tools (makes it)
 
-**Wishing Well** (Rare, 10 coins. shop 1 in 160 (14% of runs)): Once per run, tap Wish in the shop: the next charm, Orchard item, tool or upgrade you take is free. Opened by Shopaholic.
+**Wishing Well** (Rare, 10 coins, buy once. shop 1 in 160 (14% of runs)): Once per run, tap Wish in the shop: the next charm, Orchard item, tool or upgrade you take is free. Opened by Shopaholic.
 - The shop and rarity (makes it)
 
-**Yin** (Rare, 10 coins. shop 1 in 160 (14% of runs)): 1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.
+**Yin** (Rare, 10 coins, buy once. shop 1 in 160 (14% of runs)): 1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.
 - Crates (uses it): The first pick is a fusion half you are missing, 1 time in 2.
 - Fusions (makes it)
 
 ### Bag items
 
-**Bath Plug** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Tide, The Storm or The Kraken. The boss is stunned for 5 drops. Opened by Down the Drain.
+**Bath Plug** (Rare, 5 coins, hold 1. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Tide, The Storm or The Kraken. The boss is stunned for 5 drops. Opened by Down the Drain.
 - The Tide: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Storm: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Kraken: Used in this boss's jar, it stuns the boss for 5 drops.
 - How bosses work (makes it)
 
-**Bug Spray** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Swarm, The Glutton or Anansi. The boss is stunned for 5 drops (Anansi asks for one size smaller). Opened by Pest Control.
+**Bug Spray** (Rare, 5 coins, hold 1. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Swarm, The Glutton or Anansi. The boss is stunned for 5 drops (Anansi asks for one size smaller). Opened by Pest Control.
 - The Swarm: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Glutton: Used in this boss's jar, it stuns the boss for 5 drops.
 - Anansi: Used in her jar, she asks for one size smaller.
 - How bosses work (makes it)
 
-**Carbon Copy** (Rare, 5 coins. shop 1 in 84 (24% of runs)): Pick a charm you hold. It scores twice in the next jar. Opened by Three of a Kind.
+**Carbon Copy** (Rare, 5 coins, hold 1. shop 1 in 84 (24% of runs)): Pick a charm you hold. It scores twice in the next jar. Opened by Three of a Kind.
 - Scoring a merge again (makes it)
 
-**Clean Slate** (Uncommon, 4 coins. shop 1 in 31 (53% of runs)): Empties the jar before you start the next one. Opened by Sparkling Clean.
+**Clean Slate** (Uncommon, 4 coins, hold 1. shop 1 in 31 (53% of runs)): Empties the jar before you start the next one. Opened by Sparkling Clean.
 - A tidy jar (makes it)
 
-**Clearance Sticker** (Rare, 4 coins. shop 1 in 84 (24% of runs)): Pick an item in the shop. It costs 20% of its price. Opened by Retail Therapy.
+**Clearance Sticker** (Rare, 4 coins, hold 1. shop 1 in 84 (24% of runs)): Pick an item in the shop. It costs 20% of its price. Opened by Retail Therapy.
 - The shop and rarity (makes it)
 
-**Double Dip** (Uncommon, 4 coins. shop 1 in 31 (53% of runs)): Use it on an open crate to take 2 items from it. Opened by Box Office.
+**Double Dip** (Uncommon, 4 coins, hold 1. shop 1 in 31 (53% of runs)): Use it on an open crate to take 2 items from it. Opened by Box Office.
 - Bigger Haul: Take 2 things from a crate with 2 more choices.
 - Crates (uses it): Take 2 things from one crate.
 
-**Early Restock** (Uncommon, 4 coins. shop 1 in 31 (53% of runs)): In the shop, the crate shelf holds all 3 crates, at 20% off.
+**Early Restock** (Uncommon, 4 coins, hold 1. shop 1 in 31 (53% of runs)): In the shop, the crate shelf holds all 3 crates, at 20% off.
 - The shop and rarity (makes it)
 - Crates (uses it): All 3 shop crates at once, 20% off.
 
-**Earplugs** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Maestro, The Negative or The Clock. The boss is stunned for 5 drops. Opened by Noise Complaint.
+**Earplugs** (Rare, 5 coins, hold 1. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Maestro, The Negative or The Clock. The boss is stunned for 5 drops. Opened by Noise Complaint.
 - The Maestro: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Negative: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Clock: Used in this boss's jar, it stuns the boss for 5 drops.
 - How bosses work (makes it)
 
-**Eviction Notice** (Uncommon, 3 coins. shop 1 in 31 (53% of runs)): Pick a charm you hold that can't be sold. Now it can be. Opened by No Refunds.
+**Eviction Notice** (Uncommon, 3 coins, hold 1. shop 1 in 31 (53% of runs)): Pick a charm you hold that can't be sold. Now it can be. Opened by No Refunds.
 - Cursed Crate: Cursed charms sell for nothing, so choose one you will keep.
 - Ripeness 4: Sells a charm you are stuck with.
 
-**IOU** (Common, 2 coins. shop 1 in 9.9 (91% of runs)): Buy a shop item you can't afford. The rest comes out of your next pay. Opened by Stony Broke.
+**IOU** (Common, 2 coins, hold 2. shop 1 in 9.9 (91% of runs)): Buy a shop item you can't afford. The rest comes out of your next pay. Opened by Stony Broke.
 - The shop and rarity (makes it)
 
-**Picker's Choice** (Uncommon, 3 coins. shop 1 in 31 (53% of runs)): In the shop, choose which crate it sells: charms, tools or seeds.
+**Picker's Choice** (Uncommon, 3 coins, hold 1. shop 1 in 31 (53% of runs)): In the shop, choose which crate it sells: charms, tools or seeds.
 - The shop and rarity (makes it)
 - Crates (uses it): Choose which crate the shop sells.
 
-**Receipt** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Taxman, The Miser, The Auditor or The Thief. The boss is stunned for 5 drops. Opened by Itemised.
+**Receipt** (Rare, 5 coins, hold 1. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Taxman, The Miser, The Auditor or The Thief. The boss is stunned for 5 drops. Opened by Itemised.
 - The Taxman: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Miser: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Auditor: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Thief: Used in this boss's jar, it stuns the boss for 5 drops.
 - How bosses work (makes it)
 
-**Rust** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Pruner, The Lodestone, The Vise or The Padlock. The boss is stunned for 5 drops. Opened by Rust Belt.
+**Rust** (Rare, 5 coins, hold 1. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Pruner, The Lodestone, The Vise or The Padlock. The boss is stunned for 5 drops. Opened by Rust Belt.
 - The Pruner: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Lodestone: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Vise: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Padlock: Used in this boss's jar, it stuns the boss for 5 drops.
 - How bosses work (makes it)
 
-**Salt** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Leech, Slime Mould or Cold Snap. The boss is stunned for 5 drops. Opened by Pinch of Salt.
+**Salt** (Rare, 5 coins, hold 1. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Leech, Slime Mould or Cold Snap. The boss is stunned for 5 drops. Opened by Pinch of Salt.
 - The Leech: Used in this boss's jar, it stuns the boss for 5 drops.
 - Slime Mould: Used in this boss's jar, it stuns the boss for 5 drops.
 - Cold Snap: Used in this boss's jar, it stuns the boss for 5 drops.
 - States only a boss causes (uses it): Clears slime and ice.
 - How bosses work (makes it)
 
-**Secateurs** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with Helix or The Weaver. The boss is stunned for 5 drops. Opened by Loose Ends.
+**Secateurs** (Rare, 5 coins, hold 1. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with Helix or The Weaver. The boss is stunned for 5 drops. Opened by Loose Ends.
 - Helix: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Weaver: Used in this boss's jar, it stuns the boss for 5 drops.
 - States only a boss causes (uses it): Cuts silk and roots.
 - How bosses work (makes it)
 
-**Skip Voucher** (Common, 3 coins. shop 1 in 9.9 (91% of runs)): When you skip a jar, take the scribbled ticket instead of the first.
+**Skip Voucher** (Common, 3 coins, hold 3. shop 1 in 9.9 (91% of runs)): When you skip a jar, take the scribbled ticket instead of the first.
 - Skipping jars (makes it)
 - Growing all run (works against it)
 
-**Superglue** (Rare, 6 coins. shop 1 in 84 (24% of runs)): Fuse two items you hold, with no crate. Opened by Stick Together.
+**Superglue** (Rare, 6 coins, hold 1. shop 1 in 84 (24% of runs)): Fuse two items you hold, with no crate. Opened by Stick Together.
 - Graft Jar: Fuse the moment you hold both halves.
 - Scoring a merge again (makes it)
 - Fusions (makes it)
 
-**Torch** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Blackout, The Fog or Bleak Night. The boss is stunned for 5 drops. Opened by Leave the Light On.
+**Torch** (Rare, 5 coins, hold 1. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Blackout, The Fog or Bleak Night. The boss is stunned for 5 drops. Opened by Leave the Light On.
 - The Blackout: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Fog: Used in this boss's jar, it stuns the boss for 5 drops.
 - Bleak Night: Used in this boss's jar, it stuns the boss for 5 drops.
 - How bosses work (makes it)
 
-**Turpentine** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Portrait, The Slick or The Syrup. The boss is stunned for 5 drops. Opened by Paint Stripper.
+**Turpentine** (Rare, 5 coins, hold 1. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Portrait, The Slick or The Syrup. The boss is stunned for 5 drops. Opened by Paint Stripper.
 - The Portrait: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Slick: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Syrup: Used in this boss's jar, it stuns the boss for 5 drops.
 - States only a boss causes (uses it): Wipes off paint and tar.
 - How bosses work (makes it)
 
-**Voided Voucher** (Common, 2 coins. shop 1 in 9.9 (91% of runs)): Void one item in the shop or a crate. It never turns up again this run, and a new item takes its place.
+**Voided Voucher** (Common, 2 coins, hold 2. shop 1 in 9.9 (91% of runs)): Void one item in the shop or a crate. It never turns up again this run, and a new item takes its place.
 - The Scalper: He never sells a voided item.
 - The shop and rarity (makes it)
 - The Scalper (works against it): A voided item never turns up again, not even here.
@@ -5117,6 +5177,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The walls (makes it): The walls come to your fruit.
 
 **The Weaver** (Depth 1 to 4): After 4 drops with no silk in the jar, she spins a strand across it. Fruit that land on it are Wrapped: they can't merge until it snaps. It snaps when the sizes it holds add up to 10, or after 6 drops. Phase 2: She spins 2 strands at a time, and every drop she reels them up 4% of the jar.
+- Rule: Her target is 10% lower than other bosses'.
 - Rule: Cut by: a Thorny fruit landing on it, a Slingshot Spike, a Boom blast in reach, Shake, Whirl, or The Storm's whirlpool.
 - Rule: A Heavy fruit counts 8 times its size on the strand. Rocks count too. A floating Balloon counts nothing.
 - Rule: Ghosts sink straight through. Rocks, petrified fruit and floating Balloons are never wrapped.
@@ -5298,7 +5359,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Contracts (makes it)
 - Boss minions (makes it)
 
-**Bramble contract** (Pays a wooden crate): The Next box and Forecast are hidden.
+**Bramble contract** (Pays a seed level): The Next box and Forecast are hidden.
 - Tarot Deck: Its curse hides Next already, so the seed level is free.
 - Seeds (makes it)
 - Contracts (makes it)
@@ -5328,7 +5389,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Contracts (makes it)
 - Boss minions (makes it)
 
-**Low Ceiling** (Pays a wooden crate): The line sits lower, by 14% of the jar.
+**Low Ceiling** (Pays a seed level): The line sits lower, by 14% of the jar.
 - High Wire: The gold line comes down with the line.
 - Brinkmanship: More merges happen over a lower line.
 - Pile height (makes it): The line drops by 14% for one jar, and it pays a seed level.
@@ -5367,7 +5428,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Coins you keep (makes it)
 - Contracts (makes it)
 
-**Sticky Fingers** (Pays a wooden crate): Every 3rd fruit is Sticky and stays where it lands.
+**Sticky Fingers** (Pays a seed level): Every 3rd fruit is Sticky and stays where it lands.
 - Flying Fox: Every 3rd fruit merges at ×2.
 - Sweet Tooth: Every 3rd fruit is worth 20 more points.
 - Wallflower: Sticky fruit stay on the wall.
@@ -5429,11 +5490,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Crates (uses it): Wooden crates offer ready fusions too.
 - Fusions (makes it)
 - Fusions (uses it): Your first charm fusion takes no slot.
+- Slots (makes it): Your first charm fusion takes no charm slot.
 
 **Greenhouse Jar** (): Start with 2 Orchard items. +2 Orchard slots. 1 charm slot fewer. Charms that pair with the Orchard turn up more often. Opened by Green Fingers.
 - Orchardist: 4 Orchard slots for +0.5 Mult each.
 - Rich Mulch: Room for several crops for it to boost.
 - Specimen Board: Room for several variant items.
+- Slots (makes it): 2 more Orchard slots, for a charm slot.
 
 **Hardcore Jar** (): Start with nothing: no tools and no coins. 3 charm slots and 1 Orchard slot. Everything in the shop costs double, and you earn half: jar pay and every coin made in a jar. Opened by Toughened Up.
 - Against Coupon: Prices are doubled after the discount.
@@ -5441,6 +5504,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Using tools (works against it): You start with none.
 - Coins you keep (works against it): You earn half, and prices are double.
 - The shop and rarity (works against it): Everything costs double.
+- Slots (works against it): 3 charm slots and 1 Orchard slot.
 
 **Hourglass Jar** (): The walls pinch in halfway down. A Pineapple (8) or bigger can not fit through the neck. +3 drops a jar and +1 Orchard slot. Small fruit charms turn up more often. Opened by Pineapple Express.
 - Small Fry: The neck stops big fruit, so stay small.
@@ -5450,6 +5514,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Small fruit (makes it): Small fruit charms turn up more there.
 - Big fruit (works against it): A Pineapple or bigger cannot fit through the neck.
 - Drops (makes it): +3 drops.
+- Slots (makes it): 1 more Orchard slot.
 
 **Jester Jar** (): Every 8th fruit is a Wildcard that scores full points. The Next box is hidden. Wildcard and family charms turn up more often. Opened by Full Motley.
 - Masquerade: A Wildcard every 8 drops, and each is every family.
@@ -5464,6 +5529,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pet Collar: Levels come four times as fast with both.
 - Treat Tree: Every Treat is worth more XP.
 - Pets (makes it): You start with a level 3 pet, and pets level twice as fast.
+- Slots (works against it): 1 charm slot fewer.
 
 **Market Jar** (): The shop offers 2 more charms and rerolls cost 1 coin. Unused drops pay nothing. Money charms turn up more often. Opened by To the Bottom.
 - Big Spender: More to buy in every shop.
@@ -5497,6 +5563,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Random Jar** (): Start with 2 random tools, a random fusion charm and a random Orchard item. 4 charm slots and 2 Orchard slots. Shops on depths 1 and 2 cost 20% more. Opened by Jar Hopper.
 - Grafter: You start with a fusion.
+- Slots (works against it): 1 charm slot fewer.
 
 **Relay Jar** (): Combos last 2 seconds instead of 1. A merge that is not part of a combo scores half. Combo charms turn up more often. Opened by Early Finish.
 - Chain Reaction: Combos last twice as long.
@@ -5529,6 +5596,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Stage Fright: 3 tools to keep full.
 - Juggler: Each tool charges two others.
 - Using tools (makes it): You start with 3 tools and 3 slots.
+- Slots (makes it): A third tool slot, for a charm slot.
 
 ### Ripeness
 
@@ -6495,7 +6563,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, Mooleywonk: Drop fast and he takes more fruit.
 
 **Contracts** (The run): A handicap you can sign for one jar, for pay.
-- Rule: From depth 2, every jar without a boss offers one. Signing is always up to you.
+- Rule: From depth 2, every jar without a boss offers one, and each kind is equally likely. Signing is always up to you.
+- Rule: Ones that copy a boss's rule only come once that boss can.
 - Rule: Coins, a seed level or a crate if you clear the jar.
 - Rule: Many of them hand you something a build wants: rocks, Sticky fruit, mould, Cherries, ice.
 - Makes it: Short Day, High Bar, Hands Off, Blindfold, Looking Glass, Rush Job, Thin Ice, Low Ceiling, Sticky Fingers, Big Game, Rubble, Blight contract, Overgrowth contract, Worms contract, Frost contract, Bramble contract.
@@ -6639,7 +6708,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: A crate offers it when you hold every part. Superglue does it at any time.
 - Rule: A fusion keeps what its parts have grown. It keeps the better edition too.
 - Rule: Five fusions have two forms, and you pick one when you make it.
-- Rule: Holding one half makes the other turn up more often.
+- Rule: Holding one half makes the other turn up more often, a little more with each shop: up to 2 times for a charm, 5 times for an Orchard item.
+- Rule: A charm fused with a tool becomes a tool, so it frees the charm slot.
 - Rule: A Fusion II is made from two Fusion Is, and does everything both did.
 - Rule: Once fused, the parts are not offered again unless another fusion needs one.
 - Makes it: Superglue, Yin, Tang, Bigger Haul, Graft Jar.
@@ -7004,6 +7074,25 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, The Padlock: He locks it with the rest.
 - Works against it, The Mirror: Your aim is flipped left to right.
 
+**Slots** (Growing your build): How much you can hold, and what makes room.
+- Rule: Charms: 5 slots, never fewer than 2.
+- Rule: Orchard: 2 slots.
+- Rule: Tools: 2 slots, never more than 4.
+- Rule: Bag: 3 items.
+- Rule: Stowaway, Phoenix and Passerby bring their own charm slot. Stowaway brings an Orchard slot too.
+- Rule: Copies of a stackable charm share one slot, and fusing two items frees one.
+- Rule: Row full? Sell something first, or fuse two things you hold.
+- Makes it, Tool Kit: A third tool slot, for a charm slot.
+- Makes it, Greenhouse Jar: 2 more Orchard slots, for a charm slot.
+- Makes it, Hourglass Jar: 1 more Orchard slot.
+- Makes it, Graft Jar: Your first charm fusion takes no charm slot.
+- Makes it: Charm Pouch, Raised Bed, Potting Shed, Tool Belt, Tote Bag, Stowaway, Phoenix, Passerby.
+- Uses it, Stacking: More of an item with no more room.
+- Uses it, Fusions: Every fusion frees a slot.
+- Works against it, Hardcore Jar: 3 charm slots and 1 Orchard slot.
+- Works against it, Kennel Jar: 1 charm slot fewer.
+- Works against it, Random Jar: 1 charm slot fewer.
+
 **Small fruit** (How scoring works): Cherries to Lemons: quick to merge, low in points, and loved by many charms.
 - Rule: Making a size 4 or smaller scores 3 to 10 points, so these builds live on Mult and counters.
 - Rule: A jar of small fruit gives far more merges, so more charge and more triggers.
@@ -7023,6 +7112,34 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, Anansi: He wants a Pear.
 - Works against it, The Glutton: He eats size 5 and smaller.
 - Works against it: Weeding, Rich Soil, Hothouse.
+
+**Stacking** (Growing your build): Items you can have more than once.
+- Rule: Nine charms stack: Juicer, Honey Pot, Scratch Card, Piggy Bank, Big Basket, Wallflower, Floor Show and Tip Jar up to 3, Rainbow Lorikeet up to 5.
+- Rule: Copies share one slot, so you can buy one with a full row. Each copy pays in full.
+- Rule: The shop and crates keep offering it until you have them all.
+- Rule: You sell one copy at a time. The stack keeps the best edition of its copies.
+- Rule: Fuse a stack and every copy goes in. You can keep adding copies to the fusion until it has them all, with no slot needed.
+- Rule: If another fusion still needs that charm, the spare copies stay out in their own slot.
+- Rule: A stackable charm can always be sold, on Ripeness 4 and up too.
+- Rule: Hybrid Vigour has 4 levels and Toolshed has 3. The next level takes the place of the last one, in the same slot.
+- Rule: With Toolshed you can hold 2, then 3, then 4 of the same tool. Never two Slingshots or two Stopwatches.
+- Rule: Many upgrades can be bought again, for 2 coins more each time. Their pages say how often.
+- Makes it: Juicer, Honey Pot, Scratch Card, Piggy Bank, Big Basket, Rainbow Lorikeet, Wallflower, Floor Show, Tip Jar, Hybrid Vigour, Hybrid Vigour II, Hybrid Vigour III, Hybrid Vigour IV, Toolshed, Toolshed II, Toolshed III.
+- Uses it, Pack Leader: Every Lorikeet counts as a pet.
+- Uses it, Alpha: Every Lorikeet counts as a pet.
+- Uses it, Circus: Counts its Lorikeets, 5 in all.
+- Uses it, Smoothie: Holds every copy of its stackable half.
+- Uses it, Golden Goose: Holds every copy of its stackable half.
+- Uses it, The Mint: Holds every copy of its stackable half.
+- Uses it, Slot Machine: Holds every copy of its stackable half.
+- Uses it, Picnic: Holds every copy of its stackable half.
+- Uses it, Climbing Ivy: Holds every copy of its stackable half.
+- Uses it, Amphitheatre: Holds every copy of its stackable half.
+- Uses it, Hedge Fund: Holds every copy of its stackable half.
+- Uses it, Hot Sauce: No limit on how many you buy.
+- Uses it, Fertiliser: No limit on how many you buy.
+- Uses it, Trellis: No limit on how many you buy.
+- Uses it, Watering Can: No limit on how many you buy.
 
 **States only a boss causes** (Trouble that can pay): Things a boss does to a fruit, and what gets it back.
 - Rule: Tarred (The Slick): cannot merge for 3 drops.
@@ -7102,14 +7219,19 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **The shop and rarity** (Money and the shop): Opens after every jar: charms, Orchard items, tools, seeds, upgrades, a crate and sometimes a bag item.
 - Rule: 5 charms, 1 Orchard item, 2 tools, 2 upgrades, 2 seeds and 1 crate.
-- Rule: Charm slots roll Common 70%, Uncommon 28.5%, Rare 1.5%, with at most one Rare a visit.
+- Rule: Charm slots roll Common 70%, Uncommon 28.5%, Rare 1.5%. The Orchard slot rolls 55%, 42.5% and 2.5%.
+- Rule: At most one Rare a visit, charm or Orchard item, rerolls included.
 - Rule: A Cursed charm turns up in about 1 shop in 150. Legendary charms never do.
 - Rule: Rerolls start at 2 coins and cost 1 more each time in the same shop.
 - Rule: Things sell for half their price. Haggler makes it full. Cursed charms sell for nothing.
 - Rule: Some items only turn up once you hold what they need, and locked ones need their award first.
+- Rule: Most upgrades have a limit. One you can buy again costs 2 coins more each time.
+- Rule: An Uncommon upgrade turns up 0.4 times as often as a Common one, a Rare one 0.12 times.
+- Rule: A starting jar makes its own kind of item 1.5 times as likely.
+- Rule: A Legendary sells for its full price.
 - Makes it, Market Jar: 2 more charms on the shelf, and rerolls cost 1 coin.
 - Makes it: Trade-In, Coupon, Sale Rack, Loaded Dice, Haggler, Loose Change, Unfair Scalper, Seed Packet, Bigger Shelf, Seed Bag, Catalogue, Good Taste, Mint Condition, Layaway, Wishing Well, Clearance Sticker, IOU, Voided Voucher, Picker's Choice, Early Restock, Crate Key.
-- Uses it, Good Taste: From 1.5% to 2.1% for a Rare after 6 shops.
+- Uses it, Good Taste: Buy it twice and a Rare charm goes from 1.5% to 2.7% a slot, an Uncommon from 28.5% to 42.3%.
 - Uses it: Big Spender, Gobbler, Blue Ribbon, Full House, Orchardist.
 - Works against it, Crate Jar: No charms in the shop at all.
 - Works against it, Hardcore Jar: Everything costs double.
