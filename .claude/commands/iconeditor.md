@@ -14,7 +14,7 @@ Focus: $ARGUMENTS
 The page is **Overripe icon audit**, https://claude.ai/artifact/Rf6iror3dx7u5X7m7H3hLF, private to the user (they use it on a Tab S6 Lite with the S Pen). Read `tools/icons/README.md` first: it has every step below in full.
 
 1. **Give the user the link straight away**, in one line, so they can start.
-2. **Read what is new:** `db_list` on the page for `edits`, then `marks` (`limit: 1000`, `as_file: true`), then `node tools/icons/save.js <edits file> <marks file>`. Say in a few lines what changed since the last save: their drawings, the faults with their notes, how many are left to check.
+2. **Read what is new:** `db_list` on the page for `edits`, then `marks` (`limit: 1000`, `as_file: true`), then `node tools/icons/save.js <edits file> <marks file>`. Say in a few lines what changed since the last save: their drawings, the faults with their notes, how many are left to check. A drawing or mark with no `rv` or `a` is from the first check, already dealt with: `save.js` and `pull.js` skip it.
 3. **Then the focus above.** With none: put their drawings in the game (`pull.js`), redraw the faults, and send those back to the page as a new round. New icons: `docs/icon-style.md` in full first, drawn with the kit in `tools/icons/draw`, added with `add.py`.
 4. **Commit and push** `tools/icons/saved`, `tools/icons/page` and any drawing with the work, so nothing lives only on the page.
 5. **If the page is gone or will not open:** publish `tools/icons/page` as a new one and put `tools/icons/saved` back into it (README, "If the page is lost"), then change the link here, in the README and in `CLAUDE.md`.

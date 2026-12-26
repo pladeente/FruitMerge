@@ -3,11 +3,14 @@
 import json,sys,os
 S=os.environ.get('ICON_OUT','/tmp/icons')+'/';H=os.path.dirname(os.path.abspath(__file__))+'/'
 L=json.load(open(S+'list.json'))['I'];J=json.load(open(H+'page/icons.json'));by={r['id']:r for r in J}
-# locked: the 232 originals from the design branch with the user's fixes (charms c, bag items b, first set f: "I want the originals from the other branch back", 25 Dec), and what the user marked good (at the round shown) or drew. Never replaced, whatever a batch holds
-M=json.load(open(H+'saved/marks.json'));E=json.load(open(H+'saved/edits.json'));W=int(os.environ.get('W',0));LOCK={k for k,r in by.items() if r['s'] in 'cbf' or k in E and E[k]['g'] or M.get(k,{}).get('v')=='ok' and M[k]['rv']>=r.get('rv',1)}
+# locked: every icon the user has passed (saved/passed.json, all of them on 26 Dec 2026), what they marked good since, and what they drew. Never replaced, whatever a batch holds, until the user marks it a fault in the check going on
+M=json.load(open(H+'saved/marks.json'));E=json.load(open(H+'saved/edits.json'));W=int(os.environ.get('W',0));A=json.load(open(H+'page/pal.json')).get('audit',1);A=max([A]+[v.get('a',1) for v in M.values()]);rv=lambda k:by[k].get('rv',1)
+now=lambda k:M[k]['v'] if k in M and M[k].get('a',1)>=A and M[k]['rv']>=rv(k) else ''
+mine=lambda k:k in E and E[k]['g'] and E[k].get('rv',0)>=rv(k)
+LOCK={k for k in by if now(k)!='fault' and (k in json.load(open(H+'saved/passed.json')) or mine(k) or now(k)=='ok')}
 # the user's own drawings win over ours
-for k,v in json.load(open(H+'saved/edits.json')).items():
-    if v['g'] and k in by:by[k]['g']=v['g']
+for k in by:
+    if mine(k):by[k]['g']=E[k]['g']
 for a in sys.argv[1:]:
     b,st,fs=a.split(':');G={}
     for f in fs.split(','):G.update(json.load(open(S+f+'.json')))
