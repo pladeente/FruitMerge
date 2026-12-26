@@ -476,6 +476,16 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Hoarder: Holds fruit apart so they stay in the jar and count.
 - Toolsmith: 4 charge instead of 6.
 - The Slick: The jar is slippery. An anchored fruit does not slide.
+- The Mirror: He cannot swap an anchored fruit.
+- The Clock: His timer stops while you pick a fruit to tap.
+- The Lodestone: Clump and Flip leave an anchored fruit alone.
+- Helix: She never takes an anchored fruit.
+- Spawn: An anchored fruit cannot be shrunk.
+- The Reaper: He never marks an anchored fruit.
+- Looking Glass: He cannot swap an anchored fruit.
+- Seesaw Jar: An anchored fruit does not slide.
+- Double Yolks (uses it): The fruit it wants stays where you left it.
+- Leaving fruit alone (makes it)
 
 **Blender** (no rarity, 6 coins, 9 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Every fruit of the smallest size that has a pair merges at once, two by two.
 - Drumroll: One use is often 3 merges in a row, a full combo without a drop.
@@ -494,12 +504,23 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Battery: Twice the charge, so a full sweep every few merges.
 - Kindling: Blending small fruit makes Strawberries and Grapes, which charge it back up.
 - Tip Jar: 2 or 3 merges a use, towards every 10th.
+- The Blackout: Merges every pair of the smallest size, seen or not.
+- The Portrait: Check the colours first: two different paints score nothing.
+- The Maestro: Merges count with your last tap. Tap on the beat, then use it.
+- Spawn: Every merge beside a toad stuns it, and this makes several.
+- The Reaper: Any merge saves the marked fruit, a tool's too.
+- Clockwork Jar: Merges with no waiting.
+- Combos (makes it)
+- Lots of merges (makes it)
+- A tidy jar (makes it)
+- Leaving fruit alone (uses it)
 
 **Bloom** (Fusion I, 12 coins, 10 charge. Made by fusing Ripen and Sprout): Tap a fruit. It grows one size. The first use in each jar also gives the seed for its new size 1 level.
 - Abacus: Every jar's first use is a free seed level, and Abacus counts them.
 - Polyculture: The free seed level can be for a size you hold no seed for yet.
 - Harvest Moon: Brings a seed to level 3 without the shop.
 - Volunteer Seedlings: Raises your highest seed, which decides what the Volunteers are.
+- Seeds (makes it)
 
 **Cash Out** (no rarity, 5 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Pays 2 coins. Opened by Nest Egg.
 - Fat Wallet: 2 coins is +0.2 Mult, over and over.
@@ -515,6 +536,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Ledger: Interest every 3 coins, so each use counts for more.
 - Encore: Coins, and ×3 on your next merge.
 - Sleight of Hand: Every swap gives Cash Out 2 charge.
+- Against The Padlock: No tool uses, no coins.
+- The Taxman: Pays 2 a use, and he takes 1 every 4 drops.
+- Coins you keep (makes it)
+- The Miser's goblins (works against it): 2 coins a use, but The Miser slows your tools as well.
 
 **Cherry Bomb** (no rarity, 5 coins, 7 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): The fruit you are holding becomes a Boom fruit.
 - Shrapnel: The bomb you made reaches further and hits 5.
@@ -528,10 +553,19 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Demolition: Each fruit it hits adds 3 points to every later merge.
 - Windfall: What it blows up comes back as your next fruit.
 - The Sky Whale: A blast pops Clouds.
+- The Weaver: Drop a Boom fruit beside the strand to cut it.
+- Helix: A blast near a root makes it let go, and she loses 2%.
+- Rocks (works against it)
+- Boom fruit (makes it)
+- Destroyed fruit (makes it)
 
 **Cyclone** (Fusion I, 12 coins, 9 charge. Made by fusing Whirl and Metronome): Swirl the whole pile around the jar. Every merge scores ×2 for 6 seconds. While it lasts, every merge keeps the combo going. Opened by Master Blender.
 - Supernova: Every merge is ×2 for 6 seconds. Fire Supernova inside it.
 - Ripening: 6 seconds of ×2 for a jar full of aged fruit.
+- The Maestro: Every merge it makes counts with your last good tap.
+- The Auditor: ×2 after Mult, so his cut misses it.
+- Bonuses The Auditor cannot touch (makes it)
+- Combos (makes it)
 
 **Double Down** (no rarity, 5 coins, 6 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Costs 2 drops. Your next merge scores ×4. Opened by Overkill.
 - Twin: You know the next merge, so make it a size 6 pair at ×4.
@@ -551,6 +585,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Golden Apple Tree: ×4 on a gold Apple that is already ×3.
 - Against Snowball: It spends drops you wanted left over.
 - Spark Plug: Ready for the first merge of every jar.
+- The Auditor: ×4 after Mult, so his cut misses it.
+- The Leech: One huge finish leaves her no time to drink.
+- Bonuses The Auditor cannot touch (makes it)
+- Scoring a merge again (uses it)
+- Drops (works against it): Costs 2 drops.
+- Picking your moment (uses it)
 
 **Doubles** (no rarity, 7 coins, 10 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Your next 2 drops each drop two of your fruit side by side. The second one is free.
 - Twin: Copy your biggest fruit under size 7, then drop two of it. Three together.
@@ -568,11 +608,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Orange Blossom: Two Oranges for one drop.
 - Against Clean Plate: Twice the fruit makes 6 hard to keep.
 - Paring Knife: Two falling fruit, one swipe, four halves.
+- The Kraken: The free second fruit keeps its own size.
+- Mooleywonk: He never takes the free second fruit.
+- Drops (makes it)
 
 **Fine Mesh** (Fusion I, 12 coins, 7 charge. Made by fusing Sieve and Pip Collector): Clears every Cherry (1) and Strawberry (2) out of the jar. Each one cleared scores 15 points. Gains +0.03 Mult every time you make a size 3 fruit or smaller.
 - Berry Patch: More Strawberries to clear at 15 points each, or merge for the growing Mult.
 - Seed Rain: A steady supply of Cherries and Strawberries at 15 points each.
 - Ashes: Each one cleared scores 15 for the tool and 15 for Ashes.
+- Destroyed fruit (makes it)
 
 **Free Sample** (no rarity, 5 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Your next 2 drops do not use up drops.
 - Golden Hour: Free drops come out of your last 4 as well, so more of your fruit is gold.
@@ -585,10 +629,17 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Spark Bush: Charged fruit refill it, and free drops bring more of them.
 - The Hourglass: 2 drops that he cannot count.
 - The Reaper: 2 free drops when you have half as many.
+- Mooleywonk: He never takes a free second fruit, though these two are still yours to lose.
+- Against Clockwork Jar: It does nothing on this jar, because there is no drop count.
+- Drops (makes it)
 
 **Golden Hand** (Fusion I, 12 coins, 8 charge. Made by fusing Midas and Fat Wallet): Tap a fruit. It turns gold. When it merges it scores ×3 and pays 4 coins. +0.1 Mult for every coin you hold (up to +4). Opened by Alchemist.
 - Golden Rain: With Golden Rain, everything is gold and Golden Hand's coins feed its own Mult.
 - Hallmark: Gold spreads to other fruit in both of its forms, and Hallmark counts each one.
+- Against The Taxman: Each coin he takes is Mult gone.
+- Gold fruit (makes it)
+- Bonuses The Auditor cannot touch (makes it)
+- Coins you keep (uses it)
 
 **Harvest** (no rarity, 6 coins, 12 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Every fruit over the line is removed and scores the points of its size.
 - Whirl: Whirl stops the over-the-line clock for a few seconds, Harvest takes what is left up there.
@@ -604,11 +655,18 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pressure Cooker: Its curse lowers the line. This takes off what goes over.
 - The Lid: His line sits lower, and this takes off what goes over.
 - The Masks: Either jar can overflow, and this clears what is over the line.
+- The Lodestone: Clears what a Flip has shoved over the line.
+- Destroyed fruit (makes it)
+- Pile height (keeps you safe)
+- A tidy jar (makes it)
 
 **Hibachi** (Fusion I, 12 coins, 7 charge. Made by fusing Paring Knife and Trick Shot): Tap it, then swipe through a falling fruit (size 2 or bigger) to cut it into two fruit one size smaller. 3 swipes a charge. A half that merges with another fruit before your next drop scores ×3. A thrown fruit that bounces off a wall and merges before it touches anything else gets ×3 Mult. Halves cut from a thrown fruit count as bounced, so they can score ×9.
 - Slingshot: Cut a fruit in flight. A thrown half gets the bank shot bonus.
 - Wind Sock: Longer flights give you more time to cut.
 - Moon Boots: Fruit hang in the air for all 3 swipes.
+- Bonuses The Auditor cannot touch (makes it)
+- Slingshot throws (makes it)
+- Slingshot throws (uses it)
 
 **Lead Weight** (no rarity, 5 coins, 5 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a fruit, or the one you hold. It becomes 8 times heavier until it merges or the jar ends. It pushes lighter fruit aside and sinks.
 - Low Tide: Sinks a fruit to the bottom third, where merges are ×2.
@@ -620,6 +678,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Weaver: A weighted fruit counts 8 times on the silk, so the strand snaps.
 - Helix: Tears a fruit out of her roots.
 - Toolsmith: 3 charge instead of 5.
+- The Storm: A Heavy fruit sinks while the rest float.
+- Heavy and bouncy fruit (makes it)
+- The bottom of the jar (makes it)
 
 **Lodestar** (no rarity, 4 coins, 5 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): The fruit you are holding becomes a Magnet that pulls its matches in.
 - Haunted Orchard: Use it on a Ghost and it stays a Ghost, but pulls its twin in too.
@@ -630,6 +691,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Double Down: Makes sure the ×4 merge is the one you meant.
 - Low Tide: Pulls twins together on the floor.
 - Bullseye: Pulls the twin in, so the two are more likely to meet first.
+- Magnets (makes it)
+- Picking your moment (makes it)
 
 **Long Arm** (no rarity, 5 coins, 6 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): For your next 3 drops, your fruit drops from where you tap in the jar, not from the top.
 - Bullseye: Drop from right beside the twin, with nothing in between.
@@ -641,12 +704,19 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Lingering: 5 drops instead of 3.
 - Quokka: Drop into the quokka's third.
 - Skyline: Fit big fruit into gaps instead of on top.
+- The Kraken: Choose how far it falls and you choose the size it lands as.
+- Mooleywonk: Drop from below his catch and the fruit is safe.
+- Picking your moment (makes it)
 
 **Medusa** (Fusion I, 12 coins, 8 charge. Made by fusing Petrify and High Wire): Tap a fruit. It and every fruit touching it turn to stone: they can not move or merge, and never count as over the line. They crumble away when the next jar starts. ×3 Mult while the pile reaches the gold line near the top of the jar.
 - Heart of Stone: One tap makes several rocks, each worth ×1.2.
 - Gargoyle: One tap makes several rocks at +0.5 Mult each.
 - Crystal Cave: A cluster of stones, and 2 merges crack each into gold.
 - Hoarder: Freezes a crowd of fruit in place, and they all still count.
+- Helix: One tap turns held fruit to stone, and she drops everything.
+- Rocks (makes it): One tap turns a whole cluster to stone.
+- Balloons (uses it)
+- Pile height (uses it)
 
 **Midas** (no rarity, 6 coins, 9 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a fruit. It turns gold. When it merges it scores ×2 and pays 2 coins. Opened by Shortcut.
 - Ripen: Gold stays on a fruit when it grows, so a gold fruit can be worth more.
@@ -665,6 +735,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Anchor: A gold fruit pinned near the top holds Magpie's Mult and stays reachable.
 - Against Petrify: Turning a gold fruit to stone takes the gold off it.
 - Bleak Night: Turning a faceless fruit gold gives it its face back.
+- The Slick: Gold is not a variant, so it still works on Slippery fruit.
+- The Auditor: Gold is ×2 after Mult, so his cut misses it.
+- Gold fruit (makes it)
+- States only a boss causes (uses it): Gives a faceless fruit its face back.
+- Bonuses The Auditor cannot touch (makes it)
 
 **Moon Boots** (no rarity, 6 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Switch on or off. While on, fruit fall at half the gravity.
 - Dynamo: Switch it on and off before each drop and the charge never runs down.
@@ -679,6 +754,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Showman: One cheap switch each jar for +1 Mult.
 - Against Recycler: Recycler's free 4th use does not work on a tool you switch on.
 - Hibachi: Fruit hang in the air for all 3 swipes.
+- Combos (makes it)
+- The walls (makes it)
 
 **Paring Knife** (no rarity, 5 coins, 7 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap it, then swipe through a falling fruit (size 2 or bigger) to cut it into two fruit one size smaller. 2 swipes a charge. A half that merges with another fruit before your next drop scores ×3.
 - Moon Boots: Fruit take about 40% longer to fall, so cuts are easier.
@@ -693,6 +770,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Slow Cook: Wait before you drop, then you only have to time the swipe.
 - Hoarder: Two fruit for one drop.
 - Against Clean Plate: It turns one fruit into two.
+- The Auditor: A clean cut is ×3 after Mult.
+- Bonuses The Auditor cannot touch (makes it)
+- Small fruit (makes it)
 
 **Petrify** (no rarity, 5 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a fruit. It turns to stone: it can not move or merge, and never counts as over the line. It crumbles away when the next jar starts.
 - Against Midas: Turning a gold fruit to stone takes the gold off it.
@@ -708,6 +788,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Helix: Turn a held fruit to stone. She drops them all and is stunned for 3 drops.
 - Toolsmith: 6 charge instead of 8.
 - Against Clean Plate: The stone takes up one of your 6 places.
+- The Mirror: He cannot swap a fruit turned to stone.
+- The Lodestone: His tricks leave a petrified fruit alone.
+- Rocks (makes it): Any fruit you tap becomes a rock until the next jar.
+- Gold fruit (works against it): Turning a gold fruit to stone takes the gold off.
+- Destroyed fruit (makes it)
+- Pile height (makes it)
 
 **Rewind** (no rarity, 4 coins, 5 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Take back your last drop, if that fruit has not merged. Opened by No Hands.
 - Peregrine Falcon: Missed the twin? Take the drop back and try again.
@@ -718,6 +804,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Photo Finish: Every one of your last 5 drops can be a match.
 - The Fog: With Next hidden, you can take back a drop you would have played differently.
 - The Mirror: Take back a drop that went the wrong way.
+- The Blackout: Take back a drop that landed on nothing.
+- The Kraken: Take back a bad shift, and his turn comes back with it.
+- Picking your moment (makes it)
 
 **Ripen** (no rarity, 6 coins, 10 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a fruit. It grows one size.
 - Double Take: Grow a fruit into a match and repeat the size you just made.
@@ -734,6 +823,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Toolsmith: 8 charge instead of 10.
 - Anansi: Grow an Orange into the Apple you are missing.
 - The Vise: Get to a size 6 merge when the walls are close.
+- Against The Blackout: You have to tap a fruit you cannot see.
+- The Clock: His timer stops while you pick a fruit to tap.
+- The Pruner: Grow a fruit past the family he cut.
+- Big fruit (makes it)
 
 **Rumble** (no rarity, 4 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Jiggle the pile for 3 seconds so it settles.
 - Tremor: Every Rumble gives your other tools 1 charge.
@@ -742,6 +835,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Clean Plate: Finds the merges you missed, which keeps the jar under 6 fruit.
 - Hoarder: Lets a full jar pack tighter and stay under the line.
 - Low Tide: Settles fruit down into the bottom third.
+- Combos (makes it)
+- Using tools (makes it)
 
 **Shake** (no rarity, 4 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Throw the whole pile into the air.
 - Tremor: Every Shake gives your other tools 1 charge.
@@ -757,6 +852,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Battery: 4 merges and it is ready again.
 - Citrus Squeeze: Citrus merges fill it, and a throw makes more of them.
 - The Rot: Gets fruit off the floor before they go mouldy.
+- Against The Syrup: A stuck fruit does not move.
+- The Weaver: Snaps her strands.
+- Sticky fruit (works against it): Stuck fruit do not move.
+- Combos (makes it)
+- Using tools (makes it)
 
 **Shatter** (no rarity, 4 coins, 6 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a rock. It turns into a fruit of the same size.
 - Petrify: Turn a fruit to stone to keep it safe, then turn it back when you need it.
@@ -769,6 +869,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Heart of Stone: Every rock you break takes ×1.2 away.
 - Against Gargoyle: Every rock you break takes 0.5 Mult away.
 - The Gambler: Skulls put a rock in the jar. Break it.
+- The Sky Whale: Turns a Cloud into a fruit of its size, up to an Apple.
+- The Melon Queen: Turns her rock into a fruit.
+- Rocks (uses it)
 
 **Shears** (no rarity, 4 coins, 5 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a fruit of size 2 or bigger. It shrinks one size.
 - Small Fry: Cut a stuck fruit down to a size whose merges score ×2.
@@ -780,6 +883,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Toolsmith: 3 charge instead of 5.
 - Brinkmanship: Shrinks the one fruit that is about to end the run.
 - Against Heavyweight: It takes sizes away, and Heavyweight wants size 6 and up.
+- Against The Blackout: You have to tap a fruit you cannot see.
+- Small fruit (makes it)
 
 **Sieve** (no rarity, 4 coins, 7 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Clears every Cherry (1) out of the jar.
 - Ashes: 15 points for every Cherry it clears.
@@ -793,12 +898,18 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Clean Plate: Removes the loose Cherries that push you past 6 fruit.
 - Against Nursery: It removes the Cherries that give Nursery its Mult.
 - Against Cherry Pit: It removes the Cherries that Cherry Pit wants to merge.
+- Worms: Clears the mouldy Cherries with the rest.
+- Destroyed fruit (makes it)
+- A tidy jar (makes it)
 
 **Sleight of Hand** (Fusion I, 12 coins, 2 charge. Made by fusing Swap and Juggler): Swap the fruit you are holding with the next one. Your other tools each gain 2 charge (once per drop). 1 in 3 times, the fruit you swap in becomes a Wildcard.
 - Masquerade: 1 swap in 3 is a Wildcard, which counts as every family.
 - Wild Card: 1 swap in 3 is a Wildcard, and they score in full.
 - Cash Out: Every swap gives Cash Out 2 charge.
 - Supernova: 1 more Wildcard finds a merge for a fruit with no partner.
+- Wildcards (makes it)
+- Picking your moment (makes it)
+- Using tools (makes it)
 
 **Slingshot** (no rarity, 6 coins, 6 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Switch it on, then press, pull back and let go: your fruit flies the other way, faster the further you pull. A bank shot (a thrown fruit that bounces off a wall and merges before it touches anything else) gets ×1.5 Mult. Thrown fruit that merge give it XP for its skill tree.
 - Trick Shot: A bank shot gets ×3 on top of the Slingshot's own bonus.
@@ -819,6 +930,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Hibachi: Cut a fruit in flight. A thrown half gets the bank shot bonus.
 - Moon Boots: Throws hang in the air and go further.
 - Against Recycler: Recycler's free 4th use does not work on a tool you switch on.
+- Against The Mirror: Your throws are flipped too.
+- The walls (makes it)
+- Slingshot throws (makes it)
 
 **Stopwatch** (no rarity, 5 coins, 7 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Starts a Lap of 6 seconds or 8 drops. During a Lap you can drop sooner, combos stay alive 1.5 seconds between merges, and every combo merge gets +0.5 Mult. Combo merges in a Lap give it XP for its skill tree.
 - Quick Hands: Both let you drop sooner.
@@ -832,6 +946,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Berry Bowl: Berry merges need a combo, and a Lap keeps one going.
 - Against Slow Cook: One wants speed, the other wants you to wait.
 - Lingering: A longer Lap.
+- The Clock: A Lap rewards the speed he forces on you.
+- The Leech: A Lap makes you faster, and she drains by the second.
+- Combos (makes it)
 
 **Swap** (no rarity, 3 coins, 3 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Swap the fruit you are holding with the next one.
 - Overdrive: Only 3 charge, so it is used often and Overdrive climbs fast.
@@ -845,6 +962,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Photo Finish: Save the fruit with a match for your last 5 drops.
 - Stage Fright: It charges back in 3, so ×2 returns quickly after a use.
 - Recycler: Use it 4 times and the 4th is free.
+- Against The Fog: You swap for a fruit you cannot see.
+- Against Bramble: You swap for a fruit you cannot see.
+- Picking your moment (makes it)
+- Using tools (makes it)
+- Tools held ready (makes it)
 
 **Tilt** (no rarity, 6 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): For your next 3 drops the jar tips towards the side your fruit is on, and the pile slides that way.
 - Wallflower: Piles everything against one wall, for 20 points a merge.
@@ -853,6 +975,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Hoarder: Slides a spread out pile together and frees up space.
 - Ballast: Big fruit slide and shove the rest along.
 - Against Centre Stage: It moves the pile out of the middle third.
+- Against The Syrup: A stuck fruit does not move.
+- Seesaw Jar: You choose the lean.
+- The walls (makes it)
 
 **Twin** (no rarity, 5 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a fruit of size 6 or smaller. The fruit you are holding becomes a copy of it. Opened by First Harvest.
 - Doubles: Copy your biggest fruit under size 7, then drop two of it. Three together.
@@ -870,6 +995,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Limelight: Never waste one of the 8 merges at ×4.
 - Anansi: You need to make a Pear. Copy an Apple and merge the pair.
 - The Grandmaster: Copy the size of a Black fruit, then merge into it to take it back.
+- The Reaper: Copy the marked fruit and merge it.
+- Drops (makes it)
 
 **Whirl** (no rarity, 5 coins, 10 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Swirl the whole pile around the jar.
 - Metronome: The pile goes round and touches everything, and slow combos stay alive.
@@ -880,6 +1007,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Brinkmanship: It resets the clock while the pile is over the line, so you can stay up there longer.
 - Termite Mound: Gives Brittle fruit a last chance to merge before they crumble.
 - The Weaver: A swirl snaps every strand.
+- Against The Syrup: A stuck fruit does not move.
+- Against The Masks: A tool only reaches the jar on screen.
+- Sticky fruit (works against it): Stuck fruit do not move.
+- Combos (makes it)
 
 **Whistle** (no rarity, 5 coins, 6 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a fruit (size 3 or less). Your caterpillar comes out now and eats it. Only turns up with a caterpillar.
 - Chrysalis: One more meal towards the 4 that make a butterfly.
@@ -892,6 +1023,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Big Appetite: Lets you point it at fruit up to size 5.
 - Clean Plate: Removes the one fruit too many.
 - The Swarm: His small fruit are all the right size to eat.
+- Destroyed fruit (makes it)
+- Pet meals (makes it)
 
 ### Charms
 
@@ -899,18 +1032,27 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bloom: Every jar's first use is a free seed level, and Abacus counts them.
 - Seed Packet: Cheaper seeds, more levels.
 - Gardener: A level from every boss.
-- Against Bleak Night: Every seed counts as your lowest one.
+- Bleak Night: It still counts your real seed levels.
+- Seed Sale: 3 free levels are +0.6 Mult.
+- Seeds (uses it)
 
 **Alchemy** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): 1 in 3 times a gold fruit merges, the fruit it makes is gold too.
 - Midas: 1 in 3 gold merges leave a gold fruit, so one use can pay twice.
 - Hallmark: Gold that makes gold.
 - Gold Leaf: 1 time in 3 your first gold fruit makes another.
+- Gold fruit (makes it)
+- Gold fruit (uses it)
+- "1 in" chances (uses it)
 
 **All In** (Fusion I, 12 coins. Made by fusing Double or Nothing and Lucky Clover): Every merge has a 1 in 2 chance of ×2.5 Mult, with no downside. Each win in a row adds ×0.5 to the next (up to ×5); a miss starts it over.
+- "1 in" chances (uses it)
 
 **Alpha** (Fusion I, 12 coins. Made by fusing Pack Leader and Pet Collar): Starts at ×1 Mult, +0.35 for every pet you hold. Your pets gain levels three times as fast. Once a drop, when a pet eats, pollinates or steals, the next pet you hold comes too. Opened by Top of the Food Chain.
+- Pets (uses it)
 
 **Amphitheatre** (Fusion I, 12 coins. Made by fusing Centre Stage and Floor Show): Merges in the middle third of the jar get ×2.5 Mult. Merges touching the floor score +25 points. A merge in the middle third that touches the floor gets a standing ovation: it scores twice.
+- Scoring a merge again (makes it)
+- The bottom of the jar (uses it)
 
 **Ashes** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every fruit that is destroyed (removed without merging) scores 15 points. Opened by Scorched Earth.
 - Cherry Bomb: Every fruit it destroys is 15 points.
@@ -923,84 +1065,155 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Mole: 15 more points a meal.
 - The Auditor: He cuts Mult, not points.
 - Holly Bush: 15 points a pop.
+- The Glutton: 15 points for every fruit he eats.
+- The Sky Whale: A Cloud that bursts counts as destroyed: 15 points.
+- Slime Mould: These points are not a merge's, so the slime does not halve them.
+- Quarry Jar: 15 points more for every rock you break.
+- Thorny fruit (uses it): 15 points for each fruit popped.
+- Boom fruit (uses it)
+- Treats, Charged, Coin, Candy and Brittle fruit (uses it): A Brittle fruit that crumbles is worth 15 points.
+- Destroyed fruit (uses it)
+- Pet meals (uses it)
 
 **Avalanche** (Fusion I, 12 coins. Made by fusing Domino and Drumroll): The 4th merge of a combo gives 1 drop back. The 3rd merge of every combo gives +0.3 Mult for the rest of the jar. The 5th merge of a combo shakes the jar, like the Shake tool.
+- The Reaper: Another way to win drops back.
+- Combos (uses it)
+- Drops (makes it)
 
 **Balcony** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Merges above the gold line near the top of the jar score +40 points.
 - Anchor: Merges with a fruit pinned above the gold line are 40 points more.
 - Against Low Tide: One pays at the bottom, the other at the top.
+- Pile height (uses it)
 
 **Ballast** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Apples (6) and bigger fall 30% faster and push other fruit harder.
 - Lead Weight: Heavy and fast: it shoves everything aside.
 - Tilt: Big fruit slide and shove the rest along.
 - Low Tide: Big fruit push down to the bottom third.
+- Against Moon Jar: Fruit fall at half speed.
+- Heavy and bouncy fruit (makes it): Not Heavy, but Apples and bigger fall faster and hit harder.
+- Big fruit (uses it)
 
 **Battery** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Tools gain double charge.
 - Cash Out: Twice as often, so about twice the coins.
 - Blender: Twice the charge, so a full sweep every few merges.
 - Shake: 4 merges and it is ready again.
+- The Miser: Double of half is normal speed, until phase 2.
+- Treats, Charged, Coin, Candy and Brittle fruit (uses it): Charged fruit give double.
+- Using tools (makes it)
+- Tools held ready (makes it)
 
 **Bell Miner** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): A pet. Each jar it picks a favourite fruit size. Every merge that makes that size rings: +0.4 Mult for the rest of the jar.
 - Ripen: Make the pair for the Bell Miner's favourite size on purpose.
 - Shears: Cut a fruit to make the pair for the favourite size.
 - Monoculture: More of one size, which may be the bell's.
 - Boarding School: Swap in the pet that suits the jar you are in.
+- Picking your moment (uses it)
+- Pets (makes it)
+- Birds (makes it)
 
 **Berry Bowl** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Berry merges (two Strawberries or two Grapes) in a combo score +20 points.
 - Stopwatch: Berry merges need a combo, and a Lap keeps one going.
 - Berry Patch: Twice the Berries for combo merges.
 - Vineyard: Twice the Grapes for combo merges.
+- The six fruit families (uses it)
+- Combos (uses it)
+- Small fruit (uses it)
 
 **Berry Picker** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Berry merges (two Strawberries or two Grapes) score +15 points.
 - Berry Patch: Twice the Berries at 15 points a merge.
 - Vineyard: Twice the Grapes, 15 points a pair.
+- The Swarm: Two Strawberries is a Berry merge.
+- Against The Pruner: If he picks Berries, its merges score nothing.
+- The six fruit families (uses it)
+- Small fruit (uses it)
 
 **Big Appetite** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Your pets can eat bigger fruit: the caterpillar and mole up to size 5, the hedgehog up to size 7. Eating a size 4 or bigger fruit scores 3 times as much. Only turns up with a pet that eats fruit. Opened by Picky Eaters.
 - Whistle: Lets you point it at fruit up to size 5.
 - Truffle Hunt: The Mole finds more it can eat.
+- Pet meals (makes it)
 
 **Big Bang** (Fusion I, 12 coins. Made by fusing Bloom Bomb and Landslide): Boom fruit grow the fruit they hit two sizes instead of destroying them, then turn into a Wildcard. Making or growing a size 8 fruit or bigger settles the pile and gives +2 Mult for the rest of the jar.
+- Anansi: Growth counts, and it grows fruit 2 sizes.
+- Boom fruit (uses it)
+- Big fruit (uses it)
 
 **Big Basket** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +3 drops in every jar.
 - Snowball: 3 more drops makes it easier to have 5 left.
 - Ripening: A longer jar, so fruit gain more points.
 - Overtime: More drops to have left over, and more coins for them.
 - Photo Finish: You still get your last 5 at ×2.5, after 3 more drops to set them up.
+- The Hourglass: 3 of the 6 drops he takes come back.
+- Ripeness 5: Gives back the 2 drops and one more.
+- Lots of merges (makes it)
+- Leaving fruit alone (makes it)
+- Drops (makes it)
 
 **Big Break** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): The first merge of each jar that makes a size 7 fruit or bigger gets ×3 Mult.
 - Ripen: Line up the first size 7 merge of the jar for ×3.
 - Double Down: ×4 on the first big merge, which already gets ×3.
+- Scoring a merge again (uses it)
+- Big fruit (uses it)
+- Picking your moment (uses it)
 
 **Big Spender** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Starts at ×1 Mult, +0.1 for every 2 coins you spent in the last shop (up to ×2). Opened by Big Night Out.
 - Cash Out: More to spend in the shop, for up to ×2 Mult.
 - The Taxman: Spend your coins before he takes them.
+- Market Jar: More to buy in every shop.
+- Coins you keep (works against it)
+- The shop and rarity (uses it)
+- The Scalper (uses it): Coins you spend with him count towards nothing in the shop, so buy there first.
 
 **Bird of Prey** (Fusion I, 12 coins. Made by fusing Peregrine Falcon and Bullseye): A pet. Every 3 drops a falcon gets a dive (it holds up to 3). When a fruit you drop would land on its twin, the falcon carries it straight down and the merge gets ×3 Mult. A dropped fruit that merges before it touches anything else gets ×2 Mult, and ×3 more if a dive is held (it uses the dive).
+- Picking your moment (uses it)
+- Pets (makes it)
+- Birds (makes it)
 
 **Birdbath** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Your birds come 1 drop sooner. Only turns up with a bird.
 - Swoop: Birds act sooner, so ×2 comes sooner.
+- Birds (uses it)
 
 **Birdseed** (Fusion I, 12 coins. Made by fusing Cockatoo and Crumbs): A pet. Every 4 drops a cockatoo bites a fruit of size 6 or less down one size, for 40 points. For the rest of the jar every merge scores +2 points for each bite, and +2 for each merge that made a size 4 fruit or smaller.
+- Small fruit (uses it)
+- Pets (makes it)
+- Birds (makes it)
 
 **Bite Size** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Fruit you drop are never bigger than size 3. Every merge scores +4 points.
 - Small Fry: Every drop is small, and small merges are ×2.
 - Nursery: More Cherries and Strawberries in the jar.
 - Crumbs: Small merges all jar, and both add points to every one.
 - Against Rich Soil: One stops fruit above size 3, the other makes them all bigger.
+- The Grandmaster: He never gets anything bigger than a Grape from you.
+- Anansi: He asks for one size smaller.
+- Against The Vise: Small drops take longer to reach an Apple.
+- Helix: Small fruit feed her 5%, not 7%.
+- Against The Reaper: Small merges give no drops back.
+- Small fruit (makes it)
+- Big fruit (works against it)
 
 **Bloom Bomb** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Boom fruit grow the fruit they hit one size instead of destroying them, then turn into a Wildcard. Only turns up with something that makes Boom fruit.
 - Cherry Bomb: Grows 3 fruit and leaves a Wildcard, instead of clearing them.
 - Gunpowder Tree: Every 7th drop grows 3 fruit.
 - Wild Card: The Wildcard each bomb leaves scores in full.
 - Masquerade: The Wildcard each bomb leaves is every family.
+- Boom fruit (uses it)
+- Wildcards (makes it)
+- Destroyed fruit (works against it)
 
 **Blue Cheese** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Mouldy fruit can merge with each other, and those merges get ×2 Mult. Opened by Cheese Course.
 - Mushroom Ring: Mould every 12th drop, and mouldy pairs are ×2.
 - Worms: Mouldy fruit from the curse can merge with each other at ×2.
 - The Rot: Fruit he spoils can still merge, at ×2.
+- Sour Graft: Beehive, Golden Hour and Prospector send mouldy fruit instead.
+- Worms contract: You are paid coins to be sent mouldy fruit.
+- Mould (uses it): Two mouldy fruit merge, at ×2.
+- Curses (uses it): Worms sends you mouldy pairs.
 
 **Blue Ribbon** (Rare, 9 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): Starts at ×1 Mult, +0.2 for every charm you own, this one included (5 charms: ×2).
 - Full House: Both want every slot full.
+- The Thief: It still counts the charms he switched off.
+- Fine Goods: Better charms on the shelf for the slots you want full.
+- The shop and rarity (uses it)
+- Fusions (works against it): It counts charms, and a fusion turns 2 into 1.
 
 **Bonfire** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): After a fruit is destroyed (removed without merging), your next 3 merges get ×2 Mult.
 - Cherry Bomb: Destroys fruit on demand, then 3 merges at ×2.
@@ -1011,10 +1224,21 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Termite Mound: Fruit that crumble keep the fire going.
 - Pet Caterpillar: Each meal lights 3 merges at ×2.
 - Holly Bush: Each pop makes your next 3 merges ×2.
+- The Glutton: Each meal of his lights your next 3 merges.
+- The Sky Whale: A burst Cloud lights your next 3 merges.
+- Quarry Jar: Every rock you break lights your next 3 merges.
+- Thorny fruit (uses it): Each pop lights the next 3 merges.
+- Boom fruit (uses it): Each blast lights the next 3 merges.
+- Destroyed fruit (uses it)
+- Pet meals (uses it)
 
 **Briar Patch** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Thorny fruit pop up to 3 fruit instead of 1, one at a time. Each one popped counts as a merge. Only turns up with Bramble Hedge or Holly Bush or Mutagen. Opened by Thicket.
 - Bramble Hedge: Thorns pop 3 instead of 1, and each pop is a merge.
 - Holly Bush: Thorns pop 3 instead of 1, and each pop is a merge.
+- Thorny fruit (uses it): It pops up to 3, and each counts as a merge.
+- Lots of merges (makes it)
+- Destroyed fruit (uses it)
+- Fruit variants (uses it)
 
 **Brinkmanship** (Rare, 9 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): Merges made while the pile is over the line get ×3 Mult. Opened by On the Brink.
 - Whirl: It resets the clock while the pile is over the line, so you can stay up there longer.
@@ -1025,10 +1249,21 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Second Wind: The line moves up just as you cross it.
 - Phoenix: Going too far costs half the jar, not the run.
 - Against Glass Blade: Going over the line breaks it.
+- The Tide: When the line drops, more merges happen over it.
+- The Lid: A lower line puts more of your merges over it.
+- Low Ceiling: More merges happen over a lower line.
+- Pile height (uses it)
 
 **Brushtail Possum** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A pet. Every 7 drops a brushtail possum carries a fruit of size 5 or bigger to its twin and they merge, with ×1.5 Mult.
 - Midas: Gild a big fruit, and the possum carries it to its twin at ×1.5.
 - Gum Tree: 1 more skill point.
+- The Blackout: It finds the pairs you cannot see.
+- The Mirror: It fixes pairs he has pulled apart.
+- Anansi: It finds the pair of Apples for you.
+- The Vise: It merges a pair of size 5 or bigger, which opens the walls.
+- The Reaper: A pet that merges the marked fruit saves it.
+- Big fruit (makes it)
+- Pets (makes it)
 
 **Bullseye** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): A dropped fruit that merges before it touches anything else gets ×2 Mult.
 - Swap: Pick whichever of your two fruit has an open path to its twin.
@@ -1042,47 +1277,100 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pick Your Own: Two fruit to choose from, so one of them has a clear path more often.
 - Companion Planting: Every 4th fruit matches the highest one, and that one is open from above.
 - Dandelion Clock: It drifts to where you aim, so you can steer it onto its twin.
+- Against The Mirror: Landing on the exact fruit is harder with a flipped aim.
+- Against The Storm: Water counts as touching something, so nothing lands clean.
+- Against The Kraken: The fruit is often a different size when it lands.
+- Against Frost: A fruit that freezes as it lands cannot merge on impact.
+- Moon Jar: Slow falls are easier to aim.
+- Freezing (works against it): A fruit that freezes as it lands cannot merge on impact.
+- Picking your moment (uses it)
+- Slingshot throws (uses it)
 
 **Busy Bee** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every 4 drops a bee pollinates a fruit (up to 3 at a time). A pollinated fruit scores ×3 when it merges. Your pets leave pollinated fruit alone.
 - Pollen Count: Up to 3 pollinated fruit, +0.5 Mult each.
 - Cross-Pollination: Every jar's first pollen merge is a seed level.
 - Bottlebrush: It comes 1 drop sooner, so more merges score ×3.
+- The Auditor: Pollen is ×3 after Mult, so his cut misses it.
+- Pollinated fruit (makes it)
+- Bonuses The Auditor cannot touch (makes it)
+- Pets (makes it)
+- Pet meals (works against it)
 
 **Butterfly Garden** (Fusion I, 12 coins. Made by fusing Chrysalis and Busy Bee): Every 3rd fruit your caterpillar eats, it turns into a butterfly: +0.5 Mult for the rest of the run. Every 3 drops a bee pollinates a fruit, and pollinated fruit score ×4 when they merge. Every 6 drops, each butterfly (up to 3) pollinates one of the highest fruit. Opened by Pollinator.
+- Pollinated fruit (makes it)
+- Pets (makes it)
+- Pet meals (uses it)
 
 **Carnival** (Fusion I, 12 coins. Made by fusing Masquerade and Fruit Salad): A merge with a Wildcard counts as every family. In a combo, the merge that brings it to 3 different families gets ×4 Mult and makes your Next fruit a Wildcard.
+- Wildcards (makes it): A combo with 3 families makes your Next fruit one.
+- Wildcards (uses it)
+- The six fruit families (uses it)
+- Combos (uses it)
 
 **Catapult** (Fusion I, 12 coins. Made by fusing Lob and Curveball): Slingshot throws are 30% faster and curve towards the nearest fruit of their size.
+- Slingshot throws (makes it)
+- Slingshot throws (uses it)
 
 **Centre Stage** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Merges in the middle third of the jar get ×2 Mult.
 - Anchor: Pin your target in the middle third.
 - Long Arm: Place 3 fruit in the middle third.
 - Against Tilt: It moves the pile out of the middle third.
+- Against Seesaw Jar: The lean pulls fruit out of the middle.
+- The bottom of the jar (uses it)
+- The walls (works against it)
 
 **Chain Blast** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): 1 in 2 fruit destroyed by a Boom explode too, and can set off more, up to 3 in a row. Only turns up with something that makes Boom fruit. Opened by Kaboom.
 - Cherry Bomb: Half of what it hits blows up as well.
 - Fireworks: Bombs set off more bombs.
+- Boom fruit (uses it)
+- "1 in" chances (uses it)
 
 **Chain Reaction** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): In a combo (merges less than 1 second apart), the 2nd merge gets +0.5 Mult, the 3rd +1, and so on (up to +4).
 - Rumble: 3 seconds of settling often links merges.
 - Stopwatch: Up to +4 Mult for the combo, and +0.5 for each merge from the Lap.
 - Metronome: Long combos climb to +4 Mult.
+- Against The Lodestone: A Slam pins every landed fruit for 2 drops.
+- Spawn: Combos stun toad after toad.
+- Relay Jar: Combos last twice as long.
+- Magnets (uses it): Several of a size arrive together.
+- Glowing fruit (uses it): You never have to hurry to keep a combo.
+- Mould (works against it): A mouldy fruit breaks up your pairs.
+- Freezing (works against it): 3 seconds is longer than a combo lasts.
+- Combos (uses it)
+- Co-op (uses it): Merge every second and your partner always has one to match.
 
 **Change Ringing** (Fusion I, 12 coins. Made by fusing Bell Miner and Double Take): A pet. Each jar it picks a favourite fruit size. A merge that makes that size rings: +0.5 Mult for the rest of the jar. A merge that makes the same size as the merge before it rings too. A merge that rings scores twice.
+- Scoring a merge again (makes it)
+- Picking your moment (uses it)
+- Pets (makes it)
+- Birds (makes it)
 
 **Cherry Pit** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.5 Mult for every Stone fruit merge this jar (two Cherries or two Peaches). Two Peaches merging get ×5 Mult.
 - Against Sieve: It removes the Cherries that Cherry Pit wants to merge.
 - Masquerade: A Wildcard merge is a Stone fruit merge too.
 - Pea Shooter: Cherry pairs are Stone fruit merges.
 - Overgrowth: More Cherries, more Stone fruit merges.
+- The Swarm: Cherry pairs all day.
+- Against The Pruner: If he picks Stone fruit, its merges score nothing.
+- Seedpods (uses it): Free Cherries for Stone fruit merges.
+- The six fruit families (uses it)
+- Small fruit (uses it)
+- Big fruit (uses it)
 
 **Chimera** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Fruit variants can also merge with a fruit one size bigger or smaller. When a fruit variant merges, the fruit it makes is a variant too: one your Orchard makes. Opened by Full Catalogue.
 - The Splice: Double variants that merge with neighbours and stay variants.
+- Terrarium Jar: Variants that keep making variants.
+- Double variants (uses it): Its merges can make them too.
+- Fruit variants (uses it)
 
 **Chrysalis** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every 4th fruit your caterpillar eats, it turns into a butterfly: +0.5 Mult for the rest of the run. Only turns up with a caterpillar.
 - Whistle: One more meal towards the 4 that make a butterfly.
+- Pet meals (uses it)
 
 **Cider Mill** (Fusion I, 12 coins. Made by fusing Cider Press and Hothouse): 1 in 12 fruit you drop is an Apple (6). Pome merges get ×4 Mult. An Apple or Pear that lands on a Cherry or Strawberry crushes it: it scores its points and counts as destroyed.
+- The six fruit families (uses it)
+- Big fruit (uses it)
+- Destroyed fruit (makes it)
 
 **Cider Press** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Pome merges (two Apples or two Pears) get ×3 Mult.
 - Twin: Copy an Apple. The pair is a Pome merge at ×3.
@@ -1091,16 +1379,27 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gourd Vine: Pears from the vine, and two of them are ×3.
 - Scrumping: 1 fruit in 14 is an Apple, and two of them are ×3.
 - Pear Espalier: 1 fruit in 15 is a Pear, and two of them are ×3.
+- Against The Pruner: If he picks Pome, its merges score nothing.
+- The six fruit families (uses it)
+- Big fruit (uses it)
 
 **Circus** (Fusion I, 12 coins. Made by fusing Rainbow Lorikeet and Joker Seed): A pet: lorikeets that perch and hop, +1 Mult for each one in it. Every 7 drops each turns a fruit of size 3 or less into a Wildcard, and every 10th fruit is a Wildcard. Wildcard merges score full points and count as every fruit family.
+- Wildcards (makes it)
+- Wildcards (uses it)
+- Pets (makes it)
+- Birds (makes it)
 
 **Citrus Blast** (Fusion I, 12 coins. Made by fusing Zest Bomb and Citrus Squeeze): Boom fruit only hit Citrus, up to 3 anywhere in the blast. Every Citrus destroyed counts as a merge and gives +0.4 Mult for the rest of the jar and every tool +1 charge. Citrus merges give every tool +1 charge.
+- Boom fruit (uses it)
+- Using tools (makes it)
 
 **Citrus Squeeze** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Citrus merges (two Lemons or two Oranges) give every tool +1 charge.
 - Shake: Citrus merges fill it, and a throw makes more of them.
 - Masquerade: A Wildcard merge also charges your tools.
 - Lemon Terrace: Twice the Lemons, and each pair charges every tool.
 - Citrus Grove: Twice the Lemons, and each pair charges every tool.
+- The six fruit families (uses it)
+- Using tools (makes it)
 
 **Clean Plate** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): ×2 Mult while the jar holds 6 fruit or fewer.
 - Rumble: Finds the merges you missed, which keeps the jar under 6 fruit.
@@ -1113,39 +1412,83 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Glass Blade: A short pile never breaks it.
 - Against High Wire: One wants a tall pile, the other 6 fruit.
 - Against Hoarder: One wants a full jar, the other an empty one.
+- The Glutton: He keeps the jar small for you.
+- Against The Twins: Nearly every merge leaves something behind.
+- Against The Quarry: Every rock takes one of your 6 places.
+- The Masks: Only the jar on screen is counted, so 6 or fewer is easier.
+- Against The Sky Whale: Every Cloud takes one of your 6 places.
+- Helix: With nothing to hold she loses 5% a drop.
+- Slime Mould: He sits on your biggest cluster, so do not build one.
+- Against The Melon Queen: Her Watermelon takes one of your 6 places.
+- Against Blight: The rocks fill your 6 places.
+- Rocks (works against it): Each rock takes one of your 6 places.
+- Chameleons (works against it): A low pile keeps it green.
+- Seedpods (works against it): Every merge leaves one more fruit behind.
+- Pile height (works against it)
+- A tidy jar (uses it)
+- The bottom of the jar (makes it)
+- Leaving fruit alone (works against it)
 
 **Climbing Ivy** (Fusion I, 12 coins. Made by fusing Wallflower and High Wire): Merges touching a wall score +30 points and get ×1.5 Mult. ×3 Mult while the pile reaches the gold line near the top of the jar. Fruit touching a wall never count as over the line.
 - Tilt: Merges at the wall, in a pile leaning high up one side.
+- The Syrup: Stick them to the wall, where they never count as over the line.
+- The Vise: The walls come to your fruit, and those never count as over the line.
+- Balloons (uses it)
+- Pile height (uses it)
+- Pile height (keeps you safe): Fruit touching a wall never count.
+- The walls (uses it)
 
 **Close Enough** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): A fruit you drop can merge with a fruit one size bigger or smaller on its first touch, making one size above the bigger one.
 - Rewind: Take back a fruit that rolled the wrong way before it merged.
 - The Kraken: A fruit that shifts by one size can still merge.
 - Terraces: Two ways to turn a near match into a merge.
+- The Gambler: Random sizes are easier to use when one size off still merges.
+- Picking your moment (makes it)
 
 **Cluster Bomb** (Fusion I, 12 coins. Made by fusing Shrapnel and Chain Blast): Boom blasts reach 50% further and hit up to 5 fruit. Every fruit a Boom destroys counts as a merge, scores 20 more points and explodes too.
+- Boom fruit (uses it)
 
 **Cockatoo** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A pet. Every 6 drops a cockatoo bites a fruit of size 6 or less down one size, for 40 points.
 - Flock: Every bite sets the small fruit hopping.
 - Swoop: A bite every 6 drops is ×2 for the next merge.
 - Gum Tree: 1 more skill point.
+- Small fruit (makes it)
+- Pets (makes it)
+- Birds (makes it)
 
 **Compost** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Gains +0.05 Mult every time a fruit is destroyed (removed without merging: Boom, pets, Sieve, Harvest, Scrub, Safety Net).
 - Cherry Bomb: Destroys fruit on demand, and Compost keeps the Mult for the run.
 - Sieve: Each Cherry is +0.05 Mult for the run.
 - Harvest: Each fruit it takes is +0.05 Mult for the run.
+- The Glutton: Every fruit he eats is Mult for the rest of the run.
+- The Sky Whale: A Cloud that bursts counts as destroyed.
+- Quarry Jar: Every rock you break is Mult for the run.
+- Boom fruit (uses it): Each fruit it destroys is +0.05 Mult.
+- Destroyed fruit (uses it)
+- Growing all run (uses it)
 
 **Compost Bin** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): In the shop, seeds cost 1 coin less for every fruit destroyed (removed without merging) in the jar you just played, up to 3 less.
 - Sieve: Clearing 3 makes your next seeds 3 coins cheaper.
+- The Glutton: Every fruit he eats makes the next seed cheaper.
+- Destroyed fruit (uses it)
 
 **Compote** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): An Overripe fruit that grows by itself scores as a merge and keeps your combo going. Only turns up with Late Harvest or Fruit Fly Trap or Mutagen or Monstera. Opened by Fermenting.
 - Hot Streak: Growing by itself counts as a merge.
 - Monstera: Overripe fruit that score as they grow.
 - Late Harvest: It scores and keeps your combo when it grows.
 - Fruit Fly Trap: It scores and keeps your combo when it grows.
+- Overripe (uses it): The growth scores as a merge and keeps your combo alive.
+- Combos (makes it)
+- Leaving fruit alone (uses it)
+- Fruit variants (uses it)
 
 **Compound Interest** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.05 Mult for every coin of interest you have earned this run (up to +5).
 - Savings Account: More interest, more Mult.
 - Tip Jar: Coins held earn the interest that it grows on.
+- The Taxman: It counts interest you have earned, not coins you hold.
+- Coins you keep (uses it)
+- The shop and rarity (works against it)
+- Growing all run (uses it)
 
 **Cornucopia** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): ×1.5 Mult. Every merge that makes an Orange (5) or bigger gives 1 drop back.
 - Double Down: Cornucopia gives back what it costs.
@@ -1157,14 +1500,24 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Golden Touch: More drops, more big fruit, more coins.
 - Tip Jar: Longer jars reach more 10th merges.
 - Bumper Crop: Joins two small fruit in your hand, so each drop gets you nearer to an Orange.
+- Against The Leech: More drops means more time for her to drink.
+- Lots of merges (makes it)
+- Big fruit (uses it)
+- Drops (makes it)
+- Co-op (uses it): Spare drops can be sent to your partner.
 
 **Coupon** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Everything in the shop costs 1 coin less.
 - Gobbler: Charms to feed it cost 1 coin less.
 - Seed Packet: Seeds are 2 coins cheaper between them.
+- Against Hardcore Jar: Prices are doubled after the discount.
+- The shop and rarity (makes it)
 
 **Cracked Mirror** (Cursed, 10 coins. shop 1 in 850 (2.7% of runs)): Every merge scores twice. **Curse:** Your aim is flipped left to right, and every 6 drops a clown swaps two fruits across the jar.
 - Hot Streak: Every merge scores twice.
 - Ripening: The points fruit have saved up score twice.
+- The Auditor: Scoring twice is not Mult.
+- Bonuses The Auditor cannot touch (makes it)
+- Scoring a merge again (makes it)
 
 **Crescendo** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): In a combo (merges less than 1 second apart), the 2nd merge and every merge after it get ×2 Mult.
 - Shake: One Shake can set off a string of merges, and every one after the first is doubled.
@@ -1175,15 +1528,24 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Firefly Glade: Combos that do not need speed.
 - Metronome: 2.5 seconds between merges, and all but the first are doubled.
 - Siamese Squash: One drop is a combo of 2 or more, all doubled after the first.
+- Relay Jar: Combos last twice as long.
+- Double Yolks (uses it): The second merge is already ×2.
+- Glowing fruit (uses it): The combo ×2 without the rush.
+- Combos (uses it)
 
 **Cross-Pollination** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): The first pollinated merge of each jar gives the seed of the size it makes +1 level. Only turns up with a bee.
 - Busy Bee: Every jar's first pollen merge is a seed level.
+- Pollinated fruit (uses it)
+- Seeds (makes it)
 
 **Crowd Pleaser** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every tool use scores 25 points.
 - Swap: Only 3 charge, so its 25 points come round often.
 - Cash Out: 2 coins and 25 points.
 - Slingshot: Switching it on scores 25 points for 1 charge.
 - Moon Boots: Each time you switch it on is 25 points, for only 1 charge.
+- Against The Padlock: No tool uses, no points.
+- Using tools (uses it)
+- Tools held ready (works against it)
 
 **Crumbs** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every merge that makes a size 4 fruit or smaller adds +2 points to every merge for the rest of the jar.
 - Blender: Each small merge adds 2 points to every later one.
@@ -1191,33 +1553,67 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Swarm: Every small merge adds points to the rest of the jar.
 - The Auditor: He cuts Mult, not points, and these add up.
 - Bite Size: Small merges all jar, and both add points to every one.
+- The Pruner: A cut merge scores nothing, but it still counts here and still charges tools.
+- Slime Mould: A merge in the slime still counts here.
+- Overgrowth: More small merges, and each one adds points for the jar.
+- Blender Jar: Points count as much as Mult here.
+- Lots of merges (uses it)
+- Small fruit (uses it)
 
 **Crystal Cave** (Fusion I, 12 coins. Made by fusing Geode and Pebble Polish): A rock touched by 2 merges cracks open into a gold fruit of its size. Every rock touching a merge adds +20 points to it.
 - Medusa: A cluster of stones, and 2 merges crack each into gold.
+- The Twins: 2 merges turn an Evil Cherry into a gold Cherry.
+- The Quarry: 2 merges turn each of his rocks into gold.
+- Blight: The curse's rocks crack into gold after 2 merges.
+- Rocks (uses it): 2 merges crack a rock into gold, and it adds 20 points to each merge on the way.
+- Gold fruit (makes it)
 
 **Currawong** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A pet. Every 8 drops a currawong calls, and your last merge scores again.
 - Swoop: The bird acts, and your next merge is ×2.
 - Sweet Spot: Have it call after your 5th merge.
+- Bonuses The Auditor cannot touch (makes it)
+- Scoring a merge again (makes it)
+- Pets (makes it)
+- Birds (makes it)
 
 **Curveball** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A thrown fruit curves towards the nearest fruit of its size. Only turns up with Slingshot.
 - Slingshot: A bad throw bends towards a match.
+- The Blackout: A thrown fruit bends towards its size, even one you cannot see.
+- Slingshot throws (makes it)
 
 **Dawn Chorus** (Fusion I, 12 coins. Made by fusing Flock and Early Bird): ×2 Mult for your first 6 drops of each jar, and every bird you hold acts on each of them. When a bird acts, fruit of size 2 or less hop towards their nearest twin (1 size more for each bird you hold). In the first 6 drops, fruit of every size hop.
+- Drops (uses it)
+- Pets (makes it)
+- Birds (makes it)
+- Birds (uses it)
 
 **Demolition** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every merge scores +3 points for every fruit destroyed (removed without merging) this jar.
 - Cherry Bomb: Each fruit it hits adds 3 points to every later merge.
 - Sieve: Each Cherry adds 3 points to every later merge this jar.
 - Harvest: Each fruit it takes adds 3 points to every later merge.
+- The Glutton: Every fruit he eats is 3 more points on every merge.
+- Blight: Rocks a blast breaks count as destroyed.
+- Quarry Jar: Every rock you break adds 3 points to every merge.
+- Boom fruit (uses it)
+- Destroyed fruit (uses it)
 
 **Dive Bomb** (Fusion I, 12 coins. Made by fusing Swoop and Encore): When a bird acts, your next merge gets ×6 Mult. After you use a tool, your next merge gets ×3 Mult and your birds come 2 drops sooner.
+- Using tools (uses it)
+- Birds (uses it)
 
 **Doggy Bag** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +0.1 Mult for every fruit your pets have eaten this jar. Only turns up with a pet that eats fruit.
 - Whistle: Each meal is +0.1 Mult.
+- Pet meals (uses it)
 
 **Domino** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): The 4th merge of a combo gives 1 drop back. Opened by Domino Effect.
 - Free Sample: Both stretch the jar. Long jars suit charms that grow by the merge.
 - Triple Yolk: Four merges in a row gives the drop back.
 - Drumroll: The 3rd merge gives Mult, the 4th a drop.
+- The Hourglass: Every 4-merge combo wins a drop back.
+- The Reaper: Another way to win drops back.
+- Double Yolks (uses it)
+- Combos (uses it)
+- Drops (makes it)
 
 **Double Take** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A merge that makes the same fruit size as the merge before it scores twice.
 - Swap: Pick the fruit that repeats the size you just made.
@@ -1229,32 +1625,52 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Second Helping: Every 5th fruit repeats the last.
 - Ringtail Possum: It makes a merge for you, which can repeat the last size.
 - Terraces: Where you drop decides the size, so you can repeat the last one.
+- The Auditor: Scoring twice is not Mult.
+- Bonuses The Auditor cannot touch (makes it)
+- Scoring a merge again (makes it)
+- Picking your moment (uses it)
 
 **Double or Nothing** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every merge has a 1 in 2 chance of ×2 Mult. Otherwise it gets ×0.75.
 - Lucky Clover: Both roll on every merge.
+- "1 in" chances (makes it)
 
 **Drumroll** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): The 3rd merge of every combo gives +0.2 Mult for the rest of the jar.
 - Shake: One throw can start a combo of 3.
 - Blender: One use is often 3 merges in a row, a full combo without a drop.
 - Stopwatch: More combos of 3 in 6 seconds.
 - Domino: The 3rd merge gives Mult, the 4th a drop.
+- Combos (uses it)
 
 **Dynamo** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): Every drop gives each tool 1 charge. Opened by Busy Hands.
 - Cash Out: 1 more charge a drop, so it pays more often.
 - Slingshot: Gets back the charge each throw uses.
 - Moon Boots: Switch it on and off before each drop and the charge never runs down.
+- Against The Miser: Its charge is halved, then stops.
+- Using tools (makes it)
+- Tools held ready (makes it)
 
 **Early Bird** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): ×2 Mult for your first 6 drops of each jar.
 - Doubles: 4 fruit from 2 drops while the ×2 lasts.
 - Morning Dew: The first 6 drops are ×2, and they are all Cherries that merge easily.
 - Juicer: Doubles your starting Mult, and the first 6 drops double it again.
 - Honey Pot: 8 points before the ×2.
+- The Hourglass: Your first 6 drops are a third of the jar.
+- The Masks: You play two small piles, and your first 6 drops start both.
+- The Reaper: Your first 6 drops are half the jar.
+- Short Day: Your first 6 drops are a third of the jar.
+- Drops (uses it)
 
 **Echo** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every 5th merge in a jar scores twice.
 - Shake: Many merges in a few seconds, so a 5th comes round fast.
 - Double Down: Aim it at a 5th merge, which scores twice.
+- The Auditor: Scoring twice is not Mult.
+- Bonuses The Auditor cannot touch (makes it)
+- Lots of merges (uses it)
+- Scoring a merge again (makes it)
 
 **Eden** (Fusion II, 15 coins. Made by fusing Greenhouse and Harvest Festival): Does everything Greenhouse and Harvest Festival do. Also, every jar you clear gives +1 level to your 2 lowest seeds, and seeds give their bonus twice.
+- Seeds (makes it)
+- Seeds (uses it)
 
 **Encore** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): After you use a tool, your next merge gets ×3 Mult.
 - Shake: The next merge gets ×3, and the throw makes it happen without a drop.
@@ -1264,10 +1680,16 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Slingshot: Switching it on gives your next merge ×3 for 1 charge.
 - Moon Boots: Switch it on and off for 1 charge, and the next merge is ×3.
 - Supernova: The first merge of the burst gets ×3 as well as ×10.
+- Against The Padlock: No tool uses, no ×3.
+- Scoring a merge again (uses it)
+- Picking your moment (uses it)
+- Using tools (uses it)
 
 **Family Tree** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Fruit in the same family share seeds: each also gets half the other's seed levels (Lemon and Orange, Strawberry and Grape, Apple and Pear, Melon and Watermelon). Peach and Pineapple get nothing. Opened by Family Reunion.
 - Gardener: A seed level also gives half to its family partner.
 - Rootstock: Seed levels also give half to the family partner.
+- The six fruit families (uses it)
+- Seeds (uses it)
 
 **Fat Wallet** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.1 Mult for every coin you hold (up to +4).
 - Midas: Pays coins, and each one you hold is Mult.
@@ -1278,59 +1700,123 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Golden Touch: A coin for each big fruit, and each one held is Mult.
 - Truffle Hunt: A coin every 6 drops, and each one held is Mult.
 - Money Tree: A coin from every 10th fruit, and each one held is Mult.
+- Double Up: Double your coins and its Mult goes up with them.
+- Coins you keep (uses it)
+- The shop and rarity (works against it)
+- The Scalper (works against it): The more you hold, the more he charges.
+- The Miser's goblins (works against it): Each coin they take is 0.1 Mult.
 
 **Feast** (Fusion I, 12 coins. Made by fusing Well Fed and Doggy Bag): +0.15 Mult for every fruit your pets have eaten this jar. Once they have eaten 3, ×2.5 Mult for the rest of the jar.
+- Drops (makes it): Its form Seconds gives drops back for meals.
+- Pet meals (uses it)
 
 **Feeding Frenzy** (Fusion I, 12 coins. Made by fusing Small Fry and Pet Caterpillar): Merges that make a size 4 fruit or smaller get ×3 Mult. Every 4 drops a caterpillar eats a small fruit (size 3 or less) for 90 points, and up to 2 small fruit touching it for 90 each.
+- The Swarm: Every merge is small, and every fruit is food.
+- Small fruit (uses it)
+- Pets (makes it)
+- Pet meals (makes it)
 
 **Fertile Ground** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A fruit resting on the jar floor for 5 drops grows one size (once each, up to size 9).
 - Anchor: Keeps a fruit on the floor for the 5 drops it needs.
 - Lead Weight: Puts the fruit you want grown on the floor.
 - Skyline: Fruit on the floor grow, and every size from 6 up counts.
 - Against The Rot: One wants fruit left on the floor, the other spoils them there.
+- Anansi: A fruit that grows to a Pear counts.
+- Against Spawn: Fruit resting on the floor sit in his toxin.
+- Big fruit (makes it)
+- The bottom of the jar (uses it)
+- Leaving fruit alone (makes it)
 
 **Finisher** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): When a combo of 2 or more merges ends, it scores +25 points for every merge in it.
 - Shake: Everything that merges as the pile lands is counted when the combo ends.
 - Blender: The merges it makes count as one combo, and Finisher pays for each.
 - Stopwatch: One long combo in a Lap, paid out at the end.
+- Slime Mould: The bonus for ending a combo is not a merge, so it is safe.
+- Combos (uses it)
 
 **Fireworks** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every 6th drop is a Boom fruit. Every fruit it blows up counts as a merge.
 - Chain Blast: Bombs set off more bombs.
 - The Sky Whale: Blasts pop Clouds.
+- The Twins: A blast destroys Evil Cherries.
+- The Grandmaster: A blast can clear his Black fruit.
+- Against The Slick: Every fruit is Slippery, so no Boom fruit drops.
+- The Weaver: A blast in reach cuts the strand.
+- Helix: A blast near a root makes it let go, and she loses 2%.
+- Rocks (works against it)
+- Boom fruit (makes it)
+- Lots of merges (makes it)
+- Destroyed fruit (makes it)
 
 **Flock** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): When a bird acts, every fruit of size 2 or less hops towards its nearest twin. Each bird you hold raises that by 1 size, up to size 6. Only turns up with a bird.
 - Cockatoo: Every bite sets the small fruit hopping.
 - Whipbird: Two hops at once.
+- Combos (makes it)
+- Birds (uses it)
 
 **Floor Show** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Merges touching the floor score +15 points.
 - Lead Weight: Gets a fruit down to the floor for 15 more points.
 - Long Arm: Reach past the pile to the floor.
 - Haunted Orchard: A Ghost with no twin goes all the way to the floor.
+- Against The Rot: It wants fruit on the floor, where he spoils them after 12 seconds.
+- Against The Storm: Few fruit touch the floor.
+- Ghosts (uses it): They sink to the floor.
+- The bottom of the jar (uses it)
 
 **Flying Fox** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A pet. Every 6 drops a flying fox licks your next fruit: it drops Sticky. Sticky merges get ×2 Mult.
 - Sweet Tooth: The fox's Sticky merges are ×2 and 20 points more.
 - Bottlebrush: It comes 1 drop sooner, and its Sticky merges are ×2.
 - Gum Tree: 1 more skill point.
+- The Blackout: Comes a drop sooner here.
+- The Syrup: His Sticky merges get ×2.
+- Moon Jar: Slow falls make it easier to place a Sticky fruit.
+- Sticky Fingers: Every 3rd fruit merges at ×2.
+- Sticky fruit (makes it)
+- Sticky fruit (uses it): Sticky merges get ×2.
+- The walls (makes it)
+- Pets (makes it)
 
 **Fondue** (Fusion I, 12 coins. Made by fusing Blue Cheese and Ice Sculptor): Mouldy and frozen fruit can merge with any fruit of their size. Those merges, and the next merge of a fruit that has been frozen, get ×2 Mult.
+- The Rot: Mouldy fruit merge with any fruit of their size, at ×2.
+- Cold Snap: Frozen fruit can still merge, at ×2.
+- Worms: The curse's mouldy fruit merge with any fruit of their size, at ×2.
+- Frost: Frozen fruit can still merge, at ×2.
+- Frost contract: Frozen fruit merge at ×2.
+- Mould (uses it): Mouldy fruit merge with any fruit of their size, at ×2.
+- Freezing (uses it): Frozen fruit can merge, at ×2.
 
 **Fort Knox** (Fusion I, 12 coins. Made by fusing Gold Plating and Gold Standard): Gold fruit never count as over the line. +0.15 Mult for every coin gold fruit have paid you this run (up to +7).
+- Gold fruit (makes it)
+- Gold fruit (uses it): Coins paid by gold become Mult, and gold never counts as over the line.
+- Pile height (keeps you safe): Gold never counts as over the line.
 
 **Four-Leaf Clover** (Fusion I, 12 coins. Made by fusing Lucky Clover and Horseshoe): 1 in 2 merges get ×3 Mult. Your other "1 in" chances happen twice as often. When a "1 in" Mult chance misses, the next merge's chances are certain.
+- "1 in" chances (makes it)
+- "1 in" chances (uses it)
 
 **Fruit Salad** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): In a combo (merges less than 1 second apart), the merge that brings it to 3 different families gets ×3 Mult.
 - Masquerade: One Wildcard brings a combo to 3 families.
 - Crop Rotation: 3 families in turn, ready for one combo.
+- Wildcards (uses it)
+- The six fruit families (uses it)
+- Combos (uses it)
 
 **Full Deck** (Fusion I, 12 coins. Made by fusing Joker Seed and Wild Card): Every 7th fruit is a Wildcard. Wildcard merges score full points and get ×1.5 Mult.
+- Wildcards (makes it)
+- Wildcards (uses it)
 
 **Full House** (Rare, 9 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): ×2 Mult while every charm slot is filled. Opened by Fully Loaded.
 - Blue Ribbon: Both want every slot full.
 - Boarding School: Keeps a pet without using a slot you need.
+- The Thief: The slots are still full, even with a charm switched off.
+- The shop and rarity (uses it)
+- Fusions (works against it): A fusion opens a slot, which turns it off until you fill it.
 
 **Gardener** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every boss you beat (mini bosses too) gives +1 level to the seed of a random fruit size.
 - Abacus: A level from every boss.
 - Family Tree: A seed level also gives half to its family partner.
+- Ripeness 6: Mini bosses count too, so more seed levels.
+- Seeds (makes it)
+- How bosses work (uses it)
 
 **Gargoyle** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Rocks never count as over the line. +0.5 Mult for every rock in the jar.
 - Petrify: Petrified fruit are rocks, so each is +0.5 Mult.
@@ -1342,6 +1828,19 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Twins: Evil Cherries are rocks: +0.5 Mult each.
 - Blight: The rocks it sends are +0.5 Mult each.
 - The Melon Queen: The rock she drops in phase 2 is +0.5 Mult.
+- The Gambler: Skulls are his most common spin, and each is a rock for you.
+- The Lid: Rocks cannot go over his lower line.
+- The Sky Whale: Leave Clouds alone: each is +0.5 Mult and never over the line.
+- Sour Graft: Most Orchard items send rocks, each +0.5 Mult.
+- Thin Ice: Rocks never count as over the line, so a thinner margin matters less.
+- Rubble: You are paid a crate to be sent rocks.
+- Blight contract: You are paid coins to be sent rocks.
+- Quarry Jar: The rocks are Mult until a merge breaks them.
+- Rocks (uses it)
+- Chameleons (uses it): Rocks count towards the height that turns it red.
+- Pile height (keeps you safe)
+- Curses (uses it): Blight and Sour Graft send you rocks.
+- Sabotage (uses it): A Rock sent to you is +0.5 Mult.
 
 **Geode** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A rock touched by 3 merges cracks open into a gold fruit of its size.
 - Petrify: 3 merges against it turn it gold. Merge it before the jar ends, or it crumbles.
@@ -1351,6 +1850,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Hallmark: Rocks become gold, and gold merges are +0.5 Mult.
 - The Quarry: His rocks turn into gold fruit.
 - The Twins: An Evil Cherry touched by 3 merges is a gold Cherry.
+- The Melon Queen: 3 merges turn her big rock into a big gold fruit.
+- Blight: The curse's rocks crack into gold fruit after 3 merges.
+- Sour Graft: The rocks it sends crack into gold.
+- Rubble: The rocks turn into gold.
+- Rocks (uses it)
+- Gold fruit (makes it)
 
 **Ghost Bat** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A pet. Every 6 drops a ghost bat haunts your next fruit: it drops as a Ghost. Ghost and Glow merges get ×1.75 Mult.
 - Lodestar: The bat's Ghost can be made magnetic as well.
@@ -1358,56 +1863,105 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Haunted Orchard: More Ghosts, each ×1.75.
 - Firefly Glade: Glow merges get the bat's ×1.75.
 - Will-o'-Wisp: More Ghosts, each ×1.75.
+- The Blackout: Comes a drop sooner here, and Ghosts find their twin without you.
+- The Weaver: Its Ghosts sink through her silk.
+- Ghosts (makes it)
+- Ghosts (uses it): Ghost merges get ×1.75.
+- Glowing fruit (uses it): Glow merges get ×1.75, the same as Ghosts.
+- The bottom of the jar (makes it)
+- Pets (makes it)
 
 **Glass Blade** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): ×3 Mult. It shatters (and is gone after the jar) the moment your pile goes over the line.
 - Against Brinkmanship: Going over the line breaks it.
 - Clean Plate: A short pile never breaks it.
+- Against The Tide: The moment the line drops under your pile, it shatters.
+- Pile height (works against it)
+- A tidy jar (uses it)
 
 **Gobbler** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): When you sell another charm, Gobbler eats it: no coins, but +0.25 Mult for every coin it was worth.
 - Cash Out: Pays for charms to feed it.
 - Haggler: Charms are worth their full price, so each meal is bigger.
 - Coupon: Charms to feed it cost 1 coin less.
 - Loose Change: It eats the 2 extra coins as well, which is +0.5 Mult a charm.
+- Ripeness 4: Some charms cannot be sold to feed it.
+- The shop and rarity (uses it)
+- The Scalper (uses it): What Gobbler eats can be bought back from him.
 
 **Gold Digger** (Fusion I, 12 coins. Made by fusing Truffle Hunt and Pay Dirt): Every fruit your Mole eats pays 2 coins and turns a fruit next to it gold. The first gold merge of each jar pays 3 more coins.
+- Gold fruit (makes it)
+- Pet meals (uses it)
+- Coins you keep (makes it)
 
 **Gold Leaf** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): The first fruit you drop in each jar is gold.
 - Magpie: +0.75 Mult from the first drop if you leave it alone.
 - Pay Dirt: Your first fruit is gold, so there is always a gold merge to pay out.
 - Alchemy: 1 time in 3 your first gold fruit makes another.
+- Bleak Night: He never takes a gold fruit's face.
+- Against Worms: A fruit that arrives mouldy loses its gold.
+- Gold fruit (makes it)
 
 **Gold Plating** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Gold fruit never count as over the line.
 - Midas: A gold fruit is safe above the line. Tap the top one.
+- Gold fruit (uses it)
+- Pile height (keeps you safe)
 
 **Gold Standard** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.1 Mult for every coin gold fruit have paid you this run (up to +5). Opened by Golden Thread.
 - Midas: Every coin gold pays is Mult for the run.
+- The Taxman: It counts coins gold has paid, not coins you hold.
+- The Miser: It counts coins gold has paid, not coins you hold.
+- Gold fruit (uses it)
+- Growing all run (uses it)
 
 **Golden Age** (Fusion II, 15 coins. Made by fusing Philosopher's Stone and The Mint): Does everything Philosopher's Stone and The Mint do. Also, every merge with a gold fruit makes a gold fruit, pays 1 coin and gets ×3 Mult.
+- The Sky Whale: A gold merge turns the Clouds it touches into gold instead of bursting them.
+- Rocks (uses it): Does what Philosopher's Stone does to rocks.
+- Gold fruit (makes it)
 
 **Golden Berry** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): 1 in 8 merges that make a Strawberry (2) make it gold.
 - Strawberry Runners: More Strawberries made, more chances of gold.
+- Gold fruit (makes it)
+- Small fruit (uses it)
+- "1 in" chances (uses it)
 
 **Golden Goose** (Fusion I, 12 coins. Made by fusing Piggy Bank and Savings Account): +4 coins every time you clear a jar. Interest can pay up to 10 coins per jar. Every 10th fruit is a golden egg: when it merges it pays half the new fruit's size in coins, rounded up.
+- Treats, Charged, Coin, Candy and Brittle fruit (makes it): Every 10th fruit is a golden egg.
+- Coins you keep (makes it)
 
 **Golden Rain** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Active (tap it in a jar, then Use; 10 charge, 1 per merge): every fruit in the jar turns gold. Each scores ×3 and pays 4 coins when it merges.
 - Golden Hand: With Golden Rain, everything is gold and Golden Hand's coins feed its own Mult.
 - Supernova: Everything gold, then everything merged at ×10.
 - Hallmark: A jar full of gold is the full ×3.
+- The Padlock: It is a charm, so he does not lock it.
+- The Miser: Legendary charms charge at full speed here.
+- Bleak Night: Turns every faceless fruit gold, and gold keeps its face.
+- Gold fruit (makes it)
+- Bonuses The Auditor cannot touch (makes it)
 
 **Golden Touch** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Earn 1 coin whenever you make a size 6 fruit or bigger.
 - Rich Soil: Size 6 comes sooner, and each one pays 1 coin.
 - Fat Wallet: A coin for each big fruit, and each one held is Mult.
 - Cornucopia: More drops, more big fruit, more coins.
+- Big fruit (uses it)
+- Coins you keep (makes it)
 
 **Grafter** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +2 Mult for every fusion you hold.
 - Rootstock: Fusing gives seed levels and Mult.
+- Graft Jar: More fusions, sooner, at +2 Mult each.
+- Random Jar: You start with a fusion.
+- Fusions (uses it): +2 Mult for every fusion you hold.
+- Growing all run (uses it)
 
 **Grand Finale** (Fusion I, 12 coins. Made by fusing Finisher and Crescendo): In a combo, the 2nd merge and every merge after it get ×2 Mult. When a combo of 2 or more ends, it scores +30 points for every merge in it. A combo of 3 or more then scores every merge in it again at half.
+- Combos (uses it)
 
 **Greenhouse** (Fusion I, 12 coins. Made by fusing Gardener and Abacus): Every boss you beat (mini bosses too) gives +1 level to the seeds of 2 random fruit sizes. +0.2 Mult for every seed level you hold (up to +5 Mult).
+- Seeds (makes it)
+- Seeds (uses it)
+- How bosses work (uses it)
 
 **Hall Pass** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): When you skip a jar, you take both tickets. Opened by Express Lane.
 - Truant's Note: You skip anyway, and take both tickets.
+- Skipping jars (makes it)
 
 **Hallmark** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Starts at ×1 Mult, +0.5 for every gold fruit merged this jar (up to ×3).
 - Midas: Each gold merge is +0.5 Mult for the rest of the jar.
@@ -1420,23 +1974,43 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Magpie: The bird makes gold, Hallmark counts it.
 - Alchemy: Gold that makes gold.
 - Kintsugi: Gold fruit for Hallmark, one from every Glass.
+- The Gambler: His Cherries and 777 give you gold fruit.
+- Gold fruit (uses it)
 
 **Hanging Gardens** (Fusion II, 15 coins. Made by fusing Skyscraper and Climbing Ivy): Does everything Skyscraper and Climbing Ivy do. Also, the line rises 15% of the jar, and merges above where it was get ×3 Mult.
+- The Lid: Its 15% higher line cancels his 14%.
+- Big fruit (uses it)
+- Pile height (uses it)
+- The walls (uses it)
 
 **Harvest Festival** (Fusion I, 12 coins. Made by fusing Harvest Moon and Seed Bank): In each jar, the first merge that makes each size with a seed of level 3 or higher gets ×3 Mult and pays 1 coin. Seed prices stop rising once a seed reaches level 2.
+- Seeds (makes it)
+- Seeds (uses it)
 
 **Harvest Moon** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): In each jar, the first merge that makes a size with a seed of level 3 or higher gets ×3 Mult.
 - Ripen: Grow a fruit into a pair that makes your level 3 seed's size.
 - Bloom: Brings a seed to level 3 without the shop.
 - Double Down: ×4 on the merge that already gets ×3 from your seed.
 - Seed Bank: Level 3 seeds stay cheap.
+- Against Bleak Night: A seed only counts as level 3 if your lowest one is.
+- Seed Sale: 3 free levels on one size reach level 3 at once.
+- Scoring a merge again (uses it)
+- Seeds (uses it)
 
 **Hat Trick** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): When two fruit merge, a third of their size close by jumps in and they merge twice: one size up, then one more. Both merges score.
 - Twin: Copy the size that has two together. Drop it in and all three go.
 - Lodestar: Pulls the matches close together, so a third is near enough to jump in.
 - Doubles: Two of a size at once, next to a third.
+- The Maestro: One good tap pays for every merge that follows it.
+- Magnets (uses it): It brings the third fruit close.
+- Combos (makes it)
+- A tidy jar (makes it)
 
 **Headliner** (Fusion I, 12 coins. Made by fusing Showman and Encore): Every tool use gives +0.5 Mult until the jar ends, and gives your next merge ×3 Mult. The first tool you use each jar works twice: it fires again a second later (a tool you aim, switch on or time gets its charge back instead).
+- Against The Padlock: No tool uses, no Mult.
+- Using tools (makes it)
+- Using tools (uses it)
+- Tools held ready (works against it)
 
 **Heart of Stone** (Cursed, 10 coins. shop 1 in 850 (2.7% of runs)): Every merge gets ×1.2 Mult for each rock in the jar. **Curse:** Every 5th drop is a rock that never merges.
 - Petrify: Petrified fruit are rocks, so every merge gets another ×1.2.
@@ -1448,6 +2022,16 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Twins: Evil Cherries are rocks: ×1.2 each.
 - Blight: The rocks it sends are ×1.2 each.
 - The Melon Queen: The rock she drops in phase 2 is at least ×1.2.
+- The Gambler: Every Skull is another ×1.2.
+- The Sky Whale: Leave Clouds alone: each is ×1.2.
+- Sour Graft: Most Orchard items send rocks, each ×1.2.
+- Rubble: You are paid a crate to be sent rocks.
+- Blight contract: You are paid coins to be sent rocks.
+- Against Quarry Jar: Merges break the rocks it counts.
+- Cursed Crate: One of the Cursed charms it can hold.
+- Rocks (makes it)
+- Rocks (uses it)
+- Pile height (makes it)
 
 **Heavyweight** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Merges that make a size 6 fruit or bigger get ×2.5 Mult. On the Seesaw Jar, size 6 fruit and bigger weigh double.
 - Ripen: Turn an Orange into an Apple, and the pair makes a big fruit for ×2.5.
@@ -1457,15 +2041,29 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Melon Fever: The merges that grow it also get ×2.5.
 - The Vise: Making a size 6 opens the walls, and scores ×2.5.
 - Bumper Crop: Bigger fruit for the same number of drops.
+- Against The Swarm: Making one Apple takes 32 Cherries.
+- Seesaw Jar: Size 6 and bigger weigh double, so they steer the lean.
+- Giant Jar: You drop Oranges, one merge from an Apple.
+- Wildcards (uses it)
+- Big fruit (uses it)
 
 **Hedge Fund** (Fusion I, 12 coins. Made by fusing Compound Interest and Tip Jar): +0.08 Mult for every coin of interest you have earned this run (up to +7). Every 8th merge of a jar pays 1 coin.
+- Lots of merges (uses it)
+- Coins you keep (makes it)
+- Coins you keep (uses it)
 
 **Hedgehog** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every 7 drops a hedgehog climbs the pile and eats the highest fruit (size 6 or less) for 40 points. It also comes when the pile reaches the gold line, at most once every 3 drops.
 - High Wire: It eats the top fruit, so it keeps a tall pile safe.
+- Destroyed fruit (makes it)
+- A tidy jar (makes it)
+- Pets (makes it)
+- Pet meals (makes it)
 
 **Heirloom** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Gains ×0.1 Mult every time you clear a jar. Starts at ×1.25.
 - Safety Net: A second chance for a charm that gets better every jar.
 - Phoenix: Saves the run in every jar, and Heirloom needs a long run.
+- Skipping jars (works against it)
+- Growing all run (uses it)
 
 **High Wire** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): ×3 Mult while the pile reaches the gold line near the top of the jar.
 - Anchor: A fruit pinned near the top stays there in mid air, so the pile keeps touching the gold line.
@@ -1482,6 +2080,18 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Juicer: Its +1 is there before the ×3, so it is really worth +3.
 - Dandelion Field: A Balloon under the line counts as the pile reaching the gold line.
 - Kaleidoscope Rose: A high pile turns Chameleons red and gives ×3 Mult.
+- The Quarry: Rocks stack up to the gold line.
+- The Tide: The gold line comes down with the line, twice a cycle.
+- Bleak Night: Fruit stop dead where they land, so a tall pile is easy.
+- Against The Auditor: ×3 on a big Mult is mostly cut.
+- The Melon Queen: Her Watermelon lifts the pile, and it never counts as over the line.
+- Blight: The rocks build you up to the gold line.
+- Low Ceiling: The gold line comes down with the line.
+- Against Blender Jar: A big Mult with few points is averaged down.
+- Rocks (uses it)
+- Balloons (uses it): A floating Balloon reaches the gold line for you.
+- Chameleons (uses it): Both want a tall pile.
+- Pile height (uses it)
 
 **Hoarder** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.15 Mult for every fruit in the jar.
 - Whirl: Build up a full jar for the Mult, then merge it all in one swirl.
@@ -1496,18 +2106,37 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Ripening: Fruit you leave alone gain points, and each is +0.15 Mult.
 - Supernova: Fill the jar, then merge everything at ×10.
 - Double Blossom: A free fruit every 10th drop, so a fuller jar.
+- Against The Glutton: He eats the fruit it counts.
+- The Twins: Each Evil Cherry is a fruit in the jar.
+- The Quarry: His rocks count as fruit in the jar.
+- Against The Lid: Less room for a big pile.
+- Against The Masks: It only counts the jar on screen.
+- The Sky Whale: Each Cloud is a fruit in the jar.
+- Against Slime Mould: A big cluster is exactly where he sits.
+- The Melon Queen: Her Watermelon and rock both count as fruit in the jar.
+- Blight: The rocks count as fruit in the jar.
+- Rocks (uses it): Rocks count as fruit in the jar, +0.15 Mult each.
+- A tidy jar (works against it)
+- Leaving fruit alone (uses it)
 
 **Honey Pot** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every merge scores +8 points.
 - The Auditor: He cuts Mult, not points.
 - Early Bird: 8 points before the ×2.
+- Blender Jar: Points count as much as Mult here.
+- Points and Mult (makes it)
+- Growing all run (uses it)
 
 **Honeycomb** (Fusion I, 12 coins. Made by fusing Pollen Count and Cross-Pollination): +0.6 Mult for every pollinated fruit in the jar. The first 2 pollinated merges of each jar give the seed of the size they make +1 level. A pollinated merge leaves the new fruit pollinated (once).
+- Pollinated fruit (uses it): +0.6 Mult each, and a pollinated merge stays pollinated once.
+- Seeds (makes it)
 
 **Horseshoe** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every "1 in" chance on your items happens twice as often: 1 in 4 becomes 1 in 2.
 - Lucky Clover: 1 in 2 instead of 1 in 4.
 - Snake Eyes: 1 in 3 instead of 1 in 6.
 - Prospector: Gold twice as often.
 - Scratch Card: A coin twice as often.
+- "1 in" chances (makes it)
+- "1 in" chances (uses it)
 
 **Hot Streak** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.15 Mult for every merge you have made this jar.
 - Whirl: Several merges for no drops, each worth more Mult for the rest of the jar.
@@ -1519,6 +2148,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Cracked Mirror: Every merge scores twice.
 - Vintage: One grows over the run, the other over the jar.
 - Double Blossom: A free fruit every 10th drop, so more merges.
+- Lots of merges (uses it)
 
 **Hybrid Vigour** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Each fruit variant can be up to 40% of your drops, not 30%.
 - Haunted Orchard: Up to 40% Ghosts instead of 30%.
@@ -1526,6 +2156,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Twin Stem: Up to 40% Double Yolks instead of 30%.
 - Bramble Hedge: Up to 40% Thorny fruit instead of 30%.
 - Hybrid Vigour II: The next level: up to 55%.
+- Terrarium Jar: Not needed: this jar already allows 95%.
+- Fruit variants (uses it)
 
 **Hybrid Vigour II** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Takes the place of Hybrid Vigour. Each fruit variant can be up to 55% of your drops. Only turns up with Hybrid Vigour.
 - Hybrid Vigour: The next level: up to 55%.
@@ -1543,65 +2175,115 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Four Seasons: Winter freezes every 3rd fruit.
 - Frost: Fruit it freezes get ×2 on their next merge.
 - Cold Snap: The fruit he freezes get ×2 on their next merge.
+- Frost contract: You are paid coins to be sent frozen fruit.
+- Freezing (uses it): ×2 on its next merge.
+- Curses (uses it): Frost sends you frozen fruit.
 
 **Iron Pact** (Cursed, 10 coins. shop 1 in 850 (2.7% of runs)): Every merge gets ×1.5 Mult for each tool you hold. **Curse:** Tools are locked.
 - Stage Fright: Held tools pay ×1.5 each and ×2 while full, and the curse stops you using them anyway.
 - Tool Belt: One more tool is another ×1.5.
 - Toolshed: More tools, more ×1.5. A copy counts as well.
 - The Padlock: Your tools are locked by the charm's curse already.
+- Hands Off: Your tools are locked by its curse already, so the coins are free.
+- Tool Kit: ×1.5 for each of 3 tools.
+- Using tools (uses it)
+- Tools held ready (uses it)
 
 **Jam** (Fusion I, 12 coins. Made by fusing Berry Picker and Berry Patch): Strawberries (2) and Grapes (3) drop twice as often. Berry merges score +25 points and get ×1.5 Mult. A Strawberry and a Grape that touch merge into a Lemon (4).
+- The six fruit families (uses it)
+- Small fruit (uses it)
 
 **Joker Seed** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every 10th fruit is a Wildcard: it merges with a fruit of any size and makes one size up from the bigger of the two. Wildcard merges score half.
 - Masquerade: A Wildcard every 10th drop that counts as any family.
+- The Gambler: A Wildcard fits any size he sends.
+- The Grandmaster: A Wildcard merges with any Black fruit and takes it back.
+- Anansi: One Wildcard and an Apple make a Pear.
+- Against The Slick: Every fruit is Slippery, so no Wildcard drops.
+- The Vise: A Wildcard and an Orange make an Apple, which opens the walls.
+- Against Helix: She gains 2% extra from each Wildcard.
+- Wildcards (makes it)
 
 **Juggler** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): When you use a tool, your other tools each gain 1 charge. A tool can only do this once per drop.
 - Swap: A cheap tap that hands 1 charge to every other tool.
 - Cash Out: You use it whenever it is ready, and the others charge.
 - Moon Boots: Switching it on gives the others 1 charge, once a drop.
+- Tool Kit: Each tool charges two others.
+- Using tools (makes it)
+- Using tools (uses it)
 
 **Juicer** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +1 Mult.
 - Early Bird: Doubles your starting Mult, and the first 6 drops double it again.
 - High Wire: Its +1 is there before the ×3, so it is really worth +3.
+- The Thief: A cheap charm to put on the left for him to take.
+- Juice Box: A Juiced Juicer is +2.5 Mult.
+- Points and Mult (makes it)
+- Growing all run (uses it)
 
 **Jump Start** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): The first merge of each jar gives every tool +2 charge.
 - Pressure Cooker: The same first merge scores ×3 and gives every tool 2 charge.
+- Using tools (makes it)
+- Tools held ready (makes it)
 
 **Keepsake** (Fusion I, 12 coins. Made by fusing Pip Collector and Vintage): Gains +0.04 Mult every time you make a size 3 fruit or smaller, and +0.12 every time you clear a jar.
+- The Swarm: It grows with nearly every merge.
+- Small fruit (uses it)
+- Growing all run (uses it)
 
 **Kindling** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Merges that make a Strawberry (2) or Grape (3) give every tool +1 charge, once per drop.
 - Blender: Blending small fruit makes Strawberries and Grapes, which charge it back up.
 - Ripen: Small merges pay for the big ones.
 - Strawberry Runners: Every pair of Cherries and Strawberries charges your tools.
 - Bottlebrush: More Cherries, Strawberries and Grapes to charge your tools.
+- The Swarm: Every merge makes a Strawberry or a Grape.
+- Small fruit (uses it)
+- Using tools (makes it)
 
 **Kintsugi** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): Glass shatters under any fruit that lands on it. Its two halves turn gold and join back into one gold fruit. That counts as a merge. Only turns up with Glasshouse Graft or Sugar Glass Pear or Mutagen. Opened by Glass Act.
 - Glasshouse Graft: Every Glass becomes one gold fruit.
 - Hallmark: Gold fruit for Hallmark, one from every Glass.
 - Sugar Glass Pear: Every Glass becomes one gold fruit.
+- Gold fruit (makes it)
+- Glass (uses it): The halves turn gold and join back up, which counts as a merge.
+- Fruit variants (uses it)
 
 **Knockout** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): In a combo (merges less than 1 second apart), every merge from the 3rd is a Knockout: ×2 Mult, and it punches the fruit touching it away.
 - Whirl: A swirl makes long combos, and Knockouts start at the 3rd merge.
 - Stopwatch: Combos stay alive 1.5 seconds, long enough to reach the 3rd merge.
 - Metronome: Long combos are Knockouts from the 3rd merge.
+- Combos (uses it)
 
 **Ladybird** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): A ladybird rides one fruit. When that fruit merges, the merge scores ×2 and she moves to the new fruit.
 - Midas: Gold ×2 and the ladybird's ×2 on the same fruit.
+- The Auditor: Her ×2 comes after Mult, so his cut misses it.
+- Bonuses The Auditor cannot touch (makes it)
+- Scoring a merge again (makes it)
 
 **Landslide** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Making a size 8 fruit or bigger settles the pile (a free Rumble) and gives +2 Mult for the rest of the jar.
 - Ripen: Reach size 8 sooner for the free Rumble and +2 Mult.
+- Big fruit (uses it)
 
 **Lights Out** (Cursed, 10 coins. shop 1 in 850 (2.7% of runs)): Merges made while the lights are out get ×3 Mult. **Curse:** The lights go out. They come back on for a moment every 3 to 5 drops.
 - Supernova: Fire it while the lights are out, for ×3 on every merge.
+- The Blackout: The lights are out for you anyway, so nearly every merge is ×3.
+- Glowing fruit (uses it): The dark pays ×3, and glowing fruit show you where to merge.
+- Picking your moment (uses it)
 
 **Limbo** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): ×3 Mult. The line sits lower, by 25% of the jar.
 - Harvest: A lower line needs a way to cut the pile back.
 - High Wire: The line sits lower, so the gold line does too. ×3 and ×3.
+- Against The Lid: 25% and 14% lower leaves you half a jar.
+- Against The Melon Queen: Her Watermelon leaves little room, and this takes a quarter more.
+- Pile height (makes it)
 
 **Limelight** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Active (tap it in a jar, then Use; 10 charge, 1 per merge): your next 8 merges score ×4.
 - Twin: Never waste one of the 8 merges at ×4.
 - Supernova: ×10 and ×4, for the first 8 merges of the burst.
 - Passerby: 6 sure merges while they are all ×4.
+- The Padlock: It is a charm, so he does not lock it.
+- The Miser: Legendary charms charge at full speed here.
+- The Auditor: ×4 after Mult, so his cut misses it.
+- Bonuses The Auditor cannot touch (makes it)
+- Scoring a merge again (uses it)
 
 **Lingering** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Timed tools last 2 more drops. Switch-on tools (Slingshot, Moon Boots) use 1 charge every 2 drops instead of every drop.
 - Slingshot: Uses 1 charge every 2 drops.
@@ -1610,12 +2292,17 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Tilt: 5 drops instead of 3.
 - Doubles: 4 drops of two instead of 2.
 - Stopwatch: A longer Lap.
+- Slingshot throws (makes it)
+- Using tools (makes it)
 
 **Lob** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Slingshot throws are 30% faster. Only turns up with Slingshot.
 - Slingshot: Faster throws bounce harder.
+- Slingshot throws (makes it)
 
 **Loose Change** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Selling a charm gives 2 more coins.
 - Gobbler: It eats the 2 extra coins as well, which is +0.5 Mult a charm.
+- The Scalper: Sell for 2 more coins now, buy back later.
+- The shop and rarity (makes it)
 
 **Low Tide** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Merges in the bottom third of the jar get ×2 Mult.
 - Rumble: Settles fruit down into the bottom third.
@@ -1626,21 +2313,38 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Haunted Orchard: Ghosts sink to the bottom third before they merge.
 - Ballast: Big fruit push down to the bottom third.
 - Will-o'-Wisp: Ghosts sink to the bottom third before they merge.
+- Against The Storm: Fruit float out of the bottom third.
+- Against Spawn: The bottom third is where his toxin is.
+- Ghosts (uses it): They sink to the bottom third, where merges are ×2.
+- Heavy and bouncy fruit (uses it): It sinks into the bottom third.
+- A tidy jar (uses it)
+- The bottom of the jar (uses it)
 
 **Lucky Clover** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): 1 in 4 merges get ×3 Mult.
 - Horseshoe: 1 in 2 instead of 1 in 4.
 - Rabbit's Foot: Every miss is +0.15 Mult.
 - Double or Nothing: Both roll on every merge.
+- Against The Auditor: ×3 on a big Mult is mostly cut.
+- "1 in" chances (makes it)
 
 **Magpie** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A pet. +0.75 Mult for every gold fruit in the jar. Every 9 drops it flies off and brings back something shiny: a fruit of size 3 or less turns gold. Opened by Gold Rush.
 - Midas: +0.75 Mult for as long as the gold fruit sits there.
 - Prospector: Gold fruit in the jar are +0.75 Mult each.
 - Hallmark: The bird makes gold, Hallmark counts it.
 - Gold Leaf: +0.75 Mult from the first drop if you leave it alone.
+- Gold fruit (makes it)
+- Gold fruit (uses it)
+- Pets (makes it)
+- Birds (makes it)
 
 **Marathon** (Fusion I, 12 coins. Made by fusing Early Bird and Photo Finish): ×3 Mult for your first 7 and last 6 drops of each jar. In your last 6 drops, a merge that makes a size 5 fruit or bigger gives 1 drop back (up to 3 per jar).
+- The Hourglass: Your first 7 and last 6 drops are most of the 18 you get.
+- The Reaper: With 12 drops, your first 7 and last 6 are the whole jar.
+- Drops (makes it)
+- Drops (uses it)
 
 **Marmalade** (Fusion I, 12 coins. Made by fusing Zest and Citrus Grove): Lemons (4) drop twice as often. A Lemon and an Orange merge into an Apple. +0.5 Mult for every Citrus merge this jar.
+- The six fruit families (uses it)
 
 **Masquerade** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A merge with a Wildcard counts as every family, for family charms. Only turns up with something that makes Wildcards. Opened by Wild Night.
 - Sleight of Hand: 1 swap in 3 is a Wildcard, which counts as every family.
@@ -1654,20 +2358,35 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Cherry Pit: A Wildcard merge is a Stone fruit merge too.
 - Tarot Deck: 1 in 4 fruit is a Wildcard, and each is every family.
 - Grafting Vine: A Wildcard every 12th drop that counts as every family.
+- Against The Pruner: A Wildcard merge still scores nothing if the fruit it uses is from a cut family.
+- Jester Jar: A Wildcard every 8 drops, and each is every family.
+- Wildcards (uses it)
+- The six fruit families (makes it)
 
 **Masquerade Ball** (Fusion II, 15 coins. Made by fusing Carnival and Full Deck): Does everything Carnival and Full Deck do. Also, a Wildcard merge makes a fruit two sizes up from the bigger fruit.
+- Wildcards (uses it)
+- The six fruit families (uses it)
 
 **Medley** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Starts at ×1 Mult, +0.15 for every family you have merged this jar.
 - Masquerade: One Wildcard ticks off every family.
 - Crop Rotation: Drops go through 3 families in turn.
+- Wildcards (uses it)
+- The six fruit families (uses it)
 
 **Melon Fever** (Rare, 9 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): Gains +1.5 Mult every time you make a size 8 fruit or bigger.
 - Ripen: The last push to a size 8 merge.
 - Heavyweight: The merges that grow it also get ×2.5.
+- Against The Swarm: Making a Pineapple takes 128 Cherries.
+- Big fruit (uses it)
 
 **Melon Mania** (Fusion I, 14 coins. Made by fusing Heavyweight and Melon Fever): Merges that make a size 6 fruit or bigger get ×3 Mult. Gains +2 Mult every time you make a size 8 fruit or bigger. Your first Watermelon each jar stays for 3 merges, and merges touching it get ×2 Mult. On the Seesaw Jar, size 6 fruit and bigger weigh double. Opened by Double Melon.
+- Big fruit (uses it)
 
 **Menagerie** (Fusion I, 12 coins. Made by fusing Pet Bowl and Mole): +0.5 Mult for every fruit your pets have eaten this jar. Every 5 drops a mole eats a fruit on the floor (size 4 or less) for 60 points. Every 5th meal in a jar rings the dinner bell: every pet you hold comes at once. Opened by Petting Zoo.
+- Pets (makes it)
+- Pets (uses it)
+- Pet meals (makes it)
+- Pet meals (uses it)
 
 **Metronome** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Combos stay alive for 2.5 seconds instead of 1.
 - Shake: The pile lands in bits, and 2.5 seconds is long enough to link the merges.
@@ -1676,22 +2395,44 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Crescendo: 2.5 seconds between merges, and all but the first are doubled.
 - Chain Reaction: Long combos climb to +4 Mult.
 - Knockout: Long combos are Knockouts from the 3rd merge.
+- Combos (makes it)
 
 **Mimic** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): When a Chameleon lands, it copies the biggest fruit it touches, whatever the size, and merges with it. Only turns up with Chameleon Plum or Kaleidoscope Rose or Mutagen. Opened by Shapeshifter.
 - Kaleidoscope Rose: It copies the biggest fruit it touches and merges with it.
 - Chameleon Plum: It copies the biggest fruit it touches and merges with it.
+- Chameleons (uses it): It copies the biggest fruit it touches and merges with it.
+- Fruit variants (uses it)
 
 **Mockingbird** (Fusion I, 12 coins. Made by fusing Currawong and Echo): A pet. Every 8 drops a currawong calls and your last merge scores again. On every 5th merge in a jar it calls too, and that merge scores three times.
+- Scoring a merge again (makes it)
+- Pets (makes it)
+- Birds (makes it)
 
 **Mole** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every 6 drops a mole eats a fruit on the floor (size 4 or less) for 40 points.
 - Well Fed: A meal every 6 drops, and 3 makes ×2.
 - Ashes: 15 more points a meal.
 - Truffle Hunt: Every fruit it eats pays 1 coin.
+- The Rot: Eats fruit off the floor before they go mouldy.
+- Destroyed fruit (makes it)
+- A tidy jar (makes it)
+- The bottom of the jar (makes it)
+- The bottom of the jar (uses it)
+- Pets (makes it)
+- Pet meals (makes it)
 
 **Momentum** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every merge also scores 0.5% of your jar score so far.
 - Supernova: One burst lifts your jar score, and every later merge scores 0.5% of it.
+- The Auditor: Its points are added after Mult.
+- Against The Leech: It pays a share of your score, which she keeps low.
+- Bonuses The Auditor cannot touch (makes it)
+- Lots of merges (uses it)
+- Growing all run (uses it)
+- Endless (uses it)
 
 **Nectar** (Fusion I, 12 coins. Made by fusing Busy Bee and Pet Treats): Every 4 drops a bee pollinates a fruit (up to 3 at a time). A pollinated fruit scores ×3 when it merges. Pets eat pollinated fruit first, and a pollinated meal scores ×3 too. Every fruit your pets eat scores 30 more points.
+- Pollinated fruit (makes it)
+- Pets (makes it)
+- Pet meals (uses it)
 
 **Nursery** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.25 Mult for every Cherry and Strawberry in the jar. Two Cherries merging get ×2 Mult. Opened by Tiny Army.
 - Twin: Copy a Cherry. Two Cherries are ×2.
@@ -1707,16 +2448,39 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bite Size: More Cherries and Strawberries in the jar.
 - Seed Drill: Start with Cherries and they keep coming.
 - Sunflower Row: Every Seedpod adds a Cherry.
+- Against The Glutton: He eats the Cherries it counts.
+- Against Cold Snap: Cherries he freezes vanish.
+- The Wilt: He never touches a Cherry.
+- Blight: Double-edged: if it picks Cherries, a third of yours are rocks.
+- Sour Graft: Weeding backwards doubles your Cherries.
+- Overgrowth contract: You are paid coins to be sent Cherries.
+- Against Giant Jar: Cherries and Strawberries never drop.
+- Seedpods (uses it): Every Cherry is Mult.
+- Small fruit (uses it)
+- Leaving fruit alone (uses it)
+- Curses (uses it): Overgrowth sends you Cherries.
 
 **Old Oak** (Rare, 9 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): Gains ×0.06 Mult every time you make a size 7 fruit or bigger. Starts at ×1.
 - Monstera: Fruit that grow by themselves reach size 7 merges sooner.
+- Against The Wilt: He shrinks your biggest fruit just before you need it.
+- Giant Jar: Big fruit come quickly.
+- Ripeness 3: Targets climb with depth, and so does this.
+- Wildcards (uses it)
+- Big fruit (uses it)
+- Growing all run (uses it)
 
 **Orchardist** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.5 Mult for every Orchard item you hold.
 - Raised Bed: One more Orchard slot is +0.5 Mult.
 - Potting Shed: One more Orchard slot is +0.5 Mult.
 - Stowaway: Its extra Orchard slot is +0.5 Mult.
+- Against Uproot: Fewer Orchard items working.
+- Greenhouse Jar: 4 Orchard slots for +0.5 Mult each.
+- The shop and rarity (uses it)
 
 **Orchestra** (Fusion I, 12 coins. Made by fusing Metronome and Drumroll and Crescendo and Echo): Combos stay alive for 1.75 seconds instead of 1. In a combo, the 2nd merge and every merge after it get ×1.5 Mult, and the 3rd gives +0.1 Mult for the rest of the jar. Every 5th merge in a jar scores twice. A combo of 8 merges plays a whole tune and scores all 8 merges again.
+- Combos (makes it)
+- Combos (uses it)
+- Scoring a merge again (makes it)
 
 **Overdrive** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.3 Mult for every tool use this jar. Opened by Handyman.
 - Swap: Only 3 charge, so it is used often and Overdrive climbs fast.
@@ -1725,31 +2489,56 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Moon Boots: Each time you switch it on is a use, for only 1 charge.
 - Toolshed: More tools held is more uses a jar.
 - Against The Padlock: No tools, no Mult from using them.
+- Against The Miser: Far fewer tool uses.
+- Slime Mould: Merges in the slime still charge your tools in full.
+- Using tools (uses it)
+- Tools held ready (works against it)
 
 **Pack Leader** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Starts at ×1 Mult, +0.25 for every pet you hold. Only turns up with a pet.
 - Rainbow Lorikeet: Up to 5 pets on their own.
+- Against The Negative: It plays with your charms and pets as well.
+- Kennel Jar: You start with a pet.
+- Pets (uses it)
+- Birds (uses it)
 
 **Party Popper** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): When a Balloon pops, every fruit touching it grows one size. Only turns up with Balloon Vine or Dandelion Field or Mutagen. Opened by Up, Up and Away.
 - Balloon Vine: Every Balloon ends in a pop, and the fruit around it grow.
 - Dandelion Field: Every Balloon ends in a pop, and the fruit around it grow.
+- Anansi: Growth counts, so a Balloon popping against an Apple makes the Pear.
+- Balloons (uses it): When it pops, every fruit touching it grows a size.
+- Fruit variants (uses it)
 
 **Passerby** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Active (tap it in a jar, then Use; 6 charge, 1 per merge): a Russian Blue cat carries your next 6 fruit through the jar and sets each one down on a fruit of its size. If there is none of its size, it ripens the fruit up to the nearest bigger size in the jar and sets it on that. Those drops are free. Takes no charm slot.
 - Limelight: 6 sure merges while they are all ×4.
 - Photo Finish: 6 sure merges for the end of the jar.
+- The Padlock: It is a charm, so he does not lock it.
+- Mooleywonk: He cannot take a fruit the cat is carrying.
+- The Reaper: 6 free drops when you have half as many.
+- Drops (makes it)
+- The Passerby (uses it)
 
 **Pay Dirt** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): The first gold merge of each jar pays 3 more coins.
 - Midas: Makes sure there is a gold merge every jar, for 3 more coins.
 - Gold Leaf: Your first fruit is gold, so there is always a gold merge to pay out.
+- Gold fruit (uses it)
 
 **Pea Shooter** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): The Cherry from a Seedpod is fired at the nearest Cherry in the jar. Only turns up with Seedpod Tree or Sunflower Row or Mutagen. Opened by Seed Bank.
 - Seedpod Tree: The Cherry from each Seedpod is fired at a match.
 - Cherry Pit: Cherry pairs are Stone fruit merges.
 - Sunflower Row: The Cherry from each Seedpod is fired at a match.
+- Overgrowth: More Cherries for its shots to hit.
+- Seedpods (uses it): The Cherry is fired at the nearest Cherry.
+- Lots of merges (makes it)
+- Small fruit (makes it)
+- Fruit variants (uses it)
 
 **Pebble Polish** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every rock touching a merge adds +15 points to it.
 - Petrify: 15 points for every merge that touches your stone.
 - Rock Garden: More rocks for merges to touch.
 - The Quarry: His rocks add 15 points to every merge they touch.
+- The Twins: Each Evil Cherry touching a merge adds 15 points.
+- Blight: Each rock it sends adds 15 points to merges that touch it.
+- Rocks (uses it)
 
 **Peregrine Falcon** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): A pet. Every 5 drops it gets a dive, up to 3. When a fruit you drop would land on its twin, the falcon carries it straight down and the merge gets ×3 Mult.
 - Swap: Hold back the fruit that would land on its twin until a dive is ready.
@@ -1759,27 +2548,56 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Forecast: You can see which fruit to save the dive for.
 - Companion Planting: Every 4th fruit has an easy target for a dive.
 - Dandelion Clock: Steer it over its twin for a dive.
+- The Blackout: It shows you nothing, but it carries your fruit onto the twin below.
+- Against Frost: A diving fruit can freeze before it merges.
+- Picking your moment (uses it)
+- Pets (makes it)
+- Birds (makes it)
 
 **Pet Bowl** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +0.3 Mult for every fruit your pets have eaten this jar. Only turns up with a pet that eats fruit.
 - Whistle: Each meal is +0.3 Mult.
+- Pet meals (uses it)
 
 **Pet Caterpillar** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every 5 drops it eats a small fruit (size 3 or less) for 45 points.
 - Shears: Cut a size 4 fruit down so your caterpillar can eat it.
 - Well Fed: A meal every 5 drops, and 3 makes ×2.
 - Bonfire: Each meal lights 3 merges at ×2.
 - Treat Tree: Food your pets take first, and XP for it.
+- Against The Glutton: They want the same small fruit.
+- Overgrowth: More food for your caterpillar.
+- Small fruit (uses it)
+- Destroyed fruit (makes it)
+- A tidy jar (makes it)
+- Pets (makes it)
+- Pet meals (makes it)
 
 **Pet Collar** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Your pets gain levels twice as fast. Only turns up with a pet. Opened by Good Boy.
 - Rainbow Lorikeet: Five birds, all learning twice as fast.
+- Kennel Jar: Levels come four times as fast with both.
+- Pets (uses it)
 
 **Pet Treats** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every fruit your pets eat scores 30 more points. Only turns up with a pet that eats fruit.
 - Whistle: 30 more points a meal.
+- Slime Mould: Pet meals are not merges, so the slime does not halve them.
+- Pet meals (uses it)
 
 **Philosopher's Stone** (Fusion I, 12 coins. Made by fusing Gold Leaf and Alchemy): The first 2 fruit you drop in each jar are gold. 1 in 2 times a gold fruit merges, the fruit it makes is gold too (Horseshoe does not change this). A merge with a gold fruit turns the rocks touching it into gold fruit. Opened by Treasure Trove.
+- The Twins: A gold merge turns every Evil Cherry it touches into gold.
+- The Quarry: A gold merge turns every rock it touches into gold.
+- The Sky Whale: A gold merge turns the Clouds it touches into gold instead of bursting them.
+- Blight: A gold merge turns the curse's rocks into gold.
+- Rocks (uses it): A merge with a gold fruit turns every rock it touches into gold.
+- Gold fruit (makes it)
 
 **Phoenix** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Takes no charm slot. If the pile overflows, the top half of the jar is cleared instead, once in every jar: each fruit cleared scores twice its size's base points and Phoenix gains ×0.5 Mult. Starts at ×1.
 - Brinkmanship: Going too far costs half the jar, not the run.
 - Heirloom: Saves the run in every jar, and Heirloom needs a long run.
+- Against The Grandmaster: It does not stop his win.
+- Against Helix: It does not stop her bar.
+- Against Spawn: It does not stop his bar.
+- Destroyed fruit (makes it)
+- Pile height (keeps you safe)
+- Growing all run (uses it)
 
 **Photo Finish** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): ×2.5 Mult for your last 5 drops of each jar.
 - Swap: Save the fruit with a match for your last 5 drops.
@@ -1793,40 +2611,75 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Hourglass: Fewer drops, so your last 5 are a bigger share.
 - Big Basket: You still get your last 5 at ×2.5, after 3 more drops to set them up.
 - Passerby: 6 sure merges for the end of the jar.
+- The Reaper: Your last 5 drops are nearly half the jar.
+- Short Day: Your last 5 drops are a bigger share of the jar.
+- Drops (uses it)
 
 **Picnic** (Fusion I, 12 coins. Made by fusing Honey Pot and Crumbs and Floor Show): Does everything Honey Pot, Crumbs and Floor Show do. Also, every merge adds +3 points to every merge after it in the jar, and merges touching the floor get ×2 Mult.
+- Lots of merges (uses it)
+- Small fruit (uses it)
+- The bottom of the jar (uses it)
 
 **Piggy Bank** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +3 coins every time you clear a jar.
 - Fat Wallet: Coins every jar, and each is Mult.
+- Ripeness 2: Makes up for the coin each jar loses.
+- Coins you keep (makes it)
+- Skipping jars (works against it)
 
 **Pinball** (Rare, 9 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): A thrown fruit gets ×1.25 Mult for every wall bounce (up to 4) if it merges before it comes to rest. Only turns up with Slingshot.
 - Slingshot: ×1.25 for every bounce before the merge.
+- Heavy and bouncy fruit (uses it): Bouncy fruit collect wall bounces.
+- Slingshot throws (uses it)
 
 **Pip Collector** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Gains +0.03 Mult every time you make a size 3 fruit or smaller.
 - Blender: It takes the smallest size, so it often makes size 3 or smaller several times over.
 - Shears: Brings fruit back down to the sizes that grow its Mult.
 - Paring Knife: Halves of size 1 and 2 make the small merges it counts.
 - The Swarm: Nothing but small merges, and the Mult stays.
+- The Twins: Merges that make a Strawberry drop no Evil Cherry.
+- Cold Snap: Thawed fruit are a size smaller, so there are more small merges.
+- The Wilt: Small merges are safe from him.
+- Spawn: Shrunk fruit find new small pairs.
+- Overgrowth: More Cherries, more small merges, and the Mult stays.
+- Overgrowth contract: You are paid coins for more small merges.
+- Glass (uses it): Two smaller halves mean more small merges.
+- Lots of merges (uses it)
+- Small fruit (uses it)
+- Growing all run (uses it)
 
 **Pip Squeak** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every merge that makes a Strawberry (2) pushes the fruit around it apart a little.
 - Rumble: Both nudge fruit that nearly touch into touching.
+- Small fruit (uses it)
 
 **Playground** (Fusion I, 12 coins. Made by fusing Nursery and Kindling): +0.3 Mult for every Cherry and Strawberry in the jar. Two Cherries merging get ×2 Mult. Merges that make a Strawberry or Grape give every tool +1 charge, once per drop. Cherries and Strawberries you drop bounce off what they land on (4 bounces).
+- The Swarm: Cherries and Strawberries are all you get.
+- Overgrowth: Every Cherry in the jar is Mult.
+- Heavy and bouncy fruit (makes it): Cherries and Strawberries bounce.
+- Small fruit (uses it)
+- Using tools (makes it)
 
 **Pollen Count** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +0.5 Mult for every pollinated fruit in the jar. Only turns up with a bee.
 - Beehive: Every 6th fruit arrives pollinated.
 - Busy Bee: Up to 3 pollinated fruit, +0.5 Mult each.
+- Pollinated fruit (uses it): +0.5 Mult each.
 
 **Polyculture** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Starts at ×1 Mult, +0.1 for every fruit size you hold a seed for.
 - Bloom: The free seed level can be for a size you hold no seed for yet.
+- Bleak Night: It counts sizes, not levels, so spread your seeds and he does nothing.
+- Seeds (uses it)
 
 **Powder Keg** (Fusion II, 15 coins. Made by fusing Cluster Bomb and Citrus Blast): Does everything Cluster Bomb and Citrus Blast do, but Boom fruit hit every fruit, not only Citrus. Also, every 4th drop is a Boom fruit. A Boom touching a fruit of its size grows it one size, then blasts 50% further and hits 2 more. Each fruit a Boom destroys scores 60 more points, not 20, and gives +0.2 Mult for the rest of the jar.
+- Boom fruit (makes it)
+- Boom fruit (uses it)
+- Destroyed fruit (uses it)
 
 **Pressure Cooker** (Cursed, 10 coins. shop 1 in 850 (2.7% of runs)): Merges in the top half of the jar get ×3 Mult. **Curse:** The line sits lower, by 14% of the jar.
 - Anchor: Hold a target in the top half, where merges are ×3.
 - Petrify: Build a safe floor high up, where merges are ×3.
 - Harvest: Its curse lowers the line. This takes off what goes over.
 - High Wire: The curse lowers the gold line as well, and both pay ×3 up there.
+- Pile height (makes it)
+- Pile height (uses it)
 
 **Quick Hands** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): You can drop again 0.3 seconds after a drop, instead of 0.55.
 - Stopwatch: Both let you drop sooner.
@@ -1834,41 +2687,65 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Metronome: Fast drops and patient combos.
 - The Clock: He drops for you after 3 seconds, so be faster than him.
 - Against Mooleywonk: Drop while he is dragging one out and he takes 1 in 3, not 1 in 6.
+- The Maestro: Here you are always ready again within 0.25 seconds, so it adds little.
+- The Leech: She drains by the second, so play fast.
+- Rush Job: You were going to drop sooner than that anyway.
+- Clockwork Jar: More drops in the same seconds.
+- Combos (makes it)
+- Lots of merges (makes it)
 
 **Quokka** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A pet. A quokka wanders the floor of the jar. Merges in its third of the jar get ×1.5 Mult.
 - Shake: Throws fruit about, so some merge in the quokka's third.
 - Lead Weight: Sends a fruit down to where the quokka walks.
 - Long Arm: Drop into the quokka's third.
 - Haunted Orchard: Ghosts merge deep down, where the quokka walks.
+- The bottom of the jar (uses it)
+- Pets (makes it)
 
 **Rabbit's Foot** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every time Lucky Clover, Snake Eyes or Four-Leaf Clover fails to trigger on a merge, +0.15 Mult until the jar ends. Only turns up with Lucky Clover or Snake Eyes. Opened by Superstitious.
 - Lucky Clover: Every miss is +0.15 Mult.
 - Snake Eyes: It misses 5 times in 6, and every miss is +0.15 Mult.
+- Lots of merges (uses it)
+- "1 in" chances (uses it)
 
 **Rainbow Lorikeet** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): A pet. You can hold up to 5. +1 Mult for each. Every 7 drops each lorikeet turns a fruit of size 3 or less into a Wildcard.
 - Pack Leader: Up to 5 pets on their own.
 - Pet Collar: Five birds, all learning twice as fast.
 - Bottlebrush: They come 1 drop sooner, so there are more Wildcards.
 - Gum Tree: 1 more skill point.
+- Wildcards (makes it)
+- Small fruit (uses it)
+- Pets (makes it)
+- Birds (makes it)
 
 **Rapid Fire** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Drop 3 fruit within 2 seconds: +0.3 Mult for the rest of the jar.
 - Blender: Gets the small fruit from fast drops back out of the way.
 - Stopwatch: 3 drops in 2 seconds is easy during a Lap.
 - Quick Hands: 3 drops in 2 seconds, easily.
+- The Clock: He wants you fast, and so does this.
+- Against The Maestro: 3 drops in 2 seconds rarely fit his beat.
+- Against Mooleywonk: Drop fast and he takes up to 1 in 2.
+- Rush Job: It wants you fast too.
+- Lots of merges (uses it)
 
 **Recycler** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every 4th tool use in a jar is free: the tool keeps its charge.
 - Against Moon Boots: Recycler's free 4th use does not work on a tool you switch on.
 - Against Slingshot: Recycler's free 4th use does not work on a tool you switch on.
 - Whetstone: Cheap tools and a free one every 4 uses.
 - Swap: Use it 4 times and the 4th is free.
+- Using tools (makes it)
 
 **Ricochet** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +0.2 Mult for every wall bounce of a thrown fruit this jar, up to +3. Only turns up with Slingshot.
 - Slingshot: Every bounce is +0.2 Mult for the jar.
+- Slingshot throws (uses it)
 
 **Ringtail Possum** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A pet. Every 6 drops a ringtail possum carries a fruit of size 4 or less to its twin and they merge, for +30 points.
 - Small Fry: It carries small pairs together, and small merges are ×2.
 - Double Take: It makes a merge for you, which can repeat the last size.
 - Gum Tree: 1 more skill point.
+- The Blackout: It finds the pairs you cannot see.
+- The Reaper: A pet that merges the marked fruit saves it.
+- Pets (makes it)
 
 **Ripening** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every fruit gains +2 points each drop it stays in the jar (up to +30). A merge scores the points of both fruit.
 - Shake: Fruit that sat for a long time get thrown together with their points on them.
@@ -1879,56 +2756,106 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Beehive: The points it gained count three times.
 - Cracked Mirror: The points fruit have saved up score twice.
 - Big Basket: A longer jar, so fruit gain more points.
+- Against The Clock: Fruit get fewer seconds, though it counts drops, so only planning suffers.
+- Blender Jar: Points count as much as Mult here.
+- A tidy jar (works against it)
+- Leaving fruit alone (makes it)
+- Leaving fruit alone (uses it)
 
 **Rootstock** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Making a fusion gives +2 levels to the seed of a random fruit size.
 - Grafter: Fusing gives seed levels and Mult.
 - Family Tree: Seed levels also give half to the family partner.
+- Fusions (uses it): Making one gives +2 levels to a random seed.
+- Seeds (makes it)
+- Growing all run (makes it)
 
 **Rottnest** (Fusion I, 12 coins. Made by fusing Quokka and Centre Stage): A pet. A quokka wanders the jar floor: merges in its third of the jar get ×1.5 Mult. The middle third is always its patch too, and merges there get ×2.5 Mult.
+- The bottom of the jar (uses it)
+- Pets (makes it)
 
 **Safety Net** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): If the pile overflows, the top half of the jar is cleared instead. Works once.
 - Vintage: A second chance for a charm that gets better every jar.
 - Heirloom: A second chance for a charm that gets better every jar.
+- Against The Grandmaster: It does not stop his win.
+- Against Helix: It does not stop her bar.
+- Against Spawn: It does not stop his bar.
+- Destroyed fruit (makes it)
+- Pile height (keeps you safe)
 
 **Savings Account** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Interest can pay up to 8 coins per jar instead of 4.
 - Cash Out: Coins held earn interest, up to 8 a jar.
 - Compound Interest: More interest, more Mult.
+- Against The Taxman: Fewer coins at the end means less interest.
+- Double Up: More coins held, more interest.
+- Coins you keep (makes it)
 
 **Scratch Card** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): 1 in 6 merges pays 1 coin.
 - Horseshoe: A coin twice as often.
+- Coins you keep (makes it)
+- "1 in" chances (makes it)
 
 **Seed Bank** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Seed prices stop rising once a seed reaches level 3.
 - Harvest Moon: Level 3 seeds stay cheap.
+- Seeds (makes it)
 
 **Seed Packet** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Seeds cost 1 coin less.
 - Abacus: Cheaper seeds, more levels.
 - Coupon: Seeds are 2 coins cheaper between them.
+- The shop and rarity (makes it)
+- Seeds (makes it)
 
 **Seed Vault** (Fusion I, 12 coins. Made by fusing Sprout and Seed Packet): Seeds cost 2 coins less. The first time you make each fruit size in a jar, that merge gets its seed bonus three times. Once a jar, the first merge that makes a size with no seed plants it (level 1). Opened by Orchard.
+- Seeds (makes it)
+- Seeds (uses it)
 
 **Sharpshooter** (Fusion I, 12 coins. Made by fusing Bullseye and Lodestone): Every 4th drop is a Magnet. A dropped fruit that merges before it touches anything else gets ×4 Mult. Opened by Dead Eye.
+- Magnets (makes it)
+- Picking your moment (makes it)
+- Picking your moment (uses it)
 
 **Short Fuse** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Boom fruit go off the moment they land. Every fruit they hit gives +0.2 Mult for the rest of the jar. Only turns up with something that makes Boom fruit.
 - Cherry Bomb: Goes off where you want it, when you want it, for +0.2 Mult a fruit.
 - Gunpowder Tree: Every 7th drop is up to +0.6 Mult.
+- Boom fruit (uses it)
 
 **Showman** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): The first time you use each tool in a jar gives +1 Mult until the jar ends.
 - Moon Boots: One cheap switch each jar for +1 Mult.
 - Tool Belt: +1 Mult for each different tool, so one more slot is one more Mult.
+- Against The Padlock: No tool uses, no Mult.
+- Tool Kit: 3 tools is +3 Mult when you use each once.
+- Using tools (uses it)
+- Tools held ready (works against it)
 
 **Shrapnel** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Boom blasts reach 50% further and hit up to 5 fruit instead of 3. Only turns up with something that makes Boom fruit.
 - Cherry Bomb: The bomb you made reaches further and hits 5.
 - Gunpowder Tree: Bombs reach further and hit 5.
+- The Weaver: Blasts reach further, so they cut more silk.
+- The Sky Whale: One blast pops more Clouds.
+- Boom fruit (uses it)
 
 **Singularity** (Fusion II, 15 coins. Made by fusing Big Bang and Volcano): Does everything Big Bang and Volcano do. Also, every 5th drop is a black hole: when it lands, every fruit of its size merges in pairs at once, one size up.
+- Helix: A black hole pulls out every fruit of its size.
+- Boom fruit (uses it)
+- Leaving fruit alone (uses it)
 
 **Skyline** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Starts at ×1 Mult, +0.25 for every different size from 6 up in the jar. Opened by High Rise.
 - Long Arm: Fit big fruit into gaps instead of on top.
 - Fertile Ground: Fruit on the floor grow, and every size from 6 up counts.
+- Against The Wilt: He shrinks the big sizes it counts.
+- Against The Masks: It only counts the jar on screen.
+- The Melon Queen: Her Watermelon counts as one of its big sizes.
+- Overripe (uses it): They grow into the big sizes by themselves.
+- Big fruit (uses it)
 
 **Skyscraper** (Fusion I, 12 coins. Made by fusing Skyline and Big Break): Starts at ×1 Mult, +0.35 for every different size from 6 up in the jar. The first merge of each jar that makes a size 7 fruit or bigger gets ×4 Mult. The line rises 3% of the jar for each of those sizes in the jar (up to 4).
+- The Melon Queen: Her Watermelon counts as one of its big sizes.
+- Big fruit (uses it)
+- Pile height (uses it)
 
 **Slot Machine** (Fusion I, 12 coins. Made by fusing Scratch Card and Snake Eyes and Tip Jar): Does everything Scratch Card, Snake Eyes and Tip Jar do. Also, every 7th merge in a jar spins three reels: two of a kind pays 2 coins, three of a kind pays 7 coins and scores that merge ×7.
+- Lots of merges (uses it)
+- Coins you keep (makes it)
+- "1 in" chances (uses it)
 
 **Slow Cook** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.5 Mult for every second you waited before your last drop (up to +2).
 - Against Stopwatch: One wants speed, the other wants you to wait.
@@ -1936,6 +2863,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Firefly Glade: A Glowing merge keeps the combo however long you waited.
 - Against The Clock: He will not let you wait longer than 3 seconds.
 - Mooleywonk: Wait until he is done dragging. He takes far fewer that way.
+- Against The Leech: She drains your score while you wait.
+- Against Clockwork Jar: Waiting costs drops here.
+- Overripe (uses it): Waiting lets them grow, and each second adds Mult.
+- Leaving fruit alone (makes it)
+- Picking your moment (uses it)
 
 **Small Fry** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Merges that make a size 4 fruit or smaller get ×2 Mult.
 - Blender: The smallest pairs make small fruit, which score ×2.
@@ -1945,46 +2877,91 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Ringtail Possum: It carries small pairs together, and small merges are ×2.
 - Bite Size: Every drop is small, and small merges are ×2.
 - The Wilt: He shrinks your biggest fruit, so play for the small ones.
+- Overgrowth: More small merges at ×2.
+- Hourglass Jar: The neck stops big fruit, so stay small.
+- Glass (uses it): The halves are smaller, and small merges are ×2.
+- Small fruit (uses it)
 
 **Smoothie** (Fusion I, 12 coins. Made by fusing Juicer and Honey Pot): +1.5 Mult. Every merge scores +12 points. Each merge blends in the smallest fruit touching it, if it is size 3 or less: it adds twice its points and counts as destroyed.
+- Destroyed fruit (makes it)
 
 **Snack Pack** (Fusion I, 12 coins. Made by fusing Bite Size and Hoarder): Fruit you drop are never bigger than size 3. +0.25 Mult for every fruit in the jar. Every merge scores +6 points. Every 8th drop, every Cherry in the jar is eaten for 20 points each. Opened by Small Wonders.
+- The Swarm: The jar fills with small fruit, and each is Mult.
+- Anansi: He asks for one size smaller.
+- Small fruit (uses it)
+- Destroyed fruit (makes it)
+- A tidy jar (works against it)
 
 **Snake Eyes** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): 1 in 6 merges get ×4 Mult. Opened by Fruit Salad.
 - Horseshoe: 1 in 3 instead of 1 in 6.
 - Rabbit's Foot: It misses 5 times in 6, and every miss is +0.15 Mult.
+- "1 in" chances (makes it)
 
 **Snowball** (Rare, 9 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): Gains ×0.04 Mult every time you clear a jar with 5 or more drops left. Starts at ×1.
 - Free Sample: Two drops more left over at the end.
 - Against Double Down: It spends drops you wanted left over.
 - Against Truant's Note: Skipped jars are not cleared jars.
 - Big Basket: 3 more drops makes it easier to have 5 left.
+- Against The Hourglass: Finishing with 5 drops left is harder.
+- Against The Reaper: 5 drops left over is a lot to ask with half the drops.
+- A tidy jar (uses it)
+- Drops (uses it)
+- Skipping jars (works against it)
+- Growing all run (uses it)
 
 **Spark Plug** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every tool starts each jar fully charged.
 - Double Down: Ready for the first merge of every jar.
 - Stage Fright: Every tool starts full, so ×2 from the first drop.
+- The Padlock: Every tool starts full, which is all Stage Fright asks.
+- The Miser: Tools start full, so you begin with one use of each.
+- Using tools (makes it)
+- Tools held ready (makes it)
 
 **Specimen Board** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +0.5 Mult for each different fruit variant dropped in this jar. Opened by Mixed Bag.
 - Mutagen: Any of the 8 variants can turn up.
+- Greenhouse Jar: Room for several variant items.
+- Terrarium Jar: More kinds of variant a jar.
+- Double variants (uses it): More kinds of variant in one jar.
+- Fruit variants (uses it)
 
 **Sprout** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): The first time you make each fruit size in a jar, that merge gets its seed bonus twice.
 - Blender: Reach sizes you have not made yet this jar.
+- Against Bleak Night: It doubles the seed bonus, which is down to your lowest level.
+- Seeds (uses it)
 
 **Stage Fright** (Rare, 9 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): ×2 Mult while every tool you hold is fully charged. Opened by Jailbreak.
 - Swap: It charges back in 3, so ×2 returns quickly after a use.
 - Spark Plug: Every tool starts full, so ×2 from the first drop.
 - Iron Pact: Held tools pay ×1.5 each and ×2 while full, and the curse stops you using them anyway.
+- The Padlock: Locked tools stay full, so it is ×2 until phase 2 empties them.
+- Hands Off: Locked tools stay full, so it is ×2 all jar.
+- Tool Kit: 3 tools to keep full.
+- Using tools (works against it)
+- Tools held ready (uses it)
+- Sabotage (uses it): A Padlock keeps your tools full.
 
 **Still Water** (Fusion I, 12 coins. Made by fusing Low Tide and Clean Plate): Merges in the bottom third of the jar get ×2.5 Mult. ×2 more while the jar holds 8 fruit or fewer. Fruit in the bottom third do not roll.
 - Lead Weight: Low Tide's ×2 and a tidy jar both want fruit at the bottom.
+- A tidy jar (uses it)
+- The bottom of the jar (uses it)
 
 **Stonehenge** (Fusion II, 15 coins. Made by fusing Zen Garden and Crystal Cave): Does everything Zen Garden and Crystal Cave do. Also, two rocks of the same size merge into a gold fruit one size up, and every rock in the jar gives +0.4 Mult.
+- The Quarry: His rocks merge into gold.
+- Blight: The curse's rocks merge into gold fruit.
+- Rocks (uses it): Two rocks of a size merge into gold, and each rock is +0.4 Mult.
+- Gold fruit (makes it)
 
 **Stowaway** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Takes no charm slot. ×1.75 Mult. +1 Orchard slot. The charm furthest right, other than this one, counts twice for points and Mult.
 - Hot Streak: Put Hot Streak last and it counts twice.
 - Orchardist: Its extra Orchard slot is +0.5 Mult.
+- Ambrosia Ticket: Put the Ambrosia charm where Stowaway counts it.
+- Ambrosia: A second ×1.5 if it sits at the right end.
+- Points and Mult (uses it): Your rightmost charm counts twice.
+- Scoring a merge again (makes it)
 
 **Supercell** (Fusion II, 15 coins. Made by fusing Wildfire and Grand Finale): Does everything Wildfire and Grand Finale do. Also, a combo never ends while a fruit is burning, and the combo is scored again at full points, not half.
+- Combos (makes it)
+- Combos (uses it)
 
 **Supernova** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Active (tap it in a jar, then Use; 8 charge, 1 per merge): every fruit with a partner of its size merges with it at once, all sizes, and those merges score ×10.
 - Cyclone: Every merge is ×2 for 6 seconds. Fire Supernova inside it.
@@ -1998,6 +2975,20 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Golden Rain: Everything gold, then everything merged at ×10.
 - Lights Out: Fire it while the lights are out, for ×3 on every merge.
 - Momentum: One burst lifts your jar score, and every later merge scores 0.5% of it.
+- The Blackout: Merges every pair in the jar, seen or not.
+- The Padlock: It is a charm, so he does not lock it.
+- The Miser: Legendary charms charge at full speed here.
+- Against The Wilt: A Parched fruit cannot merge.
+- Against The Portrait: It merges mixed paints, and those score nothing.
+- The Maestro: Merges count with your last tap. Tap on the beat, then use it.
+- The Auditor: ×10 after Mult, so his cut misses it.
+- The Leech: One huge finish leaves her no time to drink.
+- Spawn: Merges all over the jar stun toads all over the jar.
+- Bonuses The Auditor cannot touch (makes it)
+- Combos (makes it)
+- Scoring a merge again (uses it)
+- A tidy jar (makes it)
+- Leaving fruit alone (uses it)
 
 **Sweet Spot** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): Every 5th merge of a jar gets ×5 Mult. Opened by Jackpot.
 - Swap: Hold the bigger merge back until the 5th.
@@ -2007,48 +2998,79 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Currawong: Have it call after your 5th merge.
 - Root Cellar: Keep a fruit in the box for the 5th merge.
 - Pick Your Own: Keep the better one for the 5th merge.
+- Lots of merges (uses it)
+- Scoring a merge again (uses it)
+- Picking your moment (uses it)
 
 **Sweet Tooth** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Sticky fruit score +20 points when they merge.
 - Maple Tap: Sticky fruit from the tree, 20 points a merge.
 - Flying Fox: The fox's Sticky merges are ×2 and 20 points more.
 - The Syrup: His Sticky fruit score 20 points more.
+- Sour Graft: Rubber Tree backwards sends Sticky fruit.
+- Sticky Fingers: Every 3rd fruit is worth 20 more points.
+- Sticky fruit (uses it): +20 points a merge.
+- The walls (uses it)
 
 **Swoop** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): When a bird acts, your next merge gets ×2 Mult. Only turns up with a bird.
 - Currawong: The bird acts, and your next merge is ×2.
 - Cockatoo: A bite every 6 drops is ×2 for the next merge.
 - Birdbath: Birds act sooner, so ×2 comes sooner.
+- Birds (uses it)
 
 **Séance** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): Every Ghost sinks to the floor, past its own size too. Then it rises to the nearest fruit of its size and merges with it into a fruit two sizes up. Only turns up with Haunted Orchard or Will-o'-Wisp or Mutagen. Opened by Haunted.
 - Ghost Bat: More Ghosts to send up two sizes.
 - Will-o'-Wisp: More Ghosts to send up two sizes.
+- Ghosts (uses it): Every Ghost comes back up and merges two sizes up.
+- The bottom of the jar (makes it)
+- Fruit variants (uses it)
 
 **Tarot Deck** (Cursed, 10 coins. shop 1 in 850 (2.7% of runs)): 1 in 4 fruit is a Wildcard. **Curse:** The Next box is hidden.
 - Masquerade: 1 in 4 fruit is a Wildcard, and each is every family.
 - Wild Card: 1 in 4 fruit is a Wildcard, and they score in full.
 - Against Forecast: The curse hides Next.
+- Blindfold: Its curse hides Next already, so the coins are free.
+- Bramble contract: Its curse hides Next already, so the seed level is free.
+- Jester Jar: Its curse hides Next, which is hidden here anyway.
+- Wildcards (makes it)
 
 **The Mint** (Fusion I, 12 coins. Made by fusing Scratch Card and Golden Touch): 1 in 4 merges pays 1 coin. Earn 2 coins whenever you make a size 6 fruit or bigger, and the smallest fruit touching it is stamped into a coin fruit (1 coin when it merges).
+- Treats, Charged, Coin, Candy and Brittle fruit (makes it): Stamps the smallest fruit next to a big merge into a coin fruit.
+- Coins you keep (makes it)
+- "1 in" chances (uses it)
 
 **The Splice** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Every fruit variant comes as a double: a Ghost or Glass as a Wraithglass, a Balloon or Seedpod as a Puffball, Overripe or a Double Yolk as a Rotten Egg, a Chameleon or Thorny as a Bramble Lizard. The variant it was comes first, then the other. Doubles from your Orchard come twice as often. Opened by Spliced.
 - Chimera: Double variants that merge with neighbours and stay variants.
+- Terrarium Jar: Twice the variants, and each one is a double.
+- Double variants (makes it)
+- Fruit variants (uses it)
 
 **Tiki Bar** (Rare, 9 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): Gains ×0.25 Mult every time two Pineapples (8) merge. Starts at ×1.
 - Ripen: Two Pears are hard to come by. Grow one and make the Pineapple you need.
 - Tropical Breeze: Pineapples from the sky for a charm that grows with them.
 - Bromeliad Bed: Pineapples from the bed for a charm that grows with them.
+- The Pruner: He never cuts Pineapples.
+- Big Game: Pineapples are never cut.
+- Big fruit (uses it)
+- Growing all run (uses it)
 
 **Time Machine** (Fusion I, 12 coins. Made by fusing Early Bird and Metronome and Slow Cook): Does everything Early Bird, Metronome and Slow Cook do. Also, your last 6 drops in each jar are the same sizes as your first 6, in the same order, and merges they make get ×2 Mult.
+- Drops (uses it)
+- Picking your moment (makes it)
 
 **Tip Jar** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every 10th merge of a jar pays 1 coin.
 - Blender: 2 or 3 merges a use, towards every 10th.
 - Cornucopia: Longer jars reach more 10th merges.
 - Compound Interest: Coins held earn the interest that it grows on.
+- The Taxman: Earns coins back while he takes them.
+- Lots of merges (uses it)
+- Coins you keep (makes it)
 
 **Toolshed** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): You can hold 2 of the same tool, and tools you hold can turn up in the shop. Sell it while holding 2 of a tool and every tool locks for the rest of the run.
 - Cash Out: Two or three of them together are a steady wage.
 - Iron Pact: More tools, more ×1.5. A copy counts as well.
 - Overdrive: More tools held is more uses a jar.
 - Toolshed II: The next level: 3 of the same tool.
+- Using tools (makes it)
 
 **Toolshed II** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Takes the place of Toolshed. You can hold 3 of the same tool. Sell it while holding 2 of a tool and every tool locks for the rest of the run. Only turns up with Toolshed.
 - Toolshed: The next level: 3 of the same tool.
@@ -2065,39 +3087,66 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Shatter: 4 charge instead of 6.
 - Shears: 3 charge instead of 5.
 - Ripen: 8 charge instead of 10.
+- Using tools (makes it)
 
 **Treasure Hunter** (Fusion I, 12 coins. Made by fusing Prospector and Magpie): 1 in 6 fruit you drop is gold. +0.5 Mult for every gold fruit in the jar. Its magpie turns a fruit of size 3 or less gold every 9 drops.
+- Gold fruit (makes it)
+- Gold fruit (uses it): +0.5 Mult for each gold fruit in the jar.
+- Pets (makes it)
+- Birds (makes it)
 
 **Tremor** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Using Shake or Rumble gives your other tools +1 charge.
 - Shake: Every Shake gives your other tools 1 charge.
 - Rumble: Every Rumble gives your other tools 1 charge.
+- Using tools (makes it)
+- Using tools (uses it)
 
 **Trick Shot** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A thrown fruit that bounces off a wall and merges before touching anything else gets ×3 Mult. Only turns up with Slingshot.
 - Slingshot: A bank shot gets ×3 on top of the Slingshot's own bonus.
+- Moon Jar: Half gravity keeps a throw in the air for the bounce.
+- Slingshot throws (uses it)
 
 **Triple Yolk** (Rare, 8 coins. shop 1 in 250 (9.0% of runs), Charm Crate 1 in 190, gold crate 1 in 180, melon crate 1 in 62, wooden crate 1 in 470): After a Double Yolk merge, the new fruit keeps pulling in fruit of its size and merging. When none are left, it takes fruit one size smaller. Only turns up with Twin Stem or Siamese Squash or Mutagen. Opened by Scrambled.
 - Twin Stem: The Double Yolk keeps pulling and merging until nothing is left.
 - Domino: Four merges in a row gives the drop back.
 - Siamese Squash: The Double Yolk keeps pulling and merging until nothing is left.
+- Double Yolks (uses it): It keeps pulling until none are left.
+- Combos (makes it)
+- Fruit variants (uses it)
 
 **Tropical Punch** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Two Pineapples (8) merging pay 3 coins.
 - Tropical Breeze: Two Pineapples pay 3 coins.
+- The Pruner: He never cuts Pineapples.
+- Big fruit (uses it)
+- Coins you keep (makes it)
 
 **Truant's Note** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Gains ×0.12 Mult every time you skip a jar. Starts at ×1. Opened by Truant.
 - Back Road: Every skip is Mult and 3 coins.
 - Hall Pass: You skip anyway, and take both tickets.
 - Against Snowball: Skipped jars are not cleared jars.
+- Skipping jars (uses it): ×0.12 for every jar you skip.
+- Growing all run (uses it)
 
 **Truffle Hunt** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every fruit your Mole eats pays 1 coin. Only turns up with a Mole.
 - Mole: Every fruit it eats pays 1 coin.
 - Big Appetite: The Mole finds more it can eat.
 - Fat Wallet: A coin every 6 drops, and each one held is Mult.
+- Pet meals (uses it)
+- Coins you keep (makes it)
 
 **Vintage** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Gains +0.08 Mult every time you clear a jar.
 - Safety Net: A second chance for a charm that gets better every jar.
 - Hot Streak: One grows over the run, the other over the jar.
+- Ripeness 7: The target climbs, so a charm that climbs is worth more.
+- Skipping jars (works against it)
+- Growing all run (uses it)
 
 **Volcano** (Fusion I, 12 coins. Made by fusing Fireworks and Compost): Every 5th drop is a Boom fruit. Every fruit it blows up counts as a merge and scores 40 more points. Gains +0.1 Mult every time a fruit is destroyed (removed without merging).
+- The Glutton: It grows with every fruit he eats.
+- Boom fruit (makes it)
+- Destroyed fruit (makes it)
+- Destroyed fruit (uses it)
+- Growing all run (uses it)
 
 **Wallflower** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Merges touching a wall score +20 points.
 - Anchor: Pin it against a wall, and every merge there is 20 points more.
@@ -2106,17 +3155,28 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Maple Tap: A Sticky fruit stays where it touches the wall.
 - The Syrup: His Sticky fruit stay on the wall where they land.
 - The Auditor: He cuts Mult, not points.
+- The Slick: Fruit slide until a wall stops them.
+- The Vise: The walls come to your fruit.
+- Sticky Fingers: Sticky fruit stay on the wall.
+- Sticky fruit (uses it): Stick one to the wall and every merge on it scores.
+- The walls (uses it)
+- Slingshot throws (uses it)
 
 **Well Fed** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Once your pets have eaten 3 fruit in a jar, ×2 Mult for the rest of the jar. Only turns up with a pet that eats fruit. Opened by The Very Hungry Caterpillar.
 - Whistle: Reach 3 meals sooner for ×2 Mult.
 - Pet Caterpillar: A meal every 5 drops, and 3 makes ×2.
 - Mole: A meal every 6 drops, and 3 makes ×2.
+- Pet meals (uses it)
 
 **Wheel of Fortune** (Fusion II, 15 coins. Made by fusing Four-Leaf Clover and All In): Does everything Four-Leaf Clover and All In do. Also, every "1 in" chance is certain on the first merge of a combo, and wins in a row go up to ×8.
+- Combos (uses it)
+- "1 in" chances (uses it)
 
 **Whipbird** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A pet. Every 7 drops a whipbird cracks its call: every fruit hops, and merges in the next 2 seconds get ×2 Mult.
 - Flock: Two hops at once.
 - Twin Stem: A Double Yolk merge inside its 2 seconds gets ×2 for each part.
+- Pets (makes it)
+- Birds (makes it)
 
 **White Flag** (Legendary, 15 coins. Charm Crate 1 in 95, melon crate 1 in 180): Bosses never reach phase 2 and bring no curses. Boss targets are 10% lower. Gains ×0.08 Mult for every boss you beat (mini bosses too). Starts at ×1.
 - The Orchard Queen: Two bosses at once, and neither reaches phase 2.
@@ -2125,18 +3185,41 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Negative: It never plays 3 drops after 2 of yours.
 - The Grandmaster: He keeps to every 2nd drop.
 - Against Thick Skin: White Flag already stops phase 2, so Thick Skin is not even offered.
+- Blight: White Flag brings no curses, the useful ones included.
+- Ripeness 6: It grows from mini bosses as well.
+- Ripeness 8: Bosses never reach phase 2, not even at the start.
+- Growing all run (uses it)
+- How bosses work (makes it): No phase 2, no curses, and targets 10% lower.
+- Curses (keeps you safe): No curses at all.
+- Boss minions (works against it): White Flag stops boss curses, but not a Cursed charm's own rule.
 
 **Wild Card** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Wildcard merges score full points instead of half. Only turns up with something that makes Wildcards.
 - Sleight of Hand: 1 swap in 3 is a Wildcard, and they score in full.
 - Bloom Bomb: The Wildcard each bomb leaves scores in full.
 - Tarot Deck: 1 in 4 fruit is a Wildcard, and they score in full.
 - Grafting Vine: A Wildcard every 12th drop, scoring in full.
+- Against Jester Jar: Wildcards score in full here already.
+- Wildcards (uses it)
 
 **Wildfire** (Fusion I, 12 coins. Made by fusing Hot Streak and Chain Reaction): +0.3 Mult for every merge you have made this jar. In a combo (merges less than 1 second apart), the 2nd merge gets +1 Mult, the 3rd +2, and so on (up to +8). From the 3rd merge of a combo, the new fruit burns for 3 seconds: a merge with a burning fruit always keeps the combo going. Opened by Chain Gang.
+- Combos (makes it)
+- Combos (uses it)
+- Lots of merges (uses it)
 
 **Workshop** (Fusion I, 12 coins. Made by fusing Recycler and Toolsmith): Every 3rd tool use in a jar is free. Tools you aim at a fruit need 2 less charge, never less than 2.
+- Using tools (makes it)
 
 **Zen Garden** (Fusion I, 12 coins. Made by fusing Gargoyle and Rock Garden): Every 6th fruit is a rock. Rocks never count as over the line. Two rocks that touch join into a boulder, which counts as 3 rocks. A boulder swallows every rock it touches: a size up, and 3 more rocks. Starts at ×1 Mult, +0.25 for every rock in the jar.
+- The Twins: They count as rocks for its ×, but never join a boulder.
+- The Quarry: His rocks join into boulders worth 3 each.
+- The Sky Whale: Clouds count for its ×, but never join a boulder.
+- Blight: The curse's rocks join boulders, worth 3 each.
+- Sour Graft: Most Orchard items send rocks, and they join into boulders.
+- Rubble: The rocks join your boulders.
+- Against Quarry Jar: Merges break the boulders you build.
+- Rocks (makes it): Every 6th fruit is a rock, and they grow into boulders.
+- Rocks (uses it): ×0.25 for each rock, and touching rocks join into boulders worth 3.
+- Pile height (keeps you safe): Rocks never count.
 
 **Zest** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +0.3 Mult for every Citrus merge this jar (two Lemons or two Oranges).
 - Masquerade: A Wildcard merge is a Citrus merge too.
@@ -2144,9 +3227,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Orange Blossom: Three times the Oranges.
 - Valencia Grove: 1 fruit in 10 is an Orange.
 - Citrus Grove: Twice the Lemons, +0.3 Mult a pair.
+- Against The Pruner: If he picks Citrus, its merges score nothing.
+- The six fruit families (uses it)
 
 **Zest Bomb** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Boom fruit only hit Citrus (Lemons and Oranges), up to 3 anywhere in the blast. Every Citrus destroyed gives +0.3 Mult for the rest of the jar. Only turns up with something that makes Boom fruit.
 - Cherry Bomb: Takes out Citrus only, for +0.3 Mult each.
+- Boom fruit (uses it)
 
 ### Orchard
 
@@ -2154,101 +3240,188 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rewind: Take a Balloon back and use it when the pile needs lifting.
 - High Wire: A Balloon under the line counts as the pile reaching the gold line.
 - Party Popper: Every Balloon ends in a pop, and the fruit around it grow.
+- Against The Slick: Every fruit is Slippery, so no Balloon drops.
+- Helix: She never takes a floating Balloon.
+- Spawn: A floating Balloon is out of the toxin's reach.
+- Balloons (makes it)
+- Pile height (makes it)
+- Fruit variants (makes it)
 
 **Beehive** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 6th fruit you drop arrives pollinated: it scores ×3 when it merges.
 - Pollen Count: Every 6th fruit arrives pollinated.
 - Ripening: The points it gained count three times.
 - Gardener's Almanac: Every 5th fruit arrives pollinated.
+- The Slick: Pollen still works on Slippery fruit.
+- Against Helix: She gains 2% extra from each pollinated fruit.
+- Thorny fruit (works against it): It can pop a pollinated fruit.
+- Pollinated fruit (makes it)
+- Bonuses The Auditor cannot touch (makes it)
 
 **Berry Patch** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Strawberries (2) and Grapes (3) drop twice as often.
 - Fine Mesh: More Strawberries to clear at 15 points each, or merge for the growing Mult.
 - Berry Picker: Twice the Berries at 15 points a merge.
 - Berry Bowl: Twice the Berries for combo merges.
+- The six fruit families (makes it)
+- Small fruit (makes it)
 
 **Boarding School** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Holds one pet off your bar. Swap it with a pet on your bar at any time, even during a jar. A pet that comes back starts its wait again. Only turns up with 2 pets.
 - Bell Miner: Swap in the pet that suits the jar you are in.
 - Full House: Keeps a pet without using a slot you need.
+- Pets (uses it)
 
 **Bottlebrush** (Common, 5 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Bees, flying foxes and lorikeets come 1 drop sooner. Cherries, Strawberries and Grapes drop a little more often. Only turns up with a bee, a flying fox or a lorikeet.
 - Rainbow Lorikeet: They come 1 drop sooner, so there are more Wildcards.
 - Flying Fox: It comes 1 drop sooner, and its Sticky merges are ×2.
 - Busy Bee: It comes 1 drop sooner, so more merges score ×3.
 - Kindling: More Cherries, Strawberries and Grapes to charge your tools.
+- Pollinated fruit (makes it)
+- Small fruit (makes it)
+- Birds (makes it)
 
 **Bramble Hedge** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): 1 in 10 fruit is Thorny: when it first lands on fruit, it pops the smallest fruit it touches (counts as destroyed).
 - Briar Patch: Thorns pop 3 instead of 1, and each pop is a merge.
 - Bonfire: Each pop makes your next 3 merges ×2.
 - Ashes: 15 points a pop.
 - Hybrid Vigour: Up to 40% Thorny fruit instead of 30%.
+- The Weaver: A Thorny fruit that lands on her silk cuts the strand.
+- Helix: A Thorny fruit landing on a root makes it let go, and she loses 2%.
+- Thorny fruit (makes it)
+- Destroyed fruit (makes it)
+- Fruit variants (makes it)
 
 **Bromeliad Bed** (Rare, 8 coins. shop 1 in 350 (6.3% of runs), Charm Crate 1 in 340, gold crate 1 in 810, melon crate 1 in 880, wooden crate 1 in 750): 1 in 18 fruit you drop is a Pineapple (8).
 - Tiki Bar: Pineapples from the bed for a charm that grows with them.
+- Against The Grandmaster: Two Black Pineapples are 9 of his 10 points.
+- Big fruit (makes it)
 
 **Bumper Crop** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): When the fruit you hold and Next are the same size (up to a Lemon (4)), they join into one fruit a size bigger and a new Next is drawn.
 - Cornucopia: Joins two small fruit in your hand, so each drop gets you nearer to an Orange.
 - Heavyweight: Bigger fruit for the same number of drops.
+- Against The Gambler: It does nothing here, because he picks the sizes.
+- Lots of merges (makes it)
+- Picking your moment (makes it)
 
 **Bush Garden** (Fusion I, 12 coins. Made by fusing Bottlebrush and Gum Tree): Every pet comes 1 drop sooner and gets +1 skill point. Cherries, Strawberries and Grapes come more often. Once a drop, a pet acting grows the smallest fruit in the jar one size.
+- Pets (makes it)
+- Pets (uses it)
 
 **Chameleon Plum** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): 1 in 9 fruit is a Chameleon. It turns green, yellow or red as the pile rises (yellow above half the jar, red above three quarters). Its merge scores as if it made the biggest fruit in the jar, with ×1.5 Mult when green, ×2 when yellow and ×3 when red. The new fruit is a Chameleon too.
 - Anchor: A pinned fruit near the top keeps Chameleons red.
 - High Wire: A high pile turns Chameleons red and gives ×3 Mult.
 - Mimic: It copies the biggest fruit it touches and merges with it.
 - Hybrid Vigour: Up to 40% Chameleons instead of 30%.
+- The Auditor: The colour's × comes after Mult, so his cut misses it.
+- Against Helix: She gains 2% extra from each Chameleon.
+- The Melon Queen: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon.
+- Balloons (works against it): Waiting Balloons do not count towards a Chameleon's colour.
+- Chameleons (makes it)
+- Bonuses The Auditor cannot touch (makes it)
+- Pile height (uses it)
+- Fruit variants (makes it)
 
 **Cherry Orchard** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Cherries (1) drop twice as often.
 - Blender: More Cherries means more pairs a use.
 - Nursery: Twice the Cherries.
 - Rich Mulch: Its Cherries come 50% more strongly.
+- Against Cold Snap: A Cherry he freezes vanishes when it thaws.
+- The Portrait: She never paints a Cherry.
+- Against Spawn: A Cherry in the toxin is gone, and it still fills his bar.
+- Overgrowth: Twice the Cherries, plus one every 5th drop.
+- Against Giant Jar: Cherries never drop here.
+- The six fruit families (makes it)
+- Small fruit (makes it)
 
 **Citrus Grove** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Lemons (4) drop twice as often.
 - Zest: Twice the Lemons, +0.3 Mult a pair.
 - Citrus Squeeze: Twice the Lemons, and each pair charges every tool.
+- The six fruit families (makes it)
 
 **Companion Planting** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 4th fruit is the size of the highest fruit in the jar (up to an Orange (5)).
 - Bullseye: Every 4th fruit matches the highest one, and that one is open from above.
 - Peregrine Falcon: Every 4th fruit has an easy target for a dive.
+- Picking your moment (makes it)
 
 **Crop Rotation** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Drops take turns by family: a Cherry (1), then a Strawberry (2) or Grape (3), then a Lemon (4).
 - Medley: Drops go through 3 families in turn.
 - Fruit Salad: 3 families in turn, ready for one combo.
+- The Fog: The order of families tells you what is coming.
+- Against The Swarm: He picks the sizes.
+- Against The Vise: Small drops take longer to reach an Apple.
+- Bramble: The order of families tells you what is coming.
+- The six fruit families (makes it)
+- Small fruit (makes it)
+- Big fruit (works against it)
 
 **Dandelion Clock** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 7th fruit floats down slowly on a seed tuft and drifts towards where you aim until it lands.
 - Bullseye: It drifts to where you aim, so you can steer it onto its twin.
 - Peregrine Falcon: Steer it over its twin for a dive.
+- The walls (makes it)
+- Picking your moment (makes it)
 
 **Dandelion Field** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): 1 in 14 fruit is a Balloon (it floats up under the line for 5 drops, then pops).
 - High Wire: A Balloon under the line counts as the pile reaching the gold line.
 - Party Popper: Every Balloon ends in a pop, and the fruit around it grow.
+- Balloons (makes it)
+- Pile height (makes it)
+- Fruit variants (makes it)
 
 **Double Blossom** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 10th fruit you drop comes with a free copy beside it.
 - Hot Streak: A free fruit every 10th drop, so more merges.
 - Hoarder: A free fruit every 10th drop, so a fuller jar.
+- The Kraken: The free second fruit keeps its own size.
+- Mooleywonk: He never takes the free second fruit.
+- Lots of merges (makes it)
+- Drops (makes it)
 
 **Firefly Glade** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 6th fruit Glows: a merge with a glowing fruit always counts as part of a combo, however long it has been.
 - Slow Cook: A Glowing merge keeps the combo however long you waited.
 - Crescendo: Combos that do not need speed.
 - Ghost Bat: Glow merges get the bat's ×1.75.
+- The Blackout: Glowing fruit stay lit in the dark, with a faint light around them.
+- Against The Slick: Every fruit is Slippery, so none of them glow.
+- Relay Jar: A Glow merge is always in a combo, so it is never halved.
+- Glowing fruit (makes it)
+- Combos (makes it)
+- Sabotage (uses it): Glowing fruit stay lit through Lights Out.
 
 **Forecast** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Shows the 2 fruit that come after Next.
 - Peregrine Falcon: You can see which fruit to save the dive for.
 - Bullseye: You know what is coming and can keep its twin open.
 - Against Tarot Deck: The curse hides Next.
+- Against The Fog: He hides Forecast too.
+- Against The Mirror: In phase 2 Next and Forecast are hidden.
+- Against Bramble: It hides Forecast too.
+- Picking your moment (makes it)
 
 **Fortune Teller** (Fusion I, 12 coins. Made by fusing Forecast and Second Helping): Shows the 3 fruit that come after Next. Every 4th fruit is the same as the one before it.
+- Against The Fog: He hides the fruit after Next too.
+- Picking your moment (makes it)
 
 **Four Seasons** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): The season turns every 8 fruit. Spring: more Cherries and Strawberries. Summer: every fruit a size bigger. Autumn: 1 in 4 an Apple (6). Winter: every 3rd fruit freezes where it lands.
 - Ice Sculptor: Winter freezes every 3rd fruit.
+- Freezing (makes it)
 
 **Frost Pocket** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Every 10th fruit you drop freezes where it lands for 3 seconds.
 - Ice Sculptor: A frozen fruit every 10th drop, each ×2 once.
+- The Glutton: He cannot eat a frozen fruit.
+- The Lodestone: Clump and Flip leave a frozen fruit alone.
+- Helix: A fruit that freezes beside a held one makes that root skip a drink.
+- Spawn: A frozen fruit cannot be shrunk.
+- Frost: Two sources of frozen fruit for one Ice Sculptor.
+- Freezing (makes it)
 
 **Fruit Fly Trap** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): 1 in 14 fruit is Overripe (it grows a size by itself if it has not merged 4 drops after landing).
 - Compote: It scores and keeps your combo when it grows.
+- Overripe (makes it)
+- Leaving fruit alone (makes it)
+- Fruit variants (makes it)
 
 **Glasshouse Graft** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): 1 in 8 fruit is Glass: drop a bigger fruit onto it and it shatters into two fruit one size smaller (a Cherry just breaks).
 - Long Arm: Drop a bigger fruit right onto the Glass.
 - Kintsugi: Every Glass becomes one gold fruit.
+- Helix: Glass shatters in her grip.
+- Glass (makes it)
+- Fruit variants (makes it)
 
 **Golden Apple Tree** (Rare, 9 coins. shop 1 in 350 (6.3% of runs), Charm Crate 1 in 340, gold crate 1 in 810, melon crate 1 in 880, wooden crate 1 in 750): Every 12th fruit is a gold Apple (6). It scores ×3 and pays 4 coins when it merges.
 - Twin: Copy the gold Apple's size and cash it in for ×3 and 4 coins.
@@ -2257,20 +3430,31 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Hallmark: A gold Apple every 12th drop.
 - Anansi: You need to make a Pear, and a gold Apple is half of one.
 - Gardener's Almanac: Every 11th fruit is a gold Apple.
+- Against Helix: She gains 2% extra from a gold fruit, and it is a big one.
+- Gold fruit (makes it)
+- Big fruit (makes it)
 
 **Golden Hour** (Uncommon, 7 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Your last 4 drops of each jar arrive gold.
 - Free Sample: Free drops come out of your last 4 as well, so more of your fruit is gold.
 - Double Down: Costs 2 drops, which brings the gold ones closer.
 - Hallmark: 4 gold fruit to finish the jar.
 - Photo Finish: Your last drops are gold and ×2.5.
+- The Hourglass: The last 4 of only 18 drops are gold.
+- Gold fruit (makes it)
+- Drops (uses it)
 
 **Gourd Vine** (Rare, 8 coins. shop 1 in 350 (6.3% of runs), Charm Crate 1 in 340, gold crate 1 in 810, melon crate 1 in 880, wooden crate 1 in 750): Every 15th fruit is a Pear (7).
 - Doubles: Two Pears for one drop.
 - Cider Press: Pears from the vine, and two of them are ×3.
+- Anansi: Two dropped Pears make a Pineapple, which also counts.
+- Against Hourglass Jar: Pears pile up above the neck.
+- The six fruit families (makes it)
+- Big fruit (makes it)
 
 **Grafting Vine** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 12th fruit is a Wildcard: it merges with a fruit of any size and makes one size up from the bigger, for half the points.
 - Masquerade: A Wildcard every 12th drop that counts as every family.
 - Wild Card: A Wildcard every 12th drop, scoring in full.
+- Wildcards (makes it)
 
 **Gum Tree** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Possums, flying foxes, cockatoos and lorikeets get 1 more skill point. Only turns up with Brushtail Possum or Ringtail Possum or Flying Fox or Cockatoo or Rainbow Lorikeet.
 - Rainbow Lorikeet: 1 more skill point.
@@ -2278,6 +3462,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Brushtail Possum: 1 more skill point.
 - Flying Fox: 1 more skill point.
 - Ringtail Possum: 1 more skill point.
+- Pets (uses it)
 
 **Gunpowder Tree** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 7th fruit is a Boom fruit. Every fruit it blows up counts as a merge.
 - Bloom Bomb: Every 7th drop grows 3 fruit.
@@ -2285,8 +3470,17 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Shrapnel: Bombs reach further and hit 5.
 - Gardener's Almanac: Every 6th fruit is a Boom fruit.
 - The Sky Whale: Blasts pop Clouds.
+- The Weaver: A blast in reach cuts the strand.
+- Rocks (works against it)
+- Boom fruit (makes it)
+- Lots of merges (makes it)
+- Destroyed fruit (makes it)
 
 **Haunted Glasshouse** (Fusion I, 12 coins. Made by fusing Haunted Orchard and Glasshouse Graft): 1 in 9 fruit is a Ghost, 1 in 8 is Glass and 1 in 12 is a Wraithglass: it sinks like a Ghost, then turns to Glass when it turns solid. Opened by Glass Ghost.
+- Ghosts (makes it)
+- Glass (makes it)
+- Double variants (makes it)
+- Fruit variants (makes it)
 
 **Haunted Orchard** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): 1 in 9 fruit is a Ghost: it sinks through every fruit that is not its size until it meets one (or the floor), then turns solid.
 - Lodestar: Use it on a Ghost and it stays a Ghost, but pulls its twin in too.
@@ -2296,16 +3490,30 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Quokka: Ghosts merge deep down, where the quokka walks.
 - Ghost Bat: More Ghosts, each ×1.75.
 - The Weaver: Ghosts sink through her silk.
-- The Portrait: She only paints plain fruit, so a Ghost is left alone.
 - Hybrid Vigour: Up to 40% Ghosts instead of 30%.
+- Against The Rot: Ghosts sink to the floor and go mouldy there.
+- Against The Slick: Every fruit is Slippery, so no Ghost drops.
+- Helix: She never takes a Ghost that is still sinking.
+- The Reaper: He never marks a Ghost.
+- Ghosts (makes it)
+- The bottom of the jar (makes it)
+- Fruit variants (makes it)
 
 **Holly Bush** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): 1 in 14 fruit is Thorny (it pops the smallest fruit it first lands on).
 - Briar Patch: Thorns pop 3 instead of 1, and each pop is a merge.
 - Bonfire: Each pop makes your next 3 merges ×2.
 - Ashes: 15 points a pop.
+- The Weaver: A Thorny fruit that lands on her silk cuts the strand.
+- Helix: A Thorny fruit landing on a root makes it let go, and she loses 2%.
+- Thorny fruit (makes it)
+- Destroyed fruit (makes it)
+- Fruit variants (makes it)
 
 **Hot Bed** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): When a combo (merges less than 1 second apart) reaches 3 merges, your Next fruit becomes a Magnet.
 - Stopwatch: A combo of 3 gives a Magnet while you are dropping fast.
+- Magnets (makes it): Your Next fruit is a Magnet when a combo reaches 3.
+- Combos (uses it)
+- Picking your moment (makes it)
 
 **Hothouse** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): 1 in 12 fruit you drop is an Apple (6).
 - Doubles: Two Apples for one drop.
@@ -2313,41 +3521,81 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Cider Press: Apples from the tree, and two of them are ×3.
 - Anansi: You need to make a Pear, and two Apples do it.
 - Against The Gambler: He picks the sizes, whatever your Orchard says.
+- Against The Swarm: He picks the sizes.
+- Against The Grandmaster: Drop an Apple and he drops one as well.
+- Against Mooleywonk: In phase 2 a stolen Apple costs you what merging two would score.
+- The six fruit families (makes it)
+- Small fruit (works against it)
+- Big fruit (makes it)
 
 **Kaleidoscope Rose** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): 1 in 14 fruit is a Chameleon (its merge scores as if it made the biggest fruit in the jar, more when the pile is high, and makes another Chameleon).
 - High Wire: A high pile turns Chameleons red and gives ×3 Mult.
 - Mimic: It copies the biggest fruit it touches and merges with it.
+- The Melon Queen: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon.
+- Chameleons (makes it)
+- Bonuses The Auditor cannot touch (makes it)
+- Pile height (uses it)
+- Fruit variants (makes it)
 
 **Late Harvest** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): 1 in 8 fruit is Overripe: if it has not merged 4 drops after landing, it grows one size by itself (up to a Pear (7)).
 - Compote: It scores and keeps your combo when it grows.
+- Anansi: It grows fruit up to exactly the Pear he wants.
+- Overripe (makes it)
+- Leaving fruit alone (makes it)
+- Fruit variants (makes it)
 
 **Lemon Terrace** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Lemons (4) drop twice as often.
 - Zest: Twice the Lemons, +0.3 Mult a pair.
 - Citrus Squeeze: Twice the Lemons, and each pair charges every tool.
 - Rich Mulch: Its Lemons come 50% more strongly.
+- The six fruit families (makes it)
 
 **Lizard Thicket** (Fusion I, 12 coins. Made by fusing Bramble Hedge and Chameleon Plum): 1 in 9 fruit is a Chameleon, 1 in 10 is Thorny and 1 in 12 is a Bramble Lizard: it pops the first fruit it touches like a Thorny fruit, then stays a Chameleon. Opened by Spiky Customer.
+- Chameleons (makes it)
+- Thorny fruit (makes it)
+- Double variants (makes it)
+- Fruit variants (makes it)
 
 **Lodestone** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Every 5th drop is a Magnet: it pulls in fruit of its size.
 - Bullseye: A Magnet pulls itself straight to its twin.
+- The Blackout: A Magnet finds its matches in the dark.
+- The Mirror: A Magnet forgives a drop on the wrong side.
+- Against The Slick: Every fruit is Slippery, so no Magnet drops.
+- Helix: A Magnet pulls a fruit of its size out of her roots.
+- Magnets (makes it)
+- Picking your moment (makes it)
 
 **Maple Tap** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Every 7th fruit is Sticky and stays where it lands.
 - Slingshot: A Sticky fruit stays on the wall you throw it at.
 - Sweet Tooth: Sticky fruit from the tree, 20 points a merge.
 - Wallflower: A Sticky fruit stays where it touches the wall.
+- The Glutton: He cannot eat a fruit that is stuck.
+- The Lodestone: Clump and Flip leave a stuck fruit alone.
+- Against Helix: She only lets go of a Sticky fruit when it turns to stone.
+- Sticky fruit (makes it)
+- The walls (makes it)
 
 **Money Tree** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 10th fruit carries a coin: when it merges, it pays 1 coin.
 - Fat Wallet: A coin from every 10th fruit, and each one held is Mult.
 - Gardener's Almanac: Every 9th fruit carries a coin.
+- Treats, Charged, Coin, Candy and Brittle fruit (makes it)
+- Coins you keep (makes it)
+- "1 in" chances (makes it)
 
 **Monoculture** (Common, 5 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): The first size you merge in a jar (up to an Orange (5)) drops about twice as often for the rest of the jar.
 - Double Take: One size drops twice as often, so merges repeat.
 - Bell Miner: More of one size, which may be the bell's.
+- Picking your moment (makes it)
 
 **Monstera** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): 1 in 8 fruit is Overripe: if it has not merged 4 drops after landing, it grows one size by itself. Overripe fruit can grow up to a Pineapple (8).
 - Anchor: Keeps an Overripe fruit away from others until it has grown.
 - Compote: Overripe fruit that score as they grow.
 - Old Oak: Fruit that grow by themselves reach size 7 merges sooner.
+- Anansi: A fruit that grows to a Pear counts.
+- Overripe (makes it)
+- Big fruit (makes it)
+- Leaving fruit alone (makes it)
+- Fruit variants (makes it)
 
 **Morning Dew** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Your first 6 fruit of each jar are Cherries (1).
 - Blender: 6 Cherries at the start are 3 merges in one tap.
@@ -2355,39 +3603,87 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Nursery: 6 Cherries at once is +1.5 Mult.
 - Early Bird: The first 6 drops are ×2, and they are all Cherries that merge easily.
 - Seed Drill: The first 5 are Cherries, so every 3rd fruit after them is a Cherry too.
+- The Fog: You know your first 6 fruit are Cherries.
+- The Grandmaster: Small drops give him small Black fruit.
+- Against Anansi: 6 Cherries is a slow start towards a Pear.
+- Against The Weaver: 10 Cherries is a lot of drops to snap one strand.
+- Small fruit (makes it)
 
 **Mushroom Ring** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Every 12th fruit you drop arrives mouldy.
 - Blue Cheese: Mould every 12th drop, and mouldy pairs are ×2.
+- Helix: A mouldy fruit makes her lose 2%.
+- Worms: Two sources of mould make mouldy pairs far more likely.
+- Uproot: Turns off the mould if you no longer want it.
+- Mould (makes it)
 
 **Mutagen** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 10th fruit is a random fruit variant, any of the 8. Opened by Botanical Garden.
 - Specimen Board: Any of the 8 variants can turn up.
-- The Portrait: She only paints plain fruit, so variants are left alone.
+- The Swarm: He picks the size, but your variants still drop.
+- The Gambler: He picks the size, but your variants still drop.
+- Cold Snap: His Frozen fruit replace every 4th drop, so fewer variants arrive.
+- The Grandmaster: In phase 2 he only turns plain fruit Black.
+- Against The Slick: Every fruit is Slippery, so no variant drops.
+- Bleak Night: He never takes the face of a special fruit.
+- The Negative: It copies sizes only, so your variants are plain for it.
+- Against Uproot: No variants once he reaches phase 2.
+- Ghosts (makes it)
+- Balloons (makes it)
+- Glass (makes it)
+- Overripe (makes it)
+- Chameleons (makes it)
+- Thorny fruit (makes it)
+- Seedpods (makes it)
+- Double Yolks (makes it)
+- Fruit variants (makes it)
 
 **Old Henhouse** (Fusion I, 12 coins. Made by fusing Late Harvest and Twin Stem): 1 in 8 fruit is Overripe, 1 in 12 is a Double Yolk and 1 in 12 is a Rotten Egg: it grows by itself like an Overripe fruit, then turns into a Double Yolk. After a Double Yolk merge, the new fruit keeps pulling in fruit of its size and merging, until none are left. Opened by Bad Eggs.
+- Overripe (makes it)
+- Double Yolks (makes it)
+- Double variants (makes it)
+- Fruit variants (makes it)
 
 **Orange Blossom** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Oranges (5) drop three times as often (1 in 20 becomes 3 in 20).
 - Doubles: Two Oranges for one drop.
 - Zest: Three times the Oranges.
 - Rich Mulch: Its Oranges come 50% more strongly.
+- The Vise: Two Oranges make an Apple, which opens the walls.
+- The six fruit families (makes it)
+- Big fruit (makes it)
 
 **Pear Espalier** (Rare, 8 coins. shop 1 in 350 (6.3% of runs), Charm Crate 1 in 340, gold crate 1 in 810, melon crate 1 in 880, wooden crate 1 in 750): 1 in 15 fruit you drop is a Pear (7).
 - Cider Press: 1 fruit in 15 is a Pear, and two of them are ×3.
+- The six fruit families (makes it)
+- Big fruit (makes it)
 
 **Pick Your Own** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 5th fruit comes with a second one. Pick which to drop.
 - Bullseye: Two fruit to choose from, so one of them has a clear path more often.
 - Sweet Spot: Keep the better one for the 5th merge.
+- Picking your moment (makes it)
 
 **Prospector** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): 1 in 10 fruit you drop is gold.
 - Hallmark: 1 fruit in 10 is gold.
 - Magpie: Gold fruit in the jar are +0.75 Mult each.
 - Horseshoe: Gold twice as often.
+- The Slick: Gold still drops here.
+- Bleak Night: He never takes a gold fruit's face.
+- Against Helix: She gains 2% extra from each gold fruit she grabs.
+- Gold fruit (makes it)
+- Bonuses The Auditor cannot touch (makes it)
 
 **Puffball Vine** (Fusion I, 12 coins. Made by fusing Balloon Vine and Seedpod Tree): 1 in 10 fruit is a Balloon, 1 in 10 is a Seedpod and 1 in 12 is a Puffball: it floats up like a Balloon, then pops into a Seedpod. It drops a Cherry when it merges, popped or not. Opened by Up and Away.
+- Balloons (makes it)
+- Seedpods (makes it)
+- Double variants (makes it)
+- Fruit variants (makes it)
 
 **Rich Mulch** (Rare, 8 coins. shop 1 in 350 (6.3% of runs), Charm Crate 1 in 340, gold crate 1 in 810, melon crate 1 in 880, wooden crate 1 in 750): Your other Orchard items that make a fruit drop more often are 50% stronger.
 - Cherry Orchard: Its Cherries come 50% more strongly.
 - Lemon Terrace: Its Lemons come 50% more strongly.
 - Orange Blossom: Its Oranges come 50% more strongly.
+- Against Uproot: Your crops are switched off.
+- Pest: Only your leftmost Orchard item goes, so put this one further right.
+- Greenhouse Jar: Room for several crops for it to boost.
+- Big fruit (makes it)
 
 **Rich Soil** (Rare, 9 coins. shop 1 in 350 (6.3% of runs), Charm Crate 1 in 340, gold crate 1 in 810, melon crate 1 in 880, wooden crate 1 in 750): Every fruit you drop is one size bigger.
 - Paring Knife: Bigger fruit to cut, so each half is worth more.
@@ -2400,6 +3696,16 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Swarm: Only the smallest fruit drop, whatever your Orchard says.
 - Golden Touch: Size 6 comes sooner, and each one pays 1 coin.
 - Against Bite Size: One stops fruit above size 3, the other makes them all bigger.
+- The Glutton: He only eats size 5 and smaller, so bigger drops leave him less.
+- The Rot: He only touches size 6 and smaller, so grow past it.
+- Against The Grandmaster: Every Black fruit he drops is a size bigger too.
+- The Weaver: It snaps when the sizes add up to 10, so bigger drops snap it sooner.
+- Against Helix: Bigger fruit feed her more.
+- Against Sour Graft: Every fruit drops a size smaller.
+- Candied: An Orchard item never scores, but a Candied one adds 10 points a merge.
+- Glass (uses it): Bigger drops break more Glass.
+- Small fruit (works against it)
+- Big fruit (makes it)
 
 **Rock Garden** (Common, 3 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Every 8th fruit is a rock.
 - Shatter: A rock every 8th drop, and each one can become a fruit.
@@ -2408,78 +3714,155 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pebble Polish: More rocks for merges to touch.
 - Heart of Stone: More rocks, each ×1.2.
 - Gardener's Almanac: Every 7th fruit is a rock.
+- The Rot: A rock never goes mouldy, and rocks on the floor keep fruit off it.
+- Against Cold Snap: In phase 2 a rock that hits a frostbitten fruit shatters it.
+- The Storm: Rocks sink to the bottom.
+- The Portrait: She never paints a rock.
+- The Kraken: A rock never shifts. The turn waits for your next fruit.
+- The Weaver: A rock adds its weight to the strand and never gets wrapped.
+- The Negative: It copies your rocks too, so its pile fills with them.
+- Helix: A falling rock makes a root let go, and she never takes rocks.
+- Mooleywonk: He never takes a rock.
+- Spawn: Toxin and toads do nothing to rocks.
+- Blight: Two streams of rocks for one rock build.
+- Against Sour Graft: The one Orchard item that stops sending rocks.
+- Rocks (makes it)
+- Pile height (makes it)
 
 **Root Cellar** (Rare, 9 coins. shop 1 in 350 (6.3% of runs), Charm Crate 1 in 340, gold crate 1 in 810, melon crate 1 in 880, wooden crate 1 in 750): Adds a Hold box under Next. Tap it to put your Next fruit in the box. Tap it again to swap Next with the fruit in the box. The box empties at the end of each jar.
 - Sweet Spot: Keep a fruit in the box for the 5th merge.
+- Picking your moment (makes it)
 
 **Rubber Tree** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 5th fruit you drop is bouncy: it springs off walls and fruit until it has bounced 4 times.
 - Slingshot: A bouncy fruit keeps springing off the walls, up to 4 times.
 - Moon Boots: Bouncy fruit bounce higher and travel further.
+- Against Bleak Night: Nothing bounces or rolls here.
+- Helix: She never takes a bouncy fruit.
+- Spawn: A bouncy fruit cannot be shrunk.
+- Heavy and bouncy fruit (makes it)
+- The walls (makes it)
+- Slingshot throws (makes it)
 
 **Sanctuary** (Fusion II, 15 coins. Made by fusing Bush Garden and Boarding School): Every pet comes 1 drop sooner and gets +2 skill points. Cherries, Strawberries and Grapes come more often. Once a drop, a pet acting grows the smallest fruit in the jar one size. Holds 2 pets off your bar: they still come (half as often) and still score.
+- Pets (makes it)
+- Pets (uses it)
 
 **Scrumping** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): 1 in 14 fruit you drop is an Apple (6).
 - Cider Press: 1 fruit in 14 is an Apple, and two of them are ×3.
+- The six fruit families (makes it)
+- Big fruit (makes it)
 
 **Second Helping** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 5th fruit is the same as the one before it.
 - Double Take: Every 5th fruit repeats the last.
+- Picking your moment (makes it)
 
 **Seed Drill** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Remembers your first 5 fruit of each jar. After them, every 3rd fruit is the next of those 5, in order.
 - Morning Dew: The first 5 are Cherries, so every 3rd fruit after them is a Cherry too.
 - Nursery: Start with Cherries and they keep coming.
+- The Fog: After your first 5 fruit you know every 3rd one, seen or not.
+- Against The Gambler: It does nothing here, because he picks the sizes.
+- Bramble: You know every 3rd fruit without seeing it.
+- Blindfold: You know every 3rd fruit without seeing it.
+- Picking your moment (makes it)
 
 **Seed Rain** (Uncommon, 5 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 6th fruit is a Cherry (1) or a Strawberry (2).
 - Fine Mesh: A steady supply of Cherries and Strawberries at 15 points each.
+- The Grandmaster: Small drops give him small Black fruit.
+- Small fruit (makes it)
 
 **Seedpod Tree** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): 1 in 10 fruit is a Seedpod: when it merges, a Cherry (1) drops out beside the new fruit.
 - Sieve: Seedpods keep dropping Cherries, so there is always something to clear.
 - Pea Shooter: The Cherry from each Seedpod is fired at a match.
 - Nursery: Every Seedpod adds a Cherry.
+- Helix: A Seedpod she grabs still drops a Cherry.
+- Seedpods (makes it)
+- Small fruit (makes it)
+- Fruit variants (makes it)
 
 **Siamese Squash** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): 1 in 14 fruit is a Double Yolk (its merge pulls in a fruit of the new size and merges again).
 - Triple Yolk: The Double Yolk keeps pulling and merging until nothing is left.
 - Crescendo: One drop is a combo of 2 or more, all doubled after the first.
+- Double Yolks (makes it)
+- Combos (makes it)
+- Fruit variants (makes it)
 
 **Sinkhole** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 8th fruit you drop is Heavy, like Lead Weight: 8 times the mass, it sinks and pushes other fruit aside.
 - The Weaver: Heavy fruit count 8 times, and the strand snaps.
+- The Storm: Heavy fruit sink while the rest float.
+- Helix: She never takes a Heavy fruit, and landing on a root frees it.
+- Spawn: Heavy fruit are safe in the toxin.
+- Heavy and bouncy fruit (makes it)
+- The bottom of the jar (makes it)
 
 **Spark Bush** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 8th fruit is Charged: when it merges, every tool gets +1 charge.
 - Free Sample: Charged fruit refill it, and free drops bring more of them.
 - Gardener's Almanac: Every 7th fruit is Charged.
+- Helix: A Charged fruit shocks her: she loses 2% and cannot hold it.
+- Treats, Charged, Coin, Candy and Brittle fruit (makes it)
+- Using tools (makes it)
 
 **Spectral Orchard** (Fusion II, 15 coins. Made by fusing Haunted Glasshouse and Lizard Thicket): Does everything Haunted Glasshouse and Lizard Thicket do. Also, every Ghost, Glass, Chameleon and Thorny fruit arrives as a double variant, and merges with a double variant get ×2 Mult.
+- Ghosts (makes it)
+- Glass (makes it)
+- Chameleons (makes it)
+- Thorny fruit (makes it)
+- Double variants (makes it)
+- Double variants (uses it): Merges with one get ×2.
+- Fruit variants (makes it)
+- Fruit variants (uses it)
 
 **Strawberry Runners** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Strawberries (2) drop twice as often.
 - Kindling: Every pair of Cherries and Strawberries charges your tools.
 - Golden Berry: More Strawberries made, more chances of gold.
+- The six fruit families (makes it)
+- Small fruit (makes it)
 
 **Sugar Glass Pear** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): 1 in 14 fruit is Glass (a bigger fruit dropped on it shatters it into two smaller ones).
 - Kintsugi: Every Glass becomes one gold fruit.
+- Helix: Glass shatters in her grip.
+- Glass (makes it)
+- Fruit variants (makes it)
 
 **Sugar Maple** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Every 10th fruit is Candied: when it merges, the merge scores +40 points.
 - Double Down: Quadruples a merge with a Candied fruit's 40 points in it.
+- Against Helix: She gains 2% extra from each Candied fruit.
+- Treats, Charged, Coin, Candy and Brittle fruit (makes it)
+- Scoring a merge again (uses it)
 
 **Sunflower Row** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): 1 in 14 fruit is a Seedpod (a Cherry drops out when it merges).
 - Pea Shooter: The Cherry from each Seedpod is fired at a match.
 - Nursery: Every Seedpod adds a Cherry.
+- Seedpods (makes it)
+- Small fruit (makes it)
+- Fruit variants (makes it)
 
 **Termite Mound** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 12th fruit is Brittle: if it has not merged 6 seconds after landing, it crumbles away (counts as destroyed).
 - Whirl: Gives Brittle fruit a last chance to merge before they crumble.
 - Ashes: A Brittle fruit that crumbles still pays.
 - Bonfire: Fruit that crumble keep the fire going.
 - Windfall: What crumbles comes back as another fruit.
+- Treats, Charged, Coin, Candy and Brittle fruit (makes it)
+- Destroyed fruit (makes it)
 
 **Terraces** (Rare, 9 coins. shop 1 in 350 (6.3% of runs), Charm Crate 1 in 340, gold crate 1 in 810, melon crate 1 in 880, wooden crate 1 in 750): The fruit you hold (sizes 1 to 4) is a size smaller over the left third of the jar and a size bigger over the right third (up to an Orange (5)).
 - Double Take: Where you drop decides the size, so you can repeat the last one.
 - Close Enough: Two ways to turn a near match into a merge.
+- Picking your moment (makes it)
 
 **Treat Tree** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 8th fruit is a Treat. Your pets eat Treats first, and every Treat eaten gives that pet 1 XP towards its next level. Only turns up with a pet that eats fruit.
 - Pet Caterpillar: Food your pets take first, and XP for it.
+- Kennel Jar: Every Treat is worth more XP.
+- Treats, Charged, Coin, Candy and Brittle fruit (makes it)
+- Pets (uses it)
+- Pet meals (makes it)
 
 **Tropical Breeze** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 20th fruit is a Pineapple (8).
 - Doubles: Two Pineapples for one drop, which is a merge for Tiki Bar.
 - Tiki Bar: Pineapples from the sky for a charm that grows with them.
 - Tropical Punch: Two Pineapples pay 3 coins.
+- Against Overgrowth: Its Cherry takes some of the places big drops would have.
+- Against Hourglass Jar: A Pineapple cannot fit through the neck.
+- Big fruit (makes it)
 
 **Twin Stem** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): 1 in 12 fruit is a Double Yolk: when it merges, the new fruit pulls in the nearest fruit of its size in the jar and merges again.
 - Lodestar: Brings fruit of one size together before the Double Yolk's merge looks for them.
@@ -2487,58 +3870,99 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Crescendo: One drop is a combo of 2 or more, all doubled after the first.
 - Whipbird: A Double Yolk merge inside its 2 seconds gets ×2 for each part.
 - Hybrid Vigour: Up to 40% Double Yolks instead of 30%.
+- Against Helix: She drinks twice as much from a Double Yolk.
+- Double Yolks (makes it)
+- Combos (makes it)
+- Lots of merges (makes it)
+- Fruit variants (makes it)
 
 **Valencia Grove** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): 1 in 10 fruit you drop is an Orange (5).
 - Zest: 1 fruit in 10 is an Orange.
+- The Vise: Two Oranges make an Apple, which opens the walls.
+- The six fruit families (makes it)
+- Big fruit (makes it)
 
 **Vineyard** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Grapes (3) drop twice as often.
 - Berry Picker: Twice the Grapes, 15 points a pair.
 - Berry Bowl: Twice the Grapes for combo merges.
+- The six fruit families (makes it)
+- Small fruit (makes it)
 
 **Volunteer Seedlings** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Every 8th fruit is one size below the size of your highest seed (up to an Orange), so two of them merge into that size.
 - Bloom: Raises your highest seed, which decides what the Volunteers are.
-- Against Bleak Night: Every seed counts as your lowest one.
+- Seeds (uses it)
 
 **Weeding** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 360, melon crate 1 in 390, wooden crate 1 in 370): Cherries (1) never drop.
 - Rich Soil: Never a Cherry, and always one size up.
+- Against Blight: If it picks Cherries, none drop, so no rocks come.
+- Seedpods (works against it): The free Cherries still come, but you have none for them to match.
+- Small fruit (works against it)
+- Big fruit (makes it)
 
 **Will-o'-Wisp** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): 1 in 14 fruit is a Ghost (it sinks through other sizes until it meets its own).
 - Low Tide: Ghosts sink to the bottom third before they merge.
 - Séance: More Ghosts to send up two sizes.
 - Ghost Bat: More Ghosts, each ×1.75.
+- Ghosts (makes it)
+- The bottom of the jar (makes it)
+- Fruit variants (makes it)
 
 **Wind Sock** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): Thrown fruit fly 25% further. Only turns up with Slingshot.
 - Slingshot: Further throws reach the far wall and back.
 - Hibachi: Longer flights give you more time to cut.
+- Slingshot throws (makes it)
 
 **Windfall** (Common, 5 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 190, melon crate 1 in 210, wooden crate 1 in 190): A fruit that is destroyed comes back as the fruit after Next (up to an Orange (5), 3 waiting at most).
 - Cherry Bomb: What it blows up comes back as your next fruit.
 - Sieve: The Cherries come back after Next, a few at a time.
 - Harvest: The fruit it takes come back after Next.
 - Termite Mound: What crumbles comes back as another fruit.
+- The Glutton: The fruit he eats come back as drops.
+- Destroyed fruit (uses it)
+- Pet meals (uses it)
 
 ### Upgrades
 
 **Back Road** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Skipping a jar pays 3 coins.
 - Truant's Note: Every skip is Mult and 3 coins.
+- Skipping jars (makes it)
 
 **Big Scoop** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Right now: takes every rock out of the jar.
+- Rocks (works against it)
 
 **Bigger Bowls** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): Your pets can eat fruit one size bigger.
+- Pet meals (makes it)
 
 **Bigger Shelf** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): The shop offers 1 more charm.
+- The shop and rarity (makes it)
 
 **Bribe** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Right now: swaps the next boss for a different one.
+- Classic Jar: Nothing special to protect, so you can build any way you like.
+- Detour: Two ways to change a boss that beats your build.
+- Against The Orchard Queen: It never swaps a final boss.
+- How bosses work (makes it): Swaps the next boss for another.
 
 **Catalogue** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): The shop offers 1 more upgrade.
+- The shop and rarity (makes it)
 
 **Charm Pouch** (Common, 10 coins. shop 1 in 19.2 (71% of runs)): +1 charm slot. Opened by Watermelon!.
+- The Thief: One more slot is room for a charm you do not mind losing.
 
 **Crate Key** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): The crate in the shop costs 2 coins less.
+- The shop and rarity (makes it)
+- Crates (uses it): The shop's crate costs 2 less.
 
 **Crowbar** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): Every crate offers 1 more choice. Opened by High Roller.
+- Crate Jar: One more choice in every crate, and a crate comes every jar.
+- Rare Find: A Rare at once is worth more than a jar's pay early on.
+- Melon crate: One more choice where the Legendaries are.
+- Gold crate: One more choice from a crate with better odds.
+- Crates (uses it): 1 more choice in every crate.
 
 **Fertiliser** (Common, 3 coins. shop 1 in 19.2 (71% of runs)): Every merge scores +2 points for the rest of the run.
+- The Auditor: He cuts Mult, not points.
+- Points and Mult (makes it)
+- Growing all run (makes it)
 
 **Gardener's Almanac** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): Orchard items that act on every so many fruit act one fruit sooner (every 8th becomes every 7th).
 - Money Tree: Every 9th fruit carries a coin.
@@ -2550,103 +3974,184 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Gold Scales** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): A gold fruit pays 1 more coin when it merges.
 - Midas: 3 coins a use instead of 2.
+- Gold fruit (uses it)
+- Coins you keep (makes it)
 
 **Good Taste** (Uncommon, 8 coins. shop 1 in 53 (36% of runs)): Each shop after you buy it, rarer charms turn up a little more often. After 6 shops the odds are Common 62.5%, Uncommon 35.4%, Rare 2.1% (from 70%, 28.5%, 1.5%). With two: 55%, 42.3%, 2.7%.
+- Market Jar: More charm slots for its better odds.
+- The shop and rarity (makes it)
+- The shop and rarity (uses it): From 1.5% to 2.1% for a Rare after 6 shops.
 
 **Haggler** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Charms and tools sell for their full price.
 - Gobbler: Charms are worth their full price, so each meal is bigger.
+- Hardcore Jar: Selling is not halved, so full price is worth more here.
+- The Scalper: Sell at full price, and buy it back if you change your mind.
+- The shop and rarity (makes it)
 
 **Hardy** (Common, 6 coins. shop 1 in 19.2 (71% of runs)): Bosses can not switch off or sour your Orchard.
 - Uproot: Your Orchard stays on.
 - Sour Graft: Your Orchard keeps working the right way round.
 - Pest: No Orchard item gets switched off.
+- The Orchard Queen: Two rules at once are enough without losing your Orchard.
+- Growing all run (makes it)
+- Curses (keeps you safe): Stops the Orchard curses.
 
 **Hot Sauce** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): +0.25 Mult for the rest of the run.
+- Points and Mult (makes it)
+- Growing all run (makes it)
 
 **Late Bloomer** (Rare, 8 coins. shop 1 in 160 (14% of runs)): From depth 5 on, every seed you buy gives 2 levels.
+- Seeds (makes it)
 
 **Layaway** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Tap Keep on a charm, Orchard item or tool in the shop: it waits on the shelf for the next shop at the same price.
+- The shop and rarity (makes it)
 
 **Ledger** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): Interest pays 1 coin per 3 coins held instead of per 5.
 - Cash Out: Interest every 3 coins, so each use counts for more.
+- Coins you keep (makes it)
 
 **Loaded Dice** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): The first reroll in every shop is free.
+- The shop and rarity (makes it)
 
 **Magnifying Glass** (Common, 3 coins. shop 1 in 19.2 (71% of runs)): You see one more fruit after Next.
+- Against The Fog: He hides the extra fruit too.
+- Against Bramble: It hides the extra fruit too.
+- Picking your moment (makes it)
 
 **Mint Condition** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): Candied, Juiced and Ambrosia items turn up twice as often in the shop and in crates.
+- The shop and rarity (makes it)
+- Editions (makes it): Twice as often.
 
 **Overtime** (Common, 3 coins. shop 1 in 19.2 (71% of runs)): Unused drops can pay up to 5 coins instead of 3.
 - Big Basket: More drops to have left over, and more coins for them.
+- Against Market Jar: Unused drops pay nothing here.
+- A tidy jar (uses it)
+- Drops (uses it)
+- Coins you keep (makes it)
 
 **Packed Lunch** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): +1 coin every time you clear a jar.
+- Coins you keep (makes it)
+- Skipping jars (works against it)
 
 **Pesticide** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): Your fruit never go mouldy.
 - The Rot: Your fruit never go mouldy, so he can do nothing.
 - Worms: No mould from the curse.
+- Worms contract: Your fruit never go mouldy, so the coins are free.
+- Mould (works against it): Nothing goes mouldy, so nothing pays either.
+- Curses (keeps you safe): Stops Worms.
 
 **Potting Shed** (Uncommon, 8 coins. shop 1 in 53 (36% of runs)): +1 Orchard slot.
 - Orchardist: One more Orchard slot is +0.5 Mult.
+- Seeds (makes it)
 
 **Pressure Cooker** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): The first merge of every jar gets ×3 Mult.
 - Swap: Pick the better fruit for the first merge of the jar, which gets ×3.
 - Double Down: ×4 on the first merge of the jar, which already gets ×3.
 - Jump Start: The same first merge scores ×3 and gives every tool 2 charge.
+- High Bar: One big first merge covers much of the extra target.
+- Scoring a merge again (uses it)
 
 **Raised Bed** (Common, 10 coins. shop 1 in 19.2 (71% of runs)): +1 Orchard slot.
 - Orchardist: One more Orchard slot is +0.5 Mult.
 
 **Raised Rim** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): The line sits higher, by 5% of the jar.
+- The Tide: Raises the line he swings.
+- The Lid: Takes back 5 of the 14%.
+- Pile height (keeps you safe)
 
 **Sale Rack** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): In every shop, one charm, Orchard item or tool is half price.
+- The shop and rarity (makes it)
 
 **Scrub** (Common, 3 coins. shop 1 in 19.2 (71% of runs)): Right now: clears every Cherry (1) and Strawberry (2) out of the jar.
+- Destroyed fruit (makes it)
+- A tidy jar (makes it)
 
 **Second Wind** (Rare, 9 coins. shop 1 in 160 (14% of runs)): The first time each jar your pile goes over the line, the line rises by 5% of the jar for the next 3 drops.
 - Brinkmanship: The line moves up just as you cross it.
+- Pile height (keeps you safe)
 
 **Seed Bag** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): The shop offers 1 more seed.
+- The shop and rarity (makes it)
+- Seeds (makes it)
 
 **Signing Bonus** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Every contract you clear pays 2 more coins.
+- Coins you keep (makes it)
+- Contracts (uses it): 2 more coins for each one you clear.
 
 **Slow Fuse** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): The pile can sit over the line 1 second longer before the run ends.
 - Harvest: A second longer over the line to let more pile up first.
 - Brinkmanship: One more second over the line.
 - The Masks: One more second before either jar ends the run.
+- The Storm: Floating fruit bob over the line, and this buys a second.
+- The Tide: The line comes back up, so a second more is often enough.
+- Thin Ice: Gives back the second it takes.
+- Pile height (keeps you safe)
 
 **Spare Jar** (Rare, 10 coins. shop 1 in 160 (14% of runs)): Once per run, when your pile would end the run by going over the line, the top half of the jar is cleared instead. Opened by Clean Sheet.
+- Pile height (keeps you safe)
+- Growing all run (makes it)
 
 **Spring Clean** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): Right now: clears the top half of the jar.
+- Destroyed fruit (makes it)
+- Pile height (keeps you safe)
+- A tidy jar (makes it)
 
 **Tambourine** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Combos stay alive 0.5 seconds longer.
+- Relay Jar: 2.5 seconds between merges with both.
+- Combos (makes it)
 
 **Tang** (Rare, 10 coins. shop 1 in 160 (14% of runs)): 1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.
+- Crates (uses it): The first pick is a fusion half you are missing, 1 time in 2.
+- Fusions (makes it)
 
 **Thick Skin** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Bosses reach phase 2 later: at 60% of the target instead of 50% (70% with two).
 - Against White Flag: White Flag already stops phase 2, so Thick Skin is not even offered.
+- The Negative: Its faster second phase starts later.
+- The Orchard Queen: Both bosses step up later.
+- Sour Graft: The Orchard curse starts in phase 2, and this delays it.
+- Against Ripeness 8: Never offered here, because bosses start in phase 2.
+- Growing all run (makes it)
+- How bosses work (makes it): Phase 2 starts at 60% of the target instead of 50%.
 
 **Tool Belt** (Common, 6 coins. shop 1 in 19.2 (71% of runs)): +1 tool slot (up to 4).
 - Iron Pact: One more tool is another ×1.5.
 - Showman: +1 Mult for each different tool, so one more slot is one more Mult.
+- Using tools (makes it)
 
 **Tote Bag** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): Your bag holds 1 more item, and 1 more of each kind. Opened by Bags Packed.
+- The bag (makes it): 1 more in the bag, and 1 more of each kind.
 
 **Trade-In** (Uncommon, 6 coins. shop 1 in 53 (36% of runs)): Selling a charm also gives you a free reroll.
+- The Scalper: Selling gives a free reroll, and he keeps what you sold.
+- The shop and rarity (makes it)
 
 **Trellis** (Common, 4 coins. shop 1 in 19.2 (71% of runs)): Merges that make a size 7 fruit or bigger score +30 points for the rest of the run.
+- Big fruit (uses it)
 
 **Unfair Scalper** (Uncommon, 5 coins. shop 1 in 53 (36% of runs)): You can sell the items in your bag for half their price. Opened by Regular Customer.
+- The Scalper: Sells your bag items, which he can then sell back.
+- The shop and rarity (makes it)
+- The bag (uses it): Sell them for half price.
 
 **Vault** (Common, 5 coins. shop 1 in 19.2 (71% of runs)): Interest can pay 2 more coins per jar.
+- Coins you keep (makes it)
 
 **Watering Can** (Common, 3 coins. shop 1 in 19.2 (71% of runs)): +2 drops in every jar for the rest of the run.
+- The Hourglass: 2 drops back for each one you own.
+- Lots of merges (makes it)
+- Leaving fruit alone (makes it)
+- Drops (makes it)
 
 **Whetstone** (Common, 6 coins. shop 1 in 19.2 (71% of runs)): Every tool needs 1 less charge (never less than 2). Opened by Travelling Light.
 - Recycler: Cheap tools and a free one every 4 uses.
+- Using tools (makes it)
 
 **Wishing Well** (Rare, 10 coins. shop 1 in 160 (14% of runs)): Once per run, tap Wish in the shop: the next charm, Orchard item, tool or upgrade you take is free. Opened by Shopaholic.
+- The shop and rarity (makes it)
 
 **Yin** (Rare, 10 coins. shop 1 in 160 (14% of runs)): 1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.
+- Crates (uses it): The first pick is a fusion half you are missing, 1 time in 2.
+- Fusions (makes it)
 
 ### Bag items
 
@@ -2654,544 +4159,3136 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Tide: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Storm: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Kraken: Used in this boss's jar, it stuns the boss for 5 drops.
+- How bosses work (makes it)
 
 **Bug Spray** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Swarm, The Glutton or Anansi. The boss is stunned for 5 drops (Anansi asks for one size smaller). Opened by Pest Control.
 - The Swarm: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Glutton: Used in this boss's jar, it stuns the boss for 5 drops.
 - Anansi: Used in her jar, she asks for one size smaller.
+- How bosses work (makes it)
 
 **Carbon Copy** (Rare, 5 coins. shop 1 in 84 (24% of runs)): Pick a charm you hold. It scores twice in the next jar. Opened by Three of a Kind.
+- Scoring a merge again (makes it)
 
 **Clean Slate** (Uncommon, 4 coins. shop 1 in 31 (53% of runs)): Empties the jar before you start the next one. Opened by Sparkling Clean.
+- A tidy jar (makes it)
 
 **Clearance Sticker** (Rare, 4 coins. shop 1 in 84 (24% of runs)): Pick an item in the shop. It costs 20% of its price. Opened by Retail Therapy.
+- The shop and rarity (makes it)
 
 **Double Dip** (Uncommon, 4 coins. shop 1 in 31 (53% of runs)): Use it on an open crate to take 2 items from it. Opened by Box Office.
+- Bigger Haul: Take 2 things from a crate with 2 more choices.
+- Crates (uses it): Take 2 things from one crate.
 
 **Early Restock** (Uncommon, 4 coins. shop 1 in 31 (53% of runs)): In the shop, the crate shelf holds all 3 crates, at 20% off.
+- The shop and rarity (makes it)
+- Crates (uses it): All 3 shop crates at once, 20% off.
 
 **Earplugs** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Maestro, The Negative or The Clock. The boss is stunned for 5 drops. Opened by Noise Complaint.
 - The Maestro: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Negative: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Clock: Used in this boss's jar, it stuns the boss for 5 drops.
+- How bosses work (makes it)
 
 **Eviction Notice** (Uncommon, 3 coins. shop 1 in 31 (53% of runs)): Pick a charm you hold that can't be sold. Now it can be. Opened by No Refunds.
+- Cursed Crate: Cursed charms sell for nothing, so choose one you will keep.
+- Ripeness 4: Sells a charm you are stuck with.
 
 **IOU** (Common, 2 coins. shop 1 in 9.9 (91% of runs)): Buy a shop item you can't afford. The rest comes out of your next pay. Opened by Stony Broke.
+- The shop and rarity (makes it)
 
 **Picker's Choice** (Uncommon, 3 coins. shop 1 in 31 (53% of runs)): In the shop, choose which crate it sells: charms, tools or seeds.
+- The shop and rarity (makes it)
+- Crates (uses it): Choose which crate the shop sells.
 
 **Receipt** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Taxman, The Miser, The Auditor or The Thief. The boss is stunned for 5 drops. Opened by Itemised.
 - The Taxman: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Miser: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Auditor: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Thief: Used in this boss's jar, it stuns the boss for 5 drops.
+- How bosses work (makes it)
 
 **Rust** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Pruner, The Lodestone, The Vise or The Padlock. The boss is stunned for 5 drops. Opened by Rust Belt.
 - The Pruner: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Lodestone: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Vise: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Padlock: Used in this boss's jar, it stuns the boss for 5 drops.
+- How bosses work (makes it)
 
 **Salt** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Leech, Slime Mould or Cold Snap. The boss is stunned for 5 drops. Opened by Pinch of Salt.
 - The Leech: Used in this boss's jar, it stuns the boss for 5 drops.
 - Slime Mould: Used in this boss's jar, it stuns the boss for 5 drops.
 - Cold Snap: Used in this boss's jar, it stuns the boss for 5 drops.
+- States only a boss causes (uses it): Clears slime and ice.
+- How bosses work (makes it)
 
 **Secateurs** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with Helix or The Weaver. The boss is stunned for 5 drops. Opened by Loose Ends.
 - Helix: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Weaver: Used in this boss's jar, it stuns the boss for 5 drops.
+- States only a boss causes (uses it): Cuts silk and roots.
+- How bosses work (makes it)
 
 **Skip Voucher** (Common, 3 coins. shop 1 in 9.9 (91% of runs)): When you skip a jar, take the scribbled ticket instead of the first.
+- Skipping jars (makes it)
+- Growing all run (works against it)
 
 **Superglue** (Rare, 6 coins. shop 1 in 84 (24% of runs)): Fuse two items you hold, with no crate. Opened by Stick Together.
+- Graft Jar: Fuse the moment you hold both halves.
+- Scoring a merge again (makes it)
+- Fusions (makes it)
 
 **Torch** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Blackout, The Fog or Bleak Night. The boss is stunned for 5 drops. Opened by Leave the Light On.
 - The Blackout: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Fog: Used in this boss's jar, it stuns the boss for 5 drops.
 - Bleak Night: Used in this boss's jar, it stuns the boss for 5 drops.
+- How bosses work (makes it)
 
 **Turpentine** (Rare, 5 coins. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Portrait, The Slick or The Syrup. The boss is stunned for 5 drops. Opened by Paint Stripper.
 - The Portrait: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Slick: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Syrup: Used in this boss's jar, it stuns the boss for 5 drops.
+- States only a boss causes (uses it): Wipes off paint and tar.
+- How bosses work (makes it)
 
 **Voided Voucher** (Common, 2 coins. shop 1 in 9.9 (91% of runs)): Void one item in the shop or a crate. It never turns up again this run, and a new item takes its place.
+- The Scalper: He never sells a voided item.
+- The shop and rarity (makes it)
+- The Scalper (works against it): A voided item never turns up again, not even here.
 
 ### Bosses
 
 **Anansi** (Depth 2 and later): The jar only clears once you have also made a Pear (7). Phase 2: If you have not made it yet, it must now be a Pineapple (8).
+- Rule: Growing a fruit to the size counts as making it: Late Harvest, Ripener, Balloon Popper and Bloom Bomb all work.
+- Rule: The target still has to be met too.
+- Rule: Bite Size and Snack Pack make her ask for one size smaller. So does Bug Spray, her counter.
 - Twin: You need to make a Pear. Copy an Apple and merge the pair.
 - Hothouse: You need to make a Pear, and two Apples do it.
 - Golden Apple Tree: You need to make a Pear, and a gold Apple is half of one.
 - Ripen: Grow an Orange into the Apple you are missing.
+- Fertile Ground: A fruit that grows to a Pear counts.
+- Monstera: A fruit that grows to a Pear counts.
+- Late Harvest: It grows fruit up to exactly the Pear he wants.
+- Party Popper: Growth counts, so a Balloon popping against an Apple makes the Pear.
+- Big Bang: Growth counts, and it grows fruit 2 sizes.
+- Joker Seed: One Wildcard and an Apple make a Pear.
+- Brushtail Possum: It finds the pair of Apples for you.
+- Gourd Vine: Two dropped Pears make a Pineapple, which also counts.
+- Bite Size: He asks for one size smaller.
+- Snack Pack: He asks for one size smaller.
+- Against Morning Dew: 6 Cherries is a slow start towards a Pear.
+- Against Overgrowth: Cherries slow you down on the way to a Pear.
 - Bug Spray: Used in her jar, she asks for one size smaller.
+- Overripe (uses it): Growing to the size he wants counts as making it.
+- Wildcards (uses it): One Wildcard and an Apple make the Pear he wants.
+- Small fruit (works against it): He wants a Pear.
+- Big fruit (uses it): He wants a Pear, then a Pineapple.
+- Co-op (uses it): One of you making his fruit counts for both.
 
 **Bleak Night** (Depth 4 and later): Everything is black and white but gold. Fruit drop fast, stop dead where they land and never roll. Every seed counts as your lowest seed level. Phase 2: Every 3 drops it takes the face off a fruit, 3 at most. That fruit cannot merge until a merge happens next to it or it turns gold.
+- Rule: Seeds score at your lowest level, so an even garden loses nothing. Charms that count seeds still see your real levels.
+- Rule: He never takes the face of a gold fruit, a special fruit, a rock, a Watermelon, a petrified fruit or your last drop.
+- Rule: Shake, Tilt and Whirl still loosen the pile.
+- Rule: His target is 40% lower than other bosses'.
 - Midas: Turning a faceless fruit gold gives it its face back.
-- Against Volunteer Seedlings: Every seed counts as your lowest one.
-- Against Abacus: Every seed counts as your lowest one.
+- Golden Rain: Turns every faceless fruit gold, and gold keeps its face.
+- Gold Leaf: He never takes a gold fruit's face.
+- Prospector: He never takes a gold fruit's face.
+- Mutagen: He never takes the face of a special fruit.
+- High Wire: Fruit stop dead where they land, so a tall pile is easy.
+- Abacus: It still counts your real seed levels.
+- Polyculture: It counts sizes, not levels, so spread your seeds and he does nothing.
+- Against Rubber Tree: Nothing bounces or rolls here.
+- Against Harvest Moon: A seed only counts as level 3 if your lowest one is.
+- Against Sprout: It doubles the seed bonus, which is down to your lowest level.
 - Torch: Used in this boss's jar, it stuns the boss for 5 drops.
+- Gold fruit (uses it): Gold fruit keep their faces.
+- Heavy and bouncy fruit (works against it): Nothing rolls or bounces there.
+- States only a boss causes (makes it)
+- Pile height (makes it): Fruit stop dead where they land, so piles stand tall.
+- Seeds (works against it): Every seed counts as your lowest one. Keep them level and he does nothing.
 
 **Cold Snap** (Depth 4 and later): Every 4th fruit is Frozen: when it lands it freezes up to 4 fruit it touches for 3 seconds, then shatters. Each frozen fruit shrinks one size when it thaws, and a Cherry vanishes. Phase 2: Every 3rd fruit is Frozen. An avalanche sweeps the jar now and every 6 drops: every fruit it hits gets Frostbite for 4 drops, and a frostbitten fruit hit hard by a fruit or rock it can not merge with shatters.
+- Rule: His freezing is real freezing: Ice Sculptor and Fondue both work on it.
+- Rule: Thawing cures mould. A Cherry that thaws is gone, but not counted as destroyed.
+- Rule: The avalanche does not touch rocks. A fruit or a rock that hits a frostbitten fruit it cannot merge with shatters it.
 - Ice Sculptor: The fruit he freezes get ×2 on their next merge.
+- Fondue: Frozen fruit can still merge, at ×2.
+- Pip Collector: Thawed fruit are a size smaller, so there are more small merges.
+- Aphid Patrol: She thaws frozen fruit.
+- Mutagen: His Frozen fruit replace every 4th drop, so fewer variants arrive.
+- Against Cherry Orchard: A Cherry he freezes vanishes when it thaws.
+- Against Nursery: Cherries he freezes vanish.
+- Against Rock Garden: In phase 2 a rock that hits a frostbitten fruit shatters it.
 - Salt: Used in this boss's jar, it stuns the boss for 5 drops.
+- Freezing (makes it): Every 4th fruit freezes up to 4 around it.
+- States only a boss causes (makes it)
+- Small fruit (makes it): Fruit he freezes thaw a size smaller.
 
 **Helix** (Depth 4 and later): Every 3rd drop her roots drink 5 to 7% from each fruit they hold, then take another. At 100% the run ends. Free a held fruit by making one at least as big against it. If you turn one to stone, she drops them all and is stunned for 3 drops. Phase 2: She swallows every fruit she holds, grows 2 more roots and acts every 2nd drop.
+- Rule: She drinks 5% from fruit of size 1 to 4, 6% from 5 to 7, and 7% from 8 to 10. A Double Yolk feeds her twice.
+- Rule: She gains 2% extra when she grabs a gold, pollinated, Wildcard, Chameleon or Candied fruit.
+- Rule: She loses 5% on a Boom fruit, and 2% on a Thorny, Charged or mouldy one. She cannot hold any but the mouldy one.
+- Rule: Glass shatters in her grip. A Seedpod drops a Cherry when grabbed.
+- Rule: She never takes rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost, a floating Balloon or a Watermelon.
+- Rule: A held fruit comes free when a rock, a Heavy fruit or a Thorny fruit lands on the root, when a blast goes off near it, or when a Magnet or a black hole of its size pulls it.
+- Rule: A Sticky fruit only comes free by turning to stone.
+- Rule: When she holds nothing she loses 5% a drop. Held fruit never count over the line.
+- Rule: She starts with 2 roots and grows one for every fifth of the target you score, up to 4.
+- Rule: Safety Net and Phoenix do not stop her.
 - Lead Weight: Tears a fruit out of her roots.
 - Petrify: Turn a held fruit to stone. She drops them all and is stunned for 3 drops.
+- Bramble Hedge: A Thorny fruit landing on a root makes it let go, and she loses 2%.
+- Holly Bush: A Thorny fruit landing on a root makes it let go, and she loses 2%.
+- Fireworks: A blast near a root makes it let go, and she loses 2%.
+- Cherry Bomb: A blast near a root makes it let go, and she loses 2%.
+- Medusa: One tap turns held fruit to stone, and she drops everything.
+- Rock Garden: A falling rock makes a root let go, and she never takes rocks.
+- Blight: The curse's rocks tear fruit out of her roots.
+- Lodestone: A Magnet pulls a fruit of its size out of her roots.
+- Singularity: A black hole pulls out every fruit of its size.
+- Sinkhole: She never takes a Heavy fruit, and landing on a root frees it.
+- Balloon Vine: She never takes a floating Balloon.
+- Haunted Orchard: She never takes a Ghost that is still sinking.
+- Rubber Tree: She never takes a bouncy fruit.
+- Anchor: She never takes an anchored fruit.
+- Frost Pocket: A fruit that freezes beside a held one makes that root skip a drink.
+- Sugar Glass Pear: Glass shatters in her grip.
+- Glasshouse Graft: Glass shatters in her grip.
+- Spark Bush: A Charged fruit shocks her: she loses 2% and cannot hold it.
+- Mushroom Ring: A mouldy fruit makes her lose 2%.
+- Seedpod Tree: A Seedpod she grabs still drops a Cherry.
+- Bite Size: Small fruit feed her 5%, not 7%.
+- Clean Plate: With nothing to hold she loses 5% a drop.
+- Against Prospector: She gains 2% extra from each gold fruit she grabs.
+- Against Golden Apple Tree: She gains 2% extra from a gold fruit, and it is a big one.
+- Against Beehive: She gains 2% extra from each pollinated fruit.
+- Against Joker Seed: She gains 2% extra from each Wildcard.
+- Against Chameleon Plum: She gains 2% extra from each Chameleon.
+- Against Sugar Maple: She gains 2% extra from each Candied fruit.
+- Against Twin Stem: She drinks twice as much from a Double Yolk.
+- Against Maple Tap: She only lets go of a Sticky fruit when it turns to stone.
+- Against Rich Soil: Bigger fruit feed her more.
+- Against Safety Net: It does not stop her bar.
+- Against Phoenix: It does not stop her bar.
+- Worms: A mouldy fruit makes her lose 2%.
 - Secateurs: Used in this boss's jar, it stuns the boss for 5 drops.
+- Gold fruit (works against it): She gains 2% extra from each gold fruit she grabs.
+- Balloons (uses it): She never grabs a floating Balloon.
+- Glass (uses it): Glass breaks in her grip, so she cannot hold it.
+- Chameleons (works against it): She gains 2% extra when she grabs one.
+- Thorny fruit (uses it): Landing on a root makes it let go, and she loses 2%.
+- Seedpods (uses it): If she grabs one, it still drops a Cherry.
+- Double Yolks (uses it): Double-edged: she drinks twice as much from one.
+- Sticky fruit (works against it): She only lets go of a Sticky fruit when it turns to stone.
+- Magnets (uses it): Tears a fruit of its size out of her roots.
+- Boom fruit (uses it): A blast near a root makes it let go, and she loses 2%.
+- Wildcards (works against it): She gains 2% extra when she grabs one.
+- Treats, Charged, Coin, Candy and Brittle fruit (uses it): Charged fruit cost her 2%, and she cannot hold one.
+- Heavy and bouncy fruit (uses it): She never takes a Heavy or bouncy fruit, and Lead Weight tears one out.
+- Pollinated fruit (works against it): She gains 2% extra from each one she grabs.
+- Mould (uses it): She loses 2% when she grabs a mouldy fruit.
+- Freezing (uses it): A fruit that freezes beside a held one makes that root skip a drink.
+- Small fruit (uses it): Small fruit give her 5%, not 7%.
+- Big fruit (works against it): She takes the biggest fruit near her, and bigger ones feed her more.
+- Destroyed fruit (makes it): What she swallows in phase 2 counts as destroyed.
+- A tidy jar (uses it): With nothing to hold she loses 5% a drop.
+- Fruit variants (uses it): Every kind does something different when she grabs it.
 
 **Mooleywonk** (Depth 4 and later): He takes 1 in 6 fruit as they fall. Drop another while he drags one out and it is 1 in 3, or 1 in 2 while he drags two. Every 6 drops he swims across the jar and takes every fruit you drop. Phase 2: He takes 1 in 3, then 1 in 2, then 2 in 3, and each one costs you the points a merge of it would score. He swims across every 4 drops.
+- Rule: He never takes rocks, free extra fruit, or a fruit the Passerby carries.
+- Rule: Fruit he takes do not count as destroyed, and Rewind cannot bring them back.
+- Rule: Merge it, or drop from below his catch, and it is safe.
 - Slow Cook: Wait until he is done dragging. He takes far fewer that way.
 - Against Quick Hands: Drop while he is dragging one out and he takes 1 in 3, not 1 in 6.
 - White Flag: He keeps to 1 in 6, and never swims more often.
+- Free Sample: He never takes a free second fruit, though these two are still yours to lose.
+- Passerby: He cannot take a fruit the cat is carrying.
+- Doubles: He never takes the free second fruit.
+- Double Blossom: He never takes the free second fruit.
+- Rock Garden: He never takes a rock.
+- Long Arm: Drop from below his catch and the fruit is safe.
+- High Shot: He only decides about it when it comes back down.
+- Against Rapid Fire: Drop fast and he takes up to 1 in 2.
+- Against Hothouse: In phase 2 a stolen Apple costs you what merging two would score.
+- Combos (works against it): Drop fast and he takes more fruit.
+- Destroyed fruit (works against it): Fruit he takes do not count.
+- A tidy jar (makes it): He takes fruit away as they fall.
+- The Passerby (uses it): Mooleywonk cannot take a fruit the cat is carrying.
 
 **Slime Mould** (Depth 2 and later): A blob of slime sits on your biggest cluster of fruit and crawls after it every drop. Merges inside the blob score half. Phase 2: It splits into two faster blobs. Merges inside them score nothing.
+- Rule: Only merges score less. Charge, coins, combos and points that are not a merge's are untouched.
+- Rule: Rocks do not count towards the biggest cluster.
+- Ashes: These points are not a merge's, so the slime does not halve them.
+- Pet Treats: Pet meals are not merges, so the slime does not halve them.
+- Finisher: The bonus for ending a combo is not a merge, so it is safe.
+- Crumbs: A merge in the slime still counts here.
+- Overdrive: Merges in the slime still charge your tools in full.
+- Clean Plate: He sits on your biggest cluster, so do not build one.
+- Against Hoarder: A big cluster is exactly where he sits.
 - Salt: Used in this boss's jar, it stuns the boss for 5 drops.
+- Scoring a merge again (works against it): A merge inside his blob scores half, repeats included.
+- Pets (uses it): Points from pet meals are not merges, so his blob does not touch them.
 
 **Spawn** (Final boss): Every 2nd drop, fruit touching his toxin drop a size. So do fruit his toads jump on. Each one fills his bar. At 100%, or with 25 toads in the jar, the run ends. Phase 2: The toxin rises by half and his eggs turn into toads a drop sooner.
+- Rule: A merge touching toads stuns them.
+- Rule: He cannot shrink rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost or a floating Balloon.
+- Rule: A fruit the toxin finishes off does not count as destroyed.
+- Rule: Safety Net and Phoenix do not stop him.
 - White Flag: His toxin never rises and his eggs never speed up.
+- Blender: Every merge beside a toad stuns it, and this makes several.
+- Supernova: Merges all over the jar stun toads all over the jar.
+- Chain Reaction: Combos stun toad after toad.
+- Rock Garden: Toxin and toads do nothing to rocks.
+- Sinkhole: Heavy fruit are safe in the toxin.
+- Anchor: An anchored fruit cannot be shrunk.
+- Frost Pocket: A frozen fruit cannot be shrunk.
+- Balloon Vine: A floating Balloon is out of the toxin's reach.
+- Rubber Tree: A bouncy fruit cannot be shrunk.
+- Pip Collector: Shrunk fruit find new small pairs.
+- Against Low Tide: The bottom third is where his toxin is.
+- Against Fertile Ground: Fruit resting on the floor sit in his toxin.
+- Against Cherry Orchard: A Cherry in the toxin is gone, and it still fills his bar.
+- Against Safety Net: It does not stop his bar.
+- Against Phoenix: It does not stop his bar.
+- Frost: His toxin does nothing to a frozen fruit.
+- Ghosts (works against it): Once solid, they are down in his toxin.
+- Balloons (uses it): The toxin and toads leave a floating Balloon alone.
+- Heavy and bouncy fruit (uses it): The toxin does not touch them.
+- Lots of merges (uses it): Every merge beside a toad stuns it.
+- Small fruit (makes it): His toxin and toads shrink your fruit.
+- The bottom of the jar (works against it): The bottom is his toxin.
 
 **The Auditor** (Depth 1 to 4): Mult above ×6 counts only half. Phase 2: Mult above ×4 counts only a quarter.
+- Rule: He cuts only the Mult from your charms, tools and editions.
+- Rule: Gold, pollen, Double Down, clean cuts and everything that "scores twice" come after him.
+- Rule: Points are never cut.
+- Rule: His target is 55% lower than other bosses'.
 - Honey Pot: He cuts Mult, not points.
 - Crumbs: He cuts Mult, not points, and these add up.
 - Ashes: He cuts Mult, not points.
 - Wallflower: He cuts Mult, not points.
+- Double Down: ×4 after Mult, so his cut misses it.
+- Limelight: ×4 after Mult, so his cut misses it.
+- Supernova: ×10 after Mult, so his cut misses it.
+- Cyclone: ×2 after Mult, so his cut misses it.
+- Midas: Gold is ×2 after Mult, so his cut misses it.
+- Busy Bee: Pollen is ×3 after Mult, so his cut misses it.
+- Ladybird: Her ×2 comes after Mult, so his cut misses it.
+- Chameleon Plum: The colour's × comes after Mult, so his cut misses it.
+- Echo: Scoring twice is not Mult.
+- Double Take: Scoring twice is not Mult.
+- Cracked Mirror: Scoring twice is not Mult.
+- Paring Knife: A clean cut is ×3 after Mult.
+- Momentum: Its points are added after Mult.
+- Fertiliser: He cuts Mult, not points.
+- Against High Wire: ×3 on a big Mult is mostly cut.
+- Against Lucky Clover: ×3 on a big Mult is mostly cut.
 - Receipt: Used in this boss's jar, it stuns the boss for 5 drops.
+- Gold fruit (uses it): The gold ×2 is not Mult, so he cannot cut it.
+- Chameleons (uses it): The colour bonus is not Mult, so he cannot cut it.
+- Pollinated fruit (uses it): The ×3 is not Mult, so he cannot cut it.
+- Points and Mult (works against it): Mult above ×6 counts half, then above ×4 a quarter.
+- Bonuses The Auditor cannot touch (uses it): He halves Mult above ×6 but cannot touch any of these.
+- Scoring a merge again (uses it): He cuts Mult, not repeats.
 
 **The Blackout** (Depth 2 and later): The lights go out. They come back on for a moment every 3 to 5 drops. You can still see the fruit you drop. Phase 2: They come on every 4 to 6 drops, for less time.
+- Rule: The lights come on for about 1.5 seconds, or 0.9 in phase 2.
+- Rule: Glowing fruit stay lit the whole time, with a faint light around them.
+- Rule: Bats come a drop sooner in his dark.
+- Firefly Glade: Glowing fruit stay lit in the dark, with a faint light around them.
+- Ghost Bat: Comes a drop sooner here, and Ghosts find their twin without you.
+- Flying Fox: Comes a drop sooner here.
+- Lights Out: The lights are out for you anyway, so nearly every merge is ×3.
+- Blender: Merges every pair of the smallest size, seen or not.
+- Supernova: Merges every pair in the jar, seen or not.
+- Brushtail Possum: It finds the pairs you cannot see.
+- Ringtail Possum: It finds the pairs you cannot see.
+- Peregrine Falcon: It shows you nothing, but it carries your fruit onto the twin below.
+- Lodestone: A Magnet finds its matches in the dark.
+- Curveball: A thrown fruit bends towards its size, even one you cannot see.
+- Rewind: Take back a drop that landed on nothing.
+- Against Ripen: You have to tap a fruit you cannot see.
+- Against Shears: You have to tap a fruit you cannot see.
 - Torch: Used in this boss's jar, it stuns the boss for 5 drops.
+- Rocks (works against it): You cannot see where the rocks are.
+- Ghosts (uses it): A Ghost finds its twin without you seeing it. The Ghost Bat comes a drop sooner here too.
+- Magnets (uses it): It finds its matches in the dark for you.
+- Glowing fruit (uses it): They stay lit, so you can see where to drop.
+- Slingshot throws (uses it): Curveball and Homing find the fruit you cannot see.
+- Birds (uses it): Falcon, Lorikeets and Flock work in the dark without your help.
+- The Passerby (uses it): He finds the match in the dark.
 
 **The Clock** (Depth 2 and later): Your fruit drops by itself after 3 seconds. Phase 2: It drops after 2 seconds.
+- Rule: The timer stops while you aim a tool.
 - Quick Hands: He drops for you after 3 seconds, so be faster than him.
 - Against Slow Cook: He will not let you wait longer than 3 seconds.
+- Rapid Fire: He wants you fast, and so does this.
+- Ripen: His timer stops while you pick a fruit to tap.
+- Anchor: His timer stops while you pick a fruit to tap.
+- Stopwatch: A Lap rewards the speed he forces on you.
+- Against Ripening: Fruit get fewer seconds, though it counts drops, so only planning suffers.
 - Earplugs: Used in this boss's jar, it stuns the boss for 5 drops.
+- Glowing fruit (uses it): You can keep a combo without beating his timer.
+- Leaving fruit alone (works against it): Your fruit drops by itself after 3 seconds.
 
 **The Fog** (Depth 1 to 4): The Next box is hidden. Phase 2: Your own fruit is hidden too.
+- Rule: Forecast, Magnifying Glass and Fortune Teller are hidden with Next. Root Cellar and Pick Your Own still work.
 - Rewind: With Next hidden, you can take back a drop you would have played differently.
+- Seed Drill: After your first 5 fruit you know every 3rd one, seen or not.
+- Crop Rotation: The order of families tells you what is coming.
+- Morning Dew: You know your first 6 fruit are Cherries.
+- Against Swap: You swap for a fruit you cannot see.
+- Against Forecast: He hides Forecast too.
+- Against Magnifying Glass: He hides the extra fruit too.
+- Against Fortune Teller: He hides the fruit after Next too.
 - Torch: Used in this boss's jar, it stuns the boss for 5 drops.
+- Picking your moment (works against it): Next is hidden, then your own fruit too.
+- Sabotage (works against it): The same rule as a Blindfold.
 
 **The Gambler** (Depth 2 and later): Every fruit is a random size from 1 to 6, whatever your Orchard says. Every 5 drops it spins its reels: Skulls drop a rock in, Bust takes 2 drops, Lemons halve your next 3 merges, Cherries make the next fruit gold, 777 pays 3 coins and 2 gold fruit. Phase 2: Sizes go up to 7 and it spins every 4 drops.
+- Rule: Each spin: Skull 30%, Bust 25%, Lemon 25%, Cherry 14%, 777 6%.
+- Rule: The size is his. Your special fruit still drop.
 - Shatter: Skulls put a rock in the jar. Break it.
 - Against Rich Soil: He picks the sizes, whatever your Orchard says.
 - Against Hothouse: He picks the sizes, whatever your Orchard says.
+- Hallmark: His Cherries and 777 give you gold fruit.
+- Gargoyle: Skulls are his most common spin, and each is a rock for you.
+- Heart of Stone: Every Skull is another ×1.2.
+- Mutagen: He picks the size, but your variants still drop.
+- Close Enough: Random sizes are easier to use when one size off still merges.
+- Joker Seed: A Wildcard fits any size he sends.
+- Against Bumper Crop: It does nothing here, because he picks the sizes.
+- Against Seed Drill: It does nothing here, because he picks the sizes.
+- Rocks (makes it): Skulls are its most common spin, and each drops a rock.
+- Gold fruit (makes it): Cherries make your next fruit gold, and 777 drops in 2 gold fruit.
+- Drops (works against it): Bust takes 2 drops.
+- Picking your moment (works against it): Every fruit is a random size.
+- Coins you keep (makes it): 777 pays 3 coins.
+- Fruit variants (uses it): The reels pick the size, but your variants still drop.
 
 **The Glutton** (Depth 1 and later): A caterpillar eats one of your fruits every 3 drops. Phase 2: It eats every 2 drops.
+- Rule: He eats fruit of size 5 or smaller: rocks, gold and Boom fruit too.
+- Rule: He leaves Sticky, frozen and pinned fruit alone, and anything that landed in the last second.
+- Rule: Every fruit he eats counts as destroyed.
+- Ashes: 15 points for every fruit he eats.
+- Bonfire: Each meal of his lights your next 3 merges.
+- Demolition: Every fruit he eats is 3 more points on every merge.
+- Compost: Every fruit he eats is Mult for the rest of the run.
+- Compost Bin: Every fruit he eats makes the next seed cheaper.
+- Windfall: The fruit he eats come back as drops.
+- Volcano: It grows with every fruit he eats.
+- Clean Plate: He keeps the jar small for you.
+- Maple Tap: He cannot eat a fruit that is stuck.
+- Frost Pocket: He cannot eat a frozen fruit.
+- Rich Soil: He only eats size 5 and smaller, so bigger drops leave him less.
+- Against Hoarder: He eats the fruit it counts.
+- Against Nursery: He eats the Cherries it counts.
+- Against Pet Caterpillar: They want the same small fruit.
+- Frost: He cannot eat a frozen fruit.
 - Bug Spray: Used in this boss's jar, it stuns the boss for 5 drops.
+- Sticky fruit (uses it): He cannot eat it.
+- Freezing (uses it): He cannot eat a frozen fruit.
+- Small fruit (works against it): He eats size 5 and smaller.
+- Destroyed fruit (makes it): Every fruit he eats counts as destroyed.
+- A tidy jar (makes it): He eats a fruit every 3 drops for you.
+- Leaving fruit alone (works against it): He eats them first.
+- Pet meals (works against it): He wants the same small fruit.
 
 **The Grandmaster** (Depth 2 and later): Every 2nd drop he drops a Black fruit the size of yours. Two Black fruit merging score their new size for him, and at 10 he wins and the run ends. Merge your fruit into a Black one to take it back, but that merge scores nothing. Phase 2: He moves after every drop, and each Black merge turns up to 3 smaller fruit touching it Black.
+- Rule: A Black fruit is a real fruit in the jar. It can go over the line and be blown up, eaten or turned to stone.
+- Rule: A Wildcard merges with any Black fruit and takes it back.
+- Rule: In phase 2 only plain fruit turn Black. Special fruit are safe.
+- Rule: When the jar is done, the Black fruit left turn back into yours.
+- Rule: Safety Net and Phoenix do not stop his win.
 - White Flag: He keeps to every 2nd drop.
 - Twin: Copy the size of a Black fruit, then merge into it to take it back.
+- Morning Dew: Small drops give him small Black fruit.
+- Seed Rain: Small drops give him small Black fruit.
+- Bite Size: He never gets anything bigger than a Grape from you.
+- Joker Seed: A Wildcard merges with any Black fruit and takes it back.
+- Fireworks: A blast can clear his Black fruit.
+- Mutagen: In phase 2 he only turns plain fruit Black.
+- Against Rich Soil: Every Black fruit he drops is a size bigger too.
+- Against Hothouse: Drop an Apple and he drops one as well.
+- Against Bromeliad Bed: Two Black Pineapples are 9 of his 10 points.
+- Against Safety Net: It does not stop his win.
+- Against Phoenix: It does not stop his win.
+- Overgrowth: Small drops give him small Black fruit.
+- Boom fruit (uses it): A blast clears Black fruit off the board.
+- Wildcards (uses it): Merge one with a Black fruit of any size to take it back.
+- States only a boss causes (makes it)
+- Small fruit (uses it): Small drops give him small Black fruit.
+- Big fruit (works against it): Big drops give him big Black fruit.
+- Fruit variants (uses it): In phase 2 he only turns plain fruit Black.
 
 **The Hourglass** (Depth 3 and later): 6 fewer drops. Phase 2: 2 more drops are taken away.
+- Rule: You can never have fewer than 8 drops in a jar.
 - Photo Finish: Fewer drops, so your last 5 are a bigger share.
 - Cornucopia: Gives back the drops he takes.
 - Free Sample: 2 drops that he cannot count.
+- Big Basket: 3 of the 6 drops he takes come back.
+- Watering Can: 2 drops back for each one you own.
+- Domino: Every 4-merge combo wins a drop back.
+- Marathon: Your first 7 and last 6 drops are most of the 18 you get.
+- Early Bird: Your first 6 drops are a third of the jar.
+- Golden Hour: The last 4 of only 18 drops are gold.
+- Against Snowball: Finishing with 5 drops left is harder.
+- Lots of merges (works against it): 6 fewer drops.
+- Drops (works against it): 6 fewer, then 2 more.
 
 **The Kraken** (Depth 2 and later): Every 4th fruit shifts as it falls, between one size smaller and one size bigger. It keeps the size it has when it first touches a fruit or the floor. Phase 2: Every 3rd fruit shifts, and it starts in your hand.
+- Rule: It cycles every 0.2 seconds: same size, one bigger, same, one smaller.
+- Rule: Rocks never shift. The turn waits for your next fruit.
+- Rule: Rewind takes the drop back and gives him his turn back.
 - Close Enough: A fruit that shifts by one size can still merge.
+- Rock Garden: A rock never shifts. The turn waits for your next fruit.
+- Blight: A rock never shifts. The turn waits for your next fruit.
+- Rewind: Take back a bad shift, and his turn comes back with it.
+- Doubles: The free second fruit keeps its own size.
+- Double Blossom: The free second fruit keeps its own size.
+- Long Arm: Choose how far it falls and you choose the size it lands as.
+- Against Bullseye: The fruit is often a different size when it lands.
 - Bath Plug: Used in this boss's jar, it stuns the boss for 5 drops.
+- Picking your moment (uses it): Drop height decides the size it lands as.
+- Picking your moment (works against it): Every 4th fruit changes size as it falls.
 
 **The Leech** (Depth 2 and later): Your jar score drains away: 0.5% of the target every second. Phase 2: It drains twice as fast.
+- Rule: It runs from your first drop, by the second. Your score never goes below 0.
+- Rule: The Leech's target is 30% lower than other bosses'.
+- Quick Hands: She drains by the second, so play fast.
+- Stopwatch: A Lap makes you faster, and she drains by the second.
+- Supernova: One huge finish leaves her no time to drink.
+- Double Down: One huge finish leaves her no time to drink.
+- Against Cornucopia: More drops means more time for her to drink.
+- Against Slow Cook: She drains your score while you wait.
+- Against Momentum: It pays a share of your score, which she keeps low.
 - Salt: Used in this boss's jar, it stuns the boss for 5 drops.
+- Leaving fruit alone (works against it): Your score drains while you wait.
 
 **The Lid** (Depth 2 and later): The line sits lower, by 14% of the jar. Phase 2: The line sits lower still, by 22% of the jar.
+- Rule: The gold line moves with the line, so it is easier to reach.
 - Harvest: His line sits lower, and this takes off what goes over.
 - High Wire: His line sits lower, so the gold line does too.
+- Raised Rim: Takes back 5 of the 14%.
+- Gargoyle: Rocks cannot go over his lower line.
+- Brinkmanship: A lower line puts more of your merges over it.
+- Hanging Gardens: Its 15% higher line cancels his 14%.
+- Against Limbo: 25% and 14% lower leaves you half a jar.
+- Against Hoarder: Less room for a big pile.
+- Pile height (makes it): The line drops by 14%, and the gold line comes with it.
 
 **The Lodestone** (Depth 2 and later): Every 4 drops he plays the next of 3 magnet tricks. Clump: 4 different fruit drag together and can't merge. Flip: 4 fruit of one kind shove everything near them away. Slam: every fruit is pinned and can't merge for 2 drops. Phase 2: A trick every 3 drops, stronger, on 6 fruit. A Slam holds for 3 drops.
+- Rule: Clump and Flip never touch anchored, Sticky, frozen or petrified fruit.
+- Rule: Clump never picks two of a size, or your two biggest fruit.
+- Rule: New drops can still merge with each other during a Slam.
+- Rule: The line is paused during a Flip.
+- Anchor: Clump and Flip leave an anchored fruit alone.
+- Petrify: His tricks leave a petrified fruit alone.
+- Maple Tap: Clump and Flip leave a stuck fruit alone.
+- Frost Pocket: Clump and Flip leave a frozen fruit alone.
+- Harvest: Clears what a Flip has shoved over the line.
+- Against Chain Reaction: A Slam pins every landed fruit for 2 drops.
+- Frost: His magnet tricks leave a frozen fruit alone.
 - Rust: Used in this boss's jar, it stuns the boss for 5 drops.
+- Sticky fruit (uses it): His Clump and Flip leave a stuck fruit alone.
+- Freezing (uses it): His magnet tricks leave frozen fruit alone.
+- Combos (works against it): A Slam stops all your landed fruit from merging.
 
 **The Maestro** (Depth 2 and later): Tap on his beat and your fruit scores as normal. Tap off it and the fruit waits for the next beat and its merges score half. Phase 2: A faster beat, and every 4th bar is a rest: a fruit you tap in it waits, and its merges score 0.
+- Rule: Every merge that follows counts with your last tap, tools and pets included.
+- Rule: The first 4 beats of the jar are free.
+- Rule: His target is 15% lower than other bosses'.
+- Blender: Merges count with your last tap. Tap on the beat, then use it.
+- Supernova: Merges count with your last tap. Tap on the beat, then use it.
+- Cyclone: Every merge it makes counts with your last good tap.
+- Hat Trick: One good tap pays for every merge that follows it.
+- Quick Hands: Here you are always ready again within 0.25 seconds, so it adds little.
+- Against Rapid Fire: 3 drops in 2 seconds rarely fit his beat.
 - Earplugs: Used in this boss's jar, it stuns the boss for 5 drops.
+- Combos (works against it): He sets your pace, not you.
+- Picking your moment (uses it): Being ready early lets you wait for his beat.
 
 **The Masks** (Depth 4 and later): You play two jars at once, Comedy and Tragedy. Every 3 drops the curtain falls and you swap to the other one. Both score toward the target, and either one can overflow. Phase 2: You swap on every drop. The lights go out as you let go and the fruit lands in the other jar. Phase 3: Both jars show at once. Your drops take turns between them, and the plaque on the rim shows which is next.
+- Rule: The pile you bring in goes to Comedy. Tragedy starts empty.
+- Rule: Only fruit in the same jar can merge, and tools reach the jar you are playing.
+- Rule: His target is 25% lower than other bosses'.
 - Harvest: Either jar can overflow, and this clears what is over the line.
 - Slow Fuse: One more second before either jar ends the run.
+- Clean Plate: Only the jar on screen is counted, so 6 or fewer is easier.
+- Early Bird: You play two small piles, and your first 6 drops start both.
+- Against Hoarder: It only counts the jar on screen.
+- Against Skyline: It only counts the jar on screen.
+- Against Whirl: A tool only reaches the jar on screen.
+- Pile height (works against it): Either jar can overflow.
+- A tidy jar (makes it): Your fruit are split between two jars, and only the one on screen is counted.
 
 **The Melon Queen** (Final boss): A Watermelon (11) drops into your jar and stays. It never counts as over the line. Phase 2: A big rock drops into the lowest gap as well. It never counts as over the line either.
+- Rule: Her Watermelon is the biggest fruit in the jar, so Chameleons score as Watermelons.
+- Rule: The rock is size 7, and rock items work on it.
+- Rule: Her target is 10% higher than other bosses'.
 - Gargoyle: The rock she drops in phase 2 is +0.5 Mult.
 - Heart of Stone: The rock she drops in phase 2 is at least ×1.2.
+- Chameleon Plum: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon.
+- Kaleidoscope Rose: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon.
+- Skyline: Her Watermelon counts as one of its big sizes.
+- Skyscraper: Her Watermelon counts as one of its big sizes.
+- Hoarder: Her Watermelon and rock both count as fruit in the jar.
+- Shatter: Turns her rock into a fruit.
+- Geode: 3 merges turn her big rock into a big gold fruit.
+- High Wire: Her Watermelon lifts the pile, and it never counts as over the line.
+- Against Clean Plate: Her Watermelon takes one of your 6 places.
+- Against Limbo: Her Watermelon leaves little room, and this takes a quarter more.
+- Rocks (makes it): One big rock in phase 2, which never counts as over the line.
+- Chameleons (uses it): Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon, 66 points before Mult.
+- Big fruit (uses it): Her Watermelon counts as one of Skyline's sizes.
+- A tidy jar (works against it): Her Watermelon takes up a lot of the jar.
 
 **The Mirror** (Depth 1 and later): Your aim is flipped left to right, and every 6 drops a clown swaps two fruits across the jar. Phase 2: The Next box is hidden too, and he swaps every 4 drops.
+- Rule: He only swaps pairs within 3 sizes of each other.
+- Rule: He never swaps an anchored, petrified or held fruit.
+- Rule: Slingshot throws are flipped as well.
 - Rewind: Take back a drop that went the wrong way.
+- Anchor: He cannot swap an anchored fruit.
+- Petrify: He cannot swap a fruit turned to stone.
+- Lodestone: A Magnet forgives a drop on the wrong side.
+- Brushtail Possum: It fixes pairs he has pulled apart.
+- Against Slingshot: Your throws are flipped too.
+- Against Bullseye: Landing on the exact fruit is harder with a flipped aim.
+- Against Forecast: In phase 2 Next and Forecast are hidden.
+- Magnets (uses it): It forgives a flipped aim.
+- Picking your moment (works against it): Your aim is flipped, then Next is hidden.
+- Slingshot throws (works against it): Your aim is flipped left to right.
 
 **The Miser** (Depth 2 and later): Tools charge at half speed. Every 6 drops his goblins steal a coin. Phase 2: Tools stop charging. They steal a coin every 4 drops.
+- Rule: All charge is halved, wherever it comes from.
+- Rule: Legendary charms are not tools and charge at full speed.
 - Against Fat Wallet: Each coin his goblins steal is Mult gone.
+- Battery: Double of half is normal speed, until phase 2.
+- Spark Plug: Tools start full, so you begin with one use of each.
+- Supernova: Legendary charms charge at full speed here.
+- Limelight: Legendary charms charge at full speed here.
+- Golden Rain: Legendary charms charge at full speed here.
+- Gold Standard: It counts coins gold has paid, not coins you hold.
+- Against Dynamo: Its charge is halved, then stops.
+- Against Overdrive: Far fewer tool uses.
 - Receipt: Used in this boss's jar, it stuns the boss for 5 drops.
+- Using tools (works against it): Tools charge at half speed, then not at all.
+- Coins you keep (works against it): His goblins steal a coin every 6 drops, then every 4.
+- The Miser's goblins (makes it)
 
 **The Negative** (Depth 4 and later): A race to the target. After every 4 drops the jar flips over and The Negative plays 4 copies of your drops, on its own pile, with your charms and pets. If it gets there first, you lose. Phase 2: It plays 3 drops after every 2 of yours, and never misses.
+- Rule: It copies the sizes of your last drops. Your special fruit are plain ones for it, but a rock stays a rock.
+- Rule: It uses your charms and your pets. It has no tools, and its pile never goes over the line.
 - White Flag: It never plays 3 drops after 2 of yours.
+- Rock Garden: It copies your rocks too, so its pile fills with them.
+- Mutagen: It copies sizes only, so your variants are plain for it.
+- Thick Skin: Its faster second phase starts later.
+- Against Pack Leader: It plays with your charms and pets as well.
 - Earplugs: Used in this boss's jar, it stuns the boss for 5 drops.
+- Pets (uses it): Careful: it plays with your pets too.
+- Fruit variants (works against it): It copies the size only. Its fruit are plain.
 
 **The Orchard Queen** (Final boss): Two bosses at once. Phase 2: Both step up.
+- Rule: She brings two regular bosses, never a pair that would be unfair together.
+- Rule: At Ripeness 8 every other final boss brings a second one as well.
 - White Flag: Two bosses at once, and neither reaches phase 2.
+- Hardy: Two rules at once are enough without losing your Orchard.
+- Thick Skin: Both bosses step up later.
+- Against Bribe: It never swaps a final boss.
 
 **The Padlock** (Depth 1 and later): Tools are locked. Phase 2: Every tool loses all its charge.
+- Rule: Bag items and Legendary charms still work. Pets do too.
+- Rule: Tools can still charge while locked in his first phase.
 - Iron Pact: Your tools are locked by the charm's curse already.
 - Against Overdrive: No tools, no Mult from using them.
+- Stage Fright: Locked tools stay full, so it is ×2 until phase 2 empties them.
+- Spark Plug: Every tool starts full, which is all Stage Fright asks.
+- Supernova: It is a charm, so he does not lock it.
+- Golden Rain: It is a charm, so he does not lock it.
+- Limelight: It is a charm, so he does not lock it.
+- Passerby: It is a charm, so he does not lock it.
+- Against Showman: No tool uses, no Mult.
+- Against Crowd Pleaser: No tool uses, no points.
+- Against Encore: No tool uses, no ×3.
+- Against Headliner: No tool uses, no Mult.
+- Against Cash Out: No tool uses, no coins.
 - Rust: Used in this boss's jar, it stuns the boss for 5 drops.
+- Slingshot throws (works against it): He locks it with the rest.
+- Using tools (works against it): Tools are locked, then lose all their charge.
+- Tools held ready (makes it): You cannot use them, so they stay full until phase 2.
 
 **The Portrait** (Depth 2 and later): Every 3rd drop she paints your highest plain fruit red, blue or yellow. Merging two different paints scores nothing. Two painted fruit always merge clean. Phase 2: She paints every 2nd drop, two different paints can't merge, and every 6th drop she sweeps a stripe over up to 4 plain fruit.
-- Haunted Orchard: She only paints plain fruit, so a Ghost is left alone.
-- Mutagen: She only paints plain fruit, so variants are left alone.
+- Rule: She paints the highest fruit of size 2 to 10, special fruit included. Never a Cherry, a rock, a Boom fruit or a petrified one.
+- Rule: The new fruit keeps the paint. A painted and a plain fruit merge as normal.
+- Rule: Red drips, blue makes waves and yellow has points, so you can tell them apart by shape.
+- Cherry Orchard: She never paints a Cherry.
+- Rock Garden: She never paints a rock.
+- Blender: Check the colours first: two different paints score nothing.
+- Against Supernova: It merges mixed paints, and those score nothing.
 - Turpentine: Used in this boss's jar, it stuns the boss for 5 drops.
+- Boom fruit (works against it): She never paints one, but it can blow up your clean pairs.
+- States only a boss causes (makes it)
+- Scoring a merge again (works against it): Mud scores nothing, however often you repeat it.
 
 **The Pruner** (Depth 3 and later): Merges of one fruit family score nothing. Phase 2: A second family scores nothing too.
+- Rule: He picks from Stone fruit, Berries, Citrus and Pome. Pineapples and Melons are always safe.
+- Rule: A cut merge still makes the bigger fruit, counts for charms that count merges, and charges tools.
+- Rule: You see the families on the map before the jar starts.
+- Ripen: Grow a fruit past the family he cut.
+- Tropical Punch: He never cuts Pineapples.
+- Tiki Bar: He never cuts Pineapples.
+- Crumbs: A cut merge scores nothing, but it still counts here and still charges tools.
+- Against Cider Press: If he picks Pome, its merges score nothing.
+- Against Zest: If he picks Citrus, its merges score nothing.
+- Against Berry Picker: If he picks Berries, its merges score nothing.
+- Against Cherry Pit: If he picks Stone fruit, its merges score nothing.
+- Against Masquerade: A Wildcard merge still scores nothing if the fruit it uses is from a cut family.
 - Rust: Used in this boss's jar, it stuns the boss for 5 drops.
+- Wildcards (works against it): Even with Masquerade, the merge scores nothing if the new fruit comes from a cut family.
+- The six fruit families (works against it): Merges of one family score nothing, then two.
 
 **The Quarry** (Depth 3 and later): Every 5th drop is a rock that never merges. Phase 2: Every 3rd drop is a rock.
+- Rule: Every rock item works on his rocks.
 - Shatter: Turns his rocks into fruit you can merge.
 - Gargoyle: His rocks are +0.5 Mult each and never count as over the line.
 - Heart of Stone: Every rock he sends is ×1.2.
 - Geode: His rocks turn into gold fruit.
 - Pebble Polish: His rocks add 15 points to every merge they touch.
+- Crystal Cave: 2 merges turn each of his rocks into gold.
+- Philosopher's Stone: A gold merge turns every rock it touches into gold.
+- Zen Garden: His rocks join into boulders worth 3 each.
+- Stonehenge: His rocks merge into gold.
+- Quarry Jar: Merges break his rocks for 25 points each.
+- Hoarder: His rocks count as fruit in the jar.
+- High Wire: Rocks stack up to the gold line.
+- Vandal: It chews his rocks down for double points.
+- Against Clean Plate: Every rock takes one of your 6 places.
+- Rocks (makes it): Every 5th drop is a rock, then every 3rd.
+- A tidy jar (works against it): A rock every 5th drop.
 
 **The Reaper** (Final boss): Half the drops. Merges that make a size 4 fruit or bigger give 1 drop back. Phase 2: Only a size 6 fruit or bigger gives a drop back. Phase 3: He marks one of your fruit. Merge it within 3 drops or he takes 2 drops.
+- Rule: He never marks a size 1 or 2, a Watermelon, a rock, a Ghost, or a mouldy, frozen, stuck or anchored fruit.
+- Rule: Any merge of the marked fruit saves it, a pet's or a tool's too. If it is destroyed, the mark goes with it.
+- Rule: His target is 10% lower than other bosses'.
 - Cornucopia: His rule gives drops back for merges, and so does this.
 - Rich Soil: Bigger drops make size 4 and up sooner, and that gives drops back.
 - Free Sample: 2 free drops when you have half as many.
+- Domino: Another way to win drops back.
+- Avalanche: Another way to win drops back.
+- Marathon: With 12 drops, your first 7 and last 6 are the whole jar.
+- Early Bird: Your first 6 drops are half the jar.
+- Photo Finish: Your last 5 drops are nearly half the jar.
+- Passerby: 6 free drops when you have half as many.
+- Brushtail Possum: A pet that merges the marked fruit saves it.
+- Ringtail Possum: A pet that merges the marked fruit saves it.
+- Blender: Any merge saves the marked fruit, a tool's too.
+- Twin: Copy the marked fruit and merge it.
+- Anchor: He never marks an anchored fruit.
+- Haunted Orchard: He never marks a Ghost.
+- Against Snowball: 5 drops left over is a lot to ask with half the drops.
+- Against Bite Size: Small merges give no drops back.
+- Ghosts (uses it): He never marks a Ghost.
+- Overripe (works against it): You have half the drops, so half the time to grow.
+- Mould (uses it): He never marks one.
+- Lots of merges (works against it): Half the drops.
+- Small fruit (works against it): Only size 4 and up gives a drop back, then size 6.
+- Big fruit (uses it): Big merges give drops back.
+- Drops (makes it): Merges give drops back.
+- Drops (uses it): You have half the drops, so your first 6 and last 5 are most of the jar.
+- Pets (uses it): A pet that merges the marked fruit saves it.
+- The Passerby (uses it): 6 free drops when you have half as many.
 
 **The Rot** (Depth 2 and later): Fruit of size 6 or smaller that rest on the floor for 12 seconds go mouldy and stop merging. Phase 2: Mould sets in twice as fast, after 6 seconds.
+- Rule: Rocks and frozen fruit never go mouldy.
+- Rule: A mouldy fruit counts in the jar but cannot merge. Caterpillars and moles go for mouldy fruit first.
 - Blue Cheese: Fruit he spoils can still merge, at ×2.
 - Pesticide: Your fruit never go mouldy, so he can do nothing.
 - Against Fertile Ground: One wants fruit left on the floor, the other spoils them there.
 - Shake: Gets fruit off the floor before they go mouldy.
+- Fondue: Mouldy fruit merge with any fruit of their size, at ×2.
+- Mole: Eats fruit off the floor before they go mouldy.
+- Aphid Patrol: She cleans mouldy fruit.
+- Rock Garden: A rock never goes mouldy, and rocks on the floor keep fruit off it.
+- Rich Soil: He only touches size 6 and smaller, so grow past it.
+- Against Haunted Orchard: Ghosts sink to the floor and go mouldy there.
+- Against Floor Show: It wants fruit on the floor, where he spoils them after 12 seconds.
+- Ghosts (works against it): They end up on the floor, where fruit go mouldy.
+- Mould (makes it): Fruit of size 6 or smaller go mouldy on the floor.
+- The bottom of the jar (works against it): Fruit go mouldy after 12 seconds on the floor.
+- Leaving fruit alone (works against it): Waiting on the floor means mould.
+- Pet meals (uses it): They eat fruit off the floor before it goes mouldy.
 
 **The Sky Whale** (Depth 3 and later): Every 4 drops it blows a Cloud into the jar. A Cloud swells a size every 2 drops, up to size 6. If a merge's new fruit touches a Cloud, the Cloud bursts and that merge scores nothing. Phase 2: A Cloud every 3 drops, and every 6 drops it sings: every Cloud swells another size, up to size 7.
+- Rule: Clouds count as rocks. They never go over the line with Gargoyle, and Boom fruit pop them.
+- Rule: A burst Cloud counts as destroyed.
+- Rule: Shatter turns a Cloud into a fruit of its size. The Quarry Jar does not break Clouds.
+- Rule: No Cloud comes on your last 2 drops.
 - Cherry Bomb: A blast pops Clouds.
 - Fireworks: Blasts pop Clouds.
 - Gunpowder Tree: Blasts pop Clouds.
+- Gargoyle: Leave Clouds alone: each is +0.5 Mult and never over the line.
+- Heart of Stone: Leave Clouds alone: each is ×1.2.
+- Hoarder: Each Cloud is a fruit in the jar.
+- Philosopher's Stone: A gold merge turns the Clouds it touches into gold instead of bursting them.
+- Golden Age: A gold merge turns the Clouds it touches into gold instead of bursting them.
+- Shatter: Turns a Cloud into a fruit of its size, up to an Apple.
+- Ashes: A Cloud that bursts counts as destroyed: 15 points.
+- Compost: A Cloud that bursts counts as destroyed.
+- Bonfire: A burst Cloud lights your next 3 merges.
+- Shrapnel: One blast pops more Clouds.
+- Zen Garden: Clouds count for its ×, but never join a boulder.
+- Against Clean Plate: Every Cloud takes one of your 6 places.
+- Rocks (makes it): Clouds count as rocks for as long as you leave them alone.
+- Boom fruit (uses it): A blast pops Clouds without costing you a merge.
+- Destroyed fruit (makes it): Every Cloud that bursts counts as destroyed.
+- A tidy jar (works against it): A Cloud every 4 drops.
 
 **The Slick** (Depth 2 and later): Every fruit is Slippery: it slides with almost no grip. Every 5 drops it spits tar on a fruit near the top: a Tarred fruit can't merge for 3 drops. Phase 2: It spits every 3 drops, and the jar shakes every 6 drops.
+- Rule: No special fruit from your Orchard or charms drop: no variants, Boom, Wildcards, Magnets or rocks. Gold and pollen still work.
+- Rule: Tar hits one of the 4 highest fruit, never a rock.
 - Anchor: The jar is slippery. An anchored fruit does not slide.
+- Midas: Gold is not a variant, so it still works on Slippery fruit.
+- Beehive: Pollen still works on Slippery fruit.
+- Prospector: Gold still drops here.
+- Wallflower: Fruit slide until a wall stops them.
+- Aphid Patrol: She cleans Tarred fruit.
+- Against Mutagen: Every fruit is Slippery, so no variant drops.
+- Against Haunted Orchard: Every fruit is Slippery, so no Ghost drops.
+- Against Balloon Vine: Every fruit is Slippery, so no Balloon drops.
+- Against Joker Seed: Every fruit is Slippery, so no Wildcard drops.
+- Against Fireworks: Every fruit is Slippery, so no Boom fruit drops.
+- Against Lodestone: Every fruit is Slippery, so no Magnet drops.
+- Against Firefly Glade: Every fruit is Slippery, so none of them glow.
 - Turpentine: Used in this boss's jar, it stuns the boss for 5 drops.
+- Glowing fruit (works against it): Every fruit is Slippery there, so none of yours glow.
+- Double variants (works against it): No special fruit drop at all.
+- States only a boss causes (makes it)
+- The walls (makes it): Fruit slide until something stops them, often a wall.
+- Fruit variants (works against it): Every fruit is Slippery, so no variant drops.
 
 **The Storm** (Depth 1 to 4): Rain raises the water every drop and the fruit float on it. A whirlpool every 6 drops drains it. Phase 2: Heavier rain. A whirlpool every 4 drops.
+- Rule: Rocks and Heavy fruit sink. Everything else floats.
+- Rule: A fruit in water already counts as touching something.
+- Rule: The whirlpool also cuts The Weaver's silk.
+- Lead Weight: A Heavy fruit sinks while the rest float.
+- Sinkhole: Heavy fruit sink while the rest float.
+- Rock Garden: Rocks sink to the bottom.
+- Slow Fuse: Floating fruit bob over the line, and this buys a second.
+- Against Low Tide: Fruit float out of the bottom third.
+- Against Floor Show: Few fruit touch the floor.
+- Against Bullseye: Water counts as touching something, so nothing lands clean.
 - Bath Plug: Used in this boss's jar, it stuns the boss for 5 drops.
+- Heavy and bouncy fruit (uses it): It sinks in his water while everything else floats.
+- Pile height (works against it): Everything floats up towards the line.
+- The bottom of the jar (works against it): Fruit float off the floor.
 
 **The Swarm** (Depth 1 to 4): Only the two smallest fruits drop, whatever your Orchard says. Phase 2: Only the smallest fruit drops.
+- Rule: Your special fruit still drop: he only picks the size.
+- Rule: His target is 40% lower than other bosses'.
 - Whistle: His small fruit are all the right size to eat.
 - Nursery: He drops nothing but small fruit, and you are paid for them.
 - Small Fry: Everything you make is small, and small merges are ×2.
 - Pip Collector: Nothing but small merges, and the Mult stays.
 - Crumbs: Every small merge adds points to the rest of the jar.
 - Against Rich Soil: Only the smallest fruit drop, whatever your Orchard says.
+- Kindling: Every merge makes a Strawberry or a Grape.
+- Cherry Pit: Cherry pairs all day.
+- Berry Picker: Two Strawberries is a Berry merge.
+- Feeding Frenzy: Every merge is small, and every fruit is food.
+- Keepsake: It grows with nearly every merge.
+- Playground: Cherries and Strawberries are all you get.
+- Snack Pack: The jar fills with small fruit, and each is Mult.
+- Mutagen: He picks the size, but your variants still drop.
+- Against Heavyweight: Making one Apple takes 32 Cherries.
+- Against Melon Fever: Making a Pineapple takes 128 Cherries.
+- Against Crop Rotation: He picks the sizes.
+- Against Hothouse: He picks the sizes.
 - Bug Spray: Used in this boss's jar, it stuns the boss for 5 drops.
+- Small fruit (makes it): He drops nothing but the two smallest fruit.
+- Big fruit (works against it): Making one Apple takes 32 Cherries there.
+- Pet meals (uses it): Everything he sends is small enough to eat.
+- Fruit variants (uses it): He picks the size, but your variants still drop.
 
 **The Syrup** (Depth 1 and later): Every 3rd fruit is Sticky and stays where it lands. Phase 2: Every 2nd fruit is Sticky.
+- Rule: His Sticky fruit still merge. They only stop rolling.
+- Rule: With his Sticky fruit due, any other special fruit due on that drop waits.
 - Sweet Tooth: His Sticky fruit score 20 points more.
 - Wallflower: His Sticky fruit stay on the wall where they land.
+- Flying Fox: His Sticky merges get ×2.
+- Camp: His Sticky fruit never count as over the line, and each merge adds Mult.
+- Sweet Lips: Every one of his fruit is worth 30 more points.
+- Climbing Ivy: Stick them to the wall, where they never count as over the line.
+- Against Shake: A stuck fruit does not move.
+- Against Whirl: A stuck fruit does not move.
+- Against Tilt: A stuck fruit does not move.
 - Turpentine: Used in this boss's jar, it stuns the boss for 5 drops.
+- Sticky fruit (makes it): Every 3rd fruit is Sticky, then every 2nd.
 
 **The Taxman** (Depth 1 to 4): Takes a coin every 4 drops. Phase 2: Takes a coin every 2 drops.
+- Rule: At 0 coins he takes nothing.
 - Big Spender: Spend your coins before he takes them.
 - Against Fat Wallet: Each coin he takes is Mult gone.
+- Cash Out: Pays 2 a use, and he takes 1 every 4 drops.
+- Tip Jar: Earns coins back while he takes them.
+- Compound Interest: It counts interest you have earned, not coins you hold.
+- Gold Standard: It counts coins gold has paid, not coins you hold.
+- Against Savings Account: Fewer coins at the end means less interest.
+- Against Golden Hand: Each coin he takes is Mult gone.
 - Receipt: Used in this boss's jar, it stuns the boss for 5 drops.
+- Coins you keep (works against it): Takes a coin every 4 drops, then every 2.
 
 **The Thief** (Depth 4 and later): Your leftmost charm does nothing. Phase 2: Your leftmost 2 charms do nothing.
+- Rule: The leftmost charm is off: its Mult, its effect and its pet. Move a cheap one there.
+- Juicer: A cheap charm to put on the left for him to take.
+- Charm Pouch: One more slot is room for a charm you do not mind losing.
+- Blue Ribbon: It still counts the charms he switched off.
+- Full House: The slots are still full, even with a charm switched off.
 - Receipt: Used in this boss's jar, it stuns the boss for 5 drops.
+- Pets (works against it): A pet in your leftmost slot does nothing.
 
 **The Tide** (Depth 2 and later): The line moves up and down, by up to 13% of the jar. Phase 2: It swings up to 24% of the jar.
+- Rule: The gold line moves with the line.
+- Raised Rim: Raises the line he swings.
+- Slow Fuse: The line comes back up, so a second more is often enough.
+- High Wire: The gold line comes down with the line, twice a cycle.
+- Brinkmanship: When the line drops, more merges happen over it.
+- Against Glass Blade: The moment the line drops under your pile, it shatters.
 - Bath Plug: Used in this boss's jar, it stuns the boss for 5 drops.
+- Pile height (makes it): The line swings, and the gold line swings with it.
 
 **The Twins** (Depth 2 and later): Every merge that makes a size 3 fruit or bigger drops an Evil Cherry into the jar: a rock the size of a Cherry that never merges. Phase 2: It drops 2 of them.
+- Rule: Evil Cherries are rocks: they count in the jar, can go over the line, and any rock item works on them.
 - Shatter: Turns an Evil Cherry into a real one.
 - Gargoyle: Evil Cherries are rocks: +0.5 Mult each.
 - Heart of Stone: Evil Cherries are rocks: ×1.2 each.
 - Geode: An Evil Cherry touched by 3 merges is a gold Cherry.
+- Pip Collector: Merges that make a Strawberry drop no Evil Cherry.
+- Pebble Polish: Each Evil Cherry touching a merge adds 15 points.
+- Crystal Cave: 2 merges turn an Evil Cherry into a gold Cherry.
+- Philosopher's Stone: A gold merge turns every Evil Cherry it touches into gold.
+- Quarry Jar: Merges break the Evil Cherries they touch, 25 points each.
+- Fireworks: A blast destroys Evil Cherries.
+- Hoarder: Each Evil Cherry is a fruit in the jar.
+- Zen Garden: They count as rocks for its ×, but never join a boulder.
+- Against Clean Plate: Nearly every merge leaves something behind.
+- Rocks (makes it): Every merge that makes a size 3 or bigger drops an Evil Cherry.
+- Boom fruit (uses it): A blast clears Evil Cherries.
+- A tidy jar (works against it): An Evil Cherry with almost every merge.
 
 **The Vise** (Depth 1 to 4): The walls close in with every drop. Making a size 6 fruit or bigger opens them again. Phase 2: They close twice as fast.
+- Rule: Each drop closes the walls 1.2% of the jar, then 2.4%, up to 15% a side.
 - Heavyweight: Making a size 6 opens the walls, and scores ×2.5.
 - Rich Soil: Bigger drops make a size 6 sooner, which opens the walls.
 - Ripen: Get to a size 6 merge when the walls are close.
+- Wallflower: The walls come to your fruit.
+- Climbing Ivy: The walls come to your fruit, and those never count as over the line.
+- Valencia Grove: Two Oranges make an Apple, which opens the walls.
+- Orange Blossom: Two Oranges make an Apple, which opens the walls.
+- Joker Seed: A Wildcard and an Orange make an Apple, which opens the walls.
+- Brushtail Possum: It merges a pair of size 5 or bigger, which opens the walls.
+- Against Bite Size: Small drops take longer to reach an Apple.
+- Against Crop Rotation: Small drops take longer to reach an Apple.
 - Rust: Used in this boss's jar, it stuns the boss for 5 drops.
+- Wildcards (uses it): One Wildcard and an Orange make an Apple, which opens the walls.
+- Small fruit (works against it): Only a size 6 or bigger opens his walls.
+- Big fruit (uses it): Making a size 6 or bigger opens the walls.
+- The walls (makes it): The walls come to your fruit.
 
 **The Weaver** (Depth 1 to 4): After 4 drops with no silk in the jar, she spins a strand across it. Fruit that land on it are Wrapped: they can't merge until it snaps. It snaps when the sizes it holds add up to 10, or after 6 drops. Phase 2: She spins 2 strands at a time, and every drop she reels them up 4% of the jar.
+- Rule: Cut by: a Thorny fruit landing on it, a Slingshot Spike, a Boom blast in reach, Shake, Whirl, or The Storm's whirlpool.
+- Rule: A Heavy fruit counts 8 times its size on the strand. Rocks count too. A floating Balloon counts nothing.
+- Rule: Ghosts sink straight through. Rocks, petrified fruit and floating Balloons are never wrapped.
 - Lead Weight: A weighted fruit counts 8 times on the silk, so the strand snaps.
 - Whirl: A swirl snaps every strand.
 - Haunted Orchard: Ghosts sink through her silk.
 - Sinkhole: Heavy fruit count 8 times, and the strand snaps.
+- Bramble Hedge: A Thorny fruit that lands on her silk cuts the strand.
+- Holly Bush: A Thorny fruit that lands on her silk cuts the strand.
+- Fireworks: A blast in reach cuts the strand.
+- Gunpowder Tree: A blast in reach cuts the strand.
+- Cherry Bomb: Drop a Boom fruit beside the strand to cut it.
+- Shrapnel: Blasts reach further, so they cut more silk.
+- Shake: Snaps her strands.
+- Spike: A Spike cuts the strand it hits.
+- Rich Soil: It snaps when the sizes add up to 10, so bigger drops snap it sooner.
+- Rock Garden: A rock adds its weight to the strand and never gets wrapped.
+- Ghost Bat: Its Ghosts sink through her silk.
+- Against Morning Dew: 10 Cherries is a lot of drops to snap one strand.
 - Secateurs: Used in this boss's jar, it stuns the boss for 5 drops.
+- Ghosts (uses it): Ghosts pass through her silk.
+- Balloons (uses it): Her silk never wraps one, but it adds no weight to snap a strand either.
+- Thorny fruit (uses it): Landing on her silk cuts the strand.
+- Boom fruit (uses it): A blast in reach cuts her silk.
+- Heavy and bouncy fruit (uses it): It counts 8 times on her silk, so the strand snaps.
+- States only a boss causes (makes it)
+- Slingshot throws (uses it): A Spike cuts her silk.
 
 **The Wilt** (Depth 1 to 4): Every 4 drops your biggest fruit shrinks one size and is Parched for 3 drops: half as heavy and it cannot merge. Phase 2: It shrinks every 3 drops.
+- Rule: He goes for the biggest fruit from size 2 to size 10. Rocks and Cherries are safe.
+- Rule: Aphid Patrol, the ladybird's skill, cures Parched fruit.
 - Small Fry: He shrinks your biggest fruit, so play for the small ones.
+- Pip Collector: Small merges are safe from him.
+- Nursery: He never touches a Cherry.
+- Aphid Patrol: She cures Parched fruit.
+- Against Skyline: He shrinks the big sizes it counts.
+- Against Old Oak: He shrinks your biggest fruit just before you need it.
+- Against Supernova: A Parched fruit cannot merge.
+- States only a boss causes (makes it)
+- Big fruit (works against it): He shrinks your biggest fruit every 4 drops.
+- Leaving fruit alone (works against it): The biggest fruit shrinks every 4 drops.
 
 ### Boss curses
 
 **Blight** (On your drops from the start of the boss jar): Every 3rd Cherry, Strawberry or Grape (one of them) you get arrives as a rock.
+- Rule: The size is drawn once for the jar: Cherry, Strawberry or Grape. Every 3rd fruit of that size is a rock.
+- Rule: It works under The Swarm too, where small fruit are all you get.
 - Shatter: The rocks Blight sends become fruit again.
 - Gargoyle: The rocks it sends are +0.5 Mult each.
 - Heart of Stone: The rocks it sends are ×1.2 each.
+- The Kraken: A rock never shifts. The turn waits for your next fruit.
+- Helix: The curse's rocks tear fruit out of her roots.
+- Geode: The curse's rocks crack into gold fruit after 3 merges.
+- Pebble Polish: Each rock it sends adds 15 points to merges that touch it.
+- Crystal Cave: The curse's rocks crack into gold after 2 merges.
+- Zen Garden: The curse's rocks join boulders, worth 3 each.
+- Philosopher's Stone: A gold merge turns the curse's rocks into gold.
+- Stonehenge: The curse's rocks merge into gold fruit.
+- Hoarder: The rocks count as fruit in the jar.
+- High Wire: The rocks build you up to the gold line.
+- Rock Garden: Two streams of rocks for one rock build.
+- Quarry Jar: Merges break the curse's rocks for 25 points each.
+- Vandal: More rocks to chew.
+- Demolition: Rocks a blast breaks count as destroyed.
+- Nursery: Double-edged: if it picks Cherries, a third of yours are rocks.
+- Against Weeding: If it picks Cherries, none drop, so no rocks come.
+- Against Clean Plate: The rocks fill your 6 places.
+- White Flag: White Flag brings no curses, the useful ones included.
+- Detour: It draws the curses again, so skip one you hate or fish for this one.
+- Rocks (makes it): Every 3rd Cherry, Strawberry or Grape (one of the three) is a rock, for the whole boss jar.
+- Curses (makes it)
 
 **Bramble** (On your drops from the start of the boss jar): The Next box and Forecast are hidden.
+- Rule: Forecast, Magnifying Glass and Fortune Teller are hidden with Next.
+- Seed Drill: You know every 3rd fruit without seeing it.
+- Crop Rotation: The order of families tells you what is coming.
+- Against Forecast: It hides Forecast too.
+- Against Magnifying Glass: It hides the extra fruit too.
+- Against Swap: You swap for a fruit you cannot see.
+- Picking your moment (works against it): Next and Forecast are hidden.
+- Curses (makes it)
 
 **Frost** (On your drops from the start of the boss jar): Every 4th drop freezes where it lands for 3 seconds: it can not move or merge.
+- Rule: A thawed fruit keeps the "has been frozen" mark, which Ice Sculptor pays ×2 for on its next merge.
 - Ice Sculptor: Fruit it freezes get ×2 on their next merge.
+- Fondue: Frozen fruit can still merge, at ×2.
+- The Lodestone: His magnet tricks leave a frozen fruit alone.
+- Spawn: His toxin does nothing to a frozen fruit.
+- The Glutton: He cannot eat a frozen fruit.
+- Frost Pocket: Two sources of frozen fruit for one Ice Sculptor.
+- Against Bullseye: A fruit that freezes as it lands cannot merge on impact.
+- Against Peregrine Falcon: A diving fruit can freeze before it merges.
+- Freezing (makes it): Every 4th drop freezes where it lands.
+- Curses (makes it)
 
 **Overgrowth** (On your drops from the start of the boss jar): Every 5th drop is a Cherry, Strawberry or Grape (one of them), whatever your Orchard says.
+- Rule: The Cherry comes whatever your Orchard says.
 - Nursery: A Cherry every 5th drop is Mult for you.
 - Cherry Pit: More Cherries, more Stone fruit merges.
+- Pip Collector: More Cherries, more small merges, and the Mult stays.
+- Crumbs: More small merges, and each one adds points for the jar.
+- Small Fry: More small merges at ×2.
+- Playground: Every Cherry in the jar is Mult.
+- Pea Shooter: More Cherries for its shots to hit.
+- Cherry Orchard: Twice the Cherries, plus one every 5th drop.
+- Pet Caterpillar: More food for your caterpillar.
+- The Grandmaster: Small drops give him small Black fruit.
+- Against Tropical Breeze: Its Cherry takes some of the places big drops would have.
+- Against Anansi: Cherries slow you down on the way to a Pear.
+- Small fruit (makes it): Every 5th drop is a Cherry.
+- Curses (makes it)
 
 **Pest** (On your Orchard, once the boss reaches phase 2): Your leftmost Orchard item is switched off.
 - Hardy: No Orchard item gets switched off.
+- Rich Mulch: Only your leftmost Orchard item goes, so put this one further right.
+- Curses (makes it)
 
 **Sour Graft** (On your Orchard, once the boss reaches phase 2): Your Orchard items work backwards.
+- Rule: Most Orchard items send rocks when they run backwards. Beehive, Golden Hour and Prospector send mouldy fruit, and Rubber Tree sends Sticky fruit.
+- Rule: Each Orchard item's page here says exactly what it does soured.
 - Hardy: Your Orchard keeps working the right way round.
+- Gargoyle: Most Orchard items send rocks, each +0.5 Mult.
+- Heart of Stone: Most Orchard items send rocks, each ×1.2.
+- Zen Garden: Most Orchard items send rocks, and they join into boulders.
+- Geode: The rocks it sends crack into gold.
+- Blue Cheese: Beehive, Golden Hour and Prospector send mouldy fruit instead.
+- Nursery: Weeding backwards doubles your Cherries.
+- Sweet Tooth: Rubber Tree backwards sends Sticky fruit.
+- Against Rock Garden: The one Orchard item that stops sending rocks.
+- Against Rich Soil: Every fruit drops a size smaller.
+- Thick Skin: The Orchard curse starts in phase 2, and this delays it.
+- Rocks (makes it): Most Orchard items send rocks when they work backwards. A full Orchard can make 1 drop in 3 a rock.
+- Pollinated fruit (works against it): Beehive sends mouldy fruit instead.
+- Mould (makes it): Beehive, Golden Hour and Prospector send mouldy fruit when they work backwards.
+- Curses (makes it)
+- Fruit variants (works against it): Every variant item sends rocks instead.
 
 **Uproot** (On your Orchard, once the boss reaches phase 2): Your Orchard items are switched off.
 - Hardy: Your Orchard stays on.
+- Against Orchardist: Fewer Orchard items working.
+- Against Rich Mulch: Your crops are switched off.
+- Against Mutagen: No variants once he reaches phase 2.
+- Mushroom Ring: Turns off the mould if you no longer want it.
+- Curses (makes it)
+- Fruit variants (works against it): All variant items are switched off.
 
 **Worms** (On your drops from the start of the boss jar): Every 12th drop arrives mouldy and never merges.
+- Rule: A fruit that arrives mouldy loses its gold.
 - Blue Cheese: Mouldy fruit from the curse can merge with each other at ×2.
 - Pesticide: No mould from the curse.
+- Fondue: The curse's mouldy fruit merge with any fruit of their size, at ×2.
+- Aphid Patrol: She cleans the curse's mouldy fruit.
+- Helix: A mouldy fruit makes her lose 2%.
+- Sieve: Clears the mouldy Cherries with the rest.
+- Mushroom Ring: Two sources of mould make mouldy pairs far more likely.
+- Against Gold Leaf: A fruit that arrives mouldy loses its gold.
+- Mould (makes it): Every 12th drop arrives mouldy.
+- Curses (makes it)
 
-## Who gives, who wants
+### Contracts
 
-### Pile height
+**Big Game** (Pays a wooden crate): Merges of one fruit family score nothing.
+- Tiki Bar: Pineapples are never cut.
+- Crates (makes it)
+- Contracts (makes it)
+- Boss minions (makes it)
 
-Items that hold the pile up, and items that pay while it is up.
+**Blight contract** (Pays 3 coins): Every 3rd Cherry, Strawberry or Grape (one of them) you get arrives as a rock.
+- Gargoyle: You are paid coins to be sent rocks.
+- Heart of Stone: You are paid coins to be sent rocks.
+- Rocks (makes it): Blight for one jar, for 3 coins.
+- Contracts (makes it)
 
-- Gives: Balloon Vine, Dandelion Field, Rock Garden, Petrify, Limbo, Heart of Stone, Pressure Cooker.
-- Wants: High Wire, Balcony, Pressure Cooker, Chameleon Plum, Kaleidoscope Rose, Brinkmanship.
-- Keeps you safe: Gargoyle, Gold Plating, Slow Fuse, Raised Rim, Second Wind, Safety Net, Phoenix, Spare Jar, Harvest, Spring Clean.
-- Works against it: Clean Plate, Glass Blade.
+**Blindfold** (Pays 3 coins): The Next box is hidden.
+- Tarot Deck: Its curse hides Next already, so the coins are free.
+- Seed Drill: You know every 3rd fruit without seeing it.
+- Picking your moment (works against it): Next is hidden.
+- Contracts (makes it)
+- Boss minions (makes it)
 
-### Destroyed fruit
+**Bramble contract** (Pays a wooden crate): The Next box and Forecast are hidden.
+- Tarot Deck: Its curse hides Next already, so the seed level is free.
+- Seeds (makes it)
+- Contracts (makes it)
 
-Fruit removed without merging, and items that want it to happen.
+**Frost contract** (Pays 3 coins): Every 4th drop freezes where it lands for 3 seconds: it can not move or merge.
+- Ice Sculptor: You are paid coins to be sent frozen fruit.
+- Fondue: Frozen fruit merge at ×2.
+- Freezing (makes it): Frost for one jar, for 3 coins.
+- Contracts (makes it)
 
-- Gives: Bramble Hedge, Holly Bush, Termite Mound, Fireworks, Gunpowder Tree, Cherry Bomb, Pet Caterpillar, Mole, Hedgehog, Whistle, Sieve, Harvest, Scrub, Safety Net, Phoenix, Spring Clean.
-- Wants: Ashes, Bonfire, Demolition, Compost, Compost Bin, Windfall, Briar Patch.
-- Works against it: Bloom Bomb.
+**Hands Off** (Pays 3 coins): Tools are locked.
+- Stage Fright: Locked tools stay full, so it is ×2 all jar.
+- Iron Pact: Your tools are locked by its curse already, so the coins are free.
+- Using tools (works against it): Tools are locked for one jar, for 3 coins.
+- Tools held ready (makes it): You cannot use them, so they stay full.
+- Contracts (makes it)
+- Boss minions (makes it)
 
-### Boom fruit
+**High Bar** (Pays 5 coins): The target is 50% higher.
+- Pressure Cooker: One big first merge covers much of the extra target.
+- Coins you keep (makes it)
+- Contracts (makes it)
 
-Where the bombs come from, and what changes them.
+**Looking Glass** (Pays 3 coins): Your aim is flipped left to right.
+- Anchor: He cannot swap an anchored fruit.
+- Picking your moment (works against it): Your aim is flipped.
+- Contracts (makes it)
+- Boss minions (makes it)
 
-- Gives: Fireworks, Gunpowder Tree, Cherry Bomb.
-- Wants: Shrapnel, Short Fuse, Chain Blast, Zest Bomb, Bloom Bomb, Ashes, Demolition.
+**Low Ceiling** (Pays a wooden crate): The line sits lower, by 14% of the jar.
+- High Wire: The gold line comes down with the line.
+- Brinkmanship: More merges happen over a lower line.
+- Pile height (makes it): The line drops by 14% for one jar, and it pays a seed level.
+- Seeds (makes it)
+- Contracts (makes it)
+- Boss minions (makes it)
 
-### Small fruit
+**Overgrowth contract** (Pays 3 coins): Every 5th drop is a Cherry, Strawberry or Grape (one of them), whatever your Orchard says.
+- Nursery: You are paid coins to be sent Cherries.
+- Pip Collector: You are paid coins for more small merges.
+- Small fruit (makes it): Overgrowth for one jar, for 3 coins.
+- Contracts (makes it)
 
-More Cherries, Strawberries and Grapes, and what they are good for.
+**Rubble** (Pays a wooden crate): Every 5th drop is a rock that never merges.
+- Gargoyle: You are paid a crate to be sent rocks.
+- Heart of Stone: You are paid a crate to be sent rocks.
+- Zen Garden: The rocks join your boulders.
+- Geode: The rocks turn into gold.
+- Rocks (makes it): Every 5th drop is a rock, for one jar, and you are paid a crate for it.
+- Crates (makes it)
+- Contracts (makes it)
+- Boss minions (makes it)
 
-- Gives: Morning Dew, Cherry Orchard, Strawberry Runners, Berry Patch, Vineyard, Seed Rain, Seedpod Tree, Sunflower Row, Pea Shooter, Bite Size, Crop Rotation, Shears, Paring Knife, Cockatoo, Bottlebrush.
-- Wants: Nursery, Cherry Pit, Pip Collector, Small Fry, Crumbs, Kindling, Golden Berry, Pip Squeak, Berry Picker, Berry Bowl, Pet Caterpillar, Rainbow Lorikeet.
-- Works against it: Weeding, Rich Soil, Hothouse.
+**Rush Job** (Pays 4 coins): Your fruit drops by itself after 3 seconds.
+- Quick Hands: You were going to drop sooner than that anyway.
+- Rapid Fire: It wants you fast too.
+- Coins you keep (makes it)
+- Contracts (makes it)
+- Boss minions (makes it)
 
-### Big fruit
+**Short Day** (Pays 4 coins): 6 fewer drops.
+- Photo Finish: Your last 5 drops are a bigger share of the jar.
+- Early Bird: Your first 6 drops are a third of the jar.
+- Lots of merges (works against it): 6 fewer drops.
+- Drops (works against it): 6 fewer, for 4 coins.
+- Coins you keep (makes it)
+- Contracts (makes it)
 
-Bigger drops, and items that pay from an Apple up.
+**Sticky Fingers** (Pays a wooden crate): Every 3rd fruit is Sticky and stays where it lands.
+- Flying Fox: Every 3rd fruit merges at ×2.
+- Sweet Tooth: Every 3rd fruit is worth 20 more points.
+- Wallflower: Sticky fruit stay on the wall.
+- Sticky fruit (makes it): Every 3rd fruit, for one jar, and it pays a seed level.
+- Seeds (makes it)
+- Contracts (makes it)
+- Boss minions (makes it)
 
-- Gives: Rich Soil, Weeding, Hothouse, Scrumping, Gourd Vine, Pear Espalier, Tropical Breeze, Bromeliad Bed, Orange Blossom, Valencia Grove, Golden Apple Tree, Rich Mulch, Fertile Ground, Ripen, Monstera, Brushtail Possum.
-- Wants: Heavyweight, Melon Fever, Tiki Bar, Old Oak, Cornucopia, Cider Press, Cherry Pit, Skyline, Big Break, Landslide, Golden Touch, Trellis, Tropical Punch, Ballast.
+**Thin Ice** (Pays 3 coins): The pile can sit over the line for 1 second less.
+- Gargoyle: Rocks never count as over the line, so a thinner margin matters less.
+- Slow Fuse: Gives back the second it takes.
+- Pile height (works against it): 1 second less over the line.
+- Contracts (makes it)
+
+**Worms contract** (Pays 4 coins): Every 12th drop arrives mouldy and never merges.
+- Blue Cheese: You are paid coins to be sent mouldy fruit.
+- Pesticide: Your fruit never go mouldy, so the coins are free.
+- Gold fruit (works against it): A drop that arrives mouldy loses its gold.
+- Mould (makes it): Worms for one jar, for 4 coins.
+- Coins you keep (makes it)
+- Contracts (makes it)
+
+### Starting jars
+
+**Blender Jar** (): Points and Mult are blended before they multiply: each merge scores the square of their average. Targets are higher, most of all early on: ×3.5 at depth 1, down to ×2.1 from depth 8. Flat points charms turn up more often. Opened by Mixologist.
+- Honey Pot: Points count as much as Mult here.
+- Crumbs: Points count as much as Mult here.
+- Ripening: Points count as much as Mult here.
+- Against High Wire: A big Mult with few points is averaged down.
+- Points and Mult (uses it): It averages points and Mult before multiplying, so you need both.
+- Editions (uses it): Candied points help more there.
+
+**Classic Jar** (): Swap, Shake and 4 coins. No twist.
+- Bribe: Nothing special to protect, so you can build any way you like.
+
+**Clockwork Jar** (): No drop count: each jar runs on a clock, 1.8 seconds for every drop it would have had (about 43 seconds for 24). The held fruit drops by itself after 2 seconds. Time left pays like unused drops. Speed and combo charms turn up more often. Opened by Quick Draw.
+- Quick Hands: More drops in the same seconds.
+- Blender: Merges with no waiting.
+- Against Slow Cook: Waiting costs drops here.
+- Against Free Sample: It does nothing on this jar, because there is no drop count.
+
+**Crate Jar** (): The shop sells no charms. Every jar you clear drops a wooden crate. Opened by Window Shopper.
+- Crowbar: One more choice in every crate, and a crate comes every jar.
+- The shop and rarity (works against it): No charms in the shop at all.
+- Crates (makes it): Every jar you clear drops a wooden crate.
+- Skipping jars (works against it): You miss that jar's wooden crate.
+
+**Giant Jar** (): Drops are Grapes, Lemons and Oranges, never Cherries or Strawberries. The jar is 25% wider. Every target is 50% higher. Big fruit charms turn up more often. Opened by Big Leagues.
+- Heavyweight: You drop Oranges, one merge from an Apple.
+- Old Oak: Big fruit come quickly.
+- Against Nursery: Cherries and Strawberries never drop.
+- Against Cherry Orchard: Cherries never drop here.
+- Small fruit (works against it): Cherries and Strawberries never drop.
+- Big fruit (makes it): Drops are Grapes, Lemons and Oranges.
+
+**Graft Jar** (): Every crate offers a ready fusion first, wooden ones too. Your first charm fusion takes no charm slot. Fusion halves turn up more often. Opened by Still Going.
+- Grafter: More fusions, sooner, at +2 Mult each.
+- Superglue: Fuse the moment you hold both halves.
+- Crates (uses it): Wooden crates offer ready fusions too.
+- Fusions (makes it)
+- Fusions (uses it): Your first charm fusion takes no slot.
+
+**Greenhouse Jar** (): Start with 2 Orchard items. +2 Orchard slots. 1 charm slot fewer. Charms that pair with the Orchard turn up more often. Opened by Green Fingers.
+- Orchardist: 4 Orchard slots for +0.5 Mult each.
+- Rich Mulch: Room for several crops for it to boost.
+- Specimen Board: Room for several variant items.
+
+**Hardcore Jar** (): Start with nothing: no tools and no coins. 3 charm slots and 1 Orchard slot. Everything in the shop costs double, and you earn half: jar pay and every coin made in a jar. Opened by Toughened Up.
+- Against Coupon: Prices are doubled after the discount.
+- Haggler: Selling is not halved, so full price is worth more here.
+- Using tools (works against it): You start with none.
+- Coins you keep (works against it): You earn half, and prices are double.
+- The shop and rarity (works against it): Everything costs double.
+
+**Hourglass Jar** (): The walls pinch in halfway down. A Pineapple (8) or bigger can not fit through the neck. +3 drops a jar and +1 Orchard slot. Small fruit charms turn up more often. Opened by Pineapple Express.
+- Small Fry: The neck stops big fruit, so stay small.
+- Against Tropical Breeze: A Pineapple cannot fit through the neck.
+- Against Gourd Vine: Pears pile up above the neck.
+- Lots of merges (makes it): 3 more drops in every jar.
+- Small fruit (makes it): Small fruit charms turn up more there.
+- Big fruit (works against it): A Pineapple or bigger cannot fit through the neck.
+- Drops (makes it): +3 drops.
+
+**Jester Jar** (): Every 8th fruit is a Wildcard that scores full points. The Next box is hidden. Wildcard and family charms turn up more often. Opened by Full Motley.
+- Masquerade: A Wildcard every 8 drops, and each is every family.
+- Tarot Deck: Its curse hides Next, which is hidden here anyway.
+- Against Wild Card: Wildcards score in full here already.
+- Wildcards (makes it): Every 8th fruit, and they score in full.
+- The six fruit families (makes it): Family charms turn up more there.
+- Picking your moment (works against it): Next is hidden.
+
+**Kennel Jar** (): Start with a level 3 pet. Pets gain levels twice as fast. 1 charm slot fewer. Pet charms turn up more often. Opened by Best in Show.
+- Pack Leader: You start with a pet.
+- Pet Collar: Levels come four times as fast with both.
+- Treat Tree: Every Treat is worth more XP.
+- Pets (makes it): You start with a level 3 pet, and pets level twice as fast.
+
+**Market Jar** (): The shop offers 2 more charms and rerolls cost 1 coin. Unused drops pay nothing. Money charms turn up more often. Opened by To the Bottom.
+- Big Spender: More to buy in every shop.
+- Good Taste: More charm slots for its better odds.
+- Against Overtime: Unused drops pay nothing here.
+- Coins you keep (makes it): The shop is cheaper to reroll, but unused drops pay nothing.
+- The shop and rarity (makes it): 2 more charms on the shelf, and rerolls cost 1 coin.
+
+**Moon Jar** (): Half gravity: fruit fall slowly and bounce higher. You start with Swap and Slingshot. Throwing charms turn up more often. Opened by Lift-off.
+- Flying Fox: Slow falls make it easier to place a Sticky fruit.
+- Trick Shot: Half gravity keeps a throw in the air for the bounce.
+- Bullseye: Slow falls are easier to aim.
+- Against Ballast: Fruit fall at half speed.
+- Slingshot throws (makes it): You start with a Slingshot, and half gravity makes throws fly.
+
+**Quarry Jar** (): Every 6th drop is a rock. A merge touching rocks breaks them: +25 points for each, and they count as destroyed. Rock charms turn up more often. Opened by Rock Solid.
+- The Twins: Merges break the Evil Cherries they touch, 25 points each.
+- The Quarry: Merges break his rocks for 25 points each.
+- Blight: Merges break the curse's rocks for 25 points each.
+- Gargoyle: The rocks are Mult until a merge breaks them.
+- Ashes: 15 points more for every rock you break.
+- Compost: Every rock you break is Mult for the run.
+- Bonfire: Every rock you break lights your next 3 merges.
+- Demolition: Every rock you break adds 3 points to every merge.
+- Against Heart of Stone: Merges break the rocks it counts.
+- Against Zen Garden: Merges break the boulders you build.
+- Rocks (makes it): Every 6th drop is a rock.
+- Rocks (uses it): Merges break the rocks they touch for 25 points each.
+- Destroyed fruit (makes it): Rocks broken by a merge count as destroyed.
+- A tidy jar (works against it): Every 6th drop is a rock until a merge breaks it.
+
+**Random Jar** (): Start with 2 random tools, a random fusion charm and a random Orchard item. 4 charm slots and 2 Orchard slots. Shops on depths 1 and 2 cost 20% more. Opened by Jar Hopper.
+- Grafter: You start with a fusion.
+
+**Relay Jar** (): Combos last 2 seconds instead of 1. A merge that is not part of a combo scores half. Combo charms turn up more often. Opened by Early Finish.
+- Chain Reaction: Combos last twice as long.
+- Firefly Glade: A Glow merge is always in a combo, so it is never halved.
+- Crescendo: Combos last twice as long.
+- Tambourine: 2.5 seconds between merges with both.
+- Glowing fruit (uses it): A merge outside a combo scores half there. A Glow merge never is.
+- Combos (makes it): Combos last 2 seconds.
+- Combos (uses it): Merges outside a combo score half.
+
+**Seesaw Jar** (): The jar leans towards its heavier side and every fruit slides that way. +3 drops in every jar. Merges made while it is level score ×1.5. Position charms turn up more often. Opened by Even Keel.
+- Tilt: You choose the lean.
+- Anchor: An anchored fruit does not slide.
+- Heavyweight: Size 6 and bigger weigh double, so they steer the lean.
+- Against Centre Stage: The lean pulls fruit out of the middle.
+- Lots of merges (makes it): 3 more drops in every jar.
+- The walls (works against it): The jar leans, so one wall gets everything.
+- Drops (makes it): +3 drops.
+
+**Terrarium Jar** (): Start with a variant Orchard item. Each fruit variant can be up to 95% of your drops, and every variant item is twice as likely. Every target is 50% higher. Variant items turn up more often. Opened by Hybrid Strain.
+- Hybrid Vigour: Not needed: this jar already allows 95%.
+- The Splice: Twice the variants, and each one is a double.
+- Specimen Board: More kinds of variant a jar.
+- Chimera: Variants that keep making variants.
+- Fruit variants (makes it): Every variant item is twice as likely, up to 95% of your drops.
+
+**Tool Kit** (): Start with 3 tools and 3 tool slots. 1 charm slot fewer. Tool charms turn up more often. Opened by Giant Slayer.
+- Showman: 3 tools is +3 Mult when you use each once.
+- Iron Pact: ×1.5 for each of 3 tools.
+- Stage Fright: 3 tools to keep full.
+- Juggler: Each tool charges two others.
+- Using tools (makes it): You start with 3 tools and 3 slots.
+
+### Ripeness
+
+**Ripeness 1** (): The normal game.
+- The normal run (makes it)
+
+**Ripeness 2** (): Every jar pays 1 coin less. Every level below it counts too.
+- Piggy Bank: Makes up for the coin each jar loses.
+- Coins you keep (works against it): Every jar pays 1 coin less.
+
+**Ripeness 3** (): Targets climb faster, up to 50% higher at depth 8. Every level below it counts too.
+- Old Oak: Targets climb with depth, and so does this.
+
+**Ripeness 4** (): About 3 in 10 shop charms can't be sold or swapped once you buy them. They show a crossed-out coin. Every level below it counts too.
+- Eviction Notice: Sells a charm you are stuck with.
+- Gobbler: Some charms cannot be sold to feed it.
+- The shop and rarity (works against it): About 3 in 10 charms cannot be sold once bought.
+
+**Ripeness 5** (): 2 fewer drops in every jar. Every level below it counts too.
+- Big Basket: Gives back the 2 drops and one more.
+- Drops (works against it): 2 fewer in every jar.
+
+**Ripeness 6** (): From depth 5 on, every depth has a mini boss. Every level below it counts too.
+- Gardener: Mini bosses count too, so more seed levels.
+- White Flag: It grows from mini bosses as well.
+- How bosses work (works against it): A mini boss on every depth from 5.
+
+**Ripeness 7** (): Targets climb faster still, up to 2.5 times as high at depth 8. Every level below it counts too.
+- Vintage: The target climbs, so a charm that climbs is worth more.
+
+**Ripeness 8** (): Bosses start in phase 2, and the final boss brings a second boss with it. Every level below it counts too.
+- White Flag: Bosses never reach phase 2, not even at the start.
+- Against Thick Skin: Never offered here, because bosses start in phase 2.
+- How bosses work (works against it): Bosses start in phase 2.
+
+### Skip tickets
+
+**Ambrosia Ticket** (): The first charm in the next shop is Ambrosia (×1.5 Mult), at no extra cost.
+- Stowaway: Put the Ambrosia charm where Stowaway counts it.
+- Editions (makes it): An Ambrosia charm in the next shop.
+- Skipping jars (makes it)
+
+**Bigger Haul** (): The next boss crate offers 2 more choices.
+- Double Dip: Take 2 things from a crate with 2 more choices.
+- Crates (uses it): 2 more choices in the next boss crate.
+- Fusions (makes it)
+- Skipping jars (makes it)
+
+**Cursed Crate** (): Pick 1 of 3 Cursed charms right now.
+- Eviction Notice: Cursed charms sell for nothing, so choose one you will keep.
+- Heart of Stone: One of the Cursed charms it can hold.
+- Skipping jars (makes it)
+
+**Detour** (): This depth's boss is drawn again, with new curses.
+- Bribe: Two ways to change a boss that beats your build.
+- Blight: It draws the curses again, so skip one you hate or fish for this one.
+- Skipping jars (makes it)
+- How bosses work (makes it): Draws this depth's boss again, with new curses.
+
+**Double Up** (): Doubles your coins right now, up to 20 more.
+- Fat Wallet: Double your coins and its Mult goes up with them.
+- Savings Account: More coins held, more interest.
+- Coins you keep (makes it): Doubles your coins, up to 20 more.
+- Skipping jars (makes it)
+
+**Fine Goods** (): Every charm in the next shop is Uncommon or better, rerolls too.
+- Blue Ribbon: Better charms on the shelf for the slots you want full.
+- Skipping jars (makes it)
+
+**Juice Box** (): 2 charms in the next shop are Juiced (+1.5 Mult), at no extra cost.
+- Juicer: A Juiced Juicer is +2.5 Mult.
+- Editions (makes it): 2 Juiced charms in the next shop.
+- Skipping jars (makes it)
+
+**Rare Find** (): Pick 1 of 3 Rare charms right now. 1 in 10 holds a Legendary.
+- Crowbar: A Rare at once is worth more than a jar's pay early on.
+- Skipping jars (makes it)
+
+**Seed Sale** (): Your next 3 seeds from the shop are free.
+- Abacus: 3 free levels are +0.6 Mult.
+- Harvest Moon: 3 free levels on one size reach level 3 at once.
+- Seeds (makes it): 3 free seeds.
+- Skipping jars (makes it)
+
+**Wooden crate** (): Pick 1 thing from a wooden crate.
+- Crates (makes it)
+- Skipping jars (makes it)
+
+### Crates
+
+**Gold crate** (): Pick 1 of 3. From every boss. Charms in it are 45% Common, 45% Uncommon, 10% Rare. Seeds come 2 at a time, coins 9. Leaving it pays 3 coins.
+- Crowbar: One more choice from a crate with better odds.
+- Crates (makes it)
+- Seeds (makes it)
+- The Scalper (uses it): The rare thing you left behind may come back.
+
+**Melon crate** (): Pick 1 of 3. From the boss of every 4th depth. Charms in it are 65% Uncommon, 30% Rare, 5% Legendary. Seeds come 3 at a time, coins 14. Leaving it pays 4 coins.
+- Crowbar: One more choice where the Legendaries are.
+- Crates (makes it)
+- Seeds (makes it)
+
+**Wooden crate** (): Pick 1 of 3. From mini bosses, and from some contracts and tickets. Charms in it are 70% Common, 26% Uncommon, 4% Rare. Seeds come 1 at a time, coins 5. Leaving it pays 2 coins.
+- Crates (makes it)
+- Seeds (makes it)
+
+### Editions
+
+**Ambrosia** (): ×1.5 Mult. In 3 of every 1,000 offers, for 5 coins more.
+- Stowaway: A second ×1.5 if it sits at the right end.
+- Points and Mult (makes it)
+
+**Candied** (): +10 points on every merge. In 20 of every 1,000 offers, for 2 coins more.
+- Rich Soil: An Orchard item never scores, but a Candied one adds 10 points a merge.
+- Points and Mult (makes it)
+
+**Juiced** (): +1.5 Mult. In 8 of every 1,000 offers, for 3 coins more.
+- Points and Mult (makes it)
+
+### Pet and tool skills
+
+**Afterlife** (Skill 3 of 3 or 5, Night, Ghost Bat): ×1.25 Mult. The fruit a Ghost merge makes is a Ghost too: it sinks through the pile to its twin or the floor.
+- Ghosts (makes it): A Ghost merge makes another Ghost.
+
+**Aftershock** (Skill 2 of 3 or 5, Ground, Slingshot): A Spike that hits the pile throws the fruit around it up.
+
+**Aftershock** (Skill 2 of 3 or 5, Tremor, Mole): +0.2 Mult for every meal it has eaten this jar.
+
+**Alert** (Skill 1 of 3 or 5, Guard, Hedgehog): Comes 1 drop sooner.
+
+**Answer** (Skill 1 of 3 or 5, Answer, Whipbird): A second crack follows 1 second later.
+
+**Apex** (Skill 1 of 3 or 5, Apex, Peregrine Falcon): On boss jars the dive merge gets ×4 Mult.
+- How bosses work (uses it): Dive merges get ×4 on boss jars.
+
+**Aphid Patrol** (Skill 2 of 3 or 5, Garden, Ladybird): She goes to mouldy, frozen, Tarred and Parched fruit first and cleans them.
+- The Rot: She cleans mouldy fruit.
+- Cold Snap: She thaws frozen fruit.
+- The Wilt: She cures Parched fruit.
+- The Slick: She cleans Tarred fruit.
+- Worms: She cleans the curse's mouldy fruit.
+- Mould (uses it): She goes to mouldy fruit first and cleans them.
+- Freezing (uses it): She thaws them.
+- States only a boss causes (uses it): Cleans mouldy, frozen, Tarred and Parched fruit.
+
+**Apple Carrier** (Skill 2 of 3 or 5, Forager, Hedgehog): Goes for Apples (6) first, and Apples it eats score ×2.
+- Pet meals (makes it): Goes for Apples first, and they score double.
+
+**Bell Tower** (Skill 3 of 3 or 5, Chime, Bell Miner): ×1.25 Mult. Every 5th ring in a jar the bell tolls: every fruit of a favourite size grows 1 size.
+
+**Bellbird** (Skill 2 of 3 or 5, Colony, Bell Miner): A merge making the size just below a favourite rings too, for half.
+
+**Best Mates** (Skill 3 of 3 or 5, Happy, Quokka): ×1.25 Mult. Every 5th merge in a row in its patch scores twice.
+- Bonuses The Auditor cannot touch (makes it): Every 5th merge in its patch scores twice.
+- Scoring a merge again (makes it): Every 5th merge in its patch.
+
+**Big Beak** (Skill 3 of 3 or 5, Cheeky, Cockatoo): Bites fruit up to size 8.
+
+**Big Bite** (Skill 2 of 3 or 5, Guard, Hedgehog): Eats fruit one size bigger.
+
+**Big Colony** (Skill 3 of 3 or 5, Colony, Bell Miner): Every ring also gives +0.01 Mult for the rest of the run.
+- Growing all run (uses it): Every ring adds Mult for the rest of the run.
+
+**Big Eater** (Skill 1 of 3 or 5, Glutton, Pet Caterpillar): Comes out 1 drop sooner.
+
+**Big Haul** (Skill 2 of 3 or 5, Raider, Brushtail Possum): Carries fruit one size smaller too.
+
+**Big Wings** (Skill 3 of 3 or 5, Juicy, Flying Fox): ×1.25 Mult. Every visit it beats its wings: every fruit the size of a Sticky fruit drifts towards it.
+- Sticky fruit (uses it): Their twins drift towards them.
+
+**Bigger Prize** (Skill 2 of 3 or 5, Hoarder, Magpie): Gilds fruit one size bigger.
+
+**Bin Night** (Skill 1 of 3 or 5, Raider, Brushtail Possum): Comes 1 drop sooner.
+
+**Bloom** (Skill 1 of 3 or 5, Garden, Ladybird): Every hop gives every tool +1 charge.
+- Using tools (makes it): Every hop gives every tool a charge.
+
+**Blossom Run** (Skill 3 of 3 or 5, Nectar Rush, Rainbow Lorikeet): Every visit gives every tool +1 charge.
+- Using tools (makes it): Every visit gives every tool a charge.
+
+**Branch Hop** (Skill 2 of 3 or 5, Family, Ringtail Possum): Every carry gives every tool +1 charge.
+- Using tools (makes it): Every carry gives every tool a charge.
+
+**Bright Feathers** (Skill 1 of 3 or 5, Rainbow, Rainbow Lorikeet): +0.2 Mult for every visit this jar.
+
+**Bulldozer** (Skill 3 of 3 or 5, Ground, Slingshot): A Spike goes straight through fruit 2 or more sizes smaller.
+
+**Busy** (Skill 1 of 3 or 5, Swarm, Busy Bee): Comes 1 drop sooner.
+
+**Call and Answer** (Skill 2 of 3 or 5, Duet, Currawong): Every call gives every tool +1 charge.
+- Using tools (makes it): Every call gives every tool a charge.
+
+**Camp** (Skill 3 of 3 or 5, Camp, Flying Fox): Sticky fruit never count as over the line. Every Sticky merge gives +0.5 Mult for the rest of the jar.
+- The Syrup: His Sticky fruit never count as over the line, and each merge adds Mult.
+- Sticky fruit (uses it): They never count as over the line, and each merge is +0.5 Mult.
+- Pile height (keeps you safe): Sticky fruit never count.
+
+**Carom** (Skill 5 of 3 or 5, Bank, Slingshot): The fruit a bank shot makes flies on the way the thrown fruit was going, and can bank again.
+
+**Cheeky** (Skill 2 of 3 or 5, Cheeky, Cockatoo): Bites 2 fruit every visit.
+
+**Chime** (Skill 2 of 3 or 5, Chime, Bell Miner): Every 5th ring pays 1 coin.
+
+**Chorus** (Skill 3 of 3 or 5, Duet, Currawong): Every call repeats your last 2 merges.
+
+**Colony** (Skill 2 of 3 or 5, Haunt, Ghost Bat): Haunts 2 fruit every visit.
+- Ghosts (makes it): 2 Ghosts every visit.
+
+**Colony** (Skill 1 of 3 or 5, Colony, Bell Miner): Picks 2 favourite sizes.
+
+**Compost** (Skill 1 of 3 or 5, Gardener, Pet Caterpillar): Every 3rd meal in a jar makes your Next fruit Candy (+40 points when it merges).
+- Treats, Charged, Coin, Candy and Brittle fruit (makes it): Every 3rd meal makes your Next fruit Candied.
+
+**Copycat** (Skill 1 of 3 or 5, Copycat, Currawong): Repeats your best merge this jar instead.
+- Scoring a merge again (makes it): It repeats your best merge of the jar.
+
+**Crack** (Skill 2 of 3 or 5, Crack, Whipbird): Fruit hop higher.
+
+**Crown Jewels** (Skill 3 of 3 or 5, Hoarder, Magpie): Gilds 2 fruit every visit.
+- Gold fruit (makes it): 2 gold fruit a visit.
+
+**Cushion** (Skill 3 of 3 or 5, Bank, Slingshot): A thrown fruit keeps 95% of its speed off a wall, instead of 75%.
+
+**Deep Reach** (Skill 2 of 3 or 5, Digger, Mole): Eats fruit one size bigger.
+
+**Double Visit** (Skill 3 of 3 or 5, Swarm, Busy Bee): Pollinates 2 fruit every visit.
+- Pollinated fruit (makes it): 2 fruit a visit.
+
+**Drey** (Skill 1 of 3 or 5, Drey, Ringtail Possum): +0.3 Mult for every carry this jar.
+
+**Duet** (Skill 1 of 3 or 5, Duet, Currawong): Comes 1 drop sooner.
+
+**Duet** (Skill 2 of 3 or 5, Answer, Whipbird): +0.3 Mult for every crack this jar.
+
+**Dusk** (Skill 2 of 3 or 5, Dusk, Currawong): The repeat scores ×1.5.
+
+**Eager** (Skill 1 of 3 or 5, Hoarder, Magpie): Comes 1 drop sooner.
+
+**Echo** (Skill 2 of 3 or 5, Night, Ghost Bat): Every visit gives every tool +1 charge.
+- Using tools (makes it): Every visit gives every tool a charge.
+
+**Echo Bell** (Skill 2 of 3 or 5, Peal, Bell Miner): Every ring gives every tool +1 charge.
+- Using tools (makes it): Every ring gives every tool a charge.
+
+**Echo Gully** (Skill 3 of 3 or 5, Answer, Whipbird): Every crack gives every tool +1 charge.
+- Using tools (makes it): Every crack gives every tool a charge.
+
+**Echolocation** (Skill 1 of 3 or 5, Night, Ghost Bat): Ghost fruit drift towards the nearest fruit of their size as they fall.
+- Ghosts (uses it): Ghosts drift towards their twin as they fall.
+
+**Family Tree** (Skill 3 of 3 or 5, Family, Ringtail Possum): ×1.25 Mult. ×1.6 instead while you hold a Brushtail Possum.
+
+**Fastest Bird** (Skill 3 of 3 or 5, Apex, Peregrine Falcon): ×1.25 Mult. After a dive merge, the falcon carries the new fruit on to its twin, if the jar has one.
+- Combos (makes it): One dive becomes two merges.
+
+**Fault Line** (Skill 5 of 3 or 5, Ground, Slingshot): A Spike that hits the pile snaps up to 3 pairs of matching fruit near it together. A Bomb Spike goes off on impact.
+
+**Favourite Food** (Skill 3 of 3 or 5, Glutton, Pet Caterpillar): Pick a size: it goes for that size first, even one size past its reach.
+- Pet meals (makes it): Pick the size it goes for.
+
+**Fern Coin** (Skill 2 of 3 or 5, Undergrowth, Whipbird): Every 2nd crack pays 1 coin.
+
+**Fever** (Skill 5 of 3 or 5, Chain, Stopwatch): A combo of 6 in a Lap makes every merge ×2 Mult until the Lap ends.
+- Combos (uses it): A combo of 6 in a Lap makes everything ×2.
+
+**Fig Thief** (Skill 2 of 3 or 5, Juicy, Flying Fox): Every 2nd visit pays 1 coin.
+
+**Flutter** (Skill 1 of 3 or 5, Butterfly, Pet Caterpillar): Every 3rd meal in a jar, it carries the fruit up to your Next box instead of eating it. The meal still scores.
+
+**Follow Me** (Skill 2 of 3 or 5, Happy, Quokka): After 3 merges in a row in its patch, it stays put until a merge lands outside it.
+
+**Free Fall** (Skill 3 of 3 or 5, Stoop, Peregrine Falcon): Every dive gives every tool +1 charge.
+- Using tools (makes it): Every dive gives every tool a charge.
+
+**Fruit Bat** (Skill 2 of 3 or 5, Sticky, Flying Fox): Licks 2 fruit every visit.
+- Sticky fruit (makes it): 2 Sticky fruit a visit.
+
+**Full Moon** (Skill 3 of 3 or 5, Moon, Ghost Bat): ×1.25 Mult. The moon grows with every visit. Every 4th visit it is full: every fruit you drop until its next visit is a Ghost.
+- Ghosts (makes it): Every 4th visit, every fruit is a Ghost until the next one.
+
+**Full Peal** (Skill 3 of 3 or 5, Peal, Bell Miner): The 3rd ring in a row gets ×3 Mult instead.
+
+**Gold Vein** (Skill 2 of 3 or 5, Prospector, Mole): Every 3rd meal in a jar turns the nearest fruit gold.
+- Gold fruit (makes it): Every 3rd meal in a jar turns the nearest fruit gold.
+
+**Guardian Wings** (Skill 3 of 3 or 5, Flyer, Ladybird): A fruit with a ladybird never counts as over the line.
+- Pile height (keeps you safe): A fruit with a ladybird never counts.
+
+**Gum Drop** (Skill 3 of 3 or 5, Sticky, Flying Fox): Sticky merges get ×3 Mult.
+- Sticky fruit (uses it): Sticky merges get ×3.
+
+**Hang Time** (Skill 3 of 3 or 5, Sky, Slingshot): A High Shot stays up 2 seconds and its target follows your finger.
+
+**Happy** (Skill 1 of 3 or 5, Happy, Quokka): Merges in a row in its patch score +20 points more each time.
+
+**Harvest Feast** (Skill 3 of 3 or 5, Gardener, Pet Caterpillar): Meals of a size you hold a seed for score ×2.
+- Seeds (uses it): Meals of a seeded size score double.
+
+**Headbanger** (Skill 3 of 3 or 5, Screech, Cockatoo): ×1.25 Mult. After every bite it dances, and the fruit it bit hops towards its nearest twin.
+
+**Hedge Wall** (Skill 3 of 3 or 5, Guard, Hedgehog): The pile can sit over the line 1 second longer.
+- Pile height (keeps you safe): 1 second longer over the line.
+
+**High Shot** (Skill 1 of 3 or 5, Sky, Slingshot): Pull straight down as far as it goes: the fruit flies off the top, a target marks where it will land and it falls there 1 second later. A merge as it lands gets ×2 Mult and counts as 2 wall bounces.
+- Mooleywonk: He only decides about it when it comes back down.
+- Picking your moment (makes it): You pick the exact spot, and it lands a second later.
+
+**Hive Mind** (Skill 2 of 3 or 5, Swarm, Busy Bee): Up to 2 more pollinated fruit at a time.
+
+**Homing** (Skill 2 of 3 or 5, Sky, Slingshot): A High Shot lands on the nearest fruit of its size within a quarter of the jar.
+
+**Honey Rush** (Skill 3 of 3 or 5, Honey, Busy Bee): +0.1 Mult for every fruit it pollinated this jar.
+- Pollinated fruit (uses it): +0.1 Mult each this jar.
+
+**Hop Hop** (Skill 1 of 3 or 5, Lucky, Ladybird): +0.1 Mult for every hop this jar.
+
+**Hungry** (Skill 1 of 3 or 5, Sticky, Flying Fox): Comes 1 drop sooner.
+
+**Island Life** (Skill 3 of 3 or 5, Selfie, Quokka): ×1.25 Mult. It wears sunglasses. Every 5th merge in its patch it takes a selfie: your Next fruit becomes a copy of the fruit that merge made.
+- Picking your moment (makes it): Your Next becomes a copy of the fruit you just made.
+
+**Joeys** (Skill 1 of 3 or 5, Family, Ringtail Possum): When its merge makes a fruit with a twin it can carry, it carries that one too, up to 3 carries in a row.
+- Combos (makes it): Up to 3 carries in a row.
+
+**Keen Eye** (Skill 2 of 3 or 5, Apex, Peregrine Falcon): A dive also reaches a twin up to one fruit's width to the side.
+
+**Lap Time** (Skill 2 of 3 or 5, Clockwork, Stopwatch): When a Lap ends, it scores +20 points for every merge made in it.
+
+**Leaf Coin** (Skill 2 of 3 or 5, Drey, Ringtail Possum): Every 2nd carry pays 1 coin.
+
+**Long Hop** (Skill 1 of 3 or 5, Flyer, Ladybird): When her fruit merges she hops to the biggest fruit in the jar.
+
+**Long Lap** (Skill 2 of 3 or 5, Tempo, Stopwatch): A Lap lasts 9 seconds or 12 drops.
+
+**Long Lash** (Skill 3 of 3 or 5, Crack, Whipbird): The ×2 lasts 3 seconds.
+
+**Long Reach** (Skill 3 of 3 or 5, Grip, Ringtail Possum): Carries fruit one size bigger too.
+
+**Lookout** (Skill 1 of 3 or 5, Crest, Cockatoo): When the pile nears the line, it bites the highest fruit instead.
+
+**Lucky Charm** (Skill 2 of 3 or 5, Mob, Magpie): Every visit gives every tool +1 charge.
+- Using tools (makes it): Every visit gives every tool a charge.
+
+**Lucky Find** (Skill 3 of 3 or 5, Wander, Quokka): Every 5th merge in its patch pays 1 coin.
+
+**Master Thief** (Skill 3 of 3 or 5, Thief, Magpie): ×1.25 Mult. It wears a robber's mask. Every 3rd visit it also steals your Next fruit and brings back a gold one, 1 size bigger.
+- Gold fruit (makes it): Every 3rd visit swaps your Next fruit for a gold one, a size bigger.
+
+**Messy Eater** (Skill 1 of 3 or 5, Camp, Flying Fox): A Sticky merge makes up to 2 fruit touching it Sticky.
+- Sticky fruit (makes it): A Sticky merge makes the fruit around it Sticky.
+
+**Meteor** (Skill 4 of 3 or 5, Sky, Slingshot): A High Shot merge as it lands scores twice.
+- Bonuses The Auditor cannot touch (makes it): A High Shot merge scores twice.
+- Scoring a merge again (makes it): A High Shot merge scores twice.
+
+**Midnight Feast** (Skill 3 of 3 or 5, Raider, Brushtail Possum): Its merge pays 1 coin.
+
+**Mimicry** (Skill 3 of 3 or 5, Copycat, Currawong): After every call, your next merge scores twice.
+- Bonuses The Auditor cannot touch (makes it): Your next merge scores twice.
+- Scoring a merge again (makes it): Your next merge after a call scores twice.
+
+**Mole King** (Skill 3 of 3 or 5, Tremor, Mole): ×1.25 Mult. Once a jar, when the jar would end, he digs the highest fruit into his tunnel instead (it is gone, for points) and the jar goes on.
+- Destroyed fruit (makes it): Digs out the highest fruit to save the jar.
+- Pile height (keeps you safe): Saves the jar once.
+
+**Monarch** (Skill 3 of 3 or 5, Butterfly, Pet Caterpillar): ×1.25 Mult. It flies as a butterfly. Every 4th meal in a jar it spins a cocoon on the fruit instead of eating it: the fruit grows 2 sizes.
+
+**Moonbeam** (Skill 1 of 3 or 5, Moon, Ghost Bat): +0.3 Mult for every visit this jar.
+
+**Nectar Rush** (Skill 1 of 3 or 5, Nectar Rush, Rainbow Lorikeet): Comes every 5 drops.
+
+**Night Flight** (Skill 1 of 3 or 5, Haunt, Ghost Bat): Comes 1 drop sooner.
+
+**Night Market** (Skill 2 of 3 or 5, Camp, Flying Fox): Every visit gives every tool +1 charge.
+- Using tools (makes it): Every visit gives every tool a charge.
+
+**Night Owl** (Skill 1 of 3 or 5, Night Shift, Brushtail Possum): +0.3 Mult for every carry this jar.
+
+**Nimble** (Skill 1 of 3 or 5, Grip, Ringtail Possum): Comes 1 drop sooner.
+
+**Nugget** (Skill 1 of 3 or 5, Prospector, Mole): Every 2nd meal pays 1 coin.
+
+**One for Joy** (Skill 3 of 3 or 5, Mob, Magpie): Gold merges get ×2 Mult, ×3 when both fruit are gold. A second magpie flies with it.
+- Gold fruit (uses it): Gold merges get ×2, or ×3 when both fruit are gold.
+
+**Overtime** (Skill 3 of 3 or 5, Tempo, Stopwatch): Every combo merge in a Lap adds 0.5 seconds to it.
+
+**Pace** (Skill 2 of 3 or 5, Chain, Stopwatch): In a Lap, every combo merge gives +0.25 Mult until the Lap ends.
+
+**Pair Bond** (Skill 3 of 3 or 5, Tame, Brushtail Possum): ×1.25 Mult. ×1.6 instead while you hold a Ringtail Possum.
+
+**Peal** (Skill 1 of 3 or 5, Peal, Bell Miner): The 3rd ring in a row gets ×2 Mult.
+
+**Pecking Order** (Skill 2 of 3 or 5, Squabble, Rainbow Lorikeet): 2 hops in 3 land on a fruit another lorikeet sits on, so they squabble more.
+
+**Peckish** (Skill 1 of 3 or 5, Cheeky, Cockatoo): Comes 1 drop sooner.
+
+**Perpetual** (Skill 5 of 3 or 5, Clockwork, Stopwatch): A Lap with 8 or more merges starts the next Lap for free.
+
+**Photo Finish** (Skill 4 of 3 or 5, Chain, Stopwatch): When a Lap ends, your next merge gets ×0.5 Mult for every merge made in that Lap (up to ×5).
+
+**Pickpocket** (Skill 1 of 3 or 5, Thief, Magpie): Every 2nd visit pays 1 coin.
+
+**Pied Piper** (Skill 3 of 3 or 5, Dusk, Currawong): ×1.25 Mult. When it calls, every fruit the size of your last merge moves towards the nearest one of its size.
+
+**Pile Driver** (Skill 4 of 3 or 5, Ground, Slingshot): Merges in the 2 seconds after a Spike hits get ×1.5 Mult.
+
+**Pinch** (Skill 1 of 3 or 5, Mob, Magpie): Every visit it also takes the smallest fruit in the jar, for points.
+- Destroyed fruit (makes it): Takes the smallest fruit every visit.
+
+**Pincushion** (Skill 3 of 3 or 5, Spiky, Hedgehog): ×1.25 Mult. After its meal it curls up and rolls down the pile, popping every fruit of size 2 or less it touches, for points.
+- Destroyed fruit (makes it): It pops every small fruit it rolls over.
+
+**Pollen Burst** (Skill 2 of 3 or 5, Honey, Busy Bee): A pollinated merge pollinates the nearest fruit too.
+- Pollinated fruit (makes it): A pollinated merge pollinates the nearest fruit.
+
+**Pollinator** (Skill 3 of 3 or 5, Garden, Ladybird): Every 3rd hop, the fruit she lands on is pollinated (×3 when it merges).
+- Pollinated fruit (makes it): Every 3rd hop pollinates the fruit she lands on.
+
+**Poltergeist** (Skill 3 of 3 or 5, Haunt, Ghost Bat): Ghost and Glow merges get ×2.25 Mult.
+- Ghosts (uses it): Ghost merges get ×2.25.
+- Glowing fruit (uses it): Glow merges get ×2.25.
+
+**Prey** (Skill 3 of 3 or 5, Talons, Peregrine Falcon): Every 2nd dive pays 1 coin.
+
+**Queen Bee** (Skill 3 of 3 or 5, Queen, Busy Bee): ×1.25 Mult. She wears a crown. The fruit a pollinated merge makes is pollinated too.
+- Pollinated fruit (makes it): The fruit a pollinated merge makes is pollinated too.
+
+**Quick Dig** (Skill 1 of 3 or 5, Digger, Mole): Comes 2 drops sooner.
+
+**Quick Release** (Skill 1 of 3 or 5, Tempo, Stopwatch): In a Lap the wait between drops is halved.
+
+**Rainbow** (Skill 2 of 3 or 5, Rainbow, Rainbow Lorikeet): Wild fruit they make score full points.
+- Wildcards (uses it): The ones they make score in full.
+
+**Rainforest** (Skill 3 of 3 or 5, Undergrowth, Whipbird): ×1.25 Mult. Every merge during the ×2 adds 0.5 seconds to it, up to 3 seconds a crack.
+
+**Relay** (Skill 3 of 3 or 5, Chain, Stopwatch): Once a combo, a merge up to 2 seconds after it ends carries it on.
+- Combos (makes it): One gap of up to 2 seconds is forgiven in each combo.
+
+**Rewind** (Skill 3 of 3 or 5, Clockwork, Stopwatch): Once a jar, a drop in a Lap that has not merged 2 seconds later gives the drop back.
+- Drops (makes it): Gives one drop back each jar.
+
+**Rich Pollen** (Skill 1 of 3 or 5, Honey, Busy Bee): Pollen is stronger: ×3.5 instead of ×3.
+
+**Ring** (Skill 1 of 3 or 5, Chime, Bell Miner): Each ring gives +0.6 Mult instead.
+
+**Ringleader** (Skill 3 of 3 or 5, Drey, Ringtail Possum): ×1.25 Mult. Every 3rd carry it also takes your Next fruit to its twin in the jar, if there is one, and they merge.
+- Picking your moment (makes it): Takes your Next fruit to its twin.
+
+**Roll Out** (Skill 1 of 3 or 5, Spiky, Hedgehog): +0.3 Mult for every meal it has eaten this jar.
+
+**Rolling Call** (Skill 1 of 3 or 5, Dusk, Currawong): +0.3 Mult for every call this jar.
+
+**Rooftop** (Skill 2 of 3 or 5, Night Shift, Brushtail Possum): Every carry gives every tool +1 charge.
+- Using tools (makes it): Every carry gives every tool a charge.
+
+**Royal Guard** (Skill 2 of 3 or 5, Queen, Busy Bee): Pollinated fruit never count as over the line.
+- Pollinated fruit (uses it): They never count as over the line.
+- Pile height (keeps you safe): Pollinated fruit never count.
+
+**Royal Jelly** (Skill 1 of 3 or 5, Queen, Busy Bee): Every fruit it pollinates gives every tool +1 charge.
+- Pollinated fruit (uses it): Every one gives every tool a charge.
+- Using tools (makes it): Every pollinated fruit gives every tool a charge.
+
+**Rubber Band** (Skill 1 of 3 or 5, Bank, Slingshot): A bank shot gets ×2 Mult instead of ×1.5.
+
+**Screech** (Skill 1 of 3 or 5, Screech, Cockatoo): +0.3 Mult for every bite this jar.
+
+**Screeching Flock** (Skill 3 of 3 or 5, Squabble, Rainbow Lorikeet): ×1.15 Mult for every lorikeet you hold.
+
+**Second Trip** (Skill 2 of 3 or 5, Tame, Brushtail Possum): Carries 2 pairs every visit.
+
+**Second Wind** (Skill 5 of 3 or 5, Tempo, Stopwatch): A Lap with a combo of 5 or more fills the Stopwatch when it ends.
+
+**Selfie** (Skill 2 of 3 or 5, Selfie, Quokka): Merges in its patch get ×2 Mult instead.
+
+**Seven Spot** (Skill 3 of 3 or 5, Lucky, Ladybird): ×1.25 Mult. She carries a four-leaf clover. Every 7th hop, the fruit she lands on turns gold.
+- Gold fruit (makes it): Every 7th hop turns the fruit gold.
+
+**Sharp Eye** (Skill 1 of 3 or 5, Talons, Peregrine Falcon): +0.3 Mult for every dive this jar.
+
+**Shiny Stash** (Skill 2 of 3 or 5, Thief, Magpie): +0.3 Mult for every fruit it gilded this jar.
+
+**Shiny Thief** (Skill 2 of 3 or 5, Copycat, Currawong): Every 2nd call pays 1 coin.
+
+**Shooting Star** (Skill 5 of 3 or 5, Sky, Slingshot): A High Shot merge as it lands also takes in a fruit of the new size it touches: it goes up 2 sizes.
+
+**Silver Coin** (Skill 2 of 3 or 5, Moon, Ghost Bat): Every 2nd visit pays 1 coin.
+
+**Sister** (Skill 2 of 3 or 5, Flyer, Ladybird): A second ladybird rides another fruit.
+
+**Slow Motion** (Skill 4 of 3 or 5, Tempo, Stopwatch): In a Lap, fruit move at 75% speed. The combo clock does not slow down.
+
+**Smile** (Skill 1 of 3 or 5, Selfie, Quokka): +0.1 Mult for every merge in its patch this jar.
+
+**Sniffer** (Skill 1 of 3 or 5, Forager, Hedgehog): When the pile reaches the gold line it comes at once, with no wait.
+
+**Sower** (Skill 2 of 3 or 5, Gardener, Pet Caterpillar): Every 3rd meal in a jar gives the seed of the size it ate +1 level.
+- Pet meals (uses it): Every 3rd meal gives a seed level.
+- Seeds (makes it): Every 3rd meal gives a level.
+
+**Spike** (Skill 1 of 3 or 5, Ground, Slingshot): Pull straight up as far as it goes: the fruit fires straight down and weighs 3 times as much until it slows down.
+- The Weaver: A Spike cuts the strand it hits.
+
+**Spiky Ball** (Skill 2 of 3 or 5, Spiky, Hedgehog): Its meal also pops the smallest fruit touching it, for points.
+- Destroyed fruit (makes it): Each meal pops a second fruit.
+
+**Spot of Gold** (Skill 2 of 3 or 5, Lucky, Ladybird): Every 2nd hop pays 1 coin.
+
+**Squabble** (Skill 1 of 3 or 5, Squabble, Rainbow Lorikeet): When two lorikeets fight on one fruit, its merge gets ×2 Mult, and ×1 more for each lorikeet you hold past 2.
+
+**Starting Gun** (Skill 4 of 3 or 5, Clockwork, Stopwatch): The first drop of every jar starts a free Lap.
+
+**Stoop** (Skill 1 of 3 or 5, Stoop, Peregrine Falcon): Gets a dive every 4 drops.
+
+**Stretchy** (Skill 2 of 3 or 5, Glutton, Pet Caterpillar): Eats fruit one size bigger.
+
+**Strike Gold** (Skill 3 of 3 or 5, Prospector, Mole): Every 2nd meal leaves a gold fruit one size smaller behind.
+- Gold fruit (makes it): Every 2nd meal leaves a gold fruit behind.
+
+**Strong Arms** (Skill 1 of 3 or 5, Tame, Brushtail Possum): Its carry merges get ×2 Mult instead of ×1.5.
+
+**Sulphur Crest** (Skill 3 of 3 or 5, Crest, Cockatoo): ×1.25 Mult. A fruit it bites gets ×2 Mult when it next merges.
+
+**Sunflower Seeds** (Skill 2 of 3 or 5, Screech, Cockatoo): Every 2nd bite pays 1 coin.
+
+**Sweet Beak** (Skill 2 of 3 or 5, Nectar Rush, Rainbow Lorikeet): Wild fruit they make score +25 points.
+
+**Sweet Lips** (Skill 1 of 3 or 5, Juicy, Flying Fox): Sticky merges score +30 points.
+- The Syrup: Every one of his fruit is worth 30 more points.
+- Sticky fruit (uses it): +30 points a merge.
+
+**Sweet Spot** (Skill 4 of 3 or 5, Bank, Slingshot): A bank shot gives the Slingshot 1 charge back.
+
+**Tail Grip** (Skill 2 of 3 or 5, Grip, Ringtail Possum): Carries 2 pairs every visit.
+
+**Tailwind** (Skill 2 of 3 or 5, Stoop, Peregrine Falcon): Holds up to 5 dives.
+
+**Talons** (Skill 2 of 3 or 5, Talons, Peregrine Falcon): A dive merge makes a fruit two sizes up.
+
+**Technicolour** (Skill 3 of 3 or 5, Rainbow, Rainbow Lorikeet): ×1.1 Mult for every lorikeet you hold. Every visit, the fruit each lorikeet sits on turns into a Wildcard: up to size 5 with 1 lorikeet, 1 size bigger for each more, any size with 5.
+- Wildcards (makes it): Every fruit a lorikeet sits on becomes one.
+
+**Tight Chain** (Skill 1 of 3 or 5, Chain, Stopwatch): Combos stay alive 1.5 seconds between merges, in a Lap or not.
+- Combos (makes it): 1.5 seconds between merges, in a Lap or not.
+
+**Top Dog** (Skill 3 of 3 or 5, Night Shift, Brushtail Possum): ×1.25 Mult. It wears a little crown. After every carry it throws the smallest fruit out of the jar, for points.
+- Destroyed fruit (makes it): Throws the smallest fruit out after every carry.
+
+**Truffle Hunter** (Skill 3 of 3 or 5, Forager, Hedgehog): Every meal pays 1 coin. An Apple pays 3.
+
+**Tunnel** (Skill 3 of 3 or 5, Digger, Mole): Eats 2 fruit every visit.
+
+**Undergrowth** (Skill 1 of 3 or 5, Undergrowth, Whipbird): The hop never lifts a fruit over the line.
+
+**Undermine** (Skill 1 of 3 or 5, Tremor, Mole): Every meal gives every tool +1 charge.
+- Using tools (makes it): Every meal gives every tool a charge.
+
+**Vandal** (Skill 2 of 3 or 5, Crest, Cockatoo): Every 2nd bite goes to the biggest rock instead: it chews it down 1 size (it stays a rock), and the bite scores ×2.
+- The Quarry: It chews his rocks down for double points.
+- Blight: More rocks to chew.
+- Rocks (uses it): Every 2nd bite goes to the biggest rock and scores double. The rock shrinks but stays a rock.
+
+**Wander** (Skill 1 of 3 or 5, Wander, Quokka): Walks to the third with the biggest pile.
+
+**Whip** (Skill 1 of 3 or 5, Crack, Whipbird): Comes 1 drop sooner.
+
+**Wide Patch** (Skill 2 of 3 or 5, Wander, Quokka): Its patch is half the jar wide.
+
+**Wide Rails** (Skill 2 of 3 or 5, Bank, Slingshot): After a wall bounce, a thrown fruit can touch 1 other fruit and still bank.
+- The walls (uses it): One fruit can be in the way and it still banks.
+
+**Wind-Up** (Skill 1 of 3 or 5, Clockwork, Stopwatch): Every 3rd combo merge gives the Stopwatch 1 charge.
+
+**Wingbeat** (Skill 2 of 3 or 5, Butterfly, Pet Caterpillar): +0.25 Mult for every meal it has eaten this jar.
+
+### Fruit
+
+**Cherry** (Stone fruit): The smallest fruit. Two of them make a Strawberry.
+
+**Strawberry** (Berries): Two Cherries merge into it, for 3 points.
+
+**Grape** (Berries): Two Strawberries merge into it, for 6 points.
+
+**Lemon** (Citrus): Two Grapes merge into it, for 10 points.
+
+**Orange** (Citrus): Two Lemons merge into it, for 15 points.
+
+**Apple** (Pome): Two Oranges merge into it, for 21 points.
+
+**Pear** (Pome): Two Apples merge into it, for 28 points.
+
+**Pineapple** (Tropical): Two Pears merge into it, for 36 points.
+
+**Peach** (Stone fruit): Two Pineapples merge into it, for 45 points.
+
+**Rockmelon** (Melons): Two Peaches merge into it, for 55 points.
+
+**Watermelon** (Melons): Two Rockmelons merge into it, for 66 points. It leaves the jar when you make it.
+
+### Mechanics
+
+**"1 in" chances** (How scoring works): Chances, and items that change what a hit or a miss is worth.
+- Rule: Horseshoe doubles the chance: 1 in 4 becomes 1 in 2. It works on Orchard items too.
+- Rule: Four-Leaf Clover makes the next chance certain after a miss.
+- Makes it: Four-Leaf Clover, Horseshoe, Lucky Clover, Snake Eyes, Double or Nothing, Scratch Card, Money Tree.
+- Uses it: Wheel of Fortune, All In, Slot Machine, The Mint, Four-Leaf Clover, Rabbit's Foot, Horseshoe, Alchemy, Golden Berry, Chain Blast.
+
+**A tidy jar** (The jar): Ways to empty the jar, and items that want it empty.
+- Rule: Rocks, Evil Cherries, Clouds and Black fruit all count as fruit in the jar.
+- Rule: The pile stays between jars, so a tidy finish is a tidy start.
+- Makes it, The Glutton: He eats a fruit every 3 drops for you.
+- Makes it, The Masks: Your fruit are split between two jars, and only the one on screen is counted.
+- Makes it, Mooleywonk: He takes fruit away as they fall.
+- Makes it: Blender, Sieve, Pet Caterpillar, Mole, Hedgehog, Harvest, Spring Clean, Scrub, Clean Slate, Supernova, Hat Trick.
+- Uses it, Helix: With nothing to hold she loses 5% a drop.
+- Uses it: Still Water, Clean Plate, Low Tide, Snowball, Overtime, Glass Blade.
+- Works against it, The Twins: An Evil Cherry with almost every merge.
+- Works against it, The Sky Whale: A Cloud every 4 drops.
+- Works against it, The Quarry: A rock every 5th drop.
+- Works against it, The Melon Queen: Her Watermelon takes up a lot of the jar.
+- Works against it, Quarry Jar: Every 6th drop is a rock until a merge breaks it.
+- Works against it: Hoarder, Snack Pack, Ripening.
+
+**Balloons** (Fruit you can get): Floats up to just under the line for 5 drops, then pops and falls.
+- Rule: It never counts as over the line while it floats, but it does count as pile height.
+- Rule: A floating Balloon weighs almost nothing, and bosses cannot wrap or grab it.
+- Rule: A Puffball floats like a Balloon, then pops into a Seedpod.
+- Makes it: Balloon Vine, Dandelion Field, Puffball Vine, Mutagen.
+- Uses it, Party Popper: When it pops, every fruit touching it grows a size.
+- Uses it, High Wire: A floating Balloon reaches the gold line for you.
+- Uses it, Helix: She never grabs a floating Balloon.
+- Uses it, The Weaver: Her silk never wraps one, but it adds no weight to snap a strand either.
+- Uses it, Spawn: The toxin and toads leave a floating Balloon alone.
+- Uses it: Climbing Ivy, Medusa.
+- Works against it, Chameleon Plum: Waiting Balloons do not count towards a Chameleon's colour.
+
+**Big fruit** (How scoring works): Apples and up: slow to make, high in points, and the ones bosses reach for.
+- Rule: An Apple is worth 32 Cherries, so bigger drops save a lot of time.
+- Rule: A Watermelon leaves the jar when you make it. Melon Mania keeps the first one for 3 merges.
+- Makes it, Giant Jar: Drops are Grapes, Lemons and Oranges.
+- Makes it: Rich Soil, Weeding, Hothouse, Scrumping, Gourd Vine, Pear Espalier, Tropical Breeze, Bromeliad Bed, Orange Blossom, Valencia Grove, Golden Apple Tree, Rich Mulch, Fertile Ground, Ripen, Monstera, Brushtail Possum.
+- Uses it, The Vise: Making a size 6 or bigger opens the walls.
+- Uses it, Anansi: He wants a Pear, then a Pineapple.
+- Uses it, The Reaper: Big merges give drops back.
+- Uses it, The Melon Queen: Her Watermelon counts as one of Skyline's sizes.
+- Uses it: Melon Mania, Skyscraper, Hanging Gardens, Cider Mill, Big Bang, Heavyweight, Melon Fever, Tiki Bar, Old Oak, Cornucopia, Cider Press, Cherry Pit, Skyline, Big Break, Landslide, Golden Touch, Trellis, Tropical Punch, Ballast.
+- Works against it, The Swarm: Making one Apple takes 32 Cherries there.
+- Works against it, The Wilt: He shrinks your biggest fruit every 4 drops.
+- Works against it, Helix: She takes the biggest fruit near her, and bigger ones feed her more.
+- Works against it, The Grandmaster: Big drops give him big Black fruit.
+- Works against it, Hourglass Jar: A Pineapple or bigger cannot fit through the neck.
 - Works against it: Bite Size, Crop Rotation.
 
-### Fruit families
-
-Two fruit of the right family, or one Wildcard with Masquerade, which counts as all of them.
-
-- Gives: Masquerade, Citrus Grove, Lemon Terrace, Orange Blossom, Valencia Grove, Berry Patch, Strawberry Runners, Vineyard, Cherry Orchard, Crop Rotation, Scrumping, Hothouse, Gourd Vine, Pear Espalier.
-- Wants: Cider Press, Zest, Berry Picker, Berry Bowl, Cherry Pit, Medley, Fruit Salad, Citrus Squeeze, Family Tree.
-
-### Wildcards
-
-Fruit that merge with any size.
-
-- Gives: Joker Seed, Grafting Vine, Tarot Deck, Rainbow Lorikeet, Bloom Bomb.
-- Wants: Masquerade, Wild Card, Medley, Fruit Salad, Old Oak, Heavyweight.
-
-### Tool uses
-
-Faster charging, and items that pay each time a tool is used.
-
-- Gives: Battery, Dynamo, Jump Start, Spark Plug, Kindling, Citrus Squeeze, Spark Bush, Tremor, Juggler, Recycler, Whetstone, Toolsmith, Toolshed, Tool Belt, Shake, Swap, Rumble, Lingering.
-- Wants: Showman, Overdrive, Crowd Pleaser, Encore, Iron Pact, Tremor, Juggler.
-- Works against it: Stage Fright.
-
-### Tools held ready
-
-Keep tools charged and unused, and get paid for it.
-
-- Gives: Spark Plug, Battery, Dynamo, Jump Start, Swap.
-- Wants: Stage Fright, Iron Pact.
-- Works against it: Showman, Overdrive, Crowd Pleaser.
-
-### Combos
-
-Things that start a chain or keep it alive, and items that pay for it.
-
-- Gives: Metronome, Tambourine, Firefly Glade, Twin Stem, Siamese Squash, Triple Yolk, Compote, Blender, Whirl, Shake, Rumble, Quick Hands, Stopwatch, Hat Trick, Supernova, Moon Boots, Flock.
-- Wants: Crescendo, Chain Reaction, Knockout, Finisher, Drumroll, Domino, Hot Bed, Fruit Salad, Berry Bowl.
-
-### Lots of merges
-
-More merges in a jar, and items that count them.
-
-- Gives: Pea Shooter, Briar Patch, Gunpowder Tree, Fireworks, Blender, Twin Stem, Double Blossom, Quick Hands, Cornucopia, Watering Can, Big Basket, Bumper Crop.
-- Wants: Hot Streak, Rapid Fire, Echo, Sweet Spot, Tip Jar, Crumbs, Pip Collector, Rabbit's Foot, Momentum.
-
-### Gold fruit
-
-Where gold comes from, and items that pay for it.
-
-- Gives: Prospector, Golden Apple Tree, Gold Leaf, Golden Hour, Midas, Alchemy, Golden Rain, Geode, Kintsugi, Magpie, Golden Berry.
-- Wants: Hallmark, Gold Standard, Gold Scales, Pay Dirt, Gold Plating, Magpie, Alchemy.
-
-### Leaving fruit alone
-
-Fruit that gain by sitting still, and a big finish for them.
-
-- Gives: Ripening, Fertile Ground, Monstera, Late Harvest, Fruit Fly Trap, Anchor, Slow Cook, Big Basket, Watering Can.
-- Wants: Hoarder, Supernova, Blender, Compote, Ripening, Nursery.
-- Works against it: Clean Plate.
-
-### A tidy jar
-
-Ways to empty the jar, and items that want it empty.
-
-- Gives: Blender, Sieve, Pet Caterpillar, Mole, Hedgehog, Harvest, Spring Clean, Scrub, Clean Slate, Supernova, Hat Trick.
-- Wants: Clean Plate, Low Tide, Snowball, Overtime, Glass Blade.
-- Works against it: Hoarder, Ripening.
-
-### The bottom of the jar
-
-Fruit that sink, and items that pay down there.
-
-- Gives: Haunted Orchard, Will-o'-Wisp, Ghost Bat, Séance, Lead Weight, Sinkhole, Clean Plate.
-- Wants: Low Tide, Floor Show, Quokka, Mole, Fertile Ground, Centre Stage.
-
-### The walls
-
-Fruit kept or thrown against the walls.
-
-- Gives: Maple Tap, Flying Fox, Rubber Tree, Slingshot, Tilt, Moon Boots, Dandelion Clock.
-- Wants: Wallflower, Sweet Tooth, Climbing Ivy.
-- Works against it: Centre Stage.
-
-### Slingshot throws
-
-The Slingshot switched on, and what pays for good throws.
-
-- Gives: Slingshot, Lob, Curveball, Wind Sock, Lingering, Rubber Tree.
-- Wants: Trick Shot, Ricochet, Pinball, Wallflower, Bullseye.
-
-### Birds
-
-Pets that are birds, and items that act when a bird does.
-
-- Gives: Cockatoo, Rainbow Lorikeet, Peregrine Falcon, Currawong, Whipbird, Magpie, Bell Miner, Birdbath, Bottlebrush.
-- Wants: Flock, Swoop, Pack Leader, Birdbath.
-
-### Pet meals
-
-Pets that eat fruit, food for them, and items that count the meals.
-
-- Gives: Pet Caterpillar, Mole, Hedgehog, Treat Tree, Whistle, Bigger Bowls, Big Appetite.
-- Wants: Well Fed, Pet Bowl, Pet Treats, Doggy Bag, Truffle Hunt, Chrysalis, Ashes, Bonfire, Windfall.
-- Works against it: Busy Bee.
-
-### A bar full of pets
-
-Any pet, and items that make all of them better.
-
-- Gives: Pet Caterpillar, Mole, Hedgehog, Busy Bee, Magpie, Brushtail Possum, Ringtail Possum, Cockatoo, Rainbow Lorikeet, Peregrine Falcon, Currawong, Whipbird, Bell Miner, Ghost Bat, Flying Fox, Quokka.
-- Wants: Pack Leader, Pet Collar, Treat Tree, Gum Tree, Boarding School.
-
-### Pollen
-
-Pollinated fruit score ×3.
-
-- Gives: Busy Bee, Beehive, Bottlebrush.
-- Wants: Pollen Count, Cross-Pollination.
-
-### Rocks
-
-Rocks in the jar, and ways to use them or get rid of them.
-
-- Gives: Rock Garden, Heart of Stone.
-- Wants: Gargoyle, Pebble Polish, Geode, Heart of Stone, Shatter, High Wire.
-- Works against it: Big Scoop.
-
-### Frost and mould
-
-Two troubles that pay with the right charm.
-
-- Gives: Frost Pocket, Four Seasons, Mushroom Ring.
-- Wants: Ice Sculptor, Blue Cheese.
-- Works against it: Pesticide.
-
-### Fruit variants
-
-Special fruit from the Orchard, and charms that change what they do.
-
-- Gives: Haunted Orchard, Will-o'-Wisp, Balloon Vine, Dandelion Field, Sugar Glass Pear, Glasshouse Graft, Monstera, Late Harvest, Fruit Fly Trap, Chameleon Plum, Kaleidoscope Rose, Bramble Hedge, Holly Bush, Seedpod Tree, Sunflower Row, Twin Stem, Siamese Squash, Mutagen.
-- Wants: Specimen Board, Hybrid Vigour, Chimera, The Splice, Séance, Mimic, Party Popper, Kintsugi, Compote, Briar Patch, Pea Shooter, Triple Yolk.
-
-### Seeds
-
-Seed levels, and charms that count them.
-
-- Gives: Seed Packet, Gardener, Rootstock, Cross-Pollination, Seed Bank, Late Bloomer, Seed Bag, Potting Shed.
-- Wants: Abacus, Harvest Moon, Sprout, Volunteer Seedlings, Polyculture, Family Tree.
-
-### "1 in" chances
-
-Chances, and items that change what a hit or a miss is worth.
-
-- Gives: Horseshoe, Lucky Clover, Snake Eyes, Double or Nothing, Scratch Card, Money Tree.
-- Wants: Rabbit's Foot, Horseshoe, Alchemy, Golden Berry, Chain Blast.
-
-### Coins you keep
-
-Income, and charms that grow with it.
-
-- Gives: Piggy Bank, Savings Account, Vault, Ledger, Packed Lunch, Cash Out, Money Tree, Tropical Punch, Tip Jar, Scratch Card, Golden Touch, Overtime, Signing Bonus, Truffle Hunt, Gold Scales.
-- Wants: Fat Wallet, Compound Interest.
+**Birds** (Pets): Ten pets are birds, and some charms act when any of them does.
+- Rule: Birds: Magpie, Cockatoo, Rainbow Lorikeet, Peregrine Falcon, Currawong, Whipbird, Bell Miner, and their fusions.
+- Makes it: Circus, Bird of Prey, Mockingbird, Birdseed, Change Ringing, Treasure Hunter, Dawn Chorus, Cockatoo, Rainbow Lorikeet, Peregrine Falcon, Currawong, Whipbird, Magpie, Bell Miner, Bottlebrush.
+- Uses it, The Blackout: Falcon, Lorikeets and Flock work in the dark without your help.
+- Uses it: Dawn Chorus, Dive Bomb, Birdbath, Flock, Swoop, Pack Leader.
+
+**Bonuses The Auditor cannot touch** (How scoring works): These multiply the score after Mult, so his cut never reaches them.
+- Rule: He cuts the Mult from your charms, then the rest is multiplied on top.
+- Makes it, Mimicry: Your next merge scores twice.
+- Makes it, Best Mates: Every 5th merge in its patch scores twice.
+- Makes it, Meteor: A High Shot merge scores twice.
+- Makes it: Midas, Golden Hand, Prospector, Golden Rain, Busy Bee, Beehive, Ladybird, Double Down, Cyclone, Limelight, Supernova, Paring Knife, Hibachi, Chameleon Plum, Kaleidoscope Rose, Echo, Double Take, Cracked Mirror, Currawong, Momentum.
+- Uses it, The Auditor: He halves Mult above ×6 but cannot touch any of these.
+
+**Boom fruit** (Fruit you can get): Goes off 1.3 seconds after landing and destroys up to 3 fruit around it.
+- Rule: It does not use up a drop, and it never merges.
+- Rule: With Fireworks, the Gunpowder Tree, Volcano or Cluster Bomb, each fruit it destroys counts as a merge.
+- Makes it: Volcano, Powder Keg, Fireworks, Gunpowder Tree, Cherry Bomb.
+- Uses it, Compost: Each fruit it destroys is +0.05 Mult.
+- Uses it, Bonfire: Each blast lights the next 3 merges.
+- Uses it, The Sky Whale: A blast pops Clouds without costing you a merge.
+- Uses it, The Weaver: A blast in reach cuts her silk.
+- Uses it, Helix: A blast near a root makes it let go, and she loses 2%.
+- Uses it, The Grandmaster: A blast clears Black fruit off the board.
+- Uses it, The Twins: A blast clears Evil Cherries.
+- Uses it: Cluster Bomb, Citrus Blast, Big Bang, Powder Keg, Singularity, Shrapnel, Short Fuse, Chain Blast, Zest Bomb, Bloom Bomb, Ashes, Demolition.
+- Works against it, The Portrait: She never paints one, but it can blow up your clean pairs.
+
+**Chameleons** (Fruit you can get): Its merge scores as if it made the biggest fruit in the jar.
+- Rule: ×1.5 when green, ×2 yellow (pile above half the jar), ×3 red (above three quarters).
+- Rule: The fruit it makes is a Chameleon too, so one can pay again and again.
+- Rule: The disguise changes the points only. Charms still see the real size.
+- Makes it: Chameleon Plum, Kaleidoscope Rose, Lizard Thicket, Spectral Orchard, Mutagen.
+- Uses it, Mimic: It copies the biggest fruit it touches and merges with it.
+- Uses it, High Wire: Both want a tall pile.
+- Uses it, The Melon Queen: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon, 66 points before Mult.
+- Uses it, Gargoyle: Rocks count towards the height that turns it red.
+- Uses it, The Auditor: The colour bonus is not Mult, so he cannot cut it.
+- Works against it, Clean Plate: A low pile keeps it green.
+- Works against it, Helix: She gains 2% extra when she grabs one.
+
+**Coins you keep** (Money and the shop): What a jar pays, and charms that grow with your coins.
+- Rule: A jar pays 5, 6 and 8 coins. A mini boss pays 2 more.
+- Rule: Interest: 1 coin for every 5 you hold, up to 4 a jar. Savings Account makes it 8, Golden Goose 10, Vault adds 2.
+- Rule: Fat Wallet stops growing at 40 coins.
+- Rule: Compound Interest and Gold Standard count coins you have earned, so spending them costs nothing.
+- Makes it, Double Up: Doubles your coins, up to 20 more.
+- Makes it, Market Jar: The shop is cheaper to reroll, but unused drops pay nothing.
+- Makes it, The Gambler: 777 pays 3 coins.
+- Makes it: Golden Goose, The Mint, Gold Digger, Slot Machine, Hedge Fund, Short Day, High Bar, Rush Job, Worms contract, Piggy Bank, Savings Account, Vault, Ledger, Packed Lunch, Cash Out, Money Tree, Tropical Punch, Tip Jar, Scratch Card, Golden Touch, Overtime, Signing Bonus, Truffle Hunt, Gold Scales.
+- Uses it, The Scalper: He charges 1 more for every 15 coins you hold, up to 3.
+- Uses it: Hedge Fund, Golden Hand, Fat Wallet, Compound Interest.
+- Works against it, The Taxman: Takes a coin every 4 drops, then every 2.
+- Works against it, The Miser: His goblins steal a coin every 6 drops, then every 4.
+- Works against it, Ripeness 2: Every jar pays 1 coin less.
+- Works against it, Hardcore Jar: You earn half, and prices are double.
 - Works against it: Big Spender.
 
-### Coins you spend
+**Combos** (How scoring works): Merges less than 1 second apart, each one keeping the combo alive.
+- Rule: Metronome holds it for 2.5 seconds, Tambourine adds 0.5, the Relay Jar starts at 2, a Stopwatch Lap holds it for 1.5.
+- Rule: Merges a tool or a pet makes count towards it, the same as yours.
+- Rule: The combo clock runs on real time, so slower falls and full jars cost you.
+- Makes it, Relay Jar: Combos last 2 seconds.
+- Makes it, Tight Chain: 1.5 seconds between merges, in a Lap or not.
+- Makes it, Relay: One gap of up to 2 seconds is forgiven in each combo.
+- Makes it, Fastest Bird: One dive becomes two merges.
+- Makes it, Joeys: Up to 3 carries in a row.
+- Makes it: Cyclone, Wildfire, Orchestra, Supercell, Metronome, Tambourine, Firefly Glade, Twin Stem, Siamese Squash, Triple Yolk, Compote, Blender, Whirl, Shake, Rumble, Quick Hands, Stopwatch, Hat Trick, Supernova, Moon Boots, Flock.
+- Uses it, Relay Jar: Merges outside a combo score half.
+- Uses it, Fever: A combo of 6 in a Lap makes everything ×2.
+- Uses it: Wildfire, Grand Finale, Avalanche, Carnival, Orchestra, Supercell, Wheel of Fortune, Crescendo, Chain Reaction, Knockout, Finisher, Drumroll, Domino, Hot Bed, Fruit Salad, Berry Bowl.
+- Works against it, The Lodestone: A Slam stops all your landed fruit from merging.
+- Works against it, The Maestro: He sets your pace, not you.
+- Works against it, Mooleywonk: Drop fast and he takes more fruit.
 
-Cheaper shopping, and charms that want you to buy and sell.
+**Contracts** (The run): A handicap you can sign for one jar, for pay.
+- Rule: From depth 2, every jar without a boss offers one. Signing is always up to you.
+- Rule: Coins, a seed level or a crate if you clear the jar.
+- Rule: Many of them hand you something a build wants: rocks, Sticky fruit, mould, Cherries, ice.
+- Makes it: Short Day, High Bar, Hands Off, Blindfold, Looking Glass, Rush Job, Thin Ice, Low Ceiling, Sticky Fingers, Big Game, Rubble, Blight contract, Overgrowth contract, Worms contract, Frost contract, Bramble contract.
+- Uses it, Signing Bonus: 2 more coins for each one you clear.
 
-- Gives: Trade-In, Coupon, Sale Rack, Loaded Dice, Haggler, Loose Change, Unfair Scalper, Seed Packet.
-- Wants: Big Spender, Gobbler, Blue Ribbon, Full House, Orchardist.
-- Works against it: Fat Wallet, Compound Interest.
+**Crates** (Money and the shop): Pick 1 of 3 things, free. Bosses drop the best ones.
+- Rule: The shop sells a Charm Crate (6), a Tool Crate (5) or a Seed Crate (4).
+- Rule: A boss drops a gold crate, and every 4th depth a melon crate. A mini boss drops a wooden one.
+- Rule: A fusion you have both halves for takes the first place, except in most wooden crates.
+- Rule: A Legendary: 4 in 100 bought Charm Crates, 5 in 100 melon crates.
+- Rule: You can leave a crate for a few coins.
+- Makes it, Crate Jar: Every jar you clear drops a wooden crate.
+- Makes it: Wooden crate, Gold crate, Melon crate, Wooden crate, Big Game, Rubble.
+- Uses it, Crowbar: 1 more choice in every crate.
+- Uses it, Double Dip: Take 2 things from one crate.
+- Uses it, Bigger Haul: 2 more choices in the next boss crate.
+- Uses it, Yin: The first pick is a fusion half you are missing, 1 time in 2.
+- Uses it, Tang: The first pick is a fusion half you are missing, 1 time in 2.
+- Uses it, Picker's Choice: Choose which crate the shop sells.
+- Uses it, Early Restock: All 3 shop crates at once, 20% off.
+- Uses it, Crate Key: The shop's crate costs 2 less.
+- Uses it, Graft Jar: Wooden crates offer ready fusions too.
 
-### Skipped jars
+**Curses** (The run): Every boss jar brings one curse on your drops and one on your Orchard.
+- Rule: Drop curses run from the start: Blight, Overgrowth, Worms, Frost or Bramble.
+- Rule: Orchard curses start with phase 2: Uproot, Pest or Sour Graft.
+- Rule: Each one can feed a build: rocks from Blight, Cherries from Overgrowth, ×2 merges from Worms and Frost.
+- Rule: Cursed charms are different: a strong charm with a weak boss rule attached.
+- Makes it: Blight, Overgrowth, Worms, Frost, Bramble, Uproot, Pest, Sour Graft.
+- Uses it, Gargoyle: Blight and Sour Graft send you rocks.
+- Uses it, Nursery: Overgrowth sends you Cherries.
+- Uses it, Blue Cheese: Worms sends you mouldy pairs.
+- Uses it, Ice Sculptor: Frost sends you frozen fruit.
+- Keeps you safe, Hardy: Stops the Orchard curses.
+- Keeps you safe, Pesticide: Stops Worms.
+- Keeps you safe, White Flag: No curses at all.
 
-Skipping on purpose.
+**Destroyed fruit** (How scoring works): Fruit taken out of the jar without merging.
+- Rule: Counts: Boom blasts, pet meals, Thorny pops, Sieve, Harvest, Fine Mesh, Smoothie, Safety Net, Phoenix, crumbled fruit, broken rocks.
+- Rule: Does not count: fruit Mooleywonk takes, fruit the toxin dissolves, and Cherries that vanish when Cold Snap's ice thaws.
+- Rule: Petrified fruit count when they crumble at the start of the next jar.
+- Makes it, The Glutton: Every fruit he eats counts as destroyed.
+- Makes it, The Sky Whale: Every Cloud that bursts counts as destroyed.
+- Makes it, Helix: What she swallows in phase 2 counts as destroyed.
+- Makes it, Quarry Jar: Rocks broken by a merge count as destroyed.
+- Makes it, Spiky Ball: Each meal pops a second fruit.
+- Makes it, Pincushion: It pops every small fruit it rolls over.
+- Makes it, Top Dog: Throws the smallest fruit out after every carry.
+- Makes it, Pinch: Takes the smallest fruit every visit.
+- Makes it, Mole King: Digs out the highest fruit to save the jar.
+- Makes it: Smoothie, Fine Mesh, Cider Mill, Snack Pack, Volcano, Petrify, Bramble Hedge, Holly Bush, Termite Mound, Fireworks, Gunpowder Tree, Cherry Bomb, Pet Caterpillar, Mole, Hedgehog, Whistle, Sieve, Harvest, Scrub, Safety Net, Phoenix, Spring Clean.
+- Uses it: Volcano, Powder Keg, Ashes, Bonfire, Demolition, Compost, Compost Bin, Windfall, Briar Patch.
+- Works against it, Mooleywonk: Fruit he takes do not count.
+- Works against it: Bloom Bomb.
 
-- Gives: Back Road, Skip Voucher, Hall Pass.
-- Wants: Truant's Note.
+**Double Yolks** (Fruit you can get): After it merges, the new fruit pulls in one of its size and merges again.
+- Makes it: Twin Stem, Siamese Squash, Old Henhouse, Mutagen.
+- Uses it, Triple Yolk: It keeps pulling until none are left.
+- Uses it, Crescendo: The second merge is already ×2.
+- Uses it, Helix: Double-edged: she drinks twice as much from one.
+- Uses it, Anchor: The fruit it wants stays where you left it.
+- Uses it: Domino.
+
+**Double variants** (Fruit you can get): Two fruit variants in one: Wraithglass, Puffball, Rotten Egg and Bramble Lizard.
+- Rule: Wraithglass: Ghost, then Glass. Puffball: Balloon, then Seedpod.
+- Rule: Rotten Egg: Overripe, then Double Yolk. Bramble Lizard: Thorny, then Chameleon.
+- Makes it: Haunted Glasshouse, Puffball Vine, Old Henhouse, Lizard Thicket, The Splice, Spectral Orchard.
+- Uses it, Spectral Orchard: Merges with one get ×2.
+- Uses it, Specimen Board: More kinds of variant in one jar.
+- Uses it, Chimera: Its merges can make them too.
+- Works against it, The Slick: No special fruit drop at all.
+
+**Drops** (Playing the jar): You get 24 a jar. Running out before the target ends the run.
+- Rule: 170 of 178 real runs ended this way, so spare drops are worth a lot.
+- Rule: Every 4 drops left over pay a coin, up to 3 coins. Overtime makes it 5.
+- Rule: Free drops (Free Sample, Doubles, Passerby, Double Blossom) and Boom fruit do not use one up.
+- Rule: The least you can ever get is 8.
+- Makes it, Seesaw Jar: +3 drops.
+- Makes it, Hourglass Jar: +3 drops.
+- Makes it, The Reaper: Merges give drops back.
+- Makes it, Feast: Its form Seconds gives drops back for meals.
+- Makes it, Rewind: Gives one drop back each jar.
+- Makes it, Sabotage: The Gift is 3 extra drops.
+- Makes it: Avalanche, Marathon, Cornucopia, Domino, Free Sample, Passerby, Double Blossom, Doubles, Twin, Big Basket, Watering Can.
+- Uses it, The Reaper: You have half the drops, so your first 6 and last 5 are most of the jar.
+- Uses it: Marathon, Dawn Chorus, Time Machine, Early Bird, Photo Finish, Golden Hour, Snowball, Overtime.
+- Works against it, The Hourglass: 6 fewer, then 2 more.
+- Works against it, Short Day: 6 fewer, for 4 coins.
+- Works against it, Ripeness 5: 2 fewer in every jar.
+- Works against it, The Gambler: Bust takes 2 drops.
+- Works against it, Double Down: Costs 2 drops.
+
+**Editions** (Money and the shop): Any charm, Orchard item or tool can come with a bonus on top.
+- Rule: Candied: +10 points on every merge. 2 in 100 offers, 2 coins more.
+- Rule: Juiced: +1.5 Mult. 8 in 1,000 offers, 3 coins more.
+- Rule: Ambrosia: ×1.5 Mult. 3 in 1,000 offers, 5 coins more.
+- Rule: It works even on an item that never scores by itself, like an Orchard item.
+- Rule: A fusion keeps the better edition of its parts, so a cheap Juiced half is worth buying.
+- Makes it, Mint Condition: Twice as often.
+- Makes it, Juice Box: 2 Juiced charms in the next shop.
+- Makes it, Ambrosia Ticket: An Ambrosia charm in the next shop.
+- Uses it, The Scalper: What he sells back keeps its edition.
+- Uses it, Blender Jar: Candied points help more there.
+
+**Freezing** (Trouble that can pay): A frozen fruit cannot move or merge until it thaws.
+- Rule: Frost, Frost Pocket and Four Seasons only hold the fruit for 3 seconds.
+- Rule: Cold Snap's ice also shrinks it a size when it thaws, and a Cherry vanishes. That does not count as destroyed.
+- Rule: A frozen fruit cannot be eaten by The Glutton or grabbed by Helix.
+- Makes it, Frost: Every 4th drop freezes where it lands.
+- Makes it, Frost contract: Frost for one jar, for 3 coins.
+- Makes it, Cold Snap: Every 4th fruit freezes up to 4 around it.
+- Makes it: Frost Pocket, Four Seasons.
+- Uses it, Ice Sculptor: ×2 on its next merge.
+- Uses it, Fondue: Frozen fruit can merge, at ×2.
+- Uses it, The Lodestone: His magnet tricks leave frozen fruit alone.
+- Uses it, Helix: A fruit that freezes beside a held one makes that root skip a drink.
+- Uses it, The Glutton: He cannot eat a frozen fruit.
+- Uses it, Aphid Patrol: She thaws them.
+- Works against it, Bullseye: A fruit that freezes as it lands cannot merge on impact.
+- Works against it, Chain Reaction: 3 seconds is longer than a combo lasts.
+
+**Fruit variants** (Fruit you can get): Eight special fruit your Orchard can make, and the charms that change them.
+- Rule: Ghost, Balloon, Glass, Overripe, Chameleon, Thorny, Seedpod and Double Yolk.
+- Rule: Two sources of the same variant add up. No variant can be more than 30% of your drops, unless you hold Hybrid Vigour.
+- Rule: Horseshoe makes them twice as likely, because each is a "1 in" chance.
+- Rule: They still drop under The Swarm and The Gambler, who only pick the size.
+- Rule: None of them drop under The Slick, who makes every fruit Slippery.
+- Makes it, Terrarium Jar: Every variant item is twice as likely, up to 95% of your drops.
+- Makes it: Haunted Glasshouse, Puffball Vine, Old Henhouse, Lizard Thicket, Spectral Orchard, Haunted Orchard, Will-o'-Wisp, Balloon Vine, Dandelion Field, Sugar Glass Pear, Glasshouse Graft, Monstera, Late Harvest, Fruit Fly Trap, Chameleon Plum, Kaleidoscope Rose, Bramble Hedge, Holly Bush, Seedpod Tree, Sunflower Row, Twin Stem, Siamese Squash, Mutagen.
+- Uses it, The Swarm: He picks the size, but your variants still drop.
+- Uses it, The Gambler: The reels pick the size, but your variants still drop.
+- Uses it, The Grandmaster: In phase 2 he only turns plain fruit Black.
+- Uses it, Helix: Every kind does something different when she grabs it.
+- Uses it: Spectral Orchard, Specimen Board, Hybrid Vigour, Chimera, The Splice, Séance, Mimic, Party Popper, Kintsugi, Compote, Briar Patch, Pea Shooter, Triple Yolk.
+- Works against it, The Slick: Every fruit is Slippery, so no variant drops.
+- Works against it, The Negative: It copies the size only. Its fruit are plain.
+- Works against it, Sour Graft: Every variant item sends rocks instead.
+- Works against it, Uproot: All variant items are switched off.
+
+**Fusions** (Money and the shop): Two items you hold become one, and free a slot.
+- Rule: A crate offers it when you hold every part. Superglue does it at any time.
+- Rule: A fusion keeps what its parts have grown. It keeps the better edition too.
+- Rule: Five fusions have two forms, and you pick one when you make it.
+- Rule: Holding one half makes the other turn up more often.
+- Rule: A Fusion II is made from two Fusion Is, and does everything both did.
+- Rule: Once fused, the parts are not offered again unless another fusion needs one.
+- Makes it: Superglue, Yin, Tang, Bigger Haul, Graft Jar.
+- Uses it, Grafter: +2 Mult for every fusion you hold.
+- Uses it, Rootstock: Making one gives +2 levels to a random seed.
+- Uses it, Graft Jar: Your first charm fusion takes no slot.
+- Works against it, Blue Ribbon: It counts charms, and a fusion turns 2 into 1.
+- Works against it, Full House: A fusion opens a slot, which turns it off until you fill it.
+
+**Ghosts** (Fruit you can get): Sinks through everything that is not its size, then turns solid.
+- Rule: It finds its own size, or stops on the floor.
+- Rule: While it sinks it cannot be wrapped, grabbed or marked by a boss.
+- Rule: A Wraithglass is a Ghost that turns to Glass when it goes solid.
+- Makes it, Colony: 2 Ghosts every visit.
+- Makes it, Full Moon: Every 4th visit, every fruit is a Ghost until the next one.
+- Makes it, Afterlife: A Ghost merge makes another Ghost.
+- Makes it: Haunted Orchard, Will-o'-Wisp, Ghost Bat, Haunted Glasshouse, Spectral Orchard, Mutagen.
+- Uses it, Séance: Every Ghost comes back up and merges two sizes up.
+- Uses it, Ghost Bat: Ghost merges get ×1.75.
+- Uses it, Poltergeist: Ghost merges get ×2.25.
+- Uses it, Echolocation: Ghosts drift towards their twin as they fall.
+- Uses it, Low Tide: They sink to the bottom third, where merges are ×2.
+- Uses it, Floor Show: They sink to the floor.
+- Uses it, The Weaver: Ghosts pass through her silk.
+- Uses it, The Reaper: He never marks a Ghost.
+- Uses it, The Blackout: A Ghost finds its twin without you seeing it. The Ghost Bat comes a drop sooner here too.
+- Works against it, The Rot: They end up on the floor, where fruit go mouldy.
+- Works against it, Spawn: Once solid, they are down in his toxin.
+
+**Glass** (Fruit you can get): Drop a bigger fruit on it and it breaks into two, a size smaller.
+- Rule: A Glass Cherry just breaks, which counts as destroyed.
+- Rule: Glass is not made of rock: rock items do nothing with it.
+- Makes it: Glasshouse Graft, Sugar Glass Pear, Haunted Glasshouse, Spectral Orchard, Mutagen.
+- Uses it, Kintsugi: The halves turn gold and join back up, which counts as a merge.
+- Uses it, Pip Collector: Two smaller halves mean more small merges.
+- Uses it, Small Fry: The halves are smaller, and small merges are ×2.
+- Uses it, Helix: Glass breaks in her grip, so she cannot hold it.
+- Uses it, Rich Soil: Bigger drops break more Glass.
+
+**Glowing fruit** (Fruit you can get): A merge with one always counts as part of a combo, however long it has been.
+- Rule: The Blackout: glowing fruit stay lit in the dark, with a faint light around them. It is the only fruit you can still see there.
+- Makes it: Firefly Glade.
+- Uses it, Chain Reaction: You never have to hurry to keep a combo.
+- Uses it, Crescendo: The combo ×2 without the rush.
+- Uses it, Ghost Bat: Glow merges get ×1.75, the same as Ghosts.
+- Uses it, Poltergeist: Glow merges get ×2.25.
+- Uses it, The Blackout: They stay lit, so you can see where to drop.
+- Uses it, Lights Out: The dark pays ×3, and glowing fruit show you where to merge.
+- Uses it, The Clock: You can keep a combo without beating his timer.
+- Uses it, Relay Jar: A merge outside a combo scores half there. A Glow merge never is.
+- Works against it, The Slick: Every fruit is Slippery there, so none of yours glow.
+
+**Gold fruit** (Fruit you can get): Merges for ×2 and pays 2 coins.
+- Rule: A merge of a gold fruit with a plain one counts as gold.
+- Rule: The ×2 comes after Mult, so The Auditor cannot cut it.
+- Rule: Golden Hand, Golden Rain and the Golden Apple Tree make a better gold: ×3 and 4 coins.
+- Rule: The Bleak Night cannot take a gold fruit's face, and turning a faceless fruit gold gives its face back.
+- Rule: Helix gains 2% more when she grabs a gold fruit.
+- Makes it, The Gambler: Cherries make your next fruit gold, and 777 drops in 2 gold fruit.
+- Makes it, Gold Vein: Every 3rd meal in a jar turns the nearest fruit gold.
+- Makes it, Strike Gold: Every 2nd meal leaves a gold fruit behind.
+- Makes it, Seven Spot: Every 7th hop turns the fruit gold.
+- Makes it, Crown Jewels: 2 gold fruit a visit.
+- Makes it, Master Thief: Every 3rd visit swaps your Next fruit for a gold one, a size bigger.
+- Makes it: Treasure Hunter, Golden Age, Philosopher's Stone, Golden Hand, Fort Knox, Gold Digger, Crystal Cave, Stonehenge, Prospector, Golden Apple Tree, Gold Leaf, Golden Hour, Midas, Alchemy, Golden Rain, Geode, Kintsugi, Magpie, Golden Berry.
+- Uses it, Treasure Hunter: +0.5 Mult for each gold fruit in the jar.
+- Uses it, One for Joy: Gold merges get ×2, or ×3 when both fruit are gold.
+- Uses it, Fort Knox: Coins paid by gold become Mult, and gold never counts as over the line.
+- Uses it, Bleak Night: Gold fruit keep their faces.
+- Uses it, The Auditor: The gold ×2 is not Mult, so he cannot cut it.
+- Uses it: Hallmark, Gold Standard, Gold Scales, Pay Dirt, Gold Plating, Magpie, Alchemy.
+- Works against it, Helix: She gains 2% extra from each gold fruit she grabs.
+- Works against it, Worms contract: A drop that arrives mouldy loses its gold.
+- Works against it, Petrify: Turning a gold fruit to stone takes the gold off.
+
+**Growing all run** (The run): Charms that gain a little every jar or boss, so earlier is better.
+- Rule: A run is 8 depths of 3 jars: two normal, then a boss. That is 24 jars.
+- Rule: The first jar's target at each depth: 100, 260, 600, 1,300, 2,700, 5,500, 10,000 and 18,000. The second jar asks 30% more, the boss 60% more.
+- Rule: A charm that grows each jar and comes at depth 1 grows about 23 times.
+- Makes it: Spare Jar, Thick Skin, Hardy, Rootstock, Fertiliser, Hot Sauce.
+- Uses it, Big Colony: Every ring adds Mult for the rest of the run.
+- Uses it: Keepsake, Old Oak, Pip Collector, Compost, Tiki Bar, Compound Interest, Gold Standard, Truant's Note, Phoenix, Volcano, Vintage, Heirloom, White Flag, Grafter, Momentum, Snowball, Juicer, Honey Pot.
+- Works against it: Skip Voucher.
+
+**Heavy and bouncy fruit** (Fruit you can get): Heavy fruit sink and push others aside. Bouncy ones spring 4 times.
+- Rule: Heavy is 8 times the weight. It lasts until the fruit merges or the jar ends.
+- Rule: Helix, the toxin and the toads leave both kinds alone.
+- Makes it, Playground: Cherries and Strawberries bounce.
+- Makes it, Ballast: Not Heavy, but Apples and bigger fall faster and hit harder.
+- Makes it: Lead Weight, Sinkhole, Rubber Tree.
+- Uses it, Low Tide: It sinks into the bottom third.
+- Uses it, The Weaver: It counts 8 times on her silk, so the strand snaps.
+- Uses it, The Storm: It sinks in his water while everything else floats.
+- Uses it, Helix: She never takes a Heavy or bouncy fruit, and Lead Weight tears one out.
+- Uses it, Spawn: The toxin does not touch them.
+- Uses it, Pinball: Bouncy fruit collect wall bounces.
+- Works against it, Bleak Night: Nothing rolls or bounces there.
+
+**How bosses work** (The run): Jar 3 of every depth. The rule steps up at half the target.
+- Rule: 7 normal bosses, then a final one at depth 8. Depth 4 has a mini boss on jar 2.
+- Rule: A mini boss never reaches phase 2, and pays 2 more coins and a wooden crate.
+- Rule: Each boss jar also brings two curses: one on your drops at once, one on your Orchard in phase 2.
+- Rule: You meet a boss less often if you met it in your last 3 runs.
+- Rule: The Swarm, The Auditor, Bleak Night, The Leech, The Masks and The Maestro have lower targets.
+- Rule: A counter stuns a boss for 5 drops: its rule stops and what it put in the jar goes.
+- Makes it, White Flag: No phase 2, no curses, and targets 10% lower.
+- Makes it, Thick Skin: Phase 2 starts at 60% of the target instead of 50%.
+- Makes it, Bribe: Swaps the next boss for another.
+- Makes it, Detour: Draws this depth's boss again, with new curses.
+- Makes it: Salt, Rust, Bug Spray, Secateurs, Torch, Turpentine, Bath Plug, Earplugs, Receipt.
+- Uses it, Apex: Dive merges get ×4 on boss jars.
+- Uses it: Gardener, Greenhouse.
+- Works against it, Ripeness 6: A mini boss on every depth from 5.
+- Works against it, Ripeness 8: Bosses start in phase 2.
+
+**Leaving fruit alone** (The jar): Fruit that gain by sitting still, and a big finish for them.
+- Makes it: Ripening, Fertile Ground, Monstera, Late Harvest, Fruit Fly Trap, Anchor, Slow Cook, Big Basket, Watering Can.
+- Uses it: Singularity, Hoarder, Supernova, Blender, Compote, Ripening, Nursery.
+- Works against it, The Glutton: He eats them first.
+- Works against it, The Clock: Your fruit drops by itself after 3 seconds.
+- Works against it, The Leech: Your score drains while you wait.
+- Works against it, The Wilt: The biggest fruit shrinks every 4 drops.
+- Works against it, The Rot: Waiting on the floor means mould.
+- Works against it: Clean Plate.
+
+**Lots of merges** (How scoring works): Charms that count merges, and ways to get more of them in a jar.
+- Rule: A combo, a Boom blast and a Double Yolk all add merges without using drops.
+- Makes it, Seesaw Jar: 3 more drops in every jar.
+- Makes it, Hourglass Jar: 3 more drops in every jar.
+- Makes it: Pea Shooter, Briar Patch, Gunpowder Tree, Fireworks, Blender, Twin Stem, Double Blossom, Quick Hands, Cornucopia, Watering Can, Big Basket, Bumper Crop.
+- Uses it, Spawn: Every merge beside a toad stuns it.
+- Uses it: Wildfire, Picnic, Slot Machine, Hedge Fund, Hot Streak, Rapid Fire, Echo, Sweet Spot, Tip Jar, Crumbs, Pip Collector, Rabbit's Foot, Momentum.
+- Works against it, The Hourglass: 6 fewer drops.
+- Works against it, The Reaper: Half the drops.
+- Works against it, Short Day: 6 fewer drops.
+
+**Magnets** (Fruit you can get): Pulls in fruit of its own size.
+- Makes it, Hot Bed: Your Next fruit is a Magnet when a combo reaches 3.
+- Makes it: Lodestone, Lodestar, Sharpshooter.
+- Uses it, Chain Reaction: Several of a size arrive together.
+- Uses it, Hat Trick: It brings the third fruit close.
+- Uses it, The Blackout: It finds its matches in the dark for you.
+- Uses it, The Mirror: It forgives a flipped aim.
+- Uses it, Helix: Tears a fruit of its size out of her roots.
+
+**Mould** (Trouble that can pay): A mouldy fruit cannot merge.
+- Rule: A fruit that arrives mouldy loses its gold.
+- Rule: Thawing cures it. So does a ladybird with Aphid Patrol.
+- Rule: Pesticide stops every kind of mould, the helpful kinds too.
+- Makes it, Worms: Every 12th drop arrives mouldy.
+- Makes it, Worms contract: Worms for one jar, for 4 coins.
+- Makes it, The Rot: Fruit of size 6 or smaller go mouldy on the floor.
+- Makes it, Sour Graft: Beehive, Golden Hour and Prospector send mouldy fruit when they work backwards.
+- Makes it: Mushroom Ring.
+- Uses it, Fondue: Mouldy fruit merge with any fruit of their size, at ×2.
+- Uses it, Blue Cheese: Two mouldy fruit merge, at ×2.
+- Uses it, Helix: She loses 2% when she grabs a mouldy fruit.
+- Uses it, The Reaper: He never marks one.
+- Uses it, Aphid Patrol: She goes to mouldy fruit first and cleans them.
+- Works against it, Chain Reaction: A mouldy fruit breaks up your pairs.
+- Works against it, Pesticide: Nothing goes mouldy, so nothing pays either.
+
+**Overripe** (Fruit you can get): Grows a size by itself if it has not merged 4 drops after landing.
+- Rule: Late Harvest grows them up to a Pear, Monstera up to a Pineapple.
+- Rule: Growing is not a merge, so it scores nothing without Compote. It does count for Anansi.
+- Rule: A Rotten Egg grows the same way, then becomes a Double Yolk.
+- Makes it: Monstera, Late Harvest, Fruit Fly Trap, Old Henhouse, Mutagen.
+- Uses it, Compote: The growth scores as a merge and keeps your combo alive.
+- Uses it, Anansi: Growing to the size he wants counts as making it.
+- Uses it, Slow Cook: Waiting lets them grow, and each second adds Mult.
+- Uses it, Skyline: They grow into the big sizes by themselves.
+- Works against it, The Reaper: You have half the drops, so half the time to grow.
+
+**Pet meals** (Pets): Pets that eat fruit, food for them, and charms that count the meals.
+- Rule: Caterpillar: any fruit up to size 3. Mole: up to size 4, on the floor. Hedgehog: the highest fruit up to size 6.
+- Rule: Every meal counts as a destroyed fruit.
+- Rule: The Glutton's meals are his. They feed your destroyed-fruit charms but not your pets' meal counts.
+- Makes it, Favourite Food: Pick the size it goes for.
+- Makes it, Apple Carrier: Goes for Apples first, and they score double.
+- Makes it: Feeding Frenzy, Menagerie, Pet Caterpillar, Mole, Hedgehog, Treat Tree, Whistle, Bigger Bowls, Big Appetite.
+- Uses it, The Swarm: Everything he sends is small enough to eat.
+- Uses it, The Rot: They eat fruit off the floor before it goes mouldy.
+- Uses it, Sower: Every 3rd meal gives a seed level.
+- Uses it: Feast, Menagerie, Nectar, Gold Digger, Butterfly Garden, Well Fed, Pet Bowl, Pet Treats, Doggy Bag, Truffle Hunt, Chrysalis, Ashes, Bonfire, Windfall.
+- Works against it, The Glutton: He wants the same small fruit.
+- Works against it: Busy Bee.
+
+**Pets** (Pets): Charms that visit the jar every few drops, level up and learn skills.
+- Rule: A pet gains 1 XP for each jar cleared and 1 for every 5 times it acts. Treats give 1 more.
+- Rule: Levels come at 3, 8, 16 and 28 XP. Each level is a skill point, and most trees have 9 skills in 3 branches.
+- Rule: From level 3 a pet without a tree comes a drop sooner. Its level 5 is ×1.25 Mult.
+- Rule: A fusion keeps the pet's level.
+- Rule: Pets keep working when The Padlock locks your tools and when The Swarm picks your fruit.
+- Makes it, Kennel Jar: You start with a level 3 pet, and pets level twice as fast.
+- Makes it: Treasure Hunter, Menagerie, Feeding Frenzy, Circus, Bird of Prey, Mockingbird, Rottnest, Birdseed, Change Ringing, Butterfly Garden, Nectar, Dawn Chorus, Sanctuary, Bush Garden, Pet Caterpillar, Mole, Hedgehog, Busy Bee, Magpie, Brushtail Possum, Ringtail Possum, Cockatoo, Rainbow Lorikeet, Peregrine Falcon, Currawong, Whipbird, Bell Miner, Ghost Bat, Flying Fox, Quokka.
+- Uses it, The Negative: Careful: it plays with your pets too.
+- Uses it, Slime Mould: Points from pet meals are not merges, so his blob does not touch them.
+- Uses it, The Reaper: A pet that merges the marked fruit saves it.
+- Uses it: Alpha, Sanctuary, Bush Garden, Menagerie, Pack Leader, Pet Collar, Treat Tree, Gum Tree, Boarding School.
+- Works against it, The Thief: A pet in your leftmost slot does nothing.
+
+**Picking your moment** (Playing the jar): Knowing or choosing what drops, and charms that reward one exact merge.
+- Rule: The Next box is hidden by The Fog, Bramble, the Jester Jar, The Mirror's phase 2 and a Blindfold.
+- Rule: Root Cellar and Pick Your Own still work when Next is hidden.
+- Rule: A fruit in water already counts as touching, so nothing lands clean in The Storm.
+- Makes it, High Shot: You pick the exact spot, and it lands a second later.
+- Makes it, Ringleader: Takes your Next fruit to its twin.
+- Makes it, Island Life: Your Next becomes a copy of the fruit you just made.
+- Makes it: Fortune Teller, Sharpshooter, Sleight of Hand, Time Machine, Lodestone, Lodestar, Forecast, Magnifying Glass, Swap, Root Cellar, Pick Your Own, Long Arm, Dandelion Clock, Terraces, Companion Planting, Bumper Crop, Second Helping, Rewind, Hot Bed, Close Enough, Monoculture, Seed Drill.
+- Uses it, The Kraken: Drop height decides the size it lands as.
+- Uses it, The Maestro: Being ready early lets you wait for his beat.
+- Uses it: Sharpshooter, Bird of Prey, Change Ringing, Bullseye, Peregrine Falcon, Sweet Spot, Double Take, Bell Miner, Encore, Double Down, Slow Cook, Big Break, Lights Out.
+- Works against it, The Fog: Next is hidden, then your own fruit too.
+- Works against it, Bramble: Next and Forecast are hidden.
+- Works against it, Blindfold: Next is hidden.
+- Works against it, Jester Jar: Next is hidden.
+- Works against it, The Mirror: Your aim is flipped, then Next is hidden.
+- Works against it, Looking Glass: Your aim is flipped.
+- Works against it, The Gambler: Every fruit is a random size.
+- Works against it, The Kraken: Every 4th fruit changes size as it falls.
+
+**Pile height** (The jar): The pile's top, the gold line and the line that ends the run.
+- Rule: The gold line is 30% of the jar below the line, and it moves whenever the line does.
+- Rule: A fruit resting over the line for about 3 seconds ends the run.
+- Rule: Rocks and floating Balloons count as height. Thrown fruit in the air do not.
+- Rule: Never over the line: petrified fruit, floating Balloons, rocks with Gargoyle, gold with Gold Plating, fruit on a wall with Climbing Ivy, pollinated fruit with Royal Guard, Sticky fruit with Camp.
+- Makes it, The Lid: The line drops by 14%, and the gold line comes with it.
+- Makes it, Low Ceiling: The line drops by 14% for one jar, and it pays a seed level.
+- Makes it, The Tide: The line swings, and the gold line swings with it.
+- Makes it, Bleak Night: Fruit stop dead where they land, so piles stand tall.
+- Makes it: Balloon Vine, Dandelion Field, Rock Garden, Petrify, Limbo, Heart of Stone, Pressure Cooker.
+- Uses it: Climbing Ivy, Hanging Gardens, Medusa, Skyscraper, High Wire, Balcony, Pressure Cooker, Chameleon Plum, Kaleidoscope Rose, Brinkmanship.
+- Keeps you safe, Fort Knox: Gold never counts as over the line.
+- Keeps you safe, Hedge Wall: 1 second longer over the line.
+- Keeps you safe, Royal Guard: Pollinated fruit never count.
+- Keeps you safe, Camp: Sticky fruit never count.
+- Keeps you safe, Guardian Wings: A fruit with a ladybird never counts.
+- Keeps you safe, Mole King: Saves the jar once.
+- Keeps you safe, Zen Garden: Rocks never count.
+- Keeps you safe, Climbing Ivy: Fruit touching a wall never count.
+- Keeps you safe: Gargoyle, Gold Plating, Slow Fuse, Raised Rim, Second Wind, Safety Net, Phoenix, Spare Jar, Harvest, Spring Clean.
+- Works against it, The Storm: Everything floats up towards the line.
+- Works against it, Thin Ice: 1 second less over the line.
+- Works against it, The Masks: Either jar can overflow.
+- Works against it: Clean Plate, Glass Blade.
+
+**Points and Mult** (How scoring works): Each merge scores its points × your Mult.
+- Rule: Points come from the fruit you make: Strawberry 3, Grape 6, Lemon 10, Orange 15, Apple 21, Pear 28, Pineapple 36, Peach 45, Rockmelon 55, Watermelon 66.
+- Rule: Adding points helps small merges most. Adding Mult helps everything.
+- Rule: "+" Mult is added up first, then every "×" multiplies it. Many + charms want one good ×, and the other way round.
+- Rule: Some bonuses come after Mult: gold, pollen, Ladybird, Double Down, Cyclone, Limelight, Supernova, clean cuts, Chameleon colours, and everything that "scores twice".
+- Rule: The order of your charms does not matter, except to The Thief and Stowaway.
+- Makes it: Juicer, Honey Pot, Hot Sauce, Fertiliser, Candied, Juiced, Ambrosia.
+- Uses it, Stowaway: Your rightmost charm counts twice.
+- Uses it, Blender Jar: It averages points and Mult before multiplying, so you need both.
+- Works against it, The Auditor: Mult above ×6 counts half, then above ×4 a quarter.
+
+**Pollinated fruit** (Fruit you can get): Scores ×3 when it merges.
+- Rule: Your pets leave pollinated fruit alone, unless you hold Nectar.
+- Rule: The ×3 comes after Mult, so The Auditor cannot cut it.
+- Makes it, Queen Bee: The fruit a pollinated merge makes is pollinated too.
+- Makes it, Pollen Burst: A pollinated merge pollinates the nearest fruit.
+- Makes it, Double Visit: 2 fruit a visit.
+- Makes it, Pollinator: Every 3rd hop pollinates the fruit she lands on.
+- Makes it: Busy Bee, Beehive, Butterfly Garden, Nectar, Bottlebrush.
+- Uses it, Honeycomb: +0.6 Mult each, and a pollinated merge stays pollinated once.
+- Uses it, Pollen Count: +0.5 Mult each.
+- Uses it, Royal Jelly: Every one gives every tool a charge.
+- Uses it, Royal Guard: They never count as over the line.
+- Uses it, Honey Rush: +0.1 Mult each this jar.
+- Uses it, The Auditor: The ×3 is not Mult, so he cannot cut it.
+- Uses it: Cross-Pollination.
+- Works against it, Helix: She gains 2% extra from each one she grabs.
+- Works against it, Sour Graft: Beehive sends mouldy fruit instead.
+
+**Rocks** (Fruit you can get): A rock never merges. It takes up room, until you build around it.
+- Rule: A rock counts as a fruit in the jar, so Hoarder counts it and Clean Plate minds it.
+- Rule: A rock can go over the line and end the run, unless you hold Gargoyle, Zen Garden or Stonehenge.
+- Rule: A Boom blast breaks a rock of size 6 or smaller, which counts as destroyed. A bigger one loses a size.
+- Rule: A boulder (Zen Garden) counts as 3 rocks wherever rocks are counted.
+- Rule: Evil Cherries and Clouds are rocks too. They never join a boulder.
+- Rule: Windfall never gives a rock back.
+- Makes it, Blight: Every 3rd Cherry, Strawberry or Grape (one of the three) is a rock, for the whole boss jar.
+- Makes it, Sour Graft: Most Orchard items send rocks when they work backwards. A full Orchard can make 1 drop in 3 a rock.
+- Makes it, The Quarry: Every 5th drop is a rock, then every 3rd.
+- Makes it, Rubble: Every 5th drop is a rock, for one jar, and you are paid a crate for it.
+- Makes it, Blight contract: Blight for one jar, for 3 coins.
+- Makes it, The Twins: Every merge that makes a size 3 or bigger drops an Evil Cherry.
+- Makes it, The Sky Whale: Clouds count as rocks for as long as you leave them alone.
+- Makes it, The Gambler: Skulls are its most common spin, and each drops a rock.
+- Makes it, The Melon Queen: One big rock in phase 2, which never counts as over the line.
+- Makes it, Quarry Jar: Every 6th drop is a rock.
+- Makes it, Medusa: One tap turns a whole cluster to stone.
+- Makes it, Zen Garden: Every 6th fruit is a rock, and they grow into boulders.
+- Makes it, Sabotage: A rival can drop a rock on you.
+- Makes it, Petrify: Any fruit you tap becomes a rock until the next jar.
+- Makes it: Rock Garden, Heart of Stone.
+- Uses it, Zen Garden: ×0.25 for each rock, and touching rocks join into boulders worth 3.
+- Uses it, Crystal Cave: 2 merges crack a rock into gold, and it adds 20 points to each merge on the way.
+- Uses it, Philosopher's Stone: A merge with a gold fruit turns every rock it touches into gold.
+- Uses it, Golden Age: Does what Philosopher's Stone does to rocks.
+- Uses it, Stonehenge: Two rocks of a size merge into gold, and each rock is +0.4 Mult.
+- Uses it, Hoarder: Rocks count as fruit in the jar, +0.15 Mult each.
+- Uses it, Quarry Jar: Merges break the rocks they touch for 25 points each.
+- Uses it, Vandal: Every 2nd bite goes to the biggest rock and scores double. The rock shrinks but stays a rock.
+- Uses it: Gargoyle, Pebble Polish, Geode, Heart of Stone, Shatter, High Wire.
+- Works against it, Clean Plate: Each rock takes one of your 6 places.
+- Works against it, The Blackout: You cannot see where the rocks are.
+- Works against it: Fireworks, Gunpowder Tree, Cherry Bomb, Big Scoop.
+
+**Scoring a merge again** (How scoring works): Things that score a merge twice, and merges worth scoring twice.
+- Rule: Scoring twice happens after Mult, so everything the merge was worth is doubled.
+- Rule: These stack with each other: Echo and Cracked Mirror on one merge is ×4.
+- Makes it, Mimicry: Your next merge after a call scores twice.
+- Makes it, Copycat: It repeats your best merge of the jar.
+- Makes it, Meteor: A High Shot merge scores twice.
+- Makes it, Best Mates: Every 5th merge in its patch.
+- Makes it: Mockingbird, Orchestra, Amphitheatre, Change Ringing, Superglue, Echo, Cracked Mirror, Currawong, Double Take, Stowaway, Carbon Copy, Ladybird.
+- Uses it, The Auditor: He cuts Mult, not repeats.
+- Uses it: Supernova, Limelight, Double Down, Sweet Spot, Harvest Moon, Big Break, Pressure Cooker, Encore, Sugar Maple.
+- Works against it, Slime Mould: A merge inside his blob scores half, repeats included.
+- Works against it, The Portrait: Mud scores nothing, however often you repeat it.
+
+**Seedpods** (Fruit you can get): Drops a Cherry beside the new fruit when it merges.
+- Makes it: Seedpod Tree, Sunflower Row, Puffball Vine, Mutagen.
+- Uses it, Pea Shooter: The Cherry is fired at the nearest Cherry.
+- Uses it, Nursery: Every Cherry is Mult.
+- Uses it, Cherry Pit: Free Cherries for Stone fruit merges.
+- Uses it, Helix: If she grabs one, it still drops a Cherry.
+- Works against it, Weeding: The free Cherries still come, but you have none for them to match.
+- Works against it, Clean Plate: Every merge leaves one more fruit behind.
+
+**Seeds** (Money and the shop): Each level makes one fruit size worth more whenever you make it.
+- Rule: A level gives that size +0.25 Mult and between 6 and 24 points, more for bigger fruit.
+- Rule: A seed costs 3 coins, and 2 more for each level you already have.
+- Rule: Seeds last the whole run, and nothing takes them away.
+- Makes it, Seed Sale: 3 free seeds.
+- Makes it, Sower: Every 3rd meal gives a level.
+- Makes it: Seed Vault, Greenhouse, Harvest Festival, Bloom, Eden, Honeycomb, Low Ceiling, Sticky Fingers, Bramble contract, Wooden crate, Gold crate, Melon crate, Seed Packet, Gardener, Rootstock, Cross-Pollination, Seed Bank, Late Bloomer, Seed Bag, Potting Shed.
+- Uses it, Harvest Feast: Meals of a seeded size score double.
+- Uses it: Greenhouse, Harvest Festival, Eden, Seed Vault, Abacus, Harvest Moon, Sprout, Volunteer Seedlings, Polyculture, Family Tree.
+- Works against it, Bleak Night: Every seed counts as your lowest one. Keep them level and he does nothing.
+
+**Skipping jars** (The run): Skip jar 1 or 2 of a depth for a ticket: no pay and no shop.
+- Rule: You see two tickets and get the first. Hall Pass takes both, a Skip Voucher takes the second.
+- Rule: You cannot skip a boss or a mini boss.
+- Makes it: Wooden crate, Ambrosia Ticket, Juice Box, Double Up, Seed Sale, Rare Find, Cursed Crate, Fine Goods, Bigger Haul, Detour, Back Road, Skip Voucher, Hall Pass.
+- Uses it, Truant's Note: ×0.12 for every jar you skip.
+- Works against it, Crate Jar: You miss that jar's wooden crate.
 - Works against it: Snowball, Vintage, Heirloom, Piggy Bank, Packed Lunch.
 
-### First and last drops
+**Slingshot throws** (Playing the jar): Switch the Slingshot on, pull back and let go.
+- Rule: A bank shot bounces off a wall and merges before touching anything else, for ×1.5.
+- Rule: Straight down as far as it goes is a High Shot. Straight up is a Spike. Both are skills.
+- Rule: Each drop with it on costs 1 charge. Lingering makes that 1 every 2 drops.
+- Rule: It has 15 skills of its own and levels up from thrown merges.
+- Makes it, Moon Jar: You start with a Slingshot, and half gravity makes throws fly.
+- Makes it: Catapult, Hibachi, Slingshot, Lob, Curveball, Wind Sock, Lingering, Rubber Tree.
+- Uses it, The Weaver: A Spike cuts her silk.
+- Uses it, The Blackout: Curveball and Homing find the fruit you cannot see.
+- Uses it: Hibachi, Catapult, Trick Shot, Ricochet, Pinball, Wallflower, Bullseye.
+- Works against it, The Padlock: He locks it with the rest.
+- Works against it, The Mirror: Your aim is flipped left to right.
 
-Drops you win back, and items that only work at one end of the jar.
+**Small fruit** (How scoring works): Cherries to Lemons: quick to merge, low in points, and loved by many charms.
+- Rule: Making a size 4 or smaller scores 3 to 10 points, so these builds live on Mult and counters.
+- Rule: A jar of small fruit gives far more merges, so more charge and more triggers.
+- Makes it, The Swarm: He drops nothing but the two smallest fruit.
+- Makes it, Overgrowth: Every 5th drop is a Cherry.
+- Makes it, Overgrowth contract: Overgrowth for one jar, for 3 coins.
+- Makes it, Cold Snap: Fruit he freezes thaw a size smaller.
+- Makes it, Spawn: His toxin and toads shrink your fruit.
+- Makes it, Hourglass Jar: Small fruit charms turn up more there.
+- Makes it: Morning Dew, Cherry Orchard, Strawberry Runners, Berry Patch, Vineyard, Seed Rain, Seedpod Tree, Sunflower Row, Pea Shooter, Bite Size, Crop Rotation, Shears, Paring Knife, Cockatoo, Bottlebrush.
+- Uses it, The Grandmaster: Small drops give him small Black fruit.
+- Uses it, Helix: Small fruit give her 5%, not 7%.
+- Uses it: Feeding Frenzy, Playground, Snack Pack, Jam, Keepsake, Picnic, Birdseed, Nursery, Cherry Pit, Pip Collector, Small Fry, Crumbs, Kindling, Golden Berry, Pip Squeak, Berry Picker, Berry Bowl, Pet Caterpillar, Rainbow Lorikeet.
+- Works against it, Giant Jar: Cherries and Strawberries never drop.
+- Works against it, The Vise: Only a size 6 or bigger opens his walls.
+- Works against it, The Reaper: Only size 4 and up gives a drop back, then size 6.
+- Works against it, Anansi: He wants a Pear.
+- Works against it, The Glutton: He eats size 5 and smaller.
+- Works against it: Weeding, Rich Soil, Hothouse.
 
-- Gives: Cornucopia, Domino, Free Sample, Passerby, Double Blossom, Doubles, Twin, Big Basket, Watering Can.
-- Wants: Early Bird, Photo Finish, Golden Hour, Snowball, Overtime.
+**States only a boss causes** (Trouble that can pay): Things a boss does to a fruit, and what gets it back.
+- Rule: Tarred (The Slick): cannot merge for 3 drops.
+- Rule: Parched (The Wilt): half the weight, cannot merge for 3 drops.
+- Rule: Wrapped (The Weaver): cannot merge until the strand snaps.
+- Rule: Faceless (Bleak Night): cannot merge until a merge happens beside it or it turns gold.
+- Rule: Frostbite (Cold Snap, phase 2): shatters if hit hard by something it cannot merge with.
+- Rule: Painted (The Portrait): red, blue or yellow. Two different paints score nothing.
+- Rule: Slippery (The Slick): slides, with almost no grip.
+- Rule: Black (The Grandmaster): his, until you merge into it.
+- Rule: A counter from your bag clears paint, tar, silk, slime, roots and water out of the jar at once.
+- Makes it: The Slick, The Wilt, The Weaver, Bleak Night, Cold Snap, The Portrait, The Grandmaster.
+- Uses it, Aphid Patrol: Cleans mouldy, frozen, Tarred and Parched fruit.
+- Uses it, Midas: Gives a faceless fruit its face back.
+- Uses it, Turpentine: Wipes off paint and tar.
+- Uses it, Secateurs: Cuts silk and roots.
+- Uses it, Salt: Clears slime and ice.
 
-### Picking your moment
+**Sticky fruit** (Fruit you can get): Stays exactly where it lands, but still merges.
+- Rule: It does not move when the jar is shaken, swirled or tilted.
+- Rule: The Glutton cannot eat it.
+- Makes it, The Syrup: Every 3rd fruit is Sticky, then every 2nd.
+- Makes it, Sticky Fingers: Every 3rd fruit, for one jar, and it pays a seed level.
+- Makes it, Fruit Bat: 2 Sticky fruit a visit.
+- Makes it, Messy Eater: A Sticky merge makes the fruit around it Sticky.
+- Makes it: Maple Tap, Flying Fox.
+- Uses it, Sweet Tooth: +20 points a merge.
+- Uses it, Flying Fox: Sticky merges get ×2.
+- Uses it, Gum Drop: Sticky merges get ×3.
+- Uses it, Sweet Lips: +30 points a merge.
+- Uses it, Camp: They never count as over the line, and each merge is +0.5 Mult.
+- Uses it, Big Wings: Their twins drift towards them.
+- Uses it, Wallflower: Stick one to the wall and every merge on it scores.
+- Uses it, The Lodestone: His Clump and Flip leave a stuck fruit alone.
+- Uses it, The Glutton: He cannot eat it.
+- Works against it, Helix: She only lets go of a Sticky fruit when it turns to stone.
+- Works against it, Shake: Stuck fruit do not move.
+- Works against it, Whirl: Stuck fruit do not move.
 
-Knowing or choosing what drops next, and items that reward one exact merge.
+**The bag** (Money and the shop): Holds 3 things you use once.
+- Rule: A bag item turns up in about half of all shops, never the first one.
+- Rule: Bag items never come from crates or skip tickets.
+- Rule: Counters stop a boss for 5 drops. They do nothing to final bosses.
+- Makes it, Tote Bag: 1 more in the bag, and 1 more of each kind.
+- Uses it, Unfair Scalper: Sell them for half price.
+- Uses it, The Scalper: He sells bag items you passed on, but never a counter.
 
-- Gives: Lodestone, Lodestar, Forecast, Magnifying Glass, Swap, Root Cellar, Pick Your Own, Long Arm, Dandelion Clock, Terraces, Companion Planting, Bumper Crop, Second Helping, Rewind, Hot Bed, Close Enough, Monoculture, Seed Drill.
-- Wants: Bullseye, Peregrine Falcon, Sweet Spot, Double Take, Bell Miner, Encore, Double Down, Slow Cook, Big Break, Lights Out.
+**The bottom of the jar** (The jar): Fruit that sink, and charms that pay for merges down there.
+- Rule: "The bottom third" is measured from the line, so a lower line makes it smaller.
+- Makes it: Mole, Haunted Orchard, Will-o'-Wisp, Ghost Bat, Séance, Lead Weight, Sinkhole, Clean Plate.
+- Uses it: Still Water, Amphitheatre, Picnic, Rottnest, Low Tide, Floor Show, Quokka, Mole, Fertile Ground, Centre Stage.
+- Works against it, The Storm: Fruit float off the floor.
+- Works against it, Spawn: The bottom is his toxin.
+- Works against it, The Rot: Fruit go mouldy after 12 seconds on the floor.
 
-### One huge merge
+**The shop and rarity** (Money and the shop): Opens after every jar: charms, Orchard items, tools, seeds, upgrades, a crate and sometimes a bag item.
+- Rule: 5 charms, 1 Orchard item, 2 tools, 2 upgrades, 2 seeds and 1 crate.
+- Rule: Charm slots roll Common 70%, Uncommon 28.5%, Rare 1.5%, with at most one Rare a visit.
+- Rule: A Cursed charm turns up in about 1 shop in 150. Legendary charms never do.
+- Rule: Rerolls start at 2 coins and cost 1 more each time in the same shop.
+- Rule: Things sell for half their price. Haggler makes it full. Cursed charms sell for nothing.
+- Rule: Some items only turn up once you hold what they need, and locked ones need their award first.
+- Makes it, Market Jar: 2 more charms on the shelf, and rerolls cost 1 coin.
+- Makes it: Trade-In, Coupon, Sale Rack, Loaded Dice, Haggler, Loose Change, Unfair Scalper, Seed Packet, Bigger Shelf, Seed Bag, Catalogue, Good Taste, Mint Condition, Layaway, Wishing Well, Clearance Sticker, IOU, Voided Voucher, Picker's Choice, Early Restock, Crate Key.
+- Uses it, Good Taste: From 1.5% to 2.1% for a Rare after 6 shops.
+- Uses it: Big Spender, Gobbler, Blue Ribbon, Full House, Orchardist.
+- Works against it, Crate Jar: No charms in the shop at all.
+- Works against it, Hardcore Jar: Everything costs double.
+- Works against it, Ripeness 4: About 3 in 10 charms cannot be sold once bought.
+- Works against it: Fat Wallet, Compound Interest.
 
-Things that score a merge again, and merges worth scoring again.
+**The six fruit families** (How scoring works): Every size belongs to a family, and some charms only pay for one.
+- Rule: Stone fruit: Cherry, Peach. Berries: Strawberry, Grape. Citrus: Lemon, Orange.
+- Rule: Pome: Apple, Pear. Tropical: Pineapple. Melons: Rockmelon, Watermelon.
+- Rule: A family merge is two fruit of that family. What matters is what you merge, not what you make.
+- Rule: The Pruner only ever cuts Stone fruit, Berries, Citrus or Pome.
+- Makes it, Jester Jar: Family charms turn up more there.
+- Makes it: Masquerade, Citrus Grove, Lemon Terrace, Orange Blossom, Valencia Grove, Berry Patch, Strawberry Runners, Vineyard, Cherry Orchard, Crop Rotation, Scrumping, Hothouse, Gourd Vine, Pear Espalier.
+- Uses it: Carnival, Marmalade, Jam, Cider Mill, Masquerade Ball, Medley, Cider Press, Zest, Berry Picker, Berry Bowl, Cherry Pit, Fruit Salad, Citrus Squeeze, Family Tree.
+- Works against it, The Pruner: Merges of one family score nothing, then two.
 
-- Gives: Echo, Cracked Mirror, Currawong, Double Take, Stowaway, Carbon Copy, Ladybird.
-- Wants: Supernova, Limelight, Double Down, Sweet Spot, Harvest Moon, Big Break, Pressure Cooker, Encore, Sugar Maple.
+**The walls** (The jar): Fruit kept or thrown against the sides.
+- Makes it, The Vise: The walls come to your fruit.
+- Makes it, The Slick: Fruit slide until something stops them, often a wall.
+- Makes it: Maple Tap, Flying Fox, Rubber Tree, Slingshot, Tilt, Moon Boots, Dandelion Clock.
+- Uses it, Wide Rails: One fruit can be in the way and it still banks.
+- Uses it: Climbing Ivy, Hanging Gardens, Wallflower, Sweet Tooth.
+- Works against it, Seesaw Jar: The jar leans, so one wall gets everything.
+- Works against it: Centre Stage.
 
-### Growing all run
+**Thorny fruit** (Fruit you can get): Pops the smallest fruit it first lands on.
+- Rule: What it pops counts as destroyed. It never pops a rock, a gold fruit, or an anchored or petrified one.
+- Rule: A Bramble Lizard pops like a Thorny fruit, then stays a Chameleon.
+- Makes it: Bramble Hedge, Holly Bush, Lizard Thicket, Spectral Orchard, Mutagen.
+- Uses it, Briar Patch: It pops up to 3, and each counts as a merge.
+- Uses it, Ashes: 15 points for each fruit popped.
+- Uses it, Bonfire: Each pop lights the next 3 merges.
+- Uses it, The Weaver: Landing on her silk cuts the strand.
+- Uses it, Helix: Landing on a root makes it let go, and she loses 2%.
+- Works against it, Beehive: It can pop a pollinated fruit.
 
-Charms that gain a little every jar or boss, and items that help them last.
+**Tools held ready** (Tools): Keep tools charged and unused, and get paid for it.
+- Rule: A locked tool can still be full, so Stage Fright works under The Padlock until phase 2 empties them.
+- Makes it, Hands Off: You cannot use them, so they stay full.
+- Makes it, The Padlock: You cannot use them, so they stay full until phase 2.
+- Makes it: Spark Plug, Battery, Dynamo, Jump Start, Swap.
+- Uses it: Stage Fright, Iron Pact.
+- Works against it: Overdrive, Showman, Crowd Pleaser, Headliner.
 
-- Gives: Spare Jar, Thick Skin, Hardy, Rootstock, Fertiliser, Hot Sauce.
-- Wants: Vintage, Heirloom, White Flag, Grafter, Momentum, Snowball, Juicer, Honey Pot.
+**Treats, Charged, Coin, Candy and Brittle fruit** (Fruit you can get): Ordinary fruit carrying one small bonus.
+- Rule: Treat: your pets eat it first, for 1 XP.
+- Rule: Charged: when it merges, every tool gains 1 charge.
+- Rule: Coin: when it merges, it pays 1 coin.
+- Rule: Candied: when it merges, the merge scores 40 more points. This is not the Candied edition on an item.
+- Rule: Brittle: crumbles 6 seconds after landing if it has not merged, which counts as destroyed.
+- Rule: Golden egg: when it merges, it pays half the new fruit's size in coins.
+- Makes it, The Mint: Stamps the smallest fruit next to a big merge into a coin fruit.
+- Makes it, Golden Goose: Every 10th fruit is a golden egg.
+- Makes it, Compost: Every 3rd meal makes your Next fruit Candied.
+- Makes it: Treat Tree, Spark Bush, Money Tree, Sugar Maple, Termite Mound.
+- Uses it, Helix: Charged fruit cost her 2%, and she cannot hold one.
+- Uses it, Ashes: A Brittle fruit that crumbles is worth 15 points.
+- Uses it, Battery: Charged fruit give double.
+
+**Using tools** (Tools): Faster charging, and charms that pay each time you use one.
+- Rule: Every merge gives every tool 1 charge. Charge carries over to the next jar.
+- Rule: A tool you buy arrives full.
+- Rule: Tools you aim stop The Clock's timer while you pick a fruit.
+- Rule: Legendary charms with a Use button are not tools. The Padlock does not lock them.
+- Rule: A tool with skills (Slingshot, Stopwatch) gains XP from play, not from being used.
+- Makes it, Undermine: Every meal gives every tool a charge.
+- Makes it, Echo: Every visit gives every tool a charge.
+- Makes it, Night Market: Every visit gives every tool a charge.
+- Makes it, Royal Jelly: Every pollinated fruit gives every tool a charge.
+- Makes it, Echo Bell: Every ring gives every tool a charge.
+- Makes it, Bloom: Every hop gives every tool a charge.
+- Makes it, Echo Gully: Every crack gives every tool a charge.
+- Makes it, Branch Hop: Every carry gives every tool a charge.
+- Makes it, Rooftop: Every carry gives every tool a charge.
+- Makes it, Call and Answer: Every call gives every tool a charge.
+- Makes it, Free Fall: Every dive gives every tool a charge.
+- Makes it, Blossom Run: Every visit gives every tool a charge.
+- Makes it, Lucky Charm: Every visit gives every tool a charge.
+- Makes it, Tool Kit: You start with 3 tools and 3 slots.
+- Makes it: Workshop, Headliner, Playground, Sleight of Hand, Citrus Blast, Tremor, Battery, Dynamo, Jump Start, Spark Plug, Kindling, Citrus Squeeze, Spark Bush, Juggler, Recycler, Whetstone, Toolsmith, Toolshed, Tool Belt, Shake, Swap, Rumble, Lingering.
+- Uses it: Headliner, Dive Bomb, Showman, Overdrive, Crowd Pleaser, Encore, Iron Pact, Tremor, Juggler.
+- Works against it, The Padlock: Tools are locked, then lose all their charge.
+- Works against it, Hands Off: Tools are locked for one jar, for 3 coins.
+- Works against it, The Miser: Tools charge at half speed, then not at all.
+- Works against it, Hardcore Jar: You start with none.
+- Works against it: Stage Fright.
+
+**Wildcards** (Fruit you can get): Merges with any size and makes one size up from the bigger of the two.
+- Rule: Its merge scores half, unless you hold Wild Card, Full Deck or Circus, or play the Jester Jar.
+- Makes it, Jester Jar: Every 8th fruit, and they score in full.
+- Makes it, Carnival: A combo with 3 families makes your Next fruit one.
+- Makes it, Technicolour: Every fruit a lorikeet sits on becomes one.
+- Makes it: Full Deck, Circus, Sleight of Hand, Joker Seed, Grafting Vine, Tarot Deck, Rainbow Lorikeet, Bloom Bomb.
+- Uses it, The Grandmaster: Merge one with a Black fruit of any size to take it back.
+- Uses it, Anansi: One Wildcard and an Apple make the Pear he wants.
+- Uses it, The Vise: One Wildcard and an Orange make an Apple, which opens the walls.
+- Uses it, Rainbow: The ones they make score in full.
+- Uses it: Full Deck, Masquerade Ball, Carnival, Circus, Masquerade, Wild Card, Medley, Fruit Salad, Old Oak, Heavyweight.
+- Works against it, Helix: She gains 2% extra when she grabs one.
+- Works against it, The Pruner: Even with Masquerade, the merge scores nothing if the new fruit comes from a cut family.
+
+### Characters
+
+**Boss minions** (Characters): Small helpers who act out a boss's rule when the boss is not there.
+- Rule: A contract or a Cursed charm brings one. It stays at the boss's first phase.
+- Rule: Every Cursed charm has one: Lights Out has The Blackout's imp, and so on.
+- Makes it: Hands Off, Blindfold, Looking Glass, Rush Job, Low Ceiling, Sticky Fingers, Big Game, Rubble.
+- Works against it, White Flag: White Flag stops boss curses, but not a Cursed charm's own rule.
+
+**The Miser's goblins** (Characters): They steal a coin every 6 drops, then every 4.
+- Rule: They only take coins you hold, so an empty purse is safe.
+- Makes it: The Miser.
+- Works against it, Fat Wallet: Each coin they take is 0.1 Mult.
+- Works against it, Cash Out: 2 coins a use, but The Miser slows your tools as well.
+
+**The Passerby** (Characters): A Russian Blue cat who carries your next 6 fruit to their match.
+- Rule: He sets each one on a fruit of its size. With none, he ripens it to the nearest bigger size first.
+- Rule: Those drops are free, and he takes no charm slot.
+- Rule: He is a Legendary charm, so he comes from Charm Crates and melon crates only.
+- Uses it, Mooleywonk: Mooleywonk cannot take a fruit the cat is carrying.
+- Uses it, The Reaper: 6 free drops when you have half as many.
+- Uses it, The Blackout: He finds the match in the dark.
+- Uses it: Passerby.
+
+**The Scalper** (Characters): A fox on the map who sells back what you sold, at a markup.
+- Rule: He turns up at 1 stop in 12.
+- Rule: He offers up to 4 things you sold this run, rarest first, with their edition and level kept.
+- Rule: With nothing of yours he shows 4 of the rarest things you passed on, and sells up to 3.
+- Rule: Price: the shop's, plus 1 to 5 by rarity, plus 1 for every 15 coins you hold (up to 3), plus 1 if you beat the last boss with 8 or more drops left. Never more than double.
+- Rule: With a full row he takes a swap, and your item's coins go towards the price.
+- Rule: He never has fusions or counters you only saw, instant upgrades, or anything you voided.
+- Rule: Done sends him away for good at that stop.
+- Uses it, Gobbler: What Gobbler eats can be bought back from him.
+- Uses it, Big Spender: Coins you spend with him count towards nothing in the shop, so buy there first.
+- Uses it, Gold crate: The rare thing you left behind may come back.
+- Uses it, Editions: Editions and levels are kept.
+- Works against it, Voided Voucher: A voided item never turns up again, not even here.
+- Works against it, Fat Wallet: The more you hold, the more he charges.
+- Haggler: Sell at full price, and buy it back if you change your mind.
+- Unfair Scalper: Sells your bag items, which he can then sell back.
+- Trade-In: Selling gives a free reroll, and he keeps what you sold.
+- Loose Change: Sell for 2 more coins now, buy back later.
+- Voided Voucher: He never sells a voided item.
+
+### Ways to play
+
+**Challenges** (Ways to play): Send a friend a 4-depth run on the same seed.
+- Rule: One attempt each, within 7 days. Whoever gets furthest wins, and score breaks a tie.
+
+**Co-op** (Ways to play): A jar each and one shared target.
+- Rule: The target is ×1.6 (Easy), ×2 (Normal) or ×2.4 (Hard) of one player's.
+- Rule: If your jar ends you are down. If your partner clears it, you are back for the next one.
+- Rule: High Five: merge within a second of each other and both merges are ×1.5, at most once every 5 seconds.
+- Rule: Send each other drops during a jar, and a charm or up to 5 coins between jars.
+- Rule: The Negative, The Grandmaster, Helix and Spawn never appear.
+- Uses it, Chain Reaction: Merge every second and your partner always has one to match.
+- Uses it, Anansi: One of you making his fruit counts for both.
+- Uses it, Cornucopia: Spare drops can be sent to your partner.
+
+**Endless** (Ways to play): Targets double at every depth after 8, for as long as your engine keeps up.
+- Rule: No easy boss comes past depth 4, and a final boss returns every 8th depth.
+- Uses it: Momentum, Growing all run.
+
+**Races** (Ways to play): The same seeded run, at the same time, on your own phones.
+- Rule: You see a small picture of the other player's jar, and their depth, target and drops.
+- Rule: No awards. With Rated on, it moves your rank.
+- Rule: Ranks: Pip, Seedling (900), Sapling (1000), Blossom (1100), Ripe (1200), Golden (1350), Overripe (1500).
+- Uses it: Sabotage.
+
+**Sabotage** (Ways to play): Beat a boss or mini boss in a race to earn one. Hold up to 2.
+- Rule: Rock: a stone lands in their jar. Blindfold: Next is hidden for 5 drops.
+- Rule: Mirror: their aim is flipped for 3 drops. Padlock: tools are locked for 5 drops.
+- Rule: Lights Out: a dark jar for 3 drops. Gift: 3 extra drops for them.
+- Rule: They see who sent it 2 seconds before it lands.
+- Uses it, Gargoyle: A Rock sent to you is +0.5 Mult.
+- Uses it, Stage Fright: A Padlock keeps your tools full.
+- Uses it, Firefly Glade: Glowing fruit stay lit through Lights Out.
+- Works against it, The Fog: The same rule as a Blindfold.
+
+**The daily run** (Ways to play): The same short run for everybody, once a day.
+- Rule: 4 depths, each about as hard as two normal ones averaged. Every jar pays double.
+- Rule: The jar and the seed are the same for all players.
+- Uses it: The normal run.
+
+**The normal run** (Ways to play): 8 depths, 24 jars, 8 bosses. The one that counts for Ripeness.
+- Rule: Beat depth 8 and you can go on into Endless.
+- Rule: Awards are earned here and in the daily run only.
+- Makes it: Ripeness 1.
+
+## Awards
+
+- **Pinch of Salt**: Beat The Leech, Slime Mould or Cold Snap 5 times in total. Opens Salt.
+- **Rust Belt**: Beat The Pruner, The Lodestone, The Vise or The Padlock 5 times in total. Opens Rust.
+- **Pest Control**: Beat The Swarm, The Glutton or Anansi 5 times in total. Opens Bug Spray.
+- **Loose Ends**: Beat Helix or The Weaver 5 times in total. Opens Secateurs.
+- **Leave the Light On**: Beat The Blackout, The Fog or Bleak Night 5 times in total. Opens Torch.
+- **Paint Stripper**: Beat The Portrait, The Slick or The Syrup 5 times in total. Opens Turpentine.
+- **Down the Drain**: Beat The Tide, The Storm or The Kraken 5 times in total. Opens Bath Plug.
+- **Noise Complaint**: Beat The Maestro, The Negative or The Clock 5 times in total. Opens Earplugs.
+- **Itemised**: Beat The Taxman, The Miser, The Auditor or The Thief 5 times in total. Opens Receipt.
+- **Retail Therapy**: Spend 60 coins in one shop. Opens Clearance Sticker.
+- **Stick Together**: Make 4 fusions in one run. Opens Superglue.
+- **Three of a Kind**: Beat a boss while holding 3 of one charm. Opens Carbon Copy.
+- **Box Office**: Open 6 crates in one run. Opens Double Dip.
+- **Sparkling Clean**: Clear a jar with 3 fruit or fewer left in it. Opens Clean Slate.
+- **No Refunds**: Finish a run holding 3 charms that can't be sold. Opens Eviction Notice.
+- **Stony Broke**: Leave 3 shops in a row with 0 coins. Opens IOU.
+- **Regular Customer**: Meet the Scalper 3 times. Opens Unfair Scalper.
+- **Bags Packed**: Clear a jar with a full bag. Opens Tote Bag.
+- **First Harvest**: Beat a boss. Opens Twin.
+- **Watermelon!**: Make a watermelon in a Rogue run. Opens Charm Pouch.
+- **Nest Egg**: Hold 40 coins at once. Opens Cash Out.
+- **High Roller**: Reroll the same shop 4 times. Opens Crowbar.
+- **Alchemist**: Make a fusion. Opens Golden Hand.
+- **Green Fingers**: Raise one seed to level 5. Opens Abacus.
+- **Fruit Salad**: Make every size from 2 to 8 in a single jar. Opens Snake Eyes, orange.
+- **Chain Gang**: Reach a combo of 10. Opens Wildfire, grape.
+- **Dead Eye**: Land 5 merges in one jar where the dropped fruit touched nothing else first. Opens Sharpshooter.
+- **Busy Hands**: Use tools 10 times in one jar. Opens Dynamo.
+- **Handyman**: Use 4 different tools in one jar. Opens Overdrive.
+- **No Hands**: Beat a boss at depth 2 or deeper without using a tool in that jar. Opens Rewind.
+- **Early Finish**: Beat a boss at depth 3 or deeper with 8 or more drops left. Opens relay, speed.
+- **Travelling Light**: Beat the depth 4 boss, or a deeper one, holding 3 charms or fewer. Opens Whetstone.
+- **Shortcut**: Skip both jars of a depth, then beat its boss. Opens Midas.
+- **Fully Loaded**: Hold 5 charms and 4 tools at once. Opens Full House.
+- **Master Blender**: Hold 2 fusions at once. Opens Cyclone.
+- **Gold Rush**: Merge 3 gold fruit in one jar. Opens Magpie.
+- **Scorched Earth**: Destroy 20 fruit in one jar. Opens Ashes.
+- **Jackpot**: Score 5,000 points with a single merge. Opens Sweet Spot.
+- **Overkill**: Finish a jar with 3 times its target. Opens Double Down.
+- **Sanctuary**: Make Sanctuary. Opens tree.
+- **Golden Age**: Make Golden Age. Opens gild.
+- **Supercell**: Make Supercell. Opens thunder.
+- **Eden**: Make Eden. Opens Eden.
+- **Singularity**: Make Singularity. Opens Voided Voucher.
+- **Wheel of Fortune**: Make Wheel of Fortune. Opens carn.
+- **Hanging Gardens**: Make Hanging Gardens. Opens babylon.
+- **Masquerade Ball**: Make Masquerade Ball. Opens mask.
+- **Spectral Orchard**: Make Spectral Orchard. Opens Specimen Board.
+- **Stonehenge**: Make Stonehenge. Opens Monoculture.
+- **Powder Keg**: Make Powder Keg. Opens cann.
+- **Ascended**: Make every Fusion II, over all your runs. Opens f2, uich.
+- **Double Melon**: Make 2 Watermelons in one jar. Opens Melon Mania.
+- **Window Shopper**: Beat the depth 3 boss having bought nothing in any shop. Opens bare.
+- **Even Keel**: Beat a boss with exactly as many drops on the left half of the jar as on the right (12 drops or more). Opens see.
+- **Quick Draw**: Beat a boss at depth 2 or deeper using 12 drops or fewer. Opens The Clock.
+- **Big Leagues**: Clear a jar with 10 or more merges without making a Strawberry (2) or a Grape (3). Opens giant.
+- **Lift-off**: Score 3 Trick Shots in one run. Opens Moon Boots.
+- **Pineapple Express**: Make 3 Pineapples (8) in one run. Opens The Hourglass, pine.
+- **Picky Eaters**: Your pets eat 40 fruit (over all your runs). Opens Big Appetite.
+- **Pollinator**: Your bees pollinate 30 fruit (over all your runs). Opens Butterfly Garden, Busy Bee.
+- **Petting Zoo**: Hold 3 pets at once. Opens Menagerie.
+- **Treasure Trove**: Merge 6 gold fruit in one jar. Opens Philosopher's Stone.
+- **Small Wonders**: Make 15 Strawberries (2) or Grapes (3) in one jar. Opens Snack Pack, straw.
+- **Orchard**: Hold 15 seed levels at once. Opens Seed Vault.
+- **Night Owl**: Beat The Blackout. Opens owl.
+- **Bank Shot**: Score a Trick Shot.
+- **To the Bottom**: Win a run. Opens market.
+- **Still Going**: Beat the depth 10 boss. Opens Grafter.
+- **Green Fingers**: Hold 4 Orchard items at once. Opens Greenhouse.
+- **Best in Show**: Get a pet to level 6. Opens kennel.
+- **Rock Solid**: Beat a boss holding Gargoyle, Pebble Polish or Geode. Opens quarry.
+- **Full Motley**: Make 5 Wildcard merges in one jar. Opens jester.
+- **Mixologist**: Make 3 Watermelons in one run. Opens Blender.
+- **Giant Slayer**: Beat 15 different bosses. Opens kit.
+- **Know-It-All**: Meet every boss.
+- **Seasoned**: Win a run on Ripeness 4 or higher. Opens Golden Touch.
+- **Juiced**: Win a run on Ripeness 8. Opens The Melon Queen.
+- **Bugtest**: Hold Pet Caterpillar, Pet Bowl, Pet Treats, Chrysalis and Big Appetite at once. Their fusions count.
+- **Butterfly Effect**: Chrysalis reaches +5 Mult in one run. Opens Butterfly Garden.
+- **Rainbow Jar**: Have one of every fruit from Cherry (1) to Rockmelon (10) in the jar at once.
+- **Golden Melon**: Make a Watermelon (11) out of a gold Rockmelon (10). Opens gmel.
+- **Exact Change**: Reach a jar's target exactly, not a point over.
+- **Close Shave**: Clear a jar while the pile is over the line. Opens cool.
+- **Southpaw**: Clear a jar of 10 or more drops with every fruit dropped in the left half.
+- **Full Ladder**: Make every fruit from Strawberry (2) to Watermelon (11) in one combo.
+- **Clean Sheet**: Win a run on Ripeness 4 or higher without your pile ever going over the line. Opens Spare Jar.
+- **Shopaholic**: Buy 30 things in one run. Opens Wishing Well.
+- **Untouchable**: Beat a boss at depth 5 or deeper without the pile ever going over the line.
+- **Medusa's Garden**: Petrify 5 Oranges (5) in one run.
+- **Rock Bottom**: Have 6 rocks in the jar at once. Opens rock.
+- **Mouldy Oldie**: Let 3 fruit go mouldy in one jar and still clear it.
+- **Seller's Remorse**: Sell a charm, then buy the same charm back before the next jar.
+- **Empty Pockets**: Beat a final boss holding 0 coins.
+- **Not Interested**: Leave 5 crates unopened in one run.
+- **Pear-Shaped**: Lose a run with a Pear (7) over the line. Opens pear.
+- **Fruit Fly**: Keep a fruit in the air for 2.5 seconds without it touching anything. Opens fly.
+- **Piggy Banked**: Win a run with the Piggy Jar. Opens Piggy Bank.
+- **Deep End**: Win a run with the Deep Jar. Opens tall.
+- **Charmed Life**: Win a run with the Charm Jar. Opens wide.
+- **Right Tool**: Win a run with the Tool Kit. Opens kit.
+- **Toughened Up**: Win a run on Ripeness 3 or higher. Opens hard.
+- **Jar Hopper**: Win runs with 3 different jars. Opens rand.
+- **From Nothing**: Win a run with the Hardcore Jar.
+- **Iron Stomach**: Win a run with the Hardcore Jar on Ripeness 4 or higher.
+- **Pot Luck**: Win a run with the Random Jar.
+- **Loaded Dice**: Win a run with the Random Jar on Ripeness 4 or higher.
+- **Unboxed**: Win a run with the Crate Jar. Opens bare, box.
+- **Regicide**: Beat The Melon Queen. Opens throne, crown.
+- **Windfall**: Beat The Orchard Queen. Opens orchard.
+- **Cheat Death**: Beat The Reaper. Opens night, The Reaper.
+- **Pressure**: Beat the depth 12 boss. Opens deep, diver.
+- **Melon Farmer**: Make 10 Watermelons (over all your runs). Opens patch.
+- **Old Hand**: Win 10 runs. Opens sunset.
+- **Gilded**: Merge 200 gold fruit (over all your runs). Opens Golden Touch.
+- **Past Its Best**: Let 25 fruit go mouldy (over all your runs). Opens The Rot.
+- **Bare Hands**: Beat the depth 3 boss, or a deeper one, holding no charms. Opens Monoculture.
+- **Warming Up**: Make 1,500 merges (over all your runs). Opens chip.
+- **In the Groove**: Make 6,000 merges (over all your runs). Opens mar.
+- **Unpacker**: Get 50 crates (over all your runs). Opens wood.
+- **Bookworm**: Fill half of the Almanac. Opens note.
+- **Encyclopedia**: Fill the whole Almanac. Opens crystal.
+- **Once in a Blue Moon**: Take a Legendary charm from a crate. Opens Moon Boots.
+- **Signed and Sealed**: Clear a jar with a contract signed. Opens scroll.
+- **Fine Print**: Clear 6 jars with a contract signed in one run.
+- **Jailbreak**: Beat The Padlock or The Miser. Opens Stage Fright.
+- **Big Night Out**: Spend 30 coins in one shop. Opens Big Spender.
+- **On the Brink**: The pile goes over the line in 5 different jars of one run. Opens Brinkmanship.
+- **Superstitious**: Hold Lucky Clover, Snake Eyes and Horseshoe at once. Opens Rabbit's Foot.
+- **Family Reunion**: Merge 5 different families in one jar. Opens Family Tree.
+- **Good Boy**: Clear a jar while holding a pet. Opens Pet Collar.
+- **The Very Hungry Caterpillar**: Raise a Pet Caterpillar to level 5. Opens Well Fed.
+- **Moonlighter**: Raise a Ghost Bat to level 5. Opens Ghost Bat.
+- **Night Feeder**: Raise a Flying Fox to level 5. Opens Flying Fox.
+- **Bin Raider**: Raise a Brushtail Possum to level 5. Opens Brushtail Possum.
+- **Up a Gum Tree**: Raise a Ringtail Possum to level 5. Opens Ringtail Possum.
+- **Sulphur Crest**: Raise a Cockatoo to level 5. Opens Cockatoo.
+- **Nectar Lover**: Raise a Rainbow Lorikeet to level 5. Opens Rainbow Lorikeet.
+- **Falconer**: Raise a Peregrine Falcon to level 5. Opens Peregrine Falcon.
+- **Dawn Caller**: Raise a Currawong to level 5. Opens Currawong.
+- **Whip Smart**: Raise a Whipbird to level 5. Opens Whipbird.
+- **Morning Carol**: Raise a Magpie to level 5. Opens Magpie.
+- **Bell Tower**: Raise a Bell Miner to level 5. Opens Bell Miner.
+- **Say Cheese**: Raise a Quokka to level 5. Opens Quokka.
+- **Top of the Food Chain**: Hold 4 level 5 pets at once. Opens Alpha.
+- **Golden Thread**: Keep a fruit gold through 6 merges in a row. Opens Gold Standard.
+- **Kaboom**: Destroy 5 fruit with a single Boom (chain blasts count). Opens Chain Blast.
+- **Wild Night**: Make 3 Wildcard merges in one jar. Opens Masquerade.
+- **Cheese Course**: Beat The Rot. Opens Blue Cheese.
+- **Thaw**: Beat Cold Snap. Opens Ice Sculptor.
+- **Tiny Army**: Make 20 fruit of size 2 to 4 in one jar. Opens Nursery.
+- **High Rise**: Have 3 fruit of size 8 or bigger in the jar at once. Opens Skyline.
+- **Domino Effect**: Reach a combo of 7. Opens Domino.
+- **Winning Streak**: Win 25 runs. Opens crown.
+- **Half Century**: Win 50 runs.
+- **Centurion**: Win 100 runs.
+- **Back for More**: Lose 50 runs. Opens lemon.
+- **Glutton for Punishment**: Lose 200 runs.
+- **Never Give Up**: Lose 500 runs. Opens ghost.
+- **Regular**: Start 25 Rogue runs.
+- **Frequent Flyer**: Start 100 Rogue runs.
+- **Lifer**: Start 250 Rogue runs.
+- **No Days Off**: Start 500 Rogue runs.
+- **Merge Machine**: Make 20,000 merges (over all your runs).
+- **Fifty Thousand**: Make 50,000 merges (over all your runs).
+- **Melon Patch**: Make 50 Watermelons (over all your runs).
+- **Melon Empire**: Make 150 Watermelons (over all your runs).
+- **Melon Legend**: Make 500 Watermelons (over all your runs).
+- **Gold Reserve**: Merge 500 gold fruit (over all your runs). Opens Golden Touch.
+- **El Dorado**: Merge 1,500 gold fruit (over all your runs).
+- **Crate Collector**: Get 150 crates (over all your runs).
+- **Warehouse**: Get 400 crates (over all your runs).
+- **Feeding Time**: Your pets eat 200 fruit (over all your runs).
+- **Banquet**: Your pets eat 750 fruit (over all your runs).
+- **Wrecking Crew**: Destroy 250 fruit (over all your runs).
+- **Demolition Derby**: Destroy 1,000 fruit (over all your runs).
+- **Scorched Orchard**: Destroy 3,000 fruit (over all your runs).
+- **Mad Scientist**: Make 25 fusions (over all your runs).
+- **Grand Alchemist**: Make 100 fusions (over all your runs).
+- **Boss Rush**: Beat 50 bosses (over all your runs).
+- **Big Game**: Beat 200 bosses (over all your runs).
+- **Monster Hunter**: Beat 500 bosses (over all your runs).
+- **Teppanyaki**: Win a run holding the Paring Knife (or Hibachi) and the Slingshot. Opens wave, oni, oni.
+- **You Rock!**: Win a run holding 5 rock items: Rock Garden, Gargoyle, Pebble Polish, Geode, Petrify, Shatter. A fusion counts once for each of them in it. Opens cobble, rock.
+- **Rock and/or Roll!**: Win a run on Ripeness 4 or higher holding 5 rock items (as in You Rock!). Opens rock.
+- **Rock and Roll Hall of Fame, you!**: Win a run on Ripeness 8 holding 5 rock items (as in You Rock!). Opens rstar.
+- **Fast Forward**: Skip a jar.
+- **Double or Nothing**: Take Double Up while holding 20 coins or more.
+- **Golden Ticket**: Buy the Ambrosia charm an Ambrosia Ticket gives you.
+- **Juice Bar**: Buy both Juiced charms from one Juice Box.
+- **Seed Money**: Buy 3 free seeds from a Seed Sale in a single shop.
+- **The Long Way Round**: Take Detour twice in one run.
+- **Pocketful**: Hold 3 skip rewards at once.
+- **Truant**: Skip 5 jars in one run. Opens Truant's Note.
+- **Lucky Find**: Take a Legendary from a Rare Find.
+- **Hexed**: Buy a Cursed charm.
+- **Bad Omen**: Take a charm from a Cursed Crate.
+- **Back to Monkey**: Win a run after selling a Toolshed locked all your tools. Opens munky.
+- **That's Illegal!**: Hold 4 of the same tool. Opens pegs.
+- **Jungle Floor**: Grow an Overripe fruit into a Peach (9). Opens peach.
+- **C.R.E.A.M**: Use Cash Out 4 times between two drops. Opens cream, Fireworks, mc.
+- **Haunted**: Clear a jar holding 3 Cursed charms.
+- **Deal with the Devil**: Win a run holding a Cursed charm. Opens devil.
+- **Seven Years' Bad Luck**: Clear 7 jars in one run holding Cracked Mirror.
+- **Ironclad**: Clear a jar holding Iron Pact and 4 tools.
+- **Night Vision**: Make 20 merges in the dark in one jar holding Lights Out.
+- **The Fool**: Merge 5 Wildcards in one jar holding Tarot Deck.
+- **Boiling Point**: Make 10 merges in the top half of the jar in one jar holding Pressure Cooker.
+- **Stone Cold**: Have 8 rocks in the jar at once holding Heart of Stone.
+- **Full Coven**: Clear a jar holding each Cursed charm (over all your runs). Opens hexeye.
+- **Ticket Collector**: Take every skip reward at least once (over all your runs).
+- **Playing Hooky**: Skip 50 jars (over all your runs).
+- **Absent Without Leave**: Skip 250 jars (over all your runs).
+- **Express Lane**: Win a run having skipped 8 jars or more. Opens ticket, Hall Pass.
+- **No Show**: Win a run on Ripeness 4 or higher without playing a jar you could have skipped.
+- **Spooked**: Drop 25 Ghost fruit (over all your runs).
+- **Haunted**: Drop 200 Ghost fruit (over all your runs). Opens Séance, ghost.
+- **Poltergeist**: Drop 1,000 Ghost fruit (over all your runs).
+- **Hot Air**: Drop 25 Balloon fruit (over all your runs).
+- **Up, Up and Away**: Drop 200 Balloon fruit (over all your runs). Opens Party Popper.
+- **Zeppelin**: Drop 1,000 Balloon fruit (over all your runs). Opens balloon.
+- **Fragile**: Drop 25 Glass fruit (over all your runs).
+- **Glass Act**: Drop 200 Glass fruit (over all your runs). Opens Kintsugi.
+- **Hall of Mirrors**: Drop 1,000 Glass fruit (over all your runs). Opens Glass Blade.
+- **Past Its Best**: Drop 25 Overripe fruit (over all your runs).
+- **Fermenting**: Drop 200 Overripe fruit (over all your runs). Opens Compote.
+- **Compost Heap**: Drop 1,000 Overripe fruit (over all your runs). Opens ovr.
+- **Now You See Me**: Drop 25 Chameleon fruit (over all your runs).
+- **Shapeshifter**: Drop 200 Chameleon fruit (over all your runs). Opens Mimic.
+- **Master of Disguise**: Drop 1,000 Chameleon fruit (over all your runs). Opens cham.
+- **Prickly**: Drop 25 Thorny fruit (over all your runs).
+- **Thicket**: Drop 200 Thorny fruit (over all your runs). Opens Briar Patch.
+- **Crown of Thorns**: Drop 1,000 Thorny fruit (over all your runs). Opens thorn.
+- **Podcast**: Drop 25 Seedpod fruit (over all your runs).
+- **Seed Bank**: Drop 200 Seedpod fruit (over all your runs). Opens Pea Shooter.
+- **Sower**: Drop 1,000 Seedpod fruit (over all your runs). Opens pod.
+- **Double Take**: Drop 25 Double Yolk fruit (over all your runs).
+- **Scrambled**: Drop 200 Double Yolk fruit (over all your runs). Opens Triple Yolk.
+- **Clutch of Eggs**: Drop 1,000 Double Yolk fruit (over all your runs). Opens yolk.
+- **Mixed Bag**: Drop 3 different fruit variants in one jar. Opens Specimen Board.
+- **Botanical Garden**: Drop 5 different fruit variants in one jar. Opens Mutagen.
+- **Full Catalogue**: Drop 8 different fruit variants in one jar. Opens Chimera.
+- **Hybrid**: Win a run where at least 15% of the fruit you dropped were variants. Opens Hybrid Vigour IV.
+- **Hybrid Strain**: Win a run where at least 25% of the fruit you dropped were variants. Opens terra.
+- **Hybrid Swarm**: Win a run where at least 40% of the fruit you dropped were variants. Opens mutant.
+- **Full Bloom**: Hold Hybrid Vigour IV.
+- **Pure Strain**: Clear a jar of 15 drops or more where 90% of the fruit you dropped were one variant. Opens Specimen Board.
+- **Under Glass**: Win a run with the Terrarium Jar on Ripeness 4 or higher. Opens canopy.
+- **Glass Ghost**: Drop 6 Ghost and 6 Glass fruit in one jar. Opens Haunted Glasshouse.
+- **Up and Away**: Drop 6 Balloon and 6 Seedpod fruit in one jar. Opens Puffball Vine.
+- **Bad Eggs**: Drop 6 Overripe and 6 Double Yolk fruit in one jar. Opens Old Henhouse.
+- **Spiky Customer**: Drop 6 Chameleon and 6 Thorny fruit in one jar. Opens Lizard Thicket.
+- **Double Trouble**: Drop a double variant.
+- **Strange Hybrids**: Drop 2 different double variants in one jar.
+- **Menagerie**: Drop all 4 double variants in one run.
+- **Spliced**: Drop 250 double variants (over all your runs). Opens The Splice.
+- **Through the Looking Glass**: Drop 100 Wraithglass fruit (over all your runs). Opens wgl.
+- **Puff Piece**: Drop 100 Puffball fruit (over all your runs). Opens puf.
+- **Rotten to the Core**: Drop 100 Rotten Egg fruit (over all your runs). Opens regg.
+- **Thorny Devil**: Drop 100 Bramble Lizard fruit (over all your runs). Opens blz.
+- **Costume Party**: Unlock 12 players (not counting this one). Opens The Melon Queen.
+- **Birds of a Feather**: Hold 5 Rainbow Lorikeets at once.
+- **Birding**: Hold every kind of bird in one run: Magpie, Cockatoo, Lorikeet, Falcon, Currawong, Whipbird, Bell Miner and Early Bird. Opens Dawn Chorus.
+- **Headbanger**: Make 40 cockatoo bites in one run.
+- **Terminal Velocity**: Make a falcon dive merge on 3 drops in a row.
+- **Encore Encore**: Make two Encore ×3 merges in a row.
+- **Ding Ding**: Ring 5 Peals in one jar. Opens bell.
+- **Crack of Dawn**: Make 4 merges in one whipbird crack in the first 6 drops of a jar.
+- **Happiest Animal**: Make 10 merges in a row in the quokka's patch.
+- **Hoarder**: Have your magpie gild 30 fruit in one run. Opens silver.
+- **Bird Bath Time**: Give your birds 15 baths in one jar.
+- **Wildlife Warrior**: Hold 5 Australian pets at once. Opens gum.
+- **Crikey!**: Win a run holding 5 Australian pets.

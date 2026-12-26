@@ -1,0 +1,1052 @@
+## t.rock | Rocks | Fruit you can get | rgard | rock
+~ A rock never merges. It takes up room, until you build around it.
+. A rock counts as a fruit in the jar, so Hoarder counts it and Clean Plate minds it.
+. A rock can go over the line and end the run, unless you hold Gargoyle, Zen Garden or Stonehenge.
+. A Boom blast breaks a rock of size 6 or smaller, which counts as destroyed. A bigger one loses a size.
+. A boulder (Zen Garden) counts as 3 rocks wherever rocks are counted.
+. Evil Cherries and Clouds are rocks too. They never join a boulder.
+. Windfall never gives a rock back.
++ blight: Every 3rd Cherry, Strawberry or Grape (one of the three) is a rock, for the whole boss jar.
++ sour: Most Orchard items send rocks when they work backwards. A full Orchard can make 1 drop in 3 a rock.
++ stone: Every 5th drop is a rock, then every 3rd.
++ ct.stone: Every 5th drop is a rock, for one jar, and you are paid a crate for it.
++ ct.cblight: Blight for one jar, for 3 coins.
++ twins: Every merge that makes a size 3 or bigger drops an Evil Cherry.
++ whale: Clouds count as rocks for as long as you leave them alone.
++ gamble: Skulls are its most common spin, and each drops a rock.
++ melon: One big rock in phase 2, which never counts as over the line.
++ jar.quarry: Every 6th drop is a rock.
++ medusa: One tap turns a whole cluster to stone.
++ zen: Every 6th fruit is a rock, and they grow into boulders.
++ mode.sabotage: A rival can drop a rock on you.
++ petrify: Any fruit you tap becomes a rock until the next jar.
+* zen: ×0.25 for each rock, and touching rocks join into boulders worth 3.
+* ccave: 2 merges crack a rock into gold, and it adds 20 points to each merge on the way.
+* phil: A merge with a gold fruit turns every rock it touches into gold.
+* gage: Does what Philosopher's Stone does to rocks.
+* sthenge: Two rocks of a size merge into gold, and each rock is +0.4 Mult.
+* hoard: Rocks count as fruit in the jar, +0.15 Mult each.
+* jar.quarry: Merges break the rocks they touch for 25 points each.
+* ckt.Vandal: Every 2nd bite goes to the biggest rock and scores double. The rock shrinks but stays a rock.
+- boom gtree cbomb
+- tidy: Each rock takes one of your 6 places.
+- dark: You cannot see where the rocks are.
+## t.gold | Gold fruit | Fruit you can get | midas | gold
+~ Merges for ×2 and pays 2 coins.
+. A merge of a gold fruit with a plain one counts as gold.
+. The ×2 comes after Mult, so The Auditor cannot cut it.
+. Golden Hand, Golden Rain and the Golden Apple Tree make a better gold: ×3 and 4 coins.
+. The Bleak Night cannot take a gold fruit's face, and turning a faceless fruit gold gives its face back.
+. Helix gains 2% more when she grabs a gold fruit.
++ hunter gage phil ghand fknox gdig
++ gamble: Cherries make your next fruit gold, and 777 drops in 2 gold fruit.
++ mole.Gold_Vein: Every 3rd meal in a jar turns the nearest fruit gold.
++ mole.Strike_Gold: Every 2nd meal leaves a gold fruit behind.
++ lady.Seven_Spot: Every 7th hop turns the fruit gold.
++ mag.Crown_Jewels: 2 gold fruit a visit.
++ mag.Master_Thief: Every 3rd visit swaps your Next fruit for a gold one, a size bigger.
++ ccave sthenge
+* hunter: +0.5 Mult for each gold fruit in the jar.
+* mag.One_for_Joy: Gold merges get ×2, or ×3 when both fruit are gold.
+* fknox: Coins paid by gold become Mult, and gold never counts as over the line.
+* bleak: Gold fruit keep their faces.
+* audit: The gold ×2 is not Mult, so he cannot cut it.
+- helix: She gains 2% extra from each gold fruit she grabs.
+- ct.cworms: A drop that arrives mouldy loses its gold.
+- petrify: Turning a gold fruit to stone takes the gold off.
+## t.ghost | Ghosts | Fruit you can get | haunt | ghost
+~ Sinks through everything that is not its size, then turns solid.
+. It finds its own size, or stops on the floor.
+. While it sinks it cannot be wrapped, grabbed or marked by a boss.
+. A Wraithglass is a Ghost that turns to Glass when it goes solid.
++ haunt wisp gbat hglass sporch mutag
++ bat.Colony: 2 Ghosts every visit.
++ bat.Full_Moon: Every 4th visit, every fruit is a Ghost until the next one.
++ bat.Afterlife: A Ghost merge makes another Ghost.
+* seance: Every Ghost comes back up and merges two sizes up.
+* gbat: Ghost merges get ×1.75.
+* bat.Poltergeist: Ghost merges get ×2.25.
+* bat.Echolocation: Ghosts drift towards their twin as they fall.
+* low: They sink to the bottom third, where merges are ×2.
+* fshow: They sink to the floor.
+* web: Ghosts pass through her silk.
+* reaper: He never marks a Ghost.
+* dark: A Ghost finds its twin without you seeing it. The Ghost Bat comes a drop sooner here too.
+- rot: They end up on the floor, where fruit go mouldy.
+- spawn: Once solid, they are down in his toxin.
+## t.balloon | Balloons | Fruit you can get | bvine | balloon
+~ Floats up to just under the line for 5 drops, then pops and falls.
+. It never counts as over the line while it floats, but it does count as pile height.
+. A floating Balloon weighs almost nothing, and bosses cannot wrap or grab it.
+. A Puffball floats like a Balloon, then pops into a Seedpod.
++ bvine dfield pufv mutag
+* popper: When it pops, every fruit touching it grows a size.
+* wire: A floating Balloon reaches the gold line for you.
+* ivy medusa
+* helix: She never grabs a floating Balloon.
+* web: Her silk never wraps one, but it adds no weight to snap a strand either.
+* spawn: The toxin and toads leave a floating Balloon alone.
+- cplum: Waiting Balloons do not count towards a Chameleon's colour.
+## t.glass | Glass | Fruit you can get | ggraft | glass
+~ Drop a bigger fruit on it and it breaks into two, a size smaller.
+. A Glass Cherry just breaks, which counts as destroyed.
+. Glass is not made of rock: rock items do nothing with it.
++ ggraft sglass hglass sporch mutag
+* kintsugi: The halves turn gold and join back up, which counts as a merge.
+* pip: Two smaller halves mean more small merges.
+* fry: The halves are smaller, and small merges are ×2.
+* helix: Glass breaks in her grip, so she cannot hold it.
+* soil: Bigger drops break more Glass.
+## t.over | Overripe | Fruit you can get | monst | ovr
+~ Grows a size by itself if it has not merged 4 drops after landing.
+. Late Harvest grows them up to a Pear, Monstera up to a Pineapple.
+. Growing is not a merge, so it scores nothing without Compote. It does count for Anansi.
+. A Rotten Egg grows the same way, then becomes a Double Yolk.
++ monst lateh ftrap hhen mutag
+* compote: The growth scores as a merge and keeps your combo alive.
+* collect: Growing to the size he wants counts as making it.
+* slow: Waiting lets them grow, and each second adds Mult.
+* sky: They grow into the big sizes by themselves.
+- reaper: You have half the drops, so half the time to grow.
+## t.cham | Chameleons | Fruit you can get | cplum | cham
+~ Its merge scores as if it made the biggest fruit in the jar.
+. ×1.5 when green, ×2 yellow (pile above half the jar), ×3 red (above three quarters).
+. The fruit it makes is a Chameleon too, so one can pay again and again.
+. The disguise changes the points only. Charms still see the real size.
++ cplum krose lthick sporch mutag
+* mimic: It copies the biggest fruit it touches and merges with it.
+* wire: Both want a tall pile.
+* melon: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon, 66 points before Mult.
+* garg: Rocks count towards the height that turns it red.
+* audit: The colour bonus is not Mult, so he cannot cut it.
+- tidy: A low pile keeps it green.
+- helix: She gains 2% extra when she grabs one.
+## t.thorn | Thorny fruit | Fruit you can get | bhedge | thorn
+~ Pops the smallest fruit it first lands on.
+. What it pops counts as destroyed. It never pops a rock, a gold fruit, or an anchored or petrified one.
+. A Bramble Lizard pops like a Thorny fruit, then stays a Chameleon.
++ bhedge holly lthick sporch mutag
+* briar: It pops up to 3, and each counts as a merge.
+* ash: 15 points for each fruit popped.
+* bonfire: Each pop lights the next 3 merges.
+* web: Landing on her silk cuts the strand.
+* helix: Landing on a root makes it let go, and she loses 2%.
+- hive: It can pop a pollinated fruit.
+## t.pod | Seedpods | Fruit you can get | podt | pod
+~ Drops a Cherry beside the new fruit when it merges.
++ podt sunf pufv mutag
+* pea: The Cherry is fired at the nearest Cherry.
+* nurs: Every Cherry is Mult.
+* pit: Free Cherries for Stone fruit merges.
+* helix: If she grabs one, it still drops a Cherry.
+- weed: The free Cherries still come, but you have none for them to match.
+- tidy: Every merge leaves one more fruit behind.
+## t.yolk | Double Yolks | Fruit you can get | tstem | yolk
+~ After it merges, the new fruit pulls in one of its size and merges again.
++ tstem squash hhen mutag
+* tyolk: It keeps pulling until none are left.
+* cresc: The second merge is already ×2.
+* dom
+* helix: Double-edged: she drinks twice as much from one.
+* anchor: The fruit it wants stays where you left it.
+## t.sticky | Sticky fruit | Fruit you can get | mtap | sticky
+~ Stays exactly where it lands, but still merges.
+. It does not move when the jar is shaken, swirled or tilted.
+. The Glutton cannot eat it.
++ mtap ffox
++ sticky: Every 3rd fruit is Sticky, then every 2nd.
++ ct.sticky: Every 3rd fruit, for one jar, and it pays a seed level.
++ fox.Fruit_Bat: 2 Sticky fruit a visit.
++ fox.Messy_Eater: A Sticky merge makes the fruit around it Sticky.
+* stooth: +20 points a merge.
+* ffox: Sticky merges get ×2.
+* fox.Gum_Drop: Sticky merges get ×3.
+* fox.Sweet_Lips: +30 points a merge.
+* fox.Camp: They never count as over the line, and each merge is +0.5 Mult.
+* fox.Big_Wings: Their twins drift towards them.
+* wall: Stick one to the wall and every merge on it scores.
+* lodes: His Clump and Flip leave a stuck fruit alone.
+* glut: He cannot eat it.
+- helix: She only lets go of a Sticky fruit when it turns to stone.
+- shake: Stuck fruit do not move.
+- whirl: Stuck fruit do not move.
+## t.mag | Magnets | Fruit you can get | lode | magnet
+~ Pulls in fruit of its own size.
++ lode lodestar sharp
++ hotbed: Your Next fruit is a Magnet when a combo reaches 3.
+* chain: Several of a size arrive together.
+* htrick: It brings the third fruit close.
+* dark: It finds its matches in the dark for you.
+* mirror: It forgives a flipped aim.
+* helix: Tears a fruit of its size out of her roots.
+## t.boom | Boom fruit | Fruit you can get | boom | bomb
+~ Goes off 1.3 seconds after landing and destroys up to 3 fruit around it.
+. It does not use up a drop, and it never merges.
+. With Fireworks, the Gunpowder Tree, Volcano or Cluster Bomb, each fruit it destroys counts as a merge.
++ volcano pkeg
+* cluster citblast bigbang pkeg sing
+* compost: Each fruit it destroys is +0.05 Mult.
+* bonfire: Each blast lights the next 3 merges.
+* whale: A blast pops Clouds without costing you a merge.
+* web: A blast in reach cuts her silk.
+* helix: A blast near a root makes it let go, and she loses 2%.
+* rival: A blast clears Black fruit off the board.
+* twins: A blast clears Evil Cherries.
+- paint: She never paints one, but it can blow up your clean pairs.
+## t.wild | Wildcards | Fruit you can get | joker | wild
+~ Merges with any size and makes one size up from the bigger of the two.
+. Its merge scores half, unless you hold Wild Card, Full Deck or Circus, or play the Jester Jar.
++ jar.jester: Every 8th fruit, and they score in full.
++ fdeck circus sleight
++ carnival: A combo with 3 families makes your Next fruit one.
++ lori.Technicolour: Every fruit a lorikeet sits on becomes one.
+* fdeck mball carnival circus
+* rival: Merge one with a Black fruit of any size to take it back.
+* collect: One Wildcard and an Apple make the Pear he wants.
+* vise: One Wildcard and an Orange make an Apple, which opens the walls.
+* lori.Rainbow: The ones they make score in full.
+- helix: She gains 2% extra when she grabs one.
+- prune: Even with Masquerade, the merge scores nothing if the new fruit comes from a cut family.
+## t.odd | Treats, Charged, Coin, Candy and Brittle fruit | Fruit you can get | treat | treat
+~ Ordinary fruit carrying one small bonus.
+. Treat: your pets eat it first, for 1 XP.
+. Charged: when it merges, every tool gains 1 charge.
+. Coin: when it merges, it pays 1 coin.
+. Candied: when it merges, the merge scores 40 more points. This is not the Candied edition on an item.
+. Brittle: crumbles 6 seconds after landing if it has not merged, which counts as destroyed.
+. Golden egg: when it merges, it pays half the new fruit's size in coins.
++ treat sbush mtree smaple term
++ mint: Stamps the smallest fruit next to a big merge into a coin fruit.
++ goose: Every 10th fruit is a golden egg.
++ cat.Compost: Every 3rd meal makes your Next fruit Candied.
+* helix: Charged fruit cost her 2%, and she cannot hold one.
+* ash: A Brittle fruit that crumbles is worth 15 points.
+* battery: Charged fruit give double.
+## t.glow | Glowing fruit | Fruit you can get | glade | glow
+~ A merge with one always counts as part of a combo, however long it has been.
+. The Blackout: glowing fruit stay lit in the dark, with a faint light around them. It is the only fruit you can still see there.
++ glade
+* chain: You never have to hurry to keep a combo.
+* cresc: The combo ×2 without the rush.
+* gbat: Glow merges get ×1.75, the same as Ghosts.
+* bat.Poltergeist: Glow merges get ×2.25.
+* dark: They stay lit, so you can see where to drop.
+* lout: The dark pays ×3, and glowing fruit show you where to merge.
+* clock: You can keep a combo without beating his timer.
+* jar.relay: A merge outside a combo scores half there. A Glow merge never is.
+- slick: Every fruit is Slippery there, so none of yours glow.
+## t.heavy | Heavy and bouncy fruit | Fruit you can get | lead | hv
+~ Heavy fruit sink and push others aside. Bouncy ones spring 4 times.
+. Heavy is 8 times the weight. It lasts until the fruit merges or the jar ends.
+. Helix, the toxin and the toads leave both kinds alone.
++ lead sink rubber
++ play: Cherries and Strawberries bounce.
++ ball: Not Heavy, but Apples and bigger fall faster and hit harder.
+* low: It sinks into the bottom third.
+* web: It counts 8 times on her silk, so the strand snaps.
+* storm: It sinks in his water while everything else floats.
+* helix: She never takes a Heavy or bouncy fruit, and Lead Weight tears one out.
+* spawn: The toxin does not touch them.
+* pinball: Bouncy fruit collect wall bounces.
+- bleak: Nothing rolls or bounces there.
+## t.pol | Pollinated fruit | Fruit you can get | bee | pol
+~ Scores ×3 when it merges.
+. Your pets leave pollinated fruit alone, unless you hold Nectar.
+. The ×3 comes after Mult, so The Auditor cannot cut it.
++ bee hive bfly nectar
++ bee.Queen_Bee: The fruit a pollinated merge makes is pollinated too.
++ bee.Pollen_Burst: A pollinated merge pollinates the nearest fruit.
++ bee.Double_Visit: 2 fruit a visit.
++ lady.Pollinator: Every 3rd hop pollinates the fruit she lands on.
+* hcomb: +0.6 Mult each, and a pollinated merge stays pollinated once.
+* pcount: +0.5 Mult each.
+* bee.Royal_Jelly: Every one gives every tool a charge.
+* bee.Royal_Guard: They never count as over the line.
+* bee.Honey_Rush: +0.1 Mult each this jar.
+* audit: The ×3 is not Mult, so he cannot cut it.
+- helix: She gains 2% extra from each one she grabs.
+- sour: Beehive sends mouldy fruit instead.
+## t.dbl | Double variants | Fruit you can get | splice | wgl
+~ Two fruit variants in one: Wraithglass, Puffball, Rotten Egg and Bramble Lizard.
+. Wraithglass: Ghost, then Glass. Puffball: Balloon, then Seedpod.
+. Rotten Egg: Overripe, then Double Yolk. Bramble Lizard: Thorny, then Chameleon.
++ hglass pufv hhen lthick splice sporch
+* sporch: Merges with one get ×2.
+* spec: More kinds of variant in one jar.
+* chim: Its merges can make them too.
+- slick: No special fruit drop at all.
+## t.mould | Mould | Trouble that can pay | mring | mould
+~ A mouldy fruit cannot merge.
+. A fruit that arrives mouldy loses its gold.
+. Thawing cures it. So does a ladybird with Aphid Patrol.
+. Pesticide stops every kind of mould, the helpful kinds too.
++ worms: Every 12th drop arrives mouldy.
++ ct.cworms: Worms for one jar, for 4 coins.
++ rot: Fruit of size 6 or smaller go mouldy on the floor.
++ sour: Beehive, Golden Hour and Prospector send mouldy fruit when they work backwards.
+* fondue: Mouldy fruit merge with any fruit of their size, at ×2.
+* bcheese: Two mouldy fruit merge, at ×2.
+* helix: She loses 2% when she grabs a mouldy fruit.
+* reaper: He never marks one.
+* lady.Aphid_Patrol: She goes to mouldy fruit first and cleans them.
+- chain: A mouldy fruit breaks up your pairs.
+## t.frost2 | Freezing | Trouble that can pay | fpock | ice
+~ A frozen fruit cannot move or merge until it thaws.
+. Frost, Frost Pocket and Four Seasons only hold the fruit for 3 seconds.
+. Cold Snap's ice also shrinks it a size when it thaws, and a Cherry vanishes. That does not count as destroyed.
+. A frozen fruit cannot be eaten by The Glutton or grabbed by Helix.
++ frost: Every 4th drop freezes where it lands.
++ ct.cfrost: Frost for one jar, for 3 coins.
++ ice: Every 4th fruit freezes up to 4 around it.
+* isculpt: ×2 on its next merge.
+* fondue: Frozen fruit can merge, at ×2.
+* lodes: His magnet tricks leave frozen fruit alone.
+* helix: A fruit that freezes beside a held one makes that root skip a drink.
+* glut: He cannot eat a frozen fruit.
+* lady.Aphid_Patrol: She thaws them.
+- bull: A fruit that freezes as it lands cannot merge on impact.
+- chain: 3 seconds is longer than a combo lasts.
+## t.boss2 | States only a boss causes | Trouble that can pay | salt | tar
+~ Things a boss does to a fruit, and what gets it back.
+. Tarred (The Slick): cannot merge for 3 drops.
+. Parched (The Wilt): half the weight, cannot merge for 3 drops.
+. Wrapped (The Weaver): cannot merge until the strand snaps.
+. Faceless (Bleak Night): cannot merge until a merge happens beside it or it turns gold.
+. Frostbite (Cold Snap, phase 2): shatters if hit hard by something it cannot merge with.
+. Painted (The Portrait): red, blue or yellow. Two different paints score nothing.
+. Slippery (The Slick): slides, with almost no grip.
+. Black (The Grandmaster): his, until you merge into it.
+. A counter from your bag clears paint, tar, silk, slime, roots and water out of the jar at once.
++ slick wilt web bleak ice paint rival
+* lady.Aphid_Patrol: Cleans mouldy, frozen, Tarred and Parched fruit.
+* midas: Gives a faceless fruit its face back.
+* turp: Wipes off paint and tar.
+* snip: Cuts silk and roots.
+* salt: Clears slime and ice.
+## t.score | Points and Mult | How scoring works | times | mult
+~ Each merge scores its points × your Mult.
+. Points come from the fruit you make: Strawberry 3, Grape 6, Lemon 10, Orange 15, Apple 21, Pear 28, Pineapple 36, Peach 45, Rockmelon 55, Watermelon 66.
+. Adding points helps small merges most. Adding Mult helps everything.
+. "+" Mult is added up first, then every "×" multiplies it. Many + charms want one good ×, and the other way round.
+. Some bonuses come after Mult: gold, pollen, Ladybird, Double Down, Cyclone, Limelight, Supernova, clean cuts, Chameleon colours, and everything that "scores twice".
+. The order of your charms does not matter, except to The Thief and Stowaway.
++ juicer honey sauce fert ed.c ed.j ed.a
+* stow: Your rightmost charm counts twice.
+* jar.blend: It averages points and Mult before multiplying, so you need both.
+- audit: Mult above ×6 counts half, then above ×4 a quarter.
+## t.after | Bonuses The Auditor cannot touch | How scoring works | ddown | aud
+~ These multiply the score after Mult, so his cut never reaches them.
+. He cuts the Mult from your charms, then the rest is multiplied on top.
++ midas ghand prosp grain bee hive lady ddown cyclone lime nova knife hibachi cplum krose echo dtake cmir curr moment
++ curr.Mimicry: Your next merge scores twice.
++ qok.Best_Mates: Every 5th merge in its patch scores twice.
++ sling.Meteor: A High Shot merge scores twice.
+* audit: He halves Mult above ×6 but cannot touch any of these.
+## t.fams | The six fruit families | How scoring works | masq | fam
+~ Every size belongs to a family, and some charms only pay for one.
+. Stone fruit: Cherry, Peach. Berries: Strawberry, Grape. Citrus: Lemon, Orange.
+. Pome: Apple, Pear. Tropical: Pineapple. Melons: Rockmelon, Watermelon.
+. A family merge is two fruit of that family. What matters is what you merge, not what you make.
+. The Pruner only ever cuts Stone fruit, Berries, Citrus or Pome.
++ jar.jester: Family charms turn up more there.
+* carnival marm jam mill mball medley
+- prune: Merges of one family score nothing, then two.
+## t.combo | Combos | How scoring works | chain
+~ Merges less than 1 second apart, each one keeping the combo alive.
+. Metronome holds it for 2.5 seconds, Tambourine adds 0.5, the Relay Jar starts at 2, a Stopwatch Lap holds it for 1.5.
+. Merges a tool or a pet makes count towards it, the same as yours.
+. The combo clock runs on real time, so slower falls and full jars cost you.
++ cyclone wildfire orchs scell
++ jar.relay: Combos last 2 seconds.
++ stopw.Tight_Chain: 1.5 seconds between merges, in a Lap or not.
++ stopw.Relay: One gap of up to 2 seconds is forgiven in each combo.
++ falc.Fastest_Bird: One dive becomes two merges.
++ rpos.Joeys: Up to 3 carries in a row.
+* wildfire gfin aval carnival orchs scell wfort
+* jar.relay: Merges outside a combo score half.
+* stopw.Fever: A combo of 6 in a Lap makes everything ×2.
+- lodes: A Slam stops all your landed fruit from merging.
+- beat: He sets your pace, not you.
+- moo: Drop fast and he takes more fruit.
+## t.many | Lots of merges | How scoring works | hot
+~ Charms that count merges, and ways to get more of them in a jar.
+. A combo, a Boom blast and a Double Yolk all add merges without using drops.
++ jar.see: 3 more drops in every jar.
++ jar.hour: 3 more drops in every jar.
+* wildfire picnic slotm hfund
+* spawn: Every merge beside a toad stuns it.
+- hour: 6 fewer drops.
+- reaper: Half the drops.
+- ct.short: 6 fewer drops.
+## t.twice | Scoring a merge again | How scoring works | echo
+~ Things that score a merge twice, and merges worth scoring twice.
+. Scoring twice happens after Mult, so everything the merge was worth is doubled.
+. These stack with each other: Echo and Cracked Mirror on one merge is ×4.
++ curr.Mimicry: Your next merge after a call scores twice.
++ curr.Copycat: It repeats your best merge of the jar.
++ sling.Meteor: A High Shot merge scores twice.
++ qok.Best_Mates: Every 5th merge in its patch.
++ mockb orchs amph cring
++ glue
+* audit: He cuts Mult, not repeats.
+- slime: A merge inside his blob scores half, repeats included.
+- paint: Mud scores nothing, however often you repeat it.
+## t.small | Small fruit | How scoring works | nurs
+~ Cherries to Lemons: quick to merge, low in points, and loved by many charms.
+. Making a size 4 or smaller scores 3 to 10 points, so these builds live on Mult and counters.
+. A jar of small fruit gives far more merges, so more charge and more triggers.
++ swarm: He drops nothing but the two smallest fruit.
++ overg: Every 5th drop is a Cherry.
++ ct.covg: Overgrowth for one jar, for 3 coins.
++ ice: Fruit he freezes thaw a size smaller.
++ spawn: His toxin and toads shrink your fruit.
++ jar.hour: Small fruit charms turn up more there.
+* frenzy play snack jam keep picnic bseed
+* rival: Small drops give him small Black fruit.
+* helix: Small fruit give her 5%, not 7%.
+- jar.giant: Cherries and Strawberries never drop.
+- vise: Only a size 6 or bigger opens his walls.
+- reaper: Only size 4 and up gives a drop back, then size 6.
+- collect: He wants a Pear.
+- glut: He eats size 5 and smaller.
+## t.big | Big fruit | How scoring works | heavy
+~ Apples and up: slow to make, high in points, and the ones bosses reach for.
+. An Apple is worth 32 Cherries, so bigger drops save a lot of time.
+. A Watermelon leaves the jar when you make it. Melon Mania keeps the first one for 3 merges.
++ jar.giant: Drops are Grapes, Lemons and Oranges.
+* mania skyscr hgard mill bigbang
+* vise: Making a size 6 or bigger opens the walls.
+* collect: He wants a Pear, then a Pineapple.
+* reaper: Big merges give drops back.
+* melon: Her Watermelon counts as one of Skyline's sizes.
+- swarm: Making one Apple takes 32 Cherries there.
+- wilt: He shrinks your biggest fruit every 4 drops.
+- helix: She takes the biggest fruit near her, and bigger ones feed her more.
+- rival: Big drops give him big Black fruit.
+- jar.hour: A Pineapple or bigger cannot fit through the neck.
+## t.kill | Destroyed fruit | How scoring works | bonfire
+~ Fruit taken out of the jar without merging.
+. Counts: Boom blasts, pet meals, Thorny pops, Sieve, Harvest, Fine Mesh, Smoothie, Safety Net, Phoenix, crumbled fruit, broken rocks.
+. Does not count: fruit Mooleywonk takes, fruit the toxin dissolves, and Cherries that vanish when Cold Snap's ice thaws.
+. Petrified fruit count when they crumble at the start of the next jar.
++ glut: Every fruit he eats counts as destroyed.
++ whale: Every Cloud that bursts counts as destroyed.
++ helix: What she swallows in phase 2 counts as destroyed.
++ jar.quarry: Rocks broken by a merge count as destroyed.
++ smoothie mesh mill snack volcano petrify
++ hog.Spiky_Ball: Each meal pops a second fruit.
++ hog.Pincushion: It pops every small fruit it rolls over.
++ bpos.Top_Dog: Throws the smallest fruit out after every carry.
++ mag.Pinch: Takes the smallest fruit every visit.
++ mole.Mole_King: Digs out the highest fruit to save the jar.
+* volcano pkeg
+- moo: Fruit he takes do not count.
+## t.high | Pile height | The jar | wire
+~ The pile's top, the gold line and the line that ends the run.
+. The gold line is 30% of the jar below the line, and it moves whenever the line does.
+. A fruit resting over the line for about 3 seconds ends the run.
+. Rocks and floating Balloons count as height. Thrown fruit in the air do not.
+. Never over the line: petrified fruit, floating Balloons, rocks with Gargoyle, gold with Gold Plating, fruit on a wall with Climbing Ivy, pollinated fruit with Royal Guard, Sticky fruit with Camp.
++ lid: The line drops by 14%, and the gold line comes with it.
++ ct.lid: The line drops by 14% for one jar, and it pays a seed level.
++ tide: The line swings, and the gold line swings with it.
++ bleak: Fruit stop dead where they land, so piles stand tall.
+* ivy hgard medusa skyscr
+= fknox: Gold never counts as over the line.
+= hog.Hedge_Wall: 1 second longer over the line.
+= bee.Royal_Guard: Pollinated fruit never count.
+= fox.Camp: Sticky fruit never count.
+= lady.Guardian_Wings: A fruit with a ladybird never counts.
+= mole.Mole_King: Saves the jar once.
+= zen: Rocks never count.
+= ivy: Fruit touching a wall never count.
+- storm: Everything floats up towards the line.
+- ct.thin: 1 second less over the line.
+- masks: Either jar can overflow.
+## t.empty | A tidy jar | The jar | tidy
+~ Ways to empty the jar, and items that want it empty.
+. Rocks, Evil Cherries, Clouds and Black fruit all count as fruit in the jar.
+. The pile stays between jars, so a tidy finish is a tidy start.
++ glut: He eats a fruit every 3 drops for you.
++ masks: Your fruit are split between two jars, and only the one on screen is counted.
++ moo: He takes fruit away as they fall.
+* still
+* helix: With nothing to hold she loses 5% a drop.
+- hoard snack
+- twins: An Evil Cherry with almost every merge.
+- whale: A Cloud every 4 drops.
+- stone: A rock every 5th drop.
+- melon: Her Watermelon takes up a lot of the jar.
+- jar.quarry: Every 6th drop is a rock until a merge breaks it.
+## t.floor | The bottom of the jar | The jar | low
+~ Fruit that sink, and charms that pay for merges down there.
+. "The bottom third" is measured from the line, so a lower line makes it smaller.
++ mole
+* still amph picnic rottn
+- storm: Fruit float off the floor.
+- spawn: The bottom is his toxin.
+- rot: Fruit go mouldy after 12 seconds on the floor.
+## t.wall | The walls | The jar | wall
+~ Fruit kept or thrown against the sides.
++ vise: The walls come to your fruit.
++ slick: Fruit slide until something stops them, often a wall.
+* ivy hgard
+* sling.Wide_Rails: One fruit can be in the way and it still banks.
+- jar.see: The jar leans, so one wall gets everything.
+## t.wait | Leaving fruit alone | The jar | ripe
+~ Fruit that gain by sitting still, and a big finish for them.
+* sing
+- glut: He eats them first.
+- clock: Your fruit drops by itself after 3 seconds.
+- vamp: Your score drains while you wait.
+- wilt: The biggest fruit shrinks every 4 drops.
+- rot: Waiting on the floor means mould.
+## t.drops | Drops | Playing the jar | bag
+~ You get 24 a jar. Running out before the target ends the run.
+. 170 of 178 real runs ended this way, so spare drops are worth a lot.
+. Every 4 drops left over pay a coin, up to 3 coins. Overtime makes it 5.
+. Free drops (Free Sample, Doubles, Passerby, Double Blossom) and Boom fruit do not use one up.
+. The least you can ever get is 8.
++ aval marathon
++ jar.see: +3 drops.
++ jar.hour: +3 drops.
++ reaper: Merges give drops back.
++ feast: Its form Seconds gives drops back for meals.
++ stopw.Rewind: Gives one drop back each jar.
++ mode.sabotage: The Gift is 3 extra drops.
+* marathon dawn tmach
+* reaper: You have half the drops, so your first 6 and last 5 are most of the jar.
+- hour: 6 fewer, then 2 more.
+- ct.short: 6 fewer, for 4 coins.
+- rp.5: 2 fewer in every jar.
+- gamble: Bust takes 2 drops.
+- ddown: Costs 2 drops.
+## t.aim | Picking your moment | Playing the jar | fore
+~ Knowing or choosing what drops, and charms that reward one exact merge.
+. The Next box is hidden by The Fog, Bramble, the Jester Jar, The Mirror's phase 2 and a Blindfold.
+. Root Cellar and Pick Your Own still work when Next is hidden.
+. A fruit in water already counts as touching, so nothing lands clean in The Storm.
++ fortune sharp sleight tmach
++ sling.High_Shot: You pick the exact spot, and it lands a second later.
++ rpos.Ringleader: Takes your Next fruit to its twin.
++ qok.Island_Life: Your Next becomes a copy of the fruit you just made.
+* sharp bprey cring
+* kraken: Drop height decides the size it lands as.
+* beat: Being ready early lets you wait for his beat.
+- fog: Next is hidden, then your own fruit too.
+- bramble: Next and Forecast are hidden.
+- ct.fog: Next is hidden.
+- jar.jester: Next is hidden.
+- mirror: Your aim is flipped, then Next is hidden.
+- ct.mirror: Your aim is flipped.
+- gamble: Every fruit is a random size.
+- kraken: Every 4th fruit changes size as it falls.
+## t.throw | Slingshot throws | Playing the jar | sling
+~ Switch the Slingshot on, pull back and let go.
+. A bank shot bounces off a wall and merges before touching anything else, for ×1.5.
+. Straight down as far as it goes is a High Shot. Straight up is a Spike. Both are skills.
+. Each drop with it on costs 1 charge. Lingering makes that 1 every 2 drops.
+. It has 15 skills of its own and levels up from thrown merges.
++ cpult hibachi
++ jar.moon: You start with a Slingshot, and half gravity makes throws fly.
+* hibachi cpult
+* web: A Spike cuts her silk.
+* dark: Curveball and Homing find the fruit you cannot see.
+- lock: He locks it with the rest.
+- mirror: Your aim is flipped left to right.
+## t.tool | Using tools | Tools | battery
+~ Faster charging, and charms that pay each time you use one.
+. Every merge gives every tool 1 charge. Charge carries over to the next jar.
+. A tool you buy arrives full.
+. Tools you aim stop The Clock's timer while you pick a fruit.
+. Legendary charms with a Use button are not tools. The Padlock does not lock them.
+. A tool with skills (Slingshot, Stopwatch) gains XP from play, not from being used.
++ wshop headline play sleight citblast tremor
++ mole.Undermine: Every meal gives every tool a charge.
++ bat.Echo: Every visit gives every tool a charge.
++ fox.Night_Market: Every visit gives every tool a charge.
++ bee.Royal_Jelly: Every pollinated fruit gives every tool a charge.
++ bmin.Echo_Bell: Every ring gives every tool a charge.
++ lady.Bloom: Every hop gives every tool a charge.
++ whip.Echo_Gully: Every crack gives every tool a charge.
++ rpos.Branch_Hop: Every carry gives every tool a charge.
++ bpos.Rooftop: Every carry gives every tool a charge.
++ curr.Call_and_Answer: Every call gives every tool a charge.
++ falc.Free_Fall: Every dive gives every tool a charge.
++ lori.Blossom_Run: Every visit gives every tool a charge.
++ mag.Lucky_Charm: Every visit gives every tool a charge.
++ jar.kit: You start with 3 tools and 3 slots.
+* headline dbomb
+- lock: Tools are locked, then lose all their charge.
+- ct.lock: Tools are locked for one jar, for 3 coins.
+- miser: Tools charge at half speed, then not at all.
+- jar.hard: You start with none.
+## t.ready | Tools held ready | Tools | fright
+~ Keep tools charged and unused, and get paid for it.
+. A locked tool can still be full, so Stage Fright works under The Padlock until phase 2 empties them.
++ ct.lock: You cannot use them, so they stay full.
++ lock: You cannot use them, so they stay full until phase 2.
+- drive show crowd headline
+## t.pets | Pets | Pets | collar
+~ Charms that visit the jar every few drops, level up and learn skills.
+. A pet gains 1 XP for each jar cleared and 1 for every 5 times it acts. Treats give 1 more.
+. Levels come at 3, 8, 16 and 28 XP. Each level is a skill point, and most trees have 9 skills in 3 branches.
+. From level 3 a pet without a tree comes a drop sooner. Its level 5 is ×1.25 Mult.
+. A fusion keeps the pet's level.
+. Pets keep working when The Padlock locks your tools and when The Swarm picks your fruit.
++ hunter zoo frenzy circus bprey mockb rottn bseed cring bfly nectar dawn
++ jar.kennel: You start with a level 3 pet, and pets level twice as fast.
++ sanct bushg
+* alpha sanct bushg zoo
+* neg: Careful: it plays with your pets too.
+* slime: Points from pet meals are not merges, so his blob does not touch them.
+* reaper: A pet that merges the marked fruit saves it.
+- thief: A pet in your leftmost slot does nothing.
+## t.bird | Birds | Pets | flock
+~ Ten pets are birds, and some charms act when any of them does.
+. Birds: Magpie, Cockatoo, Rainbow Lorikeet, Peregrine Falcon, Currawong, Whipbird, Bell Miner, and their fusions.
++ circus bprey mockb bseed cring hunter dawn
+* dawn dbomb bbath
+* dark: Falcon, Lorikeets and Flock work in the dark without your help.
+## t.eat | Pet meals | Pets | wfed
+~ Pets that eat fruit, food for them, and charms that count the meals.
+. Caterpillar: any fruit up to size 3. Mole: up to size 4, on the floor. Hedgehog: the highest fruit up to size 6.
+. Every meal counts as a destroyed fruit.
+. The Glutton's meals are his. They feed your destroyed-fruit charms but not your pets' meal counts.
++ frenzy zoo
++ cat.Favourite_Food: Pick the size it goes for.
++ hog.Apple_Carrier: Goes for Apples first, and they score double.
+* feast zoo nectar gdig bfly
+* swarm: Everything he sends is small enough to eat.
+* rot: They eat fruit off the floor before it goes mouldy.
+* cat.Sower: Every 3rd meal gives a seed level.
+- glut: He wants the same small fruit.
+## t.coins | Coins you keep | Money and the shop | piggy
+~ What a jar pays, and charms that grow with your coins.
+. A jar pays 5, 6 and 8 coins. A mini boss pays 2 more.
+. Interest: 1 coin for every 5 you hold, up to 4 a jar. Savings Account makes it 8, Golden Goose 10, Vault adds 2.
+. Fat Wallet stops growing at 40 coins.
+. Compound Interest and Gold Standard count coins you have earned, so spending them costs nothing.
++ goose mint gdig slotm hfund
++ tk.dbl: Doubles your coins, up to 20 more.
++ ct.short ct.high ct.clock ct.cworms
++ jar.market: The shop is cheaper to reroll, but unused drops pay nothing.
++ gamble: 777 pays 3 coins.
+* hfund ghand
+* who.scalper: He charges 1 more for every 15 coins you hold, up to 3.
+- tax: Takes a coin every 4 drops, then every 2.
+- miser: His goblins steal a coin every 6 drops, then every 4.
+- rp.2: Every jar pays 1 coin less.
+- jar.hard: You earn half, and prices are double.
+## t.shop | The shop and rarity | Money and the shop | coupon
+~ Opens after every jar: charms, Orchard items, tools, seeds, upgrades, a crate and sometimes a bag item.
+. 5 charms, 1 Orchard item, 2 tools, 2 upgrades, 2 seeds and 1 crate.
+. Charm slots roll Common 70%, Uncommon 28.5%, Rare 1.5%, with at most one Rare a visit.
+. A Cursed charm turns up in about 1 shop in 150. Legendary charms never do.
+. Rerolls start at 2 coins and cost 1 more each time in the same shop.
+. Things sell for half their price. Haggler makes it full. Cursed charms sell for nothing.
+. Some items only turn up once you hold what they need, and locked ones need their award first.
++ trade coupon sale dice haggle lchange scalp packet shelf seedbag cata taste mintc lay well clear iou void pick rst key
++ jar.market: 2 more charms on the shelf, and rerolls cost 1 coin.
+* spender gobble ribbon crew orch
+* taste: From 1.5% to 2.1% for a Rare after 6 shops.
+- wallet cint
+- jar.bare: No charms in the shop at all.
+- jar.hard: Everything costs double.
+- rp.4: About 3 in 10 charms cannot be sold once bought.
+## t.crate | Crates | Money and the shop | crate_gold
+~ Pick 1 of 3 things, free. Bosses drop the best ones.
+. The shop sells a Charm Crate (6), a Tool Crate (5) or a Seed Crate (4).
+. A boss drops a gold crate, and every 4th depth a melon crate. A mini boss drops a wooden one.
+. A fusion you have both halves for takes the first place, except in most wooden crates.
+. A Legendary: 4 in 100 bought Charm Crates, 5 in 100 melon crates.
+. You can leave a crate for a few coins.
++ cr.wood cr.gold cr.melon
++ tk.crate ct.prune ct.stone
++ jar.bare: Every jar you clear drops a wooden crate.
+* crowbar: 1 more choice in every crate.
+* dip: Take 2 things from one crate.
+* tk.boss: 2 more choices in the next boss crate.
+* yin: The first pick is a fusion half you are missing, 1 time in 2.
+* tang: The first pick is a fusion half you are missing, 1 time in 2.
+* pick: Choose which crate the shop sells.
+* rst: All 3 shop crates at once, 20% off.
+* key: The shop's crate costs 2 less.
+* jar.graft: Wooden crates offer ready fusions too.
+## t.fuse | Fusions | Money and the shop | glue
+~ Two items you hold become one, and free a slot.
+. A crate offers it when you hold every part. Superglue does it at any time.
+. A fusion keeps what its parts have grown. It keeps the better edition too.
+. Five fusions have two forms, and you pick one when you make it.
+. Holding one half makes the other turn up more often.
+. A Fusion II is made from two Fusion Is, and does everything both did.
+. Once fused, the parts are not offered again unless another fusion needs one.
++ glue yin tang tk.boss jar.graft
+* graft: +2 Mult for every fusion you hold.
+* root: Making one gives +2 levels to a random seed.
+* jar.graft: Your first charm fusion takes no slot.
+- ribbon: It counts charms, and a fusion turns 2 into 1.
+- crew: A fusion opens a slot, which turns it off until you fill it.
+## t.seed | Seeds | Money and the shop | sprout
+~ Each level makes one fruit size worth more whenever you make it.
+. A level gives that size +0.25 Mult and between 6 and 24 points, more for bigger fruit.
+. A seed costs 3 coins, and 2 more for each level you already have.
+. Seeds last the whole run, and nothing takes them away.
++ svault green hfest bloom eden hcomb
++ tk.seed: 3 free seeds.
++ ct.lid ct.sticky ct.cbramble
++ cat.Sower: Every 3rd meal gives a level.
++ cr.wood cr.gold cr.melon
+* green hfest eden svault
+* cat.Harvest_Feast: Meals of a seeded size score double.
+- bleak: Every seed counts as your lowest one. Keep them level and he does nothing.
+## t.ed | Editions | Money and the shop | mintc
+~ Any charm, Orchard item or tool can come with a bonus on top.
+. Candied: +10 points on every merge. 2 in 100 offers, 2 coins more.
+. Juiced: +1.5 Mult. 8 in 1,000 offers, 3 coins more.
+. Ambrosia: ×1.5 Mult. 3 in 1,000 offers, 5 coins more.
+. It works even on an item that never scores by itself, like an Orchard item.
+. A fusion keeps the better edition of its parts, so a cheap Juiced half is worth buying.
++ mintc: Twice as often.
++ tk.juice: 2 Juiced charms in the next shop.
++ tk.amb: An Ambrosia charm in the next shop.
+* who.scalper: What he sells back keeps its edition.
+* jar.blend: Candied points help more there.
+## t.bag | The bag | Money and the shop | tote
+~ Holds 3 things you use once.
+. A bag item turns up in about half of all shops, never the first one.
+. Bag items never come from crates or skip tickets.
+. Counters stop a boss for 5 drops. They do nothing to final bosses.
++ tote: 1 more in the bag, and 1 more of each kind.
+* scalp: Sell them for half price.
+* who.scalper: He sells bag items you passed on, but never a counter.
+## t.skip | Skipping jars | The run | road
+~ Skip jar 1 or 2 of a depth for a ticket: no pay and no shop.
+. You see two tickets and get the first. Hall Pass takes both, a Skip Voucher takes the second.
+. You cannot skip a boss or a mini boss.
++ tk.crate tk.amb tk.juice tk.dbl tk.seed tk.rare tk.curse tk.fine tk.boss tk.detour
+* tnote: ×0.12 for every jar you skip.
+- jar.bare: You miss that jar's wooden crate.
+## t.run | Growing all run | The run | vintage
+~ Charms that gain a little every jar or boss, so earlier is better.
+. A run is 8 depths of 3 jars: two normal, then a boss. That is 24 jars.
+. The first jar's target at each depth: 100, 260, 600, 1,300, 2,700, 5,500, 10,000 and 18,000. The second jar asks 30% more, the boss 60% more.
+. A charm that grows each jar and comes at depth 1 grows about 23 times.
+* keep oak pip compost tiki cint gstd tnote phoenix volcano
+* bmin.Big_Colony: Every ring adds Mult for the rest of the run.
+- skv
+## t.boss | How bosses work | The run | thick
+~ Jar 3 of every depth. The rule steps up at half the target.
+. 7 normal bosses, then a final one at depth 8. Depth 4 has a mini boss on jar 2.
+. A mini boss never reaches phase 2, and pays 2 more coins and a wooden crate.
+. Each boss jar also brings two curses: one on your drops at once, one on your Orchard in phase 2.
+. You meet a boss less often if you met it in your last 3 runs.
+. The Swarm, The Auditor, Bleak Night, The Leech, The Masks and The Maestro have lower targets.
+. A counter stuns a boss for 5 drops: its rule stops and what it put in the jar goes.
++ salt rust spray snip torch turp plug ears rcpt
++ flag: No phase 2, no curses, and targets 10% lower.
++ thick: Phase 2 starts at 60% of the target instead of 50%.
++ bribe: Swaps the next boss for another.
++ tk.detour: Draws this depth's boss again, with new curses.
+* gard green
+* falc.Apex: Dive merges get ×4 on boss jars.
+- rp.6: A mini boss on every depth from 5.
+- rp.8: Bosses start in phase 2.
+## t.curse | Curses | The run | hardy
+~ Every boss jar brings one curse on your drops and one on your Orchard.
+. Drop curses run from the start: Blight, Overgrowth, Worms, Frost or Bramble.
+. Orchard curses start with phase 2: Uproot, Pest or Sour Graft.
+. Each one can feed a build: rocks from Blight, Cherries from Overgrowth, ×2 merges from Worms and Frost.
+. Cursed charms are different: a strong charm with a weak boss rule attached.
++ blight overg worms frost bramble uproot pest sour
+* garg: Blight and Sour Graft send you rocks.
+* nurs: Overgrowth sends you Cherries.
+* bcheese: Worms sends you mouldy pairs.
+* isculpt: Frost sends you frozen fruit.
+= hardy: Stops the Orchard curses.
+= pesti: Stops Worms.
+= flag: No curses at all.
+## t.pact | Contracts | The run | sign
+~ A handicap you can sign for one jar, for pay.
+. From depth 2, every jar without a boss offers one. Signing is always up to you.
+. Coins, a seed level or a crate if you clear the jar.
+. Many of them hand you something a build wants: rocks, Sticky fruit, mould, Cherries, ice.
++ ct.short ct.high ct.lock ct.fog ct.mirror ct.clock ct.thin ct.lid ct.sticky ct.prune ct.stone ct.cblight ct.covg ct.cworms ct.cfrost ct.cbramble
+* sign: 2 more coins for each one you clear.
+## t.vary | Fruit variants | Fruit you can get | mutag
+~ Eight special fruit your Orchard can make, and the charms that change them.
+. Ghost, Balloon, Glass, Overripe, Chameleon, Thorny, Seedpod and Double Yolk.
+. Two sources of the same variant add up. No variant can be more than 30% of your drops, unless you hold Hybrid Vigour.
+. Horseshoe makes them twice as likely, because each is a "1 in" chance.
+. They still drop under The Swarm and The Gambler, who only pick the size.
+. None of them drop under The Slick, who makes every fruit Slippery.
++ hglass pufv hhen lthick sporch
++ jar.terra: Every variant item is twice as likely, up to 95% of your drops.
+* sporch
+* swarm: He picks the size, but your variants still drop.
+* gamble: The reels pick the size, but your variants still drop.
+* rival: In phase 2 he only turns plain fruit Black.
+* helix: Every kind does something different when she grabs it.
+- slick: Every fruit is Slippery, so no variant drops.
+- neg: It copies the size only. Its fruit are plain.
+- sour: Every variant item sends rocks instead.
+- uproot: All variant items are switched off.
+## t.odds | "1 in" chances | How scoring works | lucky
+~ Chances, and items that change what a hit or a miss is worth.
+. Horseshoe doubles the chance: 1 in 4 becomes 1 in 2. It works on Orchard items too.
+. Four-Leaf Clover makes the next chance certain after a miss.
++ fourleaf
+* wfort allin slotm mint fourleaf
+## who.scalper | The Scalper | Characters | scalp
+~ A fox on the map who sells back what you sold, at a markup.
+. He turns up at 1 stop in 12.
+. He offers up to 4 things you sold this run, rarest first, with their edition and level kept.
+. With nothing of yours he shows 4 of the rarest things you passed on, and sells up to 3.
+. Price: the shop's, plus 1 to 5 by rarity, plus 1 for every 15 coins you hold (up to 3), plus 1 if you beat the last boss with 8 or more drops left. Never more than double.
+. With a full row he takes a swap, and your item's coins go towards the price.
+. He never has fusions or counters you only saw, instant upgrades, or anything you voided.
+. Done sends him away for good at that stop.
+* gobble: What Gobbler eats can be bought back from him.
+* spender: Coins you spend with him count towards nothing in the shop, so buy there first.
+* cr.gold: The rare thing you left behind may come back.
+* t.ed: Editions and levels are kept.
+- void: A voided item never turns up again, not even here.
+- wallet: The more you hold, the more he charges.
+## who.passer | The Passerby | Characters | passer
+~ A Russian Blue cat who carries your next 6 fruit to their match.
+. He sets each one on a fruit of its size. With none, he ripens it to the nearest bigger size first.
+. Those drops are free, and he takes no charm slot.
+. He is a Legendary charm, so he comes from Charm Crates and melon crates only.
+* passer
+* moo: Mooleywonk cannot take a fruit the cat is carrying.
+* reaper: 6 free drops when you have half as many.
+* dark: He finds the match in the dark.
+## who.minion | Boss minions | Characters | crate_curse
+~ Small helpers who act out a boss's rule when the boss is not there.
+. A contract or a Cursed charm brings one. It stays at the boss's first phase.
+. Every Cursed charm has one: Lights Out has The Blackout's imp, and so on.
++ ct.lock ct.fog ct.mirror ct.clock ct.lid ct.sticky ct.prune ct.stone
+- flag: White Flag stops boss curses, but not a Cursed charm's own rule.
+## who.goblins | The Miser's goblins | Characters | miser
+~ They steal a coin every 6 drops, then every 4.
+. They only take coins you hold, so an empty purse is safe.
++ miser
+- wallet: Each coin they take is 0.1 Mult.
+- cash: 2 coins a use, but The Miser slows your tools as well.
+## mode.normal | The normal run | Ways to play | trophy
+~ 8 depths, 24 jars, 8 bosses. The one that counts for Ripeness.
+. Beat depth 8 and you can go on into Endless.
+. Awards are earned here and in the daily run only.
++ rp.1
+## mode.endless | Endless | Ways to play | moment
+~ Targets double at every depth after 8, for as long as your engine keeps up.
+. No easy boss comes past depth 4, and a final boss returns every 8th depth.
+* moment t.run
+## mode.daily | The daily run | Ways to play | drop
+~ The same short run for everybody, once a day.
+. 4 depths, each about as hard as two normal ones averaged. Every jar pays double.
+. The jar and the seed are the same for all players.
+* mode.normal
+## mode.challenge | Challenges | Ways to play | trade
+~ Send a friend a 4-depth run on the same seed.
+. One attempt each, within 7 days. Whoever gets furthest wins, and score breaks a tie.
+## mode.race | Races | Ways to play | quick
+~ The same seeded run, at the same time, on your own phones.
+. You see a small picture of the other player's jar, and their depth, target and drops.
+. No awards. With Rated on, it moves your rank.
+. Ranks: Pip, Seedling (900), Sapling (1000), Blossom (1100), Ripe (1200), Golden (1350), Overripe (1500).
+* mode.sabotage
+## mode.sabotage | Sabotage | Ways to play | bomb
+~ Beat a boss or mini boss in a race to earn one. Hold up to 2.
+. Rock: a stone lands in their jar. Blindfold: Next is hidden for 5 drops.
+. Mirror: their aim is flipped for 3 drops. Padlock: tools are locked for 5 drops.
+. Lights Out: a dark jar for 3 drops. Gift: 3 extra drops for them.
+. They see who sent it 2 seconds before it lands.
+* garg: A Rock sent to you is +0.5 Mult.
+* fright: A Padlock keeps your tools full.
+* glade: Glowing fruit stay lit through Lights Out.
+- fog: The same rule as a Blindfold.
+## mode.coop | Co-op | Ways to play | pack
+~ A jar each and one shared target.
+. The target is ×1.6 (Easy), ×2 (Normal) or ×2.4 (Hard) of one player's.
+. If your jar ends you are down. If your partner clears it, you are back for the next one.
+. High Five: merge within a second of each other and both merges are ×1.5, at most once every 5 seconds.
+. Send each other drops during a jar, and a charm or up to 5 coins between jars.
+. The Negative, The Grandmaster, Helix and Spawn never appear.
+* chain: Merge every second and your partner always has one to match.
+* collect: One of you making his fruit counts for both.
+* horn: Spare drops can be sent to your partner.
+
+# ---- What each boss does in detail (blocks with only rule lines add to the boss, curse or item of that id) ----
+## fog
+. Forecast, Magnifying Glass and Fortune Teller are hidden with Next. Root Cellar and Pick Your Own still work.
+## glut
+. He eats fruit of size 5 or smaller: rocks, gold and Boom fruit too.
+. He leaves Sticky, frozen and pinned fruit alone, and anything that landed in the last second.
+. Every fruit he eats counts as destroyed.
+## sticky
+. His Sticky fruit still merge. They only stop rolling.
+. With his Sticky fruit due, any other special fruit due on that drop waits.
+## lock
+. Bag items and Legendary charms still work. Pets do too.
+. Tools can still charge while locked in his first phase.
+## mirror
+. He only swaps pairs within 3 sizes of each other.
+. He never swaps an anchored, petrified or held fruit.
+. Slingshot throws are flipped as well.
+## hour
+. You can never have fewer than 8 drops in a jar.
+## swarm
+. Your special fruit still drop: he only picks the size.
+. His target is 40% lower than other bosses'.
+## rot
+. Rocks and frozen fruit never go mouldy.
+. A mouldy fruit counts in the jar but cannot merge. Caterpillars and moles go for mouldy fruit first.
+## tax
+. At 0 coins he takes nothing.
+## clock
+. The timer stops while you aim a tool.
+## gamble
+. Each spin: Skull 30%, Bust 25%, Lemon 25%, Cherry 14%, 777 6%.
+. The size is his. Your special fruit still drop.
+## twins
+. Evil Cherries are rocks: they count in the jar, can go over the line, and any rock item works on them.
+## miser
+. All charge is halved, wherever it comes from.
+. Legendary charms are not tools and charge at full speed.
+## ice
+. His freezing is real freezing: Ice Sculptor and Fondue both work on it.
+. Thawing cures mould. A Cherry that thaws is gone, but not counted as destroyed.
+. The avalanche does not touch rocks. A fruit or a rock that hits a frostbitten fruit it cannot merge with shatters it.
+## stone
+. Every rock item works on his rocks.
+## prune
+. He picks from Stone fruit, Berries, Citrus and Pome. Pineapples and Melons are always safe.
+. A cut merge still makes the bigger fruit, counts for charms that count merges, and charges tools.
+. You see the families on the map before the jar starts.
+## storm
+. Rocks and Heavy fruit sink. Everything else floats.
+. A fruit in water already counts as touching something.
+. The whirlpool also cuts The Weaver's silk.
+## thief
+. The leftmost charm is off: its Mult, its effect and its pet. Move a cheap one there.
+## tide
+. The gold line moves with the line.
+## lid
+. The gold line moves with the line, so it is easier to reach.
+## wilt
+. He goes for the biggest fruit from size 2 to size 10. Rocks and Cherries are safe.
+. Aphid Patrol, the ladybird's skill, cures Parched fruit.
+## dark
+. The lights come on for about 1.5 seconds, or 0.9 in phase 2.
+. Glowing fruit stay lit the whole time, with a faint light around them.
+. Bats come a drop sooner in his dark.
+## masks
+. The pile you bring in goes to Comedy. Tragedy starts empty.
+. Only fruit in the same jar can merge, and tools reach the jar you are playing.
+. His target is 25% lower than other bosses'.
+## rival
+. A Black fruit is a real fruit in the jar. It can go over the line and be blown up, eaten or turned to stone.
+. A Wildcard merges with any Black fruit and takes it back.
+. In phase 2 only plain fruit turn Black. Special fruit are safe.
+. When the jar is done, the Black fruit left turn back into yours.
+. Safety Net and Phoenix do not stop his win.
+## paint
+. She paints the highest fruit of size 2 to 10, special fruit included. Never a Cherry, a rock, a Boom fruit or a petrified one.
+. The new fruit keeps the paint. A painted and a plain fruit merge as normal.
+. Red drips, blue makes waves and yellow has points, so you can tell them apart by shape.
+## collect
+. Growing a fruit to the size counts as making it: Late Harvest, Ripener, Balloon Popper and Bloom Bomb all work.
+. The target still has to be met too.
+. Bite Size and Snack Pack make her ask for one size smaller. So does Bug Spray, her counter.
+## kraken
+. It cycles every 0.2 seconds: same size, one bigger, same, one smaller.
+. Rocks never shift. The turn waits for your next fruit.
+. Rewind takes the drop back and gives him his turn back.
+## beat
+. Every merge that follows counts with your last tap, tools and pets included.
+. The first 4 beats of the jar are free.
+. His target is 15% lower than other bosses'.
+## slick
+. No special fruit from your Orchard or charms drop: no variants, Boom, Wildcards, Magnets or rocks. Gold and pollen still work.
+. Tar hits one of the 4 highest fruit, never a rock.
+## lodes
+. Clump and Flip never touch anchored, Sticky, frozen or petrified fruit.
+. Clump never picks two of a size, or your two biggest fruit.
+. New drops can still merge with each other during a Slam.
+. The line is paused during a Flip.
+## bleak
+. Seeds score at your lowest level, so an even garden loses nothing. Charms that count seeds still see your real levels.
+. He never takes the face of a gold fruit, a special fruit, a rock, a Watermelon, a petrified fruit or your last drop.
+. Shake, Tilt and Whirl still loosen the pile.
+. His target is 40% lower than other bosses'.
+## audit
+. He cuts only the Mult from your charms, tools and editions.
+. Gold, pollen, Double Down, clean cuts and everything that "scores twice" come after him.
+. Points are never cut.
+. His target is 55% lower than other bosses'.
+## web
+. Cut by: a Thorny fruit landing on it, a Slingshot Spike, a Boom blast in reach, Shake, Whirl, or The Storm's whirlpool.
+. A Heavy fruit counts 8 times its size on the strand. Rocks count too. A floating Balloon counts nothing.
+. Ghosts sink straight through. Rocks, petrified fruit and floating Balloons are never wrapped.
+## vise
+. Each drop closes the walls 1.2% of the jar, then 2.4%, up to 15% a side.
+## neg
+. It copies the sizes of your last drops. Your special fruit are plain ones for it, but a rock stays a rock.
+. It uses your charms and your pets. It has no tools, and its pile never goes over the line.
+## whale
+. Clouds count as rocks. They never go over the line with Gargoyle, and Boom fruit pop them.
+. A burst Cloud counts as destroyed.
+. Shatter turns a Cloud into a fruit of its size. The Quarry Jar does not break Clouds.
+. No Cloud comes on your last 2 drops.
+## helix
+. She drinks 5% from fruit of size 1 to 4, 6% from 5 to 7, and 7% from 8 to 10. A Double Yolk feeds her twice.
+. She gains 2% extra when she grabs a gold, pollinated, Wildcard, Chameleon or Candied fruit.
+. She loses 5% on a Boom fruit, and 2% on a Thorny, Charged or mouldy one. She cannot hold any but the mouldy one.
+. Glass shatters in her grip. A Seedpod drops a Cherry when grabbed.
+. She never takes rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost, a floating Balloon or a Watermelon.
+. A held fruit comes free when a rock, a Heavy fruit or a Thorny fruit lands on the root, when a blast goes off near it, or when a Magnet or a black hole of its size pulls it.
+. A Sticky fruit only comes free by turning to stone.
+. When she holds nothing she loses 5% a drop. Held fruit never count over the line.
+. She starts with 2 roots and grows one for every fifth of the target you score, up to 4.
+. Safety Net and Phoenix do not stop her.
+## vamp
+. It runs from your first drop, by the second. Your score never goes below 0.
+. The Leech's target is 30% lower than other bosses'.
+## slime
+. Only merges score less. Charge, coins, combos and points that are not a merge's are untouched.
+. Rocks do not count towards the biggest cluster.
+## moo
+. He never takes rocks, free extra fruit, or a fruit the Passerby carries.
+. Fruit he takes do not count as destroyed, and Rewind cannot bring them back.
+. Merge it, or drop from below his catch, and it is safe.
+## melon
+. Her Watermelon is the biggest fruit in the jar, so Chameleons score as Watermelons.
+. The rock is size 7, and rock items work on it.
+. Her target is 10% higher than other bosses'.
+## queen
+. She brings two regular bosses, never a pair that would be unfair together.
+. At Ripeness 8 every other final boss brings a second one as well.
+## spawn
+. A merge touching toads stuns them.
+. He cannot shrink rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost or a floating Balloon.
+. A fruit the toxin finishes off does not count as destroyed.
+. Safety Net and Phoenix do not stop him.
+## reaper
+. He never marks a size 1 or 2, a Watermelon, a rock, a Ghost, or a mouldy, frozen, stuck or anchored fruit.
+. Any merge of the marked fruit saves it, a pet's or a tool's too. If it is destroyed, the mark goes with it.
+. His target is 10% lower than other bosses'.
+## blight
+. The size is drawn once for the jar: Cherry, Strawberry or Grape. Every 3rd fruit of that size is a rock.
+. It works under The Swarm too, where small fruit are all you get.
+## overg
+. The Cherry comes whatever your Orchard says.
+## worms
+. A fruit that arrives mouldy loses its gold.
+## frost
+. A thawed fruit keeps the "has been frozen" mark, which Ice Sculptor pays ×2 for on its next merge.
+## bramble
+. Forecast, Magnifying Glass and Fortune Teller are hidden with Next.
+## sour
+. Most Orchard items send rocks when they run backwards. Beehive, Golden Hour and Prospector send mouldy fruit, and Rubber Tree sends Sticky fruit.
+. Each Orchard item's page here says exactly what it does soured.
