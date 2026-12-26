@@ -144,7 +144,7 @@ wrap('B_stone',{
   if(n==='qrblast'){addBoom(A,o.x,o.y,o.r*1.7);for(let k=0;k<9;k++){const a=k/9*6.283;A.add({k:'fn',x:o.x,y:o.y,vx:Math.cos(a)*230,vy:Math.sin(a)*230-90,g:800,T:.9,fa:.7,d:(c,q,g2)=>{const P=g2.P,z=k%3?2:3;cell(c,q.x-P,q.y-P,P,K,z+2,z+2);cell(c,q.x,q.y,P,'#7a7488',z,z);cell(c,q.x,q.y,P,'#c8c4d4',z-1,1);}});}if(!RMO)A.shakeJar(5*(g.K||1),.4);s.ps='stomp';s.psT=.9;}
   if(n==='qrout'){for(let k=0;k<5;k++)A.add({k:'fn',x:o.x+(k-2)*2*P,y:o.y-o.r*.4,vx:(k-2)*12,vy:-46-k%2*16,T:.9+k*.06,dl:k*.05,fa:.6,d:(c,q,g2)=>{const P=g2.P,r=1+Math.floor((q.t-(q.dl||0))*3.4);for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r+.5)cell(c,q.x+i*P,q.y+j*P,P,j<0&&i<=0?'#ffffff':j>r*.4?'#9a94a8':'#d0ccdc');}});
    A.add({k:'fn',x:o.x,y:o.y,vx:70,vy:-190,g:760,T:.9,fa:.7,d:(c,q,g2)=>im(c,o.r>8*P?spr('qrdy',DYN,DYP):spr('qrd1',DY1,DYP),q.x,q.y,g2.P)});s.ps='rage';s.psT=1;}
-  if(n==='qrsplit'){for(let k=0;k<2;k++)addBolt(A,jag(o.mx,o.my,o.x,o.y,P),k*.06);A.burst(o.x,o.y,['#ffffff','#5fd0ff','#c8c4d4'],14,{v:190,T:.5});for(const sd of[-1,1])A.add({k:'fn',x:o.x+sd*o.r*.4,y:o.y,vx:sd*120,vy:-110,g:700,T:.8,fa:.65,d:(c,q,g2)=>im(c,half(Math.max(5,Math.round(o.r/g2.P)-1)),q.x+sd*o.r*.2,q.y,g2.P,sd<0)});s.ps='shock';s.psT=.9;}}});
+  if(n==='qrsplit'){for(let k=0;k<2;k++)addBolt(A,jag(o.mx,o.my,o.x,o.y,P),k*.06);A.burst(o.x,o.y,['#ffffff','#5fd0ff','#c8c4d4'],14,{v:190,T:.5});for(const sd of[-1,1])A.add({k:'fn',x:o.x+sd*o.r*.4,y:o.y,vx:sd*120,vy:-110,g:700,T:.42,fa:.25,d:(c,q,g2)=>im(c,half(Math.max(5,Math.round(o.r/g2.P)-1)),q.x+sd*o.r*.2,q.y,g2.P,sd<0)});s.ps='shock';s.psT=.9;}}});
 
 /* ---- The Storm: a cloud of its own gathers over your highest fruit, then his bolt ---- */
 const CLD=`

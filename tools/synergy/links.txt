@@ -892,7 +892,7 @@ hoard stone: His rocks count as fruit in the jar.
 wire stone: Rocks stack up to the gold line.
 ckt.Vandal stone: It chews his rocks down for double points.
 tidy x stone: Every rock takes one of your 6 places.
-sbush stone: A Charged merge splits a rock it touches.
+sbush stone: A Charged merge splits a rock it touches into two small ones, and breaks a small one.
 prosp x stone: Gold in the jar brings his rocks a drop sooner.
 lode x stone: A Magnet pulls his rocks onto itself.
 # The Pruner
@@ -940,7 +940,7 @@ lady.Aphid_Patrol wilt: She cures Parched fruit.
 sky x wilt: He shrinks the big sizes it counts.
 oak x wilt: He shrinks your biggest fruit just before you need it.
 nova x wilt: A Parched fruit cannot merge.
-bvine wilt: His next beam pops a floating Balloon and hits nothing else.
+bvine wilt: A floating Balloon takes his next beam, though in phase 2 he fires again a drop later.
 ggraft x wilt: Glass turns his beam onto the fruit touching it.
 lateh x wilt: Overripe fruit shrink here where they would have grown.
 # The Blackout's neighbours: The Masks
@@ -1421,7 +1421,7 @@ sunf storm: A Seedpod merge soaks up a third of the water.
 ghour x gamble: Merging your own gold takes the wins out of his next spin.
 gapple x gamble: Merging your own gold takes the wins out of his next spin.
 midas x gamble: Merging your own gold takes the wins out of his next spin.
-dfield wilt: His next beam pops a floating Balloon and hits nothing else.
+dfield wilt: A floating Balloon takes his next beam, though in phase 2 he fires again a drop later.
 sglass x wilt: Glass turns his beam onto the fruit touching it.
 monst x wilt: Overripe fruit shrink here where they would have grown.
 ftrap x wilt: Overripe fruit shrink here where they would have grown.

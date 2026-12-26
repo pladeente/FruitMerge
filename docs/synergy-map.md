@@ -3285,7 +3285,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rewind: Take a Balloon back and use it when the pile needs lifting.
 - High Wire: A Balloon under the line counts as the pile reaching the gold line.
 - Party Popper: Every Balloon ends in a pop, and the fruit around it grow.
-- The Wilt: His next beam pops a floating Balloon and hits nothing else.
+- The Wilt: A floating Balloon takes his next beam, though in phase 2 he fires again a drop later.
 - Against The Slick: Every fruit is Slippery, so no Balloon drops.
 - Helix: She never takes a floating Balloon.
 - Spawn: A floating Balloon is out of the toxin's reach.
@@ -3413,7 +3413,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - High Wire: A Balloon under the line counts as the pile reaching the gold line.
 - Party Popper: Every Balloon ends in a pop, and the fruit around it grow.
 - Against The Sky Whale: A Cloud touching a Balloon is lifted up towards the line.
-- The Wilt: His next beam pops a floating Balloon and hits nothing else.
+- The Wilt: A floating Balloon takes his next beam, though in phase 2 he fires again a drop later.
 - Balloons (makes it)
 - Pile height (makes it)
 - Fruit variants (makes it)
@@ -3888,7 +3888,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Spark Bush** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Every 8th fruit is Charged: when it merges, every tool gets +1 charge.
 - Free Sample: Charged fruit refill it, and free drops bring more of them.
 - Gardener's Almanac: Every 7th fruit is Charged.
-- The Quarry: A Charged merge splits a rock it touches.
+- The Quarry: A Charged merge splits a rock it touches into two small ones, and breaks a small one.
 - Against The Storm: A Charged merge calls his lightning down on the fruit next to it.
 - Helix: A Charged fruit shocks her: she loses 2% and cannot hold it.
 - Against The Sky Whale: A Charged merge is lightning, and every Cloud swells a size.
@@ -5055,10 +5055,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Wildcards (works against it): Even with Masquerade, the merge scores nothing if the new fruit comes from a cut family.
 - The six fruit families (works against it): Merges of one family score nothing, then two.
 
-**The Quarry** (Depth 3 and later): Every 5th drop is a rock that never merges. Phase 2: Every 4th drop is a rock with a lit fuse. After 4 drops it bursts into 3 small rocks. A merge touching it puts the fuse out.
+**The Quarry** (Depth 3 and later): Every 5th drop is a rock that never merges. Phase 2: Every 3rd drop is a rock with a lit fuse. After 4 drops it bursts into 3 small rocks. A merge touching it puts the fuse out.
 - Rule: Every rock item works on his rocks.
 - Rule: In phase 2 every rock you drop has a fuse. Its 3 small rocks have none, and never go over the line as they land.
-- Rule: Helps you, Charged fruit: Its merge splits one rock touching it.
+- Rule: Helps you, Charged fruit: Its merge splits one rock touching it into two small ones, and breaks a small one for good.
 - Rule: Feeds the boss, Gold fruit: While a gold fruit is in the jar, his rocks come a drop sooner.
 - Rule: Feeds the boss, Magnet fruit: It pulls his rocks onto itself too.
 - Shatter: Turns his rocks into fruit you can merge.
@@ -5075,13 +5075,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - High Wire: Rocks stack up to the gold line.
 - Vandal: It chews his rocks down for double points.
 - Against Clean Plate: Every rock takes one of your 6 places.
-- Spark Bush: A Charged merge splits a rock it touches.
+- Spark Bush: A Charged merge splits a rock it touches into two small ones, and breaks a small one.
 - Against Prospector: Gold in the jar brings his rocks a drop sooner.
 - Against Lodestone: A Magnet pulls his rocks onto itself.
 - Against Golden Hour: Gold in the jar brings his rocks a drop sooner.
 - Against Golden Apple Tree: Gold in the jar brings his rocks a drop sooner.
 - Against Midas: Gold in the jar brings his rocks a drop sooner.
-- Rocks (makes it): Every 5th drop is a rock. In phase 2 every 4th, and each bursts into 3 small ones after 4 drops.
+- Rocks (makes it): Every 5th drop is a rock. In phase 2 every 3rd, and each bursts into 3 small ones after 4 drops.
 - A tidy jar (works against it): A rock every 5th drop.
 
 **The Reaper** (Final boss): Half the drops. Merges that make a size 4 fruit or bigger give 1 drop back. Phase 2: Only a size 6 fruit or bigger gives a drop back. Phase 3: He marks one of your fruit. Merge it within 3 drops or he takes 2 drops.
@@ -5389,7 +5389,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: He goes for the biggest fruit from size 2 to size 10. Rocks and Cherries are safe.
 - Rule: Aphid Patrol, the ladybird's skill, cures Parched fruit.
 - Rule: In phase 2 every fruit of size 2 or bigger that the middle of the beam goes through is hit.
-- Rule: Helps you, Balloon fruit: A parasol while it floats: his next beam pops it and hits nothing else.
+- Rule: Helps you, Balloon fruit: A parasol while it floats: his next beam pops it and hits nothing else. In phase 2 he fires again on the next drop.
 - Rule: Feeds the boss, Glass fruit: A lens: when he fires, the fruit touching it are Parched too.
 - Rule: Feeds the boss, Overripe fruit: It shrinks a size where it would have grown.
 - Small Fry: He shrinks your biggest fruit, so play for the small ones.
@@ -5399,10 +5399,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Skyline: He shrinks the big sizes it counts.
 - Against Old Oak: He shrinks your biggest fruit just before you need it.
 - Against Supernova: A Parched fruit cannot merge.
-- Balloon Vine: His next beam pops a floating Balloon and hits nothing else.
+- Balloon Vine: A floating Balloon takes his next beam, though in phase 2 he fires again a drop later.
 - Against Glasshouse Graft: Glass turns his beam onto the fruit touching it.
 - Against Late Harvest: Overripe fruit shrink here where they would have grown.
-- Dandelion Field: His next beam pops a floating Balloon and hits nothing else.
+- Dandelion Field: A floating Balloon takes his next beam, though in phase 2 he fires again a drop later.
 - Against Sugar Glass Pear: Glass turns his beam onto the fruit touching it.
 - Against Monstera: Overripe fruit shrink here where they would have grown.
 - Against Fruit Fly Trap: Overripe fruit shrink here where they would have grown.
@@ -7183,7 +7183,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Windfall never gives a rock back.
 - Makes it, Blight: Every 3rd Cherry, Strawberry or Grape (one of the three) is a rock, for the whole boss jar.
 - Makes it, Sour Graft: Most Orchard items send rocks when they work backwards. A full Orchard can make 1 drop in 3 a rock.
-- Makes it, The Quarry: Every 5th drop is a rock. In phase 2 every 4th, and each bursts into 3 small ones after 4 drops.
+- Makes it, The Quarry: Every 5th drop is a rock. In phase 2 every 3rd, and each bursts into 3 small ones after 4 drops.
 - Makes it, Rubble: Every 5th drop is a rock, for one jar, and you are paid a crate for it.
 - Makes it, Blight contract: Blight for one jar, for 3 coins.
 - Makes it, The Twins: Every merge that makes a size 3 or bigger drops an Evil Cherry.

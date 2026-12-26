@@ -8,7 +8,7 @@
 . Windfall never gives a rock back.
 + blight: Every 3rd Cherry, Strawberry or Grape (one of the three) is a rock, for the whole boss jar.
 + sour: Most Orchard items send rocks when they work backwards. A full Orchard can make 1 drop in 3 a rock.
-+ stone: Every 5th drop is a rock. In phase 2 every 4th, and each bursts into 3 small ones after 4 drops.
++ stone: Every 5th drop is a rock. In phase 2 every 3rd, and each bursts into 3 small ones after 4 drops.
 + ct.stone: Every 5th drop is a rock, for one jar, and you are paid a crate for it.
 + ct.cblight: Blight for one jar, for 3 coins.
 + twins: Every merge that makes a size 3 or bigger drops an Evil Cherry.
@@ -952,7 +952,7 @@
 ## stone
 : Every rock item works on his rocks.
 . In phase 2 every rock you drop has a fuse. Its 3 small rocks have none, and never go over the line as they land.
-> Charged | Its merge splits one rock touching it.
+> Charged | Its merge splits one rock touching it into two small ones, and breaks a small one for good.
 < Gold | While a gold fruit is in the jar, his rocks come a drop sooner.
 < Magnet | It pulls his rocks onto itself too.
 ## prune
@@ -978,7 +978,7 @@
 . He goes for the biggest fruit from size 2 to size 10. Rocks and Cherries are safe.
 : Aphid Patrol, the ladybird's skill, cures Parched fruit.
 . In phase 2 every fruit of size 2 or bigger that the middle of the beam goes through is hit.
-> Balloon | A parasol while it floats: his next beam pops it and hits nothing else.
+> Balloon | A parasol while it floats: his next beam pops it and hits nothing else. In phase 2 he fires again on the next drop.
 < Glass | A lens: when he fires, the fruit touching it are Parched too.
 < Overripe | It shrinks a size where it would have grown.
 ## dark
