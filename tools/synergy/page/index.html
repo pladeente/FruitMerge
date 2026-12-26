@@ -19,6 +19,7 @@ button,input,textarea{font:inherit;color:inherit}
 header{background:#2a1a3a;color:#fff2d8;position:sticky;top:0;z-index:5;padding-inline:max(16px,2.5vw)}
 .bar{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:16px;height:58px;position:relative}
 .bar>a{font:400 28px/1 'Jersey 15',Nunito,sans-serif;text-decoration:none;color:#ffd43b;white-space:nowrap;padding:14px 0}
+#bk{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;min-width:44px;justify-content:center;padding:0 12px;border:0;border-radius:3px;background:#48316a;color:#fff;font:400 24px/1 'Jersey 15',Nunito,sans-serif;cursor:pointer}#bk[hidden]{display:none}
 .bar>.wb{order:2;background:#ffd43b;color:#2a1a3a;padding:8px 16px;border-radius:3px;font-size:24px!important;min-height:44px;display:flex;align-items:center}
 #q{flex:1;max-width:560px;height:44px;border:0;border-radius:3px;background:#46305f;color:#fff2d8;padding:0 14px;font-size:16px}#q::placeholder{color:#cdbbe0}
 #hits{position:absolute;right:0;left:0;top:56px;max-width:640px;margin-left:auto;margin-right:auto;background:var(--bg);color:var(--ink);max-height:min(70vh,560px);overflow:auto;box-shadow:0 10px 30px #0008;padding:4px 10px}
@@ -52,11 +53,11 @@ textarea{width:100%;max-width:68ch;border:1px solid var(--line);background:var(-
 .foot{margin-top:40px;color:var(--dim);font-size:15px}
 @media(max-width:800px){.xp{grid-template-columns:minmax(0,1fr);gap:14px}.xp .webb{position:relative;top:0}}
 @media(max-width:1000px){.lay{display:block;box-sizing:border-box}#side{display:none}.cols{grid-template-columns:minmax(0,1fr);gap:6px}}
-@media(max-width:640px){.bar{gap:12px}.bar>a{font-size:24px}.bar>a span{display:none}.top i.ic{width:60px;height:60px}.top i.ic canvas{width:48px;height:48px}.say{font-size:17px}details.bd summary{grid-template-columns:minmax(0,1fr)}td:nth-child(3),th:nth-child(3){padding-right:0}main{padding-top:16px}#hero{margin:-16px -16px 8px}}
+@media(max-width:640px){#bk{padding:0}#bk span{display:none}.bar{gap:10px}.bar>.wb{padding:8px 12px}.bar>a{font-size:24px}.bar>a span{display:none}.top i.ic{width:60px;height:60px}.top i.ic canvas{width:48px;height:48px}.say{font-size:17px}details.bd summary{grid-template-columns:minmax(0,1fr)}td:nth-child(3),th:nth-child(3){padding-right:0}main{padding-top:16px}#hero{margin:-16px -16px 8px}}
 .ln button{flex:none}@media(max-width:640px){.ln{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px}}
 @media(max-height:500px){header{position:relative}#side{top:0;max-height:none}html{scroll-padding-top:8px}}
 </style></head><body>
-<header><div class="bar"><a href="#">Overripe<span> wiki</span></a><a class="wb" href="#/web">Web</a><input id="q" type="search" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off"><div id="hits" hidden></div></div></header>
+<header><div class="bar"><button id="bk" aria-label="Back to the previous page" hidden><svg width="22" height="18" viewBox="0 0 11 9" shape-rendering="crispEdges" aria-hidden="true"><path fill="currentColor" d="M4 0h1v3h6v3H5v3H4V8H3V7H2V6H1V5H0V4h1V3h1V2h1V1h1z"/></svg><span>Back</span></button><a href="#">Overripe<span> wiki</span></a><a class="wb" href="#/web">Web</a><input id="q" type="search" placeholder="Search the wiki" aria-label="Search the wiki" autocomplete="off"><div id="hits" hidden></div></div></header>
 <div class="lay"><nav id="side" aria-label="Contents"></nav><main id="m"><p>Loading the wiki.</p></main></div>
 <script>
 {
@@ -153,7 +154,10 @@ if(!e&&!s){const k=STAR[Math.floor(Math.random()*STAR.length)],n=near(k).length;
 const w=e?SEC.find(s=>s[3]&&s[3](e)):s;$('side').innerHTML=['Items','The game','Put it together'].map(g=>`<p>${g}</p>`+SEC.filter(s=>s[4]===g).map(s=>`<a href="#/${s[0]}"${s===w?' aria-current="page"':''}>${s[1]}<small>${cnt(s)||''}</small></a>`).join('')).join('');document.title=(e?e.n+' - ':s?s[1]+' - ':'')+'Overripe wiki'};
 const read=()=>{let h='';try{h=decodeURIComponent(location.hash.slice(1))}catch(e){}return h},at={};let old='';
 const show=p=>{at[old]=scrollY;const back=show.b;show.b=0;page=p;flt='';$('hits').hidden=true;$('q').value='';paint();const o=page.match(/^\/builds\/(\d+)/);old=page;if(o)$('b'+o[1]).scrollIntoView();else scrollTo(0,back&&at[p]||0)};
-const go=p=>{if(p===page)return;if(read()!==p)try{history.pushState(null,'','#'+p)}catch(e){}show(p)};addEventListener('popstate',()=>{show.b=1;show(read())});
+const trail=[],bkS=()=>{$('bk').hidden=!trail.length};let hs=1;
+const go=p=>{if(p===page)return;trail.push(page);if(read()!==p)try{history.pushState(null,'','#'+p)}catch(e){hs=0}show(p);bkS()};
+addEventListener('popstate',()=>{const p=read();if(p===page)return;if(trail[trail.length-1]===p)trail.pop();else trail.push(page);show.b=1;show(p);bkS()});
+$('bk').onclick=()=>{const p=trail[trail.length-1];if(p==null)return;if(hs)try{history.back();return}catch(e){}trail.pop();show.b=1;show(p);bkS()};
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s),a=q('a[href^="#"]'),r=q('.row'),b=q('button');if(!q('.bar'))$('hits').hidden=true;if(a){if(e.ctrlKey||e.metaKey)return;e.preventDefault();const t=a.getAttribute('href').slice(1);return go(q('#xp')&&I[t]?'/web/'+t:t)}if(r&&!String(getSelection()))return go((q('#xp')?'/web/':'')+r.dataset.k);if(!b)return;const d=b.dataset;
 if('f'in d){flt=d.f;return paint()}if('v'in d){asWeb=+d.v;keep('overripe-web2',asWeb);const y=scrollY;paint();return scrollTo(0,y)}if('t'in d){kind=d.t;document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-pressed',x===b));return paintAll()}if('z'in d)return zoom(+d.z,cw/2,ch/2);
 if(b.id==='copy'){const t=Object.entries(NT).map(([k,v])=>(I[k]?I[k].n:k)+': '+v).join('\n');navigator.clipboard.writeText(t).then(()=>{b.textContent='Copied'},()=>{const a=document.createElement('textarea');a.rows=8;a.value=t;a.setAttribute('aria-label','Your notes, to copy');b.replaceWith(a);a.select()})}});
