@@ -219,11 +219,21 @@ kqqqrrdk
 kqqrrrdk
 .krrddk.
 ..kkkk..`,LP1={k:K,w:'#ffffff',q:'#ffb0a0',r:'#ff4d5e',d:'#b81e3c'},LP0={k:K,w:'#b05868',q:'#7a2238',r:'#5e1028',d:'#3a081a'},LPG={k:K,w:'#ffffff',q:'#c8ffc0',r:'#4ecb5e',d:'#23803a'};
+const NUGG=`
+..kkkk...
+.khhyyk..
+khwyyyYk.
+khyyYyyok
+kyyYyyook
+.kyyooook
+..kkkkkk.`,NUP={k:K,w:'#ffffff',h:'#fff0a0',y:'#ffd43b',Y:'#f0b020',o:'#b87410'};
 const gmAt=(s,g)=>{const F=FXS.B_gamble,p=F.pose(s,g,s.age||0);return{Q:p.Q,x:p.x0,rim:p.rim,mx:p.x0,my:p.rim-(15-p.dy)*p.Q,dy:p.dy};};
 wrap('B_gamble',{
  tick(s,g,dt){if(s.srT>0)s.srT-=dt;if(s.ss&&s.ss.h){if(s.l.wn)s.ss.t=Math.min(s.ss.t,2.4);else if(s.l.dg)s.ss.t=Math.min(s.ss.t,2.4);}},
  front(c,g,s,t){if(s.dnt!=null||!(s.rs>.9)||!g)return;const a=gmAt(s,g),Q=a.Q;c.save();c.globalAlpha=s.p;
   if(s.srT>0){const y=a.rim-(39-a.dy)*Q,f=st(t,9)%4,k=s.srT>1.5?Math.round((s.srT-1.5)*12):0;for(const e of[-1,1]){const X=a.x+e*27*Q;im(c,spr('gmsi',SIR,SRP),X,y+k*Q,Q,e>0,.5,1);for(let q=0;q<5;q++){const an=-Math.PI*(.12+q*.19),L=(f+q)%2?5:3;for(let d=0;d<L;d++)cell(c,X+Math.cos(an)*(9+d)*Q,y+(k-5)*Q+Math.sin(an)*(9+d)*Q,Q,d<2?'#ffffff':'#ff4d5e');}}}
+  /* no wins next spin: his 777 is struck out */
+  if(s.l.xw&&!s.ss){const y=a.rim-(53-a.dy)*Q;run(c,[[a.x-18*Q,y+4*Q],[a.x,y],[a.x+18*Q,y-4*Q]],Q,['#ff4d5e','#b81e3c','#ffb0a0'],3);}
   if(s.l.co){const X=a.x-48*Q,y=a.rim-(3-a.dy)*Q;fxCoin(c,X,y-(st(t,3)%2)*Q,Q,[4,3,1,3][st(t,3)%4],0,4);}
   /* a bad result is coming: a red ring of warning lights over the held fruit's side of the rim, one lit a drop left; it goes out once dodged */
   if(s.l.wn||s.l.dg){const n=s.l.nb,y=a.rim-(4-a.dy)*Q;for(let k=0;k<2;k++){const on=s.l.dg||k<n&&(st(t,n<2?9:4)%2||n>1&&k===0);im(c,spr(s.l.dg?'gmlg':on?'gml1':'gml0',LMP,s.l.dg?LPG:on?LP1:LP0),a.x+(k?21:-21)*Q,y,Q);}}
@@ -234,7 +244,7 @@ wrap('B_gamble',{
   if(n==='gmdodge'){flyTo(A,o.x,o.y,a.mx,a.my,.3,30*g.K,(c,X,Y,g2)=>{const P=g2.P;for(let d=-3;d<=3;d++){cell(c,X+d*P,Y,P,Math.abs(d)>1?'#8fe060':'#ffffff');cell(c,X,Y+d*P,P,Math.abs(d)>1?'#8fe060':'#ffffff');}},A2=>{A2.burst(a.mx,a.my,['#c8ffc0','#8fe060','#ffffff','#c8c8dc'],18,{v:210,vy:-60,g:400,T:.6});if(!RMO)A2.shakeJar(2.5*(g.K||1),.2);});if(s.ss)s.ss.bad=0;}
   if(n==='gmcoin')flyTo(A,o.x,o.y,a.x-48*Q,a.rim-(4-a.dy)*Q,.5,60*g.K,(c,X,Y,g2,u,t2)=>coin(c,X,Y,g2,t2),A2=>{A2.burst(a.x-48*Q,a.rim-(4-a.dy)*Q,['#ffd43b','#fff6c0','#ffffff'],12,{v:120,T:.4});glint(A2,a.x-48*Q,a.rim-(8-a.dy)*Q,0);});
   if(n==='gmagain'){s.yk=.55;for(let k=0;k<5;k++)glint(A,a.mx+(k-2)*7*Q,a.my-(k%2)*5*Q,k*.06,'#c8ffc0');}
-  if(n==='gmgold'){for(let k=0;k<5;k++)flyTo(A,o.x+(k-2)*3*P,o.y,a.mx+(k-2)*3*Q,a.my,.45,50*g.K,(c,X,Y,g2)=>{const P=g2.P;cell(c,X-P,Y-P,P,K,5,4);cell(c,X,Y,P,'#ffd43b',3,2);cell(c,X,Y,P,'#fff6c0');},k===4?A2=>A2.burst(a.mx,a.my,['#ffd43b','#e09600','#fff6c0'],16,{v:160,vy:-60,g:400,T:.6}):null,k*.05);}
+  if(n==='gmgold'){for(let k=0;k<5;k++)flyTo(A,o.x+(k-2)*3*P,o.y,a.mx+(k-2)*3*Q,a.my,.45,50*g.K,(c,X,Y,g2,u,t2)=>im(c,spr('gmnu',NUGG,NUP),X,Y,g2.P,st(t2,8)%2),k===4?A2=>A2.burst(a.mx,a.my,['#ffd43b','#e09600','#fff6c0'],16,{v:160,vy:-60,g:400,T:.6}):null,k*.05);}
   if(n==='gmcheat')s.srT=1.7;
   if(n==='slotd'&&o.k==='miss'){A.burst(a.mx,a.my,['#c8c8dc','#8a8aa4','#ffd43b'],20,{v:200,vy:-80,g:500,T:.8});for(let k=0;k<4;k++)A.add({k:'fn',x:a.mx+(k-1.5)*6*Q,y:a.my-4*Q,vx:(k-1.5)*20,vy:-40,T:.9,dl:k*.08,fa:.4,d:(c,q,g2)=>{const Q=fxBP(g2),r=1+Math.floor((q.t-(q.dl||0))*3);for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)if(i*i+j*j<=r*r&&by(i,j)<.8)cell(c,q.x+i*Q,q.y+j*Q,Q,j<0?'#ffffff':'#b0aac0');}});if(s.ss)s.ss=null;}}});
 
