@@ -194,6 +194,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
  {v:'1.231',d:'26 Dec 2026',t:'The full set',i:['Every boss, curse, jar, ticket, tab and button has a new icon. That is all of them.','Icons sit neatly inside their squares again on the friend, results and menu screens.']},
+ {v:'1.230.1',d:'26 Dec 2026',t:'Everyone gets a turn',i:['Closing a skill tree after a jar takes you back to Jar cleared, so you can spend points on every pet and tool that levelled up before you move on.']},
  {v:'1.230',d:'26 Dec 2026',t:'Fused in fine detail',i:['Every fusion has a new icon, drawn again with four times the detail.']},
  {v:'1.229',d:'26 Dec 2026',t:'Signed, sealed, stickered',i:['The other seven bag items have scenes of their own too: Clearance Sticker, Superglue, Carbon Copy, Double Dip, Clean Slate, Eviction Notice and IOU. Tap to skip one.','Fixed: with the phone sideways, the Clearance Sticker could be used up without the shop showing the new price.']},
  {v:'1.228',d:'26 Dec 2026',t:'Salt in the wound',i:['The nine bag items that stun a boss now each have a scene of their own in the jar, with new sounds: Salt, Rust, Bug Spray, Secateurs, Torch, Turpentine, Bath Plug, Earplugs and Receipt.','Salt and Rust stay on the boss until it wakes.']},

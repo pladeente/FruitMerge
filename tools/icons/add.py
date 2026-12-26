@@ -10,7 +10,7 @@ mine=lambda k:k in E and E[k]['g'] and E[k].get('rv',0)>=rv(k)
 LOCK={k for k in by if now(k)!='fault' and (k in json.load(open(H+'saved/passed.json')) or mine(k) or now(k)=='ok')}
 # the user's own drawings win over ours
 for k in by:
-    if mine(k):by[k]['g']=E[k]['g']
+    if mine(k) and by[k]['g']!=E[k]['g']:by[k].setdefault('z',by[k]['g']);by[k]['b']=by[k]['g'];by[k]['g']=E[k]['g']
 for a in sys.argv[1:]:
     b,st,fs=a.split(':');G={}
     for f in fs.split(','):G.update(json.load(open(S+f+'.json')))
@@ -30,6 +30,7 @@ for a in sys.argv[1:]:
             if o['s']!=st:print('already on the page as',o['s'],i['id']);continue
             if o['g']!=r['g']:r['b']=o['g'];r['rv']=o.get('rv',1)+1
             elif 'rv' in o:r['rv']=o['rv'];r['b']=o.get('b')
+            if 'z' in o and o['g']==r['g']:r['z']=o['z']
             if 'w' in o and o['g']==r['g']:r['w']=o['w']
             elif W and o['g']!=r['g']:r['w']=W
             o.clear();o.update(r)
