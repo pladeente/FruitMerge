@@ -69,3 +69,25 @@ Boss curses come after all of these. Each batch: the list is checked in the code
 - **Fixed:** the stem ran round the wrong side of the fruit when both cherries hung low; the Rot's spreading root was thin and dark on dark (now fat, lit and haired, with toadstools where it takes); the mouldy fruit's spores read as loose squares; zap counters read as slashes (redrawn as bolts); the split rock was on a coarser grid than the jar; the warning lamps were too small; the siren hid the 777; his coin was behind the held fruit; the sprout stayed in the air when its fruit fell. Text moved off the merges it covered.
 - **Older faults found and fixed:** a dark line across the Rot's face each time it breathed (a missing row), the Quarry's cliff cut off sideways.
 - **Rules changed while filming:** a Glowing fruit bounced off before its light counted, so it now works for its first 75 frames in the pile; a merge next to a rock counts if the new fruit bumps it within 0.7 s.
+
+## Batch 3 (PROPOSED 27 Dec, waiting on the user's go; nothing built)
+Bug scan first, six faults fixed (v1.239): the Hourglass gave a drop back when phase 2 began with none left; on the Clockwork Jar at Ripeness 8 his 2 drops were never taken; The Clock was slower (3 s) than the Clockwork Jar's own 2 s; the Tide's line jumped 52 px in one frame at phase 2; the Lid's rubble hung in mid-air as the jar rose; the Blackout's dim stopped short of the rim held sideways.
+
+| Boss | Way out | Feeds the boss |
+|---|---|---|
+| **The Hourglass** | Sticky: its merge gums up his neck, the next drop is free | Brittle: when it crumbles, the dust is sand for him, one drop gone. Glass: when it breaks, he mends a crack with it, 3% of the target off your score |
+| **The Clock** | Magnet: its merge stops his works, no timer for 2 drops | Charged: its merge winds him up, the next 2 fruit get 1 second less. Heavy: a weight for his works, half a second less while one is in the jar |
+| **The Tide** | Balloon: a buoy, while it floats the line swings half as far (a quarter less in phase 2) | Glowing: a second moon, the line swings 5% further while one is in the jar. Treat: bait, he lunges for it and the line drops to its lowest at once |
+| **The Lid** | Boom: he snatches his hand away, the line is back up for 2 drops | Rock: stone calls to stone, each rock presses the line 2% lower, up to 6%. Balloon: pops against his palm at once |
+| **The Vise** | Rock: jams a wall it touches for 3 drops, then it is crushed | Glass: shatters when a closing wall touches it. Sticky: glues a wall it touches, which stays shut the next time they open |
+| **The Blackout** | Glowing (as today): stays lit. New: it also lights the fruit touching it | Charged: its merge blows the bulb, his next light does not come. Chameleon: takes the colour of the dark, you can't see it even when the lights are on |
+
+**Phase 2 moves (today's numbers all stay, the move comes on top):**
+- **The Hourglass:** takes 2 drops, as now, and turns himself over every 4 drops: the biggest fruit made since his last turn, marked, splits back into two a size smaller. Merge it on in time and nothing is undone. The points stay.
+- **The Clock:** 2 seconds, as now, and the big hand on the jar's clock face moves on an hour each drop, back and forth over the lower half. Every 3rd drop it strikes: the fruit under it can't merge for 2 drops.
+- **The Tide:** 24%, as now, and a current runs across the jar: a falling fruit drifts to one side. It turns every 3 drops. The streaks in the water show which way.
+- **The Lid:** 22%, as now, and one hand lies over a third of the jar's mouth: nothing can be dropped there. It moves every 3 drops, its fingers show where a drop ahead.
+- **The Vise:** closes twice as fast, as now, and each wall only opens for a size 6 or bigger made in its own half.
+- **The Blackout:** lights every 4 to 6 drops, as now, and every 3 drops in the dark he swaps two fruit, taking one away from its match. Two pairs of red eyes blink where he did it.
+
+**To know when building:** each wall needs its own closing (`vz` is one number, `Rw=W-L` in `bossTick`). The Hourglass at depth 7 is already the hardest of the six (55% lost), The Vise can be met at depth 1: measure those two first. Held sideways, The Clock's, The Tide's and The Blackout's defeats run off the top as the jar grows back (`zK`): hold the zoom when this batch is built.
