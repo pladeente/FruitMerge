@@ -61,7 +61,7 @@ All but the Gift reuse a boss's rule for a few drops, with that boss's minion as
 - Both ratings are read when the game starts, so both phones work out the same change. Races only, with Rated on. Results from before the update do not count.
 - Ranks: Pip under 900, Seedling 900, Sapling 1000, Blossom 1100, Ripe 1200, Golden 1350, Overripe 1500.
 - **Head to head** counts every race and challenge between two friends, rated or not, from this update.
-- As before, a win here counts for no Ripeness and no awards.
+- As before, a win here counts for no Ripeness. **No awards at all in a race or a challenge** (the user, 26 Dec): only solo runs and the daily earn them or move their counts. Co-op the same, until the user says otherwise.
 
 ## How it is built
 - New file `together.js` (rooms, lobby, live line, ranks); `challenge.js` keeps challenges, the log and the winner screen. Tables for options and sabotage, so a new one is one row.

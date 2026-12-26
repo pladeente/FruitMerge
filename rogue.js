@@ -1116,9 +1116,10 @@ function mergeProfile(a,b){a=PF.fix(a);b=PF.fix(b);const o=PF.blank(),first=(x,y
    R.st counts over the whole run, R.jst over the jar being played (reset by the 'start' event), the profile over a lifetime.
    Engine events: drop {l,sp}, merge {l,p,m,combo,bull}, tool {id}, kill {n}, net, gold, melons {n}.
    Screen events: ct {id} (a jar was cleared with that contract signed), tag {id, n} (a skip reward was taken, the crate and Rare Find too since v1.147; n = coins held before, for Double Up), run, start, jar {depth,jar,boss,left,score,quota,win}, end {why,boss}, buy {id,k}, sell {id,k}, up {id}, seed {l}, grow {l} (a seed level from Gardener), pet {k} (a pet acted: cat, mole, bee, hog), roll, skip, crate {tier}, take {k,id} (k = out when the crate was left), fuse {id}, act {id} (an active legendary was used, from the engine). k is the kind (ch or tl).
-   Runs touched by the dev panel (R.dev) count for nothing. */
-function rgEv(R,n,d={}){if(!R||R.dev)return;if(!PF.d)PF.load();const rs=R.st||(R.st={}),inc=(k,v=1)=>{PF.inc(k,v);rs[k]=(rs[k]||0)+v;if(R.jst)R.jst[k]=(R.jst[k]||0)+v;},top=(k,v)=>{if(rs['was.'+k]==null)rs['was.'+k]=PF.d.stats[k]||0; /* v1.192 the record as it stood when the run began, for the game over stats */PF.max(k,v);if(!(rs[k]>=v))rs[k]=v;};
- if(n==='run')PF.inc('runs');
+   Runs touched by the dev panel (R.dev) count for nothing.
+   Awards are for solo runs and the daily only (the user, 26 Dec): a race or a challenge (R.chl) earns none and moves no lifetime count, as awards read those. Personal bests still count, but for the deepest depth, which an award reads. */
+function rgEv(R,n,d={}){if(!R||R.dev)return;if(!PF.d)PF.load();const vs=!!R.chl,cnt=(k,v)=>{if(!vs)PF.inc(k,v);},mx=(k,v)=>{if(!vs||k!=='bestDepth')PF.max(k,v);},rs=R.st||(R.st={}),inc=(k,v=1)=>{cnt(k,v);rs[k]=(rs[k]||0)+v;if(R.jst)R.jst[k]=(R.jst[k]||0)+v;},top=(k,v)=>{if(rs['was.'+k]==null)rs['was.'+k]=PF.d.stats[k]||0; /* v1.192 the record as it stood when the run began, for the game over stats */mx(k,v);if(!(rs[k]>=v))rs[k]=v;};
+ if(n==='run')cnt('runs');
  else if(n==='start'){R.jst={};if(R.shk===R.depth*10+R.jar){R.brk=R.coins>0?0:(R.brk||0)+1;R.shk=0;}} /* brk (v1.222): shops in a row left with 0 coins */
  else if(n==='drop'){inc('drops');if(d.rt)inc('rdrops');if(VSPS.has(d.sp)){inc('vdrops');inc('vd.'+d.sp);}else if(DVP[d.sp]){inc('vdrops');inc('dvd');inc('dv.'+d.sp);for(const q of DVP[d.sp])inc('vd.'+q);}} /* v1.149 a double counts as a drop of each of its two variants too */ /* v1.148 variant drops, per variant (lifetime, run and jar), for the variant awards */
  else if(n==='merge'){inc('merges');if(d.dk)inc('dkm');if(d.th)inc('thm');if(d.trick)inc('tricks');if(d.wd)inc('wilds');inc('made.'+d.l);if(d.l>0)inc('fam.'+FAM[d.l-1]);if(d.bull)inc('bulls');top('bestMerge',d.p);top('bestMult',+d.m.toFixed(2));top('bestFruit',d.l);top('bestCombo',d.combo);if(R.jst){if(!(R.jst.bm>=d.p))R.jst.bm=d.p;if(!(R.jst.bc>=d.combo))R.jst.bc=d.combo;}}
@@ -1128,16 +1129,16 @@ function rgEv(R,n,d={}){if(!R||R.dev)return;if(!PF.d)PF.load();const rs=R.st||(R
  else if(n==='net')inc('nets');
  else if(n==='gold'){inc('golds');if(d.c)inc('goldc',d.c);}
  else if(n==='melons')inc('melons2');
- else if(n==='jar'){inc('jars');if(RG.has(R,'cmir'))inc('cmirj');for(const c of R.ch)if(PLK[c.id])RG.pxp(R,c,1);for(const id of new Set([...R.ch,...(R.or||[]),...R.tl].filter(c=>c&&c.id).map(c=>c.id)))PF.inc('hj.'+id); /* v1.146: jars cleared holding each item, for the Almanac's Stats tab */top('bestDepth',d.depth);top('bestJar',d.score);if(d.boss){inc('bosses');PF.inc('boss.'+d.boss+'.win');for(const k in USB)if(USB[k].b&&USB[k].b.includes(d.boss))PF.inc('cb.'+k);} /* cb.<counter> (v1.222): wins against its bosses, from this version on */if(d.win){PF.inc('wins');const j=R.jarId||'classic';PF.d.stakes[j]=Math.max(PF.d.stakes[j]||0,R.stake||1);PF.dirty=1;}}
- else if(n==='end'){PF.inc('end.'+d.why);if(d.why!=='win'&&d.why!=='quit'&&d.boss)PF.inc('boss.'+d.boss+'.loss');PF.max('bestScore',R.total);top('bestCoins',R.coins);{const m=p=>Object.keys(rs).reduce((a,k)=>k.startsWith(p)?Math.max(a,rs[k]):a,0);for(const[k,v]of[['merges',rs.merges||0],['made',m('made.')],['tool',m('tool.')]])if(v>0)top('rb.'+k,v);}} /* v1.192 rb.*: the most in one run, records for the game over stats */
- else if(n==='buy'){inc('buys');PF.inc((d.k||'ch')+'.'+d.id+'.buy');}
+ else if(n==='jar'){inc('jars');if(RG.has(R,'cmir'))inc('cmirj');for(const c of R.ch)if(PLK[c.id])RG.pxp(R,c,1);for(const id of new Set([...R.ch,...(R.or||[]),...R.tl].filter(c=>c&&c.id).map(c=>c.id)))cnt('hj.'+id); /* v1.146: jars cleared holding each item, for the Almanac's Stats tab */top('bestDepth',d.depth);top('bestJar',d.score);if(d.boss){inc('bosses');cnt('boss.'+d.boss+'.win');for(const k in USB)if(USB[k].b&&USB[k].b.includes(d.boss))cnt('cb.'+k);} /* cb.<counter> (v1.222): wins against its bosses, from this version on */if(d.win){cnt('wins');const j=R.jarId||'classic';PF.d.stakes[j]=Math.max(PF.d.stakes[j]||0,R.stake||1);PF.dirty=1;}}
+ else if(n==='end'){cnt('end.'+d.why);if(d.why!=='win'&&d.why!=='quit'&&d.boss)cnt('boss.'+d.boss+'.loss');mx('bestScore',R.total);top('bestCoins',R.coins);{const m=p=>Object.keys(rs).reduce((a,k)=>k.startsWith(p)?Math.max(a,rs[k]):a,0);for(const[k,v]of[['merges',rs.merges||0],['made',m('made.')],['tool',m('tool.')]])if(v>0)top('rb.'+k,v);}} /* v1.192 rb.*: the most in one run, records for the game over stats */
+ else if(n==='buy'){inc('buys');cnt((d.k||'ch')+'.'+d.id+'.buy');}
  else if(n==='sell'){inc('sells');if(R.jst&&(d.k||'ch')==='ch')R.jst['sold.'+d.id]=1;}
  else if(n==='leave')inc('leaves');
  else if(n==='petr')inc('petr.'+d.l);
  else if(n==='mould')inc('moulds');
  else if(n==='overln')inc('overlns');
- else if(n==='up'){inc('ups');PF.inc('up.'+d.id+'.buy');}
- else if(n==='seed'){inc('seeds');PF.inc('sd.'+d.l+'.buy');}
+ else if(n==='up'){inc('ups');cnt('up.'+d.id+'.buy');}
+ else if(n==='seed'){inc('seeds');cnt('sd.'+d.l+'.buy');}
  else if(n==='grow')inc('grown');
  else if(n==='bath')inc('baths');
  else if(n==='peal')inc('peals');
@@ -1146,14 +1147,14 @@ function rgEv(R,n,d={}){if(!R||R.dev)return;if(!PF.d)PF.load();const rs=R.st||(R
  else if(n==='roll')inc('rolls');
  else if(n==='scalper')inc('scpm'); /* v1.223: the Scalper was met */
  else if(n==='skip'){inc('skips');R.dsk=(R.dsk||0)+1;}
- else if(n==='crate'){inc('crates');PF.inc('crate.'+d.tier);}
+ else if(n==='crate'){inc('crates');cnt('crate.'+d.tier);}
  else if(n==='take')inc('take.'+d.k);
- else if(n==='fuse'){inc('fuses');PF.inc('fu.'+d.id+'.made');}
- else if(n==='ct'){inc('cts');PF.inc('ct.'+d.id);}
+ else if(n==='fuse'){inc('fuses');cnt('fu.'+d.id+'.made');}
+ else if(n==='ct'){inc('cts');cnt('ct.'+d.id);}
  else if(n==='tag')inc('tag.'+d.id);
  else if(n==='act'){inc('acts');inc('act.'+d.id);} /* an active legendary was used */
  if(n==='jar'&&d.jar<2&&!d.boss)rs.pl12=(rs.pl12||0)+1; /* v1.147: jar 1s and 2s played, for No Show */
- achCheck(R,n,d);if(n==='jar'&&d.jar===2)R.dsk=0;
+ if(!vs)achCheck(R,n,d);if(n==='jar'&&d.jar===2)R.dsk=0;
  if(typeof trkEv==='function')trkEv(); /* v1.183 the pinned award tracker (rogue-ui.js); the run bot loads this file without it */
 }
 

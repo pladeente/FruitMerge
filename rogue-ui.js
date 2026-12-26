@@ -148,7 +148,7 @@ const rgDrawn=()=>{RG.boss(RUN);RG.mid(RUN);RG.srw(RUN);RG.curse(RUN);},
  skP2=o=>`<i class="sk2${o.length>1&&!RG.has(RUN,'hpass')?' no':''}">${o.map(k=>ic(skIc(k))).join('')}</i>`;
 const rgKey=()=>RUN.tgr?'runt':RUN.chl?'runc':RUN.dly?'rund':RG.slk(RSL); /* where the run being played is saved: a challenge and the daily have a place of their own */
 function rgSave(){RG.heal(RUN);rgDrawn();RUN.pile=G.g?G.g.snap():[];RUN.lt=Date.now();if(!RUN.id)RUN.id=RUN.lt.toString(36)+Math.random().toString(36).slice(2,6);store.set(rgKey(),RUN);store.set('rsl',RSL);PF.save();cloudPush();}
-const rgSee=(k,ids)=>{if(RUN&&!RUN.dev)PF.see(k,ids);}; /* glossary: the player has now met these */
+const rgSee=(k,ids)=>{if(RUN&&!RUN.dev&&!(RUN.chl&&k==='boss'))PF.see(k,ids);}; /* not a boss met against a friend: Know-It-All counts those */ /* glossary: the player has now met these */
 function rgBar(){const m=RG.score(RUN,0,{l:-1,combo:0,n:0,idle:1,jd:99,dl:99,jm:0,pu:0,tu:0,high:false}).m;return `<p class="tg">Base Mult ×${m.toFixed(1)} · ${cn(RUN.coins)} · Run score ${shortN(RUN.total)}</p>`;}
 function rgTrack(){let h='';for(let j=0;j<3;j++){const c=RG.jarCfg(RUN,j),done=j<RUN.jar;h+=`<div class="nd${done?' done':j===RUN.jar?' cur':''}${c.boss?' boss':''}">${done?ic('check'):c.boss?`<i class="slot boss">${ic(icn(c.boss))}</i>`:`<u>${j+1}</u>`}<b>${c.boss?(j===2?'Boss':'Mini boss'):'Jar '+(j+1)}</b><small>${done?'Done':'Score '+shortN(c.quota)}</small></div>`;}
  return `<div class="trk">${h}</div>`;}
