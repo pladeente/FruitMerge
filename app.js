@@ -190,6 +190,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.226.1',d:'26 Dec 2026',t:'What you see is what you open',i:['The crate icons now match the crates you open.']},
  {v:'1.226',d:'26 Dec 2026',t:'New signs on the stalls',i:['Every Orchard item, tool and upgrade has a new icon, drawn again with four times the detail.','The Bag button is a sack with the number of items in it.']},
  {v:'1.225.1',d:'26 Dec 2026',t:'Room to shop',i:['Fixed: the shop could open at half height after a jar was cleared.','The main menu fits on the screen without scrolling.']},
  {v:'1.225',d:'25 Dec 2026',t:'I challenge you',i:['Challenge your friends: up to 3 at once, all on the same run, one try each and 7 days to play. Furthest wins, and the score breaks a tie.','When everyone has finished, see who won, the numbers and how each run went.','A challenge pops up straight away if your friend has the game open. It also waits in their Inbox.','The Inbox has its own button on the main screen.','Fixed: leaving the game over screen while it was still counting could cause an error.']},
