@@ -991,3 +991,13 @@ The fruit a Chameleon merge makes is a Chameleon too (the user). Run bot, 60 run
 - Pooling the four no-item runs of 16 Dec (3.82, 4.26, 3.81, 4.07: about 3.99), Chameleon Plum went from about +0.15 (v1.181) to about +0.6 (v1.181.1): a real gain, about 2.5 standard errors. That puts it among the good commons, not an outlier: in the 15 Dec sweep the best commons were +0.9 to +1.7 over their baseline (Drollery, Pip, Hot Streak, Glass).
 - Lizard Thicket did not move (its Chameleons are a smaller share among its Thorny and Bramble Lizard fruit). Mimic with it gained the most (+0.66), as expected: every Mimic merge now leaves a Chameleon.
 - The bot still does not play for the mood, so a player can get more.
+
+## Real runs, the export of 26 Dec
+
+213 finished runs from 17 Nov to 26 Dec, two players, about 70 game versions, 35 wins (26 at Ripeness 1, none at Ripeness 8). 191 ended out of drops, 11 over the line, 11 were quit. The export itself is never committed (account data).
+
+Held at the end, wins out of runs: Cash Out 21 of 46, Blender 16 of 29, Free Sample 15 of 27, Grafting Vine 14 of 18, Ripen 12 of 23, Bloom 9 of 10, Beehive 8 of 12, Greenhouse 8 of 9, Ladybird 8 of 19. Pairs: Cash Out with Free Sample 10 of 11, Cash Out with Grafting Vine 9 of 9, Blender with Cash Out 9 of 13, Free Sample with Grafting Vine 8 of 10. **Read with care:** a long run holds more items whatever they do, and the versions differ.
+
+**What a record has:** final charms, Orchard, tools, upgrades, seeds, depth and jar, boss, curses, contract, target, last jar's score, total, coins, Ripeness, starting jar, version, tool uses, skips.
+
+**What it lacks:** when each item was picked up, the score and target of every jar, what was fused or sold and when, how far a charm had grown (pet levels, fusion forms), bag items used, what the shop offered and was passed over. Without these a build's growth can not be seen, only its end. Adding them changes `teleRun` (`core.js`) and `database.rules.json`, which is published by hand.

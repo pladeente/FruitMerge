@@ -53,3 +53,7 @@ The Reaper's Mark of Death (24 Dec 2026): `MARK=n,take node bosses.js play <stat
 **The pile starts four jars old.** The pile stays in the jar for the whole run, and in an empty jar even a player who avoids every merge only gets about halfway to the line. So `jar.js`, which starts empty, can not judge High Wire, Balcony, Brinkmanship, Gargoyle or anything else about height.
 
 Then `node tools/synergy/make.js <out.json>` puts the numbers in `docs/synergy-map.md` and on the page.
+
+## The wiki's chances
+
+`node tools/synergy/odds.js` runs the game's own shop and crate code (about a minute, four processes) and writes `tools/synergy/odds.json`. Run it again after any change to rarities, slots or offers, then `node tools/synergy/make.js`.

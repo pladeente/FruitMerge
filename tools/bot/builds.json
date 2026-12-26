@@ -39,5 +39,15 @@
 "cherrytools":{"i": ["runner", "kindl", "shake", "drive", "encore"]},
 "mould":{"i": ["mring", "bcheese", "isculpt", "fpock"]},
 "pods":{"i": ["podt", "sunf", "pea", "pit"]},
-"locked":{"i": ["ipact", "fright", "shake", "swap"], "w": "hold"}
+"locked":{"i": ["ipact", "fright", "shake", "swap"], "w": "hold"},
+"wage":{"i": ["cash", "battery", "wallet"]},
+"swirl":{"i": ["whirl", "metro", "cresc", "knock"]},
+"gilder":{"i": ["midas", "hall", "magpie", "tsmith"]},
+"lean":{"i": ["tilt", "wall", "mtap", "linger"], "w": "wall"},
+"weigh":{"i": ["lead", "low", "fshow", "tsmith"]},
+"bomber":{"i": ["cbomb", "shortf", "shrap", "bonfire"]},
+"trim":{"i": ["harvest", "brink", "bonfire", "fuse"], "w": "high"},
+"shrink":{"i": ["shears", "ripen", "dtake", "tsmith"]},
+"ghostpull":{"i": ["lodestar", "haunt", "low"]},
+"mason":{"i": ["petrify", "garg", "ppol", "geode"], "w": "high"}
 }
