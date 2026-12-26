@@ -505,19 +505,19 @@ Same saved jars (depths 2 to 7), v1.236 against v1.237, jars lost in %. "Helps" 
 - **To watch:** Anansi against Wildcards. The drops of 1 to 2 points (Whale, Miser) are 1 to 3 jars, within chance.
 
 ## Second six bosses, old against new (v1.238, 27 Dec)
-As the first six: same saved jars (depths 2 to 7), v1.237 against v1.238, jars lost in %, 84 each (168 for the Gambler's plain and the Quarry's, the Storm's and the Wilt's helps). Items for the builds: Twins helps `smaple`, feeds `podt,sunf,tstem,squash`. Rot `glade`, `monst,lateh,ftrap,smaple`. Quarry `sbush`, `prosp,lode`. Storm `podt,sunf`, `sbush,smaple`. Gambler `mtree`, `prosp,vine`. Wilt `bvine,dfield`, `ggraft,sglass,lateh,ftrap`. No script errors.
+As the first six: same saved jars (depths 2 to 7), v1.237 against v1.238, jars lost in %, 84 each (168 for the Gambler's plain and the Storm's helps, 252 for the Quarry's and the Wilt's helps). Items for the builds: Twins helps `smaple`, feeds `podt,sunf,tstem,squash`. Rot `glade`, `monst,lateh,ftrap,smaple`. Quarry `sbush`, `prosp,lode`. Storm `podt,sunf`, `sbush,smaple`. Gambler `mtree`, `prosp,vine`. Wilt `bvine,dfield`, `ggraft,sglass,lateh,ftrap`. No script errors.
 
 | Boss | Plain, old | new | Helps, old | new | Feeds, old | new |
 |---|---|---|---|---|---|---|
 | The Twins | 19 | 24 | 20 | 20 | 23 | 29 |
 | The Rot | 13 | 24 | 18 | 25 | 18 | 32 |
-| The Quarry | 26 | 30 | 27 | @S | 26 | 26 |
+| The Quarry | 26 | 35 | 28 | 28 | 26 | 29 |
 | The Storm | 7 | 8 | 5 | 11 | 7 | 10 |
 | The Gambler | 18 | 17 (chance: 7 jars against 5) | 17 | 18 | 11 | 18 |
-| The Wilt | 6 | 8 | 9 | @W | 10 | 12 |
+| The Wilt | 6 | 10 | 9 | 9 | 10 | 13 |
 
-- **Changed after the first pass:** the Quarry's Charged way out removed the whole rock (27 to 23), now it leaves two small ones. The Wilt's Balloon took the whole beam in phase 2 too (9 to 6), now it buys one drop there.
-- **To watch:** the Rot rose most, but stands level with the Twins and below the Quarry. The bot does not keep fruit off the mould, a person can.
+- **Changed after the first pass:** the Quarry (27 to 23) and the Wilt (9 to 6) came out easier in the helps builds. Weakening the way out changed nothing, and with the reaction off he was still easier: the cause was the new phase 2 acting every 4 drops where today it is every 3. Back at every 3, both are level or harder. Lesson: a new phase 2 move keeps the old pace. Also kept: a Charged merge leaves two small rocks, and in phase 2 a Balloon buys the Wilt's target one drop only.
+- **To watch:** the Rot rose most, but stands level with the Twins and below the Quarry (35). The bot does not keep fruit off the mould, a person can.
 - **Frame cost, old and new, same jar, Ripeness 8, median ms headless:** Twins 3.3 and 3.8, Rot 3.1 and 3.7, Quarry 1.7 and 1.8, Storm 1.0 and 1.1, Gambler 1.8 and 1.7, Wilt 1.3 and 1.4.
 
 ## Item sweep (15 Dec, v1.174.2 code plus the v1.175 work in progress, which changed no measured item's rule; 333 setups, 20 runs each, 6660 runs, no errors)

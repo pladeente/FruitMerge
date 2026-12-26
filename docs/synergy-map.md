@@ -5385,7 +5385,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Slingshot throws (uses it): A Spike cuts her silk.
 - Stone and anchored fruit (uses it): Her silk never wraps a petrified fruit.
 
-**The Wilt** (Depth 1 to 4): Every 4 drops your biggest fruit shrinks one size and is Parched for 3 drops: half as heavy and it cannot merge. Phase 2: Its beam burns straight down through your biggest fruit. Every fruit of size 2 or bigger in its path shrinks and is Parched.
+**The Wilt** (Depth 1 to 4): Every 4 drops your biggest fruit shrinks one size and is Parched for 3 drops: half as heavy and it cannot merge. Phase 2: Every 3 drops its beam burns straight down through your biggest fruit. Every fruit of size 2 or bigger in its path shrinks and is Parched.
 - Rule: He goes for the biggest fruit from size 2 to size 10. Rocks and Cherries are safe.
 - Rule: Aphid Patrol, the ladybird's skill, cures Parched fruit.
 - Rule: In phase 2 every fruit of size 2 or bigger that the middle of the beam goes through is hit.
@@ -5407,8 +5407,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Monstera: Overripe fruit shrink here where they would have grown.
 - Against Fruit Fly Trap: Overripe fruit shrink here where they would have grown.
 - States only a boss causes (makes it)
-- Big fruit (works against it): He shrinks your biggest fruit every 4 drops.
-- Leaving fruit alone (works against it): The biggest fruit shrinks every 4 drops.
+- Big fruit (works against it): He shrinks your biggest fruit every 4 drops, every 3 in phase 2.
+- Leaving fruit alone (works against it): The biggest fruit shrinks every 4 drops, every 3 in phase 2.
 
 ### Boss curses
 
@@ -6654,7 +6654,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, The Melon Queen: Her Watermelon counts as one of Skyline's sizes.
 - Uses it: Melon Mania, Skyscraper, Hanging Gardens, Cider Mill, Big Bang, Heavyweight, Melon Fever, Tiki Bar, Old Oak, Cornucopia, Cider Press, Cherry Pit, Skyline, Big Break, Landslide, Golden Touch, Trellis, Tropical Punch, Ballast.
 - Works against it, The Swarm: Making one Apple takes 32 Cherries there.
-- Works against it, The Wilt: He shrinks your biggest fruit every 4 drops.
+- Works against it, The Wilt: He shrinks your biggest fruit every 4 drops, every 3 in phase 2.
 - Works against it, Helix: She takes the biggest fruit near her, and bigger ones feed her more.
 - Works against it, The Grandmaster: Big drops give him big Black fruit.
 - Works against it, Hourglass Jar: A Pineapple or bigger cannot fit through the neck.
@@ -7020,7 +7020,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, The Glutton: He eats them first.
 - Works against it, The Clock: Your fruit drops by itself after 3 seconds.
 - Works against it, The Leech: Your score drains while you wait.
-- Works against it, The Wilt: The biggest fruit shrinks every 4 drops.
+- Works against it, The Wilt: The biggest fruit shrinks every 4 drops, every 3 in phase 2.
 - Works against it, The Rot: Waiting on the floor means mould.
 - Works against it: Clean Plate.
 

@@ -39,7 +39,7 @@ All 17 reactions filmed in the real jar, upright (411x844) and sideways (844x411
 - **Checked and left:** gold claws and dust, the lightning to the Clouds, the balloon's string, Anansi's pointing hand and side panel, the red cross on his Wildcard, the charge that flies to the Miser's jar.
 - **Frame cost, old and new, same jar, Ripeness 8, median ms headless:** Glutton 1.8 and 1.6, Mooleywonk 0.7 and 0.8, Sky Whale 0.8 and 0.8, Slime Mould 2.7 and 2.9, Anansi 0.6 and 1.2, Miser 0.8 and 0.8.
 
-## The bosses still to do (27 Dec, 35 of 44; a proposed order, the user picks)
+## The bosses still to do (27 Dec, 29 of 44 after batch 2; a proposed order, the user picks)
 Boss curses come after all of these. Each batch: the list is checked in the code, shown to the user, built after their go. Done besides the first six: Helix, The Weaver (reactions and phase 2 already there), The Orchard Queen (takes hers from her two bosses).
 - **New phase 2 move and reactions:** 2) Twins, Rot, Quarry, Storm, Gambler, Wilt. 3) Hourglass, Clock, Tide, Lid, Vise, Blackout. 4) Swarm, Taxman, Pruner, Thief, Auditor. 5) finals: Reaper, Spawn, and Melon Queen (reactions only).
 - **Reactions only (13):** Fog, Padlock, Mirror, Cold Snap, Masks, Grandmaster, Portrait, Kraken, Maestro, Slick, Lodestone, Bleak Night, Negative.
@@ -61,7 +61,7 @@ Boss curses come after all of these. Each batch: the list is checked in the code
 - **The Quarry:** a rock every 3 drops with a lit fuse (first built as every 4, which came out easier than today). After 4 drops it bursts into 3 small rocks. A merge touching it puts the fuse out, and the rock stays whole. (Today: a plain rock every 3 drops.)
 - **The Storm:** water as in phase 1, and every 4 drops his bolt hits your highest fruit, marked a drop ahead. It and every fruit touching it can't merge for 3 drops. Merge the marked one and he misses. (Today: 9% water a drop, a whirlpool every 4.)
 - **The Gambler:** sizes up to 7 and a spin every 4 drops, as now, but a bad result shows 2 drops early. Make a fruit of size 5 or bigger in time and it misses, else it hits twice.
-- **The Wilt:** every 4 drops his beam burns straight down through your biggest fruit: it and every fruit of size 2 or bigger above and below it shrink a size and are Parched. (Today: only the biggest, every 3 drops.)
+- **The Wilt:** every 3 drops (first built as every 4, which came out easier than today) his beam burns straight down through your biggest fruit: it and every fruit of size 2 or bigger above and below it shrink a size and are Parched. (Today: only the biggest, every 3 drops.)
 
 **To know when building:** Boom already breaks rocks of size 6 or smaller, Evil Cherries too, so the Twins and the Quarry get no new Boom reaction. `noMerge` (`engine.js`) takes the new "can't merge" states. Under the Quarry his rock takes the drop before any variant is rolled. His own Cherries and 777 also make gold: mark it so it does not feed him.
 

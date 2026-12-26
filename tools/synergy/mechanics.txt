@@ -420,7 +420,7 @@
 * reaper: Big merges give drops back.
 * melon: Her Watermelon counts as one of Skyline's sizes.
 - swarm: Making one Apple takes 32 Cherries there.
-- wilt: He shrinks your biggest fruit every 4 drops.
+- wilt: He shrinks your biggest fruit every 4 drops, every 3 in phase 2.
 - helix: She takes the biggest fruit near her, and bigger ones feed her more.
 - rival: Big drops give him big Black fruit.
 - jar.hour: A Pineapple or bigger cannot fit through the neck.
@@ -499,7 +499,7 @@
 - glut: He eats them first.
 - clock: Your fruit drops by itself after 3 seconds.
 - vamp: Your score drains while you wait.
-- wilt: The biggest fruit shrinks every 4 drops.
+- wilt: The biggest fruit shrinks every 4 drops, every 3 in phase 2.
 - rot: Waiting on the floor means mould.
 ## t.drops | Drops | Playing the jar | bag
 ~ You get 24 a jar. Running out before the target ends the run.
