@@ -13,7 +13,7 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
-- [ ] **S2. Play together (the user, 26 Dec, to be fun on 27 Dec).** The whole plan and its pictures: `docs/together-plan.md`, **waiting on the go**. Build it as planned so the hub is never redone.
+- [ ] **S2. Play together (the user, 26 Dec, to be fun on 27 Dec).** The whole plan and its pictures: `docs/together-plan.md` (the go: 26 Dec, both upright and sideways). Build it as planned so the hub is never redone.
   - [ ] Hub (Play, Friends, Inbox, Ranks), lobby, live race, emojis, sabotage, 4 or 8 depths or Endless, Elo, head to head. New database rules for the user to publish, once
   - [ ] Co-op (a jar each, one target), its own window
 - [ ] **B. Every icon at 24x24** (the user, 25 Dec). Rules `docs/icon-style.md`, list `docs/icon-list.md`, workshop `tools/icons` (its `README.md`; **`/iconeditor`** opens the page, reads what the user did and saves it). **Upgrades are the normal object, no joke; charms and fusions can be a little silly. Every icon the user passed or drew is locked in `add.py`: never redraw one unless they fault it**
@@ -138,4 +138,5 @@ TIME, EFFORT AND CARE IN EVERYTHING (the user, 1 Dec). The bosses are the bar, a
 - Ask before starting anything under "Later" in `RULES.md`.
 - `database.rules.json` is applied by hand in the Firebase console: call out any change to it. Never put an email in `PTL`.
 - Keep `README.md`, `DESIGN.md` and the topic files current when rules, items or tables change.
+- **Everything new is built, tested and shown in both upright and sideways** (the user, 26 Dec).
 - Do not create pull requests unless asked. Push only to this session's dev branch.
