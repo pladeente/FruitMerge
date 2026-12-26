@@ -1050,3 +1050,42 @@
 ## sour
 . Most Orchard items send rocks when they run backwards. Beehive, Golden Hour and Prospector send mouldy fruit, and Rubber Tree sends Sticky fruit.
 . Each Orchard item's page here says exactly what it does soured.
+
+## t.hold | The Hold box | Playing the jar | cellar
+~ A box under Next that keeps one fruit for later.
+. Tap it to put your Next fruit in. Tap it again to swap Next with the fruit in the box.
+. It empties at the end of each jar.
+. It still works when Next is hidden.
++ cellar: The only item that gives you one.
+* bull: Keep the right fruit until its spot is open.
+* rival: Keep the fruit that merges into his Black one.
+* fog: You still know what is in the box if you saw it go in.
+* t.aim: One more way to choose what drops.
+## t.stone | Stone and anchored fruit | Playing the jar | petrify
+~ Two ways to fix a fruit in place.
+. Anchored: it cannot move until the jar ends, but it still merges.
+. Petrified: it cannot move or merge, and never counts as over the line.
+. Petrified fruit crumble when the next jar starts, which counts as destroyed.
++ anchor petrify medusa
+* wire: Fix a fruit up at the gold line.
+* helix: She never takes either kind. Turning a held fruit to stone makes her drop everything.
+* mirror: He never swaps either kind.
+* lodes: Clump and Flip leave both kinds alone.
+* spawn: The toxin and toads do nothing to either kind.
+* web: Her silk never wraps a petrified fruit.
+## t.hole | Black holes | Fruit you can get | sing
+~ When it lands, every fruit of its size merges in pairs at once, one size up.
++ sing: Every 5th drop is one.
+* helix: It pulls every fruit of its size out of her roots.
+* t.many: A pile with many of one size merges all at once.
+* t.wait: Save up pairs of a size for it.
+## t.active | Charms with a Use button | Tools | nova
+~ Legendary charms you charge with merges and set off yourself.
+. Tap the charm in a jar, then Use. Each merge adds 1 charge.
+. They are charms, not tools: The Padlock does not lock them, and they charge at full speed under The Miser.
++ grain nova lime passer
+* lock: He does not lock them.
+* miser: They charge at full speed.
+* t.many: More merges, more uses.
+- hour: Fewer drops, fewer merges to charge them.
+- reaper: Half the drops, so fewer merges to charge them.
