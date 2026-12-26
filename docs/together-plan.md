@@ -1,6 +1,6 @@
 # Play together: the hub, the lobby, the race, co-op, ranks (plan of 26 Dec 2026)
 
-Asked for by the user on 26 Dec, to be planned whole so the hub is not redone later. Pictures (sideways, 844x411, drawn with the game's own `wu*` writers; the numbers in them are samples): `docs/together/`. Status: **part 1 (everything but co-op) built in v1.232, `together.js`; co-op is next. The go was given on 26 Dec, with every screen in both upright and sideways**. Turned down: a stake for the loser.
+Asked for by the user on 26 Dec, to be planned whole so the hub is not redone later. Pictures (sideways, 844x411, drawn with the game's own `wu*` writers; the numbers in them are samples): `docs/together/`. Status: **part 1 (everything but co-op) built in v1.232, `together.js`; co-op built in v1.233, `coop.js`. The go was given on 26 Dec, with every screen in both upright and sideways**. Turned down: a stake for the loser.
 
 ## The hub
 The Inbox button on the main menu stays, with its count. It opens one page with four tabs, on Inbox when something new waits, else on Play. Upright, the same parts stacked, tabs along the top.
@@ -53,7 +53,8 @@ All but the Gift reuse a boss's rule for a few drops, with that boss's minion as
 - **High Five:** both merge within a second of each other: both merges ×1.5.
 - **Send a drop:** give your partner one of yours during a jar. **Gifts:** in each shop send one charm or up to 5 coins.
 - Shops are separate. The next jar starts when both have tapped Ready.
-- Bosses with a win of their own (The Negative, The Rival kind, Helix, the toads, Anansi's fruit) need their own co-op rule: left out of co-op runs at first.
+- Bosses with a win of their own (The Negative, The Rival kind, Helix, the toads) need their own co-op rule: left out of co-op runs (`CONO`, `rogue.js`). Anansi stays: whoever makes the fruit makes it for both.
+- As built (v1.233): a jar starts, or is skipped, when both want it. Each player's own jar gives half of the target, so a contract moves only its holder's half. A gift is once before each jar, a drop as often as you like. A partner who is gone for 15 seconds in a jar leaves that jar at one player's target; one who quits leaves the rest of the run so. Not measured for balance: Easy ×1.6, Normal ×2, Hard ×2.4 are the plan's numbers.
 - One shared jar on two phones was looked at and is not planned: the physics can not be kept the same on both phones over the internet, so it would lag and drift.
 
 ## Ranks (Elo)
@@ -71,4 +72,4 @@ All but the Gift reuse a boss's rule for a few drops, with that boss's minion as
 
 ## Order
 1. Hub, Friends, lobby, race with emojis, sabotage, the three lengths, ranks and head to head. For 27 Dec.
-2. Co-op, in its own window: it touches how every jar and boss is won. Its card and lobby are designed above, so nothing in the hub moves; the card appears when co-op works.
+2. Co-op, in its own window: it touches how every jar and boss is won. Its card and lobby are designed above, so nothing in the hub moves; the card appears when co-op works. Done 26 Dec, v1.233.

@@ -37,7 +37,7 @@ function wdOff(){G.wd=0;wdSky(-1);wdEnd();const a=$('#app');a.classList.remove('
 function wdBuild(){if(WDE)return;const e=document.createElement('div');e.id='wd';e.hidden=true;
  e.innerHTML=`<div class="wpn" id="wdC"><b>Charms</b><em></em></div><div class="wpn" id="wdO"><b>Orchard</b><em></em></div><div class="wpn" id="wdB"><b>Bag</b><em></em><span></span></div>
  <button class="wbn" id="wdM">Menu</button><button class="wbn" id="wdD" aria-label="Drop the fruit">Drop</button><div id="wdS" role="button" aria-label="Slingshot: pull back and let go"><canvas></canvas></div>
- <div class="wpn" id="wdT"><div class="r1"><b></b><em></em></div><div class="wbr"><i></i><u></u><u></u><span></span></div><div class="wb2"><i></i><span></span></div></div><div id="wdG"></div>
+ <div class="wpn" id="wdT"><div class="r1"><b></b><em></em></div><div class="wbr"><i></i><b class="co"></b><u></u><u></u><span></span></div><div class="wb2"><i></i><span></span></div></div><div id="wdG"></div>
  <div class="wpn" id="wdN"><button id="wdN1"><b></b><canvas></canvas></button><div id="wdN2"><small>then</small><canvas></canvas></div><button id="wdN3"><small>Hold</small><canvas></canvas></button><div id="wdN4"><b>Drops</b><strong></strong></div></div>
  <div class="wpn" id="wdL"><b>Tools</b></div><button class="wpn" id="wdR"><p></p></button>
  <div class="wpn" id="wdA" aria-label="Slide to aim"><div id="wdAt"></div><div id="wdAh"><canvas></canvas></div></div>`;
@@ -97,6 +97,7 @@ function wdSync(){if(!G.wd||!WL||!RUN||!WDE)return;const E=WDE,L=WL,A=$('#app'),
  const js=Math.floor(s.js),lf=s.q-js;
  wdS('te',s.done||lf<=0&&!s.gold?'Cleared':s.ph>1?'Phase '+s.ph:bs?'':'Depth '+RUN.depth,v=>{const e=T0.querySelector('.r1 em');e.textContent=v;e.className=/^Phase \d$/.test(v)?'on':'';wdTf();});
  wdS('tp',Math.round((L.tw-(bs?38:14))*clampN(s.js/s.q,0,1))+(s.done?'d':s.gold?'g':''),()=>{const i=T0.querySelector('.wbr>i');i.style.width=100*clampN(s.js/s.q,0,1)+'%';i.className=s.done?'d':s.gold?'g':'';});
+ {const t=L.tw-(bs?38:14),a=clampN(s.js/s.q,0,1),b=s.done||!(s.cp>0)||!(s.js>0)?0:clampN(s.cp/s.js,0,1);wdS('tc',Math.round(t*a)+'|'+Math.round(t*a*b),()=>{const e=T0.querySelector('.wbr>.co');e.hidden=!b;e.style.left=100*a*(1-b)+'%';e.style.width=100*a*b+'%';});} /* co-op: the partner's part of the bar */
  wdS('ts',shortN(js)+' / '+shortN(s.q),v=>T0.querySelector('.wbr span').textContent=v);
  wdS('tm',s.mk.join(),()=>T0.querySelectorAll('.wbr u').forEach((e,i)=>{e.hidden=s.mk[i]==null;if(!e.hidden)e.style.left=s.mk[i]*100+'%';}));
  if(s.b2){const b=s.b2,v=clampN(b.n/b.of,0,1);wdS('t2',Math.round(v*400)+'|'+Math.floor(b.n)+'|'+b.t,()=>{T0.querySelector('.wb2>i').style.width=v*100+'%';T0.querySelector('.wb2 span').textContent=b.k==='rival'?`Grandmaster ${b.n} / ${b.of}`:b.k==='helix'?`Helix ${Math.round(b.n)}%`:b.k==='spawn'?`Spawn ${Math.floor(b.n)}%   Toads ${b.t}/${BOSS.spawn.lim}`:`The Negative ${shortN(Math.floor(b.n))}`;});}
