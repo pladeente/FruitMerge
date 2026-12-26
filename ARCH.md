@@ -54,7 +54,8 @@ Moved out of CLAUDE.md on 7 Dec 2026 to cut token use. Read the part a task need
 | `boss-negative.js` | The Negative, whole except its hooks in `engine.js` (grep `ng`): art core `NGV`, scene, arena, sounds, HUD bars, its aim, the run it plays with (`ngRun`, `ngRo`) and its map (`MPF.neg`). |
 | `boss-moo.js` | Mooleywonk, all but his rule: drawing kit `MWK`, scene, arena, sounds, map (`BOSSES.md` "Mooleywonk"). Loads after `rogue-ui.js`. |
 | `boss-whale.js` | The Sky Whale: its art, scene, arena, Clouds, sounds and map in one file (rules in `engine.js`, `wl*`). Loads after `rogue-ui.js`. |
-| `boss-react.js` | How fruit variants set the first six bosses off, and their new phase 2 moves: pictures only (`BRX`, `BOSSES.md` "How fruit sets the first six bosses off"). Loads after all their files. |
+| `boss-react.js` | How fruit variants set the first six bosses off, and their new phase 2 moves: pictures only (`BRX`, `BOSSES.md` "How fruit sets bosses off"). Loads after all their files. |
+| `boss-react2.js` | The same for the Twins, the Rot, the Quarry, the Storm, the Gambler and the Wilt (v1.238), drawn with `BRX`'s kit. |
 | `bossbook.js` | `BSBK`, the Almanac's page of each boss: exact rules, fruit it reacts to, items that work well or badly. Written by `node tools/synergy/make.js`, never by hand. Loads before `rogue-ui.js`. |
 | `boss-helix.js` | Helix: her art, scene, arena, sounds and map in one file (rules in `engine.js`, `hz*`). Loads after `rogue-ui.js`. |
 | `boss-snd.js` | Switched off since v1.202 (`BSOFF`). Every boss's sounds (v1.199): the synth kit, a set per boss in `BSND`, the measured levels, and `bsTk`, `bsEvt`, `bsOn`, which play them. Loads after the last boss file. See `BOSSES.md` "Sounds". |

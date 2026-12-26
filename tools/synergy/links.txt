@@ -824,6 +824,9 @@ rgard rot: A rock never goes mouldy, and rocks on the floor keep fruit off it.
 soil rot: He only touches size 6 and smaller, so grow past it.
 haunt x rot: Ghosts sink to the floor and go mouldy there.
 fshow x rot: It wants fruit on the floor, where he spoils them after 12 seconds.
+glade rot: A Glowing fruit cures the mouldy fruit it lands on.
+lateh x rot: Overripe fruit go mouldy as soon as they rest on the floor.
+smaple x rot: Candied fruit go mouldy anywhere in the pile.
 # The Taxman
 cash tax: Pays 2 a use, and he takes 1 every 4 drops.
 tjar tax: Earns coins back while he takes them.
@@ -846,6 +849,9 @@ close gamble: Random sizes are easier to use when one size off still merges.
 joker gamble: A Wildcard fits any size he sends.
 bump x gamble: It does nothing here, because he picks the sizes.
 drill x gamble: It does nothing here, because he picks the sizes.
+mtree gamble: He takes the coin, then spins his next bad result again.
+prosp x gamble: Merging your own gold takes the wins out of his next spin.
+vine x gamble: A Wildcard merge makes him spin at once.
 # The Twins
 pip twins: Merges that make a Strawberry drop no Evil Cherry.
 ppol twins: Each Evil Cherry touching a merge adds 15 points.
@@ -856,6 +862,9 @@ boom twins: A blast destroys Evil Cherries.
 hoard twins: Each Evil Cherry is a fruit in the jar.
 zen twins: They count as rocks for its ×, but never join a boulder.
 tidy x twins: Nearly every merge leaves something behind.
+smaple twins: The heads fight over a Candied fruit, so its merge drops no Evil Cherry.
+podt x twins: The Cherry from each Seedpod is an Evil one.
+tstem x twins: A Double Yolk merges twice and drops an Evil Cherry each time.
 # The Miser
 battery miser: Double of half is normal speed, until phase 2.
 spark miser: Tools start full, so you begin with one use of each.
@@ -883,6 +892,9 @@ hoard stone: His rocks count as fruit in the jar.
 wire stone: Rocks stack up to the gold line.
 ckt.Vandal stone: It chews his rocks down for double points.
 tidy x stone: Every rock takes one of your 6 places.
+sbush stone: A Charged merge splits a rock it touches.
+prosp x stone: Gold in the jar brings his rocks a drop sooner.
+lode x stone: A Magnet pulls his rocks onto itself.
 # The Pruner
 ripen prune: Grow a fruit past the family he cut.
 tpunch prune: He never cuts Pineapples.
@@ -901,6 +913,9 @@ fuse storm: Floating fruit bob over the line, and this buys a second.
 low x storm: Fruit float out of the bottom third.
 fshow x storm: Few fruit touch the floor.
 bull x storm: Water counts as touching something, so nothing lands clean.
+podt storm: A Seedpod merge soaks up a third of the water.
+sbush x storm: A Charged merge calls his lightning down on the fruit next to it.
+smaple x storm: Candied fruit melt in the water.
 # The Thief
 juicer thief: A cheap charm to put on the left for him to take.
 pouch thief: One more slot is room for a charm you do not mind losing.
@@ -925,6 +940,9 @@ lady.Aphid_Patrol wilt: She cures Parched fruit.
 sky x wilt: He shrinks the big sizes it counts.
 oak x wilt: He shrinks your biggest fruit just before you need it.
 nova x wilt: A Parched fruit cannot merge.
+bvine wilt: His next beam pops a floating Balloon and hits nothing else.
+ggraft x wilt: Glass turns his beam onto the fruit touching it.
+lateh x wilt: Overripe fruit shrink here where they would have grown.
 # The Blackout's neighbours: The Masks
 tidy masks: Only the jar on screen is counted, so 6 or fewer is easier.
 early masks: You play two small piles, and your first 6 drops start both.
@@ -1392,3 +1410,18 @@ midas x miser: Each raid strips the gold off one gold fruit.
 gapple x miser: Each raid strips the gold off one gold fruit.
 ghour x miser: Each raid strips the gold off one gold fruit.
 sbush x miser: The charge from a Charged merge goes into his jar, not your tools.
+sunf x twins: The Cherry from each Seedpod is an Evil one.
+squash x twins: A Double Yolk merges twice and drops an Evil Cherry each time.
+monst x rot: Overripe fruit go mouldy as soon as they rest on the floor.
+ftrap x rot: Overripe fruit go mouldy as soon as they rest on the floor.
+ghour x stone: Gold in the jar brings his rocks a drop sooner.
+gapple x stone: Gold in the jar brings his rocks a drop sooner.
+midas x stone: Gold in the jar brings his rocks a drop sooner.
+sunf storm: A Seedpod merge soaks up a third of the water.
+ghour x gamble: Merging your own gold takes the wins out of his next spin.
+gapple x gamble: Merging your own gold takes the wins out of his next spin.
+midas x gamble: Merging your own gold takes the wins out of his next spin.
+dfield wilt: His next beam pops a floating Balloon and hits nothing else.
+sglass x wilt: Glass turns his beam onto the fruit touching it.
+monst x wilt: Overripe fruit shrink here where they would have grown.
+ftrap x wilt: Overripe fruit shrink here where they would have grown.

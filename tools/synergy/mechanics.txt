@@ -914,6 +914,10 @@
 ## rot
 . Rocks and frozen fruit never go mouldy.
 . A mouldy fruit counts in the jar but cannot merge. Caterpillars and moles go for mouldy fruit first.
+. In phase 2 it spreads to the biggest fruit it can: size 6 or smaller, touching, anywhere in the pile.
+> Glowing | Where it lands, its light cures every mouldy fruit it touches.
+< Overripe | It goes mouldy the moment it rests on the floor.
+< Candied | It goes mouldy anywhere in the pile, not only on the floor.
 ## tax
 . At 0 coins he takes nothing.
 ## clock
@@ -921,8 +925,17 @@
 ## gamble
 . Each spin: Skull 30%, Bust 25%, Lemon 25%, Cherry 14%, 777 6%.
 . The size is his. Your special fruit still drop.
+. A bad spin in phase 2 that isn't dodged: 2 rocks, 4 drops gone, or 6 merges at half.
+> Coin | He takes it instead of paying you, and spins his next bad result again.
+< Gold | Merging gold of your own takes Cherries and 777 out of his next spin. Gold he gave you is safe.
+< Wildcard | He calls it cheating: its merge makes him spin at once.
 ## twins
 . Evil Cherries are rocks: they count in the jar, can go over the line, and any rock item works on them.
+. In phase 2 the pair hangs on one stem and hooks onto the first fruit it touches. 3 pairs at most; while 3 hang, a merge drops 2 loose ones instead.
+. A merge touching either Evil Cherry snaps the stem. So does breaking one.
+> Candied | The heads fight over it, so its merge drops no Evil Cherry.
+< Seedpod | The Cherry it drops is an Evil one.
+< Double Yolk | Its second merge drops one Evil Cherry more.
 ## miser
 . All charge is halved, wherever it comes from.
 . Legendary charms are not tools and charge at full speed.
@@ -936,6 +949,10 @@
 . The avalanche does not touch rocks. A fruit or a rock that hits a frostbitten fruit it cannot merge with shatters it.
 ## stone
 . Every rock item works on his rocks.
+. In phase 2 every rock you drop has a fuse. Its 3 small rocks have none, and never go over the line as they land.
+> Charged | Its merge splits one rock touching it.
+< Gold | While a gold fruit is in the jar, his rocks come a drop sooner.
+< Magnet | It pulls his rocks onto itself too.
 ## prune
 . He picks from Stone fruit, Berries, Citrus and Pome. Pineapples and Melons are always safe.
 . A cut merge still makes the bigger fruit, counts for charms that count merges, and charges tools.
@@ -944,6 +961,10 @@
 . Rocks and Heavy fruit sink. Everything else floats.
 . A fruit in water already counts as touching something.
 . The whirlpool also cuts The Weaver's silk.
+. In phase 2 his bolt goes for the fruit highest in the pile.
+> Seedpod | Its merge soaks up a third of the water.
+< Charged | Its merge calls a bolt down: the fruit touching it can't merge for 2 drops.
+< Candied | After 3 seconds in the water it melts: it loses its bonus and the water rises.
 ## thief
 . The leftmost charm is off: its Mult, its effect and its pet. Move a cheap one there.
 ## tide
@@ -953,6 +974,10 @@
 ## wilt
 . He goes for the biggest fruit from size 2 to size 10. Rocks and Cherries are safe.
 . Aphid Patrol, the ladybird's skill, cures Parched fruit.
+. In phase 2 every fruit of size 2 or bigger that the middle of the beam goes through is hit.
+> Balloon | A parasol while it floats: his next beam pops it and hits nothing else.
+< Glass | A lens: when he fires, the fruit touching it are Parched too.
+< Overripe | It shrinks a size where it would have grown.
 ## dark
 . The lights come on for about 1.5 seconds, or 0.9 in phase 2.
 . Glowing fruit stay lit the whole time, with a faint light around them.

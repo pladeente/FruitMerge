@@ -1,4 +1,4 @@
-# Fruit variants against bosses (first batch built 27 Dec, v1.237)
+# Fruit variants against bosses (two batches built 27 Dec, v1.237 and v1.238)
 
 **The ask (the user, 26 Dec):** variants should affect bosses the way they do Helix when she grabs one. Attention to detail.
 
@@ -45,7 +45,7 @@ Boss curses come after all of these. Each batch: the list is checked in the code
 - **Reactions only (13):** Fog, Padlock, Mirror, Cold Snap, Masks, Grandmaster, Portrait, Kraken, Maestro, Slick, Lodestone, Bleak Night, Negative.
 - **To ask:** The Syrup (phase 2) and The Leech were dropped earlier until the user brings them up.
 
-## Batch 2, first draft (27 Dec; checked against the code, waits on the user's go)
+## Batch 2 (built 27 Dec, v1.238; the user's go 27 Dec)
 | Boss | Way out | Feeds the boss |
 |---|---|---|
 | **The Twins** | Candied: the heads fight over it, so its merge drops no Evil Cherry | Seedpod: the Cherry it drops is an Evil one. Double Yolk: its second merge drops one Evil Cherry more |
@@ -64,3 +64,8 @@ Boss curses come after all of these. Each batch: the list is checked in the code
 - **The Wilt:** every 4 drops his beam burns straight down through your biggest fruit: it and every fruit of size 2 or bigger above and below it shrink a size and are Parched. (Today: only the biggest, every 3 drops.)
 
 **To know when building:** Boom already breaks rocks of size 6 or smaller, Evil Cherries too, so the Twins and the Quarry get no new Boom reaction. `noMerge` (`engine.js`) takes the new "can't merge" states. Under the Quarry his rock takes the drop before any variant is rolled. His own Cherries and 777 also make gold: mark it so it does not feed him.
+
+**Art audit of batch 2 (27 Dec):** every reaction and phase 2 move filmed in the real jar upright, and most of them sideways, at 2x.
+- **Fixed:** the stem ran round the wrong side of the fruit when both cherries hung low; the Rot's spreading root was thin and dark on dark (now fat, lit and haired, with toadstools where it takes); the mouldy fruit's spores read as loose squares; zap counters read as slashes (redrawn as bolts); the split rock was on a coarser grid than the jar; the warning lamps were too small; the siren hid the 777; his coin was behind the held fruit; the sprout stayed in the air when its fruit fell. Text moved off the merges it covered.
+- **Older faults found and fixed:** a dark line across the Rot's face each time it breathed (a missing row), the Quarry's cliff cut off sideways.
+- **Rules changed while filming:** a Glowing fruit bounced off before its light counted, so it now works for its first 75 frames in the pile; a merge next to a rock counts if the new fruit bumps it within 0.7 s.
