@@ -356,7 +356,7 @@ Second round (100 runs each): half of Drumroll, combos x1.5, the tune at x1: 61%
 
 - **Easy, depths 1 to 4 (8):** Auditor 1.6, Swarm 4.2, Storm 5.3, Wilt 5.8, Weaver 7.3, Fog 8.7, Vise 8.9, Taxman 9.
 - **Medium, from 1 or 2 to 7 (21):** Maestro 6↑, Leech 6.7↑, Clock 7.8↑, Blackout 8.1↑, Kraken 9.3, Tide 9.6, Padlock 9.6, Grandmaster 10.3, Miser 10.3, Mirror 10.5, Slick 10.6, Lodestone 10.7, Rot 10.8, Lid 11.3, Syrup 11.4, Portrait 11.8, Gambler 12.6, Slime Mould 13.3, Twins 14, Glutton 14.3, Anansi 32.3↓.
-- **Hard, from 3 or 4 to 7 (11):** Masks 8.8↑, Sky Whale 21.6, Quarry 22.7, Hourglass 24.4, Bleak Night 24.9↓, Negative 25.2, Helix 27.4, Pruner 28.1, Thief 29.8, Cold Snap 33.2, Mooleywonk 53.8↓.
+- **Hard, from 3 or 4 to 7 (11):** Masks 8.8↑, Sky Whale 21.6, Quarry 22.7, Hourglass 24.4, Bleak Night 24.9↓, Negative 25.2, Helix 27.4, Pruner 28.1, Thief 29.8, Cold Snap 33.2, Mooleywonk 53.8↓ (the user, 27 Dec: not hard, the bot can not time him).
 - **Final bosses, depth 8 only:** Reaper 25, Orchard Queen 40, Melon Queen 51 (measured at depth 8, 89 jars each).
 - **By depth, all regular bosses:** the targets climb, so one boss goes from about 1% lost at depth 1 to 30% or more at depth 7. Compare bosses in the same column of the table.
 - **Changed since (v1.237):** the Glutton, Anansi, the Miser, Mooleywonk, the Sky Whale and Slime Mould, see "First six bosses, old against new".
@@ -494,14 +494,15 @@ Same saved jars (depths 2 to 7), v1.236 against v1.237, jars lost in %. "Helps" 
 | Boss | Plain, old | new | Helps, old | new | Feeds, old | new |
 |---|---|---|---|---|---|---|
 | The Glutton | 19 | 24 | 24 | 25 | 17 | 29 |
-| Mooleywonk | 58 | 60 | 60 | 61 | 42 | 46 |
+| Mooleywonk (see below) | 58 | 60 | - | - | 42 | 46 |
 | The Sky Whale | 27 | 26 | 24 | 23 | 30 | 31 |
 | Slime Mould | 17 | 17 | 16 | 18 | 16 | 17 |
 | Anansi | 38 | 44 | 33 | 33 | 29 | 52 |
 | The Miser | 11 | 12 | 10 | 8 | 10 | 16 |
 
-- **Changed after the first pass:** any Boom blast made Mooleywonk drop everything (60 to 49 in Boom builds) and Thorny popped a Cloud of any size (24 to 21). Now he must grab the Boom while he is dragging, and Thorny only pops a Cloud of size 3, else it takes a size off. Mooleywonk's plain and feeds columns are from before that change, which can only make him harder.
-- **To watch:** Anansi against Wildcards and Mooleywonk stay the hardest of the six. The drops of 1 to 2 points (Whale, Miser) are 1 to 3 jars, within chance.
+- **Changed after the first pass:** Thorny popped a Cloud of any size (24 to 21). Now it only pops one of size 3, else it takes a size off.
+- **Mooleywonk's numbers do not count (the user, 27 Dec):** he is not hard, the bot can not see or time his animation, so it drops into his swims and his grabs. Never change him, or any boss you read by watching, on bot numbers. His Boom way out was taken out altogether, so his "helps" column is empty and the others can only be harder.
+- **To watch:** Anansi against Wildcards. The drops of 1 to 2 points (Whale, Miser) are 1 to 3 jars, within chance.
 
 ## Item sweep (15 Dec, v1.174.2 code plus the v1.175 work in progress, which changed no measured item's rule; 333 setups, 20 runs each, 6660 runs, no errors)
 

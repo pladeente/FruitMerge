@@ -1,5 +1,5 @@
 /* ---------- boss-react.js (27 Dec 2026): how fruit variants set the first six bosses off, and their new phase 2 moves (The Glutton, Mooleywonk, The Sky Whale, Slime Mould, Anansi, The Miser).
- The rules are in engine.js (glSpit, glEat, glTick, moLet, wlPrick, wlBolt, wlLift, sbTick, anM, anTick, mzRaid). This file draws them: each scene's ev / tick / back / front is wrapped, the drawing goes on the boss's own grid. New body poses are in the scenes themselves (they read s.spT, s.sug, s.shT, s.hid). ---------- */
+ The rules are in engine.js (glSpit, glEat, glTick, wlPrick, wlBolt, wlLift, sbTick, anM, anTick, mzRaid). This file draws them: each scene's ev / tick / back / front is wrapped, the drawing goes on the boss's own grid. New body poses are in the scenes themselves (they read s.spT, s.sug, s.shT, s.hid). ---------- */
 const BRX=(()=>{
 const K='#2a1a3a',by=(i,j)=>([0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5][(i&3)*4+(j&3)]+.5)/16,cl=(v,a,b)=>v<a?a:v>b?b:v,mem={},spr=(k,s,p)=>mem[k]||(mem[k]=fxGrid(s,p));
 const im=(c,cv,x,y,P,fl,ax=.5,ay=.5)=>{c.save();c.imageSmoothingEnabled=false;c.translate(fq(x,P),fq(y,P));if(fl)c.scale(-1,1);c.drawImage(cv,-Math.round(cv.width*ax)*P,-Math.round(cv.height*ay)*P,cv.width*P,cv.height*P);c.restore();};
@@ -95,12 +95,9 @@ wrap('B_glut',{
   if(n==='gspit'){s.spT=.9;s.lf=0;s.gl=null;A.burst(o.x,o.y,['#b6e36a','#7bc950','#4f7a1f','#fff2d8'],16,{v:210,vy:-90,g:420,T:.7});for(let k=0;k<7;k++){const a=-Math.PI*(.12+.76*k/6);A.add({k:'fn',x:o.x,y:o.y,vx:Math.cos(a)*170,vy:Math.sin(a)*190,g:520,T:.8,d:(c,q,g2)=>{const P=g2.P,f=fst(q.t,12)%2;cell(c,q.x,q.y,P,'#4f7a1f',2,3);cell(c,q.x,q.y,P,'#9ad84a',f?2:1,2);cell(c,q.x,q.y,P,'#eaffc0');}});}}
   if(n==='glut'){for(const[x,y,r]of o.m||[])A.burst(x,y,['#fff2d8','#d62f42','#b6e36a'],7,{v:120,T:.45});if(o.sw)for(let k=0;k<5;k++)glint(A,o.x+(Math.random()-.5)*60,o.y-20-Math.random()*50,k*.08,['#ff9ed0','#fff6c0'][k%2]);}}});
 
-/* ---- Mooleywonk: a Boom goes off in his hand, and he drops what he was dragging ---- */
+/* ---- Mooleywonk: gold glints as he takes it, a Chameleon bursts into its colours ---- */
 wrap('B_moo',{
- ev(s,n,o,A,g){const F=FXS.B_moo,Y=F.lay(g),Q=Y.Q;
-  if(n==='mblow'){addBoom(A,o.x,o.y,Math.max(o.r*1.7,34*(g.K||1)));if(!RMO)A.shakeJar(5*(g.K||1),.35);A.burst(o.x,o.y,['#1a1408','#3a2c14','#6a5a2a'],12,{v:170,vy:-40,g:260,T:.8,s:2});
-   let q=s.gs.find(v=>v.c==null);if(!q&&!s.cr){q=F.orig(g,Y,{t:.2,c:null,fx:o.x,eyes:1},'wall',o.side||1,o.x,o.y);s.gs.push(q);}if(q)Object.assign(q,{c:.34,fx0:o.x,fy0:o.y,r:o.r,l:0,no:1,eyes:1,wn:1});if(F.L)F.L.st=-1;}
-  if(n==='mlet'){for(const L of[s.gs,s.cr?s.cr.gs:[]])for(const q of L)if(q.c!=null&&q.c<1&&!q.no){q.no=1;q.c=Math.max(q.c,.42);}if(F.L)F.L.st=-1;for(let k=0;k<5;k++)F.bubble(s,o.x+(Math.random()-.5)*o.r*2,o.y+(Math.random()-.5)*o.r,.5);A.burst(o.x,o.y,['#a8a47e','#e0dcb8','#4a3c22'],8,{v:90,T:.5});}
+ ev(s,n,o,A,g){
   if(n==='mgrab'&&o.gold)for(let k=0;k<4;k++)glint(A,o.x+[-.8,.7,.3,-.4][k]*o.r,o.y+[-.6,-.3,.7,.5][k]*o.r,k*.07);
   if(n==='mgrab'&&o.ch)A.burst(o.x,o.y,['#2fa84f','#f0b429','#4aa3ff','#ff5ca8'],12,{v:130,T:.6});}});
 

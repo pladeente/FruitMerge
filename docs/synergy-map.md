@@ -1753,7 +1753,6 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Slick: Every fruit is Slippery, so no Boom fruit drops.
 - The Weaver: A blast in reach cuts the strand.
 - Helix: A blast near a root makes it let go, and she loses 2%.
-- Mooleywonk: A Boom he grabs while dragging something goes off in his hand, and he drops it all.
 - The Miser: A Boom going off scares his goblins off their next raid.
 - Rocks (works against it)
 - Boom fruit (makes it)
@@ -3527,7 +3526,6 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gardener's Almanac: Every 6th fruit is a Boom fruit.
 - The Sky Whale: Blasts pop Clouds.
 - The Weaver: A blast in reach cuts the strand.
-- Mooleywonk: A Boom he grabs while dragging something goes off in his hand, and he drops it all.
 - The Miser: A Boom going off scares his goblins off their next raid.
 - Rocks (works against it)
 - Boom fruit (makes it)
@@ -4514,7 +4512,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: He never takes rocks, free extra fruit, or a fruit the Passerby carries.
 - Rule: Fruit he takes do not count as destroyed, and Rewind cannot bring them back.
 - Rule: Merge it, or drop from below his catch, and it is safe.
-- Rule: Helps you, Boom fruit: If he grabs it while dragging something, it goes off and he drops it all.
+- Rule: He takes a Boom fruit like any other.
 - Rule: Feeds the boss, Gold fruit: He always takes it.
 - Rule: Feeds the boss, Chameleon fruit: In phase 2, losing it costs what its Chameleon merge would have scored.
 - Slow Cook: Wait until he is done dragging. He takes far fewer that way.
@@ -4529,8 +4527,6 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - High Shot: He only decides about it when it comes back down.
 - Against Rapid Fire: Drop fast and he takes up to 1 in 2.
 - Against Hothouse: In phase 2 a stolen Apple costs you what merging two would score.
-- Gunpowder Tree: A Boom he grabs while dragging something goes off in his hand, and he drops it all.
-- Fireworks: A Boom he grabs while dragging something goes off in his hand, and he drops it all.
 - Against Prospector: He always takes a gold fruit.
 - Against Golden Hour: He always takes a gold fruit, and your last 4 are gold.
 - Against Golden Apple Tree: He always takes a gold fruit.

@@ -369,7 +369,7 @@ const F=FXS.B_moo={
    const lenF=c<T_LASH?lash:Lf/S.len;const rb={w0:1.25,w1:.95,p:300+pi*40,tone,len:lenF,lit:.04};
    if(o.st==='rim'&&!o.cross){let k=0;for(let q=1;q<S.length;q++)if(S[q].y<S[k].y)k=q;const a=S.slice(0,k+1),b=S.slice(k),G=Fg.G,jr=Math.round((Y.rim-oy)/Q);a.len=b.len=S.len;MWK.ribbon(G,a,{...rb,p:299+pi*40});const i0=Math.round(S[0].x);for(let j=jr;j<jr+6;j++)for(let i=i0-6;i<=i0+6;i++){const q=j*G.w+i;if(G.p[q]===299+pi*40){G.m[q]=0;G.p[q]=0;}}MWK.ribbon(G,b,rb);} /* the hook's root stands behind the jar's edge */
    else MWK.ribbon(Fg.G,S,rb);
-   if(c>=T_LASH&&!o.no){const turns=cl((c-T_LASH)/(T_WRAP-T_LASH),0,1)*1.7,r=o.r/Q;MWK.coil(B.G,fp.x,fp.y,r,{turns,a0:step*.3,front:0,p:310+pi*40,tone});MWK.coil(Fg.G,fp.x,fp.y,r,{turns,a0:step*.3,front:1,p:320+pi*40,tone});}};
+   if(c>=T_LASH){const turns=cl((c-T_LASH)/(T_WRAP-T_LASH),0,1)*1.7,r=o.r/Q;MWK.coil(B.G,fp.x,fp.y,r,{turns,a0:step*.3,front:0,p:310+pi*40,tone});MWK.coil(Fg.G,fp.x,fp.y,r,{turns,a0:step*.3,front:1,p:320+pi*40,tone});}};
   L.forEach(one);cg.forEach((o,k)=>{o.mx=s.cr.mx;o.my=s.cr.my;one(o,9+k);});
   for(const Lr of[B,Fg]){MWK.outline(Lr.G);Lr.x.clearRect(0,0,Lr.cv.width,Lr.cv.height);const b=MWK.paint(Lr.G,Lr.img,{shade:1});if(b)Lr.x.putImageData(Lr.img,0,0,b[0],b[1],b[2]-b[0]+1,b[3]-b[1]+1);}},
  lblit(c,L,Y){const b=MWK.box(L.G);if(!b)return;const Q=Y.Q,w=b[2]-b[0]+1,h=b[3]-b[1]+1;c.drawImage(L.cv,b[0],b[1],w,h,Y.ox+b[0]*Q,Y.oy+b[1]*Q,w*Q,h*Q);},
@@ -406,7 +406,7 @@ const F=FXS.B_moo={
   /* over the rim the dark gathers behind the jar's edge (the jar hides its lower half) */
   for(const o of s.gs){if(o.st!=='rim')continue;const k=o.c==null?(o.t<.08?1:o.t<.16?2:3):o.c<T_DRAG+.4?3:o.c<T_DRAG+.55?2:o.c<T_DRAG+.7?1:0;if(k)F.blit(c,F.murk([0,3,6,8][k],(Math.floor(t*6)+1)%3),o.ox,rim+3*Q,Q);}
   /* a fruit dragged over the rim slips down behind the jar, and is gone */
-  for(const o of s.gs)if(!o.no&&o.st==='rim'&&o.c!=null&&o.c>=T_DRAG&&o.c<T_DRAG+.24)drawFruit(c,fq(o.ox,Q),fq(rim+Q+(o.c-T_DRAG)/.24*(o.r*2+2*Q),Q),o.r,o.l);
+  for(const o of s.gs)if(o.st==='rim'&&o.c!=null&&o.c>=T_DRAG&&o.c<T_DRAG+.24)drawFruit(c,fq(o.ox,Q),fq(rim+Q+(o.c-T_DRAG)/.24*(o.r*2+2*Q),Q),o.r,o.l);
   /* phase 2: he bursts up behind the jar's middle and roars */
   if(p2&&s.pu!=null&&s.pu<1.9&&!dead){const u=s.pu,rise=u<.3?u/.3:u>1.4?Math.max(0,1-(u-1.4)/.5):1,y=fq(rim+8*Q-Math.pow(rise,.6)*30*Q+(u>.42&&u<1.1?(hs(Math.floor(u*20),3)-.5)*2*Q:0),Q),
     S=F.head(fr,u>.3&&u<1.3?3:1,u>.3?1:0,0,0,tw,1),px=s.p2x!=null?s.p2x:x0;F.blit(c,S,px,y,Q);F.eyes(c,S,px,y,Q,{lx:s.lx,ly:s.ly,lid:0,p2:u>.3,wide:u>.3&&u<1.2});}
@@ -424,11 +424,11 @@ const F=FXS.B_moo={
   const cr=s.cr,sunk=o=>o.c>T_DRAG-.24; /* the last beat of a catch: the fruit sinks into his hair */
   if(cr){const w=Y.sr-Y.sl,d=cr.t<SW_T?cr.t/SW_T*(w+2*SW_IN*Q):w+2*SW_IN*Q+(cr.t-SW_T)/SW_TT*SW_TL*Q,x=fq(cr.dir>0?Y.sl-SW_IN*Q+d:Y.sr+SW_IN*Q-d,Q),y=fq(rim+30*Q+Math.sin(cr.t*1.35)*3*Q,Q),lg=cr.gs[cr.gs.length-1],
     mo=lg?(lg.c<T_LASH?3:lg.c<T_DRAG-.1?2:3):1,S=F.swim(fr,cr.dir,mo,p2?1:0,tw,1);cr.x=x;cr.y=y;cr.mx=x+(S.mouth[0]-S.ax)*Q;cr.my=y+(S.mouth[1]-S.ay)*Q;if(cr.fd!=null)c.globalAlpha=A0*Math.max(0,Math.ceil((1-cr.fd/.4)*3)/3);
-   for(const o of cr.gs)if(!o.no&&sunk(o)&&o.cx!=null)drawFruit(c,fq(o.cx,Q),fq(o.cy,Q),o.r,o.l); /* drawn behind his head, so the hair closes over it and it is gone */
+   for(const o of cr.gs)if(sunk(o)&&o.cx!=null)drawFruit(c,fq(o.cx,Q),fq(o.cy,Q),o.r,o.l); /* drawn behind his head, so the hair closes over it and it is gone */
    F.blit(c,S,x,y,Q);F.eyes(c,S,x,y,Q,{lx:lg?cl((lg.fx0-x)/(30*Q),-1,1):s.lx,ly:lg?0:s.ly,lid:s.blk>0?1:0,p2});c.globalAlpha=A0;}
   /* the caught fruit, held in the coil and dragged off (drawn between the back and front halves of the coil) */
-  for(const o of s.gs)if(!o.no&&o.c!=null&&o.c<T_DRAG&&o.cx!=null){c.save();if(o.st!=='rim'){c.beginPath();c.rect(o.sd<0?o.wx-2*Q:o.wx-398*Q,o.cy-60*Q,400*Q,120*Q);c.clip();}drawFruit(c,fq(o.cx,Q),fq(o.cy,Q),o.r,o.l);c.restore();} /* past the glass it is in the dark, so no piece of it shows out there */
-  if(cr)for(const o of cr.gs)if(!o.no&&!sunk(o)&&o.cx!=null)drawFruit(c,fq(o.cx,Q),fq(o.cy,Q),o.r,o.l);
+  for(const o of s.gs)if(o.c!=null&&o.c<T_DRAG&&o.cx!=null){c.save();if(o.st!=='rim'){c.beginPath();c.rect(o.sd<0?o.wx-2*Q:o.wx-398*Q,o.cy-60*Q,400*Q,120*Q);c.clip();}drawFruit(c,fq(o.cx,Q),fq(o.cy,Q),o.r,o.l);c.restore();} /* past the glass it is in the dark, so no piece of it shows out there */
+  if(cr)for(const o of cr.gs)if(!sunk(o)&&o.cx!=null)drawFruit(c,fq(o.cx,Q),fq(o.cy,Q),o.r,o.l);
   F.lblit(c,F.L.f,Y);
   /* the dark the locks come out of: it gathers just outside the jar as you drop, swallows the fruit, and thins away. Sometimes two eyes open in it */
   for(const o of s.gs){if(o.st==='rim')continue;const full=cl(Math.ceil((o.r||28)/Q)+7,10,21),k=o.c==null?(o.t<.08?1:o.t<.16?2:3):o.c<T_DRAG+.45?3:o.c<T_DRAG+.6?2:o.c<T_DRAG+.75?1:0;

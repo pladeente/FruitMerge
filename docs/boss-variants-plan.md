@@ -12,7 +12,7 @@
 | Boss | Way out (helps you) | Feeds the boss (hurts you) |
 |---|---|---|
 | **The Glutton** | Thorny: he spits it out, that meal is wasted (even after it has pricked) | Candied or Treat: he goes for it first and eats again next drop. Double Yolk: he eats a second fruit of that size too |
-| **Mooleywonk** | Boom: grabbed while he drags something, it goes off and he drops it all | Gold: he always takes it. Chameleon: in phase 2 it costs you what its Chameleon merge would have scored |
+| **Mooleywonk** | none (the user, 27 Dec: the Boom reaction came out again, he is not hard to a player who watches him) | Gold: he always takes it. Chameleon: in phase 2 it costs you what its Chameleon merge would have scored |
 | **The Sky Whale** | Thorny: pops a Cloud of size 3, takes a size off a bigger one, no merge lost | Charged: its merge is lightning, and every Cloud swells a size. Balloon: a Cloud touching it floats up towards the line with it |
 | **Slime Mould** | Charged: its merge inside the slime scores in full and the slime shrinks for 2 drops | Mouldy: the slime crawls to it and grows for 3 drops. Overripe: it never ripens under the slime |
 | **Anansi** | Chameleon: a merge one size too small still counts | Wildcard: he sees through it, its merge does not count |

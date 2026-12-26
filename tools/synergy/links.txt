@@ -1366,8 +1366,6 @@ smaple x glut: He goes for Candied fruit first and eats again on the next drop.
 treat x glut: He goes for a Treat first and eats again on the next drop.
 squash x glut: Eating a Double Yolk, he eats a second fruit of that size too.
 tstem x glut: Eating a Double Yolk, he eats a second fruit of that size too.
-gtree moo: A Boom he grabs while dragging something goes off in his hand, and he drops it all.
-boom moo: A Boom he grabs while dragging something goes off in his hand, and he drops it all.
 prosp x moo: He always takes a gold fruit.
 ghour x moo: He always takes a gold fruit, and your last 4 are gold.
 gapple x moo: He always takes a gold fruit.

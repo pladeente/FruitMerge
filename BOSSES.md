@@ -172,15 +172,15 @@ The user: reactions must not make a boss easier. One fruit is the way out, the o
 | Boss | Way out | Feeds him |
 |---|---|---|
 | The Glutton | Thorny: he spits it out, that meal is wasted | Candied, Treat: first pick, and he eats again next drop. Double Yolk: a second fruit of that size too |
-| Mooleywonk | Boom: one he grabs while he drags something goes off in his hand and he drops it all, points back too. With empty hands he takes it like any fruit | Gold: always taken. Chameleon: in phase 2 costs its Chameleon merge |
+| Mooleywonk | none (the user, 27 Dec: he is not hard if you watch him) | Gold: always taken. Chameleon: in phase 2 costs its Chameleon merge |
 | The Sky Whale | Thorny: pops a Cloud of size 3, takes a size off a bigger one, no merge lost | Charged: its merge swells every Cloud. Balloon: lifts a Cloud that touches it |
 | Slime Mould | Charged: its merge in the slime scores in full, the slime shrinks for 2 drops | Mouldy: the slime crawls to it and grows for 3 drops. Overripe: never grows under it |
 | Anansi | Chameleon: a merge one size too small counts | Wildcard: its merge does not count |
 | The Miser | Boom: a blast cancels his next raid | Gold: each raid strips one gold fruit. Charged: the charge goes in his jar |
 
-- **Rules:** `engine.js`. State `glM glW glS glE` (Glutton: mark, warning, sweet, extra), `moF` (what he drags), `sbG sbZ` (slime grows until, shrinks until), `anS anQ` (side, drops to the switch), `mzF` (scared). Functions `glOk glSw glTh glSpit glMr glEat glTick glMk`, `moLet moTake`, `wlPrick wlBolt wlLift` (`f.wbl`), `sbMo sbIn`, `anNo anM anTick`, `mzRaid`. `peek()` has `an mz gl sb mo`. `G.g.give(l,sp,g)` puts a fruit in the hand for tests.
+- **Rules:** `engine.js`. State `glM glW glS glE` (Glutton: mark, warning, sweet, extra), `sbG sbZ` (slime grows until, shrinks until), `anS anQ` (side, drops to the switch), `mzF` (scared). Functions `glOk glSw glTh glSpit glMr glEat glTick glMk`, `moTake`, `wlPrick wlBolt wlLift` (`f.wbl`), `sbMo sbIn`, `anNo anM anTick`, `mzRaid`. `peek()` has `an mz gl sb mo`. `G.g.give(l,sp,g)` puts a fruit in the hand for tests.
 - **Drawn in** `boss-react.js` (`BRX`: wraps each scene's `tick`, `ev`, `back`, `front`). Whole-body poses are in the scenes: the Glutton's spit and sugar eyes, the goblins hiding and the chief's shock (`fx.js`), the stump's shock (`boss-slime.js`).
-- **Events:** `gspit gmark mblow mlet mgrab whbolt whlift whpop{w:'thorn'} sgrow szap sovr anno anfool anflip mzraid pick{k} mzgold mzsafe mzboo mzchg`.
+- **Events:** `gspit gmark mgrab whbolt whlift whpop{w:'thorn'} sgrow szap sovr anno anfool anflip mzraid pick{k} mzgold mzsafe mzboo mzchg`.
 - **The Almanac's page of a beaten boss** (`bossPg` in `rogue-ui.js`, `wuBossP` in `wide-ui.js`) reads `bossbook.js`, which `node tools/synergy/make.js` writes from the wiki. In `mechanics.txt`, `> fruit | what` is a way out and `< fruit | what` feeds the boss. Never edit `bossbook.js` by hand.
 
 ### The Miser

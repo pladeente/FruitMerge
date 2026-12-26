@@ -1049,7 +1049,7 @@
 . He never takes rocks, free extra fruit, or a fruit the Passerby carries.
 . Fruit he takes do not count as destroyed, and Rewind cannot bring them back.
 . Merge it, or drop from below his catch, and it is safe.
-> Boom | If he grabs it while dragging something, it goes off and he drops it all.
+. He takes a Boom fruit like any other.
 < Gold | He always takes it.
 < Chameleon | In phase 2, losing it costs what its Chameleon merge would have scored.
 ## melon
