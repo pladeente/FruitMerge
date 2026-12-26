@@ -74,7 +74,7 @@ All but the Gift reuse a boss's rule for a few drops, with that boss's minion as
 1. Hub, Friends, lobby, race with emojis, sabotage, the three lengths, ranks and head to head. For 27 Dec.
 2. Co-op, in its own window: it touches how every jar and boss is won. Its card and lobby are designed above, so nothing in the hub moves; the card appears when co-op works. Done 26 Dec, v1.233.
 
-## Challenger Score and accept first (the user, 27 Dec; PROPOSED, waiting on the go, nothing built)
+## Challenger Score and accept first (the user, 27 Dec: go; not built yet)
 **The ask:** a score of its own when playing against somebody, apart from the points in the jar, revealed at the end. Never the highest merge or the biggest fruit (it shuts out small builds), only what every build can do. The user's own ideas: fewer drops, tiers over the target, the boss beaten in fewer drops. Their worry: fewer drops is not always better, a player may be building up a jar on purpose.
 
 **Proposed, per jar:**
@@ -86,10 +86,14 @@ All but the Gift reuse a boss's rule for a few drops, with that boss's minion as
 | Style, only your best one each jar | 30: Quick (a third of the drops left), Big Finish (half the target in one combo), Skyscraper (cleared with the pile over half the jar), Tidy (5 fruit or fewer left), Demolition (10 fruit destroyed), Chain (a combo of 5) |
 | Contract signed and cleared | 30 |
 | Close Call: cleared on the last drop | 20 |
-| Personal best: a higher share of the target than any of your jars before it | 15 |
+| New best %: a higher share of the target than any of your jars before it (140%, then 180%) | 15 |
 
 Never counted: biggest fruit, highest merge, raw score, fusions, coins.
 **The reveal:** the winner screen counts one row at a time for both players, the total last. During the run nobody sees it.
-**To decide:** does the highest Challenger Score win, or does furthest still win with this as the tie break?
+**Decided (the user, 27 Dec):** the highest Challenger Score wins.
+- **At the start** of a challenge a screen defines every row, so you know what to aim for.
+- **During the run** a page shows your own score only, row by row, each with an (i) that explains it. The row that needs the rival (boss in fewer drops) reads *hidden* until the end.
+- **After every jar** (or depth) a screen shows your progress: what this jar paid and the total.
+- The page, as the user drew it: Jar cleared (i), Over the target (i), Boss beaten in fewer drops than your rival (i): hidden, Style, only your best one each jar (i), Contract signed and cleared (i), Cleared on the last drop (i), New best % (i).
 
 **Accept first:** a challenge is sent and waits. Nobody can start, the sender included, until one friend has accepted. The 7 days start then. Not answered in 48 hours: it ends, nothing lost. A race already works like this (everybody is in the lobby). Needs new rules for `chal` in `database.rules.json` (an accept entry, no start before one, room for the score): published once by the user, for both parts together.
