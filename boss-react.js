@@ -3,9 +3,10 @@
 const BRX=(()=>{
 const K='#2a1a3a',by=(i,j)=>([0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5][(i&3)*4+(j&3)]+.5)/16,cl=(v,a,b)=>v<a?a:v>b?b:v,mem={},spr=(k,s,p)=>mem[k]||(mem[k]=fxGrid(s,p));
 const im=(c,cv,x,y,P,fl,ax=.5,ay=.5)=>{c.save();c.imageSmoothingEnabled=false;c.translate(fq(x,P),fq(y,P));if(fl)c.scale(-1,1);c.drawImage(cv,-Math.round(cv.width*ax)*P,-Math.round(cv.height*ay)*P,cv.width*P,cv.height*P);c.restore();};
-const cell=(c,x,y,P,col,w=1,h=1)=>{c.fillStyle=col;c.fillRect(fq(x,P),fq(y,P),w*P,h*P);};
+const cell=(c,x,y,P,col,w=1,h=1)=>{c.fillStyle=col;c.fillRect(fq(x,P),fq(y,P),w*P+.35,h*P+.35);};/* the .35: no hairlines between cells at an odd zoom */
 /* cells in a map ('i,j' to a colour), with a dark line put round them all, drawn at (x,y) */
-const cells=(c,m,x,y,P)=>{const X=fq(x,P),Y=fq(y,P);c.fillStyle=K;for(const k of m.keys()){const[i,j]=k.split(',');for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){const q=(+i+a)+','+(+j+b);if(!m.has(q))c.fillRect(X+(+i+a)*P,Y+(+j+b)*P,P,P);}}for(const[k,col]of m){const[i,j]=k.split(',');c.fillStyle=col;c.fillRect(X+i*P,Y+j*P,P,P);}};
+const cells=(c,m,x,y,P)=>{if(!m.cv){let a=1e9,b=1e9,A=-1e9,B=-1e9;for(const k of m.keys()){const[i,j]=k.split(',').map(Number);a=Math.min(a,i);A=Math.max(A,i);b=Math.min(b,j);B=Math.max(B,j);}const v=document.createElement('canvas');v.width=A-a+3;v.height=B-b+3;const q=v.getContext('2d');q.fillStyle=K;for(const k of m.keys()){const[i,j]=k.split(',').map(Number);for(const[e,f]of[[1,0],[-1,0],[0,1],[0,-1]])q.fillRect(i+e-a+1,j+f-b+1,1,1);}for(const[k,col]of m){const[i,j]=k.split(',').map(Number);q.fillStyle=col;q.fillRect(i-a+1,j-b+1,1,1);}m.cv=v;m.a=a-1;m.b=b-1;}
+ c.imageSmoothingEnabled=false;c.drawImage(m.cv,fq(x,P)+m.a*P,fq(y,P)+m.b*P,m.cv.width*P,m.cv.height*P);};
 /* the Grub's jaws round a fruit of R cells: two thick hooks of brown horn that start together over its top and bite in under its sides, cream teeth inside, op 0 (shut) to 3 (wide). Drawn once for each size and beat */
 const JAWS={},jaws=(R,op)=>JAWS[R+','+op]||(JAWS[R+','+op]=(()=>{const m=new Map(),r0=R+2+op,a1=1.0-op*.13;for(const sd of[-1,1]){const n=Math.ceil(r0*5);for(let k=0;k<=n;k++){const u=k/n,a=-1.45+(a1+1.45)*u,w=u<.12?2+u*16:4*(1-Math.pow(u,2.4)*.72),r=r0+(u>.8?-(u-.8)*9:0);for(let q=0;q<=w;q+=.5){const i=Math.round(sd*Math.cos(a)*(r+q)-(sd<0?1:0)),j=Math.round(Math.sin(a)*(r+q));m.set(i+','+j,q<.6?'#5a3018':q>w-.9?'#7a4420':q>w*.45&&u<.7?'#e0a058':'#a8662e');}}
   for(const u of[.42,.58,.74]){const a=-1.45+(a1+1.45)*u;for(let q=0;q<2;q++){const i=Math.round(sd*Math.cos(a)*(r0-q)-(sd<0?1:0)),j=Math.round(Math.sin(a)*(r0-q));m.set(i+','+j,'#fff2d8');}}
@@ -86,7 +87,7 @@ const wrap=(id,o)=>{const F=FXS[id];if(!F)return;for(const h in o){const f0=F[h]
 wrap('B_glut',{
  tick(s,g,dt,A){const m=s.l.mk;s.mkT=m&&!m.c&&s.dnt==null?(s.mkT||0)+dt:0;if(s.spT>0)s.spT-=dt;s.sug=s.l.sw&&s.dnt==null?1:0;},
  front(c,g,s,t){const m=s.l.mk;if(!m||m.c||s.dnt!=null)return;const P=g.P,u=s.mkT,st=Math.floor(t*4)%4,op=u<.1?4:u<.2?2:u<.3?0:[1,0,0,1][st];c.save();c.globalAlpha=s.p;
-  if(u>.25)for(const[x,y,r]of m.m||[]){const R=r+2*P,N=Math.round(R*6.283/P);for(let k=0;k<N;k++)if((k+Math.floor(t*6))%7<4){const a=k/N*6.283;cell(c,x+Math.cos(a)*R,y+Math.sin(a)*R,P,'#e8344a');}}
+  if(u>.25)for(const[x,y,r]of m.m||[]){const R=r+2*P,N=Math.round(R*6.283/P);for(let k=0;k<N;k++)if((k+Math.floor(t*6))%7<4){const a=k/N*6.283,X=x+Math.cos(a)*R,Y=y+Math.sin(a)*R;if(Math.hypot(X-m.x,Y-m.y)>m.r+4*P)cell(c,X,Y,P,'#e8344a');}}
   cells(c,jaws(Math.round(m.r/P),op),m.x,m.y,P);
   /* drool off the tips */
   const d=Math.floor(t*5)%7;if(u>.4&&d<5)cell(c,m.x-m.r*.45,m.y+m.r+(d*1.5-2)*P,P,'#b6e36a',1,d<2?1:2);c.restore();},

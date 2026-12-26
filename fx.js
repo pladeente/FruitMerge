@@ -5203,8 +5203,8 @@ kgknnnnnnnkgk
 .............
 kk.........kk
 kpk.kkkkk.kpk
-.kpkgkgkgkpk.
-.kkgkgkgkgkk.
+.kpklgkgGkpk.
+.kkllgkggGkk.
 kggkkkkkkkggk
 kgkgyygyygkgk
 .kkgkygykgkk.
