@@ -42,7 +42,7 @@
           ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 2"
         },
         "w": {
-          ".validate": "newData.isString() && newData.val().matches(/^(win|over|drops|quit)$/)"
+          ".validate": "newData.isString() && newData.val().matches(/^(win|over|drops|race|mate|drain|toxin|plague|quit)$/)"
         },
         "n": {
           ".validate": "newData.isString() && newData.val().length <= 12 && auth != null && root.child('usernames').child(newData.val().toLowerCase()).val() === auth.uid"
@@ -81,7 +81,7 @@
           ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000000000000"
         },
         "c": {
-          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000000000000"
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 9000000000000000"
         },
         "jc": {
           ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000000000000"
@@ -96,13 +96,50 @@
           ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000000000000"
         },
         "q": {
-          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000000000000"
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 9000000000000000"
         },
         "js": {
-          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000000000000"
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 9000000000000000"
         },
         "ph": {
           ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() < 1000000000000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "runlog": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "!data.exists() && root.child('runs').child($id).exists()",
+        ".validate": "newData.hasChildren(['t', 'v', 'm'])",
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "v": {
+          ".validate": "newData.isString() && newData.val().matches(/^[0-9.]{1,10}$/)"
+        },
+        "m": {
+          ".validate": "newData.isString() && newData.val().matches(/^(solo|daily|chal|race|coop)$/)"
+        },
+        "i": {
+          ".validate": "newData.isString() && newData.val().length <= 8000 && newData.val().matches(/^[A-Za-z0-9_.,:;+*$~#-]*$/)"
+        },
+        "j": {
+          ".validate": "newData.isString() && newData.val().length <= 4000 && newData.val().matches(/^[A-Za-z0-9_.,:;+*$~#-]*$/)"
+        },
+        "g": {
+          ".validate": "newData.isString() && newData.val().length <= 8000 && newData.val().matches(/^[A-Za-z0-9_.,:;+*$~#-]*$/)"
+        },
+        "s": {
+          ".validate": "newData.isString() && newData.val().length <= 12000 && newData.val().matches(/^[A-Za-z0-9_.,:;+*$~#-]*$/)"
+        },
+        "x": {
+          ".validate": "newData.val() === 1"
+        },
+        "o": {
+          ".validate": "newData.val() === 1"
         },
         "$other": {
           ".validate": false

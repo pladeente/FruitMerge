@@ -1000,4 +1000,6 @@ Held at the end, wins out of runs: Cash Out 21 of 46, Blender 16 of 29, Free Sam
 
 **What a record has:** final charms, Orchard, tools, upgrades, seeds, depth and jar, boss, curses, contract, target, last jar's score, total, coins, Ripeness, starting jar, version, tool uses, skips.
 
-**What it lacks:** when each item was picked up, the score and target of every jar, what was fused or sold and when, how far a charm had grown (pet levels, fusion forms), bag items used, what the shop offered and was passed over. Without these a build's growth can not be seen, only its end. Adding them changes `teleRun` (`core.js`) and `database.rules.json`, which is published by hand.
+**What it lacked:** when each item was picked up, the score and target of every jar, what was fused or sold and when, how far a charm had grown, bag items used, what the shop offered. Since v1.234 all of it is in `runlog` (`ARCH.md` "The run's diary"), for runs begun after the update and once the rules are published.
+
+**These numbers miss a kind of loss:** the old rules refused every run ended by a boss's own way of winning (The Negative's race, the Grandmaster's checkmate, Helix's and Spawn's bars, Spawn's toads), so those bosses look easier here than they are.
