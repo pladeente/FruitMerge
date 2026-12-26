@@ -44,3 +44,24 @@ Boss curses come after all of these. Each batch: the list is checked in the code
 - **New phase 2 move and reactions:** 2) Twins, Rot, Quarry, Storm, Gambler, Wilt. 3) Hourglass, Clock, Tide, Lid, Vise, Blackout. 4) Swarm, Taxman, Pruner, Thief, Auditor. 5) finals: Reaper, Spawn, and Melon Queen (reactions only).
 - **Reactions only (13):** Fog, Padlock, Mirror, Cold Snap, Masks, Grandmaster, Portrait, Kraken, Maestro, Slick, Lodestone, Bleak Night, Negative.
 - **To ask:** The Syrup (phase 2) and The Leech were dropped earlier until the user brings them up.
+
+## Batch 2, first draft (27 Dec; checked against the code, waits on the user's go)
+| Boss | Way out | Feeds the boss |
+|---|---|---|
+| **The Twins** | Candied: the heads fight over it, so its merge drops no Evil Cherry | Seedpod: the Cherry it drops is an Evil one. Double Yolk: its second merge drops one Evil Cherry more |
+| **The Rot** | Glowing: where it lands, its light cures the mouldy fruit it touches | Overripe: goes mouldy the moment it rests on the floor. Candied: goes mouldy anywhere in the jar, not only on the floor |
+| **The Quarry** | Charged: its merge splits one rock touching it | Gold: while a gold fruit is in the jar, his rocks come a drop sooner. Magnet: pulls rocks onto itself as well |
+| **The Storm** | Seedpod: its merge soaks up a third of the water | Charged: its merge calls a bolt down, and the fruit touching it can't merge for 2 drops. Candied: melts under water, loses its bonus and raises the water |
+| **The Gambler** | Coin: its merge pays the machine, and his next bad spin is spun again | Gold of your own (not from his reels): its merge takes Cherries and 777 out of his next spin. Wildcard: cheating, its merge makes him spin at once |
+| **The Wilt** | Balloon: a parasol while it floats, his next beam pops it and nothing else | Glass: a lens, his beam also parches the fruit touching it. Overripe: shrinks a size where it would have grown |
+
+**Phase 2 moves, in place of the faster number:**
+- **The Twins:** the 2 Evil Cherries come joined by a stem and hook onto the first fruit they touch, which can't merge while they hang there. A merge touching them snaps the stem. At most 3 pairs hang at once. (Today: 2 loose Evil Cherries.)
+- **The Rot:** still 12 seconds, but he makes one fruit mouldy as the phase starts, and every 3 drops each mouldy fruit passes it to one fruit of size 6 or smaller touching it, anywhere in the pile. (Today: 6 seconds.)
+- **The Quarry:** a rock every 4 drops with a lit fuse. After 4 drops it bursts into 3 small rocks. A merge touching it puts the fuse out, and the rock stays whole. (Today: a plain rock every 3 drops.)
+- **The Storm:** water as in phase 1, and every 4 drops his bolt hits your highest fruit, marked a drop ahead. It and every fruit touching it can't merge for 3 drops. Merge the marked one and he misses. (Today: 9% water a drop, a whirlpool every 4.)
+- **The Gambler:** sizes up to 7 and a spin every 4 drops, as now, but a bad result shows 2 drops early. Make a fruit of size 5 or bigger in time and it misses, else it hits twice.
+- **The Wilt:** every 4 drops his beam burns straight down through your biggest fruit: it and every fruit of size 2 or bigger above and below it shrink a size and are Parched. (Today: only the biggest, every 3 drops.)
+
+**To know when building:** Boom already breaks rocks of size 6 or smaller, Evil Cherries too, so the Twins and the Quarry get no new Boom reaction. `noMerge` (`engine.js`) takes the new "can't merge" states. Under the Quarry his rock takes the drop before any variant is rolled. His own Cherries and 777 also make gold: mark it so it does not feed him.
+**First batch, open:** with a build full of Boom fruit Mooleywonk came out easier (59.5% lost, now 48.8%, 84 jars): his way out is too strong and must change before v1.237.
