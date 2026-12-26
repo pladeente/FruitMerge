@@ -193,6 +193,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.228',d:'26 Dec 2026',t:'Salt in the wound',i:['The nine bag items that stun a boss now each have a scene of their own in the jar, with new sounds: Salt, Rust, Bug Spray, Secateurs, Torch, Turpentine, Bath Plug, Earplugs and Receipt.','Salt and Rust stay on the boss until it wakes.']},
  {v:'1.227',d:'26 Dec 2026',t:'Tickets that move',i:['Seven of the skip tickets have new icons that move: Ambrosia Ticket, Double Up, Juice Box, Seed Sale, Fine Goods, Rare Find and Cursed Crate.']},
  {v:'1.226.1',d:'26 Dec 2026',t:'What you see is what you open',i:['The crate icons now match the crates you open.']},
  {v:'1.226',d:'26 Dec 2026',t:'New signs on the stalls',i:['Every Orchard item, tool and upgrade has a new icon, drawn again with four times the detail.','The Bag button is a sack with the number of items in it.']},
