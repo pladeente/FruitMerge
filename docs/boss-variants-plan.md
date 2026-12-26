@@ -1,4 +1,4 @@
-# Fruit variants against bosses (26 Dec, a proposal, nothing built)
+# Fruit variants against bosses (first batch built 27 Dec, v1.237)
 
 **The ask (the user, 26 Dec):** variants should affect bosses the way they do Helix when she grabs one. Attention to detail.
 
@@ -38,3 +38,9 @@ All 17 reactions filmed in the real jar, upright (411x844) and sideways (844x411
 - **Fixed:** the Glutton's jaws round his marked meal (each pincer redrawn whole, closed outline, thorns on the outside); the red rings round the fruit he will eat too (no cells over the marked fruit); spit drops that were hollow rings; hairline seams between cells (each cell overlaps its neighbour a little); the hiding goblins' hands, which came out as a chequer; float texts too long for the jar.
 - **Checked and left:** gold claws and dust, the lightning to the Clouds, the balloon's string, Anansi's pointing hand and side panel, the red cross on his Wildcard, the charge that flies to the Miser's jar.
 - **Frame cost, old and new, same jar, Ripeness 8, median ms headless:** Glutton 1.8 and 1.6, Mooleywonk 0.7 and 0.8, Sky Whale 0.8 and 0.8, Slime Mould 2.7 and 2.9, Anansi 0.6 and 1.2, Miser 0.8 and 0.8.
+
+## The bosses still to do (27 Dec, 35 of 44; a proposed order, the user picks)
+Boss curses come after all of these. Each batch: the list is checked in the code, shown to the user, built after their go. Done besides the first six: Helix, The Weaver (reactions and phase 2 already there), The Orchard Queen (takes hers from her two bosses).
+- **New phase 2 move and reactions:** 2) Twins, Rot, Quarry, Storm, Gambler, Wilt. 3) Hourglass, Clock, Tide, Lid, Vise, Blackout. 4) Swarm, Taxman, Pruner, Thief, Auditor. 5) finals: Reaper, Spawn, and Melon Queen (reactions only).
+- **Reactions only (13):** Fog, Padlock, Mirror, Cold Snap, Masks, Grandmaster, Portrait, Kraken, Maestro, Slick, Lodestone, Bleak Night, Negative.
+- **To ask:** The Syrup (phase 2) and The Leech were dropped earlier until the user brings them up.
