@@ -26,6 +26,9 @@ t('spender','spent',()=>T('spender','up to x2',[0,2,10,20,40].map(q=>CH.spender.
 t('cint','interest',()=>{const a=N(['cint'],{coins:40}),cf=RG.jarCfg(a);const k0=JSON.stringify([a.intc,a.st]);T('cint','+.05 a coin, up to 5',[CH.cint.add({intc:10}),CH.cint.add({intc:999})],[.5,5]);});
 t('net','save',()=>{const a=N(['net']);T('net','works once',[RG.net(a),RG.net(a)],[true,false]);});
 t('vintage','grow',()=>T('vintage','reads its growth',CH.vintage.add({ch:{v:.16}}),.16));
+t('ghand','mult',()=>{const a=N([],{tl:[{id:'ghand',c:0}]}),w=N(['wallet']);T('ghand','keeps Fat Wallet',S(a),S(w));});
+t('medusa','mult',()=>{const a=N([],{tl:[{id:'medusa',c:0}]});T('medusa','x3 on the gold line only',[S(a,{high:true})/S(N()),S(a)/S(N())],[3,1]);});
+t('mesh','grow',()=>{const a=N(['pip'],{tl:[{id:'sieve',c:0}]});a.ch[0].v=.6;RG.fuse(a,'mesh');RG.made(a,1);T('mesh','takes Pip Collector\'s growth and goes on',[a.tl[0].id,a.tl[0].v,a.ch.length,+(S(a)-S(N())).toFixed(2)],['mesh',.63,0,.63]);});
 /* Fusion II and other keep-all fusions: every part's own scoring must still be there */
 const lost=[];for(const id in CH){const d=CH[id];if(!d.kp)continue;const parts=[],go=x=>{for(const q of CH[x]&&CH[x].fu||[]){parts.push(q);if(CH[q]&&CH[q].kp)go(q);}};go(id);const R=N([id]);for(const q of parts)if(CH[q]&&!RG.hz(R,q))lost.push(id+'<'+q);}T('kp','every part still counts as held',lost,[]);
 const KP={};for(const id in CH)if(CH[id].kp){const go=x=>{for(const q of CH[x]&&CH[x].fu||[]){(KP[q]=KP[q]||[]).push(id);if(CH[q]&&CH[q].kp)go(q);}};go(id);}
