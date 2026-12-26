@@ -78,8 +78,8 @@ const soOk=()=>!!(AU&&AU.name&&LB);
 const ibL=()=>'Inbox'+(ibT()?`<i class="ibc">${ibT()}</i>`:'');
 function ibN(){return Promise.all([soGet(`/freq/${AU.uid}`).catch(()=>null),soGet(`/frs/${AU.uid}`).catch(()=>null),frGet().catch(()=>[])]).then(([q,s,L])=>{const f=new Set(L.map(x=>x.u));return Object.keys(q||{}).length+Object.keys(s||{}).filter(u=>f.has(u)).length;});}
 function ibPoll(){if(!AU||!AU.name||!LB)return;ibN().then(n=>{G.ibN=n;chBad();}).catch(()=>{});if(!chE||Date.now()-(G.chAt||0)>3e5){G.chAt=Date.now();chPoll();}}
-function inbox(f){if(!AU||!AU.name||!LB)return menu();if(f)G.inF=f;const S=G.frS||'';G.frS='';G.chV=null;
- const m=chPg({p:'in',t:'Inbox',s:esc(S),bk:'soib',lw:.54,mo:1,re:()=>inbox(),A:`<h4>Challenges</h4><div id="chli">${chLi()}</div>`,B:'<div id="ibn"></div><h4>Friend requests</h4><div id="ibq"><p class="chn">Loading...</p></div><h4>Sent <small>Waiting for an answer</small></h4><div id="ibs"><p class="chn">Loading...</p></div>',F:[['Challenge a friend','data-a="sochn" data-f="in"']]}),
+function inbox(f){if(!AU||!AU.name||!LB)return menu();if(f)G.inF=f;G.hbT='in';if(TGR&&TGR.pg)TGR.pg='';const S=G.frS||'';G.frS='';G.chV=null;
+ const m=chPg({p:'in',t:'Inbox',tb:tgTb('in'),s:esc(S),bk:'soib',lw:.54,mo:1,re:()=>inbox(),A:`<h4>Challenges</h4><div id="chli">${chLi()}</div>`,B:'<div id="ibn"></div><h4>Friend requests</h4><div id="ibq"><p class="chn">Loading...</p></div><h4>Sent <small>Waiting for an answer</small></h4><div id="ibs"><p class="chn">Loading...</p></div>',F:[['Challenge a friend','data-a="sochn" data-f="in"']]}),
   put=(id,h)=>{const e=m.querySelector('#'+id);if(e&&e.isConnected)e.innerHTML=h;},no=t=>`<p class="chn">${t}</p>`,row=(u,n,s,x)=>chRow(u,n,chPp(u),s,x).replace('<span>',`<span class="pfn" data-a="sopf" data-u="${esc(u)}">`),at=(a,u,n)=>`data-a="${a}" data-u="${esc(u)}"${n?` data-n="${esc(n)}"`:''}`;chPoll();
  Promise.all([soGet(`/freq/${AU.uid}`),soGet(`/frs/${AU.uid}`).catch(()=>null),frGet(1)]).then(([q,s,L])=>{const fr=new Set(L.map(x=>x.u)),acc=[],out=[];if(ui.querySelector('#chli'))chLook();
   put('ibq',Object.keys(q||{}).length?Object.entries(q).map(([u,r])=>row(u,r.n,'Wants to be friends',chBtn('No',at('sodec',u))+chBtn('Accept',at('soacc',u,r.n),'y'))).join(''):no('No requests.'));
@@ -87,10 +87,10 @@ function inbox(f){if(!AU||!AU.name||!LB)return menu();if(f)G.inF=f;const S=G.frS
   if(acc.length){put('ibn',`<h4>News</h4>${acc.map(([u,r])=>row(u,r.n,'Accepted your friend request','')).join('')}`);soSet('/',Object.fromEntries(acc.map(([u])=>[`frs/${AU.uid}/${u}`,null])),'PATCH').catch(()=>{});}
   return Promise.all(out.map(([u,r])=>soGet(`/freq/${u}/${AU.uid}`).catch(()=>1).then(x=>x?[u,r]:(soSet(`/frs/${AU.uid}/${u}`,null,'DELETE').catch(()=>{}),null)))).then(W=>{W=W.filter(Boolean);put('ibs',W.length?W.map(([u,r])=>row(u,r.n,`Sent ${agoT(nowS()-(+r.t||nowS()))}`,chBtn('Cancel',at('soccl',u)))).join(''):no('Nothing waiting.'));G.ibN=Object.keys(q||{}).length;chBad();});
  }).catch(()=>{put('ibq',no('Could not load your inbox.'));put('ibs','');});}
-const soRe=()=>ui.querySelector('#ibq')?inbox():profRe(),ibBack=()=>{const f=G.inF;if(f==='prof')prof();else if(f==='setup'){G.suT='pf';rgSetup();}else if(f==='opts')opts();else menu();};
+const soRe=()=>ui.querySelector('.chb[data-p="hfr"]')?hbFr():ui.querySelector('#ibq')?inbox():profRe(),ibBack=()=>{const f=G.inF;if(f==='prof')prof();else if(f==='setup'){G.suT='pf';rgSetup();}else if(f==='opts')opts();else menu();};
 /* a player's card over the current screen (tap a name on a board, or a friend) */
 function pfCard(el,u,n){if(!AU||!AU.name)return;tipShow(el,'<p class="tg">Loading…</p>');const t=$('#tip');(u?Promise.resolve(u):uidOf(n).catch(()=>null)).then(id=>{if(!id)return null;return Promise.all([soGet(`/pub/${id}`),frGet()]).then(([p,L])=>({id,p,fr:L.some(f=>f.u===id)}));}).then(r=>{if(!t.isConnected)return;if(!r||!r.p){t.innerHTML=`<p><b>${esc(n||'')}</b></p><p class="tg">No profile. Only signed-in players have one.</p>`;tipPos();return;}const me=r.id===AU.uid;
- const ps=pSt(r.p);t.innerHTML=`<div class="pfh">${avH(r.p.av,44,r.p.fm)}${ttlH(r.p.ti,r.p.n)}<b>${esc(r.p.n)}</b>${r.fr?' <small class="chip r1">Friend</small>':''}</div>${ps?`<p class="pfs">${ond(r.p)}${ps}</p>`:''}${pstRow(r.p,' sm')}${pruH(r.p.run)}${pruH(r.p.lr,'Last finished run')}${r.fr&&!me&&G.state==='menu'?`<button class="go sm" data-a="sochn" data-u="${esc(r.id)}" data-f="${G.pfF&&ui.querySelector('#frl')&&!G.pfIn?'prof':'in'}">Challenge</button>`:''}${me||r.fr?'':`<button class="go sm" data-a="soadd" data-n="${esc(r.p.n)}">Add friend</button><p class="tg soS"></p>`}`;tipPos();}).catch(()=>{if(t.isConnected){t.innerHTML='<p class="tg">Could not load that profile.</p>';tipPos();}});}
+ const ps=pSt(r.p);t.innerHTML=`<div class="pfh">${avH(r.p.av,44,r.p.fm)}${ttlH(r.p.ti,r.p.n)}<b>${esc(r.p.n)}</b>${r.fr?' <small class="chip r1">Friend</small>':''}</div>${ps?`<p class="pfs">${ond(r.p)}${ps}</p>`:''}${pstRow(r.p,' sm')}${pruH(r.p.run)}${pruH(r.p.lr,'Last finished run')}${r.fr&&!me&&G.state==='menu'?`<button class="go sm" data-a="sochn" data-u="${esc(r.id)}" data-f="${G.hbT||'fr'}">Challenge</button><button class="go alt sm" data-a="sorm" data-u="${esc(r.id)}">Remove friend</button>`:''}${me||r.fr?'':`<button class="go sm" data-a="soadd" data-n="${esc(r.p.n)}">Add friend</button><p class="tg soS"></p>`}`;tipPos();}).catch(()=>{if(t.isConnected){t.innerHTML='<p class="tg">Could not load that profile.</p>';tipPos();}});}
 /* friends board: you and your friends, for a mode (classic, wild, rogue grouped by Ripeness, or daily = today's daily board) */
 /* v1.182 (the user: no pictures on the leaderboard): scores saved while the database rules still refused av carry no picture, so a row without one takes it from the player's public profile (signed in only). AVF caches 'u:uid' or 'n:name' to [av,fm] (null for none) for the session */
 const AVF={};
@@ -103,12 +103,12 @@ function frBoard(el,m,dd){if(!el)return;if(!AU||!AU.name){el.innerHTML='<p class
  .catch(()=>{if(el.isConnected)el.innerHTML='<p class="none">Couldn\'t load your friends.</p>'});}
 /* World / Friends tabs above a board on the score screens and after a game (G.ovB = {m, me}: the board shown) */
 const bdTabs=(s,a)=>AU&&AU.name&&LB?`<div class="tabs"><button data-a="${a}" data-s="world" class="${s!=='fr'?'on':''}">World</button><button data-a="${a}" data-s="fr" class="${s==='fr'?'on':''}">Friends</button></div>`:'';
-function socAct(a,b){if(a.slice(0,4)==='soch')return chAct(a,b);const u=b.dataset.u,n=b.dataset.n,sure=t=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=t;return false;};
+function socAct(a,b){if(a.slice(0,4)==='soch')return chAct(a,b);if(a.slice(0,3)==='sog')return tgAct(a,b);const u=b.dataset.u,n=b.dataset.n,sure=t=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=t;return false;};
  if(a==='soprof')prof(b.dataset.f||'opts');
- else if(a==='sopt'){G.pfT=b.dataset.t;prof();}
+ else if(a==='sopt'){if(b.dataset.t==='fr'&&soOk()&&!RUN)return hub('fr','prof');G.pfT=b.dataset.t;prof();}
  else if(a==='sopb'){if(G.pfF==='menu')menu();else if(G.pfF==='setup')rgSetup();else opts();}
  else if(a==='sopst'){let s=pstSel();const k=b.dataset.k;if(s.includes(k))s=s.filter(x=>x!==k);else{if(s.length>=3)s.shift();s.push(k);}store.set('pst',s);cloudPush();profRe();}
- else if(a==='soin')inbox(b.dataset.f);
+ else if(a==='soin')hub('',b.dataset.f);
  else if(a==='soib')ibBack();
  else if(a==='soccl'){b.disabled=true;frCcl(u).then(()=>{G.frS='Request cancelled.';inbox();},()=>{b.disabled=false;b.textContent='Try again';});}
  else if(a==='sopx'){const o={id:b.dataset.k,e:ED[b.dataset.e]?b.dataset.e:'',v:+b.dataset.v||0},h=itH(o);if(!h)return;const st=b.closest('#tip')&&b.closest('.pru').querySelector('.soI');if(st){st.innerHTML=h;tipPos(1);st.scrollIntoView({block:'nearest'});}else{if(G.tipSkip){G.tipSkip=0;return;}tipShow(b,h);}}
@@ -116,7 +116,7 @@ function socAct(a,b){if(a.slice(0,4)==='soch')return chAct(a,b);const u=b.datase
  else if(a==='sofb')rgInfo();
  else if(a==='soacc'){b.disabled=true;frAcc(u,n).then(()=>{G.frS='You are now friends with '+n+'.';snd('hi');G.ibN=Math.max(0,(G.ibN||1)-1);soRe();},()=>{b.disabled=false;b.textContent='Try again';});}
  else if(a==='sodec'){b.disabled=true;frDec(u).then(()=>{G.ibN=Math.max(0,(G.ibN||1)-1);soRe();},()=>{b.disabled=false;});}
- else if(a==='sorm'){if(!sure('Tap again'))return;b.disabled=true;frRm(u).then(()=>profRe(),()=>{b.disabled=false;b.textContent='Try again';});}
+ else if(a==='sorm'){if(!sure('Tap again'))return;b.disabled=true;frRm(u).then(()=>{tipClose();soRe();},()=>{b.disabled=false;b.textContent='Try again';});}
  else if(a==='sopf'){if(G.tipSkip){G.tipSkip=0;return;}pfCard(b,u,n);}
  else if(a==='soadd'){b.disabled=true;const st=b.parentNode.querySelector('.soS');frSend(n).then(t=>{if(st)st.textContent=t;b.remove();snd('hi');},e=>{b.disabled=false;if(st)st.textContent=e.message||'Could not reach the server.';});}
  else if(a==='sobd'){G.ovS=b.dataset.s;const o=G.ovB,el=ui.querySelector('#bd');if(!o||!el)return;for(const x of b.parentNode.children)x.classList.toggle('on',x===b);if(G.ovS==='fr')frBoard(el,o.m);else if(o.m==='daily')dlyBoard(el,o.d);else worldBoard(el,o.m,o.me);}}
