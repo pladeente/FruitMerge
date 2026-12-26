@@ -504,6 +504,20 @@ Same saved jars (depths 2 to 7), v1.236 against v1.237, jars lost in %. "Helps" 
 - **Mooleywonk's numbers do not count (the user, 27 Dec):** he is not hard, the bot can not see or time his animation, so it drops into his swims and his grabs. Never change him, or any boss you read by watching, on bot numbers. His Boom way out was taken out altogether, so his "helps" column is empty and the others can only be harder.
 - **To watch:** Anansi against Wildcards. The drops of 1 to 2 points (Whale, Miser) are 1 to 3 jars, within chance.
 
+## Second six bosses, old against new (v1.238, 27 Dec, not finished)
+As the first six: same saved jars (depths 2 to 7), v1.237 against v1.238, 84 jars each, jars lost in %. Items for the builds: Twins helps `smaple`, feeds `podt,sunf,tstem,squash`. Rot `glade`, `monst,lateh,ftrap,smaple`. Quarry `sbush`, `prosp,lode`. Storm `podt,sunf`, `sbush,smaple`. Gambler `mtree`, `prosp,vine`. Wilt `bvine,dfield`, `ggraft,sglass,lateh,ftrap`.
+
+| Boss | Plain, old | new |
+|---|---|---|
+| The Twins | 19 | 24 |
+| The Rot | 13 | 24 |
+| The Quarry | 26 | 30 |
+| The Storm | 7 | 8 |
+| The Gambler | 17 | 15 (one jar, within chance) |
+| The Wilt | 6 | 8 |
+
+- **To watch:** the Rot rose most. If the Gambler comes out easier in the builds, ask for a size 6 merge to dodge.
+
 ## Item sweep (15 Dec, v1.174.2 code plus the v1.175 work in progress, which changed no measured item's rule; 333 setups, 20 runs each, 6660 runs, no errors)
 
 Each setup starts a whole run holding one item (no pets bought, so a pet start is the only pet). Score = depth reached (8 = final boss, a jar is a third), wins = runs that beat the final boss. Baseline (no item): **4.57** (±0.41), 0 wins of 20. Noise: ±0.3 to 0.5 at 20 runs, so gaps under about 0.6 are not real. The baseline beats most single Commons because a weak start item takes a slot the bot would fill with a better shop pick: compare items with each other, not with the baseline.
