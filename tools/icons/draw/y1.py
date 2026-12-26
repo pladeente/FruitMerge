@@ -18,6 +18,11 @@ def sack(top,mid,w,neck):
 I('bag1');sack(7,16.4,7.4,3);num(10,14,'.ww./www./.ww./.ww./.ww./.ww./wwww'.replace('/.ww./.ww./.ww./.ww./','/.ww./.ww./.ww./.ww./'))
 I('bag2');sack(4,14.6,9.2,3);num(9,13,'.wwww./ww..ww/....ww/..www./.ww.../ww..../wwwwww')
 I('bag3');sack(1,13,11,4);num(8,11,'.wwwwww./ww....ww/......ww/......ww/..wwww../......ww/......ww/ww....ww/.wwwwww.')
+I('bag4') # no room left: the fruit is coming out of the top
+apple(8.2,4.4,3.4,GOLD,0);apple(15.8,4.4,3.4,'jGgl',0);apple(12,4,3.8)
+p([(5,9),(19,9),(22.4,13),(23,18),(21.6,21.4),(18.6,22.8),(5.4,22.8),(2.4,21.4),(1,18),(1.6,13)],'KNneE','o')
+b(6,7,12,2,'fYya','h')
+num(8,12,'...www./..wwww./.ww.ww./ww..ww./ww..ww./wwwwwww/wwwwwww/....ww./....ww.')
 I('frenzy') # a shark in the fruit
 p('10.4,5 15,0.8 16.6,6.4','XBb','d')
 p('1,7.6 5,4.8 10.4,3.4 15.6,5 19.4,8.6 23.4,3.6 22,11 23.4,18 19,14 15,18.6 9,20.8 4,20 1.4,17.4 6,15 8,12 6,10 1.4,10','zXBb','d')
