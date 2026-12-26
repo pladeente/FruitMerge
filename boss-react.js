@@ -171,5 +171,5 @@ wrap('B_miser',{
   if(n==='mzchg'){for(let k=0;k<3;k++)F.fly(A,o.x,o.y,jm[0],jm[1],.45+k*.12,'spark',()=>{s.n++;s.jg=.35;});s.ck=1.2;}
   if(n==='mzboo'){s.sk2=1.1;s.ck=0;s.bt=-1;for(const b of s.gb)if(b.st==='idle'&&!b.rn)for(let k=0;k<2;k++)A.add({k:'sq',x:b.x+(k?8:-8)*P,y:rim-18*P,vx:k?60:-60,vy:-70,g:300,T:.5,col:'#bfefff',s:1});}
   if(n==='mzsafe'){s.sk2=1.1;s.ck=0;}}});
-return{boom,bolt,cells,jaws,SPH,SPR,SPP,TUF,TUP,spr,im,cell,webAt,hang};
+return{K,by,cl,jag,addBolt,addBoom,glint,wrap,boom,bolt,cells,jaws,SPH,SPR,SPP,TUF,TUP,spr,im,cell,webAt,hang};
 })();

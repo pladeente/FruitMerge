@@ -5484,7 +5484,7 @@ kgkknnnnnnk..
    const lx=o.lx,lb=o.ej,yk=s.yk>0||s.cs==='tip'&&s.tp<.5,ang=dead?(dn>.35?null:-.3):yk?-.75:s.gr?-.25:.15,lh=10;for(let i=-1;i<=1;i++)S(lx+i,lb,'#3a3040');if(ang!=null){for(let k=0;k<=lh;k++){const i=lx+Math.sin(ang)*-k,j=lb+Math.cos(ang)*k;S(i,j,'#5f5a6b');}const hi=lx-Math.sin(ang)*lh,hj=lb+Math.cos(ang)*lh;for(const[a,b]of[[0,0],[1,0],[0,1],[1,1]])S(hi+a,hj+b,'#e63946');}else{for(let k=0;k<=4;k++)S(lx,lb+k,'#5f5a6b');}
    /* TNT crates in phase 2 */if(s.p2t!=null&&!(dead&&dn>2.2)){for(const[bi,bj]of[[o.fx+5,o.ej],[o.fx+5,o.ej+4],[o.fx+9,o.ej]])for(let j=0;j<4;j++)for(let i=0;i<4;i++)S(bi+i,bj+j,i===0||i===3||j===0||j===3?'#7a1a24':(j===2&&i>0&&i<3?'#ffffff':'#c8323c'));}
    /* the foreman: pose from what he is doing */
-   let pose='idle';if(dead)pose=dn<.9?'shock':'stomp';else if(s.p2t!=null&&s.p2t<1.3)pose='rage';else if(s.cs==='tip'&&s.tp<.6||s.yk>0)pose='yank';else if(s.gr||s.cs==='wt')pose='grab';
+   let pose='idle';if(dead)pose=dn<.9?'shock':'stomp';else if(s.p2t!=null&&s.p2t<1.3)pose='rage';else if(s.psT>0)pose=s.ps;else if(s.cs==='tip'&&s.tp<.6||s.yk>0)pose='yank';else if(s.gr||s.cs==='wt')pose='grab';
    const fr=RMO?0:fst(t,pose==='stomp'?6:pose==='rage'?8:1.6)%2,mm=F.man(pose,fr,p2||(dead&&dn<.5&&s.p2t!=null),s.bl&&pose!=='shock',!!s.hat),sh=(pose==='rage'&&!RMO)?(fst(t,12)%2?1:-1):0;
    for(const[k2,v]of mm){const p=k2.indexOf(',');m.set((+k2.slice(0,p)+o.fx+sh)+','+(+k2.slice(p+1)-o.ej),v);}
    if(s.hat&&dead){const ht=dn-1.5,u=Math.min(1,ht/.45),hi=o.fx-1+(-4-(-1))*u,hj=o.ej+30-(30-1)*u*u+Math.sin(Math.PI*u)*4,fl=u>=1&&fr?1:0,hh=fl?1:3; /* the hat: thrown down in front of him, then stamped flat */
