@@ -238,3 +238,4 @@ They were made from ovals and boxes with automatic shading, looked at only on a 
 ## Icons that move (v1.227)
 
 `PXA24` in `icons24.js`: the seven special skip tickets. `tools/icons/draw/anim.py` draws every frame whole with its parts moved (never a squashed or cut still), checks that frame 0 is the still icon on the audit page, and with `--write` puts the frames in `icons24.js` and on the page. Change one of these seven icons and its frames have to be drawn again. About 10 steps a second, with a rest of 3 to 5 steps on the still icon in each round. `pxAn` in `app.js` makes the strip and its CSS. Held still: reduced motion, a void ticket, chips of 12 or 13 px.
+- **From the last audit (26 Dec):** a shape that fills all 24 cells still needs its dark outline inside the grid on every side (three bosses lost theirs at the edge). A boss icon keeps the boss's real face: The Wilt has no mouth and two separate eyes. "Worms" means more than one.
