@@ -4,40 +4,31 @@
 
 **Today:** Helix reacts to about 18 kinds of fruit. The Weaver and The Reaper react to about 5. `BOSSES.md` gives most of the other 41 none or one, usually the boss's own fruit or gold. Check the engine for each boss before building it.
 
-**Rules:** a reaction follows from what the fruit is, so a player can guess it. Some help, some hurt. Each is drawn and heard on the boss, in both screen directions. None is explained in the update notes. Helix's list is the model.
+**Rules:** a reaction follows from what the fruit is, so a player can guess it. One helps, the others hurt (the user, 26 Dec). Each is drawn and heard on the boss, in both screen directions. None is explained in the update notes. Helix's list is the model.
 
-## First batch (a proposal, checked against the engine's code 26 Dec; waits on the user's go)
-| Boss | Fruit | What happens |
+## First batch, second draft (26 Dec; a proposal, waits on the user's go)
+**The user turned down the first draft (26 Dec): nearly every reaction made its boss easier** (16 of 17). From now on, for every boss: **one fruit is the way out, the others feed the boss**, and phase 2 is never softer than it is today. Knowing what not to drop is the skill.
+
+| Boss | Way out (helps you) | Feeds the boss (hurts you) |
 |---|---|---|
-| **The Glutton** | Thorny (also after it has pricked) | He spits it out and skips his next meal |
-| | Boom | A blast that reaches him while he eats makes him drop the fruit and miss 2 meals |
-| | Sticky | He bites it, his jaws stick: the fruit is safe and he skips his next meal |
-| | Ghost still sinking | His bite goes straight through |
-| **Mooleywonk** | Thorny | He lets go, and it falls into the jar |
-| | Boom | It goes off, and he drops everything he is dragging |
-| | Balloon | It pulls him up: he misses his next swim |
-| | Glass | It shatters in his grip, and he keeps nothing to drag |
-| **The Sky Whale** | Thorny | Pops a Cloud it lands on, and no merge is lost |
-| | Charged | A Charged merge that touches a Cloud bursts it and still scores |
-| | Balloon | A Cloud touching it does not swell while it floats |
-| **Slime Mould** | Mouldy | Bait: the slime crawls to it first |
-| | Sticky | The slime is stuck to it for 2 drops |
-| | Ghost | Its merge inside the slime scores in full |
-| **Anansi** | Chameleon | It fools the trickster: a merge one size too small still counts |
-| | Wildcard | He sees through it: it does not count |
-| **The Miser** | Gold fruit | His goblins take its gold and leave your coins alone |
+| **The Glutton** | Thorny: he spits it out, that meal is wasted (even after it has pricked) | Candied or Treat: he goes for it first and eats again next drop. Double Yolk: he eats a second fruit of that size too |
+| **Mooleywonk** | Boom: it goes off, and he drops what he is dragging | Gold: he always takes it. Chameleon: in phase 2 it costs you what its Chameleon merge would have scored |
+| **The Sky Whale** | Thorny: pops a Cloud it lands on, no merge lost | Charged: its merge is lightning, and every Cloud swells a size. Balloon: a Cloud touching it floats up towards the line with it |
+| **Slime Mould** | Charged: its merge inside the slime scores in full and the slime shrinks for 2 drops | Mouldy: the slime crawls to it and grows for 3 drops. Overripe: it never ripens under the slime |
+| **Anansi** | Chameleon: a merge one size too small still counts | Wildcard: he sees through it, its merge does not count |
+| **The Miser** | Boom: a blast scares the goblins off their next raid | Gold: each raid also strips the gold off one gold fruit. Charged: its charge goes into his jar, not your tools |
 
-**What the check changed (26 Dec):**
-- Glutton, Thorny: a Thorny fruit turns ordinary at its first touch (`thX`) and he only eats fruit over 1 s old, so the first draft would hardly ever have happened. He has to remember that it was Thorny.
-- Glutton, Boom: it goes off 1.3 s after landing and a meal takes 1.6 s, so it would hardly ever reach his belly. The blast counts instead.
-- Glutton, Sticky: today he never picks a stuck fruit (`pickTg`, `isSt`). He would have to start picking them.
-- Sky Whale, Charged: a Charged fruit has no zap in the game, it only gives tools a charge when it merges.
-- Anansi, Wildcard: it takes away a way to win that works today (the wiki: "One Wildcard and an Apple make a Pear"). The user's call.
+**To know when building:**
+- Thorny turns ordinary at its first touch (`thX`), so The Glutton has to remember it was Thorny.
+- Anansi's Wildcard ends a way to win that works today (`links.txt`, joker and collect): change that line in the same commit.
+- A Charged fruit has no zap of its own in the game, only a charge for the tools when it merges.
 
-## New phase 2 moves for the first batch (a proposal)
-The Sky Whale, Slime Mould and Mooleywonk already have a new move in phase 2 and keep it. The other three only get faster or bigger; these replace that:
-- **The Glutton:** still eats every 3 drops, but his meal is marked a drop ahead. Merge it in time and he goes hungry. If he gets it, he also eats every fruit of its size touching it.
-- **Anansi:** still wants a Pear, but it must be made in the half of the jar he points at. He switches sides every 4 drops.
-- **The Miser:** tools still charge at half speed, but every 4 drops his goblins steal a charge from your fullest tool. Use the tool first and they leave with nothing.
+## New phase 2 moves for the first batch, second draft (a proposal)
+The Sky Whale, Slime Mould and Mooleywonk already have a new move in phase 2 and keep it. For the other three, never softer than today:
+- **The Glutton:** eats every 3 drops, but his meal is marked a drop ahead and he also eats every fruit of size 5 or smaller touching it. Merge the marked one and he takes the nearest instead.
+- **Anansi:** wants a Pineapple, as now, and it must be made in the half of the jar he points at. He switches sides every 4 drops.
+- **The Miser:** tools stop charging, as now, and every 4 drops his goblins steal a charge from your fullest tool. No charge to steal, they take a coin, as now.
+
+**The check before release:** no boss may come out easier than it is today, played with builds that drop these fruits as well as without them.
 
 Each one changes how hard its boss is: run `tools/bot/bosses.js` old against new after the batch.
