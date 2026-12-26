@@ -456,7 +456,7 @@ function makeGame(W,H,wild,onOver,ro){ /* ro = rogue run hooks (RG.ro), null in 
  function wlHit(m){const o=m.nf;if(!o||done)return 0;const h=wlCl().filter(f=>f!==o&&Math.hypot(f.x-m.x,f.y-m.y)<rad(f.l)+rad(m.l)+4*K);for(const f of h){f.dead=true;if(fx)fx.ev('whpop',{x:f.x,y:f.y,r:rad(f.l)});}if(h.length){snd('whpop');floatTxt((h.length>1?h.length+' Clouds':'Cloud')+' burst! No points',clampN(m.x,L+90*K,Rw-90*K),m.y-rad(m.l)-24,'#5c6890',16);died(h.length);crF=1;}return h.length;}
  function bdGo(){doneT=-99;if(exF)ro.ev('exact');if(shF)ro.ev('shave');ro.clear(dl);} /* the jar is over: on to Jar cleared */
  /* Batch 3 (v1.239): how fruit sets six more bosses off. Drawn in boss-react3.js. bsPop: the pop-up that says what a boss gained or lost (the user, 27 Dec), red for him, gold for you */
- let bpT=-9,bpN=0;const bsPop=(s,sub,good)=>{bpN=time-bpT<1.1?bpN+1:0;bpT=time;slotPop(W/2,line+(bot-line)*(ban&&ban.t>0?.56:.24)+bpN*62*(G.wd?1.5:1)*K,s,sub,good);}; /* under the Phase 2 banner, and under another one still showing */
+ let bpT=-9,bpN=0;const bsPop=(s,sub,good)=>{bpN=time-bpT<1.7?(bpN+1)%3:0;bpT=time;slotPop(W/2,line+(bot-line)*(ban&&ban.t>0?.56:.24)+bpN*62*(G.wd?1.5:1)*K,s,sub,good);}; /* under the Phase 2 banner, and under another one still showing */
  /* The Hourglass. Sticky's merge gums his neck (next drop free), a crumbled Brittle is sand for him (a drop), broken Glass mends a crack (3% of the target). Phase 2: he turns over every 4 drops (hrJ = the drop of the last turn) and splits the biggest fruit made since; it is marked (hrM) 2 drops ahead, hrS = it was merged on in time */
  let hrM=null,hrJ=0,hrS=0,hrQ=0,hrD=0;
  const hrOk=f=>f&&!f.dead&&f.mdj!=null&&f.mdj>=hrJ&&f.l>0&&f.l<10&&!f.sp2&&f.sp!=='stone'&&f.hvt==null&&!f.pet&&!f.hld&&!f.kp;
@@ -478,8 +478,8 @@ function makeGame(W,H,wild,onOver,ro){ /* ro = rogue run hooks (RG.ro), null in 
  /* The Tide. A floating Balloon is a buoy (half the swing, three quarters in phase 2), Glowing a second moon (5% more), a Treat that lands is bait (tdB: the swing runs on to its lowest at once). Phase 2: a current (tdC, -1 left, 1 right) pushes falling fruit under the water, and turns every 3 drops (tdN) */
  let tdB=0,tdO=0,tdC=1,tdN=0,tdG=0,tdU=0;const tdA=()=>time*.8+tdO,tdS=()=>.5-.5*Math.cos(tdA());
  function tdTick(dt){const g=fr.some(f=>!f.dead&&f.sp==='glow'&&f.landed)?1:0,u=fr.some(f=>!f.dead&&f.sp==='balloon'&&f.bl>0&&f.landed)?1:0,h=B.tide>1?.24:.13;
-  if(g>tdG){bsPop('+5% swing','A second moon',0);snd('nope');if(fx)fx.ev('tdmoon',{});}else if(g<tdG)bsPop('-5% swing','The second moon sets',1);tdG=g;
-  if(u>tdU){bsPop(B.tide>1?'-25% swing':'-50% swing','The Balloon holds the water',1);snd('ready');}else if(u<tdU)bsPop(B.tide>1?'+25% swing':'+50% swing','The buoy is gone',0);tdU=u;
+  const cut=Math.round((h+(g?.05:0))*(B.tide>1?.25:.5)*100)+'% swing';if(g>tdG){bsPop('+5% swing','A second moon',0);snd('nope');if(fx)fx.ev('tdmoon',{});}else if(g<tdG)bsPop('-5% swing','The second moon sets',1);tdG=g;
+  if(u>tdU){bsPop('-'+cut,'The Balloon holds the water',1);snd('ready');}else if(u<tdU)bsPop('+'+cut,'The buoy is gone',0);tdU=u;
   const w=(h+(g?.05:0))*(u?(B.tide>1?.75:.5):1);tdP=w>tdP?Math.min(w,tdP+dt*.11):Math.max(w,tdP-dt*.11); /* v1.239: it eases both ways, the bigger swing jumped the line down in one frame */
   for(const f of fr)if(f.sp==='treat'&&f.landed&&!f.tdb&&!f.dead){f.tdb=1;tdB=1;floatTxt('Bait!',f.x,f.y-rad(f.l)-14,'#c0392b',18);snd('whirl');if(fx)fx.ev('tdbait',{x:f.x,y:f.y,r:rad(f.l)});}
   if(tdB){const a=((tdA()%6.2832)+6.2832)%6.2832,q=a<=Math.PI?Math.PI-a:Math.PI*3-a;if(q<.06)tdB=0;else tdO+=Math.min(q,dt*4.5);}}
