@@ -944,6 +944,16 @@ Reading: one lorikeet with Technicolour was the outlier (6.14, a 4-coin common),
 
 The user's note of 10 Dec: the Ringtail made it pointless. Measured used (`tools:true`, 100 runs, v1.177): Passerby 5.96 (22 wins), no item with the same bot 4.18 (6 wins). So it was never weak when used; the overlap with the possums was the problem. v1.177.1 gives it no charm slot and Curiosity (the cat ripens a fruit with no twin up to the nearest bigger size in the jar), and fixes two old faults: the cat never drew, and a twin wedged between bigger fruit never merged. Used, 100 runs: 6.85 (44 wins), up from 5.96 (22 wins); no item 4.18. It is now the strongest Legendary measured (Heirloom 5.90 and Stowaway 5.63 were measured unused, without tools), which suits a 15-coin rare that has to be pressed. If it plays too strong: 8 charge instead of 6.
 
+## Whole builds (26 Dec, v1.233.2)
+
+`tools/bot/builds.js`, 41 builds, 6 jars each, from a pile four jars old. Numbers per build: `docs/synergy-map.md`. For the balance step, nothing changed yet:
+
+- **An empty jar was the wrong test for height.** The pile stays for the whole run. After four plain jars about 69% of merges are made with the pile at the gold line, so High Wire alone is worth about ×1.8 to ×2.1 there. In an empty jar it is worth nothing. All `jar.js` numbers for height items are too low.
+- **Cornucopia is the engine to watch.** With Rich Soil and Weeding a jar lasted 68 drops, not 24 (×14.9). With Finisher and Rich Soil, 53 drops (×10.9).
+- **Strong together, ordinary alone:** Shake with Tremor, Battery, Overdrive and Crowd Pleaser (×18.7, none over ×2 alone), Iron Pact with Stage Fright (×10.5), Rabbit's Foot with the chance charms (×10).
+- **Little or nothing even in their own build:** Blue Cheese and Ice Sculptor (×0.74 with Mushroom Ring and Frost Pocket), Kintsugi (×1.04, almost never fires), Clean Plate from an old pile (×1.12).
+- **The bot's habit:** it drops everything on its twin, so special fruit merge before they do anything. `w:'plant'` fixes that for builds. Older numbers for the variant Orchard items carry the fault.
+
 ## Still to measure (the next balance window)
 
 1. Read the item sweep above; re-run the outliers at 100 runs (`node rbot.js` with a setups file of just those) before changing anything, since 20 runs carry about ±0.4.

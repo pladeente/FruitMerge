@@ -45,3 +45,11 @@ The Reaper's Mark of Death (24 Dec 2026): `MARK=n,take node bosses.js play <stat
 - `node unit.js <port>` tests shop prices, coins, levels, growth and caps directly. Run both after any change to items.
 - Never set `R.dev` in a jar that tests items: a dev run counts no events, so Gold Standard, Fort Knox and Compound Interest look dead (`bosses.js` and `jar.js` still set it).
 - A skill node can also point at the wrong id (Tail Grip, v1.233.2): compare every `ro.sk('kind','id')` with `PTR`.
+
+## Builds (26 Dec)
+
+`node builds.js <port> <seeds> <out.json> builds.json [names]` plays a whole build against each of its items alone and against the build without each one, on the same jars. `link` over 1 means the items help each other. `w` in `builds.json` says how a build is played (stack high, wait, drop fast, leave the tools alone). `SEC=60` stops after a minute, and the same command goes on from there.
+
+**The pile starts four jars old.** The pile stays in the jar for the whole run, and in an empty jar even a player who avoids every merge only gets about halfway to the line. So `jar.js`, which starts empty, can not judge High Wire, Balcony, Brinkmanship, Gargoyle or anything else about height.
+
+Then `node tools/synergy/make.js <out.json>` puts the numbers in `docs/synergy-map.md` and on the page.

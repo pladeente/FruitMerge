@@ -44,6 +44,8 @@ A guide for new charms, from what is in the pool now:
 
 ## Builds and what feeds them
 
+**The current list is `docs/synergy-map.md` (26 Dec), made from the game's own items.** The table below is from about v1.3 and kept for its reasoning.
+
 Every charm, tool and upgrade sits in one or more builds. A build is thin when it has fewer than four pieces, or no payoff (something that scores because the build is happening).
 
 | Build | Charms | Tools | Upgrades | State |

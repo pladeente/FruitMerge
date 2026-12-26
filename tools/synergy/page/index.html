@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Overripe synergy map</title>
+<meta name="claude:search" content="Synergy map for the fruit merging roguelite Overripe. Lists worked-out builds with their pixel icons, why each works and how to play it, with Keep, Cut and note controls for judging them. A second view looks up any charm, Orchard item, tool, upgrade or bag item and shows what gives it what it wants. Dark plum page in the game's own pixel lettering, like a game wiki or build guide.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jersey+15&family=Nunito:wght@400;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff2d8,#1d1129);--pan:light-dark(#ffffff,#2f1f42);--ink:light-dark(#2a1a3a,#fff2d8);--dim:light-dark(#6a5a76,#c0b0cf);--line:light-dark(#e6cfa0,#4a3560);--gold:light-dark(#a35c00,#ffd43b);--red:light-dark(#b8232f,#ff7b84);--grn:light-dark(#23751a,#8be070);--slot:#3f2c57}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Jersey 15',Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(38px,7vw,52px)}h2{font-size:34px;margin:36px 0 12px}h3{font-size:28px}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+header{background:#2a1a3a;color:#fff2d8;padding:26px 0 0;overflow:hidden}header p{max-width:62ch;margin:8px 0 18px}
+#pile{display:block;width:100%;min-width:620px;height:auto;image-rendering:pixelated}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:2px solid var(--line);padding:10px 0}
+nav .w{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:44px;padding:0 14px;border:2px solid var(--line);background:var(--pan);border-radius:4px;cursor:pointer;font-weight:700}
+button[aria-pressed=true]{background:#ffd43b;color:#2a1a3a;border-color:#a35c00}
+button.no[aria-pressed=true]{background:#e63946;color:#fff;border-color:#a3202c}
+:focus-visible{outline:3px solid #fb8500;outline-offset:2px}
+input,textarea{width:100%;min-height:44px;border:2px solid var(--line);background:var(--pan);border-radius:4px;padding:8px 12px;font-size:16px}
+nav input{flex:1 1 180px;width:auto}
+#cnt{color:var(--dim);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,370px),1fr));gap:16px}
+article{background:var(--pan);border:2px solid var(--line);border-radius:6px;padding:16px;display:flex;flex-direction:column;gap:10px}
+article p{margin:0}.how{font-weight:700}.dim{color:var(--dim);font-size:15px}.x b{color:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.it{display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;min-height:0;padding:0;border:0;background:none;font-size:13px;line-height:1.15;text-align:center;font-weight:700}
+.it i{display:block;background:var(--slot);border-radius:4px;padding:6px}.it canvas{display:block;width:48px;height:48px;image-rendering:pixelated}
+.it.s{width:auto;flex-direction:row;padding-right:8px;text-align:left;font-weight:400;font-size:14px;min-height:44px}.it.s canvas{width:24px;height:24px}
+.bot{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;font-size:14px;color:var(--dim)}.bot b{font:400 28px/1 'Jersey 15',Nunito;color:var(--gold)}
+.act{display:flex;gap:8px;margin-top:auto}.act button{flex:1}
+dialog{width:min(620px,calc(100% - 24px));max-height:88vh;overflow:auto;background:var(--pan);color:var(--ink);border:3px solid var(--line);border-radius:8px;padding:18px}dialog::backdrop{background:#0009}
+dialog h3{display:flex;gap:12px;align-items:center}dialog h4{margin:16px 0 6px}
+.list{display:flex;flex-wrap:wrap;gap:6px 10px}footer{padding:40px 0;color:var(--dim)}
+@media(max-width:600px){nav{position:static}}
+</style></head><body>
+<header><div class="w"><h1>Overripe synergy map</h1><p id="sub">Loading the builds.</p></div><canvas id="pile" width="620" height="118" aria-hidden="true"></canvas></header>
+<nav><div class="w"><button id="v-b" aria-pressed="true">Builds</button><button id="v-i" aria-pressed="false">Every item</button><input id="q" type="search" placeholder="Find an item, like High Wire" aria-label="Find an item or build"><button id="copy">Copy my verdicts</button><span id="cnt"></span></div></nav>
+<main class="w" id="out"></main>
+<dialog id="dlg"><div id="dl"></div><p><button id="cls">Close</button></p></dialog>
+<footer class="w">The number on a build is the test bot's score with the whole build against the same 6 jars with no items, starting from a pile four jars old. Small differences mean nothing. "Link" over 1 means the items do more together than apart. A low number can mean the bot could not play it, not that the build is bad.</footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let I={},T=[],B=[],P={},view='b',V={};try{V=JSON.parse(localStorage.getItem('synergy-verdicts')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('synergy-verdicts',JSON.stringify(V))}catch(e){}cnt()};
+const cnt=()=>{const v=Object.values(V);$('cnt').textContent=v.filter(x=>x.v==='keep').length+' kept, '+v.filter(x=>x.v==='cut').length+' cut'};
+const paint=(c,p)=>{const x=c.getContext('2d');p.forEach((r,j)=>[...r].forEach((k,i)=>{if(P[k]){x.fillStyle=P[k];x.fillRect(i,j,1,1)}}))};
+const it=(k,s)=>`<button class="it${s?' s':''}" data-k="${esc(k)}"><i><canvas width="24" height="24" data-p="${esc(k)}"></canvas></i>${esc(I[k]?I[k].n:k)}</button>`;
+const fill=e=>e.querySelectorAll('canvas[data-p]').forEach(c=>I[c.dataset.p]&&paint(c,I[c.dataset.p].p));
+const base=k=>I[k]&&I[k].fu?I[k].fu:[k.replace(/^(tsh|hvig)\d$/,'$1')];
+const card=b=>{const v=V[b.n]||{};return `<article><h3>${esc(b.n)}</h3><div class="row">${b.i.map(k=>it(k)).join('')}</div><p>${esc(b.w)}</p><p class="how">${esc(b.p)}</p><div class="dim">Add<div class="list">${b.a.map(k=>it(k,1)).join('')}</div></div><p class="x"><b>Watch out:</b> ${esc(b.x)}</p>${b.f.length?`<p class="dim">Fuses into ${b.f.map(k=>esc(I[k].n)+' ('+I[k].fu.map(f=>esc(I[f].n)).join(' + ')+')').join(', ')}.</p>`:''}<div class="bot">${b.r?`<b>×${b.r.all}</b><span>link ${b.r.link}, played with ${b.r.i.map(k=>esc(I[k].n)).join(', ')}. The jar lasted ${b.r.dr[1]} drops, not ${b.r.dr[0]}.</span>`:'<span>The bot can not play this one.</span>'}</div><div class="act"><button data-v="keep" data-n="${esc(b.n)}" aria-pressed="${v.v==='keep'}">Keep</button><button class="no" data-v="cut" data-n="${esc(b.n)}" aria-pressed="${v.v==='cut'}">Cut</button></div><textarea rows="1" data-t="${esc(b.n)}" aria-label="Note on ${esc(b.n)}" placeholder="Your idea or fix">${esc(v.t||'')}</textarea></article>`};
+const draw=()=>{const q=$('q').value.trim().toLowerCase(),o=$('out');
+if(view==='b'){let h='',g='';const L=B.filter(b=>!q||(b.n+' '+[...b.i,...b.a].map(k=>I[k].n).join(' ')).toLowerCase().includes(q));for(const b of L){if(b.g!==g){if(g)h+='</div>';h+=`<h2>${esc(g=b.g)}</h2><div class="grid">`}h+=card(b)}o.innerHTML=L.length?h+'</div>':'<h2>No build uses that yet</h2><p>Look under Every item for what it works with.</p>'}
+else{const S=['charm','Orchard','tool','upgrade','bag'],n={charm:'Charms',Orchard:'Orchard',tool:'Tools',upgrade:'Upgrades',bag:'Bag items'};o.innerHTML=S.map(t=>{const L=Object.values(I).filter(x=>x.t===t&&(!q||(x.n+' '+x.d).toLowerCase().includes(q))).sort((a,b)=>a.n<b.n?-1:1);return L.length?`<h2>${n[t]} (${L.length})</h2><div class="list">${L.map(x=>it(x.k,1)).join('')}</div>`:''}).join('')||'<h2>Nothing by that name</h2>'}
+fill(o)};
+const open=k=>{const x=I[k];if(!x)return;const H=base(k),row=(t,a)=>{a=[...new Set(a)].filter(y=>I[y]&&!H.includes(y)&&y!==k);return a.length?`<h4>${t}</h4><div class="list">${a.map(y=>it(y,1)).join('')}</div>`:''};let h=`<h3>${it(k).replace(esc(x.n)+'</button>','</button>')}<span>${esc(x.n)}</span></h3><p>${esc(x.d)}</p>`;if(x.fu)h+=row('Made from',[]) + `<h4>Made from</h4><div class="list">${x.fu.map(y=>it(y,1)).join('')}</div>`;const fz=Object.values(I).filter(y=>y.fu&&y.fu.includes(k)).map(y=>y.k);let any=0;
+for(const t of T){const g=H.some(y=>t.g.includes(y)||(t.s||[]).includes(y)),w=H.some(y=>t.t.includes(y)),n=H.some(y=>(t.x||[]).includes(y));if(!g&&!w&&!n)continue;any=1;h+=`<h4>${esc(t.n)}</h4><p class="dim">${esc(t.w)}</p>`;if(g)h+=row('Feeds',t.t);if(w)h+=row('Fed by',t.g)+(t.s?row('Kept safe by',t.s):'');if(n)h+=row('Works against',t.t)}
+if(!any)h+='<p class="dim">Helps every build the same way.</p>';h+=row('Fuses into',fz);const u=B.filter(b=>[...b.i,...b.a].some(y=>y===k||H.includes(y)));if(u.length)h+=`<h4>In these builds</h4><p>${u.map(b=>esc(b.n)).join(', ')}</p>`;$('dl').innerHTML=h;fill($('dl'));if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0};
+document.addEventListener('click',e=>{const k=e.target.closest('[data-k]'),v=e.target.closest('[data-v]');if(k)return open(k.dataset.k);if(v){const n=v.dataset.n,o=V[n]=V[n]||{};o.v=o.v===v.dataset.v?'':v.dataset.v;v.parentNode.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===o.v));save()}if(e.target===$('dlg'))$('dlg').close()});
+document.addEventListener('input',e=>{const n=e.target.dataset.t;if(n){(V[n]=V[n]||{}).t=e.target.value;save()}});
+$('cls').onclick=()=>$('dlg').close();$('q').oninput=draw;for(const x of['b','i'])$('v-'+x).onclick=()=>{view=x;for(const y of['b','i'])$('v-'+y).setAttribute('aria-pressed',y===x);draw()};
+$('copy').onclick=async()=>{const t=B.filter(b=>V[b.n]&&(V[b.n].v||V[b.n].t)).map(b=>b.n+': '+(V[b.n].v||'no verdict')+(V[b.n].t?'. '+V[b.n].t:'')).join('\n')||'No verdicts yet';let ok=1;try{await navigator.clipboard.writeText(t)}catch(e){ok=0}if(ok){$('copy').textContent='Copied';setTimeout(()=>$('copy').textContent='Copy my verdicts',1500)}else{$('dl').innerHTML='<h3>My verdicts</h3><textarea rows="12" aria-label="Verdicts to copy"></textarea>';$('dl').lastChild.value=t;$('dlg').showModal()}};
+fetch('map.json').then(r=>r.json()).then(d=>{P=d[0].pal;T=d[1].themes;B=d[2].builds;for(const x of d.slice(3))if(!I[x.k])I[x.k]=x;$('sub').textContent=B.length+' builds that link charms, Orchard items, tools and upgrades. Tap any item to see what feeds it and what it feeds. Keep or cut each build, write your fixes, then copy your verdicts back to me.';
+const c=$('pile').getContext('2d');c.fillStyle='#ffd43b';for(let x=0;x<620;x+=12)c.fillRect(x,22,7,2);const K=[...new Set(B.flatMap(b=>b.i))].filter(k=>I[k]),n=24;let i=0;for(let y=0;y<4;y++)for(let x=0;x<23;x++){const h=[4,4,3,3,4,3,2,2,3,2,2,1,2,2,3,2,3,3,4,3,3,4,4][x];if(y>=h)continue;const t=document.createElement('canvas');t.width=t.height=n;paint(t,I[K[i++%K.length]].p);c.drawImage(t,x*27+2,118-(y+1)*25)}
+cnt();draw()}).catch(e=>{$('sub').textContent='The map did not load. Reload the page to try again.'})
+}
+</script></body></html>
