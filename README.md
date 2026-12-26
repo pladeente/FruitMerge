@@ -56,6 +56,8 @@ Daily runs, profiles and friends (v1.53) use the same database: `daily/<day>/<ui
 
 Challenges (v1.225) use the same database: `chal/<id>` (one challenge, readable only by its players) and `chin/<uid>` (each player's list). Paste `database.rules.json` into the Rules tab again and publish. Until then the Inbox says challenges are not switched on yet, and everything else works as before.
 
+Live races (v1.232) use the same database: `room/<id>` (one lobby and its races, readable only by the players in it and those invited), and an invite is an entry in the same `chin/<uid>` list. Paste `database.rules.json` into the Rules tab again and publish. Until then Make a lobby says lobbies are not switched on yet, and everything else works as before. The block also covers co-op, which comes later, so it only has to be published once. A lobby is deleted when it is found a day after it was made.
+
 The inbox and online status (v1.57) add `frs` (requests you sent, so the Inbox can show them) and three fields on `pub/<uid>`: `on` (last time the game was open, refreshed every minute), `m` (Rogue, Classic, Wild or menus) and `run` (the Rogue run in progress: jar, Ripeness, depth, score and items). Publish the rules again for them. Until then the game falls back to the v1.53 fields, sent requests do not show and nobody shows as online.
 
 ## Accounts (Firebase Authentication, email and password)

@@ -1,6 +1,6 @@
 # Play together: the hub, the lobby, the race, co-op, ranks (plan of 26 Dec 2026)
 
-Asked for by the user on 26 Dec, to be planned whole so the hub is not redone later. Pictures (sideways, 844x411, drawn with the game's own `wu*` writers; the numbers in them are samples): `docs/together/`. Status: **the go was given on 26 Dec, with every screen in both upright and sideways**. Turned down: a stake for the loser.
+Asked for by the user on 26 Dec, to be planned whole so the hub is not redone later. Pictures (sideways, 844x411, drawn with the game's own `wu*` writers; the numbers in them are samples): `docs/together/`. Status: **part 1 (everything but co-op) built in v1.232, `together.js`; co-op is next. The go was given on 26 Dec, with every screen in both upright and sideways**. Turned down: a stake for the loser.
 
 ## The hub
 The Inbox button on the main menu stays, with its count. It opens one page with four tabs, on Inbox when something new waits, else on Play. Upright, the same parts stacked, tabs along the top.
