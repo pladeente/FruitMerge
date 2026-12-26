@@ -148,6 +148,7 @@ const CTR=(()=>{const N=NBK,PI=Math.PI,M=new Map(),fl=Math.floor,mn=Math.min,mx=
  const TEX={salt:u=>{const G=N.grid(200,150,100,110),D=[];for(let k=0;k<110;k++)D.push([N.hs(k,1)*200-100,N.hs(k,2)*130-90,4+N.hs(k,3)*8]);for(let j=-110;j<40;j++)for(let i=-100;i<100;i++){let b=0;for(const[x,y,r]of D){const d=1-Math.hypot(i-x,(j-y)*1.5)/(r*cl(u*2-(y+90)/130)+.01);if(d>b)b=d;}b+=(N.hs(i,j)-.5)*.16;if(b<.08)continue;N.put(G,i,j,b<.18?'#a99ec0':b<.34?'#e8e4f2':'#ffffff');}return G;},
   rust:u=>{const G=N.grid(200,250,100,110),vn=(x,y,z)=>{const a=fl(x),b=fl(y),p=x-a,q=y-b,e=v=>v*v*(3-2*v),l=(m,n,t)=>m+(n-m)*t;return l(l(N.hs(a+z,b),N.hs(a+1+z,b),e(p)),l(N.hs(a+z,b+1),N.hs(a+1+z,b+1),e(p)),e(q));};for(let j=-110;j<140;j++)for(let i=-100;i<100;i++){const n=vn(i/13+20,j/11+20,0)*.62+vn(i/5+20,j/4+20,50)*.28+N.hs(i,j)*.1,b=n-(.98-u*.52);if(b<0)continue;const m=vn(i/4+9,j/6+9,90)*.7+N.hs(i+7,j)*.3;N.put(G,i,j,b<.035?RST[1]:m>.74?RST[3]:m>.42?RST[2]:RST[1]);}return G;}};
  return{
+  kit:{N,fra,pol,cyl,pose,rows,stamp,note:NOTE,STL,GLS,SLT,GRN,YEL,RED,BLU,WOD,PAP}, /* bagfx.js draws with these too */
   on:()=>!!A,off(){A=null;S=null;},
   go(k,boss){S={k,id:'B_'+boss};A=SC[k]&&!RMO?{k,boss,t:0,ps:[],pf:[]}:null;return!!A;},
   /* fxStD asks for the crust of boss id at u (0..1): a canvas and its place, or null */
