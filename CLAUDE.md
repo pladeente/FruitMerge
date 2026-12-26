@@ -21,6 +21,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [x] 26 Dec: **the second check** (the user: "reset the icon checker"): all 577 unchecked again, and a full pixel editor for the Tab S6 Lite and pen (`tools/icons/page/edit.js`), on main. Its Reset goes back to the original sprite (`z` in `icons.json` once a drawing of the user's is in the game)
   - [ ] The user goes through them in their own time: `/iconeditor` brings in drawings and faults. The crates match the opening animation (`CRSP`, `icons.js`): change one, change the other. Seven skip tickets move (`PXA24`, `tools/icons/draw/anim.py`)
   - [ ] Then the skins' awards (3)
+- **Order proposed 26 Dec, waiting on the go:** C, then E (with a new phase 2 move for the 24 bosses that only get faster), then D, then balance. No new items or bosses until then (`docs/ripeness-8-plan.md`, "Order of work").
 - [ ] **C. Synergy list and item check (the user, 26 Dec; plan offered, waiting on the go).** The item sweep starts each run with one item, so pairs that need a plan are missed (Balloon Vine keeps High Wire's x3 on with a low pile).
   - [ ] A list made from the game's own data (charms, Orchard, tools, fusions, bosses): what each item gives, what it wants, scorer or enabler. Match the two, pick pairs with the user, then test pairs, not single items
   - [ ] A check that each item, fusion and fusion form does what its text says (Midas Touch did nothing from v1.131 to v1.203.1, with no error)

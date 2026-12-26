@@ -13,6 +13,20 @@
 - **Its makers: "data is evidence, but not a conclusion".** One card looked strong only because it turned up in winning decks. The same trap as our item sweep. [Slides](https://media.gdcvault.com/gdc2019/presentations/Giovannetti_Anthony_SlayTheSpire.pdf), [article](https://www.gamedeveloper.com/design/how-i-slay-the-spire-i-s-devs-use-data-to-balance-their-roguelike-deck-builder)
 - **Luck before a choice feels fair, luck after it does not.** [Article](https://www.gamedeveloper.com/game-platforms/the-2-types-of-randomness-and-how-to-apply-them-to-your-board-game)
 
+### Wider than Balatro (second pass, 26 Dec)
+- **Hades:** its Extreme Measures option changes the boss fights themselves: all three Furies at once, a chariot for Theseus, a third phase for Hades. Players choose which difficulty rules to switch on. Some still call the last one artificial. [Wiki](https://hades.fandom.com/wiki/Pact_of_Punishment), [thread](https://steamcommunity.com/app/1145360/discussions/0/2980782118455128257)
+- **Dead Cells:** harder levels bring more kinds of enemies and change early boss phases. Its first step up was too steep and was later flattened. [Wiki](https://deadcells.wiki.gg/wiki/Boss_Stem_Cells), [notes](https://tvtropes.org/pmwiki/pmwiki.php/YMMV/DeadCells)
+- **The Binding of Isaac:** one analysis calls it won mainly by knowing how items interact, and Spelunky mainly by execution. Overripe wants to be the first kind. [Analysis](https://a327ex.com/posts/roguelite-design-analysis)
+- **Vampire Survivors:** evolutions are hidden pairs the player finds, as our fusions are. Nothing useful found on its harder modes. [Review](https://www.nme.com/reviews/game-reviews/vampire-survivors-review-3332668)
+- **More health is the weak way to make a boss harder:** it makes the fight longer and asks nothing new. [Essay](https://onemanmmo.com/difficulty-is-a-conversation-not-a-slider/), [article](https://gameruckus.com/the-unforgivable-laziness-of-bullet-sponge-enemies/)
+- **Still missing:** the developers' own words on Hades, Dead Cells, Vampire Survivors and Monster Train. Enough to start the work, not to settle Ripeness 8.
+
+## Our own bosses: phase 2 is mostly the same rule, faster
+Read from the rule texts in `rogue.js`. Ripeness 8 starts every boss in phase 2, so this decides how it feels. Our version of more health is a higher target.
+- **Only faster or bigger (24 of 44):** Glutton, Syrup, Hourglass, Swarm, Rot, Taxman, Clock, Twins, Quarry, Pruner, Storm, Thief, Tide, Wilt, Blackout, Lid, Auditor, Vise, Leech, Reaper, Gambler, Miser, Anansi, Spawn.
+- **Something new (19):** Fog, Padlock, Mirror, Cold Snap, Masks, Grandmaster, Portrait, Kraken, Maestro, Slick, Lodestone, Bleak Night, Weaver, Negative, Sky Whale, Helix, Slime Mould, Mooleywonk, Melon Queen. The Orchard Queen takes hers from her two bosses.
+- **To do:** give the 24 a new move in phase 2 in place of the faster number, not on top of it. Same visit to each boss as its variant reactions.
+
 ## Rules to judge any Ripeness 8 idea by
 1. It gives the player something to work out, not only a bigger number.
 2. It is shown early enough to plan for.
@@ -32,3 +46,10 @@ Same seeds, several players: simple, average and great bots, then scripted build
 - **Dead seeds:** seeds no player or build can win are luck. Look at each and find out why.
 - **More than one way:** several different builds should be able to win, not one.
 - Then real runs: the bots do not invent plans, the user does.
+
+## Order of work (new items and bosses wait until step 5 is done)
+1. **Item list and check:** every item, fusion and form does what its text says. Fix what is broken. Nothing measured before this can be trusted.
+2. **Synergy map, with the user:** what each item gives and wants, scorer or enabler, the pairs worth building.
+3. **Bosses, six at a time:** a new move in phase 2 for the 24, and the variant reactions, in one visit each. The user sees the list first.
+4. **Ripeness, all 8 levels:** rules that ask for decisions, on top of the finished bosses.
+5. **Measure and tune numbers last:** the pairs, then skill against luck.
