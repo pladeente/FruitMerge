@@ -39,7 +39,7 @@
 . The Bleak Night cannot take a gold fruit's face, and turning a faceless fruit gold gives its face back.
 . Helix gains 2% more when she grabs a gold fruit.
 + hunter gage phil ghand fknox gdig
-+ gamble: Cherries make your next fruit gold, and 777 drops in 2 gold fruit.
++ gamble: Cherries make your next fruit gold, and 777 drops in 2 gold fruit. Merging gold of your own takes both out of his next spin.
 + mole.Gold_Vein: Every 3rd meal in a jar turns the nearest fruit gold.
 + mole.Strike_Gold: Every 2nd meal leaves a gold fruit behind.
 + lady.Seven_Spot: Every 7th hop turns the fruit gold.
@@ -54,6 +54,7 @@
 - helix: She gains 2% extra from each gold fruit she grabs.
 - ct.cworms: A drop that arrives mouldy loses its gold.
 - petrify: Turning a gold fruit to stone takes the gold off.
+- stone: While one is in the jar, his rocks come a drop sooner.
 ## t.ghost | Ghosts | Fruit you can get | haunt | ghost
 ~ Sinks through everything that is not its size, then turns solid.
 . It finds its own size, or stops on the floor.
@@ -87,6 +88,7 @@
 * web: Her silk never wraps one, but it adds no weight to snap a strand either.
 * spawn: The toxin and toads leave a floating Balloon alone.
 - cplum: Waiting Balloons do not count towards a Chameleon's colour.
+* wilt: A parasol: it takes his next beam. In phase 2 he fires again a drop later.
 ## t.glass | Glass | Fruit you can get | ggraft | glass
 ~ Drop a bigger fruit on it and it breaks into two, a size smaller.
 . A Glass Cherry just breaks, which counts as destroyed.
@@ -97,6 +99,7 @@
 * fry: The halves are smaller, and small merges are ×2.
 * helix: Glass breaks in her grip, so she cannot hold it.
 * soil: Bigger drops break more Glass.
+- wilt: A lens: when he fires, the fruit touching it are Parched too.
 ## t.over | Overripe | Fruit you can get | monst | ovr
 ~ Grows a size by itself if it has not merged 4 drops after landing.
 . Late Harvest grows them up to a Pear, Monstera up to a Pineapple.
@@ -108,6 +111,8 @@
 * slow: Waiting lets them grow, and each second adds Mult.
 * sky: They grow into the big sizes by themselves.
 - reaper: You have half the drops, so half the time to grow.
+- rot: It goes mouldy the moment it rests on the floor.
+- wilt: It shrinks a size where it would have grown.
 ## t.cham | Chameleons | Fruit you can get | cplum | cham
 ~ Its merge scores as if it made the biggest fruit in the jar.
 . ×1.5 when green, ×2 yellow (pile above half the jar), ×3 red (above three quarters).
@@ -141,6 +146,8 @@
 * helix: If she grabs one, it still drops a Cherry.
 - weed: The free Cherries still come, but you have none for them to match.
 - tidy: Every merge leaves one more fruit behind.
+* storm: Its merge soaks up a third of the water.
+- twins: The Cherry it drops is an Evil one.
 ## t.yolk | Double Yolks | Fruit you can get | tstem | yolk
 ~ After it merges, the new fruit pulls in one of its size and merges again.
 + tstem squash hhen mutag
@@ -149,6 +156,7 @@
 * dom
 * helix: Double-edged: she drinks twice as much from one.
 * anchor: The fruit it wants stays where you left it.
+- twins: Its second merge drops one Evil Cherry more.
 ## t.sticky | Sticky fruit | Fruit you can get | mtap | sticky
 ~ Stays exactly where it lands, but still merges.
 . It does not move when the jar is shaken, swirled or tilted.
@@ -179,6 +187,7 @@
 * dark: It finds its matches in the dark for you.
 * mirror: It forgives a flipped aim.
 * helix: Tears a fruit of its size out of her roots.
+- stone: It pulls his rocks onto itself too.
 ## t.boom | Boom fruit | Fruit you can get | boom | bomb
 ~ Goes off 1.3 seconds after landing and destroys up to 3 fruit around it.
 . It does not use up a drop, and it never merges.
@@ -207,6 +216,7 @@
 * lori.Rainbow: The ones they make score in full.
 - helix: She gains 2% extra when she grabs one.
 - prune: Even with Masquerade, the merge scores nothing if the new fruit comes from a cut family.
+- gamble: He calls it cheating: its merge makes him spin at once.
 ## t.odd | Treats, Charged, Coin, Candy and Brittle fruit | Fruit you can get | treat | treat
 ~ Ordinary fruit carrying one small bonus.
 . Treat: your pets eat it first, for 1 XP.
@@ -222,6 +232,11 @@
 * helix: Charged fruit cost her 2%, and she cannot hold one.
 * ash: A Brittle fruit that crumbles is worth 15 points.
 * battery: Charged fruit give double.
+* stone: A Charged merge splits one of his rocks into two small ones.
+* twins: They fight over a Candied fruit, so its merge drops no Evil Cherry.
+* gamble: He takes a Coin fruit's coin, then spins his next bad result again.
+- storm: A Charged merge calls a bolt onto the fruit touching it, and Candied fruit melt after 3 seconds in the water.
+- rot: Candied fruit go mouldy anywhere in the pile.
 ## t.glow | Glowing fruit | Fruit you can get | glade | glow
 ~ A merge with one always counts as part of a combo, however long it has been.
 . The Blackout: glowing fruit stay lit in the dark, with a faint light around them. It is the only fruit you can still see there.
@@ -235,6 +250,7 @@
 * clock: You can keep a combo without beating his timer.
 * jar.relay: A merge outside a combo scores half there. A Glow merge never is.
 - slick: Every fruit is Slippery there, so none of yours glow.
+* rot: Where it lands, its light cures every mouldy fruit it touches.
 ## t.heavy | Heavy and bouncy fruit | Fruit you can get | lead | hv
 ~ Heavy fruit sink and push others aside. Bouncy ones spring 4 times.
 . Heavy is 8 times the weight. It lasts until the fruit merges or the jar ends.
@@ -278,11 +294,11 @@
 ## t.mould | Mould | Trouble that can pay | mring | mould
 ~ A mouldy fruit cannot merge.
 . A fruit that arrives mouldy loses its gold.
-. Thawing cures it. So does a ladybird with Aphid Patrol.
+. Thawing cures it. So does a ladybird with Aphid Patrol, and under The Rot a Glowing fruit landing on it.
 . Pesticide stops every kind of mould, the helpful kinds too.
 + worms: Every 12th drop arrives mouldy.
 + ct.cworms: Worms for one jar, for 4 coins.
-+ rot: Fruit of size 6 or smaller go mouldy on the floor.
++ rot: Fruit of size 6 or smaller go mouldy on the floor. In phase 2 every mouldy fruit passes it on every 3 drops.
 + sour: Beehive, Golden Hour and Prospector send mouldy fruit when they work backwards.
 * fondue: Mouldy fruit merge with any fruit of their size, at ×2.
 * bcheese: Two mouldy fruit merge, at ×2.
@@ -310,6 +326,8 @@
 ~ Things a boss does to a fruit, and what gets it back.
 . Tarred (The Slick): cannot merge for 3 drops.
 . Parched (The Wilt): half the weight, cannot merge for 3 drops.
+. Struck (The Storm): cannot merge for 3 drops, or 2 when a Charged merge called the bolt.
+. Hooked (The Twins, phase 2): cannot merge until a merge touches either Evil Cherry on the stem.
 . Wrapped (The Weaver): cannot merge until the strand snaps.
 . Faceless (Bleak Night): cannot merge until a merge happens beside it or it turns gold.
 . Frostbite (Cold Snap, phase 2): shatters if hit hard by something it cannot merge with.
@@ -317,7 +335,7 @@
 . Slippery (The Slick): slides, with almost no grip.
 . Black (The Grandmaster): his, until you merge into it.
 . A counter from your bag clears paint, tar, silk, slime, roots and water out of the jar at once.
-+ slick wilt web bleak ice paint rival
++ slick wilt web bleak ice paint rival storm twins
 * lady.Aphid_Patrol: Cleans mouldy, frozen, Tarred and Parched fruit.
 * midas: Gives a faceless fruit its face back.
 * turp: Wipes off paint and tar.
