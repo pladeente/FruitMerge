@@ -12,8 +12,8 @@
 | Boss | Way out (helps you) | Feeds the boss (hurts you) |
 |---|---|---|
 | **The Glutton** | Thorny: he spits it out, that meal is wasted (even after it has pricked) | Candied or Treat: he goes for it first and eats again next drop. Double Yolk: he eats a second fruit of that size too |
-| **Mooleywonk** | Boom: it goes off, and he drops what he is dragging | Gold: he always takes it. Chameleon: in phase 2 it costs you what its Chameleon merge would have scored |
-| **The Sky Whale** | Thorny: pops a Cloud it lands on, no merge lost | Charged: its merge is lightning, and every Cloud swells a size. Balloon: a Cloud touching it floats up towards the line with it |
+| **Mooleywonk** | Boom: grabbed while he drags something, it goes off and he drops it all | Gold: he always takes it. Chameleon: in phase 2 it costs you what its Chameleon merge would have scored |
+| **The Sky Whale** | Thorny: pops a Cloud of size 3, takes a size off a bigger one, no merge lost | Charged: its merge is lightning, and every Cloud swells a size. Balloon: a Cloud touching it floats up towards the line with it |
 | **Slime Mould** | Charged: its merge inside the slime scores in full and the slime shrinks for 2 drops | Mouldy: the slime crawls to it and grows for 3 drops. Overripe: it never ripens under the slime |
 | **Anansi** | Chameleon: a merge one size too small still counts | Wildcard: he sees through it, its merge does not count |
 | **The Miser** | Boom: a blast scares the goblins off their next raid | Gold: each raid also strips the gold off one gold fruit. Charged: its charge goes into his jar, not your tools |
@@ -64,4 +64,3 @@ Boss curses come after all of these. Each batch: the list is checked in the code
 - **The Wilt:** every 4 drops his beam burns straight down through your biggest fruit: it and every fruit of size 2 or bigger above and below it shrink a size and are Parched. (Today: only the biggest, every 3 drops.)
 
 **To know when building:** Boom already breaks rocks of size 6 or smaller, Evil Cherries too, so the Twins and the Quarry get no new Boom reaction. `noMerge` (`engine.js`) takes the new "can't merge" states. Under the Quarry his rock takes the drop before any variant is rolled. His own Cherries and 777 also make gold: mark it so it does not feed him.
-**First batch, open:** with a build full of Boom fruit Mooleywonk came out easier (59.5% lost, now 48.8%, 84 jars): his way out is too strong and must change before v1.237.

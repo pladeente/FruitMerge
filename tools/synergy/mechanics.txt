@@ -1019,7 +1019,7 @@
 . A burst Cloud counts as destroyed.
 . Shatter turns a Cloud into a fruit of its size. The Quarry Jar does not break Clouds.
 . No Cloud comes on your last 2 drops.
-> Thorny | It pops the Cloud it lands on, and no merge is lost.
+> Thorny | It pops a Cloud of size 3 and takes a size off a bigger one. No merge is lost.
 < Charged | Its merge is lightning, and every Cloud swells a size.
 < Balloon | A Cloud touching it is lifted up towards the line.
 ## helix
@@ -1049,7 +1049,7 @@
 . He never takes rocks, free extra fruit, or a fruit the Passerby carries.
 . Fruit he takes do not count as destroyed, and Rewind cannot bring them back.
 . Merge it, or drop from below his catch, and it is safe.
-> Boom | It goes off in his hand, and he drops everything he is dragging.
+> Boom | If he grabs it while dragging something, it goes off and he drops it all.
 < Gold | He always takes it.
 < Chameleon | In phase 2, losing it costs what its Chameleon merge would have scored.
 ## melon

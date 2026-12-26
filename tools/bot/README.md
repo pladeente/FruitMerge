@@ -39,6 +39,10 @@ The jar's zoom runs on `performance.now()`, so a jar played twice drifted a litt
 
 The Reaper's Mark of Death (24 Dec 2026): `MARK=n,take node bosses.js play <states> <per depth> <workers> <out.json> reaper,reapmark` plays his jars with other numbers than `RPMK` (`MARK=5,0` = marks that cost nothing, the baseline). `reapmark` drops a match on the marked fruit, `reaper` ignores the mark. Each result has `mk` = `[marked, saved, taken]`. To get more jars from few builds, repeat the states in the file: each copy plays its own seed.
 
+## A changed boss, old against new (`oldnew.js`, 27 Dec)
+
+Makes builds full of chosen fruit out of saved boss jars and compares two copies of the game on them, jar by jar. Commands at the top of the file. Used for each batch of `docs/boss-variants-plan.md`.
+
 ## Item check (`check.js` and `unit.js`, 26 Dec)
 
 - `node check.js <port> <seeds> <out.json> [ids or i/n]` plays the same seeded jars with and without each item and lists the ones that change nothing. `KITS=gold,rocks,pets,boom,high,over,big,odd,throw,fast` picks jars that suit an item, `WITH=id,id` adds partners to both sides, `SEC=60` stops after a minute (run it again to go on). An item listed as "nothing changed" usually needs the right kit: try that before calling it broken.

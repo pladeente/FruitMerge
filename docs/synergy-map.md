@@ -556,7 +556,6 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Sky Whale: A blast pops Clouds.
 - The Weaver: Drop a Boom fruit beside the strand to cut it.
 - Helix: A blast near a root makes it let go, and she loses 2%.
-- Mooleywonk: Any blast makes him drop everything he is dragging.
 - The Miser: A Boom going off scares his goblins off their next raid.
 - Rocks (works against it)
 - Boom fruit (makes it)
@@ -1754,7 +1753,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Slick: Every fruit is Slippery, so no Boom fruit drops.
 - The Weaver: A blast in reach cuts the strand.
 - Helix: A blast near a root makes it let go, and she loses 2%.
-- Mooleywonk: A Boom fruit goes off in his hand, and he drops everything he is dragging.
+- Mooleywonk: A Boom he grabs while dragging something goes off in his hand, and he drops it all.
 - The Miser: A Boom going off scares his goblins off their next raid.
 - Rocks (works against it)
 - Boom fruit (makes it)
@@ -3332,7 +3331,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Weaver: A Thorny fruit that lands on her silk cuts the strand.
 - Helix: A Thorny fruit landing on a root makes it let go, and she loses 2%.
 - The Glutton: He spits out a Thorny fruit, and that meal is wasted.
-- The Sky Whale: A Thorny fruit pops the Cloud it lands on, and no merge is lost.
+- The Sky Whale: A Thorny fruit pops a fresh Cloud, or takes a size off a bigger one, and no merge is lost.
 - Thorny fruit (makes it)
 - Destroyed fruit (makes it)
 - Fruit variants (makes it)
@@ -3528,7 +3527,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gardener's Almanac: Every 6th fruit is a Boom fruit.
 - The Sky Whale: Blasts pop Clouds.
 - The Weaver: A blast in reach cuts the strand.
-- Mooleywonk: A Boom fruit goes off in his hand, and he drops everything he is dragging.
+- Mooleywonk: A Boom he grabs while dragging something goes off in his hand, and he drops it all.
 - The Miser: A Boom going off scares his goblins off their next raid.
 - Rocks (works against it)
 - Boom fruit (makes it)
@@ -3565,7 +3564,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Weaver: A Thorny fruit that lands on her silk cuts the strand.
 - Helix: A Thorny fruit landing on a root makes it let go, and she loses 2%.
 - The Glutton: He spits out a Thorny fruit, and that meal is wasted.
-- The Sky Whale: A Thorny fruit pops the Cloud it lands on, and no merge is lost.
+- The Sky Whale: A Thorny fruit pops a fresh Cloud, or takes a size off a bigger one, and no merge is lost.
 - Thorny fruit (makes it)
 - Destroyed fruit (makes it)
 - Fruit variants (makes it)
@@ -4515,7 +4514,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: He never takes rocks, free extra fruit, or a fruit the Passerby carries.
 - Rule: Fruit he takes do not count as destroyed, and Rewind cannot bring them back.
 - Rule: Merge it, or drop from below his catch, and it is safe.
-- Rule: Helps you, Boom fruit: It goes off in his hand, and he drops everything he is dragging.
+- Rule: Helps you, Boom fruit: If he grabs it while dragging something, it goes off and he drops it all.
 - Rule: Feeds the boss, Gold fruit: He always takes it.
 - Rule: Feeds the boss, Chameleon fruit: In phase 2, losing it costs what its Chameleon merge would have scored.
 - Slow Cook: Wait until he is done dragging. He takes far fewer that way.
@@ -4530,9 +4529,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - High Shot: He only decides about it when it comes back down.
 - Against Rapid Fire: Drop fast and he takes up to 1 in 2.
 - Against Hothouse: In phase 2 a stolen Apple costs you what merging two would score.
-- Gunpowder Tree: A Boom fruit goes off in his hand, and he drops everything he is dragging.
-- Fireworks: A Boom fruit goes off in his hand, and he drops everything he is dragging.
-- Cherry Bomb: Any blast makes him drop everything he is dragging.
+- Gunpowder Tree: A Boom he grabs while dragging something goes off in his hand, and he drops it all.
+- Fireworks: A Boom he grabs while dragging something goes off in his hand, and he drops it all.
 - Against Prospector: He always takes a gold fruit.
 - Against Golden Hour: He always takes a gold fruit, and your last 4 are gold.
 - Against Golden Apple Tree: He always takes a gold fruit.
@@ -5090,7 +5088,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: A burst Cloud counts as destroyed.
 - Rule: Shatter turns a Cloud into a fruit of its size. The Quarry Jar does not break Clouds.
 - Rule: No Cloud comes on your last 2 drops.
-- Rule: Helps you, Thorny fruit: It pops the Cloud it lands on, and no merge is lost.
+- Rule: Helps you, Thorny fruit: It pops a Cloud of size 3 and takes a size off a bigger one. No merge is lost.
 - Rule: Feeds the boss, Charged fruit: Its merge is lightning, and every Cloud swells a size.
 - Rule: Feeds the boss, Balloon fruit: A Cloud touching it is lifted up towards the line.
 - Cherry Bomb: A blast pops Clouds.
@@ -5108,8 +5106,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Shrapnel: One blast pops more Clouds.
 - Zen Garden: Clouds count for its ×, but never join a boulder.
 - Against Clean Plate: Every Cloud takes one of your 6 places.
-- Bramble Hedge: A Thorny fruit pops the Cloud it lands on, and no merge is lost.
-- Holly Bush: A Thorny fruit pops the Cloud it lands on, and no merge is lost.
+- Bramble Hedge: A Thorny fruit pops a fresh Cloud, or takes a size off a bigger one, and no merge is lost.
+- Holly Bush: A Thorny fruit pops a fresh Cloud, or takes a size off a bigger one, and no merge is lost.
 - Against Spark Bush: A Charged merge is lightning, and every Cloud swells a size.
 - Against Balloon Vine: A Cloud touching a Balloon is lifted up towards the line.
 - Against Dandelion Field: A Cloud touching a Balloon is lifted up towards the line.

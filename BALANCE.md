@@ -359,6 +359,7 @@ Second round (100 runs each): half of Drumroll, combos x1.5, the tune at x1: 61%
 - **Hard, from 3 or 4 to 7 (11):** Masks 8.8↑, Sky Whale 21.6, Quarry 22.7, Hourglass 24.4, Bleak Night 24.9↓, Negative 25.2, Helix 27.4, Pruner 28.1, Thief 29.8, Cold Snap 33.2, Mooleywonk 53.8↓.
 - **Final bosses, depth 8 only:** Reaper 25, Orchard Queen 40, Melon Queen 51 (measured at depth 8, 89 jars each).
 - **By depth, all regular bosses:** the targets climb, so one boss goes from about 1% lost at depth 1 to 30% or more at depth 7. Compare bosses in the same column of the table.
+- **Changed since (v1.237):** the Glutton, Anansi, the Miser, Mooleywonk, the Sky Whale and Slime Mould, see "First six bosses, old against new".
 - **A changed boss is not measured any more:** say so here, and run it again with `tools/bot/bosses.js`. The Pruner was measured as it is since v1.184.
 
 Share of boss jars LOST, in %. 78,109 jars, no script errors, none stuck. 700 seeded bot runs (tools on, the bosses of v1.195) saved every boss jar at its start, then every boss was put on the same saved jars: 252 a depth (218 at depth 7). Bold = new, italic = a new boss played another way, Depths = where the game brings a boss since v1.200 (every boss was tested at every depth). Margins (95%) for one depth: about 2 points at 2%, 4 at 10%, 6 at 50%. For the mean: 1 to 2. Counts and reasons: `tools/bot/res-2026-12-24-bosses.json`. How it runs: `tools/bot/README.md`.
@@ -486,6 +487,21 @@ Nothing in it is approved. Checked against the raw item results here: the median
 - **Ladder to test:** 3 = targets climb to x1.5 at depth 8, 4 = 30% of shop charms can not be sold, 5 = 2 fewer drops, 7 = targets climb to x2.5, the rest as now. No +1 shop cost, no lost charm slot. The bot never sells, so it can not measure level 4.
 - Test every ladder with a normal and a strong start (`hunter`, `gfin`): a normal start can not tell 5 to 8 apart.
 - Its suggested tier medians: Common 4.2, Uncommon 4.6, Rare 5.1, Fusion I 5.5, Legendary 6.0.
+
+## First six bosses, old against new (v1.237, 27 Dec)
+Same saved jars (depths 2 to 7), v1.236 against v1.237, jars lost in %. "Helps" = a build with two sources of the fruit that is the way out, "feeds" = two or more of the ones that feed him. Tool: `tools/bot/oldnew.js`. 84 jars each, the Sky Whale's helps and feeds 168. The bot does not play round any of it, so a person who knows the fruit does better in "helps" and loses less in "feeds". No script errors.
+
+| Boss | Plain, old | new | Helps, old | new | Feeds, old | new |
+|---|---|---|---|---|---|---|
+| The Glutton | 19 | 24 | 24 | 25 | 17 | 29 |
+| Mooleywonk | 58 | 60 | 60 | 61 | 42 | 46 |
+| The Sky Whale | 27 | 26 | 24 | 23 | 30 | 31 |
+| Slime Mould | 17 | 17 | 16 | 18 | 16 | 17 |
+| Anansi | 38 | 44 | 33 | 33 | 29 | 52 |
+| The Miser | 11 | 12 | 10 | 8 | 10 | 16 |
+
+- **Changed after the first pass:** any Boom blast made Mooleywonk drop everything (60 to 49 in Boom builds) and Thorny popped a Cloud of any size (24 to 21). Now he must grab the Boom while he is dragging, and Thorny only pops a Cloud of size 3, else it takes a size off. Mooleywonk's plain and feeds columns are from before that change, which can only make him harder.
+- **To watch:** Anansi against Wildcards and Mooleywonk stay the hardest of the six. The drops of 1 to 2 points (Whale, Miser) are 1 to 3 jars, within chance.
 
 ## Item sweep (15 Dec, v1.174.2 code plus the v1.175 work in progress, which changed no measured item's rule; 333 setups, 20 runs each, 6660 runs, no errors)
 

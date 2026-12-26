@@ -172,8 +172,8 @@ The user: reactions must not make a boss easier. One fruit is the way out, the o
 | Boss | Way out | Feeds him |
 |---|---|---|
 | The Glutton | Thorny: he spits it out, that meal is wasted | Candied, Treat: first pick, and he eats again next drop. Double Yolk: a second fruit of that size too |
-| Mooleywonk | Boom: any blast makes him drop all he drags, points back too | Gold: always taken. Chameleon: in phase 2 costs its Chameleon merge |
-| The Sky Whale | Thorny: pops the Cloud it lands on, no merge lost | Charged: its merge swells every Cloud. Balloon: lifts a Cloud that touches it |
+| Mooleywonk | Boom: one he grabs while he drags something goes off in his hand and he drops it all, points back too. With empty hands he takes it like any fruit | Gold: always taken. Chameleon: in phase 2 costs its Chameleon merge |
+| The Sky Whale | Thorny: pops a Cloud of size 3, takes a size off a bigger one, no merge lost | Charged: its merge swells every Cloud. Balloon: lifts a Cloud that touches it |
 | Slime Mould | Charged: its merge in the slime scores in full, the slime shrinks for 2 drops | Mouldy: the slime crawls to it and grows for 3 drops. Overripe: never grows under it |
 | Anansi | Chameleon: a merge one size too small counts | Wildcard: its merge does not count |
 | The Miser | Boom: a blast cancels his next raid | Gold: each raid strips one gold fruit. Charged: the charge goes in his jar |

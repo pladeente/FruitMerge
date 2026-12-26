@@ -1366,16 +1366,15 @@ smaple x glut: He goes for Candied fruit first and eats again on the next drop.
 treat x glut: He goes for a Treat first and eats again on the next drop.
 squash x glut: Eating a Double Yolk, he eats a second fruit of that size too.
 tstem x glut: Eating a Double Yolk, he eats a second fruit of that size too.
-gtree moo: A Boom fruit goes off in his hand, and he drops everything he is dragging.
-boom moo: A Boom fruit goes off in his hand, and he drops everything he is dragging.
-cbomb moo: Any blast makes him drop everything he is dragging.
+gtree moo: A Boom he grabs while dragging something goes off in his hand, and he drops it all.
+boom moo: A Boom he grabs while dragging something goes off in his hand, and he drops it all.
 prosp x moo: He always takes a gold fruit.
 ghour x moo: He always takes a gold fruit, and your last 4 are gold.
 gapple x moo: He always takes a gold fruit.
 cplum x moo: In phase 2 a stolen Chameleon costs what its big merge would have scored.
 krose x moo: In phase 2 a stolen Chameleon costs what its big merge would have scored.
-bhedge whale: A Thorny fruit pops the Cloud it lands on, and no merge is lost.
-holly whale: A Thorny fruit pops the Cloud it lands on, and no merge is lost.
+bhedge whale: A Thorny fruit pops a fresh Cloud, or takes a size off a bigger one, and no merge is lost.
+holly whale: A Thorny fruit pops a fresh Cloud, or takes a size off a bigger one, and no merge is lost.
 sbush x whale: A Charged merge is lightning, and every Cloud swells a size.
 bvine x whale: A Cloud touching a Balloon is lifted up towards the line.
 dfield x whale: A Cloud touching a Balloon is lifted up towards the line.
