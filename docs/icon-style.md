@@ -233,6 +233,7 @@ They were made from ovals and boxes with automatic shading, looked at only on a 
   The user passed all eight (26 Dec), in the game since v1.226.1.
 - Batch 9 (`a1.py`), the weakest of the older unmarked ones: The Storm, The Tide, The Auditor, The Vise, The Reaper, Slime Mould, The Sky Whale and The Swarm drawn from their pictures in the jar; Double Up, the Ambrosia Ticket, both sound buttons, the Options gear and the Backgrounds tab with firmer shapes. Two dark eye sockets joined by one dark cell read as glasses: leave two light cells between them.
 - **Batch 10 (26 Dec, `c1.py`):** eleven of the older unmarked ones. Bosses were checked against fresh jar pictures first: The Negative had been drawn as a horned mask and is a white lyrebird. A hand reads from its fingers: four of different lengths, each at least four cells wide, never thin bars.
+- **Batch 11 (26 Dec, `d1.py`, `d2.py`):** five bosses from their jar pictures (The Blackout has wide horns and holds the bulb, the Melon Queen a white ruff, the Orchard Queen a heavy brow and a leaf mane), four curses and four jars whose subject was a muddle, Greenhouse, Playground, Workshop. Short round horns read as a dog's ears: horns end in points.
 
 ## Icons that move (v1.227)
 
