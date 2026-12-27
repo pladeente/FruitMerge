@@ -729,7 +729,7 @@ flag x thick: White Flag already stops phase 2, so Thick Skin is not even offere
 
 # ---- Bosses and what works for or against each one (26 Dec, every line checked in engine.js) ----
 # The Blackout
-glade dark: Glowing fruit stay lit in the dark, with a faint light around them.
+glade dark: Glowing fruit stay lit in the dark, and light the fruit touching them.
 gbat dark: Comes a drop sooner here, and Ghosts find their twin without you.
 ffox dark: Comes a drop sooner here.
 lout dark: The lights are out for you anyway, so nearly every merge is ×3.
@@ -1425,3 +1425,38 @@ dfield wilt: A floating Balloon takes his next beam, though in phase 2 he fires 
 sglass x wilt: Glass turns his beam onto the fruit touching it.
 monst x wilt: Overripe fruit shrink here where they would have grown.
 ftrap x wilt: Overripe fruit shrink here where they would have grown.
+# The third six bosses and the fruit that sets them off (v1.239)
+mtap hour: Each Sticky merge makes your next drop free.
+ffox hour: Each Sticky merge makes your next drop free.
+term x hour: A Brittle fruit that crumbles costs you a drop.
+ggraft x hour: Each Glass that breaks takes 3% of the target off your score.
+kintsugi x hour: Glass breaks under anything that lands on it, and each break takes 3% of the target off your score.
+lode clock: A Magnet's merge stops his timer for 2 drops.
+sharp clock: A Magnet's merge stops his timer for 2 drops.
+hotbed clock: A combo of 3 brings a Magnet, and its merge stops his timer for 2 drops.
+lodestar clock: Make a Magnet when you need it: its merge stops his timer for 2 drops.
+sbush x clock: A Charged merge takes a second off your next 2 fruit.
+sink x clock: A Heavy fruit in the jar takes half a second off every drop.
+lead x clock: A Heavy fruit in the jar takes half a second off every drop.
+bvine tide: A floating Balloon halves his swing.
+dfield tide: A floating Balloon halves his swing.
+pufv tide: A floating Balloon halves his swing.
+glade x tide: A glowing fruit in the jar makes the line swing 5% further.
+treat x tide: He lunges for each Treat, and the line drops to its lowest.
+boom lid: Each blast keeps his hand off the line for 2 drops.
+gtree lid: Each blast keeps his hand off the line for 2 drops.
+volcano lid: Each blast keeps his hand off the line for 2 drops.
+pkeg lid: Each blast keeps his hand off the line for 2 drops.
+cbomb lid: A blast when you want one: his hand is off the line for 2 drops.
+shortf lid: Boom fruit go off as they land, so his hand leaves the line at once.
+rgard x lid: Each rock presses the line 2% lower, up to 6%.
+scoop lid: Takes out the rocks that press his line down.
+shatter lid: One rock fewer pressing his line down.
+bvine x lid: Balloons pop against his palm.
+popper lid: A Balloon that pops on his palm still grows every fruit touching it.
+rgard vise: A rock touching a wall holds it for 3 drops.
+compost vise: A rock he crushes counts as destroyed.
+ggraft x vise: Glass touching a closing wall shatters.
+mtap x vise: A Sticky fruit touching a wall keeps it shut the next time they open.
+sbush x dark: A Charged merge blows his bulb, so his next light does not come.
+cplum x dark: A Chameleon can't be seen, even with the lights on.

@@ -557,6 +557,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Weaver: Drop a Boom fruit beside the strand to cut it.
 - Helix: A blast near a root makes it let go, and she loses 2%.
 - The Miser: A Boom going off scares his goblins off their next raid.
+- The Lid: A blast when you want one: his hand is off the line for 2 drops.
 - Rocks (works against it)
 - Boom fruit (makes it)
 - Destroyed fruit (makes it)
@@ -681,6 +682,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Helix: Tears a fruit out of her roots.
 - Toolsmith: 3 charge instead of 5.
 - The Storm: A Heavy fruit sinks while the rest float.
+- Against The Clock: A Heavy fruit in the jar takes half a second off every drop.
 - Heavy and bouncy fruit (makes it)
 - The bottom of the jar (makes it)
 
@@ -693,6 +695,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Double Down: Makes sure the ×4 merge is the one you meant.
 - Low Tide: Pulls twins together on the floor.
 - Bullseye: Pulls the twin in, so the two are more likely to meet first.
+- The Clock: Make a Magnet when you need it: its merge stops his timer for 2 drops.
 - Magnets (makes it)
 - Picking your moment (makes it)
 
@@ -878,6 +881,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Gambler: Skulls put a rock in the jar. Break it.
 - The Sky Whale: Turns a Cloud into a fruit of its size, up to an Apple.
 - The Melon Queen: Turns her rock into a fruit.
+- The Lid: One rock fewer pressing his line down.
 - Rocks (uses it)
 
 **Shears** (no rarity, 4 coins, 5 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a fruit of size 2 or bigger. It shrinks one size.
@@ -1476,6 +1480,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Glutton: Every fruit he eats is Mult for the rest of the run.
 - The Sky Whale: A Cloud that bursts counts as destroyed.
 - Quarry Jar: Every rock you break is Mult for the run.
+- The Vise: A rock he crushes counts as destroyed.
 - Boom fruit (uses it): Each fruit it destroys is +0.05 Mult.
 - Destroyed fruit (uses it)
 - Growing all run (uses it)
@@ -1756,6 +1761,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Weaver: A blast in reach cuts the strand.
 - Helix: A blast near a root makes it let go, and she loses 2%.
 - The Miser: A Boom going off scares his goblins off their next raid.
+- The Lid: Each blast keeps his hand off the line for 2 drops.
 - Rocks (works against it)
 - Boom fruit (makes it)
 - Lots of merges (makes it)
@@ -1785,6 +1791,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Syrup: His Sticky merges get ×2.
 - Moon Jar: Slow falls make it easier to place a Sticky fruit.
 - Sticky Fingers: Every 3rd fruit merges at ×2.
+- The Hourglass: Each Sticky merge makes your next drop free.
 - Sticky fruit (makes it)
 - Sticky fruit (uses it): Sticky merges get ×2.
 - The walls (makes it)
@@ -2267,6 +2274,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Glasshouse Graft: Every Glass becomes one gold fruit.
 - Hallmark: Gold fruit for Hallmark, one from every Glass.
 - Sugar Glass Pear: Every Glass becomes one gold fruit.
+- Against The Hourglass: Glass breaks under anything that lands on it, and each break takes 3% of the target off your score.
 - Gold fruit (makes it)
 - Glass (uses it): The halves turn gold and join back up, which counts as a merge.
 - Fruit variants (uses it)
@@ -2532,6 +2540,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Balloon Vine: Every Balloon ends in a pop, and the fruit around it grow.
 - Dandelion Field: Every Balloon ends in a pop, and the fruit around it grow.
 - Anansi: Growth counts, so a Balloon popping against an Apple makes the Pear.
+- The Lid: A Balloon that pops on his palm still grows every fruit touching it.
 - Balloons (uses it): When it pops, every fruit touching it grows a size.
 - Fruit variants (uses it)
 
@@ -2701,6 +2710,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Seeds (uses it)
 
 **Powder Keg** (Fusion II, 15 coins. Made by fusing Cluster Bomb and Citrus Blast): Does everything Cluster Bomb and Citrus Blast do, but Boom fruit hit every fruit, not only Citrus. Also, every 4th drop is a Boom fruit. A Boom touching a fruit of its size grows it one size, then blasts 50% further and hits 2 more. Each fruit a Boom destroys scores 60 more points, not 20, and gives +0.2 Mult for the rest of the jar.
+- The Lid: Each blast keeps his hand off the line for 2 drops.
 - Boom fruit (makes it)
 - Boom fruit (uses it)
 - Destroyed fruit (uses it)
@@ -2843,6 +2853,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Seeds (uses it)
 
 **Sharpshooter** (Fusion I, 12 coins. Made by fusing Bullseye and Lodestone): Every 4th drop is a Magnet. A dropped fruit that merges before it touches anything else gets ×4 Mult. Opened by Dead Eye.
+- The Clock: A Magnet's merge stops his timer for 2 drops.
 - Magnets (makes it)
 - Picking your moment (makes it)
 - Picking your moment (uses it)
@@ -2850,6 +2861,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Short Fuse** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Boom fruit go off the moment they land. Every fruit they hit gives +0.2 Mult for the rest of the jar. Only turns up with something that makes Boom fruit.
 - Cherry Bomb: Goes off where you want it, when you want it, for +0.2 Mult a fruit.
 - Gunpowder Tree: Every 7th drop is up to +0.6 Mult.
+- The Lid: Boom fruit go off as they land, so his hand leaves the line at once.
 - Boom fruit (uses it)
 
 **Showman** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): The first time you use each tool in a jar gives +1 Mult until the jar ends.
@@ -3187,6 +3199,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Volcano** (Fusion I, 12 coins. Made by fusing Fireworks and Compost): Every 5th drop is a Boom fruit. Every fruit it blows up counts as a merge and scores 40 more points. Gains +0.1 Mult every time a fruit is destroyed (removed without merging).
 - The Glutton: It grows with every fruit he eats.
+- The Lid: Each blast keeps his hand off the line for 2 drops.
 - Boom fruit (makes it)
 - Destroyed fruit (makes it)
 - Destroyed fruit (uses it)
@@ -3290,6 +3303,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Helix: She never takes a floating Balloon.
 - Spawn: A floating Balloon is out of the toxin's reach.
 - Against The Sky Whale: A Cloud touching a Balloon is lifted up towards the line.
+- The Tide: A floating Balloon halves his swing.
+- Against The Lid: Balloons pop against his palm.
 - Balloons (makes it)
 - Pile height (makes it)
 - Fruit variants (makes it)
@@ -3364,6 +3379,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Melon Queen: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon.
 - Against Mooleywonk: In phase 2 a stolen Chameleon costs what its big merge would have scored.
 - Anansi: A Chameleon merge one size too small still counts.
+- Against The Blackout: A Chameleon can't be seen, even with the lights on.
 - Balloons (works against it): Waiting Balloons do not count towards a Chameleon's colour.
 - Chameleons (makes it)
 - Bonuses The Auditor cannot touch (makes it)
@@ -3414,6 +3430,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Party Popper: Every Balloon ends in a pop, and the fruit around it grow.
 - Against The Sky Whale: A Cloud touching a Balloon is lifted up towards the line.
 - The Wilt: A floating Balloon takes his next beam, though in phase 2 he fires again a drop later.
+- The Tide: A floating Balloon halves his swing.
 - Balloons (makes it)
 - Pile height (makes it)
 - Fruit variants (makes it)
@@ -3430,10 +3447,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Slow Cook: A Glowing merge keeps the combo however long you waited.
 - Crescendo: Combos that do not need speed.
 - Ghost Bat: Glow merges get the bat's ×1.75.
-- The Blackout: Glowing fruit stay lit in the dark, with a faint light around them.
+- The Blackout: Glowing fruit stay lit in the dark, and light the fruit touching them.
 - The Rot: A Glowing fruit cures the mouldy fruit it lands on.
 - Against The Slick: Every fruit is Slippery, so none of them glow.
 - Relay Jar: A Glow merge is always in a combo, so it is never halved.
+- Against The Tide: A glowing fruit in the jar makes the line swing 5% further.
 - Glowing fruit (makes it)
 - Combos (makes it)
 - Sabotage (uses it): Glowing fruit stay lit through Lights Out.
@@ -3478,6 +3496,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Kintsugi: Every Glass becomes one gold fruit.
 - Against The Wilt: Glass turns his beam onto the fruit touching it.
 - Helix: Glass shatters in her grip.
+- Against The Hourglass: Each Glass that breaks takes 3% of the target off your score.
+- Against The Vise: Glass touching a closing wall shatters.
 - Glass (makes it)
 - Fruit variants (makes it)
 
@@ -3540,6 +3560,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Sky Whale: Blasts pop Clouds.
 - The Weaver: A blast in reach cuts the strand.
 - The Miser: A Boom going off scares his goblins off their next raid.
+- The Lid: Each blast keeps his hand off the line for 2 drops.
 - Rocks (works against it)
 - Boom fruit (makes it)
 - Lots of merges (makes it)
@@ -3582,6 +3603,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Hot Bed** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): When a combo (merges less than 1 second apart) reaches 3 merges, your Next fruit becomes a Magnet.
 - Stopwatch: A combo of 3 gives a Magnet while you are dropping fast.
+- The Clock: A combo of 3 brings a Magnet, and its merge stops his timer for 2 drops.
 - Magnets (makes it): Your Next fruit is a Magnet when a combo reaches 3.
 - Combos (uses it)
 - Picking your moment (makes it)
@@ -3639,6 +3661,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Quarry: A Magnet pulls his rocks onto itself.
 - Against The Slick: Every fruit is Slippery, so no Magnet drops.
 - Helix: A Magnet pulls a fruit of its size out of her roots.
+- The Clock: A Magnet's merge stops his timer for 2 drops.
 - Magnets (makes it)
 - Picking your moment (makes it)
 
@@ -3649,6 +3672,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Glutton: He cannot eat a fruit that is stuck.
 - The Lodestone: Clump and Flip leave a stuck fruit alone.
 - Against Helix: She only lets go of a Sticky fruit when it turns to stone.
+- The Hourglass: Each Sticky merge makes your next drop free.
+- Against The Vise: A Sticky fruit touching a wall keeps it shut the next time they open.
 - Sticky fruit (makes it)
 - The walls (makes it)
 
@@ -3757,6 +3782,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bonuses The Auditor cannot touch (makes it)
 
 **Puffball Vine** (Fusion I, 12 coins. Made by fusing Balloon Vine and Seedpod Tree): 1 in 10 fruit is a Balloon, 1 in 10 is a Seedpod and 1 in 12 is a Puffball: it floats up like a Balloon, then pops into a Seedpod. It drops a Cherry when it merges, popped or not. Opened by Up and Away.
+- The Tide: A floating Balloon halves his swing.
 - Balloons (makes it)
 - Seedpods (makes it)
 - Double variants (makes it)
@@ -3812,6 +3838,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Spawn: Toxin and toads do nothing to rocks.
 - Blight: Two streams of rocks for one rock build.
 - Against Sour Graft: The one Orchard item that stops sending rocks.
+- Against The Lid: Each rock presses the line 2% lower, up to 6%.
+- The Vise: A rock touching a wall holds it for 3 drops.
 - Rocks (makes it)
 - Pile height (makes it)
 
@@ -3882,6 +3910,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Storm: Heavy fruit sink while the rest float.
 - Helix: She never takes a Heavy fruit, and landing on a root frees it.
 - Spawn: Heavy fruit are safe in the toxin.
+- Against The Clock: A Heavy fruit in the jar takes half a second off every drop.
 - Heavy and bouncy fruit (makes it)
 - The bottom of the jar (makes it)
 
@@ -3894,6 +3923,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Sky Whale: A Charged merge is lightning, and every Cloud swells a size.
 - Slime Mould: A Charged merge in the slime scores in full and shrinks it for 2 drops.
 - Against The Miser: The charge from a Charged merge goes into his jar, not your tools.
+- Against The Clock: A Charged merge takes a second off your next 2 fruit.
+- Against The Blackout: A Charged merge blows his bulb, so his next light does not come.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it)
 - Using tools (makes it)
 
@@ -3944,6 +3975,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Ashes: A Brittle fruit that crumbles still pays.
 - Bonfire: Fruit that crumble keep the fire going.
 - Windfall: What crumbles comes back as another fruit.
+- Against The Hourglass: A Brittle fruit that crumbles costs you a drop.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it)
 - Destroyed fruit (makes it)
 
@@ -3956,6 +3988,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pet Caterpillar: Food your pets take first, and XP for it.
 - Kennel Jar: Every Treat is worth more XP.
 - Against The Glutton: He goes for a Treat first and eats again on the next drop.
+- Against The Tide: He lunges for each Treat, and the line drops to its lowest.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it)
 - Pets (uses it)
 - Pet meals (makes it)
@@ -4035,6 +4068,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Big Scoop** (Common, 4 coins, buy as often as you like. shop 1 in 18.6 (72% of runs)): Right now: takes every rock out of the jar.
 - Rule: Not offered in the shop right after a boss.
+- The Lid: Takes out the rocks that press his line down.
 - Rocks (works against it)
 
 **Bigger Bowls** (Uncommon, 6 coins, buy once. shop 1 in 52 (36% of runs)): Your pets can eat fruit one size bigger.
@@ -4667,7 +4701,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Helps you, Glowing fruit: It stays lit, and lights the fruit touching it.
 - Rule: Feeds the boss, Charged fruit: Its merge blows the bulb: his next light does not come.
 - Rule: Feeds the boss, Chameleon fruit: You can't see it, even with the lights on.
-- Firefly Glade: Glowing fruit stay lit in the dark, with a faint light around them.
+- Firefly Glade: Glowing fruit stay lit in the dark, and light the fruit touching them.
 - Ghost Bat: Comes a drop sooner here, and Ghosts find their twin without you.
 - Flying Fox: Comes a drop sooner here.
 - Lights Out: The lights are out for you anyway, so nearly every merge is ×3.
@@ -4681,6 +4715,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rewind: Take back a drop that landed on nothing.
 - Against Ripen: You have to tap a fruit you cannot see.
 - Against Shears: You have to tap a fruit you cannot see.
+- Against Spark Bush: A Charged merge blows his bulb, so his next light does not come.
+- Against Chameleon Plum: A Chameleon can't be seen, even with the lights on.
 - Torch: Used in this boss's jar, it stuns the boss for 5 drops.
 - Rocks (works against it): You cannot see where the rocks are.
 - Ghosts (uses it): A Ghost finds its twin without you seeing it. The Ghost Bat comes a drop sooner here too.
@@ -4694,6 +4730,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **The Clock** (Depth 2 and later): Your fruit drops by itself after 3 seconds. Phase 2: It drops after 2 seconds. Every 3 drops the big hand strikes: fruit under it can't merge for 2 drops.
 - Rule: The timer stops while you aim a tool.
+- Rule: The timer is never shorter than 0.8 seconds.
 - Rule: In phase 2 the big hand moves on an hour each drop, back and forth over the lower half of the jar. Every 3rd drop it strikes: fruit under it can't merge for 2 drops.
 - Rule: Helps you, Magnet fruit: Its merge stops his works: no timer for 2 drops.
 - Rule: Feeds the boss, Charged fruit: Its merge winds him up: your next 2 fruit get 1 second less.
@@ -4705,6 +4742,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Anchor: His timer stops while you pick a fruit to tap.
 - Stopwatch: A Lap rewards the speed he forces on you.
 - Against Ripening: Fruit get fewer seconds, though it counts drops, so only planning suffers.
+- Lodestone: A Magnet's merge stops his timer for 2 drops.
+- Sharpshooter: A Magnet's merge stops his timer for 2 drops.
+- Hot Bed: A combo of 3 brings a Magnet, and its merge stops his timer for 2 drops.
+- Lodestar: Make a Magnet when you need it: its merge stops his timer for 2 drops.
+- Against Spark Bush: A Charged merge takes a second off your next 2 fruit.
+- Against Sinkhole: A Heavy fruit in the jar takes half a second off every drop.
+- Against Lead Weight: A Heavy fruit in the jar takes half a second off every drop.
 - Earplugs: Used in this boss's jar, it stuns the boss for 5 drops.
 - Magnets (uses it): Its merge stops his works: no timer for 2 drops.
 - Treats, Charged, Coin, Candy and Brittle fruit (works against it): A Charged merge winds him up: your next 2 fruit get 1 second less.
@@ -4844,6 +4888,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Early Bird: Your first 6 drops are a third of the jar.
 - Golden Hour: The last 4 of only 18 drops are gold.
 - Against Snowball: Finishing with 5 drops left is harder.
+- Maple Tap: Each Sticky merge makes your next drop free.
+- Flying Fox: Each Sticky merge makes your next drop free.
+- Against Termite Mound: A Brittle fruit that crumbles costs you a drop.
+- Against Glasshouse Graft: Each Glass that breaks takes 3% of the target off your score.
+- Against Kintsugi: Glass breaks under anything that lands on it, and each break takes 3% of the target off your score.
 - Glass (works against it): When it breaks, he takes 3% of the target off your score.
 - Sticky fruit (uses it): Its merge gums up his neck: your next drop is free.
 - Treats, Charged, Coin, Candy and Brittle fruit (works against it): A Brittle fruit that crumbles is sand for him, and costs you a drop.
@@ -4894,6 +4943,17 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Hanging Gardens: Its 15% higher line cancels his 14%.
 - Against Limbo: 25% and 14% lower leaves you half a jar.
 - Against Hoarder: Less room for a big pile.
+- Fireworks: Each blast keeps his hand off the line for 2 drops.
+- Gunpowder Tree: Each blast keeps his hand off the line for 2 drops.
+- Volcano: Each blast keeps his hand off the line for 2 drops.
+- Powder Keg: Each blast keeps his hand off the line for 2 drops.
+- Cherry Bomb: A blast when you want one: his hand is off the line for 2 drops.
+- Short Fuse: Boom fruit go off as they land, so his hand leaves the line at once.
+- Against Rock Garden: Each rock presses the line 2% lower, up to 6%.
+- Big Scoop: Takes out the rocks that press his line down.
+- Shatter: One rock fewer pressing his line down.
+- Against Balloon Vine: Balloons pop against his palm.
+- Party Popper: A Balloon that pops on his palm still grows every fruit touching it.
 - Rocks (works against it): Each rock presses the line 2% lower, up to 6%.
 - Balloons (works against it): It pops against his palm at once.
 - Boom fruit (uses it): A blast makes him pull his hand away: the line is back up for 2 drops.
@@ -5344,6 +5404,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - High Wire: The gold line comes down with the line, twice a cycle.
 - Brinkmanship: When the line drops, more merges happen over it.
 - Against Glass Blade: The moment the line drops under your pile, it shatters.
+- Balloon Vine: A floating Balloon halves his swing.
+- Dandelion Field: A floating Balloon halves his swing.
+- Puffball Vine: A floating Balloon halves his swing.
+- Against Firefly Glade: A glowing fruit in the jar makes the line swing 5% further.
+- Against Treat Tree: He lunges for each Treat, and the line drops to its lowest.
 - Bath Plug: Used in this boss's jar, it stuns the boss for 5 drops.
 - Balloons (uses it): A buoy: while it floats the line swings half as far, or a quarter less in phase 2.
 - Treats, Charged, Coin, Candy and Brittle fruit (works against it): He lunges for a Treat, and the line drops to its lowest at once.
@@ -5401,6 +5466,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Brushtail Possum: It merges a pair of size 5 or bigger, which opens the walls.
 - Against Bite Size: Small drops take longer to reach an Apple.
 - Against Crop Rotation: Small drops take longer to reach an Apple.
+- Rock Garden: A rock touching a wall holds it for 3 drops.
+- Compost: A rock he crushes counts as destroyed.
+- Against Glasshouse Graft: Glass touching a closing wall shatters.
+- Against Maple Tap: A Sticky fruit touching a wall keeps it shut the next time they open.
 - Rust: Used in this boss's jar, it stuns the boss for 5 drops.
 - Rocks (uses it): A rock touching a wall jams it for 3 drops, then it is crushed.
 - Glass (works against it): It shatters when a closing wall touches it.
@@ -5408,6 +5477,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Wildcards (uses it): One Wildcard and an Orange make an Apple, which opens the walls.
 - Small fruit (works against it): Only a size 6 or bigger opens his walls.
 - Big fruit (uses it): Making a size 6 or bigger opens the walls.
+- Destroyed fruit (makes it): A rock he crushes counts as destroyed.
 - The walls (makes it): The walls come to your fruit.
 
 **The Weaver** (Depth 1 to 4): After 4 drops with no silk in the jar, she spins a strand across it. Fruit that land on it are Wrapped: they can't merge until it snaps. It snaps when the sizes it holds add up to 10, or after 6 drops. Phase 2: She spins 2 strands at a time, and every drop she reels them up 4% of the jar.
@@ -6865,6 +6935,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, The Sky Whale: Every Cloud that bursts counts as destroyed.
 - Makes it, Helix: What she swallows in phase 2 counts as destroyed.
 - Makes it, Quarry Jar: Rocks broken by a merge count as destroyed.
+- Makes it, The Vise: A rock he crushes counts as destroyed.
 - Makes it, Spiky Ball: Each meal pops a second fruit.
 - Makes it, Pincushion: It pops every small fruit it rolls over.
 - Makes it, Top Dog: Throws the smallest fruit out after every carry.
