@@ -14,14 +14,9 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
-- [ ] **0i. The release check (the user's go, 27 Dec): one command, `tools/check`, run before every release.** It must print a few lines only (ok, or what broke), so it costs next to no tokens
-  - [x] 27 Dec: `node --expose-internals tools/check/names.js` (2 s): a name declared twice, a const written to, a name declared nowhere, dead code
-  - [ ] The play check: loads the game, plays heavy builds and every boss, upright and sideways, fails on any error
-  - [ ] The cost check: processor time a frame at rest and after a drop against saved numbers (thread clock, `ARCH.md` "A framed piece whose size slides"), and pictures built or `toDataURL` calls while nothing changes
-- [ ] **0j. Code sweep, after 0i (the user, 27 Dec: suggested, waiting on the go).** Measured, never a rewrite: what is drawn or built again every frame though nothing changed, over all scenes, bosses and items, worst first. Dead code found so far: 17 functions and names, 3.6 KB (`names.js` lists them), 5 undeclared writes
-- [x] 27 Dec, v1.252: **Challenges end at the depth 4 boss (the user)**, those sent from this update on (`ARCH.md` "The daily ends"). An Endless race still goes on
-- [x] 27 Dec, v1.253: **Frame rate dips the moment a fruit is dropped (the user):** the drops bar drew its pixel frame again on every frame of its slide (upright only), now once (`ARCH.md` "A framed piece whose size slides"). To judge on the user's phone
-- [ ] **0h. The drops bar never turns orange (8 drops left) or red (5), found 27 Dec:** the code sets the colours, but its pixel frame keeps the first one, so it stays teal upright. To ask the user: fix it, or is teal fine
+- [x] 27 Dec, v1.254: **0i. The release check** (`node tools/check/run.js`, `ARCH.md` "The release check"): names, a play of every boss and item both ways and about 500 pages, and the cost against the last release
+- [x] 27 Dec, v1.254: **0h. The drops bar** turns orange at 8 drops left and red at 5 again (upright)
+- [ ] **0j. Code sweep, after 0i (the user, 27 Dec: suggested, waiting on the go).** Measured, never a rewrite: what is drawn or built again every frame though nothing changed, over all scenes, bosses and items, worst first. Start with `node tools/check/cost.js all=1 v=1`: it lists what is built at rest. Seen on 27 Dec, pictures put again every frame or oftener: `fxBlobI` (The Fog, The Thief, The Masks, The Orchard Queen's pair), `kraken.js` render, `boss-slime.js` render, `boss-bleak.js` bg0. Dead code found so far: 17 functions and names, 3.6 KB (`names.js` lists them), 5 undeclared writes
 - [ ] **0f. Layout bug, found 27 Dec, older than v1.247:** turn the phone sideways and back upright on the run map, and the map comes back small and the tool buttons squashed
 - [ ] **0b. New curses, one update (the user, 27 Dec: ahead of the order below).** List first (name, what it does, how it looks), build on the go
   - [ ] **The 8 boss curses** (`CUR`, `rogue.js`) become little curse minions. Go through them with the user. Each new curse should be something a build can use, as Blight feeds rock builds, never only a penalty (from the 26 Dec handover)
@@ -64,8 +59,9 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/focused-ramanujan-1cn5gg` (v1.253, on main, plus `tools/check/names.js`). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/focused-ramanujan-1cn5gg` (v1.254, main has v1.253). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
+- **v1.253, to judge on the user's phone:** no more frame dip as a fruit is dropped.
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **The user's call:** 12 regular bosses have no counter (Mirror, Hourglass, Rot, Gambler, Twins, Quarry, Wilt, Masks, Grandmaster, Lid, Sky Whale, Mooleywonk).
 - **Offered, not asked for** (v1.186.4): on the Clockwork Jar, Free Sample does nothing and Photo Finish still says drops.
@@ -99,7 +95,7 @@ Scripts, in load order (one global scope): `icons.js`, `icons24.js`, `rogue.js` 
 ## Run and test
 
 - Serve with a tiny Node static server (`fs.readFile`, `Connection: close`, `Cache-Control: no-store`) as a background task: `python3 -m http.server` stalls under Chromium here. Load with `waitUntil:'domcontentloaded'`, retry up to 4 times, contexts with `serviceWorkers:'block'`.
-- No test suite: drive the page with Playwright, fail on any `pageerror`. Step the engine by hand: `G.g.up(x)` drops, `G.g.update(.016)` one frame, `G.g.peek()` hidden state, `G.g.snap()`/`load()` the pile. A drop is ignored while `cool>0` (0.4 s at jar start, 0.55 s after a drop). Top-level `const`s (`G`, `RUN`, `RG`, `PF`) are reachable from `page.evaluate`.
+- The release check (`tools/check`) plays the whole game: use its parts while working (`play.js boss=fog only=jars`, `cost.js boss=fog`). For anything else drive the page with Playwright, fail on any `pageerror`. Step the engine by hand: `G.g.up(x)` drops, `G.g.update(.016)` one frame, `G.g.peek()` hidden state, `G.g.snap()`/`load()` the pile. A drop is ignored while `cool>0` (0.4 s at jar start, 0.55 s after a drop). Top-level `const`s (`G`, `RUN`, `RG`, `PF`) are reachable from `page.evaluate`.
 - Boss jar test: `const R=RG.new('classic',1);R.dev=1;rgStart(R);RUN.depth=5;RUN.jar=2;RUN.bs[4]=boss;RUN.bs[5]=boss;RUN.sc={};rgGo();`
 - `?dev` opens the dev panel (any depth, jar, boss, items, crates, coins; marks the run `R.dev`). `?perf` shows fps and the costliest scenes. Slow only on a phone: test the graphics path (`ARCH.md` "The phone's graphics path").
 - Tests that need locked content: `for(const k in LOCK)PF.d.unlocked[k]=1`.
@@ -107,7 +103,7 @@ Scripts, in load order (one global scope): `icons.js`, `icons24.js`, `rogue.js` 
 
 ## Every release
 
-A `LOG` entry in `app.js` (player-facing, newest first; name new items but never say what they do, they are surprises: the user, 8 Dec) and a version bump, a `sw.js` `CACHE` bump (and `CORE` if a file is added or renamed), `BOSSES.md`/`DESIGN.md`/the topic file current, the game test, `node --expose-internals tools/check/names.js` (no FAULT), push to the dev branch, merge to main only when the user says so.
+A `LOG` entry in `app.js` (player-facing, newest first; name new items but never say what they do, they are surprises: the user, 8 Dec) and a version bump, a `sw.js` `CACHE` bump (and `CORE` if a file is added or renamed), `BOSSES.md`/`DESIGN.md`/the topic file current, the game test, `node tools/check/run.js` (about 4 min, in the background, before the merge: it compares with main; no FAULT), push to the dev branch, merge to main only when the user says so.
 
 ## Code conventions (full list in `ARCH.md`)
 

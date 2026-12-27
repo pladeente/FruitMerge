@@ -90,7 +90,7 @@ function syG(m,d,now,paid){const g=new Set();for(const s of m.sps||[])if(s)g.add
 function syHit(S,now,p,mg){for(const id in syL.t){if(!syW(id,now))continue;const u=syL.t[id],q=syU(S,id);if(!u.h){u.h=1;q[1]++;}q[2]+=mg;q[3]+=p;}}
 function syDo(R,k,a,d){if(!syOk(R))return;try{const S=syR(R),now=G.g.now;
  if(k==='t'){if(!SYT[a]&&TL[a]){syU(S,a)[0]++;syL.t[a]={t:now,d:syL.d,h:0};}}else if(k==='s')syU(S,'sling')[0]++;else if(k==='k'){const q=syU(S,a);q[0]++;if(d)q[1]++;}else if(k==='o')syHit(S,now,syQ(R,a.p),0);
- else if(k==='m'){const m=a,r=d.r,p=syQ(R,d.p),paid=new Set(r.hit.filter(id=>CH[id]||TL[id])),g=syG(m,d,now,paid);S.n++;S.p+=p;for(const id of new Set([...R.ch,...R.or,...R.tl].map(c=>c.id))){const h=S.h[id]||(S.h[id]=[0,0,0,0]);h[0]++;if(paid.has(id))h[1]++;}
+ else if(k==='m'){const m=a,r=d.r||{hit:[],ct:[],m:1,chips:0},p=syQ(R,d.p),paid=new Set(r.hit.filter(id=>CH[id]||TL[id])),g=syG(m,d,now,paid);S.n++;S.p+=p;for(const id of new Set([...R.ch,...R.or,...R.tl].map(c=>c.id))){const h=S.h[id]||(S.h[id]=[0,0,0,0]);h[0]++;if(paid.has(id))h[1]++;}
   let X=1;for(const[,t,v]of r.ct)if(t==='x')X*=v;const A=Math.max(1,r.m/X);for(const[i,t,v]of r.ct){const c=R.ch[i],h=c&&S.h[c.id];if(h)h[2]+=Math.round(100*Math.log2(t==='x'?v:t==='a'?A/Math.max(1,A-v):r.chips/Math.max(1,r.chips-v)));}
   const P=[...paid].sort();for(let i=0;i<P.length;i++)for(let j=i+1;j<P.length;j++)syC(S.a,P[i]+'+'+P[j]);for(const t of g){const q=S.g[t]||(S.g[t]=[0,0]);q[0]++;q[1]+=p;for(const id of P)syC(S.t,t+'~'+id);}
   syHit(S,now,p,1);if(m.st||m.trick||m.sky){const q=syU(S,'sling');if(m.tid&&!syL.s.has(m.tid)){syL.s.add(m.tid);q[1]++;}q[2]++;q[3]+=p;}if(m.kn){const t=R.tl.find(t=>t.id==='knife'||t.id==='hibachi');if(t){const q=syU(S,t.id);q[2]++;q[3]+=p;}}
