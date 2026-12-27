@@ -3757,6 +3757,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Fruit variants (makes it)
 
 **Old Henhouse** (Fusion I, 12 coins. Made by fusing Late Harvest and Twin Stem): 1 in 8 fruit is Overripe, 1 in 12 is a Double Yolk and 1 in 12 is a Rotten Egg: it grows by itself like an Overripe fruit, then turns into a Double Yolk. After a Double Yolk merge, the new fruit keeps pulling in fruit of its size and merging, until none are left. Opened by Bad Eggs.
+- Against The Reaper: He marks an Overripe fruit that has grown by itself.
 - Overripe (makes it)
 - Double Yolks (makes it)
 - Double variants (makes it)
@@ -4654,6 +4655,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Spawn** (Final boss): Every 2nd drop, fruit touching his toxin drop a size. So do fruit his toads jump on. Each one fills his bar. At 100%, or with 25 toads in the jar, the run ends. Phase 2: The toxin rises by half and his eggs turn into toads a drop sooner. Every 3 drops he spits on your biggest fruit outside the toxin. Every 2nd drop it loses a size and fills his bar by 5%, 3 times at most, until you merge it.
 - Rule: A merge touching toads stuns them.
+- Rule: Each fruit his toxin shrinks fills his bar by 2%, each fruit a toad jumps on by 4%.
 - Rule: He cannot shrink rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost or a floating Balloon.
 - Rule: A fruit the toxin finishes off does not count as destroyed.
 - Rule: Safety Net and Phoenix do not stop him.
@@ -5254,6 +5256,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Haunted Glasshouse: Each Glass that breaks costs you a drop.
 - Against Monstera: He marks an Overripe fruit that has grown by itself.
 - Against Late Harvest: He marks an Overripe fruit that has grown by itself.
+- Against Old Henhouse: He marks an Overripe fruit that has grown by itself.
 - Ghosts (uses it): He never marks a Ghost.
 - Overripe (works against it): You have half the drops, so half the time to grow.
 - Mould (uses it): He never marks one.

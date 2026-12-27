@@ -1181,6 +1181,7 @@
 . At Ripeness 8 every other final boss brings a second one as well.
 ## spawn
 . A merge touching toads stuns them.
+. Each fruit his toxin shrinks fills his bar by 2%, each fruit a toad jumps on by 4%.
 . He cannot shrink rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost or a floating Balloon.
 . A fruit the toxin finishes off does not count as destroyed.
 : Safety Net and Phoenix do not stop him.

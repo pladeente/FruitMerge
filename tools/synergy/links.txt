@@ -1482,5 +1482,6 @@ ggraft x reaper: Each Glass that breaks costs you a drop.
 hglass x reaper: Each Glass that breaks costs you a drop.
 monst x reaper: He marks an Overripe fruit that has grown by itself.
 lateh x reaper: He marks an Overripe fruit that has grown by itself.
+hhen x reaper: He marks an Overripe fruit that has grown by itself.
 glade x spawn: A glowing fruit in the jar makes one more toad strike each drop.
 smaple x spawn: The toxin takes 2 sizes at once from a Candied fruit.
