@@ -520,6 +520,24 @@ As the first six: same saved jars (depths 2 to 7), v1.237 against v1.238, jars l
 - **To watch:** the Rot rose most, but stands level with the Twins and below the Quarry (35). The bot does not keep fruit off the mould, a person can.
 - **Frame cost, old and new, same jar, Ripeness 8, median ms headless:** Twins 3.3 and 3.8, Rot 3.1 and 3.7, Quarry 1.7 and 1.8, Storm 1.0 and 1.1, Gambler 1.8 and 1.7, Wilt 1.3 and 1.4.
 
+## Third six bosses, old against new (v1.239, 27 Dec)
+The same way: v1.238 against v1.239, 84 jars each (depths 2 to 7), jars lost in %. Items for the builds: Hourglass helps `mtap`, feeds `term,ggraft`. Clock `lode`, `sbush,sink`. Tide `bvine,dfield`, `glade,treat`. Lid `volcano`, `rgard,bvine`. Vise `rgard`, `ggraft,mtap`. Blackout `glade`, `sbush,cplum`. No script errors.
+
+| Boss | Plain, old | new | Helps, old | new | Feeds, old | new |
+|---|---|---|---|---|---|---|
+| The Hourglass | 30 | 27 | 25 | 25 | 36 | 36 |
+| The Clock | 8 | 11 | 13 | 14 | 15 | 11 |
+| The Tide | 13 | 12 | 14 | 12 | 13 | 14 |
+| The Lid | 18 | 17 | 2 | 5 | 18 | 26 |
+| The Vise | 10 | 13 | 15 | 15 | 13 | 14 |
+| The Blackout | 11 | 8 | 12 | 12 | 6 | 4 |
+
+- **Every difference but one is chance** (at most 7 jars against 3). The Lid with rocks and Balloons is harder (8 jars only the new one lost, 1 only the old).
+- **Changed after the first pass:** the Hourglass came out easier (30 to 25, 25 to 20, 36 to 30): the two halves of an undone fruit scored again. They now score nothing on their next merge. The Blackout's swap could put a fruit beside its own match: it no longer can.
+- **What the bot can not tell us:** it sees every fruit in the dark, drops every 1.7 s so The Clock's timer (2 s and up) never catches it, and reads neither the big hand nor the hand on the Lid. For a person these three moves cost more than the table shows. To judge by playing.
+- **To look at with the user:** a rock jams a Vise wall for 3 drops, which is a lot for a rock build that drops many.
+- **Frame cost, old and new, phase 2 at Ripeness 8, median ms headless:** Hourglass 3.6 and 3.6, Clock 0.9 and 0.9, Tide 0.9 and 0.8, Lid 1.0 and 0.8, Vise 1.1 and 0.9, Blackout 2.1 and 1.8.
+
 ## Item sweep (15 Dec, v1.174.2 code plus the v1.175 work in progress, which changed no measured item's rule; 333 setups, 20 runs each, 6660 runs, no errors)
 
 Each setup starts a whole run holding one item (no pets bought, so a pet start is the only pet). Score = depth reached (8 = final boss, a jar is a third), wins = runs that beat the final boss. Baseline (no item): **4.57** (±0.41), 0 wins of 20. Noise: ±0.3 to 0.5 at 20 runs, so gaps under about 0.6 are not real. The baseline beats most single Commons because a weak start item takes a slot the bot would fill with a better shop pick: compare items with each other, not with the baseline.

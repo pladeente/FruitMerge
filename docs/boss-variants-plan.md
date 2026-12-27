@@ -1,4 +1,4 @@
-# Fruit variants against bosses (two batches built 27 Dec, v1.237 and v1.238)
+# Fruit variants against bosses (three batches built 27 Dec, v1.237 to v1.239)
 
 **The ask (the user, 26 Dec):** variants should affect bosses the way they do Helix when she grabs one. Attention to detail.
 
@@ -70,7 +70,7 @@ Boss curses come after all of these. Each batch: the list is checked in the code
 - **Older faults found and fixed:** a dark line across the Rot's face each time it breathed (a missing row), the Quarry's cliff cut off sideways.
 - **Rules changed while filming:** a Glowing fruit bounced off before its light counted, so it now works for its first 75 frames in the pile; a merge next to a rock counts if the new fruit bumps it within 0.7 s.
 
-## Batch 3 (the user's go 27 Dec, as listed)
+## Batch 3 (built 27 Dec, v1.239)
 **The user, 27 Dec:** a pop-up on the screen whenever a boss gains or loses a % (score taken, line, swing). They draft how it looks from a screenshot of The Hourglass turning a Brittle into sand. Difficulty and any imbalance between the variants are looked at together later.
 
 Bug scan first, six faults fixed (v1.239): the Hourglass gave a drop back when phase 2 began with none left; on the Clockwork Jar at Ripeness 8 his 2 drops were never taken; The Clock was slower (3 s) than the Clockwork Jar's own 2 s; the Tide's line jumped 52 px in one frame at phase 2; the Lid's rubble hung in mid-air as the jar rose; the Blackout's dim stopped short of the rim held sideways.
