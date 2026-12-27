@@ -1,44 +1,53 @@
-# New boss curses: the list (28 Dec, waiting on the user's go, nothing built)
+# New boss curses (v1.257, 28 Dec: built on the branch, waiting on keep, change or drop)
 
-From the user's 16 names (`notes-2026-12-27.md`). Numbers are first guesses, to be measured old against new before a release. Today's 5 drop curses cost the run bot 3 to 12% of its jar score (`RULES.md`, "Boss curses"), so new ones aim for the same.
+The user's 16 names (`notes-2026-12-27.md`) and 5 extra. All drawn, animated and playing. Every boss still brings two curses: one on your drops from the start (left twig), one on your Orchard from phase 2 (right twig). To try one: `?dev`, Curses, then start a boss jar.
 
-**The open question, suggested answer: both.** Bugs work in the jar (left twig, from the start). Soil and water trouble works on the Orchard (right twig, from phase 2). Every boss still brings one of each, so nothing extra is on the screen.
+"Cost" is what the curse took off a plain bot's score on 24 seeded boss jars (20 for the Orchard ones), give or take 3 or 4 points. The old ones on the same jars: Blight -12%, Worms -10%, Overgrowth -9%, Frost 0%, Pest and Sour Graft -8%.
 
-**On the screen:** each sits on the twig like the 8 there are now. Only one thing ever leaves the twig, 8 cells at most, behind the fruit, back within 2 seconds. Nothing floats about all the time.
+## On your drops (13)
 
-## In the jar (left twig)
-
-| Curse | Rule | On the twig, and what it does | Who can use it |
+| Curse | Rule | Cost | How to beat it, or use it |
 |---|---|---|---|
-| **Ants** * | Every 8 drops they carry off the smallest fruit on the floor. It counts as destroyed. | An ant with a crumb. Three ants run along the floor and leave with the fruit. | Compost, Ashes, Bonfire, Demolition: a free destroyed fruit |
-| **Fruit Fly** * (Queensland) | Every 6th fruit is stung: if it has not merged 5 drops after landing, it goes mouldy. | A tan fly with banded wings that cleans its hands. It flies to the held fruit, stings and goes home. | Fondue: mouldy fruit merge again, for ×2 Mult |
-| **Mealybugs** * | Every 6th fruit is covered in fluff and can not merge until 3 more drops have gone in. | A white woolly bug with a waxy fringe. It puffs fluff at the held fruit. | Monstera, Late Harvest and Fertile Ground: fruit that sits gets bigger |
-| **Aphids** * | Every 5th fruit is one size smaller. A Cherry stays a Cherry. | A fat green aphid with a straw. It sips and the held fruit shrinks. | Feeding Frenzy, Pet Caterpillar, Smoothie: they want small fruit |
-| **Codling Moth** | Every 10 drops it lays an egg in your biggest fruit. The next merge of that fruit makes one of the same size, not a size up. | A grey moth with copper wing tips. A grub looks out of the fruit. | A build with its seeds in one size: it scores that size twice |
-| **Snail** | Every 6 drops it climbs onto your highest fruit, which weighs three times as much until it merges. | A snail that hides in its shell when a fruit comes near. | Players who want the pile pressed down. It hurts Balloon Vine |
-| **Spider Mites** | Every 7th fruit is webbed and stays where it lands (Sticky). | A red mite on a thread. | Sweet Tooth, Flying Fox: Sticky merges pay more |
+| Aphids | Every 5th fruit comes Sticky and one size smaller | -12% | Sweet Tooth and Flying Fox pay for Sticky merges |
+| Ants | Every 6 drops they carry off one fruit of the smallest pair in your jar | -6% | Merge your pairs before the 6th drop, or leave a pair of Cherries as bait. Compost, Ashes, Bonfire and Windfall gain from it |
+| Spider Mites | Every 4th fruit comes Brittle | -1% | Drop it on its match at once. Compost, Ashes and Demolition gain when it crumbles |
+| Slugs and Snails | Every 3rd fruit comes Slippery | 0% | It rolls to the low spots, so leave the match there |
+| Mealybugs | Every 5th drop is wrapped in wool, no merging until 3 more drops | -4% | Put it where you will need it later |
+| Scale | Every 8th drop has a hard shell, cracked by a merge next to it | -13% | Drop it beside a pair that is about to merge |
+| Citrus Leafminers | Every Lemon and Orange is Glass | 0% | Keep big fruit off it. Kintsugi turns every one to gold |
+| Earwigs | Every 7th fruit comes Thorny | -4% | Aim it at junk. Briar Patch makes it a weapon |
+| Queensland Fruit Fly | Every 6th drop is stung, mouldy after 5 drops if not merged | -4% | Merge it in time. Fondue and Blue Cheese want the mould. Pesticide stops it |
+| Codling Moth | Every 6 drops a grub gets into your biggest fruit: its next merge comes out one size smaller | -4% | Spend the grub on a cheap merge first |
+| Goblin Swap (extra) | Every 6 drops a goblin swaps the fruit in your hand with one from your jar | 0% | Count to 6 and plan two spots |
+| Cuckoo (extra) | Every 7th drop is an egg that hatches into a random size, 1 to 6 | -1% | Drop it where any size does |
+| Gall Wasp (extra) | Every 6th drop has a lump: when it merges, a small rock falls out | -3% | Gargoyle, Zen Garden, Geode and Pebble Polish want the rocks |
 
-## On the Orchard (right twig, phase 2)
+## On your Orchard (8)
 
-| Curse | Rule | On the twig, and what it does | Who can use it |
+| Curse | Rule | Cost | How to beat it, or use it |
 |---|---|---|---|
-| **Root Rot** * | Your leftmost Orchard item switches off, and one more every 5 drops. | A pale root with black toes. One toe drops off with each item lost. | Anyone who ends phase 2 fast, or has the best item last |
-| **Underwatered** * | Your Orchard sleeps. A combo of 3 or more wakes it for 4 drops. | A cracked pot with a limp leaf. It stands up while the Orchard is awake. | Combo builds, like one round Metronome |
-| **Overwatered** * | Your Orchard items work twice as often, but the fruit they send are soaked: no merging until 2 more drops have gone in. | A watering can with a smug face, dripping. | Any build round one Orchard item, if the pile can wait |
-| **Mineral Imbalance** * | Your best seed level and your worst swap sizes. | Two crystals on a little scale, always tipping. | Even seeds: the swap costs nothing. Or plan for it |
-| **Waterlogged** | Your Orchard items work half as often. | A frog up to its eyes in a puddle. | Builds that lean on charms |
-| **Crown Rot** | Your best seed counts as your second best. | A small king whose crown is mush. | Two sizes built side by side |
-| **Goblin Toll** (the goblins, not a pest) | At phase 2 a goblin charges 1 coin for each Orchard item. What you can not pay for switches off. | A goblin with a tin cup. It bites each coin. | Coin builds |
+| Root Rot | Every 4 drops your leftmost working item switches off | -7% | End phase 2 fast, or keep the best item last |
+| Waterlogged | Your Orchard only works on half of your fruit | -1% | Lean on charms |
+| Underwatered | Your Orchard is asleep, 3 merges in one combo wake it for 4 drops | -1% | Combo builds keep it awake |
+| Overwatered | Your items give their fruit twice as often, but every 3rd fruit is Heavy | -4% | The best one for a build round one Orchard item |
+| Crown Rot | Your rarest item works backwards | -2% | Two items of the same kind |
+| Mineral Imbalance | Your highest seed level trades places with the size above it | -5% | Merge the bigger size for a while. Neighbouring seeds of the same level lose nothing |
+| Cross-Pollination (extra) | Every special fruit comes as a different one, at random | 0% | Specimen Board loves it |
+| Goblin Toll (extra) | Phase 2 costs 2 coins for each item, unpaid ones switch off | 0% or more | Hold coins for the boss |
 
-## Left out, and why
+## To know when judging
 
-- **Scale:** the same play as Mealybugs, less fun to look at.
-- **Citrus Leafminers:** hits only Lemons and Oranges, so it is nothing to most builds and the end of a citrus one.
-- **Earwigs:** no rule yet that Ants do not do better.
-- **Slugs:** joined with the snail.
+- Goblin Swap, Cuckoo and Leafminers cost a person more than the numbers say: the bot never plans ahead.
+- Cursed Glass, Thorny and Brittle fruit count for the awards about dropping them.
+- The ladybird's Aphid Patrol skill cleans wool, shells, stings and grubs too.
+- Not made yet: sounds (the user composes), curse contracts for the new ones, wiki lines.
 
-## For the user
+## More ideas, not built
 
-1. Both the jar and the Orchard, split as above?
-2. The first update is the 8 with a star (4 and 4), so 16 curses in all. Any to swap?
-3. Goblin Toll: in this update, or kept for something bigger for the goblins?
+- **Locusts** (phase 2, drops): every drop with no merge, a locust lands on the pile. At 5 they eat the smallest 3 fruit and leave.
+- **Hermit Crab:** every 8 drops a crab moves into a fruit and walks it one spot sideways after every drop.
+- **Magpie's Debt:** a magpie lends you 5 coins at the start. Clear the jar with 6 drops left or it takes 10.
+- **Goblin Bookie** (Orchard): at phase 2 he bets on a size. Merge it 3 times and your Orchard works twice as often, else it switches off for the rest of the jar.
+- **Fruit Bat Colony:** bats hang under the rim and hide the top quarter of the jar until a combo of 4 scares them off.
+- **Pruning Goblin** (Orchard): your Orchard items change places every 5 drops, and only the first two work.
+- **Two of a kind:** at Ripeness 7 and up, a boss could bring two drop curses that go together (Ants and Aphids: the ants never take a Sticky fruit).

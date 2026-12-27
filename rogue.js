@@ -685,7 +685,7 @@ const PTR={
  lady:{n:'Ladybird',br:[
  {id:'l',n:'Lucky',lk:'clover',nd:[{n:'Hop Hop',d:'+0.1 Mult for every hop this jar.',ic:'lady',am:.1},{n:'Spot of Gold',d:'Every 2nd hop pays 1 coin.',ic:'coin',coin:.5},{n:'Seven Spot',d:'×1.25 Mult. She carries a four-leaf clover. Every 7th hop, the fruit she lands on turns gold.',ic:'fourleaf',x:1.25}]},
  {id:'f',n:'Flyer',lk:'wings',nd:[{n:'Long Hop',d:'When her fruit merges she hops to the biggest fruit in the jar.',ic:'lob'},{n:'Sister',d:'A second ladybird rides another fruit.',ic:'twin'},{n:'Guardian Wings',d:'A fruit with a ladybird never counts as over the line.',ic:'net',lg:1}]},
- {id:'g',n:'Garden',lk:'flower',nd:[{n:'Bloom',d:'Every hop gives every tool +1 charge.',ic:'bloom',chg:1},{n:'Aphid Patrol',d:'She goes to mouldy, frozen, Tarred and Parched fruit first and cleans them.',ic:'scrub'},{n:'Pollinator',d:'Every 3rd hop, the fruit she lands on is pollinated (×3 when it merges).',ic:'bee',lp:1}]}]}};
+ {id:'g',n:'Garden',lk:'flower',nd:[{n:'Bloom',d:'Every hop gives every tool +1 charge.',ic:'bloom',chg:1},{n:'Aphid Patrol',d:'She goes to mouldy, frozen, Tarred, Parched and cursed fruit first and cleans them.',ic:'scrub'},{n:'Pollinator',d:'Every 3rd hop, the fruit she lands on is pollinated (×3 when it merges).',ic:'bee',lp:1}]}]}};
 /* v1.131 fusion forms (the user's ask: keep both sessions' rule bends and let the player choose): a crate offers these fusions twice, one pick per form; the item keeps fv ('a' or 'b'); RG.ro's fv(id) tells the engine. Form A is this session's bend, B the other session's (Treasure Hunter the other way round) */
 const TSHW=3; /* v1.245 (the user): with Toolshed, another copy of a tool you hold weighs 3 against 1 for any other tool, in shops and crates */
 const ROMN=['','I','II','III','IV','V','VI','VII','VIII','IX','X'],lvc=id=>{const d=CH[id];if(!d)return null;let r=id,p=1;while(CH[r]&&CH[r].lvp){r=CH[r].lvp;p++;}const ids=Object.keys(CH).filter(k=>{let x=k;while(CH[x]&&CH[x].lvp)x=CH[x].lvp;return x===r;});return ids.length>1?[p,ids.length]:null;}; /* v1.170.4 (the user): items that level up in their slot (Hybrid Vigour, Toolshed) are stackables: [its step, steps]; stackables show Roman numerals on their icon */
@@ -737,14 +737,14 @@ const CUR={
  /* v1.257 (the user's list of fruit pests, and a few more): rules that use the fruit variants. Creatures and marks in curses2.js, rules in engine.js (cuGen to cuMk) */
  aphid:{n:'Aphids',k:'en',d:()=>'Every 5th fruit comes Sticky and one size smaller.'},
  ants:{n:'Ants',k:'en',d:()=>'Every 6 drops they carry off one fruit of the smallest pair in your jar.'},
- mites:{n:'Spider Mites',k:'en',d:()=>'Every 6th fruit comes Brittle: it crumbles if it has not merged 6 seconds after it lands.'},
+ mites:{n:'Spider Mites',k:'en',d:()=>'Every 4th fruit comes Brittle: it crumbles if it has not merged 6 seconds after it lands.'},
  slugs:{n:'Slugs and Snails',k:'en',d:()=>'Every 3rd fruit comes Slippery.'},
  mealy:{n:'Mealybugs',k:'en',d:()=>'Every 5th drop is wrapped in wool and can not merge until 3 more drops have gone in.'},
- scale:{n:'Scale',k:'en',d:()=>'Every 6th drop has a hard shell and can not merge until a merge next to it cracks the shell.'},
+ scale:{n:'Scale',k:'en',d:()=>'Every 8th drop has a hard shell and can not merge until a merge next to it cracks the shell.'},
  miner:{n:'Citrus Leafminers',k:'en',d:()=>'Every Lemon (4) and Orange (5) you get is Glass: it shatters when a bigger fruit falls on it.'},
  earw:{n:'Earwigs',k:'en',d:()=>'Every 7th fruit comes Thorny: it pops the smallest fruit it touches.'},
  qfly:{n:'Queensland Fruit Fly',k:'en',d:()=>'Every 6th drop is stung: merge it within 5 drops or it goes mouldy.'},
- codl:{n:'Codling Moth',k:'en',d:()=>'Every 8 drops a grub gets into your biggest fruit: its next merge comes out one size smaller.'},
+ codl:{n:'Codling Moth',k:'en',d:()=>'Every 6 drops a grub gets into your biggest fruit: its next merge comes out one size smaller.'},
  gobsw:{n:'Goblin Swap',k:'en',d:()=>'Every 6 drops a goblin swaps the fruit in your hand with one from your jar.'},
  cuck:{n:'Cuckoo',k:'en',d:()=>'Every 7th drop is an egg: it hatches into a random size (1 to 6) when it lands.'},
  gall:{n:'Gall Wasp',k:'en',d:()=>'Every 6th drop has a lump on it: when it merges, a small rock falls out.'},
@@ -753,7 +753,7 @@ const CUR={
  udry:{n:'Underwatered',k:'de',d:()=>'Your Orchard is asleep. 3 merges in one combo wake it for 4 drops.'},
  owat:{n:'Overwatered',k:'de',d:()=>'Your Orchard items give their fruit twice as often, but every 3rd fruit is Heavy.'},
  crot:{n:'Crown Rot',k:'de',d:()=>'Your rarest Orchard item works backwards.'},
- minr:{n:'Mineral Imbalance',k:'de',d:()=>'Your highest and your lowest seed level trade places.'+(typeof RUN!=='undefined'&&RUN&&RUN.oc==='minr'&&RUN.ocx&&RUN.ocx.a!=null?' Now: '+FN[RUN.ocx.a]+' and '+FN[RUN.ocx.b]+'.':'')},
+ minr:{n:'Mineral Imbalance',k:'de',d:()=>'Your highest seed level trades places with the size above it.'+(typeof RUN!=='undefined'&&RUN&&RUN.oc==='minr'&&RUN.ocx&&RUN.ocx.a!=null?' Now: '+FN[RUN.ocx.a]+' and '+FN[RUN.ocx.b]+'.':'')},
  cross:{n:'Cross-Pollination',k:'de',d:()=>'Every special fruit comes as a different special fruit, at random.'},
  toll:{n:'Goblin Toll',k:'de',d:()=>'Phase 2 costs 2 coins for each Orchard item. Items you can not pay for switch off.'}
 };
