@@ -469,6 +469,7 @@
 + whale: Every Cloud that bursts counts as destroyed.
 + helix: What she swallows in phase 2 counts as destroyed.
 + jar.quarry: Rocks broken by a merge count as destroyed.
++ vise: A rock he crushes counts as destroyed.
 + smoothie mesh mill snack volcano petrify
 + hog.Spiky_Ball: Each meal pops a second fruit.
 + hog.Pincushion: It pops every small fruit it rolls over.
@@ -964,6 +965,7 @@
 . At 0 coins he takes nothing.
 ## clock
 . The timer stops while you aim a tool.
+. The timer is never shorter than 0.8 seconds.
 . In phase 2 the big hand moves on an hour each drop, back and forth over the lower half of the jar. Every 3rd drop it strikes: fruit under it can't merge for 2 drops.
 > Magnet | Its merge stops his works: no timer for 2 drops.
 < Charged | Its merge winds him up: your next 2 fruit get 1 second less.
