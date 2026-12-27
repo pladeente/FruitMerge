@@ -22,6 +22,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [ ] **The 8 boss curses** (`CUR`, `rogue.js`) become little curse minions. Go through them with the user. Each new curse should be something a build can use, as Blight feeds rock builds, never only a penalty (from the 26 Dec handover)
   - [ ] **Curses from fruit pests**, many with sprites that float around the jar: the user's 16 names are in the notes file. Look at the goblins here too (the user: not fully used yet)
   - [ ] Ask with the list: do curses touch only the Orchard, or the jar too? Suggested to the user, not answered: both, soil and water trouble (root rot) on the Orchard, bugs (ants, snails) in the jar
+- [ ] **0k. Two new map characters in the Scalper's style (the user, 28 Dec: today).** One seedy pest, one goofy koala. Ideas and rating rules: `docs/characters-plan.md`. Waiting on the user's pick
 - [ ] **0. Dailies.** v1.245, on main 27 Dec: Buds, the streak, the Daily shop and Daily all time are built (`daily.js`)
   - [x] 27 Dec, v1.245: the shop is stocked (32 looks, 28,600 Buds, the user's prices) and has a tile on the main menu, in What's new's place
   - [ ] **The 21 looks kept for awards** (`docs/daily-shop-stock.md`): list an award for each, wait for the user's pick, then wire them in
