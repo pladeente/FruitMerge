@@ -742,7 +742,7 @@ const CUR={
  mealy:{n:'Mealybugs',k:'en',d:()=>'Every 5th drop is wrapped in sticky wool for 3 drops: it can not merge, and what lands on it sticks to it.'},
  scale:{n:'Scale',k:'en',d:()=>'Every 8th drop has a hard shell and can not merge until a merge next to it cracks the shell.'},
  miner:{n:'Citrus Leafminers',k:'en',d:()=>'Every Lemon (4) and Orange (5) you get is Sugar Glass: it shatters into two fruit 2 sizes smaller if it lands on a bigger fruit, or one falls on it.'},
- earw:{n:'Earwigs',k:'en',d:()=>'Every 10th drop is spiky: it pops the fruit it lands on, then any fruit dropped on it. Roll its match into it to merge them.'},
+ earw:{n:'Earwigs',k:'en',d:()=>'Every 12th drop is spiky: it pops the fruit it lands on, then any fruit dropped on it. Roll its match into it to merge them.'},
  qfly:{n:'Queensland Fruit Fly',k:'en',d:()=>'Every 6th drop is stung: merge it within 5 drops or it goes mouldy.'},
  codl:{n:'Codling Moth',k:'en',d:()=>'Every 6 drops a grub gets into your biggest fruit: its next merge comes out one size smaller.'},
  gobsw:{n:'Goblin Swap',k:'en',d:()=>'Every 6 drops a goblin swaps the fruit in your hand with one from your jar.'},
@@ -827,7 +827,7 @@ const RG={
  ocEnd(R){const o=R.ocx&&R.ocx.ord;if(o&&R.or){const p=c=>{const i=o.indexOf(c.id);return i<0?99:i;};R.or.sort((a,b)=>p(a)-p(b));}R.oc=0;R.ocx=0;},
  /* two drop curses that go together (v1.258, the user's pick): from Ripeness 7 on, a boss whose drop curse is one of a pair brings the other too */
  pair:(R,e)=>{const p=R.stake>=6&&e&&CPR.find(q=>q.includes(e));return p?p[0]===e?p[1]:p[0]:'';},
- ocOff(R,j){const k=R.oc,x=R.ocx||0;return !k||k==='owat'||k==='minr'||k==='cross'?false:k==='book'?x.w<0:k==='prun'?j>=Math.ceil(R.or.length/2):k==='pest'?j===0:k==='rrot'?j<(x.n||0):k==='toll'?!(x.pd&&x.pd[R.or[j].id]):k==='udry'?!(x.on>0):k==='wlog'?!!x.off:k==='crot'?R.or[j].id===x.id:true;},
+ ocOff(R,j){const k=R.oc,x=R.ocx||0;return !k||k==='owat'||k==='minr'||k==='cross'?false:k==='book'?x.w<0:k==='prun'?j>=Math.max(1,R.or.length>>1):k==='pest'?j===0:k==='rrot'?j<(x.n||0):k==='toll'?!(x.pd&&x.pd[R.or[j].id]):k==='udry'?!(x.on>0):k==='wlog'?!!x.off:k==='crot'?R.or[j].id===x.id:true;},
  /* R.oc = the Orchard curse running in this jar (uproot, pest, sour), set by the engine at phase 2, 0 otherwise. rev = an Orchard item working backwards */
  rev:(R,id)=>(R.oc==='sour'||R.oc==='crot'&&!!R.ocx)&&!!R.or&&R.or.some(c=>(R.oc==='sour'||c.id===R.ocx.id)&&(c.id===id||!!FZA[id]&&FZA[id].includes(c.id))),hz:(R,id)=>RG.has(R,id)||(FZA[id]||[]).reduce((a,f)=>a||RG.has(R,f),null), /* v1.173 hz: a held item, or a kp fusion that holds it (rev too) */ /* the Orchard row (R.or) counts too, The Thief never touches it */
  os:R=>OS0+R.up.bed+(R.up.shed||0)+(R.ch.some(c=>c.id==='stow')?1:0)+(R.jarId==='hour'?1:0)+(R.jarId==='green'?2:0)-(R.jarId==='hard'?1:0), /* Orchard slots: Stowaway brings one */
@@ -877,7 +877,8 @@ const RG={
  /* the curses on this depth's boss jar: [drop curse, Orchard curse, Blight family] */
  curse(R,d=R.depth){if(!R.sc)R.sc={};if(!R.sc[d]||!CUR[R.sc[d][0]]||!CUR[R.sc[d][1]]){const e=Object.keys(CUR).filter(k=>CUR[k].k==='en'),o=Object.keys(CUR).filter(k=>CUR[k].k==='de');R.sc[d]=[e[rint(e.length)],o[rint(o.length)],rint(3)];}if(typeof R.sc[d][2]!=='number')R.sc[d][2]=rint(3);return R.sc[d];}, /* [2] = the size Blight hits, Cherry to Lemon */
  curD:(id,f)=>CUR[id].d(f),
- bossD(R,b,d=R.depth,two){if(b===RG.boss(R,d)&&!RG.has(R,'flag')){const[e,o,f]=RG.curse(R,d);return RG.bossD0(R,b,d,two)+(two?(CUR[o]?` ${CUR[o].n}: ${CUR[o].d()}${R.up.hardy?' (Hardy: no effect.)':''}`:''):(CUR[e]?(q=>` ${CUR[e].n}: ${CUR[e].d(f)}${q?` ${CUR[q].n}: ${CUR[q].d()}`:''}`)(RG.pair(R,e)):''));}return RG.bossD0(R,b,d,two);},
+ /* sh = the card in the jar: a pair of curses is only named there, or it runs off the glass sideways */
+ bossD(R,b,d=R.depth,two,sh){if(b===RG.boss(R,d)&&!RG.has(R,'flag')){const[e,o,f]=RG.curse(R,d);return RG.bossD0(R,b,d,two)+(two?(CUR[o]?` ${CUR[o].n}: ${CUR[o].d()}${R.up.hardy?' (Hardy: no effect.)':''}`:''):(CUR[e]?(q=>q&&sh?` Curses: ${CUR[e].n}, ${CUR[q].n}. Tap the boss's picture to read them.`:` ${CUR[e].n}: ${CUR[e].d(f)}${q?` ${CUR[q].n}: ${CUR[q].d()}`:''}`)(RG.pair(R,e)):''));}return RG.bossD0(R,b,d,two);},
  bossD0(R,b,d=R.depth,two){const k=two?'d2':'d',r=RG.rules(R,b,d),x=R.stake>=8&&BOSS[b].fin?r[r.length-1]:null,xt=x?` Also ${BOSS[x].n}: ${RG.bt(R,x,k,d)}`:'';if(b!=='queen')return RG.bt(R,b,k,d)+xt;
   const q=r.slice(0,2);return (two?BOSS.queen.d2+' '+q.map(i=>RG.bt(R,i,'d2',d)).join(' '):`${BOSS[q[0]].n} and ${BOSS[q[1]].n} at once. `+q.map(i=>RG.bt(R,i,'d',d)).join(' '))+xt;},
  /* one rule's text in this run: Anansi asks for one size smaller while the run holds Bite Size or Snack Pack (RG.cs = how many sizes smaller) */
@@ -896,7 +897,7 @@ const RG={
   const cr0=j===2?(d%(R.nd?2:4)===0?'melon':'gold'):b||J==='bare'?'wood':'',cs=j===2&&!fl?RG.curse(R,d):null; /* White Flag: no curses */
   const p2=j===2&&!RG.has(R,'flag'); /* White Flag: no phase 2 */
   return{quota,drops,boss:b,rules,mn,en:cs?cs[0]:ct&&ct.cu||'',en2:cs?RG.pair(R,cs[0]):'',de:cs?cs[1]:'',fam:cs?cs[2]:ct&&R.ct.f!=null?R.ct.f:'',ct:ct?R.ct.id:'',fz:ct&&ct.fz||0,pz:rules.includes('prune')?RG.pz(R,d):null,p2,p2s:p2&&R.stake>=8,crate:ct&&ct.pay[0]==='cr'?(cr0?'gold':'wood'):cr0,pay:Math.max(1,RPAY[j]+(b&&j<2?2:0)-(R.stake>=2?1:0)),tag:`D${d} · ${bd?bd.n:'Jar '+(j+1)+'/3'}`,name:bd?bd.n:`Depth ${d} · Jar ${j+1}`,ic:b?icn(b):null,
-   rule:(b?RG.bossD(R,b,d)+' ':'')+(ct?`Contract: ${ct.cu?RG.curD(ct.cu,R.ct.f):ct.r==='prune'?RG.bt(R,'prune','d',d):ct.d} `:'')+`Score ${quota} in ${drops} drops.`,rule2:b?RG.bossD(R,b,d,1):''};},
+   rule:(b?RG.bossD(R,b,d,0,1)+' ':'')+(ct?`Contract: ${ct.cu?RG.curD(ct.cu,R.ct.f):ct.r==='prune'?RG.bt(R,'prune','d',d):ct.d} `:'')+`Score ${quota} in ${drops} drops.`,rule2:b?RG.bossD(R,b,d,1):''};},
  /* points for a scoring event, plus which charms took part (hit) so the screen can flash them */
  /* Bleak Night (c.bk, the engine's rc): every seed counts as the lowest seed level held (sdLo). A size with no seed still has none */
  sdLo:R=>{const a=R.sd.filter(v=>v>0);return a.length?Math.min(...a):0;},sdB:(R,l,c)=>{if(R.oc==='minr'&&R.ocx)l=l===R.ocx.a?R.ocx.b:l===R.ocx.b?R.ocx.a:l;return c.bk?Math.min(R.sd[l]||0,RG.sdLo(R)):R.sd[l]||0;}, /* minr: v1.257 Mineral Imbalance */

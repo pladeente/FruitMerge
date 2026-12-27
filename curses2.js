@@ -333,7 +333,8 @@ function cuSlug(c,g,q,t){const P=g.P,f=q.m==='m'?fst(t,3)%2:q.m==='c'?fst(t,5)%2
 function cuMark(c,g,q,t){const P=g.P,R=Math.max(3,Math.round(q.r/P));if(q.k==='l'){const n=((Math.round(q.n/6.283*32)%32)+32)%32,u=Math.max(1,Math.ceil(q.u*4));fzC(c,'cml'+R+'.'+n+'.'+u,fq(q.x,P),fq(q.y,P),P,()=>CUX.l(R,n,u));return;}const n=q.k==='h'?(q.n&2)+(RMO?0:q.n&1?fst(t,10)%2:0):q.k==='b'?(RMO?0:Math.floor(t*2.2+q.x*.03)%3===0?1:0):q.k==='c'?(RMO?0:Math.floor(t*1.6+q.x*.01)%3===0?1:0):q.k==='w'||q.k==='q'||q.k==='p'?q.n:0;fzC(c,'cm'+q.k+R+'.'+n,fq(q.x,P),fq(q.y,P),P,()=>CUX[q.k](R,n));}
 const CUHK={earw:'p',mealy:'w',scale:'s',qfly:'q',gall:'g',cuck:'e'};
 /* in front of the fruit: the marks */
-FXS.C_en.front=(c,g,s,t)=>{const l=s.l;if(!l.p||s.dnt!=null)return;for(const q of l.mk||[]){const f=q.k==='p'&&q.y+q.r>g.bot-4*g.P;if(f){c.save();c.beginPath();c.rect(g.L-9,-9999,g.R-g.L+18,9999+g.bot);c.clip();}cuMark(c,g,q,t);if(f)c.restore();}if(l.sl)cuSlug(c,g,l.sl,t);if(l.bt)cuBats(c,g,s,t);};
+FXS.C_en.front=(c,g,s,t)=>{const l=s.l;if(!l.p||s.dnt!=null)return;for(const q of l.mk||[]){if(q.f){q.x=q.f.x+q.dx;q.y=q.f.y+q.dy;} /* where the fruit is now: the pile has moved since the scenes were told */
+ const f=q.k==='p'&&q.y+q.r>g.bot-4*g.P;if(f){c.save();c.beginPath();c.rect(g.L-9,-9999,g.R-g.L+18,9999+g.bot);c.clip();}cuMark(c,g,q,t);if(f)c.restore();}if(l.sl)cuSlug(c,g,l.sl,t);if(l.bt)cuBats(c,g,s,t);};
 /* the held fruit's mark goes over it once the creature has thrown its bit (the engine draws the held fruit after the front scenes) */
 FXS.C_e2.top=FXS.C_en.top=(c,g,s,t)=>{const l=s.l,k=CUHK[s.k];if(l.p&&s.dnt==null&&k&&l.hot&&l.hx!=null&&(RMO||s.at==null||s.at>.54))cuMark(c,g,{k,x:l.hx,y:l.hy,r:l.hr,n:k==='w'?3:k==='p'?0:5},t);};
 const CUEV={cuant:'ants',cugrub:'codl',cuswap:'gobsw',culand:'locu',culeat:'locu',cucrab:'crab',culoan:'magp'}; /* whose event it is */
