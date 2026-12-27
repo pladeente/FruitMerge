@@ -42,7 +42,11 @@ const BLR=['#5e1714','#a3241d','#d9483b','#f07a6a'],BLS=['#3b3542','#6b6476','#9
 JAB.blend=blBack;JAF.blend=blFront;
 /* ---------- Seesaw: the jar rides a chunky wooden see-saw plank, tipped by the lean, on a blue A-frame in a sandpit, with a brass spirit level that goes green while level ---------- */
 const SSB=['#173a6b','#2456a0','#3f7fd0','#7fb3f0'];
-function jaSs(c,L,Rw,bot,H,o,t,u){const g=jaG(L,Rw,bot-40,bot,H,u),Q=g.Q,X=L-6,n=Math.round((Rw-L+12)/Q),m=Math.round(n/2),Y=bot+6,nh=Math.round((H-Y)/Q)+1,T=RMO?0:t,W=JA.w,lv=Math.abs(o)<.15,M=new Map(),tl=j=>Math.round(Math.max(-1,Math.min(1,o))*3*j/m); /* v1.143 (the user): the heavy side goes down */
+const SSC=new Map();
+function jaSs(c,L,Rw,bot,H,o,t,u){const g=jaG(L,Rw,bot-40,bot,H,u),Q=g.Q,X=L-6,n=Math.round((Rw-L+12)/Q),m=Math.round(n/2),Y=bot+6,nh=Math.round((H-Y)/Q)+1,T=RMO?0:t,W=JA.w,lv=Math.abs(o)<.15,tl=j=>Math.round(Math.max(-1,Math.min(1,o))*3*j/m); /* v1.143 (the user): the heavy side goes down */
+ /* v1.247: about 2,100 cells, so it is kept as a picture of one pixel a cell and built again only when the lean moves a cell */
+ const ok=lv?0:Math.abs(o)<.4?1:2,bx=m-Math.round(Math.max(-1,Math.min(1,o*2))*7);let key=n+'|'+nh+'|'+ok+'|'+bx+'|';for(let i=-10;i<=n+10;i++)key+=tl(i-m);
+ let e=SSC.get(key);if(!e){if(SSC.size>23)SSC.delete(SSC.keys().next().value);const M=new Map();
  /* the sandpit and the A-frame */
  for(let i=-10;i<=n+10;i++)for(let j=nh-1;j<=nh+1;j++)M.set(i+','+j,j===nh-1?'#f5dca0':(i+j)%4===0?'#c9a46a':'#e8c88a');
  for(let j=4;j<=nh-1;j++){const w=Math.round((j-4)*1.3)+2;for(let a=-w;a<=w;a++){const e=Math.abs(a)>=w-2;if(!e&&j!==nh-4)continue;M.set((m+a)+','+j,j===nh-4&&!e?SSB[1]:a<0?(Math.abs(a)===w?SSB[3]:SSB[2]):(Math.abs(a)===w?SSB[0]:SSB[1]));}}for(let a=-3;a<=3;a++){M.set((m+a)+',3',SSB[2]);M.set((m+a)+',4',SSB[1]);}
@@ -50,11 +54,13 @@ function jaSs(c,L,Rw,bot,H,o,t,u){const g=jaG(L,Rw,bot-40,bot,H,u),Q=g.Q,X=L-6,n
  for(let i=-8;i<=n+8;i++){const d=tl(i-m);for(let b=0;b<5;b++)M.set(i+','+(d+b),b===0?W[4]:b===4?W[0]:b===3?W[1]:(i%14===0?W[1]:b===1?W[3]:W[2]));if(i%14===7)M.set(i+','+(2+d),JA.s[3]);}
  for(const s of[-1,1]){const ei=s<0?-6:n+6,d=tl(ei-m);for(let a=-4;a<=4;a++){M.set((ei+a)+','+(d-1),jaRd[2]);M.set((ei+a)+','+(d-2),a===-4||a===4?jaRd[1]:jaRd[3]);}const hi=ei-s*7;for(let b=1;b<=7;b++){M.set(hi+','+(tl(hi-m)-b),JA.s[2]);M.set((hi+s)+','+(tl(hi-m)-b),JA.s[1]);}for(let a=-1;a<=3;a++)M.set((hi+s*a)+','+(tl(hi-m)-7),JA.s[3]);}
  /* the spirit level (v1.143, the user's ask: big enough to read the weight at a glance): a brass housing across the middle of the plank, its vial tipping with it; the bubble drifts to the high side, green when level, amber, then red */
- const sl=m-11,ok=lv?0:Math.abs(o)<.4?1:2,VC=[['#4cd964','#c8ffd4','#2f9e4a'],['#ffd43b','#fff6b8','#c98a00'],['#e63946','#ffb3b8','#a3202c']][ok],bx=m-Math.round(Math.max(-1,Math.min(1,o*2))*7);
+ const sl=m-11,VC=[['#4cd964','#c8ffd4','#2f9e4a'],['#ffd43b','#fff6b8','#c98a00'],['#e63946','#ffb3b8','#a3202c']][ok];
  for(let a=0;a<=22;a++){const i=sl+a,d=tl(i-m),e=a===0||a===22;M.set(i+','+d,e?JA.b[1]:JA.b[4]);M.set(i+','+(d+4),JA.b[1]);for(let r=1;r<=3;r++)M.set(i+','+(d+r),e?JA.b[2]:a===1||a===21?JA.b[3]:r===1?'#e6f7c4':'#c4ec8a');}
  for(const q of[-3,3])for(let r=1;r<=3;r++)M.set((m+q)+','+(tl(q)+r),JA.b[1]);
  for(let a=-1;a<=1;a++){const d=tl(bx+a-m);M.set((bx+a)+','+(d+1),a?VC[0]:VC[1]);M.set((bx+a)+','+(d+2),a?VC[2]:VC[0]);}
- jaCM(c,X,Y,Q,M,JA.o);
+ let y0=0,y1=0;for(const k of M.keys()){const j=+k.slice(k.indexOf(',')+1);if(j<y0)y0=j;if(j>y1)y1=j;}
+ const v=document.createElement('canvas');v.width=n+25;v.height=y1-y0+3;jaCM(v.getContext('2d'),12,1-y0,1,M,JA.o);SSC.set(key,e={v,y:y0-1});}
+ const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(e.v,X-12*Q,Y+e.y*Q,e.v.width*Q,e.v.height*Q);c.imageSmoothingEnabled=sm;
  if(lv&&!RMO&&Math.floor(T*3)%3===0){const Sp=new Map(),d=tl(0);Sp.set(m+','+(d-1),'#ffffff');Sp.set(m+','+(d-2),'#c8ffd4');jaCM(c,X,Y,Q,Sp,null);}};
 
 
@@ -516,21 +522,6 @@ const SSB=['#173a6b','#2456a0','#3f7fd0','#7fb3f0'],SSG=['#2f6a22','#4a8f2e','#6
   if(lv&&!RMO){const Z=new Map(),ph=Math.floor(T*6)%4;for(const[a,b]of[[-10,-4],[10,-5],[-8,-9],[8,-10]]){if((a+b+ph)%2)continue;Z.set((m+a)+','+(dj+b),'#ffffff');Z.set((m+a+1)+','+(dj+b),'#c8ffd4');Z.set((m+a-1)+','+(dj+b),'#c8ffd4');Z.set((m+a)+','+(dj+b-1),'#c8ffd4');Z.set((m+a)+','+(dj+b+1),'#c8ffd4');}jaCM(c,g.X,g.Y,g.Q,Z,null);}};
 const M2=(M,i,j,c)=>M.set(i+','+j,c);
 JAB.see=ssBack;
-/* the see-saw itself, under the jar (the engine lifts this jar by JY to make room) */
-function jaSs(c,L,Rw,bot,H,o,t,u){const g=jaG(L,Rw,bot-40,bot,H,u),Q=g.Q,X=L-6,n=Math.round((Rw-L+12)/Q),m=Math.round(n/2),Y=bot+6,nh=Math.round((H-Y)/Q)+1,T=RMO?0:t,W=JA.w,lv=Math.abs(o)<.15,M=new Map(),tl=j=>Math.round(Math.max(-1,Math.min(1,o))*3*j/m); /* v1.143 (the user): the heavy side goes down */
- /* the sandpit and the A-frame */
- for(let i=-10;i<=n+10;i++)for(let j=nh-1;j<=nh+1;j++)M.set(i+','+j,j===nh-1?'#f5dca0':(i+j)%4===0?'#c9a46a':'#e8c88a');
- for(let j=4;j<=nh-1;j++){const w=Math.round((j-4)*1.3)+2;for(let a=-w;a<=w;a++){const e=Math.abs(a)>=w-2;if(!e&&j!==nh-4)continue;M.set((m+a)+','+j,j===nh-4&&!e?SSB[1]:a<0?(Math.abs(a)===w?SSB[3]:SSB[2]):(Math.abs(a)===w?SSB[0]:SSB[1]));}}for(let a=-3;a<=3;a++){M.set((m+a)+',3',SSB[2]);M.set((m+a)+',4',SSB[1]);}
- /* the plank, tipped by the lean, with bolts, red seats and steel handles at the ends */
- for(let i=-8;i<=n+8;i++){const d=tl(i-m);for(let b=0;b<5;b++)M.set(i+','+(d+b),b===0?W[4]:b===4?W[0]:b===3?W[1]:(i%14===0?W[1]:b===1?W[3]:W[2]));if(i%14===7)M.set(i+','+(2+d),JA.s[3]);}
- for(const s of[-1,1]){const ei=s<0?-6:n+6,d=tl(ei-m);for(let a=-4;a<=4;a++){M.set((ei+a)+','+(d-1),jaRd[2]);M.set((ei+a)+','+(d-2),a===-4||a===4?jaRd[1]:jaRd[3]);}const hi=ei-s*7;for(let b=1;b<=7;b++){M.set(hi+','+(tl(hi-m)-b),JA.s[2]);M.set((hi+s)+','+(tl(hi-m)-b),JA.s[1]);}for(let a=-1;a<=3;a++)M.set((hi+s*a)+','+(tl(hi-m)-7),JA.s[3]);}
- /* the spirit level (v1.143, the user's ask: big enough to read the weight at a glance): a brass housing across the middle of the plank, its vial tipping with it; the bubble drifts to the high side, green when level, amber, then red */
- const sl=m-11,ok=lv?0:Math.abs(o)<.4?1:2,VC=[['#4cd964','#c8ffd4','#2f9e4a'],['#ffd43b','#fff6b8','#c98a00'],['#e63946','#ffb3b8','#a3202c']][ok],bx=m-Math.round(Math.max(-1,Math.min(1,o*2))*7);
- for(let a=0;a<=22;a++){const i=sl+a,d=tl(i-m),e=a===0||a===22;M.set(i+','+d,e?JA.b[1]:JA.b[4]);M.set(i+','+(d+4),JA.b[1]);for(let r=1;r<=3;r++)M.set(i+','+(d+r),e?JA.b[2]:a===1||a===21?JA.b[3]:r===1?'#e6f7c4':'#c4ec8a');}
- for(const q of[-3,3])for(let r=1;r<=3;r++)M.set((m+q)+','+(tl(q)+r),JA.b[1]);
- for(let a=-1;a<=1;a++){const d=tl(bx+a-m);M.set((bx+a)+','+(d+1),a?VC[0]:VC[1]);M.set((bx+a)+','+(d+2),a?VC[2]:VC[0]);}
- jaCM(c,X,Y,Q,M,JA.o);
- if(lv&&!RMO&&Math.floor(T*3)%3===0){const Sp=new Map(),d=tl(0);Sp.set(m+','+(d-1),'#ffffff');Sp.set(m+','+(d-2),'#c8ffd4');jaCM(c,X,Y,Q,Sp,null);}};
 
 /* ---------- Hourglass: turned wooden posts with brass caps and bands either side of the jar, and over the rim a winged hourglass in brass (tempus fugit) whose own sand runs down and turns over; its wings catch a glint; a drop shakes sand loose from the neck. The pinched glass stays the jar's own (draw.js) ---------- */
 const HGB=['#5c3d0e','#8a5a12','#c08a24','#e8b94a','#fff0b0'],

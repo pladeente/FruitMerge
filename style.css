@@ -56,8 +56,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .tlb span.lg{font-size:.82em;letter-spacing:-.3px}.tlb em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums}
 .tlb:disabled{cursor:default}.tlb:disabled b,.tlb:disabled span{opacity:.45}
 .tlb.rdy{box-shadow:0 3px 0 #1b1029,inset 0 0 0 2px var(--teal)}.tlb.rdy em{color:var(--brass)}
-.tlb.rdy:not(:disabled){animation:rdy 1.1s ease-in-out infinite}
-@keyframes rdy{50%{box-shadow:0 3px 0 #1b1029,inset 0 0 0 3px var(--teal),0 0 14px var(--teal)}}
+/* v1.247: no glow animation on a ready tool. Its pixel frame hides every box-shadow, so it never showed, yet it repainted the page 60 times a second. Nothing on screen during a jar may animate box-shadow, filter or a smooth background-position: step it (12 a second at most) or move only opacity and transform */
 .tlb.arm{background:var(--teal);color:#07302c;animation:none}.tlb.ton{background:#2f5a2a;box-shadow:0 3px 0 #1b1029,inset 0 0 0 3px #7bc950;animation:none}.tlb.run{box-shadow:0 3px 0 #1b1029,inset 0 0 0 3px #ffd43b;animation:none}.tlb.arm em{color:#07302c}
 .tlb.pop b{animation:tpop .45s ease-out}
 @keyframes tpop{30%{transform:scale(1.5) rotate(-8deg)}60%{transform:scale(.92)}}
@@ -262,19 +261,19 @@ details.dd>summary h5{margin-bottom:4px}details.dd .dpk{display:inline-flex;gap:
 .msg p.rule,.msg p.nxt{font-size:16px;margin:7px 0 0;text-align:left}.rule b{color:var(--coral)}.nxt b{color:var(--brass)}
 .tile.ed-c,.tile.ed-j,.slot.ed-c,.slot.ed-j{position:relative}
 .tile.ed-c::before,.tile.ed-j::before,.slot.ed-c::before,.slot.ed-j::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1}
-.tile.ed-j::before,.slot.ed-j::before{background:linear-gradient(115deg,#ff4d8d,#ffd43b,#7bc950,#4cc9f0,#b388eb,#ff4d8d,#ffd43b);background-size:400% 400%;mix-blend-mode:hard-light;opacity:.6;animation:holo 3.2s linear infinite}
+.tile.ed-j::before,.slot.ed-j::before{background:linear-gradient(115deg,#ff4d8d,#ffd43b,#7bc950,#4cc9f0,#b388eb,#ff4d8d,#ffd43b);background-size:400% 400%;mix-blend-mode:hard-light;opacity:.6;animation:holo 3.2s steps(38) infinite}
 .tile.ed-j,.slot.ed-j{filter:drop-shadow(0 0 3px #4cc9f0) drop-shadow(0 0 2px #ff4d8d)}
 @keyframes holo{to{background-position:400% 0}}
 @keyframes tqs{0%,100%{opacity:0}10%{opacity:.95}14%{opacity:.5}20%{opacity:0}} /* tool bar edition sparkle: on, half, off */
 @keyframes tqr{to{background-position:48px 100%}}
-.tile.ed-c::before,.slot.ed-c::before{background:linear-gradient(115deg,transparent 30%,#fff 45%,transparent 60%) 0 0/260% 100%,repeating-linear-gradient(135deg,#ff8fab55 0 3px,transparent 3px 8px);opacity:.75;animation:candy 2.8s ease-in-out infinite}
+.tile.ed-c::before,.slot.ed-c::before{background:linear-gradient(115deg,transparent 30%,#fff 45%,transparent 60%) 0 0/260% 100%,repeating-linear-gradient(135deg,#ff8fab55 0 3px,transparent 3px 8px);opacity:.75;animation:candy 2.8s steps(20) infinite}
 .tile.ed-c,.slot.ed-c{filter:drop-shadow(0 0 3px #ff8fab)}
 @keyframes candy{0%{background-position:160% 0,0 0}60%,100%{background-position:-60% 0,0 0}}
 .chip.edk.ed-j{background:linear-gradient(90deg,#ff4d8d,#ffd43b,#7bc950,#4cc9f0,#b388eb);color:#2a1a3a}
 .chip.edk.ed-c{background:#ff8fab;color:#2a1a3a;box-shadow:inset 0 0 0 1px #fff8}
 .edd{color:#ffb3c7;font-size:.92em}
 .tile.ed-a,.slot.ed-a{position:relative;filter:drop-shadow(0 0 3px #ffe066) drop-shadow(0 0 5px #fff3b0)}
-.tile.ed-a::before,.slot.ed-a::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/11px 13px,radial-gradient(circle,#fff6c2 0 1px,transparent 1.6px) 5px 6px/9px 11px,radial-gradient(ellipse at 50% 40%,#fff3b066,#ffd43b33 60%,transparent 80%);opacity:.85;animation:ambro 4.5s linear infinite}
+.tile.ed-a::before,.slot.ed-a::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/11px 13px,radial-gradient(circle,#fff6c2 0 1px,transparent 1.6px) 5px 6px/9px 11px,radial-gradient(ellipse at 50% 40%,#fff3b066,#ffd43b33 60%,transparent 80%);opacity:.85;animation:ambro 4.5s steps(27) infinite}
 @keyframes ambro{0%{background-position:0 0,5px 6px,0 0;opacity:.6}50%{opacity:.95}100%{background-position:3px -26px,2px -16px,0 0;opacity:.6}}
 .chip.edk.ed-a{background:linear-gradient(90deg,#fff3b0,#ffd43b,#fff3b0);color:#4a3200;box-shadow:inset 0 0 0 1px #fff,0 0 4px #ffe066}
 @media (prefers-reduced-motion:reduce){.tile.ed-j::before,.slot.ed-j::before,.tile.ed-c::before,.slot.ed-c::before,.tile.ed-a::before,.slot.ed-a::before{animation:none}}
