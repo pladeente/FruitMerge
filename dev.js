@@ -6,7 +6,7 @@ if(/[?&]dev\b/.test(location.search))(function(){
  el.innerHTML=`<summary>DEV</summary><style>#dev label,#dev button{display:inline-block;margin:3px 3px 0 0;font:inherit}#dev input{width:44px;font:inherit}#dev select{max-width:120px;font:inherit}#dev p{margin:4px 0 0;color:#f4bb4a}</style>
 <label>Depth <input id="dvD" type="number" min="1" max="99" value="1"></label><label>Jar <select id="dvJ"><option value="0">1</option><option value="1">2</option><option value="2">Boss</option></select></label><button data-d="go">Jump</button><br>
 <label>Boss <select id="dvB">${opt(BOSS)}</select></label><button data-d="boss">Set</button><br>
-<label>Curses <select id="dvE">${opt(CUR)}</select></label><button data-d="cur">Set</button><br>
+<label>Curses <select id="dvCu">${opt(CUR)}</select></label><button data-d="cur">Set</button><br>
 <label>Charm <select id="dvC">${opt(CH)}</select></label><label>Edition <select id="dvE"><option value="">None</option><option value="c">Candied</option><option value="j">Juiced</option><option value="a">Ambrosia</option></select></label><button data-d="charm">Add</button><br>
 <label>Tool <select id="dvT">${opt(TL)}</select></label><button data-d="tool">Add</button><br>
 <label>Upgrade <select id="dvU">${opt(UPG)}</select></label><button data-d="up">Add</button><br>
@@ -32,7 +32,7 @@ if(/[?&]dev\b/.test(location.search))(function(){
   else if(a==='ct'){if(RG.jarCfg(RUN).boss)return say('Not on a boss jar.');const id=v('#dvQ');RUN.ct={id,on:0,sd:CT[id].pay[0]==='sd'?RG.sizes(RUN)[0]:undefined};}
   else if(a==='tag'){const id=v('#dvR');if(id==='crate')return say('Use the Crate row.');RUN.tg[id]=SKR[id].u;}
   else if(a==='boss'){RG.boss(RUN);RUN.bs[RUN.depth-1]=v('#dvB');}
-  else if(a==='cur'){const k=v('#dvE'),c=RG.curse(RUN);c[CUR[k].k==='en'?0:1]=k;}
+  else if(a==='cur'){const k=v('#dvCu'),c=RG.curse(RUN);c[CUR[k].k==='en'?0:1]=k;}
   else if(a==='charm'){const id=v('#dvC'),e=v('#dvE'),o=e?{id,e}:{id};if(RG.has(RUN,id))return say('Already owned.');if(CH[id].o){if(RUN.or.length>=RG.os(RUN))RUN.or.shift();RUN.or.push(o);}else{if(RUN.ch.length>=RG.slots(RUN))RUN.ch.shift();RUN.ch.push(o);}}
   else if(a==='tool'){const id=v('#dvT'),e=v('#dvE');if(RUN.tl.some(t=>t.id===id))return say('Already owned.');if(RUN.tl.length>=RG.ts(RUN))RUN.tl.shift();const t=RG.tool(id,RUN);if(e)t.e=e;RUN.tl.push(t);}
   else if(a==='up'){const id=v('#dvU');if(!RG.upOk(RUN,id)&&id!=='scrub'&&id!=='clean')return say('Not available now.');if(id==='scrub'||id==='clean')G.g[id]();else if(id==='bribe')RG.bribe(RUN);else RUN.up[id]++;}

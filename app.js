@@ -205,6 +205,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.256',d:'28 Dec 2026',t:'Curses with a face',i:['A boss\'s curses now sit in the jar: a small creature on a twig in the top corner, the first from the start and the second from phase 2. There are 8, one for each curse. Blight, Overgrowth, Worms and Frost stir as the fruit they spoil comes into your hand.','Curse contracts bring theirs too.','In a cursed jar the news box is a little narrower, so it never covers them.']},
  {v:'1.255',d:'27 Dec 2026',t:'The drops bar warns you again',i:['With the phone upright, the drops bar turns orange at 8 drops left and red at 5. It had stayed teal.','A merge that scored nothing, as against The Pruner, could leave an error in Options and a wrong line in the run\'s records. Fixed.']},
  {v:'1.254',d:'27 Dec 2026',t:'Smoother crates',i:['Opening a crate no longer flashes the screen white, and the crate glides and shakes evenly. The page behind it dims away instead of vanishing.']},
  {v:'1.253',d:'27 Dec 2026',t:'Smoother drops',i:['Dropping a fruit with the phone upright asks less of it: the drops bar was heavy while it slid down. It looks the same.']},

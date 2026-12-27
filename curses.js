@@ -90,7 +90,7 @@ const CUM={
    cuS(o,-1+x,12,['7','6'],0);if(a)cuS(o,-7,9,['98.','.87'],1);return o.m;}}
 };
 /* the scenes. P = one charm cell; the twig is fixed to the glass (it moves with the wall and the rim), its creature stands 19 cells under the rim or hangs 5 under it. CUD: scenes that reach into the jar's top corners, and how many cells lower, then further in, the twigs grow for them (the Net's mesh, the Horseshoe, Stage Fright's curtains, the Kraken's tentacle tips, Helix's roots, Spawn's slime, the Queens' and the Reaper's hands) */
-const CUD={net:[13,0],shoe:[13,0],fright:[0,11],B_kraken:[15,0],B_helix:[0,8],B_spawn:[17,0],B_melon:[9,0],B_queen:[9,0],B_reaper:[15,0]};
+const CUD={net:[13,0],shoe:[13,0],fright:[3,8],B_kraken:[15,0],B_helix:[0,8],B_spawn:[17,0],B_melon:[9,0],B_queen:[9,0],B_reaper:[15,0]};
 const cuXY=(s,g,sd)=>{const P=g.P,U=CUM[s.k];return[fq(sd<0?g.L:g.R,P)-sd*((sd<0?9:10)+(s.ix||0))*P,fq(g.top,P)+((U.hang?5:19)+(s.dn||0))*P];};
 function cuTk(s,g,dt,A,sd){const l=s.l;if(l.k&&CUM[l.k]&&l.p)s.k=l.k;const U=CUM[s.k];if(!U)return;bossT(s,dt);s.dn=s.ix=0;for(const k in CUD){const o=A.S[k];if(o&&o.p>0){s.dn=Math.max(s.dn,CUD[k][0]);s.ix=Math.max(s.ix,CUD[k][1]);}}const P=g.P,[x,y]=cuXY(s,g,sd);
  if(s.dnt!=null){if(!s.pf){s.pf=1;if(!RMO)A.burst(x,y+(U.hang?6:-6)*P,U.dust,7,{v:70,vy:-30,g:120,T:.5,ly:0});}s.at=null;return;}s.pf=0;if(s.age<.05){s.at=null;s.h0=0;s.iw=3;}if(s.age<1)return;
