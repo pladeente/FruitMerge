@@ -126,3 +126,21 @@ Bug scan first, six faults fixed (v1.239): the Hourglass gave a drop back when p
 - Passed: outlines closed all round, light from the upper left, nothing cut off, every countdown readable, no page errors.
 - Cost: 1 to 2.5 ms on a typical frame, about 1 ms at most over v1.241.
 - **Sounds:** each move and reaction uses the game's shared sounds, on the move only. The bosses' own set stays off (`BSOFF`) until the user's are in.
+
+## Batch 5, the finals (list of 27 Dec, WAITS ON THE USER'S GO, nothing built)
+**Bug scan (v1.242.2, 44 checks in the running game, no script errors):** one fault. **Spawn and Rewind:** a drop taken back in mid-air still counts for him (bar +1.5%, his eggs a drop older), where the Reaper's Mark gives it back. Fix with the batch. Working as written: the Reaper's drops back at every size in both phases, his Mark on 15 kinds of fruit, his drops on the Clockwork Jar (read in the code), the toxin on 22 kinds, Spawn's phase 2 and White Flag, the Melon Queen's Watermelon and rock beside 13 kinds, all three at Ripeness 8.
+
+**Lost by the bot today at depth 8:** Reaper 27%, Spawn 37%, Melon Queen 54%.
+
+| Boss | Way out | Feeds the boss |
+|---|---|---|
+| **The Reaper** | Ghost: a soul let go, its merge gives a drop back whatever its size | Glass: a death, each one that breaks costs a drop. Overripe: its time is up, when it ripens by itself he puts his Mark on it, in any phase (one Mark at a time) |
+| **Spawn** | Glass: the toxin runs off it, it and every fruit touching it are safe for 3 turns of the toxin, then it is an ordinary fruit | Glowing: toads come to a light, one more of them strikes each drop while one is in the jar. Candied: sugar melts, the toxin takes 2 sizes at once and pays him for both |
+| **The Melon Queen** | Wildcard: merges with her Watermelon, both are gone and score nothing. She drops a new one after 4 drops, 2 in phase 2. (Today: nothing happens) | Chameleon: only she wears that crown, it no longer copies her Watermelon (today it does, a second way out: change `cplum` and `krose` in `links.txt`). Seedpod: its seed is one of hers, a rock of size 1 in place of the Cherry |
+
+**Phase 2 moves (today's numbers stay, the move comes on top):**
+- **The Reaper:** every 3 drops he takes the soul of a fruit of size 3 to 6 that has a twin in the jar, marked a drop ahead. Merge it first and he gets nothing. The souls hang on his keys: making a size 6 or bigger lets one fall back in. He stops when the Mark begins (phase 3), and what he holds stays held.
+- **Spawn:** every 5 drops he spits on your biggest fruit outside the pool. It drips, and loses a size with each turn of the toxin, 3 at most, until it merges.
+- **The Melon Queen:** none, she already has her rock.
+
+**To know when building:** `rpTick` returns before phase 3, the Mark for an Overripe fruit needs it to run. `chBig` must leave out her `safe` Watermelon only (a player's own is harvested at once). The Reaper's stolen fruit is out of `fr`: Hoarder, Clean Plate and `snap` see it gone. First numbers to measure: Ghost under the Reaper (he is the easiest final), Glass under Spawn (the toxin is what makes him hard).
