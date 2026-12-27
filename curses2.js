@@ -260,6 +260,32 @@ Object.assign(CUM,{
    if(u){cuS(o,7,-9,['M.','LM','.L'],1);cuS(o,6,-17,a?['NN..NN','NMM.MM','MMM.ML','MMMMML','LMMMLL','.LLLL.']:['.NNNN.','NMMMMM','MMkkkk','MMMMML','LMMMLL','.LLLL.'],1);}
    else{cuS(o,7,-6,['.NNN..','NMMMM.','MMkkkk','MMMMML','LMMMLL','.LLLL.'],1);}
    cuS(o,-2,-4,['NM.','MkM','LL.'],1);return o.m;}}
+ /* Goblin Bookie: a goblin in a checked cap and waistcoat, a pencil behind his ear, writing in his book. His slate hangs under the twig */
+ ,book:{at:[-9,-7],dust:['#ffc020','#dc3a38','#fff6e6'],turn:1,
+  mk(p){const o=gpN(),a=p==='a',r=p==='r';
+   cuS(o,-4,-2,['GG..GG.','GGG.GGG'],1);
+   cuS(o,-5,-8,['.wcbwcbw.','jwbcwbcww','jwcbybcww','jwbcwbcww','.wcbybcw.','..bcwbc..'],1);
+   cuS(o,-10,-13,['CB...','DDC..','.CDDC','..BCC'],1);cuS(o,4,-13,['...BC','..CCB','CCCB.','CB...'],1);
+   cuS(o,-5,-14,['.DDDDDDC.','DEDDDDDCC','DDDDDDDCC','DDDDDDCCB','DDDDDDCCB','CDDDDCCB.','.CCCCBB..'],1);
+   cuS(o,-5,-18,['...qpqpq..','..qpnpnpn.','.qpnpnpnpn','.pnpnpnpnl','nnnnnnnll.'],1);
+   cuS(o,3,-15,['...Q','..8.','.7..','k...'],1);
+   if(p==='b')cuS(o,-4,-12,['AA..AA']);else{cuS(o,-4,-12,p==='l'?['yk..yk','ok..ok']:['ky..ky','ko..ko']);cuS(o,-4,-13,['AA..AA'],0);}
+   cuS(o,-3,-10,['EDC'],1);cuS(o,-4,-9,a?['kkkkk','WkWkW']:r?['kkkkk']:['..kkk'],0);
+   if(a){cuS(o,-9,-9,['DC.','.ww','..j'],1);cuS(o,-12,-14,['.99.','9887','9887','.77.'],1);cuS(o,3,-7,['ww.','.DC'],1);}
+   else{cuS(o,-10,-7+(r?-1:0),['Hwwww.','HwkkkJ','Hwwwwj','Hwkkwj','.HHHH.'],1);cuS(o,-5,-5,['DC'],1);if(r)cuS(o,-6,-9,['.87','87.','k..'],1);}return o.m;}}
+ /* Pruning Goblin: a goblin gardener in a straw hat and blue overalls with a pair of loppers as big as he is. He opens them wide and snips */
+ ,prun:{at:[-9,-10],dust:['#86cf4a','#3fa03a','#c98a44'],turn:1,
+  mk(p){const o=gpN(),a=p==='a',r=p==='r';
+   cuS(o,-3,-2,['FF..FF.','FFF.FFF'],1);
+   cuS(o,-4,-8,['.UeeeU..','VUUUUUT.','VUUyUUT.','VUUUUUT.','.UUUUTT.','.UU.UT..'],1);
+   cuS(o,-9,-13,['CB...','DDC..','.CDDC','..BCC'],1);cuS(o,5,-13,['...BC','..CCB','CCCB.','CB...'],1);
+   cuS(o,-4,-14,['.DDDDDDC.','DEDDDDDCC','DDDDDDDCC','DDDDDDCCB','DDDDDDCCB','CDDDDCCB.','.CCCCBB..'],1);
+   cuS(o,-7,-19,['.....9988....','....998887...','....cccccb...','.099888888777','998888877776.'],1);
+   if(p==='b')cuS(o,-3,-12,['AA..AA']);else{cuS(o,-3,-12,p==='l'?['yk..yk','ok..ok']:['ky..ky','ko..ko']);cuS(o,-3,-13,['AA..AA'],0);}
+   cuS(o,-2,-10,['EDC'],1);cuS(o,-3,-9,a||r?['kkkkk','WkWkW']:['kkkk'],0);
+   if(r)cuS(o,-13,-18,['j.....j','jj...jj','.ji.ij.','.jji.h.','..iih..','..KkK..','.cb.cb.','.cb.cb.','cb...cb','cb...cb','DC...DC'],1);
+   else if(a)cuS(o,-13,-17,['...j...','..jji..','..jih..','..jih..','..iih..','..KkK..','..ccb..','..ccb..','..ccb..','.DDCC..'],1);
+   else cuS(o,-11,-14,['..j..','.jji.','.jih.','.iih.','.KkK.','.ccb.','.ccb.','.ccb.','.DDC.','.ccb.','.ccb.','.cbb.'],1);return o.m;}}
 });
 /* the marks a cursed fruit carries (engine.js cuMk: k = the kind, n = drops left), upright on the fruit whatever way it rolled. R = its radius in cells */
 const CUX={
@@ -332,5 +358,11 @@ FXS.C_en.ev=(s,n,o,A,g)=>{if(RMO||!(s.p>0))return;const P=g.P;
 /* Overwatered: water runs from his spout behind the pile, and the jar's floor stands in it on his half (a merge there scores half): 3 cells of water with a ripple, spreading from his side as phase 2 starts (l.wet = seconds since then, and since the last pour) */
 {const b0=FXS.C_de.back;FXS.C_de.back=(c,g,s,t)=>{const w=s.l.wet;if(s.l.p&&w&&!RMO&&w[1]>.1&&w[1]<1.15&&s.dnt==null){const P=g.P,[x,y]=cuXY(s,g,1),X=fq(x-10*P,P),y0=y-5*P,B=fq(g.bot,P),e=Math.min(B,y0+(w[1]-.1)*2600*g.K),a=w[1]>.85?fq(y0+(w[1]-.85)*2600*g.K,P):y0,f=fst(t,12);for(let v=a,k=0;v<e;v+=P,k++){const o=((k+f)%7<3?0:P)*(k>4?1:0);c.fillStyle='#1c4a86';c.fillRect(X-P+o,v,4*P,P);c.fillStyle=(k-f*2+400)%5===0?'#b0ecfc':'#62c2ee';c.fillRect(X+o,v,2*P,P);}if(e>=B)for(let k=0;k<5;k++){const u=((t*3+k*.37)%1);c.fillStyle=k%2?'#b0ecfc':'#62c2ee';c.fillRect(fq(X+(k-2)*5*P*u,P),fq(B-Math.sin(u*3.1)*7*P,P),P,P);}}b0(c,g,s,t);};
  FXS.C_de.front=(c,g,s,t)=>{const w=s.l.wet;if(!w||s.p<=0)return;const P=g.P,B=fq(g.bot,P),W=g.R-g.L,u=RMO?1:Math.min(1,Math.max(0,w[0]-.35)/1.3),x0=fq(g.R-W*.5*u,P),f=RMO?0:fst(t,4);if(u<=0)return;c.save();c.beginPath();c.rect(x0,g.top,g.R-x0,B-g.top+P);c.clip();if(s.dnt!=null)c.globalAlpha=Math.max(0,1-s.dnt/.45);const A0=c.globalAlpha;for(let x=fq(g.L,P)-P,k=0;x<g.R+P;x+=4*P,k++){const h=(x<x0+4*P?1:x<x0+10*P?2:3+((k+f)%5===0?1:0))*P;c.globalAlpha=A0*.55;c.fillStyle='#2f83c6';c.fillRect(x,B-h,4*P,h);c.globalAlpha=A0*.9;c.fillStyle='#b0ecfc';c.fillRect(x,B-h-P,4*P,P);if((k*7+f)%6===0){c.fillStyle='#ffffff';c.fillRect(x+P,B-h+P,2*P,P);}}c.restore();};}
+/* Goblin Bookie's slate, on two strings under his twig: the fruit he bet on, the drops left in chalk, two marks for the ones made; then a tick or a cross (l.bk) */
+{const f0=FXS.C_de.front;FXS.C_de.front=(c,g,s,t)=>{const b=s.l.bk;if(!b||s.p<=0||s.dnt!=null){if(f0)f0(c,g,s,t);return;}const P=g.P,[x,y]=cuXY(s,g,1),X=x-9*P,Y=y+7*P,q=(i,j,w,h,z)=>{c.fillStyle=z;c.fillRect(X+i*P,Y+j*P,w*P,h*P);},K='#2a1a3a';
+ q(3,-5,1,5,'#cbb085');q(14,-5,1,5,'#cbb085');q(-1,0,20,17,K);q(0,-1,18,19,K);q(0,0,18,17,'#96562a');q(0,0,18,1,'#c98a44');q(0,0,1,17,'#c98a44');q(2,2,14,13,K);q(2,2,14,12,'#2c4a48');q(2,2,14,1,'#1c3432');
+ if(b.w){const G=b.w>0?['.........a','........aa','.......aa.','a.....aa..','aa...aa...','.aa.aa....','..aaa.....','...a......']:['aa.....aa.','.aa...aa..','..aa.aa...','...aaa....','...aaa....','..aa.aa...','.aa...aa..','aa.....aa.'];G.forEach((r,j)=>{for(let i=0;i<r.length;i++)if(r[i]==='a')q(4+i,4+j,1,1,b.w>0?'#86cf4a':'#ff7848');});return;}
+ drawFruit(c,X+6.5*P,Y+7*P,3.6*P,b.l);T(c,String(b.t),X+12.8*P,Y+7.2*P,5.4*P,b.t<4?'#ff7848':'#fff6e6');
+ for(let k=0;k<2;k++){const on=k<b.n,h=on&&k===b.n-1&&b.h<.4?1:0;q(4+k*6,12-h,4,1+h,on?'#ffc020':'#86a8a2');}};}
 /* their icons (badges, the depth map, the boss page): the creature itself on 24x24, made when first shown */
 if(typeof PXL!=='undefined')for(const k in CUM)if(!PXL[k])PXL[k]=()=>{const cv=document.createElement('canvas');cv.width=cv.height=24;const c=cv.getContext('2d'),m=CUM[k].mk('i');let a=99,b=99,e=-99,f=-99;for(const q of m.keys()){const[i,j]=q.split(',').map(Number);a=Math.min(a,i);b=Math.min(b,j);e=Math.max(e,i);f=Math.max(f,j);}const ox=Math.round((24-(e-a+1))/2)-a,oy=Math.round((24-(f-b+1))/2)-b;c.fillStyle='#2a1a3a';for(const q of m.keys()){const[i,j]=q.split(',').map(Number);for(const[u,v]of[[1,0],[-1,0],[0,1],[0,-1]])c.fillRect(i+ox+u,j+oy+v,1,1);}for(const[q,z]of m){const[i,j]=q.split(',').map(Number);c.fillStyle=z;c.fillRect(i+ox,j+oy,1,1);}return cv;};
