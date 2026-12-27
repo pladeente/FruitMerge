@@ -764,7 +764,7 @@ const CONO=new Set(['neg','rival','helix','spawn']); /* bosses with a win of the
 const nice=q=>{const m=Math.pow(10,Math.max(1,Math.floor(Math.log10(q))-1));return Math.round(q*(1+1e-9)/m)*m;};
 const RG={
  /* nd = how many depths (v1.73: 4 for the short daily run, R.nd; missing = DEPTHS). RG.ed = the normal depth a depth counts as for boss min depths and the shop's seed sizes */
- nd:R=>R.nd||DEPTHS,ends:R=>!!(R.tgr&&R.tgo.n||R.dly>=DLE)/* v1.249: the last boss ends the run, nothing deeper: a race or co-op run with a length, and the daily */,ed:(R,d=R.depth)=>R.nd?d*2:d,
+ nd:R=>R.nd||DEPTHS,ends:R=>!!(R.tgr&&R.tgo.n||R.dly>=DLE||R.che)/* v1.249: the last boss ends the run, nothing deeper: a race or co-op run with a length, the daily, and a challenge sent from v1.252 on (che) */,ed:(R,d=R.depth)=>R.nd?d*2:d,
  coX:(R,k)=>!!(R?R.tgc:RG.co)&&CONO.has(k), /* v1.233 left out of co-op runs (RG.co while one is being made) */
  bOk:(k,d,R)=>!BOSS[k].fin&&!RG.coX(R,k)&&BOSS[k].min<=d&&d<=(BOSS[k].max||1e9), /* may boss k be met at depth d (RG.ed) */
  new(jar='classic',stake=1,nd=0){const pool=Object.keys(BOSS).filter(k=>!BOSS[k].fin),bs=[];for(let d=1;d<(nd||DEPTHS);d++){const c=pool.filter(k=>RG.bOk(k,nd?d*2:d)&&!bs.includes(k));bs.push(RG.bpick(c,!nd&&!RG.bmOff));}bs.push(RG.fin());
