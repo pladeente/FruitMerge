@@ -117,14 +117,16 @@ F:{"rest":[136,114,[0,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22
 "u_chosen3":[34,34,[3244,3245,3246,3247,2722,2723,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,2724,3217,3218,3215,3248,3249]],
 "u_sold3":[29,40,[2659,2660,2661,2662,2663,2664,2661,2665,2666,2666,2666,2667,2668,2668,2661,2668,2666,2669,2669,2670,2670,2670,2671,2708,3221,3224,3250,3222,3222,3225,3222,3226,3226,3222,3222,3227,3228,3229,3251,3252]]},
 A:{"s_talk":[103,0],"s_smirk":[103,0],"s_hen_blink":[39,104],"s_hen_cluck":[33,105],"s_hen_front":[33,95],"s_hen_right":[33,95],"s_hen_shock":[33,95],"s_hen_duck":[33,95],"s_hen_comb":[33,95],"s_chosen0":[29,47],"s_sold0":[31,54],"s_chosen1":[67,47],"s_sold1":[69,54],"s_chosen2":[169,47],"s_sold2":[171,54],"s_chosen3":[207,47],"s_sold3":[209,54],"u_talk":[47,53],"u_smirk":[47,53],"u_eye_left":[53,36],"u_eye_right":[54,36],"u_eye_blink":[52,35],"u_hen_blink":[36,269],"u_hen_cluck":[30,270],"u_hen_front":[30,260],"u_hen_right":[30,260],"u_hen_shock":[30,260],"u_hen_duck":[30,260],"u_hen_comb":[30,260],"u_chosen0":[25,122],"u_sold0":[27,129],"u_chosen1":[101,122],"u_sold1":[103,129],"u_chosen2":[25,172],"u_sold2":[27,179],"u_chosen3":[101,172],"u_sold3":[103,179]},
-S:{"idle":[["rest",14],["rest2",10],["rest",10],["blink",2],["rest",8],["lookl",10],["rest",4],["lookr",10],["rest2",8],["blink",2],["rest",2],["blink",2],["rest",6]],
+S:{"idle":[["rest",14],["rest2",10],["rest",10],["blink",2],["rest",8],["lookl",10],["rest",4],["lookr",10],["rest",4],["rest2",8],["rest",4],["blink",2],["rest",2],["blink",2],["rest",6]],
 "gag":[["rest",6],["pop1",3],["pop2",9],["pop3",12],["pop4",9],["pop5",8],["lookr",5],["rest",4]],
-"talk":[["say1",2],["say3",1],["say2",2],["say1",2],["say2",1],["say3",2],["tip1",2],["tip2",2],["tip3",1],["tip1",2],["tip2",2],["tip3",2]],
+"talk":[["say1",2],["say3",2],["say2",2],["say1",3],["say3",2],["say2",2],["say3",2]],
+"tip":[["tip1",2],["tip3",2],["tip2",2],["tip1",3],["tip3",2],["tip2",2],["tip3",2]],
+"tipend":[["tip3",10]],
 "laugh":[["laugh1",5],["laugh2",2],["laugh3",2],["laugh2",2],["laugh3",2],["laugh2",2],["laugh3",2],["laugh2",3],["laugh1",4]],
 "opencoat":[["open1",5],["open2",1],["open3",1],["open4",1],["open5",3],["open6",7],["open",4]],
 "shutcoat":[["open",2],["open4",1],["open3",1],["open2",1],["open1",3],["rest",4]],
 "openidle":[["open",14],["hen1",2],["open",8],["hen2",14],["openb",2],["hen2",5],["hen3",10],["open",4],["hen4",2],["open",2],["hen4",2],["open",6],["hen5",9],["open",4]],
-"opentalk":[["show1",2],["show3",1],["show2",2],["show1",2],["show3",2]],
+"opentalk":[["show1",2],["show3",2],["show2",2],["show1",3],["show3",2]],
 "sale":[["sale1",4],["sale2",4],["sale3",2],["sale4",14]],
 "nosale":[["no1",8],["no2",9],["no3",18],["no4",14]],
 "soldout":[["out1",9],["out2",14],["out3",16]],
@@ -136,7 +138,7 @@ S:{"idle":[["rest",14],["rest2",10],["rest",10],["blink",2],["rest",8],["lookl",
 "map_gone":[["m_go2",6]],
 "close_hen":[["",20],["hen_blink",2],["",10],["hen_front",14],["hen_right",12],["",8],["hen_cluck",2],["",2],["hen_cluck",2],["",12]],
 "close_poke":[["hen_shock",8],["hen_duck",2],["hen_comb",14],["hen_duck",5],["hen_front",12]],
-"close_talk":[["talk",2],["smirk",1],["talk",2],["",2]],
+"close_talk":[["talk",2],["smirk",2],["talk",2],["",2]],
 "close_blink":[["eye_blink",2]]},
 L:{"hello":[["I found this on my way over here.","I'm willing to part with it, but for a... *reasonable price*...","Huehuehue..."],["Psst. Over here. You didn't see me, and I didn't see these."],["Fell off the back of a ute. Every last one of them."],["No receipts, no refunds, no questions. Lovely to meet you."]],"again":[["Back already? You've got taste. Or a problem."],["My favourite customer! I say that to everyone. Today I nearly mean it."],["Look who it is! The prices went up when I saw you coming."]],"sale":[["A pleasure doing business. Mostly mine.","Huehuehue..."],["Sold! No take-backs."],["You drive a hard bargain. Not hard enough, but hard."],["It suits you. So does being broke."]],"nosale":[["Fine. Walk away. See if I cry. I won't."],["Your loss. I've seen how you stack fruit."],["Someone else will want it. Someone with vision."]],"poor":[["That's not a price. That's pocket lint."],["Come back when your pockets jingle."],["I take coins. Not hopes."],["I'd give you a discount, but then I'd have to live with myself."]],"rich":[["My, what heavy pockets you have."],["Is all that for me? You shouldn't have. Well, you should."],["Funny thing. The price just changed."]],"soldout":[["That's the lot. All that's left is the hen."],["Cleaned me out! I'd be upset if I weren't so rich."],["Nothing left but the coat, and the coat's not for sale.","...How much?"]],"bye":[["You never saw me."],["Off you trot. Mind the boss."],["I'll find you. I always do.","Huehuehue..."]],"done":[["Pleasure doing business with you.","Huehuehue..."],["Don't look so sad. They were nearly yours the first time."],["You're a good egg. I'd know, I've got two."],["Tell your friends. Not the police ones."],["If anyone asks, you found it like that."]],"nothing":[["All that looking and no buying? Rude."],["Suit yourself. The hen liked you, too."],["Not even one? I polished them with my own sleeve."],["Fine. Next time they'll cost more."]],"hen":[["The hen's not for sale. Don't ask."],["What hen?"],["She's my accountant."],["She came with the coat."],["Eyes on the goods, not on the bird."]],"under":[["...You didn't see that."]]},
 W:{"s":{"places":[[32,50],[70,50],[172,50],[210,50]],"price":[12,34],"hen":[25,90,41,54],"chin":[137,41],"screen":[246,120]},"u":{"places":[[28,125],[104,125],[28,175],[104,175]],"price":[12,34],"hen":[22,255,41,51],"chin":[82,98],"screen":[137,282]}}};
@@ -158,11 +160,11 @@ const scpLast={},scpPick=k=>{const L=SCP.L[k];if(L.length<2)return L[0];let i=ri
 function scpOpen(){if(!RUN||G.state!=='rogue'||$('#scpP'))return;const S=RUN.scp,V=S&&S.v;if(!V||V.dn)return;if(typeof tipClose==='function')tipClose();if(G.mpSh)rgMs('rmsx');
  const first=!S.m&&!(PF.d&&PF.d.stats.scpm);if(!V.m){V.m=1;S.m++;rgEv(RUN,'scalper');rgSave();}
  const p=document.createElement('div'),cv=document.createElement('canvas'),tx=document.createElement('div');p.id='scpP';p.setAttribute('role','dialog');p.setAttribute('aria-label','The Scalper');tx.className='svx';p.append(cv,tx);$('#app').appendChild(p);
- let u,W,s,n,d,CW,CH_,ox,oy,box,ph='talk',A,on=-1,line='',lt=0,Q=[],nx=null,lt0=0,sayT=0,hen=null,zt=0,lf='',dead=0,bz=0,wide=0;const now=()=>performance.now(),tk=t=>Math.floor((now()-t)/1000*12);
+ let u,W,s,n,d,CW,CH_,ox,oy,box,ph='talk',A,on=-1,line='',lt=0,Q=[],nx=null,lt0=0,sayT=0,hen=null,zt=0,zf='open',pg=0,rs=0,lf='',dead=0,bz=0,wide=0;const now=()=>performance.now(),tk=t=>Math.floor((now()-t)/1000*12);
  const loop=(k,once,then)=>{A={k,t:now(),once,then};},
  /* say the lines one after the other: a = the loop while he talks, b = the one while he waits */
- say=(L,a,b,then)=>{Q=L.slice();nx={a,b,then};nxt();},
- nxt=()=>{if(!Q.length){const f=nx&&nx.then;nx=null;line='';text();if(f)f();return;}line=Q.shift();lt0=now();const hu=/^Huehue/.test(line);loop(hu&&nx.a==='talk'?'laugh':nx.a);if(RMO)lt0=0;text();},
+ say=(L,a,b,then)=>{Q=L.slice();pg=0;nx={a,b,then};nxt();},
+ nxt=()=>{if(!Q.length){const f=nx&&nx.then;nx=null;line='';text();if(f)f();return;}line=Q.shift();lt0=now();rs=0;const hu=/^Huehue/.test(line)&&(nx.a==='talk'||nx.a==='sale');if(hu&&nx.a==='sale')nx.b='wait';loop(hu?'laugh':nx.a==='talk'&&(pg++||!Q.length&&rint(2))?'tip':nx.a,ph==='end'&&!hu);if(RMO)lt0=0;text();}, /* v1.246: he keeps one pose for a whole page (finger up or not), a laugh is played to its end */
  full=()=>[...line].filter(c=>c!=='*').length,typed=()=>Math.floor((now()-lt0)/1000*38);
  const lay=()=>{const E=$('#app'),w=E.clientWidth,h=E.clientHeight;d=window.devicePixelRatio||1;u=w>h?'s':'u';W=SCP.W[u];const[sw,sh]=W.screen;CW=Math.round(w*d);CH_=Math.round(h*d);n=Math.max(1,Math.floor(Math.min(CW/sw,CH_/sh)+.04));s=n/d;ox=Math.floor((CW-sw*n)/2);oy=Math.floor((CH_-sh*n)/2);wide=ox>14*n||oy>24*n;if(!wide)oy=Math.min(oy,12*n);cv.width=CW;cv.height=CH_;cv.style.width=w+'px';cv.style.height=h+'px';p.style.setProperty('--b',s+'px');const x0=wide?Math.max(0,ox-12*n):0,y0=wide?Math.max(0,oy-12*n):0,x1=wide?Math.min(CW,ox+(sw+12)*n):CW,y1=wide?Math.min(CH_,oy+(sh+12)*n):CH_;box={x0,y0,x1,y1};p.classList.toggle('up',u==='u');lf='';text();},
  /* where he stands in the talk: his picture's top left corner, in cells of the screen */
@@ -184,31 +186,35 @@ function scpOpen(){if(!RUN||G.state!=='rogue'||$('#scpP'))return;const S=RUN.scp
  word=k=>{line=scpPick(k)[0];sayT=now()+2600+line.length*22;lt0=now();text();};
  const go=k=>{ph=k;on=-1;line='';text();},
  coat=()=>{go('coat');loop('opencoat',1,()=>{const f=()=>{loop('openidle');bz=setTimeout(()=>{if(ph==='coat')zin();},RMO?900:700);};if(RUN.coins>=30&&!first&&Math.random()<.6)say(scpPick('rich').slice(0,1),'opentalk','openidle',f);else f();});},
- zin=()=>{clearTimeout(bz);if(RMO){go('shop');return;}go('in');zt=now();},
+ zin=()=>{clearTimeout(bz);if(RMO){go('shop');return;}zf=A?cur():'open';go('in');zt=now();},
  shop=()=>{go('shop');hen={k:'close_hen',t:now()};},
- done=()=>{V.dn=1;rgSave();if(RMO){go('out');end();return;}go('out');zt=now();},
- end=()=>{ph='end';const so=bare();loop('shutcoat',1,()=>{const k=so&&V.n?'soldout':V.n?'sale':'nosale';loop(k,1);line='';const L=so&&V.n?scpPick('soldout'):V.n?first?SCP.L.done[0]:scpPick(Math.random()<.7?'done':'bye'):scpPick(Math.random()<.6?'nothing':'nosale');Q=L.slice();nx={a:k,b:k,then:bye};const t=now();line=Q.shift();lt0=t;if(RMO)lt0=0;text();});},
+ done=()=>{V.dn=1;rgSave();if(RMO){go('out');end();return;}zf='open';go('out');zt=now();},
+ end=()=>{ph='end';const so=bare();loop('shutcoat',1,()=>{const k=so&&V.n?'soldout':V.n?'sale':'nosale';loop(k,1);line='';const L=so&&V.n?scpPick('soldout'):V.n?first?SCP.L.done[0]:scpPick(Math.random()<.7?'done':'bye'):scpPick(Math.random()<.6?'nothing':'nosale');Q=L.slice();rs=1;nx={a:k,b:k,then:bye};const t=now();line=Q.shift();lt0=t;if(RMO)lt0=0;text();});},
  bye=()=>{ph='bye';line='';loop('bye',1,close);text();},
  close=()=>{if(dead)return;dead=1;clearTimeout(bz);p.remove();G.scpGo=RUN&&RUN.depth+'.'+RUN.jar;if(RUN&&G.state==='rogue'&&RUN.at==='hub'){rgHead();rgHub();bagSync();}};
- const ZS=[3,4,5,6],zoom=(x,back)=>{let k=tk(zt)>>1;if(k>=ZS.length){back?end():shop();return;}if(back)k=ZS.length-1-k;const f=ZS[k]/3,t=k/3,[px,py]=at(),X0=ox+(px+68)*n,Y0=oy+(py+66)*n,X1=ox+(W.chin[0]-12)*n,Y1=oy+(W.chin[1]-12)*n,X=X0+(X1-X0)*t,Y=Y0+(Y1-Y0)*t;x.fillStyle=`rgba(27,20,48,${.55+.45*t})`;x.fillRect(0,0,CW,CH_);const m=scpIm('open'),a=Math.round(X-68*n*f),b=Math.round(Y-66*n*f),w=Math.round(136*n*f),h=Math.round(114*n*f);x.drawImage(m,a,b,w,h);if(b+h<CH_)x.drawImage(m,0,113,136,1,a,b+h,w,CH_-b-h);};
+ /* the frame he is in, by the loop's own clock */
+ const cur=()=>RMO?ph==='talk'?'rest':ph==='coat'?'open':ph==='bye'?'bye4':scpAt(SCP.S[A.k],99,1):scpAt(SCP.S[A.k],tk(A.t),A.once);
+ /* the picture closes in on the lining and out again: one smooth move, .55 s, the dark behind him from the talk's to the close-up's (v1.246: it was 4 jumps, lit the map up and ended on an empty screen) */
+ const zoom=(x,back)=>{const q=Math.min(1,(now()-zt)/550);if(q>=1){back?end():shop();lf='';return draw();}const e=back?1-q:q,t=e*e*(3-2*e),f=1+t,[px,py]=at(),X0=ox+(px+68)*n,Y0=oy+(py+66)*n,X1=ox+(W.chin[0]-12)*n,Y1=oy+(W.chin[1]-12)*n,X=X0+(X1-X0)*t,Y=Y0+(Y1-Y0)*t;x.fillStyle=`rgba(18,12,34,${.8+.2*t})`;x.fillRect(0,0,CW,CH_);const m=scpIm(zf),a=Math.round(X-68*n*f),b=Math.round(Y-66*n*f),w=Math.round(136*n*f),h=Math.round(114*n*f);x.drawImage(m,a,b,w,h);if(b+h<CH_)x.drawImage(m,0,113,136,1,a,b+h,w,CH_-b-h);};
  /* a screen a little bigger than the drawing: its last row and columns go on to the edge */
  const edge=(x,m)=>{const a=ox-12*n,b=oy-12*n,w=m.width*n,h=m.height*n,R=CW-a-w,B=CH_-b-h;if(a>0)x.drawImage(m,0,0,1,m.height,0,b,a,h);if(R>0)x.drawImage(m,m.width-1,0,1,m.height,a+w,b,R,h);if(B>0){x.drawImage(m,0,m.height-1,m.width,1,a,b+h,w,B);if(a>0)x.drawImage(m,0,m.height-1,1,1,0,b+h,a,B);if(R>0)x.drawImage(m,m.width-1,m.height-1,1,1,a+w,b+h,R,B);}};
- const fr=()=>{if(dead||!p.isConnected)return;if(!RUN||G.state==='menu'){dead=1;p.remove();return;}if(now()-lt>=(RMO?200:1000/24)){lt=now();try{draw();}catch(e){console.error(e);if(typeof errLog!=='undefined')errLog.e=e;}}requestAnimationFrame(fr);};
- let ly=-1;const draw=()=>{const x=cv.getContext('2d'),T=tk(0);
+ const fr=()=>{if(dead||!p.isConnected)return;if(!RUN||G.state==='menu'){dead=1;p.remove();return;}if(!RMO||now()-lt>=200){lt=now();try{draw();}catch(e){console.error(e);if(typeof errLog!=='undefined')errLog.e=e;}}requestAnimationFrame(fr);};
+ let ly=-1;const draw=()=>{const x=cv.getContext('2d'),T=tk(0); /* v1.246: looked at on every screen refresh, drawn when his frame changes (it was 24 looks a second, so the steps came out 50 and 100 ms long in turn) */
   /* the talk: letters come one by one */
-  if(line&&ph!=='shop'){const q=Math.min(typed(),full());if(q!==ly){ly=q;const e=tx.querySelector('.svt p');if(e)e.innerHTML=scpSay(line,RMO?999:q);if(q>=full()){if(nx&&A.k!==nx.b)loop(nx.b);text();}}}else ly=-1;
+  if(line&&ph!=='shop'){const q=Math.min(typed(),full());if(q!==ly){ly=q;const e=tx.querySelector('.svt p');if(e)e.innerHTML=scpSay(line,RMO?999:q);if(q>=full())text();}
+   if(!rs&&q>=full()&&nx&&(A.k!=='laugh'||tk(A.t)>=scpLen('laugh'))){rs=1;const b=nx.b;if(A.k==='tip')loop('tipend',1,()=>loop(b));else if(A.k!==b)loop(b);}}else ly=-1;
   if(ph==='shop'&&line&&now()>=sayT){line='';text();}
   if(A&&A.once&&(RMO||tk(A.t)>=scpLen(A.k))&&A.then){const f=A.then;A.then=null;if(RMO&&ph==='bye')setTimeout(f,1400);else f();if(dead||!A)return;}
   if(ph==='bye'&&!line&&(RMO||tk(A.t)>=12)){line=SCP.L.under[0][0];lt0=now();text();}
-  const key=[ph,T,on,V.n,CW,CH_].join();if(key===lf&&ph!=='in'&&ph!=='out')return;lf=key;x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;x.clearRect(0,0,CW,CH_);
+  const sh=ph==='shop',tp=sh&&line&&!RMO?scpAt(SCP.S.close_talk,Math.min(tk(lt0),99)):'',bk=sh&&u==='u'&&!RMO&&T%46<2,bo=sh&&on>=0&&!RMO?[0,1,2,2,1,0][(T>>1)%6]:0;if(sh&&hen&&!RMO&&hen.k==='close_poke'&&tk(hen.t)>=scpLen('close_poke'))hen={k:'close_hen',t:now()};const hn=sh&&hen&&!RMO?scpAt(SCP.S[hen.k],tk(hen.t)):'',id=sh||ph==='in'||ph==='out'||!A?'':cur(),key=[ph,id,!!line,tp,bk,bo,hn,on,V.n,CW,CH_].join();if(key===lf&&ph!=='in'&&ph!=='out')return;lf=key;x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;x.clearRect(0,0,CW,CH_);
   if(ph==='in')return zoom(x,0);if(ph==='out')return zoom(x,1);const C=(id,a,b)=>{const m=typeof id==='string'?scpIm(id):id;x.drawImage(m,ox+(a-12)*n,oy+(b-12)*n,m.width*n,m.height*n);};
   if(ph==='shop'){x.fillStyle='#120c22';x.fillRect(0,0,CW,CH_);x.save();x.beginPath();x.rect(box.x0,box.y0,box.x1-box.x0,box.y1-box.y0);x.clip();x.fillStyle='#1b1430';x.fillRect(0,0,CW,CH_);C('close_'+u,0,0);if(!wide)edge(x,scpIm('close_'+u));
-   const pt=(k,L,t)=>{const id=scpAt(SCP.S[L],t);if(id)C(u+'_'+id,...SCP.A[u+'_'+id]);};
-   if(line&&!RMO)pt(0,'close_talk',Math.min(tk(lt0),99));else if(u==='u'&&on>=0)C(...(q=>[q,...SCP.A[q]])('u_eye_'+(on%2?'right':'left')));if(u==='u'&&!RMO&&T%46<2)C('u_eye_blink',...SCP.A.u_eye_blink);
-   if(hen&&!RMO){if(hen.k==='close_poke'&&tk(hen.t)>=scpLen('close_poke'))hen={k:'close_hen',t:now()};pt(0,hen.k,tk(hen.t));}
-   W.places.forEach(([a,b],i)=>{const g=V.s[i];if(!g||g.x)return C(u+'_sold'+i,...SCP.A[u+'_sold'+i]);const c=i===on;if(c)C(u+'_chosen'+i,...SCP.A[u+'_chosen'+i]);const m=pxC(scpIc(g));if(m){const up=c&&!RMO?[0,1,2,2,1,0][(T>>1)%6]:0;x.globalAlpha=V.n>=V.lim?.45:1;x.drawImage(m,ox+(a-10)*n,oy+(b-10-up)*n,24*n,24*n);x.globalAlpha=1;}});
+   const pt=k=>{if(k)C(u+'_'+k,...SCP.A[u+'_'+k]);};
+   if(line&&!RMO)pt(tp);else if(u==='u'&&on>=0)C(...(q=>[q,...SCP.A[q]])('u_eye_'+(on%2?'right':'left')));if(bk)C('u_eye_blink',...SCP.A.u_eye_blink);
+   pt(hn);
+   W.places.forEach(([a,b],i)=>{const g=V.s[i];if(!g||g.x)return C(u+'_sold'+i,...SCP.A[u+'_sold'+i]);const c=i===on;if(c)C(u+'_chosen'+i,...SCP.A[u+'_chosen'+i]);const m=pxC(scpIc(g));if(!m)lf='';else{const up=c?bo:0;x.globalAlpha=V.n>=V.lim?.45:1;x.drawImage(m,ox+(a-10)*n,oy+(b-10-up)*n,24*n,24*n);x.globalAlpha=1;}});
    if(wide){x.strokeStyle='#c8860f';x.lineWidth=2*n;x.strokeRect(box.x0+n,box.y0+n,box.x1-box.x0-2*n,box.y1-box.y0-2*n);}x.restore();return;}
-  x.fillStyle='rgba(18,12,34,.8)';x.fillRect(0,0,CW,CH_);if(!A)return;const id=RMO?ph==='talk'?'rest':ph==='coat'?'open':ph==='bye'?'bye4':scpAt(SCP.S[A.k],99,1):scpAt(SCP.S[A.k],tk(A.t),A.once),[px,py]=at();C(id,px+12,py+12);
+  x.fillStyle='rgba(18,12,34,.8)';x.fillRect(0,0,CW,CH_);if(!A)return;const[px,py]=at();C(id,px+12,py+12);
   if(line){C(u==='s'?'box_side':'box_up',(u==='s'?138:5)+12,(u==='s'?26:py-56)+12);C('plate',(u==='s'?151:13)+12,(u==='s'?21:py-61)+12);}};
  /* a tap in the talk: the whole line at once, then the next one */
  const tap=()=>{if(ph==='bye')return close();if(line&&nx){if(typed()<full()){lt0=0;return;}return nxt();}if(ph==='coat'){if(A.k==='opencoat'&&A.then){const f=A.then;A.then=null;f();}else zin();}};

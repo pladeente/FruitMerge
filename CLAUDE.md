@@ -14,18 +14,15 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
-- [ ] **0a. Three fixes from the user's notes (27 Dec: first).** Their words: `docs/notes-2026-12-27.md`
-  - [ ] **The Scalper** is choppy, and a lot of his animations flash: find out why, tell the user, fix it. They love him apart from that. A lead, not proven: `scalper.js` draws at most 24 times a second (`fr`, line 196) for loops of 12 a second, so on a 60 Hz phone the steps may come out uneven
-  - [ ] **The finishing animation:** the zoom in starts before the animation has ended. Delay it
-  - [ ] **Dive Bomb** (Swoop + Encore, `dbomb`) must not be steered to while the player has no bird or pet charm. The user asked for this one change to offers. Steering is `RG.miss` and `RG.fwW` (`rogue.js`)
-- [ ] **0b. New curses, one update (the user, 27 Dec: straight after 0a; ahead of the order below).** List first (name, what it does, how it looks), build on the go
-  - [ ] **The 8 boss curses** (`CUR`, `rogue.js`) become little curse minions. Go through them with the user
+- [x] 27 Dec, v1.246: **0a. Three fixes** (Scalper timing and flashes, the boss zoom waits for the defeat, Dive Bomb steered to only with a bird or pet). For the user to judge on the phone
+- [ ] **0b. New curses, one update (the user, 27 Dec: ahead of the order below).** List first (name, what it does, how it looks), build on the go
+  - [ ] **The 8 boss curses** (`CUR`, `rogue.js`) become little curse minions. Go through them with the user. Each new curse should be something a build can use, as Blight feeds rock builds, never only a penalty (from the 26 Dec handover)
   - [ ] **Curses from fruit pests**, many with sprites that float around the jar: the user's 16 names are in the notes file. Look at the goblins here too (the user: not fully used yet)
   - [ ] Ask with the list: do curses touch only the Orchard, or the jar too? Suggested to the user, not answered: both, soil and water trouble (root rot) on the Orchard, bugs (ants, snails) in the jar
 - [ ] **0. Dailies.** v1.245, on main 27 Dec: Buds, the streak, the Daily shop and Daily all time are built (`daily.js`)
   - [x] 27 Dec, v1.245: the shop is stocked (32 looks, 28,600 Buds, the user's prices) and has a tile on the main menu, in What's new's place
   - [ ] **The 21 looks kept for awards** (`docs/daily-shop-stock.md`): list an award for each, wait for the user's pick, then wire them in
-  - [ ] The user publishes `database.rules.json` (new fields `c` and `w`).
+  - [x] 27 Dec: `database.rules.json` published by the user (fields `c` and `w`)
 - [ ] **B. Every icon at 24x24** (the user, 25 Dec). Rules `docs/icon-style.md`, list `docs/icon-list.md`, workshop `tools/icons` (its `README.md`; **`/iconeditor`** opens the page, reads what the user did and saves it). **Upgrades are the normal object, no joke; charms and fusions can be a little silly. Every icon the user passed or drew is locked in `add.py`: never redraw one unless they fault it**
   - [ ] The user goes through them in their own time: `/iconeditor` brings in drawings and faults (27 Dec, v1.242.1: 23 drawings in, 48 of 577 checked). What they pass or draw moves to the page's purple Reviewed by itself. The crates match the opening animation (`CRSP`, `icons.js`): change one, change the other. Seven skip tickets move (`PXA24`, `tools/icons/draw/anim.py`)
   - [ ] Then the skins' awards (3)
@@ -48,7 +45,6 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [ ] To ask: the Animated label for the six older backgrounds (redrawn in v1.198) that did not move before
   - [ ] The mascot: tips at Ripeness 1 only, named Cocky (24 Dec). The red-tailed black cockatoo replaces the fruit fly (Dee, 23 Dec): ten sprites and wiring notes on `claude/project-thread-3kxrss` (`art/mascot/cockatoo/NOTES.md`), art only; the older plan is `art/mascot/fruit-fly-notes.md`
   - [ ] Dee's mechanic ideas (end of `art/bosses/README.md`): list first
-- [x] 27 Dec, v1.244, on main: Text size reaches everything, bigger names on the build sideways, birch shop tabs, flashing arrows, Drop and the slider can be moved
 - [ ] **5. Items** ("Items after that" in "Now"). List first. Also the user's (27 Dec): more items of the kind "every time you do X, Y gains +Z Mult", and charms whose active is based on time
 - [ ] **6. The rest of Social, after all the content above (the user, 23 Dec):** a weekly boss, gifts and curses, and 5 social frames, drawn (`art/social/NOTES.md` on the Duet branch) (`DESIGN.md` "Step 15, social").
   - [ ] Daily scores against friends (step 6 of the plan of 25 Dec)
@@ -60,7 +56,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/cool-gates-mbez8d` (v1.245.1, same as main). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/great-bell-cxatpz` (v1.246; main is at v1.245.1). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **The user's call:** 12 regular bosses have no counter (Mirror, Hourglass, Rot, Gambler, Twins, Quarry, Wilt, Masks, Grandmaster, Lid, Sky Whale, Mooleywonk).
