@@ -14,6 +14,11 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
+- [ ] **0i. The release check (the user's go, 27 Dec): one command, `tools/check`, run before every release.** It must print a few lines only (ok, or what broke), so it costs next to no tokens
+  - [x] 27 Dec: `node --expose-internals tools/check/names.js` (2 s): a name declared twice, a const written to, a name declared nowhere, dead code
+  - [ ] The play check: loads the game, plays heavy builds and every boss, upright and sideways, fails on any error
+  - [ ] The cost check: processor time a frame at rest and after a drop against saved numbers (thread clock, `ARCH.md` "A framed piece whose size slides"), and pictures built or `toDataURL` calls while nothing changes
+- [ ] **0j. Code sweep, after 0i (the user, 27 Dec: suggested, waiting on the go).** Measured, never a rewrite: what is drawn or built again every frame though nothing changed, over all scenes, bosses and items, worst first. Dead code found so far: 14 functions and names, 3.6 KB (`names.js` lists them), 5 undeclared writes
 - [x] 27 Dec, v1.252: **Challenges end at the depth 4 boss (the user)**, those sent from this update on (`ARCH.md` "The daily ends"). An Endless race still goes on
 - [x] 27 Dec, v1.253: **Frame rate dips the moment a fruit is dropped (the user):** the drops bar drew its pixel frame again on every frame of its slide (upright only), now once (`ARCH.md` "A framed piece whose size slides"). To judge on the user's phone
 - [ ] **0h. The drops bar never turns orange (8 drops left) or red (5), found 27 Dec:** the code sets the colours, but its pixel frame keeps the first one, so it stays teal upright. To ask the user: fix it, or is teal fine
@@ -102,7 +107,7 @@ Scripts, in load order (one global scope): `icons.js`, `icons24.js`, `rogue.js` 
 
 ## Every release
 
-A `LOG` entry in `app.js` (player-facing, newest first; name new items but never say what they do, they are surprises: the user, 8 Dec) and a version bump, a `sw.js` `CACHE` bump (and `CORE` if a file is added or renamed), `BOSSES.md`/`DESIGN.md`/the topic file current, the game test, push to the dev branch, merge to main only when the user says so.
+A `LOG` entry in `app.js` (player-facing, newest first; name new items but never say what they do, they are surprises: the user, 8 Dec) and a version bump, a `sw.js` `CACHE` bump (and `CORE` if a file is added or renamed), `BOSSES.md`/`DESIGN.md`/the topic file current, the game test, `node --expose-internals tools/check/names.js` (no FAULT), push to the dev branch, merge to main only when the user says so.
 
 ## Code conventions (full list in `ARCH.md`)
 
