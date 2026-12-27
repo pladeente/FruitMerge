@@ -97,7 +97,7 @@ function cuTk(s,g,dt,A,sd){const l=s.l;if(l.k&&CUM[l.k]&&l.p)s.k=l.k;const U=CUM
  if(s.at!=null){s.at+=dt;if(s.at>(U.bit?.7:1.1))s.at=null;}
  if(U.bit){if(l.hot&&!s.h0){s.at=0;if(!RMO&&l.hx!=null){const x0=x+U.at[0]*P,y0=y+U.at[1]*P,end=()=>{if(s.l.hx!=null&&s.l.hot)A.burst(s.l.hx,s.l.hy,U.dust,6,{v:70,vy:-20,g:200,T:.4});};
     fxAd(A,{k:'fn',x:x0,y:y0,T:.36,dl:.18,fa:1,ly:1,d:(c,q,g2)=>{const u=Math.min(1,Math.max(0,(q.t-.18)/.36)),p=g2.P,tx=s.l.hx==null?x0:s.l.hx,ty=s.l.hy==null?y0:s.l.hy,bx=fq(x0+(tx-x0)*u,p),by=fq(y0+(ty-y0)*u-Math.sin(u*Math.PI)*22*g2.K,p);fxBlob(c,bx,by,p,cuS(gpN(),0,0,U.bit).m);},end});}}s.h0=l.hot;}
- else if(!RMO){s.iw+=dt;if(s.iw>8.5&&s.at==null){s.iw=fhs(A.fr,sd)*3;s.at=0;}}}
+ else if(l.ac!==s.ac){if(s.ac!=null&&l.ac>s.ac)s.at=0;s.ac=l.ac;}else if(!RMO&&!U.turn){s.iw+=dt;if(s.iw>8.5&&s.at==null){s.iw=fhs(A.fr,sd)*3;s.at=0;}}}
 function cuDr(c,g,s,t,sd){const U=CUM[s.k];if(s.p<=0||!U)return;const P=g.P,[x,y]=cuXY(s,g,sd),a=s.age||0,ty=y+(U.hang?0:P),gone=s.dnt!=null?1-s.dnt/.45:1;if(gone<=0)return;
  const n=RMO||a>.75?3:a>.6?2:a>.45?1:0;if(!n)return;c.save();c.globalAlpha=s.p;if(gone<1)fxBlob(c,x,ty,P,fxFade(cuTwig(sd,3),gone));else fzC(c,'cut'+sd+n,x,ty,P,()=>cuTwig(sd,n));
  const T=s.at,q=(t+(sd>0?2.3:0))%9.4,p=T!=null&&!RMO?(U.bit?(T<.18?'r':'a'):s.k==='bramble'?(T<.6?'a':'l'):s.k==='pest'||s.k==='uproot'?(fst(T,5)%2?'i':'a'):'a'):s.l.hot?'r':RMO?'i':q<.13||q>4.6&&q<4.73?'b':U.bit&&q>6&&q<7.1?'l':'i',up=n>2&&a<1.15&&!RMO?Math.max(0,(a-.8)/.35):1;

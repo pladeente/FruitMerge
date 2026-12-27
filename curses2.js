@@ -222,3 +222,31 @@ Object.assign(CUM,{
    if(a){cuS(o,-6,-10,['9y','88','77'],1);cuS(o,-8,-7,['.DDD','DDC.'],1);}
    else{cuS(o,-7,-6,['DDDC'],1);cuS(o,-10,-7+(r?-1:0),['jiih','jihg','jihg','.hg.'],1);if(r)cuS(o,-9,-11,['98','87'],1);}return o.m;}}
 });
+/* the marks a cursed fruit carries (engine.js cuMk: k = the kind, n = drops left), upright on the fruit whatever way it rolled. R = its radius in cells */
+const CUX={
+ /* wool: 9 tufts of three sizes round the rim, 6 with 2 drops left, 3 with 1 */
+ w(R,n){const m=new Map(),q=n>2?9:n>1?6:3;for(let k=0;k<q;k++){const t=k/q*6.283-1.2,a=Math.max(1.4,R*[.35,.25,.31][k%3]),e=R*[.82,.96,.88][k%3],x=Math.cos(t)*e,y=Math.sin(t)*e;for(let j=Math.floor(y-a);j<=y+a;j++)for(let i=Math.floor(x-a);i<=x+a;i++){const d=Math.hypot(i-x,j-y);if(d<=a)m.set(i+','+j,(i-x)+(j-y)>a*.7||(i-x)+(j-y)>a*.1&&(i+j*2)%5===0?'#cac8d4':'#ffffff');}}return m;},
+ /* a scale's shell: a ridged brown dome over the top two thirds */
+ s(R){const m=new Map(),b=Math.round(R*.05);for(let j=-R-1;j<=b;j++)for(let i=-R-1;i<=R+1;i++){const d=Math.hypot(i,j);if(d>R+1.2)continue;const u=(i+j)/R,rg=Math.round(Math.hypot(i,j-b))%4===0;m.set(i+','+j,j===b?'#5f2f16':rg?(u<-.4?'#c98a44':'#6e3a1c'):u<-.9?'#eebf78':u<-.2?'#c98a44':u<.5?'#96562a':'#6e3a1c');}return m;},
+ /* stung: a sore with a dark hole, and more rot spots the closer it is to going mouldy */
+ q(R,n){const m=new Map(),x=Math.round(R*.3),y=-Math.round(R*.35),s=R>7?2:1;for(let j=-s-1;j<=s+1;j++)for(let i=-s-1;i<=s+1;i++){const d=Math.hypot(i,j);if(d<=s+1.1)m.set((x+i)+','+(y+j),d<=s*.6?'#3a1020':d<=s+.2?'#8a1e2a':'#c0d860');}
+  [[-.5,-.1],[.1,.45],[-.2,-.6],[.55,.25],[-.45,.4]].slice(0,Math.max(0,5-n)).forEach(([u,v])=>{const i=Math.round(u*R),j=Math.round(v*R);for(const[a,b]of[[0,0],[1,0],[0,1],[1,1]])m.set((i+a)+','+(j+b),a&b?'#5e7d24':'#9cc235');});return m;},
+ /* a grub looking out of its hole (n = its bob) */
+ c(R,n){const o=gpN(),x=Math.round(R*.25),y=-Math.round(R*.3);cuS(o,x-3,y-2,['.kkkkk.','kkkkkkk','kkkkkkk','.kkkkk.']);cuS(o,x-2,y-3-(n?1:0),['.RSR.','RSRRQ','RkRkQ','RRRQQ','.RQP.'],1);return o.m;},
+ /* a gall: a tan lump on the fruit's shoulder */
+ g(R){const m=new Map(),a=Math.max(2.2,R*.42),x=-Math.round(R*.45),y=-Math.round(R*.55);for(let j=-Math.ceil(a);j<=a;j++)for(let i=-Math.ceil(a);i<=a;i++){const d=Math.hypot(i,j),u=(i+j)/a;if(d<=a)m.set((x+i)+','+(y+j),u<-.8?'#f2e2bd':u<.1?'#cbb085':u<.8?'#8f7252':'#54402f');}m.set(x+','+y,'#3a2418');if(a>3)m.set((x+1)+','+y,'#3a2418');return m;},
+ /* a cuckoo's egg: pale blue with brown flecks, over the whole fruit */
+ e(R){const m=new Map();for(let j=-R-2;j<=R+1;j++)for(let i=-R-1;i<=R+1;i++){const w=(R+1.1)*(j<0?.96-.1*(j/R)*(j/R):1),d=Math.hypot(i/w,j/(j<0?R+2.1:R+1.1));if(d>1)continue;const u=(i+j)/R,h=Math.abs(Math.sin(i*12.9+j*78.2)*437.5)%1;m.set(i+','+j,h>.93&&d<.88?'#8a5a2b':u<-.8&&d<.8?'#ffffff':u<-.1?'#cdeefc':u<.7?'#b0ecfc':'#62c2ee');}return m;}};
+function cuMark(c,g,q,t){const P=g.P,R=Math.max(3,Math.round(q.r/P)),n=q.k==='c'?(RMO?0:Math.floor(t*1.6+q.x*.01)%3===0?1:0):q.k==='w'||q.k==='q'?q.n:0;fzC(c,'cm'+q.k+R+'.'+n,fq(q.x,P),fq(q.y,P),P,()=>CUX[q.k](R,n));}
+const CUHK={mealy:'w',scale:'s',qfly:'q',gall:'g',cuck:'e'};
+/* in front of the fruit: the marks */
+FXS.C_en.front=(c,g,s,t)=>{const l=s.l;if(!l.p||s.dnt!=null)return;for(const q of l.mk||[])cuMark(c,g,q,t);};
+/* the held fruit's mark goes over it once the creature has thrown its bit (the engine draws the held fruit after the front scenes) */
+FXS.C_en.top=(c,g,s,t)=>{const l=s.l,k=CUHK[s.k];if(l.p&&s.dnt==null&&k&&l.hot&&l.hx!=null&&(RMO||s.at==null||s.at>.54))cuMark(c,g,{k,x:l.hx,y:l.hy,r:l.hr,n:k==='w'?3:5},t);};
+FXS.C_en.ev=(s,n,o,A,g)=>{if(RMO||!(s.p>0))return;const P=g.P;
+ if(n==='cuant'){const sd=o.x-g.L<g.R-o.x?-1:1,x1=sd<0?g.L:g.R,W=Math.abs(x1-o.x)+o.r;
+  fxAd(A,{k:'fn',x:o.x,y:o.y,T:1.2,fa:1,ly:1,d:(c,q,g2)=>{const u=Math.min(1,q.t/1.2),p=g2.P,x=fq(o.x+sd*W*Math.max(0,u-.15)/.85,p),y=fq(o.y-Math.min(1,u/.15)*3*p+(fst(q.t,8)%2)*p,p);c.save();c.beginPath();c.rect(g2.L,-9999,g2.R-g2.L,99999);c.clip();drawFruit(c,x,y,o.r,o.l);const N=Math.max(2,Math.round(o.r*2/(7*p)));for(let k=0;k<N;k++)fxBlob(c,fq(x+(k-(N-1)/2)*6*p,p),fq(y+o.r,p),p,cuS(gpN(),-2,0,fst(q.t+k*.1,8)%2?['IIJH.','k.k.k']:['IIJH.','.k.k.']).m);c.restore();}});}
+ else if(n==='cugrub'){const[x,y]=cuXY(s,g,-1),f=o.f;fxAd(A,{k:'fn',x,y,T:.6,dl:.15,fa:1,ly:1,d:(c,q,g2)=>{const u=Math.min(1,Math.max(0,(q.t-.15)/.6)),p=g2.P;fxBlob(c,fq(x+(f.x-x)*u,p),fq(y+(f.y-y)*u-Math.sin(u*Math.PI)*26*g2.K,p),p,cuS(gpN(),-2,-1,fst(q.t,8)%2?['.RSR.','RkRkQ','.QQP.']:['.RSRR','RkRkQ','QQPP.']).m);}});}
+ else if(n==='cuswap'){const l=s.l,x=l.hx==null?o.x:l.hx,y=l.hy==null?o.y:l.hy,sg=u=>Math.sin(u*Math.PI);fxAd(A,{k:'fn',x:o.x,y:o.y,T:.4,fa:1,ly:1,d:(c,q,g2)=>{const u=Math.min(1,q.t/.4),w=22*g2.K;drawFruit(c,o.x+(x-o.x)*u-sg(u)*w,o.y+(y-o.y)*u,10*g2.K,o.a);drawFruit(c,x+(o.x-x)*u+sg(u)*w,y+(o.y-y)*u,10*g2.K,o.b);}});}};
+/* their icons (badges, the depth map, the boss page): the creature itself on 24x24, made when first shown */
+for(const k in CUM)if(!PXL[k])PXL[k]=()=>{const cv=document.createElement('canvas');cv.width=cv.height=24;const c=cv.getContext('2d'),m=CUM[k].mk('i');let a=99,b=99,e=-99,f=-99;for(const q of m.keys()){const[i,j]=q.split(',').map(Number);a=Math.min(a,i);b=Math.min(b,j);e=Math.max(e,i);f=Math.max(f,j);}const ox=Math.round((24-(e-a+1))/2)-a,oy=Math.round((24-(f-b+1))/2)-b;c.fillStyle='#2a1a3a';for(const q of m.keys()){const[i,j]=q.split(',').map(Number);for(const[u,v]of[[1,0],[-1,0],[0,1],[0,-1]])c.fillRect(i+ox+u,j+oy+v,1,1);}for(const[q,z]of m){const[i,j]=q.split(',').map(Number);c.fillStyle=z;c.fillRect(i+ox,j+oy,1,1);}return cv;};
