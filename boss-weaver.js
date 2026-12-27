@@ -11,14 +11,14 @@ const CI={},CS=[];
 function ci(h){if(h==null)return 0;if(typeof h==='number')return h;let v=CI[h];if(v!=null)return v;const x=(typeof FXP!=='undefined'&&FXP[h])||h;
  const r=parseInt(x.slice(1,3),16),g=parseInt(x.slice(3,5),16),b=parseInt(x.slice(5,7),16);v=CI[h]=((255<<24)|(b<<16)|(g<<8)|r)>>>0;return v;}
 /* a grid centred on its anchor: cell (i,j) lives at (i+ox, j+oy). id marks the part that wrote it (0 empty, 65535 outline) */
-function grid(w,h,ox,oy){return{w,h,ox:ox==null?w>>1:ox,oy:oy==null?h>>1:oy,c:new Uint32Array(w*h),id:new Uint16Array(w*h),pid:0,cur:0,ol:OUT};}
-function put(G,i,j,col){if(col==null||col===false)return;i=Math.floor(i);j=Math.floor(j);const x=i+G.ox,y=j+G.oy;if(x<0||y<0||x>=G.w||y>=G.h)return;const k=y*G.w+x;G.c[k]=ci(col);G.id[k]=G.cur;}
+function grid(w,h,ox,oy){return{w,h,ox:ox==null?w>>1:ox,oy:oy==null?h>>1:oy,c:new Uint32Array(w*h),id:new Uint16Array(w*h),pid:0,cur:0,k0:1e9,k1:-1,ol:OUT};}
+function put(G,i,j,col){if(col==null||col===false)return;i=Math.floor(i);j=Math.floor(j);const x=i+G.ox,y=j+G.oy;if(x<0||y<0||x>=G.w||y>=G.h)return;const k=y*G.w+x;G.c[k]=ci(col);G.id[k]=G.cur;if(k<G.k0)G.k0=k;if(k>G.k1)G.k1=k;}
 function get(G,i,j){const x=Math.floor(i)+G.ox,y=Math.floor(j)+G.oy;if(x<0||y<0||x>=G.w||y>=G.h)return 0;return G.c[y*G.w+x];}
 function has(G,i,j){const x=Math.floor(i)+G.ox,y=Math.floor(j)+G.oy;if(x<0||y<0||x>=G.w||y>=G.h)return false;return G.c[y*G.w+x]!==0;}
 /* a part: everything fn draws gets one id, then a dark line is drawn round it (over older parts too, so overlaps read).
    o.ol: outline colour (null = none); o.soft: outline only against empty cells (a part that should melt into what is behind it) */
-function part(G,fn,o={}){const id=++G.pid;G.cur=id;fn(G);G.cur=0;const ol=o.ol===undefined?G.ol:o.ol;if(ol==null)return;const oc=ci(ol),W=G.w,H=G.h,A=[];
- for(let k=0;k<W*H;k++)if(G.id[k]===id)A.push(k);
+function part(G,fn,o={}){const id=++G.pid,p0=G.k0,p1=G.k1;G.k0=1e9;G.k1=-1;G.cur=id;fn(G);G.cur=0;const k0=G.k0,k1=G.k1;if(p0<k0)G.k0=p0;if(p1>k1)G.k1=p1;const ol=o.ol===undefined?G.ol:o.ol;if(ol==null)return;const oc=ci(ol),W=G.w,H=G.h,A=[];
+ for(let k=k0;k<=k1;k++)if(G.id[k]===id)A.push(k);
  for(const k of A){const x=k%W,y=(k-x)/W;for(const d of[1,-1,W,-W]){const q=k+d;if(d===1&&x===W-1||d===-1&&x===0||q<0||q>=W*H)continue;const qi=G.id[q];if(qi===id||qi===65535)continue;if(o.soft&&G.c[q])continue;if(o.keep&&o.keep.includes(qi))continue;G.c[q]=oc;G.id[q]=65535;}}}
 /* fills. f(i,j,nx,ny,u,v) returns a colour or null. Normals are for an ellipsoid, (u,v) the cell's place across the shape (-1..1) */
 function ell(G,cx,cy,rx,ry,f){const i0=Math.floor(cx-rx-1),i1=Math.ceil(cx+rx+1),j0=Math.floor(cy-ry-1),j1=Math.ceil(cy+ry+1);
@@ -312,7 +312,7 @@ FXS.B_web={
    b=NBK.bake(G);F.WR.set(k,b);}
   if(b)NBK.draw(c,b,f.x,f.y,Q);},
  bg(c,g,s,t){if(!s.tx)return;const F=FXS.B_web,Y=F.lay(g),Q=Y.Q,dead=s.dnt!=null,dn=dead?s.dnt:0;c.save();c.globalAlpha=s.p;c.imageSmoothingEnabled=false;
-  const G0=F.garden(g);if(!fxQn())c.drawImage(G0.cv,G0.ax*Q,Y.rim+G0.ay*Q,G0.w*Q,G0.h*Q);
+  if(!fxQn()){const G0=F.garden(g);c.drawImage(G0.cv,G0.ax*Q,Y.rim+G0.ay*Q,G0.w*Q,G0.h*Q);}
   /* the web (it fades as it tears away at the end) */
   const W0=F.web(g,s.ripA>.7||s.ripT>.5?s.rip:(s.ripT>0?s.rip:-1),s.tear);const wf=dead?cl((dn-1.2)/1.2,0,1):0;c.globalAlpha=s.p*.85*(1-Math.round(wf*4)/4);c.drawImage(W0.cv,W0.ax*Q,Y.rim+W0.ay*Q,W0.w*Q,W0.h*Q);
   /* dew on the silk: a soft blue drop, and a white glint that wanders round the web */
