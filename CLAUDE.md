@@ -14,8 +14,8 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
-- [x] 27 Dec, v1.254: **0i. The release check** (`node tools/check/run.js`, `ARCH.md` "The release check"): names, a play of every boss and item both ways and about 500 pages, and the cost against the last release
-- [x] 27 Dec, v1.254: **0h. The drops bar** turns orange at 8 drops left and red at 5 again (upright)
+- [x] 27 Dec, v1.255: **0i. The release check** (`node tools/check/run.js`, `ARCH.md` "The release check"): names, a play of every boss and item both ways and about 500 pages, and the cost against the last release
+- [x] 27 Dec, v1.255: **0h. The drops bar** turns orange at 8 drops left and red at 5 again (upright)
 - [ ] **0j. Code sweep, after 0i (the user, 27 Dec: suggested, waiting on the go).** Measured, never a rewrite: what is drawn or built again every frame though nothing changed, over all scenes, bosses and items, worst first. Start with `node tools/check/cost.js all=1 v=1`: it lists what is built at rest. Seen on 27 Dec, pictures put again every frame or oftener: `fxBlobI` (The Fog, The Thief, The Masks, The Orchard Queen's pair), `kraken.js` render, `boss-slime.js` render, `boss-bleak.js` bg0. Dead code found so far: 17 functions and names, 3.6 KB (`names.js` lists them), 5 undeclared writes
 - [ ] **0f. Layout bug, found 27 Dec, older than v1.247:** turn the phone sideways and back upright on the run map, and the map comes back small and the tool buttons squashed
 - [ ] **0b. New curses, one update (the user, 27 Dec: ahead of the order below).** List first (name, what it does, how it looks), build on the go
@@ -59,7 +59,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/focused-ramanujan-1cn5gg` (v1.254, main has v1.253). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/focused-ramanujan-1cn5gg` (v1.255, main has v1.254: smoother crates). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
 - **v1.253, to judge on the user's phone:** no more frame dip as a fruit is dropped.
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).

@@ -269,7 +269,7 @@ html.rt .wur.sc,html.rt .wusc,html.rt .wuls,html.rt .tip.wuc,html.rt .msg.stall{
 .sfcm{color:#c9b8a4}.wub.sfx{display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*3);z-index:3}.wub.sfx .px{width:calc(var(--u)*12);height:calc(var(--u)*12);margin:0}.wub.sfx::after{content:'';position:absolute;inset:calc(var(--u)*-6) 0 0}
 
 /* v1.221 the end screens (ends.js): the shed behind the page, the crate on its floor with its words on a dark plate */
-#endC{position:absolute;z-index:1;image-rendering:pixelated;pointer-events:none;max-width:none}#stage:has(#endC){overflow:clip!important}#stage:has(#endC) #ui{z-index:2}#app:has(#endC) :is(#bossB,#cuB){visibility:hidden}
+#endC{position:absolute;z-index:1;image-rendering:pixelated;pointer-events:none;max-width:none}.endC{position:absolute;inset:0;z-index:1;overflow:hidden}.endC canvas{position:absolute;image-rendering:pixelated;max-width:none}.endH{position:absolute;left:0;right:0;z-index:1;background:#120a1f}#stage:has(#endC){overflow:clip!important}#stage:has(#endC,.endC) #ui{z-index:2}#app:has(#endC) :is(#bossB,#cuB){visibility:hidden}
 .wuce .crt canvas,#endK .crt canvas{margin-bottom:calc(var(--cc)*-5)}.wuce .crt b,#endK .crt b{padding:.15em .5em .2em;background:#1a1028;box-shadow:0 0 0 calc(var(--u,1px)*1) #57447a;text-shadow:none}.wuce .crt span i,#endK .crt span i{background:#1a1028}
 #endK{position:absolute;transform:translateX(-50%);pointer-events:auto}#endK .crt{--cc:inherit;margin:0;font-size:17px}#endK .crt canvas{margin-top:0}
 /* the Almanac's boss page */

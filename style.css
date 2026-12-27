@@ -15,7 +15,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-o
 .pill:active{transform:translateY(1px)}
 .ib{min-width:44px;height:44px;padding:0 10px;border-radius:22px;background:var(--panel);font:800 18px var(--body)}
 #stage{position:relative;overflow:hidden;border-radius:14px;flex:none}
-.crfx{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;background:#1b1029d9;transition:opacity .4s;cursor:pointer}.crfx.out{opacity:0;pointer-events:none}.crfx{overflow:hidden;align-items:flex-start;justify-content:flex-start}.crfx canvas{flex:none;image-rendering:pixelated}
+.crfx{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;transition:opacity .4s;cursor:pointer}.crfx::before{content:'';position:absolute;inset:0;background:#1b1029d9;animation:crpan .2s}.crfx canvas{position:relative}.crgh{animation:crgo .3s both!important;pointer-events:none}.crgh *{animation:none!important}.crgh .crt{visibility:hidden}@keyframes crgo{to{opacity:0}}.crfx.out{opacity:0;pointer-events:none}.crfx{overflow:hidden;align-items:flex-start;justify-content:flex-start}.crfx canvas{flex:none;image-rendering:pixelated}
 .msg.crw{visibility:hidden}.msg.crin{animation:crpan .3s both}@keyframes crpan{from{opacity:0}}.msg.crin .it li,.msg.crin .tile.big{animation:crin .35s .15s both}.msg.crin .it li:nth-child(2){animation-delay:.23s}.msg.crin .it li:nth-child(3){animation-delay:.31s}.msg.crin .it li:nth-child(4){animation-delay:.39s}@keyframes crin{from{opacity:0;transform:translateY(12px) scale(.95)}}
 @media (prefers-reduced-motion:reduce){.msg.crin,.msg.crin .it li,.msg.crin .tile.big{animation:none}}
 #cuB{position:absolute;top:5px;right:102px;z-index:2;display:flex;flex-direction:row;gap:3px;padding:2px;cursor:pointer}#cuB i.cu{display:flex;padding:2px;border-radius:7px}#cuB .cu .px{width:15px;height:15px;margin:0}#cuB .en{background:#fb8500}#cuB .de{background:#e63946}#cuB .de.wait{opacity:.45}
@@ -472,7 +472,7 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 .go.pxb:active{transform:translateY(4px)}.go.pxb:active::before{background-image:var(--pd);transform:translateY(-4px)}
 .go.pxb:disabled:active{transform:none}.go.pxb:disabled:active::before{background-image:var(--pb);transform:none}
 /* v1.180 the shop as a market stall: awning and posts in #stall, the sign, the Specials chalkboard and the counter drawn by pxui.js */
-#stall{position:absolute;inset:0;pointer-events:none}#stall canvas{position:absolute;image-rendering:pixelated}
+#stall,.stgh{position:absolute;inset:0;pointer-events:none}:is(#stall,.stgh) canvas{position:absolute;image-rendering:pixelated}
 .msg.stall{padding-top:17px;padding-bottom:0}.msg.stall .mode{margin-top:4px}
 h3.sgn{position:relative}.msg.stall h3.sgn{width:var(--sw);height:var(--sh);margin:0 auto;font-size:0;color:transparent}
 h3.sgn .sgc{position:absolute;left:0;top:0;width:100%;height:100%;image-rendering:pixelated}
