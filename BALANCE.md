@@ -1069,3 +1069,16 @@ The same way: v1.241 against v1.242, 84 jars each (depths 1 to 8), jars lost in 
 
 - **None is easier beyond chance:** the widest gap that way is 6 jars only the old one lost against 2. The Pruner fed with his fruit is harder: 12 jars only the new one lost against 4.
 - **The Swarm and The Auditor stay soft for the bot** (1 to 4% lost). The eggs, the tag and the receipt ask a person to change plans, and the bot plays on as if they were not there, so it can not say how they feel. To judge by playing.
+
+## Two finals, old against new (v1.243, 27 Dec)
+The Reaper and Spawn made harder (the user: both beat the bot less than an average depth 7 boss). v1.242.2 against v1.243, the same 137 saved builds of depths 5 to 8 put on depth 8, with the target cut (to 50% for The Reaper, 30% for Spawn) so the bot loses about half. **So compare old with new here, never these numbers with other bosses'.** 252 jars plain, 126 with his fruit (Reaper `ggraft,monst`, Spawn `glade,smaple`). No script errors.
+
+| Boss | Plain, old | new | Feeds, old | new |
+|---|---|---|---|---|
+| The Reaper | 58 | 63 | 57 | 61 |
+| Spawn | 50 | 56 | 44 | 47 |
+
+- **Beyond chance on the plain jars:** The Reaper 21 jars only the new one lost against 8, Spawn 20 against 7. With their fruit the gaps are smaller (9 against 4, 8 against 5): too few jars to be sure.
+- **The moves as first listed did nothing:** The Reaper 58 to 60, Spawn 50 to 50. A fruit taken or shrunk is room in the jar. So a fruit The Reaper takes costs a drop too, and Spawn spits every 3 drops (was 5), each turn of it worth 5%, with his toxin at 2% and his toads at 4% (from 1.5 and 3).
+- **Tried for Spawn, 168 jars each (old 49):** toxin 2% and toads 4%: 54. Limit of 20 toads: 52. 1 toad in 3 strikes: 51. Toads 4% and 1 in 3: 49. The spit at 8% instead of 5%: the same.
+- The bot does not try to merge the fruit he wants or spits on, so a person who does should lose less than this. To judge by playing.

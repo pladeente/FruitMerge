@@ -4,6 +4,7 @@
 //  3. git worktree add <dir> origin/main; serve it with PORT=8130 node <dir>/tools/bot/srv.js, and the new copy on 8131
 //  4. PORT=8130 node bosses.js play <out.json> <jars a depth> 1 old.json <boss>, the same with 8131 and new.json (four of these at once on 4 cores)
 //  5. node oldnew.js cmp old.json new.json
+// A final boss: few bot runs reach depth 8, so put the builds of depths 5 to 8 on it (R.depth=8, R.bs filled up to 8) and cut the target with TGM=.5 (env), so about half the jars are lost
 // A boss passes when "new" loses no fewer jars than "old" by more than chance. Look at the jars only one side lost, and at the share of the target: it moves before the losses do.
 const fs=require('fs'),path=require('path'),J=f=>JSON.parse(fs.readFileSync(f)),[,,m,a,b,n,items]=process.argv;
 if(m==='states'){const S=J(a),src=fs.readFileSync(path.join(__dirname,'..','..','rogue.js'),'utf8'),I=(items||'').split(',').filter(Boolean),out=[],CH=(()=>{const vm=require('vm'),c={console,Math,localStorage:{getItem:()=>null},document:{addEventListener(){},querySelector:()=>null}};c.window=c;vm.createContext(c);for(const f of['icons.js','icons24.js'])vm.runInContext(fs.readFileSync(path.join(__dirname,'..','..',f),'utf8'),c);vm.runInContext(src+';window.CHX0=CH;',c);return c.CHX0;})();
