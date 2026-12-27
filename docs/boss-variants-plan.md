@@ -71,7 +71,7 @@ Boss curses come after all of these. Each batch: the list is checked in the code
 - **Rules changed while filming:** a Glowing fruit bounced off before its light counted, so it now works for its first 75 frames in the pile; a merge next to a rock counts if the new fruit bumps it within 0.7 s.
 
 ## Batch 3 (built 27 Dec, v1.239)
-**The user, 27 Dec:** a pop-up on the screen whenever a boss gains or loses a % (score taken, line, swing). They draft how it looks from a screenshot of The Hourglass turning a Brittle into sand. Difficulty and any imbalance between the variants are looked at together later.
+**The user, 27 Dec:** a pop-up on the screen whenever a boss gains or loses a % (score taken, line, swing). It shows in the news box (v1.240, `ARCH.md`). Difficulty and any imbalance between the variants are looked at together later.
 
 Bug scan first, six faults fixed (v1.239): the Hourglass gave a drop back when phase 2 began with none left; on the Clockwork Jar at Ripeness 8 his 2 drops were never taken; The Clock was slower (3 s) than the Clockwork Jar's own 2 s; the Tide's line jumped 52 px in one frame at phase 2; the Lid's rubble hung in mid-air as the jar rose; the Blackout's dim stopped short of the rim held sideways.
 
