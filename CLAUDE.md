@@ -40,6 +40,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [ ] To ask: the Animated label for the six older backgrounds (redrawn in v1.198) that did not move before
   - [ ] The mascot: tips at Ripeness 1 only, named Cocky (24 Dec). The red-tailed black cockatoo replaces the fruit fly (Dee, 23 Dec): ten sprites and wiring notes on `claude/project-thread-3kxrss` (`art/mascot/cockatoo/NOTES.md`), art only; the older plan is `art/mascot/fruit-fly-notes.md`
   - [ ] Dee's mechanic ideas (end of `art/bosses/README.md`): list first
+- [x] 27 Dec, v1.244, on `claude/charming-turing-hyzt4v`, not on main: Text size reaches everything, bigger names on the build sideways, birch shop tabs, flashing arrows, Drop and the slider can be moved
 - [ ] **5. Items** ("Items after that" in "Now").
 - [ ] **6. The rest of Social, after all the content above (the user, 23 Dec):** a weekly boss, gifts and curses, and 5 social frames, drawn (`art/social/NOTES.md` on the Duet branch) (`DESIGN.md` "Step 15, social").
   - [x] 27 Dec, v1.241, on main: a red number on the Inbox for every unread message, a removed challenge is called off for everybody (its saved run and Continue go), and the menu's award can be swiped and tapped to pin
