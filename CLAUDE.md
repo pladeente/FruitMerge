@@ -21,7 +21,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [ ] **0b. New curses, one update (the user, 27 Dec: ahead of the order below).** The user (28 Dec): this whole window is curses; make a rule for each name on the list with the mechanics added since the first curses (fruit types and the like), draw it, then program it, a few at a time, never in bulk; plus other ideas. They then say which to keep, change or drop, so nothing goes to main before that
   - [x] 28 Dec, v1.256: **The 8 boss curses** sit in the jar as little minions (`curses.js`, `BOSSES.md` "Curse minions"). To judge on the phone
   - [x] 28 Dec, v1.257: **21 new curses** drawn and playing (the 16 names and 5 extra, two of them goblins), on the branch. Rules, who can use each, and more ideas: `docs/new-curses-list.md`
-  - [ ] The user says keep, change or drop for each (`?dev`, Curses list, picks any). Then: drop the rest, wiki lines (`links.txt`, `mechanics.txt`, `make.js`), curse contracts for the kept ones if wanted, merge
+  - [ ] The user says keep, change or drop for each (pick page: https://claude.ai/artifact/S823mgWUDeo1rz3bZSX5US, `?dev`, Curses list, plays any). Then: drop the rest, wiki lines (`links.txt`, `mechanics.txt`, `make.js`), curse contracts for the kept ones if wanted, merge
 - [ ] **0. Dailies.** v1.245, on main 27 Dec: Buds, the streak, the Daily shop and Daily all time are built (`daily.js`)
   - [x] 27 Dec, v1.245: the shop is stocked (32 looks, 28,600 Buds, the user's prices) and has a tile on the main menu, in What's new's place
   - [ ] **The 21 looks kept for awards** (`docs/daily-shop-stock.md`): list an award for each, wait for the user's pick, then wire them in
