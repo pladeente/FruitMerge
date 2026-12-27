@@ -93,3 +93,28 @@ Bug scan first, six faults fixed (v1.239): the Hourglass gave a drop back when p
 - **The Blackout:** lights every 4 to 6 drops, as now, and every 3 drops in the dark he swaps two fruit, taking one away from its match. Two pairs of red eyes blink where he did it.
 
 **To know when building:** each wall needs its own closing (`vz` is one number, `Rw=W-L` in `bossTick`). The Hourglass at depth 7 is already the hardest of the six (55% lost), The Vise can be met at depth 1: measure those two first. Held sideways, The Clock's, The Tide's and The Blackout's defeats run off the top as the jar grows back (`zK`): hold the zoom when this batch is built.
+
+## Batch 4 (draft of 27 Dec, waits on the user's go; nothing built)
+**Bug scan, tested in the running game (v1.241), to fix with the batch:**
+- **The Swarm:** Rich Soil still adds a size, so sizes 2 and 3 drop, not 1 and 2 (`genT`, `t+=h('soil')`). His text says "whatever your Orchard says".
+- **The Thief:** charms that act before he is there keep working when he takes them, as `ro.off` runs after them (`jar`, and `RG.jarCfg` before that): Spark Plug, Gold Leaf, Bell Miner, Change Ringing, Big Basket and White Flag. All 273 charms were tried in the leftmost slot.
+- **The Thief and curse charms:** Cracked Mirror, Lights Out, Pressure Cooker and Heart of Stone lose their reward but keep their curse. Proposed: leave it, he takes the good half.
+- **The Auditor in the Blender Jar:** her cut uses points × Mult, not the jar's own sum: a merge that should pay 211 paid 168 (`sc`). The same line loses the Gambler's halved merges when the Queen pairs the two (read in the code, not played).
+- `BOSSES.md` has the wrong first depth for The Swarm, The Taxman and The Auditor (1) and The Thief (4).
+
+**Lost by the bot today, average of depths 1 to 7:** Auditor 1.6%, Swarm 4.2%, Taxman 9%, Pruner 28%, Thief 30%. The first three have room for a harder move, the last two get a mild one.
+
+| Boss | Way out | Feeds the boss |
+|---|---|---|
+| **The Swarm** | Charged: its merge is a bug zapper, your next 2 fruit come from your Orchard as normal | Treat or Candied: sweet, the gnats breed on it, your next 3 fruit are all Cherries. Overripe: they eat it, it shrinks a size instead of growing |
+| **The Taxman** | Ghost: off the books, its merge starts his count again | Gold or Coin: the coins it pays go to him. Overripe: a late fee, 1 coin when it ripens by itself |
+| **The Pruner** | Rock: a merge touching a rock can't be cut, the blades chip on it | Wildcard: it is in every family, so its merge is always cut. Overripe: overgrown, once it has ripened its next merge is cut whatever its family |
+| **The Thief** | Glowing: caught in the light, when it lands he gives back what he took for 3 drops | Gold: he pockets the gold the moment it lands. Chameleon: his disguise, he takes one more charm until it merges |
+| **The Auditor** | Chameleon: false papers, its merge is not cut | Treat: a bribe, her limit is 1 lower for the next 3 merges. Double Yolk: claimed twice, its second merge scores nothing |
+
+**Phase 2 moves (today's numbers stay, the move comes on top):**
+- **The Swarm:** only Cherries, as now, and every 4 drops they lay eggs on your biggest fruit of size 3 to 6. Merge it within 4 drops or it hatches into Cherries, one for every 2 sizes, rounded up.
+- **The Taxman:** a coin every 2 drops, as now, and every 6 drops he puts a red tag on your biggest fruit. Merge it within 4 drops, or he takes 3 coins. If you can't pay, he takes the fruit.
+- **The Pruner:** two families, as now, and the second one follows you: every 5 drops it becomes the family you last scored with. Shown a drop ahead.
+- **The Thief:** 2 charms, as now, and every 4 drops he swaps your Next fruit for the one in his sack. The sack starts with a rock and always shows what is in it.
+- **The Auditor:** a quarter above ×4, as now, and every 5 drops she asks for a receipt: make the size she shows (3 to 6, the one you have made least) within 5 drops, or she fines you 5% of the target.
