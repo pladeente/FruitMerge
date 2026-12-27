@@ -416,7 +416,9 @@ class Plague{
   for(const t of L){if(t.n>0){if(--t.n<=0){t.st='wake';t.t=0;}continue;}t.age++;if(t.age===R.lay&&!t.laid){t.laid=1;t.lq=1;}}
   /* last drop's hunters strike; new ones are picked from those sitting on fruit */
   for(const t of L)if(t.hot&&!t.n&&t.st!=='strike')t.want='strike';
-  const nA=L.filter(t=>!t.n).length,k=Math.min(R.max,Math.ceil(nA/R.per)),by=(a,b)=>hs(a.id,this.t*9|0)-hs(b.id,this.t*9|0),aw=L.filter(t=>!t.n&&!t.hot&&!(t.soon>0)&&t.st!=='strike').sort(by),used=new Set(L.filter(t=>t.hot&&t.on).map(t=>t.on.ref));let m=0;
+  const nA=L.filter(t=>!t.n).length,k0=Math.min(R.max,Math.ceil(nA/R.per)),by=(a,b)=>hs(a.id,this.t*9|0)-hs(b.id,this.t*9|0),aw=L.filter(t=>!t.n&&!t.hot&&!(t.soon>0)&&t.st!=='strike').sort(by),used=new Set(L.filter(t=>t.hot&&t.on).map(t=>t.on.ref));let m=0,k=k0;
+  /* a light in the jar (R.lure): one toad more, the nearest one, and it goes for the Glowing fruit */
+  if(R.lure&&aw.length){const f=(this.fr||[]).find(f=>f.gl&&!f.no&&!f.air&&!used.has(f.ref)),t=f&&aw.filter(t=>t.st==='sit').sort((a,b)=>Math.hypot(a.x-f.x,a.y-f.y)-Math.hypot(b.x-f.x,b.y-f.y))[0];if(!t)k++;else{used.add(f.ref);if(t.on&&t.on.ref===f.ref)t.soon=.3;else{const y1=f.y-f.r+4;this.hop(t,f.x,y1,Math.max(26,t.y-y1+24),.45);t.soon=.6;}aw.splice(aw.indexOf(t),1);}}
   for(const t of aw){if(m>=k)break;if(!t.on||t.on.no||used.has(t.on.ref))continue;used.add(t.on.ref);t.soon=.3+this.rnd()*.3;m++;}
   /* not enough of them sit on a fruit he can shrink: others hop to the nearest one */
   for(const t of aw){if(m>=k)break;if(t.soon>0||t.st!=='sit')continue;const f=(this.fr||[]).filter(f=>!f.no&&!f.air&&!used.has(f.ref)).sort((a,b)=>Math.abs(a.x-t.x)+Math.abs(a.y-t.y)*.5-Math.abs(b.x-t.x)-Math.abs(b.y-t.y)*.5)[0];if(!f)break;used.add(f.ref);const y1=f.y-f.r+4;this.hop(t,f.x,y1,Math.max(26,t.y-y1+24),.45);t.soon=.6+this.rnd()*.2;m++;}}
