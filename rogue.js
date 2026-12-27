@@ -752,6 +752,7 @@ const CUR={
  magp:{n:"Magpie's Debt",k:'en',d:()=>'A magpie lends you 5 coins. Clear the jar with at least 6 drops left or it takes back 10. You can go into debt.'},
  locu:{n:'Locusts',k:'en',d:()=>'Every drop without a merge brings a locust. At 4 they eat your 3 smallest fruit. Merge the fruit one sits on to squash it.'},
  crab:{n:'Hermit Crab',k:'en',d:()=>'Every 8 drops a crab moves into a fruit. It walks the fruit one spot sideways after every drop, and the fruit only merges if you drop its match right on it.'},
+ bats:{n:'Fruit Bat Colony',k:'en',d:()=>'Bats hang under the rim and hide the top quarter of the jar. A combo of 4 scares them off.'},
  rrot:{n:'Root Rot',k:'de',d:()=>'Every 4 drops your leftmost working Orchard item switches off.'},
  wlog:{n:'Waterlogged',k:'de',d:()=>'Your Orchard only works on half of your fruit, at random.'},
  udry:{n:'Underwatered',k:'de',d:()=>'Your Orchard is asleep. 3 merges in one combo wake it for 4 drops.'},
