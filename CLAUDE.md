@@ -14,9 +14,12 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
-- [x] 27 Dec, v1.247: **0c. Frame rate low on both phones** (Pixel 8a and A54: the page repainted 60 times a second for a hidden glow). The user: better
 - [x] 27 Dec, v1.248: **0d. More frame rate, the first four of a full sweep** (`ARCH.md` "Kept pictures"). The Queen's arrival, the sideways menu, heavy bosses, the jar under solid sideways screens. No change to the picture: the user's condition, checked old against new
-- [ ] **0e. Frame rate, the rest of the sweep (the user picks):** Bleak Night's grey (half his frame), The Leech (all graphics, cause not found), the Kraken's arms, a 60 fps limit as an Option for 120 Hz screens. Any that changes the picture is shown first. The Clock and The Fog barely gained in 0d: their gears and fog banks really move every frame
+- [x] 27 Dec, v1.249: **Dailies end at the depth 4 boss**, from the daily of 28 Dec (`RG.ends`, `ARCH.md` "The daily ends")
+- [ ] **0e. Frame rate, the rest of the sweep (the user's pick, 27 Dec):**
+  - [ ] Bleak Night's grey (half his frame). A change to the picture is shown first
+  - [ ] A 60 fps limit in Options, on by default, can be turned off
+  - Dropped: The Leech (the user: never been an issue). The Kraken's arms: only when the user brings it up. The Clock and The Fog barely gained in 0d: their gears and fog banks really move every frame
 - [ ] **0f. Layout bug, found 27 Dec, older than v1.247:** turn the phone sideways and back upright on the run map, and the map comes back small and the tool buttons squashed
 - [ ] **0b. New curses, one update (the user, 27 Dec: ahead of the order below).** List first (name, what it does, how it looks), build on the go
   - [ ] **The 8 boss curses** (`CUR`, `rogue.js`) become little curse minions. Go through them with the user. Each new curse should be something a build can use, as Blight feeds rock builds, never only a penalty (from the 26 Dec handover)
@@ -59,7 +62,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/nice-carson-fwfktu` (v1.248, on main). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/nice-carson-fwfktu` (v1.249, on main). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **The user's call:** 12 regular bosses have no counter (Mirror, Hourglass, Rot, Gambler, Twins, Quarry, Wilt, Masks, Grandmaster, Lid, Sky Whale, Mooleywonk).

@@ -764,7 +764,7 @@ const CONO=new Set(['neg','rival','helix','spawn']); /* bosses with a win of the
 const nice=q=>{const m=Math.pow(10,Math.max(1,Math.floor(Math.log10(q))-1));return Math.round(q*(1+1e-9)/m)*m;};
 const RG={
  /* nd = how many depths (v1.73: 4 for the short daily run, R.nd; missing = DEPTHS). RG.ed = the normal depth a depth counts as for boss min depths and the shop's seed sizes */
- nd:R=>R.nd||DEPTHS,ed:(R,d=R.depth)=>R.nd?d*2:d,
+ nd:R=>R.nd||DEPTHS,ends:R=>!!(R.tgr&&R.tgo.n||R.dly>=DLE)/* v1.249: the last boss ends the run, nothing deeper: a race or co-op run with a length, and the daily */,ed:(R,d=R.depth)=>R.nd?d*2:d,
  coX:(R,k)=>!!(R?R.tgc:RG.co)&&CONO.has(k), /* v1.233 left out of co-op runs (RG.co while one is being made) */
  bOk:(k,d,R)=>!BOSS[k].fin&&!RG.coX(R,k)&&BOSS[k].min<=d&&d<=(BOSS[k].max||1e9), /* may boss k be met at depth d (RG.ed) */
  new(jar='classic',stake=1,nd=0){const pool=Object.keys(BOSS).filter(k=>!BOSS[k].fin),bs=[];for(let d=1;d<(nd||DEPTHS);d++){const c=pool.filter(k=>RG.bOk(k,nd?d*2:d)&&!bs.includes(k));bs.push(RG.bpick(c,!nd&&!RG.bmOff));}bs.push(RG.fin());
@@ -1449,7 +1449,7 @@ const acOn=id=>!ACH[id].old||!!(PF.d&&PF.d.ach[id]),cosOn=key=>!LOCK[key]||acOn(
 const SOON=new Set(['fs.rogues']);
 /* v1.245 looks sold in the daily shop (daily.js): key -> price in Buds. Locked until bought (stats bsp.<key>), never opened by an award */
 /* 27 Dec 2026 starts over (the user, v1.245): the day the dailies' rewards went live has a new seed, a new attempt and its own board (daily/920814, a path the rules allow); a run of the old one is dropped (RG.saved) */
-const DLR=20814,DSP={};for(const[p,k,L]of[[300,'pf','piggy clover fuse mtree glade mring battery metro'],[1500,'fm','jack gear hive vine rind'],[700,'pl','gard piggy slot jester windup shroom dand'],[1100,'bg','cave vault zen pantry glass circus hive slots shroom'],[1300,'fs','cut sweet tide']])for(const id of L.split(' '))DSP[k+'.'+id]=p; /* the user's prices, 27 Dec (frames cost the most: they show on the leaderboard and there are few); art in shop-backs.js and shop-looks.js */
+const DLR=20814,DLE=20815/* the first daily that ends at its last boss (28 Dec 2026, the user) */,DSP={};for(const[p,k,L]of[[300,'pf','piggy clover fuse mtree glade mring battery metro'],[1500,'fm','jack gear hive vine rind'],[700,'pl','gard piggy slot jester windup shroom dand'],[1100,'bg','cave vault zen pantry glass circus hive slots shroom'],[1300,'fs','cut sweet tide']])for(const id of L.split(' '))DSP[k+'.'+id]=p; /* the user's prices, 27 Dec (frames cost the most: they show on the leaderboard and there are few); art in shop-backs.js and shop-looks.js */
 const LOCK={};for(const id in ACH)for(const k of unL(ACH[id]))LOCK[k]=id;
 const ACHQ=[]; /* awards earned and not yet shown */
 function achCheck(R,n,d){for(const id in ACH){const a=ACH[id];if(PF.d.ach[id]||!a.on.split(' ').includes(n))continue;let hit=false;try{hit=!!a.t(R,d,PF.d.stats);}catch(e){}if(!hit)continue;
