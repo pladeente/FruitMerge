@@ -1,6 +1,31 @@
 /* Overripe: the dailies' own rewards (v1.245, the user, 27 Dec): Buds, the daily shop and the Daily all time board. The daily run itself is in core.js (dayN, dlyS, dlyPost, dlyTop) and rogue-ui.js (dlyTab, ovEnd).
    Buds are only earned by finishing a daily run and only buy looks (DSP in rogue.js). Nothing here holds a balance: the profile keeps bud.<day> (what that day's run paid) and bsp.<key> (what a look cost), both only ever going up, so two devices merge without losing or doubling any (mergeProfile takes the larger of each). The streak is counted from the days that paid.
    The all time board is added up on each phone from the days' own boards (daily/<day>, entries with c = depths cleared and w = 1 won, 0 lost, 2 given up at once), from DAT0 on. An entry counts if it was sent within 3 days of its day, so a day is final after that and is kept (store dat). */
+PXD24.stall=`
+....kkkkkkkkkkkkkkkk....
+...khrrccchrrrcccrrRk...
+..khrrcccchrrrccccrrRk..
+.khrrrcccchrrrccccrrrRk.
+khrrrccccchrrrcccccrrrRk
+krrrrcccccrrrrcccccrrrRk
+kRRRRCCCCCRRRRCCCCCRRRHk
+khrrrccccchrrrcccccrrrRk
+krrrRccccCrrrRccccCrrRRk
+.krRkkccCkkrRkkccCkkrRk.
+.kkkkKkkkKKkkKKkkkKkkkk.
+.kenkKKKKKKpmKKKKKKkenk.
+.kenkKOoKKppmZKKlgKkenk.
+.kenkOooMKpmmZKlggGkenk.
+.kenkoooMKgmZGKgggGkenk.
+.kenkKoMKKKgGKKKgGKkenk.
+kkkkkkkkkkkkkkkkkkkkkkkk
+kEEeeeeeeeeeeeeeeeeeeenk
+knnnnnnnnnnnnnnnnnnnnNNk
+.kkkkkkkkkkkkkkkkkkkkkk.
+.kNNNNKNNNNKNNNNKNNNNKk.
+.kennnNennnNennnNennnNk.
+.kennnNennnNennnNennnNk.
+.kkkkkkkkkkkkkkkkkkkkkk.`;
 PXD24.bud=`
 ...........kk...........
 ..........kApk..........
@@ -26,7 +51,7 @@ PXD24.bud=`
 ..........kgGGGGGjk.....
 ..........kgGkkkkk......
 ...........kk...........`;
-PXL.bud=()=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=24;PXD24.bud.trim().split('\n').forEach((r,j)=>{for(let i=0;i<24;i++)if(PXP24[r[i]]){x.fillStyle=PXP24[r[i]];x.fillRect(i,j,1,1);}});return c;};
+for(const k of['bud','stall'])PXL[k]=()=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=24;PXD24[k].trim().split('\n').forEach((r,j)=>{for(let i=0;i<24;i++)if(PXP24[r[i]]){x.fillStyle=PXP24[r[i]];x.fillRect(i,j,1,1);}});return c;};
 /* what a run pays: finishing it, each depth cleared, a win, and 5 more for every day in a row after the first, most (20) from the fifth day on */
 const BUDP={fin:10,dep:2,win:10,st:5,mx:5},budN=n=>(Math.min(n,BUDP.mx)-1)*BUDP.st;
 const budS=()=>(PF.d||PF.load()).stats,budD=d=>budS()['bud.'+d]||0,budSum=p=>{const S=budS();let n=0;for(const k in S)if(k.startsWith(p))n+=S[k];return n;},budB=()=>Math.max(0,budSum('bud.')-budSum('bsp.'));
@@ -50,7 +75,7 @@ const budL=()=>Object.keys(DSP).map(key=>{const[k,id]=key.split('.');return{key,
 const budBt=e=>e.on?'<span class="ske">Equipped</span>':e.own?`<button class="skb" data-a="budw" data-k="${e.k}" data-i="${e.id}">Equip</button>`:`<button class="skb bdb${budB()<e.p?' no':''}" data-a="budb" data-k="${e.key}">${ic('bud')}${e.p}</button>`;
 function budShop(){const A=budL(),n=budSt(),v=budB();let t=G.buT||'all';if(!A.some(e=>budIs(e,t)))t='all';G.buT=t;const T=SKB.filter(([k])=>k==='all'||k!=='ti'&&A.some(e=>budIs(e,k))),L=A.filter(e=>budIs(e,t)).sort((a,b)=>a.own-b.own||a.p-b.p||a.n.localeCompare(b.n)),
   hw=`A daily run pays ${BUDP.fin} for finishing, ${BUDP.dep} a depth and ${BUDP.win} for a win. Each day in a row adds ${BUDP.st}, up to ${budN(9)} from day ${BUDP.mx}.`;
- let m=mfS({s:'bud'+t,c:'mbud',h:'Daily shop',i:'bud',x:'mdly',a:'budt',k:t,t:T.map(([k,q,i])=>[k,q,i]),l:`<div class="skm bdm"><b>${ic('bud')}${v}<small>Buds</small></b>${budPips(n)}<small>${budSx(n)}</small></div><small class="bdh">${hw}</small>`,
+ let m=mfS({s:'bud'+t,c:'mbud',h:'Daily shop',i:'bud',x:G.buF==='menu'?'menu':'mdly',a:'budt',k:t,t:T.map(([k,q,i])=>[k,q,i]),l:`<div class="skm bdm"><b>${ic('bud')}${v}<small>Buds</small></b>${budPips(n)}<small>${budSx(n)}</small></div><small class="bdh">${hw}</small>`,
   b:L.length?`<ul class="skg">${L.map(e=>`<li class="skc r${budR(e.k)}${e.on?' on':''}" data-k="${e.key}"><span class="skp" data-p="${e.k}|${e.id}"></span><div><b class="skn">${e.n}</b><small class="skk">${budKd(e.k)}${COS[e.k][e.id].a?' · Animated':''}</small><div class="skf"><small></small>${budBt(e)}</div></div></li>`).join('')}</ul>`:'<p class="none">Nothing on the shelves yet.</p>'});
  if(wuOn())m=wuBudS(m,L,T,t,n,v,hw);skDraw(m);return m;}
 function wuBudS(m,L,T,t,n,v,hw){const bt=e=>e.on?['Equipped','data-on="1"','#5fbf7a']:e.own?['Equip',`data-a="budw" data-k="${e.k}" data-i="${e.id}"`]:[`${ic('bud')}${e.p}`,`data-a="budb" data-k="${e.key}"`,v<e.p?'#523c80':'#f4bb4a'],
@@ -58,7 +83,7 @@ function wuBudS(m,L,T,t,n,v,hw){const bt=e=>e.on?['Equipped','data-on="1"','#5fb
    pl:()=>({tl:`<i class="slot wut r${budR(e.k)}" style="--z:28"><span class="skp">${skP(e.k,e.id)}</span></i>`,n:e.n,nt:e.n,col:WTX[budR(e.k)],ch:[[budKd(e.k)+(COS[e.k][e.id].a?', animated':'')]],d:e.own?'It is yours.':v<e.p?`${e.p-v} more Buds to go.`:'You can buy this one.',bt:[bt(e)]})});
  const w=wuWall({sc:'bud'+t,tb:[['Daily shop','data-a="budt" data-t="all"',1]],bk:wuIBack(m),side:T.map(([k,q,i])=>[q,ic(i,1),`data-a="budt" data-t="${k}"`,k===t]),dd:[],nt:`<span class="bdn">${ic('bud')} ${v} Buds</span> · ${budSx(n)}`,nn:hw+(L.length?'':'<br>Nothing on the shelves yet.'),secs:[['',L.map(cell)]],ph:58});return w;}
 wuWrap('budShop',()=>budShop());
-function budAct(a,b){if(a==='budsh'){snd('ui');budShop();}else if(a==='budt'){G.buT=b.dataset.t;snd('ui');budShop();}
+function budAct(a,b){if(a==='budsh'){G.buF=b.dataset.f||'';snd('ui');budShop();}else if(a==='budt'){G.buT=b.dataset.t;snd('ui');budShop();}
  else if(a==='budw'){const k=b.dataset.k,id=b.dataset.i;if(PF.lk(k+'.'+id))return;LOOK[k]=id;store.set('look',LOOK);lookSync();if(k==='pf'||k==='fm')cloudPush();if(k==='ss')snd('merge',4,0);else snd('ui');budShop();}
  else if(a==='budb'){const key=b.dataset.k,p=DSP[key];if(!p||!PF.lk(key))return;if(budB()<p){snd('nope');tipShow(b,`<p>${budPl(p-budB(),'more Bud')} to go. Every daily run you finish earns some.</p>`);return;}
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Buy it?';snd('ui');return;}PF.max('bsp.'+key,p);PF.d.unlocked[key]=PF.d.unlocked[key]||Date.now();PF.dirty=1;PF.save();cloudPush();G.wuW=G.wuW||{};G.wuW['bud'+G.buT]=key;snd('legend');const m=budShop(),e=[...m.querySelectorAll('.skc,.wuwc')].find(x=>x.dataset.k===key);if(e){e.scrollIntoView({block:'nearest'});ovBits(e,22);}}}

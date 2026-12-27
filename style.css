@@ -895,3 +895,7 @@ canvas.pxm{display:block;width:100%;height:20px;image-rendering:pixelated}
 .bdl{margin:10px 0;padding:8px 10px;background:#1a102866;box-shadow:inset 0 0 0 3px #ff4d8d88;text-align:left}.bdl h5{display:flex;align-items:center;gap:6px;margin:0 0 4px;font:700 19px/1.1 var(--display);color:#ff8fab}.bdl h5 .px{width:24px;height:24px;margin:0}.bdl h5 small{margin-left:auto;font-size:13px;color:var(--muted)}.bdl p{display:flex;justify-content:space-between;gap:8px;margin:2px 0;font-size:15px;line-height:1.25}.bdl p.n{color:var(--muted);font-size:13.5px;margin-top:5px}
 .lbp.dap{grid-template-columns:auto auto;gap:3px 10px;align-content:center;padding:9px 11px;font-size:14px;line-height:1.2;text-align:left;color:var(--cream)}.dap b{color:#ffd43b;text-align:right;font-weight:400}
 .skc>.ovbt,.wuwc>.ovbt{position:absolute;left:50%;top:50%}
+.mnu .mln{flex-wrap:nowrap;gap:4px 18px}.mnu .mln button{white-space:nowrap}.mln .nwt.in{font-size:12px;margin-right:3px}
+/* a profile frame in a list (skP): the whole of it, crest and all, fits its card */
+.fmt{--z1:min(2.364px,76px/var(--fh),62px/var(--fw));position:relative;flex:none;display:block;width:calc(var(--z1)*var(--fw));height:calc(var(--z1)*var(--fh));margin:-6px 0}.fmt .avf{--z:var(--z1)!important;position:absolute;left:calc(var(--z1)*var(--fx));top:calc(var(--z1)*var(--fy));margin:0}.fmt .avf .av{width:calc(var(--z1)*18)!important;height:calc(var(--z1)*18)!important}
+.mpf .avf{margin-right:7px}

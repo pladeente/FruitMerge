@@ -1,10 +1,12 @@
 # The daily shop's stock, numbered (27 Dec 2026)
 
-The numbers on the pictures sent to the user. **The split is Claude's suggestion, not yet the user's pick:** what shows off a feat or a boss is an award, what is only nice to look at is for sale.
+The numbers on the pictures sent to the user. **The user agreed to the split and the prices (27 Dec).** The 32 marked Shop are in the game since v1.245 (`DSP` in `rogue.js`, `shop-backs.js`, `shop-looks.js`). The 21 marked Award wait for an award each. The rule: what shows off a feat or a boss is an award, what is only nice to look at is for sale.
 
 Where the art is: backgrounds, players, pictures and frames 37 to 44 on `claude/overripe-art-pack` (`art/backgrounds`, `art/players/players.js`, `art/profile`), frames 45 to 49 on `claude/awesome-heisenberg-64yxr6` (`art/social/frames.js`). Skins 50 to 53 are in the game, locked in `SOON`: take one off that list when it goes in `DSP`. Wiring: `bg-kit.js` is already in the game, `bg-clock.js` declares `CKB` (taken, rename it), `pictures.js` and `frames.js` need `kit.js` first. Not numbered: 18 Ripeness 8 pictures, the Hardcore set and 12 titles, all meant for awards.
 
-| No. | Key | Name | Suggested |
+Prices in Buds: picture 300, frame 500, map player 800, background 1200, fruit skin 1500. All 32 cost 25,800: 538 days winning every daily (48 a day), about 21 months at 40 a day.
+
+| No. | Key | Name | Where |
 |---|---|---|---|
 | 1 | `bg.cave` | Crystal Cave | Shop |
 | 2 | `bg.vault` | The Vault | Shop |
