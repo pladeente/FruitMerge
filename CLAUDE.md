@@ -25,7 +25,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [ ] **0. Dailies.** v1.245, on main 27 Dec: Buds, the streak, the Daily shop and Daily all time are built (`daily.js`)
   - [x] 27 Dec, v1.245: the shop is stocked (32 looks, 28,600 Buds, the user's prices) and has a tile on the main menu, in What's new's place
   - [ ] **The 21 looks kept for awards** (`docs/daily-shop-stock.md`): list an award for each, wait for the user's pick, then wire them in
-  - [ ] The user publishes `database.rules.json` (new fields `c` and `w`).
+  - [x] 27 Dec: `database.rules.json` published by the user (fields `c` and `w`)
 - [ ] **B. Every icon at 24x24** (the user, 25 Dec). Rules `docs/icon-style.md`, list `docs/icon-list.md`, workshop `tools/icons` (its `README.md`; **`/iconeditor`** opens the page, reads what the user did and saves it). **Upgrades are the normal object, no joke; charms and fusions can be a little silly. Every icon the user passed or drew is locked in `add.py`: never redraw one unless they fault it**
   - [ ] The user goes through them in their own time: `/iconeditor` brings in drawings and faults (27 Dec, v1.242.1: 23 drawings in, 48 of 577 checked). What they pass or draw moves to the page's purple Reviewed by itself. The crates match the opening animation (`CRSP`, `icons.js`): change one, change the other. Seven skip tickets move (`PXA24`, `tools/icons/draw/anim.py`)
   - [ ] Then the skins' awards (3)
@@ -60,7 +60,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/cool-gates-mbez8d` (v1.245.1, same as main). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/great-bell-cxatpz` (v1.245.1, same as main). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **The user's call:** 12 regular bosses have no counter (Mirror, Hourglass, Rot, Gambler, Twins, Quarry, Wilt, Masks, Grandmaster, Lid, Sky Whale, Mooleywonk).
