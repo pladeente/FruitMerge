@@ -335,8 +335,9 @@ const CUHK={earw:'p',mealy:'w',scale:'s',qfly:'q',gall:'g',cuck:'e'};
 /* in front of the fruit: the marks */
 FXS.C_en.front=(c,g,s,t)=>{const l=s.l;if(!l.p||s.dnt!=null)return;for(const q of l.mk||[]){const f=q.k==='p'&&q.y+q.r>g.bot-4*g.P;if(f){c.save();c.beginPath();c.rect(g.L-9,-9999,g.R-g.L+18,9999+g.bot);c.clip();}cuMark(c,g,q,t);if(f)c.restore();}if(l.sl)cuSlug(c,g,l.sl,t);if(l.bt)cuBats(c,g,s,t);};
 /* the held fruit's mark goes over it once the creature has thrown its bit (the engine draws the held fruit after the front scenes) */
-FXS.C_en.top=(c,g,s,t)=>{const l=s.l,k=CUHK[s.k];if(l.p&&s.dnt==null&&k&&l.hot&&l.hx!=null&&(RMO||s.at==null||s.at>.54))cuMark(c,g,{k,x:l.hx,y:l.hy,r:l.hr,n:k==='w'?3:k==='p'?0:5},t);};
-FXS.C_en.ev=(s,n,o,A,g)=>{if(RMO||!(s.p>0))return;const P=g.P;
+FXS.C_e2.top=FXS.C_en.top=(c,g,s,t)=>{const l=s.l,k=CUHK[s.k];if(l.p&&s.dnt==null&&k&&l.hot&&l.hx!=null&&(RMO||s.at==null||s.at>.54))cuMark(c,g,{k,x:l.hx,y:l.hy,r:l.hr,n:k==='w'?3:k==='p'?0:5},t);};
+const CUEV={cuant:'ants',cugrub:'codl',cuswap:'gobsw',culand:'locu',culeat:'locu',cucrab:'crab',culoan:'magp'}; /* whose event it is */
+FXS.C_e2.ev=FXS.C_en.ev=(s,n,o,A,g)=>{if(RMO||!(s.p>0)||CUEV[n]!==s.k)return;const P=g.P;
  if(n==='cuant'){const sd=o.x-g.L<g.R-o.x?-1:1,x1=sd<0?g.L:g.R,W=Math.abs(x1-o.x)+o.r;
   fxAd(A,{k:'fn',x:o.x,y:o.y,T:1.2,fa:1,ly:1,d:(c,q,g2)=>{const u=Math.min(1,q.t/1.2),p=g2.P,x=fq(o.x+sd*W*Math.max(0,u-.15)/.85,p),y=fq(o.y-Math.min(1,u/.15)*3*p+(fst(q.t,8)%2)*p,p);c.save();c.beginPath();c.rect(g2.L,-9999,g2.R-g2.L,99999);c.clip();drawFruit(c,x,y,o.r,o.l);const N=Math.max(2,Math.round(o.r*2/(7*p)));for(let k=0;k<N;k++)fxBlob(c,fq(x+(k-(N-1)/2)*6*p,p),fq(y+o.r,p),p,cuS(gpN(),-2,0,fst(q.t+k*.1,8)%2?['IIJH.','k.k.k']:['IIJH.','.k.k.']).m);c.restore();}});}
  /* the moth tosses a grub over the fruit; it drops, lands head first, wriggles and drills in while crumbs fly. The hole it leaves is the mark (c) */

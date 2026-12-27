@@ -92,7 +92,7 @@ const CUM={
 /* the scenes. P = one charm cell; the twig is fixed to the glass (it moves with the wall and the rim), its creature stands 19 cells under the rim or hangs 5 under it. CUD: scenes that reach into the jar's top corners, and how many cells lower, then further in, the twigs grow for them (the Net's mesh, the Horseshoe, Stage Fright's curtains, the Kraken's tentacle tips, Helix's roots, Spawn's slime, the Queens' and the Reaper's hands) */
 const CUD={net:[13,0],shoe:[13,0],fright:[3,8],B_kraken:[15,0],B_helix:[0,8],B_spawn:[17,0],B_melon:[9,0],B_queen:[9,0],B_reaper:[15,0]};
 const cuXY=(s,g,sd)=>{const P=g.P,U=CUM[s.k];return[fq(sd<0?g.L:g.R,P)-sd*((sd<0?9:10)+(s.ix||0))*P,fq(g.top,P)+((U.hang?5:19)+(s.dn||0))*P];};
-function cuTk(s,g,dt,A,sd){const l=s.l;if(l.k&&CUM[l.k]&&l.p)s.k=l.k;const U=CUM[s.k];if(!U)return;bossT(s,dt);s.dn=s.ix=0;for(const k in CUD){const o=A.S[k];if(o&&o.p>0){s.dn=Math.max(s.dn,CUD[k][0]);s.ix=Math.max(s.ix,CUD[k][1]);}}const P=g.P,[x,y]=cuXY(s,g,sd);
+function cuTk(s,g,dt,A,sd){const l=s.l;if(l.k&&CUM[l.k]&&l.p)s.k=l.k;const U=CUM[s.k];if(!U)return;bossT(s,dt);s.dn=s.ix=0;for(const k in CUD){const o=A.S[k];if(o&&o.p>0){s.dn=Math.max(s.dn,CUD[k][0]);s.ix=Math.max(s.ix,CUD[k][1]);}}if(s.e2)s.dn+=24;const P=g.P,[x,y]=cuXY(s,g,sd);
  if(s.dnt!=null){if(!s.pf){s.pf=1;if(!RMO)A.burst(x,y+(U.hang?6:-6)*P,U.dust,7,{v:70,vy:-30,g:120,T:.5,ly:0});}s.at=null;return;}s.pf=0;if(s.age<.05){s.at=null;s.h0=0;s.iw=3;}if(s.age<1)return;
  if(s.at!=null){s.at+=dt;if(s.at>(U.bit?.7:1.1))s.at=null;}
  if(U.bit){if(l.hot&&!s.h0){s.at=0;if(!RMO&&l.hx!=null){const x0=x+U.at[0]*P,y0=y+U.at[1]*P,end=()=>{if(s.l.hx!=null&&s.l.hot)A.burst(s.l.hx,s.l.hy,U.dust,6,{v:70,vy:-20,g:200,T:.4});};
@@ -102,4 +102,5 @@ function cuDr(c,g,s,t,sd){const U=CUM[s.k];if(s.p<=0||!U)return;const P=g.P,[x,y
  const n=RMO||a>.75?3:a>.6?2:a>.45?1:0;if(!n)return;c.save();c.globalAlpha=s.p;if(gone<1)fxBlob(c,x,ty,P,fxFade(cuTwig(sd,3),gone));else fzC(c,'cut'+sd+n,x,ty,P,()=>cuTwig(sd,n));
  const T=s.at,q=(t+(sd>0?2.3:0))%9.4,p=T!=null&&!RMO?(U.bit?(T<.18?'r':'a'):s.k==='bramble'?(T<.6?'a':'l'):s.k==='pest'||s.k==='uproot'?(fst(T,5)%2?'i':'a'):'a'):s.l.hot?'r':RMO?'i':q<.13||q>4.6&&q<4.73?'b':U.bit&&q>6&&q<7.1?'l':'i',up=n>2&&a<1.15&&!RMO?Math.max(0,(a-.8)/.35):1;
  if(up>0){if(up<1||gone<1)fxBlob(c,x,y,P,fxFade(U.mk(p),Math.min(up,gone)));else fzC(c,'cu'+s.k+p,x,y,P,()=>U.mk(p));}c.restore();}
-Object.assign(FXS,{C_en:{tick(s,g,dt,A){cuTk(s,g,dt,A,-1);},back(c,g,s,t){cuDr(c,g,s,t,-1);}},C_de:{tick(s,g,dt,A){cuTk(s,g,dt,A,1);},back(c,g,s,t){cuDr(c,g,s,t,1);}}});
+Object.assign(FXS,{C_e2:{tick(s,g,dt,A){s.e2=1;cuTk(s,g,dt,A,-1);},back(c,g,s,t){if(s.p>0)cuDr(c,g,s,t,-1);}}, /* the second of a pair (RG.pair), on a twig of its own under the first */
+ C_en:{tick(s,g,dt,A){cuTk(s,g,dt,A,-1);},back(c,g,s,t){cuDr(c,g,s,t,-1);}},C_de:{tick(s,g,dt,A){cuTk(s,g,dt,A,1);},back(c,g,s,t){cuDr(c,g,s,t,1);}}});
