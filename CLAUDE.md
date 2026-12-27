@@ -19,7 +19,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [ ] **The finishing animation:** the zoom in starts before the animation has ended. Delay it
   - [ ] **Dive Bomb** (Swoop + Encore, `dbomb`) must not be steered to while the player has no bird or pet charm. The user asked for this one change to offers. Steering is `RG.miss` and `RG.fwW` (`rogue.js`)
 - [ ] **0b. New curses, one update (the user, 27 Dec: straight after 0a; ahead of the order below).** List first (name, what it does, how it looks), build on the go
-  - [ ] **The 8 boss curses** (`CUR`, `rogue.js`) become little curse minions. Go through them with the user
+  - [ ] **The 8 boss curses** (`CUR`, `rogue.js`) become little curse minions. Go through them with the user. Each new curse should be something a build can use, as Blight feeds rock builds, never only a penalty (from the 26 Dec handover)
   - [ ] **Curses from fruit pests**, many with sprites that float around the jar: the user's 16 names are in the notes file. Look at the goblins here too (the user: not fully used yet)
   - [ ] Ask with the list: do curses touch only the Orchard, or the jar too? Suggested to the user, not answered: both, soil and water trouble (root rot) on the Orchard, bugs (ants, snails) in the jar
 - [ ] **0. Dailies.** v1.245, on main 27 Dec: Buds, the streak, the Daily shop and Daily all time are built (`daily.js`)
