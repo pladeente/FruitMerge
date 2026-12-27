@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--bg:light-dark(#ffd43b,#1a1028);--pg:light-dark(#fff8e6,#241636);--ink:light-dark(#2a1a3a,#fff2d8);--mut:light-dark(#6a5878,#c4b4d6);--ln:light-dark(#dccba4,#46325f);--ok:light-dark(#1d6a34,#8fdc6a);--bad:light-dark(#b01e2c,#ff8a92);--tile:#f0e0c8}
+:root{color-scheme:light dark;--bg:light-dark(#ffd43b,#1a1028);--pg:light-dark(#fff8e6,#241636);--ink:light-dark(#2a1a3a,#fff2d8);--mut:light-dark(#6a5878,#c4b4d6);--ln:light-dark(#dccba4,#46325f);--ok:light-dark(#1d6a34,#8fdc6a);--bad:light-dark(#b01e2c,#ff8a92);--rev:light-dark(#6b3fb0,#c9a6ff);--rvb:light-dark(#efe4ff,#35224f);--tile:#f0e0c8}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--pg);color:var(--ink);font:16px/1.45 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,b.n,.num{font-family:"Pixelify Sans","Nunito Sans",sans-serif;font-weight:600}
@@ -21,3 +21,5 @@ dialog{border:0;padding:0;width:min(640px,100vw);max-width:none;max-height:100dv
 .row3{display:grid;grid-template-columns:1fr;margin-bottom:8px}#ed{background:var(--bg);border-color:var(--ink)}.mine{color:var(--ok)}
 #cmp{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut);margin-bottom:10px}#cmp:empty{display:none}#cmp canvas{width:96px;height:96px;background:var(--tile);flex:none}
 #o{width:min(440px,100vw);max-height:100dvh}#oi{padding:16px;display:grid;gap:10px}#oi h2{margin:0;font-size:26px}#oi p{margin:0}#yes{background:var(--bad);color:var(--pg);border-color:var(--bad)}main .act{grid-template-columns:repeat(3,1fr)}.act button{padding:8px 4px}
+article.rev{border-color:var(--rev);background:var(--rvb)}.rev .mine,.rev .n{color:var(--rev)}.rev.ok .act [data-v=ok]{background:var(--rev);border-color:var(--rev)}.rev .act button{background:var(--pg)}
+#rv{color:var(--rev);border-color:var(--rev)}#rv[aria-pressed=true],#set.rev{background:var(--rev);border-color:var(--rev);color:var(--pg)}

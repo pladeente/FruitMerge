@@ -4706,6 +4706,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Fertiliser: He cuts Mult, not points.
 - Against High Wire: ×3 on a big Mult is mostly cut.
 - Against Lucky Clover: ×3 on a big Mult is mostly cut.
+- Blender Jar: The Mult she leaves you is averaged with your points, so big points make up for her cut.
 - Against Treat Tree: A Treat that lands lowers her limit by 1 for 3 merges.
 - Against Twin Stem: A Double Yolk's second merge scores nothing.
 - Receipt: Used in this boss's jar, it stuns the boss for 5 drops.
@@ -5432,6 +5433,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **The Thief** (Depth 4 and later): Your leftmost charm does nothing. Phase 2: Your leftmost 2 charms do nothing. Every 4 drops he swaps your Next fruit for the one in his sack. The first one is a rock.
 - Rule: The leftmost charm is off: its Mult, its effect and its pet.
+- Rule: A charm that acts at the start of the jar, such as Spark Plug or Gold Leaf, does nothing if he has it.
 - Rule: Move a cheap charm to the left end.
 - Rule: Helps you, Glowing fruit: When it lands, your charms are back for 3 drops.
 - Rule: Feeds the boss, Gold fruit: He takes the gold off as it lands.
@@ -5831,6 +5833,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Honey Pot: Points count as much as Mult here.
 - Crumbs: Points count as much as Mult here.
 - Ripening: Points count as much as Mult here.
+- The Auditor: The Mult she leaves you is averaged with your points, so big points make up for her cut.
 - Against High Wire: A big Mult with few points is averaged down.
 - Points and Mult (uses it): It averages points and Mult before multiplying, so you need both.
 - Editions (uses it): Candied points help more there.

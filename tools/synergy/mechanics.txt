@@ -1028,6 +1028,7 @@
 < Candied | After 3 seconds in the water it melts: it loses its bonus and the water rises.
 ## thief
 . The leftmost charm is off: its Mult, its effect and its pet.
+. A charm that acts at the start of the jar, such as Spark Plug or Gold Leaf, does nothing if he has it.
 : Move a cheap charm to the left end.
 > Glowing | When it lands, your charms are back for 3 drops.
 < Gold | He takes the gold off as it lands.

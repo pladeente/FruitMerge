@@ -1338,6 +1338,7 @@ jar.rand graft: You start with a fusion.
 jar.blend honey: Points count as much as Mult here.
 jar.blend crumbs: Points count as much as Mult here.
 jar.blend ripe: Points count as much as Mult here.
+jar.blend audit: The Mult she leaves you is averaged with your points, so big points make up for her cut.
 jar.blend x wire: A big Mult with few points is averaged down.
 # ---- Skip tickets, crates, editions, Ripeness ----
 tk.dbl wallet: Double your coins and its Mult goes up with them.
