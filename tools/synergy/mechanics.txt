@@ -1184,10 +1184,22 @@
 . He cannot shrink rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost or a floating Balloon.
 . A fruit the toxin finishes off does not count as destroyed.
 : Safety Net and Phoenix do not stop him.
+. In phase 2 he spits on the biggest fruit outside his toxin, every 5 drops. It loses a size each time the toxin acts, 3 at most. Any merge washes it off.
+. He never spits on a size 1 fruit, or on the fruit he cannot shrink.
+. Rewinding a drop before it lands gives it back: his bar and his eggs do not move.
+< Glowing | While one is in the jar, one more toad strikes each drop.
+< Candied | The toxin takes 2 sizes at once and fills his bar for both.
 ## reaper
 . He never marks a size 1 or 2, a Watermelon, a rock, a Ghost, or a mouldy, frozen, stuck or anchored fruit.
 . Any merge of the marked fruit saves it, a pet's or a tool's too. If it is destroyed, the mark goes with it.
+. In phase 2 he wants a fruit of size 3 to 6 that has a match, the biggest first. A drop later he takes it, unless it has merged.
+. He holds 5 fruit at most, one in each key of his crown. Each size 6 or bigger you make gives the oldest one back.
+. In phase 3 he takes no more fruit, but keeps what he has.
+. Fruit he takes do not count as destroyed.
+: Rewind before a drop lands gives his count back too.
 . His target is 10% lower than other bosses'.
+< Glass | Each one that breaks costs a drop.
+< Overripe | When one grows by itself, he marks it, in any phase.
 ## blight
 . The size is drawn once for the jar: Cherry, Strawberry or Grape. Every 3rd fruit of that size is a rock.
 . It works under The Swarm too, where small fruit are all you get.

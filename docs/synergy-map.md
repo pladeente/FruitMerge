@@ -3455,6 +3455,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Relay Jar: A Glow merge is always in a combo, so it is never halved.
 - Against The Tide: A glowing fruit in the jar makes the line swing 5% further.
 - The Thief: A Glowing fruit that lands gives your charms back for 3 drops.
+- Against Spawn: A glowing fruit in the jar makes one more toad strike each drop.
 - Glowing fruit (makes it)
 - Combos (makes it)
 - Sabotage (uses it): Glowing fruit stay lit through Lights Out.
@@ -3501,6 +3502,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Helix: Glass shatters in her grip.
 - Against The Hourglass: Each Glass that breaks takes 3% of the target off your score.
 - Against The Vise: Glass touching a closing wall shatters.
+- Against The Reaper: Each Glass that breaks costs you a drop.
 - Glass (makes it)
 - Fruit variants (makes it)
 
@@ -3570,6 +3572,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Destroyed fruit (makes it)
 
 **Haunted Glasshouse** (Fusion I, 12 coins. Made by fusing Haunted Orchard and Glasshouse Graft): 1 in 9 fruit is a Ghost, 1 in 8 is Glass and 1 in 12 is a Wraithglass: it sinks like a Ghost, then turns to Glass when it turns solid. Opened by Glass Ghost.
+- Against The Reaper: Each Glass that breaks costs you a drop.
 - Ghosts (makes it)
 - Glass (makes it)
 - Double variants (makes it)
@@ -3642,6 +3645,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Wilt: Overripe fruit shrink here where they would have grown.
 - Anansi: It grows fruit up to exactly the Pear he wants.
 - Against Slime Mould: An Overripe fruit never grows under the slime.
+- Against The Reaper: He marks an Overripe fruit that has grown by itself.
 - Overripe (makes it)
 - Leaving fruit alone (makes it)
 - Fruit variants (makes it)
@@ -3706,6 +3710,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Swarm: The gnats eat an Overripe fruit smaller where it would have grown.
 - Against The Taxman: He takes 1 coin each time an Overripe fruit grows by itself.
 - Against The Pruner: Once an Overripe fruit has grown by itself, its next merge is cut.
+- Against The Reaper: He marks an Overripe fruit that has grown by itself.
 - Overripe (makes it)
 - Big fruit (makes it)
 - Leaving fruit alone (makes it)
@@ -3971,6 +3976,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Helix: She gains 2% extra from each Candied fruit.
 - Against The Glutton: He goes for Candied fruit first and eats again on the next drop.
 - Against The Swarm: A Candied fruit that lands makes your next 3 fruit Cherries.
+- Against Spawn: The toxin takes 2 sizes at once from a Candied fruit.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it)
 - Scoring a merge again (uses it)
 
@@ -4646,11 +4652,16 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Scoring a merge again (works against it): A merge inside his blob scores half, repeats included.
 - Pets (uses it): Points from pet meals are not merges, so his blob does not touch them.
 
-**Spawn** (Final boss): Every 2nd drop, fruit touching his toxin drop a size. So do fruit his toads jump on. Each one fills his bar. At 100%, or with 25 toads in the jar, the run ends. Phase 2: The toxin rises by half and his eggs turn into toads a drop sooner.
+**Spawn** (Final boss): Every 2nd drop, fruit touching his toxin drop a size. So do fruit his toads jump on. Each one fills his bar. At 100%, or with 25 toads in the jar, the run ends. Phase 2: The toxin rises by half and his eggs turn into toads a drop sooner. Every 5 drops he spits on your biggest fruit outside the toxin: it loses a size every 2nd drop, 3 at most, until you merge it.
 - Rule: A merge touching toads stuns them.
 - Rule: He cannot shrink rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost or a floating Balloon.
 - Rule: A fruit the toxin finishes off does not count as destroyed.
 - Rule: Safety Net and Phoenix do not stop him.
+- Rule: In phase 2 he spits on the biggest fruit outside his toxin, every 5 drops. It loses a size each time the toxin acts, 3 at most. Any merge washes it off.
+- Rule: He never spits on a size 1 fruit, or on the fruit he cannot shrink.
+- Rule: Rewinding a drop before it lands gives it back: his bar and his eggs do not move.
+- Rule: Feeds the boss, Glowing fruit: While one is in the jar, one more toad strikes each drop.
+- Rule: Feeds the boss, Candied fruit: The toxin takes 2 sizes at once and fills his bar for both.
 - White Flag: His toxin never rises and his eggs never speed up.
 - Blender: Every merge beside a toad stuns it, and this makes several.
 - Supernova: Merges all over the jar stun toads all over the jar.
@@ -4668,6 +4679,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Safety Net: It does not stop his bar.
 - Against Phoenix: It does not stop his bar.
 - Frost: His toxin does nothing to a frozen fruit.
+- Against Firefly Glade: A glowing fruit in the jar makes one more toad strike each drop.
+- Against Sugar Maple: The toxin takes 2 sizes at once from a Candied fruit.
 - Ghosts (works against it): Once solid, they are down in his toxin.
 - Balloons (uses it): The toxin and toads leave a floating Balloon alone.
 - Heavy and bouncy fruit (uses it): The toxin does not touch them.
@@ -5209,10 +5222,17 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Treats, Charged, Coin, Candy and Brittle fruit (uses it): A Charged merge splits one of his rocks into two small ones.
 - A tidy jar (works against it): A rock every 5th drop.
 
-**The Reaper** (Final boss): Half the drops. Merges that make a size 4 fruit or bigger give 1 drop back. Phase 2: Only a size 6 fruit or bigger gives a drop back. Phase 3: He marks one of your fruit. Merge it within 3 drops or he takes 2 drops.
+**The Reaper** (Final boss): Half the drops. Merges that make a size 4 fruit or bigger give 1 drop back. Phase 2: Only a size 6 fruit or bigger gives a drop back. Every 3 drops he takes a fruit of size 3 to 6 that has a match, unless you merge it first. Making a size 6 or bigger gives one back. Phase 3: He marks one of your fruit. Merge it within 3 drops or he takes 2 drops.
 - Rule: He never marks a size 1 or 2, a Watermelon, a rock, a Ghost, or a mouldy, frozen, stuck or anchored fruit.
 - Rule: Any merge of the marked fruit saves it, a pet's or a tool's too. If it is destroyed, the mark goes with it.
+- Rule: In phase 2 he wants a fruit of size 3 to 6 that has a match, the biggest first. A drop later he takes it, unless it has merged.
+- Rule: He holds 5 fruit at most, one in each key of his crown. Each size 6 or bigger you make gives the oldest one back.
+- Rule: In phase 3 he takes no more fruit, but keeps what he has.
+- Rule: Fruit he takes do not count as destroyed.
+- Rule: Rewind before a drop lands gives his count back too.
 - Rule: His target is 10% lower than other bosses'.
+- Rule: Feeds the boss, Glass fruit: Each one that breaks costs a drop.
+- Rule: Feeds the boss, Overripe fruit: When one grows by itself, he marks it, in any phase.
 - Cornucopia: His rule gives drops back for merges, and so does this.
 - Rich Soil: Bigger drops make size 4 and up sooner, and that gives drops back.
 - Free Sample: 2 free drops when you have half as many.
@@ -5230,6 +5250,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Haunted Orchard: He never marks a Ghost.
 - Against Snowball: 5 drops left over is a lot to ask with half the drops.
 - Against Bite Size: Small merges give no drops back.
+- Against Glasshouse Graft: Each Glass that breaks costs you a drop.
+- Against Haunted Glasshouse: Each Glass that breaks costs you a drop.
+- Against Monstera: He marks an Overripe fruit that has grown by itself.
+- Against Late Harvest: He marks an Overripe fruit that has grown by itself.
 - Ghosts (uses it): He never marks a Ghost.
 - Overripe (works against it): You have half the drops, so half the time to grow.
 - Mould (uses it): He never marks one.

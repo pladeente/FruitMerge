@@ -39,9 +39,9 @@ All 17 reactions filmed in the real jar, upright (411x844) and sideways (844x411
 - **Checked and left:** gold claws and dust, the lightning to the Clouds, the balloon's string, Anansi's pointing hand and side panel, the red cross on his Wildcard, the charge that flies to the Miser's jar.
 - **Frame cost, old and new, same jar, Ripeness 8, median ms headless:** Glutton 1.8 and 1.6, Mooleywonk 0.7 and 0.8, Sky Whale 0.8 and 0.8, Slime Mould 2.7 and 2.9, Anansi 0.6 and 1.2, Miser 0.8 and 0.8.
 
-## The bosses still to do (27 Dec, 18 of 44 after batch 4; a proposed order, the user picks)
+## The bosses still to do (27 Dec, 13 of 44 after the finals, all reactions only; a proposed order, the user picks)
 Boss curses come after all of these. Each batch: the list is checked in the code, shown to the user, built after their go. Done besides the first six: Helix, The Weaver (reactions and phase 2 already there), The Orchard Queen (takes hers from her two bosses).
-- **New phase 2 move and reactions:** 2) Twins, Rot, Quarry, Storm, Gambler, Wilt. 3) Hourglass, Clock, Tide, Lid, Vise, Blackout. 4) Swarm, Taxman, Pruner, Thief, Auditor. 5) finals: Reaper, Spawn, and Melon Queen (reactions only).
+- **New phase 2 move and reactions:** 2) Twins, Rot, Quarry, Storm, Gambler, Wilt. 3) Hourglass, Clock, Tide, Lid, Vise, Blackout. 4) Swarm, Taxman, Pruner, Thief, Auditor. 5) finals: Reaper and Spawn, done. The Melon Queen stays as she is (the user, 27 Dec).
 - **Reactions only (13):** Fog, Padlock, Mirror, Cold Snap, Masks, Grandmaster, Portrait, Kraken, Maestro, Slick, Lodestone, Bleak Night, Negative.
 - **To ask:** The Syrup (phase 2) and The Leech were dropped earlier until the user brings them up.
 
@@ -127,7 +127,8 @@ Bug scan first, six faults fixed (v1.239): the Hourglass gave a drop back when p
 - Cost: 1 to 2.5 ms on a typical frame, about 1 ms at most over v1.241.
 - **Sounds:** each move and reaction uses the game's shared sounds, on the move only. The bosses' own set stays off (`BSOFF`) until the user's are in.
 
-## Batch 5, the finals (list of 27 Dec, WAITS ON THE USER'S GO, nothing built)
+## Batch 5, the finals (built 27 Dec, v1.243: The Reaper and Spawn only)
+**The user's go, 27 Dec: "So reaper and spawn will need a buff, do that."** After seeing how often each final beats the bot. The Melon Queen is left as she is, and Heavy, bouncy, anchored and frozen fruit stay safe from Spawn ("I'd leave them the way they are currently"). Added while building: The Reaper holds 5 fruit at most, one in each key of his crown.
 **The user, 27 Dec, after the first list: "These are the final bosses, there should be no way out for any of them."** So every reaction feeds the boss. Dropped from the list: Ghost under the Reaper, Glass under Spawn, Wildcard on the Melon Queen's Watermelon.
 
 **Bug scan (v1.242.2, 44 checks in the running game, no script errors):** one fault. **Spawn and Rewind:** a drop taken back in mid-air still counts for him (bar +1.5%, his eggs a drop older), where the Reaper's Mark gives it back. Fix with the batch. Working as written: the Reaper's drops back at every size in both phases, his Mark on 15 kinds of fruit, his drops on the Clockwork Jar (read in the code), the toxin on 22 kinds, Spawn's phase 2 and White Flag, the Melon Queen's Watermelon and rock beside 13 kinds, all three at Ripeness 8.
@@ -140,7 +141,7 @@ Bug scan first, six faults fixed (v1.239): the Hourglass gave a drop back when p
 | **Spawn** | Glowing: toads come to a light, one more of them strikes each drop while one is in the jar. Candied: sugar melts, the toxin takes 2 sizes at once and pays him for both |
 | **The Melon Queen** | Chameleon: only she wears that crown, it no longer copies her Watermelon, a way out today (change `cplum` and `krose` in `links.txt`). Seedpod: its seed is one of hers, a rock of size 1 in place of the Cherry |
 
-**To ask: ways out that Spawn has today.** The toxin and the toads leave Heavy, bouncy, anchored and frozen fruit alone (`spwOk`). Proposed: they shrink like any other. Rocks (they never merge), a floating Balloon and a sinking Ghost (out of reach) stay as they are. Links to change if so: `sink`, `anchor`, `fpock`, `frost`, `rubber` with spawn.
+**Asked and answered (leave them): ways out that Spawn has today.** The toxin and the toads leave Heavy, bouncy, anchored and frozen fruit alone (`spwOk`). Proposed: they shrink like any other. Rocks (they never merge), a floating Balloon and a sinking Ghost (out of reach) stay as they are. Links to change if so: `sink`, `anchor`, `fpock`, `frost`, `rubber` with spawn.
 
 **Phase 2 moves (today's numbers stay, the move comes on top):**
 - **The Reaper:** every 3 drops he takes the soul of a fruit of size 3 to 6 that has a twin in the jar, marked a drop ahead. Merge it first and he gets nothing. The souls hang on his keys: making a size 6 or bigger lets one fall back in. He stops when the Mark begins (phase 3), and what he holds stays held.
