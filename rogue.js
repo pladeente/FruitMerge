@@ -1449,7 +1449,7 @@ const acOn=id=>!ACH[id].old||!!(PF.d&&PF.d.ach[id]),cosOn=key=>!LOCK[key]||acOn(
 const SOON=new Set(['fs.rogues']);
 /* v1.245 looks sold in the daily shop (daily.js): key -> price in Buds. Locked until bought (stats bsp.<key>), never opened by an award */
 /* 27 Dec 2026 starts over (the user, v1.245): the day the dailies' rewards went live has a new seed, a new attempt and its own board (daily/920814, a path the rules allow); a run of the old one is dropped (RG.saved) */
-const DLR=20814,DSP={};for(const[p,k,L]of[[300,'pf','piggy clover fuse mtree glade mring battery metro'],[500,'fm','jack gear hive vine rind'],[800,'pl','gard piggy slot jester windup shroom dand'],[1200,'bg','cave vault zen pantry glass circus hive slots shroom'],[1500,'fs','cut sweet tide']])for(const id of L.split(' '))DSP[k+'.'+id]=p; /* the user's prices, 27 Dec; art in shop-backs.js and shop-looks.js */
+const DLR=20814,DSP={};for(const[p,k,L]of[[300,'pf','piggy clover fuse mtree glade mring battery metro'],[1500,'fm','jack gear hive vine rind'],[700,'pl','gard piggy slot jester windup shroom dand'],[1100,'bg','cave vault zen pantry glass circus hive slots shroom'],[1300,'fs','cut sweet tide']])for(const id of L.split(' '))DSP[k+'.'+id]=p; /* the user's prices, 27 Dec (frames cost the most: they show on the leaderboard and there are few); art in shop-backs.js and shop-looks.js */
 const LOCK={};for(const id in ACH)for(const k of unL(ACH[id]))LOCK[k]=id;
 const ACHQ=[]; /* awards earned and not yet shown */
 function achCheck(R,n,d){for(const id in ACH){const a=ACH[id];if(PF.d.ach[id]||!a.on.split(' ').includes(n))continue;let hit=false;try{hit=!!a.t(R,d,PF.d.stats);}catch(e){}if(!hit)continue;

@@ -4,7 +4,7 @@ The numbers on the pictures sent to the user. **The user agreed to the split and
 
 Where the art is: backgrounds, players, pictures and frames 37 to 44 on `claude/overripe-art-pack` (`art/backgrounds`, `art/players/players.js`, `art/profile`), frames 45 to 49 on `claude/awesome-heisenberg-64yxr6` (`art/social/frames.js`). Skins 50 to 53 are in the game, locked in `SOON`: take one off that list when it goes in `DSP`. Wiring: `bg-kit.js` is already in the game, `bg-clock.js` declares `CKB` (taken, rename it), `pictures.js` and `frames.js` need `kit.js` first. Not numbered: 18 Ripeness 8 pictures, the Hardcore set and 12 titles, all meant for awards.
 
-Prices in Buds: picture 300, frame 500, map player 800, background 1200, fruit skin 1500. All 32 cost 25,800: 538 days winning every daily (48 a day), about 21 months at 40 a day.
+Prices in Buds (the user, 27 Dec, second pass): picture 300, map player 700, background 1100, fruit skin 1300, frame 1500 (a flex: it shows on the leaderboard and there are few). All 32 cost 28,600: 596 days winning every daily (48 a day), 715 days at 40 a day.
 
 | No. | Key | Name | Where |
 |---|---|---|---|

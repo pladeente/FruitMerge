@@ -72,7 +72,7 @@ function budBar(){const n=budSt();return `<div class="bdp"><b>${ic('bud')}<span>
 function wuBud(m,x,y,w,h){if(!m)return;const n=budSt(),v=budB(),bw=58;wuPn(x,y,w,h,{sh:0,fill:'#1a1028'});wuA(`<span class="wuq" style="${wuPos(x+5,y+6,24,24)}">${ic('bud')}</span>`);const e=wuTx(v,x+32,y+23,15,{col:'#ff8fab'});
  const X=Math.max(e+9,x+68);for(let i=0;i<5;i++)wuBx(X+i*9,y+7,8,7,'#0d0716',''),wuBx(X+i*9+1,y+8,6,5,i<n?'#ff4d8d':'#4a3b61');const s=budSx(n),r=x+w-bw-8-X;wuTx(s,X+49,y+13.5,wuZ(s,9.5,r-49));wuTx(budNx(n),X,y+27,wuZ(budNx(n),9.5,r),{col:WMU});wuBt('data-a="budsh"','Shop',x+w-bw-3,y+2,bw,32,'#f4bb4a',13);}
 /* ---------- the daily shop ---------- */
-const budR=k=>({pf:1,fm:2,pl:2,jk:2,ss:2,bg:3,fs:4})[k]||1,budKd=k=>COSK[k][0].toUpperCase()+COSK[k].slice(1);
+const budR=k=>({pf:1,fm:4,pl:2,jk:2,ss:2,bg:3,fs:3})[k]||1,budKd=k=>COSK[k][0].toUpperCase()+COSK[k].slice(1);
 function budTip(b,k,id){const p=DSP[k+'.'+id];if(!p)return false;tipShow(b,`<p><b>${COS[k][id].n}</b></p><p class="tg">Sold in the Daily shop for ${p} Buds.</p>`);return true;}
 const budL=()=>Object.keys(DSP).map(key=>{const[k,id]=key.split('.');return{key,k,id,p:DSP[key],n:COS[k]&&COS[k][id]?COS[k][id].n:'',own:!PF.lk(key),on:!!LK[k]&&LK[k].id===id};}).filter(e=>e.n),budIs=(e,t)=>t==='all'||e.k===t||t==='pf'&&e.k==='fm';
 const budBt=e=>e.on?'<span class="ske">Equipped</span>':e.own?`<button class="skb" data-a="budw" data-k="${e.k}" data-i="${e.id}">Equip</button>`:`<button class="skb bdb${budB()<e.p?' no':''}" data-a="budb" data-k="${e.key}">${ic('bud')}${e.p}</button>`;
