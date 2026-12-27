@@ -235,14 +235,16 @@ const CUX={
  c(R,n){const o=gpN(),x=Math.round(R*.25),y=-Math.round(R*.3);cuS(o,x-3,y-2,['.kkkkk.','kkkkkkk','kkkkkkk','.kkkkk.']);cuS(o,x-2,y-3-(n?1:0),['.RSR.','RSRRQ','RkRkQ','RRRQQ','.RQP.'],1);return o.m;},
  /* a gall: a tan lump on the fruit's shoulder */
  g(R){const m=new Map(),a=Math.max(2.2,R*.42),x=-Math.round(R*.45),y=-Math.round(R*.55);for(let j=-Math.ceil(a);j<=a;j++)for(let i=-Math.ceil(a);i<=a;i++){const d=Math.hypot(i,j),u=(i+j)/a;if(d<=a)m.set((x+i)+','+(y+j),u<-.8?'#f2e2bd':u<.1?'#cbb085':u<.8?'#8f7252':'#54402f');}m.set(x+','+y,'#3a2418');if(a>3)m.set((x+1)+','+y,'#3a2418');return m;},
+ /* spikes: steel points all round the rim, light on the lit side. n = 1 as it pops something: they shoot out 2 cells further */
+ p(R,n){const m=new Map(),N=Math.max(7,Math.round(R*6.283/6)),len=(R>7?4:3)+(n?2:0),E=R+len;for(let j=-E;j<=E;j++)for(let i=-E;i<=E;i++){const d=Math.hypot(i,j);if(d<R-(R>7?1.5:.6)||d>R+len+.4)continue;const s=6.283/N,t=Math.atan2(j,i)+1.571,o=((t/s+.5)%1+1)%1-.5,w=o*s*d,u=(d-R+1.5)/(len+1.5),h=(1-u)*2.1+.35;if(Math.abs(w)>h)continue;m.set(i+','+j,u>.72?'#ffffff':w<-.45?'#e4eaf4':w<.8?'#a9b4c8':'#6b7690');}return m;},
  /* a cuckoo's egg: pale blue with brown flecks, over the whole fruit */
  e(R){const m=new Map();for(let j=-R-2;j<=R+1;j++)for(let i=-R-1;i<=R+1;i++){const w=(R+1.1)*(j<0?.96-.1*(j/R)*(j/R):1),d=Math.hypot(i/w,j/(j<0?R+2.1:R+1.1));if(d>1)continue;const u=(i+j)/R,h=Math.abs(Math.sin(i*12.9+j*78.2)*437.5)%1;m.set(i+','+j,h>.93&&d<.88?'#8a5a2b':u<-.8&&d<.8?'#ffffff':u<-.1?'#cdeefc':u<.7?'#b0ecfc':'#62c2ee');}return m;}};
-function cuMark(c,g,q,t){const P=g.P,R=Math.max(3,Math.round(q.r/P)),n=q.k==='c'?(RMO?0:Math.floor(t*1.6+q.x*.01)%3===0?1:0):q.k==='w'||q.k==='q'?q.n:0;fzC(c,'cm'+q.k+R+'.'+n,fq(q.x,P),fq(q.y,P),P,()=>CUX[q.k](R,n));}
-const CUHK={mealy:'w',scale:'s',qfly:'q',gall:'g',cuck:'e'};
+function cuMark(c,g,q,t){const P=g.P,R=Math.max(3,Math.round(q.r/P)),n=q.k==='c'?(RMO?0:Math.floor(t*1.6+q.x*.01)%3===0?1:0):q.k==='w'||q.k==='q'||q.k==='p'?q.n:0;fzC(c,'cm'+q.k+R+'.'+n,fq(q.x,P),fq(q.y,P),P,()=>CUX[q.k](R,n));}
+const CUHK={earw:'p',mealy:'w',scale:'s',qfly:'q',gall:'g',cuck:'e'};
 /* in front of the fruit: the marks */
-FXS.C_en.front=(c,g,s,t)=>{const l=s.l;if(!l.p||s.dnt!=null)return;for(const q of l.mk||[])cuMark(c,g,q,t);};
+FXS.C_en.front=(c,g,s,t)=>{const l=s.l;if(!l.p||s.dnt!=null)return;for(const q of l.mk||[]){const f=q.k==='p'&&q.y+q.r>g.bot-4*g.P;if(f){c.save();c.beginPath();c.rect(g.L-9,-9999,g.R-g.L+18,9999+g.bot);c.clip();}cuMark(c,g,q,t);if(f)c.restore();}};
 /* the held fruit's mark goes over it once the creature has thrown its bit (the engine draws the held fruit after the front scenes) */
-FXS.C_en.top=(c,g,s,t)=>{const l=s.l,k=CUHK[s.k];if(l.p&&s.dnt==null&&k&&l.hot&&l.hx!=null&&(RMO||s.at==null||s.at>.54))cuMark(c,g,{k,x:l.hx,y:l.hy,r:l.hr,n:k==='w'?3:5},t);};
+FXS.C_en.top=(c,g,s,t)=>{const l=s.l,k=CUHK[s.k];if(l.p&&s.dnt==null&&k&&l.hot&&l.hx!=null&&(RMO||s.at==null||s.at>.54))cuMark(c,g,{k,x:l.hx,y:l.hy,r:l.hr,n:k==='w'?3:k==='p'?0:5},t);};
 FXS.C_en.ev=(s,n,o,A,g)=>{if(RMO||!(s.p>0))return;const P=g.P;
  if(n==='cuant'){const sd=o.x-g.L<g.R-o.x?-1:1,x1=sd<0?g.L:g.R,W=Math.abs(x1-o.x)+o.r;
   fxAd(A,{k:'fn',x:o.x,y:o.y,T:1.2,fa:1,ly:1,d:(c,q,g2)=>{const u=Math.min(1,q.t/1.2),p=g2.P,x=fq(o.x+sd*W*Math.max(0,u-.15)/.85,p),y=fq(o.y-Math.min(1,u/.15)*3*p+(fst(q.t,8)%2)*p,p);c.save();c.beginPath();c.rect(g2.L,-9999,g2.R-g2.L,99999);c.clip();drawFruit(c,x,y,o.r,o.l);const N=Math.max(2,Math.round(o.r*2/(7*p)));for(let k=0;k<N;k++)fxBlob(c,fq(x+(k-(N-1)/2)*6*p,p),fq(y+o.r,p),p,cuS(gpN(),-2,0,fst(q.t+k*.1,8)%2?['IIJH.','k.k.k']:['IIJH.','.k.k.']).m);c.restore();}});}
