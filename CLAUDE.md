@@ -46,6 +46,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [ ] Dee's mechanic ideas (end of `art/bosses/README.md`): list first
 - [ ] **5. Items** ("Items after that" in "Now").
 - [ ] **6. The rest of Social, after all the content above (the user, 23 Dec):** a weekly boss, gifts and curses, and 5 social frames, drawn (`art/social/NOTES.md` on the Duet branch) (`DESIGN.md` "Step 15, social").
+  - [x] 27 Dec, v1.241: a red number on the Inbox for every unread message, a removed challenge is called off for everybody (its saved run and Continue go), and the menu's award can be swiped and tapped to pin
   - [ ] Daily scores against friends (step 6 of the plan of 25 Dec)
   - [ ] Low priority: push notifications (only two people play for now). Dropped: watching a friend's game afterwards
   - [ ] **Challenger Score and accept first (the user, 27 Dec):** a score of its own against other players, revealed at the end, and a challenge must be accepted before anybody can start. The user's go and rules are in `docs/together-plan.md` (last section): highest Challenger Score wins. Next up, batch 3 is done. A target screen with only your own score (rival rows read *hidden*), and a progress screen after every jar. Needs new database rules
@@ -54,7 +55,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/epic-cannon-dk2deo` (v1.240, also on main). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.190 to v1.231, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/epic-cannon-dk2deo` (v1.241; main is at v1.240). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.190 to v1.231, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **The user's call:** 12 regular bosses have no counter (Mirror, Hourglass, Rot, Gambler, Twins, Quarry, Wilt, Masks, Grandmaster, Lid, Sky Whale, Mooleywonk).
