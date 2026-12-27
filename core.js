@@ -2,6 +2,12 @@
 const $=s=>document.querySelector(s);
 const KEY='fruitMerge.v1';
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem(KEY+'.'+k));return v==null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(KEY+'.'+k,JSON.stringify(v))}catch(e){}}};
+/* v1.250 (the user): 60 frames a second at most, on by default (Options, store key fps60). A 90 or 120 Hz screen asked for twice the drawing, heat and battery for the same game. Every requestAnimationFrame of the page goes through here, so jars, maps, shops and menus all keep to it: callbacks wait for the next screen refresh that is due. A screen (or a phone) at 75 a second or less never has a refresh skipped. Own ids are negative */
+let FP60=store.get('fps60',1);
+{const A=window.requestAnimationFrame.bind(window),X=window.cancelAnimationFrame.bind(window),S=1000/60;let Q=[],id=0,on=0,lt=0,due=0;
+ const tick=t=>{const d=t-lt;lt=t;if(FP60&&d>0&&d<13&&t<due-2){A(tick);return;}due=d>=13?t+S:Math.max(due+S,t+4);on=0;const q=Q;Q=[];for(const e of q)if(e.f)try{e.f(t);}catch(x){setTimeout(()=>{throw x;},0);}};
+ window.requestAnimationFrame=f=>{if(!FP60&&!on)return A(f);Q.push({f,i:--id});if(!on){on=1;A(tick);}return id;};
+ window.cancelAnimationFrame=i=>{if(!(i<0))return X(i);const e=Q.find(e=>e.i===i);if(e)e.f=null;};}
 /* v1.206 (the user): the Paring Knife and Hibachi cut with a press of their button, or the older swipe (Options, store key knife: 1 = button). The item text follows the choice */
 let KNO=store.get('knife',1);function kwTx(){for(const[k,n]of[['knife',2],['hibachi',3]]){const D=TL[k];if(!D.d0)D.d0=D.d;D.d=KNO?D.d0.replace('Tap it, then swipe through a falling fruit (size 2 or bigger) to cut it into two fruit one size smaller. '+n+' swipes a charge.','Tap it to cut the lowest falling fruit (size 2 or bigger) into two fruit one size smaller. '+n+' cuts a charge.'):D.d0;}}kwTx();
 const MAXS=10,SKEY={classic:'scores2',wild:'scoresWild2',rogue:'scoresRogue'},MNAME={classic:'Classic',wild:'Wild',rogue:'Rogue'},GOC={classic:'',wild:' wild',rogue:' rogue'};

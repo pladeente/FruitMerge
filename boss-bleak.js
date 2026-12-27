@@ -318,23 +318,35 @@ FXS.B_bleak={
   c.restore();},
  /* the black and white: everything drawn so far loses its colour, inside a ring that spreads out from the moon as it rises (and shrinks back to it when beaten, like dawn). Its edge is dithered on the boss grid.
     The engine calls it once, over the pets and the held fruit; hud = the boxes on screen that keep their colour (the score strip, the tag). It draws the golden fruit again after it. A fruit whose face just came home flashes in colour */
- grey(c,g,s,hud){if(!s||!s.l||s.rot==null)return;const F=FXS.B_bleak,Y=F.lay(g),{Q,x0,cy}=Y,dead=s.dnt!=null,dn=dead?s.dnt:0,a=s.age,we=G.wd?fxWE(g):null,RM=we?Math.max(Math.hypot(g.W*1.6,g.H*1.3),Math.hypot(we[1]-x0,g.H*1.3)):Math.hypot(g.W*1.6,g.H*1.3);
-  let gr=dead?(1-sm((dn-.9)/2.1))*RM:sm((a-.5)/1.9)*RM;if(gr<=0)return;gr*=s.p;const mc=cy+(s.sink+s.slump)*Q;
+ /* v1.250: the jar is painted on a picture of its own (paper, from the top of the engine's draw) and laid on the screen once, already grey, by grey (src): the same pixels as copying the finished screen out, greying it and laying it back, for about half the work. onScr = its end: the screen gets the paper's place in the picture (two saves deep: the shake, the zoom) and the paper's are closed. lost = a frame that threw half way still shows what it had */
+ paper(c,z){const F=FXS.B_bleak,sc=c.canvas;let O=F.pa;if(!O||O.cv.width!==sc.width||O.cv.height!==sc.height){if(O)O.cv.remove();const cv=BKN.canvas(sc.width,sc.height);cv.hidden=true;if(sc.parentNode)sc.parentNode.appendChild(cv);/* in the page, unseen: a canvas outside it misses the page's letter spacing and fakes bold letters */const x=cv.getContext('2d'),sv=x.save.bind(x),rs=x.restore.bind(x);O=F.pa={cv,x,d:0};x.save=()=>{O.d++;sv();};x.restore=()=>{if(O.d>0)O.d--;rs();};}
+  const x=O.x;while(O.d>0)x.restore();x.globalAlpha=1;x.globalCompositeOperation='source-over';x.filter='none';if(z<1){x.setTransform(1,0,0,1,0,0);x.fillStyle='#120a1f';x.fillRect(0,0,sc.width,sc.height);}x.setTransform(c.getTransform());O.c=c;return O;},
+ onScr(O){const c=O.c,x=O.x;c.save();c.save();c.setTransform(x.getTransform());O.c=null;while(O.d>0)x.restore();return c;},
+ lost(){const O=FXS.B_bleak.pa;if(!O||!O.c)return;const c=O.c;O.c=null;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.drawImage(O.cv,0,0);c.restore();},
+ lay1(c,O){c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.imageSmoothingEnabled=false;c.drawImage(O.cv,0,0);c.restore();},
+ grey(c,g,s,hud,src){const no=!s||!s.l||s.rot==null;if(no){if(src)FXS.B_bleak.lay1(c,src);return;}const F=FXS.B_bleak,Y=F.lay(g),{Q,x0,cy}=Y,dead=s.dnt!=null,dn=dead?s.dnt:0,a=s.age,we=G.wd?fxWE(g):null,RM=we?Math.max(Math.hypot(g.W*1.6,g.H*1.3),Math.hypot(we[1]-x0,g.H*1.3)):Math.hypot(g.W*1.6,g.H*1.3);
+  let gr=dead?(1-sm((dn-.9)/2.1))*RM:sm((a-.5)/1.9)*RM;if(gr<=0){if(src)F.lay1(c,src);return;}gr*=s.p;const mc=cy+(s.sink+s.slump)*Q,full=gr>=RM*.999;
+  if(src){if(!full)F.lay1(c,src);else{F.go=F.gm=null;/* the ring is closed: the whole picture in one go, then the boxes that keep their colour laid over it in rows, so their corners are round. A clip in their shape cost as much as the grey itself */
+   const m=c.getTransform(),W=src.cv.width,H=src.cv.height,z=g.z||1;c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.imageSmoothingEnabled=false;c.filter='grayscale(1)';c.drawImage(src.cv,0,0);c.filter='none';
+   for(const[x,y,w,h]of hud||[]){const q=g.sw(x,y),X=[q[0],q[0]+w/z].map(v=>Math.round(m.a*v+m.e)),Z=[q[1],q[1]+h/z].map(v=>Math.round(m.d*v+m.f)),R=Math.max(0,Math.round((h>30?12:7)/z*m.d)),put=(a,b,d,e)=>{a=Math.max(0,a);b=Math.max(0,b);d=Math.min(W,d);e=Math.min(H,e);if(d>a&&e>b)c.drawImage(src.cv,a,b,d-a,e-b,a,b,d-a,e-b);};
+    put(X[0],Z[0]+R,X[1],Z[1]-R);for(let k=0,n;k<R;k=n){const o=k=>Math.round(R-Math.sqrt(R*R-(R-k-.5)**2)),v=o(k);n=k+1;while(n<R&&o(n)===v)n++;put(X[0]+v,Z[0]+k,X[1]-v,Z[0]+n);put(X[0]+v,Z[1]-n,X[1]-v,Z[1]-k);}}
+   c.restore();}}
+  if(!src||!full){
   c.save();if(hud&&hud.length){const p=new Path2D(),z=g.z||1;p.rect(-4*g.W,-2*g.H,9*g.W,5*g.H);for(const[x,y,w,h]of hud){const q=g.sw(x,y);const R=(h>30?12:7)/z;p.moveTo(q[0]+R,q[1]);p.arcTo(q[0]+w/z,q[1],q[0]+w/z,q[1]+h/z,R);p.arcTo(q[0]+w/z,q[1]+h/z,q[0],q[1]+h/z,R);p.arcTo(q[0],q[1]+h/z,q[0],q[1],R);p.arcTo(q[0],q[1],q[0]+w/z,q[1],R);p.closePath();}c.clip(p,'evenodd');}
   const[ax,ay]=g.sw(-2*Q,-2*Q),X0=we?we[0]-2*Q:ax,Y0=ay-(G.ovY||0)/(g.z||1),XW=we?we[1]-we[0]+4*Q:g.W/(g.z||1)+8*Q,YH=g.H/(g.z||1)+8*Q+(ay-Y0); /* the whole view at this zoom (the Queen's is wider), up behind the charm row */
   /* v1.208.1: one copy of the picture, turned grey by a filter and cut to the ring by a mask of one pixel a cell. It was a 'saturation' blend, up to 587 fills a frame along the ring's edge: 1 fps on the user's Pixel, and the finished grey never showed there. No blend modes here */
-  const full=gr>=RM*.999,i0=Math.floor(X0/Q),j0=Math.floor(Y0/Q),mw=Math.ceil(XW/Q)+2,mh=Math.ceil(YH/Q)+2;let M=null;
+  const i0=Math.floor(X0/Q),j0=Math.floor(Y0/Q),mw=Math.ceil(XW/Q)+2,mh=Math.ceil(YH/Q)+2;let M=null;
   if(!full){M=F.gm&&F.gm.cv.width===mw&&F.gm.cv.height===mh?F.gm:null;if(!M){const cv=BKN.canvas(mw,mh),x=cv.getContext('2d');M=F.gm={cv,x,im:x.createImageData(mw,mh)};M.im.data.fill(128);}
    /* its edge: three cells deep, dithered on the boss grid */
    const d=M.im.data,r2=gr*gr,o2=(gr+3*Q)**2;for(let j=0,k=3;j<mh;j++){const dy=(j0+j+.5)*Q-mc;for(let i=0;i<mw;i++,k+=4){const dx=(i0+i+.5)*Q-x0,q=dx*dx+dy*dy;d[k]=q<=r2?255:q<o2&&by(i0+i,j0+j)<.75-Math.floor((Math.sqrt(q)-gr)/Q)*.25?255:0;}}
    M.x.putImageData(M.im,0,0);}
   c.imageSmoothingEnabled=false;c.globalAlpha=1;
-  if('filter'in c){const sc=c.canvas;let O=F.go;if(!O||O.cv.width!==sc.width||O.cv.height!==sc.height){const cv=BKN.canvas(sc.width,sc.height);O=F.go={cv,x:cv.getContext('2d')};}
+  if('filter'in c){const sc=src?src.cv:c.canvas;let O=F.go;if(!O||O.cv.width!==sc.width||O.cv.height!==sc.height){const cv=BKN.canvas(sc.width,sc.height);O=F.go={cv,x:cv.getContext('2d')};}
    const x=O.x;x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.clearRect(0,0,sc.width,sc.height);x.filter='grayscale(1)';x.drawImage(sc,0,0);x.filter='none';
    if(M){x.globalCompositeOperation='destination-in';x.imageSmoothingEnabled=false;x.setTransform(c.getTransform());x.drawImage(M.cv,i0*Q,j0*Q,mw*Q,mh*Q);}
    c.setTransform(1,0,0,1,0,0);c.drawImage(O.cv,0,0);}
   else{c.globalCompositeOperation='saturation';c.fillStyle='#808080';if(M)c.drawImage(M.cv,i0*Q,j0*Q,mw*Q,mh*Q);else c.fillRect(X0,Y0,XW,YH);} /* a browser without canvas filters: the old blend, in one piece */
-  c.restore();
+  c.restore();}
   for(const q of s.fl){const al=Math.ceil((1-q.t/.5)*3)/3;if(al<=0)continue;c.save();c.globalAlpha=al;drawFruit(c,q.x,q.y,q.r,q.l,0,q.gd);c.restore();}},
  ev(s,n,o,A,g){if(!s.l||!s.l.p||s.dnt!=null||s.rot==null)return;const F=FXS.B_bleak,Y=F.lay(g),Q=Y.Q,K=g.K||1;
   if(n==='bland'){for(let k=0;k<8;k++){const sd=k%2?1:-1;s.du.push({x:o.x+sd*o.r*.6,y:o.y+o.r*.7,vx:sd*(40+Math.random()*70)*K,vy:-(20+Math.random()*40)*K,t:Math.random()*.1,s:Math.random()<.4?2:1,c:k%3?'#8a8a94':'#c8c8d0'});}if(!RMO)A.shakeJar(1.6*K,.12);}
