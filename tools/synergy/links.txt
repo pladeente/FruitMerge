@@ -831,7 +831,7 @@ smaple x rot: Candied fruit go mouldy anywhere in the pile.
 cash tax: Pays 2 a use, and he takes 1 every 4 drops.
 tjar tax: Earns coins back while he takes them.
 cint tax: It counts interest you have earned, not coins you hold.
-gstd tax: It counts coins gold has paid, not coins you hold.
+gstd tax: It counts coins gold has already paid, not coins you hold. Coins he takes from gold do not count.
 bank x tax: Fewer coins at the end means less interest.
 ghand x tax: Each coin he takes is Mult gone.
 # The Clock
@@ -904,7 +904,7 @@ cider x prune: If he picks Pome, its merges score nothing.
 zest x prune: If he picks Citrus, its merges score nothing.
 picker x prune: If he picks Berries, its merges score nothing.
 pit x prune: If he picks Stone fruit, its merges score nothing.
-masq x prune: A Wildcard merge still scores nothing if the fruit it uses is from a cut family.
+masq x prune: A Wildcard merge is always cut.
 # The Storm
 lead storm: A Heavy fruit sinks while the rest float.
 sink storm: Heavy fruit sink while the rest float.
@@ -1032,7 +1032,7 @@ cyclone audit: ×2 after Mult, so his cut misses it.
 midas audit: Gold is ×2 after Mult, so his cut misses it.
 bee audit: Pollen is ×3 after Mult, so his cut misses it.
 lady audit: Her ×2 comes after Mult, so his cut misses it.
-cplum audit: The colour's × comes after Mult, so his cut misses it.
+cplum audit: A Chameleon merge is never cut, and the colour's × comes after Mult.
 echo audit: Scoring twice is not Mult.
 dtake audit: Scoring twice is not Mult.
 cmir audit: Scoring twice is not Mult.
@@ -1460,3 +1460,20 @@ ggraft x vise: Glass touching a closing wall shatters.
 mtap x vise: A Sticky fruit touching a wall keeps it shut the next time they open.
 sbush x dark: A Charged merge blows his bulb, so his next light does not come.
 cplum x dark: A Chameleon can't be seen, even with the lights on.
+sbush swarm: A Charged merge zaps the gnats, so your next 2 fruit are sized by your Orchard.
+treat x swarm: A Treat that lands makes your next 3 fruit Cherries.
+smaple x swarm: A Candied fruit that lands makes your next 3 fruit Cherries.
+monst x swarm: The gnats eat an Overripe fruit smaller where it would have grown.
+haunt tax: A Ghost merge starts his count again.
+wisp tax: A Ghost merge starts his count again.
+prosp x tax: He takes the coins your gold fruit pay.
+mtree x tax: He takes the coin a Coin fruit pays.
+monst x tax: He takes 1 coin each time an Overripe fruit grows by itself.
+rgard prune: A merge touching a rock is never cut.
+joker x prune: A Wildcard merge is always cut.
+monst x prune: Once an Overripe fruit has grown by itself, its next merge is cut.
+glade thief: A Glowing fruit that lands gives your charms back for 3 drops.
+prosp x thief: He takes the gold off a fruit as it lands.
+cplum x thief: He takes one more charm until a Chameleon that landed merges.
+treat x audit: A Treat that lands lowers her limit by 1 for 3 merges.
+tstem x audit: A Double Yolk's second merge scores nothing.

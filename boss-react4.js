@@ -10,7 +10,7 @@ const pip=(c,x,y,P,col,z=2)=>{cell(c,x-(z/2+1)*P,y-z/2*P,P,K,z+2,z);cell(c,x-z/2
 const GL={A:['.#.','#.#','###','#.#','#.#'],D:['##.','#.#','#.#','#.#','##.'],E:['###','#..','##.','#..','###'],I:['###','.#.','.#.','.#.','###'],L:['#..','#..','#..','#..','###'],O:['###','#.#','#.#','#.#','###'],K:['#.#','#.#','##.','#.#','#.#'],P:['##.','#.#','##.','#..','#..'],T:['###','.#.','.#.','.#.','.#.'],'5':['###','#..','##.','..#','##.'],'%':['#.#','..#','.#.','#..','#.#'],'-':['...','...','###','...','...'],'3':['##.','..#','.#.','..#','##.']};
 const txt=(c,s,x,y,P,col)=>{const w=s.length*4-1;for(let n=0;n<s.length;n++)GL[s[n]].forEach((r,j)=>{for(let i=0;i<3;i++)if(r[i]==='#')cell(c,x+(n*4+i-w/2)*P,y+(j-2.5)*P,P,col);});};
 /* a rubber stamp's print: a frame with letters in it, w cells wide */
-const print=(c,s,x,y,P,col)=>{const w=s.length*4+5,x0=x-w/2*P,y0=y-5.5*P;cell(c,x0-P,y0,P,K,w+2,11);cell(c,x0,y0-P,P,K,w,13);cell(c,x0,y0,P,'#fff6e0',w,11);cell(c,x0,y0+10*P,P,'#d8c8a4',w,1);for(const[a,b,e,f]of[[1,0,w-2,1],[1,10,w-2,1],[0,1,1,9],[w-1,1,1,9]])cell(c,x0+a*P,y0+b*P,P,col,e,f);txt(c,s,x,y+P*.5,P,col);};
+const PRC={},print=(c,s,x,y,P,col)=>{const w=s.length*4+5,v=PRC[s+col]||(PRC[s+col]=(()=>{const v=document.createElement('canvas');v.width=w+2;v.height=13;const q=v.getContext('2d'),r=(x,y,w,h,f)=>{q.fillStyle=f;q.fillRect(x,y,w,h);};r(0,1,w+2,11,K);r(1,0,w,13,K);r(1,1,w,11,'#fff6e0');r(1,11,w,1,'#d8c8a4');r(2,1,w-2,1,col);r(2,11,w-2,1,col);r(1,2,1,9,col);r(w,2,1,9,col);for(let n=0;n<s.length;n++)GL[s[n]].forEach((l,j)=>{for(let i=0;i<3;i++)if(l[i]==='#')r(4+n*4+i,4+j,1,1,col);});return v;})());im(c,v,x,y,P);};
 /* the wooden stamp that comes down on a thing, and leaves the print (p) for a while */
 const STMP=`
 ....kkkkk....
@@ -27,7 +27,8 @@ kkkkkkkkkkkkk
 krrRRRRRRRddk
 .kkkkkkkkkkk.`,STP={k:'#2a1420',h:'#e8b878',w:'#c08a4c',N:'#7a4c24',r:'#ff7a7a',R:'#e0303c',d:'#8a1424'};
 const stamp=(A,x,y,s,z,col,end)=>A.add({k:'fn',x,y,T:1.5,fa:.8,ly:1,d:(c,q,g)=>{const P=g.P,t=q.t,v=spr('b4stm',STMP,STP),d=t<.14?(1-t/.14)*34:t<.26?0:Math.pow((t-.26)/.24,1.5)*46;if(t>=.14)print(c,s,x,y,P*z,col);if(t<.5){c.save();c.globalAlpha*=t>.38?Math.max(0,1-(t-.38)/.12):1;im(c,v,x,y-(2+d)*P,P*z,0,.5,1);c.restore();}if(t>=.14&&!q.hit){q.hit=1;if(end)end();}}});
-const nxPos=g=>g.sw?g.sw(g.W-46,64):[g.W-46,64];
+/* the Next box and a charm's slot, in the scene's own units: upright on the canvas, sideways where the side panels are */
+const domPos=(g,e,fx0,fy0,ux=.5)=>{let x=fx0,y=fy0;if(typeof G!=='undefined'&&G.wd&&e){let a=e.offsetWidth*ux,b=e.offsetHeight/2;for(let n=e;n&&n.id!=='app';n=n.offsetParent){a+=n.offsetLeft;b+=n.offsetTop;}x=(a-G.vox)/G.vk;y=(b-G.voy)/G.vk;}return g.sw?g.sw(x,y):[x,y];},nxPos=g=>domPos(g,G.wd&&WDE&&WDE.wdN1,g.W-46,64),chPos=(g,k)=>domPos(g,G.wd&&WDE&&WDE.wdC,28+k*38,24,.12+k*.19);
 
 /* ---- The Swarm: eggs laid on a fruit, a bug zapper, sweets that breed them, an Overripe eaten smaller ---- */
 const EGP={k:'#4a3418',w:'#fffdf0',c:'#f3e6b0',C:'#d9c07c',i:'#a98848',r:'#e63946',d:'#241018',y:'#ffd43b',g:'#8a9a50'};
@@ -324,7 +325,7 @@ wrap('B_thief',{
   c.restore();},
  ev(s,n,o,A,g){const P=g.P,B=fxBP(g),rim=fxRim(g);
   if(n==='thlight'){const x=s.x,y=rim-9*B;A.add({k:'fn',x:o.x,y:o.y,T:.7,fa:.7,ly:1,d:(c,q,g2)=>{const P=g2.P,u=Math.min(1,q.t/.18),dx=x-o.x,dy=y-o.y,L=Math.hypot(dx,dy)||1,n=Math.floor(L/P*u);for(let k=0;k<n;k++){const v=k*P/L,w=2+v*11;for(let e=-w;e<=w;e++){const X=o.x+dx*v-dy/L*e*P,Y=o.y+dy*v+dx/L*e*P;if(by(Math.round(X/P)+640,Math.round(Y/P)+640)<(Math.abs(e)>w-1.5?.75:.34))cell(c,X,Y,P,Math.abs(e)>w-1.5?'#ffd43b':'#fff6b0');}}}});A.burst(o.x,o.y,['#fff6b0','#ffe45c','#ffffff'],16,{v:170,T:.5});
-   if(s.st==='idle'||s.st==='land')for(let k=0;k<(s.got||0);k++)flyTo(A,x-6*B,y,...(g.sw?g.sw(28+k*38,24):[28+k*38,24]),.7,30*g.K,(c,X,Y,g2,u,t2)=>{for(let e=0;e<8;e++){const a=e*.785+t2*4,r=(e%2?4:7);cell(c,X+Math.cos(a)*r*g2.P,Y+Math.sin(a)*r*g2.P,g2.P,e%2?'#ffffff':'#ffe45c',2,2);}cell(c,X-2*g2.P,Y-2*g2.P,g2.P,'#fff6b0',4,4);},null,k*.12);}
+   if(s.st==='idle'||s.st==='land')for(let k=0;k<(s.got||0);k++)flyTo(A,x-6*B,y,...chPos(g,k),.7,30*g.K,(c,X,Y,g2,u,t2)=>{for(let e=0;e<8;e++){const a=e*.785+t2*4,r=(e%2?4:7);cell(c,X+Math.cos(a)*r*g2.P,Y+Math.sin(a)*r*g2.P,g2.P,e%2?'#ffffff':'#ffe45c',2,2);}cell(c,X-2*g2.P,Y-2*g2.P,g2.P,'#fff6b0',4,4);},null,k*.12);}
   if(n==='thgold'){for(let k=0;k<14;k++){const a=k*2.4,r=Math.sqrt((k+.5)/14)*o.r;flyTo(A,o.x+Math.cos(a)*r,o.y+Math.sin(a)*r,s.x-5*B,rim-10*B,.6,(40+k%4*10)*g.K,(c,X,Y,g2,u,t2)=>{const P=g2.P,f=(st(t2,14)+k)%3;cell(c,X-P,Y-P,P,'#5a3408',f?5:4,f===1?5:4);cell(c,X,Y,P,f?'#ffd43b':'#fff2a8',f?3:2,f===1?3:2);cell(c,X,Y,P,'#fffbe0');},k===13?A2=>{s.bag=Math.min(7,(s.bag||3)+.8);s.snk=.9;A2.burst(s.x-5*B,rim-10*B,['#ffd43b','#fff2a8'],12,{v:120,vy:-40,T:.5});}:null,k*.03);}}
   if(n==='thcham'){flyTo(A,s.x,rim-14*B,o.x,o.y-o.r*.2,.35,40*g.K,(c,X,Y,g2)=>{const m=mask(Math.round(o.r/g2.P*.7),0);c.imageSmoothingEnabled=false;c.drawImage(m.v,fq(X,g2.P)-m.cx*g2.P,fq(Y,g2.P)-m.cy*g2.P,m.v.width*g2.P,m.v.height*g2.P);},A2=>A2.burst(o.x,o.y,['#2a2440','#5a5478','#ffffff'],12,{v:140,T:.4}));}
   if(n==='thswap'){const k=skAt(g),q=nxPos(g),y=k.y-26*B;s.skw=.75;const now=s.l.sk,old=s.sk1||{l:2,sp:'stone'};flyTo(A,q[0],q[1],k.x,y,.5,20*g.K,(c,X,Y,g2)=>inSack(c,o,X,Y,6.2*B),A2=>A2.burst(k.x,y,['#c08a4c','#e8b878','#ffffff'],12,{v:120,vy:-60,T:.5}));flyTo(A,k.x,y,q[0],q[1],.5,46*g.K,(c,X,Y,g2)=>inSack(c,o.o||old,X,Y,6.2*B));if(s.st==='idle')s.snk=.9;}}});

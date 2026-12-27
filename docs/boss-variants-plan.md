@@ -1,4 +1,4 @@
-# Fruit variants against bosses (three batches built 27 Dec, v1.237 to v1.239)
+# Fruit variants against bosses (four batches built 27 Dec, v1.237 to v1.242)
 
 **The ask (the user, 26 Dec):** variants should affect bosses the way they do Helix when she grabs one. Attention to detail.
 
@@ -39,7 +39,7 @@ All 17 reactions filmed in the real jar, upright (411x844) and sideways (844x411
 - **Checked and left:** gold claws and dust, the lightning to the Clouds, the balloon's string, Anansi's pointing hand and side panel, the red cross on his Wildcard, the charge that flies to the Miser's jar.
 - **Frame cost, old and new, same jar, Ripeness 8, median ms headless:** Glutton 1.8 and 1.6, Mooleywonk 0.7 and 0.8, Sky Whale 0.8 and 0.8, Slime Mould 2.7 and 2.9, Anansi 0.6 and 1.2, Miser 0.8 and 0.8.
 
-## The bosses still to do (27 Dec, 29 of 44 after batch 2; a proposed order, the user picks)
+## The bosses still to do (27 Dec, 18 of 44 after batch 4; a proposed order, the user picks)
 Boss curses come after all of these. Each batch: the list is checked in the code, shown to the user, built after their go. Done besides the first six: Helix, The Weaver (reactions and phase 2 already there), The Orchard Queen (takes hers from her two bosses).
 - **New phase 2 move and reactions:** 2) Twins, Rot, Quarry, Storm, Gambler, Wilt. 3) Hourglass, Clock, Tide, Lid, Vise, Blackout. 4) Swarm, Taxman, Pruner, Thief, Auditor. 5) finals: Reaper, Spawn, and Melon Queen (reactions only).
 - **Reactions only (13):** Fog, Padlock, Mirror, Cold Snap, Masks, Grandmaster, Portrait, Kraken, Maestro, Slick, Lodestone, Bleak Night, Negative.
@@ -94,8 +94,8 @@ Bug scan first, six faults fixed (v1.239): the Hourglass gave a drop back when p
 
 **To know when building:** each wall needs its own closing (`vz` is one number, `Rw=W-L` in `bossTick`). The Hourglass at depth 7 is already the hardest of the six (55% lost), The Vise can be met at depth 1: measure those two first. Held sideways, The Clock's, The Tide's and The Blackout's defeats run off the top as the jar grows back (`zK`): hold the zoom when this batch is built.
 
-## Batch 4 (draft of 27 Dec, waits on the user's go; nothing built)
-**Bug scan, tested in the running game (v1.241), to fix with the batch:**
+## Batch 4 (built 27 Dec, v1.242; the user's go 27 Dec)
+**Bug scan, tested in the running game (v1.241), all fixed with the batch but the curse charms, left as they are:**
 - **The Swarm:** Rich Soil still adds a size, so sizes 2 and 3 drop, not 1 and 2 (`genT`, `t+=h('soil')`). His text says "whatever your Orchard says".
 - **The Thief:** charms that act before he is there keep working when he takes them, as `ro.off` runs after them (`jar`, and `RG.jarCfg` before that): Spark Plug, Gold Leaf, Bell Miner, Change Ringing, Big Basket and White Flag. All 273 charms were tried in the leftmost slot.
 - **The Thief and curse charms:** Cracked Mirror, Lights Out, Pressure Cooker and Heart of Stone lose their reward but keep their curse. Proposed: leave it, he takes the good half.
@@ -118,3 +118,11 @@ Bug scan first, six faults fixed (v1.239): the Hourglass gave a drop back when p
 - **The Pruner:** two families, as now, and the second one follows you: every 5 drops it becomes the family you last scored with. Shown a drop ahead.
 - **The Thief:** 2 charms, as now, and every 4 drops he swaps your Next fruit for the one in his sack. The sack starts with a rock and always shows what is in it.
 - **The Auditor:** a quarter above ×4, as now, and every 5 drops she asks for a receipt: make the size she shows (3 to 6, the one you have made least) within 5 drops, or she fines you 5% of the target.
+
+**Changed while building:** in phase 2 the Swarm already drops only Cherries, so a Treat or Candied fruit makes the eggs hatch a drop sooner there (or the next eggs come at once). The countdown for each move is on the boss's badge and in the jar.
+
+**Art audit (27 Dec), each drawing at 5x, then the real jar upright (411x844) and sideways (844x411):**
+- Found and fixed: the zapper hung over the fruit it lit, the eaten fruit left a whole disc behind it (now the old fruit is bitten away in four mouthfuls), the tag was on the fruit before it had flown there, the claw's rope ended in mid-air, faint lines through the letters of the stamps, the Auditor's long label covered her hair (the receipt says it now), the Pruner's countdown sat behind his label, her sweets were under the fruit in your hand, the mask's tails went through the jar's wall, and sideways the swapped fruit and the charms given back flew to where those boxes are upright.
+- Passed: outlines closed all round, light from the upper left, nothing cut off, every countdown readable, no page errors.
+- Cost: 1 to 2.5 ms on a typical frame, about 1 ms at most over v1.241.
+- **Sounds:** each move and reaction uses the game's shared sounds, on the move only. The bosses' own set stays off (`BSOFF`) until the user's are in.

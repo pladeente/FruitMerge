@@ -1055,3 +1055,17 @@ Held at the end, wins out of runs: Cash Out 21 of 46, Blender 16 of 29, Free Sam
 **What it lacked:** when each item was picked up, the score and target of every jar, what was fused or sold and when, how far a charm had grown, bag items used, what the shop offered. Since v1.234 all of it is in `runlog` (`ARCH.md` "The run's diary"), for runs begun after the update and once the rules are published.
 
 **These numbers miss a kind of loss:** the old rules refused every run ended by a boss's own way of winning (The Negative's race, the Grandmaster's checkmate, Helix's and Spawn's bars, Spawn's toads), so those bosses look easier here than they are.
+
+## Fourth five bosses, old against new (v1.242, 27 Dec)
+The same way: v1.241 against v1.242, 84 jars each (depths 1 to 8), jars lost in %. Items for the builds: Swarm helps `sbush`, feeds `treat,smaple,monst`. Taxman `haunt,wisp`, `prosp,mtree,monst`. Pruner `rgard`, `monst` and Wildcards (`vine`). Thief `glade`, `prosp,cplum`. Auditor `cplum`, `treat,tstem`. No script errors.
+
+| Boss | Plain, old | new | Helps, old | new | Feeds, old | new |
+|---|---|---|---|---|---|---|
+| The Swarm | 4 | 1 | 0 | 1 | 2 | 1 |
+| The Taxman | 8 | 10 | 14 | 10 | 7 | 8 |
+| The Pruner | 35 | 32 | 38 | 36 | 35 | 44 |
+| The Thief | 36 | 41 | 41 | 38 | 25 | 30 |
+| The Auditor | 0 | 1 | 0 | 0 | 0 | 4 |
+
+- **None is easier beyond chance:** the widest gap that way is 6 jars only the old one lost against 2. The Pruner fed with his fruit is harder: 12 jars only the new one lost against 4.
+- **The Swarm and The Auditor stay soft for the bot** (1 to 4% lost). The eggs, the tag and the receipt ask a person to change plans, and the bot plays on as if they were not there, so it can not say how they feel. To judge by playing.

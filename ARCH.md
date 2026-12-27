@@ -57,6 +57,7 @@ Moved out of CLAUDE.md on 7 Dec 2026 to cut token use. Read the part a task need
 | `boss-react.js` | How fruit variants set the first six bosses off, and their new phase 2 moves: pictures only (`BRX`, `BOSSES.md` "How fruit sets bosses off"). Loads after all their files. |
 | `boss-react2.js` | The same for the Twins, the Rot, the Quarry, the Storm, the Gambler and the Wilt (v1.238), drawn with `BRX`'s kit. |
 | `boss-react3.js` | The same for the Hourglass, the Clock, the Tide, the Lid, the Vise and the Blackout (v1.239). |
+| `boss-react4.js` | The same for the Swarm, the Taxman, the Pruner, the Thief and the Auditor (v1.242). |
 | `bossbook.js` | `BSBK`, the Almanac's page of each boss: exact rules and the fruit it reacts to, never which items work for or against it (the user, 27 Dec). Written by `node tools/synergy/make.js`, never by hand. Loads before `rogue-ui.js`. |
 | `boss-helix.js` | Helix: her art, scene, arena, sounds and map in one file (rules in `engine.js`, `hz*`). Loads after `rogue-ui.js`. |
 | `boss-snd.js` | Switched off since v1.202 (`BSOFF`). Every boss's sounds (v1.199): the synth kit, a set per boss in `BSND`, the measured levels, and `bsTk`, `bsEvt`, `bsOn`, which play them. Loads after the last boss file. See `BOSSES.md` "Sounds". |
@@ -230,3 +231,9 @@ Options, Screen: Auto, Vertical, Horizontal (`TNO` 0 to 2, store key `turn`, tou
 - **Crates** (v1.209.1): `crateFx` takes the cell size from the window's height (`sh*.42` and `sw*.36` at most since v1.214), `--sp` on a card is the reel's cell (not `--s`, which `style.css` sets on `.crf` itself), `--cb` the plain border while it spins, `--t` and `--i` the tile once it lands. The audit of everything sideways: `docs/pc-layout/LANDSCAPE-AUDIT.md`.
 - **`.wnp`** = a screen is up: numbers and controls hide, the build column stays. The tutorial's words and targets for this layout: `WDT`, `WDP`.
 - **Class names:** `style.css` already uses `.wp`, so the panels here are `.wpn` and the buttons `.wbn`.
+
+## The wiki
+Every item, boss, curse, contract, jar, skill, ticket, character, way to play and mechanic, and how they connect. Bosses, curses, contracts and jars count as things a build can use (Blight feeds rock builds). The text (`docs/synergy-map.md`), the page's data (`tools/synergy/page/map.json`) and the Almanac's boss pages (`bossbook.js`) are all made by `node tools/synergy/make.js`, never by hand:
+- links in `links.txt`, mechanics, characters, modes and each boss's exact rules in `mechanics.txt`, then `themes.json`, `builds.json`, and chances from `odds.js`.
+- the page is `tools/synergy/page` (`index.html`, `map.json`, `fruit.png`, `looks.png`, the two pictures made by `tools/synergy/looks.js`), published only by `/updatewiki`.
+- the web stays a main view (the user, 27 Dec: "a really good visualizer"): the Web button, and on every page, with a Full screen button (`bigGo`). Each page has a note box, and "Your notes" copies them.

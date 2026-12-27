@@ -1929,7 +1929,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Gold Standard** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.1 Mult for every coin gold fruit have paid you this run (up to +5). Opened by Golden Thread.
 - Midas: Every coin gold pays is Mult for the run.
-- The Taxman: It counts coins gold has paid, not coins you hold.
+- The Taxman: It counts coins gold has already paid, not coins you hold. Coins he takes from gold do not count.
 - The Miser: It counts coins gold has paid, not coins you hold.
 - Gold fruit (uses it)
 - Growing all run (uses it)
@@ -2232,6 +2232,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Slick: Every fruit is Slippery, so no Wildcard drops.
 - The Vise: A Wildcard and an Orange make an Apple, which opens the walls.
 - Against Helix: She gains 2% extra from each Wildcard.
+- Against The Pruner: A Wildcard merge is always cut.
 - Wildcards (makes it)
 
 **Juggler** (Common, 5 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): When you use a tool, your other tools each gain 1 charge. A tool can only do this once per drop.
@@ -2392,7 +2393,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Cherry Pit: A Wildcard merge is a Stone fruit merge too.
 - Tarot Deck: 1 in 4 fruit is a Wildcard, and each is every family.
 - Grafting Vine: A Wildcard every 12th drop that counts as every family.
-- Against The Pruner: A Wildcard merge still scores nothing if the fruit it uses is from a cut family.
+- Against The Pruner: A Wildcard merge is always cut.
 - Jester Jar: A Wildcard every 8 drops, and each is every family.
 - Wildcards (uses it)
 - The six fruit families (makes it)
@@ -3374,12 +3375,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - High Wire: A high pile turns Chameleons red and gives ×3 Mult.
 - Mimic: It copies the biggest fruit it touches and merges with it.
 - Hybrid Vigour: Up to 40% Chameleons instead of 30%.
-- The Auditor: The colour's × comes after Mult, so his cut misses it.
+- The Auditor: A Chameleon merge is never cut, and the colour's × comes after Mult.
 - Against Helix: She gains 2% extra from each Chameleon.
 - The Melon Queen: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon.
 - Against Mooleywonk: In phase 2 a stolen Chameleon costs what its big merge would have scored.
 - Anansi: A Chameleon merge one size too small still counts.
 - Against The Blackout: A Chameleon can't be seen, even with the lights on.
+- Against The Thief: He takes one more charm until a Chameleon that landed merges.
 - Balloons (works against it): Waiting Balloons do not count towards a Chameleon's colour.
 - Chameleons (makes it)
 - Bonuses The Auditor cannot touch (makes it)
@@ -3452,6 +3454,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Slick: Every fruit is Slippery, so none of them glow.
 - Relay Jar: A Glow merge is always in a combo, so it is never halved.
 - Against The Tide: A glowing fruit in the jar makes the line swing 5% further.
+- The Thief: A Glowing fruit that lands gives your charms back for 3 drops.
 - Glowing fruit (makes it)
 - Combos (makes it)
 - Sabotage (uses it): Glowing fruit stay lit through Lights Out.
@@ -3585,6 +3588,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Slick: Every fruit is Slippery, so no Ghost drops.
 - Helix: She never takes a Ghost that is still sinking.
 - The Reaper: He never marks a Ghost.
+- The Taxman: A Ghost merge starts his count again.
 - Ghosts (makes it)
 - The bottom of the jar (makes it)
 - Fruit variants (makes it)
@@ -3681,6 +3685,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Fat Wallet: A coin from every 10th fruit, and each one held is Mult.
 - Gardener's Almanac: Every 9th fruit carries a coin.
 - The Gambler: He takes the coin, then spins his next bad result again.
+- Against The Taxman: He takes the coin a Coin fruit pays.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it)
 - Coins you keep (makes it)
 - "1 in" chances (makes it)
@@ -3698,6 +3703,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Slime Mould: An Overripe fruit never grows under the slime.
 - Against The Rot: Overripe fruit go mouldy as soon as they rest on the floor.
 - Against The Wilt: Overripe fruit shrink here where they would have grown.
+- Against The Swarm: The gnats eat an Overripe fruit smaller where it would have grown.
+- Against The Taxman: He takes 1 coin each time an Overripe fruit grows by itself.
+- Against The Pruner: Once an Overripe fruit has grown by itself, its next merge is cut.
 - Overripe (makes it)
 - Big fruit (makes it)
 - Leaving fruit alone (makes it)
@@ -3778,6 +3786,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Helix: She gains 2% extra from each gold fruit she grabs.
 - Against Mooleywonk: He always takes a gold fruit.
 - Against The Miser: Each raid strips the gold off one gold fruit.
+- Against The Taxman: He takes the coins your gold fruit pay.
+- Against The Thief: He takes the gold off a fruit as it lands.
 - Gold fruit (makes it)
 - Bonuses The Auditor cannot touch (makes it)
 
@@ -3840,6 +3850,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Sour Graft: The one Orchard item that stops sending rocks.
 - Against The Lid: Each rock presses the line 2% lower, up to 6%.
 - The Vise: A rock touching a wall holds it for 3 drops.
+- The Pruner: A merge touching a rock is never cut.
 - Rocks (makes it)
 - Pile height (makes it)
 
@@ -3925,6 +3936,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Miser: The charge from a Charged merge goes into his jar, not your tools.
 - Against The Clock: A Charged merge takes a second off your next 2 fruit.
 - Against The Blackout: A Charged merge blows his bulb, so his next light does not come.
+- The Swarm: A Charged merge zaps the gnats, so your next 2 fruit are sized by your Orchard.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it)
 - Using tools (makes it)
 
@@ -3958,6 +3970,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Storm: Candied fruit melt in the water.
 - Against Helix: She gains 2% extra from each Candied fruit.
 - Against The Glutton: He goes for Candied fruit first and eats again on the next drop.
+- Against The Swarm: A Candied fruit that lands makes your next 3 fruit Cherries.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it)
 - Scoring a merge again (uses it)
 
@@ -3989,6 +4002,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Kennel Jar: Every Treat is worth more XP.
 - Against The Glutton: He goes for a Treat first and eats again on the next drop.
 - Against The Tide: He lunges for each Treat, and the line drops to its lowest.
+- Against The Swarm: A Treat that lands makes your next 3 fruit Cherries.
+- Against The Auditor: A Treat that lands lowers her limit by 1 for 3 merges.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it)
 - Pets (uses it)
 - Pet meals (makes it)
@@ -4010,6 +4025,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Twins: A Double Yolk merges twice and drops an Evil Cherry each time.
 - Against Helix: She drinks twice as much from a Double Yolk.
 - Against The Glutton: Eating a Double Yolk, he eats a second fruit of that size too.
+- Against The Auditor: A Double Yolk's second merge scores nothing.
 - Double Yolks (makes it)
 - Combos (makes it)
 - Lots of merges (makes it)
@@ -4042,6 +4058,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Low Tide: Ghosts sink to the bottom third before they merge.
 - Séance: More Ghosts to send up two sizes.
 - Ghost Bat: More Ghosts, each ×1.75.
+- The Taxman: A Ghost merge starts his count again.
 - Ghosts (makes it)
 - The bottom of the jar (makes it)
 - Fruit variants (makes it)
@@ -4659,12 +4676,16 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The bottom of the jar (works against it): The bottom is his toxin.
 - Stone and anchored fruit (uses it): The toxin and toads do nothing to either kind.
 
-**The Auditor** (Depth 1 to 4): Mult above ×6 counts only half. Phase 2: Mult above ×4 counts only a quarter.
-- Rule: He cuts only the Mult from your charms, tools and editions.
-- Rule: Gold, pollen and everything that "scores twice" come after him.
-- Rule: Double Down and clean cuts come after him too.
+**The Auditor** (Depth 1 to 4): Mult above ×6 counts only half. Phase 2: Mult above ×4 counts only a quarter. Every 5 drops she asks for a fruit of size 3 to 6: make it within 5 drops or lose 5% of the target.
+- Rule: She cuts only the Mult from your charms, tools and editions.
+- Rule: Gold, pollen and everything that "scores twice" come after her.
+- Rule: Double Down and clean cuts come after her too.
 - Rule: Points are never cut.
-- Rule: His target is 55% lower than other bosses'.
+- Rule: Her target is 55% lower than other bosses'.
+- Rule: Helps you, Chameleon fruit: Its merge is never cut.
+- Rule: Feeds the boss, Treat fruit: When it lands, her limit is 1 lower for 3 merges.
+- Rule: Feeds the boss, Double Yolk fruit: Its second merge scores nothing.
+- Rule: In phase 2 she asks for the size you have made least, and only one you have a fruit for.
 - Honey Pot: He cuts Mult, not points.
 - Crumbs: He cuts Mult, not points, and these add up.
 - Ashes: He cuts Mult, not points.
@@ -4676,7 +4697,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Midas: Gold is ×2 after Mult, so his cut misses it.
 - Busy Bee: Pollen is ×3 after Mult, so his cut misses it.
 - Ladybird: Her ×2 comes after Mult, so his cut misses it.
-- Chameleon Plum: The colour's × comes after Mult, so his cut misses it.
+- Chameleon Plum: A Chameleon merge is never cut, and the colour's × comes after Mult.
 - Echo: Scoring twice is not Mult.
 - Double Take: Scoring twice is not Mult.
 - Cracked Mirror: Scoring twice is not Mult.
@@ -4685,6 +4706,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Fertiliser: He cuts Mult, not points.
 - Against High Wire: ×3 on a big Mult is mostly cut.
 - Against Lucky Clover: ×3 on a big Mult is mostly cut.
+- Against Treat Tree: A Treat that lands lowers her limit by 1 for 3 merges.
+- Against Twin Stem: A Double Yolk's second merge scores nothing.
 - Receipt: Used in this boss's jar, it stuns the boss for 5 drops.
 - Gold fruit (uses it): The gold ×2 is not Mult, so he cannot cut it.
 - Chameleons (uses it): The colour bonus is not Mult, so he cannot cut it.
@@ -5129,10 +5152,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - States only a boss causes (makes it)
 - Scoring a merge again (works against it): Mud scores nothing, however often you repeat it.
 
-**The Pruner** (Depth 3 and later): Merges of one fruit family score nothing. Phase 2: A second family scores nothing too.
+**The Pruner** (Depth 3 and later): Merges of one fruit family score nothing. Phase 2: A second family scores nothing too. Every 5 drops it becomes the family you last scored with.
 - Rule: He picks from Stone fruit, Berries, Citrus and Pome. Pineapples and Melons are always safe.
 - Rule: A cut merge still makes the bigger fruit, counts for charms that count merges, and charges tools.
 - Rule: You see the families on the map before the jar starts.
+- Rule: Helps you, Rock fruit: A merge touching a rock is never cut.
+- Rule: Feeds the boss, Wildcard fruit: Its merge is always cut.
+- Rule: Feeds the boss, Overripe fruit: Once it has grown by itself, its next merge is cut, whatever its family.
+- Rule: In phase 2 the first family never changes. The second becomes the one you last scored with, shown a drop ahead.
 - Ripen: Grow a fruit past the family he cut.
 - Tropical Punch: He never cuts Pineapples.
 - Tiki Bar: He never cuts Pineapples.
@@ -5141,7 +5168,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Zest: If he picks Citrus, its merges score nothing.
 - Against Berry Picker: If he picks Berries, its merges score nothing.
 - Against Cherry Pit: If he picks Stone fruit, its merges score nothing.
-- Against Masquerade: A Wildcard merge still scores nothing if the fruit it uses is from a cut family.
+- Against Masquerade: A Wildcard merge is always cut.
+- Rock Garden: A merge touching a rock is never cut.
+- Against Joker Seed: A Wildcard merge is always cut.
+- Against Monstera: Once an Overripe fruit has grown by itself, its next merge is cut.
 - Rust: Used in this boss's jar, it stuns the boss for 5 drops.
 - Wildcards (works against it): Even with Masquerade, the merge scores nothing if the new fruit comes from a cut family.
 - The six fruit families (works against it): Merges of one family score nothing, then two.
@@ -5328,9 +5358,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pile height (works against it): Everything floats up towards the line.
 - The bottom of the jar (works against it): Fruit float off the floor.
 
-**The Swarm** (Depth 1 to 4): Only the two smallest fruits drop, whatever your Orchard says. Phase 2: Only the smallest fruit drops.
+**The Swarm** (Depth 1 to 4): Only the two smallest fruits drop, whatever your Orchard says. Phase 2: Only Cherries drop. Every 4 drops they lay eggs on your biggest fruit of size 3 to 6: merge it within 4 drops or it hatches into Cherries.
 - Rule: Your special fruit still drop: he only picks the size.
 - Rule: His target is 40% lower than other bosses'.
+- Rule: Helps you, Charged fruit: Its merge zaps the gnats: your next 2 fruit are sized by your Orchard.
+- Rule: Feeds the boss, Treat or Candied fruit: When it lands the gnats breed: your next 3 fruit are Cherries. In phase 2 the eggs hatch a drop sooner instead.
+- Rule: Feeds the boss, Overripe fruit: They eat it a size smaller where it would have grown.
+- Rule: In phase 2 a fruit with eggs on it hatches into 1 Cherry for every 2 sizes, rounded up.
 - Whistle: His small fruit are all the right size to eat.
 - Nursery: He drops nothing but small fruit, and you are paid for them.
 - Small Fry: Everything you make is small, and small merges are ×2.
@@ -5349,6 +5383,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Melon Fever: Making a Pineapple takes 128 Cherries.
 - Against Crop Rotation: He picks the sizes.
 - Against Hothouse: He picks the sizes.
+- Spark Bush: A Charged merge zaps the gnats, so your next 2 fruit are sized by your Orchard.
+- Against Treat Tree: A Treat that lands makes your next 3 fruit Cherries.
+- Against Sugar Maple: A Candied fruit that lands makes your next 3 fruit Cherries.
+- Against Monstera: The gnats eat an Overripe fruit smaller where it would have grown.
 - Bug Spray: Used in this boss's jar, it stuns the boss for 5 drops.
 - Small fruit (makes it): He drops nothing but the two smallest fruit.
 - Big fruit (works against it): Making one Apple takes 32 Cherries there.
@@ -5370,26 +5408,42 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Turpentine: Used in this boss's jar, it stuns the boss for 5 drops.
 - Sticky fruit (makes it): Every 3rd fruit is Sticky, then every 2nd.
 
-**The Taxman** (Depth 1 to 4): Takes a coin every 4 drops. Phase 2: Takes a coin every 2 drops.
+**The Taxman** (Depth 1 to 4): Takes a coin every 4 drops. Phase 2: Takes a coin every 2 drops. Every 6 drops he tags your biggest fruit: merge it within 4 drops or he takes 3 coins, or the fruit if you can not pay.
 - Rule: At 0 coins he takes nothing.
+- Rule: Helps you, Ghost fruit: Its merge starts his count again.
+- Rule: Feeds the boss, Gold or Coin fruit: He takes the coins it pays.
+- Rule: Feeds the boss, Overripe fruit: He takes 1 coin when it grows by itself.
+- Rule: In phase 2 the first red tag comes after your 2nd drop, then every 6.
 - Big Spender: Spend your coins before he takes them.
 - Against Fat Wallet: Each coin he takes is Mult gone.
 - Cash Out: Pays 2 a use, and he takes 1 every 4 drops.
 - Tip Jar: Earns coins back while he takes them.
 - Compound Interest: It counts interest you have earned, not coins you hold.
-- Gold Standard: It counts coins gold has paid, not coins you hold.
+- Gold Standard: It counts coins gold has already paid, not coins you hold. Coins he takes from gold do not count.
 - Against Savings Account: Fewer coins at the end means less interest.
 - Against Golden Hand: Each coin he takes is Mult gone.
+- Haunted Orchard: A Ghost merge starts his count again.
+- Will-o'-Wisp: A Ghost merge starts his count again.
+- Against Prospector: He takes the coins your gold fruit pay.
+- Against Money Tree: He takes the coin a Coin fruit pays.
+- Against Monstera: He takes 1 coin each time an Overripe fruit grows by itself.
 - Receipt: Used in this boss's jar, it stuns the boss for 5 drops.
 - Coins you keep (works against it): Takes a coin every 4 drops, then every 2.
 
-**The Thief** (Depth 4 and later): Your leftmost charm does nothing. Phase 2: Your leftmost 2 charms do nothing.
+**The Thief** (Depth 4 and later): Your leftmost charm does nothing. Phase 2: Your leftmost 2 charms do nothing. Every 4 drops he swaps your Next fruit for the one in his sack. The first one is a rock.
 - Rule: The leftmost charm is off: its Mult, its effect and its pet.
 - Rule: Move a cheap charm to the left end.
+- Rule: Helps you, Glowing fruit: When it lands, your charms are back for 3 drops.
+- Rule: Feeds the boss, Gold fruit: He takes the gold off as it lands.
+- Rule: Feeds the boss, Chameleon fruit: He takes one more charm until it merges.
+- Rule: In phase 2 the fruit in his sack is always shown. He first swaps after your 2nd drop, then every 4.
 - Juicer: A cheap charm to put on the left for him to take.
 - Charm Pouch: One more slot is room for a charm you do not mind losing.
 - Blue Ribbon: It still counts the charms he switched off.
 - Full House: The slots are still full, even with a charm switched off.
+- Firefly Glade: A Glowing fruit that lands gives your charms back for 3 drops.
+- Against Prospector: He takes the gold off a fruit as it lands.
+- Against Chameleon Plum: He takes one more charm until a Chameleon that landed merges.
 - Receipt: Used in this boss's jar, it stuns the boss for 5 drops.
 - Pets (works against it): A pet in your leftmost slot does nothing.
 

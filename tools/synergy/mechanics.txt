@@ -953,6 +953,10 @@
 ## swarm
 . Your special fruit still drop: he only picks the size.
 . His target is 40% lower than other bosses'.
+> Charged | Its merge zaps the gnats: your next 2 fruit are sized by your Orchard.
+< Treat or Candied | When it lands the gnats breed: your next 3 fruit are Cherries. In phase 2 the eggs hatch a drop sooner instead.
+< Overripe | They eat it a size smaller where it would have grown.
+. In phase 2 a fruit with eggs on it hatches into 1 Cherry for every 2 sizes, rounded up.
 ## rot
 . Rocks and frozen fruit never go mouldy.
 . A mouldy fruit counts in the jar but cannot merge.
@@ -963,6 +967,10 @@
 < Candied | It goes mouldy anywhere in the pile, not only on the floor.
 ## tax
 . At 0 coins he takes nothing.
+> Ghost | Its merge starts his count again.
+< Gold or Coin | He takes the coins it pays.
+< Overripe | He takes 1 coin when it grows by itself.
+. In phase 2 the first red tag comes after your 2nd drop, then every 6.
 ## clock
 . The timer stops while you aim a tool.
 . The timer is never shorter than 0.8 seconds.
@@ -1006,6 +1014,10 @@
 . He picks from Stone fruit, Berries, Citrus and Pome. Pineapples and Melons are always safe.
 . A cut merge still makes the bigger fruit, counts for charms that count merges, and charges tools.
 . You see the families on the map before the jar starts.
+> Rock | A merge touching a rock is never cut.
+< Wildcard | Its merge is always cut.
+< Overripe | Once it has grown by itself, its next merge is cut, whatever its family.
+. In phase 2 the first family never changes. The second becomes the one you last scored with, shown a drop ahead.
 ## storm
 . Rocks and Heavy fruit sink. Everything else floats.
 . A fruit in water already counts as touching something.
@@ -1017,6 +1029,10 @@
 ## thief
 . The leftmost charm is off: its Mult, its effect and its pet.
 : Move a cheap charm to the left end.
+> Glowing | When it lands, your charms are back for 3 drops.
+< Gold | He takes the gold off as it lands.
+< Chameleon | He takes one more charm until it merges.
+. In phase 2 the fruit in his sack is always shown. He first swaps after your 2nd drop, then every 4.
 ## tide
 . The gold line moves with the line.
 . In phase 2 a current pushes falling fruit to one side. It turns every 3 drops, and the arrows in the water show which way.
@@ -1088,11 +1104,15 @@
 : Shake, Tilt and Whirl still loosen the pile.
 . His target is 40% lower than other bosses'.
 ## audit
-. He cuts only the Mult from your charms, tools and editions.
-. Gold, pollen and everything that "scores twice" come after him.
-: Double Down and clean cuts come after him too.
+. She cuts only the Mult from your charms, tools and editions.
+. Gold, pollen and everything that "scores twice" come after her.
+: Double Down and clean cuts come after her too.
 . Points are never cut.
-. His target is 55% lower than other bosses'.
+. Her target is 55% lower than other bosses'.
+> Chameleon | Its merge is never cut.
+< Treat | When it lands, her limit is 1 lower for 3 merges.
+< Double Yolk | Its second merge scores nothing.
+. In phase 2 she asks for the size you have made least, and only one you have a fruit for.
 ## web
 . Her target is 10% lower than other bosses'.
 : Her silk is also cut by a Slingshot Spike, Shake, Whirl and The Storm's whirlpool.
