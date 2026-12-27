@@ -522,6 +522,7 @@ canvas.pxm{display:block;width:100%;height:20px;image-rendering:pixelated}
 
 /* v1.186 pixel frames (pxui.js pxFr) */
 .pxf{background:var(--pf) 0 0/100% 100% no-repeat!important;border-color:transparent!important;border-radius:0!important;box-shadow:none!important;image-rendering:pixelated}
+.pxf.pxs{background:var(--pf) 0 0/var(--ps) 100% no-repeat,var(--pf2) 100% 0/var(--ps) 100% no-repeat,var(--pf3) var(--pt) 0/calc(100% - 2*var(--pt)) 100% no-repeat!important}
 .pxc{border-radius:0!important}
 .srch.pxf input{border-color:transparent!important;border-radius:0!important;background:transparent!important}
 #stage{border-radius:0}

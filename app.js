@@ -205,6 +205,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.253',d:'27 Dec 2026',t:'Smoother drops',i:['Dropping a fruit with the phone upright asks less of it: the drops bar was heavy while it slid down. It looks the same.']},
  {v:'1.252',d:'27 Dec 2026',t:'Challenges end at depth 4',i:['A challenge between friends now ends when you beat the depth 4 boss. Challenges sent before this update finish the old way, so nobody loses out.']},
  {v:'1.251',d:'27 Dec 2026',t:'Lighter contracts',i:['Hands Off, The Padlock and Blindfold ask less of your phone. They look the same.']},
  {v:'1.250',d:'27 Dec 2026',t:'60 fps limit',i:['New in Options, Screen: a 60 fps limit, on by default. On phones with faster screens it saves battery and heat. Turn it off if you want every frame your screen can show.','Bleak Night asks much less of your phone. He looks the same.']},
