@@ -899,3 +899,4 @@ canvas.pxm{display:block;width:100%;height:20px;image-rendering:pixelated}
 /* a profile frame in a list (skP): the whole of it, crest and all, fits its card */
 .fmt{--z1:min(2.364px,76px/var(--fh),62px/var(--fw));position:relative;flex:none;display:block;width:calc(var(--z1)*var(--fw));height:calc(var(--z1)*var(--fh));margin:-6px 0}.fmt .avf{--z:var(--z1)!important;position:absolute;left:calc(var(--z1)*var(--fx));top:calc(var(--z1)*var(--fy));margin:0}.fmt .avf .av{width:calc(var(--z1)*18)!important;height:calc(var(--z1)*18)!important}
 .mpf .avf{margin-right:7px}
+.tol{position:absolute;right:-4px;bottom:-4px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:#ffc020;color:#2a1a3a;font:800 11px/16px var(--body);text-align:center;box-shadow:0 0 0 1.5px #2a1a3a;pointer-events:none}#coins.debt #coinN,.cn.debt{color:#ff6b6b}
