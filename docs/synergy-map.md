@@ -6607,9 +6607,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Balloon** (profile picture): Opened by Zeppelin: Drop 1,000 Balloon fruit (over all your runs). Opened by Zeppelin.
 
+**Battery** (profile picture): Sold in the Daily shop for 300 Buds.
+
 **Bee Cherry** (player): Opened by Pollinator: Your bees pollinate 30 fruit (over all your runs). Opened by Pollinator.
 
+**Beehive** (background): Sold in the Daily shop for 1100 Buds.
+
 **Bell Miner** (profile picture): Opened by Bell Tower: Raise a Bell Miner to level 5. Opened by Bell Tower.
+
+**Big Top** (background): Sold in the Daily shop for 1100 Buds.
 
 **Black and White** (fruit skin): Opened by Bare Hands: Beat the depth 3 boss, or a deeper one, holding no charms. Opened by Bare Hands.
 
@@ -6639,6 +6645,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Church Bells** (sound set): Opened by Ding Ding: Ring 5 Peals in one jar. Opened by Ding Ding.
 
+**Clockwork** (player): Sold in the Daily shop for 700 Buds.
+
+**Clockwork** (profile frame): Sold in the Daily shop for 1500 Buds.
+
 **Cobblestone** (jar skin): Opened by You Rock!: Win a run holding 5 rock items: Rock Garden, Gargoyle, Pebble Polish, Geode, Petrify, Shatter. A fusion counts once for each of them in it. Opened by You Rock!.
 
 **Cockatoo** (profile picture): Opened by Sulphur Crest: Raise a Cockatoo to level 5. Opened by Sulphur Crest.
@@ -6651,7 +6661,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Crystal** (jar skin): Opened by Encyclopedia: Fill the whole Almanac. Opened by Encyclopedia.
 
+**Crystal Cave** (background): Sold in the Daily shop for 1100 Buds.
+
 **Currawong** (profile picture): Opened by Dawn Caller: Raise a Currawong to level 5. Opened by Dawn Caller.
+
+**Dandelion Clock** (player): Sold in the Daily shop for 700 Buds.
 
 **Daybreak** (background): Opened by Birding: Hold every kind of bird in one run: Magpie, Cockatoo, Lorikeet, Falcon, Currawong, Whipbird, Bell Miner and Early Bird. Opened by Birding.
 
@@ -6665,9 +6679,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Event Horizon** (jar skin): Opened by Singularity: Make Singularity. Opened by Singularity.
 
+**Fairy Ring** (player): Sold in the Daily shop for 700 Buds.
+
+**Firefly Glade** (profile picture): Sold in the Daily shop for 300 Buds.
+
 **Flying Fox** (profile picture): Opened by Night Feeder: Raise a Flying Fox to level 5. Opened by Night Feeder.
 
-**Fresh Cut** (fruit skin): Not open to anyone yet: it has no award.
+**Fresh Cut** (fruit skin): Sold in the Daily shop for 1300 Buds.
 
 **Fruit Fly** (profile picture): Opened by Fruit Fly: Keep a fruit in the air for 2.5 seconds without it touching anything. Opened by Fruit Fly.
 
@@ -6683,6 +6701,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Glass Fruit** (profile picture): Opened by Hall of Mirrors: Drop 1,000 Glass fruit (over all your runs). Opened by Hall of Mirrors.
 
+**Glasshouse** (background): Sold in the Daily shop for 1100 Buds.
+
 **Golden** (jar skin): Opened by Seasoned: Win a run on Ripeness 4 or higher. Opened by Seasoned.
 
 **Golden Cherry** (player): Opened by Gold Reserve: Merge 500 gold fruit (over all your runs). Opened by Gold Reserve.
@@ -6693,6 +6713,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Great Wave** (background): Opened by Teppanyaki: Win a run holding the Paring Knife (or Hibachi) and the Slingshot. Opened by Teppanyaki.
 
+**Green Thumb** (player): Sold in the Daily shop for 700 Buds.
+
 **Grumpy Rock** (player): Opened by You Rock!: Win a run holding 5 rock items: Rock Garden, Gargoyle, Pebble Polish, Geode, Petrify, Shatter. A fusion counts once for each of them in it. Opened by You Rock!.
 
 **Grumpy Rock** (profile picture): Opened by Rock Bottom: Have 6 rocks in the jar at once. Opened by Rock Bottom.
@@ -6701,9 +6723,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Hex Eye** (profile picture): Opened by Full Coven: Clear a jar holding each Cursed charm (over all your runs). Opened by Full Coven.
 
+**Honeycomb** (profile frame): Sold in the Daily shop for 1500 Buds.
+
+**Jackpot** (profile frame): Sold in the Daily shop for 1500 Buds.
+
 **Little Devil** (player): Opened by Deal with the Devil: Win a run holding a Cursed charm. Opened by Deal with the Devil.
 
-**Low Tide** (fruit skin): Not open to anyone yet: it has no award.
+**Low Tide** (fruit skin): Sold in the Daily shop for 1300 Buds.
+
+**Lucky Clover** (profile picture): Sold in the Daily shop for 300 Buds.
 
 **MC Cherry** (player): Opened by C.R.E.A.M: Use Cash Out 4 times between two drops. Opened by C.R.E.A.M.
 
@@ -6717,17 +6745,27 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Melon Rind** (jar skin): Opened by Juiced: Win a run on Ripeness 8. Opened by Juiced.
 
+**Metronome** (profile picture): Sold in the Daily shop for 300 Buds.
+
 **Midnight** (background): Opened by Cheat Death: Beat The Reaper. Opened by Cheat Death.
+
+**Money Tree** (profile picture): Sold in the Daily shop for 300 Buds.
 
 **Monolith** (jar skin): Opened by Stonehenge: Make Stonehenge. Opened by Stonehenge.
 
 **Munky** (player): Opened by Back to Monkey: Win a run after selling a Toolshed locked all your tools. Opened by Back to Monkey.
+
+**Mushroom Ring** (background): Sold in the Daily shop for 1100 Buds.
+
+**Mushroom Ring** (profile picture): Sold in the Daily shop for 300 Buds.
 
 **Mutant** (fruit skin): Opened by Hybrid Swarm: Win a run where at least 40% of the fruit you dropped were variants. Opened by Hybrid Swarm.
 
 **Night Owl** (profile picture): Opened by Night Owl: Beat The Blackout. Opened by Night Owl.
 
 **Notebook** (background): Opened by Bookworm: Fill half of the Almanac. Opened by Bookworm.
+
+**One-Armed Bandit** (player): Sold in the Daily shop for 700 Buds.
 
 **Oni** (jar skin): Opened by Teppanyaki: Win a run holding the Paring Knife (or Hibachi) and the Slingshot. Opened by Teppanyaki.
 
@@ -6736,6 +6774,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Orange** (player): Opened by Fruit Salad: Make every size from 2 to 8 in a single jar. Opened by Fruit Salad.
 
 **Orchard Sky** (background): Opened by Windfall: Beat The Orchard Queen. Opened by Windfall.
+
+**Overgrowth** (profile frame): Sold in the Daily shop for 1500 Buds.
 
 **Overripe** (profile picture): Opened by Compost Heap: Drop 1,000 Overripe fruit (over all your runs). Opened by Compost Heap.
 
@@ -6746,6 +6786,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Pegboard** (background): Opened by That's Illegal!: Hold 4 of the same tool. Opened by That's Illegal!.
 
 **Peregrine Falcon** (profile picture): Opened by Falconer: Raise a Peregrine Falcon to level 5. Opened by Falconer.
+
+**Piggy Bank** (player): Sold in the Daily shop for 700 Buds.
+
+**Piggy Bank** (profile picture): Sold in the Daily shop for 300 Buds.
 
 **Pineapple Punk** (player): Opened by Pineapple Express: Make 3 Pineapples (8) in one run. Opened by Pineapple Express.
 
@@ -6761,6 +6805,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Rainforest Canopy** (background): Opened by Under Glass: Win a run with the Terrarium Jar on Ripeness 4 or higher. Opened by Under Glass.
 
+**Rind Royale** (profile frame): Sold in the Daily shop for 1500 Buds.
+
 **Ringtail Possum** (profile picture): Opened by Up a Gum Tree: Raise a Ringtail Possum to level 5. Opened by Up a Gum Tree.
 
 **Rock Concert** (background): Opened by Rock and/or Roll!: Win a run on Ripeness 4 or higher holding 5 rock items (as in You Rock!). Opened by Rock and/or Roll!.
@@ -6775,9 +6821,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Seedpod** (profile picture): Opened by Sower: Drop 1,000 Seedpod fruit (over all your runs). Opened by Sower.
 
+**Short Fuse** (profile picture): Sold in the Daily shop for 300 Buds.
+
 **Silverware** (fruit skin): Opened by Hoarder: Have your magpie gild 30 fruit in one run. Opened by Hoarder.
 
 **Skip Ticket** (profile picture): Opened by Express Lane: Win a run having skipped 8 jars or more. Opened by Express Lane.
+
+**Slot Machine** (background): Sold in the Daily shop for 1100 Buds.
 
 **Solid Gold** (fruit skin): Opened by Gilded: Merge 200 gold fruit (over all your runs). Opened by Gilded.
 
@@ -6795,9 +6845,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Sunset** (background): Opened by Old Hand: Win 10 runs. Opened by Old Hand.
 
-**Sweet Tooth** (fruit skin): Not open to anyone yet: it has no award.
+**Sweet Tooth** (fruit skin): Sold in the Daily shop for 1300 Buds.
 
 **The Deep** (background): Opened by Pressure: Beat the depth 12 boss. Opened by Pressure.
+
+**The Pantry** (background): Sold in the Daily shop for 1100 Buds.
+
+**The Vault** (background): Sold in the Daily shop for 1100 Buds.
 
 **The Watermelon** (player): Opened by Costume Party: Unlock 12 players (not counting this one). Opened by Costume Party.
 
@@ -6817,9 +6871,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Whipbird** (profile picture): Opened by Whip Smart: Raise a Whipbird to level 5. Opened by Whip Smart.
 
+**Wild Card** (player): Sold in the Daily shop for 700 Buds.
+
 **Wood Block** (sound set): Opened by Unpacker: Get 50 crates (over all your runs). Opened by Unpacker.
 
 **Wraithglass** (profile picture): Opened by Through the Looking Glass: Drop 100 Wraithglass fruit (over all your runs). Opened by Through the Looking Glass.
+
+**Zen Garden** (background): Sold in the Daily shop for 1100 Buds.
 
 ### Mechanics
 
@@ -7120,6 +7178,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: A fusion keeps what its parts have grown. It keeps the better edition too.
 - Rule: Five fusions have two forms, and you pick one when you make it.
 - Rule: Holding one half makes the other turn up more often, a little more with each shop: up to 2 times for a charm, 5 times for an Orchard item.
+- Rule: Dive Bomb is the exception: its other half only turns up more while you hold a bird or a pet.
 - Rule: A charm fused with a tool becomes a tool, so it frees the charm slot.
 - Rule: A Fusion II is made from two Fusion Is, and does everything both did.
 - Rule: Once fused, the parts are not offered again unless another fusion needs one.

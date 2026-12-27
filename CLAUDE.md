@@ -15,6 +15,7 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
 - [x] 27 Dec, v1.246: **0a. Three fixes** (Scalper timing and flashes, the boss zoom waits for the defeat, Dive Bomb steered to only with a bird or pet). For the user to judge on the phone
+- [ ] **0c. Frame rate low on both phones (the user, 27 Dec: next, before the curses).** 37 to 48 fps on the user's Pixel and their girlfriend's Samsung, upright: The Slick, an ordinary jar at depth 3 with 4 charms, the Sky Whale at depth 12. Find out why, then fix
 - [ ] **0b. New curses, one update (the user, 27 Dec: ahead of the order below).** List first (name, what it does, how it looks), build on the go
   - [ ] **The 8 boss curses** (`CUR`, `rogue.js`) become little curse minions. Go through them with the user. Each new curse should be something a build can use, as Blight feeds rock builds, never only a penalty (from the 26 Dec handover)
   - [ ] **Curses from fruit pests**, many with sprites that float around the jar: the user's 16 names are in the notes file. Look at the goblins here too (the user: not fully used yet)

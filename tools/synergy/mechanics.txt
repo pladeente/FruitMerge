@@ -722,6 +722,7 @@
 . A fusion keeps what its parts have grown. It keeps the better edition too.
 . Five fusions have two forms, and you pick one when you make it.
 . Holding one half makes the other turn up more often, a little more with each shop: up to 2 times for a charm, 5 times for an Orchard item.
+. Dive Bomb is the exception: its other half only turns up more while you hold a bird or a pet.
 . A charm fused with a tool becomes a tool, so it frees the charm slot.
 . A Fusion II is made from two Fusion Is, and does everything both did.
 . Once fused, the parts are not offered again unless another fusion needs one.
