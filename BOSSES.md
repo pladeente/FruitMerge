@@ -226,7 +226,7 @@ The user: reactions must not make a boss easier. One fruit is the way out, the o
 
 | Boss | Feeds him | Phase 2 |
 |---|---|---|
-| The Reaper | Glass: each one that breaks costs a drop (`rpGl`; 1.8 s on the Clockwork Jar). Overripe: one that grows by itself gets his Mark in any phase, if there is none (`rpRipe`) | Every 3 drops he reaches for a fruit of size 3 to 6 with a twin, biggest first (`rpO`), and takes it a drop later unless it has merged (`rpSoul`). He holds 5 at most (`rpS`, `f.slt` = the key of his crown). Making a size 6 or bigger drops the oldest back in (`rpBack`). At phase 3 he stops taking and keeps what he has |
+| The Reaper | Glass: each one that breaks costs a drop (`rpGl`; 1.8 s on the Clockwork Jar). Overripe: one that grows by itself gets his Mark in any phase, if there is none (`rpRipe`) | Every 3 drops he reaches for a fruit of size 3 to 6 with a twin, biggest first (`rpO`), and takes it a drop later unless it has merged, and 1 drop with it (`rpSoul`; without the drop he was no harder, a fruit gone is room in the jar). He holds 5 at most (`rpS`, `f.slt` = the key of his crown). Making a size 6 or bigger drops the oldest back in (`rpBack`). At phase 3 he stops taking and keeps what he has |
 | Spawn | Glowing: one more toad strikes each drop while one is in the jar (`R.lure`, `Plague.drop`). Candied: the toxin takes 2 sizes at once and pays for both | Every 5 drops (`spE`) he spits on the biggest fruit outside the pool (`spwSpit`, `f.spt`): it loses a size each turn of the toxin, `spN` 3 at most, until it merges |
 
 - **Still safe from Spawn (the user, 27 Dec):** Heavy, bouncy, anchored and frozen fruit, as before.

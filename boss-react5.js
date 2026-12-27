@@ -146,7 +146,7 @@ wrap('B_spawn',{
   for(const f of s.l.fr){
    if(f.sp>0&&!(s.spD>0&&f.sp===3)){const R=Math.round(f.r/P),n=cl(8-f.sp,5,7),b=SP.p('cs'+[f.l,R,n],()=>CTD.coat(f.l,f.r/P,.12+n/8*.88,f.l+2));putB(c,b,f.x,f.y,P);
     /* it runs off him in slow drops, and a drop over the fruit for each size it still costs */
-    for(const[a,v]of[[-.45,.1],[.2,.55],[.6,.8]]){const u=RMO?.3:(t*.8+v+f.l*.13)%1,x=f.x+a*f.r,y=f.y+Math.sqrt(1-a*a)*f.r;if(u<.45){cell(c,x-P,y-P,P,TXP.k,3,2+Math.round(u*7));cell(c,x,y-P,P,TXP.l,1,1+Math.round(u*7));}else{const z=(u-.45)*(u-.45)*110*P/3;cell(c,x-P,y+z+P,P,TXP.k,3,4);cell(c,x,y+z,P,TXP.k,1,1);cell(c,x,y+z+P,P,TXP.l,1,2);cell(c,x,y+z+3*P,P,TXP.g);}}
+    const top=(g.bot||1e9)-(s.l.po||0)-3*P;for(const[a,v]of[[-.45,.1],[.2,.55],[.6,.8]]){const u=RMO?.3:(t*.8+v+f.l*.13)%1,x=f.x+a*f.r,y=f.y+Math.sqrt(1-a*a)*f.r,z=u<.45?0:(u-.45)*(u-.45)*110*P/3;if(y+z<top)im(c,u<.3?spr('gl2',GL2,TXP):u<.45?spr('glb',GLB,TXP):spr('spd',DRP,TXP),x,y+z,P);}
     for(let k=0;k<f.sp;k++)im(c,spr('spd',DRP,TXP),f.x+(k-(f.sp-1)/2)*8*P,f.y-f.r-(8+(st(t,5)+k)%4%2)*P,P);}
    if(f.gl&&!f.air){/* rays that turn, and three moths that can't leave it alone */
     for(let k=0;k<10;k++){const a=k/10*6.283+st(t,6)*.105,r0=f.r+3*P,m=k%2?5:3;for(let q=0;q<m;q++)cell(c,f.x+Math.cos(a)*(r0+q*P*1.2)-P/2,f.y+Math.sin(a)*(r0+q*P*1.2)-P/2,P,q<2?'#fff6b0':'#ffd43b');}

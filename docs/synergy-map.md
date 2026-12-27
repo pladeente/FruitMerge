@@ -5222,10 +5222,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Treats, Charged, Coin, Candy and Brittle fruit (uses it): A Charged merge splits one of his rocks into two small ones.
 - A tidy jar (works against it): A rock every 5th drop.
 
-**The Reaper** (Final boss): Half the drops. Merges that make a size 4 fruit or bigger give 1 drop back. Phase 2: Only a size 6 fruit or bigger gives a drop back. Every 3 drops he takes a fruit of size 3 to 6 that has a match, unless you merge it first. Making a size 6 or bigger gives one back. Phase 3: He marks one of your fruit. Merge it within 3 drops or he takes 2 drops.
+**The Reaper** (Final boss): Half the drops. Merges that make a size 4 fruit or bigger give 1 drop back. Phase 2: Only a size 6 fruit or bigger gives a drop back. Every 3 drops he takes a fruit of size 3 to 6 that has a match, and 1 drop, unless you merge it first. Making a size 6 or bigger gives a fruit back. Phase 3: He marks one of your fruit. Merge it within 3 drops or he takes 2 drops.
 - Rule: He never marks a size 1 or 2, a Watermelon, a rock, a Ghost, or a mouldy, frozen, stuck or anchored fruit.
 - Rule: Any merge of the marked fruit saves it, a pet's or a tool's too. If it is destroyed, the mark goes with it.
-- Rule: In phase 2 he wants a fruit of size 3 to 6 that has a match, the biggest first. A drop later he takes it, unless it has merged.
+- Rule: In phase 2 he wants a fruit of size 3 to 6 that has a match, the biggest first. A drop later he takes it and one of your drops, unless it has merged.
 - Rule: He holds 5 fruit at most, one in each key of his crown. Each size 6 or bigger you make gives the oldest one back.
 - Rule: In phase 3 he takes no more fruit, but keeps what he has.
 - Rule: Fruit he takes do not count as destroyed.
