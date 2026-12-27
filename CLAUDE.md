@@ -16,6 +16,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 - [x] 27 Dec, v1.251: **Frame rate with a contract minion on screen (the user):** the padlock over the tools (Hands Off, The Padlock, Iron Pact) was drawn again every frame and was the heavy one, now only when it moves. The other minions cost next to nothing. To judge on the user's phone: ask which contract if it still drops
 - [x] 27 Dec, v1.252: **Challenges end at the depth 4 boss (the user)**, those sent from this update on (`ARCH.md` "The daily ends"). An Endless race still goes on
+- [ ] **0g. Frame rate dips the moment a fruit is dropped (the user, 27 Dec, screenshots: 58 to 60 at rest, 50 to 52 just after a drop, upright, a full late build at depth 11).** In work
 - [ ] **0f. Layout bug, found 27 Dec, older than v1.247:** turn the phone sideways and back upright on the run map, and the map comes back small and the tool buttons squashed
 - [ ] **0b. New curses, one update (the user, 27 Dec: ahead of the order below).** List first (name, what it does, how it looks), build on the go
   - [ ] **The 8 boss curses** (`CUR`, `rogue.js`) become little curse minions. Go through them with the user. Each new curse should be something a build can use, as Blight feeds rock builds, never only a penalty (from the 26 Dec handover)
@@ -58,7 +59,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/nice-carson-fwfktu` (v1.252; main has v1.251, the merge waits on the user). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/nice-carson-fwfktu` (v1.252, on main). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **The user's call:** 12 regular bosses have no counter (Mirror, Hourglass, Rot, Gambler, Twins, Quarry, Wilt, Masks, Grandmaster, Lid, Sky Whale, Mooleywonk).
