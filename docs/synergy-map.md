@@ -7549,6 +7549,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: A stackable charm can always be sold, on Ripeness 4 and up too.
 - Rule: Hybrid Vigour has 4 levels and Toolshed has 3. The next level takes the place of the last one, in the same slot.
 - Rule: With Toolshed you can hold 2, then 3, then 4 of the same tool. Never two Slingshots or two Stopwatches.
+- Rule: With Toolshed, a tool you hold turns up 3 times as often as any other tool, in shops and crates, until you hold the most you can.
 - Rule: Many upgrades can be bought again, for 2 coins more each time. Their pages say how often.
 - Makes it: Juicer, Honey Pot, Scratch Card, Piggy Bank, Big Basket, Rainbow Lorikeet, Wallflower, Floor Show, Tip Jar, Hybrid Vigour, Hybrid Vigour II, Hybrid Vigour III, Hybrid Vigour IV, Toolshed, Toolshed II, Toolshed III.
 - Uses it, Pack Leader: Every Lorikeet counts as a pet.
@@ -7856,6 +7857,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **The daily run** (Ways to play): The same short run for everybody, once a day.
 - Rule: 4 depths, each about as hard as two normal ones averaged. Every jar pays double.
 - Rule: The jar and the seed are the same for all players.
+- Rule: Finishing one pays Buds: 10, 2 for each depth cleared and 10 for a win. Each day in a row after the first adds 5, up to 20 from the fifth day. A run given up before a depth is cleared pays nothing.
+- Rule: Buds only buy looks, in the Daily shop.
+- Rule: Daily all time adds up every finished day: 10 for finishing, 5 a depth, 35 to 50 for a win, 3 for each player beaten (30 at most).
 - Uses it: The normal run.
 
 **The normal run** (Ways to play): 8 depths, 24 jars, 8 bosses. The one that counts for Ripeness.

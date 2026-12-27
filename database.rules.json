@@ -261,9 +261,9 @@
         ],
         "$uid": {
           ".write": "auth != null && auth.uid === $uid && !data.exists() && $day.matches(/^[0-9]{5,6}$/)",
-          ".validate": "newData.hasChildren(['n', 's', 't']) && newData.child('n').isString() && root.child('usernames').child(newData.child('n').val().toLowerCase()).val() === auth.uid && newData.child('s').isNumber() && newData.child('s').val() >= 0 && newData.child('s').val() < 9000000000000000 && newData.child('t').val() === now && (!newData.hasChild('ti') || (newData.child('ti').isString() && newData.child('ti').val().length >= 1 && newData.child('ti').val().length <= 24)) && (!newData.hasChild('av') || (newData.child('av').isString() && newData.child('av').val().matches(/^[a-z0-9_]{1,12}$/))) && (!newData.hasChild('fm') || (newData.child('fm').isString() && newData.child('fm').val().matches(/^[a-z0-9_]{1,12}$/)))",
+          ".validate": "newData.hasChildren(['n', 's', 't']) && newData.child('n').isString() && root.child('usernames').child(newData.child('n').val().toLowerCase()).val() === auth.uid && newData.child('s').isNumber() && newData.child('s').val() >= 0 && newData.child('s').val() < 9000000000000000 && newData.child('t').val() === now && (!newData.hasChild('ti') || (newData.child('ti').isString() && newData.child('ti').val().length >= 1 && newData.child('ti').val().length <= 24)) && (!newData.hasChild('av') || (newData.child('av').isString() && newData.child('av').val().matches(/^[a-z0-9_]{1,12}$/))) && (!newData.hasChild('fm') || (newData.child('fm').isString() && newData.child('fm').val().matches(/^[a-z0-9_]{1,12}$/))) && (!newData.hasChild('c') || (newData.child('c').isNumber() && newData.child('c').val() >= 0 && newData.child('c').val() <= 4)) && (!newData.hasChild('w') || (newData.child('w').isNumber() && newData.child('w').val() >= 0 && newData.child('w').val() <= 2))",
           "$other": {
-            ".validate": "$other === 'n' || $other === 's' || $other === 't' || $other === 'ti' || $other === 'av' || $other === 'fm'"
+            ".validate": "$other === 'n' || $other === 's' || $other === 't' || $other === 'ti' || $other === 'av' || $other === 'fm' || $other === 'c' || $other === 'w'"
           }
         }
       }

@@ -14,6 +14,11 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away.
 
+- [ ] **0. Dailies (the user, 27 Dec: first).** v1.245, on main 27 Dec: Buds, the streak, the Daily shop and Daily all time are built (`daily.js`)
+  - [x] 27 Dec, v1.245: the shop is stocked (32 looks, 25,800 Buds, the user's prices) and has a tile on the main menu, in What's new's place
+  - [ ] **The 21 looks kept for awards** (`docs/daily-shop-stock.md`): list an award for each, wait for the user's pick, then wire them in
+  - [ ] The user publishes `database.rules.json` (new fields `c` and `w`).
+- [ ] **0b. The rest of the user's notes of 26 and 27 Dec** (`docs/notes-2026-12-27.md`): the Scalper's choppy and flashing scenes, the finishing zoom starting too soon, Dive Bomb steered with no birds, The Storm and The Wilt too easy, curses from fruit pests
 - [ ] **B. Every icon at 24x24** (the user, 25 Dec). Rules `docs/icon-style.md`, list `docs/icon-list.md`, workshop `tools/icons` (its `README.md`; **`/iconeditor`** opens the page, reads what the user did and saves it). **Upgrades are the normal object, no joke; charms and fusions can be a little silly. Every icon the user passed or drew is locked in `add.py`: never redraw one unless they fault it**
   - [ ] The user goes through them in their own time: `/iconeditor` brings in drawings and faults (27 Dec, v1.242.1: 23 drawings in, 48 of 577 checked). What they pass or draw moves to the page's purple Reviewed by itself. The crates match the opening animation (`CRSP`, `icons.js`): change one, change the other. Seven skip tickets move (`PXA24`, `tools/icons/draw/anim.py`)
   - [ ] Then the skins' awards (3)
@@ -31,10 +36,8 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [ ] **E2. Boss curses: look at them with the user** (26 Dec), after **all** the boss batches (the user, 27 Dec) and before D
 - [ ] **2b. Music and sounds (the user is composing, 23 Dec):** a track for every boss, sounds for each boss's moves (only on a move, never at random; the v1.199 set is off), crates (one sound for each part and rarity) and new merge sounds and sound sets. The user works from a private page of clips and timings (Overripe music desk, https://claude.ai/artifact/KAdAWmCKcevXJMumnjS486). One song a boss, playing straight through phase 2 (the user, 23 Dec: no fades, and it can be an OST), named after the clip (`kraken`). Only The Maestro has a second file, his faster phase 2. When files arrive: a music player in the game, files loaded only when needed, a music volume in Options. Full songs that loop, not clips. Made so far: Bleak Night 2:46, The Weaver 3:02, The Maestro 2:11 plus a faster phase 2. The Maestro's tempo is fixed: 102 bpm, then 136 (`music/README.md` on the Duet branch; his player `MAEM` is in the game).
 - [ ] **3. The new unlockables (the user, 23 Dec; no longer waiting on balance, 25 Dec).** Drawn, not wired in, on `claude/overripe-art-pack` (never merge it whole). Each folder's notes have the ids, wiring steps and unlock ideas. The user picks the award for each first: list them, wait for the go. A look can also go in locked with no award through `SOON`.
-  - [ ] Awards for the four skins already in the game: Fresh Cut, Sweet Tooth, Low Tide, Rogues' Gallery (`art/fruit-skins/NOTES.md`)
-  - [ ] 12 backgrounds (`art/backgrounds/NEW-BACKGROUNDS-NOTES.md`)
-  - [ ] 12 map players (`art/players/NOTES.md`)
-  - [ ] 31 profile pictures, 19 of them for a Ripeness 8 win with each jar, and 9 frames (`art/profile/NOTES.md`)
+  - [ ] What the shop does not sell (item 0): 3 backgrounds, 5 map players, 4 pictures, 8 frames and Rogues' Gallery
+  - [ ] 19 profile pictures for a Ripeness 8 win with each jar (`art/profile/NOTES.md`)
   - [ ] The Hardcore set: picture, frame and the new title Bare Bones (same notes; its look `tx-hbb` is in `art/profile/titles.css`)
   - [ ] Awards for the 14 new bosses (the user, 23 Dec): 24 drafted in `DESIGN.md` "Awards for the 14 new bosses", waiting on the user's pick
 - [ ] **4. The rest of the Duet branch** (`claude/awesome-heisenberg-64yxr6`, never merge it whole):
@@ -53,7 +56,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 ## Now
 
-- **Branch:** `claude/epic-cannon-dk2deo` (v1.244, also on main). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
+- **Branch:** `claude/cool-gates-mbez8d` (v1.245, same as main). The icon window is `claude/great-ptolemy-kmdmpw`: `icons24.js` and `tools/icons` belong to it while it is open. UI size Large is out for now (the user). For the user to judge: v1.144.6 to v1.240, the bag items' scenes and sounds (`counters.js`, `bagfx.js`) included. The Duet art (`art/`, `music/`) is on `claude/awesome-heisenberg-64yxr6`, `claude/overripe-icons-wxwmxn` and `claude/overripe-art-pack`, not on main (Pages would publish it): never merge those branches whole.
 - **The user's phone is a Pixel (Android)**, played with Screen direction on Horizontal: test at 411x844 turned. Bleak Night's 1 fps is fixed there (v1.208.1, confirmed by the user: a short dip to 32 fps as he arrives, then back up).
 - **v1.197, to judge on a real phone:** the Maestro's tap timing, reading the Masks in phase 3, Bleak Night on a full pile, the Portrait's fixed art. Never paired under the Orchard Queen: the pairs in `CLASH`. Know-It-All and the other every-boss awards now need the new ones. Handover notes and each boss's own bot numbers: `docs/boss-wip/<boss>.md` (kept, the user, 23 Dec).
 - **The user's call:** 12 regular bosses have no counter (Mirror, Hourglass, Rot, Gambler, Twins, Quarry, Wilt, Masks, Grandmaster, Lid, Sky Whale, Mooleywonk).
@@ -78,13 +81,12 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 | `HISTORY.md` | Old session notes (v1.131 to v1.144.4). Rarely needed. |
 | `docs/synergy-map.md` | The wiki in text: every item, boss (exact rules), curse, contract, jar, skill and mechanic, with links and reasons, and 58 builds. Very large: grep the name. Read before proposing or balancing anything. |
 | `docs/together-plan.md` | The hub, lobby, race, co-op and ranks: the plan and its pictures. |
-| `README.md` | Player and host notes, Firebase setup. |
 
 # Overripe
 
 A drop-and-merge physics game (drop fruit, matching pairs merge one size up, 11 sizes, the last a watermelon). Static site, no build step, no dependencies, installable PWA, hosted from the repo root (GitHub Pages). Rogue mode is the main game: a full roguelite (charms, Orchard, tools, fusions, seeds, crates, bosses with phases, awards, Ripeness, starting jars). Classic and Wild are finished: do not change them unless asked.
 
-Scripts, in load order (one global scope): `icons.js`, `icons24.js`, `rogue.js` (rules and data), `core.js`, `turn.js` (screen direction), `draw.js`, `backs.js` (backgrounds), `jars.js`, `fx.js` (scenes), `engine.js` (`makeGame`), `app.js`, `social.js`, `menus.js` (the menu frame, Skins, Options), `pets.js` (skill tree portraits), `maps.js` (the depth map), `mapkit.js` and `mapset.js` (the older boss maps), `lodestone.js`, `kraken.js`, `bossbook.js` (the Almanac's boss pages, made by the wiki), `rogue-ui.js`, `wide.js`, `wide-ui.js`, `challenge.js` (challenges between friends), `emoji.js`, `together.js` (the friends hub, lobbies, live races, ranks), `coop.js` (co-op) and `shopfront.js` (phone held sideways: the jar, the screens, the shop), the other new bosses (`boss-slime.js` to `boss-helix.js`, then `boss-melon.js` and `boss-spawn.js`, each whole but for its rule), `boss-react.js` to `boss-react5.js` (how fruit sets twenty-five bosses off), `boss-snd.js` (all boss sounds), `pxui.js` (pixel buttons and the shop stall), `bag.js` (the bag), `counters.js` (the counters' scenes), `bagfx.js` (the other bag items' scenes), `scalper.js` (the Scalper), `ends.js` (end screens), `glue.js`, `tutorial.js`, `dev.js`, `boot.js` (last). `index.html` is the shell, `style.css` all CSS (very long lines: grep the selector), `font.css` the base64 font (never open or grep it with output), `sw.js` the service worker, `fxlab.html` the scene preview page. Details per file: `ARCH.md`.
+Scripts, in load order (one global scope): `icons.js`, `icons24.js`, `rogue.js` (rules and data), `core.js`, `turn.js` (screen direction), `draw.js`, `backs.js` (backgrounds), `shop-backs.js` (the shop's backgrounds), `jars.js`, `fx.js` (scenes), `engine.js` (`makeGame`), `app.js`, `social.js`, `menus.js` (the menu frame, Skins, Options), `pets.js` (skill tree portraits), `maps.js` (the depth map), `shop-looks.js` (the shop's players, pictures and frames), `mapkit.js` and `mapset.js` (the older boss maps), `lodestone.js`, `kraken.js`, `bossbook.js` (the Almanac's boss pages, made by the wiki), `rogue-ui.js`, `wide.js`, `wide-ui.js`, `challenge.js` (challenges between friends), `emoji.js`, `together.js` (the friends hub, lobbies, live races, ranks), `coop.js` (co-op) and `shopfront.js` (phone held sideways: the jar, the screens, the shop), the other new bosses (`boss-slime.js` to `boss-helix.js`, then `boss-melon.js` and `boss-spawn.js`, each whole but for its rule), `boss-react.js` to `boss-react5.js` (how fruit sets twenty-five bosses off), `boss-snd.js` (all boss sounds), `pxui.js` (pixel buttons and the shop stall), `bag.js` (the bag), `counters.js` (the counters' scenes), `bagfx.js` (the other bag items' scenes), `scalper.js` (the Scalper), `ends.js` (end screens), `daily.js` (Buds, the daily shop, Daily all time), `glue.js`, `tutorial.js`, `dev.js`, `boot.js` (last). `index.html` is the shell, `style.css` all CSS (very long lines: grep the selector), `font.css` the base64 font (never open or grep it with output), `sw.js` the service worker, `fxlab.html` the scene preview page. Details per file: `ARCH.md`.
 
 ## Run and test
 
@@ -146,6 +148,7 @@ TIME, EFFORT AND CARE IN EVERYTHING (the user, 1 Dec). The bosses are the bar, a
 - Never change how items are offered (crates, shop, steering) without the user asking.
 - Ask before starting anything under "Later" in `RULES.md`.
 - `database.rules.json` is applied by hand in the Firebase console: call out any change to it. Never put an email in `PTL`.
-- Keep `README.md`, `DESIGN.md` and the topic files current when rules, items or tables change.
+- `README.md` is only the game's name (the user, 27 Dec: no setup steps on GitHub, as few words as possible). Never add to it.
+- Keep `DESIGN.md` and the topic files current when rules, items or tables change.
 - **Everything new is built, tested and shown in both upright and sideways** (the user, 26 Dec).
 - Do not create pull requests unless asked. Push only to this session's dev branch.
