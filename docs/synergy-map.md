@@ -4652,13 +4652,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Scoring a merge again (works against it): A merge inside his blob scores half, repeats included.
 - Pets (uses it): Points from pet meals are not merges, so his blob does not touch them.
 
-**Spawn** (Final boss): Every 2nd drop, fruit touching his toxin drop a size. So do fruit his toads jump on. Each one fills his bar. At 100%, or with 25 toads in the jar, the run ends. Phase 2: The toxin rises by half and his eggs turn into toads a drop sooner. Every 5 drops he spits on your biggest fruit outside the toxin: it loses a size every 2nd drop, 3 at most, until you merge it.
+**Spawn** (Final boss): Every 2nd drop, fruit touching his toxin drop a size. So do fruit his toads jump on. Each one fills his bar. At 100%, or with 25 toads in the jar, the run ends. Phase 2: The toxin rises by half and his eggs turn into toads a drop sooner. Every 3 drops he spits on your biggest fruit outside the toxin. Every 2nd drop it loses a size and fills his bar by 5%, 3 times at most, until you merge it.
 - Rule: A merge touching toads stuns them.
 - Rule: He cannot shrink rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost or a floating Balloon.
 - Rule: A fruit the toxin finishes off does not count as destroyed.
 - Rule: Safety Net and Phoenix do not stop him.
-- Rule: In phase 2 he spits on the biggest fruit outside his toxin, every 5 drops. It loses a size each time the toxin acts, 3 at most. Any merge washes it off.
-- Rule: He never spits on a size 1 fruit, or on the fruit he cannot shrink.
+- Rule: In phase 2 he spits on the biggest fruit outside his toxin, every 3 drops. Each time the toxin acts it loses a size and fills his bar by 5%, 3 times at most. Any merge washes it off.
+- Rule: He never spits on a size 1 or 2, or on a fruit he cannot shrink.
 - Rule: Rewinding a drop before it lands gives it back: his bar and his eggs do not move.
 - Rule: Feeds the boss, Glowing fruit: While one is in the jar, one more toad strikes each drop.
 - Rule: Feeds the boss, Candied fruit: The toxin takes 2 sizes at once and fills his bar for both.
