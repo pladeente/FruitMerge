@@ -54,6 +54,9 @@ PXD24.bud=`
 for(const k of['bud','stall'])PXL[k]=()=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=c.height=24;PXD24[k].trim().split('\n').forEach((r,j)=>{for(let i=0;i<24;i++)if(PXP24[r[i]]){x.fillStyle=PXP24[r[i]];x.fillRect(i,j,1,1);}});return c;};
 /* what a run pays: finishing it, each depth cleared, a win, and 5 more for every day in a row after the first, most (20) from the fifth day on */
 const BUDP={fin:10,dep:2,win:10,st:5,mx:5},budN=n=>(Math.min(n,BUDP.mx)-1)*BUDP.st;
+/* codes that give Buds, by hash (cdH, social.js), so the code is not in here: once an account, as bud.<name> in the profile */
+const BUDC={'8a39e3f5bcdd780ce33a1291fc4a02bb983bc59c9886bb522fd468fab656a4b9':['c1',300]};
+function budCode(h){const[k,n]=BUDC[h];if(budS()['bud.'+k])throw new Error('That code is already used on this account.');PF.max('bud.'+k,n);PF.dirty=1;PF.save();cloudPush(1);return{m:`${n} Buds added. Spend them in the Shop.`};}
 const budS=()=>(PF.d||PF.load()).stats,budD=d=>budS()['bud.'+d]||0,budSum=p=>{const S=budS();let n=0;for(const k in S)if(k.startsWith(p))n+=S[k];return n;},budB=()=>Math.max(0,budSum('bud.')-budSum('bsp.'));
 /* days in a row up to day d, or up to the day before while d has not been played yet */
 const budSt=(d=dayN())=>{let n=0,k=budD(d)?d:d-1;while(budD(k)){n++;k--;}return n;},budPl=(n,t)=>`${n} ${t}${n===1?'':'s'}`;
@@ -88,11 +91,11 @@ function budAct(a,b){if(a==='budsh'){G.buF=b.dataset.f||'';snd('ui');budShop();}
  else if(a==='budb'){const key=b.dataset.k,p=DSP[key];if(!p||!PF.lk(key))return;if(budB()<p){snd('nope');tipShow(b,`<p>${budPl(p-budB(),'more Bud')} to go. Every daily run you finish earns some.</p>`);return;}
   if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Buy it?';snd('ui');return;}PF.max('bsp.'+key,p);PF.d.unlocked[key]=PF.d.unlocked[key]||Date.now();PF.dirty=1;PF.save();cloudPush();G.wuW=G.wuW||{};G.wuW['bud'+G.buT]=key;snd('legend');const m=budShop(),e=[...m.querySelectorAll('.skc,.wuwc')].find(x=>x.dataset.k===key);if(e){e.scrollIntoView({block:'nearest'});ovBits(e,22);}}}
 /* ---------- the Daily all time board ---------- */
-const DAT0=20815 /* 28 Dec 2026, the first day that counts: everybody starts from 0 */,DATK='dat1',datP=(c,w,k)=>10+5*c+(w?30+5*k:0);
+const DAT0=20814 /* 27 Dec 2026, the first day that counts: everybody starts from 0 */,DATK='dat1',datP=(c,w,k)=>10+5*c+(w?30+5*k:0);
 /* a day's points: 10 for finishing, 5 a depth, a win 30 and 5 a Ripeness level, 3 for each player beaten, 30 at most */
 function datAdd(U,d,L){const k=dlyK(d);for(const r of L){if(r.w===2)continue;const u=U[r.u]=U[r.u]||{p:0,d:0,w:0};u.n=r.n;u.p+=datP(Math.max(0,Math.min(4,r.c|0)),r.w===1,k)+Math.min(30,3*L.filter(q=>q.s<r.s).length);u.d++;if(r.w===1)u.w++;for(const x of['ti','av','fm'])u[x]=typeof r[x]==='string'?r[x].slice(0,24):'';}}
 let datC=null;function datGet(){const td=dayN();if(datC&&datC.d===td&&Date.now()-datC.at<6e4)return datC.p;let C=store.get(DATK,null);if(!C||!C.u||C.to<DAT0-1||C.to>=td)C={to:DAT0-1,u:{}};const D=[],R={};for(let d=C.to+1;d<td;d++)D.push(d);let i=0;
- const go=()=>{const d=D[i++];return d==null?null:lbReq(`/daily/${d}.json`).then(o=>{R[d]=Object.entries(o||{}).filter(([,r])=>r&&typeof r.s==='number'&&typeof r.n==='string'&&!(r.t>=(d+4)*864e5)).map(([u,r])=>({...r,u}));return go();});};
+ const go=()=>{const d=D[i++];return d==null?null:lbReq(`/daily/${dlyP(d)}.json`).then(o=>{R[d]=Object.entries(o||{}).filter(([,r])=>r&&typeof r.s==='number'&&typeof r.n==='string'&&!(r.t>=(d+4)*864e5)).map(([u,r])=>({...r,u}));return go();});};
  const p=Promise.all([0,1,2,3,4,5].map(go)).then(()=>{for(const d of D)if(d<=td-4){datAdd(C.u,d,R[d]);C.to=d;}store.set(DATK,C);const U=JSON.parse(JSON.stringify(C.u));for(const d of D)if(d>td-4)datAdd(U,d,R[d]);return Object.entries(U).map(([u,r])=>({u,n:r.n,s:r.p,d:`${budPl(r.d,'day')}, ${budPl(r.w,'win')}`,ti:r.ti,av:r.av,fm:r.fm})).sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n));});
  datC={d:td,at:Date.now(),p};p.catch(()=>{datC=null;});return p;}
 function datBoard(el,fr){el.innerHTML='<p class="none">Adding up the days…</p>';const bad=()=>{if(el.isConnected)el.innerHTML='<p class="none">Couldn\'t reach the daily boards.</p>';};
