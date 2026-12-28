@@ -32,3 +32,5 @@ Suggested, waiting on the user:
 - Award name: Hard Rubbish, with a title, counted from the update that adds it.
 
 **Art:** first frame drawn 28 Dec, `art/regular`, waiting on the user's word. No mechanics until they say.
+
+**The Swindler's first frame** drawn 28 Dec, `art/swindler`, waiting on the user's word. The carrot is his feather, the baby under the third cup his hen. No mechanics until they say.
