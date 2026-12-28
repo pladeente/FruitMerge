@@ -20,13 +20,15 @@ Already taken: fox (Scalper), cane toad (Famine, a boss), Russian Blue cat (the 
 ## The Regular, the user's rules (28 Dec)
 - Same style as the Scalper. He is hooked on gum leaves: they ferment in his stomach, so he is always tipsy and drowsy (a myth, but the joke stands).
 - He opens the esky and the picture zooms in, the same move as the fox's jacket, with a close-up of its own both ways.
-- The junk can be picked like anything else, and takes a charm slot.
-- Three awards: beat the game with 1, 2 and 3 pieces of junk in your charm slots.
+- The junk can be picked like anything else. It takes a place in the bag, not a charm slot (the user's change, 28 Dec).
+- One award: hold 3 pieces of junk at any point (was: beat the game with 1, 2 and 3). The bag has 3 pockets, so that is the whole bag without a Tote Bag.
 - With Gum Tree in the Orchard he always offers a Rare.
 
 Suggested, waiting on the user:
 - Gum Tree inside Bush Garden or Sanctuary counts too. One of the two real things is the Rare.
-- Several different pieces of junk (a thong, a pie wrapper, a stubby holder, a bent fork, one footy sock). Each does nothing, can not be fused, sells for 1 coin.
-- Meeting him: 1 stop in 12 like the Scalper, 1 in 6 once you hold junk. Over 24 stops that is 3 or more meetings in 60% of runs, against 32% at a flat 1 in 12. Never two characters at one stop.
-- Junk under the Swindler's cups works: it comes back Candied, Juiced or Ambrosia. The wrong cup gives another piece of junk.
-- Award names: One Man's Trash (1), Hard Rubbish (2), Op Shop (3), a title each, new counters from 0.
+- Several different pieces of junk (a thong, a pie wrapper, a stubby holder, a bent fork, one footy sock). Each does nothing.
+- Meeting him: 1 stop in 12 like the Scalper (the user met him 4 times in one run). 3 or more meetings in about 32% of full runs. Never two characters at one stop.
+- Dropped with the move to the bag: junk under the Swindler's cups (he takes charms).
+- Award name: Hard Rubbish, with a title, counted from the update that adds it.
+
+**Art:** first frame drawn 28 Dec, `art/regular`, waiting on the user's word. No mechanics until they say.
