@@ -486,6 +486,7 @@ Grander than the two halves they are made of: one new object, never the two icon
 | `gfin` | Grand Finale | Fusion I | In a combo, the 2nd merge and every merge after it get ×2 Mult. When a combo of 2 or more ends, it scores +30 points for every merge in it. A combo of 3 or more then scores every merge in it again at half. |
 | `bigbang` | Big Bang | Fusion I | Boom fruit grow the fruit they hit two sizes instead of destroying them, then turn into a Wildcard. Making or growing a size 8 fruit or bigger settles the pile and gives +2 Mult for the rest of the jar. |
 | `fknox` | Fort Knox | Fusion I | Gold fruit never count as over the line. +0.15 Mult for every coin gold fruit have paid you this run (up to +7). |
+| `gfry` | Golden Fry | Fusion I | Merges that make a size 4 fruit or smaller get ×3 Mult. 1 in 8 of those fruit are gold. |
 | `gdig` | Gold Digger | Fusion I | Every fruit your Mole eats pays 2 coins and turns a fruit next to it gold. The first gold merge of each jar pays 3 more coins. |
 | `hfest` | Harvest Festival | Fusion I | In each jar, the first merge that makes each size with a seed of level 3 or higher gets ×3 Mult and pays 1 coin. Seed prices stop rising once a seed reaches level 2. |
 | `wshop` | Workshop | Fusion I | Every 3rd tool use in a jar is free. Tools you aim at a fruit need 2 less charge, never less than 2. |

@@ -43,6 +43,7 @@
 . The Bleak Night cannot take a gold fruit's face, and turning a faceless fruit gold gives its face back.
 . Helix gains 2% more when she grabs a gold fruit.
 + hunter gage phil ghand fknox gdig
++ gfry: 1 in 8 merges that make a size 2, 3 or 4 make it gold.
 + gamble: Cherries make your next fruit gold, and 777 drops in 2 gold fruit. Merging gold of your own takes both out of his next spin.
 + mole.Gold_Vein: Every 3rd meal in a jar turns the nearest fruit gold.
 + mole.Strike_Gold: Every 2nd meal leaves a gold fruit behind.
@@ -452,6 +453,7 @@
 + spawn: His toxin and toads shrink your fruit.
 + jar.hour: Small fruit charms turn up more there.
 * frenzy play snack jam keep picnic bseed
+* gfry: Small merges are ×3, and 1 in 8 leaves a gold fruit.
 * rival: Small drops give him small Black fruit.
 * helix: Small fruit give her 5%, not 7%.
 - jar.giant: Cherries and Strawberries never drop.

@@ -808,6 +808,13 @@ kindl swarm: Every merge makes a Strawberry or a Grape.
 pit swarm: Cherry pairs all day.
 picker swarm: Two Strawberries is a Berry merge.
 frenzy swarm: Every merge is small, and every fruit is food.
+gfry swarm: Every merge is small, so every merge is ×3 and may leave gold.
+bite gfry: Every drop is small, so more merges are ×3 and more fruit turn gold.
+gfry shoe: 1 in 4 small merges leaves a gold fruit instead of 1 in 8.
+gfry hall: The gold comes from the merges you make most, and each gold merge is +0.5 Mult.
+gfry magpie: Both make gold, and each gold fruit in the jar is +0.75 Mult.
+gfry alch: A small gold fruit can stay gold as it grows.
+gfry x helix: She gains 2% extra from each gold fruit she grabs.
 keep swarm: It grows with nearly every merge.
 play swarm: Cherries and Strawberries are all you get.
 snack swarm: The jar fills with small fruit, and each is Mult.

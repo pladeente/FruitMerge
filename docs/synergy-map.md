@@ -1059,6 +1059,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Midas: 1 in 3 gold merges leave a gold fruit, so one use can pay twice.
 - Hallmark: Gold that makes gold.
 - Gold Leaf: 1 time in 3 your first gold fruit makes another.
+- Golden Fry: A small gold fruit can stay gold as it grows.
 - Gold fruit (makes it)
 - Gold fruit (uses it)
 - "1 in" chances (uses it)
@@ -1212,6 +1213,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Nursery: More Cherries and Strawberries in the jar.
 - Crumbs: Small merges all jar, and both add points to every one.
 - Against Rich Soil: One stops fruit above size 3, the other makes them all bigger.
+- Golden Fry: Every drop is small, so more merges are ×3 and more fruit turn gold.
 - The Grandmaster: He never gets anything bigger than a Grape from you.
 - Anansi: He asks for one size smaller.
 - Against The Vise: Small drops take longer to reach an Apple.
@@ -1992,6 +1994,17 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Small fruit (uses it)
 - "1 in" chances (uses it)
 
+**Golden Fry** (Fusion I, 12 coins. Made by fusing Golden Berry and Small Fry): Merges that make a size 4 fruit or smaller get ×3 Mult. 1 in 8 of those fruit are gold.
+- The Swarm: Every merge is small, so every merge is ×3 and may leave gold.
+- Bite Size: Every drop is small, so more merges are ×3 and more fruit turn gold.
+- Horseshoe: 1 in 4 small merges leaves a gold fruit instead of 1 in 8.
+- Hallmark: The gold comes from the merges you make most, and each gold merge is +0.5 Mult.
+- Magpie: Both make gold, and each gold fruit in the jar is +0.75 Mult.
+- Alchemy: A small gold fruit can stay gold as it grows.
+- Against Helix: She gains 2% extra from each gold fruit she grabs.
+- Gold fruit (makes it): 1 in 8 merges that make a size 2, 3 or 4 make it gold.
+- Small fruit (uses it): Small merges are ×3, and 1 in 8 leaves a gold fruit.
+
 **Golden Goose** (Fusion I, 12 coins. Made by fusing Piggy Bank and Savings Account): +4 coins every time you clear a jar. Interest can pay up to 10 coins per jar. Every 10th fruit is a golden egg. When it merges, it pays half the new fruit's size in coins, rounded up.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it): Every 10th fruit is a golden egg.
 - Coins you keep (makes it)
@@ -2045,6 +2058,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Magpie: The bird makes gold, Hallmark counts it.
 - Alchemy: Gold that makes gold.
 - Kintsugi: Gold fruit for Hallmark, one from every Glass.
+- Golden Fry: The gold comes from the merges you make most, and each gold merge is +0.5 Mult.
 - The Gambler: His Cherries and 777 give you gold fruit.
 - Gold fruit (uses it)
 
@@ -2215,6 +2229,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Snake Eyes: 1 in 3 instead of 1 in 6.
 - Prospector: Gold twice as often.
 - Scratch Card: A coin twice as often.
+- Golden Fry: 1 in 4 small merges leaves a gold fruit instead of 1 in 8.
 - "1 in" chances (makes it)
 - "1 in" chances (uses it)
 
@@ -2424,6 +2439,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Prospector: Gold fruit in the jar are +0.75 Mult each.
 - Hallmark: The bird makes gold, Hallmark counts it.
 - Gold Leaf: +0.75 Mult from the first drop if you leave it alone.
+- Golden Fry: Both make gold, and each gold fruit in the jar is +0.75 Mult.
 - Gold fruit (makes it)
 - Gold fruit (uses it)
 - Pets (makes it)
@@ -4697,6 +4713,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Safety Net and Phoenix do not stop her.
 - Lead Weight: Tears a fruit out of her roots.
 - Petrify: Turn a held fruit to stone. She drops them all and is stunned for 3 drops.
+- Against Golden Fry: She gains 2% extra from each gold fruit she grabs.
 - Bramble Hedge: A Thorny fruit landing on a root makes it let go, and she loses 2%.
 - Holly Bush: A Thorny fruit landing on a root makes it let go, and she loses 2%.
 - Fireworks: A Boom that goes off against a held fruit or its root frees it, and she loses 2% for each.
@@ -5564,6 +5581,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Cherry Pit: Cherry pairs all day.
 - Berry Picker: Two Strawberries is a Berry merge.
 - Feeding Frenzy: Every merge is small, and every fruit is food.
+- Golden Fry: Every merge is small, so every merge is ×3 and may leave gold.
 - Keepsake: It grows with nearly every merge.
 - Playground: Cherries and Strawberries are all you get.
 - Snack Pack: The jar fills with small fruit, and each is Mult.
@@ -7779,6 +7797,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Golden Hand, Golden Rain and the Golden Apple Tree make a better gold: ×3 and 4 coins.
 - Rule: The Bleak Night cannot take a gold fruit's face, and turning a faceless fruit gold gives its face back.
 - Rule: Helix gains 2% more when she grabs a gold fruit.
+- Makes it, Golden Fry: 1 in 8 merges that make a size 2, 3 or 4 make it gold.
 - Makes it, The Gambler: Cherries make your next fruit gold, and 777 drops in 2 gold fruit. Merging gold of your own takes both out of his next spin.
 - Makes it, Gold Vein: Every 3rd meal in a jar turns the nearest fruit gold.
 - Makes it, Strike Gold: Every 2nd meal leaves a gold fruit behind.
@@ -8131,6 +8150,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Spawn: His toxin and toads shrink your fruit.
 - Makes it, Hourglass Jar: Small fruit charms turn up more there.
 - Makes it: Morning Dew, Cherry Orchard, Strawberry Runners, Berry Patch, Vineyard, Seed Rain, Seedpod Tree, Sunflower Row, Pea Shooter, Bite Size, Crop Rotation, Shears, Paring Knife, Cockatoo, Bottlebrush.
+- Uses it, Golden Fry: Small merges are ×3, and 1 in 8 leaves a gold fruit.
 - Uses it, The Grandmaster: Small drops give him small Black fruit.
 - Uses it, Helix: Small fruit give her 5%, not 7%.
 - Uses it: Feeding Frenzy, Playground, Snack Pack, Jam, Keepsake, Picnic, Birdseed, Nursery, Cherry Pit, Pip Collector, Small Fry, Crumbs, Kindling, Golden Berry, Pip Squeak, Berry Picker, Berry Bowl, Pet Caterpillar, Rainbow Lorikeet.

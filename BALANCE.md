@@ -1074,6 +1074,24 @@ R3 against today: strong +0.68 (0.42 either way), average +0.46 (0.35), beginner
 - Signing on whole runs (strong bot, 60 seeds, wins signing none / all / only the easier ones): R1 12 / 23 / 18, R5 1 / 2 / 1, and half the R5 runs that signed everything ended on a contract jar. Overall pay is right.
 - In the game since v1.262: up: Overwatered 3 to 5 coins, Short Day 4 to 5, Looking Glass 3 to 4, Big Game a crate and 2 coins. Down: Aphids 5 to 4, Cuckoo and Gall Wasp 4 to 3, Cross-Pollination a seed level to 3 coins.
 
+## Golden Fry (v1.268, 29 Dec)
+
+`tools/bot/jar.js`, one jar at depth 3, 40 shared seeds, against no items (205 points). One jar, so nothing about runs or coins.
+
+| Held | Score |
+|---|---|
+| Small Fry | ×1.31 |
+| Small Fry and Golden Berry, unfused | ×1.32 |
+| Golden Fry at ×2 (the first idea) | ×1.38 |
+| **Golden Fry at ×3 (in the game)** | **×1.76**, 1.35 gold fruit a jar |
+| with Horseshoe | ×1.90, 2.7 gold fruit |
+| with Hallmark | ×1.89 |
+| Bite Size, Small Fry and Golden Berry | ×2.03 |
+| Bite Size and Golden Fry | ×2.95 |
+| Others from two Commons: Marathon, Sharpshooter, Jam | ×2.09, ×2.44, ×2.99 |
+
+The user (28 Dec): a fusion's power should follow how hard it is to get, so one from two Commons sits lowest. Both halves offered in the shop at least once in a run (the wiki's odds for one charm multiplied, no crates, no steering): two Commons 66%, Common and Uncommon 28%, two Uncommons 12%, Common and Rare 7%, Uncommon and Rare 3%.
+
 ## Still to measure (the next balance window)
 
 0. **Items that take skill (the user, 27 Dec):** the Slingshot, the Paring Knife and others that must be aimed or timed "need to be a little higher", since using them takes an action that can fail. Set them by hit rate from real runs (`tools/synergy/plays.js`, "TOOLS": share of a target a try and a hit), not by the bot, which hardly aims them.
