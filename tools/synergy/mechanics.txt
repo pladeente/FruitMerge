@@ -880,7 +880,7 @@
 . Horseshoe doubles the chance: 1 in 4 becomes 1 in 2. It works on Orchard items too.
 . Four-Leaf Clover makes the next chance certain after a miss.
 + fourleaf
-* wfort allin slotm mint fourleaf
+* wfort allin slotm mint fourleaf gfry
 ## who.scalper | The Scalper | Characters | scalp
 ~ A fox on the map who sells back what you sold, at a markup.
 . At 1 depth in 12 one of the map's three characters turns up: him, Spanna or Dodgy, as likely as each other. Never at the first stop of a run.

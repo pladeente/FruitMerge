@@ -2004,6 +2004,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Helix: She gains 2% extra from each gold fruit she grabs.
 - Gold fruit (makes it): 1 in 8 merges that make a size 2, 3 or 4 make it gold.
 - Small fruit (uses it): Small merges are ×3, and 1 in 8 leaves a gold fruit.
+- "1 in" chances (uses it)
 
 **Golden Goose** (Fusion I, 12 coins. Made by fusing Piggy Bank and Savings Account): +4 coins every time you clear a jar. Interest can pay up to 10 coins per jar. Every 10th fruit is a golden egg. When it merges, it pays half the new fruit's size in coins, rounded up.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it): Every 10th fruit is a golden egg.
@@ -7420,7 +7421,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Horseshoe doubles the chance: 1 in 4 becomes 1 in 2. It works on Orchard items too.
 - Rule: Four-Leaf Clover makes the next chance certain after a miss.
 - Makes it: Four-Leaf Clover, Horseshoe, Lucky Clover, Snake Eyes, Double or Nothing, Scratch Card, Money Tree.
-- Uses it: Wheel of Fortune, All In, Slot Machine, The Mint, Four-Leaf Clover, Rabbit's Foot, Horseshoe, Alchemy, Golden Berry, Chain Blast.
+- Uses it: Wheel of Fortune, All In, Slot Machine, The Mint, Four-Leaf Clover, Golden Fry, Rabbit's Foot, Horseshoe, Alchemy, Golden Berry, Chain Blast.
 
 **A tidy jar** (The jar): Ways to empty the jar, and items that want it empty.
 - Rule: Rocks, Evil Cherries, Clouds and Black fruit all count as fruit in the jar.
