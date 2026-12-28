@@ -8,6 +8,17 @@ Stills only. Nothing is animated or wired in, and no game file is changed. The u
 | `1-night-market-*`, `2-full-jar-*`, `3-reapers-road-*` | each frame at 4 times size: 206x422 cells upright, 422x206 sideways, 2 CSS px a cell (411x844 and 844x411, the user's Pixel) |
 | `source/` | Python and Node that draw them. `exp.js`, `reap.js` and `dump.js` export the game's own art first (they need the harness in the Reaper's or the Mealybugs' `source/`); paths are the scratch ones |
 
+## The full jar with a boss behind it (29 Dec 2026)
+The user, 29 Dec: the characters are not to be the main piece of the game. He asked for items, fruit and some of the bosses, then for the middle one (2) in 3 variants with different backgrounds. So: no characters and no Cocky in these.
+
+| File | What it is |
+|---|---|
+| `jar-three-bosses.png` | the three side by side |
+| `2a-jar-melon-queen-*`, `2b-jar-kraken-*`, `2c-jar-spawn-*` | each at twice CSS size (412x844, 844x412) |
+
+The boss, his place and his hands, arms or slime are the game's own scenes on main (`FXS.B_melon`, `B_kraken`, `B_spawn`), run round our jar by `source/lay.js`: one picture behind the jar, one in front. 3 CSS px a boss cell upright, 2 sideways; everything else 2. Icons are main's, plus the user's newer `fry` and none marked Fault. Drawn new: the jar, its crate, and the Kraken's sea colour and sideways sea bed.
+Would move: the boss's own idle (blink, look, drum fingers, sway), fruit and items dropping in as it loads.
+
 ## Where the art comes from
 - Scalper, Spanna, Dodgy: their own pictures on main at b7c2409 (`scalper.js`, `regular.js`, `swindler.js`), portraits in 1, map sprites in 2.
 - Icons: `icons24.js` on main. The user's newer Watermelon Fever (`fever`) comes from the icon audit page, as it was not on main yet. None of the icons used is marked Fault there.

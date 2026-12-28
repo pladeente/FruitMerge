@@ -1,0 +1,9 @@
+/* one boss scene in two pictures round a jar of our own: what is behind the jar, and what holds on to it. args: boss name W H L R rim bot Q steps */
+const R=require('./rig');const fs=require('fs');const [,,b,name,...n]=process.argv,[W,H,L,RR,rim,bot,Q,st]=n.map(Number);
+R.ready((E,ev)=>{const K='B_'+b;ev(`boss('${b}',{W:411,H:844,cur:''});window.__cap=null;(()=>{const F=FXS.${K},f=F.bg0||F.bg;const k=F.bg0?'bg0':'bg';F[k]=function(c,g,s,t){__cap={g,s,t};return f.apply(this,arguments);};})();step(${st||260});`);
+ console.log(ev(`JSON.stringify(Object.keys(__cap.g))`).slice(0,600),ev(`JSON.stringify([__cap.g.W,__cap.g.H,__cap.g.L,__cap.g.R,__cap.g.top,__cap.g.bot,__cap.g.P,__cap.g.z0,__cap.g.l0,fxBP(__cap.g)])`));
+ const mk=()=>{const c=E.createCanvas(W,H);E.W.__X=c.getContext('2d');E.W.__X.imageSmoothingEnabled=false;return c;};
+ ev(`(()=>{const g=__cap.g;window.__g2=new Proxy(g,{get:(o,k)=>({W:${W},H:${H},L:${L},R:${RR},L0:${L},R0:${RR},top:${rim+10},l0:${rim+10},bot:${bot},_bp:${Q},z0:1,left:${L},right:${RR}})[k]??o[k]});const F=FXS.${K};F.L=null;const l=F.lay;if(l)F.lay=function(g){const Y=l.call(F,g);return Y;};__cap.s.l.hx=${(L+RR)/2};__cap.s.l.hy=${rim+60};if(F.render&&'rt' in F){F.render(__g2,__cap.s,__cap.s.age);}console.log(JSON.stringify(l.call(F,__g2)).slice(0,300));})()`);
+ if(process.env.SPLIT){for(const [nm,ks] of [['bg',['bg0']],['body',['bg','back']]]){const c=mk();for(const k of ks)ev(`(()=>{const F=FXS.${K};if(F.${k}){__X.save();F.${k}(__X,__g2,__cap.s,__cap.t);__X.restore();}})()`);fs.writeFileSync(`out/${name}_${nm}.png`,c.toBuffer('image/png'));}}
+ for(const [nm,ks] of [['back',b==='kraken'?['bg0','bg','back']:['bg0','bg']],['front',['front']]]){const c=mk();for(const k of ks)try{ev(`(()=>{const F=FXS.${K};if(F.${k}){__X.save();F.${k}(__X,__g2,__cap.s,__cap.t);__X.restore();}})()`);}catch(e){console.log('fail',k,e.message);}fs.writeFileSync(`out/${name}_${nm}.png`,c.toBuffer('image/png'));}
+ process.exit();});

@@ -111,6 +111,6 @@ def scene(side):
     return D
 def D_(a,*b):return D(a,*b) if 0 else a
 if __name__=='__main__':
-    import sys
+
     for s in(0,1):scene(s).save(f'f2_{"us"[s]}.png')
     a,b=Image.open('f2_u.png'),Image.open('f2_s.png');a.resize((a.width*4,a.height*4),0).save('a.png');b.resize((b.width*4,b.height*4),0).save('b.png')
