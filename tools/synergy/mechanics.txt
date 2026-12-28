@@ -893,7 +893,7 @@
 * t.ed: Editions and levels are kept.
 - void: A voided item never turns up again, not even here.
 - wallet: The more you hold, the more he charges.
-## who.regular | The Regular | Characters | gumt
+## who.regular | Spanna | Characters | gumt
 ~ A koala who thinks you are his mate Davo, and gives you one thing out of his esky for free.
 . He turns up at 1 stop in 12, never at the first stop of a run, and never where the Scalper is.
 . In the esky: two real things of different kinds and one piece of junk. You take one.
@@ -909,7 +909,7 @@
 - t.bag: 3 pieces of junk fill the bag.
 ## who.swindler | The Swindler | Characters | juggle
 ~ A rabbit with three cups. Lend him a charm, follow the cup, and it comes back better.
-. He turns up at 1 stop in 12, never at the first stop of a run, and never where the Scalper or the Regular is.
+. He turns up at 1 stop in 12, never at the first stop of a run, and never where the Scalper or Spanna is.
 . Slow is 5 swaps and gives Candied. Quick is 8 and gives Juiced. Blur is 12 and gives Ambrosia.
 . The wrong cup: he keeps your charm and gives you another of the same rarity, with no edition.
 . He takes Common to Rare charms. Never a fusion, a stack of 2 or more, one you can not sell, or one that is Ambrosia already.

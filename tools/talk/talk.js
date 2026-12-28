@@ -10,7 +10,7 @@ scalp:{n:'The Scalper',a:'Fox. Sells back what you sold.',tip:'A box that starts
  sale:['You buy something','In the coat, after you buy.',1],poor:['Not enough coins','You try to buy what you can not afford.',1],limit:['His limit','You bought the most he sells.',1],soldout:['Sold out','You bought everything he had.'],
  hen:['You tap the hen','In the coat.',1],done:['Goodbye, you bought','His coat is shut and you bought something.'],bye:['Goodbye, now and then','Now and then in place of the one above.'],
  nothing:['Goodbye, you bought nothing','His coat is shut and you bought nothing.'],nosale:['Goodbye, bought nothing, now and then','Now and then in place of the one above.'],under:['Last words','As he leaves. Only the first line is used.',1]}},
-reg:{n:'The Regular',a:'Koala. Thinks you are his mate Davo and that he owes you.',tip:'A box that starts with Zzz makes him nod off.',g:{
+reg:{n:'Spanna',a:'Koala. Thinks you are his mate Davo and that he owes you.',tip:'A box that starts with Zzz makes him nod off.',g:{
  hello:['Hello','You tap him on the map. One of these at random.'],again:['Hello again','You met him before in the same run.'],gum:['You have a gum tree','Hello, with Gum Tree in your Orchard: he always has a Rare then.'],
  esky:['He opens the esky','Over the open esky, before the picture closes in.',1],ibis:['You tap the ibis','In the esky.',1],take:['You take something','His esky is shut and you took something good.'],
  junk:['You take the junk','His esky is shut and you took the rubbish.'],nothing:['You take nothing','His esky is shut and you took nothing.'],under:['After he falls off his stool','Only his paw is left in the picture. Only the first line is used.',1]}},

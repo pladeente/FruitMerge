@@ -1,4 +1,4 @@
-/* npc.js: a visit to a character met on the map (the Regular and the Swindler; the Scalper has his own in scalper.js, which this one follows). NPW[who] = {n name, D pictures (regular.js), L lines (lines.js), and his own part of the visit}.
+/* npc.js: a visit to a character met on the map (Spanna and the Swindler; the Scalper has his own in scalper.js, which this one follows). NPW[who] = {n name, D pictures (regular.js), L lines (lines.js), and his own part of the visit}.
    What they have and what it does to the run: RG.np*, RG.reg* and RG.sw* in rogue.js. R.npc.v is who is at this stop.
    Parts of a visit (ph): talk, coat (he opens up), in (the picture closes in), shop (the close-up), out, end, bye. A tap moves the talk on */
 const NPW={};
@@ -72,7 +72,7 @@ function npMap(m,id,J){const V=RUN&&RUN.npc&&RUN.npc.v,k=RUN&&RUN.depth+'.'+RUN.
   if(V.dn){const w=Math.max(0,t-26),q=t<20?scpAt(D.S.map_tip,t,1):w<1?'m_stand':w>40?D.S.map_gone[0][0]:scpAt(D.S.map_go,w),o=Math.min(9,w>>1);if(RMO||w>46){b.remove();return;}b.style.transform=`translateX(${fl*o/22*100}%)`;x.save();if(w&&fl<0){x.translate(22,0);x.scale(-1,1);}x.drawImage(npIm(D,q),X1,12);x.restore();if(w>20)for(let j=12;j<29;j++)for(let i=0;i<22;i++)if((i*7+j*13)%26<w-20)x.clearRect(i,j,1,1);}
   else{const q=t%(I+PS+10),ps=!RMO&&q<PS;x.drawImage(npIm(D,RMO?'m_stand':ps?scpAt(D.S.map_psst,q):scpAt(D.S.map_idle,q-PS)),X1,12);if(RMO||ps)x.drawImage(npBub(C),clampN(X1-1,0,1),0);}}
   if(!RMO)requestAnimationFrame(fr);};fr();}
-/* ---- the Regular ---- */
+/* ---- Spanna ---- */
 /* what he says things are called: the first sounds of two words swapped (Cherry Bomb, Berry Chomb), or of a word's two halves. A name he can not get wrong gets an sh */
 const rgHs=s=>{let h=7;for(const c of s)h=h*31+c.charCodeAt(0)|0;return Math.abs(h);},
  regNm=s=>{const W=s.split(' '),cut=w=>{const m=/^([^aeiouyé]*qu|[^aeiouyé]*)(.*)$/i.exec(w);return m?[m[1],m[2]]:['',w];},cap=(a,b)=>/^[A-Z]/.test(b)?a[0].toUpperCase()+a.slice(1).toLowerCase():a.toLowerCase(),big=W.map((w,i)=>i).filter(i=>W[i].length>2&&!/^(the|and|of|for|your|with|[ivx]+)$/i.test(W[i]));
@@ -87,13 +87,13 @@ const rgHs=s=>{let h=7;for(const c of s)h=h*31+c.charCodeAt(0)|0;return Math.abs
  regTg=g=>{const r=RG.scR(g.k,g.o.id);return g.k==='us'&&USB[g.o.id].jk?'<i style="color:#7a5c3c">Junk</i>':`<i style="color:${SCRC[g.k==='tl'?0:r]}">${g.k==='tl'?'Tool':RAR[r]+(g.k==='us'?' bag item':g.k==='or'?' Orchard item':' charm')}</i>`;},
  regTd=g=>g.k==='us'?USB[g.o.id].s:fvD(g.o.id,g.o.fv).replace(/<\/?u\b[^>]*>/g,'');
 REGA.id='reg';REGA.S.wait=[...REGA.S.gag,...REGA.S.idle];REGA.W.bye='bye2';REGA.W.open='open';
-NPW.reg={n:'The Regular',D:REGA,bub:['.aaa..aaa..a','a...a..a...a','a...a..a...a','a...a..a....','.aaa..aaa..a'],mk(E){const{V,p,text}=E;let on=-1,pal={k:'close_pal',t:E.now()},got=V.s.findIndex(g=>g.x);const S=REGA.S;
+NPW.reg={n:'Spanna',D:REGA,bub:['.aaa..aaa..a','a...a..a...a','a...a..a...a','a...a..a....','.aaa..aaa..a'],mk(E){const{V,p,text}=E;let on=-1,pal={k:'close_pal',t:E.now()},got=V.s.findIndex(g=>g.x);const S=REGA.S;
  return{hi:()=>RG.regGum(RUN)&&Math.random()<.6?'gum':'',coat:'esky',byeT:33,bye:()=>LNS.reg.under[0][0],shop(){pal={k:'close_pal',t:E.now()};},
  end(){const g=V.s[got];return !g?['nothing','nosale']:[g.k==='us'&&USB[g.o.id].jk?'junk':'take','sale'];},
  key:T=>[on,got,E.say()?scpAt(S.close_talk,Math.min(E.tk(E.lt()),99)):'',scpAt(S[pal.k],E.tk(pal.t)),E.U()==='u'&&T%46<2,RMO?0:T>>3&3,on>=0?(T>>1)%6:0].join(),
  html(el,u,W){let h='';W.places.forEach(([x,y],i)=>{if(V.s[i]&&!V.s[i].x)h+=el('q',x-15,y-15,34,46,6,'',`data-p="${i}" aria-label="${regNm(RG.scX(V.s[i]).n).replace(/"/g,'')}, free"`);});const P=W.pal;h+=el('q',P[0]-12,P[1]-12,P[2],P[3],6,'','data-h="1" aria-label="The ibis"');
   const g=got>=0?V.s[got]:V.s[on],say=E.say(),no=g&&got<0?RG.itNo(RUN,g):'',sw=/full\.$/.test(no),z=u==='s'?6.7:6.9;
-  h+=el('i',...W.box,z,`<div class="svh"><b>${say?'The Regular':g?got>=0?RG.scX(g).n:regNm(RG.scX(g).n):'Take one'}</b>${g&&!say?regTg(g):''}</div>`+(say?`<p class="say">${scpSay(say,999)}</p>`:g?`<p>${got>=0?'<i class="yo">So that is what it was.</i><br>'+regTd(g):regDs(regTd(g),g.o.id)}</p>${no?`<p class="no">${no}${sw?' Make room for it.':''}</p>`:''}`:'<p>It is free. He sees double and he is only nearly right.</p>'));
+  h+=el('i',...W.box,z,`<div class="svh"><b>${say?'Spanna':g?got>=0?RG.scX(g).n:regNm(RG.scX(g).n):'Take one'}</b>${g&&!say?regTg(g):''}</div>`+(say?`<p class="say">${scpSay(say,999)}</p>`:g?`<p>${got>=0?'<i class="yo">So that is what it was.</i><br>'+regTd(g):regDs(regTd(g),g.o.id)}</p>${no?`<p class="no">${no}${sw?' Make room for it.':''}</p>`:''}`:'<p>It is free. He sees double and he is only nearly right.</p>'));
   const[a,b]=W.btn,ok=g&&got<0&&(!no||sw);if(got<0)h+=el('q',...a,8,sw?'Swap':'Take',`data-b="1" class="svb gr${ok?'':' off'}"${ok?'':' disabled'}`);return h+el('q',...b,8,got<0?'Leave':'Done','data-d="1" class="svb"');},
  draw(x,P,pt,T){const u=E.U(),W=E.W();if(E.say()&&!RMO)pt(scpAt(S.close_talk,Math.min(E.tk(E.lt()),99)));else if(u==='u'&&on>=0&&got<0)pt(on===1?'eye_right':on===0?'eye_left':'');if(u==='u'&&!RMO&&T%46<2)pt('eye_blink');
   if(pal.k==='close_poke'&&E.tk(pal.t)>=npLen(REGA,'close_poke'))pal={k:'close_pal',t:E.now()};if(!RMO)pt(scpAt(S[pal.k],E.tk(pal.t)));

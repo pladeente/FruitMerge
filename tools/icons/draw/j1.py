@@ -1,4 +1,4 @@
-# the Regular's junk (28 Dec 2026): one thong, an empty pie tin, a stubby holder, a bent fork, one footy sock
+# Spanna's junk (28 Dec 2026): one thong, an empty pie tin, a stubby holder, a bent fork, one footy sock
 from kit import *
 from kit import _in,_sh
 def sole(cx,cy,g=0):

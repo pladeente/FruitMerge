@@ -1,4 +1,4 @@
-/* lines.js: everything the characters met on the map say. LNS[who][when] = a list of lines, each a list of speech boxes. *stars* = red. The Scalper laughs at a box that starts Huehue, the Regular nods off at one that starts Zzz.
+/* lines.js: everything the characters met on the map say. LNS[who][when] = a list of lines, each a list of speech boxes. *stars* = red. The Scalper laughs at a box that starts Huehue, Spanna nods off at one that starts Zzz.
    The user edits these on the Dialogue tab of the icon audit page: node tools/talk/talk.js brings them in (it writes this file) and says what each part is for */
 const LNS={
 scalp:{

@@ -11,7 +11,7 @@ if(/[?&]dev\b/.test(location.search))(function(){
 <label>Tool <select id="dvT">${opt(TL)}</select></label><button data-d="tool">Add</button><br>
 <label>Upgrade <select id="dvU">${opt(UPG)}</select></label><button data-d="up">Add</button><br>
 <label>Seed <select id="dvS">${[1,2,3,4,5,6,7,8,9,10].map(l=>`<option value="${l}">${fnm(l)}</option>`).join('')}</select></label><button data-d="seed">+1 level</button><br>
-<label>Crate <select id="dvK">${opt(CRT)}</select></label><button data-d="crate">Open</button><button data-d="lcrate">Legendary</button><button data-d="scp">Scalper</button><button data-d="reg">Regular</button><button data-d="swin">Swindler</button><br>
+<label>Crate <select id="dvK">${opt(CRT)}</select></label><button data-d="crate">Open</button><button data-d="lcrate">Legendary</button><button data-d="scp">Scalper</button><button data-d="reg">Spanna</button><button data-d="swin">Swindler</button><br>
 <label>Contract <select id="dvQ">${opt(CT)}</select></label><button data-d="ct">Offer</button><br>
 <label>Skip reward <select id="dvR">${opt(SKR)}</select></label><button data-d="tag">Give</button><br>
 <label>Jar <select id="dvA">${opt(JARS)}</select></label><label>Ripeness <input id="dvK2" type="number" min="1" max="8" value="1"></label><br>
