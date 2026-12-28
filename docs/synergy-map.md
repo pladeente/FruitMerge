@@ -1063,7 +1063,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gold fruit (uses it)
 - "1 in" chances (uses it)
 
-**All In** (Fusion I, 12 coins. Made by fusing Double or Nothing and Lucky Clover): Every merge has a 1 in 2 chance of ×2.5 Mult, with no downside. Each win in a row adds ×0.5 to the next (up to ×5); a miss starts it over.
+**All In** (Fusion I, 12 coins. Made by fusing Double or Nothing and Lucky Clover): Every merge has a 1 in 2 chance of ×2.5 Mult, with no downside. Each win in a row makes the next one ×0.5 higher, up to ×5. A miss starts it over at ×2.5.
 - "1 in" chances (uses it)
 
 **Alpha** (Fusion I, 12 coins. Made by fusing Pack Leader and Pet Collar): Starts at ×1 Mult, +0.35 for every pet you hold. Your pets gain levels three times as fast. Once a drop, when a pet eats, pollinates or steals, the next pet you hold comes too. Opened by Top of the Food Chain.
@@ -1346,7 +1346,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pets (makes it)
 - Pet meals (uses it)
 
-**Carnival** (Fusion I, 12 coins. Made by fusing Masquerade and Fruit Salad): A merge with a Wildcard counts as every family. In a combo, the merge that brings it to 3 different families gets ×4 Mult. It also makes your Next fruit a Wildcard.
+**Carnival** (Fusion I, 12 coins. Made by fusing Masquerade and Fruit Salad): A merge with a Wildcard counts as all 6 fruit families at once. In a combo, the merge that brings it to 3 different families gets ×4 Mult. It also makes your Next fruit a Wildcard.
 - Wildcards (makes it): A combo with 3 families makes your Next fruit one.
 - Wildcards (uses it)
 - The six fruit families (uses it)
@@ -1402,7 +1402,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Small fruit (uses it)
 - Big fruit (uses it)
 
-**Chimera** (Legendary, 15 coins. Charm Crate 1 in 94, melon crate 1 in 180): Fruit variants can also merge with a fruit one size bigger or smaller. When a fruit variant merges, the fruit it makes is a variant too: one your Orchard makes. Opened by Full Catalogue.
+**Chimera** (Legendary, 15 coins. Charm Crate 1 in 94, melon crate 1 in 180): Fruit variants can also merge with a fruit one size bigger or smaller. When a fruit variant merges, the new fruit is a variant too. It is a kind your Orchard items make. If they make none, it can be any kind. Opened by Full Catalogue.
 - The Splice: Double variants that merge with neighbours and stay variants.
 - Terrarium Jar: Variants that keep making variants.
 - Double variants (uses it): Its merges can make them too.
@@ -1590,7 +1590,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Glowing fruit (uses it): The combo ×2 without the rush.
 - Combos (uses it)
 
-**Cross-Pollination** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): The first pollinated merge of each jar gives the seed of the size it makes +1 level. Only turns up with a bee.
+**Cross-Pollination** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): The first pollinated merge of each jar gives +1 level to the seed of the size it makes. Only turns up with a bee.
 - Busy Bee: Every jar's first pollen merge is a seed level.
 - Pollinated fruit (uses it)
 - Seeds (makes it)
@@ -1743,7 +1743,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Picking your moment (uses it)
 - Using tools (uses it)
 
-**Family Tree** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Fruit in the same family share seeds. Each one also gets half the other's seed levels. The pairs: Strawberry and Grape, Lemon and Orange, Apple and Pear, Rockmelon and Watermelon. Peach and Pineapple get nothing. Opened by Family Reunion.
+**Family Tree** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): These fruit come in pairs: Strawberry and Grape, Lemon and Orange, Apple and Pear, Rockmelon and Watermelon. Each one adds half of its partner's seed levels to its own. Peach and Pineapple have no partner. Opened by Family Reunion.
 - Gardener: A seed level also gives half to its family partner.
 - Rootstock: Seed levels also give half to the family partner.
 - The six fruit families (uses it)
@@ -1839,7 +1839,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The walls (makes it)
 - Pets (makes it)
 
-**Fondue** (Fusion I, 12 coins. Made by fusing Blue Cheese and Ice Sculptor): Mouldy and frozen fruit can merge with any fruit of their size. Those merges, and the next merge of a fruit that has been frozen, get ×2 Mult.
+**Fondue** (Fusion I, 12 coins. Made by fusing Blue Cheese and Ice Sculptor): Mouldy and frozen fruit can merge with any fruit of their size. Those merges get ×2 Mult. So does the next merge of any fruit that was frozen.
 - The Rot: Mouldy fruit merge with any fruit of their size, at ×2.
 - Cold Snap: Frozen fruit can still merge, at ×2.
 - Worms: The curse's mouldy fruit merge with any fruit of their size, at ×2.
@@ -1854,7 +1854,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gold fruit (uses it): Coins paid by gold become Mult, and gold never counts as over the line.
 - Pile height (keeps you safe): Gold never counts as over the line.
 
-**Four-Leaf Clover** (Fusion I, 12 coins. Made by fusing Lucky Clover and Horseshoe): 1 in 2 merges get ×3 Mult. Your other "1 in" chances happen twice as often. When a "1 in" Mult chance misses, the next merge's chances are certain.
+**Four-Leaf Clover** (Fusion I, 12 coins. Made by fusing Lucky Clover and Horseshoe): 1 in 2 merges get ×3 Mult. Your other "1 in" chances happen twice as often. When a "1 in" Mult chance misses, all of them win on your next merge.
 - "1 in" chances (makes it)
 - "1 in" chances (uses it)
 
@@ -1947,7 +1947,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pile height (works against it)
 - A tidy jar (uses it)
 
-**Gobbler** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): When you sell another charm, Gobbler eats it: no coins, but +0.25 Mult for every coin it was worth.
+**Gobbler** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): When you sell another charm, Gobbler eats it: you get no coins, but +0.25 Mult for every coin it would have sold for.
 - Cash Out: Pays for charms to feed it.
 - Haggler: Charms are worth their full price, so each meal is bigger.
 - Coupon: Charms to feed it cost 1 coin less.
@@ -2068,7 +2068,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Scoring a merge again (uses it)
 - Seeds (uses it)
 
-**Hat Trick** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): When two fruit merge, a third of their size close by jumps in. They merge twice, for a fruit 2 sizes up. Both merges score.
+**Hat Trick** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): When two fruit merge and another fruit of that size is close by, it joins in. The three make one fruit 2 sizes bigger. That counts as two merges, and both score.
 - Twin: Copy the size that has two together. Drop it in and all three go.
 - Lodestar: Pulls the matches close together, so a third is near enough to jump in.
 - Doubles: Two of a size at once, next to a third.
@@ -2077,7 +2077,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Combos (makes it)
 - A tidy jar (makes it)
 
-**Headliner** (Fusion I, 12 coins. Made by fusing Showman and Encore): Every time you use a tool you get +0.5 Mult for the rest of the jar, and your next merge gets ×3 Mult. The first tool you use each jar works again a second later. A tool you aim, switch on or time gets its charge back instead.
+**Headliner** (Fusion I, 12 coins. Made by fusing Showman and Encore): Every time you use a tool you get +0.5 Mult for the rest of the jar, and your next merge gets ×3 Mult. The first tool you use each jar works again a second later. If you aim it, switch it on or it lasts a few drops, it gets its charge back instead.
 - Against The Padlock: No tool uses, no Mult.
 - Using tools (makes it)
 - Using tools (uses it)
@@ -2205,7 +2205,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Growing all run (uses it)
 - Stacking (makes it)
 
-**Honeycomb** (Fusion I, 12 coins. Made by fusing Pollen Count and Cross-Pollination): +0.6 Mult for every pollinated fruit in the jar. The first 2 pollinated merges of each jar give the seed of the size they make +1 level. A pollinated merge leaves the new fruit pollinated (once).
+**Honeycomb** (Fusion I, 12 coins. Made by fusing Pollen Count and Cross-Pollination): +0.6 Mult for every pollinated fruit in the jar. The first 2 pollinated merges of each jar give +1 level to the seed of the size they make. A pollinated merge leaves the new fruit pollinated (once).
 - Pollinated fruit (uses it): +0.6 Mult each, and a pollinated merge stays pollinated once.
 - Seeds (makes it)
 
@@ -2346,7 +2346,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bonuses The Auditor cannot touch (makes it)
 - Scoring a merge again (makes it)
 
-**Landslide** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Making a fruit of size 8 or bigger settles the pile, like a free Rumble. It also gives +2 Mult for the rest of the jar.
+**Landslide** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Making a fruit of size 8 or bigger shakes the pile for 3 seconds so it settles, like a free Rumble. It also gives +2 Mult for the rest of the jar.
 - Ripen: Reach size 8 sooner for the free Rumble and +2 Mult.
 - Big fruit (uses it)
 
@@ -2374,7 +2374,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Scoring a merge again (uses it)
 - Charms with a Use button (makes it)
 
-**Lingering** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Timed tools last 2 more drops. Switch-on tools (Slingshot, Moon Boots) use 1 charge every 2 drops instead of every drop.
+**Lingering** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Tools that last a few drops last 2 more. Tools you switch on (Slingshot, Moon Boots) use 1 charge every 2 drops instead of every drop.
 - Slingshot: Uses 1 charge every 2 drops.
 - Moon Boots: Half the charge.
 - Long Arm: 5 drops instead of 3.
@@ -2437,7 +2437,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Marmalade** (Fusion I, 12 coins. Made by fusing Zest and Citrus Grove): Lemons (4) drop twice as often. A Lemon and an Orange merge into an Apple. +0.5 Mult for every Citrus merge this jar.
 - The six fruit families (uses it)
 
-**Masquerade** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A merge with a Wildcard counts as every family, for family charms. Only turns up with something that makes Wildcards. Opened by Wild Night.
+**Masquerade** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A merge with a Wildcard counts as all 6 fruit families at once. Only turns up with something that makes Wildcards. Opened by Wild Night.
 - Sleight of Hand: 1 swap in 3 is a Wildcard, which counts as every family.
 - Bloom Bomb: The Wildcard each bomb leaves is every family.
 - Joker Seed: A Wildcard every 10th drop that counts as any family.
@@ -3175,7 +3175,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - "1 in" chances (uses it)
 - Stacking (uses it): Holds every copy of its stackable half.
 
-**The Splice** (Legendary, 15 coins. Charm Crate 1 in 94, melon crate 1 in 180): These fruit variants come as doubles, two variants in one fruit. Ghost and Glass become a Wraithglass. Balloon and Seedpod become a Puffball. Overripe and Double Yolk become a Rotten Egg. Chameleon and Thorny become a Bramble Lizard. The variant it was comes first, then the other. Doubles from your Orchard come twice as often. Opened by Spliced.
+**The Splice** (Legendary, 15 coins. Charm Crate 1 in 94, melon crate 1 in 180): Some fruit variants turn into doubles as you drop them: two variants in one fruit. Ghost and Glass become a Wraithglass. Balloon and Seedpod become a Puffball. Overripe and Double Yolk become a Rotten Egg. Chameleon and Thorny become a Bramble Lizard. A double acts as the variant it was first, then as the other one. Doubles from your Orchard come twice as often. Opened by Spliced.
 - Chimera: Double variants that merge with neighbours and stay variants.
 - Terrarium Jar: Twice the variants, and each one is a double.
 - Double variants (makes it)
@@ -3203,7 +3203,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Coins you keep (makes it)
 - Stacking (makes it)
 
-**Toolshed** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): You can hold 2 of the same tool. Tools you hold can turn up in the shop again. If you sell this while holding 2 of a tool, every tool locks for the rest of the run.
+**Toolshed** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): You can hold 2 of the same tool. Tools you hold can turn up in the shop again. If you sell this while holding 2 of a tool, none of your tools work for the rest of the run.
 - Cash Out: Two or three of them together are a steady wage.
 - Iron Pact: More tools, more ×1.5. A copy counts as well.
 - Overdrive: More tools held is more uses a jar.
@@ -3211,12 +3211,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Using tools (makes it)
 - Stacking (makes it)
 
-**Toolshed II** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Takes the place of Toolshed. You can hold 3 of the same tool. Sell it while holding 2 of a tool and every tool locks for the rest of the run. Only turns up with Toolshed.
+**Toolshed II** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Takes the place of Toolshed. You can hold 3 of the same tool. Sell it while holding 2 of a tool and none of your tools work for the rest of the run. Only turns up with Toolshed.
 - Toolshed: The next level: 3 of the same tool.
 - Toolshed III: The next level: 4 of the same tool.
 - Stacking (makes it)
 
-**Toolshed III** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): Takes the place of Toolshed II. You can hold 4 of the same tool. Sell it while holding 2 of a tool and every tool locks for the rest of the run. Only turns up with Toolshed II and 4 tool slots.
+**Toolshed III** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): Takes the place of Toolshed II. You can hold 4 of the same tool. Sell it while holding 2 of a tool and none of your tools work for the rest of the run. Only turns up with Toolshed II and 4 tool slots.
 - Toolshed II: The next level: 4 of the same tool.
 - Stacking (makes it)
 
@@ -3311,7 +3311,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Mole: A meal every 6 drops, and 3 makes ×2.
 - Pet meals (uses it)
 
-**Wheel of Fortune** (Fusion II, 15 coins. Made by fusing Four-Leaf Clover and All In): Does everything Four-Leaf Clover and All In do. Also, every "1 in" chance always wins on the first merge of a combo. Wins in a row go up to ×8.
+**Wheel of Fortune** (Fusion II, 15 coins. Made by fusing Four-Leaf Clover and All In): Does everything Four-Leaf Clover and All In do. Also, the first merge of a combo wins every "1 in" Mult chance. Wins in a row go up to ×8, not ×5.
 - Combos (uses it)
 - "1 in" chances (uses it)
 
@@ -3417,7 +3417,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The six fruit families (makes it)
 - Small fruit (makes it)
 
-**Boarding School** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Holds one pet off your bar. Swap it with a pet on your bar at any time, even during a jar. A pet that comes back starts its wait again. Only turns up with 2 pets.
+**Boarding School** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Keeps one pet out of your charm slots. It does nothing while it is there. Swap it with a pet in your slots at any time, even during a jar. A pet that comes back starts its wait again. Only turns up with 2 pets.
 - Bell Miner: Swap in the pet that suits the jar you are in.
 - Full House: Keeps a pet without using a slot you need.
 - Pets (uses it)
@@ -3985,7 +3985,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The walls (makes it)
 - Slingshot throws (makes it)
 
-**Sanctuary** (Fusion II, 15 coins. Made by fusing Bush Garden and Boarding School): Every pet comes 1 drop sooner and gets +2 skill points. Cherries, Strawberries and Grapes come more often. Once a drop, a pet acting grows the smallest fruit in the jar one size. Holds 2 pets off your bar. They still come, half as often, and still score.
+**Sanctuary** (Fusion II, 15 coins. Made by fusing Bush Garden and Boarding School): Every pet comes 1 drop sooner and gets +2 skill points. Cherries, Strawberries and Grapes come more often. Once a drop, a pet acting grows the smallest fruit in the jar one size. Keeps 2 pets out of your charm slots. They still come, half as often, and still score.
 - Spanna: Gum Tree is inside it, so one of his things is always a Rare.
 - Pets (makes it)
 - Pets (uses it)
@@ -4165,7 +4165,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The six fruit families (makes it)
 - Small fruit (makes it)
 
-**Volunteer Seedlings** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Every 8th fruit is one size below your highest seed (up to an Orange (5)). Two of them merge into the size of that seed.
+**Volunteer Seedlings** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Finds the fruit size where your seed has the most levels. Every 8th fruit is one size below it, up to an Orange (5), so two of them merge into that size.
 - Bloom: Raises your highest seed, which decides what the Volunteers are.
 - Seeds (uses it)
 

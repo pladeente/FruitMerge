@@ -16,7 +16,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 - [x] 28 Dec, v1.264, on main: **every description easy to read** (`dsc`, 14 new keywords, all bosses and curses reworded: `RULES.md`, grep `dsc(t)`). To judge on the phone
 - [x] 28 Dec, v1.265, on main: **"Show me" demos, a trial of 3**: Spawn, The Masks, Citrus Leafminers (`demo.js`, played live by the game). The user judges them on the phone before any more are made (44 bosses, 35 curses, small batches)
-- [ ] **Next: read every charm for confusing wording (the user, 28 Dec).** v1.264 picked texts by length only: the short ones were never read one by one, and 35 charms are still over 35 words. In small batches, each meaning checked in the code
+- [x] 28 Dec, v1.267, on the branch, waits on the user's word for main: **every charm read for confusing wording**: all 357 charms and Orchard items read, 22 rewritten (meaning checked in the code), the parts named by a Fusion II are tappable
 - [x] 28 Dec, v1.266, on the branch, waits on the user's word for main: **Spawn in jars with more than 24 drops**: +2 toads for each extra drop, his bar fills slower to match (`BOSSES.md`, `BALANCE.md` "Spawn"). To judge on the phone: past 40 drops 50 toads can hide the fruit
 - [ ] **1. The user's dialogue edits:** the Dialogue tab is live on the icon audit page (28 Dec). When they say they are done, or at a release: `db_list` of `talk`, then `node tools/talk/talk.js pull <file> --write`
 - [ ] **2. The contract's new look (the user, 28 Dec):** they draw it on the page of `/iconeditor` (kind Screens, Contract, 214x262). When they say it is done: `tools/icons/README.md` "A screen", both ways up
