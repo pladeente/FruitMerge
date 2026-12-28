@@ -14,7 +14,7 @@ reg:{n:'Spanna',a:'Koala. Thinks you are his mate Davo and that he owes you.',ti
  hello:['Hello','You tap him on the map. One of these at random.'],again:['Hello again','You met him before in the same run.'],gum:['You have a gum tree','Hello, with Gum Tree in your Orchard: he always has a Rare then.'],
  esky:['He opens the esky','Over the open esky, before the picture closes in.',1],ibis:['You tap the ibis','In the esky.',1],take:['You take something','His esky is shut and you took something good.'],
  junk:['You take the junk','His esky is shut and you took the rubbish.'],nothing:['You take nothing','His esky is shut and you took nothing.'],under:['After he falls off his stool','Only his paw is left in the picture. Only the first line is used.',1]}},
-swin:{n:'The Swindler',a:'Rabbit. Three cups, and one of your charms under them.',tip:'',g:{
+swin:{n:'Dodgy',a:'Rabbit. Three cups, and one of your charms under them.',tip:'',g:{
  hello:['Hello','You tap him on the map. One of these at random.'],again:['Hello again','You met him before in the same run.'],ask:['Pick a charm','While you choose the charm to hand over.',1],speed:['Pick a speed','Slow, quick or blur.',1],
  shuffle:['The cups go round','While he moves them.',1],pick:['Which cup?','The cups have stopped.',1],win:['You found it','Your charm comes back better.'],lose:['Wrong cup','You get another charm of the same rarity.'],
  baby:['A baby rabbit is under the cup','A wrong cup, with one of his children in it.',1],nothing:['You walk away','You leave before you hand over a charm.'],bye:['Goodbye','After the game, as he leaves.',1]}}};

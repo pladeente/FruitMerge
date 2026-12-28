@@ -130,14 +130,14 @@ Foundations (rules in `rogue.js`, profile, `rgEv`, dev panel), Tools, Upgrades a
 - A full row offers a swap: sell one of yours, its coins go towards his. Done ends the visit for good.
 - His lines are `LNS.scalp` in `lines.js` (edited by the user on the Dialogue tab of the icon audit page). The first meeting ever uses the user's own.
 
-## Spanna and the Swindler (v1.263, the user's design)
+## Spanna and Dodgy (v1.263, the user's design)
 
 - Two more who stand on the map near the next stop, at 1 stop in 12 each (`NPO`, `RG.npRoll`, seeded). Never in the tutorial, never at a run's first stop, and never two characters at one stop. Kept as `R.npc` `{k, v, m}`: the stop rolled for, the visit, how often each was met this run. The dev panel has a button for each.
 - **Spanna**, a koala on gum leaves (never drinking: PG). He thinks you are his mate Davo and opens his esky: 2 real things of different kinds out of a shop stocked for this run (`RG.regIn`, a copy, the real shop is left alone) and 1 piece of junk. Take one, free (`RG.regTake`), or leave. He sees double: names are muddled (`regNm`) and what he says they do is nearly right (`regDs`), the picture and rarity are true. Once taken, the card says what it was. A full row offers the Scalper's swap.
   - Gum Tree in the Orchard, or a fusion that holds it (Bush Garden, Sanctuary): one of the two real things is a Rare.
   - Junk (`USB` with `jk:1`): Single Thong, Empty Pie Tin, Stubby Holder, Bent Fork, Footy Sock. Does nothing, takes a place in the bag, hold 1 of each (2 with Tote Bag). Only from him. Unfair Scalper sells it for 1 coin, and the Scalper never has it.
   - Award `jkhoard`, Hard Rubbish (title Bin Chicken): hold 3 pieces at once. Its own counter `jkb`, from 0 for everyone.
-- **The Swindler**, a rabbit with three cups. Lend him a charm, pick a speed (`SWNP`): Slow, 5 swaps, Candied. Quick, 8, Juiced. Blur, 12, Ambrosia. Then pick the cup. Right: the charm comes back with that edition (`RG.swEnd`). Wrong: he keeps it (the Scalper can sell it back) and you get another charm of its rarity, no edition.
+- **Dodgy**, a rabbit with three cups. Lend him a charm, pick a speed (`SWNP`): Slow, 5 swaps, Candied. Quick, 8, Juiced. Blur, 12, Ambrosia. Then pick the cup. Right: the charm comes back with that edition (`RG.swEnd`). Wrong: he keeps it (the Scalper can sell it back) and you get another charm of its rarity, no edition.
   - He takes (`RG.swCh`) Common to Rare charms. Not a fusion, a stack of 2 or more, one that can not be sold, or one that is Ambrosia already. A speed that would not better the edition it has can not be started. He does not turn up when you hold nothing he takes.
   - The swaps and the replacement are set when Start is pressed and saved, the charm stays in its row until a cup is picked: closing the game in the middle picks up at the cups.
   - Never coins on the cups and nothing that looks like a casino (R 18+ rules, `docs/characters-plan.md`).

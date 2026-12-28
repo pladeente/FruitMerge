@@ -4595,7 +4595,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Voided Voucher** (Common, 2 coins, hold 2. shop 1 in 9.9 (91% of runs)): Void one item in the shop or a crate. It never turns up again this run, and a new item takes its place.
 - The Scalper: He never sells a voided item.
 - Spanna: He never offers a voided item.
-- The Swindler: A voided charm is never what he hands back.
+- Dodgy: A voided charm is never what he hands back.
 - Cookbook: An item with no F can be voided without losing a fusion you could make.
 - The shop and rarity (makes it)
 - The Scalper (works against it): A voided item never turns up again, not even here.
@@ -7658,7 +7658,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Juice Box: 2 Juiced charms in the next shop.
 - Makes it, Ambrosia Ticket: An Ambrosia charm in the next shop.
 - Uses it, The Scalper: What he sells back keeps its edition.
-- Uses it, The Swindler: Follow the cup and the charm you lent comes back with one.
+- Uses it, Dodgy: Follow the cup and the charm you lent comes back with one.
 - Uses it, Blender Jar: Candied points help more there.
 
 **Freezing** (Trouble that can pay): A frozen fruit cannot move or merge until it thaws.
@@ -8380,6 +8380,18 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it: Hands Off, Blindfold, Looking Glass, Rush Job, Low Ceiling, Sticky Fingers, Big Game, Rubble.
 - Works against it, White Flag: White Flag stops boss curses, but not a Cursed charm's own rule.
 
+**Dodgy** (Characters): A rabbit with three cups. Lend him a charm, follow the cup, and it comes back better.
+- Rule: He turns up at 1 stop in 12, never at the first stop of a run, and never where the Scalper or Spanna is.
+- Rule: Slow is 5 swaps and gives Candied. Quick is 8 and gives Juiced. Blur is 12 and gives Ambrosia.
+- Rule: The wrong cup: he keeps your charm and gives you another of the same rarity, with no edition.
+- Rule: He takes Common to Rare charms. Never a fusion, a stack of 2 or more, one you can not sell, or one that is Ambrosia already.
+- Rule: You never pay him, and you never leave with fewer charms.
+- Rule: Each time you meet him there is one more baby rabbit, first under the other cups, then on his table, up to 5. It counts from run to run.
+- Uses it, Editions: You choose which charm gets better, and how much you risk for it.
+- Uses it, The Scalper: Sells back the charm a wrong cup cost you.
+- The Scalper: The charm you lose to a wrong cup can be bought back.
+- Voided Voucher: A voided charm is never what he hands back.
+
 **Spanna** (Characters): A koala who thinks you are his mate Davo, and gives you one thing out of his esky for free.
 - Rule: He turns up at 1 stop in 12, never at the first stop of a run, and never where the Scalper is.
 - Rule: In the esky: two real things of different kinds and one piece of junk. You take one.
@@ -8441,19 +8453,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Loose Change: Sell for 2 more coins now, buy back later.
 - Voided Voucher: He never sells a voided item.
 - Spanna: What you sell to make room for Spanna's gift can be bought back.
-- The Swindler: The charm you lose to a wrong cup can be bought back.
-
-**The Swindler** (Characters): A rabbit with three cups. Lend him a charm, follow the cup, and it comes back better.
-- Rule: He turns up at 1 stop in 12, never at the first stop of a run, and never where the Scalper or Spanna is.
-- Rule: Slow is 5 swaps and gives Candied. Quick is 8 and gives Juiced. Blur is 12 and gives Ambrosia.
-- Rule: The wrong cup: he keeps your charm and gives you another of the same rarity, with no edition.
-- Rule: He takes Common to Rare charms. Never a fusion, a stack of 2 or more, one you can not sell, or one that is Ambrosia already.
-- Rule: You never pay him, and you never leave with fewer charms.
-- Rule: Each time you meet him there is one more baby rabbit, first under the other cups, then on his table, up to 5. It counts from run to run.
-- Uses it, Editions: You choose which charm gets better, and how much you risk for it.
-- Uses it, The Scalper: Sells back the charm a wrong cup cost you.
-- The Scalper: The charm you lose to a wrong cup can be bought back.
-- Voided Voucher: A voided charm is never what he hands back.
+- Dodgy: The charm you lose to a wrong cup can be bought back.
 
 ### Ways to play
 

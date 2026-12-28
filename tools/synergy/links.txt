@@ -1500,7 +1500,7 @@ who.scalper scalp: Sells your bag items, which he can then sell back.
 who.scalper trade: Selling gives a free reroll, and he keeps what you sold.
 who.scalper lchange: Sell for 2 more coins now, buy back later.
 who.scalper void: He never sells a voided item.
-# ---- Spanna and the Swindler (28 Dec) ----
+# ---- Spanna and Dodgy (28 Dec) ----
 gumt who.regular: With Gum Tree in your Orchard, one of his things is always a Rare.
 bushg who.regular: Gum Tree is inside it, so one of his things is always a Rare.
 sanct who.regular: Gum Tree is inside it, so one of his things is always a Rare.

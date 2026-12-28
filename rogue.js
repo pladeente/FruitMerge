@@ -849,7 +849,7 @@ const RG={
   if(sv&&sv.v===11){const i=sv.ch.findIndex(c=>c.id==='sling');if(i>=0){sv.ch.splice(i,1);if(sv.tl.length<RG.ts(sv))sv.tl.push({id:'sling',c:TL.sling.ch});else sv.coins+=3;}sv.v=12;} /* v11 to v12: Slingshot became a tool. With no free tool slot it is sold */
   if(sv&&sv.v===12){const T=sv.tg||{};for(const k of['pay','drops'])if(T[k]){sv.coins+=3;delete T[k];}sv.sr={};if(sv.sk){sv.sk=sv.sk.filter(k=>SKR[k]&&!SKR[k].x);if(!sv.sk.length)sv.sk=['crate'];}sv.v=13;} /* v12 to v13: skip rewards reworked. Double Pay and Extra Drops held are paid out as 3 coins each, the drawn pairs are drawn again */
   if(sv&&sv.v===13){sv.bag={};sv.vd=[];sv.v=14;} /* v13 to v14: the bag of usables and the voided items (v1.179) */
-  if(sv&&sv.v===14){for(const o of(sv.ch||[]).slice()){if(!o||!CH[o.id]||!CH[o.id].st||RG.wnt(sv,o.id)||RG.cp(sv,o.id)>CH[o.id].st)continue;const f=sv.ch.find(x=>x&&RG.inF(x.id,o.id));if(!f)continue;RG.stA(f,o.id,o.q||1,o.pd);RG.stX(f,o);sv.ch.splice(sv.ch.indexOf(o),1);}sv.v=15;}if(sv&&sv.v===15)sv.v=16;if(sv&&sv.v===16){sv.cts=[];sv.iou=0;sv.ctr=null;sv.v=17;}if(sv&&sv.v===17){sv.scp=RG.scNew();sv.v=18;}if(sv&&sv.v===18){sv.npc=RG.npNew();sv.v=19;} /* v18 to v19: Spanna and the Swindler (npc), not met yet */ /* v17 to v18 (v1.223): the Scalper (scp), who starts with nothing sold and nothing left behind */ /* v16 to v17 (v1.222): the boss counters shown this run (cts), the one used for the next jar (ctr), coins owed (iou) */ /* v15 to v16 (v1.190): charms that can not be sold (ns, R.shop.ns); nothing held already is one */ /* v14 to v15: a fusion holds every copy of its stackable halves (qs), a leftover stack moves in */
+  if(sv&&sv.v===14){for(const o of(sv.ch||[]).slice()){if(!o||!CH[o.id]||!CH[o.id].st||RG.wnt(sv,o.id)||RG.cp(sv,o.id)>CH[o.id].st)continue;const f=sv.ch.find(x=>x&&RG.inF(x.id,o.id));if(!f)continue;RG.stA(f,o.id,o.q||1,o.pd);RG.stX(f,o);sv.ch.splice(sv.ch.indexOf(o),1);}sv.v=15;}if(sv&&sv.v===15)sv.v=16;if(sv&&sv.v===16){sv.cts=[];sv.iou=0;sv.ctr=null;sv.v=17;}if(sv&&sv.v===17){sv.scp=RG.scNew();sv.v=18;}if(sv&&sv.v===18){sv.npc=RG.npNew();sv.v=19;} /* v18 to v19: Spanna and Dodgy (npc), not met yet */ /* v17 to v18 (v1.223): the Scalper (scp), who starts with nothing sold and nothing left behind */ /* v16 to v17 (v1.222): the boss counters shown this run (cts), the one used for the next jar (ctr), coins owed (iou) */ /* v15 to v16 (v1.190): charms that can not be sold (ns, R.shop.ns); nothing held already is one */ /* v14 to v15: a fusion holds every copy of its stackable halves (qs), a leftover stack moves in */
   if(sv&&!sv.fw)sv.fw={}; /* v1.35: the fusion weight counters, filled in place */
   if(sv&&sv.up)for(const k in UPG)if(sv.up[k]==null)sv.up[k]=0; /* upgrades added since the run was saved start at 0, no version bump needed for those */
   if(sv&&sv.v!==RV){store.set(K,null);return null;}if(sv)RG.heal(sv);return sv;},
@@ -1098,8 +1098,8 @@ const RG={
  scBuy(R,i){const S=R.scp,V=S&&S.v,g=V&&V.s[i];if(!g||R.coins<g.p||RG.scNo(R,g))return null;RG.pay(R,g.p);const id=g.o.id,o=JSON.parse(JSON.stringify(g.o));if(g.k!=='up'&&g.k!=='us')o.pd=g.p;
   RG.itAdd(R,g.k,o);
   g.x=1;V.n++;if(g.y)S.sold=S.sold.filter(q=>q.u!==g.y);RG.scGot(R,g.k,id);if(R.shop&&(g.k==='us'?R.shop.us===id:R.shop[g.k])){if(g.k==='us')R.shop.us=null;else if(!(CH[id]&&CH[id].st))R.shop[g.k]=R.shop[g.k].map(x=>x===id?null:x);}return g;},
- /* ---- Spanna and the Swindler (npc.js has their visits): R.npc = {k the stop it was rolled for, v who is there, m {who: times met this run}} ----
-    v = {w who, m met, dn they left, ...}. Spanna: s the 3 things in his esky [{k, o, x taken, r the Rare}], n taken. The Swindler: st 0 choosing, 1 the cups are out: id the charm, sp the speed (0 to 2), sw the swaps, c the cup it ends under; 2 played: win, got the charm handed back */
+ /* ---- Spanna and Dodgy (npc.js has their visits): R.npc = {k the stop it was rolled for, v who is there, m {who: times met this run}} ----
+    v = {w who, m met, dn they left, ...}. Spanna: s the 3 things in his esky [{k, o, x taken, r the Rare}], n taken. Dodgy: st 0 choosing, 1 the cups are out: id the charm, sp the speed (0 to 2), sw the swaps, c the cup it ends under; 2 played: win, got the charm handed back */
  npNew:()=>({k:'',v:null,m:{}}),
  /* the hub asks once a stop: 1 in NPO each, never two characters at one stop, never at the first stop of a run (f: he is there, for the dev panel) */
  npRoll(R,f){const N=R.npc,k=R.depth+'.'+R.jar;if(!N||R.tut)return null;if(N.k===k&&!f)return N.v;N.k=k;const sc=R.scp&&R.scp.v&&!R.scp.v.dn;
@@ -1113,7 +1113,7 @@ const RG={
   for(const again of[0,1])for(const k of kd){if(s.length>1)break;if(!again&&s.some(g=>g.k===k))continue;const L=(P[k]||[]).filter(id=>id&&!has(k,id));if(L.length)s.push({k,o:{id:L[rint(L.length)]}});}
   const J=Object.keys(USB).filter(k=>USB[k].jk),F=J.filter(k=>RG.usOk(R,k));if(F.length)s.push({k:'us',o:{id:F[rint(F.length)]}});return s.length?{w:'reg',s:s.map(g=>[Math.random(),g]).sort((a,b)=>a[0]-b[0]).map(q=>q[1]),n:0}:null;},
  regTake(R,i){const V=R.npc&&R.npc.v,g=V&&V.w==='reg'&&!V.dn&&V.s[i];if(!g||g.x||V.n||RG.itNo(R,g))return null;RG.itAdd(R,g.k,g.k==='tl'?RG.tool(g.o.id,R):{...g.o});g.x=1;V.n=1;RG.scGot(R,g.k,g.o.id);const S=R.shop;if(S){if(g.k==='us'){if(S.us===g.o.id)S.us=null;}else if(S[g.k]&&!(CH[g.o.id]&&CH[g.o.id].st))S[g.k]=S[g.k].map(x=>x===g.o.id?null:x);}return g;},
- /* the Swindler: the charms he takes (Common to Rare, not a fusion, a stack of 2 or more, a level of a school or one that can not be sold, and he needs another of its rarity to give back) */
+ /* Dodgy: the charms he takes (Common to Rare, not a fusion, a stack of 2 or more, a level of a school or one that can not be sold, and he needs another of its rarity to give back) */
  swCh:R=>R.ch.filter(o=>{const c=CH[o.id];return c&&!c.fu&&(o.q||1)<2&&!o.qs&&c.r<3&&!o.ns&&!NSL.includes(o.id)&&!/^(tsh|hvig)/.test(o.id)&&o.e!=='a'&&RG.swNew(R,o.id).length;}),
  swNew(R,id){const fz=RG.fz(R);return Object.keys(CH).filter(k=>k!==id&&!CH[k].fu&&!CH[k].o&&!CH[k].dev&&!CH[k].st&&!CH[k].lvp&&CH[k].r===CH[id].r&&!PF.lk('ch.'+k)&&!RG.has(R,k)&&!fz.has(k)&&!vdH(R,k)&&RG.rq(R,CH[k].req));},
  swOk:(o,sp)=>edB(o.e,'cja'[sp])!==(o.e||''), /* a speed that would not better the edition it has is not offered */
@@ -1257,7 +1257,7 @@ function rgEv(R,n,d={}){if(!R||R.dev)return;if(!PF.d)PF.load();const vs=!!R.chl,
  else if(n==='treat'){const o=RG.pob(R,d.k);if(o)RG.pxp(R,o,1);} /* Treat Tree: a Treat eaten gives its pet 1 XP */
  else if(n==='pet'||n==='hop'){if(n==='pet'){inc('pets');inc('pet.'+d.k);}const o=RG.pob(R,n==='hop'?'lady':d.k==='cat'?'cat':d.k);if(o){o.a=(o.a||0)+1;if(o.a>=5){o.a=0;RG.pxp(R,o,1);}}} /* hop: the ladybird moved on, only for pet XP */
  else if(n==='roll')inc('rolls');
- else if(n==='npc')inc('npm.'+d.w); /* Spanna (reg) or the Swindler (swin) was met */
+ else if(n==='npc')inc('npm.'+d.w); /* Spanna (reg) or Dodgy (swin) was met */
  else if(n==='junk')mx('jkb',RG.jkN(R)); /* most junk held at once */
  else if(n==='scalper')inc('scpm'); /* v1.223: the Scalper was met */
  else if(n==='skip'){inc('skips');R.dsk=(R.dsk||0)+1;}

@@ -1,4 +1,4 @@
-/* npc.js: a visit to a character met on the map (Spanna and the Swindler; the Scalper has his own in scalper.js, which this one follows). NPW[who] = {n name, D pictures (regular.js), L lines (lines.js), and his own part of the visit}.
+/* npc.js: a visit to a character met on the map (Spanna and Dodgy; the Scalper has his own in scalper.js, which this one follows). NPW[who] = {n name, D pictures (regular.js), L lines (lines.js), and his own part of the visit}.
    What they have and what it does to the run: RG.np*, RG.reg* and RG.sw* in rogue.js. R.npc.v is who is at this stop.
    Parts of a visit (ph): talk, coat (he opens up), in (the picture closes in), shop (the close-up), out, end, bye. A tap moves the talk on */
 const NPW={};
@@ -101,11 +101,11 @@ NPW.reg={n:'Spanna',D:REGA,bub:['.aaa..aaa..a','a...a..a...a','a...a..a...a','a.
  tap(b,raw){if(!b){if(on>=0||E.say()){on=-1;E.hush();text();}return;}if(b.dataset.h){snd('pop');pal={k:'close_poke',t:E.now()};return E.word('ibis');}snd('ui');if(b.dataset.d)return E.done();E.hush();if(b.dataset.p!=null){if(got>=0)return text();const i=+b.dataset.p;on=on===i?-1:i;return text();}
   if(b.dataset.b){const g=V.s[on];if(!g)return;if(/full\.$/.test(RG.itNo(RUN,g)))return npCard(on,b);p._take(on);}},
  _t:p._take=i=>{const g=RG.regTake(RUN,i);if(!g)return snd('nope');got=i;on=-1;const jk=g.k==='us'&&USB[g.o.id].jk;rgEv(RUN,'take',{id:g.o.id,k:g.k==='or'?'ch':g.k,tier:'reg'});if(jk)rgEv(RUN,'junk',{id:g.o.id});snd(jk?'pop':'rare');rgHead();bagSync(1);rgSave();E.hush();text();}};}};
-/* ---- the Swindler: pick a charm, pick a speed, follow the cup, pick a cup ----
+/* ---- Dodgy: pick a charm, pick a speed, follow the cup, pick a cup ----
    st (step): ask, speed, hide (the charm goes under), shuf, pick, show. Places are cells of the screen, the pictures are drawn 12 further in. A cup's rim is W.rim, SWD how long a swap takes at each speed (s) */
 SWNA.id='swin';SWNA.W.open='o0';SWNA.S.wait=[...SWNA.S.idle,...SWNA.S.gag];SWNA.S.won=SWNA.S.sale;
 const SWD=[.62,.38,.24],SWL=[['c','Slow'],['j','Quick'],['a','Blur']];
-NPW.swin={n:'The Swindler',D:SWNA,bub:['aaa.a.aaa.a.a','a.a.a.a...a.a','aaa.a.a...aa.','a...a.a...a.a','a...a.aaa.a.a'],mk(E){const{V,p,text}=E,S=SWNA.S;let st=V.st===2?'show':V.st===1?'pick':'ask',on=-1,sp=-1,t0=E.now(),kp=-9e9,said='',pr=null,sc=null;
+NPW.swin={n:'Dodgy',D:SWNA,bub:['aaa.a.aaa.a.a','a.a.a.a...a.a','aaa.a.a...aa.','a...a.a...a.a','a...a.aaa.a.a'],mk(E){const{V,p,text}=E,S=SWNA.S;let st=V.st===2?'show':V.st===1?'pick':'ask',on=-1,sp=-1,t0=E.now(),kp=-9e9,said='',pr=null,sc=null;
  const L=()=>RG.swCh(RUN),kids=Math.max(RUN.npc.m.swin||1,PF.d&&PF.d.stats['npm.swin']||0),s=()=>(E.now()-t0)/1000,ease=q=>q<=0?0:q>=1?1:q*q*(3-2*q),lerp=(a,b,q)=>a+(b-a)*q,
  /* the line he says at this step stays in the box until the next one */
  go=(k,w)=>{st=k;t0=E.now();said=w?npPick('swin',w)[0]:'';E.word1(said);text();},ed=()=>ED['cja'[st==='speed'?sp:V.sp]],per=()=>{const n=L().length,W=E.W();return E.U()==='s'?[W.row[0],W.row[1],Math.min(34,190/n),n]:n>8?[4,W.row[1]+6,26,5]:[W.row[0],W.row[1]+6,31,4];},
@@ -133,7 +133,7 @@ NPW.swin={n:'The Swindler',D:SWNA,bub:['aaa.a.aaa.a.a','a.a.a.a...a.a','aaa.a.a.
   if(kids>2)h+=el('q',2,W.kids[1]-36,64,36,6,'','data-h="1" aria-label="The babies"');
   if(st==='ask'){A.forEach((c,i)=>{const[x,y]=at(i);h+=el('q',x,y,Math.min(30,per()[2]),30,6,'',`data-p="${i}" aria-label="${CH[c.id].n}"`);});t=o?ti(CH[o.id].n,rr(o.id))+`<p>Find it and it comes back better. Pick the wrong cup and he gives you another ${RAR[CH[o.id].r]} charm.</p>`:ti('Which charm?')+(say||'<p>He puts it under a cup. Keep your eye on that cup.</p>');h+=b(a1,'data-b="1"','Lend',' gr',!o)+b(a2,'data-d="1"','Leave');}
   if(st==='speed'){W.cups.forEach((x,i)=>{h+=el('q',x-18,W.rim-34,36,38,6,'',`data-s="${i}" aria-label="${SWL[i][1]}"`);});const no=sp>=0&&!RG.swOk(o,sp);t=sp>=0?ti(SWL[sp][1],`<i>${SWNP[sp]} swaps</i>`)+`<p>Find ${CH[o.id].n} and it comes back ${ed().n}: ${ed().d}.</p>${no?'<p class="no">It is that good already.</p>':''}`:ti('How fast?')+say+'<p>Pick a cup. The faster, the better it comes back.</p>';h+=b(a1,'data-b="1"','Start',' gr',sp<0||no)+b(a2,'data-k="1"','Back');}
-  if(st==='hide'||st==='shuf')t=ti('The Swindler')+(say||`<p>Watch the cup with ${CH[V.id].n} under it.</p>`);
+  if(st==='hide'||st==='shuf')t=ti('Dodgy')+(say||`<p>Watch the cup with ${CH[V.id].n} under it.</p>`);
   if(st==='pick'){W.cups.forEach((x,i)=>{h+=el('q',x-(u==='s'?24:19),W.rim-38,u==='s'?48:38,44,6,'',`data-c="${i}" aria-label="Cup ${i+1}"`);});t=ti('Which cup?')+say+`<p>Where is ${CH[V.id].n}?</p>`;}
   if(st==='show'){const q=s();if(V.win)t=q<.45?ti('Which cup?'):ti(CH[V.id].n,`<i class="yo">${ed().n}</i>`)+`<p>You found it. It is ${ed().n} now: ${ed().d}.</p>`;else t=q<.45?ti('Which cup?'):q<1.9?ti('Not that one'):ti(CH[V.n].n,rr(V.n))+`<p><i class="yo">He keeps ${CH[V.id].n}. You get this.</i><br>${fvD(V.n).replace(/<\/?u\b[^>]*>/g,'')}</p>`;if(q>=(V.win?1:1.9))h+=b(a2,'data-d="1"','Done');}
   return h+el('i',...W.box,z,t);},

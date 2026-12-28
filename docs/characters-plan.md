@@ -1,12 +1,12 @@
 # Characters met on the map (the user, 28 Dec 2026)
 
-**The koala is called Spanna (the user, 28 Dec; he was The Regular until then, his ids stay `reg` and `who.regular`).** The user loves the Scalper and his animation, and asked for more in his style: one seedy (a pest or invasive animal in Australia), one goofy (a koala, "a mess of a person", a drunkard at the pub, PG). **The koala and the rabbit are built (v1.263, 28 Dec): the rules as built are in `RULES.md`.** The other six are ideas, start none without the user's go.
+**The koala is called Spanna (the user, 28 Dec; he was The Regular until then, his ids stay `reg` and `who.regular`). The rabbit is called Dodgy (was The Swindler, ids `swin` and `who.swindler`).** The user loves the Scalper and his animation, and asked for more in his style: one seedy (a pest or invasive animal in Australia), one goofy (a koala, "a mess of a person", a drunkard at the pub, PG). **The koala and the rabbit are built (v1.263, 28 Dec): the rules as built are in `RULES.md`.** The other six are ideas, start none without the user's go.
 
 Already taken: fox (Scalper), cane toad (Famine, a boss), Russian Blue cat (the Passerby), magpie, cockatoo, possums (pets), goblins (the Miser, curses).
 
 | Who | Kind | What they do |
 |---|---|---|
-| **The Swindler**, European rabbit | seedy | Three cups. Hand him a charm, follow the cup by eye. Slow: it comes back Candied. Quick: Juiced. Blur: Ambrosia. Wrong cup: he hands back another charm of the same rarity. A baby rabbit more each time you meet, also under the wrong cup |
+| **Dodgy**, European rabbit | seedy | Three cups. Hand him a charm, follow the cup by eye. Slow: it comes back Candied. Quick: Juiced. Blur: Ambrosia. Wrong cup: he hands back another charm of the same rarity. A baby rabbit more each time you meet, also under the wrong cup |
 | **Spanna**, koala | goofy | Thinks you are his mate Davo and owes you. 3 things in his esky, seen double, names garbled, what they do nearly right. Take one free. One of the three is rubbish. An ibis steals his chips in every scene |
 | The Loan Shark, carp with a fin taped on | seedy | Lends 10 coins, wants 15 after the next boss. Needs the debt in the curses branch |
 | The Landlord, common myna | seedy | Rents one of your empty charm slots for 3 jars and pays each jar. The slot is his until then |
@@ -28,9 +28,9 @@ As built:
 - Gum Tree inside Bush Garden or Sanctuary counts too. One of the two real things is the Rare.
 - Several different pieces of junk (a thong, a pie wrapper, a stubby holder, a bent fork, one footy sock). Each does nothing.
 - Meeting him: 1 stop in 12 like the Scalper (the user met him 4 times in one run). 3 or more meetings in about 32% of full runs. Never two characters at one stop.
-- Dropped with the move to the bag: junk under the Swindler's cups (he takes charms).
+- Dropped with the move to the bag: junk under Dodgy's cups (he takes charms).
 - Award name: Hard Rubbish, with a title, counted from the update that adds it.
 
 **Art:** `art/regular`, first frame passed by the user, 28 Dec. How to draw another in this style: `src/kit.py` and `src/koala.py` there.
 
-**The Swindler's first frame** drawn 28 Dec, `art/swindler`, passed by the user the same day. The carrot is his feather, the babies his hen.
+**Dodgy's first frame** drawn 28 Dec, `art/swindler`, passed by the user the same day. The carrot is his feather, the babies his hen.
