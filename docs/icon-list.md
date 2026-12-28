@@ -23,7 +23,7 @@ Stop after these and show the user. Nothing else is drawn until they say yes.
 | `volcano` | Volcano | Fusion I | Every 5th drop is a Boom fruit. Every fruit it blows up counts as a merge and scores 40 more points. Gains +0.1 Mult every time a fruit is destroyed (removed without merging). |
 | `phoenix` | Phoenix | Legendary | Takes no charm slot. If the pile overflows, the top half of the jar is cleared instead, once in every jar: each fruit cleared scores twice its size's base points and Phoenix gains ×0.5 Mult. Starts at ×1. |
 
-## Batch 2: the bag items in the game now (4)
+## Batch 2: the bag items in the game now (4), and Spanna's junk (5, 28 Dec)
 
 The new bag items have no grid yet: their names, scenes and ids are in `docs/shop-bag-plan.md` parts 3 and 4. Same batch.
 
@@ -33,6 +33,11 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `us_rst` | Early Restock | Uncommon | In the shop, the crate shelf holds all 3 crates, at 20% off. |
 | `us_void` | Voided Voucher | Common | Void one item in the shop or a crate. It never turns up again this run, and a new item takes its place. |
 | `us_skv` | Skip Voucher | Common | When you skip a jar, take the scribbled ticket instead of the first. |
+| `us_thong` | Single Thong | Common | Junk from Spanna. Just the one. It does nothing. |
+| `us_tin` | Empty Pie Tin | Common | Junk from Spanna. The pie is long gone. It does nothing. |
+| `us_stub` | Stubby Holder | Common | Junk from Spanna. Keeps nothing cold. It does nothing. |
+| `us_fork` | Bent Fork | Common | Junk from Spanna. It was like that. It does nothing. |
+| `us_sock` | Footy Sock | Common | Junk from Spanna. With a hole for the big toe. It does nothing. |
 
 ## Batch 3: charms (198)
 

@@ -53,6 +53,7 @@ const boot=async h=>{
  for(const r of I)card(r);if(h&&h.set!=null){$('set').value=h.set;$('show').value=h.show;}count();list();
  if(h&&h.id){const r=I.find(r=>r.id===h.id);if(r){if(h.ed)edOpen(r);else{shOpen(r);$('note').value=h.note;flush();}}}
  const u=window.claude?.use?await window.claude.use('db').catch(()=>null):null;if(!u){if(E)est('Kept on this device.');return;}
+ tReady.then(()=>tDb(u));
  try{const [s,e,m]=await Promise.all([u.collection('marks').limit(1000).get(),u.collection('edits').limit(1000).get(),u.doc('meta/audit').get()]),had=new Set(),hd={};
   if(m.exists)AUD=Math.max(AUD,+m.data().n||1);
   for(const d of s.docs){const v=d.data();if((+v.a||1)<AUD)continue;had.add(d.id);M[d.id]={v:v.v||'',cells:Array.isArray(v.cells)?[...v.cells].map(String).filter(q=>/^[A-X]([1-9]|1\d|2[0-4])$/.test(q)):[],note:String(v.note||''),rv:+v.rv||1,a:+v.a||1};}
