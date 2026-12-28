@@ -8403,7 +8403,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Firefly Glade: Glowing fruit stay lit through Lights Out.
 - Works against it, The Fog: The same rule as a Blindfold.
 
-**The daily run** (Ways to play): The same short run for everybody, once a day.
+**The daily run** (Ways to play): The same short run for everybody, once a day. A new one starts at 1:30 pm Sydney time.
 - Rule: 4 depths, each about as hard as two normal ones averaged. Every jar pays double. Beating the depth 4 boss ends the run.
 - Rule: The jar and the seed are the same for all players.
 - Rule: Finishing one pays Buds: 10, 2 for each depth cleared and 10 for a win. Each day in a row after the first adds 5, up to 20 from the fifth day. A run given up before a depth is cleared pays nothing.

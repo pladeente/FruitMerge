@@ -856,7 +856,7 @@ const RG={
  /* the Orchard curse ends: the Pruning Goblin's shuffle is put back in your order */
  ocEnd(R){const o=R.ocx&&R.ocx.ord;if(o&&R.or){const p=c=>{const i=o.indexOf(c.id);return i<0?99:i;};R.or.sort((a,b)=>p(a)-p(b));}R.oc=0;R.ocx=0;},
  /* two drop curses that go together (v1.258, the user's pick): from Ripeness 7 on, a boss whose drop curse is one of a pair brings the other too */
- pair:(R,e)=>{const p=R.stake>=6&&e&&CPR.find(q=>q.includes(e));return p?p[0]===e?p[1]:p[0]:'';},
+ pair:(R,e)=>{const p=R.stake>=7&&e&&CPR.find(q=>q.includes(e));return p?p[0]===e?p[1]:p[0]:'';},
  ocOff(R,j){const k=R.oc,x=R.ocx||0;return !k||k==='owat'||k==='minr'||k==='cross'?false:k==='book'?x.w<0:k==='prun'?j>=Math.max(1,R.or.length>>1):k==='pest'?j===0:k==='rrot'?j<(x.n||0):k==='toll'?!(x.pd&&x.pd[R.or[j].id]):k==='udry'?!(x.on>0):k==='wlog'?!!x.off:k==='crot'?R.or[j].id===x.id:true;},
  /* R.oc = the Orchard curse running in this jar (uproot, pest, sour), set by the engine at phase 2, 0 otherwise. rev = an Orchard item working backwards */
  rev:(R,id)=>(R.oc==='sour'||R.oc==='crot'&&!!R.ocx)&&!!R.or&&R.or.some(c=>(R.oc==='sour'||c.id===R.ocx.id)&&(c.id===id||!!FZA[id]&&FZA[id].includes(c.id))),hz:(R,id)=>RG.has(R,id)||(FZA[id]||[]).reduce((a,f)=>a||RG.has(R,f),null), /* v1.173 hz: a held item, or a kp fusion that holds it (rev too) */ /* the Orchard row (R.or) counts too, The Thief never touches it */
