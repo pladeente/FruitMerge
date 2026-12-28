@@ -897,7 +897,7 @@
 . He sees double: the names are muddled and what he says they do is only nearly right. The picture and the rarity are true.
 . Each real thing comes out of a shop's stock for your run: charms, Orchard items, tools and bag items.
 . With a full row he takes a swap, and you are paid what yours sells for.
-. Junk is a Single Thong, an Empty Pie Tin, a Stubby Holder, a Bent Fork or a Footy Sock. It does nothing and takes a place in the bag, 1 of each at most.
+. Junk is a Single Thong, an Empty Pie Tin, a Stubby Holder, a Bent Fork or a Footy Sock. It does nothing and takes a place in the bag. You can hold 1 of each, or 2 with a Tote Bag.
 * gumt: One of the two real things is always a Rare.
 * bushg: Holds Gum Tree, so one is always a Rare.
 * sanct: Holds Gum Tree, so one is always a Rare.

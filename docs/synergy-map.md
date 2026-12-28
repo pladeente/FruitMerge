@@ -4487,7 +4487,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Kraken: Used in this boss's jar, it stuns the boss for 5 drops.
 - How bosses work (makes it)
 
-**Bent Fork** (Common, 2 coins, hold 1. only out of the Regular's esky): Junk. It does nothing.
+**Bent Fork** (Common, hold 1. only out of the Regular's esky): Junk. It does nothing.
+- The Regular: Only found in his esky, one of the three things you can take.
 
 **Bug Spray** (Rare, 5 coins, hold 1. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Swarm, The Glutton or Anansi. The boss is stunned for 5 drops (Anansi asks for one size smaller). Opened by Pest Control.
 - The Swarm: Used in this boss's jar, it stuns the boss for 5 drops.
@@ -4518,13 +4519,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Clock: Used in this boss's jar, it stuns the boss for 5 drops.
 - How bosses work (makes it)
 
-**Empty Pie Tin** (Common, 2 coins, hold 1. only out of the Regular's esky): Junk. It does nothing.
+**Empty Pie Tin** (Common, hold 1. only out of the Regular's esky): Junk. It does nothing.
+- The Regular: Only found in his esky, one of the three things you can take.
 
 **Eviction Notice** (Uncommon, 3 coins, hold 1. shop 1 in 31 (53% of runs)): Pick a charm you hold that can't be sold. Now it can be. Opened by No Refunds.
 - Cursed Crate: Cursed charms sell for nothing, so choose one you will keep.
 - Ripeness 4: Sells a charm you are stuck with.
 
-**Footy Sock** (Common, 2 coins, hold 1. only out of the Regular's esky): Junk. It does nothing.
+**Footy Sock** (Common, hold 1. only out of the Regular's esky): Junk. It does nothing.
+- The Regular: Only found in his esky, one of the three things you can take.
 
 **IOU** (Common, 2 coins, hold 2. shop 1 in 9.9 (91% of runs)): Buy a shop item you can't afford. The rest comes out of your next pay. Opened by Stony Broke.
 - The shop and rarity (makes it)
@@ -4560,13 +4563,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - States only a boss causes (uses it): Cuts silk and roots.
 - How bosses work (makes it)
 
-**Single Thong** (Common, 2 coins, hold 1. only out of the Regular's esky): Junk. It does nothing.
+**Single Thong** (Common, hold 1. only out of the Regular's esky): Junk. It does nothing.
+- The Regular: Only found in his esky, one of the three things you can take.
 
 **Skip Voucher** (Common, 3 coins, hold 3. shop 1 in 9.9 (91% of runs)): When you skip a jar, take the scribbled ticket instead of the first.
 - Skipping jars (makes it)
 - Growing all run (works against it)
 
-**Stubby Holder** (Common, 2 coins, hold 1. only out of the Regular's esky): Junk. It does nothing.
+**Stubby Holder** (Common, hold 1. only out of the Regular's esky): Junk. It does nothing.
+- The Regular: Only found in his esky, one of the three things you can take.
 
 **Superglue** (Rare, 6 coins, hold 1. shop 1 in 84 (24% of runs)): Fuse two items you hold, with no crate. Opened by Stick Together.
 - Graft Jar: Fuse the moment you hold both halves.
@@ -8392,7 +8397,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: He sees double: the names are muddled and what he says they do is only nearly right. The picture and the rarity are true.
 - Rule: Each real thing comes out of a shop's stock for your run: charms, Orchard items, tools and bag items.
 - Rule: With a full row he takes a swap, and you are paid what yours sells for.
-- Rule: Junk is a Single Thong, an Empty Pie Tin, a Stubby Holder, a Bent Fork or a Footy Sock. It does nothing and takes a place in the bag, 1 of each at most.
+- Rule: Junk is a Single Thong, an Empty Pie Tin, a Stubby Holder, a Bent Fork or a Footy Sock. It does nothing and takes a place in the bag. You can hold 1 of each, or 2 with a Tote Bag.
 - Uses it, Gum Tree: One of the two real things is always a Rare.
 - Uses it, Bush Garden: Holds Gum Tree, so one is always a Rare.
 - Uses it, Sanctuary: Holds Gum Tree, so one is always a Rare.
@@ -8406,6 +8411,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Unfair Scalper: The only way to get a coin for his junk: 1 for each piece.
 - The Scalper: What you sell to make room for the Regular's gift can be bought back.
 - Voided Voucher: He never offers a voided item.
+- Single Thong: Only found in his esky, one of the three things you can take.
+- Empty Pie Tin: Only found in his esky, one of the three things you can take.
+- Stubby Holder: Only found in his esky, one of the three things you can take.
+- Bent Fork: Only found in his esky, one of the three things you can take.
+- Footy Sock: Only found in his esky, one of the three things you can take.
 
 **The Scalper** (Characters): A fox on the map who sells back what you sold, at a markup.
 - Rule: He turns up at 1 stop in 12.
