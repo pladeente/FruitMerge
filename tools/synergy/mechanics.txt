@@ -919,7 +919,7 @@
 * moment t.run
 ## mode.daily | The daily run | Ways to play | drop
 ~ The same short run for everybody, once a day.
-. 4 depths, each about as hard as two normal ones averaged. Every jar pays double.
+. 4 depths, each about as hard as two normal ones averaged. Every jar pays double. Beating the depth 4 boss ends the run.
 . The jar and the seed are the same for all players.
 . Finishing one pays Buds: 10, 2 for each depth cleared and 10 for a win. Each day in a row after the first adds 5, up to 20 from the fifth day. A run given up before a depth is cleared pays nothing.
 . Buds only buy looks, in the Daily shop.
@@ -927,7 +927,7 @@
 * mode.normal
 ## mode.challenge | Challenges | Ways to play | trade
 ~ Send a friend a 4-depth run on the same seed.
-. One attempt each, within 7 days. Whoever gets furthest wins, and score breaks a tie.
+. One attempt each, within 7 days. Beating the depth 4 boss ends the run. Whoever gets furthest wins, and score breaks a tie.
 ## mode.race | Races | Ways to play | quick
 ~ The same seeded run, at the same time, on your own phones.
 . You see a small picture of the other player's jar, and their depth, target and drops.

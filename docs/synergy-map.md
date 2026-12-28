@@ -8371,7 +8371,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 ### Ways to play
 
 **Challenges** (Ways to play): Send a friend a 4-depth run on the same seed.
-- Rule: One attempt each, within 7 days. Whoever gets furthest wins, and score breaks a tie.
+- Rule: One attempt each, within 7 days. Beating the depth 4 boss ends the run. Whoever gets furthest wins, and score breaks a tie.
 
 **Co-op** (Ways to play): A jar each and one shared target.
 - Rule: The target is ×1.6 (Easy), ×2 (Normal) or ×2.4 (Hard) of one player's.
@@ -8404,7 +8404,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, The Fog: The same rule as a Blindfold.
 
 **The daily run** (Ways to play): The same short run for everybody, once a day.
-- Rule: 4 depths, each about as hard as two normal ones averaged. Every jar pays double.
+- Rule: 4 depths, each about as hard as two normal ones averaged. Every jar pays double. Beating the depth 4 boss ends the run.
 - Rule: The jar and the seed are the same for all players.
 - Rule: Finishing one pays Buds: 10, 2 for each depth cleared and 10 for a win. Each day in a row after the first adds 5, up to 20 from the fifth day. A run given up before a depth is cleared pays nothing.
 - Rule: Buds only buy looks, in the Daily shop.
