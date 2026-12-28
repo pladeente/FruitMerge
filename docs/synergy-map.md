@@ -4814,6 +4814,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Safety Net and Phoenix do not stop him.
 - Rule: In phase 2 he spits on the biggest fruit outside his toxin, every 3 drops. Each time the toxin acts it loses a size and fills his bar by 5%, 3 times at most. Any merge washes it off.
 - Rule: He never spits on a size 1 or 2, or on a fruit he cannot shrink.
+- Rule: In a jar that starts with more than 24 drops, he needs 2 more toads for each extra drop, and his bar fills slower to match.
 - Rule: Rewinding a drop before it lands gives it back: his bar and his eggs do not move.
 - Rule: Feeds the boss, Glowing fruit: While one is in the jar, one more toad strikes each drop.
 - Rule: Feeds the boss, Candied fruit: The toxin takes 2 sizes at once and fills his bar for both.

@@ -1250,6 +1250,7 @@
 : Safety Net and Phoenix do not stop him.
 . In phase 2 he spits on the biggest fruit outside his toxin, every 3 drops. Each time the toxin acts it loses a size and fills his bar by 5%, 3 times at most. Any merge washes it off.
 . He never spits on a size 1 or 2, or on a fruit he cannot shrink.
+. In a jar that starts with more than 24 drops, he needs 2 more toads for each extra drop, and his bar fills slower to match.
 . Rewinding a drop before it lands gives it back: his bar and his eggs do not move.
 < Glowing | While one is in the jar, one more toad strikes each drop.
 < Candied | The toxin takes 2 sizes at once and fills his bar for both.
