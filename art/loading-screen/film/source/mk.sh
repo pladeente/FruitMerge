@@ -1,0 +1,1 @@
+cd ~/F; (echo "/* load-film.js: Overripe's loading screen, the full jar. Made by source/build.py, cast.js and mk.sh: change those, not this */"; cat ${1:-out/cast.txt}; cat play.js; echo -n "LF.film="; cat film.json; echo ";") > out/load-film.js; ls -la out; gzip -c out/load-film.js | wc -c

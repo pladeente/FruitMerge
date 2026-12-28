@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Overripe loading screen</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#120a1f}#spl{position:fixed;inset:0}</style><div id="spl"></div>
+<script src="load-film.js"></script><script>
+const q=new URLSearchParams(location.search),im={up:new Image(),side:new Image()},ca=new Image();let S;
+const go=()=>{S=LF.make(document.getElementById('spl'),im,ca,q.has('still')?{still:1}:{});const t0=performance.now(),b=()=>{const v=(performance.now()-t0)/(S.len);S.bar(q.has('bar')?+q.get('bar'):v);if(v<1)requestAnimationFrame(b);};b();};
+im.up.src='load-up.png';im.side.src='load-side.png';ca.src='load-cast.png';Promise.all([im.up,im.side,ca].map(i=>i.decode())).then(go);addEventListener('resize',()=>requestAnimationFrame(()=>S&&S.fit()));
+document.onclick=()=>go();
+</script>

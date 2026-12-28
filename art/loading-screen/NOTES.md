@@ -1,6 +1,6 @@
 # New start-up loading screen: three frames to pick from (28 Dec 2026)
 
-Stills only. Nothing is animated or wired in, and no game file is changed. The user picks one first. Take `art/` out before this branch goes to main (Pages would publish it).
+**Picked (the user, 29 Dec): 2, the full jar in the sunny orchard. It is animated in `film/`, start with `film/NOTES.md`.** The rest are stills and were not picked (the user: the boss versions look cheap). No game file is changed. Take `art/` out before this branch goes to main (Pages would publish it).
 
 | File | What it is |
 |---|---|
@@ -35,6 +35,3 @@ Would move: the boss's own idle (blink, look, drum fingers, sway), fruit and ite
 3. His eyes flare, fingers drum on the title, cursed items circle, mist drifts. 11 KB, about 60 to 100 KB (estimate).
 
 `logo.png` today is one sheet stepped by a CSS transform, so it can not stutter while the scripts load. The moving parts must work the same way: a still with small sheets over it, never drawn by game code.
-
-## To do once one is picked
-Spare edges for other screen shapes, reduced motion still, frames for the loops, notes for wiring in.
