@@ -3456,8 +3456,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Picking your moment (makes it)
 
 **Bush Garden** (Fusion I, 12 coins. Made by fusing Bottlebrush and Gum Tree): Every pet comes 1 drop sooner and gets +1 skill point. Cherries, Strawberries and Grapes come more often. Once a drop, a pet acting grows the smallest fruit in the jar one size.
+- The Regular: Gum Tree is inside it, so one of his things is always a Rare.
 - Pets (makes it)
 - Pets (uses it)
+- The Regular (uses it): Holds Gum Tree, so one is always a Rare.
 
 **Chameleon Plum** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): 1 in 9 fruit is a Chameleon. It turns green, yellow or red as the pile rises (yellow above half the jar, red above three quarters). Its merge scores as if it made the biggest fruit in the jar, with ×1.5 Mult when green, ×2 when yellow and ×3 when red. The new fruit is a Chameleon too.
 - Anchor: A pinned fruit near the top keeps Chameleons red.
@@ -3648,7 +3650,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Brushtail Possum: 1 more skill point.
 - Flying Fox: 1 more skill point.
 - Ringtail Possum: 1 more skill point.
+- The Regular: With Gum Tree in your Orchard, one of his things is always a Rare.
 - Pets (uses it)
+- The Regular (uses it): One of the two real things is always a Rare.
 
 **Gunpowder Tree** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Every 7th fruit is a Boom fruit. Every fruit it blows up counts as a merge.
 - Bloom Bomb: Every 7th drop grows 3 fruit.
@@ -3981,8 +3985,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Slingshot throws (makes it)
 
 **Sanctuary** (Fusion II, 15 coins. Made by fusing Bush Garden and Boarding School): Every pet comes 1 drop sooner and gets +2 skill points. Cherries, Strawberries and Grapes come more often. Once a drop, a pet acting grows the smallest fruit in the jar one size. Holds 2 pets off your bar: they still come (half as often) and still score.
+- The Regular: Gum Tree is inside it, so one of his things is always a Rare.
 - Pets (makes it)
 - Pets (uses it)
+- The Regular (uses it): Holds Gum Tree, so one is always a Rare.
 
 **Scrumping** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): 1 in 14 fruit you drop is an Apple (6).
 - Cider Press: 1 fruit in 14 is an Apple, and two of them are ×3.
@@ -4429,7 +4435,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Slots (makes it)
 
 **Tote Bag** (Uncommon, 6 coins, buy once. shop 1 in 52 (36% of runs)): Your bag holds 1 more item, and 1 more of each kind. Opened by Bags Packed.
+- The Regular: A 4th place in the bag, so 3 pieces of junk leave room for something useful.
 - The bag (makes it): 1 more in the bag, and 1 more of each kind.
+- The Regular (uses it): Room for junk and a useful bag item.
 - Slots (makes it)
 
 **Trade-In** (Uncommon, 6 coins, buy once. shop 1 in 52 (36% of runs)): Selling a charm also gives you a free reroll.
@@ -4444,8 +4452,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Unfair Scalper** (Uncommon, 5 coins, buy once. shop 1 in 52 (36% of runs)): You can sell the items in your bag for half their price. Opened by Regular Customer.
 - The Scalper: Sells your bag items, which he can then sell back.
+- The Regular: The only way to get a coin for his junk: 1 for each piece.
 - The shop and rarity (makes it)
 - The bag (uses it): Sell them for half price.
+- The Regular (uses it): Sells his junk for 1 coin.
 
 **Vault** (Common, 5 coins, buy up to 2 times, 2 coins more each time. shop 1 in 18.6 (72% of runs)): Interest can pay 2 more coins per jar.
 - Coins you keep (makes it)
@@ -4477,6 +4487,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Kraken: Used in this boss's jar, it stuns the boss for 5 drops.
 - How bosses work (makes it)
 
+**Bent Fork** (Common, 2 coins, hold 1. only out of the Regular's esky): Junk. It does nothing.
+
 **Bug Spray** (Rare, 5 coins, hold 1. 1 shop in 10 while a boss it stops is ahead at that depth): Use it from your bag in a jar with The Swarm, The Glutton or Anansi. The boss is stunned for 5 drops (Anansi asks for one size smaller). Opened by Pest Control.
 - The Swarm: Used in this boss's jar, it stuns the boss for 5 drops.
 - The Glutton: Used in this boss's jar, it stuns the boss for 5 drops.
@@ -4506,9 +4518,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Clock: Used in this boss's jar, it stuns the boss for 5 drops.
 - How bosses work (makes it)
 
+**Empty Pie Tin** (Common, 2 coins, hold 1. only out of the Regular's esky): Junk. It does nothing.
+
 **Eviction Notice** (Uncommon, 3 coins, hold 1. shop 1 in 31 (53% of runs)): Pick a charm you hold that can't be sold. Now it can be. Opened by No Refunds.
 - Cursed Crate: Cursed charms sell for nothing, so choose one you will keep.
 - Ripeness 4: Sells a charm you are stuck with.
+
+**Footy Sock** (Common, 2 coins, hold 1. only out of the Regular's esky): Junk. It does nothing.
 
 **IOU** (Common, 2 coins, hold 2. shop 1 in 9.9 (91% of runs)): Buy a shop item you can't afford. The rest comes out of your next pay. Opened by Stony Broke.
 - The shop and rarity (makes it)
@@ -4544,9 +4560,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - States only a boss causes (uses it): Cuts silk and roots.
 - How bosses work (makes it)
 
+**Single Thong** (Common, 2 coins, hold 1. only out of the Regular's esky): Junk. It does nothing.
+
 **Skip Voucher** (Common, 3 coins, hold 3. shop 1 in 9.9 (91% of runs)): When you skip a jar, take the scribbled ticket instead of the first.
 - Skipping jars (makes it)
 - Growing all run (works against it)
+
+**Stubby Holder** (Common, 2 coins, hold 1. only out of the Regular's esky): Junk. It does nothing.
 
 **Superglue** (Rare, 6 coins, hold 1. shop 1 in 84 (24% of runs)): Fuse two items you hold, with no crate. Opened by Stick Together.
 - Graft Jar: Fuse the moment you hold both halves.
@@ -4569,6 +4589,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Voided Voucher** (Common, 2 coins, hold 2. shop 1 in 9.9 (91% of runs)): Void one item in the shop or a crate. It never turns up again this run, and a new item takes its place.
 - The Scalper: He never sells a voided item.
+- The Regular: He never offers a voided item.
+- The Swindler: A voided charm is never what he hands back.
 - Cookbook: An item with no F can be voided without losing a fusion you could make.
 - The shop and rarity (makes it)
 - The Scalper (works against it): A voided item never turns up again, not even here.
@@ -7627,6 +7649,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Juice Box: 2 Juiced charms in the next shop.
 - Makes it, Ambrosia Ticket: An Ambrosia charm in the next shop.
 - Uses it, The Scalper: What he sells back keeps its edition.
+- Uses it, The Swindler: Follow the cup and the charm you lent comes back with one.
 - Uses it, Blender Jar: Candied points help more there.
 
 **Freezing** (Trouble that can pay): A frozen fruit cannot move or merge until it thaws.
@@ -8201,6 +8224,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Tote Bag: 1 more in the bag, and 1 more of each kind.
 - Uses it, Unfair Scalper: Sell them for half price.
 - Uses it, The Scalper: He sells bag items you passed on, but never a counter.
+- Uses it, The Regular: His junk takes a place in the bag.
 
 **The bottom of the jar** (The jar): Fruit that sink, and charms that pay for merges down there.
 - Rule: "The bottom third" is measured from the line, so a lower line makes it smaller.
@@ -8362,6 +8386,27 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, The Blackout: He finds the match in the dark.
 - Uses it: Passerby.
 
+**The Regular** (Characters): A koala who thinks you are his mate Davo, and gives you one thing out of his esky for free.
+- Rule: He turns up at 1 stop in 12, never at the first stop of a run, and never where the Scalper is.
+- Rule: In the esky: two real things of different kinds and one piece of junk. You take one.
+- Rule: He sees double: the names are muddled and what he says they do is only nearly right. The picture and the rarity are true.
+- Rule: Each real thing comes out of a shop's stock for your run: charms, Orchard items, tools and bag items.
+- Rule: With a full row he takes a swap, and you are paid what yours sells for.
+- Rule: Junk is a Single Thong, an Empty Pie Tin, a Stubby Holder, a Bent Fork or a Footy Sock. It does nothing and takes a place in the bag, 1 of each at most.
+- Uses it, Gum Tree: One of the two real things is always a Rare.
+- Uses it, Bush Garden: Holds Gum Tree, so one is always a Rare.
+- Uses it, Sanctuary: Holds Gum Tree, so one is always a Rare.
+- Uses it, Tote Bag: Room for junk and a useful bag item.
+- Uses it, Unfair Scalper: Sells his junk for 1 coin.
+- Works against it, The bag: 3 pieces of junk fill the bag.
+- Gum Tree: With Gum Tree in your Orchard, one of his things is always a Rare.
+- Bush Garden: Gum Tree is inside it, so one of his things is always a Rare.
+- Sanctuary: Gum Tree is inside it, so one of his things is always a Rare.
+- Tote Bag: A 4th place in the bag, so 3 pieces of junk leave room for something useful.
+- Unfair Scalper: The only way to get a coin for his junk: 1 for each piece.
+- The Scalper: What you sell to make room for the Regular's gift can be bought back.
+- Voided Voucher: He never offers a voided item.
+
 **The Scalper** (Characters): A fox on the map who sells back what you sold, at a markup.
 - Rule: He turns up at 1 stop in 12.
 - Rule: He offers up to 4 things you sold this run, rarest first, with their edition and level kept.
@@ -8381,6 +8426,20 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Trade-In: Selling gives a free reroll, and he keeps what you sold.
 - Loose Change: Sell for 2 more coins now, buy back later.
 - Voided Voucher: He never sells a voided item.
+- The Regular: What you sell to make room for the Regular's gift can be bought back.
+- The Swindler: The charm you lose to a wrong cup can be bought back.
+
+**The Swindler** (Characters): A rabbit with three cups. Lend him a charm, follow the cup, and it comes back better.
+- Rule: He turns up at 1 stop in 12, never at the first stop of a run, and never where the Scalper or the Regular is.
+- Rule: Slow is 5 swaps and gives Candied. Quick is 8 and gives Juiced. Blur is 12 and gives Ambrosia.
+- Rule: The wrong cup: he keeps your charm and gives you another of the same rarity, with no edition.
+- Rule: He takes Common to Rare charms. Never a fusion, a stack of 2 or more, one you can not sell, or one that is Ambrosia already.
+- Rule: You never pay him, and you never leave with fewer charms.
+- Rule: Each time you meet him there is one more baby rabbit, first under the other cups, then on his table, up to 5. It counts from run to run.
+- Uses it, Editions: You choose which charm gets better, and how much you risk for it.
+- Uses it, The Scalper: Sells back the charm a wrong cup cost you.
+- The Scalper: The charm you lose to a wrong cup can be bought back.
+- Voided Voucher: A voided charm is never what he hands back.
 
 ### Ways to play
 
@@ -8449,6 +8508,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - **No Refunds**: Finish a run holding 3 charms that can't be sold. Opens Eviction Notice. Title: Landlord.
 - **Stony Broke**: Leave 3 shops in a row with 0 coins. Opens IOU. Title: In the Red.
 - **Regular Customer**: Meet the Scalper 3 times. Opens Unfair Scalper. Title: Fence.
+- **Hard Rubbish**: Hold 3 pieces of the Regular's junk at once. Title: Bin Chicken.
 - **Bags Packed**: Clear a jar with a full bag. Opens Tote Bag. Title: Pack Mule.
 - **First Harvest**: Beat a boss. Opens Twin. Title: Farmhand.
 - **Watermelon!**: Make a watermelon in a Rogue run. Opens Charm Pouch. Title: Melon Head.

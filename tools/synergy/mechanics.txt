@@ -777,6 +777,7 @@
 + tk.juice: 2 Juiced charms in the next shop.
 + tk.amb: An Ambrosia charm in the next shop.
 * who.scalper: What he sells back keeps its edition.
+* who.swindler: Follow the cup and the charm you lent comes back with one.
 * jar.blend: Candied points help more there.
 ## t.bag | The bag | Money and the shop | tote
 ~ Holds 3 things you use once.
@@ -786,6 +787,7 @@
 + tote: 1 more in the bag, and 1 more of each kind.
 * scalp: Sell them for half price.
 * who.scalper: He sells bag items you passed on, but never a counter.
+* who.regular: His junk takes a place in the bag.
 ## t.skip | Skipping jars | The run | road
 ~ Skip jar 1 or 2 of a depth for a ticket: no pay and no shop.
 . You see two tickets and get the first. Hall Pass takes both, a Skip Voucher takes the second.
@@ -888,6 +890,30 @@
 * t.ed: Editions and levels are kept.
 - void: A voided item never turns up again, not even here.
 - wallet: The more you hold, the more he charges.
+## who.regular | The Regular | Characters | gumt
+~ A koala who thinks you are his mate Davo, and gives you one thing out of his esky for free.
+. He turns up at 1 stop in 12, never at the first stop of a run, and never where the Scalper is.
+. In the esky: two real things of different kinds and one piece of junk. You take one.
+. He sees double: the names are muddled and what he says they do is only nearly right. The picture and the rarity are true.
+. Each real thing comes out of a shop's stock for your run: charms, Orchard items, tools and bag items.
+. With a full row he takes a swap, and you are paid what yours sells for.
+. Junk is a Single Thong, an Empty Pie Tin, a Stubby Holder, a Bent Fork or a Footy Sock. It does nothing and takes a place in the bag, 1 of each at most.
+* gumt: One of the two real things is always a Rare.
+* bushg: Holds Gum Tree, so one is always a Rare.
+* sanct: Holds Gum Tree, so one is always a Rare.
+* tote: Room for junk and a useful bag item.
+* scalp: Sells his junk for 1 coin.
+- t.bag: 3 pieces of junk fill the bag.
+## who.swindler | The Swindler | Characters | juggle
+~ A rabbit with three cups. Lend him a charm, follow the cup, and it comes back better.
+. He turns up at 1 stop in 12, never at the first stop of a run, and never where the Scalper or the Regular is.
+. Slow is 5 swaps and gives Candied. Quick is 8 and gives Juiced. Blur is 12 and gives Ambrosia.
+. The wrong cup: he keeps your charm and gives you another of the same rarity, with no edition.
+. He takes Common to Rare charms. Never a fusion, a stack of 2 or more, one you can not sell, or one that is Ambrosia already.
+. You never pay him, and you never leave with fewer charms.
+. Each time you meet him there is one more baby rabbit, first under the other cups, then on his table, up to 5. It counts from run to run.
+* t.ed: You choose which charm gets better, and how much you risk for it.
+* who.scalper: Sells back the charm a wrong cup cost you.
 ## who.passer | The Passerby | Characters | passer
 ~ A Russian Blue cat who carries your next 6 fruit to their match.
 . He sets each one on a fruit of its size. With none, he ripens it to the nearest bigger size first.

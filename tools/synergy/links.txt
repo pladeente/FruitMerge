@@ -1500,6 +1500,16 @@ who.scalper scalp: Sells your bag items, which he can then sell back.
 who.scalper trade: Selling gives a free reroll, and he keeps what you sold.
 who.scalper lchange: Sell for 2 more coins now, buy back later.
 who.scalper void: He never sells a voided item.
+# ---- The Regular and the Swindler (28 Dec) ----
+gumt who.regular: With Gum Tree in your Orchard, one of his things is always a Rare.
+bushg who.regular: Gum Tree is inside it, so one of his things is always a Rare.
+sanct who.regular: Gum Tree is inside it, so one of his things is always a Rare.
+tote who.regular: A 4th place in the bag, so 3 pieces of junk leave room for something useful.
+scalp who.regular: The only way to get a coin for his junk: 1 for each piece.
+who.regular who.scalper: What you sell to make room for the Regular's gift can be bought back.
+void who.regular: He never offers a voided item.
+who.swindler who.scalper: The charm you lose to a wrong cup can be bought back.
+void who.swindler: A voided charm is never what he hands back.
 bribe x queen: It never swaps a final boss.
 shelf taste: One more charm rolled at its better odds.
 dice taste: A free reroll in every shop, at its better odds.

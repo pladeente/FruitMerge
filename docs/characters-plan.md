@@ -1,6 +1,6 @@
 # Characters met on the map (the user, 28 Dec 2026)
 
-The user loves the Scalper and his animation, and asked for more in his style: one seedy (a pest or invasive animal in Australia), one goofy (a koala, "a mess of a person", a drunkard at the pub, PG). **Picked (the user, 28 Dec): the koala first, then the rabbit. Do not start until the user says go** (another window is working: fetch and merge the newest branch first).
+The user loves the Scalper and his animation, and asked for more in his style: one seedy (a pest or invasive animal in Australia), one goofy (a koala, "a mess of a person", a drunkard at the pub, PG). **The koala and the rabbit are built (v1.262, 28 Dec): the rules as built are in `RULES.md`.** The other six are ideas, start none without the user's go.
 
 Already taken: fox (Scalper), cane toad (Famine, a boss), Russian Blue cat (the Passerby), magpie, cockatoo, possums (pets), goblins (the Miser, curses).
 
@@ -24,13 +24,13 @@ Already taken: fox (Scalper), cane toad (Famine, a boss), Russian Blue cat (the 
 - One award: hold 3 pieces of junk at any point (was: beat the game with 1, 2 and 3). The bag has 3 pockets, so that is the whole bag without a Tote Bag.
 - With Gum Tree in the Orchard he always offers a Rare.
 
-Suggested, waiting on the user:
+As built:
 - Gum Tree inside Bush Garden or Sanctuary counts too. One of the two real things is the Rare.
 - Several different pieces of junk (a thong, a pie wrapper, a stubby holder, a bent fork, one footy sock). Each does nothing.
 - Meeting him: 1 stop in 12 like the Scalper (the user met him 4 times in one run). 3 or more meetings in about 32% of full runs. Never two characters at one stop.
 - Dropped with the move to the bag: junk under the Swindler's cups (he takes charms).
 - Award name: Hard Rubbish, with a title, counted from the update that adds it.
 
-**Art:** first frame drawn 28 Dec, `art/regular`, waiting on the user's word. No mechanics until they say.
+**Art:** `art/regular`, first frame passed by the user, 28 Dec. How to draw another in this style: `src/kit.py` and `src/koala.py` there.
 
-**The Swindler's first frame** drawn 28 Dec, `art/swindler`, waiting on the user's word. The carrot is his feather, the baby under the third cup his hen. No mechanics until they say.
+**The Swindler's first frame** drawn 28 Dec, `art/swindler`, passed by the user the same day. The carrot is his feather, the babies his hen.

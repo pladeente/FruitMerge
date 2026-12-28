@@ -8,7 +8,7 @@ const out=vm.runInContext(`(()=>{const N=${N},C={},nw=()=>{const R=RG.new('class
 const R=nw();R.tl.length=0;R.ch.length=0;R.or.length=0;
 for(let i=0;i<N;i++){R.srr=R.scu=0;R.fw={};const S=RG.stock(R);for(const k of new Set(S.ch))add('shop','ch.'+k);for(const k of S.or)add('shop','ch.'+k);for(const k of S.tl)add('shop','tl.'+k);for(const k of S.up)add('shop','up.'+k);R.cts=Object.keys(USB).filter(k=>USB[k].b);const u=RG.usPick(R);if(u)add('shop','us.'+u);
 for(const[w,t,kd]of[['ch','wood','ch'],['tl','wood','tl'],['gold','gold'],['melon','melon'],['wood','wood']])for(const o of RG.crate(R,t,'hub',kd).opts)if(o.k==='ch'||o.k==='or')add(w,'ch.'+o.id);else if(o.k==='tl')add(w,'tl.'+o.id);}
-return JSON.stringify({C,G:[['ch',CH],['tl',TL],['up',UPG],['us',USB]].flatMap(([p,O])=>Object.keys(O).filter(k=>!O[k].fu&&!O[k].dev).map(k=>[p+'.'+k,p+(O[k].o?'o':'')+(O[k].r||0)+(O[k].b?'b':''),!O[k].req||RG.rq(R,O[k].req)?1:0]))});})()`,c);
+return JSON.stringify({C,G:[['ch',CH],['tl',TL],['up',UPG],['us',USB]].flatMap(([p,O])=>Object.keys(O).filter(k=>!O[k].fu&&!O[k].dev&&!O[k].jk).map(k=>[p+'.'+k,p+(O[k].o?'o':'')+(O[k].r||0)+(O[k].b?'b':''),!O[k].req||RG.rq(R,O[k].req)?1:0]))});})()`,c);
 const{C,G}=JSON.parse(out),grp={},res={};for(const[k,g,ok]of G)if(ok)(grp[g]=grp[g]||[]).push(k);
 for(const g in grp){res[g]={};for(const w in C){const v=grp[g].map(k=>C[w][k]||0);if(v.some(Boolean))res[g][w]=+(v.reduce((a,b)=>a+b,0)/v.length/N).toPrecision(3);}}
 console.log(JSON.stringify(res));
