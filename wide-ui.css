@@ -283,3 +283,4 @@ html.rt .wur.sc,html.rt .wusc,html.rt .wuls,html.rt .tip.wuc,html.rt .msg.stall{
 /* 28 Dec: rules one line a sentence (dsc) */
 .wubo .wur p{margin:0}.wubo .wur p+p{margin-top:calc(var(--u)*6)}
 .wuin .dl{display:inline}.wuin .dl+.dl::before{content:' '}
+.wubt .dl{display:inline}.wubt .dl.dn{display:block}.wuit .dl{display:block}

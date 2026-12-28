@@ -490,7 +490,8 @@ details.chalk{margin:8px -12px 18px;padding:26px 30px 36px;--teal:#c9d3c9;image-
 @keyframes pxPop{0%{transform:translateY(-2px);filter:brightness(1.18)}35%{transform:translateY(-1px);filter:none}70%,100%{transform:none}}
 .kw{cursor:pointer}
 /* 28 Dec: a rule read one line a sentence (dsc) */
-.dl{display:block}.dl+.dl{margin-top:.3em}.wp .kw,.wuct0 .kw,.tk .kw,.tgb .kw{color:#7a2a5c;color:color-mix(in srgb,var(--k) 42%,#2a1020)} /* on paper the bright colours can not be read */
+.bmh{display:flex;align-items:center;justify-content:center;gap:12px;margin:2px 0 4px}.bmh h3,.bmh .tile{margin:0}
+.dl{display:block}.dl+.dl{margin-top:.3em}.wp .kw,.wuct0 .kw,.tk .kw,.tgb .kw{color:#7a2a5c;color:color-mix(in srgb,var(--k) 42%,#2a1020);text-decoration:underline dotted} /* on paper the bright colours can not be read */
 .phl,.msg p i.phl{display:block;font-style:normal;color:#ff9a8c;margin-bottom:.15em}
 .kwz{display:grid;grid-template-columns:repeat(6,1fr);gap:5px 0;margin-top:6px}.kwz i{font-style:normal;text-align:center;font-size:11px;line-height:1;opacity:.35}.kwz i.on{opacity:1}.kwz .px{display:block;width:24px;height:24px;margin:0 auto 2px}
 #kwP{z-index:50;max-height:none;overflow:visible;font-size:15px;padding:8px 11px 9px;box-shadow:0 0 0 2px var(--k),0 8px 20px #000a}
