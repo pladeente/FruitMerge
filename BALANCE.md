@@ -1035,7 +1035,7 @@ Classic Jar, seeded, pets, tools, aimed Booms, the three bots on the same seeds.
 
 **The mix** (targets 15, 10, 5% lower and 2, 1, 0 more coins at R1, 2, 3, mild curses at R1 and 2, harder curses later from R3; 50 seeds): strong 6.5, 6.0, 4.7, 4.6, 4.3, 4.2, 3.6, 3.6; average 6.1, 5.7, 4.7, 4.7, 4.2, 3.9, 3.7, 3.6; beginner 2.9, 2.9, 2.2, 2.0, 1.8, 1.7, 1.5, 1.5. R1 and 2 work, R3 is then a cliff, the top stays flat.
 
-**The easier start, final** (the mix, but R3 has targets 10% lower and 1 more coin; R3 on 80 seeds, the rest from the mix, whose rules are the same there):
+**The easier start, final, in the game since v1.262** (the mix, but R3 has targets 10% lower and 1 more coin; R3 on 80 seeds, the rest from the mix, whose rules are the same there):
 
 | Bot | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 |
 |---|---|---|---|---|---|---|---|---|
@@ -1063,7 +1063,7 @@ R3 against today: strong +0.68 (0.42 either way), average +0.46 (0.35), beginner
 
 - Free for the bot for a reason that does not hold for a person: Blindfold, Bramble and Fruit Bats (it never looks at the Next box or the view), Rush Job (it never waits).
 - Signing on whole runs (strong bot, 60 seeds, wins signing none / all / only the easier ones): R1 12 / 23 / 18, R5 1 / 2 / 1, and half the R5 runs that signed everything ended on a contract jar. Overall pay is right.
-- Suggested, waiting on the user: up: Overwatered 3 to 5 coins, Short Day 4 to 5, Looking Glass 3 to 4, Big Game a crate and 2 coins. Down: Aphids 5 to 4, Cuckoo and Gall Wasp 4 to 3, Cross-Pollination a seed level to 3 coins.
+- In the game since v1.262: up: Overwatered 3 to 5 coins, Short Day 4 to 5, Looking Glass 3 to 4, Big Game a crate and 2 coins. Down: Aphids 5 to 4, Cuckoo and Gall Wasp 4 to 3, Cross-Pollination a seed level to 3 coins.
 
 ## Still to measure (the next balance window)
 

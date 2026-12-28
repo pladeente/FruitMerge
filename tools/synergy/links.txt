@@ -1400,7 +1400,7 @@ ct.cowat hive: You are paid for a jar with twice the pollinated fruit.
 ct.cowat x low: Merges in the water at the bottom score half.
 ct.ccrot rgard: Backwards it only stops its own rocks, so the coins are nearly free.
 ct.cminr sprout: The bigger size's new level counts twice the first time.
-ct.ccross mutag: It gives any variant anyway, so the seed level is free.
+ct.ccross mutag: It gives any variant anyway, so the 3 coins are free.
 ct.ctoll piggy: Its coins help pay him.
 ct.cbook hive: Win the bet and you are paid for twice the pollinated fruit.
 ct.cprun x orch: Only the half that works counts.
@@ -1484,7 +1484,7 @@ cr.gold crowbar: One more choice from a crate with better odds.
 tk.curse hstone: One of the Cursed charms it can hold.
 ed.c soil: An Orchard item never scores, but a Candied one adds 10 points a merge.
 ed.a stow: A second ×1.5 if it sits at the right end.
-rp.2 piggy: Makes up for the coin each jar loses.
+rp.2 piggy: Makes up for the coins each jar loses.
 rp.3 oak: Targets climb with depth, and so does this.
 rp.4 evict: Sells a charm you are stuck with.
 rp.4 gobble: Some charms cannot be sold to feed it.

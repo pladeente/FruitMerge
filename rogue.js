@@ -421,7 +421,7 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  fortune:{n:'Fortune Teller',r:3,c:12,o:1,rv:'The Next box is hidden. Every 4th fruit is never the same as the one before it.',fu:['fore','second'],d:'Shows the 3 fruit that come after Next. Every 4th fruit is the same as the one before it.'}
 };
 /* Stakes: difficulty levels that stack. Stake n plays with every line from 2 to n. Winning on the highest stake you have opens the next. */
-const STAKES=['The normal game.','Every jar pays 1 coin less.','Targets climb faster, up to 50% higher at depth 8.','About 3 in 10 shop charms can\'t be sold or swapped once you buy them. They show a crossed-out coin.','2 fewer drops in every jar.','From depth 5 on, every depth has a mini boss.','Targets climb faster still, up to 2.5 times as high at depth 8. Some bosses bring two drop curses that go together.','Bosses start in phase 2, and the final boss brings a second boss with it.'];
+const STAKES=['The easiest Ripeness. Only the 11 mildest boss curses turn up.','Every jar pays 2 coins less and targets are 6% higher.','Targets climb faster, up to 50% higher at depth 8. Every boss curse can turn up, the harder ones later in the run.','Every jar pays 1 coin less and targets are 11% higher. About 3 in 10 shop charms can\'t be sold or swapped once you buy them. They show a crossed-out coin.','2 fewer drops in every jar.','From depth 5 on, every depth has a mini boss.','Targets climb faster still, up to 2.5 times as high at depth 8. Some bosses bring two drop curses that go together.','Bosses start in phase 2, and the final boss brings a second boss with it.'];
 /* Starting jars. Each is a loadout with a twist. All but the first are opened by awards (jar.id in LOCK). The twists are read by id in RG. */
 const JARS={
  classic:{n:'Classic Jar',d:'Swap, Shake and 4 coins. No twist.'},
@@ -705,19 +705,19 @@ const SDF=['svault','green','bloom'],CRP={ch:6,tl:5,sd:4},CRN={ch:'Charm Crate',
 /* Contracts: an optional handicap on a normal jar (never a boss or mini boss jar), offered from depth 2. Sign it and the jar is harder, clear the jar and it pays.
    One is drawn for every such jar: R.ct = {id, on (signed), sd (the seed tier it pays, for a seed contract)}.
    r = a boss rule switched on at phase 1, dr = drops taken away, q = target multiplier, fz = seconds less the pile may sit over the line.
-   pay = [kind, n]: coin, sd (levels of one seed), cr (a wooden crate, a gold one where the jar drops a wooden crate anyway) or or (v1.259: n coins and 1 more for each Orchard item you own, 8 at most: ctPay).
+   pay = [kind, n]: coin, sd (levels of one seed), cr (a wooden crate, a gold one where the jar drops a wooden crate anyway) or or (v1.259: n coins and 1 more for each Orchard item you own, 8 at most: ctPay). A third number is coins on top of a crate (Big Game, v1.262).
    The new curses (v1.259) pay by what they cost a plain bot on 24 seeded jars: up to 6% 3 coins, up to 12% 4 coins or a seed level, more than that 5 coins or a crate. An Orchard curse costs 20 to 38% with a strong Orchard and nothing with a weak one, so it pays by the Orchard. */
 const CT={
- short:{n:'Short Day',d:'6 fewer drops.',dr:6,pay:['coin',4]},
+ short:{n:'Short Day',d:'6 fewer drops.',dr:6,pay:['coin',5]},
  high:{n:'High Bar',d:'The target is 50% higher.',q:1.5,pay:['coin',5]},
  lock:{n:'Hands Off',d:'Tools are locked.',r:'lock',pay:['coin',3]},
  fog:{n:'Blindfold',d:'The Next box is hidden.',r:'fog',pay:['coin',3]},
- mirror:{n:'Looking Glass',d:'Your aim is flipped left to right.',r:'mirror',pay:['coin',3]},
+ mirror:{n:'Looking Glass',d:'Your aim is flipped left to right.',r:'mirror',pay:['coin',4]},
  clock:{n:'Rush Job',d:'Your fruit drops by itself after 3 seconds.',r:'clock',pay:['coin',4]},
  thin:{n:'Thin Ice',d:'The pile can sit over the line for 1 second less.',fz:1,pay:['coin',3]},
  lid:{n:'Low Ceiling',d:'The line sits lower, by 14% of the jar.',r:'lid',m:4,pay:['sd',1]},
  sticky:{n:'Sticky Fingers',d:'Every 3rd fruit is Sticky and stays where it lands.',r:'sticky',pay:['sd',1]},
- prune:{n:'Big Game',d:'Merges of one fruit family score nothing.',r:'prune',pay:['cr',1]},
+ prune:{n:'Big Game',d:'Merges of one fruit family score nothing.',r:'prune',pay:['cr',1,2]},
  stone:{n:'Rubble',d:'Every 5th drop is a rock that never merges.',r:'stone',pay:['cr',1]},
  /* drop curses as contracts (v1.37), cu = the curse */
  cblight:{n:'Blight',cu:'blight',pay:['coin',3]},
@@ -726,7 +726,7 @@ const CT={
  cfrost:{n:'Frost',cu:'frost',pay:['coin',3]},
  cbramble:{n:'Bramble',cu:'bramble',pay:['sd',1]},
  /* the newer curses (v1.259), first the ones on your drops, then the ones on your Orchard */
- caphid:{n:'Aphids',cu:'aphid',pay:['coin',5]},
+ caphid:{n:'Aphids',cu:'aphid',pay:['coin',4]},
  cants:{n:'Ants',cu:'ants',pay:['coin',3]},
  cmites:{n:'Spider Mites',cu:'mites',pay:['coin',4]},
  cslugs:{n:'Slugs and Snails',cu:'slugs',pay:['sd',1]},
@@ -737,8 +737,8 @@ const CT={
  cqfly:{n:'Queensland Fruit Fly',cu:'qfly',pay:['coin',3]},
  ccodl:{n:'Codling Moth',cu:'codl',pay:['coin',3]},
  cgobsw:{n:'Goblin Swap',cu:'gobsw',pay:['coin',3]},
- ccuck:{n:'Cuckoo',cu:'cuck',pay:['coin',4]},
- cgall:{n:'Gall Wasp',cu:'gall',pay:['coin',4]},
+ ccuck:{n:'Cuckoo',cu:'cuck',pay:['coin',3]},
+ cgall:{n:'Gall Wasp',cu:'gall',pay:['coin',3]},
  cmagp:{n:"Magpie's Debt",cu:'magp',pay:['coin',2]},
  clocu:{n:'Locusts',cu:'locu',pay:['coin',4]},
  ccrab:{n:'Hermit Crab',cu:'crab',pay:['sd',1]},
@@ -746,10 +746,10 @@ const CT={
  crrot:{n:'Root Rot',cu:'rrot',pay:['or',2]},
  cwlog:{n:'Waterlogged',cu:'wlog',pay:['or',2]},
  cudry:{n:'Underwatered',cu:'udry',pay:['or',2]},
- cowat:{n:'Overwatered',cu:'owat',pay:['coin',3]},
+ cowat:{n:'Overwatered',cu:'owat',pay:['coin',5]},
  ccrot:{n:'Crown Rot',cu:'crot',pay:['or',2]},
  cminr:{n:'Mineral Imbalance',cu:'minr',pay:['coin',3]},
- ccross:{n:'Cross-Pollination',cu:'cross',pay:['sd',1]},
+ ccross:{n:'Cross-Pollination',cu:'cross',pay:['coin',3]},
  ctoll:{n:'Goblin Toll',cu:'toll',pay:['cr',1]},
  cbook:{n:'Goblin Bookie',cu:'book',pay:['coin',3]},
  cprun:{n:'Pruning Goblin',cu:'prun',pay:['or',2]}
@@ -796,6 +796,8 @@ const CUR={
  toll:{n:'Goblin Toll',k:'de',d:()=>`A goblin switches off your Orchard items. Tap one to pay ${typeof RUN!=='undefined'&&RUN?RG.toll(RUN):2} coins and switch it back on (dearer the deeper you are). You can go into debt.`}
 };
 /* the pairs: Ants never take the Aphids' Sticky fruit; wool and shells; stings and grubs; Brittle and Sugar Glass; the two nest robbers; slime and a crab that turns the fruit */
+/* v1.262 (the user, 28 Dec): the easier start, measured in BALANCE.md "Difficulty curve, curses and contracts". EZQ and EZC: targets and coins a jar at Ripeness 1, 2 and 3, nothing past it (EZC comes on top of the 1 coin less from Ripeness 2). CUTR: the curses by how much they cost, mild, medium, hard: only mild ones at Ripeness 1 and 2, and from 3 on mild at depths 1 and 2, medium at 3 to 5, hard from 6 (RG.cuT). Every curse is in one of them. A daily from before EZD keeps the old rules, so everybody plays the same one */
+const EZQ=[.85,.9,.9],EZC=[2,1,1],EZD=20816,CUTR={en:[['qfly','miner','gobsw','cuck','magp','bats','bramble'],['mealy','worms','mites','gall','codl','ants','frost'],['slugs','earw','aphid','crab','scale','overg','locu','blight']],de:[['minr','prun','wlog','cross'],['toll','rrot','uproot','pest','udry'],['owat','crot','sour','book']]};
 const CPR=[['aphid','ants'],['mealy','scale'],['qfly','codl'],['mites','miner'],['magp','cuck'],['slugs','crab']];
 /* Skip rewards (reworked in v1.147, the user: skipping was not worth it): a skipped jar offers 2 of these, drawn by weight w. u = how many uses it holds (0 = used at once). x = never offered by a skip (Free Rolls stays for Trade-In).
    R.sk = the ids on offer while the pick is open, R.tg = the ones held (id -> uses left). amb, juice and fine wait for the next shop that has charms, then last that whole visit (rerolls too) as R.shop.tk */
@@ -906,7 +908,8 @@ const RG={
  /* a boss jar's target multiplier: the boss's own q, times the biggest discount among the other rules in the jar (the Queen's pair, the Ripeness 8 extra). Without it the Queen ran The Auditor's Mult cap against a full target */
  bq:(b,rules)=>b?(BOSS[b].q||1)*Math.min(1,...rules.filter(k=>k!==b&&BOSS[k]).map(k=>BOSS[k].q||1)):1,
  /* the curses on this depth's boss jar: [drop curse, Orchard curse, Blight family] */
- curse(R,d=R.depth){if(!R.sc)R.sc={};if(!R.sc[d]||!CUR[R.sc[d][0]]||!CUR[R.sc[d][1]]){const e=Object.keys(CUR).filter(k=>CUR[k].k==='en'),o=Object.keys(CUR).filter(k=>CUR[k].k==='de');R.sc[d]=[e[rint(e.length)],o[rint(o.length)],rint(3)];}if(typeof R.sc[d][2]!=='number')R.sc[d][2]=rint(3);return R.sc[d];}, /* [2] = the size Blight hits, Cherry to Lemon */
+ ez:R=>!(R.dly&&R.dly<EZD),cuT:(R,d)=>!RG.ez(R)?-1:R.stake<3||d<3?0:d<6?1:2, /* v1.262: the easier start is on, and which third of CUTR depth d draws from (-1 = any curse). Never the curse of the depth before */
+ curse(R,d=R.depth){if(!R.sc)R.sc={};if(!R.sc[d]||!CUR[R.sc[d][0]]||!CUR[R.sc[d][1]]){const t=RG.cuT(R,d),l=R.sc[d-1]||[],p=(k,x)=>(t<0?Object.keys(CUR).filter(c=>CUR[c].k===k):CUTR[k][t]).filter(c=>t<0||c!==x),e=p('en',l[0]),o=p('de',l[1]);R.sc[d]=[e[rint(e.length)],o[rint(o.length)],rint(3)];}if(typeof R.sc[d][2]!=='number')R.sc[d][2]=rint(3);return R.sc[d];}, /* [2] = the size Blight hits, Cherry to Lemon */
  curD:(id,f)=>CUR[id].d(f),
  /* sh = the card in the jar: a pair of curses is only named there, or it runs off the glass sideways */
  bossD(R,b,d=R.depth,two,sh){if(b===RG.boss(R,d)&&!RG.has(R,'flag')){const[e,o,f]=RG.curse(R,d);return RG.bossD0(R,b,d,two)+(two?(CUR[o]?` ${CUR[o].n}: ${CUR[o].d()}${R.up.hardy?' (Hardy: no effect.)':''}`:''):(CUR[e]?(q=>q&&sh?` Curses: ${CUR[e].n}, ${CUR[q].n}. Tap the boss's picture to read them.`:` ${CUR[e].n}: ${CUR[e].d(f)}${q?` ${CUR[q].n}: ${CUR[q].d()}`:''}`)(RG.pair(R,e)):''));}return RG.bossD0(R,b,d,two);},
@@ -924,10 +927,10 @@ const RG={
  /* v1.242 The Thief has his charms before the jar is made: a stolen Big Basket or White Flag gives nothing (off = what R.off is while it is worked out) */
  jarCfg(R,j=R.jar){const b=j===2?RG.boss(R):j===1?RG.mid(R,R.depth):null;if(!b||!RG.rules(R,b,R.depth).includes('thief'))return RG.jarC0(R,j);const o=R.off;R.off=1;if(j===2&&R.stake>=8&&!RG.has(R,'flag'))R.off=2;try{return RG.jarC0(R,j);}finally{R.off=o;}},
  jarC0(R,j=R.jar){const d=R.depth,b=j===2?RG.boss(R):j===1?RG.mid(R,d):null,bd=b&&BOSS[b],rules=b?RG.rules(R,b,d):[],sc=R.nd?(d<=R.nd?RSCH[d-1]:RSCH[R.nd-1]*Math.pow(RSCX*RSCX,d-R.nd)):d<=DEPTHS?RSC[d-1]:RSC[DEPTHS-1]*Math.pow(RSCX,d-DEPTHS),J=R.jarId,now=j===R.jar,ct=now&&!b&&R.ct&&R.ct.on?CT[R.ct.id]:null; /* ct = the contract signed for this jar */
-  const fl=RG.has(R,'flag'),quota=nice(RQ[j]*sc*RG.bq(b,rules)*(b&&fl?CH.flag.q:1)*RG.stT8(R,d)*(J==='giant'||J==='terra'?GJQ:J==='blend'?GBQ[Math.min(GBQ.length,RG.ed(R,d))-1]:1)*(ct&&ct.q||1));let drops=RDROPS+R.up.can*2+(RG.has(R,'bag')?3*RG.cq(RG.has(R,'bag')):0)-(rules.includes('hour')?6:0)+(J==='see'||J==='hour'?3:0)-(R.stake>=5?2:0)-(ct&&ct.dr||0);if(b==='reaper')drops=Math.ceil(drops/2);drops=Math.max(8,drops);const mn=[];if(ct&&ct.r&&!rules.includes(ct.r)){rules.push(ct.r);mn.push(ct.r);}for(const o of R.ch){const u=CH[o.id].cu;if(u&&!rules.includes(u)){rules.push(u);mn.push(u);}} /* mn: rules from a contract or a Cursed charm, acted out by minions and never raised by phase 2 (v1.155) */
+  const fl=RG.has(R,'flag'),quota=nice(RQ[j]*sc*RG.bq(b,rules)*(b&&fl?CH.flag.q:1)*RG.stT8(R,d)*(RG.ez(R)&&EZQ[R.stake-1]||1)*(J==='giant'||J==='terra'?GJQ:J==='blend'?GBQ[Math.min(GBQ.length,RG.ed(R,d))-1]:1)*(ct&&ct.q||1));let drops=RDROPS+R.up.can*2+(RG.has(R,'bag')?3*RG.cq(RG.has(R,'bag')):0)-(rules.includes('hour')?6:0)+(J==='see'||J==='hour'?3:0)-(R.stake>=5?2:0)-(ct&&ct.dr||0);if(b==='reaper')drops=Math.ceil(drops/2);drops=Math.max(8,drops);const mn=[];if(ct&&ct.r&&!rules.includes(ct.r)){rules.push(ct.r);mn.push(ct.r);}for(const o of R.ch){const u=CH[o.id].cu;if(u&&!rules.includes(u)){rules.push(u);mn.push(u);}} /* mn: rules from a contract or a Cursed charm, acted out by minions and never raised by phase 2 (v1.155) */
   const cr0=j===2?(d%(R.nd?2:4)===0?'melon':'gold'):b||J==='bare'?'wood':'',cs=j===2&&!fl?RG.curse(R,d):null; /* White Flag: no curses */
   const p2=j===2&&!RG.has(R,'flag'); /* White Flag: no phase 2 */
-  return{quota,drops,boss:b,rules,mn,en:cs?cs[0]:ct&&ct.cu&&CUR[ct.cu].k==='en'?ct.cu:'',en2:cs?RG.pair(R,cs[0]):'',de:cs?cs[1]:ct&&ct.cu&&CUR[ct.cu].k==='de'?ct.cu:'',fam:cs?cs[2]:ct&&R.ct.f!=null?R.ct.f:'',ct:ct?R.ct.id:'',fz:ct&&ct.fz||0,pz:rules.includes('prune')?RG.pz(R,d):null,p2,p2s:p2&&R.stake>=8,crate:ct&&ct.pay[0]==='cr'?(cr0?'gold':'wood'):cr0,pay:Math.max(1,RPAY[j]+(b&&j<2?2:0)-(R.stake>=2?1:0)),tag:`D${d} · ${bd?bd.n:'Jar '+(j+1)+'/3'}`,name:bd?bd.n:`Depth ${d} · Jar ${j+1}`,ic:b?icn(b):null,
+  return{quota,drops,boss:b,rules,mn,en:cs?cs[0]:ct&&ct.cu&&CUR[ct.cu].k==='en'?ct.cu:'',en2:cs?RG.pair(R,cs[0]):'',de:cs?cs[1]:ct&&ct.cu&&CUR[ct.cu].k==='de'?ct.cu:'',fam:cs?cs[2]:ct&&R.ct.f!=null?R.ct.f:'',ct:ct?R.ct.id:'',fz:ct&&ct.fz||0,pz:rules.includes('prune')?RG.pz(R,d):null,p2,p2s:p2&&R.stake>=8,crate:ct&&ct.pay[0]==='cr'?(cr0?'gold':'wood'):cr0,pay:Math.max(1,RPAY[j]+(b&&j<2?2:0)-(R.stake>=2?1:0)+(RG.ez(R)&&EZC[R.stake-1]||0)),tag:`D${d} · ${bd?bd.n:'Jar '+(j+1)+'/3'}`,name:bd?bd.n:`Depth ${d} · Jar ${j+1}`,ic:b?icn(b):null,
    rule:(b?RG.bossD(R,b,d,0,1)+' ':'')+(ct?`Contract: ${ct.cu?RG.curD(ct.cu,R.ct.f):ct.r==='prune'?RG.bt(R,'prune','d',d):ct.d} `:'')+`Score ${quota} in ${drops} drops.`,rule2:b?RG.bossD(R,b,d,1):''};},
  /* points for a scoring event, plus which charms took part (hit) so the screen can flash them */
  /* Bleak Night (c.bk, the engine's rc): every seed counts as the lowest seed level held (sdLo). A size with no seed still has none */
@@ -977,7 +980,7 @@ const RG={
  /* draw the contract for the jar that is up next: none on depth 1, none on a boss or mini boss jar */
  /* an Orchard curse is only offered to a run with 2 Orchard items or more and no Hardy: with nothing to spoil it would be free pay. Cross-Pollination also needs an item that brings special fruit (SPO), Mineral Imbalance a seed above the size over it */
  ctOk:(R,k)=>{const c=CT[k];return c.r?(c.m||BOSS[c.r].min)<=R.depth:!c.cu||CUR[c.cu].k==='en'||R.or.length>1&&!R.up.hardy&&(c.cu!=='cross'||R.or.some(o=>SPO.includes(o.id)))&&(c.cu!=='minr'||(l=>R.sd[l]>(R.sd[l<10?l+1:9]||0))(R.sd.indexOf(Math.max(...R.sd))));},
- ctPay:(R,k)=>{const[p,n]=CT[k].pay;return p==='coin'?n:p==='or'?Math.min(8,n+R.or.length):0;}, /* the coins a contract pays */
+ ctPay:(R,k)=>{const[p,n,c]=CT[k].pay;return p==='coin'?n:p==='or'?Math.min(8,n+R.or.length):c||0;}, /* the coins a contract pays */
  offer(R){R.ct=null;if(R.depth<2||R.jar>1||(R.jar===1&&RG.mid(R)))return;const k=Object.keys(CT).filter(k=>RG.ctOk(R,k)),id=k[rint(k.length)],c={id,on:0};if(CT[id].cu==='blight')c.f=rint(3);if(CT[id].pay[0]==='sd'){const a=RG.sizes(R);c.sd=a[rint(a.length)];}R.ct=c;},
  payout(R,cfg,left){if(cfg.boss&&R.scp)R.scp.bl=left;const rows=[['Jar cleared',cfg.pay]],ct=cfg.ct&&CT[cfg.ct],u=R.jarId==='market'?0:Math.min(3+R.up.ot*2,Math.floor(left/4)),i=Math.min((RG.has(R,'goose')?10:RG.has(R,'bank')?8:4)+R.up.vault*2,Math.max(0,Math.floor(R.coins/RG.intN(R))));R.lint=i; /* Compound Interest counts it in advance */
   if(ct&&RG.ctPay(R,cfg.ct))rows.push(['Contract: '+ct.n,RG.ctPay(R,cfg.ct)]);if(ct&&R.up.sign)rows.push(['Signing Bonus',R.up.sign*2]);if((cfg.en==='magp'||cfg.en2==='magp')&&left<6)rows.push(["Magpie's Debt",-10]);if(u)rows.push([`Unused drops (${left})`,u]);if(i)rows.push([`Interest (1 per ${RG.intN(R)} coins held)`,i]);if(RG.has(R,'piggy'))rows.push(['Piggy Bank',1+2*RG.cq(RG.has(R,'piggy'))]); /* v1.173.1 (run bot: 3 copies +1 depth): 3, then 2 a copy */if(RG.has(R,'goose'))rows.push(['Golden Goose',2+2*RG.cq(RG.has(R,'goose'),'piggy')]);if(R.up.lunch)rows.push(['Packed Lunch',R.up.lunch]);if(R.jarId==='hard'){const s=rows.reduce((a,r)=>a+r[1],0);if(s>0)rows.push(['Hardcore Jar: half pay',-Math.ceil(s/2)]);}const Q=R.nd?rows.map(([n,v])=>[n,v*2]):rows;R.iouP=R.iou>0?Math.max(0,Math.min(R.iou,Q.reduce((a,r)=>a+r[1],0))):0;if(R.iouP)Q.push([R.iouP<R.iou?`IOU (${R.iou-R.iouP} still owed)`:'IOU',-R.iouP]);return Q;}, /* the short daily run pays double */

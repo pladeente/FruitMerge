@@ -2733,7 +2733,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Fat Wallet: Coins every jar, and each is Mult.
 - Goblin Toll: 3 more coins a jar to pay him with.
 - Goblin Toll contract: Its coins help pay him.
-- Ripeness 2: Makes up for the coin each jar loses.
+- Ripeness 2: Makes up for the coins each jar loses.
 - Coins you keep (makes it)
 - Skipping jars (works against it)
 - Stacking (makes it)
@@ -3842,7 +3842,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Negative: It copies sizes only, so your variants are plain for it.
 - Against Uproot: No variants once he reaches phase 2.
 - Cross-Pollination: It gives any variant anyway, so nothing is lost.
-- Cross-Pollination contract: It gives any variant anyway, so the seed level is free.
+- Cross-Pollination contract: It gives any variant anyway, so the 3 coins are free.
 - Ghosts (makes it)
 - Balloons (makes it)
 - Glass (makes it)
@@ -6074,10 +6074,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Compost: You are paid coins to have fruit destroyed.
 - Contracts (makes it)
 
-**Aphids contract** (Pays 5 coins): Every 5th fruit comes Sticky and one size smaller.
+**Aphids contract** (Pays 4 coins): Every 5th fruit comes Sticky and one size smaller.
 - Sweet Tooth: You are paid coins to be sent Sticky fruit.
 - Flying Fox: You are paid coins to be sent Sticky fruit.
-- Sticky fruit (makes it): Aphids for one jar, for 5 coins.
+- Sticky fruit (makes it): Aphids for one jar, for 4 coins.
 - Coins you keep (makes it)
 - Contracts (makes it)
 
@@ -6116,8 +6116,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Aphid Patrol: She takes the grub out of the fruit she rides.
 - Contracts (makes it)
 
-**Cross-Pollination contract** (Pays a seed level): Every special fruit comes as a different special fruit, at random.
-- Mutagen: It gives any variant anyway, so the seed level is free.
+**Cross-Pollination contract** (Pays 3 coins): Every special fruit comes as a different special fruit, at random.
+- Mutagen: It gives any variant anyway, so the 3 coins are free.
 - Seeds (makes it)
 - Contracts (makes it)
 
@@ -6126,7 +6126,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Coins you keep (makes it)
 - Contracts (makes it)
 
-**Cuckoo contract** (Pays 4 coins): Every 7th drop is an egg: it hatches into a random size (1 to 6) when it lands.
+**Cuckoo contract** (Pays 3 coins): Every 7th drop is an egg: it hatches into a random size (1 to 6) when it lands.
 - Against Bullseye: An egg cannot merge until it has landed and hatched.
 - Coins you keep (makes it)
 - Contracts (makes it)
@@ -6146,11 +6146,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Metronome: The combo of 4 is easier, and then the jar is a normal one.
 - Contracts (makes it)
 
-**Gall Wasp contract** (Pays 4 coins): Every 6th drop has a lump on it: when it merges, a small rock falls out.
+**Gall Wasp contract** (Pays 3 coins): Every 6th drop has a lump on it: when it merges, a small rock falls out.
 - Gargoyle: You are paid coins to be sent rocks.
 - Heart of Stone: You are paid coins to be sent rocks.
 - Zen Garden: The rocks join your boulders.
-- Rocks (makes it): Gall Wasp for one jar, for 4 coins.
+- Rocks (makes it): Gall Wasp for one jar, for 3 coins.
 - Coins you keep (makes it)
 - Contracts (makes it)
 
@@ -6190,7 +6190,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Coins you keep (makes it)
 - Contracts (makes it)
 
-**Looking Glass** (Pays 3 coins): Your aim is flipped left to right.
+**Looking Glass** (Pays 4 coins): Your aim is flipped left to right.
 - Anchor: He cannot swap an anchored fruit.
 - Picking your moment (works against it): Your aim is flipped.
 - Contracts (makes it)
@@ -6223,10 +6223,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Small fruit (makes it): Overgrowth for one jar, for 3 coins.
 - Contracts (makes it)
 
-**Overwatered contract** (Pays 3 coins): Your Orchard works twice as often, but every 3rd fruit is Heavy. Half the floor is flooded, and more every 3 drops: merges in the water score half.
+**Overwatered contract** (Pays 5 coins): Your Orchard works twice as often, but every 3rd fruit is Heavy. Half the floor is flooded, and more every 3 drops: merges in the water score half.
 - Beehive: You are paid for a jar with twice the pollinated fruit.
 - Against Low Tide: Merges in the water at the bottom score half.
-- Heavy and bouncy fruit (makes it): Overwatered for one jar, for 3 coins.
+- Heavy and bouncy fruit (makes it): Overwatered for one jar, for 5 coins.
 - Contracts (makes it)
 
 **Pruning Goblin contract** (Pays 2 coins and 1 more for each Orchard item you own, 8 at most): Every 5 drops a goblin shuffles your Orchard items. Only the first half of them work.
@@ -6267,7 +6267,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Crates (makes it)
 - Contracts (makes it)
 
-**Short Day** (Pays 4 coins): 6 fewer drops.
+**Short Day** (Pays 5 coins): 6 fewer drops.
 - Photo Finish: Your last 5 drops are a bigger share of the jar.
 - Early Bird: Your first 6 drops are a third of the jar.
 - Lots of merges (works against it): 6 fewer drops.
@@ -6472,19 +6472,20 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 ### Ripeness
 
-**Ripeness 1** (): The normal game.
+**Ripeness 1** (): The easiest Ripeness. Only the 11 mildest boss curses turn up.
 - The normal run (makes it)
 
-**Ripeness 2** (): Every jar pays 1 coin less. Every level below it counts too.
-- Piggy Bank: Makes up for the coin each jar loses.
-- Coins you keep (works against it): Every jar pays 1 coin less.
+**Ripeness 2** (): Every jar pays 2 coins less and targets are 6% higher. Every level below it counts too.
+- Piggy Bank: Makes up for the coins each jar loses.
+- Coins you keep (works against it): Every jar pays 2 coins less.
 
-**Ripeness 3** (): Targets climb faster, up to 50% higher at depth 8. Every level below it counts too.
+**Ripeness 3** (): Targets climb faster, up to 50% higher at depth 8. Every boss curse can turn up, the harder ones later in the run. Every level below it counts too.
 - Old Oak: Targets climb with depth, and so does this.
 
-**Ripeness 4** (): About 3 in 10 shop charms can't be sold or swapped once you buy them. They show a crossed-out coin. Every level below it counts too.
+**Ripeness 4** (): Every jar pays 1 coin less and targets are 11% higher. About 3 in 10 shop charms can't be sold or swapped once you buy them. They show a crossed-out coin. Every level below it counts too.
 - Eviction Notice: Sells a charm you are stuck with.
 - Gobbler: Some charms cannot be sold to feed it.
+- Coins you keep (works against it): Every jar pays 1 coin less.
 - The shop and rarity (works against it): About 3 in 10 charms cannot be sold once bought.
 
 **Ripeness 5** (): 2 fewer drops in every jar. Every level below it counts too.
@@ -7488,7 +7489,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it: Hedge Fund, Golden Hand, Fat Wallet, Compound Interest.
 - Works against it, The Taxman: Takes a coin every 4 drops, then every 2.
 - Works against it, The Miser: His goblins steal a coin every 6 drops, and in phase 2 only when no tool has a charge to take.
-- Works against it, Ripeness 2: Every jar pays 1 coin less.
+- Works against it, Ripeness 2: Every jar pays 2 coins less.
+- Works against it, Ripeness 4: Every jar pays 1 coin less.
 - Works against it, Hardcore Jar: You earn half, and prices are double.
 - Works against it: Big Spender.
 
@@ -7541,6 +7543,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Curses** (The run): Every boss jar brings one curse on your drops and one on your Orchard.
 - Rule: The drop curse runs from the start, and its creature sits in the top left of the jar.
 - Rule: The Orchard curse starts with phase 2, and its creature sits in the top right.
+- Rule: At Ripeness 1 and 2 only the 11 mildest turn up. From Ripeness 3 they get harder through the run: mild at depths 1 and 2, medium at 3 to 5, the hardest from 6.
+- Rule: A boss never brings the same curse as the boss before him.
 - Rule: At Ripeness 7 and 8, some curses come as a pair on your drops: Aphids and Ants, Mealybugs and Scale, Queensland Fruit Fly and Codling Moth, Spider Mites and Citrus Leafminers, Magpie's Debt and Cuckoo, Slugs and Hermit Crab.
 - Rule: Only Magpie's Debt and Goblin Toll can take your coins below 0. While they are, you cannot buy anything.
 - Rule: Many of them can feed a build: rocks from Blight and Gall Wasp, Cherries from Overgrowth, Sticky fruit from Aphids, Glass from Citrus Leafminers, ×2 merges from Worms and Frost.
@@ -7768,7 +7772,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Heavy is 8 times the weight. It lasts until the fruit merges or the jar ends.
 - Rule: Helix, the toxin and the toads leave both kinds alone.
 - Makes it, Overwatered: Every 3rd fruit is Heavy.
-- Makes it, Overwatered contract: Overwatered for one jar, for 3 coins.
+- Makes it, Overwatered contract: Overwatered for one jar, for 5 coins.
 - Makes it, Playground: Cherries and Strawberries bounce.
 - Makes it, Ballast: Not Heavy, but Apples and bigger fall faster and hit harder.
 - Makes it: Lead Weight, Sinkhole, Rubber Tree.
@@ -7977,7 +7981,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Rubble: Every 5th drop is a rock, for one jar, and you are paid a crate for it.
 - Makes it, Blight contract: Blight for one jar, for 3 coins.
 - Makes it, Gall Wasp: Every 6th drop leaves a small rock when it merges.
-- Makes it, Gall Wasp contract: Gall Wasp for one jar, for 4 coins.
+- Makes it, Gall Wasp contract: Gall Wasp for one jar, for 3 coins.
 - Makes it, The Twins: Every merge that makes a size 3 or bigger drops an Evil Cherry.
 - Makes it, The Sky Whale: Clouds count as rocks for as long as you leave them alone.
 - Makes it, The Gambler: Skulls are its most common spin, and each drops a rock.
@@ -8153,7 +8157,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, The Syrup: Every 3rd fruit is Sticky, then every 2nd.
 - Makes it, Sticky Fingers: Every 3rd fruit, for one jar, and it pays a seed level.
 - Makes it, Aphids: Every 5th fruit, a size smaller than it should be.
-- Makes it, Aphids contract: Aphids for one jar, for 5 coins.
+- Makes it, Aphids contract: Aphids for one jar, for 4 coins.
 - Makes it, Fruit Bat: 2 Sticky fruit a visit.
 - Makes it, Messy Eater: A Sticky merge makes the fruit around it Sticky.
 - Makes it: Maple Tap, Flying Fox.
