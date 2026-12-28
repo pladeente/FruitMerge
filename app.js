@@ -205,6 +205,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.261.1',d:'28 Dec 2026',t:'F on your cards',i:['Tap an item you hold: its card now shows the fusion F on its picture too.']},
  {v:'1.261',d:'28 Dec 2026',t:'What fuses?',i:['New upgrade: Cookbook (Uncommon).']},
  {v:'1.260',d:'28 Dec 2026',t:'New daily time',i:['A new daily run now starts at 1:30 pm Sydney time every day.','Fixed: bosses brought two drop curses that go together at Ripeness 6. As written, that starts at Ripeness 7.']},
  {v:'1.259',d:'28 Dec 2026',t:'The small print',i:['27 new contracts, one for each of the newer boss curses. The harder the curse, the better the pay, and some pay more the more Orchard items you hold.','A contract is only offered when it would really cost you something.','Reworked: Overwatered and Goblin Bookie.','7 icons redrawn.']},
