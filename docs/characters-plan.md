@@ -1,13 +1,13 @@
 # Characters met on the map (the user, 28 Dec 2026)
 
-The user loves the Scalper and his animation, and asked for more in his style: one seedy (a pest or invasive animal in Australia), one goofy (a koala, "a mess of a person", a drunkard at the pub, PG). Two get built first. Nothing is built yet: the ideas wait on the user's pick.
+The user loves the Scalper and his animation, and asked for more in his style: one seedy (a pest or invasive animal in Australia), one goofy (a koala, "a mess of a person", a drunkard at the pub, PG). **Picked (the user, 28 Dec): the koala first, then the rabbit. Do not start until the user says go** (another window is working: fetch and merge the newest branch first).
 
 Already taken: fox (Scalper), cane toad (Famine, a boss), Russian Blue cat (the Passerby), magpie, cockatoo, possums (pets), goblins (the Miser, curses).
 
 | Who | Kind | What they do |
 |---|---|---|
-| **The Swindler**, European rabbit (suggested) | seedy | Three cups. Hand him a charm, follow the cup by eye. Slow: it comes back Candied. Quick: Juiced. Blur: Ambrosia. Wrong cup: he hands back another charm of the same rarity. A baby rabbit more each time you meet, also under the wrong cup |
-| **The Regular**, koala (suggested) | goofy | Thinks you are his mate Davo and owes you. 3 things in his esky, seen double, names garbled, what they do nearly right. Take one free. One of the three is rubbish. An ibis steals his chips in every scene |
+| **The Swindler**, European rabbit | seedy | Three cups. Hand him a charm, follow the cup by eye. Slow: it comes back Candied. Quick: Juiced. Blur: Ambrosia. Wrong cup: he hands back another charm of the same rarity. A baby rabbit more each time you meet, also under the wrong cup |
+| **The Regular**, koala | goofy | Thinks you are his mate Davo and owes you. 3 things in his esky, seen double, names garbled, what they do nearly right. Take one free. One of the three is rubbish. An ibis steals his chips in every scene |
 | The Loan Shark, carp with a fin taped on | seedy | Lends 10 coins, wants 15 after the next boss. Needs the debt in the curses branch |
 | The Landlord, common myna | seedy | Rents one of your empty charm slots for 3 jars and pays each jar. The slot is his until then |
 | The Forger, black rat | seedy | Copies a charm you hold. The fake falls apart after 3 jars |
@@ -15,4 +15,18 @@ Already taken: fox (Scalper), cane toad (Famine, a boss), Russian Blue cat (the 
 | The Tradie, wombat | goofy | Takes an item away to fix it. Back in 2 jars with a better edition, or 3, because of smoko |
 | The Heckler, kookaburra | goofy | Dares you to do something in the next jar. Pays if you do it, laughs if you don't |
 
-**Rating** (Guidelines for the Classification of Computer Games 2023, F2023L01424): simulated gambling is R 18+ only, and means play that resembles a real age restricted betting service (casinos, slot machines, lotteries, sports betting). So no pokies, no race bets, no coins staked on the cups. Alcohol dependency counts as a theme, judged by impact. Drug use tied to a reward is not permitted at any rating, and the text does not say if alcohol counts: never buy the koala a drink for a reward, never show him drinking. He has eaten too much fallen, overripe fruit.
+**Rating** (Guidelines for the Classification of Computer Games 2023, F2023L01424): simulated gambling is R 18+ only, and means play that resembles a real age restricted betting service (casinos, slot machines, lotteries, sports betting). So no pokies, no race bets, no coins staked on the cups. Alcohol dependency counts as a theme, judged by impact. Drug use tied to a reward is not permitted at any rating, and the text does not say if alcohol counts: never buy the koala a drink for a reward, never show him drinking. He is on the gum leaves instead (the user's idea, 28 Dec).
+
+## The Regular, the user's rules (28 Dec)
+- Same style as the Scalper. He is hooked on gum leaves: they ferment in his stomach, so he is always tipsy and drowsy (a myth, but the joke stands).
+- He opens the esky and the picture zooms in, the same move as the fox's jacket, with a close-up of its own both ways.
+- The junk can be picked like anything else, and takes a charm slot.
+- Three awards: beat the game with 1, 2 and 3 pieces of junk in your charm slots.
+- With Gum Tree in the Orchard he always offers a Rare.
+
+Suggested, waiting on the user:
+- Gum Tree inside Bush Garden or Sanctuary counts too. One of the two real things is the Rare.
+- Several different pieces of junk (a thong, a pie wrapper, a stubby holder, a bent fork, one footy sock). Each does nothing, can not be fused, sells for 1 coin.
+- Meeting him: 1 stop in 12 like the Scalper, 1 in 6 once you hold junk. Over 24 stops that is 3 or more meetings in 60% of runs, against 32% at a flat 1 in 12. Never two characters at one stop.
+- Junk under the Swindler's cups works: it comes back Candied, Juiced or Ambrosia. The wrong cup gives another piece of junk.
+- Award names: One Man's Trash (1), Hard Rubbish (2), Op Shop (3), a title each, new counters from 0.
