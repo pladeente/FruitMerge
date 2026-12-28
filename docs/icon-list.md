@@ -355,7 +355,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `whistle` | Whistle | Tap a fruit (size 3 or less). Your caterpillar comes out now and eats it. |
 | `ghand` | Golden Hand | Tap a fruit. It turns gold. When it merges it scores ×3 and pays 4 coins. |
 
-## Batch 6: upgrades (47)
+## Batch 6: upgrades (48)
 
 | grid | name | rarity | what it does |
 |---|---|---|---|
@@ -405,6 +405,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `late` | Late Bloomer | Rare | From depth 5 on, every seed you buy gives 2 levels. |
 | `spare` | Spare Jar | Rare | Once per run, when your pile would end the run by going over the line, the top half of the jar is cleared instead. |
 | `well` | Wishing Well | Rare | Once per run, tap Wish in the shop: the next charm, Orchard item, tool or upgrade you take is free. |
+| `cookbk` | Cookbook | Uncommon | A grey F marks every charm, Orchard item and tool with a fusion you have not found. |
 | `rim` | Raised Rim | Uncommon | The line sits higher, by 5% of the jar. |
 
 ## Batch 7: fusions (76)

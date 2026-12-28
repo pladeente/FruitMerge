@@ -4225,6 +4225,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Thief: One more slot is room for a charm you do not mind losing.
 - Slots (makes it)
 
+**Cookbook** (Uncommon, 5 coins, buy once. shop 1 in 52 (36% of runs)): A grey F marks every charm, Orchard item and tool with a fusion you have not found.
+- Yin: The F says which items are worth holding, and Yin puts the other half in a crate.
+- Tang: The F says which items are worth holding, and Tang puts the other half in a crate.
+- Superglue: Hold marked items together, and Superglue joins a pair without waiting for a crate.
+- Loaded Dice: Another shelf to check for an F, for free.
+- Voided Voucher: An item with no F can be voided without losing a fusion you could make.
+- Fusions (uses it): A grey F marks every item with a fusion you have not found, so no F means no fusion you can make yet.
+
 **Crate Key** (Common, 4 coins, buy once. shop 1 in 18.6 (72% of runs)): The crate in the shop costs 2 coins less.
 - The shop and rarity (makes it)
 - Crates (uses it): The shop's crate costs 2 less.
@@ -4303,6 +4311,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Loaded Dice** (Common, 5 coins, buy once. shop 1 in 18.6 (72% of runs)): The first reroll in every shop is free.
 - Good Taste: A free reroll in every shop, at its better odds.
+- Cookbook: Another shelf to check for an F, for free.
 - The shop and rarity (makes it)
 
 **Magnifying Glass** (Common, 3 coins, buy once. shop 1 in 18.6 (72% of runs)): You see one more fruit after Next.
@@ -4399,6 +4408,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Combos (makes it)
 
 **Tang** (Rare, 10 coins, buy once. shop 1 in 150 (14% of runs)): 1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.
+- Cookbook: The F says which items are worth holding, and Tang puts the other half in a crate.
 - Crates (uses it): The first pick is a fusion half you are missing, 1 time in 2.
 - Fusions (makes it)
 
@@ -4455,6 +4465,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The shop and rarity (makes it)
 
 **Yin** (Rare, 10 coins, buy once. shop 1 in 150 (14% of runs)): 1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.
+- Cookbook: The F says which items are worth holding, and Yin puts the other half in a crate.
 - Crates (uses it): The first pick is a fusion half you are missing, 1 time in 2.
 - Fusions (makes it)
 
@@ -4539,6 +4550,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Superglue** (Rare, 6 coins, hold 1. shop 1 in 84 (24% of runs)): Fuse two items you hold, with no crate. Opened by Stick Together.
 - Graft Jar: Fuse the moment you hold both halves.
+- Cookbook: Hold marked items together, and Superglue joins a pair without waiting for a crate.
 - Scoring a merge again (makes it)
 - Fusions (makes it)
 
@@ -4557,6 +4569,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Voided Voucher** (Common, 2 coins, hold 2. shop 1 in 9.9 (91% of runs)): Void one item in the shop or a crate. It never turns up again this run, and a new item takes its place.
 - The Scalper: He never sells a voided item.
+- Cookbook: An item with no F can be voided without losing a fusion you could make.
 - The shop and rarity (makes it)
 - The Scalper (works against it): A voided item never turns up again, not even here.
 
@@ -7661,6 +7674,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: A Fusion II is made from two Fusion Is, and does everything both did.
 - Rule: Once fused, the parts are not offered again unless another fusion needs one.
 - Makes it: Superglue, Yin, Tang, Bigger Haul, Graft Jar.
+- Uses it, Cookbook: A grey F marks every item with a fusion you have not found, so no F means no fusion you can make yet.
 - Uses it, Grafter: +2 Mult for every fusion you hold.
 - Uses it, Rootstock: Making one gives +2 levels to a random seed.
 - Uses it, Graft Jar: Your first charm fusion takes no slot.

@@ -549,6 +549,7 @@ const UPG={
  late:{n:'Late Bloomer',c:8,max:1,r:2,d:'From depth 5 on, every seed you buy gives 2 levels.'},
  spare:{n:'Spare Jar',c:10,max:1,r:2,d:'Once per run, when your pile would end the run by going over the line, the top half of the jar is cleared instead.'},
  well:{n:'Wishing Well',c:10,max:1,r:2,d:'Once per run, tap Wish in the shop: the next charm, Orchard item, tool or upgrade you take is free.'},
+ cookbk:{n:'Cookbook',c:5,max:1,r:1,d:'A grey F marks every charm, Orchard item and tool with a fusion you have not found.'}, /* v1.261 (the user, 28 Dec): the badge and its cards are in rogue-ui.js (fuUn) */
  rim:{n:'Raised Rim',c:6,max:1,r:1,d:'The line sits higher, by 5% of the jar.'}
 };
 const UPW=[1,.4,.12,0,.04]; /* an upgrade's weight on the shop shelf by its rarity r (0 when not set): an Uncommon one is picked 0.4 times as often. 4 is Legendary (v1.236, Hardy the first), a third as often as a Rare: about 1 run in 20 without rerolls */

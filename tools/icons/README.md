@@ -1,6 +1,6 @@
 # The icon workshop
 
-Open it with **`/iconeditor`**. The page is "Overripe icon audit" (https://claude.ai/artifact/Rf6iror3dx7u5X7m7H3hLF, private to the user): all the icons (577) with name and text, Good and Fault buttons, notes, and a full pixel editor made for the user's Samsung Tab S6 Lite and pen. The same page also runs from this folder on its own (any static server, or GitHub Pages at `tools/icons/page/` once on main): then it saves on that device only, and More, Copy a backup gives the work as text. **What the user draws there wins over ours.** Rules for drawing: `docs/icon-style.md`. The list: `docs/icon-list.md`.
+Open it with **`/iconeditor`**. The page is "Overripe icon audit" (https://claude.ai/artifact/Rf6iror3dx7u5X7m7H3hLF, private to the user): all the icons (578) with name and text, Good and Fault buttons, notes, and a full pixel editor made for the user's Samsung Tab S6 Lite and pen. The same page also runs from this folder on its own (any static server, or GitHub Pages at `tools/icons/page/` once on main): then it saves on that device only, and More, Copy a backup gives the work as text. **What the user draws there wins over ours.** Rules for drawing: `docs/icon-style.md`. The list: `docs/icon-list.md`.
 
 | Here | What it is |
 |---|---|

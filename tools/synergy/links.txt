@@ -1611,3 +1611,9 @@ lateh x reaper: He marks an Overripe fruit that has grown by itself.
 hhen x reaper: He marks an Overripe fruit that has grown by itself.
 glade x spawn: A glowing fruit in the jar makes one more toad strike each drop.
 smaple x spawn: The toxin takes 2 sizes at once from a Candied fruit.
+# Cookbook (v1.261)
+cookbk yin: The F says which items are worth holding, and Yin puts the other half in a crate.
+cookbk tang: The F says which items are worth holding, and Tang puts the other half in a crate.
+cookbk glue: Hold marked items together, and Superglue joins a pair without waiting for a crate.
+cookbk dice: Another shelf to check for an F, for free.
+cookbk void: An item with no F can be voided without losing a fusion you could make.

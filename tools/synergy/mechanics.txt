@@ -747,6 +747,7 @@
 . A Fusion II is made from two Fusion Is, and does everything both did.
 . Once fused, the parts are not offered again unless another fusion needs one.
 + glue yin tang tk.boss jar.graft
+* cookbk: A grey F marks every item with a fusion you have not found, so no F means no fusion you can make yet.
 * graft: +2 Mult for every fusion you hold.
 * root: Making one gives +2 levels to a random seed.
 * jar.graft: Your first charm fusion takes no slot.
