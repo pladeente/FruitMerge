@@ -2781,11 +2781,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bleak Night: It counts sizes, not levels, so spread your seeds and he does nothing.
 - Seeds (uses it)
 
-**Powder Keg** (Fusion II, 15 coins. Made by fusing Cluster Bomb and Citrus Blast): Does everything Cluster Bomb and Citrus Blast do, but Boom fruit hit every fruit, not only Citrus. Also, every 4th drop is a Boom fruit. A Boom touching a fruit of its size grows it one size, then blasts 50% further and hits 2 more. Each fruit a Boom destroys scores 60 more points, not 20, and gives +0.2 Mult for the rest of the jar.
+**Powder Keg** (Fusion II, 15 coins. Made by fusing Cluster Bomb and Citrus Blast): Does everything Cluster Bomb and Citrus Blast do, but Boom fruit hit every fruit, not only Citrus. Also, every 4th drop is a Boom fruit. A Boom touching a fruit of its size grows it one size, then blasts 50% further and hits 2 more. Each fruit a Boom destroys scores 60 more points, not 20, and gives +0.2 Mult for the rest of the run.
 - The Lid: Each blast keeps his hand off the line for 2 drops.
 - Boom fruit (makes it)
 - Boom fruit (uses it)
 - Destroyed fruit (uses it)
+- Growing all run (uses it)
 
 **Pressure Cooker** (Cursed, 10 coins. shop 1 in 850 (2.7% of runs)): Merges in the top half of the jar get ×3 Mult. **Curse:** The line sits lower, by 14% of the jar.
 - Anchor: Hold a target in the top half, where merges are ×3.
@@ -7793,7 +7794,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: A charm that grows each jar and comes at depth 1 grows about 23 times.
 - Makes it: Spare Jar, Thick Skin, Hardy, Rootstock, Fertiliser, Hot Sauce.
 - Uses it, Big Colony: Every ring adds Mult for the rest of the run.
-- Uses it: Keepsake, Old Oak, Pip Collector, Compost, Tiki Bar, Compound Interest, Gold Standard, Truant's Note, Phoenix, Volcano, Vintage, Heirloom, White Flag, Grafter, Momentum, Snowball, Juicer, Honey Pot.
+- Uses it: Keepsake, Old Oak, Pip Collector, Compost, Tiki Bar, Compound Interest, Gold Standard, Truant's Note, Phoenix, Volcano, Powder Keg, Vintage, Heirloom, White Flag, Grafter, Momentum, Snowball, Juicer, Honey Pot.
 - Works against it: Skip Voucher.
 
 **Heavy and bouncy fruit** (Fruit you can get): Heavy fruit sink and push others aside. Bouncy ones spring 4 times.
