@@ -205,6 +205,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.267.5',d:'29 Dec 2026',t:'Six new icons',i:['Redrawn by hand: Melon Fever, Small Fry, Hoarder, Pip Collector, Weeding and Early Restock.']},
  {v:'1.267.4',d:'29 Dec 2026',t:'The gold line',i:['Balcony and Hedgehog speak of a gold line near the top of the jar, but it was only drawn with High Wire, Climbing Ivy or Medusa. Now they show it too.']},
  {v:'1.267.3',d:'29 Dec 2026',t:'The full jar',i:['A new loading screen: fruit and items pour into the jar, with a few faces from the map along the bottom. It has its own picture upright and sideways.']},
  {v:'1.267.2',d:'28 Dec 2026',t:'Crabs and wool',i:['Hermit Crab: he only moves into fruit of size 3 to 6, stays put when the pile is close to the rim, and backs off if his walk pushes a fruit over it. He can no longer end your run that way.','Mealybugs: the whole fruit stays woolly until its time is up. It now sticks to what it lands on, the floor too, and fruit that land on it turn woolly with it.']},

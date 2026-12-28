@@ -31,6 +31,15 @@ Set `ICON_OUT` to a folder in the scratchpad: sheets and json go there, never in
 
 Every line the map's characters say, where the user edits, adds and removes them (28 Dec). `page/talk.js`, `talk.css`, `talk.json` and a face for each (`talk-<who>.png`). The game's side is `lines.js`. `node tools/talk/talk.js make` writes `talk.json` from it, `pull <file> [--write]` brings the user's edits in (collection `talk`, one document a part). A new character: its parts and when each is said go in `W` at the top of `talk.js`. Test: `NODE_PATH=$(npm root -g) node tools/talk/test.js`
 
+## The Fusions tab
+
+Where the user suggests fusions (28 Dec): how many charms, Orchard items and tools go in (4 of each at most), each picked from a list by rarity and category or by search, then who writes the ability and who draws the icon, them or Claude. `page/fuse.js`, `fuse.css`, `fuse.json`.
+
+- **Read them:** `db_list` of `fuse` (`limit: 500`, `as_file: true`), then `node tools/icons/fuse.js read <file> --save`: each idea in words with the text of its items, kept in `saved/fusions.json`. An icon they drew is in `edits` under the idea's id (`fz_...`): `pull.js` names it as not in the game yet, `save.js` keeps it
+- **Building one** goes as every new item does (`CLAUDE.md`): list first, build on the user's go. Its drawing goes into `icons24.js` under the new item's id. Once it is in the game, set `x: 1` and a new `t` on its document: it leaves the list
+- **`node tools/icons/fuse.js make`** writes `fuse.json` from the game: run it after an item or fusion is added or reworded and publish `fuse.json`. A new item needs a place in `GR` at the top of `fuse.js`, it stops and names it if not
+- Test, half a minute: `NODE_PATH=$(npm root -g) node tools/icons/fuse-test.js [folder for pictures]`
+
 ## Draw and send icons
 
 1. `node tools/icons/list.js $ICON_OUT/list.json`, then `python3 tools/icons/draw/old.py 7` for a sheet of a batch's old icons.
@@ -50,4 +59,4 @@ A change to the page: edit the files in `page/`, run `test.js`, look at its pict
 
 ## If the page is lost
 
-Publish every file in `page/` as a new artifact (icon `Checklist`), with the page's database as `describe_capabilities` says (collections `edits`, `marks`, `vers` and `meta`, the owner writes). Then write each entry of `saved/edits.json` and `saved/marks.json` back as a document with the same id. Change the link here, in `.claude/commands/iconeditor.md` and in `CLAUDE.md`.
+Publish every file in `page/` as a new artifact (icon `Checklist`), with the page's database as `describe_capabilities` says (collections `edits`, `marks`, `vers`, `meta`, `talk` and `fuse`, the owner writes). Then write each entry of `saved/edits.json`, `saved/marks.json` and `saved/fusions.json` (collection `fuse`) back as a document with the same id. Change the link here, in `.claude/commands/iconeditor.md` and in `CLAUDE.md`.

@@ -8,7 +8,7 @@ const LS='overripe-icon-audit-2';try{M=JSON.parse(localStorage.getItem(LS))||{};
 const RL=s=>s.length>576?s.replace(/(.)\1{4,998}/g,(m,c)=>'~'+c+String(m.length).padStart(3,0)):s,UL=s=>typeof s==='string'?s.replace(/~(.)(\d{3})/g,(m,c,n)=>c.repeat(+n)):s;
 const RGB={},rgb3=h=>RGB[h]||(RGB[h]=[1,3,5].map(k=>parseInt(h.slice(k,k+2),16))),paint=(c,s,n,p)=>{c.width=n;c.height=s.length/n;const x=c.getContext('2d'),im=x.createImageData(c.width,c.height),d=im.data;for(let i=0;i<s.length;i++){const h=p[s[i]];if(!h)continue;const q=rgb3(h),k=i*4;d[k]=q[0];d[k+1]=q[1];d[k+2]=q[2];d[k+3]=255;}x.putImageData(im,0,0);return c;};
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e;};
-let WM=0;const NO={v:'',cells:[],note:''},RV={},mk=id=>M[id]&&(M[id].a||1)>=AUD&&(M[id].rv||1)>=(RV[id]||1)?M[id]:NO,art=r=>D[r.id]&&(D[r.id].rv||0)>=(RV[r.id]||1)&&D[r.id].g||r.g,own=r=>art(r)!==r.g||!!r.z,rev=r=>{if(r.sz)return false;const v=mk(r.id).v;return v==='ok'||v!=='fault'&&art(r)!==r.g;},label=r=>`${SN[r.s]} ${r.n}${r.r?', '+r.r:''}`,wrong=k=>[(k.cells||[]).join(' '),k.note].filter(Boolean).join(': ');
+let WM=0;const NO={v:'',cells:[],note:''},RV={},mk=id=>M[id]&&(M[id].a||1)>=AUD&&(M[id].rv||1)>=(RV[id]||1)?M[id]:NO,art=r=>D[r.id]&&(D[r.id].rv||0)>=(RV[r.id]||1)&&D[r.id].g||r.g,own=r=>art(r)!==r.g||!!r.z,rev=r=>{if(r.sz)return false;const v=mk(r.id).v;return v==='ok'||v!=='fault'&&art(r)!==r.g;},label=r=>r.fz?'The icon of your fusion idea':`${SN[r.s]} ${r.n}${r.r?', '+r.r:''}`,wrong=k=>[(k.cells||[]).join(' '),k.note].filter(Boolean).join(': ');
 const vis=()=>{const s=$('set').value,w=$('show').value,q=$('q').value.trim().toLowerCase();return I.filter(r=>(q||!s||(s==='rev'?rev(r):r.s===s&&(w||!rev(r))))&&(!w||(w==='new'?!r.sz&&!mk(r.id).v:w==='w'?r.w&&!mk(r.id).v:w==='mine'?own(r):mk(r.id).v===w))&&(!q||r.name.toLowerCase().includes(q))).sort((a,b)=>w==='w'?b.w-a.w:0);};
 const count=()=>{const J=I.filter(r=>!r.sz),a=I.filter(r=>mk(r.id).v==='ok').length,b=I.filter(r=>mk(r.id).v==='fault').length;$('cnt').textContent=`${a+b} of ${J.length} checked, ${b} with a fault. Tap an icon to see it large.`;$('b1').style.width=a/J.length*100+'%';$('b2').style.width=b/J.length*100+'%';const n=I.filter(rev).length;$('rv').textContent='Reviewed, '+n;for(const o of $('set').options)if(o.value)o.textContent=o.value==='rev'?'Reviewed, '+n:`${SP[o.value]}, ${I.filter(r=>r.s===o.value&&!rev(r)).length}`;};
 const dress=r=>{const k=mk(r.id);r.el.className=rev(r)?'rev '+k.v:k.v||'';r.nw.textContent=own(r)?'Your drawing':k.v?'':r.w?`New drawing, batch ${r.w}${r.w===WM?', the newest':''}`:r.rv?'Drawn again, please check':'';r.nt.textContent=k.v==='fault'?wrong(k)||'Tap the icon to say what is wrong.':'';};
@@ -39,7 +39,7 @@ const tell=t=>{$('os').textContent=t;},clip=async(t,ok)=>{try{await navigator.cl
 $('more').onclick=()=>{tell('');$('sure').hidden=true;$('o').showModal();};$('ox').onclick=()=>$('o').close();
 $('copy').onclick=()=>{const f=I.filter(r=>mk(r.id).v==='fault');clip(f.map(r=>`${r.name} (${SN[r.s]} ${r.n})${wrong(mk(r.id))?': '+wrong(mk(r.id)):''}`).join('\n')||'No faults marked.',`Copied ${f.length}.`);};
 /* the same shape db_list gives, so tools/icons/save.js can read it */
-$('bak').onclick=()=>{const a=o=>Object.keys(o).map(id=>({id,data:o[id]}));clip(JSON.stringify({audit:AUD,edits:a(D),marks:a(M)}),'Copied. Paste it somewhere safe.');};
+$('bak').onclick=()=>{const a=o=>Object.keys(o).map(id=>({id,data:o[id]}));clip(JSON.stringify({audit:AUD,edits:a(D),marks:a(M),fuse:a(FE)}),'Copied. Paste it somewhere safe.');};
 $('again').onclick=()=>{$('sure').hidden=false;$('yes').focus();};$('no').onclick=()=>{$('sure').hidden=true;};
 $('yes').onclick=async()=>{const n=AUD+1;if(db)try{await db.doc('meta/audit').set({n,t:Date.now()});}catch(e){tell('It could not be saved, so nothing was cleared. Try again.');return;}
  AUD=n;try{localStorage.setItem(LS+'-n',n);}catch(e){}for(const r of I)dress(r);count();first();list();$('sure').hidden=true;tell('All clear. Every icon is unchecked again.');};
@@ -50,15 +50,15 @@ const boot=async h=>{
  WM=Math.max(0,...I.map(r=>r.w||0));for(const r of I)RV[r.id]=r.rv||1;for(const r of I)if(r.z&&(r.z===r.g||!okG(r.z,SQN(r.id))))delete r.z;for(const id in D)if(!okG(D[id].g,SQN(id)))delete D[id];
  for(const k of ['rev',...kinds()]){const o=el('option');o.value=k;$('set').append(o);}
  first();let moved=0;$('set').addEventListener('change',()=>{moved=1;});edReady();
- for(const r of I)card(r);if(h&&h.set!=null){$('set').value=h.set;$('show').value=h.show;}count();list();
- if(h&&h.id){const r=I.find(r=>r.id===h.id);if(r){if(h.ed)edOpen(r);else{shOpen(r);$('note').value=h.note;flush();}}}
+ for(const r of I)card(r);fGo();if(h&&h.set!=null){$('set').value=h.set;$('show').value=h.show;}count();list();
+ if(h&&h.id){const r=I.find(r=>r.id===h.id)||FE[h.id]&&fRec(h.id);if(r){if(h.ed)edOpen(r);else{shOpen(r);$('note').value=h.note;flush();}}}
  const u=window.claude?.use?await window.claude.use('db').catch(()=>null):null;if(!u){if(E)est('Kept on this device.');return;}
- tReady.then(()=>tDb(u));
+ tReady.then(()=>tDb(u));fDb(u);
  try{const [s,e,m]=await Promise.all([u.collection('marks').limit(1000).get(),u.collection('edits').limit(1000).get(),u.doc('meta/audit').get()]),had=new Set(),hd={};
   if(m.exists)AUD=Math.max(AUD,+m.data().n||1);
   for(const d of s.docs){const v=d.data();if((+v.a||1)<AUD)continue;had.add(d.id);M[d.id]={v:v.v||'',cells:Array.isArray(v.cells)?[...v.cells].map(String).filter(q=>/^[A-X]([1-9]|1\d|2[0-4])$/.test(q)):[],note:String(v.note||''),rv:+v.rv||1,a:+v.a||1};}
   for(const d of e.docs){const v=d.data();if(!v.rv)continue;hd[d.id]=+v.t||0;if(okG(UL(v.g),SQN(d.id))&&!(D[d.id]&&D[d.id].t>(+v.t||0)))D[d.id]={g:UL(v.g),t:+v.t||0,rv:+v.rv,l:okL(v.l,SQN(d.id))};}
   db=u;for(const id in D)if(D[id].t>(hd[id]||0)&&RV[id])pushD(id);for(const id in M)if(!had.has(id)&&RV[id]&&mk(id)!==NO&&(M[id].v||M[id].note))push(id);
-  for(const r of I)card(r);count();if(!moved&&!cur&&!E&&!(h&&h.set!=null))first();
+  for(const r of I)card(r);fBack();count();if(!moved&&!cur&&!E&&!(h&&h.set!=null))first();
   if(E){if(!E.un.length&&art(E.r)!==flat().join(''))edLoad(E.r);else est('Every line saves by itself.');edMarks();}if(cur){bt();cmp();grid();if(document.activeElement!==$('note'))$('note').value=mk(cur.id).note;}else list();
  }catch(e){if(E)est('Kept on this device only: the saved work did not load.');}};
