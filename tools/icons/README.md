@@ -1,11 +1,12 @@
 # The icon workshop
 
-Open it with **`/iconeditor`**. The page is "Overripe icon audit" (https://claude.ai/artifact/Rf6iror3dx7u5X7m7H3hLF, private to the user): all the icons (577) with name and text, Good and Fault buttons, notes, and a full pixel editor made for the user's Samsung Tab S6 Lite and pen. The same page also runs from this folder on its own (any static server, or GitHub Pages at `tools/icons/page/` once on main): then it saves on that device only, and More, Copy a backup gives the work as text. **What the user draws there wins over ours.** Rules for drawing: `docs/icon-style.md`. The list: `docs/icon-list.md`.
+Open it with **`/iconeditor`**. The page is "Overripe icon audit" (https://claude.ai/artifact/Rf6iror3dx7u5X7m7H3hLF, private to the user): all the icons (578) with name and text, Good and Fault buttons, notes, and a full pixel editor made for the user's Samsung Tab S6 Lite and pen. The same page also runs from this folder on its own (any static server, or GitHub Pages at `tools/icons/page/` once on main): then it saves on that device only, and More, Copy a backup gives the work as text. **What the user draws there wins over ours.** Rules for drawing: `docs/icon-style.md`. The list: `docs/icon-list.md`.
 
 | Here | What it is |
 |---|---|
 | `page/` | The page itself: `index.html`, `page.css`, `check.js` (the checker), `edit.css`, `edit.js` (the editor), `icons.json` (every icon on it), `pal.json` (the palettes and the number of the check, `audit`) |
 | `saved/` | A copy of the user's own drawings (`edits.json`) and marks (`marks.json`), from the page's database, for the check going on. `passed.json`: every icon passed so far. `check-1/`: all marks and drawings of the first check (26 Dec) |
+| `screens.js` | The bigger canvases (Screens on the page, so far the contract, 214x262): makes `page/screens.json` and the words laid over it (`page/words-*.png`) out of the running game |
 | `save.js` | Page database (or the page's own backup) to `saved/` |
 | `pull.js` | The user's drawings into `icons24.js` |
 | `add.py` | Drawn icons onto the page |
@@ -23,6 +24,8 @@ Set `ICON_OUT` to a folder in the scratchpad: sheets and json go there, never in
 - `meta/audit` `{n}`: the current check, when the user started one with More, Start a new check. `vers/<id>`: up to 12 older versions the page keeps for the user.
 - `db_list` for each with `limit: 1000`, `as_file: true`, then `node tools/icons/save.js <edits file> <marks file>` (`-` skips one).
 - **Drawings into the game:** `node tools/icons/pull.js <edits file>` to look, again with `--write`. It names any gap in an outline: ask before closing one.
+
+- **A screen** (`edits/contract`, the user, 28 Dec: they design the contract's new look): `g` is packed, `~`, a letter and three digits is that many of it (`UL` in `page/check.js` opens it), 214 wide, letters of `PXP24` or of `pal` in `page/screens.json`. No marks. `pull.js` skips it: it goes in the game by hand, in `wuCt` (`wide-ui.js`, one square is one unit) and `.wp` (`style.css`, upright). The words, icon, pay, line and buttons stay the game's own, on top
 
 ## Draw and send icons
 

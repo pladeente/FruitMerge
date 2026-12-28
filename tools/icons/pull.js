@@ -4,7 +4,8 @@ const t=fs.readFileSync(process.argv[2],'utf8'),D=[];const add=o=>{if(!o||typeof
 try{add(JSON.parse(t));}catch(e){for(const l of t.split('\n'))try{add(JSON.parse(l));}catch(_){}}
 let s=fs.readFileSync(F,'utf8');const c={};vm.runInNewContext(s+';this.P=PXP24;this.D=PXD24',c);let n=0;
 const IC=path.join(__dirname,'page/icons.json'),L=JSON.parse(fs.readFileSync(IC,'utf8')),by=Object.fromEntries(L.map(r=>[r.id,r]));
-for(const {id,data:{g,rv}} of D){if(!g||!rv||by[id]&&rv<(by[id].rv||1))continue;if(!/^[a-z0-9_]+$/.test(id)||g.length!==576||[...g].some(q=>q!=='.'&&!c.P[q])){console.log('BAD',id);continue;}
+const SC=JSON.parse(fs.readFileSync(path.join(__dirname,'page/screens.json'),'utf8')).list.map(r=>r.id);
+for(const {id,data:{g,rv}} of D){if(SC.includes(id)){console.log('a screen, goes in by hand:',id);continue;}if(!g||!rv||by[id]&&rv<(by[id].rv||1))continue;if(!/^[a-z0-9_]+$/.test(id)||g.length!==576||[...g].some(q=>q!=='.'&&!c.P[q])){console.log('BAD',id);continue;}
  const R=g.match(/.{24}/g),gap=[];R.forEach((r,y)=>[...r].forEach((q,x)=>{if(q!=='.'&&q!=='k'&&[[1,0],[-1,0],[0,1],[0,-1]].some(([a,b])=>((R[y+b]||'')[x+a]||'.')==='.'))gap.push('ABCDEFGHIJKLMNOPQRSTUVWX'[x]+(y+1));}));
  if(!c.D[id]){console.log('not in the game yet:',id);continue;}if(c.D[id].trim()===R.join('\n'))continue;
  const i=s.indexOf('\n'+id+':`')+id.length+3,j=s.indexOf('`',i);s=s.slice(0,i)+'\n'+R.join('\n')+s.slice(j);if(by[id]&&by[id].g!==g){by[id].z=by[id].z||by[id].g;by[id].b=by[id].g;by[id].g=g;}n++;console.log('changed',id,gap.length?'gaps in the outline: '+gap.join(' '):'');}

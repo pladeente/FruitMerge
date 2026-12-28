@@ -845,6 +845,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Clean Plate: Finds the merges you missed, which keeps the jar under 6 fruit.
 - Hoarder: Lets a full jar pack tighter and stay under the line.
 - Low Tide: Settles fruit down into the bottom third.
+- Slugs and Snails: Jiggles a slimy fruit round to its clean side.
+- Earwigs: Nudges a match into the spiky fruit, which is the only way to merge it.
 - Combos (makes it)
 - Using tools (makes it)
 
@@ -864,6 +866,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Rot: Gets fruit off the floor before they go mouldy.
 - Against The Syrup: A stuck fruit does not move.
 - The Weaver: Snaps her strands.
+- Slugs and Snails: Throws the fruit about, so slimy sides turn away.
+- Slugs and Snails contract: Slimy sides turn away when the pile is thrown.
 - Sticky fruit (works against it): Stuck fruit do not move.
 - Combos (makes it)
 - Using tools (makes it)
@@ -975,6 +979,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Recycler: Use it 4 times and the 4th is free.
 - Against The Fog: You swap for a fruit you cannot see.
 - Against Bramble: You swap for a fruit you cannot see.
+- Goblin Swap: You can send his fruit back to Next.
+- Goblin Bookie: Pick the better of two fruit for his bet.
+- Goblin Swap contract: You can send his fruit back to Next.
 - Picking your moment (makes it)
 - Using tools (makes it)
 - Tools held ready (makes it)
@@ -1020,6 +1027,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Weaver: A swirl snaps every strand.
 - Against The Syrup: A stuck fruit does not move.
 - Against The Masks: A tool only reaches the jar on screen.
+- Against Hermit Crab: Its fruit does not merge with one that has already landed.
 - Sticky fruit (works against it): Stuck fruit do not move.
 - Combos (makes it)
 
@@ -1081,6 +1089,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Glutton: 15 points for every fruit he eats.
 - The Sky Whale: A Cloud that bursts counts as destroyed: 15 points.
 - Slime Mould: These points are not a merge's, so the slime does not halve them.
+- Ants: 15 points for each fruit they carry off.
+- Spider Mites: A Brittle fruit that crumbles is worth 15 points.
+- Earwigs: 15 points for each fruit the spikes pop.
+- Locusts: 15 points for each fruit they eat.
+- Spider Mites contract: You are paid coins to be sent fruit that crumble.
+- Locusts contract: You are paid coins to have fruit eaten.
 - Quarry Jar: 15 points more for every rock you break.
 - Thorny fruit (uses it): 15 points for each fruit popped.
 - Boom fruit (uses it)
@@ -1156,6 +1170,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Overtime: More drops to have left over, and more coins for them.
 - Photo Finish: You still get your last 5 at ×2.5, after 3 more drops to set them up.
 - The Hourglass: 3 of the 6 drops he takes come back.
+- Magpie's Debt: 3 more drops, so it is easier to finish with 6 left.
+- Magpie's Debt contract: 3 more drops, so it is easier to keep the loan.
 - Ripeness 5: Gives back the 2 drops and one more.
 - Lots of merges (makes it)
 - Leaving fruit alone (makes it)
@@ -1218,7 +1234,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Worms: Mouldy fruit from the curse can merge with each other at ×2.
 - The Rot: Fruit he spoils can still merge, at ×2.
 - Sour Graft: Beehive, Golden Hour and Prospector send mouldy fruit instead.
+- Queensland Fruit Fly: Let two stung fruit go mouldy and they merge at ×2.
 - Worms contract: You are paid coins to be sent mouldy fruit.
+- Queensland Fruit Fly contract: You are paid coins to be sent fruit that go mouldy.
 - Mould (uses it): Two mouldy fruit merge, at ×2.
 - Curses (uses it): Worms sends you mouldy pairs.
 
@@ -1240,6 +1258,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Holly Bush: Each pop makes your next 3 merges ×2.
 - The Glutton: Each meal of his lights your next 3 merges.
 - The Sky Whale: A burst Cloud lights your next 3 merges.
+- Spider Mites: A crumble lights the next 3 merges.
+- Earwigs: A pop lights the next 3 merges.
+- Locusts: Their meal lights the next 3 merges.
+- Spider Mites contract: You are paid coins to be sent fruit that crumble.
+- Earwigs contract: You are paid a seed level, and every pop lights 3 merges.
 - Quarry Jar: Every rock you break lights your next 3 merges.
 - Thorny fruit (uses it): Each pop lights the next 3 merges.
 - Boom fruit (uses it): Each blast lights the next 3 merges.
@@ -1295,6 +1318,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Storm: Water counts as touching something, so nothing lands clean.
 - Against The Kraken: The fruit is often a different size when it lands.
 - Against Frost: A fruit that freezes as it lands cannot merge on impact.
+- Against Mealybugs: A woolly fruit cannot merge as it lands.
+- Against Scale: A shelled fruit cannot merge as it lands.
+- Against Earwigs: A match dropped straight on a spiky fruit is popped, not merged.
+- Against Cuckoo: An egg cannot merge until it has landed and hatched.
+- Hermit Crab: Only a falling match merges with its fruit, and that is ×2.
+- Against Cuckoo contract: An egg cannot merge until it has landed and hatched.
+- Hermit Crab contract: Its fruit only merges with a falling match, and that is ×2.
 - Moon Jar: Slow falls are easier to aim.
 - Freezing (works against it): A fruit that freezes as it lands cannot merge on impact.
 - Picking your moment (uses it)
@@ -1437,6 +1467,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Slime Mould: He sits on your biggest cluster, so do not build one.
 - Against The Melon Queen: Her Watermelon takes one of your 6 places.
 - Against Blight: The rocks fill your 6 places.
+- Ants: They keep the jar emptier for you.
+- Locusts: They clear 3 small fruit out of the jar.
 - Rocks (works against it): Each rock takes one of your 6 places.
 - Chameleons (works against it): A low pile keeps it green.
 - Seedpods (works against it): Every merge leaves one more fruit behind.
@@ -1479,11 +1511,17 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Harvest: Each fruit it takes is +0.05 Mult for the run.
 - The Glutton: Every fruit he eats is Mult for the rest of the run.
 - The Sky Whale: A Cloud that bursts counts as destroyed.
+- Ants: Each fruit they carry off is destroyed, so the Mult grows.
+- Spider Mites: A Brittle fruit that crumbles still grows the Mult.
+- Earwigs: Each fruit the spikes pop is destroyed, so the Mult grows.
+- Locusts: Each fruit they eat is destroyed, so the Mult grows.
+- Ants contract: You are paid coins to have fruit destroyed.
 - Quarry Jar: Every rock you break is Mult for the run.
 - The Vise: A rock he crushes counts as destroyed.
 - Boom fruit (uses it): Each fruit it destroys is +0.05 Mult.
 - Destroyed fruit (uses it)
 - Growing all run (uses it)
+- Curses (uses it): Ants, Spider Mites, Earwigs and Locusts destroy fruit.
 
 **Compost Bin** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): In the shop, seeds cost 1 coin less for every fruit destroyed (removed without merging) in the jar you just played, up to 3 less.
 - Sieve: Clearing 3 makes your next seeds 3 coins cheaper.
@@ -1504,6 +1542,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Savings Account: More interest, more Mult.
 - Tip Jar: Coins held earn the interest that it grows on.
 - The Taxman: It counts interest you have earned, not coins you hold.
+- Against Goblin Toll: What you pay him earns no interest.
 - Coins you keep (uses it)
 - The shop and rarity (works against it)
 - Growing all run (uses it)
@@ -1657,6 +1696,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Blender: One use is often 3 merges in a row, a full combo without a drop.
 - Stopwatch: More combos of 3 in 6 seconds.
 - Domino: The 3rd merge gives Mult, the 4th a drop.
+- Underwatered: The 3rd merge wakes your Orchard and pays Drumroll too.
 - Combos (uses it)
 
 **Dynamo** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): Every drop gives each tool 1 charge. Opened by Busy Hands.
@@ -1790,7 +1830,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Blackout: Comes a drop sooner here.
 - The Syrup: His Sticky merges get ×2.
 - Moon Jar: Slow falls make it easier to place a Sticky fruit.
+- Aphids: Every 5th fruit is Sticky and merges at ×2.
 - Sticky Fingers: Every 3rd fruit merges at ×2.
+- Aphids contract: You are paid coins to be sent Sticky fruit.
 - The Hourglass: Each Sticky merge makes your next drop free.
 - Sticky fruit (makes it)
 - Sticky fruit (uses it): Sticky merges get ×2.
@@ -1802,6 +1844,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Cold Snap: Frozen fruit can still merge, at ×2.
 - Worms: The curse's mouldy fruit merge with any fruit of their size, at ×2.
 - Frost: Frozen fruit can still merge, at ×2.
+- Queensland Fruit Fly: A stung fruit gone mouldy merges with any fruit of its size, at ×2.
 - Frost contract: Frozen fruit merge at ×2.
 - Mould (uses it): Mouldy fruit merge with any fruit of their size, at ×2.
 - Freezing (uses it): Frozen fruit can merge, at ×2.
@@ -1854,9 +1897,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Lid: Rocks cannot go over his lower line.
 - The Sky Whale: Leave Clouds alone: each is +0.5 Mult and never over the line.
 - Sour Graft: Most Orchard items send rocks, each +0.5 Mult.
+- Gall Wasp: Every lump that merges leaves a rock, and each is +0.5 Mult.
+- Crown Rot: Most items send rocks when they work backwards, each +0.5 Mult.
 - Thin Ice: Rocks never count as over the line, so a thinner margin matters less.
 - Rubble: You are paid a crate to be sent rocks.
 - Blight contract: You are paid coins to be sent rocks.
+- Gall Wasp contract: You are paid coins to be sent rocks.
 - Quarry Jar: The rocks are Mult until a merge breaks them.
 - Rocks (uses it)
 - Chameleons (uses it): Rocks count towards the height that turns it red.
@@ -1875,6 +1921,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Melon Queen: 3 merges turn her big rock into a big gold fruit.
 - Blight: The curse's rocks crack into gold fruit after 3 merges.
 - Sour Graft: The rocks it sends crack into gold.
+- Gall Wasp: The rocks from its lumps crack into gold fruit.
 - Rubble: The rocks turn into gold.
 - Rocks (uses it)
 - Gold fruit (makes it)
@@ -2049,8 +2096,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Gambler: Every Skull is another ×1.2.
 - The Sky Whale: Leave Clouds alone: each is ×1.2.
 - Sour Graft: Most Orchard items send rocks, each ×1.2.
+- Gall Wasp: Every lump that merges leaves a rock, and each is ×1.2.
 - Rubble: You are paid a crate to be sent rocks.
 - Blight contract: You are paid coins to be sent rocks.
+- Gall Wasp contract: You are paid coins to be sent rocks.
 - Against Quarry Jar: Merges break the rocks it counts.
 - Cursed Crate: One of the Cursed charms it can hold.
 - Rocks (makes it)
@@ -2141,6 +2190,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Slime Mould: A big cluster is exactly where he sits.
 - The Melon Queen: Her Watermelon and rock both count as fruit in the jar.
 - Blight: The rocks count as fruit in the jar.
+- Against Ants: One fruit less in the jar, every 6 drops.
+- Mealybugs: A woolly fruit waits in the jar, and each one is Mult.
+- Scale: A shelled fruit waits in the jar, and each one is Mult.
 - Rocks (uses it): Rocks count as fruit in the jar, +0.15 Mult each.
 - A tidy jar (works against it)
 - Leaving fruit alone (uses it)
@@ -2275,6 +2327,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Glasshouse Graft: Every Glass becomes one gold fruit.
 - Hallmark: Gold fruit for Hallmark, one from every Glass.
 - Sugar Glass Pear: Every Glass becomes one gold fruit.
+- Citrus Leafminers: Sugar Glass is Glass: the pieces turn gold and join back up.
+- Citrus Leafminers contract: You are paid coins to be sent Glass.
 - Against The Hourglass: Glass breaks under anything that lands on it, and each break takes 3% of the target off your score.
 - Gold fruit (makes it)
 - Glass (uses it): The halves turn gold and join back up, which counts as a merge.
@@ -2350,6 +2404,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Will-o'-Wisp: Ghosts sink to the bottom third before they merge.
 - Against The Storm: Fruit float out of the bottom third.
 - Against Spawn: The bottom third is where his toxin is.
+- Against Overwatered: Merges in the water at the bottom score half.
+- Against Overwatered contract: Merges in the water at the bottom score half.
 - Ghosts (uses it): They sink to the bottom third, where merges are ×2.
 - Heavy and bouncy fruit (uses it): It sinks into the bottom third.
 - A tidy jar (uses it)
@@ -2430,6 +2486,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Crescendo: 2.5 seconds between merges, and all but the first are doubled.
 - Chain Reaction: Long combos climb to +4 Mult.
 - Knockout: Long combos are Knockouts from the 3rd merge.
+- Fruit Bat Colony: 2.5 seconds between merges makes the combo of 4 easier.
+- Underwatered: 2.5 seconds between merges makes the combo of 3 easier.
+- Fruit Bat Colony contract: The combo of 4 is easier, and then the jar is a normal one.
+- Underwatered contract: The combo of 3 that wakes your Orchard is easier.
 - Combos (makes it)
 
 **Mimic** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): When a Chameleon lands, it copies the biggest fruit it touches, whatever the size, and merges with it. Only turns up with Chameleon Plum or Kaleidoscope Rose or Mutagen. Opened by Shapeshifter.
@@ -2509,6 +2569,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Potting Shed: One more Orchard slot is +0.5 Mult.
 - Stowaway: Its extra Orchard slot is +0.5 Mult.
 - Against Uproot: Fewer Orchard items working.
+- Against Root Rot: Every item that rots is 0.5 Mult less.
+- Against Underwatered: No Mult for items that are asleep.
+- Against Goblin Toll: No Mult for an item until you have paid for it.
+- Against Pruning Goblin: Only the half that works counts.
+- Against Root Rot contract: Every item that rots is 0.5 Mult less.
+- Against Pruning Goblin contract: Only the half that works counts.
 - Greenhouse Jar: 4 Orchard slots for +0.5 Mult each.
 - The shop and rarity (uses it)
 
@@ -2577,6 +2643,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Quarry: His rocks add 15 points to every merge they touch.
 - The Twins: Each Evil Cherry touching a merge adds 15 points.
 - Blight: Each rock it sends adds 15 points to merges that touch it.
+- Gall Wasp: Each rock from a lump adds 15 points to merges that touch it.
 - Rocks (uses it)
 
 **Peregrine Falcon** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): A pet. Every 5 drops it gets a dive, up to 3. When a fruit you drop would land on its twin, the falcon carries it straight down and the merge gets ×3 Mult.
@@ -2652,6 +2719,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Big Basket: You still get your last 5 at ×2.5, after 3 more drops to set them up.
 - Passerby: 6 sure merges for the end of the jar.
 - The Reaper: Your last 5 drops are nearly half the jar.
+- Against Magpie's Debt: Its bonus is on your last 5 drops, and using them costs you 10 coins.
 - Short Day: Your last 5 drops are a bigger share of the jar.
 - Drops (uses it)
 
@@ -2663,6 +2731,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Piggy Bank** (Common, 4 coins, stacks to 3. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +3 coins every time you clear a jar.
 - Fat Wallet: Coins every jar, and each is Mult.
+- Goblin Toll: 3 more coins a jar to pay him with.
+- Goblin Toll contract: Its coins help pay him.
 - Ripeness 2: Makes up for the coin each jar loses.
 - Coins you keep (makes it)
 - Skipping jars (works against it)
@@ -2683,6 +2753,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Wilt: Small merges are safe from him.
 - Spawn: Shrunk fruit find new small pairs.
 - Overgrowth: More Cherries, more small merges, and the Mult stays.
+- Citrus Leafminers: More small pieces, more small merges, and the Mult stays.
 - Overgrowth contract: You are paid coins for more small merges.
 - Glass (uses it): Two smaller halves mean more small merges.
 - Lots of merges (uses it)
@@ -2801,6 +2872,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Cracked Mirror: The points fruit have saved up score twice.
 - Big Basket: A longer jar, so fruit gain more points.
 - Against The Clock: Fruit get fewer seconds, though it counts drops, so only planning suffers.
+- Against Spider Mites: A Brittle fruit is gone before its points build up.
+- Mealybugs: A woolly fruit gains points for every drop it waits.
+- Scale: A shelled fruit gains points for every drop it waits.
+- Mealybugs contract: The wool keeps a fruit in the jar while its points grow.
+- Scale contract: The shell keeps a fruit in the jar while its points grow.
 - Blender Jar: Points count as much as Mult here.
 - A tidy jar (works against it)
 - Leaving fruit alone (makes it)
@@ -2927,6 +3003,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bite Size: Every drop is small, and small merges are ×2.
 - The Wilt: He shrinks your biggest fruit, so play for the small ones.
 - Overgrowth: More small merges at ×2.
+- Citrus Leafminers: The pieces are small, and small merges are ×2.
+- Citrus Leafminers contract: You are paid coins for more small merges.
 - Hourglass Jar: The neck stops big fruit, so stay small.
 - Glass (uses it): The halves are smaller, and small merges are ×2.
 - Small fruit (uses it)
@@ -2977,6 +3055,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Sprout** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): The first time you make each fruit size in a jar, that merge gets its seed bonus twice.
 - Blender: Reach sizes you have not made yet this jar.
 - Against Bleak Night: It doubles the seed bonus, which is down to your lowest level.
+- Mineral Imbalance: The first time you make the bigger size, its new level counts twice.
+- Mineral Imbalance contract: The bigger size's new level counts twice the first time.
 - Seeds (uses it)
 
 **Stage Fright** (Rare, 9 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): ×2 Mult while every tool you hold is fully charged. Opened by Jailbreak.
@@ -2998,6 +3078,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Stonehenge** (Fusion II, 15 coins. Made by fusing Zen Garden and Crystal Cave): Does everything Zen Garden and Crystal Cave do. Also, two rocks of the same size merge into a gold fruit one size up, and every rock in the jar gives +0.4 Mult.
 - The Quarry: His rocks merge into gold.
 - Blight: The curse's rocks merge into gold fruit.
+- Gall Wasp: The rocks from its lumps merge into gold fruit.
 - Rocks (uses it): Two rocks of a size merge into gold, and each rock is +0.4 Mult.
 - Gold fruit (makes it)
 
@@ -3059,7 +3140,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Flying Fox: The fox's Sticky merges are ×2 and 20 points more.
 - The Syrup: His Sticky fruit score 20 points more.
 - Sour Graft: Rubber Tree backwards sends Sticky fruit.
+- Aphids: Every 5th fruit is Sticky, for 20 more points.
 - Sticky Fingers: Every 3rd fruit is worth 20 more points.
+- Aphids contract: You are paid coins to be sent Sticky fruit.
 - Sticky fruit (uses it): +20 points a merge.
 - The walls (uses it)
 
@@ -3274,7 +3357,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Sky Whale: Clouds count for its ×, but never join a boulder.
 - Blight: The curse's rocks join boulders, worth 3 each.
 - Sour Graft: Most Orchard items send rocks, and they join into boulders.
+- Gall Wasp: The rocks from its lumps join your boulders.
 - Rubble: The rocks join your boulders.
+- Gall Wasp contract: The rocks join your boulders.
 - Against Quarry Jar: Merges break the boulders you build.
 - Rocks (makes it): Every 6th fruit is a rock, and they grow into boulders.
 - Rocks (uses it): ×0.25 for each rock, and touching rocks join into boulders worth 3.
@@ -3316,6 +3401,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gardener's Almanac: Every 5th fruit arrives pollinated.
 - The Slick: Pollen still works on Slippery fruit.
 - Against Helix: She gains 2% extra from each pollinated fruit.
+- Overwatered: Every 3rd fruit is pollinated, not every 6th.
+- Goblin Bookie: Win the bet and every 3rd fruit is pollinated.
+- Overwatered contract: You are paid for a jar with twice the pollinated fruit.
+- Goblin Bookie contract: Win the bet and you are paid for twice the pollinated fruit.
 - Thorny fruit (works against it): It can pop a pollinated fruit.
 - Pollinated fruit (makes it)
 - Bonuses The Auditor cannot touch (makes it)
@@ -3403,6 +3492,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Citrus Grove** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): Lemons (4) drop twice as often.
 - Zest: Twice the Lemons, +0.3 Mult a pair.
 - Citrus Squeeze: Twice the Lemons, and each pair charges every tool.
+- Against Citrus Leafminers: More Lemons means more Sugar Glass.
 - The six fruit families (makes it)
 
 **Companion Planting** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Every 4th fruit is the size of the highest fruit in the jar (up to an Orange (5)).
@@ -3467,6 +3557,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Fog: He hides Forecast too.
 - Against The Mirror: In phase 2 Next and Forecast are hidden.
 - Against Bramble: It hides Forecast too.
+- Against Goblin Swap: He changes the fruit you had planned for.
+- Against Cuckoo: An egg does not say what size it will be.
+- Goblin Bookie: You see whether the fruit you need are coming.
 - Picking your moment (makes it)
 
 **Fortune Teller** (Fusion I, 12 coins. Made by fusing Forecast and Second Helping): Shows the 3 fruit that come after Next. Every 4th fruit is the same as the one before it.
@@ -3654,6 +3747,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Zest: Twice the Lemons, +0.3 Mult a pair.
 - Citrus Squeeze: Twice the Lemons, and each pair charges every tool.
 - Rich Mulch: Its Lemons come 50% more strongly.
+- Against Citrus Leafminers: More Lemons means more Sugar Glass.
 - The six fruit families (makes it)
 
 **Lizard Thicket** (Fusion I, 12 coins. Made by fusing Bramble Hedge and Chameleon Plum): 1 in 9 fruit is a Chameleon, 1 in 10 is Thorny and 1 in 12 is a Bramble Lizard: it pops the first fruit it touches like a Thorny fruit, then stays a Chameleon. Opened by Spiky Customer.
@@ -3726,6 +3820,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Grandmaster: Small drops give him small Black fruit.
 - Against Anansi: 6 Cherries is a slow start towards a Pear.
 - Against The Weaver: 10 Cherries is a lot of drops to snap one strand.
+- Root Rot: Its Cherries are over by phase 2, so it can sit on the left and rot first.
 - Small fruit (makes it)
 
 **Mushroom Ring** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): Every 12th fruit you drop arrives mouldy.
@@ -3746,6 +3841,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bleak Night: He never takes the face of a special fruit.
 - The Negative: It copies sizes only, so your variants are plain for it.
 - Against Uproot: No variants once he reaches phase 2.
+- Cross-Pollination: It gives any variant anyway, so nothing is lost.
+- Cross-Pollination contract: It gives any variant anyway, so the seed level is free.
 - Ghosts (makes it)
 - Balloons (makes it)
 - Glass (makes it)
@@ -3768,6 +3865,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Zest: Three times the Oranges.
 - Rich Mulch: Its Oranges come 50% more strongly.
 - The Vise: Two Oranges make an Apple, which opens the walls.
+- Against Citrus Leafminers: More Oranges means more Sugar Glass.
 - The six fruit families (makes it)
 - Big fruit (makes it)
 
@@ -3790,6 +3888,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Slick: Gold still drops here.
 - Bleak Night: He never takes a gold fruit's face.
 - Against Helix: She gains 2% extra from each gold fruit she grabs.
+- Against Queensland Fruit Fly: A stung gold fruit loses its gold when it goes mouldy.
 - Against Mooleywonk: He always takes a gold fruit.
 - Against The Miser: Each raid strips the gold off one gold fruit.
 - Against The Taxman: He takes the coins your gold fruit pay.
@@ -3810,6 +3909,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Orange Blossom: Its Oranges come 50% more strongly.
 - Against Uproot: Your crops are switched off.
 - Pest: Only your leftmost Orchard item goes, so put this one further right.
+- Against Waterlogged: Your crops only grow for half of your fruit.
+- Against Pruning Goblin: It can be shuffled out of the half that works.
+- Against Waterlogged contract: Your crops only grow for half of your fruit.
 - Greenhouse Jar: Room for several crops for it to boost.
 - Big fruit (makes it)
 
@@ -3830,6 +3932,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Weaver: It snaps when the sizes add up to 10, so bigger drops snap it sooner.
 - Against Helix: Bigger fruit feed her more.
 - Against Sour Graft: Every fruit drops a size smaller.
+- Against Crown Rot: If it is your rarest, every fruit drops a size smaller.
 - Candied: An Orchard item never scores, but a Candied one adds 10 points a merge.
 - Glass (uses it): Bigger drops break more Glass.
 - Small fruit (works against it)
@@ -3854,6 +3957,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Spawn: Toxin and toads do nothing to rocks.
 - Blight: Two streams of rocks for one rock build.
 - Against Sour Graft: The one Orchard item that stops sending rocks.
+- Crown Rot: Backwards it only stops its own rocks, so it costs you nothing.
+- Crown Rot contract: Backwards it only stops its own rocks, so the coins are nearly free.
 - Against The Lid: Each rock presses the line 2% lower, up to 6%.
 - The Vise: A rock touching a wall holds it for 3 drops.
 - The Pruner: A merge touching a rock is never cut.
@@ -3975,6 +4080,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Twins: The heads fight over a Candied fruit, so its merge drops no Evil Cherry.
 - Against The Storm: Candied fruit melt in the water.
 - Against Helix: She gains 2% extra from each Candied fruit.
+- Overwatered: Every 5th fruit is Candied, not every 10th.
+- Cross-Pollination: Its Candied fruit can come as a Boom fruit or a Wildcard.
 - Against The Glutton: He goes for Candied fruit first and eats again on the next drop.
 - Against The Swarm: A Candied fruit that lands makes your next 3 fruit Cherries.
 - Against Spawn: The toxin takes 2 sizes at once from a Candied fruit.
@@ -3995,6 +4102,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Ashes: A Brittle fruit that crumbles still pays.
 - Bonfire: Fruit that crumble keep the fire going.
 - Windfall: What crumbles comes back as another fruit.
+- Spider Mites: Two sources of Brittle fruit.
 - Against The Hourglass: A Brittle fruit that crumbles costs you a drop.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it)
 - Destroyed fruit (makes it)
@@ -4117,6 +4225,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Thief: One more slot is room for a charm you do not mind losing.
 - Slots (makes it)
 
+**Cookbook** (Uncommon, 5 coins, buy once. shop 1 in 52 (36% of runs)): A grey F marks every charm, Orchard item and tool with a fusion you have not found.
+- Yin: The F says which items are worth holding, and Yin puts the other half in a crate.
+- Tang: The F says which items are worth holding, and Tang puts the other half in a crate.
+- Superglue: Hold marked items together, and Superglue joins a pair without waiting for a crate.
+- Loaded Dice: Another shelf to check for an F, for free.
+- Voided Voucher: An item with no F can be voided without losing a fusion you could make.
+- Fusions (uses it): A grey F marks every item with a fusion you have not found, so no F means no fusion you can make yet.
+
 **Crate Key** (Common, 4 coins, buy once. shop 1 in 18.6 (72% of runs)): The crate in the shop costs 2 coins less.
 - The shop and rarity (makes it)
 - Crates (uses it): The shop's crate costs 2 less.
@@ -4195,6 +4311,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Loaded Dice** (Common, 5 coins, buy once. shop 1 in 18.6 (72% of runs)): The first reroll in every shop is free.
 - Good Taste: A free reroll in every shop, at its better odds.
+- Cookbook: Another shelf to check for an F, for free.
 - The shop and rarity (makes it)
 
 **Magnifying Glass** (Common, 3 coins, buy once. shop 1 in 18.6 (72% of runs)): You see one more fruit after Next.
@@ -4220,9 +4337,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Pesticide** (Common, 5 coins, buy once. shop 1 in 18.6 (72% of runs)): Your fruit never go mouldy.
 - The Rot: Your fruit never go mouldy, so he can do nothing.
 - Worms: No mould from the curse.
+- Queensland Fruit Fly: Your fruit never go mouldy, so nothing is stung.
 - Worms contract: Your fruit never go mouldy, so the coins are free.
+- Queensland Fruit Fly contract: Your fruit never go mouldy, so the coins are free.
 - Mould (works against it): Nothing goes mouldy, so nothing pays either.
-- Curses (keeps you safe): Stops Worms.
+- Curses (keeps you safe): Stops Worms and Queensland Fruit Fly.
 
 **Potting Shed** (Uncommon, 8 coins, buy once. shop 1 in 52 (36% of runs)): +1 Orchard slot.
 - Orchardist: One more Orchard slot is +0.5 Mult.
@@ -4289,6 +4408,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Combos (makes it)
 
 **Tang** (Rare, 10 coins, buy once. shop 1 in 150 (14% of runs)): 1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.
+- Cookbook: The F says which items are worth holding, and Tang puts the other half in a crate.
 - Crates (uses it): The first pick is a fusion half you are missing, 1 time in 2.
 - Fusions (makes it)
 
@@ -4318,6 +4438,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The shop and rarity (makes it)
 
 **Trellis** (Common, 4 coins, buy as often as you like, 2 coins more each time. shop 1 in 18.6 (72% of runs)): Merges that make a size 7 fruit or bigger score +30 points for the rest of the run.
+- Against Codling Moth: The grub takes a size off your biggest merge.
 - Big fruit (uses it)
 - Stacking (uses it): No limit on how many you buy.
 
@@ -4344,6 +4465,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The shop and rarity (makes it)
 
 **Yin** (Rare, 10 coins, buy once. shop 1 in 150 (14% of runs)): 1 in 2 crates: the first pick is the missing half of a fusion you hold one half of.
+- Cookbook: The F says which items are worth holding, and Yin puts the other half in a crate.
 - Crates (uses it): The first pick is a fusion half you are missing, 1 time in 2.
 - Fusions (makes it)
 
@@ -4428,6 +4550,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Superglue** (Rare, 6 coins, hold 1. shop 1 in 84 (24% of runs)): Fuse two items you hold, with no crate. Opened by Stick Together.
 - Graft Jar: Fuse the moment you hold both halves.
+- Cookbook: Hold marked items together, and Superglue joins a pair without waiting for a crate.
 - Scoring a merge again (makes it)
 - Fusions (makes it)
 
@@ -4446,6 +4569,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Voided Voucher** (Common, 2 coins, hold 2. shop 1 in 9.9 (91% of runs)): Void one item in the shop or a crate. It never turns up again this run, and a new item takes its place.
 - The Scalper: He never sells a voided item.
+- Cookbook: An item with no F can be voided without losing a fusion you could make.
 - The shop and rarity (makes it)
 - The Scalper (works against it): A voided item never turns up again, not even here.
 
@@ -4475,6 +4599,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Snack Pack: He asks for one size smaller.
 - Against Morning Dew: 6 Cherries is a slow start towards a Pear.
 - Against Overgrowth: Cherries slow you down on the way to a Pear.
+- Against Codling Moth: A size lost on the way to a Pear.
 - Chameleon Plum: A Chameleon merge one size too small still counts.
 - Kaleidoscope Rose: A Chameleon merge one size too small still counts.
 - Against Grafting Vine: He sees through a Wildcard: what it makes does not count.
@@ -4867,6 +4992,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Nursery: He eats the Cherries it counts.
 - Against Pet Caterpillar: They want the same small fruit.
 - Frost: He cannot eat a frozen fruit.
+- Aphids: He cannot eat a Sticky fruit.
 - Bramble Hedge: He spits out a Thorny fruit, and that meal is wasted.
 - Holly Bush: He spits out a Thorny fruit, and that meal is wasted.
 - Against Sugar Maple: He goes for Candied fruit first and eats again on the next drop.
@@ -4927,6 +5053,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Early Bird: Your first 6 drops are a third of the jar.
 - Golden Hour: The last 4 of only 18 drops are gold.
 - Against Snowball: Finishing with 5 drops left is harder.
+- Spider Mites: A Brittle fruit that crumbles is sand for him, and costs you a drop.
 - Maple Tap: Each Sticky merge makes your next drop free.
 - Flying Fox: Each Sticky merge makes your next drop free.
 - Against Termite Mound: A Brittle fruit that crumbles costs you a drop.
@@ -5586,6 +5713,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rock Garden: A rock adds its weight to the strand and never gets wrapped.
 - Ghost Bat: Its Ghosts sink through her silk.
 - Against Morning Dew: 10 Cherries is a lot of drops to snap one strand.
+- Overwatered: A Heavy fruit counts 8 times on her silk.
 - Secateurs: Used in this boss's jar, it stuns the boss for 5 drops.
 - Ghosts (uses it): Ghosts pass through her silk.
 - Balloons (uses it): Her silk never wraps one, but it adds no weight to snap a strand either.
@@ -5626,6 +5754,23 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 ### Boss curses
 
+**Ants** (On your drops from the start of the boss jar): Every 6 drops they carry off one fruit of the smallest pair in your jar.
+- Ashes: 15 points for each fruit they carry off.
+- Compost: Each fruit they carry off is destroyed, so the Mult grows.
+- Clean Plate: They keep the jar emptier for you.
+- Against Hoarder: One fruit less in the jar, every 6 drops.
+- Destroyed fruit (makes it): A fruit they carry off counts as destroyed.
+- Curses (makes it)
+
+**Aphids** (On your drops from the start of the boss jar): Every 5th fruit comes Sticky and one size smaller.
+- Sweet Tooth: Every 5th fruit is Sticky, for 20 more points.
+- Flying Fox: Every 5th fruit is Sticky and merges at ×2.
+- Camp: Its Sticky fruit never count as over the line.
+- The Glutton: He cannot eat a Sticky fruit.
+- Sticky Fingers: Together, about every 2nd or 3rd fruit is Sticky.
+- Sticky fruit (makes it): Every 5th fruit, a size smaller than it should be.
+- Curses (makes it)
+
 **Blight** (On your drops from the start of the boss jar): Every 3rd Cherry, Strawberry or Grape (one of them) you get arrives as a rock.
 - Rule: The size is drawn once for the jar: Cherry, Strawberry or Grape. Every 3rd fruit of that size is a rock.
 - Rule: It works under The Swarm too, where small fruit are all you get.
@@ -5664,6 +5809,52 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Picking your moment (works against it): Next and Forecast are hidden.
 - Curses (makes it)
 
+**Citrus Leafminers** (On your drops from the start of the boss jar): Every Lemon (4) and Orange (5) you get is Sugar Glass: it shatters into two fruit 2 sizes smaller if it lands on a bigger fruit, or one falls on it.
+- Small Fry: The pieces are small, and small merges are ×2.
+- Pip Collector: More small pieces, more small merges, and the Mult stays.
+- Kintsugi: Sugar Glass is Glass: the pieces turn gold and join back up.
+- Against Citrus Grove: More Lemons means more Sugar Glass.
+- Against Lemon Terrace: More Lemons means more Sugar Glass.
+- Against Orange Blossom: More Oranges means more Sugar Glass.
+- Glass (makes it): Sugar Glass: every Lemon and Orange. It breaks into two fruit 2 sizes smaller, also when it lands on a bigger fruit.
+- Curses (makes it)
+
+**Codling Moth** (On your drops from the start of the boss jar): Every 6 drops a grub gets into your biggest fruit: its next merge comes out one size smaller.
+- Aphid Patrol: She takes the grub out of the fruit she rides.
+- Against Trellis: The grub takes a size off your biggest merge.
+- Against Anansi: A size lost on the way to a Pear.
+- Curses (makes it)
+
+**Cross-Pollination** (On your Orchard, once the boss reaches phase 2): Every special fruit comes as a different special fruit, at random.
+- Rule: Rocks, Magnets and black holes stay what they are.
+- Mutagen: It gives any variant anyway, so nothing is lost.
+- Sugar Maple: Its Candied fruit can come as a Boom fruit or a Wildcard.
+- Curses (makes it)
+
+**Crown Rot** (On your Orchard, once the boss reaches phase 2): Your rarest Orchard item works backwards.
+- Rule: If two are equally rare, it takes one of them.
+- Gargoyle: Most items send rocks when they work backwards, each +0.5 Mult.
+- Rock Garden: Backwards it only stops its own rocks, so it costs you nothing.
+- Against Rich Soil: If it is your rarest, every fruit drops a size smaller.
+- Curses (makes it)
+
+**Cuckoo** (On your drops from the start of the boss jar): Every 7th drop is an egg: it hatches into a random size (1 to 6) when it lands.
+- Against Bullseye: An egg cannot merge until it has landed and hatched.
+- Against Forecast: An egg does not say what size it will be.
+- Curses (makes it)
+
+**Earwigs** (On your drops from the start of the boss jar): Every 12th drop is spiky: it pops the fruit it lands on, then any fruit dropped on it. Roll its match into it to merge them.
+- Rule: Gold fruit, rocks and anchored fruit are safe from the spikes. Two spiky fruit pop each other.
+- Rule: Once both fruit have landed, a spiky fruit merges like any other, and the new fruit has no spikes.
+- Rumble: Nudges a match into the spiky fruit, which is the only way to merge it.
+- Ashes: 15 points for each fruit the spikes pop.
+- Compost: Each fruit the spikes pop is destroyed, so the Mult grows.
+- Bonfire: A pop lights the next 3 merges.
+- Aphid Patrol: She takes the spikes off the fruit she rides.
+- Against Bullseye: A match dropped straight on a spiky fruit is popped, not merged.
+- Destroyed fruit (makes it): Every fruit the spikes pop counts as destroyed.
+- Curses (makes it)
+
 **Frost** (On your drops from the start of the boss jar): Every 4th drop freezes where it lands for 3 seconds: it can not move or merge.
 - Rule: A thawed fruit keeps the "has been frozen" mark, which Ice Sculptor pays ×2 for on its next merge.
 - Ice Sculptor: Fruit it freezes get ×2 on their next merge.
@@ -5675,6 +5866,77 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Bullseye: A fruit that freezes as it lands cannot merge on impact.
 - Against Peregrine Falcon: A diving fruit can freeze before it merges.
 - Freezing (makes it): Every 4th drop freezes where it lands.
+- Curses (makes it)
+
+**Fruit Bat Colony** (On your drops from the start of the boss jar): Bats hang under the rim and hide the top quarter of the jar. A combo of 4 scares them off.
+- Metronome: 2.5 seconds between merges makes the combo of 4 easier.
+- Relay Jar: 2 seconds between merges makes the combo of 4 easier.
+- Combos (uses it): A combo of 4 scares them off for the rest of the jar.
+- Curses (makes it)
+
+**Gall Wasp** (On your drops from the start of the boss jar): Every 6th drop has a lump on it: when it merges, a small rock falls out.
+- Gargoyle: Every lump that merges leaves a rock, and each is +0.5 Mult.
+- Heart of Stone: Every lump that merges leaves a rock, and each is ×1.2.
+- Zen Garden: The rocks from its lumps join your boulders.
+- Geode: The rocks from its lumps crack into gold fruit.
+- Pebble Polish: Each rock from a lump adds 15 points to merges that touch it.
+- Stonehenge: The rocks from its lumps merge into gold fruit.
+- Rocks (makes it): Every 6th drop leaves a small rock when it merges.
+- Curses (makes it)
+
+**Goblin Bookie** (On your Orchard, once the boss reaches phase 2): A goblin bets you can not make the fruit on his slate twice in 10 drops. Win and your Orchard works twice as often. Lose and it switches off.
+- Rule: He names a fruit you already hold half of, and waits for 3 fruit in the jar first. Until the bet is settled your Orchard works as usual.
+- Beehive: Win the bet and every 3rd fruit is pollinated.
+- Forecast: You see whether the fruit you need are coming.
+- Swap: Pick the better of two fruit for his bet.
+- Curses (makes it)
+
+**Goblin Swap** (On your drops from the start of the boss jar): Every 6 drops a goblin swaps the fruit in your hand with one from your jar.
+- Swap: You can send his fruit back to Next.
+- Against Forecast: He changes the fruit you had planned for.
+- Curses (makes it)
+
+**Goblin Toll** (On your Orchard, once the boss reaches phase 2): A goblin switches off your Orchard items. Tap one to pay 2 coins and switch it back on (dearer the deeper you are). You can go into debt.
+- Rule: 2 coins an item at depths 1 and 2, 3 at 3 and 4, 4 at 5 and 6, 5 at 7 and 8. Each one stays on for the rest of the jar.
+- Piggy Bank: 3 more coins a jar to pay him with.
+- Against Orchardist: No Mult for an item until you have paid for it.
+- Against Compound Interest: What you pay him earns no interest.
+- Curses (makes it)
+
+**Hermit Crab** (On your drops from the start of the boss jar): Every 8 drops a crab moves into a fruit. It walks the fruit one spot sideways after every drop, and the fruit only merges if you drop its match right on it.
+- Rule: It moves into a fruit of size 3 to 9, 2 at most. The merge puts it out.
+- Bullseye: Only a falling match merges with its fruit, and that is ×2.
+- Aphid Patrol: She turns the crab out of the fruit she rides.
+- Against Whirl: Its fruit does not merge with one that has already landed.
+- Curses (makes it)
+
+**Locusts** (On your drops from the start of the boss jar): Every drop without a merge brings a locust. At 4 they eat your 3 smallest fruit. Merge the fruit one sits on to squash it.
+- Rule: A locust sits on one of your fruit. Merge that fruit and the count goes back down.
+- Ashes: 15 points for each fruit they eat.
+- Compost: Each fruit they eat is destroyed, so the Mult grows.
+- Clean Plate: They clear 3 small fruit out of the jar.
+- Bonfire: Their meal lights the next 3 merges.
+- Aphid Patrol: She shoos the locust off the fruit she rides.
+- Destroyed fruit (makes it): The 3 fruit they eat count as destroyed.
+- Curses (makes it)
+
+**Magpie's Debt** (On your drops from the start of the boss jar): A magpie lends you 5 coins. Clear the jar with at least 6 drops left or it takes back 10. You can go into debt.
+- Rule: The 5 coins come as the jar starts. The 10 are taken with your pay, even if you have fewer.
+- Big Basket: 3 more drops, so it is easier to finish with 6 left.
+- Against Photo Finish: Its bonus is on your last 5 drops, and using them costs you 10 coins.
+- Coins you keep (makes it): 5 coins as the jar starts, yours to keep if you clear it with 6 drops left.
+- Curses (makes it)
+
+**Mealybugs** (On your drops from the start of the boss jar): Every 5th drop is wrapped in sticky wool for 3 drops: it can not merge, and what lands on it sticks to it.
+- Hoarder: A woolly fruit waits in the jar, and each one is Mult.
+- Ripening: A woolly fruit gains points for every drop it waits.
+- Aphid Patrol: She takes the wool off the fruit she rides.
+- Against Bullseye: A woolly fruit cannot merge as it lands.
+- Curses (makes it)
+
+**Mineral Imbalance** (On your Orchard, once the boss reaches phase 2): Your highest seed level trades places with the size above it.
+- Rule: Only for this jar. If the size above has the same level, nothing happens.
+- Sprout: The first time you make the bigger size, its new level counts twice.
 - Curses (makes it)
 
 **Overgrowth** (On your drops from the start of the boss jar): Every 5th drop is a Cherry, Strawberry or Grape (one of them), whatever your Orchard says.
@@ -5694,9 +5956,52 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Small fruit (makes it): Every 5th drop is a Cherry.
 - Curses (makes it)
 
+**Overwatered** (On your Orchard, once the boss reaches phase 2): Your Orchard works twice as often, but every 3rd fruit is Heavy. Half the floor is flooded, and more every 3 drops: merges in the water score half.
+- Rule: The flood starts on the right half of the floor and spreads by an eighth of the jar at every pour. Only merges on the floor itself score half.
+- Beehive: Every 3rd fruit is pollinated, not every 6th.
+- Sugar Maple: Every 5th fruit is Candied, not every 10th.
+- The Weaver: A Heavy fruit counts 8 times on her silk.
+- Against Low Tide: Merges in the water at the bottom score half.
+- Heavy and bouncy fruit (makes it): Every 3rd fruit is Heavy.
+- Curses (makes it)
+
 **Pest** (On your Orchard, once the boss reaches phase 2): Your leftmost Orchard item is switched off.
 - Hardy: No Orchard item gets switched off.
 - Rich Mulch: Only your leftmost Orchard item goes, so put this one further right.
+- Curses (makes it)
+
+**Pruning Goblin** (On your Orchard, once the boss reaches phase 2): Every 5 drops a goblin shuffles your Orchard items. Only the first half of them work.
+- Rule: Half is rounded down, but one item always works.
+- Against Orchardist: Only the half that works counts.
+- Against Rich Mulch: It can be shuffled out of the half that works.
+- Curses (makes it)
+
+**Queensland Fruit Fly** (On your drops from the start of the boss jar): Every 6th drop is stung: merge it within 5 drops or it goes mouldy.
+- Rule: Pesticide stops it: nothing is stung.
+- Pesticide: Your fruit never go mouldy, so nothing is stung.
+- Blue Cheese: Let two stung fruit go mouldy and they merge at ×2.
+- Fondue: A stung fruit gone mouldy merges with any fruit of its size, at ×2.
+- Aphid Patrol: She cures the sting.
+- Against Prospector: A stung gold fruit loses its gold when it goes mouldy.
+- Mould (makes it): Every 6th drop goes mouldy if you do not merge it within 5 drops.
+- Curses (makes it)
+
+**Root Rot** (On your Orchard, once the boss reaches phase 2): Every 4 drops your leftmost working Orchard item switches off.
+- Morning Dew: Its Cherries are over by phase 2, so it can sit on the left and rot first.
+- Against Orchardist: Every item that rots is 0.5 Mult less.
+- Curses (makes it)
+
+**Scale** (On your drops from the start of the boss jar): Every 8th drop has a hard shell and can not merge until a merge next to it cracks the shell.
+- Hoarder: A shelled fruit waits in the jar, and each one is Mult.
+- Ripening: A shelled fruit gains points for every drop it waits.
+- Aphid Patrol: She takes the shell off the fruit she rides.
+- Against Bullseye: A shelled fruit cannot merge as it lands.
+- Curses (makes it)
+
+**Slugs and Snails** (On your drops from the start of the boss jar): A slug crawls over your fruit. Every 3 drops it slimes the top of one: nothing merges on the slimy side until the fruit turns.
+- Shake: Throws the fruit about, so slimy sides turn away.
+- Rumble: Jiggles a slimy fruit round to its clean side.
+- Aphid Patrol: She cleans the slime off the fruit she rides.
 - Curses (makes it)
 
 **Sour Graft** (On your Orchard, once the boss reaches phase 2): Your Orchard items work backwards.
@@ -5719,6 +6024,24 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Curses (makes it)
 - Fruit variants (works against it): Every variant item sends rocks instead.
 
+**Spider Mites** (On your drops from the start of the boss jar): Every 4th fruit comes Brittle: it crumbles if it has not merged 6 seconds after it lands.
+- Ashes: A Brittle fruit that crumbles is worth 15 points.
+- Compost: A Brittle fruit that crumbles still grows the Mult.
+- Bonfire: A crumble lights the next 3 merges.
+- Termite Mound: Two sources of Brittle fruit.
+- The Hourglass: A Brittle fruit that crumbles is sand for him, and costs you a drop.
+- Against Ripening: A Brittle fruit is gone before its points build up.
+- Treats, Charged, Coin, Candy and Brittle fruit (makes it): Every 4th fruit is Brittle.
+- Destroyed fruit (makes it): A Brittle fruit that crumbles counts as destroyed.
+- Curses (makes it)
+
+**Underwatered** (On your Orchard, once the boss reaches phase 2): Your Orchard is asleep. 3 merges in one combo wake it for 4 drops.
+- Metronome: 2.5 seconds between merges makes the combo of 3 easier.
+- Drumroll: The 3rd merge wakes your Orchard and pays Drumroll too.
+- Against Orchardist: No Mult for items that are asleep.
+- Combos (uses it): 3 merges in one combo wake your Orchard for 4 drops.
+- Curses (makes it)
+
 **Uproot** (On your Orchard, once the boss reaches phase 2): Your Orchard items are switched off.
 - Hardy: Your Orchard stays on.
 - Against Orchardist: Fewer Orchard items working.
@@ -5727,6 +6050,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Mushroom Ring: Turns off the mould if you no longer want it.
 - Curses (makes it)
 - Fruit variants (works against it): All variant items are switched off.
+
+**Waterlogged** (On your Orchard, once the boss reaches phase 2): Your Orchard only works on half of your fruit, at random.
+- Against Rich Mulch: Your crops only grow for half of your fruit.
+- Curses (makes it)
 
 **Worms** (On your drops from the start of the boss jar): Every 12th drop arrives mouldy and never merges.
 - Rule: A fruit that arrives mouldy loses its gold.
@@ -5742,6 +6069,17 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Curses (makes it)
 
 ### Contracts
+
+**Ants contract** (Pays 3 coins): Every 6 drops they carry off one fruit of the smallest pair in your jar.
+- Compost: You are paid coins to have fruit destroyed.
+- Contracts (makes it)
+
+**Aphids contract** (Pays 5 coins): Every 5th fruit comes Sticky and one size smaller.
+- Sweet Tooth: You are paid coins to be sent Sticky fruit.
+- Flying Fox: You are paid coins to be sent Sticky fruit.
+- Sticky fruit (makes it): Aphids for one jar, for 5 coins.
+- Coins you keep (makes it)
+- Contracts (makes it)
 
 **Big Game** (Pays a wooden crate): Merges of one fruit family score nothing.
 - Tiki Bar: Pineapples are never cut.
@@ -5767,10 +6105,66 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Seeds (makes it)
 - Contracts (makes it)
 
+**Citrus Leafminers contract** (Pays 4 coins): Every Lemon (4) and Orange (5) you get is Sugar Glass: it shatters into two fruit 2 sizes smaller if it lands on a bigger fruit, or one falls on it.
+- Kintsugi: You are paid coins to be sent Glass.
+- Small Fry: You are paid coins for more small merges.
+- Glass (makes it): Citrus Leafminers for one jar, for 4 coins.
+- Coins you keep (makes it)
+- Contracts (makes it)
+
+**Codling Moth contract** (Pays 3 coins): Every 6 drops a grub gets into your biggest fruit: its next merge comes out one size smaller.
+- Aphid Patrol: She takes the grub out of the fruit she rides.
+- Contracts (makes it)
+
+**Cross-Pollination contract** (Pays a seed level): Every special fruit comes as a different special fruit, at random.
+- Mutagen: It gives any variant anyway, so the seed level is free.
+- Seeds (makes it)
+- Contracts (makes it)
+
+**Crown Rot contract** (Pays 2 coins and 1 more for each Orchard item you own, 8 at most): Your rarest Orchard item works backwards.
+- Rock Garden: Backwards it only stops its own rocks, so the coins are nearly free.
+- Coins you keep (makes it)
+- Contracts (makes it)
+
+**Cuckoo contract** (Pays 4 coins): Every 7th drop is an egg: it hatches into a random size (1 to 6) when it lands.
+- Against Bullseye: An egg cannot merge until it has landed and hatched.
+- Coins you keep (makes it)
+- Contracts (makes it)
+
+**Earwigs contract** (Pays a seed level): Every 12th drop is spiky: it pops the fruit it lands on, then any fruit dropped on it. Roll its match into it to merge them.
+- Bonfire: You are paid a seed level, and every pop lights 3 merges.
+- Seeds (makes it)
+- Contracts (makes it)
+
 **Frost contract** (Pays 3 coins): Every 4th drop freezes where it lands for 3 seconds: it can not move or merge.
 - Ice Sculptor: You are paid coins to be sent frozen fruit.
 - Fondue: Frozen fruit merge at ×2.
 - Freezing (makes it): Frost for one jar, for 3 coins.
+- Contracts (makes it)
+
+**Fruit Bat Colony contract** (Pays 3 coins): Bats hang under the rim and hide the top quarter of the jar. A combo of 4 scares them off.
+- Metronome: The combo of 4 is easier, and then the jar is a normal one.
+- Contracts (makes it)
+
+**Gall Wasp contract** (Pays 4 coins): Every 6th drop has a lump on it: when it merges, a small rock falls out.
+- Gargoyle: You are paid coins to be sent rocks.
+- Heart of Stone: You are paid coins to be sent rocks.
+- Zen Garden: The rocks join your boulders.
+- Rocks (makes it): Gall Wasp for one jar, for 4 coins.
+- Coins you keep (makes it)
+- Contracts (makes it)
+
+**Goblin Bookie contract** (Pays 3 coins): A goblin bets you can not make the fruit on his slate twice in 10 drops. Win and your Orchard works twice as often. Lose and it switches off.
+- Beehive: Win the bet and you are paid for twice the pollinated fruit.
+- Contracts (makes it)
+
+**Goblin Swap contract** (Pays 3 coins): Every 6 drops a goblin swaps the fruit in your hand with one from your jar.
+- Swap: You can send his fruit back to Next.
+- Contracts (makes it)
+
+**Goblin Toll contract** (Pays a wooden crate): A goblin switches off your Orchard items. Tap one to pay 2 coins and switch it back on (dearer the deeper you are). You can go into debt.
+- Piggy Bank: Its coins help pay him.
+- Crates (makes it)
 - Contracts (makes it)
 
 **Hands Off** (Pays 3 coins): Tools are locked.
@@ -5781,8 +6175,18 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Contracts (makes it)
 - Boss minions (makes it)
 
+**Hermit Crab contract** (Pays a seed level): Every 8 drops a crab moves into a fruit. It walks the fruit one spot sideways after every drop, and the fruit only merges if you drop its match right on it.
+- Bullseye: Its fruit only merges with a falling match, and that is ×2.
+- Seeds (makes it)
+- Contracts (makes it)
+
 **High Bar** (Pays 5 coins): The target is 50% higher.
 - Pressure Cooker: One big first merge covers much of the extra target.
+- Coins you keep (makes it)
+- Contracts (makes it)
+
+**Locusts contract** (Pays 4 coins): Every drop without a merge brings a locust. At 4 they eat your 3 smallest fruit. Merge the fruit one sits on to squash it.
+- Ashes: You are paid coins to have fruit eaten.
 - Coins you keep (makes it)
 - Contracts (makes it)
 
@@ -5800,10 +6204,45 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Contracts (makes it)
 - Boss minions (makes it)
 
+**Magpie's Debt contract** (Pays 2 coins): A magpie lends you 5 coins. Clear the jar with at least 6 drops left or it takes back 10. You can go into debt.
+- Big Basket: 3 more drops, so it is easier to keep the loan.
+- Contracts (makes it)
+
+**Mealybugs contract** (Pays 4 coins): Every 5th drop is wrapped in sticky wool for 3 drops: it can not merge, and what lands on it sticks to it.
+- Ripening: The wool keeps a fruit in the jar while its points grow.
+- Coins you keep (makes it)
+- Contracts (makes it)
+
+**Mineral Imbalance contract** (Pays 3 coins): Your highest seed level trades places with the size above it.
+- Sprout: The bigger size's new level counts twice the first time.
+- Contracts (makes it)
+
 **Overgrowth contract** (Pays 3 coins): Every 5th drop is a Cherry, Strawberry or Grape (one of them), whatever your Orchard says.
 - Nursery: You are paid coins to be sent Cherries.
 - Pip Collector: You are paid coins for more small merges.
 - Small fruit (makes it): Overgrowth for one jar, for 3 coins.
+- Contracts (makes it)
+
+**Overwatered contract** (Pays 3 coins): Your Orchard works twice as often, but every 3rd fruit is Heavy. Half the floor is flooded, and more every 3 drops: merges in the water score half.
+- Beehive: You are paid for a jar with twice the pollinated fruit.
+- Against Low Tide: Merges in the water at the bottom score half.
+- Heavy and bouncy fruit (makes it): Overwatered for one jar, for 3 coins.
+- Contracts (makes it)
+
+**Pruning Goblin contract** (Pays 2 coins and 1 more for each Orchard item you own, 8 at most): Every 5 drops a goblin shuffles your Orchard items. Only the first half of them work.
+- Against Orchardist: Only the half that works counts.
+- Coins you keep (makes it)
+- Contracts (makes it)
+
+**Queensland Fruit Fly contract** (Pays 3 coins): Every 6th drop is stung: merge it within 5 drops or it goes mouldy.
+- Pesticide: Your fruit never go mouldy, so the coins are free.
+- Blue Cheese: You are paid coins to be sent fruit that go mouldy.
+- Mould (makes it): Queensland Fruit Fly for one jar, for 3 coins.
+- Contracts (makes it)
+
+**Root Rot contract** (Pays 2 coins and 1 more for each Orchard item you own, 8 at most): Every 4 drops your leftmost working Orchard item switches off.
+- Against Orchardist: Every item that rots is 0.5 Mult less.
+- Coins you keep (makes it)
 - Contracts (makes it)
 
 **Rubble** (Pays a wooden crate): Every 5th drop is a rock that never merges.
@@ -5823,6 +6262,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Contracts (makes it)
 - Boss minions (makes it)
 
+**Scale contract** (Pays a wooden crate): Every 8th drop has a hard shell and can not merge until a merge next to it cracks the shell.
+- Ripening: The shell keeps a fruit in the jar while its points grow.
+- Crates (makes it)
+- Contracts (makes it)
+
 **Short Day** (Pays 4 coins): 6 fewer drops.
 - Photo Finish: Your last 5 drops are a bigger share of the jar.
 - Early Bird: Your first 6 drops are a third of the jar.
@@ -5831,7 +6275,20 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Coins you keep (makes it)
 - Contracts (makes it)
 
+**Slugs and Snails contract** (Pays a seed level): A slug crawls over your fruit. Every 3 drops it slimes the top of one: nothing merges on the slimy side until the fruit turns.
+- Shake: Slimy sides turn away when the pile is thrown.
+- Seeds (makes it)
+- Contracts (makes it)
+
+**Spider Mites contract** (Pays 4 coins): Every 4th fruit comes Brittle: it crumbles if it has not merged 6 seconds after it lands.
+- Ashes: You are paid coins to be sent fruit that crumble.
+- Bonfire: You are paid coins to be sent fruit that crumble.
+- Treats, Charged, Coin, Candy and Brittle fruit (makes it): Spider Mites for one jar, for 4 coins.
+- Coins you keep (makes it)
+- Contracts (makes it)
+
 **Sticky Fingers** (Pays a seed level): Every 3rd fruit is Sticky and stays where it lands.
+- Aphids: Together, about every 2nd or 3rd fruit is Sticky.
 - Flying Fox: Every 3rd fruit merges at ×2.
 - Sweet Tooth: Every 3rd fruit is worth 20 more points.
 - Wallflower: Sticky fruit stay on the wall.
@@ -5844,6 +6301,16 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gargoyle: Rocks never count as over the line, so a thinner margin matters less.
 - Slow Fuse: Gives back the second it takes.
 - Pile height (works against it): 1 second less over the line.
+- Contracts (makes it)
+
+**Underwatered contract** (Pays 2 coins and 1 more for each Orchard item you own, 8 at most): Your Orchard is asleep. 3 merges in one combo wake it for 4 drops.
+- Metronome: The combo of 3 that wakes your Orchard is easier.
+- Coins you keep (makes it)
+- Contracts (makes it)
+
+**Waterlogged contract** (Pays 2 coins and 1 more for each Orchard item you own, 8 at most): Your Orchard only works on half of your fruit, at random.
+- Against Rich Mulch: Your crops only grow for half of your fruit.
+- Coins you keep (makes it)
 - Contracts (makes it)
 
 **Worms contract** (Pays 4 coins): Every 12th drop arrives mouldy and never merges.
@@ -5970,6 +6437,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Slots (works against it): 1 charm slot fewer.
 
 **Relay Jar** (): Combos last 2 seconds instead of 1. A merge that is not part of a combo scores half. Combo charms turn up more often. Opened by Early Finish.
+- Fruit Bat Colony: 2 seconds between merges makes the combo of 4 easier.
 - Chain Reaction: Combos last twice as long.
 - Firefly Glade: A Glow merge is always in a combo, so it is never halved.
 - Crescendo: Combos last twice as long.
@@ -6028,7 +6496,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - White Flag: It grows from mini bosses as well.
 - How bosses work (works against it): A mini boss on every depth from 5.
 
-**Ripeness 7** (): Targets climb faster still, up to 2.5 times as high at depth 8. Every level below it counts too.
+**Ripeness 7** (): Targets climb faster still, up to 2.5 times as high at depth 8. Some bosses bring two drop curses that go together. Every level below it counts too.
 - Vintage: The target climbs, so a charm that climbs is worth more.
 
 **Ripeness 8** (): Bosses start in phase 2, and the final boss brings a second boss with it. Every level below it counts too.
@@ -6135,15 +6603,25 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Apex** (Skill 1 of 3 or 5, Apex, Peregrine Falcon): On boss jars the dive merge gets ×4 Mult.
 - How bosses work (uses it): Dive merges get ×4 on boss jars.
 
-**Aphid Patrol** (Skill 2 of 3 or 5, Garden, Ladybird): She goes to mouldy, frozen, Tarred and Parched fruit first and cleans them.
+**Aphid Patrol** (Skill 2 of 3 or 5, Garden, Ladybird): She goes to mouldy, frozen, Tarred, Parched and cursed fruit first and cleans them.
 - The Rot: She cleans mouldy fruit.
 - Cold Snap: She thaws frozen fruit.
 - The Wilt: She cures Parched fruit.
 - The Slick: She cleans Tarred fruit.
 - Worms: She cleans the curse's mouldy fruit.
+- Slugs and Snails: She cleans the slime off the fruit she rides.
+- Mealybugs: She takes the wool off the fruit she rides.
+- Scale: She takes the shell off the fruit she rides.
+- Earwigs: She takes the spikes off the fruit she rides.
+- Queensland Fruit Fly: She cures the sting.
+- Codling Moth: She takes the grub out of the fruit she rides.
+- Locusts: She shoos the locust off the fruit she rides.
+- Hermit Crab: She turns the crab out of the fruit she rides.
+- Codling Moth contract: She takes the grub out of the fruit she rides.
 - Mould (uses it): She goes to mouldy fruit first and cleans them.
 - Freezing (uses it): She thaws them.
 - States only a boss causes (uses it): Cleans mouldy, frozen, Tarred and Parched fruit.
+- Curses (keeps you safe): She clears slime, wool, shells, stings, grubs, spikes, locusts and crabs off the fruit she rides.
 
 **Apple Carrier** (Skill 2 of 3 or 5, Forager, Hedgehog): Goes for Apples (6) first, and Apples it eats score ×2.
 - Pet meals (makes it): Goes for Apples first, and they score double.
@@ -6194,6 +6672,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Camp** (Skill 3 of 3 or 5, Camp, Flying Fox): Sticky fruit never count as over the line. Every Sticky merge gives +0.5 Mult for the rest of the jar.
 - The Syrup: His Sticky fruit never count as over the line, and each merge adds Mult.
+- Aphids: Its Sticky fruit never count as over the line.
 - Sticky fruit (uses it): They never count as over the line, and each merge is +0.5 Mult.
 - Pile height (keeps you safe): Sticky fruit never count.
 
@@ -7001,9 +7480,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Fat Wallet stops growing at 40 coins.
 - Rule: Compound Interest and Gold Standard count coins you have earned, so spending them costs nothing.
 - Makes it, Double Up: Doubles your coins, up to 20 more.
+- Makes it, Magpie's Debt: 5 coins as the jar starts, yours to keep if you clear it with 6 drops left.
 - Makes it, Market Jar: The shop is cheaper to reroll, but unused drops pay nothing.
 - Makes it, The Gambler: 777 pays 3 coins.
-- Makes it: Golden Goose, The Mint, Gold Digger, Slot Machine, Hedge Fund, Short Day, High Bar, Rush Job, Worms contract, Piggy Bank, Savings Account, Vault, Ledger, Packed Lunch, Cash Out, Money Tree, Tropical Punch, Tip Jar, Scratch Card, Golden Touch, Overtime, Signing Bonus, Truffle Hunt, Gold Scales.
+- Makes it: Golden Goose, The Mint, Gold Digger, Slot Machine, Hedge Fund, Short Day, High Bar, Rush Job, Worms contract, Aphids contract, Spider Mites contract, Mealybugs contract, Citrus Leafminers contract, Cuckoo contract, Gall Wasp contract, Locusts contract, Root Rot contract, Waterlogged contract, Underwatered contract, Crown Rot contract, Pruning Goblin contract, Piggy Bank, Savings Account, Vault, Ledger, Packed Lunch, Cash Out, Money Tree, Tropical Punch, Tip Jar, Scratch Card, Golden Touch, Overtime, Signing Bonus, Truffle Hunt, Gold Scales.
 - Uses it, The Scalper: He charges 1 more for every 15 coins you hold, up to 3.
 - Uses it: Hedge Fund, Golden Hand, Fat Wallet, Compound Interest.
 - Works against it, The Taxman: Takes a coin every 4 drops, then every 2.
@@ -7022,6 +7502,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Fastest Bird: One dive becomes two merges.
 - Makes it, Joeys: Up to 3 carries in a row.
 - Makes it: Cyclone, Wildfire, Orchestra, Supercell, Metronome, Tambourine, Firefly Glade, Twin Stem, Siamese Squash, Triple Yolk, Compote, Blender, Whirl, Shake, Rumble, Quick Hands, Stopwatch, Hat Trick, Supernova, Moon Boots, Flock.
+- Uses it, Fruit Bat Colony: A combo of 4 scares them off for the rest of the jar.
+- Uses it, Underwatered: 3 merges in one combo wake your Orchard for 4 drops.
 - Uses it, Relay Jar: Merges outside a combo score half.
 - Uses it, Fever: A combo of 6 in a Lap makes everything ×2.
 - Uses it: Wildfire, Grand Finale, Avalanche, Carnival, Orchestra, Supercell, Wheel of Fortune, Crescendo, Chain Reaction, Knockout, Finisher, Drumroll, Domino, Hot Bed, Fruit Salad, Berry Bowl.
@@ -7030,11 +7512,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, Mooleywonk: Drop fast and he takes more fruit.
 
 **Contracts** (The run): A handicap you can sign for one jar, for pay.
-- Rule: From depth 2, every jar without a boss offers one, and each kind is equally likely. Signing is always up to you.
+- Rule: From depth 2, every jar without a boss offers one, and each kind on offer is equally likely. Signing is always up to you.
 - Rule: Ones that copy a boss's rule only come once that boss can.
-- Rule: Coins, a seed level or a crate if you clear the jar.
+- Rule: A contract with an Orchard curse only comes once you own 2 Orchard items, never with Hardy, and runs from the first drop.
+- Rule: Coins, a seed level or a crate if you clear the jar. Harder ones pay more, and five Orchard curses pay more the bigger your Orchard is.
 - Rule: Many of them hand you something a build wants: rocks, Sticky fruit, mould, Cherries, ice.
-- Makes it: Short Day, High Bar, Hands Off, Blindfold, Looking Glass, Rush Job, Thin Ice, Low Ceiling, Sticky Fingers, Big Game, Rubble, Blight contract, Overgrowth contract, Worms contract, Frost contract, Bramble contract.
+- Makes it: Short Day, High Bar, Hands Off, Blindfold, Looking Glass, Rush Job, Thin Ice, Low Ceiling, Sticky Fingers, Big Game, Rubble, Blight contract, Overgrowth contract, Worms contract, Frost contract, Bramble contract, Aphids contract, Ants contract, Spider Mites contract, Slugs and Snails contract, Mealybugs contract, Scale contract, Citrus Leafminers contract, Earwigs contract, Queensland Fruit Fly contract, Codling Moth contract, Goblin Swap contract, Cuckoo contract, Gall Wasp contract, Magpie's Debt contract, Locusts contract, Hermit Crab contract, Fruit Bat Colony contract, Root Rot contract, Waterlogged contract, Underwatered contract, Overwatered contract, Crown Rot contract, Mineral Imbalance contract, Cross-Pollination contract, Goblin Toll contract, Goblin Bookie contract, Pruning Goblin contract.
 - Uses it, Signing Bonus: 2 more coins for each one you clear.
 
 **Crates** (Money and the shop): Pick 1 of 3 things, free. Bosses drop the best ones.
@@ -7044,7 +7527,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: A Legendary: 4 in 100 bought Charm Crates, 5 in 100 melon crates.
 - Rule: You can leave a crate for a few coins.
 - Makes it, Crate Jar: Every jar you clear drops a wooden crate.
-- Makes it: Wooden crate, Gold crate, Melon crate, Wooden crate, Big Game, Rubble.
+- Makes it: Wooden crate, Gold crate, Melon crate, Wooden crate, Big Game, Rubble, Scale contract, Goblin Toll contract.
 - Uses it, Crowbar: 1 more choice in every crate.
 - Uses it, Double Dip: Take 2 things from one crate.
 - Uses it, Bigger Haul: 2 more choices in the next boss crate.
@@ -7056,17 +7539,21 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Graft Jar: Wooden crates offer ready fusions too.
 
 **Curses** (The run): Every boss jar brings one curse on your drops and one on your Orchard.
-- Rule: Drop curses run from the start: Blight, Overgrowth, Worms, Frost or Bramble.
-- Rule: Orchard curses start with phase 2: Uproot, Pest or Sour Graft.
-- Rule: Each one can feed a build: rocks from Blight, Cherries from Overgrowth, ×2 merges from Worms and Frost.
+- Rule: The drop curse runs from the start, and its creature sits in the top left of the jar.
+- Rule: The Orchard curse starts with phase 2, and its creature sits in the top right.
+- Rule: At Ripeness 7 and 8, some curses come as a pair on your drops: Aphids and Ants, Mealybugs and Scale, Queensland Fruit Fly and Codling Moth, Spider Mites and Citrus Leafminers, Magpie's Debt and Cuckoo, Slugs and Hermit Crab.
+- Rule: Only Magpie's Debt and Goblin Toll can take your coins below 0. While they are, you cannot buy anything.
+- Rule: Many of them can feed a build: rocks from Blight and Gall Wasp, Cherries from Overgrowth, Sticky fruit from Aphids, Glass from Citrus Leafminers, ×2 merges from Worms and Frost.
 - Rule: Cursed charms are different: a strong charm with a weak boss rule attached.
-- Makes it: Blight, Overgrowth, Worms, Frost, Bramble, Uproot, Pest, Sour Graft.
+- Makes it: Blight, Overgrowth, Worms, Frost, Bramble, Aphids, Ants, Spider Mites, Slugs and Snails, Mealybugs, Scale, Citrus Leafminers, Earwigs, Queensland Fruit Fly, Codling Moth, Goblin Swap, Cuckoo, Gall Wasp, Magpie's Debt, Locusts, Hermit Crab, Fruit Bat Colony, Uproot, Pest, Sour Graft, Root Rot, Waterlogged, Underwatered, Overwatered, Crown Rot, Mineral Imbalance, Goblin Bookie, Pruning Goblin, Cross-Pollination, Goblin Toll.
 - Uses it, Gargoyle: Blight and Sour Graft send you rocks.
 - Uses it, Nursery: Overgrowth sends you Cherries.
 - Uses it, Blue Cheese: Worms sends you mouldy pairs.
 - Uses it, Ice Sculptor: Frost sends you frozen fruit.
+- Uses it, Compost: Ants, Spider Mites, Earwigs and Locusts destroy fruit.
 - Keeps you safe, Hardy: Stops the Orchard curses. It is a Legendary upgrade.
-- Keeps you safe, Pesticide: Stops Worms.
+- Keeps you safe, Pesticide: Stops Worms and Queensland Fruit Fly.
+- Keeps you safe, Aphid Patrol: She clears slime, wool, shells, stings, grubs, spikes, locusts and crabs off the fruit she rides.
 - Keeps you safe, White Flag: No curses at all.
 
 **Destroyed fruit** (How scoring works): Fruit taken out of the jar without merging.
@@ -7075,6 +7562,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Petrified fruit count when they crumble at the start of the next jar.
 - Makes it, The Glutton: Every fruit he eats counts as destroyed.
 - Makes it, The Sky Whale: Every Cloud that bursts counts as destroyed.
+- Makes it, Ants: A fruit they carry off counts as destroyed.
+- Makes it, Spider Mites: A Brittle fruit that crumbles counts as destroyed.
+- Makes it, Earwigs: Every fruit the spikes pop counts as destroyed.
+- Makes it, Locusts: The 3 fruit they eat count as destroyed.
 - Makes it, Helix: What she swallows in phase 2 counts as destroyed.
 - Makes it, Quarry Jar: Rocks broken by a merge count as destroyed.
 - Makes it, The Vise: A rock he crushes counts as destroyed.
@@ -7183,6 +7674,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: A Fusion II is made from two Fusion Is, and does everything both did.
 - Rule: Once fused, the parts are not offered again unless another fusion needs one.
 - Makes it: Superglue, Yin, Tang, Bigger Haul, Graft Jar.
+- Uses it, Cookbook: A grey F marks every item with a fusion you have not found, so no F means no fusion you can make yet.
 - Uses it, Grafter: +2 Mult for every fusion you hold.
 - Uses it, Rootstock: Making one gives +2 levels to a random seed.
 - Uses it, Graft Jar: Your first charm fusion takes no slot.
@@ -7212,6 +7704,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Glass** (Fruit you can get): Drop a bigger fruit on it and it breaks into two, a size smaller.
 - Rule: A Glass Cherry just breaks, which counts as destroyed.
 - Rule: Glass is not made of rock: rock items do nothing with it.
+- Makes it, Citrus Leafminers: Sugar Glass: every Lemon and Orange. It breaks into two fruit 2 sizes smaller, also when it lands on a bigger fruit.
+- Makes it, Citrus Leafminers contract: Citrus Leafminers for one jar, for 4 coins.
 - Makes it: Glasshouse Graft, Sugar Glass Pear, Haunted Glasshouse, Spectral Orchard, Mutagen.
 - Uses it, Kintsugi: The halves turn gold and join back up, which counts as a merge.
 - Uses it, Pip Collector: Two smaller halves mean more small merges.
@@ -7273,6 +7767,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Heavy and bouncy fruit** (Fruit you can get): Heavy fruit sink and push others aside. Bouncy ones spring 4 times.
 - Rule: Heavy is 8 times the weight. It lasts until the fruit merges or the jar ends.
 - Rule: Helix, the toxin and the toads leave both kinds alone.
+- Makes it, Overwatered: Every 3rd fruit is Heavy.
+- Makes it, Overwatered contract: Overwatered for one jar, for 3 coins.
 - Makes it, Playground: Cherries and Strawberries bounce.
 - Makes it, Ballast: Not Heavy, but Apples and bigger fall faster and hit harder.
 - Makes it: Lead Weight, Sinkhole, Rubber Tree.
@@ -7340,6 +7836,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Pesticide stops every kind of mould, the helpful kinds too.
 - Makes it, Worms: Every 12th drop arrives mouldy.
 - Makes it, Worms contract: Worms for one jar, for 4 coins.
+- Makes it, Queensland Fruit Fly: Every 6th drop goes mouldy if you do not merge it within 5 drops.
+- Makes it, Queensland Fruit Fly contract: Queensland Fruit Fly for one jar, for 3 coins.
 - Makes it, The Rot: Fruit of size 6 or smaller go mouldy on the floor. In phase 2 every mouldy fruit passes it on every 3 drops.
 - Makes it, Sour Graft: Beehive, Golden Hour and Prospector send mouldy fruit when they work backwards.
 - Makes it: Mushroom Ring.
@@ -7478,6 +7976,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, The Quarry: Every 5th drop is a rock. In phase 2 every 3rd, and each bursts into 3 small ones after 4 drops.
 - Makes it, Rubble: Every 5th drop is a rock, for one jar, and you are paid a crate for it.
 - Makes it, Blight contract: Blight for one jar, for 3 coins.
+- Makes it, Gall Wasp: Every 6th drop leaves a small rock when it merges.
+- Makes it, Gall Wasp contract: Gall Wasp for one jar, for 4 coins.
 - Makes it, The Twins: Every merge that makes a size 3 or bigger drops an Evil Cherry.
 - Makes it, The Sky Whale: Clouds count as rocks for as long as you leave them alone.
 - Makes it, The Gambler: Skulls are its most common spin, and each drops a rock.
@@ -7533,7 +8033,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Seeds last the whole run, and nothing takes them away.
 - Makes it, Seed Sale: 3 free seeds.
 - Makes it, Sower: Every 3rd meal gives a level.
-- Makes it: Seed Vault, Greenhouse, Harvest Festival, Bloom, Eden, Honeycomb, Low Ceiling, Sticky Fingers, Bramble contract, Wooden crate, Gold crate, Melon crate, Seed Packet, Gardener, Rootstock, Cross-Pollination, Seed Bank, Late Bloomer, Seed Bag, Potting Shed.
+- Makes it: Seed Vault, Greenhouse, Harvest Festival, Bloom, Eden, Honeycomb, Low Ceiling, Sticky Fingers, Bramble contract, Slugs and Snails contract, Earwigs contract, Hermit Crab contract, Cross-Pollination contract, Wooden crate, Gold crate, Melon crate, Seed Packet, Gardener, Rootstock, Cross-Pollination, Seed Bank, Late Bloomer, Seed Bag, Potting Shed.
 - Uses it, Harvest Feast: Meals of a seeded size score double.
 - Uses it: Greenhouse, Harvest Festival, Eden, Seed Vault, Abacus, Harvest Moon, Sprout, Volunteer Seedlings, Polyculture, Family Tree.
 - Works against it, Bleak Night: Every seed counts as your lowest one. Keep them level and he does nothing.
@@ -7652,6 +8152,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: The Glutton cannot eat it.
 - Makes it, The Syrup: Every 3rd fruit is Sticky, then every 2nd.
 - Makes it, Sticky Fingers: Every 3rd fruit, for one jar, and it pays a seed level.
+- Makes it, Aphids: Every 5th fruit, a size smaller than it should be.
+- Makes it, Aphids contract: Aphids for one jar, for 5 coins.
 - Makes it, Fruit Bat: 2 Sticky fruit a visit.
 - Makes it, Messy Eater: A Sticky merge makes the fruit around it Sticky.
 - Makes it: Maple Tap, Flying Fox.
@@ -7775,6 +8277,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Candied: when it merges, the merge scores 40 more points. This is not the Candied edition on an item.
 - Rule: Brittle: crumbles 6 seconds after landing if it has not merged, which counts as destroyed.
 - Rule: Golden egg: when it merges, it pays half the new fruit's size in coins.
+- Makes it, Spider Mites: Every 4th fruit is Brittle.
+- Makes it, Spider Mites contract: Spider Mites for one jar, for 4 coins.
 - Makes it, The Mint: Stamps the smallest fruit next to a big merge into a coin fruit.
 - Makes it, Golden Goose: Every 10th fruit is a golden egg.
 - Makes it, Compost: Every 3rd meal makes your Next fruit Candied.
@@ -7881,7 +8385,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 ### Ways to play
 
 **Challenges** (Ways to play): Send a friend a 4-depth run on the same seed.
-- Rule: One attempt each, within 7 days. Whoever gets furthest wins, and score breaks a tie.
+- Rule: One attempt each, within 7 days. Beating the depth 4 boss ends the run. Whoever gets furthest wins, and score breaks a tie.
 
 **Co-op** (Ways to play): A jar each and one shared target.
 - Rule: The target is ×1.6 (Easy), ×2 (Normal) or ×2.4 (Hard) of one player's.
@@ -7913,8 +8417,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Firefly Glade: Glowing fruit stay lit through Lights Out.
 - Works against it, The Fog: The same rule as a Blindfold.
 
-**The daily run** (Ways to play): The same short run for everybody, once a day.
-- Rule: 4 depths, each about as hard as two normal ones averaged. Every jar pays double.
+**The daily run** (Ways to play): The same short run for everybody, once a day. A new one starts at 1:30 pm Sydney time.
+- Rule: 4 depths, each about as hard as two normal ones averaged. Every jar pays double. Beating the depth 4 boss ends the run.
 - Rule: The jar and the seed are the same for all players.
 - Rule: Finishing one pays Buds: 10, 2 for each depth cleared and 10 for a win. Each day in a row after the first adds 5, up to 20 from the fifth day. A run given up before a depth is cleared pays nothing.
 - Rule: Buds only buy looks, in the Daily shop.

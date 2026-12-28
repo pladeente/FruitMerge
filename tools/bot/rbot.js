@@ -65,12 +65,16 @@ let bx=null,by=-1;
      else if(t.id==='shatter'){f=sn.find(x=>x[3]==='stone');}
      if(!f)return;if(G.g.use(t.id,i)===false)return;const L=pk.L,Rw=pk.Rw;G.g.up(L+f[0]*(Rw-L),pk.bot-f[1]*Wd);return;}
     G.g.use(t.id,i);});};
+  /* 28 Dec: LG = every jar played, [depth, jar, drops left, share of the target, boss, curses, contract], WHY = how the run ended. sign: 1 signs every contract, or a list of ids */
+  const LG=[];let WHY='',lk='';{const e=window.rgEv;if(!e.wh){window.rgEv=function(r,n,d){if(n==='end')window.WHYB=d.why;return e.apply(this,arguments);};window.rgEv.wh=1;}window.WHYB='';}
+  const note=()=>{const k=R.depth+'.'+R.jar,pk=G.g.peek(),c=R.cfg||{};if(k!==lk){lk=k;LG.push([R.depth,R.jar,0,0,c.boss||'',[c.en,c.en2,c.de].filter(Boolean).join('+'),c.ct||'']);}const l=LG[LG.length-1];l[2]=pk.dl;l[3]=+(pk.js/c.quota).toFixed(2);};
   let steps=0,shopK='';
   while(steps++<4000){
    if(G.over||!RUN||RUN!==R)break;
-   if(G.state==='play'){for(let k=0;k<(SK>2&&RUN.bs&&RUN.bs[RUN.depth-1]!=='clock'?66:40)&&G.state==='play';k++)up();if(G.state==='play'){tools();for(let k=0;k<4&&G.state==='play';k++)up();}if(G.state==='play')drop();continue;}
+   if(G.state==='play'){note();for(let k=0;k<(SK>2&&RUN.bs&&RUN.bs[RUN.depth-1]!=='clock'?66:40)&&G.state==='play';k++)up();if(G.state==='play'){tools();for(let k=0;k<4&&G.state==='play';k++)up();}if(G.state==='play')drop();continue;}
    // screens
    if(bt('rbank')){R.won=1;break;}
+   {const l=q('button[data-a="rleave"]');if(l)l.disabled=false;} /* 28 Dec: since v1.233.1 Leave waits for the reels, which never turn here: 2 runs in 5 stopped at their first crate with full slots and counted as lost */
    if(bt('rpt')){/* skill tree prompt: learn directly */learn();}
    const tk=[...document.querySelectorAll('#ui button[data-a="rtake"]:not([disabled])')];
    if(tk.length){learn();const fu=tk.find(b=>R.crate&&R.crate.opts[+b.dataset.i]&&R.crate.opts[+b.dataset.i].k==='fu');let pick=fu||tk.find(b=>{const o=R.crate.opts[+b.dataset.i];return o&&!(noPet&&PLK[o.id])&&!ban.has(o.id);})||null;if(SK===1)pick=tk[Math.floor(rn()*tk.length)];else if(SK>2&&!fu){let bv=0;for(const b of tk){const o=R.crate.opts[+b.dataset.i];if(!o||!CH[o.id]||CH[o.id].o||ban.has(o.id)||noPet&&PLK[o.id]||R.ch.length>=RG.slots(R))continue;const v=wth(o.id)*(1+kn(o.id));if(v>bv){bv=v;pick=b;}}}if(pick){pick.click();continue;}if(clk(bt('rleave')))continue;}
@@ -78,7 +82,8 @@ let bx=null,by=-1;
    const key=R.depth+'.'+R.jar;
    if(R.at==='shop'&&q('button[data-a="rhub"]')){if(shopK!==key){shopK=key;shop();}else clk(bt('rhub'));continue;}
    if(shopK!==key&&clk(bt('rshop')))continue;
-   const go=q('.mpgo');if(go&&!q('button[data-a="rgo"]')){go.click();continue;}
+   const go=q('.mpgo');if(S.sign&&R.ct&&!R.ct.on&&(S.sign===1||S.sign.includes(R.ct.id)))R.ct.on=1;if(go&&!q('button[data-a="rgo"]')){go.click();continue;}
+   if(S.sign&&R.ct&&!R.ct.on&&(S.sign===1||S.sign.includes(R.ct.id)))R.ct.on=1;
    if(clk(bt('rgo')))continue;
    if(clk(bt('rleave')))continue;
    if(clk(bt('rhub')))continue;
@@ -87,8 +92,9 @@ let bx=null,by=-1;
    if(any){any.click();continue;}
    return {depth:R.depth+R.jar/3,win:0,err:'stuck '+[...document.querySelectorAll('#ui button[data-a]')].map(b=>b.dataset.a).join(',')};
   }
+  if(!R.won&&!window.WHYB)return{seed:S.seed,depth:(R.depth-1)+R.jar/3,win:0,lg:LG,err:'stuck: '+[G.state,R.at,R.coins,steps,[...document.querySelectorAll('#ui button')].map(b=>b.dataset.a+(b.disabled?'-':'')).join(','),document.querySelector('#ui').innerText.slice(0,160)].join(' | ')};
   const d=R.won?9:(R.depth-1)+R.jar/3+ (G.over?0:0);
-  return {seed:S.seed,depth:R.won?8:(R.depth-1)+R.jar/3,win:R.won?1:0,coins:R.coins,ch:R.ch.map(c=>c.id),qs:R.ch.filter(c=>c.q>1).map(c=>c.id+'x'+c.q).join(' '),sk:((R.ch.find(c=>PLK[c.id])||{}).sk||[]).join('')};
+  return {seed:S.seed,depth:R.won?8:(R.depth-1)+R.jar/3,win:R.won?1:0,why:R.won?'':window.WHYB,lg:LG,or:R.or.map(c=>c.id),coins:R.coins,ch:R.ch.map(c=>c.id),qs:R.ch.filter(c=>c.q>1).map(c=>c.id+'x'+c.q).join(' '),sk:((R.ch.find(c=>PLK[c.id])||{}).sk||[]).join('')};
  };
 }
 (async()=>{const b=await chromium.launch();
