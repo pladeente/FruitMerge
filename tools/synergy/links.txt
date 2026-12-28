@@ -1244,6 +1244,98 @@ sour nurs: Weeding backwards doubles your Cherries.
 sour stooth: Rubber Tree backwards sends Sticky fruit.
 sour x rgard: The one Orchard item that stops sending rocks.
 sour x soil: Every fruit drops a size smaller.
+aphid stooth: Every 5th fruit is Sticky, for 20 more points.
+aphid ffox: Every 5th fruit is Sticky and merges at ×2.
+aphid fox.Camp: Its Sticky fruit never count as over the line.
+aphid glut: He cannot eat a Sticky fruit.
+aphid ct.sticky: Together, about every 2nd or 3rd fruit is Sticky.
+ants ash: 15 points for each fruit they carry off.
+ants compost: Each fruit they carry off is destroyed, so the Mult grows.
+ants tidy: They keep the jar emptier for you.
+ants x hoard: One fruit less in the jar, every 6 drops.
+mites ash: A Brittle fruit that crumbles is worth 15 points.
+mites compost: A Brittle fruit that crumbles still grows the Mult.
+mites bonfire: A crumble lights the next 3 merges.
+mites term: Two sources of Brittle fruit.
+mites hour: A Brittle fruit that crumbles is sand for him, and costs you a drop.
+mites x ripe: A Brittle fruit is gone before its points build up.
+shake slugs: Throws the fruit about, so slimy sides turn away.
+rumble slugs: Jiggles a slimy fruit round to its clean side.
+lady.Aphid_Patrol slugs: She cleans the slime off the fruit she rides.
+mealy hoard: A woolly fruit waits in the jar, and each one is Mult.
+mealy ripe: A woolly fruit gains points for every drop it waits.
+lady.Aphid_Patrol mealy: She takes the wool off the fruit she rides.
+mealy x bull: A woolly fruit cannot merge as it lands.
+scale hoard: A shelled fruit waits in the jar, and each one is Mult.
+scale ripe: A shelled fruit gains points for every drop it waits.
+lady.Aphid_Patrol scale: She takes the shell off the fruit she rides.
+scale x bull: A shelled fruit cannot merge as it lands.
+miner fry: The pieces are small, and small merges are ×2.
+miner pip: More small pieces, more small merges, and the Mult stays.
+miner kintsugi: Sugar Glass is Glass: the pieces turn gold and join back up.
+miner x citrus: More Lemons means more Sugar Glass.
+miner x lterr: More Lemons means more Sugar Glass.
+miner x oblos: More Oranges means more Sugar Glass.
+rumble earw: Nudges a match into the spiky fruit, which is the only way to merge it.
+earw ash: 15 points for each fruit the spikes pop.
+earw compost: Each fruit the spikes pop is destroyed, so the Mult grows.
+earw bonfire: A pop lights the next 3 merges.
+lady.Aphid_Patrol earw: She takes the spikes off the fruit she rides.
+earw x bull: A match dropped straight on a spiky fruit is popped, not merged.
+pesti qfly: Your fruit never go mouldy, so nothing is stung.
+qfly bcheese: Let two stung fruit go mouldy and they merge at ×2.
+qfly fondue: A stung fruit gone mouldy merges with any fruit of its size, at ×2.
+lady.Aphid_Patrol qfly: She cures the sting.
+qfly x prosp: A stung gold fruit loses its gold when it goes mouldy.
+lady.Aphid_Patrol codl: She takes the grub out of the fruit she rides.
+codl x trellis: The grub takes a size off your biggest merge.
+codl x collect: A size lost on the way to a Pear.
+swap gobsw: You can send his fruit back to Next.
+gobsw x fore: He changes the fruit you had planned for.
+cuck x bull: An egg cannot merge until it has landed and hatched.
+cuck x fore: An egg does not say what size it will be.
+gall garg: Every lump that merges leaves a rock, and each is +0.5 Mult.
+gall hstone: Every lump that merges leaves a rock, and each is ×1.2.
+gall zen: The rocks from its lumps join your boulders.
+gall geode: The rocks from its lumps crack into gold fruit.
+gall ppol: Each rock from a lump adds 15 points to merges that touch it.
+gall sthenge: The rocks from its lumps merge into gold fruit.
+bag magp: 3 more drops, so it is easier to finish with 6 left.
+magp x clutch: Its bonus is on your last 5 drops, and using them costs you 10 coins.
+locu ash: 15 points for each fruit they eat.
+locu compost: Each fruit they eat is destroyed, so the Mult grows.
+locu tidy: They clear 3 small fruit out of the jar.
+locu bonfire: Their meal lights the next 3 merges.
+lady.Aphid_Patrol locu: She shoos the locust off the fruit she rides.
+crab bull: Only a falling match merges with its fruit, and that is ×2.
+lady.Aphid_Patrol crab: She turns the crab out of the fruit she rides.
+crab x whirl: Its fruit does not merge with one that has already landed.
+metro bats: 2.5 seconds between merges makes the combo of 4 easier.
+jar.relay bats: 2 seconds between merges makes the combo of 4 easier.
+rrot dew: Its Cherries are over by phase 2, so it can sit on the left and rot first.
+rrot x orch: Every item that rots is 0.5 Mult less.
+wlog x mulch: Your crops only grow for half of your fruit.
+metro udry: 2.5 seconds between merges makes the combo of 3 easier.
+udry droll: The 3rd merge wakes your Orchard and pays Drumroll too.
+udry x orch: No Mult for items that are asleep.
+owat hive: Every 3rd fruit is pollinated, not every 6th.
+owat smaple: Every 5th fruit is Candied, not every 10th.
+owat web: A Heavy fruit counts 8 times on her silk.
+owat x low: Merges in the water at the bottom score half.
+crot garg: Most items send rocks when they work backwards, each +0.5 Mult.
+crot rgard: Backwards it only stops its own rocks, so it costs you nothing.
+crot x soil: If it is your rarest, every fruit drops a size smaller.
+sprout minr: The first time you make the bigger size, its new level counts twice.
+cross mutag: It gives any variant anyway, so nothing is lost.
+cross smaple: Its Candied fruit can come as a Boom fruit or a Wildcard.
+piggy toll: 3 more coins a jar to pay him with.
+toll x orch: No Mult for an item until you have paid for it.
+toll x cint: What you pay him earns no interest.
+book hive: Win the bet and every 3rd fruit is pollinated.
+fore book: You see whether the fruit you need are coming.
+swap book: Pick the better of two fruit for his bet.
+prun x orch: Only the half that works counts.
+prun x mulch: It can be shuffled out of the half that works.
 flag blight: White Flag brings no curses, the useful ones included.
 thick sour: The Orchard curse starts in phase 2, and this delays it.
 # ---- Contracts ----
@@ -1278,6 +1370,40 @@ ct.cworms pesti: Your fruit never go mouldy, so the coins are free.
 ct.cfrost isculpt: You are paid coins to be sent frozen fruit.
 ct.cfrost fondue: Frozen fruit merge at ×2.
 ct.cbramble tarot: Its curse hides Next already, so the seed level is free.
+ct.caphid stooth: You are paid coins to be sent Sticky fruit.
+ct.caphid ffox: You are paid coins to be sent Sticky fruit.
+ct.cants compost: You are paid coins to have fruit destroyed.
+ct.cmites ash: You are paid coins to be sent fruit that crumble.
+ct.cmites bonfire: You are paid coins to be sent fruit that crumble.
+shake ct.cslugs: Slimy sides turn away when the pile is thrown.
+ct.cmealy ripe: The wool keeps a fruit in the jar while its points grow.
+ct.cscale ripe: The shell keeps a fruit in the jar while its points grow.
+ct.cminer kintsugi: You are paid coins to be sent Glass.
+ct.cminer fry: You are paid coins for more small merges.
+ct.cearw bonfire: You are paid a seed level, and every pop lights 3 merges.
+ct.cqfly pesti: Your fruit never go mouldy, so the coins are free.
+ct.cqfly bcheese: You are paid coins to be sent fruit that go mouldy.
+ct.ccodl lady.Aphid_Patrol: She takes the grub out of the fruit she rides.
+ct.cgobsw swap: You can send his fruit back to Next.
+ct.ccuck x bull: An egg cannot merge until it has landed and hatched.
+ct.cgall garg: You are paid coins to be sent rocks.
+ct.cgall hstone: You are paid coins to be sent rocks.
+ct.cgall zen: The rocks join your boulders.
+ct.cmagp bag: 3 more drops, so it is easier to keep the loan.
+ct.clocu ash: You are paid coins to have fruit eaten.
+ct.ccrab bull: Its fruit only merges with a falling match, and that is ×2.
+ct.cbats metro: The combo of 4 is easier, and then the jar is a normal one.
+ct.crrot x orch: Every item that rots is 0.5 Mult less.
+ct.cwlog x mulch: Your crops only grow for half of your fruit.
+ct.cudry metro: The combo of 3 that wakes your Orchard is easier.
+ct.cowat hive: You are paid for a jar with twice the pollinated fruit.
+ct.cowat x low: Merges in the water at the bottom score half.
+ct.ccrot rgard: Backwards it only stops its own rocks, so the coins are nearly free.
+ct.cminr sprout: The bigger size's new level counts twice the first time.
+ct.ccross mutag: It gives any variant anyway, so the seed level is free.
+ct.ctoll piggy: Its coins help pay him.
+ct.cbook hive: Win the bet and you are paid for twice the pollinated fruit.
+ct.cprun x orch: Only the half that works counts.
 # ---- Starting jars ----
 jar.classic bribe: Nothing special to protect, so you can build any way you like.
 jar.kit show: 3 tools is +3 Mult when you use each once.

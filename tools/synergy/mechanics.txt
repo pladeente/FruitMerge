@@ -11,6 +11,8 @@
 + stone: Every 5th drop is a rock. In phase 2 every 3rd, and each bursts into 3 small ones after 4 drops.
 + ct.stone: Every 5th drop is a rock, for one jar, and you are paid a crate for it.
 + ct.cblight: Blight for one jar, for 3 coins.
++ gall: Every 6th drop leaves a small rock when it merges.
++ ct.cgall: Gall Wasp for one jar, for 4 coins.
 + twins: Every merge that makes a size 3 or bigger drops an Evil Cherry.
 + whale: Clouds count as rocks for as long as you leave them alone.
 + gamble: Skulls are its most common spin, and each drops a rock.
@@ -98,6 +100,8 @@
 . A Glass Cherry just breaks, which counts as destroyed.
 . Glass is not made of rock: rock items do nothing with it.
 + ggraft sglass hglass sporch mutag
++ miner: Sugar Glass: every Lemon and Orange. It breaks into two fruit 2 sizes smaller, also when it lands on a bigger fruit.
++ ct.cminer: Citrus Leafminers for one jar, for 4 coins.
 * kintsugi: The halves turn gold and join back up, which counts as a merge.
 * pip: Two smaller halves mean more small merges.
 * fry: The halves are smaller, and small merges are ×2.
@@ -171,6 +175,8 @@
 + mtap ffox
 + sticky: Every 3rd fruit is Sticky, then every 2nd.
 + ct.sticky: Every 3rd fruit, for one jar, and it pays a seed level.
++ aphid: Every 5th fruit, a size smaller than it should be.
++ ct.caphid: Aphids for one jar, for 5 coins.
 + fox.Fruit_Bat: 2 Sticky fruit a visit.
 + fox.Messy_Eater: A Sticky merge makes the fruit around it Sticky.
 * stooth: +20 points a merge.
@@ -237,6 +243,8 @@
 . Brittle: crumbles 6 seconds after landing if it has not merged, which counts as destroyed.
 . Golden egg: when it merges, it pays half the new fruit's size in coins.
 + treat sbush mtree smaple term
++ mites: Every 4th fruit is Brittle.
++ ct.cmites: Spider Mites for one jar, for 4 coins.
 + mint: Stamps the smallest fruit next to a big merge into a coin fruit.
 + goose: Every 10th fruit is a golden egg.
 + cat.Compost: Every 3rd meal makes your Next fruit Candied.
@@ -272,6 +280,8 @@
 . Heavy is 8 times the weight. It lasts until the fruit merges or the jar ends.
 . Helix, the toxin and the toads leave both kinds alone.
 + lead sink rubber
++ owat: Every 3rd fruit is Heavy.
++ ct.cowat: Overwatered for one jar, for 3 coins.
 + play: Cherries and Strawberries bounce.
 + ball: Not Heavy, but Apples and bigger fall faster and hit harder.
 * low: It sinks into the bottom third.
@@ -315,6 +325,8 @@
 . Pesticide stops every kind of mould, the helpful kinds too.
 + worms: Every 12th drop arrives mouldy.
 + ct.cworms: Worms for one jar, for 4 coins.
++ qfly: Every 6th drop goes mouldy if you do not merge it within 5 drops.
++ ct.cqfly: Queensland Fruit Fly for one jar, for 3 coins.
 + rot: Fruit of size 6 or smaller go mouldy on the floor. In phase 2 every mouldy fruit passes it on every 3 drops.
 + sour: Beehive, Golden Hour and Prospector send mouldy fruit when they work backwards.
 * fondue: Mouldy fruit merge with any fruit of their size, at ×2.
@@ -399,6 +411,8 @@
 + falc.Fastest_Bird: One dive becomes two merges.
 + rpos.Joeys: Up to 3 carries in a row.
 * wildfire gfin aval carnival orchs scell wfort
+* bats: A combo of 4 scares them off for the rest of the jar.
+* udry: 3 merges in one combo wake your Orchard for 4 drops.
 * jar.relay: Merges outside a combo score half.
 * stopw.Fever: A combo of 6 in a Lap makes everything ×2.
 - lodes: A Slam stops all your landed fruit from merging.
@@ -467,6 +481,10 @@
 . Petrified fruit count when they crumble at the start of the next jar.
 + glut: Every fruit he eats counts as destroyed.
 + whale: Every Cloud that bursts counts as destroyed.
++ ants: A fruit they carry off counts as destroyed.
++ mites: A Brittle fruit that crumbles counts as destroyed.
++ earw: Every fruit the spikes pop counts as destroyed.
++ locu: The 3 fruit they eat count as destroyed.
 + helix: What she swallows in phase 2 counts as destroyed.
 + jar.quarry: Rocks broken by a merge count as destroyed.
 + vise: A rock he crushes counts as destroyed.
@@ -666,7 +684,9 @@
 . Compound Interest and Gold Standard count coins you have earned, so spending them costs nothing.
 + goose mint gdig slotm hfund
 + tk.dbl: Doubles your coins, up to 20 more.
-+ ct.short ct.high ct.clock ct.cworms
++ ct.short ct.high ct.clock ct.cworms ct.caphid ct.cmites ct.cmealy ct.cminer ct.ccuck ct.cgall ct.clocu
++ ct.crrot ct.cwlog ct.cudry ct.ccrot ct.cprun
++ magp: 5 coins as the jar starts, yours to keep if you clear it with 6 drops left.
 + jar.market: The shop is cheaper to reroll, but unused drops pay nothing.
 + gamble: 777 pays 3 coins.
 * hfund ghand
@@ -705,7 +725,7 @@
 . A Legendary: 4 in 100 bought Charm Crates, 5 in 100 melon crates.
 . You can leave a crate for a few coins.
 + cr.wood cr.gold cr.melon
-+ tk.crate ct.prune ct.stone
++ tk.crate ct.prune ct.stone ct.cscale ct.ctoll
 + jar.bare: Every jar you clear drops a wooden crate.
 * crowbar: 1 more choice in every crate.
 * dip: Take 2 things from one crate.
@@ -739,7 +759,7 @@
 . Seeds last the whole run, and nothing takes them away.
 + svault green hfest bloom eden hcomb
 + tk.seed: 3 free seeds.
-+ ct.lid ct.sticky ct.cbramble
++ ct.lid ct.sticky ct.cbramble ct.cslugs ct.cearw ct.ccrab ct.ccross
 + cat.Sower: Every 3rd meal gives a level.
 + cr.wood cr.gold cr.melon
 * green hfest eden svault
@@ -799,25 +819,34 @@
 - rp.8: Bosses start in phase 2.
 ## t.curse | Curses | The run | hardy
 ~ Every boss jar brings one curse on your drops and one on your Orchard.
-. Drop curses run from the start: Blight, Overgrowth, Worms, Frost or Bramble.
-. Orchard curses start with phase 2: Uproot, Pest or Sour Graft.
-. Each one can feed a build: rocks from Blight, Cherries from Overgrowth, ×2 merges from Worms and Frost.
+. The drop curse runs from the start, and its creature sits in the top left of the jar.
+. The Orchard curse starts with phase 2, and its creature sits in the top right.
+. At Ripeness 7 and 8, some curses come as a pair on your drops: Aphids and Ants, Mealybugs and Scale, Queensland Fruit Fly and Codling Moth, Spider Mites and Citrus Leafminers, Magpie's Debt and Cuckoo, Slugs and Hermit Crab.
+. Only Magpie's Debt and Goblin Toll can take your coins below 0. While they are, you cannot buy anything.
+. Many of them can feed a build: rocks from Blight and Gall Wasp, Cherries from Overgrowth, Sticky fruit from Aphids, Glass from Citrus Leafminers, ×2 merges from Worms and Frost.
 . Cursed charms are different: a strong charm with a weak boss rule attached.
-+ blight overg worms frost bramble uproot pest sour
++ blight overg worms frost bramble
++ aphid ants mites slugs mealy scale miner earw qfly codl gobsw cuck gall magp locu crab bats
++ uproot pest sour rrot wlog udry owat crot minr book prun cross toll
 * garg: Blight and Sour Graft send you rocks.
 * nurs: Overgrowth sends you Cherries.
 * bcheese: Worms sends you mouldy pairs.
 * isculpt: Frost sends you frozen fruit.
+* compost: Ants, Spider Mites, Earwigs and Locusts destroy fruit.
 = hardy: Stops the Orchard curses. It is a Legendary upgrade.
-= pesti: Stops Worms.
+= pesti: Stops Worms and Queensland Fruit Fly.
+= lady.Aphid_Patrol: She clears slime, wool, shells, stings, grubs, spikes, locusts and crabs off the fruit she rides.
 = flag: No curses at all.
 ## t.pact | Contracts | The run | sign
 ~ A handicap you can sign for one jar, for pay.
-. From depth 2, every jar without a boss offers one, and each kind is equally likely. Signing is always up to you.
+. From depth 2, every jar without a boss offers one, and each kind on offer is equally likely. Signing is always up to you.
 . Ones that copy a boss's rule only come once that boss can.
-. Coins, a seed level or a crate if you clear the jar.
+. A contract with an Orchard curse only comes once you own 2 Orchard items, never with Hardy, and runs from the first drop.
+. Coins, a seed level or a crate if you clear the jar. Harder ones pay more, and five Orchard curses pay more the bigger your Orchard is.
 . Many of them hand you something a build wants: rocks, Sticky fruit, mould, Cherries, ice.
 + ct.short ct.high ct.lock ct.fog ct.mirror ct.clock ct.thin ct.lid ct.sticky ct.prune ct.stone ct.cblight ct.covg ct.cworms ct.cfrost ct.cbramble
++ ct.caphid ct.cants ct.cmites ct.cslugs ct.cmealy ct.cscale ct.cminer ct.cearw ct.cqfly ct.ccodl ct.cgobsw ct.ccuck ct.cgall ct.cmagp ct.clocu ct.ccrab ct.cbats
++ ct.crrot ct.cwlog ct.cudry ct.cowat ct.ccrot ct.cminr ct.ccross ct.ctoll ct.cbook ct.cprun
 * sign: 2 more coins for each one you clear.
 ## t.vary | Fruit variants | Fruit you can get | mutag
 ~ Eight special fruit your Orchard can make, and the charms that change them.
@@ -1216,6 +1245,31 @@
 . A thawed fruit keeps the "has been frozen" mark, which Ice Sculptor pays ×2 for on its next merge.
 ## bramble
 . Forecast, Magnifying Glass and Fortune Teller are hidden with Next.
+## qfly
+. Pesticide stops it: nothing is stung.
+## earw
+. Gold fruit, rocks and anchored fruit are safe from the spikes. Two spiky fruit pop each other.
+. Once both fruit have landed, a spiky fruit merges like any other, and the new fruit has no spikes.
+## crab
+. It moves into a fruit of size 3 to 9, 2 at most. The merge puts it out.
+## locu
+. A locust sits on one of your fruit. Merge that fruit and the count goes back down.
+## magp
+. The 5 coins come as the jar starts. The 10 are taken with your pay, even if you have fewer.
+## book
+. He names a fruit you already hold half of, and waits for 3 fruit in the jar first. Until the bet is settled your Orchard works as usual.
+## owat
+. The flood starts on the right half of the floor and spreads by an eighth of the jar at every pour. Only merges on the floor itself score half.
+## prun
+. Half is rounded down, but one item always works.
+## toll
+. 2 coins an item at depths 1 and 2, 3 at 3 and 4, 4 at 5 and 6, 5 at 7 and 8. Each one stays on for the rest of the jar.
+## cross
+. Rocks, Magnets and black holes stay what they are.
+## minr
+. Only for this jar. If the size above has the same level, nothing happens.
+## crot
+. If two are equally rare, it takes one of them.
 ## sour
 . Most Orchard items send rocks when they run backwards. Beehive, Golden Hour and Prospector send mouldy fruit, and Rubber Tree sends Sticky fruit.
 . Each Orchard item's page here says exactly what it does soured.

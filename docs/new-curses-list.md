@@ -1,6 +1,6 @@
-# The newer boss curses (v1.257, reworked and finished in v1.258, 28 Dec)
+# The newer boss curses (v1.257, reworked and finished in v1.258, contracts in v1.259, 28 Dec)
 
-The user's 16 names, 5 extra (all 21 kept by the user, 28 Dec) and the 7 ideas they ticked. Built on the branch, waiting on the user's look. Every boss brings two curses: one on your drops from the start (left twig), one on your Orchard from phase 2 (right twig). To try one: `?dev`, Curses, then start a boss jar.
+The user's 16 names, 5 extra (all 21 kept by the user, 28 Dec) and the 7 ideas they ticked. On main since v1.259. Every boss brings two curses: one on your drops from the start (left twig), one on your Orchard from phase 2 (right twig). To try one: `?dev`, Curses, then start a boss jar.
 
 "Cost" is what the curse took off a plain bot's score on 24 seeded boss jars, give or take 3 or 4 points. The bot matches fruit and nothing more: it never plans, never pays the Toll, never avoids the water. The old ones on the same jars: Blight -12%, Worms -10%, Overgrowth -9%, Frost 0%, Pest and Sour Graft -8%.
 
@@ -33,12 +33,12 @@ The user's 16 names, 5 extra (all 21 kept by the user, 28 Dec) and the 7 ideas t
 | Root Rot | Every 4 drops your leftmost working item switches off | -7% | End phase 2 fast, or keep the best item last |
 | Waterlogged | Your Orchard only works on half of your fruit | -1% | Lean on charms |
 | Underwatered | Your Orchard is asleep, 3 merges in one combo wake it for 4 drops | -1% | Combo builds keep it awake |
-| Overwatered | Your items give their fruit twice as often, but every 3rd fruit is Heavy and the right half of the floor is flooded: a merge in the water scores half | -16% | Build on the dry side |
+| Overwatered | Your items give their fruit twice as often, but every 3rd fruit is Heavy. Half the floor is flooded, and more every 3 drops: a merge in the water scores half | -10% | Build on the dry side |
 | Crown Rot | Your rarest item works backwards | -2% | Two items of the same kind |
 | Mineral Imbalance | Your highest seed level trades places with the size above it | -5% | Merge the bigger size for a while |
 | Cross-Pollination | Every special fruit comes as a different one, at random | not measured | Specimen Board loves it |
 | Goblin Toll | Every item is switched off. Tap one to pay for it: 2 coins at depths 1 and 2, then 3, 4, and 5 at depths 7 and 8. You can go into debt | -5% unpaid | Pay for the one the build needs |
-| Goblin Bookie (new) | He bets you can not make one fruit twice in 10 drops. Win and your Orchard works twice as often, lose and it switches off | -5% (won 9 of 24) | It is always a size you hold half of. Drop everything and make it |
+| Goblin Bookie (new) | He bets you can not make one fruit twice in 10 drops. He waits until the jar has 3 fruit. Win and your Orchard works twice as often, lose and it switches off | -5% (won 9 of 24) | It is always a size you hold half of. Drop everything and make it |
 | Pruning Goblin (new) | Every 5 drops he shuffles your Orchard. Only the first half works | -4% | Few items, all good |
 
 ## Two that go together (Ripeness 7 and 8)
@@ -59,4 +59,20 @@ A boss whose drop curse is one of these brings the other too. Ripeness 7 and 8 o
 - Goblin Swap, Cuckoo, Leafminers and the bats cost a person more than the numbers say.
 - Debt: only the Toll and the Magpie can cause it. In debt you can not buy, earn no interest, and pay it off with what you earn next.
 - The ladybird's Aphid Patrol skill cleans wool, shells, stings, grubs, locusts and crabs too.
-- Not made yet: sounds (the user composes), curse contracts for the new ones, wiki lines.
+- Not made yet: sounds (the user composes).
+
+## As contracts (v1.259)
+
+On jars 1 and 2, for the whole jar. An Orchard curse only comes with 2 Orchard items or more. Cost: score lost by the plain bot with a strong Orchard, 24 seeds.
+
+| Pay | Contracts, with the cost |
+|---|---|
+| 2 coins | Magpie's Debt (coins only) |
+| 3 coins | Ants -5%, Goblin Swap -5%, Fruit Fly -3%, Fruit Bats (sight only), Codling Moth +3%, Overwatered +4%, Goblin Bookie +11% (won 16 of 24), Mineral Imbalance +15% |
+| 4 coins | Cuckoo -11%, Leafminers -10%, Gall Wasp -8%, Mealybugs -8%, Spider Mites -7%, Locusts -6% |
+| 5 coins | Aphids -16% |
+| A seed level | Earwigs -12%, Slugs -12%, Hermit Crab -11%, Cross-Pollination -10% |
+| A wooden crate | Goblin Toll -38% unpaid, Scale -18% |
+| 2 coins and 1 for each Orchard item, 8 at most | Crown Rot -34%, Root Rot -33%, Underwatered -26%, Pruning Goblin -25%, Waterlogged -23% |
+
+A plus means the curse can be turned to your side with the right Orchard. For comparison: Worms -23%, Blight -11%, Bramble 0%.
