@@ -80,7 +80,7 @@ function makeGame(W,H,wild,onOver,ro){ /* ro = rogue run hooks (RG.ro), null in 
  const cuR=()=>typeof RUN==='undefined'||!RUN?null:J&&J.ct?RUN.ct:RG.curse(RUN);
  function mgLn(){const c=ro&&!ro.his&&cuR();mgO=0;if(!c||c[3])return;c[3]=1;ro.coins+=5;mgT=time+1.8;} /* mgT: the coins fly once it has landed and the boss's card is gone */
  function cuHatch(f){f.cuk=0;const l=rint(6);f.l=l;f.bt=0;const r=rad(l);f.x=clampN(f.x,L+r,Rw-r);f.y=Math.min(f.y,bot-r);burst(f.x,f.y,'#b0ecfc',12);floatTxt(FN[l]+'!',f.x,f.y-r-12,'#2f83c6',15);snd('pop');cuAc('cuck');}
- function cuTurn(){if(!ro||ro.his||!J||done)return;for(const f of fr){if(f.dead)continue;const r=rad(f.l);if(f.wl>0&&!--f.wl)burst(f.x,f.y,'#ffffff',10);if(f.stg>0&&f.landed&&!--f.stg&&!f.rot&&f.sp!=='stone'){f.rot=1;f.mold=1;f.gold=0;floatTxt('Mouldy!',f.x,f.y-r-8,'#5e7d24',16);}}
+ function cuTurn(){if(!ro||ro.his||!J||done)return;for(const f of fr){if(f.dead)continue;const r=rad(f.l);if(f.wl>0)--f.wl;if(f.stg>0&&f.landed&&!--f.stg&&!f.rot&&f.sp!=='stone'){f.rot=1;f.mold=1;f.gold=0;floatTxt('Mouldy!',f.x,f.y-r-8,'#5e7d24',16);}}
   const ok=f=>crOk(f)&&f.landed&&!noMerge(f)&&!f.kp&&!f.egg;
   if(eH('slugs')&&jd%3===0&&slg)slg.w=1;if(eH('locu')){if(!lcM)cuLoc();lcM=0;}if(eH('crab'))cbGo();if(eH('magp')&&dl<6&&!mgO){mgO=1;cuAc('magp');floatTxt('Too slow! It wants 10 coins',W/2,line+70,'#c0396a',17);}
   if(eH('ants')&&jd%6===0){const c=fr.filter(ok).sort((a,b)=>a.l-b.l||b.y-a.y),t=c.find((f,i)=>c[i+1]&&c[i+1].l===f.l);if(t){t.dead=true;crF=1;cuAc('ants');floatTxt('Ants!',t.x,t.y-rad(t.l)-12,'#b04a1a',16);if(fx)fx.ev('cuant',{x:t.x,y:t.y,r:rad(t.l),l:t.l});died(1);}}

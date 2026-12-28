@@ -291,9 +291,7 @@ Object.assign(CUM,{
   mk(p){return cuBt(p==='i'||p==='b'?'z':p==='l'?'l':p==='r'?'o':'a',p==='b'?1:0);}}
 });
 /* the marks a cursed fruit carries (engine.js cuMk: k = the kind, n = drops left), upright on the fruit whatever way it rolled. R = its radius in cells */
-const CUX={
- /* wool: 9 tufts of three sizes round the rim, 6 with 2 drops left, 3 with 1 */
- w(R,n){const m=new Map(),q=n>2?9:n>1?6:3;for(let k=0;k<q;k++){const t=k/q*6.283-1.2,a=Math.max(1.4,R*[.35,.25,.31][k%3]),e=R*[.82,.96,.88][k%3],x=Math.cos(t)*e,y=Math.sin(t)*e;for(let j=Math.floor(y-a);j<=y+a;j++)for(let i=Math.floor(x-a);i<=x+a;i++){const d=Math.hypot(i-x,j-y);if(d<=a)m.set(i+','+j,(i-x)+(j-y)>a*.7||(i-x)+(j-y)>a*.1&&(i+j*2)%5===0?'#cac8d4':'#ffffff');}}return m;},
+const CUX={ /* the Mealybugs' wool (w, y) is in mealy-wool.js */
  /* a scale's shell: a ridged brown dome over the top two thirds */
  s(R){const m=new Map(),b=Math.round(R*.05);for(let j=-R-1;j<=b;j++)for(let i=-R-1;i<=R+1;i++){const d=Math.hypot(i,j);if(d>R+1.2)continue;const u=(i+j)/R,rg=Math.round(Math.hypot(i,j-b))%4===0;m.set(i+','+j,j===b?'#5f2f16':rg?(u<-.4?'#c98a44':'#6e3a1c'):u<-.9?'#eebf78':u<-.2?'#c98a44':u<.5?'#96562a':'#6e3a1c');}return m;},
  /* stung: a sore with a dark hole, and more rot spots the closer it is to going mouldy */
@@ -312,8 +310,6 @@ const CUX={
  /* a small hermit crab with the fruit for a shell: n = 0, 1 walking right (standing: 0), 2, 3 walking left */
  h(R,n){const o=gpN(),y=R-9,x=Math.round(R*.45);if(n<2){cuS(o,x-7,R-2,n?['.L..L..L.','L..L..L..']:['L..L..L..','.L..L..L.']);cuS(o,x-3,y+2,['.NMMM.','NMMMML','MMMMLL','.LLLL.'],1);cuS(o,x-2,y-1,['N..N','L..L','L..L'],0);cuS(o,x-4,y-4,['www.www','wwk.wwk','www.www'],1);cuS(o,x+3,y+(n?1:2),['.NN..','NMMM.','MMkkk','LMMML','.LLL.'],1);}
   else{cuS(o,-x-2,R-2,n>2?['.L..L..L.','..L..L..L']:['..L..L..L','.L..L..L.']);cuS(o,-x-3,y+2,['.NMMM.','NMMMML','NMMMLL','.LLLL.'],1);cuS(o,-x-2,y-1,['N..N','L..L','L..L'],0);cuS(o,-x-3,y-4,['www.www','kww.kww','www.www'],1);cuS(o,-x-8,y+(n>2?1:2),['..NN.','.NMMM','kkkMM','NMMML','.LLL.'],1);}return o.m;},
- /* a tuft of wool where something stuck to a Mealybug's fruit */
- y(R){const m=new Map(),a=R>7?3.4:2.6;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const d=Math.hypot(i,j*1.15);if(d>a+((i*5+j*3)%3===0?.7:0))continue;m.set(i+','+j,i+j>a*.7?'#9894aa':(i*2+j)%4===0&&i+j>-2?'#cac8d4':'#ffffff');}return m;},
  /* a cuckoo's egg: pale blue with brown flecks, over the whole fruit */
  e(R){const m=new Map();for(let j=-R-2;j<=R+1;j++)for(let i=-R-1;i<=R+1;i++){const w=(R+1.1)*(j<0?.96-.1*(j/R)*(j/R):1),d=Math.hypot(i/w,j/(j<0?R+2.1:R+1.1));if(d>1)continue;const u=(i+j)/R,h=Math.abs(Math.sin(i*12.9+j*78.2)*437.5)%1;m.set(i+','+j,h>.93&&d<.88?'#8a5a2b':u<-.8&&d<.8?'#ffffff':u<-.1?'#cdeefc':u<.7?'#b0ecfc':'#62c2ee');}return m;}};
 /* the slug (engine.js slTk): m two steps of a crawl, z a rest with its eyes shut, c laying slime, f falling. Each side is drawn on its own */
