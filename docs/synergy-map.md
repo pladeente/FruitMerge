@@ -6081,7 +6081,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Coins you keep (makes it)
 - Contracts (makes it)
 
-**Big Game** (Pays a wooden crate): Merges of one fruit family score nothing.
+**Big Game** (Pays a wooden crate and 2 coins): Merges of one fruit family score nothing.
 - Tiki Bar: Pineapples are never cut.
 - Crates (makes it)
 - Contracts (makes it)
