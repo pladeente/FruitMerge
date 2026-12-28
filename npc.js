@@ -17,7 +17,7 @@ function npSwap(i,j){const V=RUN.npc&&RUN.npc.v,g=V&&V.s&&V.s[i],p=$('#npcP');if
 function npOpen(){if(!RUN||G.state!=='rogue'||$('#npcP')||$('#scpP'))return;const N=RUN.npc,V=N&&N.v;if(!V||V.dn)return;if(typeof tipClose==='function')tipClose();if(G.mpSh)rgMs('rmsx');
  const w=V.w,C=NPW[w],D=C.D,first=!(N.m[w]>1||V.m)&&!(PF.d&&PF.d.stats['npm.'+w]);RG.npMet(RUN);rgSave();const again=N.m[w]>1;
  const p=document.createElement('div'),cv=document.createElement('canvas'),tx=document.createElement('div');p.id='npcP';p.className='npcP';p.setAttribute('role','dialog');p.setAttribute('aria-label',C.n);tx.className='svx';p.append(cv,tx);$('#app').appendChild(p);
- let u,W,s,n,d,CW,CH_,ox,oy,box,ph='talk',A,line='',lt=0,Q=[],nx=null,lt0=0,sayT=0,zt=0,zf='open',rs=0,lf='',dead=0,bz=0,wide=0,pg=0;const now=()=>performance.now(),tk=t=>Math.floor((now()-t)/1000*12);
+ let u,W,s,n,d,CW,CH_,ox,oy,box,ph='talk',A,line='',lt=0,Q=[],nx=null,lt0=0,sayT=0,zt=0,zf='open',rs=0,lf='',dead=0,bz=0,wide=0,pg=0,shT=0;const now=()=>performance.now(),tk=t=>Math.floor((now()-t)/1000*12);
  const loop=(k,once,then)=>{A={k,t:now(),once,then};},
  /* say the lines one after the other: a = the loop while he talks, b = the one while he waits */
  say=(L,a,b,then)=>{Q=L.slice();pg=0;nx={a,b,then};nxt();},
@@ -30,17 +30,17 @@ function npOpen(){if(!RUN||G.state!=='rogue'||$('#npcP')||$('#scpP'))return;cons
  text=()=>{if(!W||dead)return;lt=0;let h='';if(ph==='shop')h=H.html(el,u,W);
   else if(line&&ph!=='in'&&ph!=='out'){const[px,py]=at(),B=u==='s'?[138,26]:[5,py-56],T=u==='s'?[152,37,88,31]:[14,py-46,110,38],N=u==='s'?[151,22]:[13,py-60];h+=el('n',N[0],N[1],46,10,6.2,C.n)+el('t',...T,6.7,`<p>${scpSay(line,RMO?999:typed())}</p>`);h+=typed()>=full()?el('g',B[0]+(u==='s'?95:112),B[1]+(u==='s'?35:38),8,6,6,''):'';}
   tx.innerHTML=h.replace(/class="sv(\w)"([^>]*?) class="([^"]*)"/g,'class="sv$1 $3"$2');for(const e of tx.querySelectorAll('.svi,.svt')){let z=parseFloat(e.style.fontSize)*(TZ>1?1.1:1);const lo=9;e.style.fontSize=z+'px';const H=e.querySelector('.svh');while(z>lo&&(e.scrollHeight>e.clientHeight+1||H&&H.scrollWidth>H.clientWidth)){z-=.5;e.style.fontSize=z+'px';}}},
- go=k=>{ph=k;line='';text();},
+ go=k=>{ph=k;line='';if(k==='shop')shT=now();text();},
  /* a word in the close-up, in the box */
  word=k=>{line=npPick(w,k)[0];sayT=now()+2600+line.length*22;lt0=now();text();},
- coat=()=>{go('coat');loop('opencoat',1,()=>{const f=()=>{loop('openidle');bz=setTimeout(()=>{if(ph==='coat')zin();},RMO?900:700);};if(H.coat&&!first)say(npPick(w,H.coat).slice(0,1),'opentalk','openidle',f);else f();});},
- zin=()=>{clearTimeout(bz);if(RMO){go('shop');if(H.shop)H.shop();return;}zf=A?cur():'open';go('in');zt=now();},
- done=()=>{V.dn=1;rgSave();if(RMO){go('out');end();return;}zf='open';go('out');zt=now();},
+ coat=()=>{go('coat');loop('opencoat',1,()=>{const f=()=>{loop('openidle');bz=setTimeout(()=>{if(ph==='coat')zin();},RMO?900:700);};if(H.coat&&!first&&!V.st)say(npPick(w,H.coat).slice(0,1),'opentalk','openidle',f);else f();});},
+ zin=()=>{clearTimeout(bz);if(RMO){go('shop');if(H.shop)H.shop();return;}zf=A?cur():D.W.open;go('in');zt=now();},
+ done=()=>{V.dn=1;rgSave();if(RMO){go('out');end();return;}zf=D.W.open;go('out');zt=now();},
  end=()=>{ph='end';loop('shutcoat',1,()=>{const[k,q]=H.end();say(npPick(w,k),q,q,bye);});},
  bye=()=>{ph='bye';line='';loop('bye',1,close);text();},
  close=()=>{if(dead)return;dead=1;clearTimeout(bz);if(typeof tipClose==='function')tipClose();p.remove();G.npGo=RUN&&RUN.depth+'.'+RUN.jar;if(RUN&&G.state==='rogue'&&RUN.at==='hub'){rgHead();rgHub();bagSync();}},
  /* the frame he is in, by the loop's own clock */
- cur=()=>RMO?ph==='talk'?'rest':ph==='coat'?'open':ph==='bye'?D.W.bye:scpAt(D.S[A.k],99,1):scpAt(D.S[A.k],tk(A.t),A.once),
+ cur=()=>RMO?ph==='talk'?'rest':ph==='coat'?D.W.open:ph==='bye'?D.W.bye:scpAt(D.S[A.k],99,1):scpAt(D.S[A.k],tk(A.t),A.once),
  /* the picture closes in and out again, .55 s, as the Scalper's */
  zoom=(x,back)=>{const q=Math.min(1,(now()-zt)/550);if(q>=1){if(back)end();else{go('shop');if(H.shop)H.shop();}lf='';return draw();}const e=back?1-q:q,t=e*e*(3-2*e),f=1+t,[px,py]=at(),X0=ox+(px+68)*n,Y0=oy+(py+66)*n,X1=ox+(W.chin[0]-12)*n,Y1=oy+(W.chin[1]-12)*n,X=X0+(X1-X0)*t,Y=Y0+(Y1-Y0)*t;x.fillStyle=`rgba(18,12,34,${.8+.2*t})`;x.fillRect(0,0,CW,CH_);const m=npIm(D,zf),a=Math.round(X-68*n*f),b=Math.round(Y-66*n*f),w=Math.round(136*n*f),h=Math.round(114*n*f);x.drawImage(m,a,b,w,h);if(b+h<CH_)x.drawImage(m,0,113,136,1,a,b+h,w,CH_-b-h);},
  /* a screen a little bigger than the drawing: its last row and columns go on to the edge */
@@ -61,9 +61,9 @@ function npOpen(){if(!RUN||G.state!=='rogue'||$('#npcP')||$('#scpP'))return;cons
  /* a tap in the talk: the whole line at once, then the next one */
  tap=()=>{if(ph==='bye')return close();if(line&&nx){if(typed()<full()){lt0=0;return;}return nxt();}if(ph==='coat'){if(A.k==='opencoat'&&A.then){const f=A.then;A.then=null;f();}else zin();}},
  /* what his own part gets to use */
- H=C.mk({V,p,text,word,done,now,tk,first,U:()=>u,W:()=>W,say:()=>line&&now()<sayT?line:'',lt:()=>lt0,hush:()=>{line='';},re:()=>{lf='';}});
- p._lay=lay;p._ph=()=>ph;p.addEventListener('click',e=>{e.stopPropagation();if(G.tipSkip){G.tipSkip=0;return;}const b=e.target.closest('button');if(ph!=='shop'){snd('ui');return tap();}H.tap(b&&!b.disabled?b:null,b);});
- lay();say(first?LNS[w].hello[0]:npPick(w,H.hi&&H.hi()||(again?'again':'hello')),'talk','wait',coat);fr();}
+ H=C.mk({V,p,text,word,done,now,tk,first,U:()=>u,W:()=>W,say:()=>line&&now()<sayT?line:'',lt:()=>lt0,hush:()=>{line='';},word1:()=>{line='';},re:()=>{lf='';}});
+ p._lay=lay;p._ph=()=>ph;p.addEventListener('click',e=>{e.stopPropagation();if(G.tipSkip){G.tipSkip=0;return;}const b=e.target.closest('button');if(ph!=='shop'){snd('ui');return tap();}if(now()-shT<450)return;H.tap(b&&!b.disabled?b:null,b);});
+ lay();say(first?LNS[w].hello[0]:V.st?npPick(w,'pick'):npPick(w,H.hi&&H.hi()||(again?'again':'hello')),'talk','wait',coat);fr();}
 window.addEventListener('resize',()=>setTimeout(()=>{const p=$('#npcP');if(p&&p._lay)p._lay();},0));
 /* ---- on the map: he stands by the stop that is up next, as the Scalper does ---- */
 const npBub=C=>MPC['npb|'+C.w]||(MPC['npb|'+C.w]=(()=>{const c=document.createElement('canvas');c.width=21;c.height=12;const x=c.getContext('2d'),r=(a,b,w,h,k)=>{x.fillStyle=k;x.fillRect(a,b,w,h);};r(1,0,19,10,'#2a1422');r(0,1,21,8,'#2a1422');r(1,1,19,8,'#fff3df');r(1,8,19,1,'#ecd4ba');r(8,9,5,1,'#2a1422');r(9,9,3,1,'#fff3df');r(9,10,3,1,'#2a1422');r(10,10,1,1,'#fff3df');r(10,11,1,1,'#2a1422');C.bub.forEach((q,j)=>[...q].forEach((v,i)=>{if(v==='a')r(Math.floor((21-C.bub[0].length)/2)+i,2+j,1,1,'#7c2a40');}));return c;})());
@@ -86,7 +86,7 @@ const rgHs=s=>{let h=7;for(const c of s)h=h*31+c.charCodeAt(0)|0;return Math.abs
   t=t.replace(/\ba (a|some|heaps)\b/g,'$1').replace(/([.:] )([a-z])/g,(m,p,c)=>p[0]==='.'?p+c.toUpperCase():m).replace(/\bof of\b/g,'of').replace(/\bsome times\b/g,'a few times').replace(/\s+/g,' ').replace(/\s+([.,])/g,'$1').replace(/^./,c=>c.toUpperCase());const f=t.match(/[^.]+\.?/g)||[t];return f.slice(0,2).join('').trim()+' '+P(['I reckon.','Or something.','Give or take.','Don\'t quote me.'],0);},
  regTg=g=>{const r=RG.scR(g.k,g.o.id);return g.k==='us'&&USB[g.o.id].jk?'<i style="color:#7a5c3c">Junk</i>':`<i style="color:${SCRC[g.k==='tl'?0:r]}">${g.k==='tl'?'Tool':RAR[r]+(g.k==='us'?' bag item':g.k==='or'?' Orchard item':' charm')}</i>`;},
  regTd=g=>g.k==='us'?USB[g.o.id].s:fvD(g.o.id,g.o.fv).replace(/<\/?u\b[^>]*>/g,'');
-REGA.id='reg';REGA.S.wait=[...REGA.S.gag,...REGA.S.idle];REGA.W.bye='bye2';
+REGA.id='reg';REGA.S.wait=[...REGA.S.gag,...REGA.S.idle];REGA.W.bye='bye2';REGA.W.open='open';
 NPW.reg={n:'The Regular',D:REGA,bub:['.aaa..aaa..a','a...a..a...a','a...a..a...a','a...a..a....','.aaa..aaa..a'],mk(E){const{V,p,text}=E;let on=-1,pal={k:'close_pal',t:E.now()},got=V.s.findIndex(g=>g.x);const S=REGA.S;
  return{hi:()=>RG.regGum(RUN)&&Math.random()<.6?'gum':'',coat:'esky',byeT:33,bye:()=>LNS.reg.under[0][0],shop(){pal={k:'close_pal',t:E.now()};},
  end(){const g=V.s[got];return !g?['nothing','nosale']:[g.k==='us'&&USB[g.o.id].jk?'junk':'take','sale'];},
@@ -101,3 +101,56 @@ NPW.reg={n:'The Regular',D:REGA,bub:['.aaa..aaa..a','a...a..a...a','a...a..a...a
  tap(b,raw){if(!b){if(on>=0||E.say()){on=-1;E.hush();text();}return;}if(b.dataset.h){snd('pop');pal={k:'close_poke',t:E.now()};return E.word('ibis');}snd('ui');if(b.dataset.d)return E.done();E.hush();if(b.dataset.p!=null){if(got>=0)return text();const i=+b.dataset.p;on=on===i?-1:i;return text();}
   if(b.dataset.b){const g=V.s[on];if(!g)return;if(/full\.$/.test(RG.itNo(RUN,g)))return npCard(on,b);p._take(on);}},
  _t:p._take=i=>{const g=RG.regTake(RUN,i);if(!g)return snd('nope');got=i;on=-1;const jk=g.k==='us'&&USB[g.o.id].jk;rgEv(RUN,'take',{id:g.o.id,k:g.k==='or'?'ch':g.k,tier:'reg'});if(jk)rgEv(RUN,'junk',{id:g.o.id});snd(jk?'pop':'rare');rgHead();bagSync(1);rgSave();E.hush();text();}};}};
+/* ---- the Swindler: pick a charm, pick a speed, follow the cup, pick a cup ----
+   st (step): ask, speed, hide (the charm goes under), shuf, pick, show. Places are cells of the screen, the pictures are drawn 12 further in. A cup's rim is W.rim, SWD how long a swap takes at each speed (s) */
+SWNA.id='swin';SWNA.W.open='o0';SWNA.S.wait=[...SWNA.S.idle,...SWNA.S.gag];SWNA.S.won=SWNA.S.sale;
+const SWD=[.62,.38,.24],SWL=[['c','Slow'],['j','Quick'],['a','Blur']];
+NPW.swin={n:'The Swindler',D:SWNA,bub:['aaa.a.aaa.a.a','a.a.a.a...a.a','aaa.a.a...aa.','a...a.a...a.a','a...a.aaa.a.a'],mk(E){const{V,p,text}=E,S=SWNA.S;let st=V.st===2?'show':V.st===1?'pick':'ask',on=-1,sp=-1,t0=E.now(),kp=-9e9,said='',pr=null,sc=null;
+ const L=()=>RG.swCh(RUN),kids=Math.max(RUN.npc.m.swin||1,PF.d&&PF.d.stats['npm.swin']||0),s=()=>(E.now()-t0)/1000,ease=q=>q<=0?0:q>=1?1:q*q*(3-2*q),lerp=(a,b,q)=>a+(b-a)*q,
+ /* the line he says at this step stays in the box until the next one */
+ go=(k,w)=>{st=k;t0=E.now();said=w?npPick('swin',w)[0]:'';E.word1(said);text();},ed=()=>ED['cja'[st==='speed'?sp:V.sp]],per=()=>{const n=L().length,W=E.W();return E.U()==='s'?[W.row[0],W.row[1],Math.min(34,190/n),n]:n>8?[4,W.row[1]+6,26,5]:[W.row[0],W.row[1]+6,31,4];},
+ at=i=>{const[x,y,d,k]=per();return[Math.round(x+i%k*d),y+Math.floor(i/k)*31];},
+ /* where the cups are: [x, how far up, how far to the front, whose cup] for each, and the paws */
+ cups=()=>{const W=E.W(),X=W.cups,C=[0,1,2].map(i=>({x:X[i],u:0,f:0,i})),R=E.U()==='s'?{l:[27,W.edge+2],r:[219,W.edge+2]}:{l:[20,W.edge+2],r:[117,W.edge+2]},P={l:R.l.slice(),r:R.r.slice()},top=c=>[c.x,W.rim-43-c.u+c.f];
+  if(st==='ask'&&E.U()==='s'){P.l=[28,14];return{C:[],P};}
+  if(st==='hide'){const t=s(),u=Math.round(30*(t<.9?ease(t/.3):1-ease((t-1)/.25))),c=C[V.a],k=V.a===2?'r':'l',q=ease(Math.min(t/.15,(1.6-t)/.2));c.u=u;P[k]=[0,1].map(i=>lerp(R[k][i],top(c)[i],q));}
+  if(st==='shuf'){const D=SWD[V.sp],G=D*.3,t=s(),n=Math.min(V.sw.length,Math.floor(t/(D+G))),o=[0,1,2];let l=0,r=2;for(let i=0;i<n;i++){const[a,b]=V.sw[i];[o[a],o[b]]=[o[b],o[a]];l=Math.max(a,b);r=Math.min(a,b);}
+   o.forEach((i,j)=>{C[i].x=X[j];C[i].j=j;});const w=V.sw[n];if(w){const q=t-n*(D+G),e=ease((q-G)/D),lo=Math.min(...w),hi=Math.max(...w),fr=w[0],A=C[o[lo]],B=C[o[hi]],bow=Math.sin(Math.PI*e);A.x=lerp(X[lo],X[hi],e);B.x=lerp(X[hi],X[lo],e);const F=fr===lo?A:B,K=F===A?B:A;F.f=Math.round(7*bow);K.f=-Math.round(6*bow);
+     const h=ease(q/G),pl=n?X[l]:R.l[0],pr_=n?X[r]:R.r[0],y=W.rim-43;P.l=[lerp(pl,A.x,h),n?y+A.f:lerp(R.l[1],y,h)];P.r=[lerp(pr_,B.x,h),n?y+B.f:lerp(R.r[1],y,h)];}}
+  if(st==='show'){const t=s(),c=C[V.p],k=V.p===2?'r':'l',lift=(c,k,a)=>{const q=ease((t-a)/.25);c.u=Math.round(30*q);const h=ease((t-a+.2)/.2);P[k]=[0,1].map(i=>lerp(R[k][i],top(c)[i],h));};lift(c,k,.2);const z=V.win?-1:V.c;if(z>=0)lift(C[z],k==='l'?'r':'l',1);C.forEach((q,i)=>{if(i!==V.p&&i!==z&&bab(i))q.u=Math.round(17*ease((t-1.3)/.2));});}
+  return{C,P};},
+ /* which cups have a baby under them: the wrong one that was picked first, one more from the second meeting on */
+ bab=i=>{if(i===V.c)return 0;const O=[0,1,2].filter(j=>j!==V.c).sort((a,b)=>(b===V.p)-(a===V.p));return O.indexOf(i)<kids?1:0;},
+ /* the two sleeves, cell by cell: from the side of the screen to the cuff */
+ slv=P=>{const W=E.W(),w=W.screen[0]+24,h=W.edge+90;if(!sc||sc.width!==w||sc.height!==h){sc=document.createElement('canvas');sc.width=w;sc.height=h;}const x=sc.getContext('2d');x.clearRect(0,0,w,h);const dot=(a,b,r,c)=>{x.fillStyle=c;for(let j=-Math.ceil(r);j<=r;j++){const q=Math.sqrt(Math.max(0,r*r-j*j));if(q>0)x.fillRect(Math.round(a-q),Math.round(b+j),Math.round(a+q)-Math.round(a-q),1);}};
+  for(const k of['l','r']){const l=k==='l',ex=P[k][0]+12+(l?-22:22),ey=P[k][1]+15+12,sx=l?-10:w+10,sy=W.edge+30,N=Math.max(8,Math.ceil(Math.abs(ex-sx)/2)),pt=[];for(let i=0;i<=N;i++){const q=i/N;pt.push([lerp(sx,ex,q),lerp(sy,ey,q)-Math.sin(Math.PI*q)*4]);}for(const[a,b]of pt)dot(a,b,11,'#2a1422');for(const[a,b]of pt)dot(a,b,10,l?'#b4acc8':'#7a7096');for(const[a,b]of pt)dot(a,b-1.6,8.4,l?'#dcd6e6':'#b4acc8');for(const[a,b]of pt)dot(a,b-4,5,l?'#faf6fc':'#dcd6e6');}return sc;},
+ icon=(P,id,x,y)=>{const m=pxC(icn(id));if(m)P(m,Math.round(x)+12,Math.round(y)+12);else E.re();},anim=()=>st==='hide'||st==='shuf'||st==='show'&&s()<2.4||E.now()-kp<700;
+ if(st==='show')t0-=9e3;
+ return{coat:'ask',byeT:16,bye:()=>npPick('swin','bye')[0],hi:()=>'',shop(){if(st==='pick'){said=npPick('swin','pick')[0];}t0=E.now()-(st==='show'?9e3:0);text();},fast:anim,
+ end:()=>V.st===2?V.win?['win','won']:['lose','lost']:['nothing','nosale'],
+ key:T=>[st,on,sp,anim()?E.now():0,said&&E.now()-t0<1500?scpAt(S.close_talk,Math.floor((E.now()-t0)/83)):'',RMO?0:T%53<2,RMO?0:T%71<3].join(),
+ html(el,u,W){let h='';const z=u==='s'?6.7:6.9,b=(a,c,t,x='',off='')=>el('q',...a,8,t,`${c} class="svb${x}${off?' off':''}"${off?' disabled':''}`),[a1,a2]=W.btn,ti=(a,t='')=>`<div class="svh"><b>${a}</b>${t}</div>`,A=L(),o=st==='ask'?A[on]:RUN.ch.find(c=>c.id===(st==='speed'?pr:V.id)),rr=id=>`<i style="color:${SCRC[CH[id].r]}">${RAR[CH[id].r]} charm</i>`,say=said?`<p class="say">${scpSay(said,999)}</p>`:'';let t='';
+  if(kids>2)h+=el('q',2,W.kids[1]-36,64,36,6,'','data-h="1" aria-label="The babies"');
+  if(st==='ask'){A.forEach((c,i)=>{const[x,y]=at(i);h+=el('q',x,y,Math.min(30,per()[2]),30,6,'',`data-p="${i}" aria-label="${CH[c.id].n}"`);});t=o?ti(CH[o.id].n,rr(o.id))+`<p>Find it and it comes back better. Pick the wrong cup and he gives you another ${RAR[CH[o.id].r]} charm.</p>`:ti('Which charm?')+(say||'<p>He puts it under a cup. Keep your eye on that cup.</p>');h+=b(a1,'data-b="1"','Lend',' gr',!o)+b(a2,'data-d="1"','Leave');}
+  if(st==='speed'){W.cups.forEach((x,i)=>{h+=el('q',x-18,W.rim-34,36,38,6,'',`data-s="${i}" aria-label="${SWL[i][1]}"`);});const no=sp>=0&&!RG.swOk(o,sp);t=sp>=0?ti(SWL[sp][1],`<i>${SWNP[sp]} swaps</i>`)+`<p>Find ${CH[o.id].n} and it comes back ${ed().n}: ${ed().d}.</p>${no?'<p class="no">It is that good already.</p>':''}`:ti('How fast?')+say+'<p>Pick a cup. The faster, the better it comes back.</p>';h+=b(a1,'data-b="1"','Start',' gr',sp<0||no)+b(a2,'data-k="1"','Back');}
+  if(st==='hide'||st==='shuf')t=ti('The Swindler')+(say||`<p>Watch the cup with ${CH[V.id].n} under it.</p>`);
+  if(st==='pick'){W.cups.forEach((x,i)=>{h+=el('q',x-(u==='s'?24:19),W.rim-38,u==='s'?48:38,44,6,'',`data-c="${i}" aria-label="Cup ${i+1}"`);});t=ti('Which cup?')+say+`<p>Where is ${CH[V.id].n}?</p>`;}
+  if(st==='show'){const q=s();if(V.win)t=q<.45?ti('Which cup?'):ti(CH[V.id].n,`<i class="yo">${ed().n}</i>`)+`<p>You found it. It is ${ed().n} now: ${ed().d}.</p>`;else t=q<.45?ti('Which cup?'):q<1.9?ti('Not that one'):ti(CH[V.n].n,rr(V.n))+`<p><i class="yo">He keeps ${CH[V.id].n}. You get this.</i><br>${fvD(V.n).replace(/<\/?u\b[^>]*>/g,'')}</p>`;if(q>=(V.win?1:1.9))h+=b(a2,'data-d="1"','Done');}
+  return h+el('i',...W.box,z,t);},
+ draw(x,P,pt,T){const u=E.U(),W=E.W(),q=s(),{C,P:H}=cups(),tk=said&&q<1.5;
+  if(tk&&!RMO&&st!=='shuf')pt(scpAt(S.close_talk,Math.floor(q*12)));else if(st==='shuf'||st==='show'&&!V.win&&q>.5)pt('grin');else if(st==='show'&&V.win&&q>.5)pt(q<1.4?'oh':'frown');
+  if(u==='u'){if(!RMO&&T%53<2)pt('eye_blink');else if(st==='show'&&V.win&&q>.5&&q<1.6)pt('eye_wide');else if(st==='hide'||st==='shuf')pt('eye_down');}
+  P(slv(H),0,0);const bb=i=>'baby'+(!RMO&&(T+i*17)%71<3?1:0),cup=(c,y=0)=>{if(!c.u)P('shade',Math.round(c.x)-20+12,W.rim+c.f-4+12);P('cup',Math.round(c.x)-20+12,W.rim-34-c.u+c.f-y+12);};
+  if(st==='ask'){if(u==='s')P('stack',28-20+12,W.rim-56+14);else for(const c of C)P('cup',c.x-20+12,W.edge+27-34+12);}
+  else for(const c of C.slice().sort((a,b)=>a.f-b.f)){const up=st==='show'||st==='hide';if(up&&c.u>3){P('shade',c.x-20+12,W.rim-4+12);if(st==='hide')icon(P,V.id,c.x-12,W.rim-25);else if(c.i===V.c){if(V.win||q<1.8)icon(P,V.id,c.x-12,W.rim-25);}else if(bab(c.i))P(c.i===V.p&&q<.9?'baby2':bb(c.i),c.x-21+12,W.rim-39+12-(c.i===V.p&&!V.win&&q>=1.9?16:0));}cup(c,st==='speed'&&sp===c.i?3:0);if(st==='speed')P('sign'+c.i,c.x-14+12,W.rim-19-(sp===c.i?3:0)+12);}
+  if(st==='show'&&!V.win&&q>=1.9){const c=C[V.p];P('matc',c.x-15+12,W.rim-24+12);icon(P,V.n,c.x-12,W.rim-21);}
+  if(st==='show'&&V.win&&q>.45&&!RMO){const c=C[V.p],k=Math.floor(q*12);x.save();for(const[a,b,d]of[[-19,-22,0],[17,-26,3],[-15,-4,5],[19,-8,2]])if((k+d)%8<4)P(npStar((k+d)%8<2),c.x+a-2+12,W.rim+b+12);x.restore();}
+  if(u!=='s'||st!=='ask')P('pawl',Math.round(H.l[0])-28+12,Math.round(H.l[1])+12);else P('pawl',28-28+12,W.rim-56-9+14);P('pawr',Math.round(H.r[0])-20+12,Math.round(H.r[1])+12);
+  if(st==='ask')L().forEach((c,i)=>{const[a,b]=at(i),k=i===on?2:0;P(i===on?'matc':'mat',a+12,b-k+12);icon(P,c.id,a+3,b+3-k);});
+  const nk=Math.min(3,kids-2),j=(E.now()-kp)/1000;for(let i=0;i<nk;i++){const J=j<.7&&!RMO?Math.round(Math.abs(Math.sin(j*9+i))*7*(1-j/.7)):0;P(j<.9?'baby2':bb(i+4),[16,34,52][i]-21+12,W.kids[1]-39-(i&1)*3-J+12);}
+  if(st==='hide'&&q>1.65)go('shuf','shuffle');else if(st==='shuf'&&q>V.sw.length*SWD[V.sp]*1.3+.25)go('pick','pick');else if(st==='show'){const m=q<.45?0:q<1?1:q<1.9?2:3;if(m!==E.m){E.m=m;text();}}},
+ tap(b){if(!b)return;if(b.dataset.h){snd('pop');kp=E.now();if(st==='ask'||st==='speed'||st==='pick'){said=npPick('swin','baby')[0];t0=E.now();}return text();}snd('ui');if(b.dataset.d)return E.done();
+  if(b.dataset.p!=null){const i=+b.dataset.p;on=on===i?-1:i;said='';return text();}if(b.dataset.s!=null){sp=+b.dataset.s;return text();}if(b.dataset.k){sp=-1;on=-1;return go('ask');}
+  if(b.dataset.b){if(st==='ask'){pr=L()[on].id;return go('speed','speed');}if(st==='speed'&&RG.swGo(RUN,pr,sp)){rgSave();return go('hide');}return;}
+  if(b.dataset.c!=null&&st==='pick'){const o=RUN.ch.find(c=>c.id===V.id);if(!RG.swEnd(RUN,+b.dataset.c))return;if(!V.win&&o)rgEv(RUN,'take',{id:V.n,k:'ch',tier:'swin'});rgSave();setTimeout(()=>snd(V.win?'rare':'nope'),RMO?0:380);rgHead();E.m=0;go('show');}}};}};
+const npStar=b=>NPIM['*'+b]||(NPIM['*'+b]=(()=>{const c=document.createElement('canvas');c.width=c.height=5;const x=c.getContext('2d');for(const[i,j,k]of b?[[2,0,1],[2,1,1],[0,2,1],[1,2,1],[2,2,2],[3,2,1],[4,2,1],[2,3,1],[2,4,1]]:[[2,1,1],[1,2,1],[2,2,2],[3,2,1],[2,3,1]]){x.fillStyle=k===2?'#ffffff':'#ffe680';x.fillRect(i,j,1,1);}return c;})());
