@@ -1035,7 +1035,15 @@ Classic Jar, seeded, pets, tools, aimed Booms, the three bots on the same seeds.
 
 **The mix** (targets 15, 10, 5% lower and 2, 1, 0 more coins at R1, 2, 3, mild curses at R1 and 2, harder curses later from R3; 50 seeds): strong 6.5, 6.0, 4.7, 4.6, 4.3, 4.2, 3.6, 3.6; average 6.1, 5.7, 4.7, 4.7, 4.2, 3.9, 3.7, 3.6; beginner 2.9, 2.9, 2.2, 2.0, 1.8, 1.7, 1.5, 1.5. R1 and 2 work, R3 is then a cliff, the top stays flat.
 
-@@R3@@
+**The easier start, final** (the mix, but R3 has targets 10% lower and 1 more coin; R3 on 80 seeds, the rest from the mix, whose rules are the same there):
+
+| Bot | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 |
+|---|---|---|---|---|---|---|---|---|
+| Strong | 6.5 | 6.0 | 5.3 | 4.6 | 4.3 | 4.2 | 3.6 | 3.6 |
+| Average | 6.1 | 5.7 | 5.0 | 4.7 | 4.2 | 3.9 | 3.7 | 3.6 |
+| Beginner | 2.9 | 2.9 | 2.4 | 2.0 | 1.8 | 1.7 | 1.5 | 1.5 |
+
+R3 against today: strong +0.68 (0.42 either way), average +0.46 (0.35), beginner +0.37 (0.28). The cliff is gone. The top is still flat, so a climb that gets steeper needs harder R6 to 8, not an easier start (`docs/ripeness-8-plan.md`).
 
 **Contracts, one jar with and without** (about 300 normal jars each, depths 2 to 8, average bot; drops it costs, then how many more jars in 100 are lost):
 
