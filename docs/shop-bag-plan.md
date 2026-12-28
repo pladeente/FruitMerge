@@ -34,7 +34,7 @@ The user's asks:
 - An upgrade, Unfair Scalper: bag items can be sold for half price.
 - At certain shops, at random, maybe 1 in 12, you meet the Scalper and can buy back all the items you scalped. (Changed later on 25 Dec: he is met on the map, part 4.)
 
-Steps: agree the list of new items (name, what it does, rarity, price, award) with the user; then Duet draws (drawing and animation only, never code); then build here. Fold in the boss counter usables from "To do next" 5 (Salt, Rust, the bigger bag upgrade).
+Steps: agree the list of new items (name, what it does, rarity, price, award) with the user; then Duet draws (drawing and animation only, never code); then build here. Fold in the boss counter usables from "To do next" (Salt, Rust, the bigger bag upgrade).
 
 Answered by the user (25 Dec):
 - The Scalper charges full price plus 10 to 20% by the usable's rarity, "because he's a scalper". Prices are 2 to 5 coins, so 10 to 20% has to round up to at least 1 coin more than the shop, or it shows as nothing.
