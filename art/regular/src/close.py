@@ -64,14 +64,14 @@ def closeup(up=0,mouth='grin',eye='rest',st=('','',''),ib='up'):
         if st[i]!='gone': tape(a,x,y+31)
     # the ibis, up to its neck in the ice
     if ib!='duck':
-        bx,by=(26,262) if up else (29,107);K=1.6;keep=a.g.copy()
+        bx,by=(26,268) if up else (29,107);K=1.6;keep=a.g.copy()
         o=dict(up=dict(look=-14),blink=dict(look=-14,eye=0),look=dict(look=-34),chip=dict(look=-30,bite=1),chip2=dict(look=-36,bite=1,eye=0),shock=dict(look=-46),low=dict(look=-24,dy=17))[ib];dy=o.pop('dy',0)
         a.zoom(K,bx,by+dy);ibis(a,0,0,1,**o);a.zoom()
         x,y=bx+1,by+dy-4
         if 'eye' in o: a.line([(x,y+3),(x+3,y+4),(x+5,y+3)],IB[3])
         elif ib!='low':
             a.stamp_raw(x,y,[".LLLL.","LrrrrL","LrgkrL","LrkkrL","LrrrrL",".LLLL."] if ib!='shock' else ["LLLLLL","LwwwwL","LwgkwL","LwkkwL","LwwwwL","LLLLLL"],{'L':IB[0],'r':'#b0483a','k':'#120818','g':'#ffffff','w':'#ffe9d0'})
-    y=(286 if up else 130)
+    y=(289 if up else 130)
     if ib!='duck': z=a.g!=keep;z[:y+3]=0;a.g[z]=keep[z]
     for i,(x,w_,t) in enumerate(((16,15,1),(28,19,0),(43,15,1))): cube(a,x-(5 if up else 0),y+(i%2)*2-1,w_,15,t,i==1)
     return a
