@@ -214,7 +214,7 @@
 * bonfire: Each blast lights the next 3 merges.
 * whale: A blast pops Clouds without costing you a merge.
 * web: A blast in reach cuts her silk.
-* helix: A blast near a root makes it let go, and she loses 2%.
+* helix: A blast against a held fruit or its root frees it, and she loses 2%.
 * rival: A blast clears Black fruit off the board.
 * twins: A blast clears Evil Cherries.
 - paint: She never paints one, but it can blow up your clean pairs.
@@ -507,6 +507,7 @@
 + tide: The line swings, and the gold line swings with it.
 + bleak: Fruit stop dead where they land, so piles stand tall.
 * ivy hgard medusa skyscr
+* hog: It also comes when the pile reaches the gold line, at most once every 3 drops.
 = fknox: Gold never counts as over the line.
 = hog.Hedge_Wall: 1 second longer over the line.
 = bee.Royal_Guard: Pollinated fruit never count.
@@ -1211,7 +1212,7 @@
 . She drinks 5% from fruit of size 1 to 4, 6% from 5 to 7, and 7% from 8 to 10.
 . Glass shatters in her grip. A Seedpod drops a Cherry when grabbed.
 . She never takes rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost, a floating Balloon or a Watermelon.
-. A held fruit comes free when a rock, a Heavy fruit or a Thorny fruit lands on the root, when a blast goes off near it, or when a Magnet or a black hole of its size pulls it.
+. A held fruit comes free when a rock, a Heavy fruit or a Thorny fruit lands on the root, when a blast goes off right against the fruit or its root, or when a Magnet or a black hole of its size pulls it.
 . A Sticky fruit only comes free by turning to stone.
 . When she holds nothing she loses 5% a drop. Held fruit never count over the line.
 . She starts with 2 roots and grows one for every fifth of the target you score, up to 4.
@@ -1276,13 +1277,17 @@
 . A thawed fruit keeps the "has been frozen" mark, which Ice Sculptor pays ×2 for on its next merge.
 ## bramble
 . Forecast, Magnifying Glass and Fortune Teller are hidden with Next.
+## mealy
+. A woolly fruit sticks to the floor too. A clump comes loose all at once, when the wool that started it runs out.
+. Boom fruit do not stick to it. Rocks and anchored fruit stick, but never turn woolly.
 ## qfly
 . Pesticide stops it: nothing is stung.
 ## earw
 . Gold fruit, rocks and anchored fruit are safe from the spikes. Two spiky fruit pop each other.
 . Once both fruit have landed, a spiky fruit merges like any other, and the new fruit has no spikes.
 ## crab
-. It moves into a fruit of size 3 to 9, 2 at most. The merge puts it out.
+. 2 crabs at most. The merge puts one out.
+. It stays put while the pile is close to the line, and turns back if its walk pushes a fruit over it.
 ## locu
 . A locust sits on one of your fruit. Merge that fruit and the count goes back down.
 ## magp

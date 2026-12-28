@@ -1084,8 +1084,10 @@ tidy x whale: Every Cloud takes one of your 6 places.
 # Helix
 bhedge helix: A Thorny fruit landing on a root makes it let go, and she loses 2%.
 holly helix: A Thorny fruit landing on a root makes it let go, and she loses 2%.
-boom helix: A blast near a root makes it let go, and she loses 2%.
-cbomb helix: A blast near a root makes it let go, and she loses 2%.
+boom helix: A Boom that goes off against a held fruit or its root frees it, and she loses 2% for each.
+cbomb helix: A Boom that goes off against a held fruit or its root frees it, and she loses 2% for each.
+shrap helix: Blasts reach twice as far from the Boom's edge, so one can free more of what she holds.
+zbomb helix: One blast frees every Lemon and Orange she holds within its reach.
 medusa helix: One tap turns held fruit to stone, and she drops everything.
 rgard helix: A falling rock makes a root let go, and she never takes rocks.
 blight helix: The curse's rocks tear fruit out of her roots.

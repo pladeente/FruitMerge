@@ -555,7 +555,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Windfall: What it blows up comes back as your next fruit.
 - The Sky Whale: A blast pops Clouds.
 - The Weaver: Drop a Boom fruit beside the strand to cut it.
-- Helix: A blast near a root makes it let go, and she loses 2%.
+- Helix: A Boom that goes off against a held fruit or its root frees it, and she loses 2% for each.
 - The Miser: A Boom going off scares his goblins off their next raid.
 - The Lid: A blast when you want one: his hand is off the line for 2 drops.
 - Rocks (works against it)
@@ -1799,7 +1799,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Grandmaster: A blast can clear his Black fruit.
 - Against The Slick: Every fruit is Slippery, so no Boom fruit drops.
 - The Weaver: A blast in reach cuts the strand.
-- Helix: A blast near a root makes it let go, and she loses 2%.
+- Helix: A Boom that goes off against a held fruit or its root frees it, and she loses 2% for each.
 - The Miser: A Boom going off scares his goblins off their next raid.
 - The Lid: Each blast keeps his hand off the line for 2 drops.
 - Rocks (works against it)
@@ -2129,6 +2129,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Hedgehog** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Every 7 drops a hedgehog eats the highest fruit of size 6 or smaller, for 40 points. It also comes when the pile reaches the gold line, at most once every 3 drops.
 - High Wire: It eats the top fruit, so it keeps a tall pile safe.
 - Destroyed fruit (makes it)
+- Pile height (uses it): It also comes when the pile reaches the gold line, at most once every 3 drops.
 - A tidy jar (makes it)
 - Pets (makes it)
 - Pet meals (makes it)
@@ -2955,6 +2956,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gunpowder Tree: Bombs reach further and hit 5.
 - The Weaver: Blasts reach further, so they cut more silk.
 - The Sky Whale: One blast pops more Clouds.
+- Helix: Blasts reach twice as far from the Boom's edge, so one can free more of what she holds.
 - Boom fruit (uses it)
 
 **Singularity** (Fusion II, 15 coins. Made by fusing Big Bang and Volcano): Does everything Big Bang and Volcano do. Also, every 5th drop is a black hole. When it lands, every fruit of its size merges in pairs at once.
@@ -3377,6 +3379,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Zest Bomb** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Boom fruit only hit Citrus (Lemons and Oranges), up to 3 anywhere in the blast. Every Citrus destroyed gives +0.3 Mult for the rest of the jar. Only turns up with something that makes Boom fruit.
 - Cherry Bomb: Takes out Citrus only, for +0.3 Mult each.
+- Helix: One blast frees every Lemon and Orange she holds within its reach.
 - Boom fruit (uses it)
 
 ### Orchard
@@ -4687,7 +4690,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: She drinks 5% from fruit of size 1 to 4, 6% from 5 to 7, and 7% from 8 to 10.
 - Rule: Glass shatters in her grip. A Seedpod drops a Cherry when grabbed.
 - Rule: She never takes rocks, petrified, Heavy, bouncy, anchored or frozen fruit, a sinking Ghost, a floating Balloon or a Watermelon.
-- Rule: A held fruit comes free when a rock, a Heavy fruit or a Thorny fruit lands on the root, when a blast goes off near it, or when a Magnet or a black hole of its size pulls it.
+- Rule: A held fruit comes free when a rock, a Heavy fruit or a Thorny fruit lands on the root, when a blast goes off right against the fruit or its root, or when a Magnet or a black hole of its size pulls it.
 - Rule: A Sticky fruit only comes free by turning to stone.
 - Rule: When she holds nothing she loses 5% a drop. Held fruit never count over the line.
 - Rule: She starts with 2 roots and grows one for every fifth of the target you score, up to 4.
@@ -4696,8 +4699,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Petrify: Turn a held fruit to stone. She drops them all and is stunned for 3 drops.
 - Bramble Hedge: A Thorny fruit landing on a root makes it let go, and she loses 2%.
 - Holly Bush: A Thorny fruit landing on a root makes it let go, and she loses 2%.
-- Fireworks: A blast near a root makes it let go, and she loses 2%.
-- Cherry Bomb: A blast near a root makes it let go, and she loses 2%.
+- Fireworks: A Boom that goes off against a held fruit or its root frees it, and she loses 2% for each.
+- Cherry Bomb: A Boom that goes off against a held fruit or its root frees it, and she loses 2% for each.
+- Shrapnel: Blasts reach twice as far from the Boom's edge, so one can free more of what she holds.
+- Zest Bomb: One blast frees every Lemon and Orange she holds within its reach.
 - Medusa: One tap turns held fruit to stone, and she drops everything.
 - Rock Garden: A falling rock makes a root let go, and she never takes rocks.
 - Blight: The curse's rocks tear fruit out of her roots.
@@ -4738,7 +4743,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Double Yolks (uses it): Double-edged: she drinks twice as much from one.
 - Sticky fruit (works against it): She only lets go of a Sticky fruit when it turns to stone.
 - Magnets (uses it): Tears a fruit of its size out of her roots.
-- Boom fruit (uses it): A blast near a root makes it let go, and she loses 2%.
+- Boom fruit (uses it): A blast against a held fruit or its root frees it, and she loses 2%.
 - Wildcards (works against it): She gains 2% extra when she grabs one.
 - Treats, Charged, Coin, Candy and Brittle fruit (uses it): Charged fruit cost her 2%, and she cannot hold one.
 - Heavy and bouncy fruit (uses it): She never takes a Heavy or bouncy fruit, and Lead Weight tears one out.
@@ -5933,7 +5938,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Curses (makes it)
 
 **Hermit Crab** (On your drops from the start of the boss jar): Every 8 drops a crab moves into a fruit of size 3 to 6. After every drop it walks the fruit one spot sideways. That fruit only merges if you drop its match right on it.
-- Rule: It moves into a fruit of size 3 to 9, 2 at most. The merge puts it out.
+- Rule: 2 crabs at most. The merge puts one out.
+- Rule: It stays put while the pile is close to the line, and turns back if its walk pushes a fruit over it.
 - Bullseye: Only a falling match merges with its fruit, and that is ×2.
 - Aphid Patrol: She turns the crab out of the fruit she rides.
 - Against Whirl: Its fruit does not merge with one that has already landed.
@@ -5957,6 +5963,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Curses (makes it)
 
 **Mealybugs** (On your drops from the start of the boss jar): Every 5th drop is covered in wool for 3 drops. It can't merge. It sticks to what it lands on. Fruit that land on it stick and turn woolly too, until its wool is gone.
+- Rule: A woolly fruit sticks to the floor too. A clump comes loose all at once, when the wool that started it runs out.
+- Rule: Boom fruit do not stick to it. Rocks and anchored fruit stick, but never turn woolly.
 - Hoarder: A woolly fruit waits in the jar, and each one is Mult.
 - Ripening: A woolly fruit gains points for every drop it waits.
 - Aphid Patrol: She takes the wool off the fruit she rides.
@@ -7473,7 +7481,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Bonfire: Each blast lights the next 3 merges.
 - Uses it, The Sky Whale: A blast pops Clouds without costing you a merge.
 - Uses it, The Weaver: A blast in reach cuts her silk.
-- Uses it, Helix: A blast near a root makes it let go, and she loses 2%.
+- Uses it, Helix: A blast against a held fruit or its root frees it, and she loses 2%.
 - Uses it, The Grandmaster: A blast clears Black fruit off the board.
 - Uses it, The Twins: A blast clears Evil Cherries.
 - Uses it, The Lid: A blast makes him pull his hand away: the line is back up for 2 drops.
@@ -7954,6 +7962,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, The Tide: The line swings, and the gold line swings with it.
 - Makes it, Bleak Night: Fruit stop dead where they land, so piles stand tall.
 - Makes it: Balloon Vine, Dandelion Field, Rock Garden, Petrify, Limbo, Heart of Stone, Pressure Cooker.
+- Uses it, Hedgehog: It also comes when the pile reaches the gold line, at most once every 3 drops.
 - Uses it: Climbing Ivy, Hanging Gardens, Medusa, Skyscraper, High Wire, Balcony, Pressure Cooker, Chameleon Plum, Kaleidoscope Rose, Brinkmanship.
 - Keeps you safe, Fort Knox: Gold never counts as over the line.
 - Keeps you safe, Hedge Wall: 1 second longer over the line.
