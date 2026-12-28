@@ -24,7 +24,7 @@ for b in BOT:
             if l[0]<9:
                 c=J['b' if l[1]==2 else 'n'][l[0]-1];c[0]+=1;c[1]+=i==len(r['lg'])-1 and not r['win']
     lost[b]=J
-V=[('mix','The easier start','Targets 15, 10 and 5% lower at Ripeness 1, 2 and 3. 2 more coins a jar at 1 and 1 more at 2. Only the mild curses at 1 and 2, and from 3 on the harder ones come later in the run.','ev_mix.json'),('r3','The easier start, Ripeness 3 softer','As the easier start, but Ripeness 3 has targets 10% lower and 1 more coin a jar.','ev_r3.json'),('weak','Only the mild curses','The seven mildest curses on your drops and the four mildest on your Orchard, at every depth.','ev_weak.json'),('coin2','2 more coins a jar','Every jar pays 2 coins more.','ev_coin2.json'),('shelf','1 more charm in the shop','Every shop offers 6 charms, not 5.','ev_shelf.json'),('three','All three','Mild curses, 2 more coins a jar and 1 more charm in every shop.','ev_three.json'),('quota85','Targets 15% lower','Every jar asks for 15% less.','ev_quota85.json'),('drops2','2 more drops a jar','Every jar gives 2 more drops.','ev_drops2.json'),('tier','Harder curses later','Mild curses at depths 1 and 2, medium at 3 to 5, the hardest from 6 on.','cx_tier.json'),('none','No curses','Bosses bring no curse at all.','cx_none.json')]
+V=[('r3','The easier start','Targets 15% lower at Ripeness 1 and 10% lower at 2 and 3. 2 more coins a jar at 1 and 1 more at 2 and 3. Only the mild curses at 1 and 2, and from 3 on the harder ones come later in the run.','ev_r3.json'),('mix','The easier start, first try','As the easier start, but Ripeness 3 had targets only 5% lower and no extra coin.','ev_mix.json'),('weak','Only the mild curses','The seven mildest curses on your drops and the four mildest on your Orchard, at every depth.','ev_weak.json'),('coin2','2 more coins a jar','Every jar pays 2 coins more.','ev_coin2.json'),('shelf','1 more charm in the shop','Every shop offers 6 charms, not 5.','ev_shelf.json'),('three','All three','Mild curses, 2 more coins a jar and 1 more charm in every shop.','ev_three.json'),('quota85','Targets 15% lower','Every jar asks for 15% less.','ev_quota85.json'),('drops2','2 more drops a jar','Every jar gives 2 more drops.','ev_drops2.json'),('tier','Harder curses later','Mild curses at depths 1 and 2, medium at 3 to 5, the hardest from 6 on.','cx_tier.json'),('none','No curses','Bosses bring no curse at all.','cx_none.json')]
 var=[]
 def comp(d,base=None):
     o={}
@@ -37,6 +37,9 @@ def comp(d,base=None):
 for i,n,t,f in V:
     if os.path.exists(os.path.join(D,f)):
         c=comp(ld(f))
+        if i=='r3':
+            m=comp(ld('ev_mix.json')) # the same rules but at Ripeness 3
+            for b in m:c[b]={**m[b],**c.get(b,{})}
         if c:var.append(dict(id=i,n=n,t=t,r=c))
 sg={};d=ld('sg.out.json')
 for k in('1','5'):sg[k]={v:dict(sm(L),j=round(mean(sum(1 for l in r['lg'] if l[6]) for r in L),1)) for v in('no','all','good') for L in[[r for r in d[v+k] if not r.get('err')]]}

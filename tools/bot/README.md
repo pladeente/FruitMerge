@@ -61,3 +61,7 @@ Then `node tools/synergy/make.js <out.json>` puts the numbers in `docs/synergy-m
 ## The wiki's chances
 
 `node tools/synergy/odds.js` runs the game's own shop and crate code (about a minute, four processes) and writes `tools/synergy/odds.json`. Run it again after any change to rarities, slots or offers, then `node tools/synergy/make.js`.
+
+## Contracts and curses one jar at a time (`jars.js`, 28 Dec) and the graph
+
+`collect` saves jars from whole runs, `ct` and `cu` play each saved jar without anything and then with every contract or curse, on the same seed, `table` prints drops and jars lost. The steps are at the top of the file. `sign` in an `rbot.js` setup makes the bot sign contracts (1 = all, or a list of ids), and each run keeps `lg`, its jars one by one. `python3 graph.py <folder>` turns the results into the wiki's Balance page (`tools/synergy/page/balance.json`); the file names it wants are at its top. A command here ends after 2 hours: every step carries on from its own output.
