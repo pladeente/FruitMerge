@@ -402,7 +402,7 @@ button.shb{position:relative;overflow:visible}.ops{opacity:.55;font-size:.85em;m
 .mpsh{position:absolute;left:4px;right:4px;bottom:4px;max-height:80%;overflow-y:auto;background:var(--plum);border:3px solid var(--line);border-radius:14px;padding:12px 12px 10px;box-shadow:0 -6px 24px #0009;transform:translateY(115%);transition:transform .2s ease-out;text-align:center;box-sizing:border-box}.mpsh.on{transform:none}
 .mpsh .xb{position:absolute;right:6px;top:6px;margin:0;float:none;width:32px;height:32px;font-size:24px;line-height:32px}
 .mpt{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 30px 6px}.mpt span{display:flex;flex-direction:column;text-align:left}.mpt small{font-size:11px;opacity:.75}.mpt b{font-size:19px;color:#ffd43b}
-.mpd{font-size:13px;margin:4px 0 8px;line-height:1.25}.mpd i{color:#ff8fab;font-style:normal}
+.mpd{font-size:13px;margin:4px 0 8px;line-height:1.25}.msg .mpd{text-align:left}.mpd i{color:#ff8fab;font-style:normal}
 .mpo{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}.mpb{flex:1;max-width:116px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 4px 8px;border:0;border-radius:10px;background:#00000038;color:var(--cream);box-shadow:inset 0 0 0 2px var(--line),0 3px 0 #1b1029;font:inherit;cursor:pointer}
 .mpb b{font-size:14px}.mpb small{font-size:10px;opacity:.8;line-height:1.1}.mpb.on{box-shadow:inset 0 0 0 2px #7bc950,0 3px 0 #1b1029}.mpb.on small{color:#b6e36a;opacity:1}.mpb.mgo{background:#b388eb;color:#2a1a3a;box-shadow:0 4px 0 #6b3fb0}.mpb.mgo small{opacity:.85}
 .mpbk{margin-top:6px}
@@ -489,6 +489,10 @@ details.chalk{margin:8px -12px 18px;padding:26px 30px 36px;--teal:#c9d3c9;image-
 .go.pxb[data-pp="u"]{animation:pxPop .2s steps(1,end) both}
 @keyframes pxPop{0%{transform:translateY(-2px);filter:brightness(1.18)}35%{transform:translateY(-1px);filter:none}70%,100%{transform:none}}
 .kw{cursor:pointer}
+/* 28 Dec: a rule read one line a sentence (dsc) */
+.dl{display:block}.dl+.dl{margin-top:.3em}.wp .kw,.wuct0 .kw,.tk .kw,.tgb .kw{color:#7a2a5c;color:color-mix(in srgb,var(--k) 42%,#2a1020)} /* on paper the bright colours can not be read */
+.phl,.msg p i.phl{display:block;font-style:normal;color:#ff9a8c;margin-bottom:.15em}
+.kwz{display:grid;grid-template-columns:repeat(6,1fr);gap:5px 0;margin-top:6px}.kwz i{font-style:normal;text-align:center;font-size:11px;line-height:1;opacity:.35}.kwz i.on{opacity:1}.kwz .px{display:block;width:24px;height:24px;margin:0 auto 2px}
 #kwP{z-index:50;max-height:none;overflow:visible;font-size:15px;padding:8px 11px 9px;box-shadow:0 0 0 2px var(--k),0 8px 20px #000a}
 #kwP b{color:var(--k);font-size:16px}
 #kwP p{margin:4px 0 0}

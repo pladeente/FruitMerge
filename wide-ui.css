@@ -279,3 +279,7 @@ html.rt .wur.sc,html.rt .wusc,html.rt .wuls,html.rt .tip.wuc,html.rt .msg.stall{
 .wuls .bdl{margin:calc(var(--u)*4) 0;padding:calc(var(--u)*5) calc(var(--u)*6)}.wuls .bdl h5{font-size:calc(var(--u)*12)}.wuls .bdl h5 .px{width:calc(var(--u)*14);height:calc(var(--u)*14)}.wuls .bdl h5 small,.wuls .bdl p.n{font-size:calc(var(--u)*9)}.wuls .bdl p{font-size:calc(var(--u)*10)}
 .wunw small{font-size:calc(var(--u)*8.5);color:#cbb8e8;margin-left:calc(var(--u)*5)}button.wunw{white-space:nowrap}
 .wus .skp{min-height:0}#app .wus .skp .tile>.px{max-width:none;max-height:none}#app .wus .wut:has(.fmt){background:none!important}.wus .skp .fmt{--z1:min(var(--u)*24/22,var(--u)*31/var(--fh),var(--u)*30/var(--fw));position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%)}.wus .skp .fmt .avf{--z:var(--z1)!important}.wus .skp .fmt .avf .av{width:calc(var(--z1)*18)!important;height:calc(var(--z1)*18)!important}
+
+/* 28 Dec: rules one line a sentence (dsc) */
+.wubo .wur p{margin:0}.wubo .wur p+p{margin-top:calc(var(--u)*6)}
+.wuin .dl{display:inline}.wuin .dl+.dl::before{content:' '}
