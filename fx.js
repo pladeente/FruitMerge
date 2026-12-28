@@ -569,6 +569,14 @@ const FXS={
    if(pole){const hy=y-8*P+py,ca=Math.cos(a),sa=Math.sin(a),dx=ca*14*P,dy=sa*14*P;for(const k of[-1,1]){fxLn(c,x+k*2*P,y-9*P,x+k*ca*5*P,hy+k*sa*5*P,P,FXP.F);}fxLn(c,x-dx,hy-dy,x+dx,hy+dy,P,FXP.N);for(const k of[-1,1]){fxR(c,x+k*ca*5*P,hy+k*sa*5*P,P,'f');fxR(c,x+k*dx-P,hy+k*dy-P,P,'k',3,3);fxR(c,x+k*dx,hy+k*dy,P,'y');}}
    c.restore();},
   hit(s,o,A,g){if(s.fl>0||(o.src==='ivy'&&!s.on))return;s.fl=.7;s.tw=.5;const P=g.P;for(let k=0;k<6;k++)A.add({k:'star',x:s.wx+(Math.random()-.5)*20*P,y:g.hy-16*P-Math.random()*8*P,T:.55,dl:.15+k*.06,col:k%2?'o':'y'});}},
+ /* v1.267.4 (the user: where is the gold line?): the gold line itself, for Balcony and Hedgehog. High Wire's rope is the same line, so it stands aside for that. A gilt bracket on each wall and gold dashes between, brighter while the pile is up there; a Balcony merge sends a light along it */
+ gline:{back(c,g,s,t,A){const P=g.P,y=fq(g.hy,P),X0=fq(g.L,P),n=Math.round((g.R-X0)/P),h=A&&A.hf&&A.hf.balc,u=h==null?9:(t-h)/.5;c.save();c.imageSmoothingEnabled=false;
+   const st=(n-7)/(2*Math.round((n-7)/20)),cell=i=>{const e=Math.min(i,n-1-i),m=(n-1)/2,k=Math.round((e-3)/st),p=Math.min(m,Math.round(3+k*st));return e<7||Math.abs(e-p)<3;}; /* the dashes share the width evenly, one of them in the middle, the two halves alike */
+   const cv=fxDCv(c,'gline',X0,y-3*P,n*P,8*P,c=>{for(let i=0;i<n;i++)if(cell(i)){const x=X0+i*P,e=Math.min(i,n-1-i);for(const d of[-1,1])if(i+d>=0&&i+d<n&&!cell(i+d)){fxR(c,x+d*P,y,P,'k');fxR(c,x+d*P,y+P,P,'k');}fxR(c,x,y-P,P,'k');fxR(c,x,y,P,e<7&&e%3===1?'h':'y');fxR(c,x,y+P,P,'Y');fxR(c,x,y+2*P,P,'k');}
+     for(const d of[0,1])for(let k=0;k<4;k++){const x=X0+(d?n-1-k:k)*P;for(let j=0;j<4-k;j++)fxR(c,x,y+(1+j)*P,P,j===3-k?'k':j?'N':'Y');}});
+   c.globalAlpha=s.p*(.8+.2*s.o);c.drawImage(cv,X0,y-3*P,n*P,8*P);
+   if(u>=0&&u<1){c.globalAlpha=s.p;const m=(n-1)/2,w=u*m;for(let i=0;i<n;i++)if(cell(i)&&Math.abs(Math.abs(i-m)-w)<5){fxR(c,X0+i*P,y,P,'w');fxR(c,X0+i*P,y+P,P,'h');}}
+   c.restore();}},
  /* Brinkmanship: while the pile is over the line, the line becomes hazard tape, warning signs bob at its ends and a red glow beats at the top of the jar. A merge it scores on: the tape flashes and throws sparks */
  brink:{tick(s,g,dt){if(s.fh>0)s.fh-=dt;},
   front(c,g,s,t){if(s.o<=0)return;const P=g.P,hb=fxHB(t),t0=fq(g.top,P);c.save();c.fillStyle=FXP.r;for(let j=0;j<24;j++){const d=Math.pow(1-j/24,1.3)*hb*s.o,y=t0+j*P;for(let x=g.L;x<g.R;x+=P){const i=Math.round(x/P),e=Math.min(1,d+(Math.min(i-g.L/P,g.R/P-i)<6?.25*hb:0));if(FBY[(i&3)*4+(j&3)]/16<e){c.globalAlpha=.42;c.fillRect(fq(x,P),y,P,P);}}}

@@ -27,7 +27,7 @@ function dmIn(f){const S=['W','H','wd','ovY','g'].map(k=>[k,G[k]]),R=RUN,s=snd,F
 /* a fresh jar for phase i: the boss has already arrived and the pile lies still when it is first seen (w = steps still to run before that) */
 function dmNew(){const D=DM,P=DMO[D.id][D.i],bs=!!BOSS[D.id],Q=P.d.map(d=>[d[1],null]);D.R=D.R||RG.new('classic',1);D.fl=[];D.sd=7;D.ac=0;D.t=0;D.j=0;D.w=bs?96:30;D.g=null;
  dmIn(()=>{const ro=RG.ro(D.R,()=>{},()=>{},()=>{});ro.ev=()=>{};ro.dm={gen:()=>Q.shift()||[0,null]};D.g=G.g=makeGame(DMW,DMH,false,null,ro);
-  D.g.jar({name:'',rule:'',rule2:'',ic:D.id,quota:1e6,drops:99,pay:0,tag:'D5 · ',boss:bs?D.id:'',rules:bs?[D.id]:[],mn:[],p2:bs?1:0,p2s:bs&&D.i?1:0,en:bs?'':D.id,en2:'',de:'',ct:'',fs:0,fam:'',pz:0,jk:''});
+  D.g.jar({name:'',rule:'',rule2:'',ic:D.id,quota:1e6,drops:RDROPS,pay:0,tag:'D5 · ',boss:bs?D.id:'',rules:bs?[D.id]:[],mn:[],p2:bs?1:0,p2s:bs&&D.i?1:0,en:bs?'':D.id,en2:'',de:'',ct:'',fs:0,fam:'',pz:0,jk:''});
   D.g.load(P.p.map(([x,y,l,sp])=>[x,y,l,sp||null]));if(D.i>1)D.g.mate(7e5);});
  dmSay(P.c);}
 function dmSay(t){const e=DM.el.querySelector('.dmc');if(t&&e.textContent!==t)e.textContent=t;}

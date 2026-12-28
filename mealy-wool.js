@@ -1,5 +1,5 @@
 /* mealy-wool.js (v1.263.4): Mealybugs, the sticky fruit. Loads after curses2.js, whose cuMark it takes over for the marks w (wool) and y (what is stuck).
-   A woolly fruit wears a fleece in three clumps, and a baby mealybug sits on each: one bug for each drop left. The whole fleece stays on until the last one goes (v1.265.2, the user: the whole fruit is mealy). */
+   A woolly fruit wears a fleece in three clumps, and a baby mealybug sits on each: one bug for each drop left. The whole fleece stays on until the last one goes (v1.267.2, the user: the whole fruit is mealy). */
 const MWC={W:'#ffffff',e:'#eae5f2',a:'#cac8d4',b:'#9894aa',c:'#6c6882',k:'#2a1a3a',y:'#ffe870',o:'#ffc020',n:'#d07c10',q:'#f0789c',r:'#ffb0bc',s:'#ffe4dc',p:'#c23c74'};
 /* locks of wool, each drawn whole and lit from the upper left. x 4 cells, s 5, m 7, l 9. Of each size the first two are plain puffs, the third has a curl */
 const MWLK={

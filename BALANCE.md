@@ -469,6 +469,15 @@ The bot on 25 saved depth 8 runs (Ripeness 1, bosses of v1.195 on the way), each
 
 `pe` in `BOSS.spawn` = the toxin works every that many drops.
 
+**Jars with more than 24 drops (28 Dec, v1.266).** An empty jar with a target nobody can reach, 12 seeds a row, one drop every 1.7 s, no items. How many of the 12 he ended himself, and at which drops:
+
+| Drops | Aims at matches, before | after | Drops anywhere, before | after |
+|---|---|---|---|---|
+| 24 | 0 | 0 | 4 | 4 |
+| 30 | 10 (26 to 31) | 0 | 12 (21 to 30) | 3 (29) |
+| 36 | 12 (25 to 31) | 1 (35) | 12 (23 to 29) | 12 (33 to 37) |
+| 42 | 12 (27 to 31) | 10 (39 to 43) | 12 (23 to 29) | 11 (37 to 41) |
+
 ## Item sweep, first half (22 Dec, v1.189, 175 of 352 items, 20 runs each, about 0.4 either way)
 
 `res-2026-12-22-items-1.json`. Pets on, tools and active charms never used, old coins. Nothing = 3.8. The overnight sweep of 22 Dec replaces it (all 352 items, v1.190 or later, fixed bot): use that one, this is only here so nothing is lost.
