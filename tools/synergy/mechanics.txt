@@ -12,7 +12,7 @@
 + ct.stone: Every 5th drop is a rock, for one jar, and you are paid a crate for it.
 + ct.cblight: Blight for one jar, for 3 coins.
 + gall: Every 6th drop leaves a small rock when it merges.
-+ ct.cgall: Gall Wasp for one jar, for 4 coins.
++ ct.cgall: Gall Wasp for one jar, for 3 coins.
 + twins: Every merge that makes a size 3 or bigger drops an Evil Cherry.
 + whale: Clouds count as rocks for as long as you leave them alone.
 + gamble: Skulls are its most common spin, and each drops a rock.
@@ -176,7 +176,7 @@
 + sticky: Every 3rd fruit is Sticky, then every 2nd.
 + ct.sticky: Every 3rd fruit, for one jar, and it pays a seed level.
 + aphid: Every 5th fruit, a size smaller than it should be.
-+ ct.caphid: Aphids for one jar, for 5 coins.
++ ct.caphid: Aphids for one jar, for 4 coins.
 + fox.Fruit_Bat: 2 Sticky fruit a visit.
 + fox.Messy_Eater: A Sticky merge makes the fruit around it Sticky.
 * stooth: +20 points a merge.
@@ -281,7 +281,7 @@
 . Helix, the toxin and the toads leave both kinds alone.
 + lead sink rubber
 + owat: Every 3rd fruit is Heavy.
-+ ct.cowat: Overwatered for one jar, for 3 coins.
++ ct.cowat: Overwatered for one jar, for 5 coins.
 + play: Cherries and Strawberries bounce.
 + ball: Not Heavy, but Apples and bigger fall faster and hit harder.
 * low: It sinks into the bottom third.
@@ -693,7 +693,8 @@
 * who.scalper: He charges 1 more for every 15 coins you hold, up to 3.
 - tax: Takes a coin every 4 drops, then every 2.
 - miser: His goblins steal a coin every 6 drops, and in phase 2 only when no tool has a charge to take.
-- rp.2: Every jar pays 1 coin less.
+- rp.2: Every jar pays 2 coins less.
+- rp.4: Every jar pays 1 coin less.
 - jar.hard: You earn half, and prices are double.
 ## t.shop | The shop and rarity | Money and the shop | coupon
 ~ Opens after every jar: charms, Orchard items, tools, seeds, upgrades, a crate and sometimes a bag item.
@@ -824,6 +825,8 @@
 ~ Every boss jar brings one curse on your drops and one on your Orchard.
 . The drop curse runs from the start, and its creature sits in the top left of the jar.
 . The Orchard curse starts with phase 2, and its creature sits in the top right.
+. At Ripeness 1 and 2 only the 11 mildest turn up. From Ripeness 3 they get harder through the run: mild at depths 1 and 2, medium at 3 to 5, the hardest from 6.
+. A boss never brings the same curse as the boss before him.
 . At Ripeness 7 and 8, some curses come as a pair on your drops: Aphids and Ants, Mealybugs and Scale, Queensland Fruit Fly and Codling Moth, Spider Mites and Citrus Leafminers, Magpie's Debt and Cuckoo, Slugs and Hermit Crab.
 . Only Magpie's Debt and Goblin Toll can take your coins below 0. While they are, you cannot buy anything.
 . Many of them can feed a build: rocks from Blight and Gall Wasp, Cherries from Overgrowth, Sticky fruit from Aphids, Glass from Citrus Leafminers, ×2 merges from Worms and Frost.

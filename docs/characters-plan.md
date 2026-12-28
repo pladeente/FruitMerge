@@ -1,6 +1,6 @@
 # Characters met on the map (the user, 28 Dec 2026)
 
-The user loves the Scalper and his animation, and asked for more in his style: one seedy (a pest or invasive animal in Australia), one goofy (a koala, "a mess of a person", a drunkard at the pub, PG). **The koala and the rabbit are built (v1.262, 28 Dec): the rules as built are in `RULES.md`.** The other six are ideas, start none without the user's go.
+The user loves the Scalper and his animation, and asked for more in his style: one seedy (a pest or invasive animal in Australia), one goofy (a koala, "a mess of a person", a drunkard at the pub, PG). **The koala and the rabbit are built (v1.263, 28 Dec): the rules as built are in `RULES.md`.** The other six are ideas, start none without the user's go.
 
 Already taken: fox (Scalper), cane toad (Famine, a boss), Russian Blue cat (the Passerby), magpie, cockatoo, possums (pets), goblins (the Miser, curses).
 

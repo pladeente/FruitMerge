@@ -63,6 +63,8 @@ A boss whose drop curse is one of these brings the other too. Ripeness 7 and 8 o
 
 ## As contracts (v1.259)
 
+**Pay changed in v1.262**, on about 300 jars each (`BALANCE.md` "Difficulty curve, curses and contracts"): Overwatered 5 coins, Aphids 4, Cuckoo and Gall Wasp 3, Cross-Pollination 3 coins in place of the seed level. The table below is the pay of v1.259.
+
 On jars 1 and 2, for the whole jar. An Orchard curse only comes with 2 Orchard items or more. Cost: score lost by the plain bot with a strong Orchard, 24 seeds.
 
 | Pay | Contracts, with the cost |

@@ -1005,6 +1005,66 @@ The user's note of 10 Dec: the Ringtail made it pointless. Measured used (`tools
 - **Little or nothing even in their own build:** Blue Cheese and Ice Sculptor (×0.74 with Mushroom Ring and Frost Pocket), Kintsugi (×1.04, almost never fires), Clean Plate from an old pile (×1.12).
 - **The bot's habit:** it drops everything on its twin, so special fruit merge before they do anything. `w:'plant'` fixes that for builds. Older numbers for the variant Orchard items carry the fault.
 
+## Difficulty curve, curses and contracts (28 Dec, v1.260)
+
+Classic Jar, seeded, pets, tools, aimed Booms, the three bots on the same seeds. Interactive on the wiki's Balance page (`tools/bot/graph.py`). Raw runs: `tools/bot/res-2026-12-28-*.json`. **Whole-run numbers made between v1.233.1 and this pass are too low:** the bot stopped at a crate when its slots were full and the run counted as lost (fixed in `rbot.js`; players were never affected).
+
+**Depths reached today, 120 seeds each (about 0.3 either way, 0.2 for the beginner):**
+
+| Bot | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 |
+|---|---|---|---|---|---|---|---|---|
+| Strong | 5.4 | 5.4 | 4.6 | 4.5 | 4.1 | 4.0 | 3.6 | 3.4 |
+| Average | 5.2 | 4.9 | 4.5 | 4.5 | 4.0 | 4.1 | 3.5 | 3.3 |
+| Beginner | 2.2 | 2.2 | 2.0 | 2.0 | 1.9 | 1.9 | 1.6 | 1.5 |
+
+- Harder in steps, not in a curve: 1 to 2, 3 to 4 and 5 to 6 add almost nothing.
+- Strong and average runs end mostly on boss jars, from depth 5 (a quarter to a third lost). Beginners end on normal jars at depths 2 and 3, where there is no curse.
+
+**Curses on whole runs** (60 seeds, strong and average, R1, 5 and 8): none at all +0.27 depths (0.16 either way); mild at depths 1 and 2, medium 3 to 5, hard from 6: +0.29. So the order does as much as taking them out. One boss jar at a time (345 jars a curse) no curse costs more than 0.8 drops: Slugs, Locusts, Earwigs 0.7 to 0.8, Overgrowth and Scale 0.5, most others nothing the bot can show.
+
+**Easier starts at Ripeness 1 to 3** (50 seeds a bot, change in depths, all three Ripenesses together):
+
+| Change | Strong | Average | Beginner |
+|---|---|---|---|
+| Mild curses, 2 more coins and 1 more charm in the shop | +0.9 | +0.7 | +0.3 |
+| Targets 15% lower | +0.4 | +0.5 | +0.8 |
+| 2 more coins a jar | +0.6 | +0.5 | +0.1 |
+| 2 more drops a jar | +0.4 | +0.3 | +0.2 |
+| Mild curses only | +0.6 | +0.2 | -0.1 |
+| 1 more charm in the shop | +0.3 | +0.1 | +0.1 |
+
+**The mix** (targets 15, 10, 5% lower and 2, 1, 0 more coins at R1, 2, 3, mild curses at R1 and 2, harder curses later from R3; 50 seeds): strong 6.5, 6.0, 4.7, 4.6, 4.3, 4.2, 3.6, 3.6; average 6.1, 5.7, 4.7, 4.7, 4.2, 3.9, 3.7, 3.6; beginner 2.9, 2.9, 2.2, 2.0, 1.8, 1.7, 1.5, 1.5. R1 and 2 work, R3 is then a cliff, the top stays flat.
+
+**The easier start, final, in the game since v1.262** (the mix, but R3 has targets 10% lower and 1 more coin; R3 on 80 seeds, the rest from the mix, whose rules are the same there):
+
+| Bot | R1 | R2 | R3 | R4 | R5 | R6 | R7 | R8 |
+|---|---|---|---|---|---|---|---|---|
+| Strong | 6.5 | 6.0 | 5.3 | 4.6 | 4.3 | 4.2 | 3.6 | 3.6 |
+| Average | 6.1 | 5.7 | 5.0 | 4.7 | 4.2 | 3.9 | 3.7 | 3.6 |
+| Beginner | 2.9 | 2.9 | 2.4 | 2.0 | 1.8 | 1.7 | 1.5 | 1.5 |
+
+R3 against today: strong +0.68 (0.42 either way), average +0.46 (0.35), beginner +0.37 (0.28). The cliff is gone. The top is still flat, so a climb that gets steeper needs harder R6 to 8, not an easier start (`docs/ripeness-8-plan.md`).
+
+**Contracts, one jar with and without** (about 300 normal jars each, depths 2 to 8, average bot; drops it costs, then how many more jars in 100 are lost):
+
+| Contract | Drops | More lost | Pays |
+|---|---|---|---|
+| Short Day | 6.1 | 9 | 4 coins |
+| Big Game | 4.4 | 14 | wooden crate |
+| High Bar | 4.2 | 11 | 5 coins |
+| Rubble | 3.7 | 11 | wooden crate |
+| Overwatered | 3.1 | 7 | 3 coins |
+| Looking Glass | 3.1 | 6 | 3 coins |
+| Earwigs | 1.7 | 6 | seed level |
+| Sticky Fingers | 1.2 | 4 | seed level |
+| Overgrowth, Locusts, Slugs, Scale, Aphids, Hermit Crab, Blight | 0.9 to 1.2 | 2 to 3 | 3 to 5 coins, seed level or crate |
+| Mealybugs, Crown Rot, Worms | 0.7 to 0.8 | 1 | 4 coins, 2 coins + 1 an Orchard item |
+| All the others | 0.5 or less | 0 | |
+
+- Free for the bot for a reason that does not hold for a person: Blindfold, Bramble and Fruit Bats (it never looks at the Next box or the view), Rush Job (it never waits).
+- Signing on whole runs (strong bot, 60 seeds, wins signing none / all / only the easier ones): R1 12 / 23 / 18, R5 1 / 2 / 1, and half the R5 runs that signed everything ended on a contract jar. Overall pay is right.
+- In the game since v1.262: up: Overwatered 3 to 5 coins, Short Day 4 to 5, Looking Glass 3 to 4, Big Game a crate and 2 coins. Down: Aphids 5 to 4, Cuckoo and Gall Wasp 4 to 3, Cross-Pollination a seed level to 3 coins.
+
 ## Still to measure (the next balance window)
 
 0. **Items that take skill (the user, 27 Dec):** the Slingshot, the Paring Knife and others that must be aimed or timed "need to be a little higher", since using them takes an action that can fail. Set them by hit rate from real runs (`tools/synergy/plays.js`, "TOOLS": share of a target a try and a hit), not by the bot, which hardly aims them.
