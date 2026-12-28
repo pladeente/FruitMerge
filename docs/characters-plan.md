@@ -27,7 +27,7 @@ Already taken: fox (Scalper), cane toad (Famine, a boss), Russian Blue cat (the 
 As built:
 - Gum Tree inside Bush Garden or Sanctuary counts too. One of the two real things is the Rare.
 - Several different pieces of junk (a thong, a pie wrapper, a stubby holder, a bent fork, one footy sock). Each does nothing.
-- Meeting him: 1 stop in 12 like the Scalper (the user met him 4 times in one run). 3 or more meetings in about 32% of full runs. Never two characters at one stop.
+- Meeting him: since v1.263.3 one roll a depth for all characters together, 1 depth in 12 (`RULES.md`; the user met 4 by depth 4 and it lost its magic). Hard Rubbish (3 pieces of junk at once) can hardly be done at that rate: the user picks what it asks for.
 - Dropped with the move to the bag: junk under Dodgy's cups (he takes charms).
 - Award name: Hard Rubbish, with a title, counted from the update that adds it.
 

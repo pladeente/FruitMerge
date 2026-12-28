@@ -8382,7 +8382,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, White Flag: White Flag stops boss curses, but not a Cursed charm's own rule.
 
 **Dodgy** (Characters): A rabbit with three cups. Lend him a charm, follow the cup, and it comes back better.
-- Rule: He turns up at 1 stop in 12, never at the first stop of a run, and never where the Scalper or Spanna is.
+- Rule: At 1 depth in 12 one of the map's three characters turns up: him, the Scalper or Spanna, as likely as each other. Never at the first stop of a run.
 - Rule: Slow is 5 swaps and gives Candied. Quick is 8 and gives Juiced. Blur is 12 and gives Ambrosia.
 - Rule: The wrong cup: he keeps your charm and gives you another of the same rarity, with no edition.
 - Rule: He takes Common to Rare charms. Never a fusion, a stack of 2 or more, one you can not sell, or one that is Ambrosia already.
@@ -8394,7 +8394,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Voided Voucher: A voided charm is never what he hands back.
 
 **Spanna** (Characters): A koala who thinks you are his mate Davo, and gives you one thing out of his esky for free.
-- Rule: He turns up at 1 stop in 12, never at the first stop of a run, and never where the Scalper is.
+- Rule: At 1 depth in 12 one of the map's three characters turns up: him, the Scalper or Dodgy, as likely as each other. Never at the first stop of a run.
 - Rule: In the esky: two real things of different kinds and one piece of junk. You take one.
 - Rule: He sees double: the names are muddled and what he says they do is only nearly right. The picture and the rarity are true.
 - Rule: Each real thing comes out of a shop's stock for your run: charms, Orchard items, tools and bag items.
@@ -8435,7 +8435,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it: Passerby.
 
 **The Scalper** (Characters): A fox on the map who sells back what you sold, at a markup.
-- Rule: He turns up at 1 stop in 12.
+- Rule: At 1 depth in 12 one of the map's three characters turns up: him, Spanna or Dodgy, as likely as each other. Never at the first stop of a run.
 - Rule: He offers up to 4 things you sold this run, rarest first, with their edition and level kept.
 - Rule: With nothing of yours he shows 4 of the rarest things you passed on, and sells up to 3.
 - Rule: Price: the shop's, plus 1 to 5 by rarity, plus 1 for every 15 coins you hold (up to 3), plus 1 if you beat the last boss with 8 or more drops left. Never more than double.

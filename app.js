@@ -205,6 +205,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.263.3',d:'28 Dec 2026',t:'Rare faces',i:['The Scalper, Spanna and Dodgy turn up on the map far less often: about one meeting every two runs, all three together.']},
  {v:'1.263.2',d:'28 Dec 2026',t:'Map fixes',i:['Turning the phone on the run map no longer leaves a small map and squashed tool buttons.','The map is no longer cut off at the bottom on some phones held upright.','Phone held sideways: the words on the Skip this jar button no longer lie over each other.']},
  {v:'1.263.1',d:'28 Dec 2026',t:'Card fix',i:['Powder Keg: its card now says the Mult it gains lasts for the rest of the run. It always did.']},
  {v:'1.263',d:'28 Dec 2026',t:'Two new faces',i:['Two more characters turn up on the map now and then: Spanna and Dodgy.','New award: Hard Rubbish.']},

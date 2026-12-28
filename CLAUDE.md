@@ -16,6 +16,8 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 
 - **0j. Code sweep: shelved (the user, 28 Dec), do not suggest it again.** Dead code and working scenes stay as they are: a sweep risks new bugs for nothing the user would notice. Speed work only where the user feels it slow on the phone, one scene at a time (`cost.js boss=<name> v=1`)
 - [x] 28 Dec, v1.263.2, on main: **0f. Turning the phone on the run map** (small map, squashed tool buttons), and the upright map cut off at the bottom (411x844)
+- [x] 28 Dec, v1.263.3: **0q. The map's characters are rare** (the user): one roll a depth for all three together, 1 depth in 12 (`RULES.md`). Waits for the word to merge
+- [ ] **0r. Two awards to fit the new rate, waiting on the user's pick:** Hard Rubbish (3 pieces of Spanna's junk at once: about 1 full run in 1,000 now) and Regular Customer (meet the Scalper 3 times: about 14 full runs)
 - [x] 28 Dec, v1.263, on main: **0n. Spanna (the koala) and Dodgy (the rabbit),** met on the map (`RULES.md`). Their art sources (`art/regular`, `art/swindler`, needed to redraw a pose) are only on `claude/amazing-albattani-jk2gr3`: never merge that branch whole. Sounds are borrowed ones: the user composes
 - [ ] **0o. The user's dialogue edits:** the Dialogue tab is live on the icon audit page (28 Dec). When they say they are done, or at a release: `db_list` of `talk`, then `node tools/talk/talk.js pull <file> --write`
 - [ ] **0k. The contract's new look (the user, 28 Dec):** they draw it on the page of `/iconeditor` (kind Screens, Contract, 214x262). When they say it is done: `tools/icons/README.md` "A screen", both ways up
