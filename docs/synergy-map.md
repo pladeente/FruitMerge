@@ -5931,7 +5931,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Compound Interest: What you pay him earns no interest.
 - Curses (makes it)
 
-**Hermit Crab** (On your drops from the start of the boss jar): Every 8 drops a crab moves into a fruit. After every drop it walks the fruit one spot sideways. That fruit only merges if you drop its match right on it.
+**Hermit Crab** (On your drops from the start of the boss jar): Every 8 drops a crab moves into a fruit of size 3 to 6. After every drop it walks the fruit one spot sideways. That fruit only merges if you drop its match right on it.
 - Rule: It moves into a fruit of size 3 to 9, 2 at most. The merge puts it out.
 - Bullseye: Only a falling match merges with its fruit, and that is ×2.
 - Aphid Patrol: She turns the crab out of the fruit she rides.
@@ -5955,7 +5955,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Coins you keep (makes it): 5 coins as the jar starts, yours to keep if you clear it with 6 drops left.
 - Curses (makes it)
 
-**Mealybugs** (On your drops from the start of the boss jar): Every 5th drop is covered in wool for 3 drops. It can't merge, and fruit that land on it get stuck to it.
+**Mealybugs** (On your drops from the start of the boss jar): Every 5th drop is covered in wool for 3 drops. It can't merge. It sticks to what it lands on. Fruit that land on it stick and turn woolly too, until its wool is gone.
 - Hoarder: A woolly fruit waits in the jar, and each one is Mult.
 - Ripening: A woolly fruit gains points for every drop it waits.
 - Aphid Patrol: She takes the wool off the fruit she rides.
@@ -6203,7 +6203,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Contracts (makes it)
 - Boss minions (makes it)
 
-**Hermit Crab contract** (Pays a seed level): Every 8 drops a crab moves into a fruit. After every drop it walks the fruit one spot sideways. That fruit only merges if you drop its match right on it.
+**Hermit Crab contract** (Pays a seed level): Every 8 drops a crab moves into a fruit of size 3 to 6. After every drop it walks the fruit one spot sideways. That fruit only merges if you drop its match right on it.
 - Bullseye: Its fruit only merges with a falling match, and that is ×2.
 - Seeds (makes it)
 - Contracts (makes it)
@@ -6236,7 +6236,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Big Basket: 3 more drops, so it is easier to keep the loan.
 - Contracts (makes it)
 
-**Mealybugs contract** (Pays 4 coins): Every 5th drop is covered in wool for 3 drops. It can't merge, and fruit that land on it get stuck to it.
+**Mealybugs contract** (Pays 4 coins): Every 5th drop is covered in wool for 3 drops. It can't merge. It sticks to what it lands on. Fruit that land on it stick and turn woolly too, until its wool is gone.
 - Ripening: The wool keeps a fruit in the jar while its points grow.
 - Coins you keep (makes it)
 - Contracts (makes it)

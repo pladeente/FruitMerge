@@ -1,5 +1,5 @@
 /* mealy-wool.js (v1.263.4): Mealybugs, the sticky fruit. Loads after curses2.js, whose cuMark it takes over for the marks w (wool) and y (what is stuck).
-   A woolly fruit wears a fleece in three clumps, and a baby mealybug sits on each: one clump and one bug for each drop left. */
+   A woolly fruit wears a fleece in three clumps, and a baby mealybug sits on each: one bug for each drop left. The whole fleece stays on until the last one goes (v1.265.2, the user: the whole fruit is mealy). */
 const MWC={W:'#ffffff',e:'#eae5f2',a:'#cac8d4',b:'#9894aa',c:'#6c6882',k:'#2a1a3a',y:'#ffe870',o:'#ffc020',n:'#d07c10',q:'#f0789c',r:'#ffb0bc',s:'#ffe4dc',p:'#c23c74'};
 /* locks of wool, each drawn whole and lit from the upper left. x 4 cells, s 5, m 7, l 9. Of each size the first two are plain puffs, the third has a curl */
 const MWLK={
@@ -67,25 +67,25 @@ function mwD(c,key,x,y,P,mk){key+='|'+P;let o=MWI.get(key);if(!o){const m=mk();l
  c.drawImage(o.cv,fq(x,P)+o.a*P,fq(y,P)+o.b*P);}
 /* what each woolly fruit wore when it was last drawn, and since when each stuck fruit has been held */
 const MWF=new Map(),MWH=new WeakMap();
-/* clump i comes off fruit q: it lifts away from the fruit, comes apart into three tufts that float down, and its bug jumps clear */
-function mwShed(q,i,g){const A=FXC;if(!A||RMO||!g)return;const P=g.P,R=Math.max(3,Math.round(q.r/P)),C=MWL.C[i],[dx,dy]=MWL.P(C,1),f=q.f,Z=MWL.K(R)[0],[bx,by]=MWL.seat(R,i),X=f.x,Y=f.y;
- fxAd(A,{k:'fn',x:X,y:Y,T:.16,fa:1,ly:1,d:(c,p,g2)=>{const k=p.t<.08?1:3;mwD(c,'mc'+R+'.'+i,f.x+dx*k*P,f.y+dy*k*P-(k>1?P:0),P,()=>MWL.clump(R,i));}});
+/* clump i comes off fruit q (m 1: only its bug jumps off, 2: only the wool): it lifts away from the fruit, comes apart into three tufts that float down, and its bug jumps clear */
+function mwShed(q,i,g,m){const A=FXC;if(!A||RMO||!g)return;const P=g.P,R=Math.max(3,Math.round(q.r/P)),C=MWL.C[i],[dx,dy]=MWL.P(C,1),f=q.f,Z=MWL.K(R)[0],[bx,by]=MWL.seat(R,i),X=f.x,Y=f.y;
+ if(m!==1){fxAd(A,{k:'fn',x:X,y:Y,T:.16,fa:1,ly:1,d:(c,p,g2)=>{const k=p.t<.08?1:3;mwD(c,'mc'+R+'.'+i,f.x+dx*k*P,f.y+dy*k*P-(k>1?P:0),P,()=>MWL.clump(R,i));}});
  const N=R<9?2:3,V=MWLK[Z];for(let k=0;k<N;k++){const s=N>1?k/(N-1)*2-1:0,[tx,ty]=MWL.P(C+s*.6,R+2),vx=(dx*34+s*-dy*30)*g.K,ph=i*2+k*1.7;
-  fxAd(A,{k:'fn',x:X+tx*P,y:Y+ty*P,vx,vy:(dy*30-46)*g.K,g:150*g.K,dr:1.6,T:1.05,dl:.16,fa:1,ly:1,fy:g.bot-3*P,d:(c,p,g2)=>{const u=(p.t-.16)/1.05,st=u<.55?3:u<.72?2:u<.88?1:0,sw=Math.sin((p.t-.16)*7+ph)*5*g2.K;mwD(c,'mt'+Z+k+st,p.x+sw,p.y,P,()=>{const m=new Map();MWL.at(m,0,0,V[2-k]);MWL.edge(m);return st>2?m:fxFade(m,[.3,.5,.75][st]);});}});}
- const bv=dx<0?-1:1;fxAd(A,{k:'fn',x:X+bx*P,y:Y+by*P,vx:bv*(46+i*14)*g.K,vy:-150*g.K,g:620*g.K,T:.85,dl:.08,fa:.85,ly:1,fy:g.bot-(R>18?4:2)*P,d:(c,p,g2)=>{mwBug(c,R,fst(p.t,12)%2,p.x,p.y,P);}});}
+  fxAd(A,{k:'fn',x:X+tx*P,y:Y+ty*P,vx,vy:(dy*30-46)*g.K,g:150*g.K,dr:1.6,T:1.05,dl:.16,fa:1,ly:1,fy:g.bot-3*P,d:(c,p,g2)=>{const u=(p.t-.16)/1.05,st=u<.55?3:u<.72?2:u<.88?1:0,sw=Math.sin((p.t-.16)*7+ph)*5*g2.K;mwD(c,'mt'+Z+k+st,p.x+sw,p.y,P,()=>{const m=new Map();MWL.at(m,0,0,V[2-k]);MWL.edge(m);return st>2?m:fxFade(m,[.3,.5,.75][st]);});}});}}
+ if(m===2)return;const bv=dx<0?-1:1;fxAd(A,{k:'fn',x:X+bx*P,y:Y+by*P,vx:bv*(46+i*14)*g.K,vy:-150*g.K,g:620*g.K,T:.85,dl:.08,fa:.85,ly:1,fy:g.bot-(R>18?4:2)*P,d:(c,p,g2)=>{mwBug(c,R,fst(p.t,12)%2,p.x,p.y,P);}});}
 function mwBug(c,R,f,x,y,P){mwD(c,'mb'+(R>18?3:R>12?2:R>8?1:0)+f,x,y,P,()=>MWL.bug(R,f));}
-function mwCoat(c,g,q,t){const P=g.P,R=Math.max(3,Math.round(q.r/P)),n=q.f?Math.max(1,Math.min(3,q.n)):q.n;if(n<1)return;const fl=q.y+q.r>g.bot-6*P;if(fl){c.save();c.beginPath();c.rect(g.L-4*P,-9999,g.R-g.L+8*P,9999+g.bot);c.clip();}
- mwD(c,'mw'+R+'.'+n,q.x,q.y,P,()=>MWL.coat(R,n));
+function mwCoat(c,g,q,t){const P=g.P,R=Math.max(3,Math.round(q.r/P)),n=q.f?Math.max(1,Math.min(3,q.n)):q.n,W=q.f?3:n;if(n<1)return;const fl=q.y+q.r>g.bot-6*P;if(fl){c.save();c.beginPath();c.rect(g.L-4*P,-9999,g.R-g.L+8*P,9999+g.bot);c.clip();}
+ mwD(c,'mw'+R+'.'+W,q.x,q.y,P,()=>MWL.coat(R,W));
  for(let i=0;i<n;i++){const[x,y]=MWL.seat(R,i),v=RMO?0:Math.sin(t*.9+i*2.1+(q.f?q.f.seed||0:0)),w=R>8?Math.round(v*(R>18?2:1)):0,mv=!RMO&&Math.abs(Math.cos(t*.9+i*2.1+(q.f?q.f.seed||0:0)))>.55,C=MWL.C[i];mwBug(c,R,mv?fst(t,6)%2:0,q.x+(x-Math.sin(C)*w)*P,q.y+(y+Math.cos(C)*w)*P,P);}if(fl)c.restore();}
 {const o=cuMark;cuMark=function(c,g,q,t){
  if(q.k==='w')return mwCoat(c,g,q,t);
- if(q.k==='y'){const P=g.P,R=Math.max(3,Math.round(q.r/P)),w=q.f&&q.f.wst;let u=3;if(w&&!RMO){let t0=MWH.get(w);if(t0==null)MWH.set(w,t0=t);const a=t-t0;u=a<.05?1:a<.14?2:3;}
+ if(q.k==='y'){const P=g.P,R=Math.max(3,Math.round(q.r/P)),w=q.ws;let u=3;if(w&&!RMO){let t0=MWH.get(w);if(t0==null)MWH.set(w,t0=t);const a=t-t0;u=a<.05?1:a<.14?2:3;}
   const n=((Math.round(Math.atan2(-q.dy,-q.dx)/6.2832*32)%32)+32)%32;return mwD(c,'my'+R+'.'+n+'.'+u,q.x,q.y,P,()=>MWL.grip(R,n,u));}
  return o(c,g,q,t);};}
 /* the curse's own front layer: the grips go over every coat, and a coat that got smaller sheds what it lost */
 {const f0=FXS.C_en.front;FXS.C_en.front=(c,g,s,t)=>{const l=s.l;if(l.p&&s.dnt==null&&l.mk){if(l.mk.some(q=>q.k==='y'))l.mk.sort((a,b)=>(a.k==='y')-(b.k==='y'));
-  const now=new Set();for(const q of l.mk)if(q.k==='w'){now.add(q.f);const n=Math.min(3,q.n),w=MWF.get(q.f);if(w&&n<w.n)for(let i=n;i<w.n;i++)mwShed(q,i,g);MWF.set(q.f,{n,r:q.r});}
-  for(const[f,w]of MWF)if(!now.has(f)){MWF.delete(f);if(!f.dead&&!(f.wl>0)&&(!FXC||!FXC.live||FXC.live(f)))for(let i=0;i<w.n;i++)mwShed({f,r:w.r},i,g);}}else if(MWF.size)MWF.clear();
+  const now=new Set();for(const q of l.mk)if(q.k==='w'){now.add(q.f);const n=Math.min(3,q.n),w=MWF.get(q.f);if(w&&n<w.n)for(let i=n;i<w.n;i++)mwShed(q,i,g,1);MWF.set(q.f,{n,r:q.r});}
+  for(const[f,w]of MWF)if(!now.has(f)){MWF.delete(f);if(!f.dead&&!(f.wl>0)&&(!FXC||!FXC.live||FXC.live(f)))for(let i=0;i<3;i++)mwShed({f,r:w.r},i,g,i<w.n?0:2);}}else if(MWF.size)MWF.clear();
   f0(c,g,s,t);};
  /* on the fruit in your hand the wool goes on clump by clump as the bug's tuft hits it */
  const t0=FXS.C_en.top,top=(c,g,s,t)=>{const l=s.l;if(s.k!=='mealy')return t0(c,g,s,t);if(l.p&&s.dnt==null&&l.hot&&l.hx!=null&&(RMO||s.at==null||s.at>.54))mwCoat(c,g,{x:l.hx,y:l.hy,r:l.hr,n:RMO||s.at==null?3:Math.min(3,1+Math.floor((s.at-.54)/.07))},t);};

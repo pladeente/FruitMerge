@@ -772,7 +772,7 @@ const CUR={
  ants:{n:'Ants',k:'en',d:()=>'Every 6 drops ants carry off one fruit of the smallest pair in your jar.'},
  mites:{n:'Spider Mites',k:'en',d:()=>'Every 4th fruit is Brittle. It crumbles if it has not merged 6 seconds after it lands.'},
  slugs:{n:'Slugs and Snails',k:'en',d:()=>'A slug crawls over your fruit. Every 3 drops it slimes the top of one. Nothing can merge on the slimy side until the fruit turns.'},
- mealy:{n:'Mealybugs',k:'en',d:()=>'Every 5th drop is covered in wool for 3 drops. It can\'t merge, and fruit that land on it get stuck to it.'},
+ mealy:{n:'Mealybugs',k:'en',d:()=>'Every 5th drop is covered in wool for 3 drops. It can\'t merge. It sticks to what it lands on. Fruit that land on it stick and turn woolly too, until its wool is gone.'},
  scale:{n:'Scale',k:'en',d:()=>'Every 8th drop has a hard shell and can\'t merge. A merge next to it cracks the shell.'},
  miner:{n:'Citrus Leafminers',k:'en',d:()=>'Every Lemon (4) and Orange (5) you get is Sugar Glass. It shatters into two fruit 2 sizes smaller if it lands on a bigger fruit, or if a bigger fruit falls on it.'},
  earw:{n:'Earwigs',k:'en',d:()=>'Every 12th drop is spiky. It pops the fruit it lands on, then any fruit dropped on it. To merge it, roll its match into it.'},
@@ -784,7 +784,7 @@ const CUR={
  /* v1.258 (the user's pick of the ideas) */
  magp:{n:"Magpie's Debt",k:'en',d:()=>'A magpie lends you 5 coins. Clear the jar with at least 6 drops left, or it takes back 10. You can go into debt.'},
  locu:{n:'Locusts',k:'en',d:()=>'Every drop without a merge brings a locust. When there are 4, they eat your 3 smallest fruit. Merge the fruit a locust sits on to squash it.'},
- crab:{n:'Hermit Crab',k:'en',d:()=>'Every 8 drops a crab moves into a fruit. After every drop it walks the fruit one spot sideways. That fruit only merges if you drop its match right on it.'},
+ crab:{n:'Hermit Crab',k:'en',d:()=>'Every 8 drops a crab moves into a fruit of size 3 to 6. After every drop it walks the fruit one spot sideways. That fruit only merges if you drop its match right on it.'},
  bats:{n:'Fruit Bat Colony',k:'en',d:()=>'Bats hang under the rim and hide the top quarter of the jar. A combo of 4 scares them off.'},
  rrot:{n:'Root Rot',k:'de',d:()=>'Every 4 drops your leftmost working Orchard item switches off.'},
  wlog:{n:'Waterlogged',k:'de',d:()=>'Your Orchard only works on half of your fruit, picked at random.'},
