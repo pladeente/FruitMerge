@@ -149,6 +149,7 @@ TIME, EFFORT AND CARE IN EVERYTHING (the user, 1 Dec). The bosses are the bar, a
 
 ## Standing decisions and working rules
 
+- Mult stays in decimals (the user, 29 Dec): whole numbers would need everything ×20, and the scores get too large. Do not suggest it again.
 - Charm order is irrelevant to scoring (The Thief excepted). Charms from before the expansion are never locked.
 - Lock good items behind hard awards (`ACH` with `un`, `LOCK`, `PF.lk`); the better the item, the harder the award. Every award needs a title. Awards can also open looks in `COS`, profile frames (`COS.fm`) included.
 - New unlocks are never retroactive (the user, 25 Dec, for every update unless they say so): give the award its own new counter, starting at 0 for everyone, that a player who has done everything can still fill. Never test an old lifetime total.
