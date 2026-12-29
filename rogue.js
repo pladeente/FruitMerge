@@ -296,21 +296,26 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  splice:{n:'The Splice',r:4,c:15,d:'Some fruit variants turn into doubles as you drop them: two variants in one fruit. Ghost and Glass become a Wraithglass. Balloon and Seedpod become a Puffball. Overripe and Double Yolk become a Rotten Egg. Chameleon and Thorny become a Bramble Lizard. A double acts as the variant it was first, then as the other one. Doubles from your Orchard come twice as often.'} /* v1.149 */,
  /* v1.148 variant bends, batch 1: each needs a source of its variant (or Mutagen) and is opened by tier 2 of that variant's award ladder */
  seance:{n:'Séance',r:2,c:8,req:['haunt','wisp','mutag'],d:'Every Ghost sinks to the floor, past its own size too. Then it rises to the nearest fruit of its size and merges with it into a fruit two sizes up.'},
- popper:{n:'Party Popper',r:1,c:6,req:['bvine','dfield','bfest','mutag'],d:'When a Balloon pops, every fruit touching it grows one size.'},
- kintsugi:{n:'Kintsugi',r:2,c:8,req:['ggraft','sglass','china','mutag'],d:'Glass shatters under any fruit that lands on it. Its two halves turn gold and join back into one gold fruit. That counts as a merge.'},
+ popper:{n:'Party Popper',r:1,c:6,req:['bvine','dfield','bfest','bubble','puffer','mutag'],d:'When a Balloon pops, every fruit touching it grows one size.'},
+ kintsugi:{n:'Kintsugi',r:2,c:8,req:['ggraft','sglass','china','pinata','bubble','dolls','disco','mutag'],d:'Glass shatters under any fruit that lands on it. Its two halves turn gold and join back into one gold fruit. That counts as a merge.'},
  compote:{n:'Compote',r:1,c:6,req:['lateh','ftrap','mutag','monst'],d:'An Overripe fruit that grows by itself scores as a merge and keeps your combo going.'},
  /* v1.270 (the user's notebook, go of 29 Dec): the variants that needed a push. They play a splash where they act and keep nothing on the jar (splash.js) */
- helium:{n:'Helium',r:0,c:4,req:['bvine','dfield','bfest','mutag'],d:'Balloons float for 10 drops instead of 5. Each drop a Balloon floats adds +10 points to its merge.'},
+ helium:{n:'Helium',r:0,c:4,req:['bvine','dfield','bfest','bubble','puffer','mutag'],d:'Balloons float for 10 drops instead of 5. Each drop a Balloon floats adds +10 points to its merge.'},
  punnet:{n:'Full Punnet',r:1,c:6,d:'1 in 4 fruit of size 4 or smaller that you drop does not use up a drop.'},
- dbub:{n:'Double Bubble',r:0,c:4,req:['bvine','dfield','bfest','mutag'],d:'Two Balloons merging get ×8 Mult.',x:c=>c.bub?8:1},
- flyer:{n:'High Flyer',r:1,c:6,req:['bvine','dfield','bfest','mutag'],d:'Gains +0.25 Mult every time a Balloon merges above the gold line near the top of the jar.',add:c=>c.ch.v||0,live:1},
- smash:{n:'Smash Hit',r:1,c:6,req:['ggraft','sglass','china','mutag'],d:'Gains +0.25 Mult every time a Glass fruit shatters.',add:c=>c.ch.v||0,live:1},
- cactus:{n:'Cactus Garden',r:1,c:6,req:['bhedge','holly','ppear','mutag'],d:'Gains +0.1 Mult every time a Thorny fruit pops another fruit.',add:c=>c.ch.v||0,live:1},
+ dbub:{n:'Double Bubble',r:0,c:4,req:['bvine','dfield','bfest','bubble','puffer','mutag'],d:'Two Balloons merging get ×8 Mult.',x:c=>c.bub?8:1},
+ flyer:{n:'High Flyer',r:1,c:6,req:['bvine','dfield','bfest','bubble','puffer','mutag'],d:'Gains +0.25 Mult every time a Balloon merges above the gold line near the top of the jar.',add:c=>c.ch.v||0,live:1},
+ smash:{n:'Smash Hit',r:1,c:6,req:['ggraft','sglass','china','pinata','bubble','dolls','disco','mutag'],d:'Gains +0.25 Mult every time a Glass fruit shatters.',add:c=>c.ch.v||0,live:1},
+ cactus:{n:'Cactus Garden',r:1,c:6,req:['bhedge','holly','ppear','puffer','mutag'],d:'Gains +0.1 Mult every time a Thorny fruit pops another fruit.',add:c=>c.ch.v||0,live:1},
+ stories:{n:'Ghost Stories',r:1,c:6,req:['haunt','wisp','hglass','lava','mutag'],d:'Gains +0.02 Mult for every fruit a Ghost sinks through.',add:c=>c.ch.v||0,live:1},
+ spurt:{n:'Growth Spurt',r:1,c:6,req:['lateh','ftrap','monst','hhen','fertile','mutag'],d:'Gains +0.06 Mult every time a fruit grows a size by itself (Overripe fruit, or Fertile Ground).',add:c=>c.ch.v||0,live:1},
+ second2:{n:'Second Breakfast',r:1,c:6,req:['tstem','squash','hhen','dolls','mutag'],d:'Gains +0.1 Mult every time a Double Yolk\'s new fruit pulls in another and merges again.',add:c=>c.ch.v||0,live:1},
+ loose:{n:'Loose Seeds',r:1,c:6,req:['podt','sunf','pufv','pinata','mutag'],d:'Gains +0.08 Mult every time a Cherry that fell out of a Seedpod or a Piñata merges.',add:c=>c.ch.v||0,live:1},
+ colours:{n:'True Colours',r:1,c:6,req:['cplum','krose','lthick','jackbox','aurora','disco','mutag'],d:'Gains Mult every time a Chameleon merges: +0.03 when it is green, +0.06 when yellow, +0.12 when red.',add:c=>c.ch.v||0,live:1},
  /* v1.148 variant bends, batch 2 */
- mimic:{n:'Mimic',r:2,c:8,req:['cplum','krose','jackbox','aurora','mutag'],d:'When a Chameleon lands, it copies the biggest fruit it touches, whatever the size, and merges with it.'},
- briar:{n:'Briar Patch',r:1,c:6,req:['bhedge','holly','ppear','mutag'],d:'Thorny fruit pop up to 3 fruit instead of 1, one at a time. Each one popped counts as a merge.'},
- pea:{n:'Pea Shooter',r:1,c:6,req:['podt','sunf','mutag'],d:'The Cherry from a Seedpod is fired at the nearest Cherry in the jar.'},
- tyolk:{n:'Triple Yolk',r:2,c:8,req:['tstem','squash','mutag'],d:'After a Double Yolk merge, the new fruit keeps pulling in fruit of its size and merging. When none are left, it takes fruit one size smaller.'},
+ mimic:{n:'Mimic',r:2,c:8,req:['cplum','krose','jackbox','aurora','disco','mutag'],d:'When a Chameleon lands, it copies the biggest fruit it touches, whatever the size, and merges with it.'},
+ briar:{n:'Briar Patch',r:1,c:6,req:['bhedge','holly','ppear','puffer','mutag'],d:'Thorny fruit pop up to 3 fruit instead of 1, one at a time. Each one popped counts as a merge.'},
+ pea:{n:'Pea Shooter',r:1,c:6,req:['podt','sunf','pinata','mutag'],d:'The Cherry from a Seedpod is fired at the nearest Cherry in the jar.'},
+ tyolk:{n:'Triple Yolk',r:2,c:8,req:['tstem','squash','dolls','mutag'],d:'After a Double Yolk merge, the new fruit keeps pulling in fruit of its size and merging. When none are left, it takes fruit one size smaller.'},
  /* v1.148 Hybrid Vigour: one charm that levels up in its slot (lvp), each level a rarity higher; it raises the variant ceiling (RG.vcap) */
  hvig:{n:'Hybrid Vigour',r:0,c:4,req:['!hvig2','!hvig3','!hvig4'],d:'Each fruit variant can be up to 40% of your drops, not 30%.'},
  hvig2:{n:'Hybrid Vigour II',r:1,c:6,req:'hvig',lvp:'hvig',d:'Takes the place of Hybrid Vigour. Each fruit variant can be up to 55% of your drops.'},
@@ -351,6 +356,12 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  aurora:{n:'Northern Lights',r:3,c:12,o:1,fu:['krose','dfield'],d:'1 in 10 fruit is a Chameleon. It floats up under the line for 5 drops and pays by its own height, so it is red (×3 Mult) even in a low jar.'},
  wreck:{n:'Wrecking Ball',r:3,c:12,o:1,fu:['sink','rubber'],d:'Every 7th fruit is a Wrecking Ball: 8 times the weight, and it bounces 4 times. Every merge before it stops gets ×2 Mult.'},
  lava:{n:'Lava Lamp',r:3,c:12,o:1,fu:['wisp','dfield'],d:'1 in 10 fruit is a Lava Blob. It sinks through the pile to the floor and floats back up to the line, again and again for 6 drops. It merges with the first fruit of its size it meets.'},
+ /* v1.273, the user's batch 3 (go of 29 Dec): five fruit made of two variants, then five charms that grow */
+ pinata:{n:'Piñata',r:3,c:12,o:1,fu:['sglass','sunf'],rv:'1 in 4 fruit is a rock.',d:'1 in 12 fruit is Glass, 1 in 12 is a Seedpod and 1 in 12 is a Piñata. Drop a bigger fruit on a Piñata and it bursts into Cherries: 1 for each size it is, up to 6. Merge it and it drops one Cherry, like a Seedpod.'},
+ bubble:{n:'Bubble Bath',r:3,c:12,o:1,fu:['sglass','dfield'],rv:'1 in 4 fruit is a rock.',d:'1 in 12 fruit is Glass, 1 in 12 is a Balloon and 1 in 12 is a Bubble. A Bubble floats up for 3 drops, then pops into two Bubbles one size smaller. They pop too, 3 times at most.'},
+ dolls:{n:'Nesting Dolls',r:3,c:12,o:1,fu:['squash','sglass'],rv:'1 in 4 fruit is a rock.',d:'1 in 12 fruit is Glass, 1 in 12 is a Double Yolk and 1 in 12 is a Doll. When a Doll merges or shatters, there is another Doll inside, one size smaller, down to a Cherry. It pulls in a match like a Double Yolk.'},
+ disco:{n:'Disco Ball',r:3,c:12,o:1,fu:['krose','sglass'],rv:'1 in 4 fruit is a rock.',d:'1 in 12 fruit is Glass, 1 in 12 is a Chameleon and 1 in 12 is a Mirrorball. Drop a bigger fruit on a Mirrorball and it shatters into two Chameleons one size smaller. Every fruit it touched gets ×2 Mult on its next merge.'},
+ puffer:{n:'Pufferfish',r:3,c:12,o:1,fu:['dfield','holly'],rv:'1 in 4 fruit is a rock.',d:'1 in 12 fruit is a Balloon, 1 in 12 is Thorny and 1 in 12 is a Puffer. A Puffer floats up for 5 drops, then its spikes pop the 3 smallest fruit near it. Each one counts as a merge. With none near, it falls first.'},
  bfest:{n:'Balloon Festival',r:3,c:12,fu:['dfield','balc'],d:'1 in 10 fruit is a Balloon (it floats up under the line for 5 drops, then pops). Balloons drift to a fruit of their size near the top. Merges above the gold line get ×2.5 Mult.',x:c=>c.hi?2.5:1},
  syrup:{n:'Maple Syrup',r:3,c:12,o:1,fu:['mtap','smaple'],rv:'Every 6th fruit is a rock.',d:'Every 6th fruit is covered in syrup: it stays where it lands, and fruit that touch it stick to it. Its merge scores +40 points, and +20 for each fruit stuck to it, then lets them go.'},
  trigger:{n:'Trigger Finger',r:3,c:12,fu:['rfire','quick'],kp:1,d:'You can drop again 0.3 seconds after a drop, and at once after a merge. Drop 3 fruit within 2 seconds: +0.4 Mult for the rest of the jar.',add:c=>(c.rf||0)*.4},
@@ -782,7 +793,7 @@ const CT={
  cbook:{n:'Goblin Bookie',cu:'book',pay:['coin',3]},
  cprun:{n:'Pruning Goblin',cu:'prun',pay:['or',2]}
 };
-const SPO='mtap smaple vine gtree treat sbush mtree term glade haunt ggraft monst lateh cplum bhedge bvine podt mutag tstem wisp dfield sglass ftrap krose holly sunf squash hglass pufv hhen lthick cwill sbirch pogo jackbox power aurora wreck lava sporch'.split(' '); /* Orchard items whose special fruit Cross-Pollination changes */
+const SPO='mtap smaple vine gtree treat sbush mtree term glade haunt ggraft monst lateh cplum bhedge bvine podt mutag tstem wisp dfield sglass ftrap krose holly sunf squash hglass pufv hhen lthick cwill sbirch pogo jackbox power aurora wreck lava pinata bubble dolls disco puffer sporch'.split(' '); /* Orchard items whose special fruit Cross-Pollination changes */
 /* boss curses (v1.37): every boss jar (not mini bosses) draws one drop curse (k:'en', from the start) and one Orchard curse (k:'de', at phase 2) per depth, kept in R.sc[depth] = [en, de, the size Blight hits]. Drop curses also come as contracts (CT cu). Hardy stops the Orchard curses, Pesticide stops mould */
 const CUR={
  blight:{n:'Blight',k:'en',d:f=>'Every 3rd '+fnm(+f||0)+' you get is a rock.'},
@@ -1565,7 +1576,7 @@ const ACH={
  dvbl:{n:'Spiky Customer',d:'Drop 6 Chameleon and 6 Thorny fruit in one jar.',ti:'Herpetologist',tr:3,on:'drop',t:R=>{const J=R.jst||{};return (J['vd.cham']||0)>=6&&(J['vd.thorn']||0)>=6;},un:'fu.lthick'},
  dv1:{n:'Double Trouble',d:'Drop a double variant.',ti:'Hybridist',tr:1,on:'drop',t:R=>(R.st.dvd||0)>=1},
  dv3:{n:'Strange Hybrids',d:'Drop 2 different double variants in one jar.',ti:'Splicer',tr:3,on:'drop',t:R=>Object.keys(R.jst||{}).filter(k=>k.slice(0,3)==='dv.').length>=2},
- dv4:{n:'Menagerie',d:'Drop all 4 double variants in one run.',ti:'Zookeeper',tr:4,on:'drop',t:R=>Object.keys(R.st||{}).filter(k=>k.slice(0,3)==='dv.').length>=4},
+ dv4:{n:'Menagerie',d:'Drop 4 different double variants in one run.',ti:'Zookeeper',tr:4,on:'drop',t:R=>Object.keys(R.st||{}).filter(k=>k.slice(0,3)==='dv.').length>=4},
  dvlg:{n:'Spliced',d:'Drop 250 double variants (over all your runs).',ti:'Gene Splicer',tr:3,lh:1,of:250,pg:S=>S.dvd||0,on:'drop',t:(R,d,S)=>(S.dvd||0)>=250,un:'ch.splice'},
  dvw2:{n:'Through the Looking Glass',d:'Drop 100 Wraithglass fruit (over all your runs).',ti:'Glass Medium',tr:3,lh:1,of:100,pg:S=>S['dv.wgl']||0,on:'drop',t:(R,d,S)=>(S['dv.wgl']||0)>=100,un:'pf.wgl'},
  dvp2:{n:'Puff Piece',d:'Drop 100 Puffball fruit (over all your runs).',ti:'Puffball',tr:3,lh:1,of:100,pg:S=>S['dv.puf']||0,on:'drop',t:(R,d,S)=>(S['dv.puf']||0)>=100,un:'pf.puf'},
