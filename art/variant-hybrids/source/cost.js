@@ -1,0 +1,3 @@
+const R=require('./rig');R.ready((E,ev)=>{ev('jar({ch:[],W:411,H:700})');E.W.console=console;console.log(ev(`(()=>{const o=document.createElement('canvas');o.width=o.height=500;const c=o.getContext('2d'),out=[];const go=(k,n,fn)=>{fn(0);fn(1);const r=[];for(const l of [3,6,10]){VLC.clear();let a=__hr();for(let i=0;i<n;i++)fn(i,l);r.push((__hr()-a)/n);}out.push(k+' '+r.map(x=>x.toFixed(1)).join('/'));};
+ for(const k of ['ovr','ghost','balloon'])go('old '+k,8,(i,l=3)=>drawSp(c,{x:250,y:250,l,sp:k,seed:0,ov:2,bl:4},250,250,G.g.__rad(l),(i+.5)/VLF[k][0]));
+ for(const k in HYB)go(k,HYB[k].a[1],(i,l=3)=>drawSp(c,{x:250,y:250,l,sp:HYB[k].p[0],sp2:HYB[k].p[1],dv:k,seed:0,ov:2,bl:4,bu:3},250,250,G.g.__rad(l),(i+.5)/HYB[k].a[0]));return out.join('\\n');})()`));process.exit(0);});
