@@ -122,3 +122,39 @@ Object.assign(FXS,{
  couple:{ev(s,n,o,A,g){if(n!=='couple'||!(s.p>0))return;const cs=[SPC[o.a]||'#8e44ec',SPC[o.b]||'#e09600'];for(const k of[0,1]){const d=k?1:-1;A.add({k:'fn',x:o.x,y:o.y,T:1.5,fa:.85,d:(c,p,g)=>{const P=g.P,K=g.K,t=SPX.stp(p.t,16)/16,X=o.x+d*(o.r*.35+85*K*t),Y=o.y-o.r*.6-250*K*t+330*K*t*t,a=RMO?0:Math.round(d*t*6);NBK.draw(c,SP6.hat(k,((a%13)+13)%13,cs[k]),fq(Math.max(g.L+10*P,Math.min(g.R-10*P,X)),P),fq(Math.min(g.bot-7*P,Y),P),P);}});}
   spBits(A,o.x,o.y,8,{v:150,sp:5.8,G:300,T:.8},(c,x,y,P,t,k)=>fxStar(c,x,y,P,1,k&1?'y':'w'));}}
 });
+/* v1.279 the hybrids' own effects (engine.js hyF, d4Mg, d4Up): small bits only, in every jar, whatever is held. fx.ev('hyb',{dv, k: 'go' its rule at work, 'mg' its merge, 'up' it grew}). HB = the bits, each turn drawn whole */
+const HB=(()=>{const M=new Map(),g=(k,rows,pal,ol)=>{let v=M.get(k);if(!v)M.set(k,v=VMP.gr('hb'+k,rows,pal,rows[0].length>>1,rows.length>>1,ol));return v;},
+ md=['#2fa84f','#e0b020','#d8403a'],mh=['#8ee08a','#ffe680','#ff9a80'];
+ return{
+ sheet:(f,m)=>g('sh'+f+m,[['.aab.','aabbb','abbbc','b.b.c'],['.aab','aabb','abbc','bb..','.c..'],['..aa.','.abbb','abbcc','b.c..']][f],{a:mh[m],b:md[m],c:'#5a4aa0'}),
+ pip:f=>g('pp'+f,[['..a.','.aab','.abb','..c.'],['.aa.','aabc','.bc.'],['.a..','aab.','bbc.','.c..']][f],{a:'#ffe9b0',b:'#c98a3a',c:'#7a4a1c'}),
+ xtal:f=>g('xt'+f,[['..w..','.wab.','.wab.','.abb.','.abc.','..c..'],['...ww.','.wwab.','wabbc.','abbc..','.cc...'],['.ww...','.waab.','..abbc','...bc.']][f],{w:'#ffffff',a:'#d9a8ff',b:'#9a48e8',c:'#5a1fa0'}),
+ drop:f=>g('dp'+f,[['..k..','..w..','.wab.','.abb.','waabc','.abc.'],['.k...','.ww..','.wab.','waabc','.abbc','..cc.'],['...k.','..ww.','.wab.','aaabc','abbc.','.cc..']][f],{k:'#c8a040',w:'#ffffff',a:'#d4f4ff',b:'#8ad0f0',c:'#3f8fb8'}),
+ leaf:(f,c)=>g('lf'+f+c,[['...a...','..aab..','a.aab.b','aaaabbb','.aabbb.','..abb..','...s...','...s...'],['..aa...','.aaab..','aaaabb.','.aabbbb','..abb..','..s.b..','.s.....'],['.......','.aa.bb.','aaaabbb','.aassbb','..a..b.']][f],[{a:'#ffd860',b:'#e8a020',s:'#7a4a1c'},{a:'#ff9a48',b:'#d85a1c',s:'#6a2c10'},{a:'#f06048',b:'#b02a24',s:'#5a1c10'}][c]),
+ shell:f=>g('es'+f,[['w..ww.','wwwwws','.wwwss','..sss.'],['.ww.','wwws','.wws','wwss','.ss.'],['.wwws.','wwwsss','w.ss.s']][f],{w:'#fffaf0',s:'#e0c8a0'}),
+ paint:(f,m)=>g('pt'+f+m,[['w.wwww','wmwwmw','mwmmwm','.wwwss'],['.wwm','wwmw','wmws','mwws','.mss'],['.mwwm.','mwmmwm','wwwwss','.w.ss.']][f],{w:'#fffaf0',s:'#d8c8b0',m:md[m]}),
+ conk:f=>g('ck'+f,[['..aab.','.awabb','.aabbc','.tbbc.','..tt..'],['..aab.','.awbbt','.abbct','..bbc.'],['.tt...','.tabb.','.aabbc','..abc.']][f],{w:'#ffffff',a:'#c06a30',b:'#8a3f18',c:'#5a2408',t:'#f0dcb0'}),
+ husk:f=>g('hk'+f,[['g..g..','.gghg.','ghhhhg','.dddd.','d..d..'],['.g.g.','ghhg.','.hhdd','ghhd.','.d.d.'],['g.g..g','.hhhg.','dhhhd.','.dd.d.']][f],{g:'#a8d840',h:'#6aa42a',d:'#38681a'}),
+ aril:f=>g('ar'+f,[['.wa.','waab','aabb','.bc.'],['.aa.','wabb','abbc','.bc.'],['.ab.','waab','.abc','.bc.']][f],{w:'#ffd8dc',a:'#ff4a5a',b:'#c81838',c:'#7a0a24'}),
+ barb:f=>g('bb'+f,[['w....w','.w..s.','sswsss','.s..k.','s....k'],['w...w','.w.s.','..s..','.s.k.','s...k'],['..w..','..w..','wwssk','..k..','..k..']][f],{w:'#ffffff',s:'#9aa8b8',k:'#4a566a'}),
+ snap:f=>g('sn'+f,[['.aab...','....bb.','.bbb...','b......','.aab...','....bc.','.bcc...'],['.a..b.','a.a.b.','a.b.b.','a.b.c.','..b.c.','...c..'],['aa.....','..b....','.b.b...','..b.b..','...b.b.','....b.c','.....cc']][f],{a:'#ffd0a0',b:'#d07c3c',c:'#9a4a1c'}),
+ drip:y=>g('dr'+y,['.aa.','aaab','aabb','.bb.'],y?{a:'#ffd43b',b:'#f08c00'}:{a:'#fffdf4',b:'#c8bff0'},'#6b5fb0'),
+ tot:f=>g('tt'+f,[['..www..','.wwwww.','.wkykw.','.wwyww.','.wwwwg.','.wwgwg.','.g.g..g'],['..www..','.wwwww.','.wkykw.','.wwyww.','.gwwww.','.gwgww.','g..g.g.']][f],{w:'#fffdf4',g:'#c8bff0',k:'#4a3a7a',y:'#ffb71f'},'#6b5fb0')};})();
+{const B=(A,o,n,q,d)=>spBits(A,o.x,o.y,n,q,(c,x,y,P,t,k)=>{const f=RMO?0:(Math.floor(t*9)+k)%3;NBK.draw(c,d(f,k),x,y,P);}),
+ /* leaves rock down slowly, side to side */
+ L=(A,o,n)=>spBits(A,o.x,o.y,n,{v:150,sp:4.2,G:120,T:1.9},(c,x,y,P,t,k)=>NBK.draw(c,HB.leaf(RMO?0:[0,1,2,1][(Math.floor(t*5)+k)&3],(k+(o.k==='up'?0:1))%3),x+(RMO?0:Math.round(Math.sin(t*4.4+k*1.7)*4))*P,y,P)),
+ HYE={dop:(A,o,n)=>B(A,o,n,{v:185,sp:4.6,G:330,T:1.3},(f,k)=>HB.sheet(f,k%3)),
+ /* two small spirits go up and fade; the pull leaves a dotted way from the match */
+ twn:(A,o)=>{for(const d of[-1,1])A.add({k:'fn',x:o.x,y:o.y,T:1.5,fa:.6,d:(c,q,g)=>{const P=g.P,t=Math.floor(q.t*12)/12;NBK.draw(c,HB.tot(RMO?0:Math.floor(t*6)&1),fq(Math.max(g.L+5*P,Math.min(g.R-5*P,o.x+d*(o.r*.5+(RMO?0:22*Math.sin(t*3.2))*g.K+4*P))),P),fq(o.y-o.r*.3-(RMO?20:85*t)*g.K,P),P);}});
+  if(o.tx!=null)for(let k=0;k<(RMO?0:9);k++)A.add({k:'fn',x:o.tx,y:o.ty,T:.75,fa:.6,d:(c,q,g)=>{const P=g.P,u=k/8;if(q.t<u*.32)return;const X=o.tx+(o.x-o.tx)*u,Y=o.ty+(o.y-o.ty)*u+Math.round(Math.sin(k*2.1)*2)*P;NBK.draw(c,HB.drip(k%3?0:1),fq(X,P),fq(Y,P),P);}});},
+ pip:(A,o,n)=>B(A,o,Math.ceil(n*.7),{v:140,sp:3.6,G:480,T:1.1},f=>HB.pip(f)),
+ geo:(A,o,n)=>{B(A,o,n,{v:205,sp:4.8,G:560,T:1.2},f=>HB.xtal(f));},
+ chd:(A,o,n)=>B(A,o,n,{v:195,sp:4.4,G:560,T:1.25},f=>HB.drop(f)),
+ aut:(A,o,n)=>L(A,o,n),
+ hot:(A,o,n)=>B(A,o,n,{v:165,sp:4.2,G:430,T:1.2},f=>HB.shell(f)),
+ pnt:(A,o,n)=>B(A,o,n,{v:185,sp:4.4,G:430,T:1.25},(f,k)=>HB.paint(f,k%3)),
+ con:(A,o,n)=>B(A,o,n,{v:180,sp:4,G:560,T:1.2},(f,k)=>k%3?HB.husk(f):HB.conk(f)),
+ pom:(A,o,n)=>B(A,o,n+3,{v:200,sp:4.8,G:520,T:1.25},f=>HB.aril(f)),
+ brb:(A,o,n)=>B(A,o,n,{v:185,sp:4.8,G:560,T:1.1},f=>HB.barb(f)),
+ mse:(A,o,n)=>B(A,o,n,{v:210,sp:4.2,G:600,T:1.1},(f,k)=>k%3?HB.snap(f):HB.husk(f))};
+Object.assign(FXS,{hybfx:{ev(s,n,o,A){if(n!=='hyb'||!HYE[o.dv])return;HYE[o.dv](A,o,VM.n(A,o.k==='up'?4:6+VM.sz(A.g,o)));for(const p of o.G||[])A.add({k:'fn',x:p[0],y:p[1],T:.4,d:(c,q,g)=>fxStar(c,fq(p[0],g.P),fq(p[1],g.P),g.P,q.t<.2?2:1,'w')});}}});}

@@ -1472,6 +1472,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Devilled Eggs: Each fruit popped on the way is +0.1 Mult.
 - Sleepy Hollow: What it pops at the floor is +0.1 Mult.
 - Venus Flytrap: Every fruit it eats is +0.1 Mult.
+- The Splice: Conkers, Chandeliers, Barbed Wire and Mousetraps all pop fruit.
 - Thorny fruit (uses it): Each fruit it pops is +0.1 Mult for the run.
 - Growing all run (uses it)
 - Fruit variants (uses it)
@@ -2296,6 +2297,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Sleepy Hollow: It grows a size when it pops a fruit.
 - Venus Flytrap: It grows by itself, +0.06 Mult, once a fruit.
 - Monster Mash: Every fruit that grows by itself is +0.06 Mult.
+- The Splice: Amethysts and Autumn Leaves grow by themselves.
 - Overripe (uses it): +0.06 Mult each time one grows.
 - Fruit variants (uses it)
 
@@ -2736,6 +2738,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pea Shooter: The loose Cherry is fired straight at a match.
 - Against Weeding: No other Cherries drop to match them.
 - Sourdough Starter: The Cherries from its Seedpods count.
+- The Splice: Pip Ghosts, Conkers and Pomegranates drop Cherries too.
 - Seedpods (uses it): +0.08 Mult when that Cherry merges.
 - Fruit variants (uses it)
 
@@ -2933,6 +2936,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Curses (uses it): Overgrowth sends you Cherries.
 
 **Odd Couple** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): When two different fruit variants merge with each other, the new fruit is both of them, one after the other. Only turns up with Haunted Orchard or Balloon Vine or Glasshouse Graft or Late Harvest or Monstera or Chameleon Plum or Bramble Hedge or Seedpod Tree or Twin Stem or Will-o'-Wisp or Dandelion Field or Sugar Glass Pear or Fruit Fly Trap or Kaleidoscope Rose or Holly Bush or Sunflower Row or Siamese Squash or Corkscrew Willow or Silver Birch or Mutagen.
+- The Splice: Both make the twelve doubles no Orchard item drops.
 - Herbarium: A fruit that is two variants is a new kind when it merges.
 - Mutagen: Any of the 11 can turn up, so two different ones often meet.
 - Hybrid Vigour: More variants in the jar, so more of them meet.
@@ -3478,6 +3482,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Piñata: Bursting one breaks its Glass, for +0.25 Mult.
 - Nesting Dolls: A Doll that shatters is +0.25 Mult, and there is still a Doll inside.
 - Disco Ball: Breaking it is +0.25 Mult.
+- The Splice: An Amethyst or a Chandelier that breaks is Glass that breaks.
 - Glass (uses it): Each one that breaks is +0.25 Mult for the run.
 - Growing all run (uses it)
 - Fruit variants (uses it)
@@ -3663,11 +3668,17 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - "1 in" chances (uses it)
 - Stacking (uses it): Holds every copy of its stackable half.
 
-**The Splice** (Legendary, 15 coins. Charm Crate 1 in 94, melon crate 1 in 180): Some fruit variants turn into doubles as you drop them: two variants in one fruit. Ghost and Glass become a Wraithglass. Balloon and Seedpod become a Puffball. Overripe and Double Yolk become a Rotten Egg. Chameleon and Thorny become a Bramble Lizard. A double acts as the variant it was first, then as the other one. Doubles from your Orchard come twice as often. Opened by Spliced.
+**The Splice** (Legendary, 15 coins. Charm Crate 1 in 94, melon crate 1 in 180): Every fruit variant turns into a double as you drop it: two variants in one fruit. It can be any double that has that variant in it. Doubles from your Orchard come twice as often. Opened by Spliced.
 - Chimera: Double variants that merge with neighbours and stay variants.
 - Terrarium Jar: Twice the variants, and each one is a double.
 - Herbarium: Doubles are kinds of their own.
+- Odd Couple: Both make the twelve doubles no Orchard item drops.
+- Smash Hit: An Amethyst or a Chandelier that breaks is Glass that breaks.
+- Cactus Garden: Conkers, Chandeliers, Barbed Wire and Mousetraps all pop fruit.
+- Loose Seeds: Pip Ghosts, Conkers and Pomegranates drop Cherries too.
+- Growth Spurt: Amethysts and Autumn Leaves grow by themselves.
 - Double variants (makes it)
+- Double variants (uses it): Every variant drops as a double, any one that has it in it.
 - Fruit variants (uses it)
 
 **Tiki Bar** (Rare, 9 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): Gains ×0.25 Mult every time two Pineapples (8) merge. Starts at ×1.
@@ -8582,7 +8593,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it: Domino.
 - Works against it, The Twins: Its second merge drops one Evil Cherry more.
 
-**Double variants** (Fruit you can get): Two fruit variants in one, sixteen kinds of them.
+**Double variants** (Fruit you can get): Two fruit variants in one, twenty-eight kinds of them.
 - Rule: Wraithglass: Ghost, then Glass. Puffball: Balloon, then Seedpod.
 - Rule: Rotten Egg: Overripe, then Double Yolk. Bramble Lizard: Thorny, then Chameleon.
 - Rule: Piñata: a bigger fruit bursts it into Cherries, 1 for each size it is, up to 6. Merged, it drops one like a Seedpod.
@@ -8597,8 +8608,22 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Headless: a Ghost that sinks to the floor, pops the smallest fruit it passed and grows a size. If it passed none, it turns Thorny.
 - Rule: Flytrap: every 4 drops it eats the smallest fruit touching it, up to an Orange (5), and grows a size, up to a Pineapple (8).
 - Rule: Party Popper: merged, it drops a Cherry that is a Chameleon.
+- Rule: Twelve more have no Orchard item of their own yet: The Splice and Odd Couple make them.
+- Rule: Doppelgänger: a Ghost that sinks to the floor, turns into the size of the last fruit it passed, then is a Chameleon.
+- Rule: Twin Spirits: a Ghost, then a Double Yolk. The match its new fruit pulls in turns into a Ghost on the way, so that merge is a Ghost's merge too.
+- Rule: Pip Ghost: a Ghost that drops a Cherry for each fruit it sinks through, 3 at most, then a Seedpod.
+- Rule: Amethyst: Glass that grows a size every 3 drops, up to a Pear (7). Shattered, it leaves two fruit of its own size, not one size smaller.
+- Rule: Chandelier: shatters into two Thorny fruit. They never pop each other or the fruit that broke it.
+- Rule: Autumn Leaf: grows a size every 4 drops, up to a Pear (7), then is a Chameleon. Each time it grew is ×0.5 Mult more on its merge.
+- Rule: Hot Air Balloon: a Balloon, then a Double Yolk. Its new fruit goes up to the line and its match with it, so that merge is above the gold line.
+- Rule: Painted Egg: a Chameleon whose new fruit pulls in a match. The new fruit is a Chameleon too, so both merges score as the biggest fruit in the jar.
+- Rule: Conker: Thorny, then a Seedpod. The Cherry it drops is Thorny and pops a fruit of size 4 or smaller, never the one it fell from.
+- Rule: Pomegranate: merged, it drops two Cherries that are pulled together into a Strawberry, and its new fruit pulls in a match.
+- Rule: Barbed Wire: a Bridge that pops the smallest fruit touching it for each pair it joins, then is Thorny.
+- Rule: Mousetrap: a Coiled fruit that pops the smallest fruit on top of it, then springs. After its last spring it is Thorny.
 - Makes it: Haunted Glasshouse, Puffball Vine, Old Henhouse, Lizard Thicket, Piñata, Bubble Bath, Nesting Dolls, Disco Ball, Pufferfish, Wine Cellar, Soufflé, Sourdough Starter, Devilled Eggs, Sleepy Hollow, Venus Flytrap, Confetti Cannon, The Splice, Spectral Orchard.
 - Uses it, Spectral Orchard: Merges with one get ×2.
+- Uses it, The Splice: Every variant drops as a double, any one that has it in it.
 - Uses it, Specimen Board: More kinds of variant in one jar.
 - Uses it, Chimera: Its merges can make them too.
 - Uses it, Odd Couple: Two different variants that merge make a fruit that is both. A pair that is one of the doubles here becomes that double.

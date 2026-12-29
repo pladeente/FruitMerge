@@ -1890,6 +1890,11 @@ nye web: A blast in reach cuts the strand.
 mutag herb: It makes all 11 variants, and each kind is +×0.1.
 chim herb: Variants keep merging into more variants, so new kinds keep coming.
 splice herb: Doubles are kinds of their own.
+splice couple: Both make the twelve doubles no Orchard item drops.
+splice smash: An Amethyst or a Chandelier that breaks is Glass that breaks.
+splice cactus: Conkers, Chandeliers, Barbed Wire and Mousetraps all pop fruit.
+splice loose: Pip Ghosts, Conkers and Pomegranates drop Cherries too.
+splice spurt: Amethysts and Autumn Leaves grow by themselves.
 sporch herb: Its fruit arrive as doubles, and each double is a kind of its own.
 hvig herb: More of your drops are variants.
 couple herb: A fruit that is two variants is a new kind when it merges.

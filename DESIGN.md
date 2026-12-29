@@ -1601,24 +1601,26 @@ From the user's notebook and the 16 they passed. All need a source of their vari
 
 Changed from the passed list after the bot (`BALANCE.md` "The first four variant charms"): Smash Hit and High Flyer were +0.15, Double Bubble ×4.
 
-## Variant pairs still free (the user, 30 Dec: Duet is to draw more doubles; nothing picked yet)
+## The twelve hybrids (v1.279, 30 Dec, built)
 
-Of the 28 pairs of the eight main variants, 16 are doubles (`DVP`), Lava Lamp is Ghost with Balloon and Northern Lights is Balloon with Chameleon. The ten left, with the rule suggested to the user:
+Duet drew them (`var-hybrids.js`, from `claude/variant-hybrids-art-iovelc`, only that file was taken). Painted Egg is the user's name, the rest were suggested with the rules. They have no Orchard item yet: **The Splice** turns a variant into any double it is in (`DVL`, was one fixed double each; the four old ones still start as the variant it was) and **Odd Couple** makes the double of the two that merged. Rules in `engine.js` from "v1.279 the twelve hybrids", all twelve are in `D4` (the look stays to the end), effects `hybfx` at the end of `splash6.js`: small bits only, in every jar.
 
-| Pair | Name | Rule |
+| Key | Fruit | Rule as built |
 |---|---|---|
-| Ghost, Chameleon | Doppelgänger | Sinks to the floor and becomes the size of the last fruit it passed |
-| Ghost, Double Yolk | Twin Spirits | Its new fruit's match sinks through everything to reach it |
-| Ghost, Seedpod | Pip Ghost | Drops a Cherry for each fruit it sinks through, 3 at most |
-| Glass, Overripe | Geode | Grows a size every 3 drops. Shattered, it leaves two of its own size |
-| Glass, Thorny | Chandelier | Shatters into two, each pops the smallest fruit it lands on |
-| Overripe, Chameleon | Autumn Leaf | Grows a size every 4 drops, its merge pays more each time |
-| Balloon, Double Yolk | Hot Air Balloon | Floats, and its new fruit lifts its match up to the line |
-| Chameleon, Double Yolk | Painted Egg | The merge it pulls in also scores as the biggest fruit in the jar |
-| Thorny, Seedpod | Conker | Pops the smallest on landing. Merged, it drops a Cherry that is Thorny |
-| Seedpod, Double Yolk | Pomegranate | Merged, it drops two Cherries and pulls them together |
+| `dop` | Doppelgänger (Ghost, Chameleon) | At the floor it turns into the size of the last fruit it passed (10 at most), then is a Chameleon |
+| `twn` | Twin Spirits (Ghost, Double Yolk) | The match its new fruit pulls in turns into a Ghost on the way, so that merge is a Ghost's merge (Belfry, Ghost Stories count it) |
+| `pip` | Pip Ghost (Ghost, Seedpod) | A Cherry for each fruit it sinks through, 3 at most, then a Seedpod |
+| `geo` | Amethyst (Overripe, Glass; suggested as Geode, but a charm has that name) | Grows a size every 3 drops up to a Pear (7), Glass from the start. Shattered, it leaves two of its own size |
+| `chd` | Chandelier (Glass, Thorny) | Shatters into two Thorny halves, each pops the smallest fruit it lands on, never each other or the fruit that broke it |
+| `aut` | Autumn Leaf (Overripe, Chameleon) | Grows a size every 4 drops up to a Pear (7), then is a Chameleon. ×0.5 Mult more on its merge for each time it grew |
+| `hot` | Hot Air Balloon (Balloon, Double Yolk) | Its new fruit goes up to the line and takes its match with it. It never goes over the line |
+| `pnt` | Painted Egg (Chameleon, Double Yolk) | Its new fruit is a Chameleon, so the merge it pulls in scores as the biggest fruit too |
+| `con` | Conker (Thorny, Seedpod) | Pops the smallest on landing. Merged, it drops a Thorny Cherry, which pops up to size 4 only and never the new fruit |
+| `pom` | Pomegranate (Seedpod, Double Yolk) | Drops two Cherries that are pulled together, and its new fruit pulls in a match |
+| `brb` | Barbed Wire (Bridge, Thorny) | Each pair it joins pops the smallest fruit touching it. After the third it is Thorny |
+| `mse` | Mousetrap (Coiled, Thorny) | Pops the smallest fruit on top of it, then springs if nothing else is on it. After its last spring it is Thorny |
 
-With the newer variants: Bridge and Thorny, Barbed Wire (each pair it joins pops the smallest fruit touching it); Coiled and Thorny, Mousetrap (as it springs it pops the fruit on top of it); Bridge and Glass, Stained Glass (after its 3rd pair it shatters into two). Static only comes from the Polarity tool, so a Static pair has no recipe yet.
+Next, list first: a fusion for each (key, halves): Doppelgänger `wisp`+`krose`, Twin Spirits `wisp`+`squash`, Pip Ghost `wisp`+`sunf`, Amethyst `ftrap`+`sglass`, Chandelier `sglass`+`holly`, Autumn Leaf `ftrap`+`krose`, Hot Air Balloon `dfield`+`squash`, Painted Egg `krose`+`squash`, Conker `holly`+`sunf`, Pomegranate `sunf`+`squash`, Barbed Wire `sbirch`+`holly`, Mousetrap `cwill`+`holly`. None of these pairs is a recipe yet. Still without a double: Bridge and Glass (Stained Glass: after its 3rd pair it shatters into two), and every pair with Static, which only comes from the Polarity tool.
 
 ## Batch 5 of the 64 ideas (v1.278, 30 Dec, built)
 
@@ -1741,7 +1743,6 @@ How each could work, with our first numbers and the open questions, is in `tools
 
 The user passed all 16 of round 1 (`tools/icons/ideas-go.json`), then asked for "a lot more charms and orchard/orchard fusions that start merging the orchard variants that can", more creative, with Balatro's jokers as a source, and more snowballing items. The 52 are in `tools/icons/page/ideas.json`: 14 double variants, 7 other Orchard pairs, 10 charms for the variants, 8 snowballing charms, 13 that bend a rule.
 
-- Double variants in the code: `DVK` gives each variant one double only, and The Splice, and Spectral Orchard read it. With 18 doubles it has to become a list for each variant. Do that first, with the 4 old ones unchanged.
-- Pairs of variants still without an idea (10): Ghost with Chameleon, Seedpod and Double Yolk. Glass with Thorny and Overripe. Balloon with Double Yolk. Overripe with Chameleon. Thorny with Seedpod. Chameleon with Double Yolk. Seedpod with Double Yolk.
+- Double variants in the code: The Splice reads `DVL`, every double a variant is in (v1.279). Spectral Orchard still reads `DVK`, one each.
 - Left out on purpose: jokers that melt away (perishables are on hold), and anything a charm of ours already does (Snowball, Truant's Note, Gobbler, Sweet Spot, Rabbit's Foot, Full House).
 - All the numbers are first guesses, sized for a run of about 24 jars. Run the bot on each before release.

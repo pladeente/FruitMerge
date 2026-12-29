@@ -1189,6 +1189,25 @@ The Reaper and Spawn made harder (the user: both beat the bot less than an avera
 - **Tried for Spawn, 168 jars each (old 49):** toxin 2% and toads 4%: 54. Limit of 20 toads: 52. 1 toad in 3 strikes: 51. Toads 4% and 1 in 3: 49. The spit at 8% instead of 5%: the same.
 - The bot does not try to merge the fruit he wants or spits on, so a person who does should lose less than this. To judge by playing.
 
+## The twelve hybrids (v1.279, 30 Dec)
+
+One jar (`jar.js`, 24 seeds, no charms), every 4th drop forced to be that fruit, against a jar with none. A bot that does not aim. Each lands near the variants it is made of, so none was changed.
+
+| Fruit | Score | For comparison, same rate |
+|---|---|---|
+| Painted Egg | ×2.12 | Chameleon ×1.91, Party Popper ×2.14 |
+| Pomegranate | ×1.28 | Seedpod ×1.03, Double Yolk ×1.06 |
+| Pip Ghost | ×1.15 | Ghost ×0.98 |
+| Doppelgänger | ×1.14 | Ghost ×0.98 |
+| Autumn Leaf | ×1.11 | |
+| Amethyst | ×1.09 | |
+| Twin Spirits | ×1.03 | |
+| Hot Air Balloon | ×1.02 | |
+| Barbed Wire, Chandelier, Mousetrap | ×1.01, ×1.00, ×1.00 | |
+| Conker | ×0.77 | Thorny ×0.83 (thorns pay through Cactus Garden and Briar Patch) |
+
+The Splice, any double (v1.279) against its four (v1.278), 20 seeds, two variant items held: ×0.94 / ×1.03, ×1.17 / ×1.18, ×1.02 / ×1.02, ×1.01 / ×0.99, ×1.00 / ×1.00 (new / old). No change in strength.
+
 ## Batch 5 of the 64 ideas (v1.278, 30 Dec)
 `tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, a bot that does not aim for variants. "Grew" is what a jar adds for the rest of the run. No whole runs yet.
 

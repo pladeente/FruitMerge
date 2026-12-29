@@ -356,7 +356,7 @@
 - helix: She gains 2% extra from each one she grabs.
 - sour: Beehive sends mouldy fruit instead.
 ## t.dbl | Double variants | Fruit you can get | splice | wgl
-~ Two fruit variants in one, sixteen kinds of them.
+~ Two fruit variants in one, twenty-eight kinds of them.
 . Wraithglass: Ghost, then Glass. Puffball: Balloon, then Seedpod.
 . Rotten Egg: Overripe, then Double Yolk. Bramble Lizard: Thorny, then Chameleon.
 . Piñata: a bigger fruit bursts it into Cherries, 1 for each size it is, up to 6. Merged, it drops one like a Seedpod.
@@ -371,8 +371,22 @@
 . Headless: a Ghost that sinks to the floor, pops the smallest fruit it passed and grows a size. If it passed none, it turns Thorny.
 . Flytrap: every 4 drops it eats the smallest fruit touching it, up to an Orange (5), and grows a size, up to a Pineapple (8).
 . Party Popper: merged, it drops a Cherry that is a Chameleon.
+. Twelve more have no Orchard item of their own yet: The Splice and Odd Couple make them.
+. Doppelgänger: a Ghost that sinks to the floor, turns into the size of the last fruit it passed, then is a Chameleon.
+. Twin Spirits: a Ghost, then a Double Yolk. The match its new fruit pulls in turns into a Ghost on the way, so that merge is a Ghost's merge too.
+. Pip Ghost: a Ghost that drops a Cherry for each fruit it sinks through, 3 at most, then a Seedpod.
+. Amethyst: Glass that grows a size every 3 drops, up to a Pear (7). Shattered, it leaves two fruit of its own size, not one size smaller.
+. Chandelier: shatters into two Thorny fruit. They never pop each other or the fruit that broke it.
+. Autumn Leaf: grows a size every 4 drops, up to a Pear (7), then is a Chameleon. Each time it grew is ×0.5 Mult more on its merge.
+. Hot Air Balloon: a Balloon, then a Double Yolk. Its new fruit goes up to the line and its match with it, so that merge is above the gold line.
+. Painted Egg: a Chameleon whose new fruit pulls in a match. The new fruit is a Chameleon too, so both merges score as the biggest fruit in the jar.
+. Conker: Thorny, then a Seedpod. The Cherry it drops is Thorny and pops a fruit of size 4 or smaller, never the one it fell from.
+. Pomegranate: merged, it drops two Cherries that are pulled together into a Strawberry, and its new fruit pulls in a match.
+. Barbed Wire: a Bridge that pops the smallest fruit touching it for each pair it joins, then is Thorny.
+. Mousetrap: a Coiled fruit that pops the smallest fruit on top of it, then springs. After its last spring it is Thorny.
 + hglass pufv hhen lthick pinata bubble dolls disco puffer wine souffle starter eggs hollow flytrap confetti splice sporch
 * sporch: Merges with one get ×2.
+* splice: Every variant drops as a double, any one that has it in it.
 * spec: More kinds of variant in one jar.
 * chim: Its merges can make them too.
 - slick: No special fruit drop at all.
