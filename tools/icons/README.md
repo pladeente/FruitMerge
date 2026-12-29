@@ -40,6 +40,14 @@ Where the user suggests fusions (28 Dec): how many charms, Orchard items and too
 - **`node tools/icons/fuse.js make`** writes `fuse.json` from the game: run it after an item or fusion is added or reworded and publish `fuse.json`. A new item needs a place in `GR` at the top of `fuse.js`, it stops and names it if not
 - Test, half a minute: `NODE_PATH=$(npm root -g) node tools/icons/fuse-test.js [folder for pictures]`
 
+## The Ideas tab
+
+What we propose, for the user to answer (29 Dec: it is easier for them to read there than in the chat). `page/ideas.js`, `ideas.css` and `ideas.json`, which is written by hand: how is at the top of `ideas.js`. Each idea has Build it, Change it, No and a note.
+
+- **Read the answers:** `db_list` of `ideas` (`limit: 500`, `as_file: true`), then `node tools/icons/ideas.js read <file> --save`
+- **A new list:** add it to `ideas.json` and publish that file alone. An id is never used again for another idea. What has been built or turned down comes out of the file
+- Test: `NODE_PATH=$(npm root -g) node tools/icons/ideas-test.js [folder for pictures]`
+
 ## Draw and send icons
 
 1. `node tools/icons/list.js $ICON_OUT/list.json`, then `python3 tools/icons/draw/old.py 7` for a sheet of a batch's old icons.
@@ -59,4 +67,4 @@ A change to the page: edit the files in `page/`, run `test.js`, look at its pict
 
 ## If the page is lost
 
-Publish every file in `page/` as a new artifact (icon `Checklist`), with the page's database as `describe_capabilities` says (collections `edits`, `marks`, `vers`, `meta`, `talk` and `fuse`, the owner writes). Then write each entry of `saved/edits.json`, `saved/marks.json` and `saved/fusions.json` (collection `fuse`) back as a document with the same id. Change the link here, in `.claude/commands/iconeditor.md` and in `CLAUDE.md`.
+Publish every file in `page/` as a new artifact (icon `Checklist`), with the page's database as `describe_capabilities` says (collections `edits`, `marks`, `vers`, `meta`, `talk`, `fuse` and `ideas`, the owner writes). Then write each entry of `saved/edits.json`, `saved/marks.json` `saved/fusions.json` (collection `fuse`) and `saved/ideas.json` (collection `ideas`) back as a document with the same id. Change the link here, in `.claude/commands/iconeditor.md` and in `CLAUDE.md`.

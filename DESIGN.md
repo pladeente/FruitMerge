@@ -1591,3 +1591,14 @@ The first is the user's own pair from the Fusions tab (`fz_my810nve`, ability le
 | Day Off | Truant's Note + Hall Pass (U+R) | When you skip a jar you take both tickets, it gains ×0.2 Mult, and your next jar has 3 more drops. | A deckchair and a kite |
 
 To check while building: Recess empties the jar it counts; Trigger Finger on the Clockwork Jar; Belfry with Séance (both change where a Ghost merges).
+
+## Variants, the user's notebook (2 pages, given 29 Dec, nothing built)
+
+Their words, spelling kept close:
+
+- Balloon and Thorny need a buff. Variant Orchard charms only make up 23% of all Orchard charms (checked: 18 of 76, fusions left out).
+- Glass buffs: charms, gains +/x for each Glass fruit smashed throughout the run.
+- Balloon: Balloons merged in the top 1/3 of the jar give this charm x/+ for the rest of this run. Two Balloons that merge get x.
+- New variants. **Boxed**, comes out as a square. **Static**, a tool/charm reversing the polarity of the magnetic tool. **Bridge**, two matching fruit either side can join if connected by a Bridge fruit (silver), if touching a Magnet it gains Magnet, if touching Magnet and Static it gains Static. **Tethered** fruit connected by string (tool). **Coiled** fruit springs up in the air next drop (helps for playing the line, can dual up with Chameleon).
+
+How each could work, with our first numbers and the open questions, is in `tools/icons/page/ideas.json` (the Ideas tab). New charms are fine by the user (29 Dec). Seen in the code: every fruit is a circle, so Boxed needs its own contact (kept upright: a circle or a square against an upright square is simple). A Chameleon pays by the height of the pile (`chMd`), so a sprung fruit has to count towards it for the two to work together.

@@ -1,0 +1,10 @@
+/* the Ideas tab (ideas.js) */
+#ideas{display:none}.ideas #ideas{display:block}.ideas>header h1,.ideas>header #cnt,.ideas>header .bar,.ideas>nav,.ideas>main{display:none}
+#ideas{max-width:1212px;margin:auto;padding:0 16px 40px}#ih0{display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between;position:sticky;top:0;z-index:2;background:var(--pg);padding:12px 0 10px;border-bottom:2px solid var(--ln)}#ih0 p{margin:0}#ic{font-weight:600}#is{color:var(--mut);font-size:15px}
+.ig{padding-top:26px}.ig h2{font-size:28px;line-height:1.1;margin:0 0 4px}.iu{margin:0 0 14px;max-width:72ch;color:var(--mut)}.il{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:14px}
+article.id{display:flex;flex-direction:column;gap:10px;padding:14px;grid-template-columns:none}article.id p{margin:0;font-size:16px}.id .ih b.n{font-size:25px}.id .ih small{font-size:15px}.id[data-v=yes]{border-color:var(--ok)}.id[data-v=no]{border-color:var(--bad)}.id[data-v=change]{border-color:var(--rev)}
+.id blockquote{margin:0;padding:8px 12px;background:var(--rvb);font-size:16px;overflow-wrap:anywhere}article.id .iw{font-size:18px;line-height:1.4}article.id .in{color:var(--mut);font-size:15px}article.id .iq{font-weight:700}
+.ip{display:grid;gap:8px}.ip>div{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px;align-items:start}.ip canvas{width:48px;height:48px;background:var(--tile)}.ip b.n{font-size:17px}
+.id textarea{margin:auto 0 0;font-size:16px;min-height:46px;resize:none;overflow:hidden}.ig>textarea{min-height:110px;font-size:17px;resize:none;overflow:hidden}.ib{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ib [data-i=yes][aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--pg)}.ib [data-i=no][aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:var(--pg)}.ib [data-i=change][aria-pressed=true]{background:var(--rev);border-color:var(--rev);color:var(--pg)}
+@media(max-width:600px){#tabs2{display:grid;grid-template-columns:1fr 1fr}.ib button{padding:8px 4px}}
