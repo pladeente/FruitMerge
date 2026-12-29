@@ -278,7 +278,55 @@ function drawSyr(c,x,y,r){const n=Math.max(7,Math.round(r/Math.max(2,Math.round(
  for(let i=-n;i<=n;i++){const u=(i+n)/w,k=Math.min(D.length-1,Math.floor(u)),f=u-k,e=Math.abs(f-.5)*2,bt=-n*.38+(e<.75?D[k]*n*Math.sqrt(1-e*e*.9):0)+Math.abs(i)/n*n*.12,tp=-Math.sqrt(Math.max(0,(n+.6)**2-i*i));for(let j=Math.ceil(tp);j<=bt;j++)S.add(i+','+j);}
  for(const q of S){const[i,j]=q.split(',').map(Number),h=(a,b)=>S.has((i+a)+','+(j+b)),up=!h(0,-1),dn=!h(0,1);C(i,j,up||!h(-1,0)&&i<0&&!dn?'#ffd98a':dn?'#5e2a0c':!h(1,0)?'#8a4310':h(-1,0)&&!h(-2,0)&&i<n*.4?'#f0a030':i+j<-n*.9?'#f0a030':'#c96f12');}
  C(-Math.round(n*.45),-Math.round(n*.62),'#ffffff');C(-Math.round(n*.45)+1,-Math.round(n*.62),'#fff0c8');}
-function drawSp(c,f,x,y,r,t){const sp=f.sp;c.lineCap='round';
+/* v1.273 the looks of batch 3's five fruit (engine.js DVP: pin, bub, doll, mir, pfr), on the fruit sprite's own cells (Q), the fruit and its face still showing. Each picture is kept by size, cell, frame and state (MXC), one drawImage a fruit.
+   Piñata: rings of cut paper fringe and a loop. Bubble: a soap film round it, a small bubble on the film for each split left. Doll: a headscarf with a knot, a seam round the middle, a painted flower. Mirrorball: a skin of square mirrors that wink. Puffer: a pale belly, fins, spikes that grow with every drop it floats */
+const MXC=new Map(),MXV={pin:1,bub:1,doll:1,mir:1,pfr:1};
+function drawMix(c,f,x,y,r,t,v){const l=f.l!=null?f.l:3,sa=SPR[l],Q=sa?2*r*(ARS[l]||1)/ARW[l]:Math.max(2,r/8),R=r/Q,ht=f.x==null,ph=(f.seed||0)*7,st=fps=>RMO?0:Math.floor(t*fps+ph),
+ fr=v==='pin'?st(5)%4:v==='bub'?st(5)%6:v==='mir'?st(6)%8:v==='pfr'?(f.sp==='thorn'?5:Math.max(0,Math.min(4,5-(f.bl==null?5:f.bl)))):0,ex=v==='bub'?Math.max(1,3-(f.bbn||0)):v==='pfr'?st(6)%2:0,
+ key=v+l+'|'+Q.toFixed(2)+'|'+R.toFixed(1)+'|'+fr+'|'+ex;let im=MXC.get(key);
+ if(!im){if(MXC.size>160)MXC.clear();const N=Math.ceil(R)+9,S=Math.ceil((2*N+1)*Q),o=S/2;im=document.createElement('canvas');im.width=im.height=S;const k=im.getContext('2d'),M=new Map(),put=(i,j,col)=>M.set(i+','+j,col),ins=(i,j,d=.6)=>i*i+j*j<=(R-d)*(R-d),fc=(FRUIT[l]||FRUIT[3])[0];
+  MXD[v]({R,put,ins,fr,ex,fc,ht,M,l});for(const[q,col]of M){const n=q.indexOf(','),i=+q.slice(0,n),j=+q.slice(n+1),a=Math.round(o+(i-.5)*Q),b=Math.round(o+(j-.5)*Q);k.fillStyle=col;k.fillRect(a,b,Math.max(1,Math.round(o+(i+.5)*Q)-a),Math.max(1,Math.round(o+(j+.5)*Q)-b));}MXC.set(key,im);}
+ c.drawImage(im,Math.round(x)-im.width/2,Math.round(y)-im.height/2);}
+const MXD={
+ pin({R,put,ins,fr}){const C=[['#ff5fa8','#d6236f','#8a0f45'],['#ffd43b','#f09a00','#a85a00'],['#3fd0c0','#159a94','#0b5a5c'],['#b06bff','#7a35d0','#43157f']],h=Math.max(3,Math.round(R*.3)),Ri=Math.round(R);
+  /* the bands: two over the brow, two at the chin, each a strip of paper cut into tongues that lift one after another */
+  const band=(y0,n)=>{const q=C[n&3];for(let i=-Ri-1;i<=Ri+1;i++){const w=Math.max(2,Math.round(h*.75)),z=((i+60)%w),k=Math.floor((i+60)/w),cv=Math.round((i/R)*(i/R)*-R*.16),up=(k+fr+n)%4===0?1:0,L=h-(z===0?1:0)-up;for(let j=0;j<=L;j++){const Y=y0+j+cv;if(!ins(i,Y,j>L-2?-1.2:.4))continue;put(i,Y,j===0?q[0]:z===w-1||j===L?q[2]:j<h*.5?q[0]:q[1]);}}};
+  const y1=Math.round(-R*.98);band(Math.round(R*.82),2);band(Math.round(R*.6),1);band(Math.round(-R*.52),0);band(Math.round(-R*.74),1);band(y1,3);
+  for(const[i,j]of[[-1,1],[1,1],[-2,2],[2,2],[-2,3],[2,3],[-1,4],[0,4],[1,4]])put(i,-Ri-j,j===4||i<0?'#c98a50':'#7a4a1c');},
+ bub({R,put,ins,fr,ex}){const H=['#ff8ad0','#ffd6f0','#8adfff','#ffffff','#a6f0c8','#c9a8ff'],R2=R+2.4,N=Math.ceil(R2)+1;
+  for(let j=-N;j<=N;j++)for(let i=-N;i<=N;i++){const d=Math.hypot(i,j);if(d>R2+.5||d<R2-1.5)continue;const a=(Math.atan2(j,i)/6.2832+1)%1,k=Math.floor(a*18+fr)%6;if(d>R2-.5)put(i,j,a>.02&&a<.3?'#1f6fc0':'#5fb8f0');else put(i,j,H[k]);}
+  for(let a=3.55;a<4.35;a+=.4/R)put(Math.round(Math.cos(a)*R*.86),Math.round(Math.sin(a)*R*.86),'#ffffff');for(let a=3.7;a<4.1;a+=.4/R)put(Math.round(Math.cos(a)*(R*.86-1)),Math.round(Math.sin(a)*(R*.86-1)),'#ffffffcc');put(Math.round(R*.62),Math.round(R*.55),'#ffffffcc');
+  for(let q=0;q<ex;q++){const a=.35+q*.62,b=Math.max(2,Math.round(R*(.2-.03*q))),X=Math.round(Math.cos(a)*(R2+b*.3)),Y=Math.round(Math.sin(a)*(R2+b*.3));for(let j=-b;j<=b;j++)for(let i=-b;i<=b;i++){const d=Math.hypot(i,j);if(d>b+.3)continue;put(X+i,Y+j,d>b-.8?'#1f6fc0':i+j<-b*.6?'#ffffff':d>b-1.8?'#8adfff':'#d8f4ff');}}},
+ doll({R,put,ins,fc}){const Ri=Math.round(R),rd=['#ff7a5c','#e0342c','#a5142a','#5c0a20'],rim=(i,j)=>!ins(i+1,j,.3)||!ins(i-1,j,.3)||!ins(i,j-1,.3)||!ins(i,j+1,.3);
+  /* the scarf: over the top and down both cheeks, a pale hem round the face */
+  const face=(i,j)=>(i/(R*.74))**2+((j-R*.12)/(R*.66))**2;
+  for(let j=-Ri;j<=Math.round(R*.44);j++)for(let i=-Ri;i<=Ri;i++){if(!ins(i,j,.3))continue;const e=face(i,j);if(e<1)continue;const hem=e<1+3.4/R;put(i,j,rim(i,j)?rd[3]:hem?'#ffe9b0':i+j<-R*.75?rd[0]:i>R*.55?rd[2]:rd[1]);}
+  for(const[u,w]of[[-.36,-.8],[.36,-.8],[0,-.86],[-.8,-.3],[.8,-.3]]){const i=Math.round(u*R),j=Math.round(w*R);if(ins(i,j,1.4)){put(i,j,'#ffd43b');if(R>10)put(i+1,j,'#ffd43b');}}
+  /* the seam where she opens, and her apron with a flower under it */
+  const sy=Math.round(R*.5);for(let i=-Ri;i<=Ri;i++){const j=sy+Math.round((1-(i/R)**2)*R*.1);if(ins(i,j,.3))put(i,j,'#3a1020');if(ins(i,j+1,.3))put(i,j+1,'#ffe9b0');for(let q=j+2;q<=Ri;q++)if(ins(i,q,.3))put(i,q,rim(i,q)?'#0c3a30':i+q<R*.45?'#3fc08a':i>R*.4?'#157a5a':'#22a070');}
+  const fy=Math.round(R*.8);for(const[i,j]of[[0,-1],[0,1],[-1,0],[1,0]])for(let q=0;q<(R>13?2:1);q++)put(i*(1+q),fy+j*(1+(R>13&&q?0:0)),'#ffffff');put(0,fy,'#ffd43b');
+  /* the knot under her chin */
+  const ky=sy+Math.round(R*.02);for(const[i,j,q]of[[-3,-1,1],[-2,-1,1],[-3,0,1],[-2,0,2],[-1,0,1],[0,0,0],[1,0,1],[2,0,2],[3,0,2],[2,-1,1],[3,-1,1],[-1,1,2],[1,1,2],[-2,2,2],[2,2,2]])if(R>7||Math.abs(i)<3)put(i,ky+j,rd[q]);},
+ mir({R,put,ins,fr}){const Ri=Math.round(R),w=R>11?4:3,cs=['#ffffff','#dfe6f4','#a9b4d0','#7480a8'],hu=['#ff9ad8','#8ae8ff','#fff0a0','#b8a0ff'];
+  for(let j=-Ri;j<=Ri;j++)for(let i=-Ri;i<=Ri;i++){if(!ins(i,j,.3))continue;const u=i/Math.sqrt(Math.max(1,R*R-j*j)),a=Math.floor((Math.asin(Math.max(-1,Math.min(1,u)))/3.1416+.5)*Math.round(3.1416*R/w)),b=Math.floor((j+60)/w),e=!ins(i+1,j,.3)||!ins(i-1,j,.3)||!ins(i,j+1,.3)||!ins(i,j-1,.3);if(e){put(i,j,i+j<0?'#8f9ac0':'#3a4070');continue;}
+   const ln=(j+60)%w===0||Math.floor((Math.asin(Math.max(-1,Math.min(1,(i+1)/Math.sqrt(Math.max(1,R*R-j*j)))))/3.1416+.5)*Math.round(3.1416*R/w))!==a;if(ln){put(i,j,'#4a5280aa');continue;}
+   const h=(a*7+b*13+a*b)%16,on=(h+fr*2)%16;if(on<2)put(i,j,'#ffffff');else if(on===5)put(i,j,hu[(a+b)&3]);else if(h%3===0||Math.hypot(i,j)>R*.72)put(i,j,cs[Math.min(3,Math.max(0,1+Math.round((i+j)/R*1.3)))]+(Math.hypot(i,j)>R*.72?'e6':'77'));}
+  for(const[i,j,q]of[[-1,0,'#5a6088'],[0,0,'#8f9ac0'],[1,0,'#5a6088'],[-1,1,'#3a4070'],[0,1,'#a9b4d0'],[1,1,'#3a4070']])put(i,-Ri-2+j,q);
+  const X=Math.round(-R*.5),Y=Math.round(-R*.55),n=1+(fr>>1&1);for(let q=-n;q<=n;q++){put(X+q,Y,'#ffffff');put(X,Y+q,'#ffffff');}},
+ pfr({R,put,ins,fr,ex}){const Ri=Math.round(R),n=Math.max(9,Math.min(16,Math.round(R*1.05))),L=1+Math.round(fr*.7),bd=fr>=4&&ex;
+  /* the spikes first: a dark edge, a pale tip */
+  const P=[];for(let k=0;k<n;k++){const a=(k+.5)/n*6.2832;for(let u=0;u<=L;u++)P.push([Math.round(Math.cos(a)*(R-.2+u)),Math.round(Math.sin(a)*(R-.2+u)),u]);}for(const[i,j]of P)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])put(i+a,j+b,'#4a2a08');
+  for(const[i,j,u]of P)put(i,j,u===L?(bd?'#ff5a4a':'#fff6d0'):'#d89a20');
+  /* a pale belly with a dithered edge, brown spots on the brow */
+  for(let j=Math.round(R*.3);j<=Ri;j++)for(let i=-Ri;i<=Ri;i++){if(!ins(i,j,1.4))continue;const e=(j-R*.62)/R+.16*(1-(i/R)**2),z=Math.hypot(i+R*.18,j+R*.12)/R;if(e>.05||e>-.05&&(i+j)&1)put(i,j,z>.98||z>.92&&(i+j)&1?'#d8c48a':'#fff4cc');}
+  for(const[u,v,w]of[[-.5,-.62,2],[.12,-.78,2],[.6,-.5,2],[-.1,-.5,1]]){const X=Math.round(u*R),Y=Math.round(v*R),q=R>11?w:1;for(let j=0;j<q;j++)for(let i=0;i<=q;i++)if(ins(X+i,Y+j,1.4))put(X+i,Y+j,j?'#7a4a10':'#9a6216');}
+  /* the fins, up and down */
+  const F=R>13?['...kkkk.','.kkyyyyk','kOoykyyk','kOooyokk','kOooykok','kOookoyk','.kkOokkk','...kkk..']:R>8?['..kkk.','kkyyyk','kOoyok','kOooyk','kkOokk','..kkk.']:['.kkk','kOyk','kOok','.kkk'],K={k:'#4a2a08',O:'#c87a10',o:'#f0a020',y:'#ffd860'},dy=ex?-1:0,w=F[0].length,h=F.length;for(const d of[-1,1])F.forEach((row,j)=>{for(let i=0;i<w;i++)if(row[i]!=='.')put(d*(Ri-2+i),Math.round(R*.14)+j-(h>>1)+(i>w/2?dy:0),K[row[i]]);});}
+};
+/* v1.273 a fruit a Mirrorball lit (dsc): squares of coloured light travel over it. A loose seed (sd): three pips on the Cherry */
+function drawDsc(c,x,y,r,t){const P=Math.max(2,Math.round(r/9)),n=r>30?7:5,s=RMO?0:Math.floor(t*8)/8;for(let k=0;k<n;k++){const u=((k*.37+s*.16)%1)*2-1,v=[-.68,.12,.6,-.22,.74,-.45,.36][k],w=Math.sqrt(Math.max(0,1-v*v))*.86,X=x+u*w*r,Y=y+v*r*.95,e=Math.abs(u)>.75?1:2;const q=k%5,a=Math.round(X),b=Math.round(Y);c.fillStyle=['#c0307a','#1f8fc0','#c08a00','#6b3fc0','#8a86b0'][q]+'aa';c.fillRect(a+1,b+1,P*e+1,P*e+1);c.fillStyle=['#ff9ad8','#9aecff','#fff07a','#d4b8ff','#ffffff'][q];c.fillRect(a,b,P*e,P*e);if(e>1){c.fillStyle='#ffffff';c.fillRect(a,b,P,P);}}}
+function drawSd(c,x,y,r){const P=Math.max(1.5,r/9);for(const[i,j]of[[-3,3],[0,5],[3,3]]){c.fillStyle='#5a2408';c.fillRect(Math.round(x+(i-.9)*P),Math.round(y+(j-.9)*P),Math.ceil(P*1.9),Math.ceil(P*2.4));c.fillStyle='#ffe9b0';c.fillRect(Math.round(x+(i-.4)*P),Math.round(y+(j-.5)*P),Math.ceil(P),Math.ceil(P*1.5));}}
+function drawSp(c,f,x,y,r,t){const sp=f.sp;c.lineCap='round';{const v=MXV[sp]?sp:f.dv&&MXV[f.dv]&&(sp===DVP[f.dv][0]||f.dv==='pfr'&&sp==='thorn')?f.dv:0;if(v){drawMix(c,f,x,y,r,t,v);if(!(f.frz>0))return;}}
  if(sp==='sticky'&&f.syr)drawSyr(c,x,y,r);
  else if(sp==='sticky'){c.strokeStyle='#e8a317';c.lineWidth=3;c.beginPath();c.arc(x,y,r+1,0,7);c.stroke();c.fillStyle='#f4b400d8';dot(c,x-r*.35,y+r*.98,r*.13+1);dot(c,x+r*.22,y+r*1.02,r*.1+1);c.beginPath();c.ellipse(x-r*.35,y+r*1.14,r*.08+1,r*.15+1,0,0,7);c.fill();}
  else if(sp==='wild'){const h=(t*140)%360;c.lineWidth=3;c.strokeStyle=`hsl(${h},90%,58%)`;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.strokeStyle=`hsl(${(h+180)%360},95%,70%)`;c.setLineDash([4,7]);c.lineDashOffset=-t*30;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.setLineDash([]);c.lineDashOffset=0;for(let q=0;q<3;q++){const a=t*1.6+q*2.09;dot(c,x+Math.cos(a)*(r+6),y+Math.sin(a)*(r+6),r*.08+1.5,`hsl(${(h+q*120)%360},95%,65%)`);}}
