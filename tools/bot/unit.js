@@ -35,6 +35,8 @@ t('orfu','fuse',()=>{for(const id of['ppear','syrup']){const a=N(CH[id].fu);RG.f
 t('bfest','line',()=>T('bfest','x2.5 above the line only',[S(N(['bfest']),{hi:true})/S(N()),S(N(['bfest']))/S(N())],[2.5,1]));
 t('wreck2','score',()=>{for(const id of['cwill','sbirch'])T(id,'an Orchard item, not a charm',[CH[id].o,CH[id].r],[1,1]);for(const id of['polar','tether'])T(id,'a tool with 5 charge',TL[id]&&RG.need(N(),id),5);});
 t('b2fu','fuse',()=>{for(const id of['pogo','jackbox','power','aurora','wreck','lava']){const a=N(CH[id].fu);RG.fuse(a,id);T(id,'one Orchard item from its two halves',[a.ch.length,a.or.map(o=>o.id)],[0,[id]]);}});
+t('b3fu','fuse',()=>{for(const id of['pinata','bubble','dolls','disco','puffer']){const a=N(CH[id].fu);RG.fuse(a,id);T(id,'one Orchard item from its two halves',[a.ch.length,a.or.map(o=>o.id)],[0,[id]]);}});
+t('b3ch','score',()=>{for(const id of['stories','spurt','second2','loose','colours']){const a=N([]);RG.chAdd(a,{id});RG.has(a,id).v=.5;T(id,'adds the Mult it has earned',[CH[id].r,CH[id].add({ch:RG.has(a,id)})],[1,.5]);}});
 t('trigger','rapid',()=>T('trigger','+.4 a rapid fire',+(S(N(['trigger']),{rf:2})-S(N())).toFixed(2),.8));
 t('dayoff','skip',()=>{const a=N(['tnote','hpass']);a.ch[0].v=.24;RG.fuse(a,'dayoff');a.jar=0;const d0=RG.jarCfg(a).drops,b=N();b.jar=1;const w=RG.jarCfg(b).drops;RG.skip(a);const d1=RG.jarCfg(a).drops,bt=RG.skipTake(a,'both');RG.offer(a);RG.advance(a,0);T('dayoff','grows .2, both tickets, 3 drops for one jar',[a.ch[0].v,bt,d1-w,'xd'in a.ch[0]],[.44,true,3,false]);});
 t('ghand','mult',()=>{const a=N([],{tl:[{id:'ghand',c:0}]}),w=N(['wallet']);T('ghand','keeps Fat Wallet',S(a),S(w));});

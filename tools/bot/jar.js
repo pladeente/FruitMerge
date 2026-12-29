@@ -8,5 +8,5 @@ await Promise.all([0,1].map(async()=>{const c=await b.newContext({viewport:{widt
   const R=RG.new('classic',1,'jar'+i);R.dev=1;rgStart(R);for(const id of or)R.or.push({id});for(const id of ch)RG.chAdd(R,{id});RUN.depth=3;RUN.jar=1;RUN.sc={};rgGo();RUN.cfg.quota=1e15;
   let w=.8;for(let f=0;f<9000&&G.state==='play'&&!G.over;f++){G.g.update(.016);CK+=16;if(G.state!=='play'||G.over)break;const pk=G.g.peek();js=pk.js;if((w-=.016)>0)continue;w=1;const sn=G.g.snap();if(pk.pkO&&pk.alt){G.g.draw(ctx,.3);G.g.pk('1');continue;}
    let bx=null,by=-1;for(const f of sn)if(f[2]===pk.cur&&f[1]>by){by=f[1];bx=f[0];}if(bx==null){const H=new Array(12).fill(0);for(const f of sn){const c=Math.min(11,Math.max(0,Math.floor(f[0]*12)));H[c]=Math.max(H[c],f[1]+.05*(f[2]+1));}let m=1e9;for(let c=0;c<12;c++)if(H[c]<m){m=H[c];bx=(c+.5)/12;}}G.g.up(pk.L+bx*(pk.Rw-pk.L));dr++;}
-  }finally{Math.random=MR;performance.now=PN;}return{js,mg:MG,dr,tx:TX};},[...SET[k],i]).catch(e=>({err:String(e).slice(0,200)}));(res[k]=res[k]||{})[i]=r;}}));
+  }finally{Math.random=MR;performance.now=PN;}return{js,mg:MG,dr,tx:TX,v:(RUN.ch||[]).map(c=>c.v||0)};},[...SET[k],i]).catch(e=>({err:String(e).slice(0,200)}));(res[k]=res[k]||{})[i]=r;}}));
 fs.writeFileSync(OUT,JSON.stringify(res));if(err.length)console.log(err.length,err[0]);await b.close();})();

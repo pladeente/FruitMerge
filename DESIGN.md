@@ -1588,6 +1588,23 @@ From the user's notebook and the 16 they passed. All need a source of their vari
 
 Changed from the passed list after the bot (`BALANCE.md` "The first four variant charms"): Smash Hit and High Flyer were +0.15, Double Bubble ×4.
 
+## Batch 3 of the 64 ideas (v1.273, 29 Dec, built)
+
+Five fusions whose fruit is two variants in one (doubles: `DVP`, `DVS`, 1 in 12 each, and both halves at 1 in 12), and five Uncommon charms that grow all run. Two rules of the user's go (29 Dec): a Bubble splits 3 times at most, and a Piñata's Cherries count for Loose Seeds. Scenes in `splash4.js`, looks of the fruit in `drawMix` (`draw.js`), icons in `tools/icons/draw/g6.py`. Numbers: `BALANCE.md` "Batch 3".
+
+| Item | How it works in the code | Scene |
+|---|---|---|
+| Piñata `pinata`, fruit `pin` (Glass, Seedpod) | `glX` calls `pinX`: Cherries through `glQ`, 1 a size, 6 at most, each `f.sd`. Merged it drops one Cherry, as a Seedpod | Streamers, sweets and confetti fly out and fall |
+| Bubble Bath `bubble`, `bub` (Balloon, Glass) | Floats 3 drops (`f.bl`), then `bubX`: two fruit a size smaller, `f.bbn` splits so far, plain after the 3rd. The two of one pop carry `f.nk` and do not merge with each other while they float | Small bubbles rise, foam climbs both walls |
+| Nesting Dolls `dolls`, `doll` (Glass, Double Yolk) | A merge keeps the sizes in `m.dol`, `dolX` puts a Doll a size smaller beside it. Shattered, `glX` leaves one the same way. Pulls in a match through `ykQ` | The painted shell opens, its halves turn over and fall |
+| Disco Ball `disco`, `mir` (Glass, Chameleon) | `glX`: two Chameleons a size smaller, and `f.dsc` on every fruit it touched: x2 on its next merge | Mirror tiles tumble, squares of light run up the jar, the lit fruit keep their lights |
+| Pufferfish `puffer`, `pfr` (Balloon, Thorny) | Floats 5 drops, then `pufX`: the 3 smallest within 46 px of it, each through `thPp` and `bmM` (a merge). With none near it turns Thorny, falls and goes off where it lands | It swells each drop, its spikes fly out |
+| Ghost Stories `stories` | +0.02 for each fruit a Ghost sinks through, once a Ghost (`gsT`) | Rim: a ghost with a torch by a campfire that burns taller |
+| Growth Spurt `spurt` | +0.06 for each fruit that grows by itself (`spurt()`: Overripe, Compote, Fertile Ground) | Rim: a seedling at a door frame, a new pencil mark each time |
+| Second Breakfast `second2` | +0.1 for each pulled merge of a Double Yolk after its first | Rim: a pan flips its egg, the stack beside it grows |
+| Loose Seeds `loose` | +0.08 when a Cherry with `f.sd` merges | Rim: seeds hop into the packet, the heap grows |
+| True Colours `colours` | +0.03, +0.06 or +0.12 by the Chameleon's colour (`chMd`) | Rim: a paint box, the brush paints a rainbow on its lid |
+
 ## Batch 2 of the 64 ideas (v1.272, 29 Dec, built)
 
 Seven ideas of the user's and three that share their code (Northern Lights, Wrecking Ball, Lava Lamp). Coiled, Bridge and Static are fruit variants like the other eight and count everywhere, old awards included (the user, 29 Dec: two players only). Scenes in `splash3.js`, looks of the fruit in `drawVar` (`draw.js`), icons in `tools/icons/draw/g5.py`. Numbers: `BALANCE.md` "Batch 2".

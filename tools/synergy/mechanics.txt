@@ -66,6 +66,7 @@
 . While it sinks it cannot be wrapped, grabbed or marked by a boss.
 . A Wraithglass is a Ghost that turns to Glass when it goes solid.
 + haunt wisp gbat belfry lava hglass sporch mutag
+* stories: +0.02 Mult for every fruit one sinks through.
 . With Lava Lamp every Ghost is a Lava Blob: down to the floor, up to the line and round again for 6 drops.
 + bat.Colony: 2 Ghosts every visit.
 + bat.Full_Moon: Every 4th visit, every fruit is a Ghost until the next one.
@@ -87,7 +88,7 @@
 . It never counts as over the line while it floats, but it does count as pile height.
 . A floating Balloon weighs almost nothing, and bosses cannot wrap or grab it.
 . A Puffball floats like a Balloon, then pops into a Seedpod.
-+ bvine dfield bfest pufv mutag
++ bvine dfield bfest pufv bubble puffer mutag
 * popper: When it pops, every fruit touching it grows a size.
 * flyer: Merging one above the gold line is +0.25 Mult for the run.
 * dbub: Two merging with each other get ×8.
@@ -106,7 +107,7 @@
 ~ Drop a bigger fruit on it and it breaks into two, a size smaller.
 . A Glass Cherry just breaks, which counts as destroyed.
 . Glass is not made of rock: rock items do nothing with it.
-+ ggraft sglass china hglass sporch mutag
++ ggraft sglass china hglass pinata bubble dolls disco sporch mutag
 + miner: Sugar Glass: every Lemon and Orange. It breaks into two fruit 2 sizes smaller, also when it lands on a bigger fruit.
 + ct.cminer: Citrus Leafminers for one jar, for 4 coins.
 * kintsugi: The halves turn gold and join back up, which counts as a merge.
@@ -125,6 +126,7 @@
 . Growing is not a merge, so it scores nothing without Compote. It does count for Anansi.
 . A Rotten Egg grows the same way, then becomes a Double Yolk.
 + monst lateh ftrap hhen mutag
+* spurt: +0.06 Mult each time one grows.
 * compote: The growth scores as a merge and keeps your combo alive.
 * collect: Growing to the size he wants counts as making it.
 * slow: Waiting lets them grow, and each second adds Mult.
@@ -137,7 +139,8 @@
 . ×1.5 when green, ×2 yellow (pile above half the jar), ×3 red (above three quarters).
 . The fruit it makes is a Chameleon too, so one can pay again and again.
 . The disguise changes the points only. Charms still see the real size.
-+ cplum krose jackbox aurora lthick sporch mutag
++ cplum krose jackbox aurora disco lthick sporch mutag
+* colours: Each merge is +0.03 Mult when green, +0.06 yellow, +0.12 red.
 * mimic: It copies the biggest fruit it touches and merges with it.
 * wire: Both want a tall pile.
 * melon: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon, 66 points before Mult.
@@ -150,7 +153,7 @@
 ~ Pops the smallest fruit it first lands on.
 . What it pops counts as destroyed. It never pops a rock, a gold fruit, or an anchored or petrified one.
 . A Bramble Lizard pops like a Thorny fruit, then stays a Chameleon.
-+ bhedge holly ppear lthick sporch mutag
++ bhedge holly ppear puffer lthick sporch mutag
 * briar: It pops up to 3, and each counts as a merge.
 * cactus: Each fruit it pops is +0.1 Mult for the run.
 * ppear: What it pops comes back after Next, a size bigger.
@@ -161,7 +164,8 @@
 - hive: It can pop a pollinated fruit.
 ## t.pod | Seedpods | Fruit you can get | podt | pod
 ~ Drops a Cherry beside the new fruit when it merges.
-+ podt sunf pufv mutag
++ podt sunf pufv pinata mutag
+* loose: +0.08 Mult when that Cherry merges.
 * pea: The Cherry is fired at the nearest Cherry.
 * nurs: Every Cherry is Mult.
 * pit: Free Cherries for Stone fruit merges.
@@ -172,7 +176,8 @@
 - twins: The Cherry it drops is an Evil one.
 ## t.yolk | Double Yolks | Fruit you can get | tstem | yolk
 ~ After it merges, the new fruit pulls in one of its size and merges again.
-+ tstem squash hhen mutag
++ tstem squash hhen dolls mutag
+* second2: +0.1 Mult for the second merge.
 * tyolk: It keeps pulling until none are left.
 * cresc: The second merge is already ×2.
 * dom
@@ -346,10 +351,15 @@
 - helix: She gains 2% extra from each one she grabs.
 - sour: Beehive sends mouldy fruit instead.
 ## t.dbl | Double variants | Fruit you can get | splice | wgl
-~ Two fruit variants in one: Wraithglass, Puffball, Rotten Egg and Bramble Lizard.
+~ Two fruit variants in one, nine kinds of them.
 . Wraithglass: Ghost, then Glass. Puffball: Balloon, then Seedpod.
 . Rotten Egg: Overripe, then Double Yolk. Bramble Lizard: Thorny, then Chameleon.
-+ hglass pufv hhen lthick splice sporch
+. Piñata: a bigger fruit bursts it into Cherries, 1 for each size it is, up to 6. Merged, it drops one like a Seedpod.
+. Bubble: floats 3 drops, then pops into two Bubbles one size smaller, 3 times at most. The two from one pop do not merge with each other while they float.
+. Doll: merged or shattered, it leaves a Doll one size smaller, down to a Cherry. It pulls in a match like a Double Yolk.
+. Mirrorball: shatters into two Chameleons one size smaller, and every fruit it touched gets ×2 Mult on its next merge.
+. Puffer: floats 5 drops, then pops the 3 smallest fruit near it, each as a merge. With none near, it falls first.
++ hglass pufv hhen lthick pinata bubble dolls disco puffer splice sporch
 * sporch: Merges with one get ×2.
 * spec: More kinds of variant in one jar.
 * chim: Its merges can make them too.

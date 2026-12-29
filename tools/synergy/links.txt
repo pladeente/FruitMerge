@@ -1766,3 +1766,57 @@ lava balc: It floats up past the gold line on every round.
 lava x seance: A Ghost goes round for 6 drops before it is solid, so the calling waits.
 battery tether: Ready twice as often.
 tether juggle: Each use hands 1 charge to every other tool.
+# Batch 3 of the ideas (v1.273)
+pinata nurs: Up to 6 Cherries at once, and every one is Mult.
+pinata pit: Cherry pairs are Stone fruit merges, and it drops up to 6.
+pinata smash: Bursting one breaks its Glass, for +0.25 Mult.
+pinata china: It is Glass too, so a break beside it bursts it.
+pinata spec: A double variant, for the board.
+bubble dbub: Two Bubbles from different pops that merge get ×8.
+bubble flyer: Bubbles sit above the gold line, and one pop makes two of them.
+bubble bfest: They drift to their twin up there, where merges are ×2.5.
+bubble popper: Every pop makes the fruit around it grow a size.
+bubble x tidy: One fruit can end up as eight.
+bubble bag: Three drops a pop, so more drops see it through to the last split.
+dolls smash: A Doll that shatters is +0.25 Mult, and there is still a Doll inside.
+dolls tyolk: It pulls a match in again and again, and leaves a smaller Doll behind.
+dolls second2: Every Doll pulls like a Double Yolk, so its second merge counts.
+dolls nurs: The last one inside is a Cherry.
+dolls x tidy: Every merge leaves a fruit behind.
+disco mimic: Two Chameleons from one break, and each copies the biggest fruit it touches.
+disco kintsugi: Any fruit that lands on it breaks it, and both Chameleons are gold.
+disco smash: Breaking it is +0.25 Mult.
+disco colours: Two Chameleons from one Mirrorball.
+disco wire: Two Chameleons to turn red in a tall jar.
+disco crit: Save a fruit with the lights on it for the 5th merge.
+puffer cactus: Its spikes pop 3 fruit, +0.1 Mult each.
+puffer ppear: What it pops comes back after Next, a size bigger.
+puffer compost: Three fruit destroyed at once.
+puffer tidy: Clears the 3 smallest fruit near it, and scores them.
+puffer flyer: It waits above the gold line like a Balloon, so merging it there counts.
+haunt stories: Every fruit a Ghost sinks through is +0.02 Mult.
+wisp stories: Every fruit a Ghost sinks through is +0.02 Mult.
+gbat stories: The bat's Ghosts go through the pile as well.
+lava stories: It goes round through the pile for 6 drops.
+stories wire: A tall pile is more fruit to sink through.
+stories x tidy: A low pile gives it little to sink through.
+lateh spurt: Overripe fruit that grow by themselves are +0.06 Mult each.
+ftrap spurt: Overripe fruit that grow by themselves are +0.06 Mult each.
+monst spurt: Overripe fruit that grow by themselves are +0.06 Mult each.
+fertile spurt: Fruit that grow on the floor count.
+compote spurt: The Overripe fruit scores as it grows, and the Mult grows with it.
+spurt x rot: Overripe fruit go mouldy on the floor, where they would have grown.
+tstem second2: The second merge of a Double Yolk is +0.1 Mult.
+squash second2: The second merge of a Double Yolk is +0.1 Mult.
+tyolk second2: The Double Yolk keeps pulling, and each merge after the first counts.
+podt loose: Every Cherry a Seedpod drops is +0.08 Mult when it merges.
+sunf loose: Every Cherry a Seedpod drops is +0.08 Mult when it merges.
+pinata loose: Up to 6 loose Cherries in one go.
+pea loose: The loose Cherry is fired straight at a match.
+loose x weed: No other Cherries drop to match them.
+krose colours: Every Chameleon that merges adds Mult by its colour.
+cplum colours: Every Chameleon that merges adds Mult by its colour.
+jackbox colours: It always merges red, for +0.12 Mult each.
+aurora colours: It pays by its own height, so most merges are red.
+wire colours: A tall pile turns Chameleons red, the best colour.
+colours x tidy: A low pile keeps Chameleons green, +0.03.

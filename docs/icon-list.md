@@ -39,7 +39,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `us_fork` | Bent Fork | Common | Junk from Spanna. It was like that. It does nothing. |
 | `us_sock` | Footy Sock | Common | Junk from Spanna. With a hole for the big toe. It does nothing. |
 
-## Batch 3: charms (204)
+## Batch 3: charms (209)
 
 | grid | name | rarity | what it does |
 |---|---|---|---|
@@ -247,6 +247,11 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `cactus` | Cactus Garden | Uncommon | Gains +0.1 Mult every time a Thorny fruit pops another fruit. |
 | `helium` | Helium | Common | Balloons float for 10 drops instead of 5. Each drop a Balloon floats adds +10 points to its merge. |
 | `punnet` | Full Punnet | Uncommon | 1 in 4 fruit of size 4 or smaller that you drop does not use up a drop. |
+| `stories` | Ghost Stories | Uncommon | Gains +0.02 Mult for every fruit a Ghost sinks through. |
+| `spurt` | Growth Spurt | Uncommon | Gains +0.06 Mult every time a fruit grows a size by itself (Overripe fruit, or Fertile Ground). |
+| `second2` | Second Breakfast | Uncommon | Gains +0.1 Mult every time a Double Yolk's new fruit pulls in another and merges again. |
+| `loose` | Loose Seeds | Uncommon | Gains +0.08 Mult every time a Cherry that fell out of a Seedpod or a Piñata merges. |
+| `colours` | True Colours | Uncommon | Gains Mult every time a Chameleon merges: +0.03 when it is green, +0.06 when yellow, +0.12 when red. |
 
 ## Batch 4: Orchard items (77)
 
@@ -423,7 +428,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `cookbk` | Cookbook | Uncommon | A grey F marks every charm, Orchard item and tool with a fusion you have not found. |
 | `rim` | Raised Rim | Uncommon | The line sits higher, by 5% of the jar. |
 
-## Batch 7: fusions (91)
+## Batch 7: fusions (96)
 
 Grander than the two halves they are made of: one new object, never the two icons side by side.
 
@@ -520,6 +525,11 @@ Grander than the two halves they are made of: one new object, never the two icon
 | `aurora` | Northern Lights | Fusion I | 1 in 10 fruit is a Chameleon. It floats up under the line for 5 drops and pays by its own height, so it is red (×3 Mult) even in a low jar. |
 | `wreck` | Wrecking Ball | Fusion I | Every 7th fruit is a Wrecking Ball: 8 times the weight, and it bounces 4 times. Every merge before it stops gets ×2 Mult. |
 | `lava` | Lava Lamp | Fusion I | 1 in 10 fruit is a Lava Blob. It sinks through the pile to the floor and floats back up to the line, again and again for 6 drops. It merges with the first fruit of its size it meets. |
+| `pinata` | Piñata | Fusion I | 1 in 12 fruit is Glass, 1 in 12 is a Seedpod and 1 in 12 is a Piñata. Drop a bigger fruit on a Piñata and it bursts into Cherries: 1 for each size it is, up to 6. Merge it and it drops one Cherry, like a Seedpod. |
+| `bubble` | Bubble Bath | Fusion I | 1 in 12 fruit is Glass, 1 in 12 is a Balloon and 1 in 12 is a Bubble. A Bubble floats up for 3 drops, then pops into two Bubbles one size smaller. They pop too, 3 times at most. |
+| `dolls` | Nesting Dolls | Fusion I | 1 in 12 fruit is Glass, 1 in 12 is a Double Yolk and 1 in 12 is a Doll. When a Doll merges or shatters, there is another Doll inside, one size smaller, down to a Cherry. It pulls in a match like a Double Yolk. |
+| `disco` | Disco Ball | Fusion I | 1 in 12 fruit is Glass, 1 in 12 is a Chameleon and 1 in 12 is a Mirrorball. Drop a bigger fruit on a Mirrorball and it shatters into two Chameleons one size smaller. Every fruit it touched gets ×2 Mult on its next merge. |
+| `puffer` | Pufferfish | Fusion I | 1 in 12 fruit is a Balloon, 1 in 12 is Thorny and 1 in 12 is a Puffer. A Puffer floats up for 5 drops, then its spikes pop the 3 smallest fruit near it. Each one counts as a merge. With none near, it falls first. |
 
 ## Batch 8: bosses and curses (52)
 

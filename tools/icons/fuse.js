@@ -13,7 +13,7 @@ const GR={
 'Big fruit':'heavy fever bbrk ball sky lslide oak tiki horn soil weed mulch hothouse scrump gourd espal valen oblos lterr tbrz brom ripen',
 'Gold fruit':'gold leaf alch gberry pdirt gplate gstd hall grain prosp ghour gapple midas',
 'Boom and destroying':'boom compost ash shortf shrap demo zbomb bbomb cblast cbin bonfire gtree term wfall cbomb harvest',
-'Fruit variants':'spec popper kintsugi compote mimic briar pea tyolk hvig seance chim splice haunt bvine ggraft monst lateh cplum bhedge podt mutag tstem wisp dfield sglass ftrap krose holly sunf squash cwill sbirch smash flyer dbub cactus helium',
+'Fruit variants':'spec popper kintsugi compote mimic briar pea tyolk hvig seance chim splice haunt bvine ggraft monst lateh cplum bhedge podt mutag tstem wisp dfield sglass ftrap krose holly sunf squash cwill sbirch smash flyer dbub cactus helium stories spurt second2 loose colours',
 'Wildcards':'joker wcard masq tarot vine',
 'Rocks, frost and mould':'garg geode ppol bcheese isculpt hstone rgard mring fpock seasons petrify shatter',
 'Combos and many merges':'chain hot metro fin dom droll echo htrick cresc moment knock glade hotbed shake whirl rumble blend stopw',
