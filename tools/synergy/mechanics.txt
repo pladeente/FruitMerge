@@ -185,14 +185,16 @@
 * anchor: The fruit it wants stays where you left it.
 - twins: Its second merge drops one Evil Cherry more.
 ## t.coil | Coiled fruit | Fruit you can get | cwill | coil
-~ Springs up to the line on your next drop, then falls again.
-. It goes up through the pile and merges with its size on the way.
+~ Springs up to the line on each of your next 3 drops.
+. It never springs with a fruit sitting on top of it. It waits and keeps that spring.
+. It passes other sizes on the way up and merges with its own.
+. Drop its match straight onto it and they meet in the air, above the gold line.
 . It never counts as over the line in the air. A Chameleon reads it as the top of the pile while it is up.
-. It springs once, or on every drop with Pogo Stick.
+. It has 3 springs, a copper turn for each one left. With Pogo Stick it has no limit.
 + cwill pogo jackbox mutag
 * pogo: Each spring adds ×0.25 Mult to its merge, up to ×3.
 * jackbox: A Chameleon in the air, always red.
-* tidy: It gets a fruit out from under the pile to its match.
+* balc bfest: Its match dropped on it as it springs merges above the gold line.
 ## t.bridge | Bridges | Fruit you can get | sbirch | bridge
 ~ Two matching fruit that both touch it merge through it, 3 times.
 . It is solid silver, a little duller after each. Then it is a plain fruit.

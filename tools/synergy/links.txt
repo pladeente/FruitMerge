@@ -1722,8 +1722,8 @@ punnet hour: Free drops win back some of the 6 he takes.
 jar.clock x punnet: Drops are not counted there, so none can be free.
 # Batch 2 of the ideas (v1.272)
 cwill spec: One more variant for the board.
-cwill tidy: Gets a fruit stuck under the pile to its match.
-lead cwill: A Heavy Coiled fruit springs just as high, and shoves more out of its way.
+cwill balc: Drop its match straight onto it: they meet in the air, above the gold line.
+lead cwill: A Heavy Coiled fruit springs just as high.
 pogo bag: More drops are more springs, up to ×3 after eight.
 pogo x tidy: It pays more the longer you leave it unmerged.
 sbirch spec: One more variant for the board.

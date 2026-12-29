@@ -1269,6 +1269,7 @@ The Reaper and Spawn made harder (the user: both beat the bot less than an avera
 `check.js` on piles that are already there (`KITS=high,odd`, 6 seeds each, tall then mixed): Willow ×1.02 and ×1.05, Birch ×1.00 and ×1.05, Pogo ×1.03 and ×1.05, Jack ×1.35 and ×2.14, Northern Lights ×1.25 and ×1.77, Wrecking Ball ×1.04 and ×1.24, Lava Lamp ×1.00 and ×1.03, Power Line ×1.08 and ×0.99, Tether ×1.04 and ×1.09, Polarity ×1.00 and ×1.04. Every one fires, no errors.
 
 - **Too few seeds to tell ×0.95 from ×1.05:** only Jack, Northern Lights and Wrecking Ball stand clear of the noise.
+- **v1.277, Coiled springs 3 times** (one jar, 24 seeds, old then new): Corkscrew Willow ×1.00, ×1.00. Pogo Stick ×0.99, ×1.05 (before, a bug let each fruit spring only once). Jack-in-the-Box ×1.49, ×1.46.
 - **The bot does not set these up:** it never leaves a Coiled fruit for its springs, puts two matches on a Bridge or picks what to tie. A person who does gets more from Pogo Stick, Birch, Power Line and Tether. To judge by playing before any change.
 - **Jack-in-the-Box and Northern Lights are the strong ones:** ×3 on every Chameleon merge, and what is left behind is a Chameleon again. Beside Recess (×1.52) and Maple Syrup (×1.63).
 
