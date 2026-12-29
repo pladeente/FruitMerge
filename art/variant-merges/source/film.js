@@ -1,0 +1,14 @@
+// node film.js effect out.mp4 [side]  : three acts, small, large, chain, in the real jar, 30 fps
+const {spawn}=require('child_process');const R=require('./rig');const [,,id,out,side]=process.argv,S=+(process.env.S||1.314),W=411,H=700,VW=side?844:411,VH=side?411:700,kk=side?411/700:1,ox=side?(844-411*kk)/2:0;
+R.ready(async(E,ev)=>{E.W.console=console;ev(`window.__MG=(fx,fo,m)=>{window.__n=(window.__n||0)+1;if(!${process.env.NOFX?1:0})fx.ev('vm',{k:'${id}',x:fo.x,y:fo.y,r:fo.r,l:fo.l,f:fo.f});};window.V=VMF['${id}'].v;`);
+ const sk=ev(`(()=>{const o=Object.values(VSPS||{}).length?[...VSPS]:[];return o.join()})()`);const vk=ev('V'),key={pod:'pod',ovr:'ovr',cham:'cham',yolk:'yolk',coil:'coil'}[vk]||vk;
+ const w=Math.round(VW*S/2)*2,h=Math.round(VH*S/2)*2,ff=spawn('ffmpeg',['-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgba','-s',w+'x'+h,'-r','30','-i','-','-c:v','libx264','-preset','veryfast','-crf','12','-pix_fmt','yuv420p',out]);ff.stderr.on('data',d=>console.log(''+d));
+ const cv=E.createCanvas(w,h),x=cv.getContext('2d');E.W.__X=x;let mx=0,sum=0,nf=0;
+ // pairs: [x centre, height 0..1, size, seconds until they touch]
+ const acts=side?[[[[.42,.5,4,.3]],2.3]]:[[[[.5,.5,1,.35]],2.7],[[[.5,.52,6,.35]],2.8],[[[.28,.62,1,.3],[.7,.58,3,.75],[.32,.34,4,1.2]],3.6]];
+ for(const[ps,T]of acts){ev(`jar({ch:[],W:${W},H:${H},seed:5,wd:${side?1:0}});${side?'G.vk='+kk+';G.vox='+ox+';G.voy=0;G.ovY=0;G.wx=[-'+ox/kk+',G.W+'+ox/kk+'];G.wdX0=-600;G.wdX1=1011;':''}window.NODRAW=1;{const B=[1,3,2,0,4,1,3,2,0];G.g.load(B.map((l,i)=>[.1+.1*i,.07,l,0,0,0,0,0,0]));window.NODRAW=0;step(250);window.NODRAW=1;}`);
+  ev(`{const p=G.g.peek(),fr=G.g.__fr(),n=fr.length,L=p.L,Rw=p.Rw,bot=G.H-12,ps=${JSON.stringify(ps)};const q=G.g.snap?0:0;ps.forEach(([u,v,l,t])=>{const r=G.g.__rad(l),X=L+(Rw-L)*u,Y=p.line+(bot-p.line)*v;for(const d of[-1,1]){const o=Object.assign({},fr[0]);Object.assign(o,{x:X+d*(r+1),y:Y,vx:0,vy:0,l,sp:'${key}',a:0,seed:Math.random(),landed:1,bl:5,ov:3,bu:3,cs:0,__hold:t,__x:X,__y:Y,__r:r,__d:d});fr.push(o);}});window.__c=0;FLOAT.length=0;}`);
+  for(let i=0;i<T*30;i++){for(let k=0;k<2;k++)ev(`__c+=1/60;for(const f of G.g.__fr())if(f.__hold!=null){if(__c<f.__hold){const u=1-__c/f.__hold;f.x=f.__x+f.__d*(f.__r+1+u*9);f.y=f.__y;f.vx=f.vy=0;f.a=0;}else{f.vx=-f.__d*60;f.vy=0;f.__hold=null;}}step(1);`);
+   x.setTransform(1,0,0,1,0,0);x.fillStyle='#fff3e2';x.fillRect(0,0,w,h);x.scale(w/VW,h/VH);x.translate(ox,0);x.scale(kk,kk);const t0=process.hrtime.bigint();ev('G.g.draw(__X,0)');const ms=Number(process.hrtime.bigint()-t0)/1e6;mx=Math.max(mx,ms);sum+=ms;nf++;
+   if(!ff.stdin.write(Buffer.from(x.getImageData(0,0,w,h).data.buffer)))await new Promise(r=>ff.stdin.once('drain',r));}}
+ ff.stdin.end();ff.on('close',()=>{console.log(id,key,'merges',ev('window.__n'),'draw ms avg',(sum/nf).toFixed(2),'max',mx.toFixed(1));process.exit(0);});});
