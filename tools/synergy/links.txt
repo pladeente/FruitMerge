@@ -1720,3 +1720,44 @@ punnet snow: More drops make it easier to have 5 left.
 punnet ot: More drops to have left over, and more coins for them.
 punnet hour: Free drops win back some of the 6 he takes.
 jar.clock x punnet: Drops are not counted there, so none can be free.
+# Batch 2 of the ideas (v1.272)
+cwill spec: One more variant for the board.
+cwill tidy: Gets a fruit stuck under the pile to its match.
+lead cwill: A Heavy Coiled fruit springs just as high, and shoves more out of its way.
+pogo bag: More drops are more springs, up to ×3 after eight.
+pogo x tidy: It pays more the longer you leave it unmerged.
+sbirch spec: One more variant for the board.
+sbirch lode: Touching a Magnet, a Bridge pulls in the match of every fruit on it.
+lodestar sbirch: Make the Magnet right beside the Bridge.
+polar sbirch: Touching a Static fruit, a Bridge pushes too.
+lode polar: Gives you a Magnet to turn Static, every 5 drops.
+sharp polar: Gives you a Magnet to turn Static, every 4 drops.
+lodestar polar: Pull the match in, then turn the Magnet to clear the space round it.
+polar spec: Static is a variant too.
+jackbox bull: Drop its match straight onto it while it hangs there.
+jackbox balc: It hangs at the line, so that merge is above the gold line.
+jackbox bfest: It hangs at the line, so that merge is above the gold line for ×2.5.
+jackbox mimic: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
+aurora bull: Drop its match straight onto it while it floats.
+aurora balc: It floats up there, so that merge is above the gold line.
+aurora bfest: It floats up there, so that merge is above the gold line for ×2.5.
+aurora mimic: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
+cplum aurora: Those Chameleons float up as well, and pay by their own height.
+tether bag: The string gets shorter with every drop.
+tether dark: Tied fruit find each other in the dark.
+tether mirror: A tied pair forgives a drop on the wrong side.
+wreck low: It goes down into the bottom third, where merges are ×2.
+wreck pinball: It bounces off the walls up to 4 times.
+wreck web: It counts 8 times on her silk, so the strand snaps.
+wreck storm: It sinks in his water while the rest floats.
+wreck helix: She never takes a Heavy or bouncy fruit.
+wreck spawn: Heavy fruit are safe in the toxin.
+wreck x clock: A Heavy fruit in the jar takes half a second off every drop.
+wreck x bleak: Nothing bounces there.
+gbat lava: The bat's Ghosts are Lava Blobs too, and go round for 6 drops.
+haunt lava: Those Ghosts are Lava Blobs too, and go round for 6 drops.
+lava low: It visits the floor on every round, where merges are ×2.
+lava balc: It floats up past the gold line on every round.
+lava x seance: A Ghost goes round for 6 drops before it is solid, so the calling waits.
+battery tether: Ready twice as often.
+tether juggle: Each use hands 1 charge to every other tool.

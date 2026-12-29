@@ -13,7 +13,7 @@ const GR={
 'Big fruit':'heavy fever bbrk ball sky lslide oak tiki horn soil weed mulch hothouse scrump gourd espal valen oblos lterr tbrz brom ripen',
 'Gold fruit':'gold leaf alch gberry pdirt gplate gstd hall grain prosp ghour gapple midas',
 'Boom and destroying':'boom compost ash shortf shrap demo zbomb bbomb cblast cbin bonfire gtree term wfall cbomb harvest',
-'Fruit variants':'spec popper kintsugi compote mimic briar pea tyolk hvig seance chim splice haunt bvine ggraft monst lateh cplum bhedge podt mutag tstem wisp dfield sglass ftrap krose holly sunf squash',
+'Fruit variants':'spec popper kintsugi compote mimic briar pea tyolk hvig seance chim splice haunt bvine ggraft monst lateh cplum bhedge podt mutag tstem wisp dfield sglass ftrap krose holly sunf squash cwill sbirch smash flyer dbub cactus helium',
 'Wildcards':'joker wcard masq tarot vine',
 'Rocks, frost and mould':'garg geode ppol bcheese isculpt hstone rgard mring fpock seasons petrify shatter',
 'Combos and many merges':'chain hot metro fin dom droll echo htrick cresc moment knock glade hotbed shake whirl rumble blend stopw',
@@ -23,7 +23,7 @@ const GR={
 '"1 in" chances':'lucky snake shoe dnoth foot',
 'Coins and shop':'scratch piggy coupon wallet bank crew ribbon orch tjar lchange cint spender gobble mtree cash',
 'Seeds':'abacus gard packet sprout hmoon sbank poly root vol',
-'Drops and timing':'bull early clutch bag tnote hpass snow slow ripe fertile close passer dblos lode cellar pyo terr comp bump mono drill second fore swap twin sample lodestar rewind ddown reach tdrop',
+'Drops and timing':'bull early clutch bag tnote hpass snow slow ripe fertile close passer dblos lode cellar pyo terr comp bump mono drill second fore swap twin sample punnet lodestar polar tether rewind ddown reach tdrop',
 'One big merge':'crit dtake cmir lime nova lout smaple',
 'Plain and growing Mult':'juicer honey vintage heir flag stow graft'};
 const at={};for(const g in GR)for(const k of GR[g].split(' ')){if(at[k]||!CH[k]&&!TL[k]){console.log('GR: wrong or twice',k);process.exit(1);}at[k]=g;}

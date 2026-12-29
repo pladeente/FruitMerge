@@ -1588,6 +1588,25 @@ From the user's notebook and the 16 they passed. All need a source of their vari
 
 Changed from the passed list after the bot (`BALANCE.md` "The first four variant charms"): Smash Hit and High Flyer were +0.15, Double Bubble ×4.
 
+## Batch 2 of the 64 ideas (v1.272, 29 Dec, built)
+
+Seven ideas of the user's and three that share their code (Northern Lights, Wrecking Ball, Lava Lamp). Coiled, Bridge and Static are fruit variants like the other eight and count everywhere, old awards included (the user, 29 Dec: two players only). Scenes in `splash3.js`, looks of the fruit in `drawVar` (`draw.js`), icons in `tools/icons/draw/g5.py`. Numbers: `BALANCE.md` "Batch 2".
+
+| Item | How it works in the code | Scene |
+|---|---|---|
+| Corkscrew Willow `cwill`, Orchard | 1 in 10 `coil`. `vDrop` calls `coGo` on the next drop once it has landed: `f.cs` 1 up, 3 hanging, 2 falling (`coTk`). It passes through the pile on the way up and stops under the line. `f.ctp` is its top, read by `chMood` | The fruit is wound in copper, the spring stretches, wood curls fall |
+| Silver Birch `sbirch`, Orchard | 1 in 12 `bridge`, `f.bu` joins left (3 lights). `brTk` looks for two matching fruit that touch it and pulls them together through `ykQ`, as the Double Yolk does. `f.bm` / `f.bs`: touching a Magnet or a Static fruit | A steel plate across the fruit, silver sparks run along it |
+| Polarity `polar`, tool, 5 charge | `magnet` and `static` swap (`sp` and `sp2`). With neither in the jar the held fruit turns Static | Red and blue sparks off each one |
+| Tether `tether`, tool, 5 charge | Two taps (`ttA`, then `ttS`). `thTk` shortens the string a drop at a time, follows `f.mz.nf` (what a merge made) and pulls two of a size in | A string that sags, tightens and snaps |
+| Pogo Stick `pogo` | Coiled springs every drop, `f.pg` counts, x(1 + 0.25 a spring), 3 at most | Rim: a pogo stick hops |
+| Jack-in-the-Box `jackbox` | `f.jk`, a Chameleon from the jump on, hangs 2 seconds (`f.hg`), pays by the top of its jump: always red | Rim: a jester chameleon springs out of his box |
+| Power Line `power` | Every Bridge pulls (`brT`), Bridges that touch are one group | Rim: two poles, a transformer, somebody's sneakers on the wire |
+| Northern Lights `aurora` | Every Chameleon, whatever made it, floats for 5 drops (`f.au`) and counts as the top of the pile | Curtains of light on the fruit, lights rise from its merge |
+| Wrecking Ball `wreck` | Every 7th drop Heavy with 4 bounces (`f.wkb`), merges before it stops are `m.wk`, x2 | Rim: a crane swings its ball |
+| Lava Lamp `lava` | Every Ghost, whatever made it, is a Lava Blob: `f.lvn` drops left, `f.lvu` on its way up | Rim: a lamp that glows |
+
+A Chameleon's merge makes a Chameleon (the user, v1.181.1), so Jack and Northern Lights leave a plain one behind.
+
 ## Batch 1 of the 64 ideas (v1.271, 29 Dec, built)
 
 The eight fusions of list 1 below, and Helium and Full Punnet from the Ideas tab. Scenes in `splash2.js`, icons in `tools/icons/draw/g4.py`. Numbers: `BALANCE.md` "Batch 1".

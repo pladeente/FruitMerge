@@ -65,7 +65,8 @@
 . It finds its own size, or stops on the floor.
 . While it sinks it cannot be wrapped, grabbed or marked by a boss.
 . A Wraithglass is a Ghost that turns to Glass when it goes solid.
-+ haunt wisp gbat belfry hglass sporch mutag
++ haunt wisp gbat belfry lava hglass sporch mutag
+. With Lava Lamp every Ghost is a Lava Blob: down to the floor, up to the line and round again for 6 drops.
 + bat.Colony: 2 Ghosts every visit.
 + bat.Full_Moon: Every 4th visit, every fruit is a Ghost until the next one.
 + bat.Afterlife: A Ghost merge makes another Ghost.
@@ -136,7 +137,7 @@
 . ×1.5 when green, ×2 yellow (pile above half the jar), ×3 red (above three quarters).
 . The fruit it makes is a Chameleon too, so one can pay again and again.
 . The disguise changes the points only. Charms still see the real size.
-+ cplum krose lthick sporch mutag
++ cplum krose jackbox aurora lthick sporch mutag
 * mimic: It copies the biggest fruit it touches and merges with it.
 * wire: Both want a tall pile.
 * melon: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon, 66 points before Mult.
@@ -178,6 +179,30 @@
 * helix: Double-edged: she drinks twice as much from one.
 * anchor: The fruit it wants stays where you left it.
 - twins: Its second merge drops one Evil Cherry more.
+## t.coil | Coiled fruit | Fruit you can get | cwill | coil
+~ Springs up to the line on your next drop, then falls again.
+. It goes up through the pile and merges with its size on the way.
+. It never counts as over the line in the air. A Chameleon reads it as the top of the pile while it is up.
+. It springs once, or on every drop with Pogo Stick.
++ cwill pogo jackbox mutag
+* pogo: Each spring adds ×0.25 Mult to its merge, up to ×3.
+* jackbox: A Chameleon in the air, always red.
+* tidy: It gets a fruit out from under the pile to its match.
+## t.bridge | Bridges | Fruit you can get | sbirch | bridge
+~ Two matching fruit that both touch it merge through it, 3 times.
+. The three lights on it show how many are left. Then it is a plain fruit.
+. Touching a Magnet, it pulls in the match of any fruit touching it. Touching a Static fruit, it is Static too.
+. A Bridge still merges with its own size, like any fruit.
++ sbirch power mutag
+* power: Every Bridge is a Magnet, and Bridges that touch work as one.
+* lodestar: Make a Magnet beside one and it pulls.
+* polar: Beside a Static fruit it pushes too.
+## t.static | Static fruit | Fruit you can get | polar | static
+~ Pushes away every fruit that is not its size.
+. Its own size is never pushed, so its match has a clear way in.
+. Polarity turns every Magnet Static and every Static fruit into a Magnet.
++ polar
+* lode: Its Magnets are what Polarity turns.
 ## t.sticky | Sticky fruit | Fruit you can get | mtap | sticky
 ~ Stays exactly where it lands, but still merges.
 . It does not move when the jar is shaken, swirled or tilted.
@@ -206,7 +231,7 @@
 - vise: It glues a wall it touches, which stays shut the next time they open.
 ## t.mag | Magnets | Fruit you can get | lode | magnet
 ~ Pulls in fruit of its own size.
-+ lode lodestar sharp
++ lode lodestar sharp polar
 + hotbed: Your Next fruit is a Magnet when a combo reaches 3.
 * chain: Several of a size arrive together.
 * htrick: It brings the third fruit close.
@@ -290,7 +315,7 @@
 ~ Heavy fruit sink and push others aside. Bouncy ones spring 4 times.
 . Heavy is 8 times the weight. It lasts until the fruit merges or the jar ends.
 . Helix, the toxin and the toads leave both kinds alone.
-+ lead sink rubber
++ lead sink rubber wreck
 + owat: Every 3rd fruit is Heavy.
 + ct.cowat: Overwatered for one jar, for 5 coins.
 + play: Cherries and Strawberries bounce.
@@ -871,8 +896,9 @@
 + ct.crrot ct.cwlog ct.cudry ct.cowat ct.ccrot ct.cminr ct.ccross ct.ctoll ct.cbook ct.cprun
 * sign: 2 more coins for each one you clear.
 ## t.vary | Fruit variants | Fruit you can get | mutag
-~ Eight special fruit your Orchard can make, and the charms that change them.
-. Ghost, Balloon, Glass, Overripe, Chameleon, Thorny, Seedpod and Double Yolk.
+~ Special fruit your Orchard and one tool can make, and the charms that change them.
+. Ghost, Balloon, Glass, Overripe, Chameleon, Thorny, Seedpod, Double Yolk, Coiled, Bridge and Static.
+. Static only comes from the Polarity tool.
 . Two sources of the same variant add up. No variant can be more than 30% of your drops, unless you hold Hybrid Vigour.
 . Horseshoe makes them twice as likely, because each is a "1 in" chance.
 . They still drop under The Swarm and The Gambler, who only pick the size.

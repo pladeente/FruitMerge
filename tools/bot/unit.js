@@ -33,6 +33,8 @@ t('belfry','kp',()=>{const a=N(['wisp','gbat']);a.ch[0].x=9;RG.fuse(a,'belfry');
 t('china','grow',()=>{const a=N(['sglass','demo']);RG.fuse(a,'china');const o=RG.ro(a);o.grow('china',.2);o.grow('china',.2);T('china','a charm, +.2 a Glass',[a.or.length,a.ch[0].id,+(S(a)-S(N())).toFixed(2)],[0,'china',.4]);});
 t('orfu','fuse',()=>{for(const id of['ppear','syrup']){const a=N(CH[id].fu);RG.fuse(a,id);T(id,'an Orchard item',[a.ch.length,a.or.map(o=>o.id)],[0,[id]]);}});
 t('bfest','line',()=>T('bfest','x2.5 above the line only',[S(N(['bfest']),{hi:true})/S(N()),S(N(['bfest']))/S(N())],[2.5,1]));
+t('wreck2','score',()=>{for(const id of['cwill','sbirch'])T(id,'an Orchard item, not a charm',[CH[id].o,CH[id].r],[1,1]);for(const id of['polar','tether'])T(id,'a tool with 5 charge',TL[id]&&RG.need(N(),id),5);});
+t('b2fu','fuse',()=>{for(const id of['pogo','jackbox','power','aurora','wreck','lava']){const a=N(CH[id].fu);RG.fuse(a,id);T(id,'one Orchard item from its two halves',[a.ch.length,a.or.map(o=>o.id)],[0,[id]]);}});
 t('trigger','rapid',()=>T('trigger','+.4 a rapid fire',+(S(N(['trigger']),{rf:2})-S(N())).toFixed(2),.8));
 t('dayoff','skip',()=>{const a=N(['tnote','hpass']);a.ch[0].v=.24;RG.fuse(a,'dayoff');a.jar=0;const d0=RG.jarCfg(a).drops,b=N();b.jar=1;const w=RG.jarCfg(b).drops;RG.skip(a);const d1=RG.jarCfg(a).drops,bt=RG.skipTake(a,'both');RG.offer(a);RG.advance(a,0);T('dayoff','grows .2, both tickets, 3 drops for one jar',[a.ch[0].v,bt,d1-w,'xd'in a.ch[0]],[.44,true,3,false]);});
 t('ghand','mult',()=>{const a=N([],{tl:[{id:'ghand',c:0}]}),w=N(['wallet']);T('ghand','keeps Fat Wallet',S(a),S(w));});

@@ -234,6 +234,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - How to play it: Drop as many different variants as you can.
 - Add: Chimera, The Splice, Will-o'-Wisp, Dandelion Field, Kaleidoscope Rose.
 - Watch out: Hybrid Vigour is for one variant, not many.
+- Fuses into: Northern Lights (Kaleidoscope Rose + Dandelion Field), Lava Lamp (Will-o'-Wisp + Dandelion Field).
 - Bot (Mutagen, Specimen Board, Chimera): ×2.01, link 1.95, 25 drops (plain: 24).
 
 **Rocks to riches**: Rock Garden (Common), Geode (Uncommon), Hallmark (Uncommon).
@@ -687,6 +688,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Toolsmith: 3 charge instead of 5.
 - The Storm: A Heavy fruit sinks while the rest float.
 - Against The Clock: A Heavy fruit in the jar takes half a second off every drop.
+- Corkscrew Willow: A Heavy Coiled fruit springs just as high, and shoves more out of its way.
 - Heavy and bouncy fruit (makes it)
 - The bottom of the jar (makes it)
 
@@ -700,6 +702,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Low Tide: Pulls twins together on the floor.
 - Bullseye: Pulls the twin in, so the two are more likely to meet first.
 - The Clock: Make a Magnet when you need it: its merge stops his timer for 2 drops.
+- Silver Birch: Make the Magnet right beside the Bridge.
+- Polarity: Pull the match in, then turn the Magnet to clear the space round it.
+- Bridges (uses it): Make a Magnet beside one and it pulls.
 - Magnets (makes it)
 - Picking your moment (makes it)
 
@@ -808,6 +813,18 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Destroyed fruit (makes it)
 - Pile height (makes it)
 - Stone and anchored fruit (makes it)
+
+**Polarity** (no rarity, 5 coins, 5 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Every Magnet in the jar turns Static, and every Static fruit turns into a Magnet. Static pushes away every fruit that is not its size. With neither in the jar, the fruit you are holding becomes Static.
+- Silver Birch: Touching a Static fruit, a Bridge pushes too.
+- Lodestone: Gives you a Magnet to turn Static, every 5 drops.
+- Sharpshooter: Gives you a Magnet to turn Static, every 4 drops.
+- Lodestar: Pull the match in, then turn the Magnet to clear the space round it.
+- Specimen Board: Static is a variant too.
+- Bridges (uses it): Beside a Static fruit it pushes too.
+- Static fruit (makes it)
+- Magnets (makes it)
+- Picking your moment (makes it)
+- Fruit variants (makes it)
 
 **Rewind** (no rarity, 4 coins, 5 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Take back your last drop, if that fruit has not merged. Opened by No Hands.
 - Peregrine Falcon: Missed the twin? Take the drop back and try again.
@@ -994,6 +1011,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Using tools (makes it)
 - Tools held ready (makes it)
 
+**Tether** (no rarity, 5 coins, 5 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap two fruit. A string ties them together and gets shorter with every drop. When one merges, the string moves to the new fruit. Two of the same size are pulled in until they merge.
+- Big Basket: The string gets shorter with every drop.
+- The Blackout: Tied fruit find each other in the dark.
+- The Mirror: A tied pair forgives a drop on the wrong side.
+- Battery: Ready twice as often.
+- Juggler: Each use hands 1 charge to every other tool.
+- Picking your moment (makes it)
+
 **Tilt** (no rarity, 6 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): For your next 3 drops the jar tips towards the side your fruit is on. The pile slides that way.
 - Wallflower: Piles everything against one wall, for 20 points a merge.
 - Climbing Ivy: Merges at the wall, in a pile leaning high up one side.
@@ -1121,6 +1146,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Balcony** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Merges above the gold line near the top of the jar score +40 points.
 - Anchor: Merges with a fruit pinned above the gold line are 40 points more.
 - Against Low Tide: One pays at the bottom, the other at the top.
+- Jack-in-the-Box: It hangs at the line, so that merge is above the gold line.
+- Northern Lights: It floats up there, so that merge is above the gold line.
+- Lava Lamp: It floats up past the gold line on every round.
 - Pile height (uses it)
 
 **Ballast** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Apples (6) and bigger fall 30% faster and push other fruit harder.
@@ -1139,6 +1167,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Low Tide: One pays at the top, the other at the bottom.
 - Against The Lid: Balloons pop against his palm at once.
 - Helium: Balloons have twice as long to drift to a twin.
+- Jack-in-the-Box: It hangs at the line, so that merge is above the gold line for ×2.5.
+- Northern Lights: It floats up there, so that merge is above the gold line for ×2.5.
 - Balloons (makes it)
 - Balloons (uses it): They drift to their twin, and merges above the gold line are ×2.5.
 - Pile height (uses it)
@@ -1149,6 +1179,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Blender: Twice the charge, so a full sweep every few merges.
 - Shake: 4 merges and it is ready again.
 - The Miser: Double of half is normal speed, until phase 2.
+- Tether: Ready twice as often.
 - Treats, Charged, Coin, Candy and Brittle fruit (uses it): Charged fruit give double.
 - Using tools (makes it)
 - Tools held ready (makes it)
@@ -1207,6 +1238,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Magpie's Debt: 3 more drops, so it is easier to finish with 6 left.
 - Magpie's Debt contract: 3 more drops, so it is easier to keep the loan.
 - Ripeness 5: Gives back the 2 drops and one more.
+- Pogo Stick: More drops are more springs, up to ×3 after eight.
+- Tether: The string gets shorter with every drop.
 - Lots of merges (makes it)
 - Leaving fruit alone (makes it)
 - Drops (makes it)
@@ -1366,6 +1399,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Cuckoo contract: An egg cannot merge until it has landed and hatched.
 - Hermit Crab contract: Its fruit only merges with a falling match, and that is ×2.
 - Moon Jar: Slow falls are easier to aim.
+- Jack-in-the-Box: Drop its match straight onto it while it hangs there.
+- Northern Lights: Drop its match straight onto it while it floats.
 - Freezing (works against it): A fruit that freezes as it lands cannot merge on impact.
 - Picking your moment (uses it)
 - Slingshot throws (uses it)
@@ -1530,9 +1565,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Blight: The rocks fill your 6 places.
 - Ants: They keep the jar emptier for you.
 - Locusts: They clear 3 small fruit out of the jar.
+- Corkscrew Willow: Gets a fruit stuck under the pile to its match.
+- Against Pogo Stick: It pays more the longer you leave it unmerged.
 - Rocks (works against it): Each rock takes one of your 6 places.
 - Chameleons (works against it): A low pile keeps it green.
 - Seedpods (works against it): Every merge leaves one more fruit behind.
+- Coiled fruit (uses it): It gets a fruit out from under the pile to its match.
 - Pile height (works against it)
 - A tidy jar (uses it)
 - The bottom of the jar (makes it)
@@ -2028,6 +2066,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Will-o'-Wisp: More Ghosts, each ×1.75.
 - The Blackout: Comes a drop sooner here, and Ghosts find their twin without you.
 - The Weaver: Its Ghosts sink through her silk.
+- Lava Lamp: The bat's Ghosts are Lava Blobs too, and go round for 6 drops.
 - Ghosts (makes it)
 - Ghosts (uses it): Ghost merges get ×1.75.
 - Glowing fruit (uses it): Glow merges get ×1.75, the same as Ghosts.
@@ -2427,6 +2466,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Cash Out: You use it whenever it is ready, and the others charge.
 - Moon Boots: Switching it on gives the others 1 charge, once a drop.
 - Tool Kit: Each tool charges two others.
+- Tether: Each use hands 1 charge to every other tool.
 - Using tools (makes it)
 - Using tools (uses it)
 
@@ -2545,6 +2585,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Overwatered contract: Merges in the water at the bottom score half.
 - Belfry: Its Ghosts sink to the bottom third, where merges are ×2.
 - Against Balloon Festival: One pays at the top, the other at the bottom.
+- Wrecking Ball: It goes down into the bottom third, where merges are ×2.
+- Lava Lamp: It visits the floor on every round, where merges are ×2.
 - Ghosts (uses it): They sink to the bottom third, where merges are ×2.
 - Heavy and bouncy fruit (uses it): It sinks into the bottom third.
 - A tidy jar (uses it)
@@ -2636,6 +2678,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Mimic** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): When a Chameleon lands, it copies the biggest fruit it touches, whatever the size, and merges with it. Only turns up with Chameleon Plum or Kaleidoscope Rose or Mutagen. Opened by Shapeshifter.
 - Kaleidoscope Rose: It copies the biggest fruit it touches and merges with it.
 - Chameleon Plum: It copies the biggest fruit it touches and merges with it.
+- Jack-in-the-Box: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
+- Northern Lights: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
 - Chameleons (uses it): It copies the biggest fruit it touches and merges with it.
 - Fruit variants (uses it)
 
@@ -2883,6 +2927,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Pinball** (Rare, 9 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): A thrown fruit gets ×1.25 Mult for every wall bounce, up to 4. It must merge before it comes to rest. Only turns up with Slingshot.
 - Slingshot: ×1.25 for every bounce before the merge.
+- Wrecking Ball: It bounces off the walls up to 4 times.
 - Heavy and bouncy fruit (uses it): Bouncy fruit collect wall bounces.
 - Slingshot throws (uses it)
 
@@ -3089,6 +3134,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Sharpshooter** (Fusion I, 12 coins. Made by fusing Bullseye and Lodestone): Every 4th drop is a Magnet. A dropped fruit that merges before it touches anything else gets ×4 Mult. Opened by Dead Eye.
 - The Clock: A Magnet's merge stops his timer for 2 drops.
+- Polarity: Gives you a Magnet to turn Static, every 4 drops.
 - Magnets (makes it)
 - Picking your moment (makes it)
 - Picking your moment (uses it)
@@ -3221,6 +3267,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Mutagen: Any of the 8 variants can turn up.
 - Greenhouse Jar: Room for several variant items.
 - Terrarium Jar: More kinds of variant a jar.
+- Corkscrew Willow: One more variant for the board.
+- Silver Birch: One more variant for the board.
+- Polarity: Static is a variant too.
 - Double variants (uses it): More kinds of variant in one jar.
 - Fruit variants (uses it)
 
@@ -3329,6 +3378,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Ghost Bat: More Ghosts to send up two sizes.
 - Will-o'-Wisp: More Ghosts to send up two sizes.
 - Belfry: Ghosts from the tower, from the bat and from every Ghost merge, all sent up two sizes.
+- Against Lava Lamp: A Ghost goes round for 6 drops before it is solid, so the calling waits.
 - Ghosts (uses it): Every Ghost comes back up and merges two sizes up.
 - The bottom of the jar (makes it)
 - Fruit variants (uses it)
@@ -3662,6 +3712,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Anansi: A Chameleon merge one size too small still counts.
 - Against The Blackout: A Chameleon can't be seen, even with the lights on.
 - Against The Thief: He takes one more charm until a Chameleon that landed merges.
+- Northern Lights: Those Chameleons float up as well, and pay by their own height.
 - Balloons (works against it): Waiting Balloons do not count towards a Chameleon's colour.
 - Chameleons (makes it)
 - Bonuses The Auditor cannot touch (makes it)
@@ -3692,6 +3743,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bullseye: Every 4th fruit matches the highest one, and that one is open from above.
 - Peregrine Falcon: Every 4th fruit has an easy target for a dive.
 - Picking your moment (makes it)
+
+**Corkscrew Willow** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): 1 in 10 fruit is Coiled. On your next drop it springs up to the line, then falls again. It goes up through the pile and merges with its size on the way. It never counts as over the line in the air.
+- Specimen Board: One more variant for the board.
+- Clean Plate: Gets a fruit stuck under the pile to its match.
+- Lead Weight: A Heavy Coiled fruit springs just as high, and shoves more out of its way.
+- Coiled fruit (makes it)
+- Fruit variants (makes it)
 
 **Crop Rotation** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): Drops take turns by family: a Cherry (1), then a Strawberry (2) or Grape (3), then a Lemon (4).
 - Medley: Drops go through 3 families in turn.
@@ -3887,6 +3945,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Reaper: He never marks a Ghost.
 - The Taxman: A Ghost merge starts his count again.
 - Belfry: More Ghosts, each ×1.75, and each merge makes one more.
+- Lava Lamp: Those Ghosts are Lava Blobs too, and go round for 6 drops.
 - Ghosts (makes it)
 - The bottom of the jar (makes it)
 - Fruit variants (makes it)
@@ -3924,6 +3983,16 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Small fruit (works against it)
 - Big fruit (makes it)
 
+**Jack-in-the-Box** (Fusion I, 12 coins. Made by fusing Corkscrew Willow and Kaleidoscope Rose): 1 in 8 fruit is Coiled. When it springs up it turns into a Chameleon and hangs at the line for 2 seconds. It pays by the top of its jump, so it is always red (×3 Mult).
+- Bullseye: Drop its match straight onto it while it hangs there.
+- Balcony: It hangs at the line, so that merge is above the gold line.
+- Balloon Festival: It hangs at the line, so that merge is above the gold line for ×2.5.
+- Mimic: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
+- Chameleons (makes it)
+- Coiled fruit (makes it)
+- Coiled fruit (uses it): A Chameleon in the air, always red.
+- Fruit variants (makes it)
+
 **Kaleidoscope Rose** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): 1 in 14 fruit is a Chameleon. Its merge scores as if it made the biggest fruit in the jar, and more when the pile is high. The new fruit is a Chameleon too.
 - High Wire: A high pile turns Chameleons red and gives ×3 Mult.
 - Mimic: It copies the biggest fruit it touches and merges with it.
@@ -3944,6 +4013,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Reaper: He marks an Overripe fruit that has grown by itself.
 - Overripe (makes it)
 - Leaving fruit alone (makes it)
+- Fruit variants (makes it)
+
+**Lava Lamp** (Fusion I, 12 coins. Made by fusing Will-o'-Wisp and Dandelion Field): 1 in 10 fruit is a Lava Blob. It sinks through the pile to the floor and floats back up to the line, again and again for 6 drops. It merges with the first fruit of its size it meets.
+- Ghost Bat: The bat's Ghosts are Lava Blobs too, and go round for 6 drops.
+- Haunted Orchard: Those Ghosts are Lava Blobs too, and go round for 6 drops.
+- Low Tide: It visits the floor on every round, where merges are ×2.
+- Balcony: It floats up past the gold line on every round.
+- Against Séance: A Ghost goes round for 6 drops before it is solid, so the calling waits.
+- Ghosts (makes it)
 - Fruit variants (makes it)
 
 **Lemon Terrace** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): Lemons (4) drop twice as often.
@@ -3967,6 +4045,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Slick: Every fruit is Slippery, so no Magnet drops.
 - Helix: A Magnet pulls a fruit of its size out of her roots.
 - The Clock: A Magnet's merge stops his timer for 2 drops.
+- Silver Birch: Touching a Magnet, a Bridge pulls in the match of every fruit on it.
+- Polarity: Gives you a Magnet to turn Static, every 5 drops.
+- Static fruit (uses it): Its Magnets are what Polarity turns.
 - Magnets (makes it)
 - Picking your moment (makes it)
 
@@ -4062,6 +4143,17 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Thorny fruit (makes it)
 - Seedpods (makes it)
 - Double Yolks (makes it)
+- Coiled fruit (makes it)
+- Bridges (makes it)
+- Fruit variants (makes it)
+
+**Northern Lights** (Fusion I, 12 coins. Made by fusing Kaleidoscope Rose and Dandelion Field): 1 in 10 fruit is a Chameleon. It floats up under the line for 5 drops and pays by its own height, so it is red (×3 Mult) even in a low jar.
+- Bullseye: Drop its match straight onto it while it floats.
+- Balcony: It floats up there, so that merge is above the gold line.
+- Balloon Festival: It floats up there, so that merge is above the gold line for ×2.5.
+- Mimic: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
+- Chameleon Plum: Those Chameleons float up as well, and pay by their own height.
+- Chameleons (makes it)
 - Fruit variants (makes it)
 
 **Old Henhouse** (Fusion I, 12 coins. Made by fusing Late Harvest and Twin Stem): 1 in 8 fruit is Overripe and 1 in 12 is a Double Yolk. 1 in 12 is a Rotten Egg. It grows by itself like an Overripe fruit, then turns into a Double Yolk. After a Double Yolk merge, the new fruit keeps pulling in fruit of its size and merging until none are left. Opened by Bad Eggs.
@@ -4089,6 +4181,19 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bullseye: Two fruit to choose from, so one of them has a clear path more often.
 - Sweet Spot: Keep the better one for the 5th merge.
 - Picking your moment (makes it)
+
+**Pogo Stick** (Fusion I, 12 coins. Made by fusing Corkscrew Willow and Rubber Tree): 1 in 8 fruit is Coiled. It springs up to the line on every drop until it merges. Each spring adds ×0.25 Mult to its merge, up to ×3.
+- Big Basket: More drops are more springs, up to ×3 after eight.
+- Against Clean Plate: It pays more the longer you leave it unmerged.
+- Coiled fruit (makes it)
+- Coiled fruit (uses it): Each spring adds ×0.25 Mult to its merge, up to ×3.
+- Fruit variants (makes it)
+
+**Power Line** (Fusion I, 12 coins. Made by fusing Silver Birch and Lodestone): 1 in 10 fruit is a Bridge, and every Bridge is a Magnet: it pulls in the match of any fruit touching it. Bridges that touch work as one.
+- Bridges (makes it)
+- Bridges (uses it): Every Bridge is a Magnet, and Bridges that touch work as one.
+- Picking your moment (makes it)
+- Fruit variants (makes it)
 
 **Prickly Pear** (Fusion I, 12 coins. Made by fusing Holly Bush and Windfall): 1 in 10 fruit is Thorny (it pops the smallest fruit it first lands on). The popped fruit comes back after Next, one size bigger, up to an Orange (5). 3 can wait at most.
 - Cactus Garden: Every fruit a Thorny pops is +0.1 Mult for the run, and it still comes back.
@@ -4251,6 +4356,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Twins: A Double Yolk merges twice and drops an Evil Cherry each time.
 - Double Yolks (makes it)
 - Combos (makes it)
+- Fruit variants (makes it)
+
+**Silver Birch** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): 1 in 12 fruit is a Bridge. Two matching fruit that both touch it merge, 3 times. Then it is a plain fruit. While it touches a Magnet, it pulls in the match of any fruit touching it. While it touches a Static fruit, it is Static too.
+- Specimen Board: One more variant for the board.
+- Lodestone: Touching a Magnet, a Bridge pulls in the match of every fruit on it.
+- Lodestar: Make the Magnet right beside the Bridge.
+- Polarity: Touching a Static fruit, a Bridge pushes too.
+- Bridges (makes it)
+- Picking your moment (makes it)
 - Fruit variants (makes it)
 
 **Sinkhole** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Every 8th fruit you drop is Heavy, like Lead Weight: 8 times the mass, it sinks and pushes other fruit aside.
@@ -4418,6 +4532,17 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Glutton: The fruit he eats come back as drops.
 - Destroyed fruit (uses it)
 - Pet meals (uses it)
+
+**Wrecking Ball** (Fusion I, 12 coins. Made by fusing Sinkhole and Rubber Tree): Every 7th fruit is a Wrecking Ball: 8 times the weight, and it bounces 4 times. Every merge before it stops gets ×2 Mult.
+- Low Tide: It goes down into the bottom third, where merges are ×2.
+- Pinball: It bounces off the walls up to 4 times.
+- The Weaver: It counts 8 times on her silk, so the strand snaps.
+- The Storm: It sinks in his water while the rest floats.
+- Helix: She never takes a Heavy or bouncy fruit.
+- Spawn: Heavy fruit are safe in the toxin.
+- Against The Clock: A Heavy fruit in the jar takes half a second off every drop.
+- Against Bleak Night: Nothing bounces there.
+- Heavy and bouncy fruit (makes it)
 
 ### Upgrades
 
@@ -4876,6 +5001,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Rubber Tree: Nothing bounces or rolls here.
 - Against Harvest Moon: A seed only counts as level 3 if your lowest one is.
 - Against Sprout: It doubles the seed bonus, which is down to your lowest level.
+- Against Wrecking Ball: Nothing bounces there.
 - Torch: Used in this boss's jar, it stuns the boss for 5 drops.
 - Gold fruit (uses it): Gold fruit keep their faces.
 - Heavy and bouncy fruit (works against it): Nothing rolls or bounces there.
@@ -4953,6 +5079,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Safety Net: It does not stop her bar.
 - Against Phoenix: It does not stop her bar.
 - Worms: A mouldy fruit makes her lose 2%.
+- Wrecking Ball: She never takes a Heavy or bouncy fruit.
 - Secateurs: Used in this boss's jar, it stuns the boss for 5 drops.
 - Gold fruit (works against it): She gains 2% extra from each gold fruit she grabs.
 - Balloons (uses it): She never grabs a floating Balloon.
@@ -5063,6 +5190,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Frost: His toxin does nothing to a frozen fruit.
 - Against Firefly Glade: A glowing fruit in the jar makes one more toad strike each drop.
 - Against Sugar Maple: The toxin takes 2 sizes at once from a Candied fruit.
+- Wrecking Ball: Heavy fruit are safe in the toxin.
 - Ghosts (works against it): Once solid, they are down in his toxin.
 - Balloons (uses it): The toxin and toads leave a floating Balloon alone.
 - Heavy and bouncy fruit (uses it): The toxin does not touch them.
@@ -5136,6 +5264,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Shears: You have to tap a fruit you cannot see.
 - Against Spark Bush: A Charged merge blows his bulb, so his next light does not come.
 - Against Chameleon Plum: A Chameleon can't be seen, even with the lights on.
+- Tether: Tied fruit find each other in the dark.
 - Torch: Used in this boss's jar, it stuns the boss for 5 drops.
 - Rocks (works against it): You cannot see where the rocks are.
 - Ghosts (uses it): A Ghost finds its twin without you seeing it. The Ghost Bat comes a drop sooner here too.
@@ -5169,6 +5298,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Sinkhole: A Heavy fruit in the jar takes half a second off every drop.
 - Against Lead Weight: A Heavy fruit in the jar takes half a second off every drop.
 - Trigger Finger: He wants you fast, and so does this.
+- Against Wrecking Ball: A Heavy fruit in the jar takes half a second off every drop.
 - Earplugs: Used in this boss's jar, it stuns the boss for 5 drops.
 - Magnets (uses it): Its merge stops his works: no timer for 2 drops.
 - Treats, Charged, Coin, Candy and Brittle fruit (works against it): A Charged merge winds him up: your next 2 fruit get 1 second less.
@@ -5467,6 +5597,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Slingshot: Your throws are flipped too.
 - Against Bullseye: Landing on the exact fruit is harder with a flipped aim.
 - Against Forecast: In phase 2 Next and Forecast are hidden.
+- Tether: A tied pair forgives a drop on the wrong side.
 - Magnets (uses it): It forgives a flipped aim.
 - Picking your moment (works against it): Your aim is flipped, then Next is hidden.
 - Slingshot throws (works against it): Your aim is flipped left to right.
@@ -5767,6 +5898,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Spark Bush: A Charged merge calls his lightning down on the fruit next to it.
 - Against Sugar Maple: Candied fruit melt in the water.
 - Sunflower Row: A Seedpod merge soaks up a third of the water.
+- Wrecking Ball: It sinks in his water while the rest floats.
 - Bath Plug: Used in this boss's jar, it stuns the boss for 5 drops.
 - Seedpods (uses it): Its merge soaks up a third of the water.
 - Treats, Charged, Coin, Candy and Brittle fruit (works against it): A Charged merge calls a bolt onto the fruit touching it, and Candied fruit melt after 3 seconds in the water.
@@ -5982,6 +6114,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Overwatered: A Heavy fruit counts 8 times on her silk.
 - Belfry: Its Ghosts sink through her silk.
 - Prickly Pear: A Thorny fruit that lands on her silk cuts the strand.
+- Wrecking Ball: It counts 8 times on her silk, so the strand snaps.
 - Secateurs: Used in this boss's jar, it stuns the boss for 5 drops.
 - Ghosts (uses it): Ghosts pass through her silk.
 - Balloons (uses it): Her silk never wraps one, but it adds no weight to snap a strand either.
@@ -7772,11 +7905,20 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it: Cluster Bomb, Citrus Blast, Big Bang, Powder Keg, Singularity, Shrapnel, Short Fuse, Chain Blast, Zest Bomb, Bloom Bomb, Ashes, Demolition.
 - Works against it, The Portrait: She never paints one, but it can blow up your clean pairs.
 
+**Bridges** (Fruit you can get): Two matching fruit that both touch it merge through it, 3 times.
+- Rule: The three lights on it show how many are left. Then it is a plain fruit.
+- Rule: Touching a Magnet, it pulls in the match of any fruit touching it. Touching a Static fruit, it is Static too.
+- Rule: A Bridge still merges with its own size, like any fruit.
+- Makes it: Silver Birch, Power Line, Mutagen.
+- Uses it, Power Line: Every Bridge is a Magnet, and Bridges that touch work as one.
+- Uses it, Lodestar: Make a Magnet beside one and it pulls.
+- Uses it, Polarity: Beside a Static fruit it pushes too.
+
 **Chameleons** (Fruit you can get): Its merge scores as if it made the biggest fruit in the jar.
 - Rule: ×1.5 when green, ×2 yellow (pile above half the jar), ×3 red (above three quarters).
 - Rule: The fruit it makes is a Chameleon too, so one can pay again and again.
 - Rule: The disguise changes the points only. Charms still see the real size.
-- Makes it: Chameleon Plum, Kaleidoscope Rose, Lizard Thicket, Spectral Orchard, Mutagen.
+- Makes it: Chameleon Plum, Kaleidoscope Rose, Jack-in-the-Box, Northern Lights, Lizard Thicket, Spectral Orchard, Mutagen.
 - Uses it, Mimic: It copies the biggest fruit it touches and merges with it.
 - Uses it, High Wire: Both want a tall pile.
 - Uses it, The Melon Queen: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon, 66 points before Mult.
@@ -7795,6 +7937,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Lots of merges: More merges, more uses.
 - Works against it, The Hourglass: Fewer drops, fewer merges to charge them.
 - Works against it, The Reaper: Half the drops, so fewer merges to charge them.
+
+**Coiled fruit** (Fruit you can get): Springs up to the line on your next drop, then falls again.
+- Rule: It goes up through the pile and merges with its size on the way.
+- Rule: It never counts as over the line in the air. A Chameleon reads it as the top of the pile while it is up.
+- Rule: It springs once, or on every drop with Pogo Stick.
+- Makes it: Corkscrew Willow, Pogo Stick, Jack-in-the-Box, Mutagen.
+- Uses it, Pogo Stick: Each spring adds ×0.25 Mult to its merge, up to ×3.
+- Uses it, Jack-in-the-Box: A Chameleon in the air, always red.
+- Uses it, Clean Plate: It gets a fruit out from under the pile to its match.
 
 **Coins you keep** (Money and the shop): What a jar pays, and charms that grow with your coins.
 - Rule: A jar pays 5, 6 and 8 coins. A mini boss pays 2 more.
@@ -7974,14 +8125,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, Bullseye: A fruit that freezes as it lands cannot merge on impact.
 - Works against it, Chain Reaction: 3 seconds is longer than a combo lasts.
 
-**Fruit variants** (Fruit you can get): Eight special fruit your Orchard can make, and the charms that change them.
-- Rule: Ghost, Balloon, Glass, Overripe, Chameleon, Thorny, Seedpod and Double Yolk.
+**Fruit variants** (Fruit you can get): Special fruit your Orchard and one tool can make, and the charms that change them.
+- Rule: Ghost, Balloon, Glass, Overripe, Chameleon, Thorny, Seedpod, Double Yolk, Coiled, Bridge and Static.
+- Rule: Static only comes from the Polarity tool.
 - Rule: Two sources of the same variant add up. No variant can be more than 30% of your drops, unless you hold Hybrid Vigour.
 - Rule: Horseshoe makes them twice as likely, because each is a "1 in" chance.
 - Rule: They still drop under The Swarm and The Gambler, who only pick the size.
 - Rule: None of them drop under The Slick, who makes every fruit Slippery.
 - Makes it, Terrarium Jar: Every variant item is twice as likely, up to 95% of your drops.
-- Makes it: Haunted Glasshouse, Puffball Vine, Old Henhouse, Lizard Thicket, Spectral Orchard, Haunted Orchard, Will-o'-Wisp, Balloon Vine, Dandelion Field, Balloon Festival, China Shop, Prickly Pear, Belfry, Sugar Glass Pear, Glasshouse Graft, Monstera, Late Harvest, Fruit Fly Trap, Chameleon Plum, Kaleidoscope Rose, Bramble Hedge, Holly Bush, Seedpod Tree, Sunflower Row, Twin Stem, Siamese Squash, Mutagen.
+- Makes it: Haunted Glasshouse, Puffball Vine, Old Henhouse, Lizard Thicket, Spectral Orchard, Haunted Orchard, Will-o'-Wisp, Balloon Vine, Dandelion Field, Balloon Festival, China Shop, Prickly Pear, Belfry, Sugar Glass Pear, Glasshouse Graft, Monstera, Late Harvest, Fruit Fly Trap, Chameleon Plum, Kaleidoscope Rose, Bramble Hedge, Holly Bush, Seedpod Tree, Sunflower Row, Twin Stem, Siamese Squash, Corkscrew Willow, Silver Birch, Pogo Stick, Jack-in-the-Box, Power Line, Northern Lights, Lava Lamp, Polarity, Mutagen.
 - Uses it, The Swarm: He picks the size, but your variants still drop.
 - Uses it, The Gambler: The reels pick the size, but your variants still drop.
 - Uses it, The Grandmaster: In phase 2 he only turns plain fruit Black.
@@ -8013,10 +8165,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: It finds its own size, or stops on the floor.
 - Rule: While it sinks it cannot be wrapped, grabbed or marked by a boss.
 - Rule: A Wraithglass is a Ghost that turns to Glass when it goes solid.
+- Rule: With Lava Lamp every Ghost is a Lava Blob: down to the floor, up to the line and round again for 6 drops.
 - Makes it, Colony: 2 Ghosts every visit.
 - Makes it, Full Moon: Every 4th visit, every fruit is a Ghost until the next one.
 - Makes it, Afterlife: A Ghost merge makes another Ghost.
-- Makes it: Haunted Orchard, Will-o'-Wisp, Ghost Bat, Belfry, Haunted Glasshouse, Spectral Orchard, Mutagen.
+- Makes it: Haunted Orchard, Will-o'-Wisp, Ghost Bat, Belfry, Lava Lamp, Haunted Glasshouse, Spectral Orchard, Mutagen.
 - Uses it, Séance: Every Ghost comes back up and merges two sizes up.
 - Uses it, Ghost Bat: Ghost merges get ×1.75.
 - Uses it, Belfry: Ghost merges get ×1.75 and make another Ghost.
@@ -8103,7 +8256,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Overwatered contract: Overwatered for one jar, for 5 coins.
 - Makes it, Playground: Cherries and Strawberries bounce.
 - Makes it, Ballast: Not Heavy, but Apples and bigger fall faster and hit harder.
-- Makes it: Lead Weight, Sinkhole, Rubber Tree.
+- Makes it: Lead Weight, Sinkhole, Rubber Tree, Wrecking Ball.
 - Uses it, Low Tide: It sinks into the bottom third.
 - Uses it, The Weaver: It counts 8 times on her silk, so the strand snaps.
 - Uses it, The Storm: It sinks in his water while everything else floats.
@@ -8153,7 +8306,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Magnets** (Fruit you can get): Pulls in fruit of its own size.
 - Makes it, Hot Bed: Your Next fruit is a Magnet when a combo reaches 3.
-- Makes it: Lodestone, Lodestar, Sharpshooter.
+- Makes it: Lodestone, Lodestar, Sharpshooter, Polarity.
 - Uses it, Chain Reaction: Several of a size arrive together.
 - Uses it, Hat Trick: It brings the third fruit close.
 - Uses it, The Blackout: It finds its matches in the dark for you.
@@ -8229,7 +8382,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, High Shot: You pick the exact spot, and it lands a second later.
 - Makes it, Ringleader: Takes your Next fruit to its twin.
 - Makes it, Island Life: Your Next becomes a copy of the fruit you just made.
-- Makes it: Fortune Teller, Sharpshooter, Sleight of Hand, Time Machine, Lodestone, Lodestar, Forecast, Magnifying Glass, Swap, Root Cellar, Pick Your Own, Long Arm, Dandelion Clock, Terraces, Companion Planting, Bumper Crop, Second Helping, Rewind, Hot Bed, Close Enough, Monoculture, Seed Drill.
+- Makes it: Fortune Teller, Sharpshooter, Sleight of Hand, Time Machine, Lodestone, Lodestar, Polarity, Tether, Silver Birch, Power Line, Forecast, Magnifying Glass, Swap, Root Cellar, Pick Your Own, Long Arm, Dandelion Clock, Terraces, Companion Planting, Bumper Crop, Second Helping, Rewind, Hot Bed, Close Enough, Monoculture, Seed Drill.
 - Uses it, The Kraken: Drop height decides the size it lands as.
 - Uses it, The Maestro: Being ready early lets you wait for his beat.
 - Uses it: Sharpshooter, Bird of Prey, Change Ringing, Bullseye, Peregrine Falcon, Sweet Spot, Double Take, Bell Miner, Encore, Double Down, Slow Cook, Big Break, Lights Out.
@@ -8481,6 +8634,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Turpentine: Wipes off paint and tar.
 - Uses it, Secateurs: Cuts silk and roots.
 - Uses it, Salt: Clears slime and ice.
+
+**Static fruit** (Fruit you can get): Pushes away every fruit that is not its size.
+- Rule: Its own size is never pushed, so its match has a clear way in.
+- Rule: Polarity turns every Magnet Static and every Static fruit into a Magnet.
+- Makes it: Polarity.
+- Uses it, Lodestone: Its Magnets are what Polarity turns.
 
 **Sticky fruit** (Fruit you can get): Stays exactly where it lands, but still merges.
 - Rule: It does not move when the jar is shaken, swirled or tilted.

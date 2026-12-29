@@ -1189,6 +1189,25 @@ The Reaper and Spawn made harder (the user: both beat the bot less than an avera
 - **Tried for Spawn, 168 jars each (old 49):** toxin 2% and toads 4%: 54. Limit of 20 toads: 52. 1 toad in 3 strikes: 51. Toads 4% and 1 in 3: 49. The spit at 8% instead of 5%: the same.
 - The bot does not try to merge the fruit he wants or spits on, so a person who does should lose less than this. To judge by playing.
 
+## Batch 2 of the 64 ideas (v1.272, 29 Dec)
+`tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, against holding nothing. A fusion is beside its two halves held together.
+
+| Held | Score | | Held | Score |
+|---|---|---|---|---|
+| Corkscrew Willow | ×0.99 | | Silver Birch | ×1.00 |
+| Corkscrew Willow and Rubber Tree | ×0.96 | | **Pogo Stick** | ×0.98 |
+| Corkscrew Willow and Kaleidoscope Rose | ×1.16 | | **Jack-in-the-Box** | ×1.60 |
+| Silver Birch and Lodestone | ×1.00 | | **Power Line** | ×1.03 |
+| Kaleidoscope Rose and Dandelion Field | ×1.28 | | **Northern Lights** | ×1.60 |
+| Sinkhole and Rubber Tree | ×1.01 | | **Wrecking Ball** | ×1.10 |
+| Will-o'-Wisp and Dandelion Field | ×1.01 | | **Lava Lamp** | ×1.04 |
+
+`check.js` on piles that are already there (`KITS=high,odd`, 6 seeds each, tall then mixed): Willow ×1.02 and ×1.05, Birch ×1.00 and ×1.05, Pogo ×1.03 and ×1.05, Jack ×1.35 and ×2.14, Northern Lights ×1.25 and ×1.77, Wrecking Ball ×1.04 and ×1.24, Lava Lamp ×1.00 and ×1.03, Power Line ×1.08 and ×0.99, Tether ×1.04 and ×1.09, Polarity ×1.00 and ×1.04. Every one fires, no errors.
+
+- **Too few seeds to tell ×0.95 from ×1.05:** only Jack, Northern Lights and Wrecking Ball stand clear of the noise.
+- **The bot does not set these up:** it never leaves a Coiled fruit for its springs, puts two matches on a Bridge or picks what to tie. A person who does gets more from Pogo Stick, Birch, Power Line and Tether. To judge by playing before any change.
+- **Jack-in-the-Box and Northern Lights are the strong ones:** ×3 on every Chameleon merge, and what is left behind is a Chameleon again. Beside Recess (×1.52) and Maple Syrup (×1.63).
+
 ## Batch 1 of the 64 ideas (v1.271, 29 Dec)
 `tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, mean score against holding nothing. A fusion is beside its two halves held together. Whole runs are not measured.
 
