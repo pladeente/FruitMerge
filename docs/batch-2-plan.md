@@ -23,3 +23,4 @@ Scenes (the user's go): Polarity red and blue sparks off each flipped fruit. Sil
 `engine.js`: `VSP` (sources), `VSPS` (the set: awards, Mutagen, Chimera), `SPC` colour, `vTick`, `trigger` (on landing), `vDrop` (once a drop), `ovl` (over the line), `chMood`, the merge push (`sps`), `bPop` and `nxS` for doubles. `draw.js`: `VLOOK` and the look from line 214. `fx.js`: `VORD` (line 8689). `rogue.js`: `CH`, `TL`, awards `vd.<variant>`. `rogue-ui.js`: `ANIM`, `BBF`. A tool: `TL`, `use()` and `okTg` in `engine.js`.
 
 ## Done so far
+- 29 Dec: all ten rules are in `engine.js` (helpers above `vFx`: `coGo`, `coTk`, `brTk`, `brGo`, `thTk`, `vNew`, `flo`) and `rogue.js`, tested by hand up and sideways. Events for the scenes: `vcoil` `vtop` `vbridge` `polar` `tether` `tsnap` `lavup` `wreck`; state `vnew` (`S` = the strings, `A` = the first fruit tapped). Test sideways with a density of 2: at 1 the line is off the screen
