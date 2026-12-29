@@ -1208,6 +1208,27 @@ One jar (`jar.js`, 24 seeds, no charms), every 4th drop forced to be that fruit,
 
 The Splice, any double (v1.279) against its four (v1.278), 20 seeds, two variant items held: ×0.94 / ×1.03, ×1.17 / ×1.18, ×1.02 / ×1.02, ×1.01 / ×0.99, ×1.00 / ×1.00 (new / old). No change in strength.
 
+## The twelve hybrid fusions (v1.280, 30 Dec)
+`tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, against holding nothing. No whole runs yet.
+
+| Fusion | Score | Its two halves together |
+|---|---|---|
+| Egg Hunt | ×1.72 | ×1.31 |
+| Stunt Double | ×1.52 | ×1.30 |
+| New Leaf | ×1.48 | ×1.34 |
+| Grenadine | ×1.11 | ×1.03 |
+| Trail Mix | ×1.05 | ×1.01 |
+| Spirit Level | ×1.04 | ×1.02 |
+| One Basket | ×1.02 | ×1.01 |
+| Horse Chestnut | ×1.00 | ×1.00 |
+| Rock Candy | ×0.99 | ×1.03 |
+| On the Fence | ×0.91 | ×1.01 |
+| Opera House | ×0.90 | ×0.95 |
+| Cheese Board | ×0.88 | ×0.94 |
+
+- **The three with a Chameleon lead** (a plain Chameleon is strong alone too). Egg Hunt is above Confetti Cannon (×1.67).
+- **The Thorny ones score below an empty build alone.** Their pops count as merges now, but the bot held none of the charms that pay for a pop (Cactus Garden, Briar Patch, Ashes). With the new rule Sleepy Hollow is ×0.94 (was ×0.90), Venus Flytrap ×0.93 (was ×0.91).
+
 ## Batch 5 of the 64 ideas (v1.278, 30 Dec)
 `tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, a bot that does not aim for variants. "Grew" is what a jar adds for the rest of the run. No whole runs yet.
 
