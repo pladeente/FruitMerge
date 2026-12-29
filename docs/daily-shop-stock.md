@@ -61,3 +61,33 @@ Prices in Buds (the user, 27 Dec, second pass): picture 300, map player 700, bac
 | 51 | `fs.sweet` | Sweet Tooth | Shop |
 | 52 | `fs.tide` | Low Tide | Shop |
 | 53 | `fs.rogues` | Rogues' Gallery | Award |
+
+## Awards for the 21 kept looks (draft 29 Dec, waiting on the user's pick, nothing built)
+
+The user (29 Dec): awards may need Endless, above all for the coolest looks, and may ask for something very specific and niche. Every count starts at 0 at the update (never retroactive). Solo runs only, as for every award. Numbers marked * are guesses: measure with the bot, or by hand where the bot can not play it, before building.
+
+| No. | Look | Award | What you do | Title | Tier |
+|---|---|---|---|---|---|
+| 41 | Victory Laurel, frame | Victory Lap | Beat the depth 16 boss, the second final boss of a run | Twice Crowned | Legendary |
+| 40 | Event Horizon, frame | No Escape | At depth 9 or deeper, have one Singularity black hole merge 8* fruit at once | Spaghettified | Legendary |
+| 24 | Phoenix, player | Rise and Rise Again | Phoenix reaches ×8* Mult in one run (14 rises, one a jar at most) | Reborn | Legendary |
+| 47 | Hellfire, frame | Ninth Circle | Beat the depth 9 boss holding 2 Cursed charms | Damned | Legendary |
+| 8 | Volcano, background | Krakatoa | Volcano reaches +25* Mult in one run (250 fruit destroyed) | Volcanologist | Legendary |
+| 53 | Rogues' Gallery, fruit skin | Rogues' Gallery | Beat every boss, finals included, counted from this update | Most Wanted | Legendary |
+| 35 | Trick Shot, picture | Off Both Walls | Throw a fruit that bounces off both walls, then merges before it touches anything else | Trickster | Epic |
+| 34 | Knockout, picture | One-Hit Wonder | At depth 5 or deeper, score a boss's whole target with a single merge | Heavy Hitter | Epic |
+| 36 | Phoenix, picture | Twice Burned | Overflow twice in one boss jar, be saved both times, and beat the boss | Firewalker | Epic |
+| 14 | Short Fuse, player | Down to the Wire | Reach a boss's target with a Boom blast on your very last drop | Bomb Squad | Epic |
+| 10 | Clockwork, background | Deja Vu | Holding Time Machine, merge all 6 of the replayed drops in one jar | Timekeeper | Epic |
+| 20 | Alchemist, player | Lead to Gold | Have gold fruit of 6* different sizes in the jar at once | 24 Carat | Epic |
+| 28 | Hot Streak, picture | Heating Up | Reach a combo of 5 or more in 12* jars in a row | On Fire | Epic |
+| 5 | Fortune Teller, background | It Was Foretold | Holding Fortune Teller, 6* drops in a row each merge with the first thing they touch | Soothsayer | Epic |
+| 19 | Prospector, player | Motherlode | Crack 4* rocks into gold fruit in one jar (Geode or Crystal Cave) | Forty-Niner | Rare |
+| 18 | Pet Caterpillar, player | One of Everything | Your caterpillar eats a Cherry, a Strawberry, a Grape, a Lemon and an Orange, in that order, in one run (other meals between are fine) | Plump | Rare |
+| 49 | Kraken's Grip, frame | Dead Reckoning | Beat The Kraken after 5* shifting fruit merged with the first fruit they touched | Kraken Tamer | Epic |
+| 42 | Anansi's Web, frame | Tall Tale | Beat Anansi in phase 2 with a Rockmelon (10) or bigger made in the half he points at | Storyteller | Epic |
+| 48 | Cold Snap, frame | Cold Shoulder | Beat Cold Snap after 4* Frozen fruit landed without freezing anything | Snowflake | Epic |
+| 43 | Overripe, frame | Penicillin | Beat The Rot with 8* mouldy fruit in the jar | Mould Breaker | Epic |
+| 44 | Thunderhead, frame | Lightning Rod | Beat The Storm after merging the marked fruit in time for every lightning bolt, 2 or more | Grounded | Epic |
+
+Facts behind it: a boss can not be asked for in Endless, one boss is met about 1 run in 5, and The Storm only comes at depths 1 to 4. A jar ends the moment the target is reached. Targets at Ripeness 1: depth 5 boss about 4,300, depth 12 about 460,000, depth 16 about 7.4 million. The caterpillar picks its meal at random from what it can eat, and needs Big Appetite for sizes 4 and 5. Kraken, Anansi and Rogues' Gallery were in the older draft of 24 (`DESIGN.md` "Awards for the 14 new bosses"): these lines replace them, and Sudden Death there loses its frame.
