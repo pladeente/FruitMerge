@@ -30,7 +30,7 @@ t('smash','grow',()=>{for(const [id,d] of [['smash',.25],['flyer',.25],['cactus'
 t('dbub','two',()=>T('dbub','x8 for two Balloons only',[S(N(['dbub']),{bub:1})/S(N()),S(N(['dbub']))/S(N())],[8,1]));
 t('recess','x2',()=>T('recess','x2 for a Strawberry and a Grape, +.25 a small one',[S(N(['recess']),{l:1})/S(N(),{l:1}),S(N(['recess']),{l:2})/S(N(),{l:2}),S(N(['recess']))/S(N()),+(S(N(['recess']),{ncs:4})-S(N())).toFixed(2)],[2,2,1,1]));
 t('belfry','kp',()=>{const a=N(['wisp','gbat']);a.ch[0].x=9;RG.fuse(a,'belfry');T('belfry','keeps the bat\'s XP, x1.75 for a Ghost',[a.or.length,a.ch.map(c=>[c.id,c.x]),S(a,{ghm:true})/S(a),PLK.belfry],[0,[['belfry',9]],1.75,'bat']);});
-t('china','grow',()=>{const a=N(['sglass','demo']);RG.fuse(a,'china');const o=RG.ro(a);o.grow('china',.1);o.grow('china',.1);T('china','a charm, +.1 a Glass',[a.or.length,a.ch[0].id,+(S(a)-S(N())).toFixed(2)],[0,'china',.2]);});
+t('china','grow',()=>{const a=N(['sglass','demo']);RG.fuse(a,'china');const o=RG.ro(a);o.grow('china',.2);o.grow('china',.2);T('china','a charm, +.2 a Glass',[a.or.length,a.ch[0].id,+(S(a)-S(N())).toFixed(2)],[0,'china',.4]);});
 t('orfu','fuse',()=>{for(const id of['ppear','syrup']){const a=N(CH[id].fu);RG.fuse(a,id);T(id,'an Orchard item',[a.ch.length,a.or.map(o=>o.id)],[0,[id]]);}});
 t('bfest','line',()=>T('bfest','x2.5 above the line only',[S(N(['bfest']),{hi:true})/S(N()),S(N(['bfest']))/S(N())],[2.5,1]));
 t('trigger','rapid',()=>T('trigger','+.4 a rapid fire',+(S(N(['trigger']),{rf:2})-S(N())).toFixed(2),.8));

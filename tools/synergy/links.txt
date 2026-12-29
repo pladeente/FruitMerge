@@ -1659,3 +1659,64 @@ cookbk tang: The F says which items are worth holding, and Tang puts the other h
 cookbk glue: Hold marked items together, and Superglue joins a pair without waiting for a crate.
 cookbk dice: Another shelf to check for an F, for free.
 cookbk void: An item with no F can be voided without losing a fusion you could make.
+# v1.271, the first eight fusions and two charms of the 64 ideas
+corch recess: Cherries are +0.25 Mult each in the jar, and two of them are ×2.
+bite recess: More Cherries and Strawberries in the jar, and more merges that call the rest in.
+dew recess: 6 Cherries at once is +1.5 Mult.
+podt recess: Every Seedpod adds a Cherry.
+twin recess: Copy a Cherry or a Strawberry. Two of either are ×2.
+tdrop recess: Two Cherries a drop, for the Mult or for the ×2 merge.
+overg recess: A Cherry every 5th drop is Mult for you.
+swarm recess: He drops nothing but small fruit, and you are paid for them.
+sieve x recess: It removes the Cherries that give Recess its Mult.
+jar.giant x recess: Cherries and Strawberries never drop.
+haunt belfry: More Ghosts, each ×1.75, and each merge makes one more.
+belfry seance: Ghosts from the tower, from the bat and from every Ghost merge, all sent up two sizes.
+belfry low: Its Ghosts sink to the bottom third, where merges are ×2.
+glade belfry: Glow merges get the ×1.75 as well.
+belfry web: Its Ghosts sink through her silk.
+china smash: One hit sets off every Glass that touches, and each one grows both charms.
+ggraft china: More Glass, so more of it touches when one breaks.
+kintsugi china: Any fruit that lands on a Glass starts the chain, and every Glass in it comes back gold.
+miner china: Every Lemon and Orange is Glass, so a full jar can go in one hit.
+china vise: Glass he squeezes breaks and sets off the Glass beside it.
+ppear cactus: Every fruit a Thorny pops is +0.1 Mult for the run, and it still comes back.
+briar ppear: 3 pops a Thorny, each a merge, and up to 3 fruit wait to come back bigger.
+ppear bonfire: Each pop makes your next 3 merges ×2.
+ppear ash: 15 points a pop, and the fruit comes back.
+ppear compost: A pop counts as destroyed, even though the fruit comes back.
+ppear web: A Thorny fruit that lands on her silk cuts the strand.
+bfest flyer: Balloons steer to their twin above the gold line, which grows High Flyer.
+bfest dbub: Two Balloons merging above the gold line are ×8 and ×2.5.
+bfest wire: A Balloon under the line counts as the pile reaching the gold line, and both pay up there.
+bvine bfest: More Balloons that find their own twin near the top.
+bfest x low: One pays at the top, the other at the bottom.
+bfest x lid: Balloons pop against his palm at once.
+helium bfest: Balloons have twice as long to drift to a twin.
+bvine helium: 10 points for every drop its Balloons spend in the air.
+dfield helium: 10 points for every drop its Balloons spend in the air.
+helium dbub: 10 drops for a second Balloon of that size to turn up, not 5.
+helium flyer: A Balloon has 10 drops to be merged up there, not 5.
+helium x popper: Balloons pop later, so fewer fruit are grown in a jar.
+helium wire: A Balloon holds the gold line for 10 drops, not 5.
+syrup stooth: A syrupy fruit is Sticky, so its merge scores 20 more.
+syrup wall: A syrupy fruit stays where it touches the wall.
+sling syrup: A syrupy fruit stays on the wall you throw it at, and catches what you throw next.
+syrup glut: He cannot eat a syrupy fruit.
+trigger metro: With no wait after a merge, a long combo is easy to keep going.
+stopw trigger: 3 drops in 2 seconds is easy during a Lap.
+trigger clock: He wants you fast, and so does this.
+jar.clock trigger: More drops in the same seconds.
+trigger x beat: 3 drops in 2 seconds rarely fit his beat.
+trigger x moo: Drop fast and he takes up to 1 in 2.
+dayoff road: Every skip is ×0.2 Mult, two tickets and 3 coins.
+dayoff clutch: 3 more drops to set up your last 5.
+snow x dayoff: Skipped jars are not cleared jars.
+shoe punnet: 1 in 2 small fruit is free, not 1 in 4.
+bite punnet: Every fruit you drop is small enough to be free.
+corch punnet: A Cherry can always be free.
+punnet ripe: A longer jar, so fruit gain more points.
+punnet snow: More drops make it easier to have 5 left.
+punnet ot: More drops to have left over, and more coins for them.
+punnet hour: Free drops win back some of the 6 he takes.
+jar.clock x punnet: Drops are not counted there, so none can be free.

@@ -165,3 +165,4 @@ Object.assign(FXS,{
  /* the fruit hops back into its punnet */
  punnet:{ev(s,n,o,A,g){if(n!=='punnet'||!(s.p>0))return;const x=spX(g,o.x,21),yb=Math.max(g.top+20*g.P,o.y+o.r+26*g.P);A.add({k:'fn',x,y:yb,T:1.15,fa:.86,d:(c,q,g)=>{const P=g.P,f=RMO?7:SPX.stp(q.t),r=Math.min(12,ARW[o.l]/2)*P,w=f===5?3:f===6?1:0,Y=yb-[34,38,38,33,23,13,16,15][Math.min(7,f)]*P;spD(c,SP2.pun(1,w),x,yb,g);spF(c,0,x-8*P,yb-(14-w)*P,6*P);spF(c,1,x+8*P,yb-(14-w)*P,7*P);spF(c,o.l,fq(x,P),fq(Y,P),r);spD(c,SP2.pun(0,w),x,yb,g);if(f===5||f===6)for(const d of[-1,1])spD(c,SP2.puff(0,'d'),x+d*(18+(f-5)*3)*P,yb-1*P,g);}});}}
 });
+spSee(['recess','belfry','ppear','bfest','syrup','helium','punnet']);spSee(['china'],{gap:0});spSee(['trigger'],{own:1}); /* see-through (splash.js). Day Off is not: it stands on the rim, off the fruit */

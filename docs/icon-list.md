@@ -39,7 +39,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `us_fork` | Bent Fork | Common | Junk from Spanna. It was like that. It does nothing. |
 | `us_sock` | Footy Sock | Common | Junk from Spanna. With a hole for the big toe. It does nothing. |
 
-## Batch 3: charms (202)
+## Batch 3: charms (204)
 
 | grid | name | rarity | what it does |
 |---|---|---|---|
@@ -245,6 +245,8 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `flyer` | High Flyer | Uncommon | Gains +0.25 Mult every time a Balloon merges above the gold line near the top of the jar. |
 | `dbub` | Double Bubble | Common | Two Balloons merging get ×8 Mult. |
 | `cactus` | Cactus Garden | Uncommon | Gains +0.1 Mult every time a Thorny fruit pops another fruit. |
+| `helium` | Helium | Common | Balloons float for 10 drops instead of 5. Each drop a Balloon floats adds +10 points to its merge. |
+| `punnet` | Full Punnet | Uncommon | 1 in 4 fruit of size 4 or smaller that you drop does not use up a drop. |
 
 ## Batch 4: Orchard items (75)
 
@@ -417,7 +419,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `cookbk` | Cookbook | Uncommon | A grey F marks every charm, Orchard item and tool with a fusion you have not found. |
 | `rim` | Raised Rim | Uncommon | The line sits higher, by 5% of the jar. |
 
-## Batch 7: fusions (76)
+## Batch 7: fusions (85)
 
 Grander than the two halves they are made of: one new object, never the two icons side by side.
 
@@ -491,6 +493,14 @@ Grander than the two halves they are made of: one new object, never the two icon
 | `bigbang` | Big Bang | Fusion I | Boom fruit grow the fruit they hit two sizes instead of destroying them, then turn into a Wildcard. Making or growing a size 8 fruit or bigger settles the pile and gives +2 Mult for the rest of the jar. |
 | `fknox` | Fort Knox | Fusion I | Gold fruit never count as over the line. +0.15 Mult for every coin gold fruit have paid you this run (up to +7). |
 | `gfry` | Golden Fry | Fusion I | Merges that make a size 4 fruit or smaller get ×3 Mult. 1 in 8 of those fruit are gold. |
+| `recess` | Recess | Fusion I | +0.25 Mult for every Cherry and Strawberry in the jar. Two Cherries or two Strawberries merging get ×2 Mult. A merge that makes a Strawberry pulls Cherries and Strawberries in and pushes bigger fruit away. |
+| `belfry` | Belfry | Fusion I | A pet. 1 in 14 fruit is a Ghost (it sinks through other sizes until it meets its own), and every 6 drops the bat makes your next fruit a Ghost. Ghost and Glow merges get ×1.75 Mult. A Ghost merge makes a Ghost. |
+| `china` | China Shop | Fusion I | 1 in 10 fruit is Glass (a bigger fruit dropped on it shatters it into two smaller ones). When one shatters, every Glass touching it shatters too. Each gives +0.2 Mult for the rest of the run. |
+| `ppear` | Prickly Pear | Fusion I | 1 in 10 fruit is Thorny (it pops the smallest fruit it first lands on). The popped fruit comes back after Next, one size bigger, up to an Orange (5). 3 can wait at most. |
+| `bfest` | Balloon Festival | Fusion I | 1 in 10 fruit is a Balloon (it floats up under the line for 5 drops, then pops). Balloons drift to a fruit of their size near the top. Merges above the gold line get ×2.5 Mult. |
+| `syrup` | Maple Syrup | Fusion I | Every 6th fruit is covered in syrup: it stays where it lands, and fruit that touch it stick to it. Its merge scores +40 points, and +20 for each fruit stuck to it, then lets them go. |
+| `trigger` | Trigger Finger | Fusion I | You can drop again 0.3 seconds after a drop, and at once after a merge. Drop 3 fruit within 2 seconds: +0.4 Mult for the rest of the jar. |
+| `dayoff` | Day Off | Fusion I | When you skip a jar, you take both tickets, this gains ×0.2 Mult, and your next jar has 3 more drops. Starts at ×1. |
 | `gdig` | Gold Digger | Fusion I | Every fruit your Mole eats pays 2 coins and turns a fruit next to it gold. The first gold merge of each jar pays 3 more coins. |
 | `hfest` | Harvest Festival | Fusion I | In each jar, the first merge that makes each size with a seed of level 3 or higher gets ×3 Mult and pays 1 coin. Seed prices stop rising once a seed reaches level 2. |
 | `wshop` | Workshop | Fusion I | Every 3rd tool use in a jar is free. Tools you aim at a fruit need 2 less charge, never less than 2. |

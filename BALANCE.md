@@ -1188,3 +1188,23 @@ The Reaper and Spawn made harder (the user: both beat the bot less than an avera
 - **The moves as first listed did nothing:** The Reaper 58 to 60, Spawn 50 to 50. A fruit taken or shrunk is room in the jar. So a fruit The Reaper takes costs a drop too, and Spawn spits every 3 drops (was 5), each turn of it worth 5%, with his toxin at 2% and his toads at 4% (from 1.5 and 3).
 - **Tried for Spawn, 168 jars each (old 49):** toxin 2% and toads 4%: 54. Limit of 20 toads: 52. 1 toad in 3 strikes: 51. Toads 4% and 1 in 3: 49. The spit at 8% instead of 5%: the same.
 - The bot does not try to merge the fruit he wants or spits on, so a person who does should lose less than this. To judge by playing.
+
+## Batch 1 of the 64 ideas (v1.271, 29 Dec)
+`tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, mean score against holding nothing. A fusion is beside its two halves held together. Whole runs are not measured.
+
+| Held | Score | | Held | Score |
+|---|---|---|---|---|
+| Pip Squeak and Nursery | ×1.39 | | **Recess** | ×1.52 |
+| Will-o'-Wisp and Ghost Bat | ×1.05 | | **Belfry** | ×1.14 |
+| Maple Tap and Sugar Maple | ×1.51 | | **Maple Syrup** | ×1.63 |
+| Sugar Glass Pear and Demolition | ×1.01 | | **China Shop** | ×1.02 |
+| Holly Bush and Windfall | ×0.99 | | **Prickly Pear** | ×0.99 |
+| Balloon sources alone | ×0.96 | | **with Helium** | ×1.52 |
+| Big Basket (+3 drops) | ×1.09 | | **Full Punnet** (7.5 free drops a jar) | ×1.38 |
+
+On tall piles (`KITS=high,over`, 10 seeds): Balloon Festival ×1.39 under the line and ×1.90 over it, Balcony with a Balloon source ×1.75 and ×1.63. At Mult ×1 Balcony's flat 40 points weigh the most, with a build ×2.5 multiplies everything.
+
+- **China Shop went from +0.1 to +0.2 Mult a Glass**, before release: at +0.1 it was under Smash Hit's +0.25, which is one Uncommon. The bot breaks 0.2 Glass a jar, it does not aim, so ×1.02 says nothing about a player who does.
+- **Full Punnet is strong for an Uncommon**, and 1 in 4 is the user's own number, so it stays. Watch it with Bite Size and Horseshoe.
+- Helium's points are flat: big at Mult ×1, less later.
+- Not measurable with this bot: Trigger Finger (it does not hurry) and Day Off (it does not skip). Prickly Pear gives 1.4 pops a jar and its fruit back, worth more with Cactus Garden, Bonfire or Ashes.

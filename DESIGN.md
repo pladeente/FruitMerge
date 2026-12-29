@@ -1588,7 +1588,24 @@ From the user's notebook and the 16 they passed. All need a source of their vari
 
 Changed from the passed list after the bot (`BALANCE.md` "The first four variant charms"): Smash Hit and High Flyer were +0.15, Double Bubble ×4.
 
-## New fusions, list 1 (29 Dec, waiting on the user's pick, nothing built)
+## Batch 1 of the 64 ideas (v1.271, 29 Dec, built)
+
+The eight fusions of list 1 below, and Helium and Full Punnet from the Ideas tab. Scenes in `splash2.js`, icons in `tools/icons/draw/g4.py`. Numbers: `BALANCE.md` "Batch 1".
+
+| Item | How it works in the code | Splash |
+|---|---|---|
+| Recess `recess` | Nursery and Pip Squeak in one (`c.ncs`). A merge that makes a Strawberry pulls size 1 and 2 in and pushes the rest off | A school hand bell rings |
+| Belfry `belfry` | Keeps both halves. Every 6th drop's Ghost is the bat's own visit, so the Ghost Bat's skill tree works on it. A Ghost merge makes a Ghost | Bats leave a bell tower. The bat and its lamp-post stay on the jar, it is a pet |
+| China Shop `china` | `glX` calls itself for every Glass touching. +0.2 Mult a Glass, for the run | A bull tosses the china |
+| Prickly Pear `ppear` | `thX` puts the popped fruit in Windfall's queue (`wfQ`), a size up, never above 5, 3 at most | A spiny pear flowers where the pop was |
+| Balloon Festival `bfest` | Balloons steer to their size, `c.hi` ×2.5 | Three hot air balloons rise, one more for each merge while they are up (`hit`) |
+| Maple Syrup `syrup` | `f.syr` on every 6th fruit (Sticky), fruit that touch it hang on (`f.syo`, `syOn`, `sySt`) until it merges | A jug pours |
+| Trigger Finger `trigger` | Both halves' cooldowns, no wait after a merge | A popgun fires its cork |
+| Day Off `dayoff` | `RG.skip`: both tickets, `v` +0.2, `xd` = 3 drops for the next jar only | A jar animation, nothing merges: a deckchair and a kite on the rim |
+| Helium `helium` | Balloons get 10 drops, +10 points for each one floated | A gas bottle fills a balloon |
+| Full Punnet `punnet` | 1 in 4 (`ro.luck`) small drops skip `dl--`. Does nothing on the Clockwork Jar | A punnet fills |
+
+## New fusions, list 1 (29 Dec, all built in v1.271)
 
 The first is the user's own pair from the Fusions tab (`fz_my810nve`, ability left to Claude). Numbers are first guesses, not measured. A fusion's size follows the user's power sketch (C+C weakest). Uses items that had no fusion, the Common variant sources first.
 

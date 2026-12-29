@@ -65,12 +65,13 @@
 . It finds its own size, or stops on the floor.
 . While it sinks it cannot be wrapped, grabbed or marked by a boss.
 . A Wraithglass is a Ghost that turns to Glass when it goes solid.
-+ haunt wisp gbat hglass sporch mutag
++ haunt wisp gbat belfry hglass sporch mutag
 + bat.Colony: 2 Ghosts every visit.
 + bat.Full_Moon: Every 4th visit, every fruit is a Ghost until the next one.
 + bat.Afterlife: A Ghost merge makes another Ghost.
 * seance: Every Ghost comes back up and merges two sizes up.
 * gbat: Ghost merges get ×1.75.
+* belfry: Ghost merges get ×1.75 and make another Ghost.
 * bat.Poltergeist: Ghost merges get ×2.25.
 * bat.Echolocation: Ghosts drift towards their twin as they fall.
 * low: They sink to the bottom third, where merges are ×2.
@@ -85,10 +86,12 @@
 . It never counts as over the line while it floats, but it does count as pile height.
 . A floating Balloon weighs almost nothing, and bosses cannot wrap or grab it.
 . A Puffball floats like a Balloon, then pops into a Seedpod.
-+ bvine dfield pufv mutag
++ bvine dfield bfest pufv mutag
 * popper: When it pops, every fruit touching it grows a size.
 * flyer: Merging one above the gold line is +0.25 Mult for the run.
 * dbub: Two merging with each other get ×8.
+* bfest: They drift to their twin, and merges above the gold line are ×2.5.
+* helium: They float for 10 drops, and each one adds 10 points to the merge.
 * wire: A floating Balloon reaches the gold line for you.
 * ivy medusa
 * helix: She never grabs a floating Balloon.
@@ -102,11 +105,12 @@
 ~ Drop a bigger fruit on it and it breaks into two, a size smaller.
 . A Glass Cherry just breaks, which counts as destroyed.
 . Glass is not made of rock: rock items do nothing with it.
-+ ggraft sglass hglass sporch mutag
++ ggraft sglass china hglass sporch mutag
 + miner: Sugar Glass: every Lemon and Orange. It breaks into two fruit 2 sizes smaller, also when it lands on a bigger fruit.
 + ct.cminer: Citrus Leafminers for one jar, for 4 coins.
 * kintsugi: The halves turn gold and join back up, which counts as a merge.
 * smash: Each one that breaks is +0.25 Mult for the run.
+* china: One that breaks sets off every Glass touching it, and each is +0.2 Mult for the run.
 * pip: Two smaller halves mean more small merges.
 * fry: The halves are smaller, and small merges are ×2.
 * helix: Glass breaks in her grip, so she cannot hold it.
@@ -145,9 +149,10 @@
 ~ Pops the smallest fruit it first lands on.
 . What it pops counts as destroyed. It never pops a rock, a gold fruit, or an anchored or petrified one.
 . A Bramble Lizard pops like a Thorny fruit, then stays a Chameleon.
-+ bhedge holly lthick sporch mutag
++ bhedge holly ppear lthick sporch mutag
 * briar: It pops up to 3, and each counts as a merge.
 * cactus: Each fruit it pops is +0.1 Mult for the run.
+* ppear: What it pops comes back after Next, a size bigger.
 * ash: 15 points for each fruit popped.
 * bonfire: Each pop lights the next 3 merges.
 * web: Landing on her silk cuts the strand.
@@ -178,6 +183,7 @@
 . It does not move when the jar is shaken, swirled or tilted.
 . The Glutton cannot eat it.
 + mtap ffox
++ syrup: Every 6th fruit, and fruit that touch it stick to it.
 + sticky: Every 3rd fruit is Sticky, then every 2nd.
 + ct.sticky: Every 3rd fruit, for one jar, and it pays a seed level.
 + aphid: Every 5th fruit, a size smaller than it should be.
@@ -456,7 +462,7 @@
 + ice: Fruit he freezes thaw a size smaller.
 + spawn: His toxin and toads shrink your fruit.
 + jar.hour: Small fruit charms turn up more there.
-* frenzy play snack jam keep picnic bseed
+* recess punnet frenzy play snack jam keep picnic bseed
 * gfry: Small merges are ×3, and 1 in 8 leaves a gold fruit.
 * rival: Small drops give him small Black fruit.
 * helix: Small fruit give her 5%, not 7%.
@@ -568,6 +574,7 @@
 . 170 of 178 real runs ended this way, so spare drops are worth a lot.
 . Every 4 drops left over pay a coin, up to 3 coins. Overtime makes it 5.
 . Free drops (Free Sample, Doubles, Passerby, Double Blossom) and Boom fruit do not use one up.
+. A skipped jar with Day Off gives the next one 3 more.
 . The least you can ever get is 8.
 + aval marathon
 + jar.see: +3 drops.
@@ -577,6 +584,7 @@
 + stopw.Rewind: Gives one drop back each jar.
 + mode.sabotage: The Gift is 3 extra drops.
 * marathon dawn tmach
+* punnet: 1 in 4 fruit of size 4 or smaller is free.
 * reaper: You have half the drops, so your first 6 and last 5 are most of the jar.
 - hour: 6 fewer, then 2 more.
 - ct.short: 6 fewer, for 4 coins.
@@ -798,17 +806,18 @@
 * who.regular: His junk takes a place in the bag.
 ## t.skip | Skipping jars | The run | road
 ~ Skip jar 1 or 2 of a depth for a ticket: no pay and no shop.
-. You see two tickets and get the first. Hall Pass takes both, a Skip Voucher takes the second.
+. You see two tickets and get the first. Hall Pass and Day Off take both, a Skip Voucher takes the second.
 . You cannot skip a boss or a mini boss.
 + tk.crate tk.amb tk.juice tk.dbl tk.seed tk.rare tk.curse tk.fine tk.boss tk.detour
 * tnote: ×0.12 for every jar you skip.
+* dayoff: Both tickets, ×0.2 Mult and 3 more drops for every jar you skip.
 - jar.bare: You miss that jar's wooden crate.
 ## t.run | Growing all run | The run | vintage
 ~ Charms that gain a little every jar or boss, so earlier is better.
 . A run is 8 depths of 3 jars: two normal, then a boss. That is 24 jars.
 . The first jar's target at each depth: 100, 260, 600, 1,300, 2,700, 5,500, 10,000 and 18,000. The second jar asks 30% more, the boss 60% more.
 . A charm that grows each jar and comes at depth 1 grows about 23 times.
-* smash flyer cactus keep oak pip compost tiki cint gstd tnote phoenix volcano pkeg
+* smash flyer cactus china dayoff keep oak pip compost tiki cint gstd tnote phoenix volcano pkeg
 * bmin.Big_Colony: Every ring adds Mult for the rest of the run.
 - skv
 ## t.boss | How bosses work | The run | thick
@@ -884,7 +893,7 @@
 . Horseshoe doubles the chance: 1 in 4 becomes 1 in 2. It works on Orchard items too.
 . Four-Leaf Clover makes the next chance certain after a miss.
 + fourleaf
-* wfort allin slotm mint fourleaf gfry
+* punnet wfort allin slotm mint fourleaf gfry
 ## who.scalper | The Scalper | Characters | scalp
 ~ A fox on the map who sells back what you sold, at a markup.
 . At 1 depth in 12 one of the map's three characters turns up: him, Spanna or Dodgy, as likely as each other. Never at the first stop of a run.
