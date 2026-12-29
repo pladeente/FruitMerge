@@ -26,6 +26,8 @@ t('spender','spent',()=>T('spender','up to x2',[0,2,10,20,40].map(q=>CH.spender.
 t('cint','interest',()=>{const a=N(['cint'],{coins:40}),cf=RG.jarCfg(a);const k0=JSON.stringify([a.intc,a.st]);T('cint','+.05 a coin, up to 5',[CH.cint.add({intc:10}),CH.cint.add({intc:999})],[.5,5]);});
 t('net','save',()=>{const a=N(['net']);T('net','works once',[RG.net(a),RG.net(a)],[true,false]);});
 t('vintage','grow',()=>T('vintage','reads its growth',CH.vintage.add({ch:{v:.16}}),.16));
+t('smash','grow',()=>{for(const [id,d] of [['smash',.25],['flyer',.25],['cactus',.1]]){const a=N([id]),o=RG.ro(a);o.grow(id,d);o.grow(id,d);T(id,'two goes, for the rest of the run',[a.ch[0].v,+(S(a)-S(N())).toFixed(2)],[2*d,2*d]);}});
+t('dbub','two',()=>T('dbub','x8 for two Balloons only',[S(N(['dbub']),{bub:1})/S(N()),S(N(['dbub']))/S(N())],[8,1]));
 t('ghand','mult',()=>{const a=N([],{tl:[{id:'ghand',c:0}]}),w=N(['wallet']);T('ghand','keeps Fat Wallet',S(a),S(w));});
 t('medusa','mult',()=>{const a=N([],{tl:[{id:'medusa',c:0}]});T('medusa','x3 on the gold line only',[S(a,{high:true})/S(N()),S(a)/S(N())],[3,1]);});
 t('mesh','grow',()=>{const a=N(['pip'],{tl:[{id:'sieve',c:0}]});a.ch[0].v=.6;RG.fuse(a,'mesh');RG.made(a,1);T('mesh','takes Pip Collector\'s growth and goes on',[a.tl[0].id,a.tl[0].v,a.ch.length,+(S(a)-S(N())).toFixed(2)],['mesh',.63,0,.63]);});

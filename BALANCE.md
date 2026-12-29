@@ -1092,6 +1092,25 @@ R3 against today: strong +0.68 (0.42 either way), average +0.46 (0.35), beginner
 
 The user (28 Dec): a fusion's power should follow how hard it is to get, so one from two Commons sits lowest. Both halves offered in the shop at least once in a run (the wiki's odds for one charm multiplied, no crates, no steering): two Commons 66%, Common and Uncommon 28%, two Uncommons 12%, Common and Rare 7%, Uncommon and Rare 3%.
 
+## The first four variant charms (v1.270, 29 Dec)
+
+`tools/bot/jar.js`, one jar at depth 3, 30 to 40 shared seeds. For Glass and Balloons the bot was made to aim (drops a bigger fruit on a Glass, sends a Balloon up beside its twin). Growth is Mult gained in one jar, kept for the run.
+
+| Held | Growth a jar |
+|---|---|
+| Pip Collector (no Orchard item needed) | +0.19 |
+| Compost with Bramble Hedge and Holly Bush | +0.14 |
+| Vintage | +0.08 |
+| Smash Hit, one Glass source, then two | +0.16, +0.22 |
+| High Flyer, two Balloon sources | +0.15 |
+| Cactus Garden, one Thorny source | +0.16 to +0.17 |
+| Cactus Garden, two sources, then with Briar Patch | +0.28, +0.60 |
+
+- At +0.15, Smash Hit made +0.10 to +0.13 and High Flyer +0.09, below charms that need no aim, so both went to +0.25 (aimed items a little higher, the user, 27 Dec).
+- Double Bubble fires about 0.3 times a jar with two sources: a twin has to come within 5 drops. ×4 gave +2% to a jar, so it is ×8. A player who holds a Balloon back will see it more.
+- To watch: Cactus Garden with Briar Patch, the fastest of the four.
+- Not measured: whole runs.
+
 ## Still to measure (the next balance window)
 
 0. **Items that take skill (the user, 27 Dec):** the Slingshot, the Paring Knife and others that must be aimed or timed "need to be a little higher", since using them takes an action that can fail. Set them by hit rate from real runs (`tools/synergy/plays.js`, "TOOLS": share of a target a try and a hit), not by the bot, which hardly aims them.

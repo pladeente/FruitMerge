@@ -977,6 +977,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Photo Finish: Save the fruit with a match for your last 5 drops.
 - Stage Fright: It charges back in 3, so ×2 returns quickly after a use.
 - Recycler: Use it 4 times and the 4th is free.
+- Double Bubble: Hold a Balloon back until its twin comes, then send up both.
 - Against The Fog: You swap for a fruit you cannot see.
 - Against Bramble: You swap for a fruit you cannot see.
 - Goblin Swap: You can send his fruit back to Next.
@@ -1273,6 +1274,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Briar Patch** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Thorny fruit pop up to 3 fruit instead of 1, one at a time. Each one popped counts as a merge. Only turns up with Bramble Hedge or Holly Bush or Mutagen. Opened by Thicket.
 - Bramble Hedge: Thorns pop 3 instead of 1, and each pop is a merge.
+- Cactus Garden: A Thorny pops up to 3 fruit instead of 1, and each one counts.
 - Holly Bush: Thorns pop 3 instead of 1, and each pop is a merge.
 - Thorny fruit (uses it): It pops up to 3, and each counts as a merge.
 - Lots of merges (makes it)
@@ -1347,6 +1349,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pollinated fruit (makes it)
 - Pets (makes it)
 - Pet meals (uses it)
+
+**Cactus Garden** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Gains +0.1 Mult every time a Thorny fruit pops another fruit. Only turns up with Bramble Hedge or Holly Bush or Mutagen.
+- Bramble Hedge: Every fruit a Thorny pops is +0.1 Mult for the run.
+- Holly Bush: Every fruit a Thorny pops is +0.1 Mult for the run.
+- Briar Patch: A Thorny pops up to 3 fruit instead of 1, and each one counts.
+- Compost: A popped fruit counts as destroyed, so both grow from the same thorn.
+- Thorny fruit (uses it): Each fruit it pops is +0.1 Mult for the run.
+- Growing all run (uses it)
+- Fruit variants (uses it)
 
 **Carnival** (Fusion I, 12 coins. Made by fusing Masquerade and Fruit Salad): A merge with a Wildcard counts as all 6 fruit families at once. In a combo, the merge that brings it to 3 different families gets ×4 Mult. It also makes your Next fruit a Wildcard.
 - Wildcards (makes it): A combo with 3 families makes your Next fruit one.
@@ -1511,6 +1522,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Cherry Bomb: Destroys fruit on demand, and Compost keeps the Mult for the run.
 - Sieve: Each Cherry is +0.05 Mult for the run.
 - Harvest: Each fruit it takes is +0.05 Mult for the run.
+- Cactus Garden: A popped fruit counts as destroyed, so both grow from the same thorn.
 - The Glutton: Every fruit he eats is Mult for the rest of the run.
 - The Sky Whale: A Cloud that bursts counts as destroyed.
 - Ants: Each fruit they carry off is destroyed, so the Mult grows.
@@ -1673,6 +1685,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Double Yolks (uses it)
 - Combos (uses it)
 - Drops (makes it)
+
+**Double Bubble** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Two Balloons merging get ×8 Mult. Only turns up with Balloon Vine or Dandelion Field or Mutagen.
+- Balloon Vine: More Balloons, so more chances of two of one size at once.
+- Dandelion Field: More Balloons, so more chances of two of one size at once.
+- Swap: Hold a Balloon back until its twin comes, then send up both.
+- High Flyer: Two Balloons merging near the top get ×8 and grow High Flyer.
+- Against The Lid: Balloons pop against his palm at once, so two rarely meet.
+- Balloons (uses it): Two merging with each other get ×8.
+- Fruit variants (uses it)
 
 **Double Take** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): A merge that makes the same fruit size as the merge before it scores twice.
 - Swap: Pick the fruit that repeats the size you just made.
@@ -2155,6 +2176,16 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Skipping jars (works against it)
 - Growing all run (uses it)
 
+**High Flyer** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Gains +0.25 Mult every time a Balloon merges above the gold line near the top of the jar. Only turns up with Balloon Vine or Dandelion Field or Mutagen.
+- Balloon Vine: Balloons wait above the gold line, right where their merges count.
+- Dandelion Field: Balloons wait above the gold line, right where their merges count.
+- Puffball Vine: A Puffball is a Balloon while it floats, so merging it up there counts.
+- Double Bubble: Two Balloons merging near the top get ×8 and grow High Flyer.
+- Against The Lid: Balloons pop against his palm at once, so few merge up there.
+- Balloons (uses it): Merging one above the gold line is +0.25 Mult for the run.
+- Growing all run (uses it)
+- Fruit variants (uses it)
+
 **High Wire** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): ×3 Mult while the pile reaches the gold line near the top of the jar.
 - Anchor: A fruit pinned near the top stays there in mid air, so the pile keeps touching the gold line.
 - Petrify: A stone at the top holds the gold line and never counts as over the line.
@@ -2343,6 +2374,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Kintsugi** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): Glass shatters under any fruit that lands on it. Its two halves turn gold and join back into one gold fruit. That counts as a merge. Only turns up with Glasshouse Graft or Sugar Glass Pear or Mutagen. Opened by Glass Act.
 - Glasshouse Graft: Every Glass becomes one gold fruit.
 - Hallmark: Gold fruit for Hallmark, one from every Glass.
+- Smash Hit: Glass breaks under any fruit that lands on it, not only a bigger one, so the Mult grows more often.
 - Sugar Glass Pear: Every Glass becomes one gold fruit.
 - Citrus Leafminers: Sugar Glass is Glass: the pieces turn gold and join back up.
 - Citrus Leafminers contract: You are paid coins to be sent Glass.
@@ -3029,6 +3061,16 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Glass (uses it): The halves are smaller, and small merges are ×2.
 - Small fruit (uses it)
 
+**Smash Hit** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Gains +0.25 Mult every time a Glass fruit shatters. Only turns up with Glasshouse Graft or Sugar Glass Pear or Mutagen.
+- Glasshouse Graft: Every Glass that breaks is +0.25 Mult for the run.
+- Sugar Glass Pear: Every Glass that breaks is +0.25 Mult for the run.
+- Kintsugi: Glass breaks under any fruit that lands on it, not only a bigger one, so the Mult grows more often.
+- The Vise: Glass he squeezes breaks as well, so the Mult still grows.
+- Citrus Leafminers: Sugar Glass is Glass, and every Lemon and Orange is one.
+- Glass (uses it): Each one that breaks is +0.25 Mult for the run.
+- Growing all run (uses it)
+- Fruit variants (uses it)
+
 **Smoothie** (Fusion I, 12 coins. Made by fusing Juicer and Honey Pot): +1.5 Mult. Every merge scores +12 points. Each merge blends in the smallest fruit touching it, if it is size 3 or smaller. That fruit adds twice its points and counts as destroyed.
 - Destroyed fruit (makes it)
 - Stacking (uses it): Holds every copy of its stackable half.
@@ -3405,6 +3447,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rewind: Take a Balloon back and use it when the pile needs lifting.
 - High Wire: A Balloon under the line counts as the pile reaching the gold line.
 - Party Popper: Every Balloon ends in a pop, and the fruit around it grow.
+- High Flyer: Balloons wait above the gold line, right where their merges count.
+- Double Bubble: More Balloons, so more chances of two of one size at once.
 - The Wilt: A floating Balloon takes his next beam, though in phase 2 he fires again a drop later.
 - Against The Slick: Every fruit is Slippery, so no Balloon drops.
 - Helix: She never takes a floating Balloon.
@@ -3453,6 +3497,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Bramble Hedge** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): 1 in 10 fruit is Thorny. When it first lands on fruit, it pops the smallest one it touches. That fruit counts as destroyed.
 - Briar Patch: Thorns pop 3 instead of 1, and each pop is a merge.
+- Cactus Garden: Every fruit a Thorny pops is +0.1 Mult for the run.
 - Bonfire: Each pop makes your next 3 merges ×2.
 - Ashes: 15 points a pop.
 - Hybrid Vigour: Up to 40% Thorny fruit instead of 30%.
@@ -3541,6 +3586,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Picking your moment (makes it)
 
 **Dandelion Field** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): 1 in 14 fruit is a Balloon (it floats up under the line for 5 drops, then pops).
+- High Flyer: Balloons wait above the gold line, right where their merges count.
+- Double Bubble: More Balloons, so more chances of two of one size at once.
 - High Wire: A Balloon under the line counts as the pile reaching the gold line.
 - Party Popper: Every Balloon ends in a pop, and the fruit around it grow.
 - Against The Sky Whale: A Cloud touching a Balloon is lifted up towards the line.
@@ -3614,6 +3661,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Glasshouse Graft** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): 1 in 8 fruit is Glass. Drop a bigger fruit onto it and it shatters into two fruit one size smaller. A Cherry just breaks.
 - Long Arm: Drop a bigger fruit right onto the Glass.
 - Kintsugi: Every Glass becomes one gold fruit.
+- Smash Hit: Every Glass that breaks is +0.25 Mult for the run.
 - Against The Wilt: Glass turns his beam onto the fruit touching it.
 - Helix: Glass shatters in her grip.
 - Against The Hourglass: Each Glass that breaks takes 3% of the target off your score.
@@ -3715,6 +3763,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Fruit variants (makes it)
 
 **Holly Bush** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): 1 in 14 fruit is Thorny (it pops the smallest fruit it first lands on).
+- Cactus Garden: Every fruit a Thorny pops is +0.1 Mult for the run.
 - Briar Patch: Thorns pop 3 instead of 1, and each pop is a merge.
 - Bonfire: Each pop makes your next 3 merges ×2.
 - Ashes: 15 points a pop.
@@ -3922,6 +3971,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bonuses The Auditor cannot touch (makes it)
 
 **Puffball Vine** (Fusion I, 12 coins. Made by fusing Balloon Vine and Seedpod Tree): 1 in 10 fruit is a Balloon and 1 in 10 is a Seedpod. 1 in 12 is a Puffball. It floats up like a Balloon, then pops into a Seedpod. It drops a Cherry when it merges, popped or not. Opened by Up and Away.
+- High Flyer: A Puffball is a Balloon while it floats, so merging it up there counts.
 - The Tide: A floating Balloon halves his swing.
 - Balloons (makes it)
 - Seedpods (makes it)
@@ -4095,6 +4145,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Small fruit (makes it)
 
 **Sugar Glass Pear** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): 1 in 14 fruit is Glass (a bigger fruit dropped on it shatters it into two smaller ones).
+- Smash Hit: Every Glass that breaks is +0.25 Mult for the run.
 - Kintsugi: Every Glass becomes one gold fruit.
 - Helix: Glass shatters in her grip.
 - Against The Wilt: Glass turns his beam onto the fruit touching it.
@@ -5154,6 +5205,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Feeds the boss, Rock fruit: Each rock presses the line 2% lower, up to 6%.
 - Rule: Feeds the boss, Balloon fruit: It pops against his palm.
 - Harvest: His line sits lower, and this takes off what goes over.
+- Against High Flyer: Balloons pop against his palm at once, so few merge up there.
+- Against Double Bubble: Balloons pop against his palm at once, so two rarely meet.
 - High Wire: His line sits lower, so the gold line does too.
 - Raised Rim: Takes back 5 of the 14%.
 - Gargoyle: Rocks cannot go over his lower line.
@@ -5718,6 +5771,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Helps you, Rock fruit: Jams a wall it touches for 3 drops, then it is crushed.
 - Rule: Feeds the boss, Glass fruit: It shatters when a closing wall touches it.
 - Rule: Feeds the boss, Sticky fruit: It glues a wall it touches, which stays shut the next time they open.
+- Smash Hit: Glass he squeezes breaks as well, so the Mult still grows.
 - Heavyweight: Making a size 6 opens the walls, and scores ×2.5.
 - Rich Soil: Bigger drops make a size 6 sooner, which opens the walls.
 - Ripen: Get to a size 6 merge when the walls are close.
@@ -5863,6 +5917,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Curses (makes it)
 
 **Citrus Leafminers** (On your drops from the start of the boss jar): Every Lemon (4) and Orange (5) you get is Sugar Glass. It shatters into two fruit 2 sizes smaller if it lands on a bigger fruit, or if a bigger fruit falls on it.
+- Smash Hit: Sugar Glass is Glass, and every Lemon and Orange is one.
 - Small Fry: The pieces are small, and small merges are ×2.
 - Pip Collector: More small pieces, more small merges, and the Mult stays.
 - Kintsugi: Sugar Glass is Glass: the pieces turn gold and join back up.
@@ -7139,6 +7194,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 ### Skins and looks
 
+**Alchemist** (player): Opened by Lead to Gold: Have gold fruit of 6 different sizes in the jar at once. Opened by Lead to Gold.
+
+**Anansi's Web** (profile frame): Opened by Tall Tale: In phase 2, the fruit Anansi collects is a Rockmelon (10) or bigger. Beat him. Opened by Tall Tale.
+
 **Babylon** (background): Opened by Hanging Gardens: Make Hanging Gardens. Opened by Hanging Gardens.
 
 **Balloon** (profile picture): Opened by Zeppelin: Drop 1,000 Balloon fruit (over all your runs). Opened by Zeppelin.
@@ -7181,6 +7240,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Church Bells** (sound set): Opened by Ding Ding: Ring 5 Peals in one jar. Opened by Ding Ding.
 
+**Clockwork** (background): Opened by Deja Vu: Merge all 6 of the drops Time Machine repeats in one jar. Opened by Deja Vu.
+
 **Clockwork** (player): Sold in the Daily shop for 700 Buds.
 
 **Clockwork** (profile frame): Sold in the Daily shop for 1500 Buds.
@@ -7188,6 +7249,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Cobblestone** (jar skin): Opened by You Rock!: Win a run holding 5 rock items: Rock Garden, Gargoyle, Pebble Polish, Geode, Petrify, Shatter. A fusion counts once for each of them in it. Opened by You Rock!.
 
 **Cockatoo** (profile picture): Opened by Sulphur Crest: Raise a Cockatoo to level 5. Opened by Sulphur Crest.
+
+**Cold Snap** (profile frame): Opened by Cold Shoulder: Land 3 Frozen fruit that freeze nothing, and beat Cold Snap. Opened by Cold Shoulder.
 
 **Contract** (profile picture): Opened by Signed and Sealed: Clear a jar with a contract signed. Opened by Signed and Sealed.
 
@@ -7215,11 +7278,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Event Horizon** (jar skin): Opened by Singularity: Make Singularity. Opened by Singularity.
 
+**Event Horizon** (profile frame): Opened by No Escape: At depth 9 or deeper, one Singularity black hole merges 6 fruit at once. Opened by No Escape.
+
 **Fairy Ring** (player): Sold in the Daily shop for 700 Buds.
 
 **Firefly Glade** (profile picture): Sold in the Daily shop for 300 Buds.
 
 **Flying Fox** (profile picture): Opened by Night Feeder: Raise a Flying Fox to level 5. Opened by Night Feeder.
+
+**Fortune Teller** (background): Opened by It Was Foretold: Holding Fortune Teller, 8 drops in a row merge with the first fruit they touch. Opened by It Was Foretold.
 
 **Fresh Cut** (fruit skin): Sold in the Daily shop for 1300 Buds.
 
@@ -7257,11 +7324,19 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Gum Tree** (jar skin): Opened by Wildlife Warrior: Hold 5 Australian pets at once. Opened by Wildlife Warrior.
 
+**Hellfire** (profile frame): Opened by Ninth Circle: Beat the depth 9 boss holding 2 Cursed charms. Opened by Ninth Circle.
+
 **Hex Eye** (profile picture): Opened by Full Coven: Clear a jar holding each Cursed charm (over all your runs). Opened by Full Coven.
 
 **Honeycomb** (profile frame): Sold in the Daily shop for 1500 Buds.
 
+**Hot Streak** (profile picture): Opened by Heating Up: Reach a combo of 5 in 12 jars in a row. Opened by Heating Up.
+
 **Jackpot** (profile frame): Sold in the Daily shop for 1500 Buds.
+
+**Knockout** (profile picture): Opened by One-Hit Wonder: At depth 9 or deeper, one merge scores a boss's whole target. Beat the boss. Opened by One-Hit Wonder.
+
+**Kraken's Grip** (profile frame): Opened by Dead Reckoning: Merge 3 of the Kraken's shifting fruit with the first fruit they touch, and beat it. Opened by Dead Reckoning.
 
 **Little Devil** (player): Opened by Deal with the Devil: Win a run holding a Cursed charm. Opened by Deal with the Devil.
 
@@ -7313,6 +7388,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Overgrowth** (profile frame): Sold in the Daily shop for 1500 Buds.
 
+**Overripe** (profile frame): Opened by Penicillin: Beat The Rot with 8 mouldy fruit in the jar. Opened by Penicillin.
+
 **Overripe** (profile picture): Opened by Compost Heap: Drop 1,000 Overripe fruit (over all your runs). Opened by Compost Heap.
 
 **Past It** (fruit skin): Opened by Past Its Best: Let 25 fruit go mouldy (over all your runs). Opened by Past Its Best.
@@ -7323,6 +7400,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Peregrine Falcon** (profile picture): Opened by Falconer: Raise a Peregrine Falcon to level 5. Opened by Falconer.
 
+**Pet Caterpillar** (player): Opened by One of Everything: Your caterpillar eats a Cherry, Strawberry, Grape, Lemon and Orange in that order in one run. Other meals between them are fine. Opened by One of Everything.
+
+**Phoenix** (player): Opened by Rise and Rise Again: Phoenix saves you 14 times in one run. Opened by Rise and Rise Again.
+
+**Phoenix** (profile picture): Opened by Twice Burned: Overflow twice in one boss jar, get saved both times, and beat the boss. Opened by Twice Burned.
+
 **Piggy Bank** (player): Sold in the Daily shop for 700 Buds.
 
 **Piggy Bank** (profile picture): Sold in the Daily shop for 300 Buds.
@@ -7332,6 +7415,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Pink Ceramic** (jar skin): Opened by Piggy Banked: Win a run with the Piggy Jar. Opened by Piggy Banked.
 
 **Planks** (jar skin): Opened by Unboxed: Win a run with the Crate Jar. Opened by Unboxed.
+
+**Prospector** (player): Opened by Motherlode: Turn 4 rocks into gold fruit in one jar. Opened by Motherlode.
 
 **Puffball** (profile picture): Opened by Puff Piece: Drop 100 Puffball fruit (over all your runs). Opened by Puff Piece.
 
@@ -7349,13 +7434,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Rock Star** (profile picture): Opened by Rock and Roll Hall of Fame, you!: Win a run on Ripeness 8 holding 5 rock items (as in You Rock!). Opened by Rock and Roll Hall of Fame, you!.
 
-**Rogues' Gallery** (fruit skin): Not open to anyone yet: it has no award.
+**Rogues' Gallery** (fruit skin): Opened by Rogues' Gallery: Beat every boss, the final bosses too. Opened by Rogues' Gallery.
 
 **Rotten Egg** (profile picture): Opened by Rotten to the Core: Drop 100 Rotten Egg fruit (over all your runs). Opened by Rotten to the Core.
 
 **Sad Pear** (profile picture): Opened by Pear-Shaped: Lose a run with a Pear (7) over the line. Opened by Pear-Shaped.
 
 **Seedpod** (profile picture): Opened by Sower: Drop 1,000 Seedpod fruit (over all your runs). Opened by Sower.
+
+**Short Fuse** (player): Opened by Down to the Wire: Reach a boss's target with a Boom blast when you have 1 drop or none left. Opened by Down to the Wire.
 
 **Short Fuse** (profile picture): Sold in the Daily shop for 300 Buds.
 
@@ -7395,15 +7482,23 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Thunderhead** (background): Opened by Supercell: Make Supercell. Opened by Supercell.
 
+**Thunderhead** (profile frame): Opened by Lightning Rod: Beat The Storm with every bolt dodged, 2 or more. Opened by Lightning Rod.
+
 **Tiny Reaper** (player): Opened by Cheat Death: Beat The Reaper. Opened by Cheat Death.
 
 **Treehouse** (background): Opened by Sanctuary: Make Sanctuary. Opened by Sanctuary.
+
+**Trick Shot** (profile picture): Opened by Off Both Walls: A fruit you throw bounces off both walls, then merges with the first fruit it touches. Opened by Off Both Walls.
 
 **Ultra Instinct Cherry** (profile picture): Opened by Ascended: Make every Fusion II, over all your runs. Opened by Ascended.
 
 **Usurper** (player): Opened by Regicide: Beat The Melon Queen. Opened by Regicide.
 
 **Velvet** (jar skin): Opened by Charmed Life: Win a run with the Charm Jar. Opened by Charmed Life.
+
+**Victory Laurel** (profile frame): Opened by Victory Lap: Beat the depth 24 boss. Opened by Victory Lap.
+
+**Volcano** (background): Opened by Krakatoa: Volcano gains +25 Mult in one run. Opened by Krakatoa.
 
 **Whipbird** (profile picture): Opened by Whip Smart: Raise a Whipbird to level 5. Opened by Whip Smart.
 
@@ -7445,6 +7540,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: A Puffball floats like a Balloon, then pops into a Seedpod.
 - Makes it: Balloon Vine, Dandelion Field, Puffball Vine, Mutagen.
 - Uses it, Party Popper: When it pops, every fruit touching it grows a size.
+- Uses it, High Flyer: Merging one above the gold line is +0.25 Mult for the run.
+- Uses it, Double Bubble: Two merging with each other get ×8.
 - Uses it, High Wire: A floating Balloon reaches the gold line for you.
 - Uses it, Helix: She never grabs a floating Balloon.
 - Uses it, The Weaver: Her silk never wraps one, but it adds no weight to snap a strand either.
@@ -7719,7 +7816,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, The Gambler: The reels pick the size, but your variants still drop.
 - Uses it, The Grandmaster: In phase 2 he only turns plain fruit Black.
 - Uses it, Helix: Every kind does something different when she grabs it.
-- Uses it: Spectral Orchard, Specimen Board, Hybrid Vigour, Chimera, The Splice, Séance, Mimic, Party Popper, Kintsugi, Compote, Briar Patch, Pea Shooter, Triple Yolk.
+- Uses it: Spectral Orchard, Specimen Board, Hybrid Vigour, Chimera, The Splice, Séance, Mimic, Party Popper, Kintsugi, Compote, Smash Hit, High Flyer, Double Bubble, Cactus Garden, Briar Patch, Pea Shooter, Triple Yolk.
 - Works against it, The Slick: Every fruit is Slippery, so no variant drops.
 - Works against it, The Negative: It copies the size only. Its fruit are plain.
 - Works against it, Sour Graft: Every variant item sends rocks instead.
@@ -7769,6 +7866,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Citrus Leafminers contract: Citrus Leafminers for one jar, for 4 coins.
 - Makes it: Glasshouse Graft, Sugar Glass Pear, Haunted Glasshouse, Spectral Orchard, Mutagen.
 - Uses it, Kintsugi: The halves turn gold and join back up, which counts as a merge.
+- Uses it, Smash Hit: Each one that breaks is +0.25 Mult for the run.
 - Uses it, Pip Collector: Two smaller halves mean more small merges.
 - Uses it, Small Fry: The halves are smaller, and small merges are ×2.
 - Uses it, Helix: Glass breaks in her grip, so she cannot hold it.
@@ -7823,7 +7921,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: A charm that grows each jar and comes at depth 1 grows about 23 times.
 - Makes it: Spare Jar, Thick Skin, Hardy, Rootstock, Fertiliser, Hot Sauce.
 - Uses it, Big Colony: Every ring adds Mult for the rest of the run.
-- Uses it: Keepsake, Old Oak, Pip Collector, Compost, Tiki Bar, Compound Interest, Gold Standard, Truant's Note, Phoenix, Volcano, Powder Keg, Vintage, Heirloom, White Flag, Grafter, Momentum, Snowball, Juicer, Honey Pot.
+- Uses it: Smash Hit, High Flyer, Cactus Garden, Keepsake, Old Oak, Pip Collector, Compost, Tiki Bar, Compound Interest, Gold Standard, Truant's Note, Phoenix, Volcano, Powder Keg, Vintage, Heirloom, White Flag, Grafter, Momentum, Snowball, Juicer, Honey Pot.
 - Works against it: Skip Voucher.
 
 **Heavy and bouncy fruit** (Fruit you can get): Heavy fruit sink and push others aside. Bouncy ones spring 4 times.
@@ -8321,6 +8419,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: A Bramble Lizard pops like a Thorny fruit, then stays a Chameleon.
 - Makes it: Bramble Hedge, Holly Bush, Lizard Thicket, Spectral Orchard, Mutagen.
 - Uses it, Briar Patch: It pops up to 3, and each counts as a merge.
+- Uses it, Cactus Garden: Each fruit it pops is +0.1 Mult for the run.
 - Uses it, Ashes: 15 points for each fruit popped.
 - Uses it, Bonfire: Each pop lights the next 3 merges.
 - Uses it, The Weaver: Landing on her silk cuts the strand.
@@ -8810,3 +8909,24 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - **Bird Bath Time**: Give your birds 15 baths in one jar. Title: Splish Splash.
 - **Wildlife Warrior**: Hold 5 Australian pets at once. Opens Gum Tree (jar skin). Title: Wildlife Warrior.
 - **Crikey!**: Win a run holding 5 Australian pets. Title: Crikey!.
+- **Victory Lap**: Beat the depth 24 boss. Opens Victory Laurel (profile frame). Title: Thrice Crowned.
+- **No Escape**: At depth 9 or deeper, one Singularity black hole merges 6 fruit at once. Opens Event Horizon (profile frame). Title: Spaghettified.
+- **Rise and Rise Again**: Phoenix saves you 14 times in one run. Opens Phoenix (player). Title: Reborn.
+- **Ninth Circle**: Beat the depth 9 boss holding 2 Cursed charms. Opens Hellfire (profile frame). Title: Damned.
+- **Krakatoa**: Volcano gains +25 Mult in one run. Opens Volcano (background). Title: Volcanologist.
+- **Rogues' Gallery**: Beat every boss, the final bosses too. Opens Rogues' Gallery (fruit skin). Title: Most Wanted.
+- **Off Both Walls**: A fruit you throw bounces off both walls, then merges with the first fruit it touches. Opens Trick Shot (profile picture). Title: Trickster.
+- **One-Hit Wonder**: At depth 9 or deeper, one merge scores a boss's whole target. Beat the boss. Opens Knockout (profile picture). Title: Heavy Hitter.
+- **Twice Burned**: Overflow twice in one boss jar, get saved both times, and beat the boss. Opens Phoenix (profile picture). Title: Firewalker.
+- **Down to the Wire**: Reach a boss's target with a Boom blast when you have 1 drop or none left. Opens Short Fuse (player). Title: Bomb Squad.
+- **Deja Vu**: Merge all 6 of the drops Time Machine repeats in one jar. Opens Clockwork (background). Title: Timekeeper.
+- **Lead to Gold**: Have gold fruit of 6 different sizes in the jar at once. Opens Alchemist (player). Title: 24 Carat.
+- **Heating Up**: Reach a combo of 5 in 12 jars in a row. Opens Hot Streak (profile picture). Title: On Fire.
+- **It Was Foretold**: Holding Fortune Teller, 8 drops in a row merge with the first fruit they touch. Opens Fortune Teller (background). Title: Soothsayer.
+- **Motherlode**: Turn 4 rocks into gold fruit in one jar. Opens Prospector (player). Title: Forty-Niner.
+- **One of Everything**: Your caterpillar eats a Cherry, Strawberry, Grape, Lemon and Orange in that order in one run. Other meals between them are fine. Opens Pet Caterpillar (player). Title: Plump.
+- **Dead Reckoning**: Merge 3 of the Kraken's shifting fruit with the first fruit they touch, and beat it. Opens Kraken's Grip (profile frame). Title: Kraken Tamer.
+- **Tall Tale**: In phase 2, the fruit Anansi collects is a Rockmelon (10) or bigger. Beat him. Opens Anansi's Web (profile frame). Title: Storyteller.
+- **Cold Shoulder**: Land 3 Frozen fruit that freeze nothing, and beat Cold Snap. Opens Cold Snap (profile frame). Title: Snowflake.
+- **Penicillin**: Beat The Rot with 8 mouldy fruit in the jar. Opens Overripe (profile frame). Title: Mould Breaker.
+- **Lightning Rod**: Beat The Storm with every bolt dodged, 2 or more. Opens Thunderhead (profile frame). Title: Grounded.

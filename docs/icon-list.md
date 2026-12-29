@@ -39,7 +39,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `us_fork` | Bent Fork | Common | Junk from Spanna. It was like that. It does nothing. |
 | `us_sock` | Footy Sock | Common | Junk from Spanna. With a hole for the big toe. It does nothing. |
 
-## Batch 3: charms (198)
+## Batch 3: charms (202)
 
 | grid | name | rarity | what it does |
 |---|---|---|---|
@@ -241,6 +241,10 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `tarot` | Tarot Deck | Cursed | 1 in 4 fruit is a Wildcard. |
 | `pcook` | Pressure Cooker | Cursed | Merges in the top half of the jar get ×3 Mult. |
 | `hstone` | Heart of Stone | Cursed | Every merge gets ×1.2 Mult for each rock in the jar. |
+| `smash` | Smash Hit | Uncommon | Gains +0.25 Mult every time a Glass fruit shatters. |
+| `flyer` | High Flyer | Uncommon | Gains +0.25 Mult every time a Balloon merges above the gold line near the top of the jar. |
+| `dbub` | Double Bubble | Common | Two Balloons merging get ×8 Mult. |
+| `cactus` | Cactus Garden | Uncommon | Gains +0.1 Mult every time a Thorny fruit pops another fruit. |
 
 ## Batch 4: Orchard items (75)
 

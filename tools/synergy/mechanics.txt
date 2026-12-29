@@ -87,6 +87,8 @@
 . A Puffball floats like a Balloon, then pops into a Seedpod.
 + bvine dfield pufv mutag
 * popper: When it pops, every fruit touching it grows a size.
+* flyer: Merging one above the gold line is +0.25 Mult for the run.
+* dbub: Two merging with each other get ×8.
 * wire: A floating Balloon reaches the gold line for you.
 * ivy medusa
 * helix: She never grabs a floating Balloon.
@@ -104,6 +106,7 @@
 + miner: Sugar Glass: every Lemon and Orange. It breaks into two fruit 2 sizes smaller, also when it lands on a bigger fruit.
 + ct.cminer: Citrus Leafminers for one jar, for 4 coins.
 * kintsugi: The halves turn gold and join back up, which counts as a merge.
+* smash: Each one that breaks is +0.25 Mult for the run.
 * pip: Two smaller halves mean more small merges.
 * fry: The halves are smaller, and small merges are ×2.
 * helix: Glass breaks in her grip, so she cannot hold it.
@@ -144,6 +147,7 @@
 . A Bramble Lizard pops like a Thorny fruit, then stays a Chameleon.
 + bhedge holly lthick sporch mutag
 * briar: It pops up to 3, and each counts as a merge.
+* cactus: Each fruit it pops is +0.1 Mult for the run.
 * ash: 15 points for each fruit popped.
 * bonfire: Each pop lights the next 3 merges.
 * web: Landing on her silk cuts the strand.
@@ -804,7 +808,7 @@
 . A run is 8 depths of 3 jars: two normal, then a boss. That is 24 jars.
 . The first jar's target at each depth: 100, 260, 600, 1,300, 2,700, 5,500, 10,000 and 18,000. The second jar asks 30% more, the boss 60% more.
 . A charm that grows each jar and comes at depth 1 grows about 23 times.
-* keep oak pip compost tiki cint gstd tnote phoenix volcano pkeg
+* smash flyer cactus keep oak pip compost tiki cint gstd tnote phoenix volcano pkeg
 * bmin.Big_Colony: Every ring adds Mult for the rest of the run.
 - skv
 ## t.boss | How bosses work | The run | thick

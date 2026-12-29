@@ -373,6 +373,15 @@ linger stopw: A longer Lap.
 bvine wire: A Balloon under the line counts as the pile reaching the gold line.
 cplum wire: A high pile turns Chameleons red and gives ×3 Mult.
 bvine popper: Every Balloon ends in a pop, and the fruit around it grow.
+bvine flyer: Balloons wait above the gold line, right where their merges count.
+dfield flyer: Balloons wait above the gold line, right where their merges count.
+pufv flyer: A Puffball is a Balloon while it floats, so merging it up there counts.
+bvine dbub: More Balloons, so more chances of two of one size at once.
+dfield dbub: More Balloons, so more chances of two of one size at once.
+swap dbub: Hold a Balloon back until its twin comes, then send up both.
+dbub flyer: Two Balloons merging near the top get ×8 and grow High Flyer.
+flyer x lid: Balloons pop against his palm at once, so few merge up there.
+dbub x lid: Balloons pop against his palm at once, so two rarely meet.
 limbo wire: The line sits lower, so the gold line does too. ×3 and ×3.
 pcook wire: The curse lowers the gold line as well, and both pay ×3 up there.
 rgard garg: A rock every 8th drop, +0.5 Mult each, and none count as over the line.
@@ -406,6 +415,10 @@ mtap stooth: Sticky fruit from the tree, 20 points a merge.
 ffox stooth: The fox's Sticky merges are ×2 and 20 points more.
 mtap wall: A Sticky fruit stays where it touches the wall.
 bhedge briar: Thorns pop 3 instead of 1, and each pop is a merge.
+bhedge cactus: Every fruit a Thorny pops is +0.1 Mult for the run.
+holly cactus: Every fruit a Thorny pops is +0.1 Mult for the run.
+briar cactus: A Thorny pops up to 3 fruit instead of 1, and each one counts.
+cactus compost: A popped fruit counts as destroyed, so both grow from the same thorn.
 bhedge bonfire: Each pop makes your next 3 merges ×2.
 bhedge ash: 15 points a pop.
 term ash: A Brittle fruit that crumbles still pays.
@@ -472,6 +485,11 @@ magpie hall: The bird makes gold, Hallmark counts it.
 alch hall: Gold that makes gold.
 ggraft kintsugi: Every Glass becomes one gold fruit.
 kintsugi hall: Gold fruit for Hallmark, one from every Glass.
+ggraft smash: Every Glass that breaks is +0.25 Mult for the run.
+sglass smash: Every Glass that breaks is +0.25 Mult for the run.
+kintsugi smash: Glass breaks under any fruit that lands on it, not only a bigger one, so the Mult grows more often.
+smash vise: Glass he squeezes breaks as well, so the Mult still grows.
+miner smash: Sugar Glass is Glass, and every Lemon and Orange is one.
 shoe lucky: 1 in 2 instead of 1 in 4.
 shoe snake: 1 in 3 instead of 1 in 6.
 shoe prosp: Gold twice as often.

@@ -1575,6 +1575,19 @@ Counting rules proposed: only the boss jar at the end of a depth (no mini bosses
 | Set | Sudden Death | Beat The Negative, The Grandmaster and Helix on Ripeness 8 (over all runs) | Cold Blooded | Legendary | frame Victory Laurel |
 | Set | ~~Rogues' Gallery~~ | built in v1.269 (wins from then on, `kb.<id>`) | Most Wanted | Legendary | skin Rogues' Gallery |
 
+## The first four variant charms (v1.270, 29 Dec, built)
+
+From the user's notebook and the 16 they passed. All need a source of their variant or Mutagen to be offered (`req`).
+
+| Charm | Rarity | What it does | Splash |
+|---|---|---|---|
+| Smash Hit `smash` | Uncommon | +0.25 Mult for the run every time a Glass shatters (`glX`) | A mallet strikes, shards fly |
+| High Flyer `flyer` | Uncommon | +0.25 Mult for the run every time a Balloon merges above the gold line (`hiY`, top 30%, drawn on the jar: the user's "top third") | Three winged balloons take off |
+| Double Bubble `dbub` | Common | Two Balloons merging get ×8 (`c.bub`) | Two gum bubbles blow up and burst |
+| Cactus Garden `cactus` | Uncommon | +0.1 Mult for the run every time a Thorny pops a fruit (`thX`) | Cacti shoot up and flower |
+
+Changed from the passed list after the bot (`BALANCE.md` "The first four variant charms"): Smash Hit and High Flyer were +0.15, Double Bubble ×4.
+
 ## New fusions, list 1 (29 Dec, waiting on the user's pick, nothing built)
 
 The first is the user's own pair from the Fusions tab (`fz_my810nve`, ability left to Claude). Numbers are first guesses, not measured. A fusion's size follows the user's power sketch (C+C weakest). Uses items that had no fusion, the Common variant sources first.
