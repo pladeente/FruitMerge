@@ -1595,7 +1595,7 @@ Seven ideas of the user's and three that share their code (Northern Lights, Wrec
 | Item | How it works in the code | Scene |
 |---|---|---|
 | Corkscrew Willow `cwill`, Orchard | 1 in 10 `coil`. `vDrop` calls `coGo` on the next drop once it has landed: `f.cs` 1 up, 3 hanging, 2 falling (`coTk`). It passes through the pile on the way up and stops under the line. `f.ctp` is its top, read by `chMood` | The fruit is wound in copper, the spring stretches, wood curls fall |
-| Silver Birch `sbirch`, Orchard | 1 in 12 `bridge`, `f.bu` joins left (3 lights). `brTk` looks for two matching fruit that touch it and pulls them together through `ykQ`, as the Double Yolk does. `f.bm` / `f.bs`: touching a Magnet or a Static fruit | A steel plate across the fruit, silver sparks run along it |
+| Silver Birch `sbirch`, Orchard | 1 in 12 `bridge`, `f.bu` joins left. `brTk` looks for two matching fruit that touch it and pulls them together through `ykQ`, as the Double Yolk does. `f.bm` / `f.bs`: touching a Magnet or a Static fruit | Solid silver, made like the gold fruit (`silvSpr`; the user, 29 Dec: "like golden fruit but silver"), duller with each join. Red glints beside a Magnet, blue beside a Static fruit. Silver sparks run from one match to the other |
 | Polarity `polar`, tool, 5 charge | `magnet` and `static` swap (`sp` and `sp2`). With neither in the jar the held fruit turns Static | Red and blue sparks off each one |
 | Tether `tether`, tool, 5 charge | Two taps (`ttA`, then `ttS`). `thTk` shortens the string a drop at a time, follows `f.mz.nf` (what a merge made) and pulls two of a size in | A string that sags, tightens and snaps |
 | Pogo Stick `pogo` | Coiled springs every drop, `f.pg` counts, x(1 + 0.25 a spring), 3 at most | Rim: a pogo stick hops |

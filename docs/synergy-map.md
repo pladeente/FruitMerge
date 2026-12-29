@@ -7906,7 +7906,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, The Portrait: She never paints one, but it can blow up your clean pairs.
 
 **Bridges** (Fruit you can get): Two matching fruit that both touch it merge through it, 3 times.
-- Rule: The three lights on it show how many are left. Then it is a plain fruit.
+- Rule: It is solid silver, a little duller after each. Then it is a plain fruit.
 - Rule: Touching a Magnet, it pulls in the match of any fruit touching it. Touching a Static fruit, it is Static too.
 - Rule: A Bridge still merges with its own size, like any fruit.
 - Makes it: Silver Birch, Power Line, Mutagen.

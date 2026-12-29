@@ -190,7 +190,7 @@
 * tidy: It gets a fruit out from under the pile to its match.
 ## t.bridge | Bridges | Fruit you can get | sbirch | bridge
 ~ Two matching fruit that both touch it merge through it, 3 times.
-. The three lights on it show how many are left. Then it is a plain fruit.
+. It is solid silver, a little duller after each. Then it is a plain fruit.
 . Touching a Magnet, it pulls in the match of any fruit touching it. Touching a Static fruit, it is Static too.
 . A Bridge still merges with its own size, like any fruit.
 + sbirch power mutag
