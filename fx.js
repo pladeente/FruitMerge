@@ -8686,7 +8686,7 @@ function fxLC(A,c,lay,t,ids,fn){const cv=c.canvas;if(!cv||!c.getTransform){for(c
   for(const id of ids){x.save();try{fn(x,id);}catch(e){if(typeof errLog==='function')errLog(e);else console.error(e);}x.restore();x.setTransform(m);}L.k=k;L.t=t;}
  c.save();c.setTransform(1,0,0,1,0,0);c.globalAlpha=1;c.imageSmoothingEnabled=false;c.drawImage(L.cv,0,0);c.restore();}
 /* v1.148 the variant payoffs. Specimen Board: a cork board on two legs at the rim with a pinned specimen for each kind of variant dropped this jar (the Mult it gives), a star on the newest pin. Chimera: a stitched beast on the rim, lion's head, goat's head, snake's tail; when it turns a merge into a variant it roars and a seam of stitches flies to the new fruit. Mutagen: a bubbling green flask in the Orchard diorama; a fruit it mutates gets a green spark and a ring */
-const VORD=['ghost','balloon','glass','ovr','cham','thorn','pod','yolk'],
+const VORD=['ghost','balloon','glass','ovr','cham','thorn','pod','yolk','coil','bridge','static'],
  CHMS=['............cc........','...........c..c.......','..kkkk....kkkkk.......','.kYYYYk..kssssdk......','kYyyyYYk.ksksssk......','kYykyyYYkkssssk...gg..','kYyyyyyYnnnnnsdk..gGg.','kRwyyyYnwnnwnnsdk..Gg.','.kRRyYknnnnnnnnsdkkgG.','..kkYkknwnnwnnnnssGGk.','....kk.knnnnnnnnnkkk..','........kNk...kNk.....','........kkk...kkk.....'],
  CHMR=['............cc........','...........c..c.......','..kkkk....kkkkk.......','.kYYYYk..kssssdk......','kYyyyYYk.ksksssk......','kYykyyYYkkssssk...gg..','kYyyyyyYnnnnnsdk..gGg.','kwRRRyYnwnnwnnsdk..Gg.','kRRRRYknnnnnnnnsdkkgG.','.kwkYkknwnnwnnnnssGGk.','..kk.k.knnnnnnnnnkkk..','........kNk...kNk.....','........kkk...kkk.....'];
 Object.assign(ORP,{mutag:[.6,11]});
@@ -8694,9 +8694,9 @@ Object.assign(FXS,{
  spec:{tick(s,g,dt){if(s.fl>0)s.fl-=dt;const v=s.l.vs||[];if(s.n0!=null&&v.length>s.n0){s.fl=.6;s.fi=VORD.indexOf(v[v.length-1]);}s.n0=v.length;},
   back(c,g,s,t){const P=g.P,x=fq(fxRX('spec',.64,50,g),P),y=fq(fxRim(g),P),R=fxPt(c,x,y,P),vs=new Set(s.l.vs||[]);c.save();c.globalAlpha=s.p;
    for(const i of[-6,5]){for(let j=-3;j<0;j++){R(i-1,j,'k');R(i+1,j,'k');R(i,j,'N');}}
-   for(let j=-15;j<=-3;j++)for(let i=-9;i<=8;i++){const e=j===-15||j===-3||i===-9||i===8,f=j===-14||j===-4||i===-8||i===7;R(i,j,e?'k':f?(j===-14||i===-8?'E':'N'):(fhs(i,j)<.25?'E':fhs(i,j+9)<.18?'N':'n'));}
-   VORD.forEach((v,k)=>{const i=-6+(k%4)*4,j=k<4?-12:-8,on=vs.has(v);if(on){R(i-1,j+1,'k',4,3);R(i,j+1,SPC[v]||'w',2,2);R(i,j+1,'w');R(i+1,j,'k');R(i+1,j-1,k%2?'r':'b');}else{R(i,j+2,'c',2,1);R(i,j+3,'s',2,1);}});
-   if(s.fl>0&&s.fi>=0){const k=s.fi,i=-6+(k%4)*4,j=k<4?-12:-8;fxStar(c,x+(i+1)*P,y+(j-2)*P,P,[1,2,1][Math.min(2,Math.floor((.6-s.fl)/.12))%3],'y');}c.restore();}},
+   for(let j=-19;j<=-3;j++)for(let i=-9;i<=8;i++){const e=j===-19||j===-3||i===-9||i===8,f=j===-18||j===-4||i===-8||i===7;R(i,j,e?'k':f?(j===-18||i===-8?'E':'N'):(fhs(i,j)<.25?'E':fhs(i,j+9)<.18?'N':'n'));}
+   VORD.forEach((v,k)=>{const i=-6+(k%4)*4,j=-16+4*(k>>2),on=vs.has(v);if(on){R(i-1,j+1,'k',4,3);R(i,j+1,SPC[v]||'w',2,2);R(i,j+1,'w');R(i+1,j,'k');R(i+1,j-1,k%2?'r':'b');}else{R(i,j+2,'c',2,1);R(i,j+3,'s',2,1);}});
+   if(s.fl>0&&s.fi>=0){const k=s.fi,i=-6+(k%4)*4,j=-16+4*(k>>2);fxStar(c,x+(i+1)*P,y+(j-2)*P,P,[1,2,1][Math.min(2,Math.floor((.6-s.fl)/.12))%3],'y');}c.restore();}},
  chim:{tick(s,g,dt){if(s.rr>0)s.rr-=dt;},ev(s,n,o,A,g){if(n!=='chim'||!(s.p>0))return;s.rr=.6;const P=g.P,x0=s.hx||g.L,y0=s.hy||g.top;A.add({k:'fn',x:x0,y:y0,T:.55,fa:.9,d:(c,q,g)=>{const u=Math.min(1,q.t/.45),P=g.P;for(let k=0;k<7;k++){const v=Math.max(0,u-k*.05);if(v<=0)continue;const px=x0+(o.x-x0)*v,py=y0+(o.y-y0)*v-Math.sin(v*Math.PI)*40;fxR(c,px,py,P,k%2?'w':'k');fxR(c,px+P,py+P,P,k%2?'k':'w');}if(u>=1)fxStar(c,o.x,o.y-o.r,P,2,'y');}});},
   back(c,g,s,t){const P=g.P,x=fq(fxRX('chim',.84,66,g),P),y=fq(fxRim(g),P),R=fxPt(c,x,y,P),roar=s.rr>0&&fst(s.rr,10)%2===0,b=roar?0:(fst(t,3)%2),S=roar?CHMR:CHMS,H=S.length;s.hx=x-9*P;s.hy=y-(H-7)*P;c.save();c.globalAlpha=s.p;
    for(let j=0;j<H;j++)for(let i=0;i<S[j].length;i++){const ch=S[j][i];if(ch!=='.')R(i-11,j-H-(j<11?b:0),ch);}

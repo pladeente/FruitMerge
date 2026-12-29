@@ -307,7 +307,7 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  smash:{n:'Smash Hit',r:1,c:6,req:['ggraft','sglass','china','mutag'],d:'Gains +0.25 Mult every time a Glass fruit shatters.',add:c=>c.ch.v||0,live:1},
  cactus:{n:'Cactus Garden',r:1,c:6,req:['bhedge','holly','ppear','mutag'],d:'Gains +0.1 Mult every time a Thorny fruit pops another fruit.',add:c=>c.ch.v||0,live:1},
  /* v1.148 variant bends, batch 2 */
- mimic:{n:'Mimic',r:2,c:8,req:['cplum','krose','mutag'],d:'When a Chameleon lands, it copies the biggest fruit it touches, whatever the size, and merges with it.'},
+ mimic:{n:'Mimic',r:2,c:8,req:['cplum','krose','jackbox','aurora','mutag'],d:'When a Chameleon lands, it copies the biggest fruit it touches, whatever the size, and merges with it.'},
  briar:{n:'Briar Patch',r:1,c:6,req:['bhedge','holly','ppear','mutag'],d:'Thorny fruit pop up to 3 fruit instead of 1, one at a time. Each one popped counts as a merge.'},
  pea:{n:'Pea Shooter',r:1,c:6,req:['podt','sunf','mutag'],d:'The Cherry from a Seedpod is fired at the nearest Cherry in the jar.'},
  tyolk:{n:'Triple Yolk',r:2,c:8,req:['tstem','squash','mutag'],d:'After a Double Yolk merge, the new fruit keeps pulling in fruit of its size and merging. When none are left, it takes fruit one size smaller.'},
