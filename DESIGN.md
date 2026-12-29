@@ -1620,7 +1620,7 @@ Duet drew them (`var-hybrids.js`, from `claude/variant-hybrids-art-iovelc`, only
 | `brb` | Barbed Wire (Bridge, Thorny) | Each pair it joins pops the smallest fruit touching it. After the third it is Thorny |
 | `mse` | Mousetrap (Coiled, Thorny) | Pops the smallest fruit on top of it, then springs if nothing else is on it. After its last spring it is Thorny |
 
-**The twelve fusions (v1.280, 30 Dec, built; the user's go).** Each Rare, 12 coins, Orchard: each half's variant 1 in 12 and its hybrid 1 in 12 (`VSP`, `DVS`, `HYO` = hybrid to fusion), `rv` as batch 4. Scenes in `splash7.js`. Bits = small bits in place of `hybfx` while held. Rim = a solid piece on the jar rim. **What a Conker (and its Cherry), a Chandelier's halves, Barbed Wire, a Mousetrap, a Flytrap and a Headless fruit pop counts as a merge** (the user, 30 Dec; `thM`), Briar Patch or not. A plain Thorny fruit's pop and a Devilled Egg's do not.
+**The twelve fusions (v1.280, 30 Dec, built; the user's go).** Each a Fusion I, 12 coins, Orchard: each half's variant 1 in 12 and its hybrid 1 in 12 (`VSP`, `DVS`, `HYO` = hybrid to fusion), `rv` as batch 4. Scenes in `splash7.js`. Bits = small bits in place of `hybfx` while held. Rim = a solid piece on the jar rim. **What a Conker (and its Cherry), a Chandelier's halves, Barbed Wire, a Mousetrap, a Flytrap and a Headless fruit pop counts as a merge** (the user, 30 Dec; `thM`), Briar Patch or not. A plain Thorny fruit's pop and a Devilled Egg's do not.
 
 | Fusion | Halves | Fruit | Scene |
 |---|---|---|---|
