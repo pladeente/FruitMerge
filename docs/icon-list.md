@@ -556,6 +556,12 @@ Grander than the two halves they are made of: one new object, never the two icon
 | `rcandy` | Rock Candy | Fusion I | 1 in 12 fruit is Overripe, 1 in 12 is Glass and 1 in 12 is an Amethyst. An Amethyst grows one size every 3 drops, up to a Pear (7). Drop a bigger fruit on it and it shatters into two fruit of its own size. |
 | `ophouse` | Opera House | Fusion I | 1 in 12 fruit is Glass, 1 in 12 is Thorny and 1 in 12 is a Chandelier. Drop a bigger fruit on a Chandelier and it shatters into two Thorny fruit one size smaller. Each one pops the smallest fruit it lands on, and that counts as a merge. |
 | `nleaf` | New Leaf | Fusion I | 1 in 12 fruit is Overripe, 1 in 12 is a Chameleon and 1 in 12 is an Autumn Leaf. An Autumn Leaf grows one size every 4 drops, up to a Pear (7). Its merge gets ×0.5 Mult more for each time it grew. Then it turns into a Chameleon. |
+| `obask` | One Basket | Fusion I | 1 in 12 fruit is a Balloon, 1 in 12 is a Double Yolk and 1 in 12 is a Hot Air Balloon. A Hot Air Balloon floats up for 5 drops. When it merges, the new fruit rises to the line and takes its match with it. They merge above the gold line. |
+| `ehunt` | Egg Hunt | Fusion I | 1 in 12 fruit is a Chameleon, 1 in 12 is a Double Yolk and 1 in 12 is a Painted Egg. A Painted Egg is a Chameleon. When it merges, the new fruit pulls in its match and merges again. Both merges score as the biggest fruit in the jar. |
+| `hchest` | Horse Chestnut | Fusion I | 1 in 12 fruit is Thorny, 1 in 12 is a Seedpod and 1 in 12 is a Conker. A Conker pops the smallest fruit it lands on. When it merges it drops a Thorny Cherry, which pops a fruit of size 4 or smaller. Each fruit they pop counts as a merge. |
+| `grena` | Grenadine | Fusion I | 1 in 12 fruit is a Seedpod, 1 in 12 is a Double Yolk and 1 in 12 is a Pomegranate. When a Pomegranate merges it drops two Cherries, and they merge with each other. The new fruit also pulls in its match and merges again. |
+| `ofence` | On the Fence | Fusion I | 1 in 12 fruit is a Bridge, 1 in 12 is Thorny and 1 in 12 is Barbed Wire. Two matching fruit that both touch Barbed Wire merge, 3 times. Each time it also pops the smallest fruit touching it, which counts as a merge. Then it turns Thorny. |
+| `cboard` | Cheese Board | Fusion I | 1 in 12 fruit is Coiled, 1 in 12 is Thorny and 1 in 12 is a Mousetrap. On each of your next 3 drops a Mousetrap pops the smallest fruit on top of it, which counts as a merge. Then it springs up to the line. After that it turns Thorny. |
 
 ## Batch 8: bosses and curses (52)
 
