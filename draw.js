@@ -280,12 +280,12 @@ function drawSyr(c,x,y,r){const n=Math.max(7,Math.round(r/Math.max(2,Math.round(
  C(-Math.round(n*.45),-Math.round(n*.62),'#ffffff');C(-Math.round(n*.45)+1,-Math.round(n*.62),'#fff0c8');}
 /* v1.273 the looks of batch 3's five fruit (engine.js DVP: pin, bub, doll, mir, pfr), on the fruit sprite's own cells (Q), the fruit and its face still showing. Each picture is kept by size, cell, frame and state (MXC), one drawImage a fruit.
    Piñata: rings of cut paper fringe and a loop. Bubble: a soap film round it, a small bubble on the film for each split left. Doll: a headscarf with a knot, a seam round the middle, a painted flower. Mirrorball: a skin of square mirrors that wink. Puffer: a pale belly, fins, spikes that grow with every drop it floats */
-const MXC=new Map(),MXV={pin:1,bub:1,doll:1,mir:1,pfr:1};
+const MXC=new Map(),MXV={pin:1,bub:1,doll:1,mir:1,pfr:1,spi:1,hdl:1,sfl:1,fly:1,str:1,crk:1,dev:1,crum:1,rkt:1};let mxRk=0; /* mxRk: New Year's Eve is held, a Boom fruit is a Rocket (engine.js sets it) */
 function drawMix(c,f,x,y,r,t,v){const l=f.l!=null?f.l:3,sa=SPR[l],Q=sa?2*r*(ARS[l]||1)/ARW[l]:Math.max(2,r/8),R=r/Q,ht=f.x==null,ph=(f.seed||0)*7,st=fps=>RMO?0:Math.floor(t*fps+ph),
- fr=v==='pin'?st(5)%4:v==='bub'?st(5)%6:v==='mir'?st(6)%8:v==='pfr'?(f.sp==='thorn'?5:Math.max(0,Math.min(4,5-(f.bl==null?5:f.bl)))):0,ex=v==='bub'?Math.max(1,3-(f.bbn||0)):v==='pfr'?st(6)%2:0,
+ fr=v==='pin'?st(5)%4:v==='bub'?st(5)%6:v==='mir'?st(6)%8:v==='pfr'?(f.sp==='thorn'?5:Math.max(0,Math.min(4,5-(f.bl==null?5:f.bl)))):MXF[v]?MXF[v](f,st):0,ex=MXE[v]?MXE[v](f,st):v==='bub'?Math.max(1,3-(f.bbn||0)):v==='pfr'?st(6)%2:0,
  key=v+l+'|'+Q.toFixed(2)+'|'+R.toFixed(1)+'|'+fr+'|'+ex;let im=MXC.get(key);
  if(!im){if(MXC.size>160)MXC.clear();const N=Math.ceil(R)+9,S=Math.ceil((2*N+1)*Q),o=S/2;im=document.createElement('canvas');im.width=im.height=S;const k=im.getContext('2d'),M=new Map(),put=(i,j,col)=>M.set(i+','+j,col),ins=(i,j,d=.6)=>i*i+j*j<=(R-d)*(R-d),fc=(FRUIT[l]||FRUIT[3])[0];
-  MXD[v]({R,put,ins,fr,ex,fc,ht,M,l});for(const[q,col]of M){const n=q.indexOf(','),i=+q.slice(0,n),j=+q.slice(n+1),a=Math.round(o+(i-.5)*Q),b=Math.round(o+(j-.5)*Q);k.fillStyle=col;k.fillRect(a,b,Math.max(1,Math.round(o+(i+.5)*Q)-a),Math.max(1,Math.round(o+(j+.5)*Q)-b));}MXC.set(key,im);}
+  MXD[v]({R,put,ins,fr,ex,fc,ht,M,l});for(const[q,col]of M){if(!col)continue;const n=q.indexOf(','),i=+q.slice(0,n),j=+q.slice(n+1),a=Math.round(o+(i-.5)*Q),b=Math.round(o+(j-.5)*Q);k.fillStyle=col;k.fillRect(a,b,Math.max(1,Math.round(o+(i+.5)*Q)-a),Math.max(1,Math.round(o+(j+.5)*Q)-b));}MXC.set(key,im);}
  c.drawImage(im,Math.round(x)-im.width/2,Math.round(y)-im.height/2);}
 const MXD={
  pin({R,put,ins,fr}){const C=[['#ff5fa8','#d6236f','#8a0f45'],['#ffd43b','#f09a00','#a85a00'],['#3fd0c0','#159a94','#0b5a5c'],['#b06bff','#7a35d0','#43157f']],h=Math.max(3,Math.round(R*.3)),Ri=Math.round(R);
@@ -323,10 +323,77 @@ const MXD={
   /* the fins, up and down */
   const F=R>13?['...kkkk.','.kkyyyyk','kOoykyyk','kOooyokk','kOooykok','kOookoyk','.kkOokkk','...kkk..']:R>8?['..kkk.','kkyyyk','kOoyok','kOooyk','kkOokk','..kkk.']:['.kkk','kOyk','kOok','.kkk'],K={k:'#4a2a08',O:'#c87a10',o:'#f0a020',y:'#ffd860'},dy=ex?-1:0,w=F[0].length,h=F.length;for(const d of[-1,1])F.forEach((row,j)=>{for(let i=0;i<w;i++)if(row[i]!=='.')put(d*(Ri-2+i),Math.round(R*.14)+j-(h>>1)+(i>w/2?dy:0),K[row[i]]);});}
 };
+/* Batch 4's looks (the seven doubles of D4, the Crumble Apple, the Rocket). fr = the state that shows how far it is, ex = the idle frame.
+   Spirit: wax and a cork, and a paler wax while it is still a Ghost. Headless: a high collar and a flame. Soufflé: a dish, a crust that rises. Flytrap: jaws that open as it gets hungry. Starter: a cloth lid, dough under it for each bud left. Cracker: paper twists. Devilled Egg: horns, egg white, paprika. Crumble Apple: a crust that breaks up. Rocket: a nose cone, fins, a flame */
+const MXF={spi:f=>f.sp==='ghost'?1:0,sfl:f=>f.ov===1?1:0,fly:f=>Math.max(0,Math.min(3,4-(f.ov==null?4:f.ov))),str:f=>Math.min(3,f.bud||0),crum:f=>Math.max(0,Math.min(3,4-(f.crn==null?4:f.crn)))},
+ MXE={hdl:(f,st)=>st(8)%4,sfl:(f,st)=>st(4)%4,fly:(f,st)=>f.ov<=1?st(6)%2:0,dev:(f,st)=>st(4)%2,rkt:(f,st)=>st(12)%4,crk:(f,st)=>st(3)%6};
+Object.assign(MXD,{
+ spi({R,put,ins,fr}){const Ri=Math.round(R),W=fr?['#ffd0ea','#e886c4','#b04a9a','#5c2468']:['#ff7a94','#c8244e','#8e1238','#4a0620'],D=[.34,.12,.5,.2,.42,.08,.3],ed=(i,j)=>!ins(i-1,j,.3)||!ins(i+1,j,.3)||!ins(i,j-1,.3);
+  for(let i=-Ri;i<=Ri;i++){const u=(i/R+1)/2,k=Math.min(6,Math.floor(u*7)),m=Math.abs(u*7-k-.5),L=Math.round(-R*.66+R*(D[k]*(m<.36?1:.25)));for(let j=-Ri;j<=L;j++){if(!ins(i,j,.3))continue;put(i,j,ed(i,j)||j===L?W[3]:m<.36&&m>.2&&u>.5||u>.8?W[2]:i+j<-R*1.05||m<.12&&j>-R*.6&&u<.6?W[0]:W[1]);}}
+  const w=Math.max(1,Math.round(R*.2)),h=Math.max(3,Math.round(R*.34));for(let j=0;j<=h;j++)for(let i=-w-1;i<=w+1;i++){const e=Math.abs(i)>w||j===h;put(i,-Ri-j+1,e?'#4a2a14':i<-w*.3?'#f0cc94':i>w*.4?'#a8743c':(i*3+j*5+40)%7===0?'#8a5a2c':'#d4a464');}},
+ hdl({R,put,ins,ex}){const Ri=Math.round(R),O=[],G=new Set(),B=(i,j,c)=>{O.push([i,j,c]);G.add(i+','+j);};
+  /* the collar: up both cheeks to a point outside, the red lining faces us */
+  for(let j=Math.round(-R*.5);j<=Ri+1;j++){const v=(j+R*.5)/(R*1.5),e=Math.sqrt(Math.max(0,R*R-j*j)),o=Math.sqrt(Math.max(0,1-Math.pow(Math.max(0,j)/(Ri+2.2),2)))*(Ri+2.2)+(1-v)*R*.22,n=e-(v<.25?0:(v-.25)*(v-.25)*R*.75+1);for(const d of[-1,1])for(let i=Math.max(0,Math.floor(n));i<=o;i++){const q=(i-n)/Math.max(1,o-n);B(d*i,j,q<.55?(d<0?'#e8482c':'#b8242c'):d<0?'#5a4a86':'#3a2c5e');}}
+  for(const[i,j]of O)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(!G.has((i+a)+','+(j+b)))put(i+a,j+b,'#170c2a');for(const[i,j,c]of O)put(i,j,c);
+  const cy=Math.round(R*.86);for(const[i,j,c]of[[0,-1,'#fff3a0'],[-1,0,'#ffd43b'],[0,0,'#ffffff'],[1,0,'#e09600'],[0,1,'#a86000']])put(i,cy+j,c);
+  const h=Math.max(4,Math.round(R*.62)),F=[],S=new Set();for(let j=0;j<h;j++){const u=j/h,x=Math.round(Math.sin(u*4+ex*1.57)*(.4+u*1.3)),w=R*.27*Math.sqrt(1-u)*(u<.2?.7+u*1.5:1);for(let i=-Math.round(w);i<=Math.round(w);i++){F.push([i+x,-Ri-j+1,Math.abs(i)<w*.4&&u<.55?'#fff3a0':Math.abs(i)<w*.75&&u<.75?'#ffb52e':'#ff6a1a']);S.add((i+x)+','+(-Ri-j+1));}}
+  for(const[i,j]of F)for(const[a,b]of[[1,0],[-1,0],[0,-1]])if(!S.has((i+a)+','+(j+b)))put(i+a,j+b,'#7a1c10');for(const[i,j,c]of F)put(i,j,c);},
+ sfl({R,put,ins,fr,ex}){const Ri=Math.round(R),y0=Math.round(R*.54),w=x=>Math.sqrt(Math.max(0,R*R-x*x)),top=Math.round(w(y0))+1;
+  /* the dish: a rim, then flutes that narrow to the foot */
+  for(let j=y0;j<=Ri+1;j++){const u=(j-y0)/(Ri+1-y0),W=Math.round(top-u*R*.24);for(let i=-W-1;i<=W+1;i++){const e=Math.abs(i)>W||j===Ri+1||j===y0,z=(i+90)%3;put(i,j,e?'#4a4a78':j<=y0+1?(i<0?'#ffffff':'#e4e4f4'):z===0?'#a4a6cc':i>W*.55?'#c8c9e2':i<-W*.5?'#ffffff':'#eceaf8');}}
+  /* the crust: three puffs over the crown, browner on the right, sugar on it. It stands taller just before it grows */
+  const up=fr?Math.max(1,Math.round(R*.12)):0,P=[],G=new Set(),y1=Math.round(-R*.6);for(const[a,b,q]of[[-.46,-.72,.36],[.46,-.72,.36],[0,-.92,.42]]){const X=a*R,Y=b*R-up,q2=q*R+.3;for(let j=Math.floor(Y-q2);j<=y1;j++)for(let i=Math.floor(X-q2);i<=X+q2;i++)if((i-X)**2+(j<Y?(j-Y)**2:0)<=q2*q2){const k=i+','+j;if(!G.has(k)){G.add(k);}P.push([i,j,((i-X)+(j-Y)*1.4)/q2]);}}
+  for(const[i,j]of P)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(!G.has((i+a)+','+(j+b)))put(i+a,j+b,'#6a3208');for(const[i,j,q]of P)put(i,j,q<-1?'#fff0b0':q<-.3?'#ffcf5a':q<.5?'#eea02c':'#c06c14');
+  for(const[a,b]of[[-.5,-.8],[-.1,-1.1],[.2,-.95],[.55,-.8],[-.3,-.66],[.36,-.66]])put(Math.round(a*R),Math.round(b*R)-up,'#ffffff');
+  if(R>8)for(const[a,o]of[[-.34,0],[.34,2]]){const f=(ex+o)&3,Y=Math.round(-R*1.32)-up-f;for(let q=0;q<3;q++)put(Math.round(a*R)+((q+f)&1),Y-q,f===3?'#ffffff66':'#ffffffcc');}},
+ fly({R,put,ins,fr,ex}){const Ri=Math.round(R),n=Math.max(4,Math.min(8,Math.round(R*.5))),gp=[.12,.24,.36,.46][fr]*R+(ex?-1:0),T=R>11?3:2;
+  for(const d of[-1,1]){const lip=i=>d*(gp+R*(d<0?.22:.3)-Math.abs(i/R)*R*.2),R2=R+1.3;
+   for(let i=-Ri-1;i<=Ri+1;i++)for(let j=0;j<=Ri+2;j++){const y=d*j,r=Math.hypot(i,y),l=Math.abs(lip(i));if(r>R2+.05||j<l)continue;const e=r>R2-.7||j<l+1;put(i,y,e?'#173a10':j<l+1+Math.max(1,R*.13)?(i<0?'#ff6a8a':'#d62a58'):i+y<-R*.75?'#c4ec5a':i+y>R*.7?'#3d7a1a':'#7cc030');}
+   for(let k=0;k<n;k++){const x=Math.round((-1+(k+.5)*2/n)*R*.86),l=Math.round(Math.abs(lip(x)));for(let q=0;q<T;q++){const y=d*(l-q);if(!ins(x,y,-.4))continue;put(x-1,y,q<T-1?'#173a10':null);put(x+1,y,q<T-1?'#173a10':null);put(x,y,q===T-1?'#ffffff':'#f2f0c0');}}}
+  },
+ str({R,put,ins,fr}){const Ri=Math.round(R),y1=Math.round(-R*.36),W=Math.round(Math.sqrt(R*R-y1*y1))+1;
+  /* dough pushes out under the cloth: one swell for each bud left */
+  for(let k=0;k<3-fr;k++){const X=Math.round([-.7,.7,.04][k]*R),q=R*[.23,.21,.15][k]+.5,Y=y1+q*.5;for(let j=0;j<=q*2.2;j++)for(let i=-Math.ceil(q)-1;i<=Math.ceil(q)+1;i++){const e=(i/q)**2+Math.max(0,(j-q*.7)/q)**2;if(e>1.35)continue;put(X+i,Math.round(Y-q*.3)+j,e>.9?'#8a5f30':i+j<q*.3?'#fffaf0':i>q*.4?'#dcb880':'#f6e3bc');}}
+  /* the cloth: red check, a string, a frill */
+  const cw=R>11?3:2;for(let j=-Ri-1;j<=y1;j++)for(let i=-W;i<=W;i++){if(i*i+j*j>(R+.9)*(R+.9))continue;const e=i*i+j*j>(R-.1)*(R-.1),a=Math.floor((i+90)/cw)&1,b=Math.floor((j+90)/cw)&1;put(i,j,e?'#5a1020':a&&b?'#c81f36':a||b?(i>R*.4?'#e08a92':'#f4a8ac'):i>R*.4?'#e4d6d4':'#ffffff');}
+  for(let i=-W;i<=W;i++){put(i,y1,i%3?'#e0b060':'#8a5f20');const f=(i+90)%4,L=f<2?2:1;for(let q=1;q<=L+1;q++)put(i+(i<0?-1:i>0?1:0)*(q>1&&Math.abs(i)>W-2?1:0),y1+q,q>L?'#5a1020':f===0?'#c81f36':f===3?'#e08a92':'#ffffff');}
+  if(R>8){const b=Math.round(R*.3);for(const[i,j]of[[0,0],[-1,-1],[-2,-1],[-2,0],[1,-1],[2,-1],[2,0],[-1,2],[1,2],[-1,1],[1,1]])put(b+i,y1+j,'#f6d088');put(b,y1,'#8a5f20');}},
+ crk({R,put,ins,ex}){const Ri=Math.round(R),C=['#ff7a8a','#e02a4a','#a01236','#4a0620'],g=['#fff3a0','#ffc02e','#b87400'],L=Math.min(7,Math.max(3,Math.round(R*.5)));
+  for(const d of[-1,1]){/* the paper over the cheek, with its gold band */
+   for(let j=-Ri;j<=Ri;j++)for(let i=Math.round(R*.58);i<=Ri;i++){if(!ins(i,j,.3))continue;const e=!ins(i+1,j,.3)||!ins(i,j-1,.3)||!ins(i,j+1,.3),q=i-Math.round(R*.58);put(d*i,j,e?C[3]:q===0?C[3]:q<=(R>11?2:1)?g[(j+99)%3===0?0:j>R*.3?2:1]:j<-R*.35?C[0]:j>R*.35?C[2]:C[1]);}
+   /* the twist, then the fan */
+   for(let q=0;q<=L;q++){const h=Math.max(1,Math.round(R*(.12+.5*q/L)));for(let j=-h-1;j<=h+1;j++){const e=Math.abs(j)>h||q===L&&(j+90)%3===0,z=(j+90+q)%4;put(d*(Ri+q),j,e?C[3]:q===0?g[1]:q>=L-1?g[j<0?0:1]:z===0?C[2]:j<-h*.3?C[0]:C[1]);}}
+   put(d*(Ri+L+1),0,null);}
+  if(R>8){const X=Math.round(-R*.75),Y=Math.round(-R*.3);if(ex<2)for(const[i,j]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]])put(X+i,Y+j,ex===0||!(i||j)?'#ffffff':'#fff3a0');}},
+ dev({R,put,ins,ex}){const Ri=Math.round(R),H=Math.max(3,Math.round(R*.46));
+  /* the horns */
+  for(const d of[-1,1]){const P=[],G=new Set();for(let q=0;q<=H;q++){const u=q/H,x=R*.5+Math.sin(u*2.2)*R*.2,y=-R*.8-q,w=Math.max(0,(1-u)*R*.17);for(let i=Math.round(x-w);i<=Math.round(x+w);i++){P.push([d*i,Math.round(y),u>.75?'#ffd0a0':(d*i<d*x)===(d>0)?'#ff6a4a':'#c81a24']);G.add(d*i+','+Math.round(y));}}
+   for(const[i,j]of P)for(const[a,b]of[[1,0],[-1,0],[0,-1],[0,1]])if(!G.has((i+a)+','+(j+b)))put(i+a,j+b,'#4a0814');for(const[i,j,c]of P)put(i,j,c);}
+  /* half a boiled egg it sits in: the white's edge waves, a swirl of yolk, paprika */
+  for(let j=Math.round(R*.3);j<=Ri+1;j++)for(let i=-Ri-1;i<=Ri+1;i++){const r=Math.hypot(i,j);if(r>R+1.2)continue;const l=R*.52+Math.sin((i/R)*8)*R*.07;if(j<l)continue;const e=r>R+.2||j<l+1;put(i,j,e?'#7a5a4a':i+j<R*.35?'#ffffff':i>R*.45?'#d8d2dc':'#f6f2f0');}
+  const y=Math.round(R*.78),w=Math.max(2,Math.round(R*.42)),h=Math.max(1,Math.round(R*.15));for(let j=-h;j<=h;j++)for(let i=-w;i<=w;i++){const e=(i/w)**2+(j/(h+.4))**2;if(e<=1.05)put(i,y+j,j===h&&(i+90)%3===0?'#d88a10':j<0&&i<w*.5?'#ffe46a':i>w*.45?'#e8a018':'#ffc62e');}
+  for(const[a,b]of[[-.3,.72],[.05,.8],[.28,.7],[-.62,.66],[.6,.72],[-.1,.7]])put(Math.round(a*R),Math.round(b*R),'#d8341a');
+  /* the tail, its tip flicks */
+  if(R>8){const X=Ri+1,Y=Math.round(R*.3);for(const[i,j]of[[-1,3],[0,3],[1,2],[2,1],[3,0],[3,-1],[1,0],[1,-1],[0,1],[-1,1]])put(X+i,Y+j,'#4a0814');for(const[i,j]of[[-1,2],[0,2],[1,1],[2,0],[2,-1]])put(X+i,Y+j,'#e02a2a');const t=ex?1:0;for(const[i,j,c]of[[2,-5,'#4a0814'],[1,-4,'#4a0814'],[2,-4,'#ff6a4a'],[3,-4,'#4a0814'],[0,-3,'#4a0814'],[1,-3,'#ff6a4a'],[2,-3,'#e02a2a'],[3,-3,'#c81a24'],[4,-3,'#4a0814'],[1,-2,'#4a0814'],[2,-2,'#c81a24'],[3,-2,'#4a0814']])put(X+i+t,Y+j,c);}},
+ crum({R,put,ins,fr}){const Ri=Math.round(R),P=[],G=new Set(),K=[[-.72,-.42,.25],[-.45,-.68,.28],[-.1,-.84,.3],[.28,-.78,.28],[.6,-.56,.27],[.8,-.28,.2],[-.3,-.44,.24],[.12,-.52,.26],[.46,-.34,.2],[-.86,-.16,.16]],gone=[[],[9],[9,5,8],[9,5,8,0,6]][fr];
+  K.forEach(([a,b,q],k)=>{if(gone.includes(k))return;const X=a*R,Y=b*R,r=q*R+.4;for(let j=Math.floor(Y-r);j<=Y+r;j++)for(let i=Math.floor(X-r);i<=X+r;i++){const e=((i-X)**2+(j-Y)**2)/(r*r),z=(i*7+j*11+k*5+300)%9;if(e>1||e>.8&&z<2)continue;P.push([i,j,(i-X+(j-Y)*1.2)/r+(z<2?.5:z>7?-.5:0)]);G.add(i+','+j);}});
+  for(const[i,j]of P)for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]])if(!G.has((i+a)+','+(j+b)))put(i+a,j+b,'#5a2c0c');for(const[i,j,q]of P)put(i,j,q<-.8?'#ffe9ae':q<-.1?'#f0bc62':q<.7?'#cf8c36':'#9a5a1e');
+  for(const[a,b]of[[-.4,-.8],[.2,-.92],[.5,-.62],[-.1,-.6]])if(ins(Math.round(a*R),Math.round(b*R),-1))put(Math.round(a*R),Math.round(b*R),'#ffffff');
+  /* the bits that have come off lie on its cheeks */
+  for(let k=0;k<fr*3;k++){const a=[2.7,.5,2.2,.9,2.95,.2,1.8,1.2,2.45][k],X=Math.round(Math.cos(a)*R*.84),Y=Math.round(Math.sin(a)*R*.84);put(X,Y,'#f0bc62');put(X+1,Y,'#cf8c36');put(X,Y+1,'#5a2c0c');put(X+1,Y+1,'#5a2c0c');}},
+ rkt({R,put,ins,ex}){const Ri=Math.round(R),r=['#ff8a7a','#e63946','#a5142a','#4a0620'],h=Math.max(4,Math.round(R*.5)),y1=Math.round(-R*.6),W=Math.sqrt(R*R-y1*y1);
+  /* the fins stand out behind */
+  for(const d of[-1,1]){const F=Math.max(3,Math.min(6,Math.round(R*.42)));for(let q=0;q<=F;q++){const a=Math.round(R*(.1+.34*q/F)),b=Math.round(R*(.78+.3*q/F));for(let j=a;j<=b;j++){const e=j===a||j===b||q===F;put(d*(Math.round(R*.82)+q),j,e?r[3]:d<0?(j<a+2?r[0]:r[1]):j>b-3?r[2]:r[1]);}}}
+  /* the nose cone and its steel band */
+  for(let j=-Ri-h;j<=y1;j++){const u=(j+Ri+h)/(y1+Ri+h),w=Math.round(W*Math.sqrt(u*(1.6-.6*u)));for(let i=-w;i<=w;i++){const e=Math.abs(i)===w||j===-Ri-h,b=y1-j<(R>11?3:2);put(i,j,e?r[3]:b?(i<-w*.4?'#ffffff':i>w*.4?'#7a84a8':'#c3cce4'):i<-w*.3?r[0]:i>w*.35?r[2]:r[1]);}}
+  if(R>8)for(const x of[-.4,0,.4])put(Math.round(x*W),y1-1,'#4a5280');
+  /* the nozzle and its flame */
+  const n=Math.max(1,Math.round(R*.26));for(let j=0;j<2;j++)for(let i=-n-j;i<=n+j;i++)put(i,Ri-1+j,Math.abs(i)===n+j?'#1b1440':i<0?'#a9b4d0':'#5a628c');const L=[3,5,4,6][ex];for(let j=0;j<L;j++){const w=Math.max(0,Math.round(n*(1-j/L)));for(let i=-w;i<=w;i++)put(i,Ri+1+j,j<L*.4&&Math.abs(i)<=w*.5?'#fff3a0':j<L*.7?'#ffb52e':'#ff6a1a');}}
+});
 /* v1.273 a fruit a Mirrorball lit (dsc): squares of coloured light travel over it. A loose seed (sd): three pips on the Cherry */
 function drawDsc(c,x,y,r,t){const P=Math.max(2,Math.round(r/9)),n=r>30?7:5,s=RMO?0:Math.floor(t*8)/8;for(let k=0;k<n;k++){const u=((k*.37+s*.16)%1)*2-1,v=[-.68,.12,.6,-.22,.74,-.45,.36][k],w=Math.sqrt(Math.max(0,1-v*v))*.86,X=x+u*w*r,Y=y+v*r*.95,e=Math.abs(u)>.75?1:2;const q=k%5,a=Math.round(X),b=Math.round(Y);c.fillStyle=['#c0307a','#1f8fc0','#c08a00','#6b3fc0','#8a86b0'][q]+'aa';c.fillRect(a+1,b+1,P*e+1,P*e+1);c.fillStyle=['#ff9ad8','#9aecff','#fff07a','#d4b8ff','#ffffff'][q];c.fillRect(a,b,P*e,P*e);if(e>1){c.fillStyle='#ffffff';c.fillRect(a,b,P,P);}}}
 function drawSd(c,x,y,r){const P=Math.max(1.5,r/9);for(const[i,j]of[[-3,3],[0,5],[3,3]]){c.fillStyle='#5a2408';c.fillRect(Math.round(x+(i-.9)*P),Math.round(y+(j-.9)*P),Math.ceil(P*1.9),Math.ceil(P*2.4));c.fillStyle='#ffe9b0';c.fillRect(Math.round(x+(i-.4)*P),Math.round(y+(j-.5)*P),Math.ceil(P),Math.ceil(P*1.5));}}
-function drawSp(c,f,x,y,r,t){const sp=f.sp;c.lineCap='round';{const v=MXV[sp]?sp:f.dv&&MXV[f.dv]&&(sp===DVP[f.dv][0]||f.dv==='pfr'&&sp==='thorn')?f.dv:0;if(v){drawMix(c,f,x,y,r,t,v);if(!(f.frz>0))return;}}
+function drawSp(c,f,x,y,r,t){const sp=f.sp;c.lineCap='round';{const v=sp==='bomb'&&mxRk?'rkt':MXV[sp]?sp:f.dv&&MXV[f.dv]&&(D4[f.dv]?sp&&!(f.dv==='hdl'&&sp==='thorn'):sp===DVP[f.dv][0]||f.dv==='pfr'&&sp==='thorn')?f.dv:0;if(v){drawMix(c,f,x,y,r,t,v);if(!(f.frz>0))return;}}
  if(sp==='sticky'&&f.syr)drawSyr(c,x,y,r);
  else if(sp==='sticky'){c.strokeStyle='#e8a317';c.lineWidth=3;c.beginPath();c.arc(x,y,r+1,0,7);c.stroke();c.fillStyle='#f4b400d8';dot(c,x-r*.35,y+r*.98,r*.13+1);dot(c,x+r*.22,y+r*1.02,r*.1+1);c.beginPath();c.ellipse(x-r*.35,y+r*1.14,r*.08+1,r*.15+1,0,0,7);c.fill();}
  else if(sp==='wild'){const h=(t*140)%360;c.lineWidth=3;c.strokeStyle=`hsl(${h},90%,58%)`;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.strokeStyle=`hsl(${(h+180)%360},95%,70%)`;c.setLineDash([4,7]);c.lineDashOffset=-t*30;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.setLineDash([]);c.lineDashOffset=0;for(let q=0;q<3;q++){const a=t*1.6+q*2.09;dot(c,x+Math.cos(a)*(r+6),y+Math.sin(a)*(r+6),r*.08+1.5,`hsl(${(h+q*120)%360},95%,65%)`);}}
