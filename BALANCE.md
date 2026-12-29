@@ -1189,6 +1189,37 @@ The Reaper and Spawn made harder (the user: both beat the bot less than an avera
 - **Tried for Spawn, 168 jars each (old 49):** toxin 2% and toads 4%: 54. Limit of 20 toads: 52. 1 toad in 3 strikes: 51. Toads 4% and 1 in 3: 49. The spit at 8% instead of 5%: the same.
 - The bot does not try to merge the fruit he wants or spits on, so a person who does should lose less than this. To judge by playing.
 
+## Batch 4 of the 64 ideas (v1.275, 29 Dec)
+`tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, against holding nothing.
+
+| Fusion | Score | Its two halves together |
+|---|---|---|
+| Confetti Cannon | ×1.67 | ×1.30 |
+| Sourdough Starter | ×1.11 | ×1.05 |
+| Monster Mash | ×1.07 | ×1.10 |
+| New Year's Eve | ×1.07 | ×1.08 |
+| Apple Crumble | ×1.06 | ×1.02 |
+| Wine Cellar | ×1.03 | ×1.06 |
+| Devilled Eggs | ×0.96 | ×1.00 |
+| Soufflé | ×0.94 | ×1.03 |
+| Venus Flytrap | ×0.91 | ×0.95 |
+| Sleepy Hollow | ×0.90 | ×0.94 |
+
+| Charm, with | Score without it | With it | Grew |
+|---|---|---|---|
+| True Colours, Confetti Cannon | ×1.67 | ×1.89 | +0.21 |
+| Pea Shooter, Confetti Cannon | ×1.67 | ×1.68 | |
+| Growth Spurt, Wine Cellar | ×1.03 | ×1.11 | +0.09 |
+| Growth Spurt, Soufflé | ×0.94 | ×1.02 | +0.07 |
+| Growth Spurt, Sleepy Hollow | ×0.90 | ×0.94 | +0.06 |
+| Growth Spurt, Monster Mash | ×1.07 | ×1.16 | +0.05 |
+| Growth Spurt, Venus Flytrap | ×0.91 | ×0.92 | +0.04 |
+
+- **Confetti Cannon is the strong one**, in line with Jack-in-the-Box and Northern Lights (×1.60): every Cracker leaves a Chameleon behind.
+- **Sleepy Hollow and Venus Flytrap lose score alone:** the fruit they pop are removed, not merged. The charms that pay for it (Cactus Garden, Briar Patch, Bonfire, Compost) were not held here.
+- The bot does not aim: it never leaves a Soufflé alone on purpose, or drops a Rocket where it lights the most fruit.
+- 24 seeds is a rough measure: a few hundredths either way is noise.
+
 ## Batch 3 of the 64 ideas (v1.273, 29 Dec)
 `tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, against holding nothing. "Grew" is the Mult a charm earned in that one jar.
 
