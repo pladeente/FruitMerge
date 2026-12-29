@@ -550,6 +550,12 @@ Grander than the two halves they are made of: one new object, never the two icon
 | `confetti` | Confetti Cannon | Fusion I | 1 in 12 fruit is a Chameleon, 1 in 12 is a Seedpod and 1 in 12 is a Cracker. When a Cracker merges, a Cherry drops out, and that Cherry is a Chameleon. |
 | `nye` | New Year's Eve | Fusion I | Every 6th fruit is a Rocket, a Boom fruit that explodes when it lands. Every fruit it blows up counts as a merge. Every fruit left near the blast Glows (its merge always counts as part of a combo). |
 | `mash` | Monster Mash | Fusion I | 1 in 8 fruit is Overripe, up to a Pineapple (8). Every 10th fruit is a random fruit variant. A fruit that grows by itself turns into a random fruit variant too, and it works at once. |
+| `stunt` | Stunt Double | Fusion I | 1 in 12 fruit is a Ghost, 1 in 12 is a Chameleon and 1 in 12 is a Doppelgänger. A Doppelgänger sinks through the pile to the floor. There it becomes the size of the last fruit it passed, and turns into a Chameleon. |
+| `slevel` | Spirit Level | Fusion I | 1 in 12 fruit is a Ghost, 1 in 12 is a Double Yolk and 1 in 12 is Twin Spirits. When Twin Spirits merge, the new fruit turns its match into a Ghost. It sinks or rises through everything to reach the new fruit and merges again. |
+| `tmix` | Trail Mix | Fusion I | 1 in 12 fruit is a Ghost, 1 in 12 is a Seedpod and 1 in 12 is a Pip Ghost. A Pip Ghost leaves a Cherry behind for each fruit it sinks through, 3 at most. Then it turns into a Seedpod. |
+| `rcandy` | Rock Candy | Fusion I | 1 in 12 fruit is Overripe, 1 in 12 is Glass and 1 in 12 is an Amethyst. An Amethyst grows one size every 3 drops, up to a Pear (7). Drop a bigger fruit on it and it shatters into two fruit of its own size. |
+| `ophouse` | Opera House | Fusion I | 1 in 12 fruit is Glass, 1 in 12 is Thorny and 1 in 12 is a Chandelier. Drop a bigger fruit on a Chandelier and it shatters into two Thorny fruit one size smaller. Each one pops the smallest fruit it lands on, and that counts as a merge. |
+| `nleaf` | New Leaf | Fusion I | 1 in 12 fruit is Overripe, 1 in 12 is a Chameleon and 1 in 12 is an Autumn Leaf. An Autumn Leaf grows one size every 4 drops, up to a Pear (7). Its merge gets ×0.5 Mult more for each time it grew. Then it turns into a Chameleon. |
 
 ## Batch 8: bosses and curses (52)
 
