@@ -1326,7 +1326,7 @@ The user: variants should be able to reach near 100%, but only with effort, like
 |---|---|---|---|---|
 | Hybrid Vigour I to IV `hvig`..`hvig4` | C, U, R, L | variant ceiling 40/55/70/90% | IV: Hybrid | grafted sapling, a wrap per level, a gauge of the jar's variant share and the ceiling |
 | Specimen Board `spec` | C | +0.5 Mult per variant kind dropped this jar (`c.vn`) | Mixed Bag | cork board, a pinned specimen per kind |
-| Mutagen `mutag` (Orchard) | U | every 10th fruit (`muN`) a random variant of all 8; Sour Graft: a rock | Botanical Garden | bubbling flask in the diorama, a green spark to the fruit |
+| Mutagen `mutag` (Orchard) | U | every 10th fruit (`muN`) a random variant of all 11; Sour Graft: a rock | Botanical Garden | bubbling flask in the diorama, a green spark to the fruit |
 | Chimera `chim` | L | a merge with a variant in it makes a variant (from your sources, else any) | Full Catalogue | lion, goat and snake on the rim, roars and throws a seam of stitches |
 
 Awards (33): per variant 25/200/1,000 drops (`vd.<v>`, progress bars), Variety 3/5/8 kinds in a jar, Hybrid 15/25/40% of a won run's drops (min 40 drops), Full Bloom (hold IV), Pure Strain (90% one variant in a jar of 15+ drops), Under Glass (Terrarium win on Ripeness 4+).
@@ -1601,20 +1601,22 @@ From the user's notebook and the 16 they passed. All need a source of their vari
 
 Changed from the passed list after the bot (`BALANCE.md` "The first four variant charms"): Smash Hit and High Flyer were +0.15, Double Bubble ×4.
 
-## Batch 4 of the 64 ideas (the user's go, 29 Dec: "build all ten as long as they're fun")
+## Batch 4 of the 64 ideas (v1.275, 29 Dec, built)
 
-Doubles come at 1 in 12 beside each half at 1 in 12. Growth Spurt counts each fruit once (the user, 29 Dec). Mutagen's text says 8 variants, it is 11.
+Ten Orchard fusions (the user, 29 Dec: "build all ten as long as they're fun"). Seven are doubles, 1 in 12 beside each half at 1 in 12. Growth Spurt counts each fruit once (the user, 29 Dec: `f.gsp`). Rules in `engine.js` from "Batch 4" (`D4`, `D4R` = drops between turns), fruit looks in `drawMix` (`draw.js`), scenes in `splash5.js`, icons in `tools/icons/draw/g7.py`. Numbers: `BALANCE.md` "Batch 4".
 
-- **Wine Cellar** `wine` (wisp + ftrap): a Spirit sinks to the floor, then grows one size every 2 drops, up to a Pear (7). Scene, bits: a cork pops, red wine splashes and runs down the glass.
-- **Soufflé** `souffle` (ftrap + dfield): floats under the line, grows one size every 2 drops, up to a Pineapple (8). A fruit you drop that hits it collapses it: it falls and stops growing. Its own size merges with it. Bits: steam as it grows, golden crumbs when it collapses.
-- **Sourdough Starter** `starter` (ftrap + sunf): every 3 drops it buds off a fruit one size smaller (never under a Cherry), 3 times at most. Its merge scores +30 points a bud. Bits: a blob of dough stretches off, flour, bubbles.
-- **Devilled Eggs** `eggs` (squash + holly): when it merges, the new fruit pops the smallest fruit between it and its match, then pulls the match in. No match: it pops the smallest fruit it touches. Bits: small flames and paprika along the path.
-- **Apple Crumble** `crumble` (scrump + term): 1 in 10 is a Crumble Apple (6). Not merged after 4 drops it crumbles, up to 2 fruit touching it from below grow one size. Bits: crumbs and steam fall on those two.
-- **Sleepy Hollow** `hollow` (wisp + holly): a Headless fruit sinks to the floor, pops the smallest fruit it passed, then grows one size. Passed none: it turns Thorny. Merged on the way: no pop. Rim: a headless rider, the horse rears at each pop.
-- **Venus Flytrap** `flytrap` (ftrap + holly): every 4 drops it eats the smallest fruit touching it, an Orange (5) at most, and grows one size, up to a Pineapple (8). Rim: a potted flytrap from the front, jaws open as it gets hungry, then snap.
-- **Confetti Cannon** `confetti` (krose + sunf): a Cracker's merge drops a Cherry that is a Chameleon. Rim: a cannon that fires at each Cracker merge.
-- **New Year's Eve** `nye` (glade + gtree): every 6th fruit is a Rocket that explodes when it lands. What it blows up counts as merges, every fruit left near the blast Glows. Rim: a board counts 6 to 1, then a firework.
-- **Monster Mash** `mash` (monst + mutag): 1 in 8 is Overripe, every 10th a random variant. A fruit that grows by itself turns into a random variant that works at once. One that still has a variant keeps it. Rim: a laboratory table, lightning when a fruit changes.
+| Fusion | Fruit | How it works in the code | Scene |
+|---|---|---|---|
+| Wine Cellar `wine` (wisp, ftrap) | Spirit `spi` | A Ghost to the floor, then a size every 2 drops (`ripeF`, `d4Up`), up to a Pear (7) | Bits: a cork pops, wine splashes and runs down the glass |
+| Soufflé `souffle` (ftrap, dfield) | `sfl` | Floats with no end (`bl` 99), a size every 2 drops, up to a Pineapple (8). A dropped fruit that hits it: `sflX`, it falls and stops growing | Bits: steam as it grows, golden crumbs as it falls |
+| Sourdough Starter `starter` (ftrap, sunf) | `str` | `strB`: a fruit a size smaller every 3 drops, 3 at most (`f.bud`). Its merge: +30 a bud | Bits: a blob of dough stretches off, flour |
+| Devilled Eggs `eggs` (squash, holly) | `dev` | `devX`: the new fruit pops the smallest fruit between it and its match, then pulls it in. No match: the smallest it touches | Bits: small flames and paprika along the way |
+| Apple Crumble `crumble` (scrump, term) | Crumble Apple `crum`, 1 in 10 | `crumX` 4 drops after landing: destroyed, up to 2 fruit under it grow a size | Bits: crumbs and steam fall on those two |
+| Sleepy Hollow `hollow` (wisp, holly) | Headless `hdl` | `hdT` notes what it passes, `hdX` pops the smallest at the floor and it grows a size. Passed none: Thorny. Merged on the way: no pop | Rim: a headless rider, the horse rears |
+| Venus Flytrap `flytrap` (ftrap, holly) | `fly` | `flyE` every 4 drops: eats the smallest fruit touching it, an Orange (5) at most, and grows, up to a Pineapple (8). Nothing in reach: it tries again next drop | Rim: a potted flytrap, its jaws open as it gets hungry, then snap |
+| Confetti Cannon `confetti` (krose, sunf) | Cracker `crk` | `podX`: the Cherry it drops is a Chameleon | Rim: a cannon fires at each Cracker merge |
+| New Year's Eve `nye` (glade, gtree) | Rocket `rkt`, every 6th | Goes off as it lands, each fruit it blows up is a merge, `nyG` lights every plain fruit left in reach | Rim: a board counts 6 to 1, then a firework |
+| Monster Mash `mash` (monst, mutag) | none of its own | 1 in 8 Overripe, up to a Pineapple (8), every 10th a random variant. `mshV`: a fruit that grows by itself turns into one, unless it still has a variant | Rim: a laboratory table, lightning strikes |
 
 ## Batch 3 of the 64 ideas (v1.273, 29 Dec, built)
 

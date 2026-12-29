@@ -1820,3 +1820,69 @@ jackbox colours: It always merges red, for +0.06 Mult each.
 aurora colours: It pays by its own height, so most merges are red.
 wire colours: A tall pile turns Chameleons red, the best colour.
 colours x tidy: A low pile keeps Chameleons green, +0.03.
+# Batch 4 of the ideas (v1.275)
+wine low: It lies on the floor, where merges are ×2.
+wine seance: Its Ghosts rise to a fruit of their size and merge two sizes up.
+wine stories: Every fruit it sinks through is +0.02 Mult.
+wine compote: Each size it grows is a merge that scores.
+wine oak: A Spirit grows itself into a Pear, a size 7 fruit.
+wine cider: It stops at a Pear, and two Pears are a Pome merge.
+wine spurt: A Spirit that grows is +0.06 Mult, once a fruit.
+souffle flyer: It never comes down by itself, so its merge can wait above the gold line.
+souffle helium: +10 points to its merge for every drop it has floated.
+souffle dbub: Two Soufflés that merge in the air get ×8.
+souffle popper: Hit one with a drop: it pops, and every fruit touching it grows.
+souffle compote: Each size it grows is a merge that scores, and it floats on.
+souffle heavy: It grows up to a Pineapple by itself, so its merge is a big one.
+souffle x tidy: It takes a place in the jar until you hit it or match it.
+starter hoard: One fruit can leave three more in the jar.
+starter chain: Each bud is a size smaller, so merging two buds makes a match for the Starter.
+starter pea: The Cherry from each Seedpod is fired at a match.
+starter loose: The Cherries from its Seedpods count.
+starter x tidy: It fills the jar by itself.
+eggs cactus: Each fruit popped on the way is +0.1 Mult.
+eggs briar: Three fruit pop on the way instead of one, and each is a merge.
+eggs tyolk: It keeps pulling fruit in after the first match.
+eggs second2: The merge it pulls in is the second one, +0.1 Mult.
+eggs ash: Each pop is a fruit destroyed, 15 points.
+crumble cider: More Apples, and two of them are ×3.
+crumble ash: An Apple that crumbles is 15 points.
+crumble bonfire: Each one that crumbles makes your next 3 merges ×2.
+crumble compost: Each one that crumbles is a fruit destroyed.
+crumble heavy: Merge two before they crumble and you have a size 7.
+hollow stories: Every fruit it sinks through is +0.02 Mult.
+hollow cactus: What it pops at the floor is +0.1 Mult.
+hollow briar: It pops the 3 smallest fruit it passed, each a merge.
+hollow low: It ends up on the floor, a size bigger.
+hollow spurt: It grows a size when it pops a fruit.
+hollow seance: Its Ghosts sink to the floor anyway, then rise and merge two sizes up.
+flytrap cactus: Every fruit it eats is +0.1 Mult.
+flytrap briar: It eats 3 fruit at a time, and each is a merge.
+flytrap tidy: It eats the small fruit out of your way and stays one fruit itself.
+flytrap ash: Every fruit it eats is 15 points.
+flytrap bonfire: Every meal makes your next 3 merges ×2.
+flytrap spurt: It grows by itself, +0.06 Mult, once a fruit.
+flytrap x nurs: Cherries and Strawberries are the first thing it eats.
+confetti colours: Every Cracker leaves another Chameleon to merge.
+confetti mimic: The Cherry it drops copies the biggest fruit it touches.
+confetti wire: A tall pile turns its Chameleons red.
+confetti nurs: Every Cracker adds a Cherry.
+nye shrap: The blast reaches 50% further and hits 5, and lights more fruit too.
+nye shortf: Every fruit a Rocket hits is +0.2 Mult for the jar.
+nye slow: The fruit it lights keep your combo however long you wait.
+nye cresc: A string of glowing merges is all combo.
+nye chain: Glowing merges climb the combo without the rush.
+nye compost: Every Rocket destroys fruit.
+nye bbomb: The Rocket grows what it hits and leaves a Wildcard, and what is near still Glows.
+mash spec: Any of the 11 variants can turn up from a drop.
+mash compote: The fruit that grows scores as a merge, then turns into a variant.
+mash fertile: A plain fruit that grows on the floor turns into a variant too.
+mash spurt: Every fruit that grows by itself is +0.06 Mult.
+mash chim: Many kinds of variant at once, and they merge with their neighbours.
+mash hollow: A Headless fruit that grows turns into a variant straight away.
+wine x rot: Overripe fruit go mouldy on the floor, where a Spirit would age.
+flytrap x rot: Overripe fruit go mouldy on the floor, where they would have grown.
+wine x slime: An Overripe fruit never grows under the slime.
+crumble x hour: An Apple that crumbles costs you a drop.
+mash x slick: Every fruit is Slippery, so no variant drops.
+nye web: A blast in reach cuts the strand.

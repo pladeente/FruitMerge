@@ -65,7 +65,7 @@
 . It finds its own size, or stops on the floor.
 . While it sinks it cannot be wrapped, grabbed or marked by a boss.
 . A Wraithglass is a Ghost that turns to Glass when it goes solid.
-+ haunt wisp gbat belfry lava hglass sporch mutag
++ haunt wisp gbat belfry lava hglass wine hollow sporch mutag
 * stories: +0.02 Mult for every fruit one sinks through.
 . With Lava Lamp every Ghost is a Lava Blob: down to the floor, up to the line and round again for 6 drops.
 + bat.Colony: 2 Ghosts every visit.
@@ -88,7 +88,7 @@
 . It never counts as over the line while it floats, but it does count as pile height.
 . A floating Balloon weighs almost nothing, and bosses cannot wrap or grab it.
 . A Puffball floats like a Balloon, then pops into a Seedpod.
-+ bvine dfield bfest pufv bubble puffer mutag
++ bvine dfield bfest pufv bubble puffer souffle mutag
 * popper: When it pops, every fruit touching it grows a size.
 * flyer: Merging one above the gold line is +0.25 Mult for the run.
 * dbub: Two merging with each other get ×8.
@@ -125,7 +125,7 @@
 . Late Harvest grows them up to a Pear, Monstera up to a Pineapple.
 . Growing is not a merge, so it scores nothing without Compote. It does count for Anansi.
 . A Rotten Egg grows the same way, then becomes a Double Yolk.
-+ monst lateh ftrap hhen mutag
++ monst lateh ftrap hhen wine souffle flytrap starter mash mutag
 * spurt: +0.06 Mult each time one grows.
 * compote: The growth scores as a merge and keeps your combo alive.
 * collect: Growing to the size he wants counts as making it.
@@ -139,7 +139,7 @@
 . ×1.5 when green, ×2 yellow (pile above half the jar), ×3 red (above three quarters).
 . The fruit it makes is a Chameleon too, so one can pay again and again.
 . The disguise changes the points only. Charms still see the real size.
-+ cplum krose jackbox aurora disco lthick sporch mutag
++ cplum krose jackbox aurora disco lthick confetti sporch mutag
 * colours: Each merge is +0.03 Mult when green, +0.04 yellow, +0.06 red.
 * mimic: It copies the biggest fruit it touches and merges with it.
 * wire: Both want a tall pile.
@@ -153,7 +153,7 @@
 ~ Pops the smallest fruit it first lands on.
 . What it pops counts as destroyed. It never pops a rock, a gold fruit, or an anchored or petrified one.
 . A Bramble Lizard pops like a Thorny fruit, then stays a Chameleon.
-+ bhedge holly ppear puffer lthick sporch mutag
++ bhedge holly ppear puffer lthick flytrap eggs hollow sporch mutag
 * briar: It pops up to 3, and each counts as a merge.
 * cactus: Each fruit it pops is +0.1 Mult for the run.
 * ppear: What it pops comes back after Next, a size bigger.
@@ -164,7 +164,7 @@
 - hive: It can pop a pollinated fruit.
 ## t.pod | Seedpods | Fruit you can get | podt | pod
 ~ Drops a Cherry beside the new fruit when it merges.
-+ podt sunf pufv pinata mutag
++ podt sunf pufv pinata starter confetti mutag
 * loose: +0.08 Mult when that Cherry merges.
 * pea: The Cherry is fired at the nearest Cherry.
 * nurs: Every Cherry is Mult.
@@ -176,7 +176,7 @@
 - twins: The Cherry it drops is an Evil one.
 ## t.yolk | Double Yolks | Fruit you can get | tstem | yolk
 ~ After it merges, the new fruit pulls in one of its size and merges again.
-+ tstem squash hhen dolls mutag
++ tstem squash hhen dolls eggs mutag
 * second2: +0.1 Mult for the second merge.
 * tyolk: It keeps pulling until none are left.
 * cresc: The second merge is already ×2.
@@ -282,8 +282,9 @@
 . Coin: when it merges, it pays 1 coin.
 . Candied: when it merges, the merge scores 40 more points. This is not the Candied edition on an item.
 . Brittle: crumbles 6 seconds after landing if it has not merged, which counts as destroyed.
+. Crumble Apple: crumbles 4 drops after landing if it has not merged, which counts as destroyed. Up to 2 fruit touching it from below grow a size.
 . Golden egg: when it merges, it pays half the new fruit's size in coins.
-+ treat sbush mtree smaple term
++ treat sbush mtree smaple term crumble
 + mites: Every 4th fruit is Brittle.
 + ct.cmites: Spider Mites for one jar, for 4 coins.
 + mint: Stamps the smallest fruit next to a big merge into a coin fruit.
@@ -305,6 +306,7 @@
 ~ A merge with one always counts as part of a combo, however long it has been.
 . The Blackout: glowing fruit stay lit in the dark, with a faint light around them. They light what they touch too.
 + glade
++ nye: Every fruit left near a Rocket's blast Glows.
 * chain: You never have to hurry to keep a combo.
 * cresc: The combo ×2 without the rush.
 * gbat: Glow merges get ×1.75, the same as Ghosts.
@@ -351,7 +353,7 @@
 - helix: She gains 2% extra from each one she grabs.
 - sour: Beehive sends mouldy fruit instead.
 ## t.dbl | Double variants | Fruit you can get | splice | wgl
-~ Two fruit variants in one, nine kinds of them.
+~ Two fruit variants in one, sixteen kinds of them.
 . Wraithglass: Ghost, then Glass. Puffball: Balloon, then Seedpod.
 . Rotten Egg: Overripe, then Double Yolk. Bramble Lizard: Thorny, then Chameleon.
 . Piñata: a bigger fruit bursts it into Cherries, 1 for each size it is, up to 6. Merged, it drops one like a Seedpod.
@@ -359,7 +361,14 @@
 . Doll: merged or shattered, it leaves a Doll one size smaller, down to a Cherry. It pulls in a match like a Double Yolk.
 . Mirrorball: shatters into two Chameleons one size smaller, and every fruit it touched gets ×2 Mult on its next merge.
 . Puffer: floats 5 drops, then pops the 3 smallest fruit near it, each as a merge. With none near, it falls first.
-+ hglass pufv hhen lthick pinata bubble dolls disco puffer splice sporch
+. Spirit: a Ghost that sinks to the floor, then grows a size every 2 drops, up to a Pear (7).
+. Soufflé: floats and grows a size every 2 drops, up to a Pineapple (8). A dropped fruit that hits it collapses it: it falls and stops growing.
+. Starter: every 3 drops a fruit one size smaller comes off it, 3 at most. Its merge scores +30 points for each.
+. Devilled Egg: the new fruit pops the smallest fruit on the way to its match, then pulls the match in.
+. Headless: a Ghost that sinks to the floor, pops the smallest fruit it passed and grows a size. If it passed none, it turns Thorny.
+. Flytrap: every 4 drops it eats the smallest fruit touching it, up to an Orange (5), and grows a size, up to a Pineapple (8).
+. Cracker: merged, it drops a Cherry that is a Chameleon.
++ hglass pufv hhen lthick pinata bubble dolls disco puffer wine souffle starter eggs hollow flytrap confetti splice sporch
 * sporch: Merges with one get ×2.
 * spec: More kinds of variant in one jar.
 * chim: Its merges can make them too.
