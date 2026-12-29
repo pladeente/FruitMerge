@@ -2819,7 +2819,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rapid Fire: 3 drops in 2 seconds, easily.
 - Metronome: Fast drops and patient combos.
 - The Clock: He drops for you after 3 seconds, so be faster than him.
-- Against Mooleywonk: Drop while he is dragging one out and he takes 1 in 3, not 1 in 6.
+- Against Mooleywonk: Drop while he is dragging one out and he takes 1 in 3, not 1 in 8.
 - The Maestro: Here you are always ready again within 0.25 seconds, so it adds little.
 - The Leech: She drains by the second, so play fast.
 - Rush Job: You were going to drop sooner than that anyway.
@@ -3343,7 +3343,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **White Flag** (Legendary, 15 coins. Charm Crate 1 in 94, melon crate 1 in 180): Bosses never reach phase 2 and bring no curses. Boss targets are 10% lower. Gains ×0.08 Mult for every boss you beat (mini bosses too). Starts at ×1.
 - The Orchard Queen: Two bosses at once, and neither reaches phase 2.
 - Spawn: His toxin never rises and his eggs never speed up.
-- Mooleywonk: He keeps to 1 in 6, and never swims more often.
+- Mooleywonk: He keeps to 1 in 8, and never swims more often.
 - The Negative: It never plays 3 drops after 2 of yours.
 - The Grandmaster: He keeps to every 2nd drop.
 - Against Thick Skin: White Flag already stops phase 2, so Thick Skin is not even offered.
@@ -3643,7 +3643,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Hallmark: 4 gold fruit to finish the jar.
 - Photo Finish: Your last drops are gold and ×2.5.
 - The Hourglass: The last 4 of only 18 drops are gold.
-- Against Mooleywonk: He always takes a gold fruit, and your last 4 are gold.
+- Against Mooleywonk: He always takes a gold fruit, and your last 4 are gold. Only the first of them is at risk: he leaves your last 3 drops alone.
 - Against The Miser: Each raid strips the gold off one gold fruit.
 - Against The Quarry: Gold in the jar brings his rocks a drop sooner.
 - Against The Gambler: Merging your own gold takes the wins out of his next spin.
@@ -4776,7 +4776,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Stone and anchored fruit (uses it): She never takes either kind. Turning a held fruit to stone makes her drop everything.
 - Black holes (uses it): It pulls every fruit of its size out of her roots.
 
-**Mooleywonk** (Depth 4 and later): He takes 1 in 6 of the fruit you drop. If you drop while he is dragging one away, it is 1 in 3. If he is dragging two, it is 1 in 2. Every 6 drops he swims across the jar and takes every fruit you drop. Phase 2: He takes 1 in 3, then 1 in 2, then 2 in 3. Each fruit he takes costs you the points a merge of it would score. He swims across every 4 drops.
+**Mooleywonk** (Depth 4 and later): He takes 1 in 8 of the fruit you drop. If you drop while he is dragging one away, it is 1 in 3. If he is dragging two, it is 1 in 2. Every 6 drops he swims across the jar and takes every fruit you drop. He never takes your last 3 drops. Phase 2: He takes 1 in 3, then 1 in 2, then 2 in 3. Each fruit he takes costs you the points a merge of it would score. He swims across every 4 drops.
 - Rule: He never takes rocks or free extra fruit.
 - Rule: He never takes a fruit the Passerby carries.
 - Rule: Fruit he takes do not count as destroyed.
@@ -4786,8 +4786,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Feeds the boss, Gold fruit: He always takes it.
 - Rule: Feeds the boss, Chameleon fruit: In phase 2, losing it costs what its Chameleon merge would have scored.
 - Slow Cook: Wait until he is done dragging. He takes far fewer that way.
-- Against Quick Hands: Drop while he is dragging one out and he takes 1 in 3, not 1 in 6.
-- White Flag: He keeps to 1 in 6, and never swims more often.
+- Against Quick Hands: Drop while he is dragging one out and he takes 1 in 3, not 1 in 8.
+- White Flag: He keeps to 1 in 8, and never swims more often.
 - Free Sample: He never takes a free second fruit, though these two are still yours to lose.
 - Passerby: He cannot take a fruit the cat is carrying.
 - Doubles: He never takes the free second fruit.
@@ -4798,7 +4798,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Rapid Fire: Drop fast and he takes up to 1 in 2.
 - Against Hothouse: In phase 2 a stolen Apple costs you what merging two would score.
 - Against Prospector: He always takes a gold fruit.
-- Against Golden Hour: He always takes a gold fruit, and your last 4 are gold.
+- Against Golden Hour: He always takes a gold fruit, and your last 4 are gold. Only the first of them is at risk: he leaves your last 3 drops alone.
 - Against Golden Apple Tree: He always takes a gold fruit.
 - Against Chameleon Plum: In phase 2 a stolen Chameleon costs what its big merge would have scored.
 - Against Kaleidoscope Rose: In phase 2 a stolen Chameleon costs what its big merge would have scored.

@@ -716,12 +716,12 @@ cbomb whale: A blast pops Clouds.
 boom whale: Blasts pop Clouds.
 gtree whale: Blasts pop Clouds.
 slow moo: Wait until he is done dragging. He takes far fewer that way.
-quick x moo: Drop while he is dragging one out and he takes 1 in 3, not 1 in 6.
+quick x moo: Drop while he is dragging one out and he takes 1 in 3, not 1 in 8.
 garg melon: The rock she drops in phase 2 is +0.5 Mult.
 hstone melon: The rock she drops in phase 2 is at least ×1.2.
 flag queen: Two bosses at once, and neither reaches phase 2.
 flag spawn: His toxin never rises and his eggs never speed up.
-flag moo: He keeps to 1 in 6, and never swims more often.
+flag moo: He keeps to 1 in 8, and never swims more often.
 flag neg: It never plays 3 drops after 2 of yours.
 flag rival: He keeps to every 2nd drop.
 twin rival: Copy the size of a Black fruit, then merge into it to take it back.
@@ -1536,7 +1536,7 @@ treat x glut: He goes for a Treat first and eats again on the next drop.
 squash x glut: Eating a Double Yolk, he eats a second fruit of that size too.
 tstem x glut: Eating a Double Yolk, he eats a second fruit of that size too.
 prosp x moo: He always takes a gold fruit.
-ghour x moo: He always takes a gold fruit, and your last 4 are gold.
+ghour x moo: He always takes a gold fruit, and your last 4 are gold. Only the first of them is at risk: he leaves your last 3 drops alone.
 gapple x moo: He always takes a gold fruit.
 cplum x moo: In phase 2 a stolen Chameleon costs what its big merge would have scored.
 krose x moo: In phase 2 a stolen Chameleon costs what its big merge would have scored.
