@@ -1189,6 +1189,24 @@ The Reaper and Spawn made harder (the user: both beat the bot less than an avera
 - **Tried for Spawn, 168 jars each (old 49):** toxin 2% and toads 4%: 54. Limit of 20 toads: 52. 1 toad in 3 strikes: 51. Toads 4% and 1 in 3: 49. The spit at 8% instead of 5%: the same.
 - The bot does not try to merge the fruit he wants or spits on, so a person who does should lose less than this. To judge by playing.
 
+## Batch 5 of the 64 ideas (v1.278, 30 Dec)
+`tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, a bot that does not aim for variants. "Grew" is what a jar adds for the rest of the run. No whole runs yet.
+
+| Charm, with | Against the same without it | Grew in a jar |
+|---|---|---|
+| Breeder's Licence, Mutagen + Seedpod Tree + Haunted Orchard | ×1.50 | |
+| Breeder's Licence, Seedpod Tree + Balloon Vine | ×1.29 | |
+| Herbarium, the two / the three Orchard items | ×1.19 / ×1.17 | +×0.17 / +×0.30, once a run for each kind |
+| Parasitic, the two / the three | ×1.09 / ×1.05 | +×0.03 |
+| Odd Couple, the two / the three | ×1.00 / ×0.98 | it fired 3 times in 24 jars: rare for a bot that does not aim |
+| Low Profile | ×1.12 | +0.05 left at the end of a jar |
+| Practice Makes Perfect | ×1.07 | first jar only, it grows with the run's merges |
+| Shopping List | ×1.04 | +0.15 in 19 of 24 jars |
+| Beckoning Cat, Lucky Clover / Double or Nothing | ×1.04 / ×1.17 | +0.16 / +0.36 |
+| Elbow Grease, Window Shopping | no tools or shop in this test | +0.04 a use, +0.1 a reroll |
+
+To judge in play: whether Odd Couple comes up often enough, and Beckoning Cat with a 1 in 2 chance held for a whole run.
+
 ## Batch 4 of the 64 ideas (v1.275, 29 Dec)
 `tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, against holding nothing.
 

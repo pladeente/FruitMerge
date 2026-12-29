@@ -1620,22 +1620,22 @@ Of the 28 pairs of the eight main variants, 16 are doubles (`DVP`), Lava Lamp is
 
 With the newer variants: Bridge and Thorny, Barbed Wire (each pair it joins pops the smallest fruit touching it); Coiled and Thorny, Mousetrap (as it springs it pops the fruit on top of it); Bridge and Glass, Stained Glass (after its 3rd pair it shatters into two). Static only comes from the Polarity tool, so a Static pair has no recipe yet.
 
-## Batch 5 of the 64 ideas (the user's go, 29 Dec, not built)
+## Batch 5 of the 64 ideas (v1.278, 30 Dec, built)
 
-Ten charms. The rim pieces are objects: animals are pets (the user, 29 Dec), Parasitic's tick is the user's own idea.
+Ten charms. The rim pieces are objects: animals are pets (the user, 29 Dec), Parasitic's tick is the user's own idea. Rules in `engine.js` from "v1.278 batch 5", scenes in `splash6.js`, icons in `tools/icons/draw/g8.py`. Numbers: `BALANCE.md` "Batch 5".
 
-| Charm | Rule | Scene |
-|---|---|---|
-| Herbarium (Rare) | x0.1 Mult the first time you merge each kind of variant this run. Doubles count as their own kind | Bits: pressed leaves and petals |
-| Odd Couple (Rare) | Two different variants merge: the new fruit is both, one after the other | Bits: two hats pop out and fall |
-| Parasitic (Rare) | Every 6 drops it drinks the highest variant, which turns plain: +x0.02 Mult | Rim: a tick jumps around, bigger and bigger with each variant it has eaten |
-| Breeder's Licence (Rare) | After 6 variants dropped in a jar: x2.5 Mult for the rest of it | Rim: a licence, stamped 1 to 6 |
-| Practice Makes Perfect | +0.04 Mult for each time you have made that size this run | Rim: a chalkboard tally |
-| Elbow Grease | +0.04 Mult for every tool use | Rim: a sleeve polishing a spanner |
-| Window Shopping | +0.1 Mult for every shop reroll | Rim: a shop window that changes |
-| Beckoning Cat | +0.04 Mult when a "1 in" chance on a merge wins | Rim: a golden cat statue waves |
-| Shopping List | Make the 3 listed sizes in a jar: 2 coins and +0.15 Mult | Rim: a list, ticked off |
-| Low Profile | +0.02 Mult for each merge in a row that makes nothing of size 6 or bigger | Rim: a cardboard box creeps along, caught when it resets |
+| Charm | Rule | How it works in the code | Scene |
+|---|---|---|---|
+| Herbarium `herb` (Rare) | +×0.1 Mult the first time you merge each kind of variant this run. Doubles are kinds of their own | `hbK` = the kinds in a merge, `ch.ks` keeps the ones pressed | Bits: pressed leaves and petals |
+| Odd Couple `couple` (Rare) | Two different variants merge: the new fruit is both, one after the other | `cpGo`. A pair that is a double becomes that double with its rule, any other acts in the order of `CPO` | Bits: two hats pop out and fall |
+| Parasitic `para` (Rare) | Every 6 drops it drinks the highest variant, which turns plain: +×0.02 Mult | `paGo`. Not a fruit in the air on a spring, a rival's or a boss's | Rim: a tick hops about, bigger with each one |
+| Breeder's Licence `breeder` (Rare) | After 6 variants dropped in a jar: ×2.5 Mult for the rest of it | `jvd` | Rim: a licence, stamped 1 to 6 |
+| Practice Makes Perfect `practice` (U) | +0.04 Mult for each time you have made that size this run | `R.st['made.'+l]` through `c.mdn` | Rim: a chalkboard tally |
+| Elbow Grease `elbow` (U) | +0.04 Mult for every tool use, free ones too | `spent()` | Rim: a glove polishes a spanner, rust to gold |
+| Window Shopping `window` (U) | +0.1 Mult for every shop reroll, free ones too | `RG.reroll` | Rim: a shop window that changes |
+| Beckoning Cat `beckon` (U) | +0.04 Mult when a "1 in" chance on a merge wins | `win(c,v)`, `MS.w`, two wins on a merge are two | Rim: a golden cat statue waves |
+| Shopping List `slist` (U) | Make the 3 listed sizes in a jar: 2 coins and +0.15 Mult | `shLg` draws one size of 3 or 4, one of 4 to 6, one of 6 or 7, `shLk` ticks | Rim: a list, ticked off |
+| Low Profile `lowp` (U) | +0.02 Mult for each merge in a row that makes nothing of size 6 or bigger | `b5Mg` | Rim: a cardboard box creeps along, caught when it resets |
 
 ## Batch 4 of the 64 ideas (v1.275, 29 Dec, built)
 
