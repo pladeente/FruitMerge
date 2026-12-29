@@ -2834,7 +2834,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Piñata: Up to 6 Cherries at once, and every one is Mult.
 - Nesting Dolls: The last one inside is a Cherry.
 - Against Venus Flytrap: Cherries and Strawberries are the first thing it eats.
-- Confetti Cannon: Every Cracker adds a Cherry.
+- Confetti Cannon: Every Party Popper adds a Cherry.
 - Seedpods (uses it): Every Cherry is Mult.
 - Small fruit (uses it)
 - Leaving fruit alone (uses it)
@@ -3636,7 +3636,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Northern Lights: It pays by its own height, so most merges are red.
 - High Wire: A tall pile turns Chameleons red, the best colour.
 - Against Clean Plate: A low pile keeps Chameleons green, +0.03.
-- Confetti Cannon: Every Cracker leaves another Chameleon to merge.
+- Confetti Cannon: Every Party Popper leaves another Chameleon to merge.
 - Chameleons (uses it): Each merge is +0.03 Mult when green, +0.04 yellow, +0.06 red.
 - Fruit variants (uses it)
 
@@ -3908,11 +3908,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Peregrine Falcon: Every 4th fruit has an easy target for a dive.
 - Picking your moment (makes it)
 
-**Confetti Cannon** (Fusion I, 12 coins. Made by fusing Kaleidoscope Rose and Sunflower Row): 1 in 12 fruit is a Chameleon, 1 in 12 is a Seedpod and 1 in 12 is a Cracker. When a Cracker merges, a Cherry drops out, and that Cherry is a Chameleon.
-- True Colours: Every Cracker leaves another Chameleon to merge.
+**Confetti Cannon** (Fusion I, 12 coins. Made by fusing Kaleidoscope Rose and Sunflower Row): 1 in 12 fruit is a Chameleon, 1 in 12 is a Seedpod and 1 in 12 is a Party Popper. When one merges, a Cherry drops out, and that Cherry is a Chameleon.
+- True Colours: Every Party Popper leaves another Chameleon to merge.
 - Mimic: The Cherry it drops copies the biggest fruit it touches.
 - High Wire: A tall pile turns its Chameleons red.
-- Nursery: Every Cracker adds a Cherry.
+- Nursery: Every Party Popper adds a Cherry.
 - Chameleons (makes it)
 - Seedpods (makes it)
 - Double variants (makes it)
@@ -8431,7 +8431,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Devilled Egg: the new fruit pops the smallest fruit on the way to its match, then pulls the match in.
 - Rule: Headless: a Ghost that sinks to the floor, pops the smallest fruit it passed and grows a size. If it passed none, it turns Thorny.
 - Rule: Flytrap: every 4 drops it eats the smallest fruit touching it, up to an Orange (5), and grows a size, up to a Pineapple (8).
-- Rule: Cracker: merged, it drops a Cherry that is a Chameleon.
+- Rule: Party Popper: merged, it drops a Cherry that is a Chameleon.
 - Makes it: Haunted Glasshouse, Puffball Vine, Old Henhouse, Lizard Thicket, Piñata, Bubble Bath, Nesting Dolls, Disco Ball, Pufferfish, Wine Cellar, Soufflé, Sourdough Starter, Devilled Eggs, Sleepy Hollow, Venus Flytrap, Confetti Cannon, The Splice, Spectral Orchard.
 - Uses it, Spectral Orchard: Merges with one get ×2.
 - Uses it, Specimen Board: More kinds of variant in one jar.

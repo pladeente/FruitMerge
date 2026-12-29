@@ -1601,6 +1601,42 @@ From the user's notebook and the 16 they passed. All need a source of their vari
 
 Changed from the passed list after the bot (`BALANCE.md` "The first four variant charms"): Smash Hit and High Flyer were +0.15, Double Bubble ×4.
 
+## Variant pairs still free (the user, 30 Dec: Duet is to draw more doubles; nothing picked yet)
+
+Of the 28 pairs of the eight main variants, 16 are doubles (`DVP`), Lava Lamp is Ghost with Balloon and Northern Lights is Balloon with Chameleon. The ten left, with the rule suggested to the user:
+
+| Pair | Name | Rule |
+|---|---|---|
+| Ghost, Chameleon | Doppelgänger | Sinks to the floor and becomes the size of the last fruit it passed |
+| Ghost, Double Yolk | Twin Spirits | Its new fruit's match sinks through everything to reach it |
+| Ghost, Seedpod | Pip Ghost | Drops a Cherry for each fruit it sinks through, 3 at most |
+| Glass, Overripe | Geode | Grows a size every 3 drops. Shattered, it leaves two of its own size |
+| Glass, Thorny | Chandelier | Shatters into two, each pops the smallest fruit it lands on |
+| Overripe, Chameleon | Autumn Leaf | Grows a size every 4 drops, its merge pays more each time |
+| Balloon, Double Yolk | Hot Air Balloon | Floats, and its new fruit lifts its match up to the line |
+| Chameleon, Double Yolk | Painted Egg | The merge it pulls in also scores as the biggest fruit in the jar |
+| Thorny, Seedpod | Conker | Pops the smallest on landing. Merged, it drops a Cherry that is Thorny |
+| Seedpod, Double Yolk | Pomegranate | Merged, it drops two Cherries and pulls them together |
+
+With the newer variants: Bridge and Thorny, Barbed Wire (each pair it joins pops the smallest fruit touching it); Coiled and Thorny, Mousetrap (as it springs it pops the fruit on top of it); Bridge and Glass, Stained Glass (after its 3rd pair it shatters into two). Static only comes from the Polarity tool, so a Static pair has no recipe yet.
+
+## Batch 5 of the 64 ideas (the user's go, 29 Dec, not built)
+
+Ten charms. The rim pieces are objects: animals are pets (the user, 29 Dec), Parasitic's tick is the user's own idea.
+
+| Charm | Rule | Scene |
+|---|---|---|
+| Herbarium (Rare) | x0.1 Mult the first time you merge each kind of variant this run. Doubles count as their own kind | Bits: pressed leaves and petals |
+| Odd Couple (Rare) | Two different variants merge: the new fruit is both, one after the other | Bits: two hats pop out and fall |
+| Parasitic (Rare) | Every 6 drops it drinks the highest variant, which turns plain: +x0.02 Mult | Rim: a tick jumps around, bigger and bigger with each variant it has eaten |
+| Breeder's Licence (Rare) | After 6 variants dropped in a jar: x2.5 Mult for the rest of it | Rim: a licence, stamped 1 to 6 |
+| Practice Makes Perfect | +0.04 Mult for each time you have made that size this run | Rim: a chalkboard tally |
+| Elbow Grease | +0.04 Mult for every tool use | Rim: a sleeve polishing a spanner |
+| Window Shopping | +0.1 Mult for every shop reroll | Rim: a shop window that changes |
+| Beckoning Cat | +0.04 Mult when a "1 in" chance on a merge wins | Rim: a golden cat statue waves |
+| Shopping List | Make the 3 listed sizes in a jar: 2 coins and +0.15 Mult | Rim: a list, ticked off |
+| Low Profile | +0.02 Mult for each merge in a row that makes nothing of size 6 or bigger | Rim: a cardboard box creeps along, caught when it resets |
+
 ## Batch 4 of the 64 ideas (v1.275, 29 Dec, built)
 
 Ten Orchard fusions (the user, 29 Dec: "build all ten as long as they're fun"). Seven are doubles, 1 in 12 beside each half at 1 in 12. Growth Spurt counts each fruit once (the user, 29 Dec: `f.gsp`). Rules in `engine.js` from "Batch 4" (`D4`, `D4R` = drops between turns), fruit looks in `drawMix` (`draw.js`), scenes in `splash5.js`, icons in `tools/icons/draw/g7.py`. Numbers: `BALANCE.md` "Batch 4".
@@ -1614,7 +1650,7 @@ Ten Orchard fusions (the user, 29 Dec: "build all ten as long as they're fun"). 
 | Apple Crumble `crumble` (scrump, term) | Crumble Apple `crum`, 1 in 10 | `crumX` 4 drops after landing: destroyed, up to 2 fruit under it grow a size | Bits: crumbs and steam fall on those two |
 | Sleepy Hollow `hollow` (wisp, holly) | Headless `hdl` | `hdT` notes what it passes, `hdX` pops the smallest at the floor and it grows a size. Passed none: Thorny. Merged on the way: no pop | Rim: a headless rider, the horse rears |
 | Venus Flytrap `flytrap` (ftrap, holly) | `fly` | `flyE` every 4 drops: eats the smallest fruit touching it, an Orange (5) at most, and grows, up to a Pineapple (8). Nothing in reach: it tries again next drop | Rim: a potted flytrap, its jaws open as it gets hungry, then snap |
-| Confetti Cannon `confetti` (krose, sunf) | Cracker `crk` | `podX`: the Cherry it drops is a Chameleon | Rim: a cannon fires at each Cracker merge |
+| Confetti Cannon `confetti` (krose, sunf) | Party Popper `crk` | `podX`: the Cherry it drops is a Chameleon | Rim: a cannon fires at each Cracker merge |
 | New Year's Eve `nye` (glade, gtree) | Rocket `rkt`, every 6th | Goes off as it lands, each fruit it blows up is a merge, `nyG` lights every plain fruit left in reach | Rim: a board counts 6 to 1, then a firework |
 | Monster Mash `mash` (monst, mutag) | none of its own | 1 in 8 Overripe, up to a Pineapple (8), every 10th a random variant. `mshV`: a fruit that grows by itself turns into one, unless it still has a variant | Rim: a laboratory table, lightning strikes |
 

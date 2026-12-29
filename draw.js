@@ -324,7 +324,7 @@ const MXD={
   const F=R>13?['...kkkk.','.kkyyyyk','kOoykyyk','kOooyokk','kOooykok','kOookoyk','.kkOokkk','...kkk..']:R>8?['..kkk.','kkyyyk','kOoyok','kOooyk','kkOokk','..kkk.']:['.kkk','kOyk','kOok','.kkk'],K={k:'#4a2a08',O:'#c87a10',o:'#f0a020',y:'#ffd860'},dy=ex?-1:0,w=F[0].length,h=F.length;for(const d of[-1,1])F.forEach((row,j)=>{for(let i=0;i<w;i++)if(row[i]!=='.')put(d*(Ri-2+i),Math.round(R*.14)+j-(h>>1)+(i>w/2?dy:0),K[row[i]]);});}
 };
 /* Batch 4's looks (the seven doubles of D4, the Crumble Apple, the Rocket). fr = the state that shows how far it is, ex = the idle frame.
-   Spirit: wax and a cork, and a paler wax while it is still a Ghost. Headless: a high collar and a flame. Soufflé: a dish, a crust that rises. Flytrap: jaws that open as it gets hungry. Starter: a cloth lid, dough under it for each bud left. Cracker: paper twists. Devilled Egg: horns, egg white, paprika. Crumble Apple: a crust that breaks up. Rocket: a nose cone, fins, a flame */
+   Spirit: wax and a cork, and a paler wax while it is still a Ghost. Headless: a high collar and a flame. Soufflé: a dish, a crust that rises. Flytrap: jaws that open as it gets hungry. Starter: a cloth lid, dough under it for each bud left. Popper (crk): a party popper's cone. Devilled Egg: horns, egg white, paprika. Crumble Apple: a crust that breaks up. Rocket: a nose cone, fins, a flame */
 const MXF={spi:f=>f.sp==='ghost'?1:0,sfl:f=>f.ov===1?1:0,fly:f=>Math.max(0,Math.min(3,4-(f.ov==null?4:f.ov))),str:f=>Math.min(3,f.bud||0),crum:f=>Math.max(0,Math.min(3,4-(f.crn==null?4:f.crn)))},
  MXE={hdl:(f,st)=>st(8)%4,sfl:(f,st)=>st(4)%4,fly:(f,st)=>f.ov<=1?st(6)%2:0,dev:(f,st)=>st(4)%2,rkt:(f,st)=>st(12)%4,crk:(f,st)=>st(3)%6};
 Object.assign(MXD,{
@@ -358,13 +358,17 @@ Object.assign(MXD,{
   const cw=R>11?3:2;for(let j=-Ri-1;j<=y1;j++)for(let i=-W;i<=W;i++){if(i*i+j*j>(R+.9)*(R+.9))continue;const e=i*i+j*j>(R-.1)*(R-.1),a=Math.floor((i+90)/cw)&1,b=Math.floor((j+90)/cw)&1;put(i,j,e?'#5a1020':a&&b?'#c81f36':a||b?(i>R*.4?'#e08a92':'#f4a8ac'):i>R*.4?'#e4d6d4':'#ffffff');}
   for(let i=-W;i<=W;i++){put(i,y1,i%3?'#e0b060':'#8a5f20');const f=(i+90)%4,L=f<2?2:1;for(let q=1;q<=L+1;q++)put(i+(i<0?-1:i>0?1:0)*(q>1&&Math.abs(i)>W-2?1:0),y1+q,q>L?'#5a1020':f===0?'#c81f36':f===3?'#e08a92':'#ffffff');}
   if(R>8){const b=Math.round(R*.3);for(const[i,j]of[[0,0],[-1,-1],[-2,-1],[-2,0],[1,-1],[2,-1],[2,0],[-1,2],[1,2],[-1,1],[1,1]])put(b+i,y1+j,'#f6d088');put(b,y1,'#8a5f20');}},
- crk({R,put,ins,ex}){const Ri=Math.round(R),C=['#ff7a8a','#e02a4a','#a01236','#4a0620'],g=['#fff3a0','#ffc02e','#b87400'],L=Math.min(7,Math.max(3,Math.round(R*.5)));
-  for(const d of[-1,1]){/* the paper over the cheek, with its gold band */
-   for(let j=-Ri;j<=Ri;j++)for(let i=Math.round(R*.58);i<=Ri;i++){if(!ins(i,j,.3))continue;const e=!ins(i+1,j,.3)||!ins(i,j-1,.3)||!ins(i,j+1,.3),q=i-Math.round(R*.58);put(d*i,j,e?C[3]:q===0?C[3]:q<=(R>11?2:1)?g[(j+99)%3===0?0:j>R*.3?2:1]:j<-R*.35?C[0]:j>R*.35?C[2]:C[1]);}
-   /* the twist, then the fan */
-   for(let q=0;q<=L;q++){const h=Math.max(1,Math.round(R*(.12+.5*q/L)));for(let j=-h-1;j<=h+1;j++){const e=Math.abs(j)>h||q===L&&(j+90)%3===0,z=(j+90+q)%4;put(d*(Ri+q),j,e?C[3]:q===0?g[1]:q>=L-1?g[j<0?0:1]:z===0?C[2]:j<-h*.3?C[0]:C[1]);}}
-   put(d*(Ri+L+1),0,null);}
-  if(R>8){const X=Math.round(-R*.75),Y=Math.round(-R*.3);if(ex<2)for(const[i,j]of[[0,0],[1,0],[-1,0],[0,1],[0,-1]])put(X+i,Y+j,ex===0||!(i||j)?'#ffffff':'#fff3a0');}},
+ /* v1.276 a party popper (the new Candied fruit is a wrapped sweet too): the fruit sits in the mouth of a striped paper cone, streamers and dots of paper out of the rim, a pull string under it */
+ crk({R,put,ins,ex}){const Ri=Math.round(R),S=[['#ff6a7e','#e0284a','#9c1238'],['#fffaf0','#e8dcd8','#b4a0b0']],K='#3a0a24',g=['#fff3a0','#ffc02e','#b87400'],y0=Math.round(R*.44),cv=i=>Math.round((1-(i/R)*(i/R))*R*.14),b=R>13?3:2,T=Math.max(2,Math.round(R*.24)),W=Math.max(2,Math.round(R*.24)),sw=ex>>1&1;
+  /* the cone: slanted stripes, then its tip under the fruit, the string and its bead */
+  for(let j=y0-1;j<=Ri+1;j++)for(let i=-Ri-1;i<=Ri+1;i++){const d=j-y0-cv(i);if(d<0||!ins(i,j,-.6))continue;const e=!ins(i,j,.5)&&!(j>0&&Math.abs(i)<Math.max(1,Math.round(R*.3)));if(d<b){put(i,j,e?K:d===0?g[0]:i>R*.4?g[2]:g[1]);continue;}if(d===b){put(i,j,K);continue;}const q=S[Math.floor((i+j*.6+200)/W)&1];put(i,j,e?K:i<-R*.35?q[0]:i>R*.4||j>R*.86?q[2]:q[1]);}
+  const tw=Math.max(1,Math.round(R*.3));for(let q=0;q<=T;q++){const h=Math.max(1,Math.round(tw*(1-q/T*.7)));for(let i=-h-1;i<=h+1;i++){const c=S[Math.floor((i+(Ri+q)*.6+200)/W)&1];put(i,Ri+q,Math.abs(i)>h||q===T?K:i<-h*.3?c[0]:i>h*.4?c[2]:c[1]);}}
+  const n=R>11?4:2;for(let q=1;q<=n;q++)put(q>1&&sw?1:0,Ri+T+q,q===n?g[1]:'#fff6e4');
+  /* the streamers: a ribbon curls up each side from the rim, and paper dots */
+  const C=[['#5fe6d8','#159a94'],['#ffe36a','#e09a00']],L=Math.max(4,Math.round(R*.95));
+  for(const d of[-1,1]){const c=C[d<0?0:1],P=[];for(let q=0;q<=L;q++){const a=q/L,w=Math.sin(a*7.6+(sw?.7:0)*d)*Math.max(1,R*.11);P.push([Math.round(d*(R*.98+w+a*R*.06)),Math.round(y0-q*.98),Math.cos(a*7.6)>0?c[0]:c[1]]);}
+   for(const[x,y]of P)for(const[a,z]of[[-1,0],[2,0],[0,-1],[1,-1],[0,1],[1,1]])put(x+a,y+z,K);for(const[x,y,k]of P){put(x,y,k);put(x+1,y,k);}}
+  if(R>7)for(const[a,r,k]of[[-2.25,1.12,'#ff6a9e'],[-1.78,1.16,'#ffe36a'],[-1.25,1.13,'#5fe6d8'],[-.85,1.15,'#b48cff']]){const u=(ex+Math.round(a*9)+60)%3===0?1:0,x=Math.round(Math.cos(a)*r*R),y=Math.round(Math.sin(a)*r*R)-u;for(let j=-1;j<=2;j++)for(let i=-1;i<=2;i++)put(x+i,y+j,i<0||j<0||i>1||j>1?((i<0||i>1)&&(j<0||j>1)?undefined:K):i+j===0?'#ffffff':k);}},
  dev({R,put,ins,ex}){const Ri=Math.round(R),H=Math.max(3,Math.round(R*.46));
   /* the horns */
   for(const d of[-1,1]){const P=[],G=new Set();for(let q=0;q<=H;q++){const u=q/H,x=R*.5+Math.sin(u*2.2)*R*.2,y=-R*.8-q,w=Math.max(0,(1-u)*R*.17);for(let i=Math.round(x-w);i<=Math.round(x+w);i++){P.push([d*i,Math.round(y),u>.75?'#ffd0a0':(d*i<d*x)===(d>0)?'#ff6a4a':'#c81a24']);G.add(d*i+','+Math.round(y));}}

@@ -367,7 +367,7 @@
 . Devilled Egg: the new fruit pops the smallest fruit on the way to its match, then pulls the match in.
 . Headless: a Ghost that sinks to the floor, pops the smallest fruit it passed and grows a size. If it passed none, it turns Thorny.
 . Flytrap: every 4 drops it eats the smallest fruit touching it, up to an Orange (5), and grows a size, up to a Pineapple (8).
-. Cracker: merged, it drops a Cherry that is a Chameleon.
+. Party Popper: merged, it drops a Cherry that is a Chameleon.
 + hglass pufv hhen lthick pinata bubble dolls disco puffer wine souffle starter eggs hollow flytrap confetti splice sporch
 * sporch: Merges with one get ×2.
 * spec: More kinds of variant in one jar.

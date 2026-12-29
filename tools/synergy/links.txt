@@ -1863,10 +1863,10 @@ flytrap ash: Every fruit it eats is 15 points.
 flytrap bonfire: Every meal makes your next 3 merges ×2.
 flytrap spurt: It grows by itself, +0.06 Mult, once a fruit.
 flytrap x nurs: Cherries and Strawberries are the first thing it eats.
-confetti colours: Every Cracker leaves another Chameleon to merge.
+confetti colours: Every Party Popper leaves another Chameleon to merge.
 confetti mimic: The Cherry it drops copies the biggest fruit it touches.
 confetti wire: A tall pile turns its Chameleons red.
-confetti nurs: Every Cracker adds a Cherry.
+confetti nurs: Every Party Popper adds a Cherry.
 nye shrap: The blast reaches 50% further and hits 5, and lights more fruit too.
 nye shortf: Every fruit a Rocket hits is +0.2 Mult for the jar.
 nye slow: The fruit it lights keep your combo however long you wait.
