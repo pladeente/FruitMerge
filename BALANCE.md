@@ -1202,8 +1202,8 @@ The Reaper and Spawn made harder (the user: both beat the bot less than an avera
 
 | Charm, with | Score without it | With it | Grew |
 |---|---|---|---|
-| True Colours, Jack-in-the-Box | ×1.60 | ×2.01 | +0.29 |
-| True Colours, Northern Lights | ×1.60 | ×1.90 | +0.25 |
+| True Colours, Jack-in-the-Box | ×1.60 | ×1.86 (was ×2.01) | +0.18 (was +0.29) |
+| True Colours, Northern Lights | ×1.60 | ×1.81 (was ×1.90) | +0.18 (was +0.25) |
 | True Colours, Disco Ball | ×1.45 | ×1.72 | +0.16 |
 | True Colours, Kaleidoscope Rose | ×1.29 | ×1.44 | +0.11 |
 | Second Breakfast, Nesting Dolls | ×1.13 | ×1.31 | +0.25 |
@@ -1218,7 +1218,7 @@ The Reaper and Spawn made harder (the user: both beat the bot less than an avera
 | For comparison: Smash Hit, Glasshouse Graft | ×0.99 | ×1.06 | +0.08 |
 | For comparison: High Flyer, Dandelion Field | ×1.00 | ×1.02 | +0.04 |
 
-- **True Colours beside an always red Chameleon grows about 3 times as fast as the growing charms before it.** Over a whole run that is several Mult more. Asked the user on 29 Dec, before main.
+- **True Colours was lowered before release (the user, 29 Dec):** yellow +0.06 to +0.04, red +0.12 to +0.06, green stays +0.03. "Was" in the table is before. Beside Kaleidoscope Rose and Disco Ball nothing changed: from an empty jar the pile stays low and every Chameleon merges green.
 - **Growth Spurt is slow for this bot:** it merges its Overripe fruit before they grow. A person who leaves them, or holds Fertile Ground, gets more.
 - The bot does not aim a big fruit at a Piñata or a Mirrorball, and never lines fruit up round one.
 

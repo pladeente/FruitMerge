@@ -3571,15 +3571,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Skipping jars (uses it): ×0.12 for every jar you skip.
 - Growing all run (uses it)
 
-**True Colours** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Gains Mult every time a Chameleon merges: +0.03 when it is green, +0.06 when yellow, +0.12 when red. Only turns up with Chameleon Plum or Kaleidoscope Rose or Mutagen.
+**True Colours** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Gains Mult every time a Chameleon merges: +0.03 when it is green, +0.04 when yellow, +0.06 when red. Only turns up with Chameleon Plum or Kaleidoscope Rose or Mutagen.
 - Disco Ball: Two Chameleons from one Mirrorball.
 - Kaleidoscope Rose: Every Chameleon that merges adds Mult by its colour.
 - Chameleon Plum: Every Chameleon that merges adds Mult by its colour.
-- Jack-in-the-Box: It always merges red, for +0.12 Mult each.
+- Jack-in-the-Box: It always merges red, for +0.06 Mult each.
 - Northern Lights: It pays by its own height, so most merges are red.
 - High Wire: A tall pile turns Chameleons red, the best colour.
 - Against Clean Plate: A low pile keeps Chameleons green, +0.03.
-- Chameleons (uses it): Each merge is +0.03 Mult when green, +0.06 yellow, +0.12 red.
+- Chameleons (uses it): Each merge is +0.03 Mult when green, +0.04 yellow, +0.06 red.
 - Fruit variants (uses it)
 
 **Truffle Hunt** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): Every fruit your Mole eats pays 1 coin. Only turns up with a Mole.
@@ -4098,7 +4098,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Balcony: It hangs at the line, so that merge is above the gold line.
 - Balloon Festival: It hangs at the line, so that merge is above the gold line for ×2.5.
 - Mimic: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
-- True Colours: It always merges red, for +0.12 Mult each.
+- True Colours: It always merges red, for +0.06 Mult each.
 - Chameleons (makes it)
 - Coiled fruit (makes it)
 - Coiled fruit (uses it): A Chameleon in the air, always red.
@@ -8085,7 +8085,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: The fruit it makes is a Chameleon too, so one can pay again and again.
 - Rule: The disguise changes the points only. Charms still see the real size.
 - Makes it: Chameleon Plum, Kaleidoscope Rose, Jack-in-the-Box, Northern Lights, Disco Ball, Lizard Thicket, Spectral Orchard, Mutagen.
-- Uses it, True Colours: Each merge is +0.03 Mult when green, +0.06 yellow, +0.12 red.
+- Uses it, True Colours: Each merge is +0.03 Mult when green, +0.04 yellow, +0.06 red.
 - Uses it, Mimic: It copies the biggest fruit it touches and merges with it.
 - Uses it, High Wire: Both want a tall pile.
 - Uses it, The Melon Queen: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon, 66 points before Mult.

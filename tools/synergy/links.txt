@@ -1816,7 +1816,7 @@ pea loose: The loose Cherry is fired straight at a match.
 loose x weed: No other Cherries drop to match them.
 krose colours: Every Chameleon that merges adds Mult by its colour.
 cplum colours: Every Chameleon that merges adds Mult by its colour.
-jackbox colours: It always merges red, for +0.12 Mult each.
+jackbox colours: It always merges red, for +0.06 Mult each.
 aurora colours: It pays by its own height, so most merges are red.
 wire colours: A tall pile turns Chameleons red, the best colour.
 colours x tidy: A low pile keeps Chameleons green, +0.03.

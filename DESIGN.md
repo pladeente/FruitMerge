@@ -1603,7 +1603,7 @@ Five fusions whose fruit is two variants in one (doubles: `DVP`, `DVS`, 1 in 12 
 | Growth Spurt `spurt` | +0.06 for each fruit that grows by itself (`spurt()`: Overripe, Compote, Fertile Ground) | Rim: a seedling at a door frame, a new pencil mark each time |
 | Second Breakfast `second2` | +0.1 for each pulled merge of a Double Yolk after its first | Rim: a pan flips its egg, the stack beside it grows |
 | Loose Seeds `loose` | +0.08 when a Cherry with `f.sd` merges | Rim: seeds hop into the packet, the heap grows |
-| True Colours `colours` | +0.03, +0.06 or +0.12 by the Chameleon's colour (`chMd`) | Rim: a paint box, the brush paints a rainbow on its lid |
+| True Colours `colours` | +0.03, +0.04 or +0.06 by the Chameleon's colour (`chMd`; red was +0.12 and yellow +0.06, lowered by the user, 29 Dec) | Rim: a paint box, the brush paints a rainbow on its lid |
 
 ## Batch 2 of the 64 ideas (v1.272, 29 Dec, built)
 

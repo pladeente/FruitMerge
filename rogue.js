@@ -310,7 +310,7 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  spurt:{n:'Growth Spurt',r:1,c:6,req:['lateh','ftrap','monst','hhen','fertile','mutag'],d:'Gains +0.06 Mult every time a fruit grows a size by itself (Overripe fruit, or Fertile Ground).',add:c=>c.ch.v||0,live:1},
  second2:{n:'Second Breakfast',r:1,c:6,req:['tstem','squash','hhen','dolls','mutag'],d:'Gains +0.1 Mult every time a Double Yolk\'s new fruit pulls in another and merges again.',add:c=>c.ch.v||0,live:1},
  loose:{n:'Loose Seeds',r:1,c:6,req:['podt','sunf','pufv','pinata','mutag'],d:'Gains +0.08 Mult every time a Cherry that fell out of a Seedpod or a Piñata merges.',add:c=>c.ch.v||0,live:1},
- colours:{n:'True Colours',r:1,c:6,req:['cplum','krose','lthick','jackbox','aurora','disco','mutag'],d:'Gains Mult every time a Chameleon merges: +0.03 when it is green, +0.06 when yellow, +0.12 when red.',add:c=>c.ch.v||0,live:1},
+ colours:{n:'True Colours',r:1,c:6,req:['cplum','krose','lthick','jackbox','aurora','disco','mutag'],d:'Gains Mult every time a Chameleon merges: +0.03 when it is green, +0.04 when yellow, +0.06 when red.',add:c=>c.ch.v||0,live:1},
  /* v1.148 variant bends, batch 2 */
  mimic:{n:'Mimic',r:2,c:8,req:['cplum','krose','jackbox','aurora','disco','mutag'],d:'When a Chameleon lands, it copies the biggest fruit it touches, whatever the size, and merges with it.'},
  briar:{n:'Briar Patch',r:1,c:6,req:['bhedge','holly','ppear','puffer','mutag'],d:'Thorny fruit pop up to 3 fruit instead of 1, one at a time. Each one popped counts as a merge.'},

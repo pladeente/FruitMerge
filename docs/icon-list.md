@@ -251,7 +251,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `spurt` | Growth Spurt | Uncommon | Gains +0.06 Mult every time a fruit grows a size by itself (Overripe fruit, or Fertile Ground). |
 | `second2` | Second Breakfast | Uncommon | Gains +0.1 Mult every time a Double Yolk's new fruit pulls in another and merges again. |
 | `loose` | Loose Seeds | Uncommon | Gains +0.08 Mult every time a Cherry that fell out of a Seedpod or a Piñata merges. |
-| `colours` | True Colours | Uncommon | Gains Mult every time a Chameleon merges: +0.03 when it is green, +0.06 when yellow, +0.12 when red. |
+| `colours` | True Colours | Uncommon | Gains Mult every time a Chameleon merges: +0.03 when it is green, +0.04 when yellow, +0.06 when red. |
 
 ## Batch 4: Orchard items (77)
 

@@ -140,7 +140,7 @@
 . The fruit it makes is a Chameleon too, so one can pay again and again.
 . The disguise changes the points only. Charms still see the real size.
 + cplum krose jackbox aurora disco lthick sporch mutag
-* colours: Each merge is +0.03 Mult when green, +0.06 yellow, +0.12 red.
+* colours: Each merge is +0.03 Mult when green, +0.04 yellow, +0.06 red.
 * mimic: It copies the biggest fruit it touches and merges with it.
 * wire: Both want a tall pile.
 * melon: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon, 66 points before Mult.
