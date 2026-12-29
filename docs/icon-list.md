@@ -298,8 +298,6 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `tstem` | Twin Stem | Uncommon | 1 in 12 fruit is a Double Yolk: when it merges, the new fruit pulls in the nearest fruit of its size in the jar and merges again. |
 | `wisp` | Will-o'-Wisp | Common | 1 in 14 fruit is a Ghost (it sinks through other sizes until it meets its own). |
 | `dfield` | Dandelion Field | Common | 1 in 14 fruit is a Balloon (it floats up under the line for 5 drops, then pops). |
-| `cwill` | Corkscrew Willow | Uncommon | 1 in 10 fruit is Coiled. On your next drop it springs up to the line, then falls again. It goes up through the pile and merges with its size on the way. It never counts as over the line in the air. |
-| `sbirch` | Silver Birch | Uncommon | 1 in 12 fruit is a Bridge. Two matching fruit that both touch it merge, 3 times. Then it is a plain fruit. While it touches a Magnet, it pulls in the match of any fruit touching it. While it touches a Static fruit, it is Static too. |
 | `sglass` | Sugar Glass Pear | Common | 1 in 14 fruit is Glass (a bigger fruit dropped on it shatters it into two smaller ones). |
 | `ftrap` | Fruit Fly Trap | Common | 1 in 14 fruit is Overripe (it grows a size by itself if it has not merged 4 drops after landing). |
 | `krose` | Kaleidoscope Rose | Common | 1 in 14 fruit is a Chameleon (its merge scores as if it made the biggest fruit in the jar, more when the pile is high, and makes another Chameleon). |
@@ -329,6 +327,8 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `hive` | Beehive | Uncommon | Every 6th fruit you drop arrives pollinated: it scores ×3 when it merges. |
 | `ghour` | Golden Hour | Uncommon | Your last 4 drops of each jar arrive gold. |
 | `hotbed` | Hot Bed | Uncommon | When a combo (merges less than 1 second apart) reaches 3 merges, your Next fruit becomes a Magnet. |
+| `cwill` | Corkscrew Willow | Uncommon | 1 in 10 fruit is Coiled. On your next drop it springs up to the line, then falls again. It goes up through the pile and merges with its size on the way. It never counts as over the line in the air. |
+| `sbirch` | Silver Birch | Uncommon | 1 in 12 fruit is a Bridge. Two matching fruit that both touch it merge, 3 times. Then it is a plain fruit. While it touches a Magnet, it pulls in the match of any fruit touching it. While it touches a Static fruit, it is Static too. |
 
 ## Batch 5: tools (35)
 
@@ -367,8 +367,8 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `medusa` | Medusa | Tap a fruit. It and every fruit touching it turn to stone: they can not move or merge, and never count as over the line. They crumble away when the next jar starts. |
 | `whistle` | Whistle | Tap a fruit (size 3 or less). Your caterpillar comes out now and eats it. |
 | `ghand` | Golden Hand | Tap a fruit. It turns gold. When it merges it scores ×3 and pays 4 coins. |
-| `polar` | Polarity |  | Every Magnet in the jar turns Static, and every Static fruit turns into a Magnet. Static pushes away every fruit that is not its size. With neither in the jar, the fruit you are holding becomes Static. |
-| `tether` | Tether |  | Tap two fruit. A string ties them together and gets shorter with every drop. When one merges, the string moves to the new fruit. Two of the same size are pulled in until they merge. |
+| `polar` | Polarity | Every Magnet in the jar turns Static, and every Static fruit turns into a Magnet. Static pushes away every fruit that is not its size. With neither in the jar, the fruit you are holding becomes Static. |
+| `tether` | Tether | Tap two fruit. A string ties them together and gets shorter with every drop. When one merges, the string moves to the new fruit. Two of the same size are pulled in until they merge. |
 
 ## Batch 6: upgrades (48)
 
@@ -498,12 +498,6 @@ Grander than the two halves they are made of: one new object, never the two icon
 | `fknox` | Fort Knox | Fusion I | Gold fruit never count as over the line. +0.15 Mult for every coin gold fruit have paid you this run (up to +7). |
 | `gfry` | Golden Fry | Fusion I | Merges that make a size 4 fruit or smaller get ×3 Mult. 1 in 8 of those fruit are gold. |
 | `recess` | Recess | Fusion I | +0.25 Mult for every Cherry and Strawberry in the jar. Two Cherries or two Strawberries merging get ×2 Mult. A merge that makes a Strawberry pulls Cherries and Strawberries in and pushes bigger fruit away. |
-| `pogo` | Pogo Stick | Fusion I | 1 in 8 fruit is Coiled. It springs up to the line on every drop until it merges. Each spring adds ×0.25 Mult to its merge, up to ×3. |
-| `jackbox` | Jack-in-the-Box | Fusion I | 1 in 8 fruit is Coiled. When it springs up it turns into a Chameleon and hangs at the line for 2 seconds. It pays by the top of its jump, so it is always red (×3 Mult). |
-| `power` | Power Line | Fusion I | 1 in 10 fruit is a Bridge, and every Bridge is a Magnet: it pulls in the match of any fruit touching it. Bridges that touch work as one. |
-| `aurora` | Northern Lights | Fusion I | 1 in 10 fruit is a Chameleon. It floats up under the line for 5 drops and pays by its own height, so it is red (×3 Mult) even in a low jar. |
-| `wreck` | Wrecking Ball | Fusion I | Every 7th fruit is a Wrecking Ball: 8 times the weight, and it bounces 4 times. Every merge before it stops gets ×2 Mult. |
-| `lava` | Lava Lamp | Fusion I | 1 in 10 fruit is a Lava Blob. It sinks through the pile to the floor and floats back up to the line, again and again for 6 drops. It merges with the first fruit of its size it meets. |
 | `belfry` | Belfry | Fusion I | A pet. 1 in 14 fruit is a Ghost (it sinks through other sizes until it meets its own), and every 6 drops the bat makes your next fruit a Ghost. Ghost and Glow merges get ×1.75 Mult. A Ghost merge makes a Ghost. |
 | `china` | China Shop | Fusion I | 1 in 10 fruit is Glass (a bigger fruit dropped on it shatters it into two smaller ones). When one shatters, every Glass touching it shatters too. Each gives +0.2 Mult for the rest of the run. |
 | `ppear` | Prickly Pear | Fusion I | 1 in 10 fruit is Thorny (it pops the smallest fruit it first lands on). The popped fruit comes back after Next, one size bigger, up to an Orange (5). 3 can wait at most. |
@@ -520,6 +514,12 @@ Grander than the two halves they are made of: one new object, never the two icon
 | `allin` | All In | Fusion I | Every merge has a 1 in 2 chance of ×2.5 Mult, with no downside. Each win in a row adds ×0.5 to the next (up to ×5); a miss starts it over. |
 | `cpult` | Catapult | Fusion I | Slingshot throws are 30% faster and curve towards the nearest fruit of their size. |
 | `fortune` | Fortune Teller | Fusion I | Shows the 3 fruit that come after Next. Every 4th fruit is the same as the one before it. |
+| `pogo` | Pogo Stick | Fusion I | 1 in 8 fruit is Coiled. It springs up to the line on every drop until it merges. Each spring adds ×0.25 Mult to its merge, up to ×3. |
+| `jackbox` | Jack-in-the-Box | Fusion I | 1 in 8 fruit is Coiled. When it springs up it turns into a Chameleon and hangs at the line for 2 seconds. It pays by the top of its jump, so it is always red (×3 Mult). |
+| `power` | Power Line | Fusion I | 1 in 10 fruit is a Bridge, and every Bridge is a Magnet: it pulls in the match of any fruit touching it. Bridges that touch work as one. |
+| `aurora` | Northern Lights | Fusion I | 1 in 10 fruit is a Chameleon. It floats up under the line for 5 drops and pays by its own height, so it is red (×3 Mult) even in a low jar. |
+| `wreck` | Wrecking Ball | Fusion I | Every 7th fruit is a Wrecking Ball: 8 times the weight, and it bounces 4 times. Every merge before it stops gets ×2 Mult. |
+| `lava` | Lava Lamp | Fusion I | 1 in 10 fruit is a Lava Blob. It sinks through the pile to the floor and floats back up to the line, again and again for 6 drops. It merges with the first fruit of its size it meets. |
 
 ## Batch 8: bosses and curses (52)
 
