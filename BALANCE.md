@@ -1189,6 +1189,39 @@ The Reaper and Spawn made harder (the user: both beat the bot less than an avera
 - **Tried for Spawn, 168 jars each (old 49):** toxin 2% and toads 4%: 54. Limit of 20 toads: 52. 1 toad in 3 strikes: 51. Toads 4% and 1 in 3: 49. The spit at 8% instead of 5%: the same.
 - The bot does not try to merge the fruit he wants or spits on, so a person who does should lose less than this. To judge by playing.
 
+## Batch 3 of the 64 ideas (v1.273, 29 Dec)
+`tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, against holding nothing. "Grew" is the Mult a charm earned in that one jar.
+
+| Fusion | Score | Its two halves together |
+|---|---|---|
+| Disco Ball | ×1.45 | ×1.35 |
+| Nesting Dolls | ×1.13 | ×1.02 |
+| Pufferfish | ×1.06 | ×0.94 |
+| Piñata | ×0.98 | ×1.04 |
+| Bubble Bath | ×0.96 | ×0.99 |
+
+| Charm, with | Score without it | With it | Grew |
+|---|---|---|---|
+| True Colours, Jack-in-the-Box | ×1.60 | ×2.01 | +0.29 |
+| True Colours, Northern Lights | ×1.60 | ×1.90 | +0.25 |
+| True Colours, Disco Ball | ×1.45 | ×1.72 | +0.16 |
+| True Colours, Kaleidoscope Rose | ×1.29 | ×1.44 | +0.11 |
+| Second Breakfast, Nesting Dolls | ×1.13 | ×1.31 | +0.25 |
+| Second Breakfast, Siamese Squash | ×1.04 | ×1.10 | +0.11 |
+| Loose Seeds, Piñata | ×0.98 | ×1.12 | +0.18 |
+| Loose Seeds, Sunflower Row | ×1.00 | ×1.05 | +0.08 |
+| Ghost Stories, Lava Lamp | ×1.04 | ×1.08 | +0.07 |
+| Ghost Stories, Will-o'-Wisp | ×1.00 | ×1.07 | +0.03 |
+| Growth Spurt, Monstera | ×1.04 | ×1.08 | +0.05 |
+| Growth Spurt, Fruit Fly Trap | ×1.00 | ×1.01 | +0.01 |
+| For comparison: Cactus Garden, Holly Bush | ×1.00 | ×1.07 | +0.10 |
+| For comparison: Smash Hit, Glasshouse Graft | ×0.99 | ×1.06 | +0.08 |
+| For comparison: High Flyer, Dandelion Field | ×1.00 | ×1.02 | +0.04 |
+
+- **True Colours beside an always red Chameleon grows about 3 times as fast as the growing charms before it.** Over a whole run that is several Mult more. Asked the user on 29 Dec, before main.
+- **Growth Spurt is slow for this bot:** it merges its Overripe fruit before they grow. A person who leaves them, or holds Fertile Ground, gets more.
+- The bot does not aim a big fruit at a Piñata or a Mirrorball, and never lines fruit up round one.
+
 ## Batch 2 of the 64 ideas (v1.272, 29 Dec)
 `tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, against holding nothing. A fusion is beside its two halves held together.
 
