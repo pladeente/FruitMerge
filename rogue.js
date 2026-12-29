@@ -1235,7 +1235,7 @@ function mergeProfile(a,b){a=PF.fix(a);b=PF.fix(b);const o=PF.blank(),first=(x,y
 /* ---------- run events ---------- */
 /* Everything worth counting goes through here: the engine through ro.ev, the screens by calling rgEv.
    R.st counts over the whole run, R.jst over the jar being played (reset by the 'start' event), the profile over a lifetime.
-   Engine events: drop {l,sp}, merge {l,p,m,combo,bull}, tool {id}, kill {n}, net, gold, melons {n}.
+   Engine events: drop {l,sp}, merge {l,p,m,combo,bull,kl,gs}, tool {id}, kill {n}, net, gold, melons {n}.
    Screen events: ct {id} (a jar was cleared with that contract signed), tag {id, n} (a skip reward was taken, the crate and Rare Find too since v1.147; n = coins held before, for Double Up), run, start, jar {depth,jar,boss,left,score,quota,win}, end {why,boss}, buy {id,k}, sell {id,k}, up {id}, seed {l}, grow {l} (a seed level from Gardener), pet {k} (a pet acted: cat, mole, bee, hog), roll, skip, crate {tier}, take {k,id} (k = out when the crate was left), fuse {id}, act {id} (an active legendary was used, from the engine). k is the kind (ch or tl).
    Runs touched by the dev panel (R.dev) count for nothing.
    Awards are for solo runs and the daily only (the user, 26 Dec): a race or a challenge (R.chl) earns none and moves no lifetime count, as awards read those. Personal bests still count, but for the deepest depth, which an award reads. */
@@ -1568,18 +1568,18 @@ const ACH={
  kvolc:{n:'Krakatoa',d:'Volcano gains +25 Mult in one run.',ti:'Volcanologist',tr:4,on:'kill',t:R=>(R.st.volk||0)>=250,un:'bg.volcano'},
  krog:{n:"Rogues' Gallery",d:'Beat every boss, the final bosses too.',ti:'Most Wanted',tr:4,on:'jar',t:(R,d,S)=>Object.keys(BOSS).every(k=>S['kb.'+k]>0),pg:S=>Object.keys(BOSS).filter(k=>S['kb.'+k]>0).length,of:Object.keys(BOSS).length,un:'fs.rogues'},
  ksling:{n:'Off Both Walls',d:'A fruit you throw bounces off both walls, then merges with the first fruit it touches.',ti:'Trickster',tr:3,on:'merge',t:(R,d)=>!!(d.kl&&d.kl.b2),un:'pf.sling'},
- kknock:{n:'One-Hit Wonder',d:'At depth 5 or deeper, one merge scores a boss\'s whole target. Beat the boss.',ti:'Heavy Hitter',tr:3,on:'jar',t:(R,d)=>!!d.boss&&d.depth>=5&&R.jst.bm>=d.quota,un:'pf.knock'},
+ kknock:{n:'One-Hit Wonder',d:'At depth 9 or deeper, one merge scores a boss\'s whole target. Beat the boss.',ti:'Heavy Hitter',tr:3,on:'jar',t:(R,d)=>!!d.boss&&d.depth>=9&&R.jst.bm>=d.quota,un:'pf.knock'},
  ktwice:{n:'Twice Burned',d:'Overflow twice in one boss jar, get saved both times, and beat the boss.',ti:'Firewalker',tr:3,on:'jar',t:(R,d)=>!!d.boss&&R.jst.sv>=2,un:'pf.phoenix'},
  kbomb:{n:'Down to the Wire',d:'Reach a boss\'s target with a Boom blast when you have 1 drop or none left.',ti:'Bomb Squad',tr:3,on:'bmwin',t:()=>true,un:'pl.bomb'},
  kdeja:{n:'Deja Vu',d:'Merge all 6 of the drops Time Machine repeats in one jar.',ti:'Timekeeper',tr:4,on:'merge',t:R=>R.jst.tm>=6,un:'bg.clock'},
  kalch:{n:'Lead to Gold',d:'Have gold fruit of 6 different sizes in the jar at once.',ti:'24 Carat',tr:3,on:'merge',t:(R,d)=>d.gs>=6,un:'pl.alch'},
  khot:{n:'Heating Up',d:'Reach a combo of 5 in 12 jars in a row.',ti:'On Fire',tr:3,on:'jar',t:R=>(R.st.hot||0)>=12,un:'pf.streak'},
- ktarot:{n:'It Was Foretold',d:'Holding Fortune Teller, 6 drops in a row merge with the first fruit they touch.',ti:'Soothsayer',tr:3,on:'merge',t:R=>klRow(R.jst.fq)>=6,un:'bg.tarot'},
+ ktarot:{n:'It Was Foretold',d:'Holding Fortune Teller, 8 drops in a row merge with the first fruit they touch.',ti:'Soothsayer',tr:3,on:'merge',t:R=>klRow(R.jst.fq)>=8,un:'bg.tarot'},
  kmine:{n:'Motherlode',d:'Turn 4 rocks into gold fruit in one jar.',ti:'Forty-Niner',tr:3,on:'geo',t:R=>R.jst.geo>=4,un:'pl.miner'},
  kcat:{n:'One of Everything',d:'Your caterpillar eats a Cherry, Strawberry, Grape, Lemon and Orange in that order in one run. Other meals between them are fine.',ti:'Plump',tr:3,on:'pet',t:R=>(R.st.cc||0)>=5,un:'pl.cater'},
- kkrak:{n:'Dead Reckoning',d:'Merge 4 of the Kraken\'s shifting fruit with the first fruit they touch, and beat it.',ti:'Kraken Tamer',tr:3,on:'jar',t:(R,d)=>d.boss==='kraken'&&R.jst.shf>=4,un:'fm.krak'},
+ kkrak:{n:'Dead Reckoning',d:'Merge 3 of the Kraken\'s shifting fruit with the first fruit they touch, and beat it.',ti:'Kraken Tamer',tr:3,on:'jar',t:(R,d)=>d.boss==='kraken'&&R.jst.shf>=3,un:'fm.krak'},
  kweb:{n:'Tall Tale',d:'In phase 2, the fruit Anansi collects is a Rockmelon (10) or bigger. Beat him.',ti:'Storyteller',tr:3,on:'jar',t:(R,d)=>d.boss==='collect'&&R.jst.tall>0,un:'fm.web'},
- kfrost:{n:'Cold Shoulder',d:'Land 4 Frozen fruit that freeze nothing, and beat Cold Snap.',ti:'Snowflake',tr:3,on:'jar',t:(R,d)=>d.boss==='ice'&&R.jst.ice0>=4,un:'fm.frost'},
+ kfrost:{n:'Cold Shoulder',d:'Land 3 Frozen fruit that freeze nothing, and beat Cold Snap.',ti:'Snowflake',tr:3,on:'jar',t:(R,d)=>d.boss==='ice'&&R.jst.ice0>=3,un:'fm.frost'},
  krot:{n:'Penicillin',d:'Beat The Rot with 8 mouldy fruit in the jar.',ti:'Mould Breaker',tr:3,on:'jar',t:(R,d)=>d.boss==='rot'&&d.mo>=8,un:'fm.rot'},
  kstorm:{n:'Lightning Rod',d:'Beat The Storm with every bolt dodged, 2 or more.',ti:'Grounded',tr:3,on:'jar',t:(R,d)=>d.boss==='storm'&&R.jst.zm>=2&&!R.jst.zh,un:'fm.storm'},
 };

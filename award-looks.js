@@ -233,7 +233,7 @@ Object.assign(AVD,{
   for(const ex of[cx-1,cx+3]){s.p(ex,cy-1,'#ffffff');s.p(ex+1,cy-1,'#ffffff');s.p(ex,cy,'#ffffff');s.p(ex+1,cy,K);s.line(ex-1,cy-3+(ex>cx?0:1),ex+1,cy-2-(ex>cx?1:0)+(ex>cx?0:0),K);}
   s.line(cx,cy+3,cx+3,cy+3,K);s.p(cx+3,cy+2,K);}),
  /* Knockout: a red boxing glove winds back and punches; a white and gold burst flashes where it lands */
- knock:AVP('#4a7fd0',8,95,'Knockout',(s,f,t)=>{const{ell,box,circ,poly,U,rot,R}=PFA,K=PFA.K,ox=[-3,-4,-2,2,4,4,2,0][f];
+ knock:AVP('#4a7fd0',8,95,'Knockout',(s,f,t)=>{const{ell,box,circ,poly,U,rot,R}=PFA,K=PFA.K,ox=[-1,-2,0,2,4,4,2,0][f];
   if(f>=3&&f<=5)for(const[y,l]of[[10,6],[16,8],[22,6]])s.line(1,y,1+l-(f===5?3:0),y,'#9fc4ff');
   const X=x=>x+ox;
   s.fill(box(X(6.5),17,3.6,6.8,1.2),R.cream,{r:2});s.line(X(4),11,X(4),23,'#b8a07c');
@@ -314,7 +314,7 @@ Object.assign(FMD,{
   /* the catch */
   const[wx,wy]=G.P(.45,3.6);s.fill(ell(wx,wy+1.5,1.6,2.4),['#ffffff','#e4e8f0','#c0c6d4','#8a92a8'],{r:1});s.line(wx-1,wy+.5,wx+1,wy+1.5,'#a8b0c4');s.line(wx-1,wy+2,wx+1,wy+3,'#a8b0c4');
   /* the spider */
-  const dy=Math.round(4-Math.cos(t*PFA.TAU)*4),sy=2+dy;s.line(cx,0,cx,sy-1,SL);
+  const dy=Math.round(2.5-Math.cos(t*PFA.TAU)*2.5),sy=5+dy;s.line(cx,0,cx,sy-1,SL);
   const kick=f%2;for(const sd of[-1,1])for(let l=0;l<4;l++){const lx=cx+sd*2,ly=sy+l*1.4,kx=lx+sd*3,ky=ly+(l-1.5)*1.6-1+(l%2?kick:-kick)*.6;s.line(lx,ly,kx,ky,'#c25400');s.line(kx,ky,kx+sd,ky+2,'#c25400');}
   s.fill(ell(cx,sy+3.4,2.6,3.2),['#ffd08a','#fb8500','#c25400','#7a3000'],{r:1.5});for(const yy of[2,4,6])s.line(cx-1,sy+yy,cx+1,sy+yy,'#2a1a3a');
   s.fill(circ(cx,sy,1.9),['#8a6a9a','#5a3f6e','#3e2a52'],{r:1});s.p(cx-1,sy,'#ff5a64');s.p(cx+1,sy,'#ff5a64');s.p(cx,sy-1,'#ffe066');

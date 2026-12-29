@@ -542,7 +542,7 @@ Drawn from the boss as it looks in the game now, face first, not from its rule.
 | `helix` | Helix | Every 3rd drop her roots drink 5 to 7% from each fruit they hold, then take another. At 100% the run ends. Free a held fruit by making one at least as big against it. If you turn one to stone, she drops them all and is stunned for 3 drops. |
 | `vamp` | The Leech | Your jar score drains away: 0.5% of the target every second. |
 | `slime` | Slime Mould | A blob of slime sits on your biggest cluster of fruit and crawls after it every drop. Merges inside the blob score half. |
-| `moo` | Mooleywonk | He takes 1 in 6 fruit as they fall. Drop another while he drags one out and it is 1 in 3, or 1 in 2 while he drags two. Every 6 drops he swims across the jar and takes every fruit you drop. |
+| `moo` | Mooleywonk | He takes 1 in 8 fruit as they fall, never your last 3 drops. Drop another while he drags one out and it is 1 in 3, or 1 in 2 while he drags two. Every 6 drops he swims across the jar and takes every fruit you drop. |
 | `king` | The Melon Queen | A Watermelon (11) drops into your jar and stays. It never counts as over the line. |
 | `queen` | The Orchard Queen | Two bosses at once. |
 | `spawn` | Spawn | Every 2nd drop, fruit touching his toxin drop a size. So do fruit his toads jump on. Each one fills his bar. At 100%, or with 25 toads in the jar, the run ends. |

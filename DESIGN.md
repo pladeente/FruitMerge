@@ -1544,6 +1544,8 @@ Until v1.181 a Chameleon shifted between one size smaller, its size and one bigg
 
 ## Awards for the 14 new bosses (draft 23 Dec, waiting on the user's pick, nothing built)
 
+Since v1.269 taken by the kept looks' awards (`docs/daily-shop-stock.md`): the frames Kraken's Grip, Anansi's Web and Victory Laurel, the skin Rogues' Gallery, and the names Tall Tale, Storyteller, Kraken Tamer, Rogues' Gallery and Most Wanted. The skin Low Tide, picture Metronome and frame Overgrowth are sold in the shop. The rows below that open them need another look or name.
+
 Counting rules proposed: only the boss jar at the end of a depth (no mini bosses, no Orchard Queen pair), never with White Flag. The numbers are guesses until the bot measures them. All but Rogues' Gallery need a new counter in `engine.js` or the profile. Names and titles checked against `rogue.js`: all free.
 
 | Boss | Award | What you do | Title | Tier | Opens |
@@ -1571,4 +1573,4 @@ Counting rules proposed: only the boss jar at the end of a depth (no mini bosses
 | Sky Whale | Silver Lining | Beat it without bursting a Cloud (4 blown or more) | Cloud Walker | Legendary | |
 | Helix | Root Rot | Beat her without her bar ever passing 25% | Evergreen | Legendary | frame Overgrowth |
 | Set | Sudden Death | Beat The Negative, The Grandmaster and Helix on Ripeness 8 (over all runs) | Cold Blooded | Legendary | frame Victory Laurel |
-| Set | Rogues' Gallery | Beat every boss, finals included (past wins count, `boss.<id>.win`) | Most Wanted | Legendary | skin Rogues' Gallery |
+| Set | ~~Rogues' Gallery~~ | built in v1.269 (wins from then on, `kb.<id>`) | Most Wanted | Legendary | skin Rogues' Gallery |
