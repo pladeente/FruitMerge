@@ -205,6 +205,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.274.2',d:'29 Dec 2026',t:'The right pictures',i:['Fixed: Scrumping and Boarding School could show each other\'s picture in the jar, and so could Chameleon Plum and Companion Planting, and Bottlebrush and Big Bang.']},
  {v:'1.274.1',d:'29 Dec 2026',t:'No more flashing',i:['Fixed: fused tools like Medusa and Hibachi, and some charms, flashed on the jar rim during boss fights.']},
  {v:'1.274',d:'29 Dec 2026',t:'Room for every charm',i:['The charms on the jar rim now stand in four rows by size, small ones in front and the biggest at the back, on steps, so they no longer cover each other.','The jar zooms out a little as your charms get bigger and more of them stand on it.','When a boss arrives, the charms behind him make way for him.']},
  {v:'1.273',d:'29 Dec 2026',t:'Fruit that bursts, and charms that grow',i:['Five new fusions to find: Piñata, Bubble Bath, Nesting Dolls, Disco Ball and Pufferfish. Each one brings a new kind of fruit.','Five new charms that grow all run, on the jar rim too: Ghost Stories, Growth Spurt, Second Breakfast, Loose Seeds and True Colours.']},

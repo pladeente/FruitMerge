@@ -1575,6 +1575,19 @@ Counting rules proposed: only the boss jar at the end of a depth (no mini bosses
 | Set | Sudden Death | Beat The Negative, The Grandmaster and Helix on Ripeness 8 (over all runs) | Cold Blooded | Legendary | frame Victory Laurel |
 | Set | ~~Rogues' Gallery~~ | built in v1.269 (wins from then on, `kb.<id>`) | Most Wanted | Legendary | skin Rogues' Gallery |
 
+## Fellas, the profile pets (the user's idea, go for the list 29 Dec, nothing built)
+
+Looks only, no power. A Fella is a small animated creature (the class of the minions and boss curses) that stands on your profile card; others see it by tapping your profile, and a tap plays its move. Never called pets: those are the pet charms.
+
+- **The scratch card:** every finished daily run gives one card, however deep you got. Nine boxes to scratch, three of the same Fella wins it. The result is decided and saved when the run ends, so closing the game never rolls it again.
+- **Is it a Fella:** 1 in 20 at depth 1, rising with depth to 1 in 4 for a win.
+- **Which colour, of the Fellas won:** 1 in 10 gold or cursed, 1 in 20 Fusion, 1 in 40 Fusion II, the rest normal. (The user's first odds were flat: 1 in 20, 200, 400, 800 a card. One card a day made the rarest over 2 years.)
+- **A losing card** pays a few Buds (amount not set).
+- **A duplicate** (same Fella, same colour) is kept or cashed in, the player chooses: 50 Buds normal, 300 gold or cursed, 600 Fusion, 1,200 Fusion II.
+- **5 normal copies of one Fella merge into its gold one.** Cursed, Fusion and Fusion II are drop only.
+- No trading or gifts for now.
+- **Before building:** pick about 10 from the curse minions (`curses.js`, `curses2.js`) and check how they look at profile size; colours are palette changes, each checked by eye; the odds at each depth between 1 and a win; how a card and the copies are kept in the profile so two devices never double them (as Buds do, `daily.js`); whether friends seeing it needs new database rules (applied by hand). List and mock-ups to the user first.
+
 ## The first four variant charms (v1.270, 29 Dec, built)
 
 From the user's notebook and the 16 they passed. All need a source of their variant or Mutagen to be offered (`req`).
