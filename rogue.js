@@ -299,6 +299,11 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  popper:{n:'Party Popper',r:1,c:6,req:['bvine','dfield','mutag'],d:'When a Balloon pops, every fruit touching it grows one size.'},
  kintsugi:{n:'Kintsugi',r:2,c:8,req:['ggraft','sglass','mutag'],d:'Glass shatters under any fruit that lands on it. Its two halves turn gold and join back into one gold fruit. That counts as a merge.'},
  compote:{n:'Compote',r:1,c:6,req:['lateh','ftrap','mutag','monst'],d:'An Overripe fruit that grows by itself scores as a merge and keeps your combo going.'},
+ /* v1.270 (the user's notebook, go of 29 Dec): the variants that needed a push. They play a splash where they act and keep nothing on the jar (splash.js) */
+ dbub:{n:'Double Bubble',r:0,c:4,req:['bvine','dfield','mutag'],d:'Two Balloons merging get ×4 Mult.',x:c=>c.bub?4:1},
+ flyer:{n:'High Flyer',r:1,c:6,req:['bvine','dfield','mutag'],d:'Gains +0.15 Mult every time a Balloon merges above the gold line near the top of the jar.',add:c=>c.ch.v||0,live:1},
+ smash:{n:'Smash Hit',r:1,c:6,req:['ggraft','sglass','mutag'],d:'Gains +0.15 Mult every time a Glass fruit shatters.',add:c=>c.ch.v||0,live:1},
+ cactus:{n:'Cactus Garden',r:1,c:6,req:['bhedge','holly','mutag'],d:'Gains +0.1 Mult every time a Thorny fruit pops another fruit.',add:c=>c.ch.v||0,live:1},
  /* v1.148 variant bends, batch 2 */
  mimic:{n:'Mimic',r:2,c:8,req:['cplum','krose','mutag'],d:'When a Chameleon lands, it copies the biggest fruit it touches, whatever the size, and merges with it.'},
  briar:{n:'Briar Patch',r:1,c:6,req:['bhedge','holly','mutag'],d:'Thorny fruit pop up to 3 fruit instead of 1, one at a time. Each one popped counts as a merge.'},
