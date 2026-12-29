@@ -1602,3 +1602,12 @@ Their words, spelling kept close:
 - New variants. **Boxed**, comes out as a square. **Static**, a tool/charm reversing the polarity of the magnetic tool. **Bridge**, two matching fruit either side can join if connected by a Bridge fruit (silver), if touching a Magnet it gains Magnet, if touching Magnet and Static it gains Static. **Tethered** fruit connected by string (tool). **Coiled** fruit springs up in the air next drop (helps for playing the line, can dual up with Chameleon).
 
 How each could work, with our first numbers and the open questions, is in `tools/icons/page/ideas.json` (the Ideas tab). New charms are fine by the user (29 Dec). **Boxed is dropped (the user, 29 Dec: too big a change, no real upside).** A Chameleon pays by the height of the pile (`chMd`), so a sprung fruit has to count towards it for the two to work together.
+
+## Ideas, round 2 (29 Dec, on the Ideas tab, nothing built)
+
+The user passed all 16 of round 1 (`tools/icons/ideas-go.json`), then asked for "a lot more charms and orchard/orchard fusions that start merging the orchard variants that can", more creative, with Balatro's jokers as a source, and more snowballing items. The 52 are in `tools/icons/page/ideas.json`: 14 double variants, 7 other Orchard pairs, 10 charms for the variants, 8 snowballing charms, 13 that bend a rule.
+
+- Double variants in the code: `DVK` gives each variant one double only, and The Splice, and Spectral Orchard read it. With 18 doubles it has to become a list for each variant. Do that first, with the 4 old ones unchanged.
+- Pairs of variants still without an idea (10): Ghost with Chameleon, Seedpod and Double Yolk. Glass with Thorny and Overripe. Balloon with Double Yolk. Overripe with Chameleon. Thorny with Seedpod. Chameleon with Double Yolk. Seedpod with Double Yolk.
+- Left out on purpose: jokers that melt away (perishables are on hold), and anything a charm of ours already does (Snowball, Truant's Note, Gobbler, Sweet Spot, Rabbit's Foot, Full House).
+- All the numbers are first guesses, sized for a run of about 24 jars. Run the bot on each before release.
