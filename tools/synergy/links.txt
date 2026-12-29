@@ -1890,7 +1890,7 @@ nye web: A blast in reach cuts the strand.
 mutag herb: It makes all 11 variants, and each kind is +×0.1.
 chim herb: Variants keep merging into more variants, so new kinds keep coming.
 splice herb: Doubles are kinds of their own.
-splice couple: Both make the twelve doubles no Orchard item drops.
+splice couple: Both can make any double, whichever Orchard items you hold.
 splice smash: An Amethyst or a Chandelier that breaks is Glass that breaks.
 splice cactus: Conkers, Chandeliers, Barbed Wire and Mousetraps all pop fruit.
 splice loose: Pip Ghosts, Conkers and Pomegranates drop Cherries too.
@@ -1952,3 +1952,42 @@ lowp nurs: A jar full of Cherries and Strawberries is a jar of small merges.
 lowp x heavy: One wants no Apples, the other pays only from an Apple up.
 lowp x slist: The last size on the list is an Apple or a Pear, and making one starts Low Profile over.
 lowp x tiki: It starts over with every big fruit.
+# The twelve hybrid fusions (v1.280)
+stunt colours: A Doppelgänger ends as a Chameleon, so its merge counts.
+stunt stories: Every fruit it sinks through is +0.02 Mult.
+stunt low: It ends up on the floor, where merges are ×2.
+slevel stories: The match it calls comes as a Ghost, and every fruit on its way is +0.02 Mult.
+slevel tyolk: Twin Spirits is a Double Yolk too, so it keeps pulling fruit in after the first match.
+slevel second2: The merge its match makes is the second one, +0.1 Mult.
+tmix loose: Every Cherry a Pip Ghost leaves counts when it merges.
+tmix stories: Every fruit it sinks through is +0.02 Mult.
+tmix pea: When it merges it is a Seedpod, and that Cherry is fired at a match.
+rcandy smash: An Amethyst is Glass, so it counts when it shatters.
+rcandy spurt: An Amethyst grows by itself, +0.06 Mult, once a fruit.
+rcandy compote: Each size it grows is a merge that scores.
+rcandy cider: It stops at a Pear, and two Pears are a Pome merge.
+ophouse smash: A Chandelier is Glass, so it counts when it shatters.
+ophouse cactus: Both halves pop a fruit, +0.1 Mult each.
+ophouse briar: Each half pops up to 3 fruit.
+nleaf colours: It ends as a Chameleon, so its merge counts.
+nleaf spurt: An Autumn Leaf grows by itself, +0.06 Mult, once a fruit.
+nleaf compote: Each size it grows is a merge that scores.
+obask balc: Its new fruit and the match meet above the gold line, +40 points.
+obask bfest: Its new fruit and the match meet above the gold line, ×2.5.
+obask second2: The merge up at the line is the second one, +0.1 Mult.
+obask helium: It floats for 10 drops, +10 points to its merge for each.
+ehunt colours: A Painted Egg and its new fruit are both Chameleons, so both merges count.
+ehunt tyolk: It keeps pulling fruit in after the first match.
+ehunt second2: The merge it pulls in is the second one, +0.1 Mult.
+hchest cactus: What the Conker and its Thorny Cherry pop is +0.1 Mult each.
+hchest briar: A Conker pops up to 3 fruit.
+hchest loose: The Cherry it drops counts when it merges.
+grena loose: Its two Cherries merge with each other at once, and that counts.
+grena tyolk: The new fruit keeps pulling fruit in after the first match.
+grena second2: The merge it pulls in is the second one, +0.1 Mult.
+ofence cactus: Every fruit it snags is +0.1 Mult.
+ofence briar: It snags up to 3 fruit for each pair it joins.
+ofence power: Barbed Wire is a Bridge, so it pulls in matches like a Magnet.
+cboard pogo: A Mousetrap never runs out of springs, so it can snap on every drop.
+cboard cactus: Every fruit it snaps is +0.1 Mult.
+cboard briar: It snaps up to 3 fruit at a time.

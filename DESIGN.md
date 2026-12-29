@@ -1603,7 +1603,7 @@ Changed from the passed list after the bot (`BALANCE.md` "The first four variant
 
 ## The twelve hybrids (v1.279, 30 Dec, built)
 
-Duet drew them (`var-hybrids.js`, from `claude/variant-hybrids-art-iovelc`, only that file was taken). Painted Egg is the user's name, the rest were suggested with the rules. They have no Orchard item yet: **The Splice** turns a variant into any double it is in (`DVL`, was one fixed double each; the four old ones still start as the variant it was) and **Odd Couple** makes the double of the two that merged. Rules in `engine.js` from "v1.279 the twelve hybrids", all twelve are in `D4` (the look stays to the end), effects `hybfx` at the end of `splash6.js`: small bits only, in every jar.
+Duet drew them (`var-hybrids.js`, from `claude/variant-hybrids-art-iovelc`, only that file was taken). Painted Egg is the user's name, the rest were suggested with the rules. Each has an Orchard fusion since v1.280 (below). **The Splice** also turns a variant into any double it is in (`DVL`, was one fixed double each; the four old ones still start as the variant it was) and **Odd Couple** makes the double of the two that merged. Rules in `engine.js` from "v1.279 the twelve hybrids", all twelve are in `D4` (the look stays to the end), effects `hybfx` at the end of `splash6.js`: small bits only, in every jar.
 
 | Key | Fruit | Rule as built |
 |---|---|---|
@@ -1620,24 +1620,24 @@ Duet drew them (`var-hybrids.js`, from `claude/variant-hybrids-art-iovelc`, only
 | `brb` | Barbed Wire (Bridge, Thorny) | Each pair it joins pops the smallest fruit touching it. After the third it is Thorny |
 | `mse` | Mousetrap (Coiled, Thorny) | Pops the smallest fruit on top of it, then springs if nothing else is on it. After its last spring it is Thorny |
 
-**The twelve fusions (list sent to the user 30 Dec, nothing built, wait for the go).** Each Rare, 12 coins, Orchard: each half's variant 1 in 12 and its hybrid 1 in 12, `rv` as batch 4. Two batches of six, in this order. Bits = small bits, larger than `hybfx`, in its place while held. Rim = a solid piece on the jar rim.
+**The twelve fusions (v1.280, 30 Dec, built; the user's go).** Each Rare, 12 coins, Orchard: each half's variant 1 in 12 and its hybrid 1 in 12 (`VSP`, `DVS`, `HYO` = hybrid to fusion), `rv` as batch 4. Scenes in `splash7.js`. Bits = small bits in place of `hybfx` while held. Rim = a solid piece on the jar rim. **What a Conker (and its Cherry), a Chandelier's halves, Barbed Wire, a Mousetrap, a Flytrap and a Headless fruit pop counts as a merge** (the user, 30 Dec; `thM`), Briar Patch or not. A plain Thorny fruit's pop and a Devilled Egg's do not.
 
 | Fusion | Halves | Fruit | Scene |
 |---|---|---|---|
-| Stunt Double | `wisp`+`krose` | Doppelgänger | Rim: a clapperboard, chalks up the fruit it passed last, snaps at the floor |
-| Spirit Level | `wisp`+`squash` | Twin Spirits | Rim: a spirit level, two bubbles slide together as the match comes |
-| Trail Mix | `wisp`+`sunf` | Pip Ghost | Bits: nuts and raisins fall with each Cherry |
-| Rock Candy | `ftrap`+`sglass` | Amethyst | Bits: sugar crystals as it grows, a burst as it shatters |
-| Opera House | `sglass`+`holly` | Chandelier | Rim: a small stage, the curtain is up while one is in the jar and falls as it shatters |
-| New Leaf | `ftrap`+`krose` | Autumn Leaf | Bits: leaves, green, then gold, then red as it grows |
-| One Basket | `dfield`+`squash` | Hot Air Balloon | Rim: a wicker balloon basket, the burner roars as the pair goes up |
-| Egg Hunt | `krose`+`squash` | Painted Egg | Rim: an egg in a cup, its paint is the colour a Chameleon pays now |
-| Horse Chestnut | `holly`+`sunf` | Conker | Rim: a conker on a string, swings and cracks |
-| Grenadine | `sunf`+`squash` | Pomegranate | Bits: red syrup splashes and runs down the glass |
-| On the Fence | `sbirch`+`holly` | Barbed Wire | Rim: two posts, a strand of wire for each pair joined, 3 |
-| Cheese Board | `cwill`+`holly` | Mousetrap | Rim: a trap with cheese, set while one is ready, snaps |
+| Stunt Double `stunt` | `wisp`+`krose` | Doppelgänger | Rim: a clapperboard, chalks up the fruit it passed last, snaps at the floor |
+| Spirit Level `slevel` | `wisp`+`squash` | Twin Spirits | Rim: a spirit level, two bubbles slide together as the match comes |
+| Trail Mix `tmix` | `wisp`+`sunf` | Pip Ghost | Bits: nuts and raisins fall with each Cherry |
+| Rock Candy `rcandy` | `ftrap`+`sglass` | Amethyst | Bits: sugar crystals as it grows, a burst as it shatters |
+| Opera House `ophouse` | `sglass`+`holly` | Chandelier | Rim: a small stage, the curtain is up while one is in the jar and falls as it shatters |
+| New Leaf `nleaf` | `ftrap`+`krose` | Autumn Leaf | Bits: leaves, green, then gold, then red as it grows |
+| One Basket `obask` | `dfield`+`squash` | Hot Air Balloon | Rim: a small balloon tied to the rim, both eggs in its basket. The burner roars and it lifts as the pair goes up |
+| Egg Hunt `ehunt` | `krose`+`squash` | Painted Egg | Rim: an egg in a cup, its paint is the colour a Chameleon pays now |
+| Horse Chestnut `hchest` | `holly`+`sunf` | Conker | Rim: two conkers on strings under a frame of branches. The left one hits the right one, which cracks. The third hit breaks it |
+| Grenadine `grena` | `sunf`+`squash` | Pomegranate | Bits: red syrup splashes and runs down the glass |
+| On the Fence `ofence` | `sbirch`+`holly` | Barbed Wire | Rim: two posts, a strand of wire for each pair joined, 3 |
+| Cheese Board `cboard` | `cwill`+`holly` | Mousetrap | Rim: a trap with cheese, set while one is ready, snaps |
 
-Asked with the list: do the fruit popped by Conker, Chandelier, Barbed Wire and Mousetrap count as merges, with Flytrap and Headless (Puffer's already do)? None of these pairs is a recipe yet. Still without a double: Bridge and Glass (Stained Glass: after its 3rd pair it shatters into two), and every pair with Static, which only comes from the Polarity tool.
+Still without a double: Bridge and Glass (Stained Glass: after its 3rd pair it shatters into two), and every pair with Static, which only comes from the Polarity tool.
 
 ## Batch 5 of the 64 ideas (v1.278, 30 Dec, built)
 
