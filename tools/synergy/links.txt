@@ -532,7 +532,7 @@ cellar crit: Keep a fruit in the box for the 5th merge.
 mono dtake: One size drops twice as often, so merges repeat.
 second dtake: Every 5th fruit repeats the last.
 mono bmin: More of one size, which may be the bell's.
-mutag spec: Any of the 8 variants can turn up.
+mutag spec: Any of the 11 variants can turn up.
 chim splice: Double variants that merge with neighbours and stay variants.
 mring bcheese: Mould every 12th drop, and mouldy pairs are ×2.
 fpock isculpt: A frozen fruit every 10th drop, each ×2 once.
@@ -1734,6 +1734,11 @@ lode polar: Gives you a Magnet to turn Static, every 5 drops.
 sharp polar: Gives you a Magnet to turn Static, every 4 drops.
 lodestar polar: Pull the match in, then turn the Magnet to clear the space round it.
 polar spec: Static is a variant too.
+power spec: Bridges are one more variant for the board.
+sbirch power: Those Bridges are Magnets too, and any that touch work as one.
+mutag power: Mutagen's Bridges are Magnets too, and any that touch work as one.
+power polar: Beside a Static fruit, its Bridges push as well as pull.
+power dark: The Bridges pull matching fruit together while you can't see them.
 jackbox bull: Drop its match straight onto it while it hangs there.
 jackbox balc: It hangs at the line, so that merge is above the gold line.
 jackbox bfest: It hangs at the line, so that merge is above the gold line for ×2.5.

@@ -820,6 +820,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Sharpshooter: Gives you a Magnet to turn Static, every 4 drops.
 - Lodestar: Pull the match in, then turn the Magnet to clear the space round it.
 - Specimen Board: Static is a variant too.
+- Power Line: Beside a Static fruit, its Bridges push as well as pull.
 - Bridges (uses it): Beside a Static fruit it pushes too.
 - Static fruit (makes it)
 - Magnets (makes it)
@@ -3264,12 +3265,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Tools held ready (makes it)
 
 **Specimen Board** (Common, 4 coins. shop 1 in 14.3 (81% of runs), Charm Crate 1 in 31, gold crate 1 in 110, wooden crate 1 in 74): +0.5 Mult for each different fruit variant dropped in this jar. Opened by Mixed Bag.
-- Mutagen: Any of the 8 variants can turn up.
+- Mutagen: Any of the 11 variants can turn up.
 - Greenhouse Jar: Room for several variant items.
 - Terrarium Jar: More kinds of variant a jar.
 - Corkscrew Willow: One more variant for the board.
 - Silver Birch: One more variant for the board.
 - Polarity: Static is a variant too.
+- Power Line: Bridges are one more variant for the board.
 - Double variants (uses it): More kinds of variant in one jar.
 - Fruit variants (uses it)
 
@@ -4124,7 +4126,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Mould (makes it)
 
 **Mutagen** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Every 10th fruit is a random fruit variant, any of the 8. Opened by Botanical Garden.
-- Specimen Board: Any of the 8 variants can turn up.
+- Specimen Board: Any of the 11 variants can turn up.
 - The Swarm: He picks the size, but your variants still drop.
 - The Gambler: He picks the size, but your variants still drop.
 - Cold Snap: His Frozen fruit replace every 4th drop, so fewer variants arrive.
@@ -4135,6 +4137,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Uproot: No variants once he reaches phase 2.
 - Cross-Pollination: It gives any variant anyway, so nothing is lost.
 - Cross-Pollination contract: It gives any variant anyway, so the 3 coins are free.
+- Power Line: Mutagen's Bridges are Magnets too, and any that touch work as one.
 - Ghosts (makes it)
 - Balloons (makes it)
 - Glass (makes it)
@@ -4190,6 +4193,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Fruit variants (makes it)
 
 **Power Line** (Fusion I, 12 coins. Made by fusing Silver Birch and Lodestone): 1 in 10 fruit is a Bridge, and every Bridge is a Magnet: it pulls in the match of any fruit touching it. Bridges that touch work as one.
+- Specimen Board: Bridges are one more variant for the board.
+- Silver Birch: Those Bridges are Magnets too, and any that touch work as one.
+- Mutagen: Mutagen's Bridges are Magnets too, and any that touch work as one.
+- Polarity: Beside a Static fruit, its Bridges push as well as pull.
+- The Blackout: The Bridges pull matching fruit together while you can't see them.
 - Bridges (makes it)
 - Bridges (uses it): Every Bridge is a Magnet, and Bridges that touch work as one.
 - Picking your moment (makes it)
@@ -4363,6 +4371,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Lodestone: Touching a Magnet, a Bridge pulls in the match of every fruit on it.
 - Lodestar: Make the Magnet right beside the Bridge.
 - Polarity: Touching a Static fruit, a Bridge pushes too.
+- Power Line: Those Bridges are Magnets too, and any that touch work as one.
 - Bridges (makes it)
 - Picking your moment (makes it)
 - Fruit variants (makes it)
@@ -5264,6 +5273,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Shears: You have to tap a fruit you cannot see.
 - Against Spark Bush: A Charged merge blows his bulb, so his next light does not come.
 - Against Chameleon Plum: A Chameleon can't be seen, even with the lights on.
+- Power Line: The Bridges pull matching fruit together while you can't see them.
 - Tether: Tied fruit find each other in the dark.
 - Torch: Used in this boss's jar, it stuns the boss for 5 drops.
 - Rocks (works against it): You cannot see where the rocks are.
