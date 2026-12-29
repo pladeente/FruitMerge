@@ -1886,3 +1886,64 @@ wine x slime: An Overripe fruit never grows under the slime.
 crumble x hour: An Apple that crumbles costs you a drop.
 mash x slick: Every fruit is Slippery, so no variant drops.
 nye web: A blast in reach cuts the strand.
+# Batch 5 of the ideas (v1.278)
+mutag herb: It makes all 11 variants, and each kind is +×0.1.
+chim herb: Variants keep merging into more variants, so new kinds keep coming.
+splice herb: Doubles are kinds of their own.
+sporch herb: Its fruit arrive as doubles, and each double is a kind of its own.
+hvig herb: More of your drops are variants.
+couple herb: A fruit that is two variants is a new kind when it merges.
+pinata herb: Three kinds from one Orchard item: Glass, Seedpod and Piñata.
+wine herb: Three kinds from one Orchard item: Ghost, Overripe and Spirit.
+mutag couple: Any of the 11 can turn up, so two different ones often meet.
+hvig couple: More variants in the jar, so more of them meet.
+chim couple: Variants one size apart merge as well, so more different ones meet.
+couple stories: Any pair with a Ghost in it sinks again.
+couple colours: Any pair with a Chameleon in it is a Chameleon merge once more.
+couple tyolk: Any pair with a Double Yolk in it pulls in another match.
+para tidy: It takes one fruit in six out of the variants, so a Balloon at the top comes down.
+bvine para: It always drinks the highest one, and Balloons are the highest.
+dfield para: It always drinks the highest one, and Balloons are the highest.
+hvig para: Always another variant in the jar to drink.
+para x flyer: It drinks the Balloons above the gold line first.
+para x mimic: A Chameleon it drinks can not copy anything any more.
+hvig breeder: Up to 40% of your drops are variants, so 6 come sooner.
+mutag breeder: One more variant every 10 drops.
+sporch breeder: Every double counts as a variant dropped.
+breeder spec: Both count the variants you drop in a jar.
+bag breeder: More drops after the licence is full.
+corch practice: More Strawberries made, and every one makes the next worth more.
+nurs practice: Strawberries are the size you make most.
+practice fry: The small sizes are the ones you make most, and they are the ones it doubles.
+practice crumbs: The small sizes are the ones you make most.
+practice echo: Every 5th merge scores twice, with the Mult your most made sizes have built.
+battery elbow: Twice the charge is twice the uses.
+dynamo elbow: Every drop charges every tool.
+swap elbow: Only 3 charge, so it is used often.
+recyc elbow: Every 4th use in a jar is free, and it still counts.
+kindl elbow: Small merges charge the tools, and the tools are used more often.
+jstart elbow: Tools are ready sooner in every jar.
+elbow drive: Both grow with each tool you use.
+elbow crowd: Two rewards for every tool you use.
+coupon window: Cheaper things leave more coins for rerolls.
+window spender: Rerolls are coins spent in the shop.
+window x wallet: Rerolls cost the coins it counts.
+window x cint: Rerolls take the coins that earn interest.
+dnoth beckon: A 1 in 2 chance on every merge.
+allin beckon: A 1 in 2 chance on every merge.
+fourleaf beckon: A 1 in 2 chance of its own, and your other chances come twice as often.
+shoe beckon: Every "1 in" chance comes twice as often.
+lucky beckon: 1 in 4 merges is a win.
+snake beckon: 1 in 6 merges is a win.
+scratch beckon: Its coin on a merge is a win too.
+gberry beckon: A Strawberry that turns gold is a win too.
+beckon foot: One pays for the wins, the other for the misses.
+heavy slist: The biggest size on the list can be an Apple or a Pear.
+piggy slist: 2 more coins in the bank for each list.
+lowp crumbs: Both want small merges, one after the other.
+lowp fry: Both want small merges.
+lowp psq: Making Strawberries keeps it going.
+lowp nurs: A jar full of Cherries and Strawberries is a jar of small merges.
+lowp x heavy: One wants no Apples, the other pays only from an Apple up.
+lowp x slist: The last size on the list is an Apple or a Pear, and making one starts Low Profile over.
+lowp x tiki: It starts over with every big fruit.

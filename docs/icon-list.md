@@ -39,7 +39,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `us_fork` | Bent Fork | Common | Junk from Spanna. It was like that. It does nothing. |
 | `us_sock` | Footy Sock | Common | Junk from Spanna. With a hole for the big toe. It does nothing. |
 
-## Batch 3: charms (209)
+## Batch 3: charms (219)
 
 | grid | name | rarity | what it does |
 |---|---|---|---|
@@ -252,6 +252,16 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `second2` | Second Breakfast | Uncommon | Gains +0.1 Mult every time a Double Yolk's new fruit pulls in another and merges again. |
 | `loose` | Loose Seeds | Uncommon | Gains +0.08 Mult every time a Cherry that fell out of another fruit merges. |
 | `colours` | True Colours | Uncommon | Gains Mult every time a Chameleon merges: +0.03 when it is green, +0.04 when yellow, +0.06 when red. |
+| `herb` | Herbarium | Rare | Gains ×0.1 Mult the first time you merge each kind of fruit variant. Two variants in one fruit count as a kind of their own. |
+| `couple` | Odd Couple | Rare | When two different fruit variants merge with each other, the new fruit is both of them, one after the other. |
+| `para` | Parasitic | Rare | Every 6 drops it drinks the highest fruit variant in the jar, which turns plain. Gains ×0.02 Mult each time. |
+| `breeder` | Breeder's Licence | Rare | Once you have dropped 6 fruit variants in a jar, ×2.5 Mult for the rest of it. |
+| `practice` | Practice Makes Perfect | Uncommon | Every merge gets +0.04 Mult for each time you have made that size this run. |
+| `elbow` | Elbow Grease | Uncommon | Gains +0.04 Mult every time you use a tool. |
+| `window` | Window Shopping | Uncommon | Gains +0.1 Mult every time you reroll the shop. |
+| `beckon` | Beckoning Cat | Uncommon | Gains +0.04 Mult every time a "1 in" chance on a merge wins. |
+| `slist` | Shopping List | Uncommon | Each jar has a list of 3 fruit sizes. Make all 3 for 2 coins and +0.15 Mult for the rest of the run. |
+| `lowp` | Low Profile | Uncommon | Gains +0.02 Mult for every merge in a row that does not make an Apple (6) or bigger. Making one starts it over. |
 
 ## Batch 4: Orchard items (77)
 

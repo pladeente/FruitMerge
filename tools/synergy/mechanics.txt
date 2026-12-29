@@ -194,7 +194,8 @@
 + cwill pogo jackbox mutag
 * pogo: Each spring adds ×0.25 Mult to its merge, up to ×3.
 * jackbox: A Chameleon in the air, always red.
-* balc bfest: Its match dropped on it as it springs merges above the gold line.
+* balc: Its match dropped on it as it springs merges above the gold line.
+* bfest: Its match dropped on it as it springs merges above the gold line.
 ## t.bridge | Bridges | Fruit you can get | sbirch | bridge
 ~ Two matching fruit that both touch it merge through it, 3 times.
 . It is solid silver, a little duller after each. Then it is a plain fruit.
@@ -375,6 +376,8 @@
 * spec: More kinds of variant in one jar.
 * chim: Its merges can make them too.
 - slick: No special fruit drop at all.
+* couple: Two different variants that merge make a fruit that is both. A pair that is one of the doubles here becomes that double.
+* herb: Each double is a kind of its own, +×0.1 Mult the first time.
 ## t.mould | Mould | Trouble that can pay | mring | mould
 ~ A mouldy fruit cannot merge.
 . A fruit that arrives mouldy loses its gold.
@@ -485,6 +488,8 @@
 - hour: 6 fewer drops.
 - reaper: Half the drops.
 - ct.short: 6 fewer drops.
+* practice: +0.04 Mult for each time you have made that size this run.
+* slist: 3 sizes to make in each jar, for 2 coins and +0.15 Mult.
 ## t.twice | Scoring a merge again | How scoring works | echo
 ~ Things that score a merge twice, and merges worth scoring twice.
 . Scoring twice happens after Mult, so everything the merge was worth is doubled.
@@ -517,6 +522,7 @@
 - reaper: Only size 4 and up gives a drop back, then size 6.
 - collect: He wants a Pear.
 - glut: He eats size 5 and smaller.
+* lowp: +0.02 Mult for every merge in a row under an Apple (6).
 ## t.big | Big fruit | How scoring works | heavy
 ~ Apples and up: slow to make, high in points, and the ones bosses reach for.
 . An Apple is worth 32 Cherries, so bigger drops save a lot of time.
@@ -697,6 +703,7 @@
 - ct.lock: Tools are locked for one jar, for 3 coins.
 - miser: Tools charge at half speed, then not at all.
 - jar.hard: You start with none.
+* elbow: +0.04 Mult for every use, all run.
 ## t.ready | Tools held ready | Tools | fright
 ~ Keep tools charged and unused, and get paid for it.
 . A locked tool can still be full, so Stage Fright works under The Padlock until phase 2 empties them.
@@ -779,6 +786,7 @@
 - jar.bare: No charms in the shop at all.
 - jar.hard: Everything costs double.
 - rp.4: About 3 in 10 charms cannot be sold once bought.
+* window: Each reroll is +0.1 Mult.
 ## t.crate | Crates | Money and the shop | crate_gold
 ~ Pick 1 of 3 things, free. Bosses drop the best ones.
 . The shop sells a Charm Crate (6), a Tool Crate (5) or a Seed Crate (4).
@@ -941,6 +949,7 @@
 . Four-Leaf Clover makes the next chance certain after a miss.
 + fourleaf
 * punnet wfort allin slotm mint fourleaf gfry
+* beckon: Each win on a merge is +0.04 Mult for the run.
 ## who.scalper | The Scalper | Characters | scalp
 ~ A fox on the map who sells back what you sold, at a markup.
 . At 1 depth in 12 one of the map's three characters turns up: him, Spanna or Dodgy, as likely as each other. Never at the first stop of a run.

@@ -38,6 +38,10 @@ t('b2fu','fuse',()=>{for(const id of['pogo','jackbox','power','aurora','wreck','
 t('b3fu','fuse',()=>{for(const id of['pinata','bubble','dolls','disco','puffer']){const a=N(CH[id].fu);RG.fuse(a,id);T(id,'one Orchard item from its two halves',[a.ch.length,a.or.map(o=>o.id)],[0,[id]]);}});
 t('b4fu','fuse',()=>{for(const id of['wine','souffle','starter','eggs','crumble','hollow','flytrap','confetti','nye','mash']){const a=N(CH[id].fu);RG.fuse(a,id);T(id,'one Orchard item from its two halves',[a.ch.length,a.or.map(o=>o.id)],[0,[id]]);}});
 t('b3ch','score',()=>{for(const id of['stories','spurt','second2','loose','colours']){const a=N([]);RG.chAdd(a,{id});RG.has(a,id).v=.5;T(id,'adds the Mult it has earned',[CH[id].r,CH[id].add({ch:RG.has(a,id)})],[1,.5]);}});
+t('b5ch','score',()=>{for(const id of['elbow','window','beckon','slist','lowp']){const a=N([]);RG.chAdd(a,{id});RG.has(a,id).v=.5;T(id,'adds the Mult it has earned',[CH[id].r,CH[id].add({ch:RG.has(a,id)})],[1,.5]);}
+ for(const id of['herb','para']){const a=N([]);RG.chAdd(a,{id});RG.has(a,id).v=.3;T(id,'multiplies by what it has earned',[CH[id].r,CH[id].x({ch:RG.has(a,id)})],[2,1.3]);}
+ T('breeder','×2.5 from the 6th variant on',[CH.breeder.x({vd:5}),CH.breeder.x({vd:6})],[1,2.5]);T('practice','+0.04 for each time the size was made',CH.practice.add({l:3,mdn:10}),.4);});
+t('b5rr','shop',()=>{const a=N([]);RG.chAdd(a,{id:'window'});a.coins=99;a.shop=RG.stock(a,{});RG.reroll(a);RG.reroll(a);T('window','grows with each reroll',RG.has(a,'window').v,.2);});
 t('trigger','rapid',()=>T('trigger','+.4 a rapid fire',+(S(N(['trigger']),{rf:2})-S(N())).toFixed(2),.8));
 t('dayoff','skip',()=>{const a=N(['tnote','hpass']);a.ch[0].v=.24;RG.fuse(a,'dayoff');a.jar=0;const d0=RG.jarCfg(a).drops,b=N();b.jar=1;const w=RG.jarCfg(b).drops;RG.skip(a);const d1=RG.jarCfg(a).drops,bt=RG.skipTake(a,'both');RG.offer(a);RG.advance(a,0);T('dayoff','grows .2, both tickets, 3 drops for one jar',[a.ch[0].v,bt,d1-w,'xd'in a.ch[0]],[.44,true,3,false]);});
 t('ghand','mult',()=>{const a=N([],{tl:[{id:'ghand',c:0}]}),w=N(['wallet']);T('ghand','keeps Fat Wallet',S(a),S(w));});
