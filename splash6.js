@@ -157,4 +157,4 @@ const HB=(()=>{const M=new Map(),g=(k,rows,pal,ol)=>{let v=M.get(k);if(!v)M.set(
  pom:(A,o,n)=>B(A,o,n+3,{v:200,sp:4.8,G:520,T:1.25},f=>HB.aril(f)),
  brb:(A,o,n)=>B(A,o,n,{v:185,sp:4.8,G:560,T:1.1},f=>HB.barb(f)),
  mse:(A,o,n)=>B(A,o,n,{v:210,sp:4.2,G:600,T:1.1},(f,k)=>k%3?HB.snap(f):HB.husk(f))};
-Object.assign(FXS,{hybfx:{ev(s,n,o,A){if(n!=='hyb'||!HYE[o.dv])return;HYE[o.dv](A,o,VM.n(A,o.k==='up'?4:6+VM.sz(A.g,o)));for(const p of o.G||[])A.add({k:'fn',x:p[0],y:p[1],T:.4,d:(c,q,g)=>fxStar(c,fq(p[0],g.P),fq(p[1],g.P),g.P,q.t<.2?2:1,'w')});}}});}
+Object.assign(FXS,{hybfx:{ev(s,n,o,A){if(n!=='hyb'||!HYE[o.dv]||o.k==='pass')return;HYE[o.dv](A,o,VM.n(A,o.k==='up'?4:6+VM.sz(A.g,o)));for(const p of o.G||[])A.add({k:'fn',x:p[0],y:p[1],T:.4,d:(c,q,g)=>fxStar(c,fq(p[0],g.P),fq(p[1],g.P),g.P,q.t<.2?2:1,'w')});}}});}
