@@ -220,7 +220,7 @@ function drawVar(c,f,x,y,r,t,v){const sp=v||f.sp,l=f.l!=null?f.l:3,sa=SPR[l],q=s
   if(!f.lit){const w=st(6);for(let n=-1;n<=1;n++){const ln=3+((n+2+w)%3);for(let k=1;k<=ln;k++){const i=n*Math.max(1,Math.round(R*.45))+((k+w+n)%2?1:0),j=-Ri-k;C(i,j,k>ln-1?'#efeaff55':k>1?'#d9d2ffaa':'#efeaffdd');}}}
 }
  else if(sp==='balloon'){const bl=f.bl==null?5:f.bl,blink=bl<=1&&st(4)%2,kn=Ri;C(0,kn,'#7a0f1a');C(-1,kn+1,'#7a0f1a');C(0,kn+1,'#e63946');C(1,kn+1,'#7a0f1a');C(0,kn+2,'#7a0f1a');
-  const sw=RMO?0:Math.sin(t*3+ph),n=2+bl*2;if(!blink)for(let k=0;k<n;k++){const i=Math.round(Math.sin(k*.7+t*4+ph)*Math.min(2,k*.4)*(.5+.5*sw));C(i,kn+3+k,k%2?'#5f5a6b':'#8f8a99');}
+  const sw=RMO?0:Math.sin(t*3+ph),n=bl>5?7+bl:2+bl*2;if(!blink)for(let k=0;k<n;k++){const i=Math.round(Math.sin(k*.7+t*4+ph)*Math.min(2,k*.4)*(.5+.5*sw));C(i,kn+3+k,k%2?'#5f5a6b':'#8f8a99');}
   const hi=Math.round(R*.42);C(-hi,-hi,'#ffffffee');C(-hi+1,-hi,'#ffffffaa');C(-hi,-hi+1,'#ffffffaa');C(-hi-1,-hi+2,'#ffffff66');
   for(let j=-Ri;j<=Ri;j++)for(let i=-Ri;i<=Ri;i++)if(rim(i,j)&&(i+j)%2===0&&j>0)C(i,j,'#e6394688');}
  else if(sp==='glass'){const sw=RMO?-99:((t*.8+ph*.1)%2.5)/1.2*R*2-R*1.5,X=Math.round(x),Y=Math.round(y),key=Ri+'|'+P.toFixed(2)+'|'+R.toFixed(2);let im=VGC.get(key);
@@ -248,8 +248,14 @@ function drawVar(c,f,x,y,r,t,v){const sp=v||f.sp,l=f.l!=null?f.l:3,sa=SPR[l],q=s
    yf=yeFit(Rq),g=yf.g,gw=g[0].length,gh=g.length,ox=yf.ox,oy=yf.oy,gl=RMO?-1:Math.floor(t*6+(f.seed||0)*5)%30;
    for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const ch=g[j][i];if(ch!=='.')D(ox+i,oy+j,ch==='h'&&gl>=0&&gl<2?'#ffffff':YEP[ch],1);}}
  c.restore();}
+/* v1.271 Maple Syrup: the pour over a syrupy fruit, on the fruit's own cells: a cap that follows the top edge, drips of five lengths down the front, light along the upper left */
+function drawSyr(c,x,y,r){const n=Math.max(7,Math.round(r/Math.max(2,Math.round(r/9)))),P=r/n,D=[.05,.42,.1,.26,.62,.14,.34,.02],C=(i,j,col)=>{const a=Math.round(x+(i-.5)*P),b=Math.round(y+(j-.5)*P);c.fillStyle=col;c.fillRect(a,b,Math.max(1,Math.round(x+(i+.5)*P)-a),Math.max(1,Math.round(y+(j+.5)*P)-b));},w=2*n/D.length,S=new Set();
+ for(let i=-n;i<=n;i++){const u=(i+n)/w,k=Math.min(D.length-1,Math.floor(u)),f=u-k,e=Math.abs(f-.5)*2,bt=-n*.38+(e<.75?D[k]*n*Math.sqrt(1-e*e*.9):0)+Math.abs(i)/n*n*.12,tp=-Math.sqrt(Math.max(0,(n+.6)**2-i*i));for(let j=Math.ceil(tp);j<=bt;j++)S.add(i+','+j);}
+ for(const q of S){const[i,j]=q.split(',').map(Number),h=(a,b)=>S.has((i+a)+','+(j+b)),up=!h(0,-1),dn=!h(0,1);C(i,j,up||!h(-1,0)&&i<0&&!dn?'#ffd98a':dn?'#5e2a0c':!h(1,0)?'#8a4310':h(-1,0)&&!h(-2,0)&&i<n*.4?'#f0a030':i+j<-n*.9?'#f0a030':'#c96f12');}
+ C(-Math.round(n*.45),-Math.round(n*.62),'#ffffff');C(-Math.round(n*.45)+1,-Math.round(n*.62),'#fff0c8');}
 function drawSp(c,f,x,y,r,t){const sp=f.sp;c.lineCap='round';
- if(sp==='sticky'){c.strokeStyle='#e8a317';c.lineWidth=3;c.beginPath();c.arc(x,y,r+1,0,7);c.stroke();c.fillStyle='#f4b400d8';dot(c,x-r*.35,y+r*.98,r*.13+1);dot(c,x+r*.22,y+r*1.02,r*.1+1);c.beginPath();c.ellipse(x-r*.35,y+r*1.14,r*.08+1,r*.15+1,0,0,7);c.fill();}
+ if(sp==='sticky'&&f.syr)drawSyr(c,x,y,r);
+ else if(sp==='sticky'){c.strokeStyle='#e8a317';c.lineWidth=3;c.beginPath();c.arc(x,y,r+1,0,7);c.stroke();c.fillStyle='#f4b400d8';dot(c,x-r*.35,y+r*.98,r*.13+1);dot(c,x+r*.22,y+r*1.02,r*.1+1);c.beginPath();c.ellipse(x-r*.35,y+r*1.14,r*.08+1,r*.15+1,0,0,7);c.fill();}
  else if(sp==='wild'){const h=(t*140)%360;c.lineWidth=3;c.strokeStyle=`hsl(${h},90%,58%)`;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.strokeStyle=`hsl(${(h+180)%360},95%,70%)`;c.setLineDash([4,7]);c.lineDashOffset=-t*30;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.setLineDash([]);c.lineDashOffset=0;for(let q=0;q<3;q++){const a=t*1.6+q*2.09;dot(c,x+Math.cos(a)*(r+6),y+Math.sin(a)*(r+6),r*.08+1.5,`hsl(${(h+q*120)%360},95%,65%)`);}}
 else if(sp==='candy'){c.strokeStyle='#ff8fab';c.lineWidth=2.5;c.setLineDash([3,4]);c.lineDashOffset=-t*20;c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.setLineDash([]);c.lineDashOffset=0;for(let q=0;q<4;q++){const a=q*1.57+t;dot(c,x+Math.cos(a)*r*.6,y+Math.sin(a)*r*.6,r*.07+1,q%2?'#ffffff':'#ff8fab');}}
 else if(sp==='treat'){c.strokeStyle='#a9713a';c.lineWidth=2.5;c.setLineDash([5,4]);c.beginPath();c.arc(x,y,r+3,0,7);c.stroke();c.setLineDash([]);const k=r*.18+2;dot(c,x,y-r-k,k,'#a9713a');dot(c,x-k*1.3,y-r-k*2.2,k*.55,'#a9713a');dot(c,x+k*1.3,y-r-k*2.2,k*.55,'#a9713a');}

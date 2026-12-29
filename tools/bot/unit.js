@@ -28,6 +28,13 @@ t('net','save',()=>{const a=N(['net']);T('net','works once',[RG.net(a),RG.net(a)
 t('vintage','grow',()=>T('vintage','reads its growth',CH.vintage.add({ch:{v:.16}}),.16));
 t('smash','grow',()=>{for(const [id,d] of [['smash',.25],['flyer',.25],['cactus',.1]]){const a=N([id]),o=RG.ro(a);o.grow(id,d);o.grow(id,d);T(id,'two goes, for the rest of the run',[a.ch[0].v,+(S(a)-S(N())).toFixed(2)],[2*d,2*d]);}});
 t('dbub','two',()=>T('dbub','x8 for two Balloons only',[S(N(['dbub']),{bub:1})/S(N()),S(N(['dbub']))/S(N())],[8,1]));
+t('recess','x2',()=>T('recess','x2 for a Strawberry and a Grape, +.25 a small one',[S(N(['recess']),{l:1})/S(N(),{l:1}),S(N(['recess']),{l:2})/S(N(),{l:2}),S(N(['recess']))/S(N()),+(S(N(['recess']),{ncs:4})-S(N())).toFixed(2)],[2,2,1,1]));
+t('belfry','kp',()=>{const a=N(['wisp','gbat']);a.ch[0].x=9;RG.fuse(a,'belfry');T('belfry','keeps the bat\'s XP, x1.75 for a Ghost',[a.or.length,a.ch.map(c=>[c.id,c.x]),S(a,{ghm:true})/S(a),PLK.belfry],[0,[['belfry',9]],1.75,'bat']);});
+t('china','grow',()=>{const a=N(['sglass','demo']);RG.fuse(a,'china');const o=RG.ro(a);o.grow('china',.1);o.grow('china',.1);T('china','a charm, +.1 a Glass',[a.or.length,a.ch[0].id,+(S(a)-S(N())).toFixed(2)],[0,'china',.2]);});
+t('orfu','fuse',()=>{for(const id of['ppear','syrup']){const a=N(CH[id].fu);RG.fuse(a,id);T(id,'an Orchard item',[a.ch.length,a.or.map(o=>o.id)],[0,[id]]);}});
+t('bfest','line',()=>T('bfest','x2.5 above the line only',[S(N(['bfest']),{hi:true})/S(N()),S(N(['bfest']))/S(N())],[2.5,1]));
+t('trigger','rapid',()=>T('trigger','+.4 a rapid fire',+(S(N(['trigger']),{rf:2})-S(N())).toFixed(2),.8));
+t('dayoff','skip',()=>{const a=N(['tnote','hpass']);a.ch[0].v=.24;RG.fuse(a,'dayoff');a.jar=0;const d0=RG.jarCfg(a).drops,b=N();b.jar=1;const w=RG.jarCfg(b).drops;RG.skip(a);const d1=RG.jarCfg(a).drops,bt=RG.skipTake(a,'both');RG.offer(a);RG.advance(a,0);T('dayoff','grows .2, both tickets, 3 drops for one jar',[a.ch[0].v,bt,d1-w,'xd'in a.ch[0]],[.44,true,3,false]);});
 t('ghand','mult',()=>{const a=N([],{tl:[{id:'ghand',c:0}]}),w=N(['wallet']);T('ghand','keeps Fat Wallet',S(a),S(w));});
 t('medusa','mult',()=>{const a=N([],{tl:[{id:'medusa',c:0}]});T('medusa','x3 on the gold line only',[S(a,{high:true})/S(N()),S(a)/S(N())],[3,1]);});
 t('mesh','grow',()=>{const a=N(['pip'],{tl:[{id:'sieve',c:0}]});a.ch[0].v=.6;RG.fuse(a,'mesh');RG.made(a,1);T('mesh','takes Pip Collector\'s growth and goes on',[a.tl[0].id,a.tl[0].v,a.ch.length,+(S(a)-S(N())).toFixed(2)],['mesh',.63,0,.63]);});
