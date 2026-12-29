@@ -1607,6 +1607,8 @@ Seven ideas of the user's and three that share their code (Northern Lights, Wrec
 
 A Chameleon's merge makes a Chameleon (the user, v1.181.1), so Jack and Northern Lights leave a plain one behind.
 
+**Where a variant lives (for the next batches):** `engine.js`: `VSP` (sources), `VSPS` (the set: awards, Mutagen, Chimera), `SPC` colour, `vTick`, `trigger` (on landing), `vDrop` (once a drop), `ovl` (over the line), `chMood`, the merge push (`sps`), `bPop` and `nxS` for doubles. `draw.js`: `VLOOK` and the look from line 214. `fx.js`: `VORD` (line 8689). `rogue.js`: `CH`, `TL`, awards `vd.<variant>`. `rogue-ui.js`: `ANIM`, `BBF`. A tool: `TL`, `use()` and `okTg` in `engine.js`. The helpers of batch 2 are above `vFx` in `engine.js` (`coGo`, `coTk`, `brTk`, `brGo`, `thTk`, `vNew`, `flo`), its events `vcoil` `vtop` `vbridge` `polar` `tether` `tsnap` `lavup` `wreck`, its scene state `vnew`. A double (two variants in one fruit): `DVS`, `DVP`, `DVK`, `DVF` at the top of `engine.js`. Test sideways at density 2: at 1 the line is off the screen.
+
 ## Batch 1 of the 64 ideas (v1.271, 29 Dec, built)
 
 The eight fusions of list 1 below, and Helium and Full Punnet from the Ideas tab. Scenes in `splash2.js`, icons in `tools/icons/draw/g4.py`. Numbers: `BALANCE.md` "Batch 1".
