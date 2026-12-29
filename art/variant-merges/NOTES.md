@@ -69,6 +69,7 @@ Fruit: Balloon, Overripe, Thorny, Ghost, Boom, Magnet, Wildcard, Coin, Candied, 
 
 - `VLP` holds one painter each, on the fruit sprite's own cells. A picture is kept per size, frame and state (`VLC`), then one `drawImage` a fruit.
 - They show state: a Balloon's string shortens with the drops left and it blinks on the last, Overripe splits wider, ice cracks as it thaws, mould spreads, a sting's rot grows, a lit Boom Fruit cracks red.
+- Sticky (30 Dec, Dee: the first one looked like the Honey Pot's merge, cover the whole fruit) is a dark toffee coat all the way round, no wavy edge and no drips; its edge creeps and bubbles climb. `sticky-compare.png` shows it beside the honey merge. A Maple Syrup fruit (`f.syr`) keeps its own pour.
 - To leave one out: delete its key from `VLF` (specials), its name from the test in `drawVar`, or its `CUX` line. The old drawing then comes back.
 - Magnet, Glow and the rest are reused by charms that call `drawSp`, so they change there too. Icons are not touched.
 - Left alone: Glass, Chameleon, Seedpod, Double Yolk, Coiled, Bridge, Static, Maple Syrup, Brittle, Rock, the fusion fruit, and all 35 curse creatures.

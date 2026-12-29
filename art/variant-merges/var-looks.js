@@ -2,11 +2,19 @@
    Load it after curses2.js, mealy-wool.js and splash4.js. It only swaps drawing: drawSp, drawVar, drawIce, drawMold, spores and four of the curse marks (CUX s q g e). No rule changes.
    Every look is painted once per size, frame and state on the fruit sprite's own cells (one dot a cell, cell i covers i to i+1 from the centre) and kept; after that a fruit costs one drawImage. */
 const VLC=new Map(),VLP={
- /* Sticky: honey has run to the bottom half and hangs off it in strings */
- sticky({R,put,d,sol,fr}){const N=Math.ceil(R)+2,w=Math.max(1,R*.08),y0=i=>Math.round(R*.12+Math.sin(i*5.2/R+fr*1.047)*w+Math.abs(i+.5)/R*-R*.12);
-  (R<8?[[-.42,.3,0],[.42,.5,3]]:[[-.52,.34,0],[.08,.6,2],[.6,.26,4]]).forEach(([u,h,p])=>{const X=Math.round(u*R),Y=Math.round(Math.sqrt(R*R-X*X))-2,H=Math.max(3,Math.round(R*h*.62))+[0,1,1,2,1,0][(fr+p)%6],z=R>11?1:0;sol(q=>{for(let j=0;j<=H+2;j++)for(let i=-z;i<=(z||0)+(z?0:1)*(j>H-1?1:0);i++)q(X+i,Y+j,i<0||j===H?'#ffe27a':j>H?'#e08a10':'#ffb81f');if(z){q(X-2,Y+H+1,'#ffb81f');q(X+2,Y+H+1,'#e08a10');q(X-1,Y+H+1,'#fff8d8');}},'#7a3a08');});
-  for(let j=-N;j<=N;j++)for(let i=-N;i<=N;i++){const e=d(i,j),t=y0(i);if(e>R+1||j<t)continue;const lo=(i+j)/R;put(i,j,e>R?'#7a3a08':j===t?'#fff0a8':j===t+1?'#ffcf4a':e>R-1.3?(lo>.7?'#a85408':'#d9820c'):lo<.15?'#ffbe28a8':lo<.75||lo<.95&&(i+j)&1?'#f29c12b4':'#cf7a0ac8');}
-  for(let a=2.25;a<2.75;a+=.5/R)put(Math.floor(Math.cos(a)*R*.74),Math.floor(Math.sin(a)*R*.74),'#ffffff');put(Math.floor(R*.5),Math.floor(R*.55),'#fff0a8');if(R>9){put(Math.floor(R*.34),Math.floor(R*.7),'#fff0a8');put(Math.floor(R*.34)+1,Math.floor(R*.7),'#ffffff');}},
+ /* Sticky: a toffee apple. The whole fruit is dipped in thick dark toffee, all the way round, with the fruit showing through it. Not poured on from the top like the Honey Pot's honey: no wavy edge across the fruit and no drips. The coat creeps slowly round it in soft lumps, and air bubbles climb through it */
+ sticky({R,put,d,sol,fr}){const TC=['#34100a','#7a2a12','#ac4a1c','#d67a34','#ffc48a'],N=Math.ceil(R)+4,th=Math.max(1.5,Math.min(3.4,R*.15)),w=fr/6*6.2832,m=Math.max(.45,Math.min(1.3,R*.055)),
+   rim=a=>R+.7+m*(.55*Math.sin(a*3+w)+.45*Math.sin(a*5-w+2)),o1=(i,j)=>d(i,j)<=rim(Math.atan2(j+.5,i+.5)),on=(i,j)=>o1(i,j)&&(o1(i+1,j)||o1(i-1,j))&&(o1(i,j+1)||o1(i,j-1))&&o1(i+1,j)+o1(i-1,j)+o1(i,j+1)+o1(i,j-1)>1; /* no lone cells on the edge */
+  for(let j=-N;j<=N;j++)for(let i=-N;i<=N;i++){const lo=(i+j)/R,e=d(i,j);if(!on(i,j)){if(on(i+1,j)||on(i-1,j)||on(i,j+1)||on(i,j-1))put(i,j,TC[0]);continue;}
+   const q=e+(rim(Math.atan2(j+.5,i+.5))-R-.7)*.6;
+   if(q>R-th+.6){put(i,j,lo<-1.12?TC[4]:lo<-.45?TC[3]:lo<.8?TC[2]:TC[1]);continue;}
+   if(q>R-th-.5){put(i,j,(lo<.7?TC[2]:TC[1])+'d0');continue;}
+   put(i,j,e>R*.74?(lo<.6?TC[2]:TC[1])+'70':TC[2]+'40');}
+  /* the shine: a bent bar high on the left, a short one low on the right */
+  const arc=(r,a0,a1,z)=>{for(let a=a0;a<=a1;a+=.4/R)put(Math.floor(Math.cos(a)*r),Math.floor(Math.sin(a)*r),z);};
+  arc(R*.76,3.6,4.4,'#ffffff');if(R>10)arc(R*.76-1,3.8,4.25,'#ffffff');if(R>8)arc(R*.8,.5,.95,TC[4]);
+  /* air bubbles climbing through it, one each side, half a turn apart */
+  if(R>=8)for(const[u,p,b]of[[.68,0,1],[-.7,3,0],[.34,2,0]]){const v=.55-((fr+p)%6)/6*1.05,X=Math.floor(u*R*Math.sqrt(Math.max(.3,1-v*v*.7))),Y=Math.floor(v*R);if(!b||R<13){put(X,Y,TC[4]);put(X+1,Y+1,TC[1]);continue;}for(const[a,c2,z]of[[0,-1,4],[-1,0,4],[1,0,1],[0,1,1]])put(X+a,Y+c2,TC[z]);}},
  /* Wildcard: a harlequin border of the four suits' colours that turns, and a card with a star tucked in */
  wild({R,put,d,ang,spr,fr}){const N=Math.ceil(R)+2,C=['#ff4d6d','#ffd43b','#2fc46a','#3f8cff'],D=['#b01e44','#e09600','#157a44','#1c4fc0'],bw=Math.max(2.2,R*.2),n=Math.max(8,Math.round(R*.8)&~3);
   for(let j=-N;j<=N;j++)for(let i=-N;i<=N;i++){const e=d(i,j);if(e>R+2||e<R+1-bw)continue;if(e>R+1){put(i,j,'#2a1240');continue;}const a=ang(i,j)*n+fr/8*4,v=(R+1-e)/bw,u=((a%1)+1)%1,di=Math.abs(u-.5)*2+Math.abs(v-.5)*2<1.32,k=((Math.floor(a)%4)+4)%4;put(i,j,di?(i+j>R*.7?D[k]:C[k]):(i+j<-R*.4?'#ffffff':'#f0e2ff'));if(e<R+2-bw)put(i,j,'#2a1240');}
@@ -105,7 +113,7 @@ function vlDraw(c,k,f,x,y,r,fr,st,ph=0){const l=f.l!=null?f.l:3,sa=SPR[l],q=sa?r
   VLP[k](K);let a=0,b=0,e=0,g=0;for(const n of M.keys()){const o=n.indexOf(','),i=+n.slice(0,o),j=+n.slice(o+1);a=Math.min(a,i);e=Math.max(e,i);b=Math.min(b,j);g=Math.max(g,j);}
   const cv=document.createElement('canvas');cv.width=e-a+1;cv.height=g-b+1;const x2=cv.getContext('2d');for(const[n,z]of M){const o=n.indexOf(',');x2.fillStyle=z;x2.fillRect(+n.slice(0,o)-a,+n.slice(o+1)-b,1,1);}VLC.set(key,im={cv,a,b,w:cv.width,h:cv.height});}
  const sm=c.imageSmoothingEnabled;c.imageSmoothingEnabled=false;c.drawImage(im.cv,x+im.a*Q,y+im.b*Q,im.w*Q,im.h*Q);c.imageSmoothingEnabled=sm;}
-const VLF={sticky:[4,6],wild:[5,8],candy:[7,14],treat:[7,16],charged:[4,6],coin:[7,6],glow:[7,8],slip:[7,8],magnet:[7,4],bomb:[10,4],balloon:[6,8],ovr:[8,8],ghost:[6,8]}; /* frames a second, frames */
+const VLF={sticky:[3,6],wild:[5,8],candy:[7,14],treat:[7,16],charged:[4,6],coin:[7,6],glow:[7,8],slip:[7,8],magnet:[7,4],bomb:[10,4],balloon:[6,8],ovr:[8,8],ghost:[6,8]}; /* frames a second, frames */
 const vlFr=(k,f,t)=>{const[a,n]=VLF[k];return RMO?0:Math.floor(t*a+(f.seed||0)*7)%n;};
 {const s0=drawSp,v0=drawVar;
  drawSp=function(c,f,x,y,r,t){const k=f.sp;if(!VLF[k]||VLOOK[k]||k==='sticky'&&f.syr)return s0(c,f,x,y,r,t);vlDraw(c,k,f,x,y,r,k==='bomb'&&f.fuse!=null?Math.floor(t*16)%4:vlFr(k,f,t),k==='bomb'&&f.fuse!=null?1:0);if(f.frz>0)drawIce(c,x,y,r,f);};
