@@ -1601,6 +1601,21 @@ From the user's notebook and the 16 they passed. All need a source of their vari
 
 Changed from the passed list after the bot (`BALANCE.md` "The first four variant charms"): Smash Hit and High Flyer were +0.15, Double Bubble ×4.
 
+## Batch 4 of the 64 ideas (the user's go, 29 Dec: "build all ten as long as they're fun")
+
+Doubles come at 1 in 12 beside each half at 1 in 12. Growth Spurt counts each fruit once (the user, 29 Dec). Mutagen's text says 8 variants, it is 11.
+
+- **Wine Cellar** `wine` (wisp + ftrap): a Spirit sinks to the floor, then grows one size every 2 drops, up to a Pear (7). Scene, bits: a cork pops, red wine splashes and runs down the glass.
+- **Soufflé** `souffle` (ftrap + dfield): floats under the line, grows one size every 2 drops, up to a Pineapple (8). A fruit you drop that hits it collapses it: it falls and stops growing. Its own size merges with it. Bits: steam as it grows, golden crumbs when it collapses.
+- **Sourdough Starter** `starter` (ftrap + sunf): every 3 drops it buds off a fruit one size smaller (never under a Cherry), 3 times at most. Its merge scores +30 points a bud. Bits: a blob of dough stretches off, flour, bubbles.
+- **Devilled Eggs** `eggs` (squash + holly): when it merges, the new fruit pops the smallest fruit between it and its match, then pulls the match in. No match: it pops the smallest fruit it touches. Bits: small flames and paprika along the path.
+- **Apple Crumble** `crumble` (scrump + term): 1 in 10 is a Crumble Apple (6). Not merged after 4 drops it crumbles, up to 2 fruit touching it from below grow one size. Bits: crumbs and steam fall on those two.
+- **Sleepy Hollow** `hollow` (wisp + holly): a Headless fruit sinks to the floor, pops the smallest fruit it passed, then grows one size. Passed none: it turns Thorny. Merged on the way: no pop. Rim: a headless rider, the horse rears at each pop.
+- **Venus Flytrap** `flytrap` (ftrap + holly): every 4 drops it eats the smallest fruit touching it, an Orange (5) at most, and grows one size, up to a Pineapple (8). Rim: a potted flytrap from the front, jaws open as it gets hungry, then snap.
+- **Confetti Cannon** `confetti` (krose + sunf): a Cracker's merge drops a Cherry that is a Chameleon. Rim: a cannon that fires at each Cracker merge.
+- **New Year's Eve** `nye` (glade + gtree): every 6th fruit is a Rocket that explodes when it lands. What it blows up counts as merges, every fruit left near the blast Glows. Rim: a board counts 6 to 1, then a firework.
+- **Monster Mash** `mash` (monst + mutag): 1 in 8 is Overripe, every 10th a random variant. A fruit that grows by itself turns into a random variant that works at once. One that still has a variant keeps it. Rim: a laboratory table, lightning when a fruit changes.
+
 ## Batch 3 of the 64 ideas (v1.273, 29 Dec, built)
 
 Five fusions whose fruit is two variants in one (doubles: `DVP`, `DVS`, 1 in 12 each, and both halves at 1 in 12), and five Uncommon charms that grow all run. Two rules of the user's go (29 Dec): a Bubble splits 3 times at most, and a Piñata's Cherries count for Loose Seeds. Scenes in `splash4.js`, looks of the fruit in `drawMix` (`draw.js`), icons in `tools/icons/draw/g6.py`. Numbers: `BALANCE.md` "Batch 3".
