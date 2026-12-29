@@ -1,0 +1,6 @@
+/* node draw.js <out dir> [WxH] [names, comma separated, or ''] [notext | json] */
+const R=require('./rig'),fs=require('fs'),path=require('path');const[,,out='out',sz='1920x1080',want='',mode='']=process.argv,[W0,H0]=sz.split('x').map(Number);fs.mkdirSync(out,{recursive:true});
+R.ready((E,ev)=>{const{W}=E;const src=['kit.js','screens.js','screens2.js','states.js'].filter(f=>fs.existsSync(__dirname+'/'+f)).map(f=>fs.readFileSync(__dirname+'/'+f,'utf8')).join('\n');
+ ev(fs.readFileSync(__dirname+'/sample.js','utf8'));
+ ev(`window.UIR=(()=>{${src}\nreturn s=>eval(s);})()`);
+ setTimeout(()=>{ev(`UIR('IMG.jar=JIM;IMG.ripe=RIM')`);const L=ev('UIR("JSON.stringify(LIST.map(e=>e[0]))")'),all=JSON.parse(L);for(const n of all){if(!want&&/^backdrop/.test(n))continue;if(want&&!want.split(',').some(w=>n.startsWith(w)))continue;const t=Date.now();try{const c=E.createCanvas(W0,H0);W.__X=c.getContext('2d');W.__N=n;ev(`UIR('NT=${mode==='notext'?1:0};begin(__X,${W0},${H0});LIST.find(e=>e[0]===__N)[2]()')`);fs.writeFileSync(path.join(out,n+'.png'),c.toBuffer('image/png'));if(mode==='json')fs.writeFileSync(path.join(out,n+'.json'),ev(`UIR('JSON.stringify({W:U.W,H:U.H,cell:U.s,parts:PARTS,draw:REC})')`));console.log(n,Date.now()-t+'ms');}catch(e){console.log('ERR',n,e.message,(e.stack||'').split('\n').slice(1,5).join('|').slice(0,500));}}process.exit();},300);});

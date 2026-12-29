@@ -1,0 +1,480 @@
+{
+ "window": {
+  "w": 32,
+  "h": 44,
+  "slice": [24,5,5,5],
+  "what": "the window every page stands in, with its 20-cell head"
+ },
+ "panel": {
+  "w": 16,
+  "h": 16,
+  "slice": [5,5,5,5],
+  "what": "a loose panel: profile, award to earn"
+ },
+ "plate": {
+  "w": 16,
+  "h": 16,
+  "slice": [5,5,5,5],
+  "what": "a panel inside the window"
+ },
+ "plate-head": {
+  "w": 24,
+  "h": 32,
+  "slice": [20,5,5,5],
+  "what": "a plate with a 16-cell head"
+ },
+ "plate-chosen": {
+  "w": 16,
+  "h": 16,
+  "slice": [5,5,5,5],
+  "what": "the chosen run in Your runs"
+ },
+ "run-card": {
+  "w": 16,
+  "h": 16,
+  "slice": [5,5,5,5],
+  "what": "Continue run on the main menu"
+ },
+ "well": {
+  "w": 12,
+  "h": 12,
+  "slice": [3,3,3,3],
+  "what": "the dark box a list scrolls in"
+ },
+ "button-main": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #f4bb4a"
+ },
+ "button-main-hover": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #f4bb4a, hover"
+ },
+ "button-main-pressed": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #f4bb4a, pressed"
+ },
+ "button-go": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #7bc950"
+ },
+ "button-go-hover": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #7bc950, hover"
+ },
+ "button-go-pressed": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #7bc950, pressed"
+ },
+ "button-daily": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #4cc9f0"
+ },
+ "button-daily-hover": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #4cc9f0, hover"
+ },
+ "button-daily-pressed": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #4cc9f0, pressed"
+ },
+ "button-run": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #b388eb"
+ },
+ "button-run-hover": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #b388eb, hover"
+ },
+ "button-run-pressed": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #b388eb, pressed"
+ },
+ "button-plain": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #523c80"
+ },
+ "button-plain-hover": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #523c80, hover"
+ },
+ "button-plain-pressed": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #523c80, pressed"
+ },
+ "button-dark": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #2e1f47"
+ },
+ "button-dark-hover": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #2e1f47, hover"
+ },
+ "button-dark-pressed": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #2e1f47, pressed"
+ },
+ "button-race": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #ff9a5c"
+ },
+ "button-race-hover": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #ff9a5c, hover"
+ },
+ "button-race-pressed": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #ff9a5c, pressed"
+ },
+ "button-coop": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #5fd0c4"
+ },
+ "button-coop-hover": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #5fd0c4, hover"
+ },
+ "button-coop-pressed": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #5fd0c4, pressed"
+ },
+ "button-challenge": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #b99af0"
+ },
+ "button-challenge-hover": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #b99af0, hover"
+ },
+ "button-challenge-pressed": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #b99af0, pressed"
+ },
+ "button-waiting": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #ff8fab"
+ },
+ "button-waiting-hover": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #ff8fab, hover"
+ },
+ "button-waiting-pressed": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #ff8fab, pressed"
+ },
+ "button-danger": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #f0705f"
+ },
+ "button-danger-hover": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #f0705f, hover"
+ },
+ "button-danger-pressed": {
+  "w": 20,
+  "h": 16,
+  "slice": [4,5,5,5],
+  "what": "button face #f0705f, pressed"
+ },
+ "tab": {
+  "w": 24,
+  "h": 18,
+  "slice": [4,4,5,4],
+  "what": "a tab"
+ },
+ "tab-hover": {
+  "w": 24,
+  "h": 18,
+  "slice": [4,4,5,4],
+  "what": "a tab, pointer over it"
+ },
+ "tab-pressed": {
+  "w": 24,
+  "h": 18,
+  "slice": [4,4,5,4],
+  "what": "a tab, pressed"
+ },
+ "tab-on": {
+  "w": 24,
+  "h": 18,
+  "slice": [4,4,5,4],
+  "what": "the open tab, 3 cells wider than the rest"
+ },
+ "row": {
+  "w": 12,
+  "h": 12,
+  "slice": [3,3,3,3],
+  "what": "a list row or a card"
+ },
+ "row-hover": {
+  "w": 12,
+  "h": 12,
+  "slice": [3,3,3,3],
+  "what": "pointer over it"
+ },
+ "row-pressed": {
+  "w": 12,
+  "h": 12,
+  "slice": [3,3,3,3],
+  "what": "pressed"
+ },
+ "row-selected": {
+  "w": 12,
+  "h": 12,
+  "slice": [3,3,3,3],
+  "what": "selected"
+ },
+ "row-you": {
+  "w": 12,
+  "h": 12,
+  "slice": [3,3,3,3],
+  "what": "your own row"
+ },
+ "input": {
+  "w": 12,
+  "h": 12,
+  "slice": [3,3,3,3],
+  "what": "a text box"
+ },
+ "input-focus": {
+  "w": 12,
+  "h": 12,
+  "slice": [3,3,3,3],
+  "what": "a text box you are typing in"
+ },
+ "drop-down": {
+  "w": 28,
+  "h": 15,
+  "slice": [4,15,5,4],
+  "what": "Sort by, Show. Its arrow is part of the right edge, so the height stays 15"
+ },
+ "choice-frame": {
+  "w": 12,
+  "h": 12,
+  "slice": [2,2,2,2],
+  "what": "behind the options of one setting"
+ },
+ "choice-off": {
+  "w": 12,
+  "h": 12,
+  "slice": [2,2,2,2],
+  "what": "an option, 1 cell apart"
+ },
+ "choice-on": {
+  "w": 12,
+  "h": 12,
+  "slice": [2,2,3,2],
+  "what": "the chosen option"
+ },
+ "scroll-track": {
+  "w": 6,
+  "h": 12,
+  "slice": [2,2,2,2],
+  "what": "6 wide"
+ },
+ "scroll-thumb": {
+  "w": 4,
+  "h": 8,
+  "slice": [2,1,1,1],
+  "what": "4 wide, 1 cell inside the track"
+ },
+ "progress-track": {
+  "w": 12,
+  "h": 5,
+  "slice": [1,1,1,1],
+  "what": "5 high"
+ },
+ "progress-fill": {
+  "w": 10,
+  "h": 3,
+  "slice": [1,1,1,1],
+  "what": "1 cell inside the track"
+ },
+ "key": {
+  "w": 10,
+  "h": 12,
+  "slice": [2,2,4,2],
+  "what": "a key cap, always 12 high, 10 wide or its text and 6"
+ },
+ "hint-bar": {
+  "w": 16,
+  "h": 15,
+  "slice": [4,4,4,4],
+  "what": "behind the keys, at 82%"
+ },
+ "focus": {
+  "w": 36,
+  "h": 36,
+  "slice": [13,13,13,13],
+  "what": "the keyboard focus: 3 cells outside what it marks, the middle is empty"
+ },
+ "tile-frame": {
+  "w": 28,
+  "h": 28,
+  "slice": [2,2,2,2],
+  "what": "an item tile, 24 inside for its picture (Common)"
+ },
+ "tile-uncommon": {
+  "w": 28,
+  "h": 28,
+  "slice": [2,2,2,2],
+  "what": "Uncommon"
+ },
+ "tile-rare": {
+  "w": 28,
+  "h": 28,
+  "slice": [2,2,2,2],
+  "what": "Rare"
+ },
+ "tile-epic": {
+  "w": 28,
+  "h": 28,
+  "slice": [2,2,2,2],
+  "what": "Epic"
+ },
+ "tile-legendary": {
+  "w": 28,
+  "h": 28,
+  "slice": [2,2,2,2],
+  "what": "Legendary"
+ },
+ "tile-cursed": {
+  "w": 28,
+  "h": 28,
+  "slice": [2,2,2,2],
+  "what": "RAR[5]"
+ },
+ "tile-7": {
+  "w": 28,
+  "h": 28,
+  "slice": [2,2,2,2],
+  "what": "RAR[6]"
+ },
+ "tile-tool": {
+  "w": 28,
+  "h": 28,
+  "slice": [2,2,2,2],
+  "what": "a tool"
+ },
+ "tile-not-met": {
+  "w": 28,
+  "h": 28,
+  "slice": [3,3,3,3],
+  "what": "not met yet, a ? goes in it (uncommon shown; its ring is the rarity colour at 55%)"
+ },
+ "tick-box": {
+  "w": 13,
+  "h": 13,
+  "what": "empty tick box"
+ },
+ "tick-box-on": {
+  "w": 13,
+  "h": 13,
+  "what": "ticked: the game's own check icon goes on it, 13 wide"
+ },
+ "key-up": {
+  "w": 10,
+  "h": 12,
+  "what": "arrow key"
+ },
+ "key-down": {
+  "w": 10,
+  "h": 12,
+  "what": "arrow key"
+ },
+ "key-left": {
+  "w": 10,
+  "h": 12,
+  "what": "arrow key"
+ },
+ "key-right": {
+  "w": 10,
+  "h": 12,
+  "what": "arrow key"
+ },
+ "pointer": {
+  "w": 8,
+  "h": 11,
+  "what": "the pointer in the pictures, for reference only"
+ },
+ "slider-knob": {
+  "w": 8,
+  "h": 14,
+  "what": "the volume knob"
+ },
+ "flag-new": {
+  "w": 22,
+  "h": 10,
+  "slice": [2,2,2,2],
+  "what": "behind New! and the red counts"
+ },
+ "chip": {
+  "w": 12,
+  "h": 10,
+  "slice": [2,2,2,2],
+  "what": "behind a rarity word (Uncommon); the seven colours are in CHC, kit.js"
+ }
+}
