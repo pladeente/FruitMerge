@@ -1574,3 +1574,20 @@ Counting rules proposed: only the boss jar at the end of a depth (no mini bosses
 | Helix | Root Rot | Beat her without her bar ever passing 25% | Evergreen | Legendary | frame Overgrowth |
 | Set | Sudden Death | Beat The Negative, The Grandmaster and Helix on Ripeness 8 (over all runs) | Cold Blooded | Legendary | frame Victory Laurel |
 | Set | ~~Rogues' Gallery~~ | built in v1.269 (wins from then on, `kb.<id>`) | Most Wanted | Legendary | skin Rogues' Gallery |
+
+## New fusions, list 1 (29 Dec, waiting on the user's pick, nothing built)
+
+The first is the user's own pair from the Fusions tab (`fz_my810nve`, ability left to Claude). Numbers are first guesses, not measured. A fusion's size follows the user's power sketch (C+C weakest). Uses items that had no fusion, the Common variant sources first.
+
+| Name | From | What it does | Scene |
+|---|---|---|---|
+| Recess | Pip Squeak + Nursery (C+U) | +0.25 Mult for every Cherry and Strawberry in the jar. Two Cherries or two Strawberries merging get ×2 Mult. A merge that makes a Strawberry pulls nearby Cherries and Strawberries in and pushes bigger fruit away. | A school bell rings, small fruit run in |
+| Belfry | Will-o'-Wisp + Ghost Bat (C+U) | A pet. 1 in 14 fruit is a Ghost, and every 6 drops the bat makes another. Ghost merges get ×1.75 Mult and make a Ghost, which sinks on to its next match. | A bell tower, bats leave with each Ghost |
+| China Shop | Sugar Glass Pear + Demolition (C+C) | 1 in 10 fruit is Glass. When one shatters, every Glass touching it shatters too. Each gives +0.2 Mult for the rest of the jar. | A bull among shelves of plates |
+| Prickly Pear | Holly Bush + Windfall (C+C) | 1 in 10 fruit is Thorny. The fruit it pops comes back after Next, one size bigger, up to an Orange (5). | A cactus that flowers with each pop |
+| Balloon Festival | Dandelion Field + Balcony (C+C) | 1 in 10 fruit is a Balloon. Balloons drift to a fruit of their size near the top. Merges above the gold line get ×2.5 Mult. | Hot air balloons rise with each merge up there |
+| Maple Syrup | Maple Tap + Sugar Maple (C+C) | Every 6th fruit is covered in syrup: it stays where it lands, and fruit that touch it stick to it. Its merge scores +40 points, +20 for each fruit stuck to it, and lets them go. Reuses the Mealybugs' sticking (the user, 28 Dec). | Syrup poured over a pancake stack |
+| Trigger Finger | Rapid Fire + Quick Hands (C+C) | You can drop again 0.3 seconds after a drop, and at once after a merge. Drop 3 fruit within 2 seconds: +0.4 Mult for the rest of the jar. | A cherry popgun that smokes |
+| Day Off | Truant's Note + Hall Pass (U+R) | When you skip a jar you take both tickets, it gains ×0.2 Mult, and your next jar has 3 more drops. | A deckchair and a kite |
+
+To check while building: Recess empties the jar it counts; Trigger Finger on the Clockwork Jar; Belfry with Séance (both change where a Ghost merges).
