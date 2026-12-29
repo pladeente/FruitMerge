@@ -1,4 +1,4 @@
-/* splash.js (v1.270): scenes that play where the merge, smash or pop happens. To be redone as merge effects like Small Fry or Juicer, or as rim pieces (the user, 29 Dec; ART.md "What the animations are for").
+/* splash.js (v1.270): scenes that play where the merge, smash or pop happens. Kept as they are, 25% see-through (the user, 29 Dec, after seeing all six in the jar). New scenes follow ART.md "What the animations are for".
    SPX = the kit: poly() and grid() make a pose as cells (a Map 'i,j' -> letter, fxBlob gives it the dark outline), each pose is drawn whole at its own angle and size and kept. stp(t) = the frame, 12 a second.
    Scenes: smash (a red mallet, a star and shards of glass), flyer (three winged balloons), dbub (two gum bubbles that burst), cactus (a garden comes up where the fruit was). The engine sends the events smash, flyer and cactus, dbub plays on the merge it scores. Loads after fx.js. */
 const SPX=(()=>{const M=new Map(),keep=(k,f)=>{let m=M.get(k);if(!m){if(M.size>500)M.clear();M.set(k,m=f());}return m;},stp=(t,f=12)=>Math.floor(t*f);
@@ -46,9 +46,9 @@ Object.assign(FXS,{
   one('t',0,0,0);one('r',-20,1,.1);one('p',20,1,.16);
   if(!RMO)for(let k=0;k<9;k++){const[a,b]=SPD[k],an=Math.atan2(b,a);A.add({k:'fn',x:o.x,y:o.y,T:.42,fa:.75,d:(c,q,g)=>{const P=g.P,u=Math.min(1,SPX.stp(q.t,20)/8),d=o.r*.7+(1-(1-u)*(1-u))*(o.r+56*g.K);fxBlob(c,fq(o.x+a*d,P),fq(o.y+b*d,P),P,SPX.keep('ne'+k,()=>SPX.poly(new Map(),[[-6,-1.6],[7,0],[-6,1.6]],an,x=>x<-3?'G':x<1?'l':'c')));}});}}}
 });
-/* v1.271, until the scenes above and bfest and punnet (splash2.js) are redone: a splash is drawn at the size of the other merge effects (FXMS) and at half strength (SPA). All that is up goes on layer 3, onto one spare canvas, which is laid over the fruit once at SPA: pieces that overlap don't show through each other, only the jar shows through them.
+/* v1.271: the scenes above and bfest and punnet (splash2.js) are drawn at the size of the other merge effects (FXMS) and at three quarters strength (SPA, v1.271.1, the user: 25% see-through; it was half). All that is up goes on layer 3, onto one spare canvas, which is laid over the fruit once at SPA: pieces that overlap don't show through each other, only the jar shows through them.
    spSee(ids): put every splash on it, called at the end of a splash file. A charm that fires again within gap seconds does not start a second one on top of the first. o.own: the pieces shrink towards their own place, not the merge */
-const SPA=.5;
+const SPA=.75;
 function spDraw(c,g,pp,t){if(!pp.some(q=>q.ly===3&&!(q.dl&&q.t<q.dl)))return;if(!c.canvas||!c.getTransform){c.save();c.globalAlpha*=SPA;fxPP(c,g,pp,t,3);c.restore();return;}const o=fxStV('spl',c.canvas),x=o.x;x.save();x.setTransform(c.getTransform());x.globalAlpha=1;x.imageSmoothingEnabled=c.imageSmoothingEnabled;try{fxPP(x,g,pp,t,3);}finally{x.restore();}c.save();c.setTransform(1,0,0,1,0,0);c.imageSmoothingEnabled=false;c.globalAlpha*=SPA;c.drawImage(o.cv,0,0);c.restore();}
 function spSee(ids,o={}){const gap=o.gap==null?.35:o.gap;for(const id of ids)for(const h of['ev','hit']){const f=FXS[id][h];if(!f)continue;const run=(s,e,A,go)=>{if(s.sl>A.t)return;const n=A.pp.length,B=Object.create(A,{add:{value:q=>A.add({...q,ly:3,ms:o.own?[q.x,q.y]:[e.x==null?q.x:e.x,e.y==null?q.y:e.y]})}});go(B);if(A.pp.length>n)s.sl=A.t+gap;};
  FXS[id][h]=h==='ev'?(s,n,e,A,g)=>run(s,e,A,B=>f(s,n,e,B,g)):(s,e,A,g)=>run(s,e,A,B=>f(s,e,B,g));}}

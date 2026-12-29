@@ -1579,7 +1579,7 @@ Counting rules proposed: only the boss jar at the end of a depth (no mini bosses
 
 From the user's notebook and the 16 they passed. All need a source of their variant or Mutagen to be offered (`req`).
 
-| Charm | Rarity | What it does | Scene (to be redone) |
+| Charm | Rarity | What it does | Scene |
 |---|---|---|---|
 | Smash Hit `smash` | Uncommon | +0.25 Mult for the run every time a Glass shatters (`glX`) | A mallet strikes, shards fly |
 | High Flyer `flyer` | Uncommon | +0.25 Mult for the run every time a Balloon merges above the gold line (`hiY`, top 30%, drawn on the jar: the user's "top third") | Three winged balloons take off |
@@ -1598,12 +1598,12 @@ The eight fusions of list 1 below, and Helium and Full Punnet from the Ideas tab
 | Belfry `belfry` | Keeps both halves. Every 6th drop's Ghost is the bat's own visit, so the Ghost Bat's skill tree works on it. A Ghost merge makes a Ghost | Rim: a bell tower, its bell swings and three bats fly round the roof and home. The Ghost Bat and its lamp-post stay too, it is a pet |
 | China Shop `china` | `glX` calls itself for every Glass touching. +0.2 Mult a Glass, for the run | Rim: a bull butts a pile of plates, they fly up and land back |
 | Prickly Pear `ppear` | `thX` puts the popped fruit in Windfall's queue (`wfQ`), a size up, never above 5, 3 at most | Rim: a prickly pear in a pot, its buds open |
-| Balloon Festival `bfest` | Balloons steer to their size, `c.hi` ×2.5 | To be redone. Three hot air balloons rise (`hit`) |
+| Balloon Festival `bfest` | Balloons steer to their size, `c.hi` ×2.5 | Three hot air balloons rise (`hit`) |
 | Maple Syrup `syrup` | `f.syr` on every 6th fruit (Sticky), fruit that touch it hang on (`f.syo`, `syOn`, `sySt`) until it merges | Rim: a jug pours over pancakes |
 | Trigger Finger `trigger` | Both halves' cooldowns, no wait after a merge | Rim: a popgun on a stand fires its cork on a string |
 | Day Off `dayoff` | `RG.skip`: both tickets, `v` +0.2, `xd` = 3 drops for the next jar only | Rim, at the start of the jar: a deckchair and a kite |
 | Helium `helium` | Balloons get 10 drops, +10 points for each one floated | Rim: a gas bottle blows up its balloon |
-| Full Punnet `punnet` | 1 in 4 (`ro.luck`) small drops skip `dl--`. Does nothing on the Clockwork Jar | To be redone. A punnet fills |
+| Full Punnet `punnet` | 1 in 4 (`ro.luck`) small drops skip `dl--`. Does nothing on the Clockwork Jar | A punnet fills |
 
 ## New fusions, list 1 (29 Dec, all built in v1.271)
 
