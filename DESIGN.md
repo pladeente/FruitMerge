@@ -1562,10 +1562,14 @@ The user (30 Dec): creative, and the hardest ones open a new look from the Duet 
 | Anansi | Nine Tales | Make all nine sizes from Strawberry (2) to Rockmelon (10) in his jar, and beat him | Folklorist | Epic | |
 | Bleak Night | All That Glitters | Beat it with 5 fruit or more in the jar, every one of them gold | Goldilocks | Epic | |
 | Grandmaster | None Shall Pass | Beat him after 8 of his Black fruit or more, without him scoring a point | Checkmate | Epic | |
-| Melon Queen | Heir Apparent | Make a Watermelon of your own in her jar, and beat her | Pretender | Legendary | picture Conquest (`h_conq`) |
-| Orchard Queen | Over by Christmas | Beat her before her bosses reach phase 2 (one merge takes you from under half to the target; not possible on Ripeness 8) | Armistice | Legendary | picture War (`h_war`) |
-| Spawn | Hunger Strike | Beat him without his bar passing 40% | Rationed | Legendary | picture Famine (`h_fam`) |
-| Reaper | On Borrowed Time | Beat him with more drops left than you started the jar with | Never Say Die | Legendary | picture Death (`h_death`) |
+| Melon Queen | Heir Apparent | On Ripeness 4 or higher: make a Watermelon of your own in her jar, and beat her | Pretender | Legendary | picture Conquest (`h_conq`) |
+| Orchard Queen | Over by Christmas | On Ripeness 4 or higher: beat her before her bosses reach phase 2 (one merge takes you from under half to the target; not possible on Ripeness 8) | Armistice | Legendary | picture War (`h_war`) |
+| Spawn | Hunger Strike | On Ripeness 4 or higher: beat him without his bar passing 40% | Rationed | Legendary | picture Famine (`h_fam`) |
+| Reaper | On Borrowed Time | On Ripeness 4 or higher: beat him with more drops left than you started the jar with | Never Say Die | Legendary | picture Death (`h_death`) |
+
+**The user, 30 Dec: the four Horsemen awards only count on Ripeness 4 or higher** (1 is too easy). So Over by Christmas is for Ripeness 4 to 7: on 8 her bosses start in phase 2.
+
+**The user is making a look for each of the 14 (30 Dec).** Suggested to them, theirs to change: map players for The Weaver (a fly trailing torn silk), The Kraken (a cherry in a rowing boat), Helix (a seedling walking in its pot), The Maestro (a cherry in tails with a baton). Backgrounds for Mooleywonk (his river at dusk), The Sky Whale (the sea of cloud), Bleak Night (grey pines, one gold fruit). Frames for The Lodestone (a magnet with scrap stuck to it), The Portrait (her gilt frame, paint running). Jars for The Grandmaster (chessboard), Slime Mould (dripping slime). Pictures for The Masks (half laughing, half crying), Anansi (his box of stories). A fruit skin for The Negative (every colour turned round). When the art is in, The Weaver, Anansi, Bleak Night and The Grandmaster go back to Legendary.
 
 **The looks (the user, 30 Dec): only the art on `claude/unlockables-left-art-leaj6a`** (`art/unlockables-left/NOTES.md`: files, wiring order, what main already has; copy from it, never merge it). The fly, fox, dragon and lion are drafts: never use them. The Horsemen's first award (beat that boss 5 times) is replaced by the four above if the user agrees. War beside the Orchard Queen's face of today: still reads as her (brown face, leaves, crown).
 
