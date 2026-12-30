@@ -2690,6 +2690,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Ghost Stories: A tall pile is more fruit to sink through.
 - True Colours: A tall pile turns Chameleons red, the best colour.
 - Confetti Cannon: A tall pile turns its Chameleons red.
+- Jack-in-the-Box: While it hangs at the line the pile counts as reaching the gold line, so its red ×3 Mult and High Wire's ×3 both pay.
+- Pogo Stick: Each time it springs up to the line, the pile counts as reaching the gold line until it falls.
+- Corkscrew Willow: Each time it springs up to the line, the pile counts as reaching the gold line until it falls.
+- Northern Lights: A Chameleon that floats up there counts as the pile reaching the gold line, and it pays by its own height.
 - Rocks (uses it)
 - Balloons (uses it): A floating Balloon reaches the gold line for you.
 - Chameleons (uses it): Both want a tall pile.
@@ -4551,6 +4555,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Specimen Board: One more variant for the board.
 - Balcony: Drop its match straight onto it: they meet in the air, above the gold line.
 - Lead Weight: A Heavy Coiled fruit springs just as high.
+- High Wire: Each time it springs up to the line, the pile counts as reaching the gold line until it falls.
 - Coiled fruit (makes it)
 - Fruit variants (makes it)
 
@@ -4865,6 +4870,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Balloon Festival: It hangs at the line, so that merge is above the gold line for ×2.5.
 - Mimic: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
 - True Colours: It always merges red, for +0.06 Mult each.
+- High Wire: While it hangs at the line the pile counts as reaching the gold line, so its red ×3 Mult and High Wire's ×3 both pay.
 - Chameleons (makes it)
 - Coiled fruit (makes it)
 - Coiled fruit (uses it): A Chameleon in the air, always red.
@@ -5089,6 +5095,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Mimic: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
 - Chameleon Plum: Those Chameleons float up as well, and pay by their own height.
 - True Colours: It pays by its own height, so most merges are red.
+- High Wire: A Chameleon that floats up there counts as the pile reaching the gold line, and it pays by its own height.
 - Chameleons (makes it)
 - Fruit variants (makes it)
 
@@ -5175,6 +5182,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Big Basket: More drops are more springs, up to ×3 after eight.
 - Against Clean Plate: It pays more the longer you leave it unmerged.
 - Cheese Board: A Mousetrap never runs out of springs, so it can snap on every drop.
+- High Wire: Each time it springs up to the line, the pile counts as reaching the gold line until it falls.
 - Coiled fruit (makes it)
 - Coiled fruit (uses it): Each spring adds ×0.25 Mult to its merge, up to ×3.
 - Fruit variants (makes it)
@@ -8671,13 +8679,23 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 ### Skins and looks
 
+**A Bigger Boat** (profile picture): Opened by A Bigger Boat: Merge 3 fruit that The Kraken made one size bigger, and beat it. No White Flag. Opened by A Bigger Boat.
+
 **Alchemist** (player): Opened by Lead to Gold: Have gold fruit of 6 different sizes in the jar at once. Opened by Lead to Gold.
+
+**All That Glitters** (profile picture): Opened by All That Glitters: Beat Bleak Night with 5 or more fruit in the jar, all of them gold. No White Flag. Opened by All That Glitters.
 
 **Anansi's Web** (profile frame): Opened by Tall Tale: In phase 2, the fruit Anansi collects is a Rockmelon (10) or bigger. Beat him. Opened by Tall Tale.
 
 **Babylon** (background): Opened by Hanging Gardens: Make Hanging Gardens. Opened by Hanging Gardens.
 
+**Balancing Act** (profile picture): Opened by Tipping Point: Win a run on Ripeness 8 with the Seesaw Jar. Opened by Tipping Point.
+
 **Balloon** (profile picture): Opened by Zeppelin: Drop 1,000 Balloon fruit (over all your runs). Opened by Zeppelin.
+
+**Bare Bones** (profile frame): Opened by Nothing to Lose: Win a run on Ripeness 8 with the Hardcore Jar. Opened by Nothing to Lose.
+
+**Bare Bones** (profile picture): Opened by Nothing to Lose: Win a run on Ripeness 8 with the Hardcore Jar. Opened by Nothing to Lose.
 
 **Battery** (profile picture): Sold in the Daily shop for 300 Buds.
 
@@ -8687,6 +8705,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Bell Miner** (profile picture): Opened by Bell Tower: Raise a Bell Miner to level 5. Opened by Bell Tower.
 
+**Bells On** (profile picture): Opened by No Joke: Win a run on Ripeness 8 with the Jester Jar. Opened by No Joke.
+
+**Big Fruit Energy** (profile picture): Opened by Go Big or Go Home: Win a run on Ripeness 8 with the Giant Jar. Opened by Go Big or Go Home.
+
 **Big Top** (background): Sold in the Daily shop for 1100 Buds.
 
 **Black and White** (fruit skin): Opened by Bare Hands: Beat the depth 3 boss, or a deeper one, holding no charms. Opened by Bare Hands.
@@ -8694,6 +8716,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Blue Moon** (profile picture): Opened by Once in a Blue Moon: Take a Legendary charm from a crate. Opened by Once in a Blue Moon.
 
 **Boom Bap** (sound set): Opened by C.R.E.A.M: Use Cash Out 4 times between two drops. Opened by C.R.E.A.M.
+
+**Bottled Garden** (profile picture): Opened by Life in a Bubble: Win a run on Ripeness 8 with the Terrarium Jar. Opened by Life in a Bubble.
 
 **Bramble** (profile picture): Opened by Crown of Thorns: Drop 1,000 Thorny fruit (over all your runs). Opened by Crown of Thorns.
 
@@ -8710,6 +8734,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Cash Rules** (profile picture): Opened by C.R.E.A.M: Use Cash Out 4 times between two drops. Opened by C.R.E.A.M.
 
 **Chameleon** (profile picture): Opened by Master of Disguise: Drop 1,000 Chameleon fruit (over all your runs). Opened by Master of Disguise.
+
+**Cherry Royalty** (profile picture): Opened by Cherry on Top: Win a run on Ripeness 8 with the Classic Jar. Opened by Cherry on Top.
 
 **Cherry in a Box** (player): Opened by Unboxed: Win a run with the Crate Jar. Opened by Unboxed.
 
@@ -8729,9 +8755,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Cold Snap** (profile frame): Opened by Cold Shoulder: Land 3 Frozen fruit that freeze nothing, and beat Cold Snap. Opened by Cold Shoulder.
 
+**Combo Keeper** (profile picture): Opened by Last Leg: Win a run on Ripeness 8 with the Relay Jar. Opened by Last Leg.
+
+**Conquest** (profile picture): Opened by Heir Apparent: On Ripeness 4 or higher, make your own Watermelon in The Melon Queen's jar, and beat her. No White Flag. Opened by Heir Apparent.
+
 **Contract** (profile picture): Opened by Signed and Sealed: Clear a jar with a contract signed. Opened by Signed and Sealed.
 
 **Cool Cherry** (player): Opened by Close Shave: Clear a jar while the pile is over the line. Opened by Close Shave.
+
+**Crate Diver** (profile picture): Opened by Special Delivery: Win a run on Ripeness 8 with the Crate Jar. Opened by Special Delivery.
 
 **Crown** (profile picture): Opened by Winning Streak: Win 25 runs. Opened by Winning Streak.
 
@@ -8744,6 +8776,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Dandelion Clock** (player): Sold in the Daily shop for 700 Buds.
 
 **Daybreak** (background): Opened by Birding: Hold every kind of bird in one run: Magpie, Cockatoo, Lorikeet, Falcon, Currawong, Whipbird, Bell Miner and Early Bird. Opened by Birding.
+
+**Death** (profile picture): Opened by On Borrowed Time: On Ripeness 4 or higher, beat The Reaper with more drops left than you started the jar with. No White Flag. Opened by On Borrowed Time.
 
 **Deep Diver** (player): Opened by Pressure: Beat the depth 12 boss. Opened by Pressure.
 
@@ -8758,6 +8792,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Event Horizon** (profile frame): Opened by No Escape: At depth 9 or deeper, one Singularity black hole merges 6 fruit at once. Opened by No Escape.
 
 **Fairy Ring** (player): Sold in the Daily shop for 700 Buds.
+
+**Famine** (profile picture): Opened by Hunger Strike: On Ripeness 4 or higher, beat Spawn without his bar passing 40%. No White Flag. Opened by Hunger Strike.
 
 **Firefly Glade** (profile picture): Sold in the Daily shop for 300 Buds.
 
@@ -8789,6 +8825,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Golden Melon** (profile picture): Opened by Golden Melon: Make a Watermelon (11) out of a gold Rockmelon (10). Opened by Golden Melon.
 
+**Grafted** (profile picture): Opened by Hard Graft: Win a run on Ripeness 8 with the Graft Jar. Opened by Hard Graft.
+
 **Grape Gang** (player): Opened by Chain Gang: Reach a combo of 10. Opened by Chain Gang.
 
 **Great Wave** (background): Opened by Teppanyaki: Win a run holding the Paring Knife (or Hibachi) and the Slingshot. Opened by Teppanyaki.
@@ -8809,11 +8847,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Hot Streak** (profile picture): Opened by Heating Up: Reach a combo of 5 in 12 jars in a row. Opened by Heating Up.
 
+**Hothouse Flower** (profile picture): Opened by The Grass Is Greener: Win a run on Ripeness 8 with the Greenhouse Jar. Opened by The Grass Is Greener.
+
 **Jackpot** (profile frame): Sold in the Daily shop for 1500 Buds.
 
 **Knockout** (profile picture): Opened by One-Hit Wonder: At depth 9 or deeper, one merge scores a boss's whole target. Beat the boss. Opened by One-Hit Wonder.
 
 **Kraken's Grip** (profile frame): Opened by Dead Reckoning: Merge 3 of the Kraken's shifting fruit with the first fruit they touch, and beat it. Opened by Dead Reckoning.
+
+**Laugh Till You Cry** (profile picture): Opened by Laugh Till You Cry: Beat The Masks with each of the two jars scoring at least 45% of your merge points. No White Flag. Opened by Laugh Till You Cry.
 
 **Little Devil** (player): Opened by Deal with the Devil: Win a run holding a Cursed charm. Opened by Deal with the Devil.
 
@@ -8827,7 +8869,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Marimba** (sound set): Opened by In the Groove: Make 6,000 merges (over all your runs). Opened by In the Groove.
 
+**Market Mogul** (profile picture): Opened by Everything Must Go: Win a run on Ripeness 8 with the Market Jar. Opened by Everything Must Go.
+
 **Masked** (profile picture): Opened by Masquerade Ball: Make Masquerade Ball. Opened by Masquerade Ball.
+
+**Master Mechanic** (profile picture): Opened by Some Assembly Required: Win a run on Ripeness 8 with the Tool Kit. Opened by Some Assembly Required.
 
 **Melon Patch** (background): Opened by Melon Farmer: Make 10 Watermelons (over all your runs). Opened by Melon Farmer.
 
@@ -8839,6 +8885,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Money Tree** (profile picture): Sold in the Daily shop for 300 Buds.
 
+**Monkey See, Monkey Do** (profile picture): Opened by Monkey See, Monkey Do: Make The Negative copy 3 of your rocks, and beat it. No White Flag. Opened by Monkey See, Monkey Do.
+
 **Monolith** (jar skin): Opened by Stonehenge: Make Stonehenge. Opened by Stonehenge.
 
 **Munky** (player): Opened by Back to Monkey: Win a run after selling a Toolshed locked all your tools. Opened by Back to Monkey.
@@ -8849,7 +8897,17 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Mutant** (fruit skin): Opened by Hybrid Swarm: Win a run where at least 40% of the fruit you dropped were variants. Opened by Hybrid Swarm.
 
+**Nice Bit of Bait** (profile picture): Opened by Nice Bit of Bait: Let Mooleywonk take 3 gold fruit in one jar, and beat him. No White Flag. Opened by Nice Bit of Bait.
+
 **Night Owl** (profile picture): Opened by Night Owl: Beat The Blackout. Opened by Night Owl.
+
+**Nightcap** (profile picture): Opened by One Small Step: Win a run on Ripeness 8 with the Moon Jar. Opened by One Small Step.
+
+**Nine Tales** (profile picture): Opened by Nine Tales: Make every size from Strawberry (2) to Rockmelon (10) in Anansi's jar, and beat him. No White Flag. Opened by Nine Tales.
+
+**None Shall Pass** (profile picture): Opened by None Shall Pass: Beat The Grandmaster after he drops 10 Black fruit or more, without him scoring a point. No White Flag. Opened by None Shall Pass.
+
+**Note Perfect** (profile picture): Opened by Note Perfect: Beat The Maestro with every tap on the beat, 12 or more. No White Flag. Opened by Note Perfect.
 
 **Notebook** (background): Opened by Bookworm: Fill half of the Almanac. Opened by Bookworm.
 
@@ -8858,6 +8916,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Oni** (jar skin): Opened by Teppanyaki: Win a run holding the Paring Knife (or Hibachi) and the Slingshot. Opened by Teppanyaki.
 
 **Oni Mask** (profile picture): Opened by Teppanyaki: Win a run holding the Paring Knife (or Hibachi) and the Slingshot. Opened by Teppanyaki.
+
+**Opposites Attract** (profile picture): Opened by Opposites Attract: Make 4 merges during one Flip, and beat The Lodestone. No White Flag. Opened by Opposites Attract.
 
 **Orange** (player): Opened by Fruit Salad: Make every size from 2 to 8 in a single jar. Opened by Fruit Salad.
 
@@ -8877,6 +8937,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Peregrine Falcon** (profile picture): Opened by Falconer: Raise a Peregrine Falcon to level 5. Opened by Falconer.
 
+**Perfect Storm** (profile picture): Opened by Perfect Storm: Burst 4 Clouds with one merge, and beat The Sky Whale. No White Flag. Opened by Perfect Storm.
+
 **Pet Caterpillar** (player): Opened by One of Everything: Your caterpillar eats a Cherry, Strawberry, Grape, Lemon and Orange in that order in one run. Other meals between them are fine. Opened by One of Everything.
 
 **Phoenix** (player): Opened by Rise and Rise Again: Phoenix saves you 14 times in one run. Opened by Rise and Rise Again.
@@ -8893,6 +8955,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Planks** (jar skin): Opened by Unboxed: Win a run with the Crate Jar. Opened by Unboxed.
 
+**Primary School** (profile picture): Opened by Primary School: Merge a red, a blue and a yellow fruit in one jar without making mud, and beat The Portrait. No White Flag. Opened by Primary School.
+
 **Prospector** (player): Opened by Motherlode: Turn 4 rocks into gold fruit in one jar. Opened by Motherlode.
 
 **Puffball** (profile picture): Opened by Puff Piece: Drop 100 Puffball fruit (over all your runs). Opened by Puff Piece.
@@ -8903,9 +8967,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Rainforest Canopy** (background): Opened by Under Glass: Win a run with the Terrarium Jar on Ripeness 4 or higher. Opened by Under Glass.
 
+**Right on Time** (profile picture): Opened by Against the Clock: Win a run on Ripeness 8 with the Clockwork Jar. Opened by Against the Clock.
+
 **Rind Royale** (profile frame): Sold in the Daily shop for 1500 Buds.
 
 **Ringtail Possum** (profile picture): Opened by Up a Gum Tree: Raise a Ringtail Possum to level 5. Opened by Up a Gum Tree.
+
+**Rock Breaker** (profile picture): Opened by Between a Rock: Win a run on Ripeness 8 with the Quarry Jar. Opened by Between a Rock.
 
 **Rock Concert** (background): Opened by Rock and/or Roll!: Win a run on Ripeness 4 or higher holding 5 rock items (as in You Rock!). Opened by Rock and/or Roll!.
 
@@ -8913,11 +8981,19 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Rogues' Gallery** (fruit skin): Opened by Rogues' Gallery: Beat every boss, the final bosses too. Opened by Rogues' Gallery.
 
+**Roll the Dice** (profile picture): Opened by Against All Odds: Win a run on Ripeness 8 with the Random Jar. Opened by Against All Odds.
+
 **Rotten Egg** (profile picture): Opened by Rotten to the Core: Drop 100 Rotten Egg fruit (over all your runs). Opened by Rotten to the Core.
 
 **Sad Pear** (profile picture): Opened by Pear-Shaped: Lose a run with a Pear (7) over the line. Opened by Pear-Shaped.
 
+**Sands of Time** (profile picture): Opened by Tight Squeeze: Win a run on Ripeness 8 with the Hourglass Jar. Opened by Tight Squeeze.
+
+**Sausage Dog** (profile picture): Opened by Sit. Stay. Win.: Win a run on Ripeness 8 with the Kennel Jar. Opened by Sit. Stay. Win..
+
 **Seedpod** (profile picture): Opened by Sower: Drop 1,000 Seedpod fruit (over all your runs). Opened by Sower.
+
+**Set in Stone** (profile picture): Opened by Set in Stone: Stun Helix twice in one jar by turning a fruit she holds to stone, and beat her. No White Flag. Opened by Set in Stone.
 
 **Short Fuse** (player): Opened by Down to the Wire: Reach a boss's target with a Boom blast when you have 1 drop or none left. Opened by Down to the Wire.
 
@@ -8927,7 +9003,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Skip Ticket** (profile picture): Opened by Express Lane: Win a run having skipped 8 jars or more. Opened by Express Lane.
 
+**Slime Doesn't Pay** (profile picture): Opened by Slime Doesn't Pay: Beat Slime Mould with 10 merges or more, none of them inside the slime. No White Flag. Opened by Slime Doesn't Pay.
+
 **Slot Machine** (background): Sold in the Daily shop for 1100 Buds.
+
+**Smoothie Master** (profile picture): Opened by Smoothie Operator: Win a run on Ripeness 8 with the Blender Jar. Opened by Smoothie Operator.
 
 **Solid Gold** (fruit skin): Opened by Gilded: Merge 200 gold fruit (over all your runs). Opened by Gilded.
 
@@ -8948,6 +9028,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Sweet Tooth** (fruit skin): Sold in the Daily shop for 1300 Buds.
 
 **The Deep** (background): Opened by Pressure: Beat the depth 12 boss. Opened by Pressure.
+
+**The Fly That Got Away** (profile picture): Opened by The Fly That Got Away: Beat The Weaver after 3 strands or more without any fruit getting Wrapped. No White Flag. Opened by The Fly That Got Away.
 
 **The Pantry** (background): Sold in the Daily shop for 1100 Buds.
 
@@ -8976,6 +9058,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Victory Laurel** (profile frame): Opened by Victory Lap: Beat the depth 24 boss. Opened by Victory Lap.
 
 **Volcano** (background): Opened by Krakatoa: Volcano gains +25 Mult in one run. Opened by Krakatoa.
+
+**War** (profile picture): Opened by Over by Christmas: On Ripeness 4 to 7, beat The Orchard Queen before her bosses reach phase 2. No White Flag. Opened by Over by Christmas.
 
 **Whipbird** (profile picture): Opened by Whip Smart: Raise a Whipbird to level 5. Opened by Whip Smart.
 
@@ -10505,3 +10589,40 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - **Cold Shoulder**: Land 3 Frozen fruit that freeze nothing, and beat Cold Snap. Opens Cold Snap (profile frame). Title: Snowflake.
 - **Penicillin**: Beat The Rot with 8 mouldy fruit in the jar. Opens Overripe (profile frame). Title: Mould Breaker.
 - **Lightning Rod**: Beat The Storm with every bolt dodged, 2 or more. Opens Thunderhead (profile frame). Title: Grounded.
+- **The Fly That Got Away**: Beat The Weaver after 3 strands or more without any fruit getting Wrapped. No White Flag. Opens The Fly That Got Away (profile picture). Title: Unswattable.
+- **Nine Tales**: Make every size from Strawberry (2) to Rockmelon (10) in Anansi's jar, and beat him. No White Flag. Opens Nine Tales (profile picture). Title: Folklorist.
+- **All That Glitters**: Beat Bleak Night with 5 or more fruit in the jar, all of them gold. No White Flag. Opens All That Glitters (profile picture). Title: Goldilocks.
+- **None Shall Pass**: Beat The Grandmaster after he drops 10 Black fruit or more, without him scoring a point. No White Flag. Opens None Shall Pass (profile picture). Title: Checkmate.
+- **Nice Bit of Bait**: Let Mooleywonk take 3 gold fruit in one jar, and beat him. No White Flag. Opens Nice Bit of Bait (profile picture). Title: River Rat.
+- **Opposites Attract**: Make 4 merges during one Flip, and beat The Lodestone. No White Flag. Opens Opposites Attract (profile picture). Title: Magnetic Personality.
+- **Set in Stone**: Stun Helix twice in one jar by turning a fruit she holds to stone, and beat her. No White Flag. Opens Set in Stone (profile picture). Title: Weed Killer.
+- **A Bigger Boat**: Merge 3 fruit that The Kraken made one size bigger, and beat it. No White Flag. Opens A Bigger Boat (profile picture). Title: Sea Legs.
+- **Perfect Storm**: Burst 4 Clouds with one merge, and beat The Sky Whale. No White Flag. Opens Perfect Storm (profile picture). Title: Rainmaker.
+- **Primary School**: Merge a red, a blue and a yellow fruit in one jar without making mud, and beat The Portrait. No White Flag. Opens Primary School (profile picture). Title: Colour Theorist.
+- **Laugh Till You Cry**: Beat The Masks with each of the two jars scoring at least 45% of your merge points. No White Flag. Opens Laugh Till You Cry (profile picture). Title: Two-Faced.
+- **Monkey See, Monkey Do**: Make The Negative copy 3 of your rocks, and beat it. No White Flag. Opens Monkey See, Monkey Do (profile picture). Title: Bad Influence.
+- **Note Perfect**: Beat The Maestro with every tap on the beat, 12 or more. No White Flag. Opens Note Perfect (profile picture). Title: Virtuoso.
+- **Slime Doesn't Pay**: Beat Slime Mould with 10 merges or more, none of them inside the slime. No White Flag. Opens Slime Doesn't Pay (profile picture). Title: Slime Proof.
+- **Heir Apparent**: On Ripeness 4 or higher, make your own Watermelon in The Melon Queen's jar, and beat her. No White Flag. Opens Conquest (profile picture). Title: Pretender.
+- **Over by Christmas**: On Ripeness 4 to 7, beat The Orchard Queen before her bosses reach phase 2. No White Flag. Opens War (profile picture). Title: Armistice.
+- **Hunger Strike**: On Ripeness 4 or higher, beat Spawn without his bar passing 40%. No White Flag. Opens Famine (profile picture). Title: Rationed.
+- **On Borrowed Time**: On Ripeness 4 or higher, beat The Reaper with more drops left than you started the jar with. No White Flag. Opens Death (profile picture). Title: Never Say Die.
+- **Cherry on Top**: Win a run on Ripeness 8 with the Classic Jar. Opens Cherry Royalty (profile picture). Title: Cherry Royalty.
+- **Some Assembly Required**: Win a run on Ripeness 8 with the Tool Kit. Opens Master Mechanic (profile picture). Title: Master Mechanic.
+- **Special Delivery**: Win a run on Ripeness 8 with the Crate Jar. Opens Crate Diver (profile picture). Title: Crate Diver.
+- **Tipping Point**: Win a run on Ripeness 8 with the Seesaw Jar. Opens Balancing Act (profile picture). Title: Balancing Act.
+- **Against the Clock**: Win a run on Ripeness 8 with the Clockwork Jar. Opens Right on Time (profile picture). Title: Right on Time.
+- **Go Big or Go Home**: Win a run on Ripeness 8 with the Giant Jar. Opens Big Fruit Energy (profile picture). Title: Big Fruit Energy.
+- **One Small Step**: Win a run on Ripeness 8 with the Moon Jar. Opens Nightcap (profile picture). Title: Nightcap.
+- **Tight Squeeze**: Win a run on Ripeness 8 with the Hourglass Jar. Opens Sands of Time (profile picture). Title: Sands of Time.
+- **The Grass Is Greener**: Win a run on Ripeness 8 with the Greenhouse Jar. Opens Hothouse Flower (profile picture). Title: Hothouse Flower.
+- **Sit. Stay. Win.**: Win a run on Ripeness 8 with the Kennel Jar. Opens Sausage Dog (profile picture). Title: Sausage Dog.
+- **Between a Rock**: Win a run on Ripeness 8 with the Quarry Jar. Opens Rock Breaker (profile picture). Title: Rock Breaker.
+- **No Joke**: Win a run on Ripeness 8 with the Jester Jar. Opens Bells On (profile picture). Title: Bells On.
+- **Last Leg**: Win a run on Ripeness 8 with the Relay Jar. Opens Combo Keeper (profile picture). Title: Combo Keeper.
+- **Everything Must Go**: Win a run on Ripeness 8 with the Market Jar. Opens Market Mogul (profile picture). Title: Market Mogul.
+- **Hard Graft**: Win a run on Ripeness 8 with the Graft Jar. Opens Grafted (profile picture). Title: Grafted.
+- **Life in a Bubble**: Win a run on Ripeness 8 with the Terrarium Jar. Opens Bottled Garden (profile picture). Title: Bottled Garden.
+- **Against All Odds**: Win a run on Ripeness 8 with the Random Jar. Opens Roll the Dice (profile picture). Title: Roll the Dice.
+- **Smoothie Operator**: Win a run on Ripeness 8 with the Blender Jar. Opens Smoothie Master (profile picture). Title: Smoothie Master.
+- **Nothing to Lose**: Win a run on Ripeness 8 with the Hardcore Jar. Opens Bare Bones (profile picture), Bare Bones (profile frame). Title: Bare Bones.

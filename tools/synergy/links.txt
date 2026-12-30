@@ -2225,3 +2225,8 @@ still2 x whip: Every 7 drops the whole pile hops.
 still2 x chairs: It moves a big fruit every 8 drops.
 still2 x knock: The punches push the big fruit about.
 still2 x ball: Big fruit push the others harder.
+# The gold line held by a fruit in the air (31 Dec)
+jackbox wire: While it hangs at the line the pile counts as reaching the gold line, so its red ×3 Mult and High Wire's ×3 both pay.
+pogo wire: Each time it springs up to the line, the pile counts as reaching the gold line until it falls.
+cwill wire: Each time it springs up to the line, the pile counts as reaching the gold line until it falls.
+aurora wire: A Chameleon that floats up there counts as the pile reaching the gold line, and it pays by its own height.
