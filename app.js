@@ -205,6 +205,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.287',d:'31 Dec 2026',t:'Every one its own colour',i:['Each Chameleon has its own colour now, by how high it is in the jar. Before, all of them changed together.','When two Chameleons merge, the better colour counts.']},
  {v:'1.286',d:'31 Dec 2026',t:'Squeezed',i:['Confetti Cannon: the Cherry that drops out is a Chameleon half the time, before it always was.','Lemonade gives you a gold Apple (6), before it was a gold Lemon (4).']},
  {v:'1.285.1',d:'31 Dec 2026',t:'Seen in the dark',i:['The Blackout: a hidden Chameleon now shows as a dark shape with its eyes open, so it no longer looks like a missing fruit. In the air it keeps its own picture.']},
  {v:'1.285',d:'30 Dec 2026',t:'Trophy cabinet',i:['37 new awards: one for each of the 14 newer bosses, one for each of the 4 final bosses, and one for winning with every jar on Ripeness 8. They all start from this update.','37 new moving profile pictures, a profile frame and a moving title, all opened by those awards.']},

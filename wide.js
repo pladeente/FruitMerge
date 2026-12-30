@@ -98,7 +98,7 @@ function wdRst(){delete WPS.a;delete WPS.d;store.set('wdpos',WPS);}
 const wdBag=()=>{const B=RUN.bag||{};return Object.keys(USB).flatMap(k=>Array(B[k]>0?B[k]:0).fill(k)).slice(0,RG.bagMx(RUN));};
 /* ---- every frame: only what changed is written ---- */
 const wdS=(k,v,fn)=>{if(G.wdK[k]!==v){G.wdK[k]=v;fn(v);}};
-function wdFru(cv,L,z){const n=Math.round(cv.clientWidth*2),h=Math.round(cv.clientHeight*2);if(!n)return;if(cv.width!==n||cv.height!==h){cv.width=n;cv.height=h;}const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,n,h);const u=WU*2;c.setTransform(u,0,0,u,0,0);for(const[l,sp,x,y,r0,o]of L){const r=Math.min(r0,z?z:99);if(o.fog){T(c,'?',x,y+1,r*1.5,'#fff2d8','center',FD);continue;}if(sp==='stone')drawStone(c,x,y,r);else drawFruit(c,x,y,r,l,'',sp==='gapl'||!!o.g);if(sp)drawSp(c,{sp,seed:1,l},x,y,r,o.t);if(o.mg&&sp==='ghost')drawSp(c,{sp:'magnet',seed:1,l},x,y,r,o.t);}}
+function wdFru(cv,L,z){const n=Math.round(cv.clientWidth*2),h=Math.round(cv.clientHeight*2);if(!n)return;if(cv.width!==n||cv.height!==h){cv.width=n;cv.height=h;}const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,n,h);const u=WU*2;c.setTransform(u,0,0,u,0,0);for(const[l,sp,x,y,r0,o]of L){const r=Math.min(r0,z?z:99);if(o.fog){T(c,'?',x,y+1,r*1.5,'#fff2d8','center',FD);continue;}if(sp==='stone')drawStone(c,x,y,r);else drawFruit(c,x,y,r,l,'',sp==='gapl'||!!o.g);if(sp)drawSp(c,{sp,seed:1,l,cm:o.cm},x,y,r,o.t);if(o.mg&&sp==='ghost')drawSp(c,{sp:'magnet',seed:1,l},x,y,r,o.t);}}
 const wdRd=l=>Math.min(13,6+l*1.5); /* a fruit's size in the Next panel: grows with its tier, to the panel's height */
 function wdSync(){if(!G.wd||!WL||!RUN||!WDE)return;const E=WDE,L=WL,A=$('#app'),sh=G.state==='play'||G.state==='pause'&&!!(G.tipP||G.bgP||G.tutP||G.wdE),np=!sh;if(G.wdE&&(G.state!=='pause'||ui.firstChild))wdEdX();
  if(A.classList.contains('wnp')!==np){A.classList.toggle('wnp',np);if(np)wdEnd();wdCols();}
@@ -138,7 +138,7 @@ const WC={sl:null,sk:null}; /* the finger on the slider and the one on the stick
 function wdCtl(s){const E=WDE,L=WL,skO=s.sl,tap=!!s.arm&&!s.knf;wdS('sk',skO,v=>{$('#app').classList.toggle('wsk',!!v);if(!v)wdEnd();wdMv();});
  wdS('off',(tap||s.lock)+'|'+s.beQ,()=>{E.wdD.classList.toggle('off',tap||s.lock);E.wdS.classList.toggle('off',tap||s.lock);});
  const a=s.L+s.r,b=s.Rw-s.r,u=clampN((s.aim-a)/Math.max(1,b-a),0,1),x=Math.round(u*(L.aw-L.kw));if(x!==L.au){L.au=x;E.wdAh.style.left=(6+x)*WU+'px';E.wdAh.classList.toggle('l0',x<1);E.wdAh.classList.toggle('r0',x>=L.aw-L.kw);}
- const an=s.curSp&&!RMO?Math.floor(s.time*12):0;wdS('hf',[s.kl,s.curSp,s.curG,s.curMg,s.fog1>1,an,WU,L.kh].join(),()=>wdFru(E.wdAh.firstChild,[[s.kl,s.curSp,14,14,Math.min(12.5,7+s.kl*1.4),{t:s.time,g:s.curG,mg:s.curMg,fog:s.fog1>1}]]));
+ const an=s.curSp&&!RMO?Math.floor(s.time*12):0;wdS('hf',[s.kl,s.curSp,s.curG,s.curMg,s.fog1>1,an,WU,L.kh].join(),()=>wdFru(E.wdAh.firstChild,[[s.kl,s.curSp,14,14,Math.min(12.5,7+s.kl*1.4),{cm:2,t:s.time,g:s.curG,mg:s.curMg,fog:s.fog1>1}]]));
  if(skO)wdStk();}
 function wdStk(){const L=WL,R=L.R,q=WC.sk,px=q?q.kx:0,py=q?q.ky:0,p=q?q.p:0,k=[R,Math.round(px*R),Math.round(py*R),p<.5?0:p<.85?1:2,q?1:0].join();if(L.sk===k)return;L.sk=k;const c=WDE.wdS.firstChild.getContext('2d'),cx=R+1,cy=R+1,col=!q?'#57447a':p<.5?'#7bc950':p<.85?'#fb8500':'#e63946';c.clearRect(0,0,2*R+2,2*R+4);
  const D=(x,y,r,f)=>{c.fillStyle=f;const n=Math.ceil(r);for(let j=-n;j<n;j++){const v=r*r-(j+.5)*(j+.5);if(v<=0)continue;const w=Math.round(Math.sqrt(v));c.fillRect(x-w,y+j,2*w,1);}};

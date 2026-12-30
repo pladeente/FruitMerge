@@ -166,7 +166,7 @@ mesh srain: A steady supply of Cherries and Strawberries at 15 points each.
 mesh ash: Each one cleared scores 15 for the tool and 15 for Ashes.
 # Anchor
 anchor wire: A fruit pinned near the top stays there in mid air, so the pile keeps touching the gold line.
-anchor cplum: A pinned fruit near the top keeps Chameleons red.
+anchor cplum: A Chameleon pinned near the top stays red.
 anchor balc: Merges with a fruit pinned above the gold line are 40 points more.
 anchor pcook: Hold a target in the top half, where merges are ×3.
 anchor ripe: Pin a fruit where nothing touches it and let it gain points.
@@ -371,7 +371,7 @@ show belt: +1 Mult for each different tool, so one more slot is one more Mult.
 linger stopw: A longer Lap.
 # Charms, Orchard and the rest
 bvine wire: A Balloon under the line counts as the pile reaching the gold line.
-cplum wire: A high pile turns Chameleons red and gives ×3 Mult.
+cplum wire: A Chameleon near the top of a high pile is red, and the same pile gives ×3 Mult.
 bvine popper: Every Balloon ends in a pop, and the fruit around it grow.
 bvine flyer: Balloons wait above the gold line, right where their merges count.
 dfield flyer: Balloons wait above the gold line, right where their merges count.
@@ -689,7 +689,7 @@ wisp gbat: More Ghosts, each ×1.75.
 dfield wire: A Balloon under the line counts as the pile reaching the gold line.
 dfield popper: Every Balloon ends in a pop, and the fruit around it grow.
 sglass kintsugi: Every Glass becomes one gold fruit.
-krose wire: A high pile turns Chameleons red and gives ×3 Mult.
+krose wire: A Chameleon near the top of a high pile is red, and the same pile gives ×3 Mult.
 krose mimic: It copies the biggest fruit it touches and merges with it.
 cplum mimic: It copies the biggest fruit it touches and merges with it.
 holly briar: Thorns pop 3 instead of 1, and each pop is a merge.
@@ -1747,7 +1747,7 @@ aurora bull: Drop its match straight onto it while it floats.
 aurora balc: It floats up there, so that merge is above the gold line.
 aurora bfest: It floats up there, so that merge is above the gold line for ×2.5.
 aurora mimic: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
-cplum aurora: Those Chameleons float up as well, and pay by their own height.
+cplum aurora: Those Chameleons float up as well, so they are red too.
 tether bag: The string gets shorter with every drop.
 tether dark: Tied fruit find each other in the dark.
 tether mirror: A tied pair forgives a drop on the wrong side.
@@ -1787,7 +1787,7 @@ disco mimic: Two Chameleons from one break, and each copies the biggest fruit it
 disco kintsugi: Any fruit that lands on it breaks it, and both Chameleons are gold.
 disco smash: Breaking it is +0.25 Mult.
 disco colours: Two Chameleons from one Mirrorball.
-disco wire: Two Chameleons to turn red in a tall jar.
+disco wire: Two Chameleons, red if they stay near the top of a tall jar.
 disco crit: Save a fruit with the lights on it for the 5th merge.
 puffer cactus: Its spikes pop 3 fruit, +0.1 Mult each.
 puffer ppear: What it pops comes back after Next, a size bigger.
@@ -1817,9 +1817,9 @@ loose x weed: No other Cherries drop to match them.
 krose colours: Every Chameleon that merges adds Mult by its colour.
 cplum colours: Every Chameleon that merges adds Mult by its colour.
 jackbox colours: It always merges red, for +0.06 Mult each.
-aurora colours: It pays by its own height, so most merges are red.
-wire colours: A tall pile turns Chameleons red, the best colour.
-colours x tidy: A low pile keeps Chameleons green, +0.03.
+aurora colours: It floats at the top, so most merges are red.
+wire colours: Chameleons near the top of a tall pile are red, the best colour.
+colours x tidy: In a low pile Chameleons stay green, +0.03.
 # Batch 4 of the ideas (v1.275)
 wine low: It lies on the floor, where merges are ×2.
 wine seance: Its Ghosts rise to a fruit of their size and merge two sizes up.
@@ -1865,7 +1865,7 @@ flytrap spurt: It grows by itself, +0.06 Mult, once a fruit.
 flytrap x nurs: Cherries and Strawberries are the first thing it eats.
 confetti colours: Every second Party Popper or so leaves another Chameleon to merge.
 confetti mimic: Half the Cherries it drops are Chameleons, which copy the biggest fruit they touch.
-confetti wire: A tall pile turns its Chameleons red.
+confetti wire: Its Chameleons are red near the top of a tall pile.
 confetti nurs: Every Party Popper adds a Cherry.
 nye shrap: The blast reaches 50% further and hits 5, and lights more fruit too.
 nye shortf: Every fruit a Rocket hits is +0.2 Mult for the jar.
@@ -2229,4 +2229,4 @@ still2 x ball: Big fruit push the others harder.
 jackbox wire: While it hangs at the line the pile counts as reaching the gold line, so its red ×3 Mult and High Wire's ×3 both pay.
 pogo wire: Each time it springs up to the line, the pile counts as reaching the gold line until it falls.
 cwill wire: Each time it springs up to the line, the pile counts as reaching the gold line until it falls.
-aurora wire: A Chameleon that floats up there counts as the pile reaching the gold line, and it pays by its own height.
+aurora wire: A Chameleon that floats up there counts as the pile reaching the gold line, and up there it is red.

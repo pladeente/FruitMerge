@@ -1221,6 +1221,28 @@ Whole runs, Ripeness 1 unless said, items held from the first jar, no pets, the 
 | A Spirit gains ×0.5 each time it grows | 4 to 5 of 30 | +0.3 ±0.2 | Not sure |
 | High Wire and Climbing Ivy ×2.5; red Chameleons ×2.5; Magpie +0.5; True Colours up to +3; Rock Candy and Venus Flytrap grow every 2 | | about 0 | No effect with this bot, which seldom stacks high |
 
+### Stacking high on purpose (31 Dec)
+
+One jar, 8 seeds, a bot that keeps its pile at the gold line (most merges happen with the pile there). Score against the same jar with nothing held. The last column is the set with that one item taken out. Rough numbers: they show which item carries a set, not small gaps. Chameleons still shared one colour here (before v1.287).
+
+| Set | Score | With one taken out |
+|---|---|---|
+| Climbing Ivy, Jack-in-the-Box, Northern Lights, True Colours (the user's build) | ×21.4 | Ivy ×5.8, Northern Lights ×12.8, Jack-in-the-Box ×16.4, True Colours ×19.0 |
+| Egg Hunt, High Wire, True Colours | ×11.0 | Egg Hunt ×1.9, High Wire ×5.8, True Colours ×9.2 |
+| Disco Ball, High Wire, True Colours | ×8.6 | Disco Ball ×1.9, High Wire ×4.6, True Colours ×6.7 |
+| Jack-in-the-Box, High Wire, True Colours | ×7.5 | Jack-in-the-Box ×1.9, High Wire ×2.6, True Colours ×5.5 |
+| Northern Lights, High Wire, Helium | ×6.6 | Northern Lights ×1.9, High Wire ×3.0, Helium ×7.0 |
+
+| Change tried | The user's build | Egg Hunt | Disco Ball | Jack-in-the-Box | Northern Lights |
+|---|---|---|---|---|---|
+| None | ×21.4 | ×11.0 | ×8.6 | ×7.5 | ×6.6 |
+| Red Chameleons ×2.5 | ×18.8 | ×9.8 | ×7.7 | ×6.7 | ×5.8 |
+| High Wire and Climbing Ivy ×2.5 | ×18.3 | ×9.5 | ×7.5 | ×6.4 | ×5.6 |
+| Fruit in the air does not hold the gold line | ×18.9 | | | | |
+
+- Alone, stacked high: Egg Hunt ×4.5, Climbing Ivy ×4.4, Disco Ball ×3.3, Northern Lights ×2.8, Jack-in-the-Box ×2.2, High Wire ×1.9.
+- **The high pile is the build:** red Chameleons (×3) and High Wire or Climbing Ivy (×3) reward the same pile, so they multiply. No one number fixes that: each cut takes about an eighth. None built.
+
 To judge by playing, not by this: anything aimed or timed (Venus Flytrap, Rock Candy, Devilled Eggs), and Technically a Berry with more Berry charms (beside Berry Picker and Jam it added nothing). Not covered: Boarding School, higher levels of Hybrid Vigour and Toolshed.
 
 ## The twelve hybrids (v1.279, 30 Dec)

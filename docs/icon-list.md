@@ -317,7 +317,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `ggraft` | Glasshouse Graft | Uncommon | 1 in 8 fruit is Glass: drop a bigger fruit onto it and it shatters into two fruit one size smaller (a Cherry just breaks). |
 | `monst` | Monstera | Uncommon | 1 in 8 fruit is Overripe: if it has not merged 4 drops after landing, it grows one size by itself. Overripe fruit can grow up to a Pineapple (8). |
 | `lateh` | Late Harvest | Uncommon | 1 in 8 fruit is Overripe: if it has not merged 4 drops after landing, it grows one size by itself (up to a Pear (7)). |
-| `cplum` | Chameleon Plum | Uncommon | 1 in 9 fruit is a Chameleon. It turns green, yellow or red as the pile rises (yellow above half the jar, red above three quarters). Its merge scores as if it made the biggest fruit in the jar, with ×1.5 Mult when green, ×2 when yellow and ×3 when red. The new fruit is a Chameleon too. |
+| `cplum` | Chameleon Plum | Uncommon | 1 in 9 fruit is a Chameleon. It is green, yellow or red by how high it is (yellow above half the jar, red above three quarters). Its merge scores as if it made the biggest fruit in the jar, with ×1.5 Mult when green, ×2 when yellow and ×3 when red. The new fruit is a Chameleon too. |
 | `bhedge` | Bramble Hedge | Uncommon | 1 in 10 fruit is Thorny: when it first lands on fruit, it pops the smallest fruit it touches (counts as destroyed). |
 | `podt` | Seedpod Tree | Uncommon | 1 in 10 fruit is a Seedpod: when it merges, a Cherry (1) drops out beside the new fruit. |
 | `mutag` | Mutagen | Uncommon | Every 10th fruit is a random fruit variant, any of the 11. |

@@ -153,8 +153,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bot (Maple Tap, Flying Fox, Wallflower, Sweet Tooth): ×2.69, link 1.03, 23 drops (plain: 25).
 
 **Chameleon ceiling**: Chameleon Plum (Uncommon), Balloon Vine (Uncommon).
-- Why: A Chameleon is worth ×3 when the pile is high, and it reads height the same way High Wire does.
-- How to play it: Hold the pile's height up, then merge Chameleons.
+- Why: A Chameleon near the top is worth ×3, and the high pile that lifts it is what High Wire wants.
+- How to play it: Stack high, then merge the Chameleons near the top.
 - Add: High Wire, Mimic, Petrify.
 - Watch out: Clean Plate and Safety Net want the jar low.
 - Fuses into: Medusa (Petrify + High Wire).
@@ -469,7 +469,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Shake: An anchored fruit stays exactly where it is while the rest flies.
 - Midas: A gold fruit pinned near the top holds Magpie's Mult and stays reachable.
 - High Wire: A fruit pinned near the top stays there in mid air, so the pile keeps touching the gold line.
-- Chameleon Plum: A pinned fruit near the top keeps Chameleons red.
+- Chameleon Plum: A Chameleon pinned near the top stays red.
 - Balcony: Merges with a fruit pinned above the gold line are 40 points more.
 - Pressure Cooker: Hold a target in the top half, where merges are ×3.
 - Ripening: Pin a fruit where nothing touches it and let it gain points.
@@ -1702,7 +1702,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Nesting Dolls: Every merge leaves a fruit behind.
 - Pufferfish: Clears the 3 smallest fruit near it, and scores them.
 - Against Ghost Stories: A low pile gives it little to sink through.
-- Against True Colours: A low pile keeps Chameleons green, +0.03.
+- Against True Colours: In a low pile Chameleons stay green, +0.03.
 - Against Soufflé: It takes a place in the jar until you hit it or match it.
 - Against Sourdough Starter: It fills the jar by itself.
 - Venus Flytrap: It eats the small fruit out of your way and stays one fruit itself.
@@ -2667,7 +2667,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Petrify: A stone at the top holds the gold line and never counts as over the line.
 - Harvest: Keep the pile at the gold line and trim only what goes over.
 - Balloon Vine: A Balloon under the line counts as the pile reaching the gold line.
-- Chameleon Plum: A high pile turns Chameleons red and gives ×3 Mult.
+- Chameleon Plum: A Chameleon near the top of a high pile is red, and the same pile gives ×3 Mult.
 - Limbo: The line sits lower, so the gold line does too. ×3 and ×3.
 - Pressure Cooker: The curse lowers the gold line as well, and both pay ×3 up there.
 - Gargoyle: Rocks fill the jar safely up to the gold line.
@@ -2676,7 +2676,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Lid: His line sits lower, so the gold line does too.
 - Juicer: Its +1 is there before the ×3, so it is really worth +3.
 - Dandelion Field: A Balloon under the line counts as the pile reaching the gold line.
-- Kaleidoscope Rose: A high pile turns Chameleons red and gives ×3 Mult.
+- Kaleidoscope Rose: A Chameleon near the top of a high pile is red, and the same pile gives ×3 Mult.
 - The Quarry: Rocks stack up to the gold line.
 - The Tide: The gold line comes down with the line, twice a cycle.
 - Bleak Night: Fruit stop dead where they land, so a tall pile is easy.
@@ -2687,14 +2687,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Blender Jar: A big Mult with few points is averaged down.
 - Balloon Festival: A Balloon under the line counts as the pile reaching the gold line, and both pay up there.
 - Helium: A Balloon holds the gold line for 10 drops, not 5.
-- Disco Ball: Two Chameleons to turn red in a tall jar.
+- Disco Ball: Two Chameleons, red if they stay near the top of a tall jar.
 - Ghost Stories: A tall pile is more fruit to sink through.
-- True Colours: A tall pile turns Chameleons red, the best colour.
-- Confetti Cannon: A tall pile turns its Chameleons red.
+- True Colours: Chameleons near the top of a tall pile are red, the best colour.
+- Confetti Cannon: Its Chameleons are red near the top of a tall pile.
 - Jack-in-the-Box: While it hangs at the line the pile counts as reaching the gold line, so its red ×3 Mult and High Wire's ×3 both pay.
 - Pogo Stick: Each time it springs up to the line, the pile counts as reaching the gold line until it falls.
 - Corkscrew Willow: Each time it springs up to the line, the pile counts as reaching the gold line until it falls.
-- Northern Lights: A Chameleon that floats up there counts as the pile reaching the gold line, and it pays by its own height.
+- Northern Lights: A Chameleon that floats up there counts as the pile reaching the gold line, and up there it is red.
 - Rocks (uses it)
 - Balloons (uses it): A floating Balloon reaches the gold line for you.
 - Chameleons (uses it): Both want a tall pile.
@@ -4184,9 +4184,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Kaleidoscope Rose: Every Chameleon that merges adds Mult by its colour.
 - Chameleon Plum: Every Chameleon that merges adds Mult by its colour.
 - Jack-in-the-Box: It always merges red, for +0.06 Mult each.
-- Northern Lights: It pays by its own height, so most merges are red.
-- High Wire: A tall pile turns Chameleons red, the best colour.
-- Against Clean Plate: A low pile keeps Chameleons green, +0.03.
+- Northern Lights: It floats at the top, so most merges are red.
+- High Wire: Chameleons near the top of a tall pile are red, the best colour.
+- Against Clean Plate: In a low pile Chameleons stay green, +0.03.
 - Confetti Cannon: Every second Party Popper or so leaves another Chameleon to merge.
 - Odd Couple: Any pair with a Chameleon in it is a Chameleon merge once more.
 - Stunt Double: A Doppelgänger ends as a Chameleon, so its merge counts.
@@ -4472,9 +4472,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pets (uses it)
 - Spanna (uses it): Holds Gum Tree, so one is always a Rare.
 
-**Chameleon Plum** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): 1 in 9 fruit is a Chameleon. Its merge scores as if it made the biggest fruit in the jar. The higher the pile, the more it pays: ×1.5 Mult when green, ×2 when yellow (above half the jar), ×3 when red (above three quarters). The new fruit is a Chameleon too.
-- Anchor: A pinned fruit near the top keeps Chameleons red.
-- High Wire: A high pile turns Chameleons red and gives ×3 Mult.
+**Chameleon Plum** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): 1 in 9 fruit is a Chameleon. Its merge scores as if it made the biggest fruit in the jar. The higher it is in the jar, the more it pays: ×1.5 Mult when green, ×2 when yellow (above half), ×3 when red (above three quarters). The new fruit is a Chameleon too.
+- Anchor: A Chameleon pinned near the top stays red.
+- High Wire: A Chameleon near the top of a high pile is red, and the same pile gives ×3 Mult.
 - Mimic: It copies the biggest fruit it touches and merges with it.
 - Hybrid Vigour: Up to 40% Chameleons instead of 30%.
 - The Auditor: A Chameleon merge is never cut, and the colour's × comes after Mult.
@@ -4484,10 +4484,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Anansi: A Chameleon merge one size too small still counts.
 - Against The Blackout: A Chameleon at rest is only a dark shape with eyes, even with the lights on.
 - Against The Thief: He takes one more charm until a Chameleon that landed merges.
-- Northern Lights: Those Chameleons float up as well, and pay by their own height.
+- Northern Lights: Those Chameleons float up as well, so they are red too.
 - True Colours: Every Chameleon that merges adds Mult by its colour.
 - Upside-Down Cake: A Chameleon takes whichever is worth more, its own size or the biggest fruit's.
-- Balloons (works against it): Waiting Balloons do not count towards a Chameleon's colour.
 - Chameleons (makes it)
 - Bonuses The Auditor cannot touch (makes it)
 - Pile height (uses it)
@@ -4540,7 +4539,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Confetti Cannon** (Fusion I, 12 coins. Made by fusing Kaleidoscope Rose and Sunflower Row): 1 in 12 fruit is a Chameleon, 1 in 12 is a Seedpod and 1 in 12 is a Party Popper. When one merges, a Cherry drops out. Half the time that Cherry is a Chameleon.
 - True Colours: Every second Party Popper or so leaves another Chameleon to merge.
 - Mimic: Half the Cherries it drops are Chameleons, which copy the biggest fruit they touch.
-- High Wire: A tall pile turns its Chameleons red.
+- High Wire: Its Chameleons are red near the top of a tall pile.
 - Nursery: Every Party Popper adds a Cherry.
 - Loose Seeds: The Cherry that drops out counts when it merges.
 - Pip Collector: Its Cherries make Strawberries.
@@ -4608,7 +4607,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Kintsugi: Any fruit that lands on it breaks it, and both Chameleons are gold.
 - Smash Hit: Breaking it is +0.25 Mult.
 - True Colours: Two Chameleons from one Mirrorball.
-- High Wire: Two Chameleons to turn red in a tall jar.
+- High Wire: Two Chameleons, red if they stay near the top of a tall jar.
 - Sweet Spot: Save a fruit with the lights on it for the 5th merge.
 - Glass (makes it)
 - Chameleons (makes it)
@@ -4876,8 +4875,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Coiled fruit (uses it): A Chameleon in the air, always red.
 - Fruit variants (makes it)
 
-**Kaleidoscope Rose** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): 1 in 14 fruit is a Chameleon. Its merge scores as if it made the biggest fruit in the jar, and more when the pile is high. The new fruit is a Chameleon too.
-- High Wire: A high pile turns Chameleons red and gives ×3 Mult.
+**Kaleidoscope Rose** (Common, 4 coins. shop 1 in 47 (39% of runs), Charm Crate 1 in 82, gold crate 1 in 200, melon crate 1 in 200, wooden crate 1 in 190): 1 in 14 fruit is a Chameleon. Its merge scores as if it made the biggest fruit in the jar, and more the higher it is in the jar. The new fruit is a Chameleon too.
+- High Wire: A Chameleon near the top of a high pile is red, and the same pile gives ×3 Mult.
 - Mimic: It copies the biggest fruit it touches and merges with it.
 - The Melon Queen: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon.
 - Against Mooleywonk: In phase 2 a stolen Chameleon costs what its big merge would have scored.
@@ -5088,14 +5087,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Glowing fruit (makes it): Every fruit left near a Rocket's blast Glows.
 - Combos (makes it)
 
-**Northern Lights** (Fusion I, 12 coins. Made by fusing Kaleidoscope Rose and Dandelion Field): 1 in 10 fruit is a Chameleon. It floats up under the line for 5 drops and pays by its own height, so it is red (×3 Mult) even in a low jar.
+**Northern Lights** (Fusion I, 12 coins. Made by fusing Kaleidoscope Rose and Dandelion Field): 1 in 10 fruit is a Chameleon. It floats up under the line for 5 drops, so it is red (×3 Mult) even in a low jar.
 - Bullseye: Drop its match straight onto it while it floats.
 - Balcony: It floats up there, so that merge is above the gold line.
 - Balloon Festival: It floats up there, so that merge is above the gold line for ×2.5.
 - Mimic: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
-- Chameleon Plum: Those Chameleons float up as well, and pay by their own height.
-- True Colours: It pays by its own height, so most merges are red.
-- High Wire: A Chameleon that floats up there counts as the pile reaching the gold line, and it pays by its own height.
+- Chameleon Plum: Those Chameleons float up as well, so they are red too.
+- True Colours: It floats at the top, so most merges are red.
+- High Wire: A Chameleon that floats up there counts as the pile reaching the gold line, and up there it is red.
 - Chameleons (makes it)
 - Fruit variants (makes it)
 
@@ -9114,7 +9113,6 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, The Wilt: A parasol: it takes his next beam. In phase 2 he fires again a drop later.
 - Uses it, The Tide: A buoy: while it floats the line swings half as far, or a quarter less in phase 2.
 - Uses it: Climbing Ivy, Medusa.
-- Works against it, Chameleon Plum: Waiting Balloons do not count towards a Chameleon's colour.
 - Works against it, The Lid: It pops against his palm at once.
 
 **Big fruit** (How scoring works): Apples and up: slow to make, high in points, and the ones bosses reach for.
@@ -9181,7 +9179,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Polarity: Beside a Static fruit it pushes too.
 
 **Chameleons** (Fruit you can get): Its merge scores as if it made the biggest fruit in the jar.
-- Rule: ×1.5 when green, ×2 yellow (pile above half the jar), ×3 red (above three quarters).
+- Rule: Each one has its own colour, by how high it is: ×1.5 when green, ×2 yellow (above half the jar), ×3 red (above three quarters).
+- Rule: When two merge, the better colour counts.
 - Rule: The fruit it makes is a Chameleon too, so one can pay again and again.
 - Rule: The disguise changes the points only. Charms still see the real size.
 - Makes it: Chameleon Plum, Kaleidoscope Rose, Jack-in-the-Box, Northern Lights, Disco Ball, Lizard Thicket, Confetti Cannon, Spectral Orchard, Mutagen, Stunt Double, New Leaf, Egg Hunt.
@@ -9209,7 +9208,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: It never springs with a fruit sitting on top of it. It waits and keeps that spring.
 - Rule: It passes other sizes on the way up and merges with its own.
 - Rule: Drop its match straight onto it and they meet in the air, above the gold line.
-- Rule: It never counts as over the line in the air. A Chameleon reads it as the top of the pile while it is up.
+- Rule: It never counts as over the line in the air.
 - Rule: It has 3 springs, a copper turn for each one left. With Pogo Stick it has no limit.
 - Makes it: Corkscrew Willow, Pogo Stick, Jack-in-the-Box, Mutagen, Cheese Board.
 - Uses it, Pogo Stick: Each spring adds ×0.25 Mult to its merge, up to ×3.

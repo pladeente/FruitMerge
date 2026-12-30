@@ -101,7 +101,6 @@
 * helix: She never grabs a floating Balloon.
 * web: Her silk never wraps one, but it adds no weight to snap a strand either.
 * spawn: The toxin and toads leave a floating Balloon alone.
-- cplum: Waiting Balloons do not count towards a Chameleon's colour.
 * wilt: A parasol: it takes his next beam. In phase 2 he fires again a drop later.
 * tide: A buoy: while it floats the line swings half as far, or a quarter less in phase 2.
 - lid: It pops against his palm at once.
@@ -138,7 +137,8 @@
 - wilt: It shrinks a size where it would have grown.
 ## t.cham | Chameleons | Fruit you can get | cplum | cham
 ~ Its merge scores as if it made the biggest fruit in the jar.
-. ×1.5 when green, ×2 yellow (pile above half the jar), ×3 red (above three quarters).
+. Each one has its own colour, by how high it is: ×1.5 when green, ×2 yellow (above half the jar), ×3 red (above three quarters).
+. When two merge, the better colour counts.
 . The fruit it makes is a Chameleon too, so one can pay again and again.
 . The disguise changes the points only. Charms still see the real size.
 + cplum krose jackbox aurora disco lthick confetti sporch mutag stunt nleaf ehunt
@@ -191,7 +191,7 @@
 . It never springs with a fruit sitting on top of it. It waits and keeps that spring.
 . It passes other sizes on the way up and merges with its own.
 . Drop its match straight onto it and they meet in the air, above the gold line.
-. It never counts as over the line in the air. A Chameleon reads it as the top of the pile while it is up.
+. It never counts as over the line in the air.
 . It has 3 springs, a copper turn for each one left. With Pogo Stick it has no limit.
 + cwill pogo jackbox mutag cboard
 * pogo: Each spring adds ×0.25 Mult to its merge, up to ×3.

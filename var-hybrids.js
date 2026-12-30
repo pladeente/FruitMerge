@@ -3,14 +3,14 @@
    A cell i covers i to i+1 from the centre, on the fruit sprite's own grid, as in var-looks.js. Painted once per size, frame and state, then one drawImage a fruit.
    HYB: key, [first variant, second variant], name, [frames a second, frames], s = state, q = frames that look the same share one picture. The keys are only names for the drawing: pick others by renaming them here */
 const HYB={
- dop:{p:['ghost','cham'],n:'Doppelgänger',a:[8,14],s:(f,h)=>CHMD+(h?3:0)},
+ dop:{p:['ghost','cham'],n:'Doppelgänger',a:[8,14],s:(f,h)=>(f.cm||0)+(h?3:0)},
  twn:{p:['ghost','yolk'],n:'Twin Spirits',a:[6,8],s:(f,h)=>h?1:0},
  pip:{p:['ghost','pod'],n:'Pip Ghost',a:[7,16],s:(f,h)=>h?1:0},
  geo:{p:['ovr','glass'],n:'Amethyst',a:[8,16],s:f=>Math.max(0,Math.min(4,4-Math.ceil(f.ov==null?4:f.ov)))},
  chd:{p:['glass','thorn'],n:'Chandelier',a:[8,16],s:()=>0},
- aut:{p:['ovr','cham'],n:'Autumn Leaf',a:[8,14],s:f=>CHMD*5+Math.max(0,Math.min(4,4-Math.ceil(f.ov==null?4:f.ov)))},
+ aut:{p:['ovr','cham'],n:'Autumn Leaf',a:[8,14],s:f=>(f.cm||0)*5+Math.max(0,Math.min(4,4-Math.ceil(f.ov==null?4:f.ov)))},
  hot:{p:['balloon','yolk'],n:'Hot Air Balloon',a:[6,8],s:f=>Math.min(9,f.bl==null?5:Math.max(0,Math.ceil(f.bl)))},
- pnt:{p:['cham','yolk'],n:'Painted Egg',a:[8,14],s:()=>CHMD},
+ pnt:{p:['cham','yolk'],n:'Painted Egg',a:[8,14],s:f=>f.cm||0},
  con:{p:['thorn','pod'],n:'Conker',a:[8,24],s:()=>0,q:k=>k>1&&k<8?k&6:0},
  pom:{p:['pod','yolk'],n:'Pomegranate',a:[6,24],s:()=>0,q:k=>k<3?0:k>7&&k<11?8:4},
  brb:{p:['bridge','thorn'],n:'Barbed Wire',a:[8,24],s:f=>f.bu==null?3:f.bu,q:k=>k<8||k>11&&k<16?k:8},
@@ -166,7 +166,7 @@ Object.assign(VLP,{
 /* the Double Yolk's own fried egg (YEG), nudged by dx,dy of the radius; rim(i,j) recolours its outline */
 HYP.egg=function({R,put,fr},dx,dy,rim){const E=yeFit(R),g=E.g,X=E.ox+Math.round(dx*R),Y=E.oy+Math.round(dy*R),w=g[0].length,h=g.length;g.forEach((s,j)=>{for(let i=0;i<w;i++){const z=s[i];if(z!=='.')put(X+i,Y+j,z==='k'&&rim?rim(i-w/2+.5,j-h/2+.5):z==='h'&&(fr%24)<2?'#ffffff':YEP[z]);}});};
 /* the Chameleon's wash, laid on with the same blend modes as its own look */
-function hyWash(c,f,x,y,r){const m=CHMD,g=c.globalCompositeOperation;c.globalCompositeOperation='color';vlDraw(c,'hyC',f,x,y,r,0,m);c.globalCompositeOperation=m===1?'screen':'multiply';vlDraw(c,'hyM',f,x,y,r,0,m);c.globalCompositeOperation=g;}
+function hyWash(c,f,x,y,r){const m=f.cm||0,g=c.globalCompositeOperation;c.globalCompositeOperation='color';vlDraw(c,'hyC',f,x,y,r,0,m);c.globalCompositeOperation=m===1?'screen':'multiply';vlDraw(c,'hyM',f,x,y,r,0,m);c.globalCompositeOperation=g;}
 function drawHyb(c,k,f,x,y,r,t){const H=HYB[k],h=f.x==null,l=f.l!=null?f.l:3,q=(SPR[l]?ARS[l]||1:1)*r,gh=H.p[0]==='ghost'&&f.sp==='ghost'&&f.lit?f.gs||0:0,ph=H.p[0]==='thorn'||H.p[1]==='thorn'?Math.round(((f.seed||0)*7%1)*4)/4:0,a=c.globalAlpha;
  if(gh>0){c.save();c.globalAlpha=a*gh;drawVar(c,f,x,y,r,t,H.p[1]);c.restore();} /* a Ghost turning solid: its other half comes through */
  if(gh>.98)return;c.globalAlpha=a*(1-gh);
