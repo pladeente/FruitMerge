@@ -2064,3 +2064,108 @@ cake x soil: Bigger drops are worth fewer points.
 chairs under: It brings the smallest fruit up from the bottom, where you can reach it.
 anchor chairs: An anchored fruit never swaps, so you choose what stays.
 petrify x chairs: Fruit turned to stone never swap.
+
+# More links for the newest items (30 Dec, the user: "make the connections and the links to the other charms")
+dtake practice: Both pay for making the same size again and again.
+berry practice: Two sizes drop twice as often, so their count climbs fast.
+vol practice: Two of its fruit make the size you grow, over and over.
+punnet practice: Free small drops mean more small merges, and each one counts.
+practice sprout: One pays for the first of a size in a jar, the other for every one after it.
+spark elbow: Every tool is ready at the start of the jar, so each can be used once more.
+csq elbow: A Citrus merge charges every tool, so you use them more often.
+sbush elbow: Each Charged fruit charges every tool, so you use them more often.
+tsmith elbow: Aimed tools need 2 less charge, so you use them more often.
+tsh elbow: A second copy of a tool is one more to use.
+show elbow: One pays for the first use in a jar, the other for every use.
+elbow x fright: One wants tools used, the other wants them full.
+dice window: A free reroll in every shop still counts, +0.1 Mult.
+trade window: Every charm you sell gives a free reroll, and it still counts.
+jar.market window: Rerolls cost 1 coin there.
+bank window: More interest, more coins to reroll with.
+cellar slist: Keep a fruit back until its twin will tick a size off the list.
+fore slist: See 2 more fruit ahead when you plan for the list.
+citrus slist: A Lemon pair makes an Orange, and a Lemon or an Orange is often on the list.
+hothouse slist: Two Apples make a Pear, one of the two sizes that can end the list.
+practice slist: Every size you tick off is counted for the rest of the run too.
+crew rainy: A cheap charm fills the slot while its price goes up.
+ribbon rainy: A cheap charm still counts for +0.2 while its price goes up.
+trade rainy: Cash it in and get a free reroll as well.
+rainy wallet: Sell it, and each coin you hold is +0.1 Mult.
+ribbon antique: Every charm you add pays twice: +×0.2, and what it would sell for.
+graft antique: A fusion is +2 Mult for one and 6 coins or more for the other.
+mintc antique: Candied, Juiced and Ambrosia charms sell for more.
+heir antique: A Legendary sells for its full 15 coins, so it is +1.5 Mult on top.
+antique x wallet: Coins in charms or coins in hand: the same coin can not do both.
+chairs low: The big fruit goes to the bottom, where its merges get ×2.
+chairs fshow: The big fruit goes down towards the floor.
+chairs hog: It brings the smallest fruit up, where Hedgehog can reach it.
+chairs x mole: Mole eats small fruit on the floor, and it takes one of them away.
+para breeder: Variants are counted when you drop them, so it can drink them after.
+para spec: Variants are counted when you drop them, so it can drink them after.
+haunt para: More variants to drink.
+para x herb: A variant it drinks turns plain before you can merge it.
+confetti loose: The Cherry that drops out counts when it merges.
+confetti pip: Its Cherries make Strawberries.
+corch confetti: More Cherries for the Chameleon Cherry to meet.
+confetti practice: More Cherries, more Strawberries made.
+starter fry: Its buds are small, and small merges are ×2.
+starter crumbs: Its buds make more small merges.
+starter spurt: Its Overripe fruit grow by themselves.
+starter compote: Its Overripe fruit grow through a merge.
+eggs hot: What it pops counts as a merge, and so does the match it pulls in.
+eggs cresc: One Devilled Egg can be three merges in a row.
+dolls crumbs: Every Doll inside is another small merge.
+dolls fry: The inner Dolls make small fruit, and those merges are ×2.
+bubble fry: Small Bubbles make small merges.
+puffer hot: 3 pops are 3 merges.
+puffer crit: 3 pops bring the 5th merge closer.
+stunt fshow: It turns into a Chameleon on the floor.
+stunt spec: Ghosts and Chameleons, two kinds for the board.
+stunt couple: Three kinds of variant to merge with each other.
+slevel gbat: Twin Spirits merge as Ghosts, and so does the match they call.
+slevel cresc: The match comes at once, and the 2nd merge in a row gets ×2.
+slevel chain: The match comes at once, so a combo is ready made.
+slevel seance: More Ghosts to send up two sizes.
+tmix nurs: Each Cherry it leaves is +0.25 Mult, and two of them merge at ×2.
+tmix pip: Its Cherries make Strawberries.
+tmix seance: More Ghosts to send up two sizes.
+tmix kindl: Its Cherries make Strawberries, which charge your tools.
+rcandy oak: Two Amethysts grown to a Pear make a Pineapple.
+rcandy heavy: It grows into fruit that make a size 6 or bigger.
+rcandy kintsugi: More Glass to join back together in gold.
+ophouse hot: Each half pops a fruit, and each pop is a merge.
+ophouse tidy: One Chandelier takes out two small fruit.
+ophouse kintsugi: More Glass to join back together in gold.
+ophouse under: Its halves pop the smallest fruit they land on.
+nleaf oak: Two Leaves grown to a Pear make a Pineapple.
+nleaf cider: Grown to a Pear, a pair is a Pome merge at ×3.
+nleaf ripe: It wants to be left alone, and so does Ripening.
+nleaf mimic: More Chameleons that copy the biggest fruit they touch.
+obask flyer: Balloons and Hot Air Balloons float up to where a merge is +0.25 Mult.
+obask dbub: More Balloons to pair up.
+obask chain: The match comes at once, so a combo is ready made.
+obask popper: More Balloons to pop and grow what they touch.
+ehunt cresc: The 2nd merge comes at once at ×2, and it scores as the biggest fruit too.
+tbrz ehunt: One Pineapple in the jar, and both merges score as one.
+gourd ehunt: One Pear in the jar, and both merges score as one.
+ehunt cake: Its merges take whichever is worth more, their own size or the biggest fruit's.
+hchest hot: What it pops counts as a merge.
+hchest tidy: The Conker and its Cherry can both take out a small fruit.
+hchest under: The Conker pops the smallest fruit it lands on.
+hchest pea: Its Cherry is fired at the nearest Cherry.
+grena droll: Its own merge, the two Cherries and the match it pulls in: 3 merges in a combo.
+grena cresc: Its own merge sets off two more, each at ×2.
+grena nurs: Its two Cherries merge at ×2.
+grena kindl: Its two Cherries always make a Strawberry, which charges your tools.
+grena cake: Its two Cherries make a Strawberry, worth 66 points.
+grena gberry: Its two Cherries make a Strawberry, 1 in 8 of them gold.
+ofence hot: 3 pairs and 3 pops: up to 6 merges from one fruit.
+ofence crit: Up to 6 merges from one fruit bring the 5th round fast.
+ofence tidy: Pairs joined and small fruit popped keep the jar low.
+ofence under: It pops the smallest fruit touching it.
+cboard hot: Each snap counts as a merge.
+cboard balc: It springs up to the line, where merges score 40 more points.
+cboard tidy: Up to 3 small fruit gone from one Mousetrap.
+pancake packet: One seed level is free every jar, the next ones are cheaper.
+pancake hmoon: One level a jar gets a size to level 3 sooner.
+pancake x cmir: Twice nothing is still nothing.

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Overripe music desk</title>
+<meta name="claude:search" content="A composer's desk for a pixel-art fruit-merging game. Every boss fight, crate opening and menu plays as a looping clip with a clock and a timeline, and your own audio file can play along in time. Below are the game's current merge sounds and effects to listen to, with a tick list of the tracks to make.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="font.css"><style>
+:root{color-scheme:dark;--bg:#1d1030;--pan:#2c1a45;--line:#4a3168;--ink:#fff3dc;--dim:#cbb9dd;--pink:#ff5f86;--lime:#bfe650;--disp:'Jersey 15',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.05;margin:0}h1{font-size:38px}h2{font-size:34px}h3{font-size:25px}p{margin:0;max-width:68ch}
+.w{max-width:1240px;margin:0 auto;padding-inline:max(16px,3vw)}
+header{background:var(--pink);color:#2a0716}header .w{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center;padding-block:12px}
+header nav{display:flex;gap:18px;overflow-x:auto;margin-left:auto}header a{color:inherit;font-weight:600;flex:none;padding-block:10px}
+#desk{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;padding-block:22px 34px;align-items:start}
+.scr{position:relative;background:#120a1f;border-radius:6px;overflow:hidden}
+video{display:block;width:100%;aspect-ratio:var(--ar,390/725);max-height:min(78vh,720px);object-fit:contain;image-rendering:pixelated}
+#load{position:absolute;inset:auto 0 0;padding:8px 12px;background:#120a1fdd;font-size:14px}
+.clk{font:400 54px/1 var(--disp);font-variant-numeric:tabular-nums;color:var(--lime)}.clk small{font-size:24px;color:var(--dim)}
+#info{display:grid;gap:16px}#rule{color:var(--dim)}
+#tl{position:relative;display:flex;gap:3px;height:58px;touch-action:none}
+#tl button{flex:none;padding:0 5px;height:58px;border:0;border-radius:3px;background:var(--line);color:var(--ink);font:400 18px/1.05 var(--disp);text-align:left;overflow:hidden;min-height:0}
+#tl button.on{background:var(--pink);color:#2a0716}#tl button.lp{box-shadow:inset 0 -6px 0 var(--lime)}
+#hd{position:absolute;top:-4px;bottom:-4px;width:3px;background:var(--lime);pointer-events:none}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--lime)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,.f{min-height:44px;padding:8px 16px;border:0;border-radius:4px;background:var(--line);color:var(--ink);font:600 15px/1.2 Rubik,system-ui,sans-serif;cursor:pointer}
+button:hover,.f:hover{background:#5d4082}button[aria-pressed=true]{background:var(--lime);color:#1c2600}:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.f{display:inline-flex;align-items:center;max-width:100%}.f span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.f input{position:absolute;opacity:0;width:1px;height:1px}.f:has(input:focus-visible){outline:3px solid var(--lime)}
+#cue{margin:0;padding:0;list-style:none;columns:2 250px;column-gap:28px}#cue li{break-inside:avoid;display:flex;gap:12px;padding:3px 0}#cue b{font:400 21px/1.2 var(--disp);color:var(--lime);flex:none;width:52px;font-variant-numeric:tabular-nums}
+#cue li.now{background:var(--line)}
+section{padding-block:34px}.alt{background:var(--pan)}
+.tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0}.tabs button{flex:none}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:14px}
+.cd{position:relative}.cd>button{display:block;width:100%;padding:0;background:none;text-align:left}.cd img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 22%;border-radius:4px;image-rendering:pixelated;background:#120a1f}
+.cd.on img{outline:4px solid var(--pink)}.cd>button span{display:block;font:400 21px/1.1 var(--disp);padding-top:7px}
+.cd label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px;color:var(--dim);cursor:pointer}.cd input,.ck input{width:20px;height:20px;accent-color:var(--lime);flex:none}
+.pts{display:grid;gap:10px;margin-top:18px}.pt{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:4px 22px;padding:10px 0;border-top:2px solid var(--line)}.pt b{font:400 23px/1.1 var(--disp)}.pt span{color:var(--dim)}
+.fr{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;margin:16px 0}.fr button{padding:8px 4px;display:grid;justify-items:center;gap:4px;font:400 19px/1 var(--disp)}.fr span{overflow-wrap:anywhere}.fr img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated;max-width:100%}
+.sg{columns:3 290px;column-gap:28px;margin-top:20px}.sg div{break-inside:avoid;margin-bottom:22px}.sg ul{list-style:none;margin:8px 0 0;padding:0}.sg li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:3px 0;font-size:15px;line-height:1.3}.sg li button{padding:0;width:44px}
+@media(max-width:760px){#desk{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:14px}video{max-height:60vh}header nav{margin:0}.fr{grid-template-columns:repeat(4,minmax(0,1fr))}.fr button{font-size:17px;padding-inline:2px}.pt{grid-template-columns:minmax(0,1fr)}.clk{font-size:44px}h1{font-size:32px}}
+</style></head><body>
+<header><div class="w"><h1>Overripe music desk</h1><nav aria-label="Sections"><a href="#clips">Clips</a><a href="#crates">Crates</a><a href="#merges">Merges</a><a href="#sounds">All sounds</a></nav></div></header>
+<main>
+<div class="w" id="desk">
+ <div class="scr" id="scr"><video id="v" playsinline muted loop></video><div id="load" role="status">Loading</div></div>
+ <div id="info">
+  <div><h2 id="nm"></h2><p id="rule"></p></div>
+  <div class="clk"><span id="ck">0:00.0</span> <small id="ln"></small></div>
+  <div><div id="tl"></div><input type="range" id="sk" min="0" max="1000" value="0" aria-label="Position in the clip"></div>
+  <div class="row"><button id="pl">Pause</button><button id="rs">From the start</button><button id="lp" aria-pressed="false">Loop this part</button><button id="sn" aria-pressed="false">Today's game sounds</button></div>
+  <div class="row"><label class="f"><span id="f1n">Play my track with it</span><input type="file" id="f1" accept="audio/*"></label><label class="f" id="f2w"><span id="f2n">Add a phase 2 track</span><input type="file" id="f2" accept="audio/*"></label><button id="fx" hidden>Remove my tracks</button></div>
+  <p style="font-size:14px;color:var(--dim)">Tracks can be any length. The clip repeats and your track keeps going, so you hear the whole song. Skip in the clip and the track lines up with it again. Your files stay on this device.</p>
+  <div id="tw" hidden><label for="ts" id="tn" style="font:400 22px/1.2 var(--disp);font-variant-numeric:tabular-nums"></label><input type="range" id="ts" min="0" max="1000" value="0"></div>
+  <ul id="cue"></ul>
+ </div>
+</div>
+<section class="alt" id="clips"><div class="w"><h2>Clips</h2><p>Pick one to load it above. Tick it once its music is done. These are short samples. A real fight lasts as long as the player takes, so full songs are fine as long as they loop.</p><p style="margin-top:8px">Name each file after its clip, with 1 or 2 for the phase, like kraken-1 and kraken-2. WAV or MP3, starting on the first beat with no silence before it.</p><div class="tabs" id="tabs" role="toolbar" aria-label="Kind of clip"></div><div id="grid"></div></div></section>
+<section id="crates"><div class="w"><h2>Crate sounds: make parts, not one long track</h2><p>The game knows when each reel stops and what is on it, so it can play the right sound by itself. You make one sound for each part below. The clips show how they line up.</p><div class="pts" id="pts"></div></div></section>
+<section class="alt" id="merges"><div class="w"><h2>Merge sounds</h2><p>Today each set is one sound, tuned up a five-note scale as the fruit get bigger and one step higher for each merge in a combo. For a new set, send one clean hit and I can tune it for all 11 sizes, or send 11 sounds.</p><div class="tabs" id="sets" role="toolbar" aria-label="Sound set"></div><div class="row"><span>Combo</span><div class="row" id="cmb"></div><button id="run">Play all 11</button></div><div class="fr" id="fr"></div></div></section>
+<section id="sounds"><div class="w"><h2>All the sounds in the game today</h2><p>Tap to hear one. All are made by code, so any of them can be swapped for a file of yours.</p><div class="sg" id="sg"></div></div></section>
+</main>
+<script src="data.js"></script><script src="sounds.js"></script>
+<script>
+{const $=s=>document.querySelector(s),v=$('#v'),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LS={get(k,d){try{return JSON.parse(localStorage.getItem('omd.'+k))??d}catch(e){return d}},set(k,x){try{localStorage.setItem('omd.'+k,JSON.stringify(x))}catch(e){}}};
+let cur=null,tab=LS.get('tab','old'),done=LS.get('done',{}),loop=0,snd=0,part=0,last=0,url='',tk=0,want=1,off=0,ls=0,held=0;const au=[null,null],an=['',''];
+const fm=t=>Math.floor(t/60)+':'+(t%60<10?'0':'')+(t%60).toFixed(1),tl=$('#tl'),D=()=>cur.dur,pe=i=>i+1<cur.marks.length?cur.marks[i+1][0]:D();
+const TB=[['old','Bosses in the game'],['new','New bosses'],['crate','Crates'],['screen','Menus and screens']];
+function tabs(){$('#tabs').innerHTML=TB.map(([k,n])=>{const L=CL.filter(c=>c.g===k);return `<button data-k="${k}" aria-pressed="${k===tab}">${n} ${L.filter(c=>done[c.id]).length}/${L.length}</button>`}).join('');}
+function grid(){$('#grid').innerHTML=CL.filter(c=>c.g===tab).map(c=>`<div class="cd${c===cur?' on':''}" data-id="${c.id}"><button><img loading="lazy" alt="" src="p/${c.id}.jpg"><span>${E(c.n)}</span></button><label><input type="checkbox" id="d-${c.id}"${done[c.id]?' checked':''}>Done</label></div>`).join('');}
+async function open(id,go){cur=CL.find(c=>c.id===id)||CL[0];LS.set('cur',cur.id);const my=++tk;loop=0;part=0;last=0;off=0;ls=0;$('#lp').setAttribute('aria-pressed',false);$('#nm').textContent=cur.n;$('#rule').textContent=cur.d||'';$('#ln').textContent='of '+fm(D());$('#scr').style.setProperty('--ar',cur.ar);
+ $('#f2w').hidden=!cur.marks.some(m=>m[2]===2);
+ tl.innerHTML=cur.marks.map((m,i)=>`<button data-i="${i}" title="${E(m[1])}" style="width:calc(${(pe(i)-m[0])/D()*100}% - 3px)">${E(m[1])}</button>`).join('')+'<div id="hd"></div>';
+ $('#cue').innerHTML=cur.cues.map(c=>`<li data-t="${c[0]}"><b>${c[0].toFixed(c[0]<100?2:1)}</b><span>${E(c[1])}</span></li>`).join('');
+ document.querySelectorAll('.cd').forEach(e=>e.classList.toggle('on',e.dataset.id===cur.id));if(go)$('#desk').scrollIntoView({behavior:RM?'auto':'smooth'});
+ v.pause();stopA();v.poster='p/'+cur.id+'.jpg';v.removeAttribute('src');v.load();const ld=$('#load');ld.hidden=false;ld.textContent='Loading';
+ const c=cur,alive=()=>my===tk,say=t=>{if(alive())ld.textContent=t},why=[];let bl=null;
+ for(const[k,f]of[['download',grab],['second try',grab]]){try{bl=await f(c,say,alive);break}catch(e){if(!alive())return;why.push(k+': '+(e&&e.message||e));say('Trying again');await new Promise(r=>setTimeout(r,500));if(!alive())return}}
+ if(!alive())return;if(url)URL.revokeObjectURL(url);url=bl?URL.createObjectURL(bl):'';v.onerror=()=>{if(alive()&&v.getAttribute('src'))fail(why.concat('player: '+(v.error&&(v.error.message||'code '+v.error.code))))};v.src=url||'v/'+c.id+'.mp4';ld.hidden=!!bl;if(!bl){say('Trying again');v.onloadeddata=()=>{if(alive())ld.hidden=true}}if(want&&!RM)play();else pb();}
+/* fetch the clip (twice), then let the video element load it by itself */
+function fail(w){const ld=$('#load');ld.hidden=false;ld.innerHTML='<div><p>This clip did not load.</p><button id="ag">Try again</button><p style="font-size:13px;overflow-wrap:anywhere"></p></div>';ld.querySelector('p:last-child').textContent=w.join(' | ');$('#ag').onclick=()=>open(cur.id)}
+async function grab(c,say,alive){const ac=new AbortController();let to;const tick=()=>{clearTimeout(to);to=setTimeout(()=>ac.abort(),12000)};tick();
+ try{const r=await fetch('v/'+c.id+'.mp4',{signal:ac.signal});if(!r.ok)throw Error('answer '+r.status);const B=[];let n=0;if(r.body&&r.body.getReader){const rd=r.body.getReader();for(;;){const{done:e,value:x}=await rd.read();if(!alive()){rd.cancel();throw Error('left')}if(e)break;tick();B.push(x);n+=x.length;say('Loading '+(n/1e6).toFixed(1)+' of '+c.mb+' MB')}}else{const x=await r.arrayBuffer();B.push(x);n=x.byteLength}
+  if(n<c.mb*1e6*.8-6e4)throw Error('cut short at '+n);return new Blob(B,{type:'video/mp4'})}finally{clearTimeout(to)}}
+const pb=()=>$('#pl').textContent=v.paused?'Play':'Pause',play=()=>v.play().then(pb,pb);
+/* the user's tracks: slot 0 from the start, slot 1 from phase 2; each keeps in step with the video */
+const stopA=()=>au.forEach(a=>a&&a.pause());
+function slot(t){const m=cur.marks.filter(m=>m[0]<=t).pop()||cur.marks[0],two=m[2]===2&&au[1];const f=two?cur.marks.find(m=>m[2]===2)[0]:0;return[two?1:0,loop?cur.marks[part][0]:f];}
+/* off = how much further on the track is than the clip: each repeat of the clip adds its length, a skip in the clip clears it */
+const wh=(t,a)=>{const x=t-slot(t)[1]+off;return(x%a.duration+a.duration)%a.duration},rdy=a=>a&&a.duration&&isFinite(a.duration);
+function sync(t){const k=slot(t)[0],a=au[k];if(k!==ls){ls=k;off=0}if(au[1-k]&&!au[1-k].paused)au[1-k].pause();$('#tw').hidden=!rdy(a);if(!rdy(a))return;const w=wh(t,a);
+ $('#tn').textContent=(au[1]?(k?'Phase 2 track ':'Phase 1 track '):'My track ')+fm(w)+' of '+fm(a.duration);if(!held)$('#ts').value=w/a.duration*1000;
+ if(v.paused){a.pause();return}const g=w-a.currentTime;if(Math.abs(g)>.25&&Math.abs(g)<a.duration-.25)a.currentTime=w;a.playbackRate=Math.abs(g)>.03&&Math.abs(g)<.25?1+Math.max(-.06,Math.min(.06,g)):1;if(a.paused)a.play().catch(()=>{});}
+$('#ts').oninput=e=>{const t=v.currentTime,a=au[slot(t)[0]];held=1;if(rdy(a))off+=e.target.value/1000*a.duration-wh(t,a)};$('#ts').onchange=()=>{held=0};
+function frame(){if(cur&&v.duration){let t=v.currentTime;if(loop){const a=cur.marks[part][0],b=pe(part);if(t>=b-.03||t<a-.1){v.currentTime=a;t=a;last=a;off+=b-a}}else if(t<last-1)off+=D();
+  if(snd&&!v.paused){if(t<last)last=Math.max(0,t-.001);for(const s of cur.s)if(s[0]>last&&s[0]<=t)hear(s[1],...s.slice(2));}last=t;sync(t);
+  $('#ck').textContent=fm(t);$('#hd').style.left='min('+t/D()*100+'%,100% - 3px)';if(document.activeElement!==$('#sk')||!v.paused)$('#sk').value=t/D()*1000;let p=0;cur.marks.forEach((m,i)=>{if(m[0]<=t+.02)p=i});if(!loop)part=p;tl.querySelectorAll('button').forEach((b,i)=>{b.classList.toggle('on',i===p);b.classList.toggle('lp',!!loop&&i===part)});
+  let q=null;for(const l of $('#cue').children){l.classList.remove('now');if(+l.dataset.t<=t+.02)q=l}if(q)q.classList.add('now');}requestAnimationFrame(frame);}
+const seek=t=>{v.currentTime=Math.min(D()-.05,Math.max(0,t));last=v.currentTime;off=0;};
+$('#pl').onclick=()=>{want=v.paused;if(v.paused)play();else{v.pause();pb();stopA()}};$('#rs').onclick=()=>{seek(loop?cur.marks[part][0]:0);want=1;play()};
+$('#lp').onclick=e=>{const t=v.currentTime,f=slot(t)[1];loop=loop?0:1;off+=slot(t)[1]-f;e.target.setAttribute('aria-pressed',!!loop)};$('#sn').onclick=e=>{snd=snd?0:1;last=v.currentTime;hear();e.target.setAttribute('aria-pressed',!!snd)};
+tl.onclick=e=>{const b=e.target.closest('button');if(!b)return;part=+b.dataset.i;seek(cur.marks[part][0]+.01)};$('#sk').oninput=e=>{if(loop){loop=0;$('#lp').setAttribute('aria-pressed',false)}seek(e.target.value/1000*D())};
+[0,1].forEach(k=>$('#f'+(k+1)).onchange=e=>{const f=e.target.files[0];if(!f)return;if(au[k]){au[k].pause();URL.revokeObjectURL(au[k].src)}au[k]=new Audio(URL.createObjectURL(f));au[k].loop=true;an[k]=f.name;$('#f'+(k+1)+'n').textContent=(k?'Phase 2: ':'My track: ')+f.name;au[k].onerror=()=>$('#f'+(k+1)+'n').textContent='That file will not play here. Try MP3 or WAV.';$('#fx').hidden=false;seek(loop?cur.marks[part][0]:0);want=1;play();e.target.value=''});
+/* phones only let a track start from a tap: the first tap after picking one starts each track once, then sync() pauses the one not in use */
+addEventListener('click',()=>{if(!v.paused||want)au.forEach(a=>{if(a&&!a.ok)a.play().then(()=>{a.ok=1}).catch(()=>{})})});
+$('#fx').onclick=()=>{au.forEach((a,k)=>{if(a){a.pause();URL.revokeObjectURL(a.src)}au[k]=null});$('#f1n').textContent='Play my track with it';$('#f2n').textContent='Add a phase 2 track';$('#fx').hidden=true};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.k;LS.set('tab',tab);tabs();grid()}};
+$('#grid').onclick=e=>{const c=e.target.closest('.cd');if(c&&e.target.closest('button'))open(c.dataset.id,1)};$('#grid').onchange=e=>{const c=e.target.closest('.cd');if(c){done[c.dataset.id]=e.target.checked?1:0;LS.set('done',done);tabs()}};
+addEventListener('keydown',e=>{if(e.target.matches('input,button,a')||!cur)return;if(e.key===' '){e.preventDefault();$('#pl').click()}else if(e.key==='ArrowLeft')seek(v.currentTime-1);else if(e.key==='ArrowRight')seek(v.currentTime+1)});
+/* sounds */
+$('#pts').innerHTML=PT.map(p=>`<div class="pt"><b>${p[0]}</b><div>${p[1]}<br><span>${p[2]}</span></div></div>`).join('');
+let set='',combo=0;const ST=[['','Standard'],['bell','Church Bells'],['chip','Chiptune'],['mar','Marimba'],['wood','Wood Block'],['boom','Boom Bap'],['carn','Carnival'],['cann','Cannonade']];
+const sr=()=>{$('#sets').innerHTML=ST.map(s=>`<button data-k="${s[0]}" aria-pressed="${s[0]===set}">${s[1]}</button>`).join('');$('#cmb').innerHTML=[0,1,2,3,4,5,6].map(n=>`<button data-n="${n}" aria-pressed="${n===combo}" aria-label="Combo ${n}">${n}</button>`).join('')};
+$('#sets').onclick=e=>{const b=e.target.closest('button');if(b){set=b.dataset.k;LK.ss=set?{id:set}:null;sr();hear('merge',3,combo)}};$('#cmb').onclick=e=>{const b=e.target.closest('button');if(b){combo=+b.dataset.n;sr();hear('merge',3,combo)}};
+$('#fr').innerHTML=FR.map((n,i)=>`<button data-l="${i}"><img alt="" src="p/f${i}.png"><span>${E(n.replace(/ \(.*/,''))}</span></button>`).join('');const mg=l=>l===10?hear('melon'):hear('merge',l,combo);$('#fr').onclick=e=>{const b=e.target.closest('button');if(b)mg(+b.dataset.l)};
+$('#run').onclick=()=>{for(let l=0;l<11;l++)setTimeout(()=>mg(l),l*330)};
+$('#sg').innerHTML=SL.map(g=>`<div><h3>${g[0]}</h3><ul>${g[1].map(s=>`<li><button data-s='${JSON.stringify(s[1])}' aria-label="Play ${E(s[0])}"><svg width="14" height="16" viewBox="0 0 7 8" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h2v1h2v1h2v1h1v2H6v1H4v1H2v1H0z"/></svg></button><span>${E(s[0])}</span></li>`).join('')}</ul></div>`).join('');$('#sg').onclick=e=>{const b=e.target.closest('button');if(b)hear(...JSON.parse(b.dataset.s))};
+sr();tabs();grid();open(LS.get('cur','fog'));requestAnimationFrame(frame);}
+</script></body></html>
