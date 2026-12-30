@@ -1617,7 +1617,17 @@ The user's go on 30 Dec ("Yes" to all ten as listed). Scenes in `splash8.js`, te
 | Upside-Down Cake `cake` (Legendary) | Merge points turned over: a Strawberry 66, a Watermelon 3 | `RG.bp(R,l)`, read by merges, blasts, the score table and the fruit card. A Chameleon never pays less than its own size | Rim: a cake turns over on its stand with each merge |
 | Musical Chairs `chairs` (Rare) | Every 8 drops the biggest fruit in the top half of the pile and the smallest in the bottom half swap, if the top one is bigger | `chTk`: the pile, not the jar, so it works on a low pile. Waits .7 s, picks again if one of them merged, never moves rocks or anchored fruit | Rim: a record player with 8 lamps and two chairs whose fruit trade places |
 
-Left for batch 7: Breathing Room, Cuttings, Egg Timer, Still Life.
+## Batch 7 of the 64 ideas, the last 4 (list sent 30 Dec, waits for the user's go, nothing built)
+
+| Charm | Rule | Scene, all on the rim |
+|---|---|---|
+| Breathing Room (Rare) | Starts at ×1 Mult, +0.5 for every empty charm slot | An open window, the curtains blow harder for each empty slot |
+| Cuttings (Rare) | Tap it in the shop and pick another charm you hold: that charm counts twice for points and Mult until you pick again. Not pets, Legendaries, fusions or Cursed charms | A glass of water, a cutting grows the picked charm's icon as its leaf |
+| Egg Timer (Rare) | Active, 10 charge: runs 10 seconds, every merge adds ×0.5, up to ×6. After it rings, the first dropped fruit that merges gets it all | An egg-shaped kitchen timer: the dial turns, it shakes and rings |
+| Still Life (Uncommon) | +0.4 Mult for every fruit of size 6 or bigger that has not been moved for 6 drops | An easel that paints each resting fruit, small gold corners on the fruit that count |
+
+Changed from the ideas: Cuttings counts twice the way Stowaway does (`chip`, `add`, `x` read again), so only the 109 of 199 charms that score can be picked. Egg Timer pays a dropped fruit's merge, not simply the next one, or a stray Cherry pair takes it. Still Life's frames are not drawn over the fruit (the user's rule for scenes).
+Measured (8 seeds, 5 jars on one pile, 833 drops, a bot that does not aim, one drop a second): 2.95 fruit of size 6 or bigger in the jar, 1.7 of them moved less than 2% of the jar's width a drop for 6 drops (about +0.7 Mult). 9 merges in 10 seconds on average.
 
 ## The twelve hybrids (v1.279, 30 Dec, built)
 
