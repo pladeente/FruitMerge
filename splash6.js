@@ -4,8 +4,8 @@ const SP6=(()=>{const{Z,S,L,F,T,C}=SP2,K=NBK,I=(G,i,j,c)=>K.put(G,i,j,c),
  gold=['#7a3c08','#b86a10','#f0a818','#ffd84a','#fff6b8'],rust=['#3a1a14','#6a3020','#a0502c','#c87840','#e6a870'],chrome=['#26304e','#5a7094','#a8bcd4','#e2ecf6','#ffffff'],slate=['#0e2a26','#16403a','#1e5248','#2c6a5e'],glove=['#8a4a00','#d88a00','#ffc21a','#ffe066','#fff6c0'],denim=['#182850','#28448a','#3f6cc0','#6f9ce6','#b8d4ff'],skin=['#7a3a24','#b8683c','#e09a62','#f6c08a','#ffe0b8'],box=['#5a3418','#8a5628','#bc8244','#dcaa6a','#f2d09a'];
  const D=['111101101101111','010110010010111','111001111100111','111001011001111','101101111001001','111100111001111','111100111101111','111001010010010','111101111101111','111101111001111'];
  /* a chalk number, 3x5 digits at two cells each, its left top at x,y */
- const num=(G,n,x,y,c)=>{[...String(n)].forEach((d,q)=>{for(let k=0;k<15;k++)if(D[+d][k]==='1')for(let a=0;a<2;a++)for(let b=0;b<2;b++)I(G,x+q*8+(k%3)*2+a,y+Math.floor(k/3)*2+b,(a+b+k)%5===0?'#c8d8d0':c);});};
- return{C6:{gold,rust,chrome,box},
+ const num=(G,n,x,y,c,q0='#c8d8d0')=>{[...String(n)].forEach((d,q)=>{for(let k=0;k<15;k++)if(D[+d][k]==='1')for(let a=0;a<2;a++)for(let b=0;b<2;b++)I(G,x+q*8+(k%3)*2+a,y+Math.floor(k/3)*2+b,(a+b+k)%5===0?q0:c);});};
+ return{num,C6:{gold,rust,chrome,box},
  /* the blackboard on its easel: n = the count chalked up, m = marks in the last five. The fruit is drawn on it by the scene */
  board:(n,m)=>Z('bb'+n+','+m,80,90,G=>{for(const d of[-1,1])K.part(G,()=>L(G,d*13,-30,1.3,d*17,-1,1.4,C.wood));K.part(G,()=>L(G,0,-42,1.3,0,-34,1.3,C.wood));
   K.part(G,()=>K.rect(G,-23,-38,46,31,(i,j,w)=>i<2||i>w-3||j<2||j>28?K.shade(C.wood,1.02-.55*i/w-.006*j,i,j,.25):slate[(i*7+j*13)%29===0?3:(i+j*2)%23===0?1:2]));
