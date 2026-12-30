@@ -262,6 +262,16 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `beckon` | Beckoning Cat | Uncommon | Gains +0.04 Mult every time a "1 in" chance on a merge wins. |
 | `slist` | Shopping List | Uncommon | Each jar has a list of 3 fruit sizes. Make all 3 for 2 coins and +0.15 Mult for the rest of the run. |
 | `lowp` | Low Profile | Uncommon | Gains +0.02 Mult for every merge in a row that does not make an Apple (6) or bigger. Making one starts it over. |
+| `rainy` | Rainy Day Fund | Common | Its sell price goes up by 1 coin every time you clear a jar. |
+| `antique` | Antiques Fair | Uncommon | +0.1 Mult for every coin your charms would sell for, this one included. |
+| `pancake` | First Pancake | Rare | The first merge of each jar scores nothing, but the seed of the size it makes gets +1 level. |
+| `lemonade` | Lemonade | Uncommon | When a boss or a curse destroys or changes a fruit in your jar, your Next fruit becomes a gold Lemon (4). Once per drop. |
+| `gdel` | Golden Delicious | Rare | Every merge that makes an Apple (6) makes it gold. |
+| `techb` | Technically a Berry | Uncommon | Merges of two Lemons (4), two Oranges (5) or two Rockmelons (10) count as Berry merges too. |
+| `under` | Underdog | Uncommon | +0.5 Mult for every size the smallest fruit in the jar is above a Cherry (1). Rocks do not count. |
+| `ladder` | Stepladder | Rare | A merge that makes a fruit one size bigger than your last merge did gets ×1.5 Mult, then ×2, ×2.5, up to ×4. Making any other size starts it over. |
+| `cake` | Upside-Down Cake | Legendary | Merge points are turned over. Making a Strawberry (2) is worth 66 points and making a Watermelon (11) is worth 3. |
+| `chairs` | Musical Chairs | Rare | Every 8 drops, the biggest fruit in the top half of the pile swaps places with the smallest fruit in the bottom half, if it is the bigger one. |
 
 ## Batch 4: Orchard items (77)
 

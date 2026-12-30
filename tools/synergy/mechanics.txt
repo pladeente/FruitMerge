@@ -52,6 +52,8 @@
 + mag.Master_Thief: Every 3rd visit swaps your Next fruit for a gold one, a size bigger.
 + ccave sthenge
 * hunter: +0.5 Mult for each gold fruit in the jar.
+* gdel: Every Apple you make is gold.
+* lemonade: What a boss or a curse takes comes back as a gold Lemon.
 * mag.One_for_Joy: Gold merges get ×2, or ×3 when both fruit are gold.
 * fknox: Coins paid by gold become Mult, and gold never counts as over the line.
 * bleak: Gold fruit keep their faces.
@@ -473,11 +475,13 @@
 . The Pruner only ever cuts Stone fruit, Berries, Citrus or Pome.
 + jar.jester: Family charms turn up more there.
 * carnival marm jam mill mball medley
+* techb: Lemon, Orange and Rockmelon pairs are Berry merges too, and keep their own family.
 - prune: Merges of one family score nothing, then two.
 ## t.combo | Combos | How scoring works | chain
 ~ Merges less than 1 second apart, each one keeping the combo alive.
 . Metronome holds it for 2.5 seconds, Tambourine adds 0.5, the Relay Jar starts at 2, a Stopwatch Lap holds it for 1.5.
 . Merges a tool or a pet makes count towards it, the same as yours.
+* ladder: Up to ×4 for climbing one size at a time, across drops too.
 . The combo clock runs on real time, so slower falls and full jars cost you.
 + cyclone wildfire orchs scell
 + jar.relay: Combos last 2 seconds.
@@ -538,6 +542,8 @@
 - collect: He wants a Pear.
 - glut: He eats size 5 and smaller.
 * lowp: +0.02 Mult for every merge in a row under an Apple (6).
+* cake: Points are turned over. A Strawberry is worth 66, a Watermelon 3.
+- under: Every Cherry in the jar takes its Mult away.
 ## t.big | Big fruit | How scoring works | heavy
 ~ Apples and up: slow to make, high in points, and the ones bosses reach for.
 . An Apple is worth 32 Cherries, so bigger drops save a lot of time.
@@ -548,6 +554,7 @@
 * collect: He wants a Pear, then a Pineapple.
 * reaper: Big merges give drops back.
 * melon: Her Watermelon counts as one of Skyline's sizes.
+- cake: Big merges are worth the fewest points.
 - swarm: Making one Apple takes 32 Cherries there.
 - wilt: He shrinks your biggest fruit every 4 drops, every 3 in phase 2.
 - helix: She takes the biggest fruit near her, and bigger ones feed her more.
@@ -607,6 +614,7 @@
 + moo: He takes fruit away as they fall.
 * still
 * helix: With nothing to hold she loses 5% a drop.
+* under: +0.5 Mult for every size the smallest fruit is above a Cherry.
 - hoard snack
 - twins: An Evil Cherry with almost every merge.
 - whale: A Cloud every 4 drops.
@@ -802,6 +810,8 @@
 - jar.hard: Everything costs double.
 - rp.4: About 3 in 10 charms cannot be sold once bought.
 * window: Each reroll is +0.1 Mult.
+* rainy: Sells for 1 coin more after every jar.
+* antique: +0.1 Mult for every coin your charms would sell for.
 ## t.crate | Crates | Money and the shop | crate_gold
 ~ Pick 1 of 3 things, free. Bosses drop the best ones.
 . The shop sells a Charm Crate (6), a Tool Crate (5) or a Seed Crate (4).
@@ -847,6 +857,7 @@
 + tk.seed: 3 free seeds.
 + ct.lid ct.sticky ct.cbramble ct.cslugs ct.cearw ct.ccrab ct.ccross
 + cat.Sower: Every 3rd meal gives a level.
++ pancake: One level a jar, for the size your first merge makes.
 + cr.wood cr.gold cr.melon
 * green hfest eden svault
 * cat.Harvest_Feast: Meals of a seeded size score double.
@@ -928,6 +939,7 @@
 = pesti: Stops Worms and Queensland Fruit Fly.
 = lady.Aphid_Patrol: She clears slime, wool, shells, stings, grubs, spikes, locusts and crabs off the fruit she rides.
 = flag: No curses at all.
+* lemonade: Every fruit a curse takes or changes makes your Next a gold Lemon.
 ## t.pact | Contracts | The run | sign
 ~ A handicap you can sign for one jar, for pay.
 . From depth 2, every jar without a boss offers one, and each kind on offer is equally likely. Signing is always up to you.

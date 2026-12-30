@@ -1995,3 +1995,72 @@ ofence power: Barbed Wire is a Bridge, so it pulls in matches like a Magnet.
 cboard pogo: A Mousetrap never runs out of springs, so it can snap on every drop.
 cboard cactus: Every fruit it snaps is +0.1 Mult.
 cboard briar: It snaps up to 3 fruit at a time.
+# Batch 6 of the 64 ideas (v1.282)
+rainy gobble: Gobbler eats its whole price at +0.25 Mult a coin, so every jar you wait is worth +0.25.
+rainy antique: Its price goes up by 1 every jar, and each coin is +0.1 Mult.
+haggle rainy: Haggler sells the charm itself for full price, and what it saved comes on top.
+haggle antique: Your charms sell for full price, so the total is about twice as high.
+lchange rainy: 2 more coins when you cash it in.
+antique x gobble: Every charm Gobbler eats is taken off the total.
+stow antique: A Legendary sells for its full price, 15 coins, so it is +1.5 Mult on its own.
+pancake abacus: A seed level every jar is +0.2 Mult every jar.
+pancake green: Seed levels from the first merge as well as from the bosses, +0.2 Mult each.
+pancake poly: Start each jar with a different size and it plants the seeds you lack.
+pancake sprout: The size it levels is worth making again.
+pancake eden: One more level a jar, and Eden's seeds count twice.
+pancake x cook: The first merge scores nothing, so its ×3 is lost.
+pancake x bbrk: If the first merge makes a Pear or bigger, its ×3 is lost.
+lemonade gstd: Gold Lemons pay coins when they merge, and those coins become Mult.
+lemonade alch: 1 in 3 gold Lemons leaves a gold Orange.
+lemonade magpie: Each gold Lemon in the jar is +0.75 Mult.
+lemonade zest: Two of its Lemons are a Citrus merge.
+lemonade csq: Two of its Lemons are a Citrus merge, so every tool gets a charge.
+lemonade rot: Each time he spreads mould, your Next is a gold Lemon.
+lemonade moo: Each fruit he takes is a gold Lemon next.
+lemonade spawn: Every bite of his toxin is a gold Lemon next.
+lemonade kraken: A fruit that locks in at another size is a gold Lemon next.
+lemonade wilt: Every fruit he shrinks is a gold Lemon next.
+lemonade locu: Each bite the locusts take is a gold Lemon next.
+lemonade ants: Each fruit they carry off is a gold Lemon next.
+lemonade x flag: No curses and no phase 2, so far fewer fruit are taken.
+gdel gold: Every Apple pays 1 coin when you make it and 2 more when it merges.
+gdel gstd: A steady gold fruit, and its coins become Mult.
+gdel alch: A gold Apple leaves a gold Pear 1 time in 3.
+gdel magpie: Every Apple in the jar is +0.75 Mult.
+gdel gplate: Your Apples never count as over the line.
+gdel cider: Two gold Apples are a Pome merge at ×3, and gold doubles it again.
+gdel pdirt: The first Apple pair of the jar pays 3 more coins.
+techb picker: Lemon, Orange and Rockmelon pairs score its 15 points too.
+techb bbowl: Lemon, Orange and Rockmelon pairs in a combo score its 20 points too.
+techb jam: Lemon, Orange and Rockmelon pairs get its 25 points and ×1.5.
+techb medley: A Lemon pair counts as two families at once.
+techb fsalad: A Lemon pair brings two families to the combo, so the third comes sooner.
+techb zest: They stay Citrus as well, so both charms pay.
+citrus techb: Twice the Lemons, and each pair is a Berry merge too.
+sieve under: Clears every Cherry, so the smallest fruit left is a size up.
+scrub under: Clears Cherries and Strawberries, so it starts at +1 or more.
+weed under: Cherries never drop.
+soil under: Every drop is a size bigger.
+smoothie under: It blends the small ones away.
+tidy under: With 6 fruit or fewer, the smallest is easy to keep big.
+under x nurs: One wants no Cherries, the other is paid for them.
+under x corch: Every Cherry in the jar takes it back to nothing.
+under x overg: Every 5th drop is a Cherry.
+chain ladder: A combo mostly climbs one size at a time, and both grow with it.
+cresc ladder: A combo mostly climbs one size at a time, and both pay for it.
+ladder x dtake: One wants the next size up, the other the same size again.
+ladder x fry: The high steps are big fruit, Small Fry stops at a Lemon.
+cake fry: Strawberries, Grapes and Lemons are worth 66, 55 and 45 points, and it doubles their Mult.
+cake nurs: Two Cherries are worth 66 points, at ×2.
+cake recess: Two Cherries or two Strawberries are the best merges there are, at ×2.
+corch cake: More Cherries, and two of them are worth 66 points.
+berry cake: Two Strawberries are worth 55 points and two Grapes 45.
+cake lowp: Both want small merges and nothing bigger.
+cake pip: Both want fruit of size 3 or smaller.
+cake cplum: A Chameleon takes whichever is worth more, its own size or the biggest fruit's.
+cake x heavy: Apples and up are the smallest scores there are.
+cake x weed: No Cherries, so no 66 point merges from your drops.
+cake x soil: Bigger drops are worth fewer points.
+chairs under: It brings the smallest fruit up from the bottom, where you can reach it.
+anchor chairs: An anchored fruit never swaps, so you choose what stays.
+petrify x chairs: Fruit turned to stone never swap.

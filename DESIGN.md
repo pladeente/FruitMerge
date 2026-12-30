@@ -1601,20 +1601,21 @@ From the user's notebook and the 16 they passed. All need a source of their vari
 
 Changed from the passed list after the bot (`BALANCE.md` "The first four variant charms"): Smash Hit and High Flyer were +0.15, Double Bubble ×4.
 
-## Batch 6 of the 64 ideas (list sent to the user 30 Dec, nothing built, wait for the go)
+## Batch 6 of the 64 ideas (v1.282, 30 Dec, built)
+The user's go on 30 Dec ("Yes" to all ten as listed). Scenes in `splash8.js`, tests `b6ch` in `tools/bot/unit.js`.
 
-| Charm | Rule as proposed | Scene |
-|---|---|---|
-| Rainy Day Fund `rainy` (Common) | Its sell price goes up 1 coin every time you clear a jar | Rim: a glass jar of coins under an umbrella, fuller each jar |
-| Antiques Fair `antique` (Uncommon) | +0.1 Mult for every coin your charms would sell for, itself included | Rim: a stall table, clock and vase, a price tag with the total |
-| First Pancake `pancake` (Rare) | The first merge of each jar scores nothing. The size it makes gets +1 seed level | Rim: a stove and pan. The pancake flips, misses and hangs over the edge for the jar |
-| Lemonade `lemonade` (Uncommon) | A boss or curse destroys or changes one of your fruit: your Next fruit is a gold Lemon (4), once a drop. Boss jars only in practice. Most work: every boss and curse must report what it did | Rim: a lemonade stand, a glass fills each time |
-| Golden Delicious `gdel` (Rare) | Every Apple (6) you make is gold | Bits: gold flecks and fruit stickers |
-| Technically a Berry `techb` (Uncommon) | Lemons, Oranges, Rockmelons and Watermelons count as Berries too, and keep their own family | Bits: blueberries tumble out of those merges |
-| Underdog `under` (Uncommon) | +0.5 Mult for every size the smallest fruit left in the jar is above a Cherry (1). Rocks do not count | Rim: a winners' podium with the smallest fruit on top, a block higher for each size (was a dog: animals are pets) |
-| Stepladder `ladder` (Rare) | A merge that makes one size bigger than the last merge did: ×1.5, then ×2, ×2.5, up to ×4. Any other size starts it over. It carries over between drops, not between jars | Rim: a stepladder, a small fruit climbs a rung each step, falls when it starts over |
-| Upside-Down Cake `cake` (Legendary) | The points of every merge are turned over: a Strawberry (2) scores 66, a Watermelon (11) scores 3. Worked out on the usual drops: about ×2.9 base points | Rim: a cake on a stand turns over with each merge |
-| Musical Chairs `chairs` (Rare) | Every 8 drops the biggest fruit in the top half and the smallest in the bottom half swap places, only if the top one is bigger. The Mirror's clown already swaps fruit safely | Rim: a record player and two chairs, notes light up to 8 |
+| Charm | Rule | How it works in the code | Scene |
+|---|---|---|---|
+| Rainy Day Fund `rainy` (Common) | Its sell price goes up 1 coin every jar cleared | `ch.v` goes up in `RG.offer`, `RG.sv` adds it after the half price. Gobbler eats the whole of it | Rim: a jar of coins under an umbrella, fuller each jar |
+| Antiques Fair `antique` (Uncommon) | +0.1 Mult for every coin your charms would sell for, itself included | `RG.svA`. Haggler doubles it, Cursed charms count 0 | Rim: a stall, clock, vase and lamp, a tag with the total |
+| First Pancake `pancake` (Rare) | The first merge of a jar scores nothing, its size gets +1 seed level | The seed counts from the next merge on. The merge still feeds combos and counters | Rim: a stove and pan, the pancake flips, misses and hangs over the edge for the jar |
+| Lemonade `lemonade` (Uncommon) | A boss or curse destroys or changes a fruit: Next is a gold Lemon (4), once a drop | `lmH(f)` marks a fruit a boss or curse is taking, `lmGo()` pays. All 44 bosses and 35 curses were run one by one to check each reports it. **A new boss or curse that takes or changes fruit must call `lmH`.** Your own Thorny pops do not count | Rim: a lemonade stand, a glass poured each time |
+| Golden Delicious `gdel` (Rare) | Every Apple (6) you make is gold | On the merge, not on dropped Apples | Bits: gold flecks and fruit stickers |
+| Technically a Berry `techb` (Uncommon) | Lemon, Orange and Rockmelon pairs are Berry merges too, and keep their own family | `c.be` in `RG.score`: the four Berry charms read it, not `fa`. Watermelons are not in the text: two never merge | Bits: blueberries tumble out |
+| Underdog `under` (Uncommon) | +0.5 Mult for every size the smallest fruit is above a Cherry | `smlF()`, no rocks or boss pieces | Rim: a podium with that fruit on top, a block higher for each size |
+| Stepladder `ladder` (Rare) | One size bigger than the last merge: ×1.5, ×2, ×2.5, up to ×4. Any other size starts it over | `ldL` the last size, `stpC` the steps. Over drops, not over jars | Rim: the last fruit you made climbs a stepladder, and falls when it starts over |
+| Upside-Down Cake `cake` (Legendary) | Merge points turned over: a Strawberry 66, a Watermelon 3 | `RG.bp(R,l)`, read by merges, blasts, the score table and the fruit card. A Chameleon never pays less than its own size | Rim: a cake turns over on its stand with each merge |
+| Musical Chairs `chairs` (Rare) | Every 8 drops the biggest fruit in the top half of the pile and the smallest in the bottom half swap, if the top one is bigger | `chTk`: the pile, not the jar, so it works on a low pile. Waits .7 s, picks again if one of them merged, never moves rocks or anchored fruit | Rim: a record player with 8 lamps and two chairs whose fruit trade places |
 
 Left for batch 7: Breathing Room, Cuttings, Egg Timer, Still Life.
 
