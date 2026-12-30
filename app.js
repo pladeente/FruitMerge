@@ -205,6 +205,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.284',d:'30 Dec 2026',t:'Every run counts',i:['Every finished run now goes on the leaderboard by itself, the daily run too. There is no Submit button any more.','With no connection, your score is kept and sent when you are back online.','A daily run finished in the last 3 days that never reached the board is added when you open the game, if this device still has its run log.']},
  {v:'1.283',d:'30 Dec 2026',t:'Room to grow',i:['Four new charms: Breathing Room, Cuttings, Egg Timer and Still Life.']},
  {v:'1.282',d:'30 Dec 2026',t:'When life gives you',i:['Ten new charms: Rainy Day Fund, Antiques Fair, First Pancake, Lemonade, Golden Delicious, Technically a Berry, Underdog, Stepladder, Upside-Down Cake and Musical Chairs.']},
  {v:'1.281',d:'30 Dec 2026',t:'Pass it on',i:['Odd Couple also works when a fruit variant merges with a plain fruit.','A fruit popped by a Devilled Egg now counts as a merge.']},
