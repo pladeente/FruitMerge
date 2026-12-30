@@ -1567,7 +1567,9 @@ The user (30 Dec): creative, and the hardest ones open a new look from the Duet 
 | Spawn | Hunger Strike | Beat him without his bar passing 40% | Rationed | Legendary | picture Famine (`h_fam`) |
 | Reaper | On Borrowed Time | Beat him with more drops left than you started the jar with | Never Say Die | Legendary | picture Death (`h_death`) |
 
-**The looks.** The four Horsemen pictures are finished (`art/profile/horsemen` on `claude/overripe-art-pack`); this swaps the user's first award for them (beat that boss 5 times, 24 Dec). The fruit fly (the first mascot, `art/mascot/fruit-fly.js`, 69 frames) and the fox, dragon and lion (boss ideas passed over for Anansi, `art/bosses/collector-beasts`) are on `claude/awesome-heisenberg-64yxr6` and need Duet: a map player with walking steps, and three 32x32 moving pictures. Every other Duet look is in the game or kept: the jar pictures for a Ripeness 8 win with each jar, the Hardcore set for the Hardcore Jar.
+**The user, 30 Dec: ignore all the art named in "Opens", much of it was drafts. They put the right art on a new branch: match the eight Legendary awards to that, never to the pieces below.**
+
+**The looks looked at (not to be used).** The four Horsemen pictures are finished (`art/profile/horsemen` on `claude/overripe-art-pack`); this swaps the user's first award for them (beat that boss 5 times, 24 Dec). The fruit fly (the first mascot, `art/mascot/fruit-fly.js`, 69 frames) and the fox, dragon and lion (boss ideas passed over for Anansi, `art/bosses/collector-beasts`) are on `claude/awesome-heisenberg-64yxr6` and need Duet: a map player with walking steps, and three 32x32 moving pictures. Every other Duet look is in the game or kept: the jar pictures for a Ripeness 8 win with each jar, the Hardcore set for the Hardcore Jar.
 
 ## Fellas, the profile pets (the user's idea, go for the list 29 Dec, nothing built)
 
