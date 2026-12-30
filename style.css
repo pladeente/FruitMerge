@@ -691,6 +691,14 @@ canvas.pxm{display:block;width:100%;height:20px;image-rendering:pixelated}
 @keyframes txdrip{0%{height:0;opacity:1}60%{height:6px;opacity:1}80%{height:6px;opacity:0}100%{height:0;opacity:0}}
 
 /* Rock Star (Rock and Roll Hall of Fame): a pink neon sign with a blue edge that buzzes and blinks off for a moment */
+.ttl.tx-hbb{background:linear-gradient(100deg,transparent 0 46%,#ffd0c0 46% 49%,#ff8a70 49% 52%,transparent 52% 100%),linear-gradient(180deg,#ffffff 0 30%,#f4ecd8 30% 62%,#b8a47c 62% 100%);background-size:300% 100%,100% 100%;filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #a3202c);animation:txhbb 1.6s steps(1) infinite,txmid 3.2s steps(20) infinite}
+.ttl.tx-hbb::before{left:15%;top:20%;background:#ff5a3a;box-shadow:18px 4px #c0302a,34px -2px #ff5a3a,52px 3px #6a1a22;animation:txrise 1.4s steps(7) infinite}
+.ttl.tx-hbb::after{left:30%;top:30%;background:#c0302a;box-shadow:20px 2px #ff5a3a,40px -1px #c0302a;animation:txrise 1.4s steps(7) infinite .7s}
+@keyframes txhbb{0%,100%{filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #a3202c);transform:translate(0,0)}
+ 25%{filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #e63946) drop-shadow(0 2px 0 #a3202c)}
+ 50%{filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #ff5a64) drop-shadow(0 2px 0 #e63946)}
+ 75%{filter:drop-shadow(1px 0 0 #2a1a3a) drop-shadow(-1px 0 0 #2a1a3a) drop-shadow(0 -1px 0 #2a1a3a) drop-shadow(0 1px 0 #e63946) drop-shadow(0 2px 0 #a3202c)}
+ 88%{transform:translate(0,1px)}92%{transform:translate(0,0)}}
 .ttl.tx-rks{background-color:#fff0f5;filter:drop-shadow(1px 0 0 #ff4d8d) drop-shadow(-1px 0 0 #ff4d8d) drop-shadow(0 1px 0 #ff4d8d) drop-shadow(0 -1px 0 #ff4d8d) drop-shadow(2px 0 0 #4cc9f0);animation:txrks 2.6s steps(1) infinite}
 @keyframes txrks{0%,64%,70%,74%,100%{background-color:#fff0f5;opacity:1}66%{background-color:#a3305a;opacity:.6}72%{background-color:#a3305a;opacity:.4}}
 

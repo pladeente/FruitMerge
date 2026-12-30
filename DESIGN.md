@@ -1542,26 +1542,26 @@ Idea to keep (the user, 28 Dec): the Mealybugs' sticky wool is too good a mechan
 Until v1.181 a Chameleon shifted between one size smaller, its size and one bigger every 0.2 s while it fell and kept the size it first touched with. As a player item it only made the game harder, so it now belongs to a boss: for example a chameleon boss whose rule makes some of your drops (every 4th, every 3rd in phase 2) shift like that, or your held fruit shift until you drop it. The code is kept in `vTick` (`engine.js`): give the fruit `shf=1`, `cb` (its base size) and `ct` (the time it starts), and clear `shf` when it lands. Not built: options first, like every boss.
 
 
-## Awards for the 14 new bosses (third list, 30 Dec, waiting on the user's go, nothing built)
+## Awards for the 14 new bosses (built, v1.285, 30 Dec)
 
-The user (30 Dec): creative, and the hardest ones open a new look from the Duet branch. This replaces the draft of 23 Dec (in git, 24 rows). Counting: only the boss jar at the end of a depth (no mini bosses, no Orchard Queen pair, except her own award), never with White Flag, from the update on (own counters). Every number is a guess until the bot and play measure it. Names and titles checked free in `rogue.js`.
+The user (30 Dec): creative, and the hardest ones open a new look from the Duet branch. This replaces the draft of 23 Dec (in git, 24 rows). Counting: only the boss jar at the end of a depth (no mini bosses, no Orchard Queen pair, except her own award), never with White Flag, from the update on (own counters). Measured with the bot on saved boss jars (depths 3, 5 and 7, the finals at depth 8 on Ripeness 4): how often a win earns it when nobody aims for it is in the last table. Names and titles checked free in `rogue.js`.
 
 | Boss | Award | What you do | Title | Tier | Opens |
 |---|---|---|---|---|---|
-| Mooleywonk | Nice Bit of Bait | Let him take 3 gold fruit in one jar, and beat him (`o.gold` is always taken, never the last 3 drops) | River Rat | Rare | |
-| Lodestone | Opposites Attract | Make 3 merges during one Flip | Magnetic Personality | Rare | |
-| Helix | Set in Stone | Stun her twice in one jar by turning a held fruit to stone, and beat her | Weed Killer | Rare | |
-| Kraken | A Bigger Boat | Merge 3 fruit that landed a size bigger than you dropped them, in one jar, and beat it | Sea Legs | Epic | |
-| Sky Whale | Perfect Storm | Burst 4 Clouds with one merge, and beat it | Rainmaker | Epic | |
-| Portrait | Primary School | Merge two reds, two blues and two yellows in one jar, and beat her | Colour Theorist | Epic | |
-| Masks | Laugh Till You Cry | Beat them with each jar scoring at least 45% of your points | Two-Faced | Epic | |
-| Negative | Monkey See, Monkey Do | Make it copy 3 of your rocks, and beat it | Bad Influence | Epic | |
-| Maestro | Note Perfect | Beat him with every tap on the beat (12 or more) | Virtuoso | Epic | |
-| Slime Mould | Slime Doesn't Pay | Beat it with no merge inside the slime (10 merges or more) | Slime Proof | Epic | |
-| Weaver | The Fly That Got Away | Beat her without a single fruit getting Wrapped (2 strands or more). Thorny, Boom, Ghosts, Balloons and rocks get past her silk | Unswattable | Epic | |
-| Anansi | Nine Tales | Make all nine sizes from Strawberry (2) to Rockmelon (10) in his jar, and beat him | Folklorist | Epic | |
-| Bleak Night | All That Glitters | Beat it with 5 fruit or more in the jar, every one of them gold | Goldilocks | Epic | |
-| Grandmaster | None Shall Pass | Beat him after 8 of his Black fruit or more, without him scoring a point | Checkmate | Epic | |
+| Mooleywonk | Nice Bit of Bait | Let him take 3 gold fruit in one jar, and beat him (`o.gold` is always taken, never the last 3 drops) | River Rat | Rare | picture `ba_moo` |
+| Lodestone | Opposites Attract | Make 4 merges during one Flip, and beat him (was 3: the bot did that in 6 of 16 wins without trying) | Magnetic Personality | Rare | picture `ba_lodes` |
+| Helix | Set in Stone | Stun her twice in one jar by turning a held fruit to stone, and beat her | Weed Killer | Rare | picture `ba_helix` |
+| Kraken | A Bigger Boat | Merge 3 fruit that landed a size bigger than you dropped them, in one jar, and beat it | Sea Legs | Epic | picture `ba_kraken` |
+| Sky Whale | Perfect Storm | Burst 4 Clouds with one merge, and beat it | Rainmaker | Epic | picture `ba_whale` |
+| Portrait | Primary School | Merge a red, a blue and a yellow fruit in one jar without making mud, and beat her (was two of each: she does not paint enough fruit in a jar for that) | Colour Theorist | Epic | picture `ba_paint` |
+| Masks | Laugh Till You Cry | Beat them with each jar scoring at least 45% of your points | Two-Faced | Epic | picture `ba_masks` |
+| Negative | Monkey See, Monkey Do | Make it copy 3 of your rocks, and beat it | Bad Influence | Epic | picture `ba_neg` |
+| Maestro | Note Perfect | Beat him with every tap on the beat (12 or more) | Virtuoso | Epic | picture `ba_beat` |
+| Slime Mould | Slime Doesn't Pay | Beat it with no merge inside the slime (10 merges or more) | Slime Proof | Epic | picture `ba_slime` |
+| Weaver | The Fly That Got Away | Beat her without a single fruit getting Wrapped (3 strands or more, was 2: in phase 2 she throws two at once, so a quick win earned it). Thorny, Boom, Ghosts, Balloons and rocks get past her silk | Unswattable | Legendary | picture `ba_web` |
+| Anansi | Nine Tales | Make all nine sizes from Strawberry (2) to Rockmelon (10) in his jar, and beat him | Folklorist | Legendary | picture `ba_collect` |
+| Bleak Night | All That Glitters | Beat it with 5 fruit or more in the jar, every one of them gold | Goldilocks | Legendary | picture `ba_bleak` |
+| Grandmaster | None Shall Pass | Beat him after 10 of his Black fruit or more (was 8: 2 of 17 wins by luck), without him scoring a point | Checkmate | Legendary | picture `ba_rival` |
 | Melon Queen | Heir Apparent | On Ripeness 4 or higher: make a Watermelon of your own in her jar, and beat her | Pretender | Legendary | picture Conquest (`h_conq`) |
 | Orchard Queen | Over by Christmas | On Ripeness 4 or higher: beat her before her bosses reach phase 2 (one merge takes you from under half to the target; not possible on Ripeness 8) | Armistice | Legendary | picture War (`h_war`) |
 | Spawn | Hunger Strike | On Ripeness 4 or higher: beat him without his bar passing 40% | Rationed | Legendary | picture Famine (`h_fam`) |
@@ -1569,7 +1569,7 @@ The user (30 Dec): creative, and the hardest ones open a new look from the Duet 
 
 **The user, 30 Dec: the four Horsemen awards only count on Ripeness 4 or higher** (1 is too easy). So Over by Christmas is for Ripeness 4 to 7: on 8 her bosses start in phase 2.
 
-**The user is making a profile picture for each of the 14 (30 Dec: pictures only, no other kind of look).** Same format as the Horsemen: 32x32 cells, moving (`AVD`). When the art is in, The Weaver, Anansi, Bleak Night and The Grandmaster go back to Legendary.
+**The 14 pictures** are the user's, from `claude/boss-award-pictures-txy0e3` (`art/profile/boss-awards/NOTES.md`; never merge it whole). The descriptions end in "No White Flag.", so that rule is never hidden.
 
 **The looks (the user, 30 Dec): only the art on `claude/unlockables-left-art-leaj6a`** (`art/unlockables-left/NOTES.md`: files, wiring order, what main already has; copy from it, never merge it). The fly, fox, dragon and lion are drafts: never use them. The Horsemen's first award (beat that boss 5 times) is replaced by the four above if the user agrees. War beside the Orchard Queen's face of today: still reads as her (brown face, leaves, crown).
 
@@ -1596,6 +1596,8 @@ The user (30 Dec): creative, and the hardest ones open a new look from the Duet 
 | Random | Against All Odds | Roll the Dice | `r8_rand` |
 | Blender | Smoothie Operator | Smoothie Master | `r8_blend` |
 | Hardcore | Nothing to Lose | Bare Bones (moving title `tx-hbb`), with the picture and the frame | `hard8`, `bones` |
+
+**How often a win earned it with nobody aiming (30 Dec, `nbA` read at the end of each won jar):** Weaver 0 of 16, Grandmaster 1 of 17 (at 10), Lodestone 3 of 16 (at 4), Portrait 1 of 8, Masks 0 of 8 (best 37% against 45%), Maestro 1 of 8 (a bot on the beat 9 times in 10), Slime Mould 1 of 8, Kraken 0 of 8 (at most 1 of 3), Sky Whale 0 of 8 (at most 1 of 4), Anansi 0 of 2 (6 sizes at most), Bleak Night 0 of 6, Orchard Queen 1 of 6, Spawn 1 of 1, Reaper 0 of 4 (13 of 14 drops left once), Melon Queen 0 of 1. **With a build for it:** Mooleywonk 9 of 15 (Prospector, Horseshoe, Gold Leaf), Helix 6 of 15 (Petrify used on what she holds), Negative 3 of 10 (Rock Garden, Heart of Stone). Not shown to be possible by the bot, only by the rules: Weaver, Anansi, Bleak Night, Kraken, Sky Whale, Melon Queen, Reaper. The two furthest off need a big pile carried in: a Rockmelon (Anansi) is 512 Cherries of fruit and a Watermelon (Melon Queen) 1,024, against about 160 dropped in a jar and a carried pile of 124 at depth 5 and 166 at depth 8 in the middle bot run (most seen 637 and 692). So both ask for growth items and a pile saved up. If nobody gets them, Anansi's could stop at size 9.
 
 ## Fellas, the profile pets (the user's idea, go for the list 29 Dec, nothing built)
 
