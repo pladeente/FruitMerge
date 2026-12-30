@@ -99,6 +99,7 @@ Scripts, in load order (one global scope): `load-film.js` (the loading screen, p
 ## Run and test
 
 - Serve with a tiny Node static server (`fs.readFile`, `Connection: close`, `Cache-Control: no-store`) as a background task: `python3 -m http.server` stalls under Chromium here. Load with `waitUntil:'domcontentloaded'`, retry up to 4 times, contexts with `serviceWorkers:'block'`.
+- **A test never reaches the internet** (30 Dec: bots left 2,398 "Player" scores on the real leaderboard). A local copy can not write online (`LBT0` in `core.js`), but older versions can: launch every browser with `chromium.launch({args:['--proxy-server=127.0.0.1:9']})`, as `tools/bot` does.
 - The release check (`tools/check`) plays the whole game: use its parts while working (`play.js boss=fog only=jars`, `cost.js boss=fog`). For anything else drive the page with Playwright, fail on any `pageerror`. Step the engine by hand: `G.g.up(x)` drops, `G.g.update(.016)` one frame, `G.g.peek()` hidden state, `G.g.snap()`/`load()` the pile. A drop is ignored while `cool>0` (0.4 s at jar start, 0.55 s after a drop). Top-level `const`s (`G`, `RUN`, `RG`, `PF`) are reachable from `page.evaluate`.
 - Boss jar test: `const R=RG.new('classic',1);R.dev=1;rgStart(R);RUN.depth=5;RUN.jar=2;RUN.bs[4]=boss;RUN.bs[5]=boss;RUN.sc={};rgGo();`
 - `?dev` opens the dev panel (any depth, jar, boss, items, crates, coins; marks the run `R.dev`). `?perf` shows fps and the costliest scenes. Slow only on a phone: test the graphics path (`ARCH.md` "The phone's graphics path").

@@ -1,5 +1,5 @@
 // Direct tests (26 Dec) of what jars can not show: shop prices, coins, levels, growth, drop rates, and items inside a Fusion II. Usage: node unit.js port. Prints FAIL lines, then a count
-const {chromium}=require('playwright');const fs=require('fs'),path=require('path');(async()=>{const b=await chromium.launch();const p=await(await b.newContext({serviceWorkers:'block'})).newPage();await p.goto('http://localhost:'+process.argv[2]+'/',{waitUntil:'domcontentloaded'});await p.waitForTimeout(1500);
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');(async()=>{const b=await chromium.launch({args:['--proxy-server=127.0.0.1:9']});const p=await(await b.newContext({serviceWorkers:'block'})).newPage();await p.goto('http://localhost:'+process.argv[2]+'/',{waitUntil:'domcontentloaded'});await p.waitForTimeout(1500);
 const r=await p.evaluate(()=>{for(const k in LOCK)PF.d.unlocked[k]=1;PF.save=()=>{};const O=[],T=(id,w,got,want)=>{O.push({id,w,got,want,ok:typeof want==='function'?!!want(got):JSON.stringify(got)===JSON.stringify(want)});};
 const N=(ids=[],o={})=>{const R=RG.new('classic',1,'unit');R.dev=1;R.ch=[];R.or=[];R.coins=30;Object.assign(R,o);for(const id of ids)CH[id].o?R.or.push({id}):R.ch.push({id});return R;};
 const t=(id,w,f)=>{try{f();}catch(e){O.push({id,w,ok:false,got:String(e).slice(0,140)});}};

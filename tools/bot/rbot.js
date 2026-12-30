@@ -97,7 +97,7 @@ let bx=null,by=-1;
   return {seed:S.seed,depth:R.won?8:(R.depth-1)+R.jar/3,win:R.won?1:0,why:R.won?'':window.WHYB,lg:LG,or:R.or.map(c=>c.id),coins:R.coins,ch:R.ch.map(c=>c.id),qs:R.ch.filter(c=>c.q>1).map(c=>c.id+'x'+c.q).join(' '),sk:((R.ch.find(c=>PLK[c.id])||{}).sk||[]).join('')};
  };
 }
-(async()=>{const b=await chromium.launch();
+(async()=>{const b=await chromium.launch({args:['--proxy-server=127.0.0.1:9']});
  const worker=async w=>{const c=await b.newContext({viewport:{width:412,height:915},serviceWorkers:'block'});let p=null;
   const fresh=async()=>{if(p)await p.close();p=await c.newPage();p.on('pageerror',e=>{(res._err=res._err||[]).push(e.message.slice(0,200));});for(let i=0;i<4;i++){try{await p.goto('http://localhost:'+(process.env.PORT||8123)+'/',{waitUntil:'domcontentloaded'});break}catch(e){}}await p.waitForTimeout(2000);await p.evaluate(inPage);await p.evaluate(k=>{window.KN=k;},KN);if(process.env.PRE)await p.evaluate(process.env.PRE);};
   let n=0;while(jobs.length){const s=jobs.shift();if(n++%10===0)await fresh();let r;try{r=await p.evaluate(S=>botRun(S),s);}catch(e){r={err:String(e).slice(0,200)};await fresh();}

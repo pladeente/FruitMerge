@@ -32,7 +32,9 @@ lastName=nameClean(lastName);if(nameBad(lastName))lastName=''; /* a name saved b
 /* ---------- world leaderboard (Firebase Realtime Database over REST) ---------- */
 const LB_URL='https://fruitmerge-cd4d4-default-rtdb.firebaseio.com'; /* e.g. 'https://fruit-merge-1234-default-rtdb.firebaseio.com'. Empty = local scores only */
 const LB=LB_URL.replace(/\/+$/,''),LBC={};
-function lbReq(path,opt={}){const ab=new AbortController(),to=setTimeout(()=>ab.abort(),opt.to||7000);return fetch(LB+path,{...opt,signal:ab.signal}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).finally(()=>clearTimeout(to));}
+/* v1.287: a copy served on this computer (the run bot, the release check, a test) can read the online boards but never write to them: on 30 Dec the bots sent 2,398 scores as "Player" to the real one */
+const LBT0=/^(localhost|127\.|0\.0\.0\.0|\[?::1)/.test(location.hostname);
+function lbReq(path,opt={}){if(LBT0&&opt.method&&opt.method!=='GET')return Promise.reject(new Error('test copy'));const ab=new AbortController(),to=setTimeout(()=>ab.abort(),opt.to||7000);return fetch(LB+path,{...opt,signal:ab.signal}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).finally(()=>clearTimeout(to));}
 /* the entries of a board: the best of each name (of each Ripeness on the Rogue board), best first */
 function lbPar(o,m){const by={};const lk={};for(const r of Object.values(o||{})){if(!r||typeof r.s!=='number'||typeof r.n!=='string')continue;const k=r.n.toLowerCase()+(m==='rogue'?'|'+(+r.k||1):''),n=r.n.toLowerCase();if(!by[k]||r.s>by[k].s)by[k]={n:r.n,s:r.s,t:r.t||0,k:r.k,ti:typeof r.ti==='string'?r.ti.slice(0,24):''};if(typeof r.av==='string'&&(!lk[n]||(r.t||0)>lk[n].t))lk[n]={t:r.t||0,av:r.av,fm:typeof r.fm==='string'?r.fm:''};}
   for(const r of Object.values(by)){const l=lk[r.n.toLowerCase()];if(l){r.av=l.av;r.fm=l.fm;}} /* v1.175.4: each name shows the picture and frame of its newest entry */

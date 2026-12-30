@@ -2,6 +2,8 @@
 
 Kept in the repo (the user, 15 Dec) so every session measures with the same bot and old numbers stay comparable. The game never loads these files. How the bot plays: `DESIGN.md` "Whole-run bot". Findings: `BALANCE.md` at the repo root; re-measure only items or mechanics that changed since.
 
+**The bot's browsers have no internet** (`--proxy-server=127.0.0.1:9`, only localhost works): since v1.284 a finished run sends its own score, and on 30 Dec the bots put 2,398 "Player" scores on the real leaderboard. Keep it in every new script.
+
 Run from this folder (Playwright and Chromium are pre-installed in the cloud container; `NODE_PATH=$(npm root -g)`):
 
 1. `node srv.js &` serves the repo on port 8123 (run it as a background task).

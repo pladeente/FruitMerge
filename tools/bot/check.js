@@ -2,7 +2,7 @@
 // WITH=id,id... holds these too, in both runs (an item that needs a partner).
 // KITS=gold,rocks,... picks the jars (env, default plain,rich,boss). Kits: gold, rocks, pets, boom, high (over the line), big (sizes 8 and 9, seeds at 3), odd (sticky, mouldy, pollinated, wild), throw (Slingshot), fast; plain = nothing else; rich = variants, gold, rocks, seeds, coins, tools in play; boss = a boss jar that gets cleared, then the shop
 const {chromium}=require('playwright');const fs=require('fs');const [,,PORT,N,OUT,ONLY]=process.argv;
-(async()=>{const b=await chromium.launch(),err={},res={};
+(async()=>{const b=await chromium.launch({args:['--proxy-server=127.0.0.1:9']}),err={},res={};
 const mk=async()=>{const c=await b.newContext({viewport:{width:412,height:915},serviceWorkers:'block'}),p=await c.newPage();p.er=[];p.on('pageerror',e=>p.er.push(e.message));for(let i=0;i<4;i++)try{await p.goto('http://localhost:'+PORT+'/',{waitUntil:'domcontentloaded'});break}catch(e){}await p.waitForTimeout(1500);
  await p.evaluate(ARG_W=>{cancelAnimationFrame(G.raf);window.requestAnimationFrame=()=>0;window.snd=()=>{};for(const k in LOCK)PF.d.unlocked[k]=1;PF.save=()=>{};window.cloudPush=()=>{};window.TX={};window.KW=ARG_W;const ft=floatTxt;window.floatTxt=function(q){TX[q]=(TX[q]||0)+1;return ft.apply(this,arguments);};
  const st=(l,o={})=>[l,o.sp||0,o.rot||0,o.gd||0,o.pl||0];const row=(a,y0=.06,dy=.12,n=5)=>a.map((q,i)=>[.1+.8*((i%n)+.5*(Math.floor(i/n)%2)*.5)/(n-.6),y0+dy*Math.floor(i/n),...q]);
