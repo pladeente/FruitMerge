@@ -1260,7 +1260,9 @@ Before: 3 pairs in 24 jars, ×0.98 to ×1.00.
 | Musical Chairs alone / with Underdog | ×1.00 / ×1.05 |
 | Rainy Day Fund, Lemonade | not in this test: one pays when sold, the other needs a boss |
 
-@@RUNS@@
+Whole runs, 24 shared seeds, average bot, held from the start, no pets (`rbot.js`): Upside-Down Cake reached depth 6.07 with 3 wins, Stowaway 6.86 with 12, Cornucopia 6.25 with 6, nothing 5.38 with 2. So the big number in one bare jar does not carry a run: points from charms and seeds are not turned over, and the bot does not build around it. No change made.
+
+To judge in play: Upside-Down Cake with a small fruit build, Technically a Berry with Berry Picker and Jam, and how often Lemonade pays.
 ## Batch 5 of the 64 ideas (v1.278, 30 Dec)
 `tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, a bot that does not aim for variants. "Grew" is what a jar adds for the rest of the run. No whole runs yet.
 
