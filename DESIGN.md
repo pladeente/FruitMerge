@@ -1542,7 +1542,7 @@ Idea to keep (the user, 28 Dec): the Mealybugs' sticky wool is too good a mechan
 Until v1.181 a Chameleon shifted between one size smaller, its size and one bigger every 0.2 s while it fell and kept the size it first touched with. As a player item it only made the game harder, so it now belongs to a boss: for example a chameleon boss whose rule makes some of your drops (every 4th, every 3rd in phase 2) shift like that, or your held fruit shift until you drop it. The code is kept in `vTick` (`engine.js`): give the fruit `shf=1`, `cb` (its base size) and `ct` (the time it starts), and clear `shf` when it lands. Not built: options first, like every boss.
 
 
-## Awards for the 14 new bosses (second list, 30 Dec, waiting on the user's go, nothing built)
+## Awards for the 14 new bosses (third list, 30 Dec, waiting on the user's go, nothing built)
 
 The user (30 Dec): creative, and the hardest ones open a new look from the Duet branch. This replaces the draft of 23 Dec (in git, 24 rows). Counting: only the boss jar at the end of a depth (no mini bosses, no Orchard Queen pair, except her own award), never with White Flag, from the update on (own counters). Every number is a guess until the bot and play measure it. Names and titles checked free in `rogue.js`.
 
@@ -1558,18 +1558,40 @@ The user (30 Dec): creative, and the hardest ones open a new look from the Duet 
 | Negative | Monkey See, Monkey Do | Make it copy 3 of your rocks, and beat it | Bad Influence | Epic | |
 | Maestro | Note Perfect | Beat him with every tap on the beat (12 or more) | Virtuoso | Epic | |
 | Slime Mould | Slime Doesn't Pay | Beat it with no merge inside the slime (10 merges or more) | Slime Proof | Epic | |
-| Weaver | The Fly That Got Away | Beat her without a single fruit getting Wrapped (2 strands or more). Thorny, Boom, Ghosts, Balloons and rocks get past her silk | Unswattable | Legendary | map player: the fruit fly |
-| Anansi | Nine Tales | Make all nine sizes from Strawberry (2) to Rockmelon (10) in his jar, and beat him | Folklorist | Legendary | picture: the nine-tailed fox |
-| Bleak Night | Dragon's Hoard | Beat it with 5 fruit or more in the jar, every one of them gold | Smaug | Legendary | picture: the hoard dragon |
-| Grandmaster | None Shall Pass | Beat him after 8 of his Black fruit or more, without him scoring a point | Gatekeeper | Legendary | picture: the guardian lion (pixiu) |
+| Weaver | The Fly That Got Away | Beat her without a single fruit getting Wrapped (2 strands or more). Thorny, Boom, Ghosts, Balloons and rocks get past her silk | Unswattable | Epic | |
+| Anansi | Nine Tales | Make all nine sizes from Strawberry (2) to Rockmelon (10) in his jar, and beat him | Folklorist | Epic | |
+| Bleak Night | All That Glitters | Beat it with 5 fruit or more in the jar, every one of them gold | Goldilocks | Epic | |
+| Grandmaster | None Shall Pass | Beat him after 8 of his Black fruit or more, without him scoring a point | Checkmate | Epic | |
 | Melon Queen | Heir Apparent | Make a Watermelon of your own in her jar, and beat her | Pretender | Legendary | picture Conquest (`h_conq`) |
 | Orchard Queen | Over by Christmas | Beat her before her bosses reach phase 2 (one merge takes you from under half to the target; not possible on Ripeness 8) | Armistice | Legendary | picture War (`h_war`) |
 | Spawn | Hunger Strike | Beat him without his bar passing 40% | Rationed | Legendary | picture Famine (`h_fam`) |
 | Reaper | On Borrowed Time | Beat him with more drops left than you started the jar with | Never Say Die | Legendary | picture Death (`h_death`) |
 
-**The user, 30 Dec: ignore all the art named in "Opens", much of it was drafts. They put the right art on a new branch: match the eight Legendary awards to that, never to the pieces below.**
+**The looks (the user, 30 Dec): only the art on `claude/unlockables-left-art-leaj6a`** (`art/unlockables-left/NOTES.md`: files, wiring order, what main already has; copy from it, never merge it). The fly, fox, dragon and lion are drafts: never use them. The Horsemen's first award (beat that boss 5 times) is replaced by the four above if the user agrees. War beside the Orchard Queen's face of today: still reads as her (brown face, leaves, crown).
 
-**The looks looked at (not to be used).** The four Horsemen pictures are finished (`art/profile/horsemen` on `claude/overripe-art-pack`); this swaps the user's first award for them (beat that boss 5 times, 24 Dec). The fruit fly (the first mascot, `art/mascot/fruit-fly.js`, 69 frames) and the fox, dragon and lion (boss ideas passed over for Anansi, `art/bosses/collector-beasts`) are on `claude/awesome-heisenberg-64yxr6` and need Duet: a map player with walking steps, and three 32x32 moving pictures. Every other Duet look is in the game or kept: the jar pictures for a Ripeness 8 win with each jar, the Hardcore set for the Hardcore Jar.
+**The jar pictures and the Hardcore set, 19 awards, all Legendary: win a run on Ripeness 8 with that jar.** Own counter from the update on (never `stakes`). The title is the picture's name; four are renamed because the name was taken.
+
+| Jar | Award | Title and picture | id |
+|---|---|---|---|
+| Classic | Cherry on Top | Cherry Royalty | `r8_classic` |
+| Tool Kit | Some Assembly Required | Master Mechanic | `r8_kit` |
+| Crate | Special Delivery | Crate Diver | `r8_bare` |
+| Seesaw | Tipping Point | Balancing Act | `r8_see` |
+| Clockwork | Against the Clock | Right on Time | `r8_clock` |
+| Giant | Go Big or Go Home | Big Fruit Energy | `r8_giant` |
+| Moon | One Small Step | Nightcap (was Moonwalker) | `r8_moon` |
+| Hourglass | Tight Squeeze | Sands of Time | `r8_hour` |
+| Greenhouse | The Grass Is Greener | Hothouse Flower (was Green Thumb) | `r8_green` |
+| Kennel | Sit. Stay. Win. | Sausage Dog (was Top Dog) | `r8_kennel` |
+| Quarry | Between a Rock | Rock Breaker | `r8_quarry` |
+| Jester | No Joke | Bells On (was Court Jester) | `r8_jester` |
+| Relay | Last Leg | Combo Keeper | `r8_relay` |
+| Market | Everything Must Go | Market Mogul | `r8_market` |
+| Graft | Hard Graft | Grafted | `r8_graft` |
+| Terrarium | Life in a Bubble | Bottled Garden | `r8_terra` |
+| Random | Against All Odds | Roll the Dice | `r8_rand` |
+| Blender | Smoothie Operator | Smoothie Master | `r8_blend` |
+| Hardcore | Nothing to Lose | Bare Bones (moving title `tx-hbb`), with the picture and the frame | `hard8`, `bones` |
 
 ## Fellas, the profile pets (the user's idea, go for the list 29 Dec, nothing built)
 
