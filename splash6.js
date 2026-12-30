@@ -119,7 +119,7 @@ Object.assign(FXS,{
  /* pressed leaves and flowers in the colours of the variants flutter down */
  herb:{ev(s,n,o,A){if(n!=='herb'||!(s.p>0))return;const L=o.c&&o.c.length?o.c:['#38862a'];spBits(A,o.x,o.y,11,{v:190,sp:4.4,G:150,T:1.9},(c,x,y,P,t,k)=>{const f=RMO?0:(Math.floor(t*5)+k)&1;NBK.draw(c,SP6.press(k%3,f,L[k%L.length]),x+(RMO?0:Math.round(Math.sin(t*5+k)*3))*P,y,P);});}},
  /* two hats, one from each fruit, pop up, turn over and drop */
- couple:{ev(s,n,o,A,g){if(n!=='couple'||!(s.p>0))return;const cs=[SPC[o.a]||'#8e44ec',SPC[o.b]||'#e09600'];for(const k of[0,1]){const d=k?1:-1;A.add({k:'fn',x:o.x,y:o.y,T:1.5,fa:.85,d:(c,p,g)=>{const P=g.P,K=g.K,t=SPX.stp(p.t,16)/16,X=o.x+d*(o.r*.35+85*K*t),Y=o.y-o.r*.6-250*K*t+330*K*t*t,a=RMO?0:Math.round(d*t*6);NBK.draw(c,SP6.hat(k,((a%13)+13)%13,cs[k]),fq(Math.max(g.L+10*P,Math.min(g.R-10*P,X)),P),fq(Math.min(g.bot-7*P,Y),P),P);}});}
+ couple:{ev(s,n,o,A,g){if(n!=='couple'||!(s.p>0))return;const cs=[SPC[o.a]||'#8e44ec',SPC[o.b||o.a]||'#e09600'];for(const k of o.b?[0,1]:[A.fr&1]){const d=k?1:-1;A.add({k:'fn',x:o.x,y:o.y,T:1.5,fa:.85,d:(c,p,g)=>{const P=g.P,K=g.K,t=SPX.stp(p.t,16)/16,X=o.x+d*(o.r*.35+85*K*t),Y=o.y-o.r*.6-250*K*t+330*K*t*t,a=RMO?0:Math.round(d*t*6);NBK.draw(c,SP6.hat(k,((a%13)+13)%13,cs[k]),fq(Math.max(g.L+10*P,Math.min(g.R-10*P,X)),P),fq(Math.min(g.bot-7*P,Y),P),P);}});}
   spBits(A,o.x,o.y,8,{v:150,sp:5.8,G:300,T:.8},(c,x,y,P,t,k)=>fxStar(c,x,y,P,1,k&1?'y':'w'));}}
 });
 /* v1.279 the hybrids' own effects (engine.js hyF, d4Mg, d4Up): small bits only, in every jar, whatever is held. fx.ev('hyb',{dv, k: 'go' its rule at work, 'mg' its merge, 'up' it grew}). HB = the bits, each turn drawn whole */

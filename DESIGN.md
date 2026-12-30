@@ -1601,6 +1601,23 @@ From the user's notebook and the 16 they passed. All need a source of their vari
 
 Changed from the passed list after the bot (`BALANCE.md` "The first four variant charms"): Smash Hit and High Flyer were +0.15, Double Bubble ×4.
 
+## Batch 6 of the 64 ideas (list sent to the user 30 Dec, nothing built, wait for the go)
+
+| Charm | Rule as proposed | Scene |
+|---|---|---|
+| Rainy Day Fund `rainy` (Common) | Its sell price goes up 1 coin every time you clear a jar | Rim: a glass jar of coins under an umbrella, fuller each jar |
+| Antiques Fair `antique` (Uncommon) | +0.1 Mult for every coin your charms would sell for, itself included | Rim: a stall table, clock and vase, a price tag with the total |
+| First Pancake `pancake` (Rare) | The first merge of each jar scores nothing. The size it makes gets +1 seed level | Rim: a stove and pan. The pancake flips, misses and hangs over the edge for the jar |
+| Lemonade `lemonade` (Uncommon) | A boss or curse destroys or changes one of your fruit: your Next fruit is a gold Lemon (4), once a drop. Boss jars only in practice. Most work: every boss and curse must report what it did | Rim: a lemonade stand, a glass fills each time |
+| Golden Delicious `gdel` (Rare) | Every Apple (6) you make is gold | Bits: gold flecks and fruit stickers |
+| Technically a Berry `techb` (Uncommon) | Lemons, Oranges, Rockmelons and Watermelons count as Berries too, and keep their own family | Bits: blueberries tumble out of those merges |
+| Underdog `under` (Uncommon) | +0.5 Mult for every size the smallest fruit left in the jar is above a Cherry (1). Rocks do not count | Rim: a winners' podium with the smallest fruit on top, a block higher for each size (was a dog: animals are pets) |
+| Stepladder `ladder` (Rare) | A merge that makes one size bigger than the last merge did: ×1.5, then ×2, ×2.5, up to ×4. Any other size starts it over. It carries over between drops, not between jars | Rim: a stepladder, a small fruit climbs a rung each step, falls when it starts over |
+| Upside-Down Cake `cake` (Legendary) | The points of every merge are turned over: a Strawberry (2) scores 66, a Watermelon (11) scores 3. Worked out on the usual drops: about ×2.9 base points | Rim: a cake on a stand turns over with each merge |
+| Musical Chairs `chairs` (Rare) | Every 8 drops the biggest fruit in the top half and the smallest in the bottom half swap places, only if the top one is bigger. The Mirror's clown already swaps fruit safely | Rim: a record player and two chairs, notes light up to 8 |
+
+Left for batch 7: Breathing Room, Cuttings, Egg Timer, Still Life.
+
 ## The twelve hybrids (v1.279, 30 Dec, built)
 
 Duet drew them (`var-hybrids.js`, from `claude/variant-hybrids-art-iovelc`, only that file was taken). Painted Egg is the user's name, the rest were suggested with the rules. Each has an Orchard fusion since v1.280 (below). **The Splice** also turns a variant into any double it is in (`DVL`, was one fixed double each; the four old ones still start as the variant it was) and **Odd Couple** makes the double of the two that merged. Rules in `engine.js` from "v1.279 the twelve hybrids", all twelve are in `D4` (the look stays to the end), effects `hybfx` at the end of `splash6.js`: small bits only, in every jar.
@@ -1620,7 +1637,7 @@ Duet drew them (`var-hybrids.js`, from `claude/variant-hybrids-art-iovelc`, only
 | `brb` | Barbed Wire (Bridge, Thorny) | Each pair it joins pops the smallest fruit touching it. After the third it is Thorny |
 | `mse` | Mousetrap (Coiled, Thorny) | Pops the smallest fruit on top of it, then springs if nothing else is on it. After its last spring it is Thorny |
 
-**The twelve fusions (v1.280, 30 Dec, built; the user's go).** Each a Fusion I, 12 coins, Orchard: each half's variant 1 in 12 and its hybrid 1 in 12 (`VSP`, `DVS`, `HYO` = hybrid to fusion), `rv` as batch 4. Scenes in `splash7.js`. Bits = small bits in place of `hybfx` while held. Rim = a solid piece on the jar rim. **What a Conker (and its Cherry), a Chandelier's halves, Barbed Wire, a Mousetrap, a Flytrap and a Headless fruit pop counts as a merge** (the user, 30 Dec; `thM`), Briar Patch or not. A plain Thorny fruit's pop and a Devilled Egg's do not.
+**The twelve fusions (v1.280, 30 Dec, built; the user's go).** Each a Fusion I, 12 coins, Orchard: each half's variant 1 in 12 and its hybrid 1 in 12 (`VSP`, `DVS`, `HYO` = hybrid to fusion), `rv` as batch 4. Scenes in `splash7.js`. Bits = small bits in place of `hybfx` while held. Rim = a solid piece on the jar rim. **What a Conker (and its Cherry), a Chandelier's halves, Barbed Wire, a Mousetrap, a Flytrap and a Headless fruit pop counts as a merge** (the user, 30 Dec; `thM`), Briar Patch or not. A Devilled Egg's does too since v1.281. A plain Thorny fruit's does not.
 
 | Fusion | Halves | Fruit | Scene |
 |---|---|---|---|
@@ -1646,7 +1663,7 @@ Ten charms. The rim pieces are objects: animals are pets (the user, 29 Dec), Par
 | Charm | Rule | How it works in the code | Scene |
 |---|---|---|---|
 | Herbarium `herb` (Rare) | +×0.1 Mult the first time you merge each kind of variant this run. Doubles are kinds of their own | `hbK` = the kinds in a merge, `ch.ks` keeps the ones pressed | Bits: pressed leaves and petals |
-| Odd Couple `couple` (Rare) | Two different variants merge: the new fruit is both, one after the other | `cpGo`. A pair that is a double becomes that double with its rule, any other acts in the order of `CPO` | Bits: two hats pop out and fall |
+| Odd Couple `couple` (Rare) | Two different variants merge: the new fruit is both, one after the other. v1.281: a variant that merges with a plain fruit is passed on | `cpGo`, `cpO` (the one passed on). A pair that is a double becomes that double with its rule, any other acts in the order of `CPO` | Bits: two hats pop out and fall |
 | Parasitic `para` (Rare) | Every 6 drops it drinks the highest variant, which turns plain: +×0.02 Mult | `paGo`. Not a fruit in the air on a spring, a rival's or a boss's | Rim: a tick hops about, bigger with each one |
 | Breeder's Licence `breeder` (Rare) | After 6 variants dropped in a jar: ×2.5 Mult for the rest of it | `jvd` | Rim: a licence, stamped 1 to 6 |
 | Practice Makes Perfect `practice` (U) | +0.04 Mult for each time you have made that size this run | `R.st['made.'+l]` through `c.mdn` | Rim: a chalkboard tally |
@@ -1665,7 +1682,7 @@ Ten Orchard fusions (the user, 29 Dec: "build all ten as long as they're fun"). 
 | Wine Cellar `wine` (wisp, ftrap) | Spirit `spi` | A Ghost to the floor, then a size every 2 drops (`ripeF`, `d4Up`), up to a Pear (7) | Bits: a cork pops, wine splashes and runs down the glass |
 | Soufflé `souffle` (ftrap, dfield) | `sfl` | Floats with no end (`bl` 99), a size every 2 drops, up to a Pineapple (8). A dropped fruit that hits it: `sflX`, it falls and stops growing | Bits: steam as it grows, golden crumbs as it falls |
 | Sourdough Starter `starter` (ftrap, sunf) | `str` | `strB`: a fruit a size smaller every 3 drops, 3 at most (`f.bud`). Its merge: +30 a bud | Bits: a blob of dough stretches off, flour |
-| Devilled Eggs `eggs` (squash, holly) | `dev` | `devX`: the new fruit pops the smallest fruit between it and its match, then pulls it in. No match: the smallest it touches | Bits: small flames and paprika along the way |
+| Devilled Eggs `eggs` (squash, holly) | `dev` | `devX`: the new fruit pops the smallest fruit between it and its match, then pulls it in. No match: the smallest it touches. The pop counts as a merge (v1.281) | Bits: small flames and paprika along the way |
 | Apple Crumble `crumble` (scrump, term) | Crumble Apple `crum`, 1 in 10 | `crumX` 4 drops after landing: destroyed, up to 2 fruit under it grow a size | Bits: crumbs and steam fall on those two |
 | Sleepy Hollow `hollow` (wisp, holly) | Headless `hdl` | `hdT` notes what it passes, `hdX` pops the smallest at the floor and it grows a size. Passed none: Thorny. Merged on the way: no pop | Rim: a headless rider, the horse rears |
 | Venus Flytrap `flytrap` (ftrap, holly) | `fly` | `flyE` every 4 drops: eats the smallest fruit touching it, an Orange (5) at most, and grows, up to a Pineapple (8). Nothing in reach: it tries again next drop | Rim: a potted flytrap, its jaws open as it gets hungry, then snap |

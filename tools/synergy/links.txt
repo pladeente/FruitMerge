@@ -1906,6 +1906,10 @@ chim couple: Variants one size apart merge as well, so more different ones meet.
 couple stories: Any pair with a Ghost in it sinks again.
 couple colours: Any pair with a Chameleon in it is a Chameleon merge once more.
 couple tyolk: Any pair with a Double Yolk in it pulls in another match.
+couple smash: Glass that merges with a plain fruit leaves Glass again, so there is more of it to shatter.
+couple cactus: A Thorny fruit that merges with a plain one leaves a Thorny fruit, which pops again.
+couple loose: A Seedpod that merges with a plain fruit leaves a Seedpod, and that drops a Cherry too.
+couple para: Variants stay in the jar longer, so there is more often one to drink.
 para tidy: It takes one fruit in six out of the variants, so a Balloon at the top comes down.
 bvine para: It always drinks the highest one, and Balloons are the highest.
 dfield para: It always drinks the highest one, and Balloons are the highest.

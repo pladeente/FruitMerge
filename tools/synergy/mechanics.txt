@@ -367,12 +367,12 @@
 . Spirit: a Ghost that sinks to the floor, then grows a size every 2 drops, up to a Pear (7).
 . Soufflé: floats and grows a size every 2 drops, up to a Pineapple (8). A dropped fruit that hits it collapses it: it falls and stops growing.
 . Starter: every 3 drops a fruit one size smaller comes off it, 3 at most. Its merge scores +30 points for each.
-. Devilled Egg: the new fruit pops the smallest fruit on the way to its match, then pulls the match in.
+. Devilled Egg: the new fruit pops the smallest fruit on the way to its match, which counts as a merge, then pulls the match in.
 . Headless: a Ghost that sinks to the floor, pops the smallest fruit it passed and grows a size. If it passed none, it turns Thorny.
 . Flytrap: every 4 drops it eats the smallest fruit touching it, up to an Orange (5), and grows a size, up to a Pineapple (8).
 . Party Popper: merged, it drops a Cherry that is a Chameleon.
 . The twelve hybrids each have an Orchard fusion. The Splice and Odd Couple can make them too.
-. Every fruit a Headless, Flytrap, Conker, Chandelier half, Barbed Wire or Mousetrap pops counts as a merge. A plain Thorny fruit needs Briar Patch for that.
+. Every fruit a Headless, Flytrap, Devilled Egg, Conker, Chandelier half, Barbed Wire or Mousetrap pops counts as a merge. A plain Thorny fruit needs Briar Patch for that.
 . Doppelgänger: a Ghost that sinks to the floor, turns into the size of the last fruit it passed, then is a Chameleon.
 . Twin Spirits: a Ghost, then a Double Yolk. The match its new fruit pulls in turns into a Ghost on the way, so that merge is a Ghost's merge too.
 . Pip Ghost: a Ghost that drops a Cherry for each fruit it sinks through, 3 at most, then a Seedpod.
@@ -391,7 +391,7 @@
 * spec: More kinds of variant in one jar.
 * chim: Its merges can make them too.
 - slick: No special fruit drop at all.
-* couple: Two different variants that merge make a fruit that is both. A pair that is one of the doubles here becomes that double.
+* couple: Two different variants that merge make a fruit that is both. A pair that is one of the doubles here becomes that double. A variant that merges with a plain fruit is passed on to the new fruit.
 * herb: Each double is a kind of its own, +×0.1 Mult the first time.
 ## t.mould | Mould | Trouble that can pay | mring | mould
 ~ A mouldy fruit cannot merge.

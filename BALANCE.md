@@ -1208,6 +1208,18 @@ One jar (`jar.js`, 24 seeds, no charms), every 4th drop forced to be that fruit,
 
 The Splice, any double (v1.279) against its four (v1.278), 20 seeds, two variant items held: ×0.94 / ×1.03, ×1.17 / ×1.18, ×1.02 / ×1.02, ×1.01 / ×0.99, ×1.00 / ×1.00 (new / old). No change in strength.
 
+## Odd Couple passes variants on (v1.281, 30 Dec)
+`jar.js`, 24 shared seeds, against the same Orchard without it.
+
+| Orchard | Score | Passed on, a jar | Pairs, a jar |
+|---|---|---|---|
+| Mutagen, Haunted Orchard, Seedpod Tree | ×1.11 | 8.0 | 1.38 |
+| Haunted Orchard, Chameleon Plum | ×1.12 | 6.2 | 0.62 |
+| Mutagen | ×1.02 | 4.2 | 0.08 |
+| One variant only | ×0.96 (Thorny) to ×1.03 | 1.1 to 5.1 | 0 |
+
+Before: 3 pairs in 24 jars, ×0.98 to ×1.00.
+
 ## The twelve hybrid fusions (v1.280, 30 Dec)
 `tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, against holding nothing. No whole runs yet.
 

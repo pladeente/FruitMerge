@@ -253,7 +253,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `loose` | Loose Seeds | Uncommon | Gains +0.08 Mult every time a Cherry that fell out of another fruit merges. |
 | `colours` | True Colours | Uncommon | Gains Mult every time a Chameleon merges: +0.03 when it is green, +0.04 when yellow, +0.06 when red. |
 | `herb` | Herbarium | Rare | Gains ×0.1 Mult the first time you merge each kind of fruit variant. Two variants in one fruit count as a kind of their own. |
-| `couple` | Odd Couple | Rare | When two different fruit variants merge with each other, the new fruit is both of them, one after the other. |
+| `couple` | Odd Couple | Rare | When two different fruit variants merge with each other, the new fruit is both of them, one after the other. When a variant merges with a plain fruit, the new fruit is that variant too. |
 | `para` | Parasitic | Rare | Every 6 drops it drinks the highest fruit variant in the jar, which turns plain. Gains ×0.02 Mult each time. |
 | `breeder` | Breeder's Licence | Rare | Once you have dropped 6 fruit variants in a jar, ×2.5 Mult for the rest of it. |
 | `practice` | Practice Makes Perfect | Uncommon | Every merge gets +0.04 Mult for each time you have made that size this run. |
@@ -543,7 +543,7 @@ Grander than the two halves they are made of: one new object, never the two icon
 | `wine` | Wine Cellar | Fusion I | 1 in 12 fruit is a Ghost, 1 in 12 is Overripe and 1 in 12 is a Spirit. A Spirit sinks through the pile to the floor. There it grows one size every 2 drops, up to a Pear (7). |
 | `souffle` | Soufflé | Fusion I | 1 in 12 fruit is Overripe, 1 in 12 is a Balloon and 1 in 12 is a Soufflé. A Soufflé floats under the line and grows one size every 2 drops, up to a Pineapple (8). If a fruit you drop hits it, it collapses: it falls and stops growing. |
 | `starter` | Sourdough Starter | Fusion I | 1 in 12 fruit is Overripe, 1 in 12 is a Seedpod and 1 in 12 is a Starter. Every 3 drops a Starter buds off a fruit one size smaller, 3 times at most. Its merge scores +30 points for each bud. |
-| `eggs` | Devilled Eggs | Fusion I | 1 in 12 fruit is a Double Yolk, 1 in 12 is Thorny and 1 in 12 is a Devilled Egg. When a Devilled Egg merges, the new fruit pops the smallest fruit between it and its match, then pulls the match in and merges again. |
+| `eggs` | Devilled Eggs | Fusion I | 1 in 12 fruit is a Double Yolk, 1 in 12 is Thorny and 1 in 12 is a Devilled Egg. When a Devilled Egg merges, the new fruit pops the smallest fruit between it and its match (this counts as a merge), then pulls the match in and merges again. |
 | `crumble` | Apple Crumble | Fusion I | 1 in 10 fruit is a Crumble Apple (6). If it has not merged 4 drops after landing, it crumbles away (counts as destroyed), and up to 2 fruit touching it from below grow one size. |
 | `hollow` | Sleepy Hollow | Fusion I | 1 in 12 fruit is a Ghost, 1 in 12 is Thorny and 1 in 12 is Headless. A Headless fruit sinks to the floor, pops the smallest fruit it passed and grows one size. If it passed none, it turns Thorny. |
 | `flytrap` | Venus Flytrap | Fusion I | 1 in 12 fruit is Overripe, 1 in 12 is Thorny and 1 in 12 is a Flytrap. Every 4 drops a Flytrap eats the smallest fruit touching it, up to an Orange (5), and grows one size, up to a Pineapple (8). |
