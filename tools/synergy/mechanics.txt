@@ -509,6 +509,7 @@
 - ct.short: 6 fewer drops.
 * practice: +0.04 Mult for each time you have made that size this run.
 * slist: 3 sizes to make in each jar, for 2 coins and +0.15 Mult.
+* timer: Counts every merge of 10 seconds, up to ×6 for one merge.
 ## t.twice | Scoring a merge again | How scoring works | echo
 ~ Things that score a merge twice, and merges worth scoring twice.
 . Scoring twice happens after Mult, so everything the merge was worth is doubled.
@@ -522,6 +523,7 @@
 * audit: He cuts Mult, not repeats.
 - slime: A merge inside his blob scores half, repeats included.
 - paint: Mud scores nothing, however often you repeat it.
++ cutting: One charm you pick counts twice, for points and Mult.
 ## t.small | Small fruit | How scoring works | nurs
 ~ Cherries to Lemons: quick to merge, low in points, and loved by many charms.
 . Making a size 4 or smaller scores 3 to 10 points, so these builds live on Mult and counters.
@@ -560,6 +562,7 @@
 - helix: She takes the biggest fruit near her, and bigger ones feed her more.
 - rival: Big drops give him big Black fruit.
 - jar.hour: A Pineapple or bigger cannot fit through the neck.
+* still2: +0.4 Mult for every Apple (6) or bigger that stays put for 6 drops.
 ## t.kill | Destroyed fruit | How scoring works | bonfire
 ~ Fruit taken out of the jar without merging.
 . Counts: Boom blasts, pet meals, Thorny pops, Sieve, Harvest, Fine Mesh, Smoothie, Safety Net, Phoenix, crumbled fruit, broken rocks.
@@ -644,6 +647,7 @@
 - vamp: Your score drains while you wait.
 - wilt: The biggest fruit shrinks every 4 drops, every 3 in phase 2.
 - rot: Waiting on the floor means mould.
+* still2: Big fruit that have not moved for 6 drops pay +0.4 Mult each.
 ## t.drops | Drops | Playing the jar | bag
 ~ You get 24 a jar. Running out before the target ends the run.
 . 170 of 178 real runs ended this way, so spare drops are worth a lot.
@@ -686,6 +690,7 @@
 - ct.mirror: Your aim is flipped.
 - gamble: Every fruit is a random size.
 - kraken: Every 4th fruit changes size as it falls.
+* timer: The first dropped fruit that merges after it rings gets all it saved up.
 ## t.throw | Slingshot throws | Playing the jar | sling
 ~ Switch the Slingshot on, pull back and let go.
 . A bank shot bounces off a wall and merges before touching anything else, for ×1.5.
@@ -812,6 +817,7 @@
 * window: Each reroll is +0.1 Mult.
 * rainy: Sells for 1 coin more after every jar.
 * antique: +0.1 Mult for every coin your charms would sell for.
+* room: Every charm slot you leave empty is +0.5.
 ## t.crate | Crates | Money and the shop | crate_gold
 ~ Pick 1 of 3 things, free. Bosses drop the best ones.
 . The shop sells a Charm Crate (6), a Tool Crate (5) or a Seed Crate (4).

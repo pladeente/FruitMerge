@@ -10,13 +10,13 @@ const GR={
 'Pets':'pet gbat ffox bpos rpos ckt lori falc curr whip bmin qok magpie bee mole hog lady flock bbath swoop bowl treats chrys appetite collar dbag pcount truffle wfed pack xpol treat bbrush gumt school hive whistle',
 'Fruit families':'csq tpunch bbowl fsalad ftree medley zest picker cider pit citrus berry crop techb',
 'Small fruit':'crumbs fry pip bite psq kindl nurs corch runner vineyd srain dew sieve shears knife lowp cake under',
-'Big fruit':'heavy fever bbrk ball sky lslide oak tiki horn soil weed mulch hothouse scrump gourd espal valen oblos lterr tbrz brom ripen',
+'Big fruit':'heavy fever bbrk ball sky lslide oak tiki horn soil weed mulch hothouse scrump gourd espal valen oblos lterr tbrz brom ripen still2',
 'Gold fruit':'gold leaf alch gberry pdirt gdel lemonade gplate gstd hall grain prosp ghour gapple midas',
 'Boom and destroying':'boom compost ash shortf shrap demo zbomb bbomb cblast cbin bonfire gtree term wfall cbomb harvest',
 'Fruit variants':'spec popper kintsugi compote mimic briar pea tyolk hvig seance chim splice haunt bvine ggraft monst lateh cplum bhedge podt mutag tstem wisp dfield sglass ftrap krose holly sunf squash cwill sbirch smash flyer dbub cactus helium stories spurt second2 loose colours herb couple para breeder',
 'Wildcards':'joker wcard masq tarot vine',
 'Rocks, frost and mould':'garg geode ppol bcheese isculpt hstone rgard mring fpock seasons petrify shatter',
-'Combos and many merges':'chain hot metro fin dom droll echo htrick cresc moment knock glade hotbed shake whirl rumble blend stopw practice slist ladder',
+'Combos and many merges':'chain hot metro fin dom droll echo htrick cresc moment knock glade hotbed shake whirl rumble blend stopw practice slist ladder timer',
 'Where a merge happens':'hoard tidy wire limbo net wall low fshow balc cstage glass brink stooth phoenix pcook mtap sink dand lead anchor chairs',
 'Throws and speed':'lob trick ricochet curve pinball quick rfire wsock rubber sling moon tilt',
 'Tools':'juggle spark show drive crowd encore battery dynamo jstart tremor recyc tsmith linger fright tsh ipact sbush elbow',
@@ -25,7 +25,7 @@ const GR={
 'Seeds':'abacus gard packet sprout hmoon sbank poly root vol pancake',
 'Drops and timing':'bull early clutch bag tnote hpass snow slow ripe fertile close passer dblos lode cellar pyo terr comp bump mono drill second fore swap twin sample punnet lodestar polar tether rewind ddown reach tdrop',
 'One big merge':'crit dtake cmir lime nova lout smaple',
-'Plain and growing Mult':'juicer honey vintage heir flag stow graft'};
+'Plain and growing Mult':'juicer honey vintage heir flag stow graft room cutting'};
 const at={};for(const g in GR)for(const k of GR[g].split(' ')){if(at[k]||!CH[k]&&!TL[k]){console.log('GR: wrong or twice',k);process.exit(1);}at[k]=g;}
 const all=[...Object.entries(CH).map(([k,v])=>[k,v,v.o?'o':'c']),...Object.entries(TL).map(([k,v])=>[k,v,'t'])];
 if(process.argv[2]==='make'){

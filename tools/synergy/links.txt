@@ -2169,3 +2169,59 @@ cboard tidy: Up to 3 small fruit gone from one Mousetrap.
 pancake packet: One seed level is free every jar, the next ones are cheaper.
 pancake hmoon: One level a jar gets a size to level 3 sooner.
 pancake x cmir: Twice nothing is still nothing.
+# Batch 7 (v1.283)
+room pouch: One more slot, so one more that can stay empty.
+stow room: It takes no slot, and it counts Breathing Room twice when that is the charm furthest right.
+phoenix room: Takes no slot, so it costs no Mult.
+orch room: Orchard items sit in their own slots, so both grow while the charm slots stay empty.
+gobble room: Gobbler eats a charm for Mult and leaves an empty slot behind.
+glue room: Two charms become one, so a slot is free.
+graft room: +2 Mult for each fusion, and every fusion made frees a slot.
+abacus room: One charm with a lot of Mult, and the slots beside it stay empty.
+cutting room: Its ×Mult counts twice, for one slot less.
+room x crew: One wants every slot empty, the other wants them all full.
+room x pack: Every pet takes one of the slots.
+room x antique: One wants few charms, the other wants many to count.
+room x ribbon: One pays for empty slots, the other for every charm you own.
+cutting oak: A ×Mult that grows all run, counted twice.
+cutting fever: Its Mult grows all run, and all of it counts twice.
+cutting ladder: ×4 at the top step becomes ×16.
+cutting heavy: ×2.5 twice on every Apple or bigger.
+cutting cresc: ×2 twice on every merge of a combo after the first.
+cutting early: ×2 twice for the first 6 drops. Pick another charm after the jar.
+cutting clutch: ×2.5 twice for the last 5 drops.
+cutting still2: +0.8 Mult for each fruit that has stayed put.
+cutting under: +1 Mult a size.
+cutting antique: Its coins count twice, and Cuttings itself has a price.
+cutting limbo: ×3 twice, and the line comes down only once.
+cutting picker: The points of a charm count twice too.
+stow cutting: The same charm can be counted by both, so it scores three times.
+nova timer: Every match in the jar merges at once while it runs.
+shake timer: The pile lands on new neighbours while it runs.
+rumble timer: 3 seconds of settling makes merges while it runs.
+stopw timer: Drop sooner in a Lap, so more merges fit in 10 seconds.
+quick timer: More drops in the same 10 seconds.
+trigger timer: You can drop at once after a merge, so more merges fit in.
+chain timer: A combo while it runs counts every merge of it.
+corch timer: More Cherries make quick pairs, and every merge counts the same.
+cellar timer: Keep the fruit for your biggest merge in the Hold box until it has rung.
+swap timer: Pick which of your two fruit gets what it saved up.
+bull timer: The fruit you drop can get ×2 on top, if it lands clean on its twin.
+close timer: The dropped fruit also merges with a size next to its own, so what it saved up is easier to spend.
+heavy timer: Spend it on an Apple or bigger, for ×2.5 more.
+lime timer: ×4 on the merge that spends it.
+timer x slow: One wants fast drops, the other wants you to wait.
+anchor still2: An anchored fruit never moves again this jar.
+still still2: Fruit in the bottom third do not roll away.
+soil still2: Bigger drops, so more Apples sooner.
+heavy still2: One pays for making an Apple or bigger, the other for leaving it there.
+skyscr still2: Both pay for big fruit kept in the jar.
+fertile still2: Fruit left alone on the floor grow, and from an Apple up they count.
+balc still2: Merge at the top and leave the big fruit at the bottom.
+still2 x shake: It throws every fruit up, so all of them start over.
+still2 x rumble: 3 seconds of jiggling moves the pile.
+still2 x lslide: Every size 8 shakes the pile.
+still2 x whip: Every 7 drops the whole pile hops.
+still2 x chairs: It moves a big fruit every 8 drops.
+still2 x knock: The punches push the big fruit about.
+still2 x ball: Big fruit push the others harder.

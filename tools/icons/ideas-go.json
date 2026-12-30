@@ -1,6 +1,1 @@
-[
-{"id":"room","n":"Breathing Room","k":"Charm, Rare","d":"Starts at ×1 Mult, +0.5 for every empty charm slot.","h":"From Balatro's Joker Stencil. The opposite of Full House.","a":"Curtains blow in an open window.","go":"29 Dec, all of round 2"},
-{"id":"cutting","n":"Cuttings","k":"Charm, Rare","d":"Tap it in the shop and pick another charm you hold. It works as a second copy of that charm until you pick again. Not pets, Legendaries or fusions.","h":"From Balatro's Blueprint. Order does not matter here, so you pick.","a":"A leaf in a glass of water, growing the icon of the charm it copies.","go":"29 Dec, all of round 2"},
-{"id":"timer","n":"Egg Timer","k":"Charm, Rare","d":"Active (tap it in a jar, then Use. 10 charge, 1 per merge): it rings after 10 seconds. Every merge before that adds ×0.5. When it rings, your next merge gets it all, up to ×6.","h":"From your note about charms whose active is based on time. Set it, chain small merges, save a big one.","a":"A ticking egg that shakes and rings.","go":"29 Dec, all of round 2"},
-{"id":"still2","n":"Still Life","k":"Charm, Uncommon","d":"+0.4 Mult for every fruit of size 6 or bigger that has not been bumped for 6 drops.","h":"You build a corner and leave it alone.","a":"A picture frame appears round each resting fruit.","go":"29 Dec, all of round 2"}
-]
+[]
