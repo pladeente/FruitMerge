@@ -1189,6 +1189,40 @@ The Reaper and Spawn made harder (the user: both beat the bot less than an avera
 - **Tried for Spawn, 168 jars each (old 49):** toxin 2% and toads 4%: 54. Limit of 20 toads: 52. 1 toad in 3 strikes: 51. Toads 4% and 1 in 3: 49. The spit at 8% instead of 5%: the same.
 - The bot does not try to merge the fruit he wants or spits on, so a person who does should lose less than this. To judge by playing.
 
+## Night sweep of the new items, and fixes tried (30 to 31 Dec, v1.285, built in v1.286)
+Whole runs, Ripeness 1 unless said, items held from the first jar, no pets, the same seeds for all. 144 setups (`tools/bot/night2`) with 15 runs, both ends of the list with 30. Results per seed: `tools/bot/res-2026-12-31-night2.json`. "Against nothing" is depths, seed by seed. Nothing held won 2 of 30.
+
+| Held | Wins | Against nothing |
+|---|---|---|
+| Golden Delicious, Gold Standard, Magpie | 19 of 30 | +1.5 ±0.4 |
+| Egg Hunt, True Colours | 17 of 30 | +1.3 ±0.3 |
+| Confetti Cannon, True Colours | 13 of 30 | +1.3 ±0.3 |
+| Confetti Cannon | 11 of 30 | +0.9 ±0.3 |
+| Jack-in-the-Box, High Wire | 10 of 30 | +0.8 ±0.4 |
+| Stowaway | 14 of 30 | +0.6 ±0.4 |
+| Egg Hunt / Chameleon Plum / Disco Ball / Stunt Double | 5 to 8 of 30 | +0.5 ±0.3 each |
+| Climbing Ivy, Jack-in-the-Box, Northern Lights, True Colours | 18, 15 and 2 of 25 on Ripeness 1, 2 and 8 | |
+| Breathing Room, 3 charms at most (nothing at 3 at most) | 3 of 15 (1 of 15) | +0.2 (-1.6) |
+| Three ordinary charms (Hall Pass, Juicer, Honey) | 1 of 15 | -0.2 ±0.5 |
+| Devilled Eggs / The Splice / Rock Candy / Venus Flytrap | 1 or 2 of 30 | -0.4 to -0.6 ±0.35 |
+| Lemonade | 3 of 30 | -0.8 ±0.3 |
+| Technically a Berry | 1 of 30 | -0.8 ±0.3 |
+
+- **Do not trust the first 15 runs of a leader:** on 15 new seeds Stunt Double, Disco Ball, Egg Hunt alone, Chameleon Plum and Northern Lights with High Wire fell from about +1.2 to about 0. A fix tried only on the seeds where an item was lucky looks better than it is.
+- **The gold set needs all three:** Golden Delicious alone 0, with Magpie +0.6, with Gold Standard 0. Left as it is (a Rare and two Uncommons).
+- **The build of four has no one culprit:** without Northern Lights -0.9 ±0.4, without any other one 0.3 or less.
+
+| Fix tried | Wins, before and after | Depths | |
+|---|---|---|---|
+| Confetti Cannon: the Cherry is a Chameleon half the time | 11 to 5 of 30, with True Colours 13 to 12 | -0.7 ±0.35, -0.5 ±0.3 | **Built, v1.286** |
+| Lemonade gives a gold Apple | 3 to 4 of 30 | +0.6 ±0.2 | **Built, v1.286, stays Uncommon (the user)** |
+| Gold Standard up to +3 | 19 to 13 of 30 | -0.3 ±0.1 | Works, not built |
+| Fruit in the air does not hold the gold line, Jack-in-the-Box and High Wire | 10 to 8 of 30 | -0.5 ±0.3 | Not sure, not built. No effect on the build of four |
+| A Spirit gains ×0.5 each time it grows | 4 to 5 of 30 | +0.3 ±0.2 | Not sure |
+| High Wire and Climbing Ivy ×2.5; red Chameleons ×2.5; Magpie +0.5; True Colours up to +3; Rock Candy and Venus Flytrap grow every 2 | | about 0 | No effect with this bot, which seldom stacks high |
+
+To judge by playing, not by this: anything aimed or timed (Venus Flytrap, Rock Candy, Devilled Eggs), and Technically a Berry with more Berry charms (beside Berry Picker and Jam it added nothing). Not covered: Boarding School, higher levels of Hybrid Vigour and Toolshed.
+
 ## The twelve hybrids (v1.279, 30 Dec)
 
 One jar (`jar.js`, 24 seeds, no charms), every 4th drop forced to be that fruit, against a jar with none. A bot that does not aim. Each lands near the variants it is made of, so none was changed.

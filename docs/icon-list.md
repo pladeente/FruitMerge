@@ -265,7 +265,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `rainy` | Rainy Day Fund | Common | Its sell price goes up by 1 coin every time you clear a jar. |
 | `antique` | Antiques Fair | Uncommon | +0.1 Mult for every coin your charms would sell for, this one included. |
 | `pancake` | First Pancake | Rare | The first merge of each jar scores nothing, but the seed of the size it makes gets +1 level. |
-| `lemonade` | Lemonade | Uncommon | When a boss or a curse destroys or changes a fruit in your jar, your Next fruit becomes a gold Lemon (4). Once per drop. |
+| `lemonade` | Lemonade | Uncommon | When a boss or a curse destroys or changes a fruit in your jar, your Next fruit becomes a gold Apple (6). Once per drop. |
 | `gdel` | Golden Delicious | Rare | Every merge that makes an Apple (6) makes it gold. |
 | `techb` | Technically a Berry | Uncommon | Merges of two Lemons (4), two Oranges (5) or two Rockmelons (10) count as Berry merges too. |
 | `under` | Underdog | Uncommon | +0.5 Mult for every size the smallest fruit in the jar is above a Cherry (1). Rocks do not count. |

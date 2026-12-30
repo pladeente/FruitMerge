@@ -1863,8 +1863,8 @@ flytrap ash: Every fruit it eats is 15 points.
 flytrap bonfire: Every meal makes your next 3 merges ×2.
 flytrap spurt: It grows by itself, +0.06 Mult, once a fruit.
 flytrap x nurs: Cherries and Strawberries are the first thing it eats.
-confetti colours: Every Party Popper leaves another Chameleon to merge.
-confetti mimic: The Cherry it drops copies the biggest fruit it touches.
+confetti colours: Every second Party Popper or so leaves another Chameleon to merge.
+confetti mimic: Half the Cherries it drops are Chameleons, which copy the biggest fruit they touch.
 confetti wire: A tall pile turns its Chameleons red.
 confetti nurs: Every Party Popper adds a Cherry.
 nye shrap: The blast reaches 50% further and hits 5, and lights more fruit too.
@@ -2010,18 +2010,18 @@ pancake sprout: The size it levels is worth making again.
 pancake eden: One more level a jar, and Eden's seeds count twice.
 pancake x cook: The first merge scores nothing, so its ×3 is lost.
 pancake x bbrk: If the first merge makes a Pear or bigger, its ×3 is lost.
-lemonade gstd: Gold Lemons pay coins when they merge, and those coins become Mult.
-lemonade alch: 1 in 3 gold Lemons leaves a gold Orange.
-lemonade magpie: Each gold Lemon in the jar is +0.75 Mult.
-lemonade zest: Two of its Lemons are a Citrus merge.
-lemonade csq: Two of its Lemons are a Citrus merge, so every tool gets a charge.
-lemonade rot: Each time he spreads mould, your Next is a gold Lemon.
-lemonade moo: Each fruit he takes is a gold Lemon next.
-lemonade spawn: Every bite of his toxin is a gold Lemon next.
-lemonade kraken: A fruit that locks in at another size is a gold Lemon next.
-lemonade wilt: Every fruit he shrinks is a gold Lemon next.
-lemonade locu: Each bite the locusts take is a gold Lemon next.
-lemonade ants: Each fruit they carry off is a gold Lemon next.
+lemonade gstd: Gold Apples pay coins when they merge, and those coins become Mult.
+lemonade alch: 1 in 3 of its gold Apples leaves a gold Pear when it merges.
+lemonade magpie: Each gold Apple in the jar is +0.75 Mult.
+lemonade cider: Two of its Apples are a Pome merge, for ×3 Mult.
+lemonade mill: Two of its Apples are a Pome merge, for ×4 Mult.
+lemonade rot: Each time he spreads mould, your Next is a gold Apple.
+lemonade moo: Each fruit he takes is a gold Apple next.
+lemonade spawn: Every bite of his toxin is a gold Apple next.
+lemonade kraken: A fruit that locks in at another size is a gold Apple next.
+lemonade wilt: Every fruit he shrinks is a gold Apple next.
+lemonade locu: Each bite the locusts take is a gold Apple next.
+lemonade ants: Each fruit they carry off is a gold Apple next.
 lemonade x flag: No curses and no phase 2, so far fewer fruit are taken.
 gdel gold: Every Apple pays 1 coin when you make it and 2 more when it merges.
 gdel gstd: A steady gold fruit, and its coins become Mult.
@@ -2106,7 +2106,7 @@ haunt para: More variants to drink.
 para x herb: A variant it drinks turns plain before you can merge it.
 confetti loose: The Cherry that drops out counts when it merges.
 confetti pip: Its Cherries make Strawberries.
-corch confetti: More Cherries for the Chameleon Cherry to meet.
+corch confetti: More Cherries for a Chameleon Cherry to meet.
 confetti practice: More Cherries, more Strawberries made.
 starter fry: Its buds are small, and small merges are ×2.
 starter crumbs: Its buds make more small merges.

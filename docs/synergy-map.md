@@ -1108,7 +1108,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Hallmark: Gold that makes gold.
 - Gold Leaf: 1 time in 3 your first gold fruit makes another.
 - Golden Fry: A small gold fruit can stay gold as it grows.
-- Lemonade: 1 in 3 gold Lemons leaves a gold Orange.
+- Lemonade: 1 in 3 of its gold Apples leaves a gold Pear when it merges.
 - Golden Delicious: A gold Apple leaves a gold Pear 1 time in 3.
 - Gold fruit (makes it)
 - Gold fruit (uses it)
@@ -1633,6 +1633,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pet meals (uses it)
 
 **Cider Mill** (Fusion I, 12 coins. Made by fusing Cider Press and Hothouse): 1 in 12 fruit you drop is an Apple (6). Pome merges get ×4 Mult. An Apple or Pear that lands on a Cherry or Strawberry crushes it. The crushed fruit scores its points and counts as destroyed.
+- Lemonade: Two of its Apples are a Pome merge, for ×4 Mult.
 - The six fruit families (uses it)
 - Big fruit (uses it)
 - Destroyed fruit (makes it)
@@ -1648,6 +1649,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Wine Cellar: It stops at a Pear, and two Pears are a Pome merge.
 - Apple Crumble: More Apples, and two of them are ×3.
 - Rock Candy: It stops at a Pear, and two Pears are a Pome merge.
+- Lemonade: Two of its Apples are a Pome merge, for ×3 Mult.
 - Golden Delicious: Two gold Apples are a Pome merge at ×3, and gold doubles it again.
 - New Leaf: Grown to a Pear, a pair is a Pome merge at ×3.
 - The six fruit families (uses it)
@@ -1669,7 +1671,6 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Masquerade: A Wildcard merge also charges your tools.
 - Lemon Terrace: Twice the Lemons, and each pair charges every tool.
 - Citrus Grove: Twice the Lemons, and each pair charges every tool.
-- Lemonade: Two of its Lemons are a Citrus merge, so every tool gets a charge.
 - Elbow Grease: A Citrus merge charges every tool, so you use them more often.
 - The six fruit families (uses it)
 - Using tools (makes it)
@@ -2394,7 +2395,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Midas: Every coin gold pays is Mult for the run.
 - The Taxman: It counts coins gold has already paid, not coins you hold. Coins he takes from gold do not count.
 - The Miser: It counts coins gold has paid, not coins you hold.
-- Lemonade: Gold Lemons pay coins when they merge, and those coins become Mult.
+- Lemonade: Gold Apples pay coins when they merge, and those coins become Mult.
 - Golden Delicious: A steady gold fruit, and its coins become Mult.
 - Gold fruit (uses it)
 - Growing all run (uses it)
@@ -2909,22 +2910,22 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Still Life: Every size 8 shakes the pile.
 - Big fruit (uses it)
 
-**Lemonade** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): When a boss or a curse destroys or changes a fruit in your jar, your Next fruit becomes a gold Lemon (4). Once per drop.
-- Gold Standard: Gold Lemons pay coins when they merge, and those coins become Mult.
-- Alchemy: 1 in 3 gold Lemons leaves a gold Orange.
-- Magpie: Each gold Lemon in the jar is +0.75 Mult.
-- Zest: Two of its Lemons are a Citrus merge.
-- Citrus Squeeze: Two of its Lemons are a Citrus merge, so every tool gets a charge.
-- The Rot: Each time he spreads mould, your Next is a gold Lemon.
-- Mooleywonk: Each fruit he takes is a gold Lemon next.
-- Spawn: Every bite of his toxin is a gold Lemon next.
-- The Kraken: A fruit that locks in at another size is a gold Lemon next.
-- The Wilt: Every fruit he shrinks is a gold Lemon next.
-- Locusts: Each bite the locusts take is a gold Lemon next.
-- Ants: Each fruit they carry off is a gold Lemon next.
+**Lemonade** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): When a boss or a curse destroys or changes a fruit in your jar, your Next fruit becomes a gold Apple (6). Once per drop.
+- Gold Standard: Gold Apples pay coins when they merge, and those coins become Mult.
+- Alchemy: 1 in 3 of its gold Apples leaves a gold Pear when it merges.
+- Magpie: Each gold Apple in the jar is +0.75 Mult.
+- Cider Press: Two of its Apples are a Pome merge, for ×3 Mult.
+- Cider Mill: Two of its Apples are a Pome merge, for ×4 Mult.
+- The Rot: Each time he spreads mould, your Next is a gold Apple.
+- Mooleywonk: Each fruit he takes is a gold Apple next.
+- Spawn: Every bite of his toxin is a gold Apple next.
+- The Kraken: A fruit that locks in at another size is a gold Apple next.
+- The Wilt: Every fruit he shrinks is a gold Apple next.
+- Locusts: Each bite the locusts take is a gold Apple next.
+- Ants: Each fruit they carry off is a gold Apple next.
 - Against White Flag: No curses and no phase 2, so far fewer fruit are taken.
-- Gold fruit (uses it): What a boss or a curse takes comes back as a gold Lemon.
-- Curses (uses it): Every fruit a curse takes or changes makes your Next a gold Lemon.
+- Gold fruit (uses it): What a boss or a curse takes comes back as a gold Apple.
+- Curses (uses it): Every fruit a curse takes or changes makes your Next a gold Apple.
 
 **Lights Out** (Cursed, 10 coins. shop 1 in 850 (2.7% of runs)): Merges made while the lights are out get ×3 Mult. **Curse:** The lights go out. They come back on for a moment every 3 to 5 drops.
 - Supernova: Fire it while the lights are out, for ×3 on every merge.
@@ -3040,7 +3041,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Hallmark: The bird makes gold, Hallmark counts it.
 - Gold Leaf: +0.75 Mult from the first drop if you leave it alone.
 - Golden Fry: Both make gold, and each gold fruit in the jar is +0.75 Mult.
-- Lemonade: Each gold Lemon in the jar is +0.75 Mult.
+- Lemonade: Each gold Apple in the jar is +0.75 Mult.
 - Golden Delicious: Every Apple in the jar is +0.75 Mult.
 - Gold fruit (makes it)
 - Gold fruit (uses it)
@@ -3120,7 +3121,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Jack-in-the-Box: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
 - Northern Lights: Its merge leaves a Chameleon behind, which copies the biggest fruit it touches.
 - Disco Ball: Two Chameleons from one break, and each copies the biggest fruit it touches.
-- Confetti Cannon: The Cherry it drops copies the biggest fruit it touches.
+- Confetti Cannon: Half the Cherries it drops are Chameleons, which copy the biggest fruit they touch.
 - Against Parasitic: A Chameleon it drinks can not copy anything any more.
 - New Leaf: More Chameleons that copy the biggest fruit they touch.
 - Chameleons (uses it): It copies the biggest fruit it touches and merges with it.
@@ -4186,7 +4187,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Northern Lights: It pays by its own height, so most merges are red.
 - High Wire: A tall pile turns Chameleons red, the best colour.
 - Against Clean Plate: A low pile keeps Chameleons green, +0.03.
-- Confetti Cannon: Every Party Popper leaves another Chameleon to merge.
+- Confetti Cannon: Every second Party Popper or so leaves another Chameleon to merge.
 - Odd Couple: Any pair with a Chameleon in it is a Chameleon merge once more.
 - Stunt Double: A Doppelgänger ends as a Chameleon, so its merge counts.
 - New Leaf: It ends as a Chameleon, so its merge counts.
@@ -4349,7 +4350,6 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Valencia Grove: 1 fruit in 10 is an Orange.
 - Citrus Grove: Twice the Lemons, +0.3 Mult a pair.
 - Against The Pruner: If he picks Citrus, its merges score nothing.
-- Lemonade: Two of its Lemons are a Citrus merge.
 - Technically a Berry: They stay Citrus as well, so both charms pay.
 - The six fruit families (uses it)
 
@@ -4519,7 +4519,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Practice Makes Perfect: More Strawberries made, and every one makes the next worth more.
 - Against Underdog: Every Cherry in the jar takes it back to nothing.
 - Upside-Down Cake: More Cherries, and two of them are worth 66 points.
-- Confetti Cannon: More Cherries for the Chameleon Cherry to meet.
+- Confetti Cannon: More Cherries for a Chameleon Cherry to meet.
 - Egg Timer: More Cherries make quick pairs, and every merge counts the same.
 - The six fruit families (makes it)
 - Small fruit (makes it)
@@ -4537,14 +4537,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Peregrine Falcon: Every 4th fruit has an easy target for a dive.
 - Picking your moment (makes it)
 
-**Confetti Cannon** (Fusion I, 12 coins. Made by fusing Kaleidoscope Rose and Sunflower Row): 1 in 12 fruit is a Chameleon, 1 in 12 is a Seedpod and 1 in 12 is a Party Popper. When one merges, a Cherry drops out, and that Cherry is a Chameleon.
-- True Colours: Every Party Popper leaves another Chameleon to merge.
-- Mimic: The Cherry it drops copies the biggest fruit it touches.
+**Confetti Cannon** (Fusion I, 12 coins. Made by fusing Kaleidoscope Rose and Sunflower Row): 1 in 12 fruit is a Chameleon, 1 in 12 is a Seedpod and 1 in 12 is a Party Popper. When one merges, a Cherry drops out. Half the time that Cherry is a Chameleon.
+- True Colours: Every second Party Popper or so leaves another Chameleon to merge.
+- Mimic: Half the Cherries it drops are Chameleons, which copy the biggest fruit they touch.
 - High Wire: A tall pile turns its Chameleons red.
 - Nursery: Every Party Popper adds a Cherry.
 - Loose Seeds: The Cherry that drops out counts when it merges.
 - Pip Collector: Its Cherries make Strawberries.
-- Cherry Orchard: More Cherries for the Chameleon Cherry to meet.
+- Cherry Orchard: More Cherries for a Chameleon Cherry to meet.
 - Practice Makes Perfect: More Cherries, more Strawberries made.
 - Chameleons (makes it)
 - Seedpods (makes it)
@@ -6301,7 +6301,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Chameleon Plum: In phase 2 a stolen Chameleon costs what its big merge would have scored.
 - Against Kaleidoscope Rose: In phase 2 a stolen Chameleon costs what its big merge would have scored.
 - Against Trigger Finger: Drop fast and he takes up to 1 in 2.
-- Lemonade: Each fruit he takes is a gold Lemon next.
+- Lemonade: Each fruit he takes is a gold Apple next.
 - Combos (works against it): Drop fast and he takes more fruit.
 - Destroyed fruit (works against it): Fruit he takes do not count.
 - A tidy jar (makes it): He takes fruit away as they fall.
@@ -6362,7 +6362,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Firefly Glade: A glowing fruit in the jar makes one more toad strike each drop.
 - Against Sugar Maple: The toxin takes 2 sizes at once from a Candied fruit.
 - Wrecking Ball: Heavy fruit are safe in the toxin.
-- Lemonade: Every bite of his toxin is a gold Lemon next.
+- Lemonade: Every bite of his toxin is a gold Apple next.
 - Ghosts (works against it): Once solid, they are down in his toxin.
 - Balloons (uses it): The toxin and toads leave a floating Balloon alone.
 - Heavy and bouncy fruit (uses it): The toxin does not touch them.
@@ -6640,7 +6640,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Double Blossom: The free second fruit keeps its own size.
 - Long Arm: Choose how far it falls and you choose the size it lands as.
 - Against Bullseye: The fruit is often a different size when it lands.
-- Lemonade: A fruit that locks in at another size is a gold Lemon next.
+- Lemonade: A fruit that locks in at another size is a gold Apple next.
 - Bath Plug: Used in this boss's jar, it stuns the boss for 5 drops.
 - Picking your moment (uses it): Drop height decides the size it lands as.
 - Picking your moment (works against it): Every 4th fruit changes size as it falls.
@@ -6991,7 +6991,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Growth Spurt: Overripe fruit go mouldy on the floor, where they would have grown.
 - Against Wine Cellar: Overripe fruit go mouldy on the floor, where a Spirit would age.
 - Against Venus Flytrap: Overripe fruit go mouldy on the floor, where they would have grown.
-- Lemonade: Each time he spreads mould, your Next is a gold Lemon.
+- Lemonade: Each time he spreads mould, your Next is a gold Apple.
 - Ghosts (works against it): They end up on the floor, where fruit go mouldy.
 - Overripe (works against it): It goes mouldy the moment it rests on the floor.
 - Treats, Charged, Coin, Candy and Brittle fruit (works against it): Candied fruit go mouldy anywhere in the pile.
@@ -7327,7 +7327,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Sugar Glass Pear: Glass turns his beam onto the fruit touching it.
 - Against Monstera: Overripe fruit shrink here where they would have grown.
 - Against Fruit Fly Trap: Overripe fruit shrink here where they would have grown.
-- Lemonade: Every fruit he shrinks is a gold Lemon next.
+- Lemonade: Every fruit he shrinks is a gold Apple next.
 - Balloons (uses it): A parasol: it takes his next beam. In phase 2 he fires again a drop later.
 - Glass (works against it): A lens: when he fires, the fruit touching it are Parched too.
 - Overripe (works against it): It shrinks a size where it would have grown.
@@ -7342,7 +7342,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Compost: Each fruit they carry off is destroyed, so the Mult grows.
 - Clean Plate: They keep the jar emptier for you.
 - Against Hoarder: One fruit less in the jar, every 6 drops.
-- Lemonade: Each fruit they carry off is a gold Lemon next.
+- Lemonade: Each fruit they carry off is a gold Apple next.
 - Destroyed fruit (makes it): A fruit they carry off counts as destroyed.
 - Curses (makes it)
 
@@ -7504,7 +7504,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Clean Plate: They clear 3 small fruit out of the jar.
 - Bonfire: Their meal lights the next 3 merges.
 - Aphid Patrol: She shoos the locust off the fruit she rides.
-- Lemonade: Each bite the locusts take is a gold Lemon next.
+- Lemonade: Each bite the locusts take is a gold Apple next.
 - Destroyed fruit (makes it): The 3 fruit they eat count as destroyed.
 - Curses (makes it)
 
@@ -9298,7 +9298,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it, Blue Cheese: Worms sends you mouldy pairs.
 - Uses it, Ice Sculptor: Frost sends you frozen fruit.
 - Uses it, Compost: Ants, Spider Mites, Earwigs and Locusts destroy fruit.
-- Uses it, Lemonade: Every fruit a curse takes or changes makes your Next a gold Lemon.
+- Uses it, Lemonade: Every fruit a curse takes or changes makes your Next a gold Apple.
 - Keeps you safe, Hardy: Stops the Orchard curses. It is a Legendary upgrade.
 - Keeps you safe, Pesticide: Stops Worms and Queensland Fruit Fly.
 - Keeps you safe, Aphid Patrol: She clears slime, wool, shells, stings, grubs, spikes, locusts and crabs off the fruit she rides.
@@ -9535,7 +9535,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it: Treasure Hunter, Golden Age, Philosopher's Stone, Golden Hand, Fort Knox, Gold Digger, Crystal Cave, Stonehenge, Prospector, Golden Apple Tree, Gold Leaf, Golden Hour, Midas, Alchemy, Golden Rain, Geode, Kintsugi, Magpie, Golden Berry.
 - Uses it, Treasure Hunter: +0.5 Mult for each gold fruit in the jar.
 - Uses it, Golden Delicious: Every Apple you make is gold.
-- Uses it, Lemonade: What a boss or a curse takes comes back as a gold Lemon.
+- Uses it, Lemonade: What a boss or a curse takes comes back as a gold Apple.
 - Uses it, One for Joy: Gold merges get ×2, or ×3 when both fruit are gold.
 - Uses it, Fort Knox: Coins paid by gold become Mult, and gold never counts as over the line.
 - Uses it, Bleak Night: Gold fruit keep their faces.

@@ -53,7 +53,7 @@
 + ccave sthenge
 * hunter: +0.5 Mult for each gold fruit in the jar.
 * gdel: Every Apple you make is gold.
-* lemonade: What a boss or a curse takes comes back as a gold Lemon.
+* lemonade: What a boss or a curse takes comes back as a gold Apple.
 * mag.One_for_Joy: Gold merges get ×2, or ×3 when both fruit are gold.
 * fknox: Coins paid by gold become Mult, and gold never counts as over the line.
 * bleak: Gold fruit keep their faces.
@@ -945,7 +945,7 @@
 = pesti: Stops Worms and Queensland Fruit Fly.
 = lady.Aphid_Patrol: She clears slime, wool, shells, stings, grubs, spikes, locusts and crabs off the fruit she rides.
 = flag: No curses at all.
-* lemonade: Every fruit a curse takes or changes makes your Next a gold Lemon.
+* lemonade: Every fruit a curse takes or changes makes your Next a gold Apple.
 ## t.pact | Contracts | The run | sign
 ~ A handicap you can sign for one jar, for pay.
 . From depth 2, every jar without a boss offers one, and each kind on offer is equally likely. Signing is always up to you.
