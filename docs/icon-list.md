@@ -272,6 +272,10 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `ladder` | Stepladder | Rare | A merge that makes a fruit one size bigger than your last merge did gets ×1.5 Mult, then ×2, ×2.5, up to ×4. Making any other size starts it over. |
 | `cake` | Upside-Down Cake | Legendary | Merge points are turned over. Making a Strawberry (2) is worth 66 points and making a Watermelon (11) is worth 3. |
 | `chairs` | Musical Chairs | Rare | Every 8 drops, the biggest fruit in the top half of the pile swaps places with the smallest fruit in the bottom half, if it is the bigger one. |
+| `room` | Breathing Room | Rare | Starts at ×1 Mult, +0.5 for every empty charm slot. |
+| `cutting` | Cuttings | Rare | Tap it between jars and pick another charm you hold. That charm scores twice until you pick again. Not pets, Legendary, Cursed or fused charms. |
+| `timer` | Egg Timer | Rare | Active (tap it in a jar, then Use; 10 charge, 1 per merge): it runs for 10 seconds, and every merge in that time adds ×0.5, up to ×6. After it rings, the first fruit you drop that merges gets it all. |
+| `still2` | Still Life | Uncommon | +0.4 Mult for every fruit of size 6 or bigger that has not moved for 6 drops. |
 
 ## Batch 4: Orchard items (77)
 

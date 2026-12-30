@@ -21,7 +21,7 @@ const SP9=(()=>{const{Z,S,L,F,T,C}=SP2,K=NBK,I=(G,i,j,c)=>K.put(G,i,j,c),gold=SP
   K.part(G,()=>K.rect(G,-22,-5,44,3,(i,j,w)=>K.shade(wht,1.06-.4*i/w-.16*j,i,j,.12)));K.part(G,()=>K.rect(G,-19,-2,38,2,(i,j,w)=>K.shade(wht,.7-.35*i/w,i,j,.1)));
   /* the brass rod, the curtains on their rings */
   drape(G,-12.6,-47,-1,b,f);drape(G,12.6,-47,1,b,(f+1)&3);
-  K.part(G,()=>K.rect(G,-26,-49,52,2,(i,j,w)=>K.shade(C.brass,1.05-.45*i/w-.3*j,i,j,.15)));for(const x of[-27.5,27.5])K.part(G,()=>K.ell(G,x,-48,2.2,2.2,S(C.brass)));}),
+  K.part(G,()=>K.rect(G,-26,-48,52,2,(i,j,w)=>K.shade(C.brass,1.05-.45*i/w-.3*j,i,j,.15)));for(const x of[-27.5,27.5])K.part(G,()=>K.ell(G,x,-47,2.2,2.2,S(C.brass)));}),
  /* the glass of water with the cutting in it: h = how far the stem has grown (0 to 3), b = its bubbles (0 to 2), n = 1 the two leaves are lifted */
  glass:(h,b,n)=>Z('cg'+h+b+n,70,90,G=>{
   K.part(G,()=>K.rect(G,-12,-2,24,2,(i,j,w)=>K.shade(C.wood,1.05-.5*i/w-.3*j,i,j,.2)));
@@ -58,7 +58,7 @@ const SP9=(()=>{const{Z,S,L,F,T,C}=SP2,K=NBK,I=(G,i,j,c)=>K.put(G,i,j,c),gold=SP
  yolk:()=>Z('ey',60,40,G=>{K.part(G,()=>K.ell(G,0,-1,12,7,(i,j,u,v)=>K.shade(shl,1-.3*u-.2*v,i,j,.15)),{ol:'#6a1236'});K.part(G,()=>K.ell(G,0,-2.4,8,5.4,(i,j,u,v,w)=>K.shade(gold.slice(1),K.lit(u,v,w,.35),i,j,.2)),{ol:gold[0]});for(const[i,j]of[[-4,-5],[-3,-5],[-4,-4],[-2,-6]])I(G,i,j,'#ffffff');}),
  /* the easel, its canvas bare but for a pencil sketch: the table's edge and a bowl */
  easel:()=>Z('es',90,110,G=>{K.part(G,()=>L(G,0,-40,1.3,4,-1,1.3,['#2c1420','#40242c','#6e4420','#8a5630']));for(const d of[-1,1])K.part(G,()=>L(G,d*2,-42,1.5,d*17,-1,1.7,C.wood));
-  K.part(G,()=>K.rect(G,-2,-52,4,12,(i,j)=>K.shade(C.wood,1-.2*i,i,j,.2)));
+  K.part(G,()=>K.rect(G,-2,-48,4,8,(i,j)=>K.shade(C.wood,1-.2*i,i,j,.2)));
   K.part(G,()=>K.rect(G,-19,-43,38,30,(i,j,w,h)=>i<1||j<1?lin[3]:i>w-2||j>h-2?lin[0]:j>19?K.shade(['#e0b888','#f0d4a8','#f8e6c4'],.9-.5*i/w,i,j,.5):K.shade(['#c8dcd8','#dcebe4','#eef6ee'],1.02-.5*i/w-.012*j,i,j,.6)),{ol:'#5a3a2a'});
   for(let i=-17;i<17;i++)if(i%7!==3)I(G,i,-23,'#b08a68');
   K.part(G,()=>K.rect(G,-22,-13,44,3,(i,j,w)=>K.shade(C.wood,1.08-.5*i/w-.18*j,i,j,.2)));K.part(G,()=>K.rect(G,-3,-44,6,3,(i,j,w)=>K.shade(C.wood,1.05-.4*i/w-.15*j,i,j,.2)));
@@ -75,7 +75,7 @@ Object.assign(FXS,{
   if(!RMO)for(let k=0;k<Math.min(3,s.cn);k++){const u=(SPX.stp(t,12)/12*(.34+s.cn*.05)+k*.37)%1,d=k&1?-1:1;if(u>.86)continue;NBK.draw(c,SP9.leaf(Math.floor(u*14+k)&1),fq(x+d*(4+u*30)*P,P),fq(y-(15+u*22+Math.sin(u*9+k)*3)*P,P),P);}}),hit(s,o,A){if(s.p>0&&!(s.fq>A.t-.5))s.fq=A.t;},ev(){}},
  /* the cutting: a bud until a charm is picked, then the stem shoots up and its big leaf opens with that charm on it. It nods when the charm counts again */
  cutting:{...spRim('cutting',.4,36,.7,[],(c,x,y,g,f,t,n,s)=>{const P=g.P,id=s.l.id||'';if(s.ci!==id){if(s.ci!=null)s.gt=t;s.ci=id;}const k=s.gt!=null&&!RMO?Math.floor((t-s.gt)*10):99,b=RMO?1:[0,1,2,1][SPX.stp(t,3)&3];if(!id){spD(c,SP9.glass(0,b,0),x,y,g);spD(c,SP9.bud(),x+P,y-24*P,g);return;}
-  const h=Math.min(3,k),on=f>=0&&f<9&&k>12,j=on&&!RMO?[0,-1,2,3,2,1,0,1,0][f]:0;spD(c,SP9.glass(h,on?2:b,on&&j>1?1:0),x,y,g);const H=[24,26,28,28][h]+j;if(k<2)spD(c,SP9.bud(),x+P,y-H*P,g);else{spD(c,SP9.pad(k<4?0:k<6?1:2),x+P,y-H*P,g);const z=k<6?0:k<7?.6:k<8?1.2:k<9?1.1:1;if(z)spIc(c,id,x+P,y-(H+9.6)*P,16*z,P);if(k>6&&k<12||on&&f>1)for(const d of[-1,1])fxStar(c,fq(x+(1+d*(15+(f&1)))*P,P),fq(y-(H+16-(f&1)*2)*P,P),P,(on?f:k)&1?2:1,'y');}}),hit(s,o,A){if(s.p>0&&!(s.fq>A.t-.6))s.fq=A.t;},ev(){}},
+  const h=Math.min(3,k),on=f>=0&&f<9&&k>12,j=on&&!RMO?[0,-1,2,3,2,1,0,1,0][f]:0;spD(c,SP9.glass(h,on?2:b,on&&j>1?1:0),x,y,g);const H=[23,25,27,27][h]+j;if(k<2)spD(c,SP9.bud(),x+P,y-H*P,g);else{spD(c,SP9.pad(k<4?0:k<6?1:2),x+P,y-H*P,g);const z=k<6?0:k<7?.6:k<8?1.2:k<9?1.1:1;if(z)spIc(c,id,x+P,y-(H+9.6)*P,16*z,P);if(k>6&&k<12||on&&f>1)for(const d of[-1,1])fxStar(c,fq(x+(1+d*(15+(f&1)))*P,P),fq(y-(H+16-(f&1)*2)*P,P),P,(on?f:k)&1?2:1,'y');}}),hit(s,o,A){if(s.p>0&&!(s.fq>A.t-.6))s.fq=A.t;},ev(){}},
  /* the egg timer. Lamps: gold = its charge, red = the merges it has counted. It ticks while it runs, rings, then stands open until a dropped fruit takes what is in it */
  timer:{...spRim('timer',.66,38,1.3,[],(c,x,y,g,f,t,n,s)=>{const P=g.P,l=s.l,run=l.t>0,op=l.x>1,rk=s.rt!=null?Math.floor((t-s.rt)*14):99,pk=s.pt!=null?Math.floor((t-s.pt)*14):99,rg=rk<15,a=run?Math.floor((10-l.t)*3):0,rdy=!run&&!op&&l.c>=10,w=RMO?0:rg?rk&1?1:-1:run?SPX.stp(t,4)&1:0,hop=!RMO&&rdy&&SPX.stp(t,6)%16<3?[1,2,1][SPX.stp(t,6)%16]:0;
   const o=RMO?op?3:0:op?rk<12?rk&2?1:0:Math.min(3,rk-11):pk<4?3-pk:0;spD(c,SP9.cup(run||op||rg?l.n:Math.min(10,l.c||0),run||op||rg?1:0),x,y,g);const X=x+w*P,Y=y-hop*P;if(o)spD(c,SP9.yolk(),X,Y-29*P,g);spD(c,SP9.egg(a),X,Y,g);spD(c,SP9.bowl(),x,y,g);spD(c,SP9.cap(rdy&&SPX.stp(t,6)%16<5||run&&w?1:0,o),X,Y-29*P,g);
