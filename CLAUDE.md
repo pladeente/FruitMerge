@@ -35,7 +35,7 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
 - [ ] **10. The new unlockables (the user, 23 Dec; no longer waiting on balance, 25 Dec).** Drawn, not wired in, on `claude/overripe-art-pack` (never merge it whole). Each folder's notes have the ids, wiring steps and unlock ideas. The user picks the award for each first: list them, wait for the go. A look can also go in locked with no award through `SOON`.
   - [ ] 19 profile pictures for a Ripeness 8 win with each jar (`art/profile/NOTES.md`)
   - [ ] The Hardcore set: picture, frame and the new title Bare Bones (same notes; its look `tx-hbb` is in `art/profile/titles.css`)
-  - [ ] Awards for the 14 new bosses and the 4 finals (the user, 30 Dec: creative, the hardest open a Duet look): 18 listed in `DESIGN.md` "Awards for the 14 new bosses", sent, waiting on the go. Four looks need Duet first (fly, fox, dragon, lion)
+  - [ ] Awards for the 14 new bosses and the 4 finals (the user, 30 Dec: creative, the hardest open a Duet look): 18 listed in `DESIGN.md` "Awards for the 14 new bosses", sent, no go yet. **Ignore the looks named there (drafts, the user, 30 Dec): they put the right art on a new branch, then match the eight Legendary awards to it**
 - [ ] **11. The rest of the Duet branch** (`claude/awesome-heisenberg-64yxr6`, never merge it whole):
   - [ ] To ask: the Animated label for the six older backgrounds (redrawn in v1.198) that did not move before
   - [ ] The mascot: tips at Ripeness 1 only, named Cocky (24 Dec). The red-tailed black cockatoo replaces the fruit fly (Dee, 23 Dec): ten sprites and wiring notes on `claude/project-thread-3kxrss` (`art/mascot/cockatoo/NOTES.md`), art only; the older plan is `art/mascot/fruit-fly-notes.md`
