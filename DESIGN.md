@@ -1606,7 +1606,7 @@ The user's go on 30 Dec ("Yes" to all ten as listed). Scenes in `splash8.js`, te
 
 | Charm | Rule | How it works in the code | Scene |
 |---|---|---|---|
-| Rainy Day Fund `rainy` (Common) | Its sell price goes up 1 coin every jar cleared | `ch.v` goes up in `RG.offer`, `RG.sv` adds it after the half price. Gobbler eats the whole of it | Rim: a jar of coins under an umbrella, fuller each jar |
+| Rainy Day Fund `rainy` (Common) | Its sell price goes up 1 coin every jar cleared | `ch.v` goes up in `RG.advance`, `RG.sv` adds it after the half price. Gobbler eats the whole of it | Rim: a jar of coins under an umbrella, fuller each jar |
 | Antiques Fair `antique` (Uncommon) | +0.1 Mult for every coin your charms would sell for, itself included | `RG.svA`. Haggler doubles it, Cursed charms count 0 | Rim: a stall, clock, vase and lamp, a tag with the total |
 | First Pancake `pancake` (Rare) | The first merge of a jar scores nothing, its size gets +1 seed level | The seed counts from the next merge on. The merge still feeds combos and counters | Rim: a stove and pan, the pancake flips, misses and hangs over the edge for the jar |
 | Lemonade `lemonade` (Uncommon) | A boss or curse destroys or changes a fruit: Next is a gold Lemon (4), once a drop | `lmH(f)` marks a fruit a boss or curse is taking, `lmGo()` pays. All 44 bosses and 35 curses were run one by one to check each reports it. **A new boss or curse that takes or changes fruit must call `lmH`.** Your own Thorny pops do not count | Rim: a lemonade stand, a glass poured each time |

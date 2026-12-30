@@ -1241,6 +1241,26 @@ Before: 3 pairs in 24 jars, ×0.98 to ×1.00.
 - **The three with a Chameleon lead** (a plain Chameleon is strong alone too). Egg Hunt is above Confetti Cannon (×1.67).
 - **The Thorny ones score below an empty build alone.** Their pops count as merges now, but the bot held none of the charms that pay for a pop (Cactus Garden, Briar Patch, Ashes). With the new rule Sleepy Hollow is ×0.94 (was ×0.90), Venus Flytrap ×0.93 (was ×0.91).
 
+## Batch 6 of the 64 ideas (v1.282, 30 Dec)
+`tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds (16 for the Legendaries), an average bot that does not aim for any of them.
+
+| Charm, with | Against the same without it |
+|---|---|
+| Upside-Down Cake alone / Cherry Orchard / Small Fry + Nursery | ×3.86 / ×4.65 / ×5.91 |
+| Upside-Down Cake, Honey + Crumbs + Juicer (points from charms are not turned over) | ×2.08 |
+| Upside-Down Cake, Rich Soil + Weeding / those + Heavyweight | ×1.67 / ×1.27 |
+| Other Legendaries alone: Cornucopia / Stowaway / Heirloom | ×2.35 / ×1.70 / ×1.22 |
+| Stowaway, Honey + Crumbs + Juicer | ×2.50 |
+| Stepladder alone / with Chain Reaction | ×1.52 / ×1.65 |
+| Technically a Berry alone / Berry Picker + Jam / those + Citrus Grove | ×1.00 / ×1.64 / ×1.89 |
+| Golden Delicious alone / Gold Standard + Magpie | ×1.08 / ×1.53 |
+| Underdog alone / Weeding | ×1.30 / ×1.94 |
+| Antiques Fair with Rainy Day Fund, Juicer and Honey, all at their first price | ×1.52 |
+| First Pancake | ×1.12 in its first jar, one seed level kept for good |
+| Musical Chairs alone / with Underdog | ×1.00 / ×1.05 |
+| Rainy Day Fund, Lemonade | not in this test: one pays when sold, the other needs a boss |
+
+@@RUNS@@
 ## Batch 5 of the 64 ideas (v1.278, 30 Dec)
 `tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds, a bot that does not aim for variants. "Grew" is what a jar adds for the rest of the run. No whole runs yet.
 
