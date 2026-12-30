@@ -1241,6 +1241,23 @@ Before: 3 pairs in 24 jars, ×0.98 to ×1.00.
 - **The three with a Chameleon lead** (a plain Chameleon is strong alone too). Egg Hunt is above Confetti Cannon (×1.67).
 - **The Thorny ones score below an empty build alone.** Their pops count as merges now, but the bot held none of the charms that pay for a pop (Cactus Garden, Briar Patch, Ashes). With the new rule Sleepy Hollow is ×0.94 (was ×0.90), Venus Flytrap ×0.93 (was ×0.91).
 
+## Batch 7 of the 64 ideas (v1.283, 30 Dec)
+One jar at depth 3 from empty, 24 shared seeds, an average bot that does not aim (`jar.js`, with Cuttings' pick made and Egg Timer used whenever it is charged). Still Life also on a pile four jars old, 12 seeds (`builds.js`), because an empty jar has few big fruit.
+
+| Charm, with | Against the same without it |
+|---|---|
+| Breathing Room alone (4 empty slots, ×3) / with Juicer + Chain Reaction (2 empty, ×2) | ×2.91 / ×1.97 |
+| Breathing Room with Stowaway (4 empty, counted twice: ×9) | ×8.79 |
+| Cuttings on Juicer / on Chain Reaction / on Still Life (empty jar) | ×1.56 / ×1.14 / ×1.01 |
+| Egg Timer alone / with Chain Reaction | ×1.16 / ×1.33 |
+| Still Life, empty jar / full pile / full pile with Rich Soil | ×1.04 / ×1.62 / ×1.39 |
+
+Egg Timer rang 43 times in 24 jars, mostly at ×3.5 to ×4.5. The bot spent only 25 of them before the jar ended and never held one for a big merge, so a person gets more.
+
+Whole runs, 24 shared seeds, average bot, held from the start, no pets (`rbot.js`): Breathing Room reached depth 5.25 with 1 win(s), Full House 6.04 with 6, Still Life 5.42 with 4, nothing 5.06 with 3. The bot fills every slot, which switches Breathing Room off, so its number says little: it needs a player who keeps slots empty.
+
+To judge in play: Breathing Room with two or three charms and Stowaway, and whether Egg Timer's 10 seconds feel right.
+
 ## Batch 6 of the 64 ideas (v1.282, 30 Dec)
 `tools/bot/jar.js`, one jar at depth 3 from empty, 24 shared seeds (16 for the Legendaries), an average bot that does not aim for any of them.
 
