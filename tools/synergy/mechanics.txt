@@ -1228,7 +1228,7 @@
 . In phase 2, every 3 drops made in the dark he swaps two fruit, taking one away from its match. Red eyes blink where he did it.
 > Glowing | It stays lit, and lights the fruit touching it.
 < Charged | Its merge blows the bulb: his next light does not come.
-< Chameleon | You can't see it, even with the lights on.
+< Chameleon | At rest it is only a dark shape with eyes, even with the lights on.
 ## masks
 . The pile you bring in goes to Comedy. Tragedy starts empty.
 . Only fruit in the same jar can merge, and tools reach the jar you are playing.

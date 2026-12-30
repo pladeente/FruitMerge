@@ -4482,7 +4482,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Melon Queen: Her Watermelon is the biggest fruit in the jar, so every Chameleon merge scores as a Watermelon.
 - Against Mooleywonk: In phase 2 a stolen Chameleon costs what its big merge would have scored.
 - Anansi: A Chameleon merge one size too small still counts.
-- Against The Blackout: A Chameleon can't be seen, even with the lights on.
+- Against The Blackout: A Chameleon at rest is only a dark shape with eyes, even with the lights on.
 - Against The Thief: He takes one more charm until a Chameleon that landed merges.
 - Northern Lights: Those Chameleons float up as well, and pay by their own height.
 - True Colours: Every Chameleon that merges adds Mult by its colour.
@@ -6419,7 +6419,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: In phase 2, every 3 drops made in the dark he swaps two fruit, taking one away from its match. Red eyes blink where he did it.
 - Rule: Helps you, Glowing fruit: It stays lit, and lights the fruit touching it.
 - Rule: Feeds the boss, Charged fruit: Its merge blows the bulb: his next light does not come.
-- Rule: Feeds the boss, Chameleon fruit: You can't see it, even with the lights on.
+- Rule: Feeds the boss, Chameleon fruit: At rest it is only a dark shape with eyes, even with the lights on.
 - Firefly Glade: Glowing fruit stay lit in the dark, and light the fruit touching them.
 - Ghost Bat: Comes a drop sooner here, and Ghosts find their twin without you.
 - Flying Fox: Comes a drop sooner here.
@@ -6435,7 +6435,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Ripen: You have to tap a fruit you cannot see.
 - Against Shears: You have to tap a fruit you cannot see.
 - Against Spark Bush: A Charged merge blows his bulb, so his next light does not come.
-- Against Chameleon Plum: A Chameleon can't be seen, even with the lights on.
+- Against Chameleon Plum: A Chameleon at rest is only a dark shape with eyes, even with the lights on.
 - Power Line: The Bridges pull matching fruit together while you can't see them.
 - Tether: Tied fruit find each other in the dark.
 - Torch: Used in this boss's jar, it stuns the boss for 5 drops.

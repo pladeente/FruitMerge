@@ -1628,7 +1628,7 @@ compost vise: A rock he crushes counts as destroyed.
 ggraft x vise: Glass touching a closing wall shatters.
 mtap x vise: A Sticky fruit touching a wall keeps it shut the next time they open.
 sbush x dark: A Charged merge blows his bulb, so his next light does not come.
-cplum x dark: A Chameleon can't be seen, even with the lights on.
+cplum x dark: A Chameleon at rest is only a dark shape with eyes, even with the lights on.
 sbush swarm: A Charged merge zaps the gnats, so your next 2 fruit are sized by your Orchard.
 treat x swarm: A Treat that lands makes your next 3 fruit Cherries.
 smaple x swarm: A Candied fruit that lands makes your next 3 fruit Cherries.

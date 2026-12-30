@@ -225,14 +225,19 @@ klgggGkklgggGk
 kggggGkkggggGk
 .kGGGk.kGGGk.
 ..kkk...kkk..`,CHP={k:K,l:'#c8f0a0',g:'#7bc950',G:'#3f8a3a'};
+/* v1.285.1 (the user: fruit pictures were disappearing): a hidden Chameleon is its own shape in the dark's colours, a violet edge round it, lit from above. You see where it is and how big, never which fruit by its colours */
+const CAM={},camo=l=>{if(CAM[l])return CAM[l];const S=SPR[l];if(!S)return null;const w=S.width,h=S.height,v=document.createElement('canvas');v.width=w;v.height=h;const x=v.getContext('2d');x.drawImage(S,0,0);const n=ARW[l],q=w/n,I=x.getImageData(0,0,w,h),d=I.data,on=(i,j)=>i>=0&&j>=0&&i<n&&j<n&&d[(Math.floor((j+.5)*q)*w+Math.floor((i+.5)*q))*4+3]>127,M=[];
+ for(let j=0;j<n;j++)for(let i=0;i<n;i++)if(on(i,j))M.push([i,j,!on(i,j-1)?'#a58fe6':!on(i-1,j)||!on(i+1,j)?'#6d58ad':!on(i,j+1)?'#4a3a80':!on(i,j-2)||!on(i-1,j-1)||!on(i+1,j-1)?'#43366e':(i+j)%2&&on(i,j-3)&&!on(i,j-4)?'#362b5a':'#261d42']);
+ x.clearRect(0,0,w,h);for(const[i,j,c]of M){x.fillStyle=c;x.fillRect(Math.round(i*q),Math.round(j*q),Math.round((i+1)*q)-Math.round(i*q),Math.round((j+1)*q)-Math.round(j*q));}return CAM[l]=v;};
+if(FXS.B_dark)FXS.B_dark.camo=(c,f,r)=>{const v=camo(f.l),q=r*(ARS[f.l]||1);if(!v)return dot(c,f.x,f.y,r,'#261d42');c.save();c.translate(f.x,f.y);c.rotate(f.a||0);c.imageSmoothingEnabled=false;c.drawImage(v,-q,-q,q*2,q*2);c.restore();};
 wrap('B_dark',{
  tick(s,g,dt){if(s.blT>0)s.blT-=dt;for(const q of s.rd||[])q.t+=dt;s.rd=(s.rd||[]).filter(q=>q.t<2.3);},
  front(c,g,s,t){if(s.dnt!=null||!s.l.bb)return;/* the bulb is blown: a dark hollow with teeth of glass, a wire still glowing, smoke */const Q=fxBP(g),x=fq(g.L+(g.R-g.L)*.62,Q),y=fq(fxRim(g)-62*g.K,Q);c.save();c.globalAlpha=s.p;for(let j=-3;j<=3;j++)for(let i=-3;i<=3;i++)if(i*i+j*j<=10)cell(c,x+i*Q,y+j*Q,Q,'#160c22');
   for(const[i,j]of[[-3,-1],[-3,0],[-2,1],[-2,2],[-1,1],[0,2],[1,1],[1,0],[2,1],[3,0],[3,-1],[2,-2],[-2,-2]])cell(c,x+i*Q,y+j*Q,Q,(i+j)&1?'#e4f4ff':'#8fb8d8');cell(c,x-Q,y-2*Q,Q,'#8a92a8');cell(c,x+Q,y-2*Q,Q,'#8a92a8');if(st(t,9)%4)cell(c,x,y-Q,Q,st(t,9)%2?'#ff7a2a':'#c4203a');
   for(let k=0;k<4;k++){const f=(t*.4+k/4)%1;if(by(k*3,Math.floor(f*9))>f)cell(c,x+Math.sin(f*7+k)*2*Q,y-(3+f*16)*Q,Q,f<.4?'#8f8a99':'#5f5a6b',f>.5?2:1,1);}c.restore();},
  top(c,g,s,t){if(s.dnt!=null)return;const P=g.P;c.save();c.imageSmoothingEnabled=false;
-  /* a Chameleon you can not see: only its two eyes, now and then */
-  for(const q of s.l.ch||[]){const f=(t*.37+q.x*.013)%1;if(f>.3)continue;c.globalAlpha=s.p*(f<.04||f>.26?.4:.9);const v=spr('dkche',CHE,CHP);im(c,v,q.x,q.y,P);const lk=f<.15?-1:1;for(const e of[-1,1])cell(c,q.x+(e*3.5+lk)*P-P,q.y-P,P,K,2,2);}
+  /* a Chameleon you can not see: its two eyes, open but for a blink */
+  for(const q of s.l.ch||[]){const f=(t*.37+q.i*.29)%1;c.globalAlpha=s.p*.9;const P=clampN(Math.round(q.r/7),2,g.P);if(f>.94&&!RMO){for(const e of[-1,1])cell(c,q.x+e*3.5*P-2*P,q.y,P,'#7bc950',4,1);continue;}const v=spr('dkche',CHE,CHP);im(c,v,q.x,q.y,P);const lk=f<.47?-1:1;for(const e of[-1,1])cell(c,q.x+(e*3.5+lk)*P-P,q.y-P,P,K,2,2);}
   /* red eyes blink where he has been */
   for(const q of s.rd||[])for(const o of q.p){const u=q.t,sh=u<.1||u>.8&&u<.9||u>2.15,cv=spr('dkred',RED,RDP);c.globalAlpha=s.p;if(sh){for(const e of[-1,1])cell(c,o.x+(e<0?-7:2)*P,o.y,P,'#ff5a4a',5,1);continue;}for(let k=0;k<40;k++){const a=k*.157,r=(8+k%3)*P;if(by(k,k*3)<.5)cell(c,o.x+Math.cos(a)*r*1.15,o.y+Math.sin(a)*r*.7,P,'#e0183066');}im(c,cv,o.x,o.y,P);}
   c.restore();},

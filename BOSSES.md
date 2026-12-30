@@ -209,7 +209,7 @@ The user: reactions must not make a boss easier. One fruit is the way out, the o
 | The Tide | Balloon: while it floats, half the swing (phase 2: a quarter less) | Glowing: 5% more swing. Treat: the line runs to its lowest at once | A current pushes falling fruit sideways and turns every 3 drops |
 | The Lid | Boom: the line is back up for 2 drops | Rock: 2% lower each, 3 at most. Balloon: pops when it reaches his palm | A hand covers a third of the mouth, moves every 3 drops, shown a drop ahead |
 | The Vise | Rock: jams the wall it touches for 3 drops, then is crushed | Glass: shattered by a closing wall. Sticky: its wall stays shut once | Each wall (`vL`, `vR`) opens only for a size 6+ made in its own half |
-| The Blackout | Glowing: also lights what touches it | Charged: his next light never comes. Chameleon: never seen | Every 3 drops in the dark he swaps two fruit, one taken from its match |
+| The Blackout | Glowing: also lights what touches it | Charged: his next light never comes. Chameleon: at rest only a dark shape with eyes (v1.285.1, `dkHd` and `camo`), in mid-air drawn as usual | Every 3 drops in the dark he swaps two fruit, one taken from its match |
 
 - **Rules of the third six:** `engine.js`, one block before the Melon Queen's hands: `hr*`, `ck*`, `td*`, `lh*` and `ld*`, `v*` (`vDrp vOp`), `dk*`. `peek().b3` for tests. **Drawn in** `boss-react3.js`. The Lid's hands lift through `lay`, the Vise's walls move apart on their own (`sideM`, `s.sd` in `fx.js`).
 - **Events of the third six:** `hrsand hrmend hrgum hrmark hrsave hrturn hrundo ckmv ckhit ckjam ckwind tdmoon tdbait tdturn ldboom ldrock ldpop ldhand ldnext vijam vicrush viglass viglue viseo{s} dkblow dkfizz dkswap{p}`.
