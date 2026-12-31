@@ -96,3 +96,4 @@
 #app.pcs #hd .stw,#app.pcs #hd .tol{right:calc(var(--u)*-4);bottom:calc(var(--u)*-4);min-width:calc(var(--u)*12);height:calc(var(--u)*12);padding:0 calc(var(--u)*2);border-radius:calc(var(--u)*2);font-size:calc(var(--u)*9);line-height:calc(var(--u)*12);box-shadow:0 0 0 calc(var(--u)*1.5) #2a1a3a}
 /* pages and pop-ups written in px (the run map, a sign's sheet, toasts) */
 #app.pcs .wum .mpsh{zoom:var(--pz)}#app.pcs #toast{zoom:calc(var(--pz)*.9)}
+#app.wd.pcs~.coach .go,#app.wd.pc~.coach .go{font-size:calc(var(--u)*10);padding:calc(var(--u)*4) calc(var(--u)*9);min-height:0}#app.wd.pcs~.coach small,#app.wd.pc~.coach small{font-size:calc(var(--u)*7)}

@@ -1,6 +1,6 @@
-/* pc.js (31 Dec 2026): the jar on a PC (layout 1 in docs/pc-layout/LAYOUT-NOTES.md; the user approved docs/pc-layout/pc on 23 Dec and picked the full version again on 31 Dec). A mouse and a window of at least 426 x 256 cells.
+/* pc.js (31 Dec 2026): the jar and the run map on a PC (layout 1 in docs/pc-layout/LAYOUT-NOTES.md; the user approved docs/pc-layout/pc on 23 Dec and picked the full version again on 31 Dec). A mouse and a window of at least 426 x 256 cells.
    It stands on wide.js: G.wd is on too, so the canvas fills the window, every scene and all weather reach its edges, and the live parts (charm slots, tools, coins, Run Info, the boss's face) are the same elements. Its own are the sizes and the places: wide.js hands over in wdFit, wdCols, wdSync and wdTip while G.pc is on, and pc.css only speaks to #app.pc. Nothing here runs on a touch device.
-   On only while a jar is up (played or paused). Between jars the window looks as it always has until those screens are drawn for a PC: pcTick watches for the change.
+   G.pc is on only while a jar is up (played or paused). Between jars (pcScr) a PC gets the sideways screens of wide-ui.js and shopfront.js at its own cell size (pcWC, #app.pcs), and its own map (pcMap). pcTick watches for the change. The menus are still the narrow page.
    Left: charms with their names, Orchard, bag. Right: Next and Drops, Mult, tools with their keys, coins and Run Info, the boss of the depth. */
 const PC={W:426,H:256,MG:6,LW:106,HD:13},pcFine=()=>!WDQ[0].matches;
 /* the cell in device px: the biggest whole one with 256 across the window's height, half steps under 768 px, and never so big that the width falls under 426 */
