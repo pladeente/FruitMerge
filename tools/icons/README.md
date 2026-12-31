@@ -48,6 +48,16 @@ What we propose, for the user to answer (29 Dec: it is easier for them to read t
 - **A new list:** add it to `ideas.json` and publish that file alone. An id is never used again for another idea. What the user passes moves to `ideas-go.json` (the build list: take an idea out once it is in the game), what they turn down goes
 - Test: `NODE_PATH=$(npm root -g) node tools/icons/ideas-test.js [folder for pictures]`
 
+## The Fellas tab
+
+Every Fella's name, its move and its frames, for the user to change (31 Dec: they asked for the names, "maybe even their animations"). `page/fella.js`, `fella.css`, `fella.json` and `fella-game.js` (the game's own colours and glow, copied, so the preview is what the game shows).
+
+- **What they can do:** rename; play the move in all five colours; change its steps (which frame, how long, order, add, remove); draw any frame in the pixel editor, with another frame faint behind it; copy a frame into a new one (12 a Fella at most) and use it in the move; leave a note
+- **Bring it in:** `db_list` of `fella` (`limit: 200`) and of `edits` (`limit: 1000`), both `as_file: true`, then `node tools/icons/fella.js pull <fella file> <edits file>` to look, again with `--write`. Names go where they are set. Moves and frames go to `tools/fellas/own.json` and from there to `fellas-own.js` in the game, which takes their place (the first time it adds the file to `index.html` and `sw.js`: add it to the lists in `CLAUDE.md` and `ARCH.md` too). **Look at every new frame** enlarged and in all five colours before it goes in: stray squares, gaps in the outline, feet off the bottom row. A changed name may also stand in `DESIGN.md`
+- **After that, and after a new Fella:** `NODE_PATH=$(npm root -g) node tools/icons/fella.js make`, then publish `fella.json` and `fella-game.js`. A colour keeps its letter and a Fella its canvas, so never delete `fella.json` first
+- A drawing is in `edits` as `fl_<id>_<frame>`, packed like a screen. `save.js` keeps it, `pull.js` skips it
+- Test, under a minute: `NODE_PATH=$(npm root -g) node tools/icons/fella-test.js [folder for pictures]`
+
 ## Draw and send icons
 
 1. `node tools/icons/list.js $ICON_OUT/list.json`, then `python3 tools/icons/draw/old.py 7` for a sheet of a batch's old icons.

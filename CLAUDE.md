@@ -69,8 +69,8 @@ The user (22 Dec): one task per context window (token use), a bug scan before an
   - [x] 30 Dec, v1.283: **batch 7, the last four** (`DESIGN.md` "Batch 7 of the 64 ideas", strengths in `BALANCE.md`). On main. Icons wait for a yes or no
 - [ ] **17. A power scale on the wiki (the user, 28 Dec: "I'll need to do a power scale", start only when they bring it up):** a fusion's power by how likely it is to be had, two Commons lowest. Their sketch, weakest first: CxC, then CxU and UxU, then CxR and UxR, then anything with a Legendary, then Fusion II. The odds are in `BALANCE.md` "Golden Fry"
 - [ ] **18. An animated name for Sare:** the user draws it (sent: her name in the game's font, 45x15, and a 64x32 canvas, 29 Dec). When frames or a GIF come: `PTL` in `app.js`
+- [x] 31 Dec: the Fellas are in `/iconeditor`, a tab of their own (names, moves, frames). When the user has changed some: `tools/icons/README.md` "The Fellas tab"
 - [x] 31 Dec, v1.300: Duet's Fellas are all in (`claude/project-thread-7m6qdm`, never merge it)
-- [x] 31 Dec, v1.298: a better place for the Fellas, a tile on the main menu and your Fella standing there
 - **The order for play changes (the user, 26 Dec: go):** the item check and wiki (6), the bosses six at a time (8), Ripeness 8 (7), then balance (14). No new items or bosses until it is done; looks, music and co-op may go on (`docs/ripeness-8-plan.md`, "Order of work").
 - To judge on two real phones: a race, a co-op run, whether co-op's targets feel right (`docs/together-plan.md`)
 - **Code sweep: shelved (the user, 28 Dec), do not suggest it again.** Dead code and working scenes stay as they are: a sweep risks new bugs for nothing the user would notice. Speed work only where the user feels it slow on the phone, one scene at a time (`cost.js boss=<name> v=1`)
