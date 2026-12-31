@@ -173,12 +173,20 @@ def wee(k=0,face='dark'):
     f=a.part([(20.6,15,1),(21,10),(17.4,3.6,1),(24,4.6),(30.4,8.6),(35,15,1)],F[2],[([(16,3,1),(24,4),(31,8.4),(35,14,1),(31,13),(24,8)],F[3]),([(16.6,3,1),(20.6,8),(23,15,1),(20,16,1)],F[1])]);a.part([(27.4,6.6,1),(29.4,8,1),(26,10.4),(22,10.6,1),(22,9.4,1),(25.4,9)],ST,ol=None,cut=~f);a.part([(31,10,1),(33,12.4,1),(28,13.6),(22.6,13.6,1),(22.6,12.4,1),(27,12.4)],ST,ol=None,cut=~f)
     a.stamp_raw(4,10,HEAD,{**MS.MP,'x':'#c8404e'})
     if face=='lit': a.stamp_raw(15,20,["bbiwb...biwb"],{'b':ST,'i':'#7fd8d4','w':'#ffffff'});a.stamp_raw(15,21,["bLiiL...LiiL"],{'b':ST,'L':L,'i':'#2c7c8c'})
+    if face=='mad': a.stamp_raw(15,19,['LLb.....LL','bLLL...LLL','bbiw...wib'],{'b':ST,'L':L,'i':'#ffe680','w':'#fff6dc'})
     a.tf=None;a.zoom(.78,1,0);a.k=1
     # the case at his feet
     c=a.part([(50,69,1),(65,69,1),(65,82.4,1),(50,82.4,1)],W[2],[([(49,68,1),(66,68,1),(66,70.4,1),(49,70.4,1)],W[3]),([(60,70.4,1),(66,70.4,1),(66,83,1),(61,83,1)],W[1])]);a.part([(54,68.8,1),(54.6,66.6,1),(60.4,66.6,1),(61,68.8,1),(59.4,68.8,1),(59,68,1),(56,68,1),(55.6,68.8,1)],W[2],ol=L);a.line([(50,73.4),(65,73.4)],L,on=c,smooth=False)
     a.put(G[2],(53,73),(54,73),(61,73),(62,73),(51,69),(50,70),(63,69),(64,70));a.put(G[3],(50,69),(64,69));a.put(G[0],(53,74),(54,74),(61,74),(62,74))
     return a
-WEE={'wee0':(0,'dark'),'wee1':(1,'dark'),'wee2':(2,'dark'),'wee3':(3,'dark'),'wee4':(4,'dark'),'wee_look':(4,'lit')}
+WEE={'wee0':(0,'dark'),'wee1':(1,'dark'),'wee2':(2,'dark'),'wee3':(3,'dark'),'wee4':(4,'dark'),'wee_look':(4,'lit'),'wee_mad':(4,'mad')}
+def rain():
+    """64x64, tiles both ways: moved down and left by the code"""
+    a=Art(64,64);R_=random.Random(5)
+    for i in range(26):
+        x,y,n=R_.randrange(64),R_.randrange(64),R_.choice((3,4,6));c=['#54708a','#54708a','#8198c6'][i%3]
+        for k in range(n): a.g[(y+k)%64,(x-k//3)%64]=c
+    return a
 def compose(up,k='wee0',lit=1):
     a=far(up,lit);s_=wee(*WEE[k]).g;x,y=FEET[up][0]-26,FEET[up][1]-64;m=s_!=None;a.g[y:y+68,x:x+54][m]=s_[m];return a
 if __name__=='__main__':

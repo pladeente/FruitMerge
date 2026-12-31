@@ -9,6 +9,11 @@ nothing:[["Suit yourself. I'm always under a lamp somewhere."],["No debts? What 
 owe:[["You and me have business, lad. *Next boss.*"]],
 late:[["The boss has been and gone, lad. So has my good mood.","The price just went *up*."]],
 paid:[["Paid in full. I'm nearly disappointed."]],
-fish:[["Don't mind him. He's attached to me."],["He does the books. And the crumbs."],["He's not for sale. He won't come off."]],
-bye:[["Mind how you go. No, really. Mind it."]],
-under:[["...Is he still following me?"]]};
+gull:[["Don't feed him. He'll only want more."],["He does the collecting. I do the talking."],["He's not for sale. He found *me*."]],
+bye:[["Mind how you go. No, really. Mind it."]]};
+/* the second scene: you did not pay. hello runs from let down to furious, one drawing loop a line (the visit's ln) */
+const TYGCL={
+hello:[["Ey lad.","The boss has been and gone. And no money.","I'm not angry. I'm just disappointed.","No. Wait. *I'M ANGRY!*"]],
+take:[["Empty your pockets. All of it."]],below:[["That's not enough. *Keep going.*"]],item:[["And I'll have *this* back."]],
+gull:[["He's counting. Don't interrupt him."],["He bites. I taught him that."]],
+end:[["You had nothing, lad. Now you've got less."]]};

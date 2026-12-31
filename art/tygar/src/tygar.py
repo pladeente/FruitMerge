@@ -121,6 +121,8 @@ NE={'rest':NEAR,
 'wide':["LLL...........","LLLLLLL.......","...LLLLLLL....","...LLLLLLLL...","..LwwwwwwwwL..",".LwwwIkkIwwwL.",".LwwwkgkkwwwL.",".LswwIkkIwwsL.","..LssssssssL..","...LLLLLLLL..."],
 'dead':NEAR[:5]+["..LLLLLLLLLLLL","..LkkkkgkkkkL.","...LkkkkkkkL..","....LLkkkLL...","......LLL....."],
 'happy':["LLL...........","LLLLLLL.......",".....LLLLL....","..............","....LLLLLL....","..LLLUUUULLL..",".LLUUuuuuuuLL.",".LUUuuuuuuuuL."]}
+NE['mad']=["LLLL..........","LLLLLLLL......",".LLLLLLLLLL...","..LUUuLLLLLLL.","..LUuuuuLLLLLL","..LLLLLLuLLLLL","..LwwwwILLLLL.","..LswwwkIwwLL.","...LLswwwsLL..",".....LLLLL...."]
+NE['sad']=["..........LLLL",".......LLLLLLL","....LLLLLL....",".LLLLUUUUULL..",".LUUUuuuuuuuL.",".LUuuuLLLLLLL.",".LLLLLwIkkiwL.","..LwwwwikkisL.","...LLsswiisL..",".....LLLLLL..."]
 FE={'rest':FAR,
 'blink':FAR[:4]+["LUuuuvL.","LuuuuvL.",".LLLLL..","........"],
 'left':FAR[:5]+["LgkiwwL.",".LkisL..","..LLL..."],
@@ -128,6 +130,8 @@ FE={'rest':FAR,
 'down':FAR[:5]+["LwwwwwL.",".LIgkL..","..LLL..."],
 'wide':[".....LLL","..LLLLL.","..LLLL..",".LwwwwL.","LwIkkIL.","LwkgkkL.","LsIkkIL.",".LLLLL.."],
 'dead':FAR[:4]+["LLLLLLL.","LkkgkkL.",".LkkkL..","..LLL..."],
+'mad':["......LL","...LLLLL","LLLLLLL.","LLLLuuL.","LLLLLLL.","LIkLwwL.",".LwwwsL.","..LLLL.."],
+'sad':["LLL.....","LLLLLL..","...LLLL.",".LUUuuL.","LUuuuuL.","LLLLLuL.","LwIkLLL.",".LLLLL.."],
 'happy':[".....LLL","..LLLLL.","........","..LLLL..",".LUuuvL.","LUuuuuvL"]}
 def zeye(a,x,y,w,e,far=0):
     """an eye of a close-up: x, y the left corner of the lid's edge, w its width"""
@@ -136,10 +140,12 @@ def zeye(a,x,y,w,e,far=0):
         a.part(X([(-1,-3,1),(4,-4),(9,-2.4),(12,.4,1),(9.6,3.6),(5,5),(1,3.6)]),c[1],[(X([(-2,-4,1),(8,-4,1),(5,-.6),(0,1,1)]),c[2])],ol=None);a.line(X([(-.6,1),(2,3.4),(5.6,4.4),(9,3.2),(11.6,.6)] if e=='blink' else [(-.6,3.6),(2,1),(5.6,0),(9,1),(11.6,3.6)]),L);a.line(X([(0,1.8),(2.4,4),(5.6,5),(8.6,4)] if e=='blink' else [(0,3),(2.4,.4),(5.6,-.6),(8.6,.4)]),L)
     else:
         b=a.part(X([(0,-.4,1),(5,-.6),(11,.6,1),(9.6,3.6),(5.8,5.2),(2,3.8)]),'#fff6dc' if e!='dead' else '#0c0a18',[(X([(0,2.6),(5.4,4),(11,1.8,1),(11,6,1),(0,6,1)]),'#c9b6b0')] if e!='dead' else [],ol=L)
-        dx,dy={'left':(-2.8,0),'right':(2.6,.1),'down':(.4,1)}.get(e,(.4,-.2));cx,cy=x+(5.6+dx)*q,y+(1.7+dy)*(q if not far else .8);r=2.1 if not far else 1.4
+        dx,dy={'mad':(1.2,.6),'left':(-2.8,0),'right':(2.6,.1),'down':(.4,1)}.get(e,(.4,-.2));cx,cy=x+(5.6+dx)*q,y+(1.7+dy)*(q if not far else .8);r=(2.1 if not far else 1.4)*(.66 if e=='mad' else 1)
         if e!='dead': a.part(a.ell(cx,cy,r,r)&b,'#7fd8d4',[(a.ell(cx+.3,cy+.4,r,r),'#2c7c8c'),(a.ell(cx,cy,r*.55,r*.6),'#0c0a18')],ol=None)
         a.part(a.ell(cx-.6,cy-.7,.45,.45)&b,'#ffffff',ol=None)
         a.part(X([(-1.4,-3.8,1),(4,-3.8),(9,-1.8),(12.4,.6,1),(6,.4),(-.6,-.2,1)]),c[1],[(X([(-2,-5,1),(7,-5,1),(6,-1.8),(-1,-1,1)]),c[2])],ol=L)
+    if e=='mad' and not far: a.part(X([(-3,-9.4,1),(2,-9),(8,-5),(13.6,-.6,1),(13,3.4,1),(8,1.4),(4,-1.6),(-2,-5,1)]),F[0],ol=L);return
+    if e=='mad': a.part(X([(-2,2.4,1),(-1.6,-2,1),(4,-5.6),(11.6,-9,1),(12.6,-6),(6,-2.4),(2,.6,1)]),F[0],ol=L);return
     a.part(X([(-3,-7.4,1),(1,-7),(6,-4.6),(13,-.6,1),(12.4,.6,1),(5,-3),(0,-5)]) if not far else X([(-1,-1.4,1),(4,-4.4),(11,-7,1),(11.6,-5),(5,-2.4),(0,.4,1)]),F[0],ol=L)
 def tri(a,Q,col=T,on=None):
     """teeth: each (left x, y of the gum, right x, y of the gum, tip x, tip y), hooked like a tiger shark's"""
@@ -171,6 +177,20 @@ def mouth(a,m,h):
         tri(a,[(57.6,67.4+d*.7,62,70+d*.8,59,64.6+d*.7),(64,70.8+d*.8,68.6,72+d,66,66.4+d*.8),(70.4,72+d,75.2,72.6+d,73,67+d*.8),(77,72.6+d,81.8,72.6+d,79.6,67+d*.8),(83.8,72+d,88.4,70.8+d*.8,86.4,66.4+d*.8),(90,70+d*.7,94,67+d*.7,92.4,64+d*.7)],on=g|grow(g))
         tri(a,[(49.4,54,54,58,53.6,62.4),(54.8,57.6,60,60,59.6,65.6),(61,60.2,66.4,61,66,67),(67.4,61,73,61.2,72.4,67.4),(74.2,61,79.8,61,79,67.4),(81,60.8,86.4,60.4,85.6,66.6),(87.6,60,92.6,59,91.8,64.6),(93.6,58.6,98.6,56.4,97,62)],on=g|grow(g))
         a.line([(43.4,53),(44,49),(47.4,47)],F[0])
+    elif m=='woe':     # talking with the corners pulled right down
+        g=a.part([(50,72,1),(53,66.4),(60,63.6),(72,62.6),(84,63),(94,64.4),(99.6,69,1),(94,70.6),(84,71.6),(72,72.4),(60,72.6)],R[0],[([(60,74,1),(68,69.6),(80,69.4),(90,73,1)],R[2])])
+        tri(a,[(56.4,65,61.4,63.8,59.4,69.4),(63,63.6,68,63.2,65.8,69),(70,62.8,75.4,62.8,73,69),(77.4,62.8,82.6,63,80.4,68.8),(84.8,63.2,89.8,64,87.6,69)],on=g|grow(g))
+        a.line([(47.4,70),(48.6,74)],F[1])
+    elif m=='gnash':   # the teeth shut tight, the corners pulled down
+        g=a.part([(46,62,1),(52,59.4),(60,60),(70,61),(84,60.6),(95,58.6),(103,57.4,1),(102,66),(96,70.6),(84,74),(70,74),(57,71),(48.4,69,1)],R[0])
+        tri(a,[(50.4,69.6,55.4,71,52,63.4),(56,70.6,61,72.4,58.4,64.6),(62,72.2,67,73.6,64.4,65.6),(68,73.4,73,74,70.6,66),(74.2,74,79.2,74,77,66),(80.4,73.8,85.4,73,83,65.6),(86.4,72.8,91.2,71,89,64.4),(92,70.8,96.6,68.6,94.4,62.8)],on=g|grow(g))
+        tri(a,[(47.6,60.6,52.4,60,49.8,67),(53.4,60,58.4,60.2,55.4,68),(59.4,60.4,64.6,61,61.6,69.4),(65.6,61,70.8,61.2,67.8,70),(71.6,61.2,77,61,74.2,70),(78,61,83.2,60.6,80.4,69.8),(84.2,60.4,89.2,59.6,86.4,68.6),(90.2,59.4,95,58.4,92,66.6),(96,58.2,100.6,57.4,98,64.6)],on=g|grow(g))
+        a.line([(44.4,69),(44.2,65.4),(46.4,61.6)],F[0],on=h);a.line([(41.6,69),(42,64),(45,59)],F[1],on=h)
+    elif m=='roar':    # as wide as it goes
+        g=a.part([(45,50,1),(51,56),(58,60),(70,61),(84,60.6),(96,58),(104,53,1),(104,68),(99.6,81),(88,90),(74,91),(59,85),(48.6,72)],R[0],[([(58,90,1),(62,79),(72,74.6),(84,75.6),(95,83,1),(88,94,1),(66,94,1)],R[2]),([(58,90,1),(63,79),(71,75),(79,75.6,1),(73,80),(66,90,1)],R[3]),([(60,60,1),(84,60,1),(80,66),(66,66,1)],R[1])])
+        tri(a,[(49.6,73,54,79,54,69),(55.6,80,60.4,84.6,60.4,74.6),(62,85.6,67.2,88.4,66.4,78.6),(69,89.4,74.6,90.6,72.6,80.6),(76.6,90.8,82.4,90.4,80,80.4),(84.4,89.8,89.6,87.4,87.4,78.6),(91.4,86.4,96,82.6,93.8,74.8),(97.6,81,101.4,75.6,98.4,69)],on=g|grow(g))
+        tri(a,[(48.4,53.6,53,57.8,52.6,64),(54.4,57.6,60,60,59,69),(61,60.2,66.8,61,65.6,71.4),(67.6,61,73.4,61.2,72.4,72),(74.4,61,80.2,61,79.4,72),(81.2,60.8,86.8,60.4,86,70.8),(88,60,93,59,92.4,68.4),(94,58.4,99,56.2,97.6,65.4)],on=g|grow(g))
+        for q in([(42,52),(43,47.6),(46.4,45)],[(40,50),(41,45)]): a.line(q,F[0] if q[0][0]>41 else F[1],on=h)
     elif m=='o':
         g=a.part([(55,58,1),(62,60.6),(72,61.4),(84,61),(95,58.4,1),(95,65),(89,71.4),(80,74),(69,73),(60,68)],R[0],[([(62,74,1),(70,69),(80,69),(90,74,1),(76,78,1)],R[2])])
         tri(a,[(66,73,70.4,74,68,69),(72.2,74.4,76.8,74.6,74.6,69.4),(78.6,74.6,83.2,73.8,81,69)],on=g|grow(g))
@@ -194,12 +214,13 @@ def bone(a,m='rest'):
 def head(a,rot=-3,dx=0,dy=0,m='rest',e='rest',fw=0,hatp=None,nohat=0,bn=0):
     a.turn(rot,68,74,dx,dy)
     Q=[(44,28),(39,37),(36.4,46),(36.4,55),(39.4,64),(46,71.4),(56,76.4),(69,78.6),(82,78.4),(93,75),(100.4,68),(104.4,58),(104,46),(100,38),(94,33),(80,30),(60,28)]
+    if m=='roar': Q=Q[:4]+[(38.6,66),(44,79),(55,91),(71,97.4),(88,96.6),(101,87),(107,72,1),(105.6,58)]+Q[12:]
     if m=='a': Q=Q[:5]+[(46,73),(56,80.4),(69,84.6),(83,84.6),(95,80.6),(102.4,72)]+Q[11:]
     h=a.part(Q,F[2],[([(34,24,1),(56,24,1),(50,40),(46,54),(44,66,1),(32,66,1)],F[3]),([(96,24,1),(108,24,1),(108,60,1),(100,58)],F[1])])
     # tiger bars from under the hat, wide at the top
     for q in([(38,33,1),(43.4,33,1),(43,41),(40.6,47),(41,54,1),(37.6,48),(39,41)],[(47,34,1),(52.4,35,1),(51,41),(47.6,46),(47.4,53,1),(44.6,47),(46.6,41)],[(33,50,1),(37,49.6),(38.6,55),(38,62,1),(34,60,1)],[(62,35.6,1),(66.4,36,1),(64.6,40,1),(62.6,44,1),(61.6,40,1)]): a.part(q,ST,ol=None,cut=~h)
     # white belly: jaw, cheek
-    a.part([(36,60,1),(42,58.6),(48,56),(56,54,1),(104,52,1),(108,62,1),(108,90,1),(40,90,1)],B[3],[([(36,66,1),(46,67.4),(56,72),(68,74.6),(82,74.6),(94,71),(103,62,1),(110,62,1),(110,92,1),(36,92,1)],B[2]),([(40,70,1),(54,75),(68,77.4),(84,77.4),(97,72),(108,62,1),(110,92,1),(40,92,1)] if m!='a' else [(40,72,1),(54,78),(68,82.6),(84,83),(98,78),(108,66,1),(110,94,1),(40,94,1)],B[1])],ol=None,cut=~h)
+    a.part([(36,60,1),(42,58.6),(48,56),(56,54,1),(104,52,1),(108,62,1),(108,104,1),(40,104,1)],B[3],[([(36,66,1),(46,67.4),(56,72),(68,74.6),(82,74.6),(94,71),(103,62,1),(110,62,1),(110,104,1),(36,104,1)],B[2]),([(40,70,1),(54,75),(68,77.4),(84,77.4),(97,72),(108,62,1),(110,92,1),(40,92,1)] if m not in('a','roar') else [(40,76,1),(50,87),(66,95),(86,95.6),(102,86),(110,70,1),(112,104,1),(40,104,1)] if m=='roar' else [(40,72,1),(54,78),(68,82.6),(84,83),(98,78),(108,66,1),(110,94,1),(40,94,1)],B[1])],ol=None,cut=~h)
     # gills
     for x in(0,3.4,6.8): a.line([(40.8+x,59.6+x*.8),(42.4+x,63+x*.8),(41.6+x,67.4+x*.8)],F[1],on=h)
     mouth(a,m,h)
@@ -233,11 +254,13 @@ def near_hat(a,x=0,y=0,two=0):
     if two: fng(a,[(31,45.4,33.4,46.4),(33,42.4,43,42.6),(32.4,37.6,43,37)],2.5)
     else: fng(a,[(31,36,40,31.4),(33,40.4,42.6,36.4),(32,44.6,40.6,42.4)],2.5)
     ring(a,34,39);a.tf=None
+GU=['#8c7c98','#b9aec4','#dcdae2','#ffffff']            # the seagull: white (an Australian silver gull)
+GW=['#4c5468','#7a869c','#a4b0c2','#c8d2de']            # its grey back
+GR=['#7c1828','#c8281e','#f0543a','#ff9a78']            # bill, legs, the ring of its eye
+GP={'L':L,'w':GU[3],'W':GU[2],'v':GU[1],'g':GW[2],'G':GW[1],'h':GW[3],'k':'#1c1828','e':'#120818','o':GR[1],'r':GR[1],'R':GR[2],'Y':G[3],'y':G[2],'z':G[1]}
 def remora(a,x,y,c=1,e=0):
-    """the little fish that sticks to him: a sucker on the top of its head, with a coin stuck to it. x, y: its chin"""
-    if c==2: coin(a,x+.5,y-13.4,0,3.4)
-    a.stamp(int(x)-6,int(y)-10,["...LLLLLLL...","..LsSsSsSsL..",".LLLLLLLLLLL.",".LffeeeeeeeL.","LffeewweewwLL","LfeeewkeewkeL","LwwwwwwwwwwwL","LeeeLLLLLLLL.","LeeeddddddL..","LeeeddddLLL..","LeeeddddL....","LeeeddddL....","LeeeddddL....","LeeeddddL...."] if not e else
-    ["...LLLLLLL...","..LsSsSsSsL..",".LLLLLLLLLLL.",".LffeeeeeeeL.","LffeeeeeeeeLL","LfeeeLLeeLLeL","LwwwwwwwwwwwL","LeeeLLLLLLLL.","LeeeddddddL..","LeeeddddLLL..","LeeeddddL....","LeeeddddL....","LeeeddddL....","LeeeddddL...."],{'L':L,'s':'#dcc8d8','S':'#7a6080','f':'#a89cc4','e':'#6e6290','d':'#d8d0e4','w':'#fbf8f0','k':'#120818'})
+    """the seagull in the case (it was a fish until 1 Jan 2027, the names stayed): head and shoulders, a coin in its bill. x, y: where the coins hide it. e: eyes shut"""
+    a.stamp(int(x)-6,int(y)-11,["...LLLLL.......","..LwwwwwL......",".LwwwwwwwL.....",".LwwwwwewLLLLL." if not e else ".LwwwwwLLLLLLL.",".LwwwwwwRRRYyL.",".LWwwwwwrrLyzL.","..LWwwwLLL.LL..","..LWwwwL.......",".LgWwwwwL......","LhgWwwwwL......","LggWwwwwWL.....","LggGWwwwWL.....","LggGWwwwWL....."],GP)
 def sleeves(a,y=0):
     """both arms out to the sides of the case"""
     s=a.part([(42,77),(30,79),(18,85+y*.4),(9,93+y),(6.6,101+y),(11,106+y),(20,103+y),(28,97+y),(40,92)],S[3],[([(42,75,1),(28,79),(15,88+y*.6),(8,99+y),(5,96+y,1),(16,78,1)],S[4]),([(44,88,1),(28,95+y),(18,102+y),(10,105+y),(12,110+y,1),(46,100,1)],S[2])]);a.line([(34,79),(20,90+y),(12,103+y)],S[4],on=s)
@@ -296,11 +319,11 @@ def glow(a,rows=2):
     for x in range(136):
         c=[y for y in range(60,86) if g[y,x] in M]
         for y in c[-rows:]: g[y,x]=M[g[y,x]]
-def S_(m='rest',e='rest',near='case',far='coin',dy=0,hd={},cs=None,cy=0,sink=0,tl=0,cn=0,th=0,fx=0,fy=0,cl=None,hp=None,bite=0,rem=None,rc=1,re=0,gy=None):
+def S_(m='rest',e='rest',near='case',far='coin',dy=0,hd={},cs=None,cy=0,sink=0,tl=0,cn=0,th=0,fx=0,fy=0,cl=None,hp=None,bite=0,rem=None,rc=1,re=0,gy=None,sr=4,sh=0):
     """dy: how far he breathes down. near: case, hat, eyes or grip. far: coin, grip. cl: the coin in the air (x, y, turn)"""
     a=Art(136,114);b=Art(136,114) if dy or sink else a
     tail(b,tl)
-    if far=='coin': far_arm(b,fx,fy)
+    if far in('coin','slip'): far_arm(b,fx,fy)
     coat(b)
     if near=='case': near_arm(b)
     if near=='grip': sleeves(b,cy)
@@ -312,10 +335,73 @@ def S_(m='rest',e='rest',near='case',far='coin',dy=0,hd={},cs=None,cy=0,sink=0,t
         case(a,cs,cy,rem,rc,re);grips(a,gy if gy is not None else [98+cy,91,86,86][cs])
     elif near=='case' and not sink: case_side(a);near_hand(a)
     elif not sink: case_side(a);near_hat(a,*(hp or (0,0)),two=near=='eyes')
+    if far=='slip' and not sink: slip_hand(a,fx,fy,sr,sh)
     if far=='coin' and not sink:
         coin_hand(a,fx,fy,th,None if cl or cn is None else cn)
         if bite: tri(a,[(94,56.4,98.6,55.6,97,60.4),(99.6,55.4,104,53.8,103,58.6)])
         if cl: coin(a,*cl)
+    return a
+GL=(["ddd",".d.",".d.",".d.",".d.",".d.","ddd"],[".ddd.","d...d","d...d","d...d","d...d","d...d",".ddd."],["d...d","d...d","d...d","d...d","d...d","d...d",".ddd."])
+def note(a,x,y,rot=0,half=0):
+    """your IOU, 26x24, x and y the middle of its bottom edge. half: 1 the left part, 2 the right part, torn"""
+    o=sub(a,rot,x,y);Z=[(x-2,y-26,1),(x+1,y-22,1),(x-2,y-18,1),(x+1.6,y-13,1),(x-1.6,y-8,1),(x+1,y-4,1),(x-1,y+1,1)]
+    P=[(x-13,y-23,1),(x+12,y-24,1),(x+13,y-1,1),(x-12,y,1)]
+    if half==1: P=[P[0]]+[(q[0],min(max(q[1],y-23.4),y-.4),1) for q in Z]+[P[3]]
+    if half==2: P=[(q[0],min(max(q[1],y-23.4),y-.4),1) for q in Z]+[P[2],P[1]]
+    m=a.part(P,'#fff3df',[([(x-14,y-5,1),(x+15,y-6,1),(x+15,y+2,1),(x-14,y+2,1)],'#ecd4ba'),([(x+10,y-26,1),(x+15,y-26,1),(x+15,y+2,1),(x+10.6,y+2,1)],'#ecd4ba')])
+    for i,g in enumerate(GL):
+        if half and (half==1)!=(i<2): continue
+        if half==1 and i==1: g=[r[:3]+'..' for r in g]
+        a.stamp(x+[-10,-5,2][i],y-20,g,{'d':'#98263a'})
+    a.line([(x-9,y-8),(x+9,y-8.6)] if not half else [(x-9,y-8),(x-4,y-8)] if half==1 else [(x+4,y-8),(x+9,y-8.6)],'#b89a8a',on=m,smooth=False)
+    a.tf=o
+def slip_hand(a,dx=0,dy=0,rot=4,half=0):
+    """the far hand up, the slip between finger and thumb"""
+    o=sub(a,0,0,0,dx,dy);note(a,118,76,rot,half);a.tf=o;coin_hand(a,dx,dy,0,None)
+def big(m,e,k=1.1,rot=-8,dx=0,dy=0):
+    """his head thrown at you, k times the size: the same shapes drawn bigger, the outline still one cell"""
+    a=Art(136,114);tail(a,3);far_arm(a,2,6);coat(a);near_arm(a);a.zoom(k,68-70*k+dx,60-60*k+dy);head(a,rot=rot,m=m,e=e,fw=3);a.zoom();case_side(a);near_hand(a);coin_hand(a,2,6,0,None);return a
+def bits(a,B_):
+    """scraps of the slip in the air"""
+    for x,y,r in B_:
+        o=sub(a,r,x,y);a.part([(x-3,y-2,1),(x,y-3,1),(x+3,y-1.6,1),(x+2,y+2,1),(x-1,y+1,1),(x-3,y+2.4,1)],'#fff3df',[([(x-4,y,1),(x+4,y,1),(x+4,y+4,1),(x-4,y+4,1)],'#ecd4ba')]);a.tf=o
+    return a
+def slits(dy=0,shut=0):
+    """the lamp is out: only his eyes"""
+    a=Art(136,114);y=39+dy
+    if not shut: a.stamp(54,y+2,['aa............','bbbbaa........','.bbkkbbba.....','..bkkkbbbba...','...bkkbbbb....','....abbba.....'],{'a':'#b8894e','b':'#ffe680','k':'#120818'});a.stamp(91,y-1,['......aa','...abbbb','.abkkbb.','.bbkkb..','..abb...'],{'a':'#b8894e','b':'#ffe680','k':'#120818'})
+    return a
+def pop(d=0,front=0,shut=0):
+    """the seagull again, on his own, come up from under the edge of the picture. d: how far down he still is. front: he looks straight at you"""
+    a=Art(136,114);x,y=70,66+d
+    if not front:
+        b=a.part([(x-15,y+52,1),(x-15.6,y+30),(x-12,y+12),(x-16,y+2),(x-14,y-10),(x-5,y-17.4),(x+6,y-16.6),(x+14.4,y-9.4),(x+16,y+1),(x+12,y+11),(x+13,y+26),(x+17,y+40),(x+18,y+52,1)],GU[3],[([(x+8,y-18,1),(x+20,y-14,1),(x+20,y+54,1),(x+10,y+54,1),(x+6,y+24),(x+7,y+10),(x+11,y)],GU[2]),([(x+14.6,y-10,1),(x+22,y-10,1),(x+22,y+54,1),(x+15,y+54,1),(x+10.6,y+30),(x+9.6,y+14),(x+13.6,y+4)],GU[1])])
+        for q in([(x-11,y+22),(x-9,y+26)],[(x-3,y+30),(x-1,y+34)],[(x-10,y+38),(x-8,y+42)],[(x+3,y+20),(x+5,y+23)]): a.line(q,GU[2],on=b)
+        for q in([(x-6,y-17),(x-9,y-20.6)],[(x-9,y-15.6),(x-13,y-18)]): a.line(q,L)
+        a.part([(x+12.8,y-4,1),(x+22,y-4),(x+31,y-2.2),(x+34.6,y+1,1),(x+34,y+5.4,1),(x+30.4,y+3),(x+22,y+2.4),(x+12,y+2.6,1)],GR[1],[([(x+12,y-6,1),(x+22,y-6),(x+32,y-3,1),(x+33,y-.6,1),(x+22,y-1.6),(x+12,y-1.6,1)],GR[2]),([(x+15,y-6,1),(x+24,y-3.6,1),(x+15,y-2.6,1)],GR[3])])
+        a.part([(x+12,y+2.8,1),(x+22,y+2.6),(x+30,y+3.8,1),(x+26,y+6.4),(x+19,y+6.8),(x+11,y+5.6,1)],GR[1],[([(x+10,y+4.6,1),(x+30,y+4.6,1),(x+26,y+11,1),(x+10,y+11,1)],GR[0])]);a.line([(x+19,y-.6),(x+22,y-.4)],GR[0]);a.line([(x+8.4,y+5.6),(x+12,y+3.6)],L)
+        y-=11;w=a.part([(x-7,y+64,1),(x-9,y+40),(x-14,y+30),(x-22,y+33),(x-29,y+40),(x-37,y+64,1)],GW[2],[([(x-39,y+64,1),(x-29,y+38),(x-20,y+31,1),(x-13,y+28,1),(x-20,y+38),(x-26,y+53,1)],GW[3]),([(x-12,y+34,1),(x-4,y+53,1),(x-13,y+53,1)],GW[1])])
+        for q in([(x-24,y+44),(x-20,y+47),(x-15,y+46)],[(x-17,y+38),(x-13,y+40)]): a.line(q,GW[1],on=w)
+        y+=11
+        E=[(x+3.4,y-3.4,5.4)]
+    else:
+        b=a.part([(x-29,y+52,1),(x-26,y+36),(x-19,y+24),(x-13,y+15),(x-17,y+6),(x-17,y-6),(x-10,y-15.6),(x,y-18),(x+10,y-15.6),(x+17,y-6),(x+17,y+6),(x+13,y+15),(x+19,y+24),(x+26,y+36),(x+29,y+52,1)],GU[3],[([(x+9,y-18,1),(x+34,y-14,1),(x+34,y+54,1),(x+17,y+54,1),(x+11,y+26),(x+8,y+13),(x+13,y+3),(x+13,y-7)],GU[2]),([(x+15,y-10,1),(x+34,y-10,1),(x+34,y+54,1),(x+22,y+54,1),(x+15,y+28),(x+10.6,y+15),(x+16,y+5)],GU[1]),([(x-9,y+13,1),(x,y+16),(x+9,y+13,1),(x+8,y+18),(x,y+20),(x-8,y+18)],GU[2])])
+        for q in([(x-11,y+28),(x-9,y+32)],[(x-3,y+32),(x-1,y+36)],[(x-12,y+42),(x-10,y+46)],[(x+4,y+26),(x+6,y+29)]): a.line(q,GU[2],on=b)
+        for q in([(x-1,y-17.6),(x-3,y-21.6)],[(x+2,y-17.6),(x+3,y-20.6)]): a.line(q,L)
+        for s in(1,-1):
+            X=lambda P:[(x+p[0]*s,y-11+p[1])+tuple(p[2:]) for p in P];w=a.part(X([(23,64,1),(22,46),(20,35),(25,33),(33,38),(39,48),(42,64,1)]),GW[2],[(X([(24,31,1),(34,35,1),(45,64,1),(36,64,1),(32,43)]),GW[3] if s<0 else GW[1])]);a.line(X([(26,43),(29,46),(34,46)]),GW[1] if s<0 else GW[0],on=w)
+        # the bill end on: a short wide wedge, the hook, the corners of the mouth pulled down
+        a.line([(x-9.6,y+11),(x-7,y+8),(x,y+7),(x+7,y+8),(x+9.6,y+11)],L)
+        a.part([(x-5,y+7,1),(x+5,y+7,1),(x+3.4,y+12),(x,y+13.4),(x-3.4,y+12)],GR[0]);
+        a.part([(x-3,y-2.6),(x,y-4.4),(x+3,y-2.6),(x+5,y+4),(x+4.8,y+7.6,1),(x+2.4,y+8),(x,y+12,1),(x-2.4,y+8),(x-4.8,y+7.6,1),(x-5,y+4)],GR[1],[([(x-5,y-6,1),(x+1,y-6,1),(x,y+2),(x-1.6,y+9,1),(x-8,y+9,1)],GR[2]),([(x-3,y-3.6,1),(x-.6,y-4.4,1),(x-1.6,y+3,1),(x-3.6,y+4,1)],GR[3])])
+        for q in((x-3,y+1),(x+2,y+1)): a.put(GR[0],(int(q[0]),int(q[1])),(int(q[0]),int(q[1])+1))
+        E=[(x-10.4,y-3,4.8),(x+10.4,y-3,4.8)]
+    for i,(ex,ey,r) in enumerate(E):
+        s=1 if not front else (1 if i==0 else -1)
+        if shut:
+            a.part(a.ell(ex,ey,r,r-.4),GU[1],[(a.ell(ex,ey+1.6,r,r-1),GU[2])],ol=None);a.line([(ex-r,ey+.4),(ex,ey+2),(ex+r,ey+.4)],L);continue
+        a.part(a.ell(ex,ey,r,r-.2),GR[1],[(a.ell(ex,ey,r-1.2,r-1.4),'#fff6dc'),(a.ell(ex+(.6 if not front else s*.4),ey,1.7,1.7),'#120818')]);a.put('#ffffff',(int(ex-.6),int(ey-1)))
+        a.part([(ex-s*(r+1.4),ey-4.4,1),(ex+s*(r+1),ey-3,1),(ex+s*(r+1),ey-1.6,1),(ex-s*(r+1.4),ey-2.6,1)] if front else [(ex-r-1,ey-5,1),(ex+r+1,ey-3.4,1),(ex+r+1,ey-2,1),(ex-r-1,ey-3.2,1)],L,ol=None)
     return a
 def sunk(d,**k):
     """all of him, d cells further down"""
@@ -323,9 +409,5 @@ def sunk(d,**k):
 def swim(x,y,e='rest'):
     """only the hat and the fin still show: he swims off along the bottom of the picture"""
     a=Art(136,114);head(a,rot=-3,dx=x,dy=y,e=e);return a
-def lone_(*q):
-    a=Art(136,114)
-    for x,y,e in q: remora(a,x,y,2,e)
-    return a
 if __name__=='__main__':
     img(S_(),8).save('t1.png')

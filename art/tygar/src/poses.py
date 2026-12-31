@@ -1,5 +1,9 @@
 """Tygar's frames by name"""
 from tygar import *
+def rip2():
+    """half of it in his teeth, half in his fist"""
+    a=S_('gnash','mad',far='slip',hd=dict(rot=-9,dx=-3),fx=-1,fy=4,sr=14,sh=2);note(a,84,87,-24,1)
+    tri(a,[(72,64.4,77,63.6,75,71),(78,63.4,83,62.4,81,69.6),(84,62.2,88.6,61,86.6,67.4)]);return a
 FR={
 'rest':lambda:S_(),'rest2':lambda:S_(dy=1,fy=1,tl=1),'blink':lambda:S_(e='blink'),'lookl':lambda:S_(e='left'),'lookr':lambda:S_(e='right'),
 'flip1':lambda:S_('shut','right',fy=4,dy=1),'flip2':lambda:S_('shut','right',fy=-2,th=1,cl=(120,46,1)),'flip3':lambda:S_('rest','right',th=1,cl=(121,24,2)),'flip4':lambda:S_('rest','right',th=2,cl=(121,7,3)),'flip5':lambda:S_('rest','right',th=2,cl=(120,32,1)),'flip6':lambda:S_('rest','right',fy=4,dy=1,th=0,cn=None),
@@ -16,8 +20,18 @@ FR={
 'eye1':lambda:S_('rest','rest',near='eyes',hp=(4,8),hd=dict(rot=-1)),'eye2':lambda:S_('rest','rest',near='eyes',hp=(-6,14),hd=dict(rot=-5)),
 'bye1':lambda:S_('rest','blink',near='hat',hp=(1,1),hd=dict(rot=-4,dy=1)),'bye2':lambda:S_('grin','rest',near='hat',hp=(0,-1),hd=dict(rot=-5)),
 'bye3':lambda:sunk(24),'bye4':lambda:sunk(54),'bye5':lambda:swim(0,77),'bye6':lambda:swim(12,78),'bye7':lambda:swim(24,77),'bye8':lambda:swim(31,90),'bye9':lambda:swim(35,103),
-'bye10':lambda:lone_((44,113,0)),'bye11':lambda:lone_((66,111,1)),'bye12':lambda:lone_((88,113,0)),'bye13':lambda:lone_((104,112,0)),
-'late1':lambda:S_('frown','dead',hd=dict(rot=1,dy=2),tl=-1),'late2':lambda:S_('grin','dead',hd=dict(rot=-2,dy=3),tl=3),
+'pop1':lambda:pop(34),'pop2':lambda:pop(5),'pop3':lambda:pop(10),'popb':lambda:pop(10,0,1),'stare':lambda:pop(10,1),'stareb':lambda:pop(10,1,1),
+'late1':lambda:S_('frown','dead',hd=dict(rot=1,dy=2),tl=-1),'sad1':lambda:S_('frown','sad',far='slip',hd=dict(rot=1,dy=2)),'sad2':lambda:S_('frown','sad',far='slip',hd=dict(rot=1,dy=3),dy=1,fy=1,tl=-1),'sadb':lambda:S_('frown','blink',far='slip',hd=dict(rot=1,dy=3),dy=1,fy=1,tl=-1),
+'sad3':lambda:S_('frown','sad',far='slip',hd=dict(rot=-5,dy=1,dx=-3)),'sad4':lambda:S_('frown','sad',far='slip',hd=dict(rot=4,dy=2,dx=2)),
+'sads1':lambda:S_('woe','sad',far='slip',hd=dict(rot=-1,dy=2),fy=-1),'sads2':lambda:S_('frown','sad',far='slip',hd=dict(rot=1,dy=2)),
+'mad1':lambda:S_('gnash','mad',hd=dict(rot=1,dy=1),fy=2,cn=None,tl=3),'mad2':lambda:S_('gnash','mad',hd=dict(rot=0,dy=1,dx=1),fy=1,cn=None,tl=4),
+'mads1':lambda:S_('a','mad',hd=dict(rot=-4),fy=1,cn=None,tl=3),'mads2':lambda:S_('o','mad',hd=dict(rot=-1),fy=2,cn=None,tl=3),
+'rip0':lambda:S_('gnash','mad',far='slip',hd=dict(rot=2,dy=2),fy=1,sr=6),'rip0b':lambda:S_('gnash','mad',far='slip',hd=dict(rot=2,dy=2,dx=1),fx=-1,fy=1,sr=2),
+'rip1':lambda:S_('a','mad',far='slip',hd=dict(rot=-2),fx=-12,fy=0,sr=-20),'rip2':lambda:rip2(),'rip3':lambda:bits(big('gnash','mad',1.03,-4,0,1),[(112,40,20),(124,54,-30),(20,30,40),(100,96,10)]),
+'roar1':lambda:bits(big('roar','mad',1.12,-9,-2,4),[(118,30,50),(128,66,-10),(12,48,10)]),'roar2':lambda:big('roar','mad',1.14,-7,0,7),
+'mo0':lambda:S_('gnash','mad',near='grip',far='grip',cs=0,cy=6,dy=1),'mo1':lambda:S_('gnash','mad',near='grip',far='grip',cs=1,hd=dict(rot=-1)),'mo2':lambda:S_('gnash','mad',near='grip',far='grip',cs=2,hd=dict(rot=-1)),'mo3':lambda:S_('gnash','mad',near='grip',far='grip',cs=3,hd=dict(rot=-1)),
+'eyes':lambda:slits(),'eyesb':lambda:slits(0,1),'msink1':lambda:sunk(24,m='frown',e='mad'),'msink2':lambda:sunk(54,m='frown',e='mad'),'mbye':lambda:S_('frown','mad',near='hat',hp=(1,1),hd=dict(rot=-1,dy=1),cn=None),
+'late2':lambda:S_('grin','dead',hd=dict(rot=-2,dy=3),tl=3),
 }
 if __name__=='__main__':
     import sys
