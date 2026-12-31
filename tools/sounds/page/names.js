@@ -1,0 +1,4 @@
+// node names.js <wav folder> <out folder> <work folder> : the WAVs under the names the page uses, a folder for each boss
+const fs=require('fs'),path=require('path'),[,,A,D,W]=process.argv,s=fs.readFileSync(W+'/out/data.js','utf8'),B=JSON.parse(s.slice(s.indexOf('const BO=')+9,s.indexOf('];\nconst RC')+1));let n=0;
+for(const b of B){const d=path.join(D,b.n),F=fs.readdirSync(path.join(A,b.k));fs.mkdirSync(d,{recursive:true});for(const[id,l]of b.s){const t=b.k+'-'+(id.split('.')[1]||id),L=F.filter(f=>f===t+'.wav'||f.startsWith(t)&&/^-\d\.wav$/.test(f.slice(t.length))).sort();if(!L.length)console.log('none',id);
+  L.forEach((f,i)=>{let q=path.join(d,l.replace(/[\\/:*?"<>|]/g,'')+(L.length>1?' '+(i+1):'')+'.wav');if(fs.existsSync(q)){q=q.replace('.wav',' b.wav');console.log('twice',q);}fs.copyFileSync(path.join(A,b.k,f),q);n++;});}}console.log(n);
