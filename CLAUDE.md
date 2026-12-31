@@ -14,6 +14,7 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away, as the next plain number where it belongs. **Plain numbers only, never letters, and call a task by its name to the user** (28 Dec: they could not follow 0o and 0k). A ticked line loses its number.
 
+- **v1.299 (31 Dec), on the branch, waits on the user's yes to merge: 5 spare Fellas turn one of them gold, the player picks which** (it was random)
 - **v1.298 (31 Dec), on main: Fellas on the main menu, three new ones, a little scratching opens a box, boxes of a better colour, Rates, outlines** (`DESIGN.md` "Fellas"). To judge on the phone: how little to scratch, the coloured boxes, the Fella on the menu
 - **v1.297 (31 Dec), on main: on a PC, what you type to sign in or create an account can be seen** (the boxes were 0 wide; `tools/check` now opens the four account forms and fails on a box too narrow to read). To judge on the user's PC
 - **v1.296 (31 Dec), on main: more scratch cards** (`DESIGN.md` "Fellas"): from the five hardest missions, one a day in the Daily shop for 40 Buds, and from a code; the Missions page has its Back button upright. To judge on the phone: the price, how often
