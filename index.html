@@ -39,6 +39,7 @@
  </div>
 </div>
 <script src="load-film.js"></script>
+<script src="load-snd.js"></script>
 <script>
 /* The splash and the loader. The film is load-film.js (LF): small canvases stepped by CSS transforms, which the phone's graphics process plays by itself, so no amount of loading can hold it up. The game's scripts start only when its first frame is on the screen. boot.js takes the splash away (SPL) when the film is over and the menus are ready. The page is turned here as turn.js will turn it (same sums, trnSet) */
 const SPL=(()=>{const e=document.getElementById('spl'),S={e,t0:0,skip:0,on:1,get len(){return M?M.len:0;}},mq=q=>matchMedia(q).matches;let M=null;
@@ -49,7 +50,8 @@ const SPL=(()=>{const e=document.getElementById('spl'),S={e,t0:0,skip:0,on:1,get
  S.js='icons icons24 rogue core turn draw backs shop-backs jars fx engine app social menus pets maps shop-looks award-looks award-looks2 mapkit mapset lodestone kraken bossbook rogue-ui wide pc boss-slime boss-bleak boss-masks boss-negative boss-moo boss-maestro boss-weaver boss-rival boss-portrait boss-whale boss-anansi boss-helix boss-reaper boss-queen boss-melon boss-spawn boss-react boss-react2 boss-react3 boss-react4 boss-react5 boss-snd pxui bag counters bagfx curses curses2 mealy-wool splash splash2 splash3 splash4 splash5 splash6 splash7 splash8 splash9 var-looks var-hybrids var-merge glue wide-ui pckit pcmenu pcmenu2 pcmenu3 pcmenu4 pcmenu5 challenge emoji together coop shopfront lines scalper regular swindler npc ends daily demo tutorial dev boot'.split(' ');for(const f of S.js){const l=document.createElement('link');l.rel='preload';l.as='script';l.href=f+'.js';document.head.appendChild(l);}
  if(/[?&]dev\b/.test(location.search)){S.on=0;e.remove();load();return S;}
  fit();addEventListener('resize',()=>requestAnimationFrame(fit)); /* after turn.js has turned the page */const sk=()=>{S.skip=1;if(S.end)S.end();};e.onclick=sk;addEventListener('keydown',sk,{once:true});
+ const LS=typeof LFS!=='undefined'?LFS:null;if(LS)LS.open();/* its sound (load-snd.js) */
  const P=f=>{const i=new Image();i.src=f;return i;},im={up:P('load-up.png'),side:P('load-side.png')},ca=P('load-cast.png'),k=e.clientWidth>e.clientHeight?'side':'up';
- Promise.all([im[k].decode(),ca.decode()]).then(()=>{if(!S.on||typeof LF==='undefined')return load();S.t0=performance.now();M=LF.make(e,im,ca);S.bar(S.go?S.n/S.js.length*.6:0);requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(load,0)));}).catch(load);setTimeout(load,1500);return S;})();
+ Promise.all([im[k].decode(),ca.decode()]).then(()=>{if(!S.on||typeof LF==='undefined')return load();S.t0=performance.now();M=LF.make(e,im,ca);S.bar(S.go?S.n/S.js.length*.6:0);requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{if(LS)LS.start(S.t0,k,mq('(prefers-reduced-motion:reduce)'));load();},0)));}).catch(load);setTimeout(load,1500);return S;})();
 </script>
 </body></html>
