@@ -1,8 +1,8 @@
-# Orchard scenes inside the jar: batch 1 of the 44 missing (31 Dec 2026)
+# Orchard scenes inside the jar: batches 1 and 2 of the 44 missing (31 Dec 2026)
 
-Art only, made on main v1.287 (ed90f3d). No game file is changed. The user approves each batch before the next is drawn. `orchard-scenes.js` is the art and a working drop-in, `batch-1-clip-1.gif`, `batch-1-clip-2.gif` and `batch-1-whole-jar.gif` show it in the real jar, `batch-1-sheet.png` is the stills (left idle, right acting).
+Art only. Batch 1 was made on main v1.287 (ed90f3d), batch 2 checked on v1.295 (e484e16), both in the one `orchard-scenes.js`. No game file is changed. The user approves each batch before the next is drawn. `orchard-scenes.js` is the art and a working drop-in, `batch-1-clip-1.gif`, `batch-1-clip-2.gif` and `batch-1-whole-jar.gif` show it in the real jar, `batch-1-sheet.png` is the stills (left idle, right acting). The `batch-2-` files are the same for batch 2.
 
-## The ten
+## Batch 1
 | Item | id | Scene key | Scene | Acts on |
 |---|---|---|---|---|
 | Corkscrew Willow | `cwill` | `cwill` | a willow with a twisted trunk, a steel spring each side; the springs shoot out | `vdrop` coil (its share), `vcoil` |
@@ -15,6 +15,24 @@ Art only, made on main v1.287 (ed90f3d). No game file is changed. The user appro
 | Bush Garden | `bushg` | `fbush` | a rooster clipped from gum leaves, bottlebrush comb and tail, in a clay pot; the tail stands up | `bushg` |
 | Sanctuary | `sanct` | `fsanct` | a school for two in a gum tree, a chick and a cockatoo at the windows; they lean out, the bell rings | `bushg`, `school` |
 | Spectral Orchard | `sporch` | `fsporch` | a violet ghost tree with skull fruit through a broken glasshouse, a lizard on its trunk; eyes light up | `sporch`, its two halves' variants, its ×2 (`hit`) |
+
+## Batch 2
+All ten scene keys are the item ids and exist already. On the rim too: the first six. Piñata, Bubble Bath, Nesting Dolls and Disco Ball only had a burst at the merge.
+
+| Item | id | Scene | Acts on |
+|---|---|---|---|
+| Prickly Pear | `ppear` | a pear-shaped cactus, a pink flower, a red fruit on a small pad; the flower opens, spines fly | `ppear` (a popped fruit is kept), `vdrop` thorn (its share) |
+| Pogo Stick | `pogo` | a red stick on a spring, leaves at the grips; the spring squashes, then throws it up | `vcoil`, `vdrop` coil (its share) |
+| Jack-in-the-Box | `jackbox` | a chameleon in a jester's hat in a violet box; it springs out red, tongue first | `vcoil`, `vdrop` coil (its share) |
+| Power Line | `power` | two birch poles, a wire, a red sneaker over it; sparks run along the wire | `vbridge`, `vdrop` bridge (its share) |
+| Wrecking Ball | `wreck` | a rubber tree with an iron ball on its bough over a hole; the ball swings | `wreck`, `wkhit` |
+| Lava Lamp | `lava` | a lamp on a tree stump; the glass turns pink, the wax rushes up | `vdrop` ghost (it makes every one a Lava Blob), `lavup`, `lavmg` |
+| Piñata | `pinata` | a striped paper donkey, a sunflower on its side; its back bursts, cherries fly | `pinata`, `vdrop` glass, pod, pin (its share) |
+| Bubble Bath | `bubble` | a tub on gold feet, full of foam; the foam swells, bubbles float off | `bubble`, `vdrop` glass, balloon, bub (its share) |
+| Nesting Dolls | `dolls` | a red doll and a small teal one; the red one opens on a gold one | `dolls`, `vdrop` glass, yolk, doll (its share) |
+| Disco Ball | `disco` | a mirrorball grown on a stem; the tiles flash, squares of light fly | `disco`, `dscmg`, `vdrop` glass, cham, mir (its share) |
+
+Tall when they act (pogo, jackbox, dolls): on the lower rows their hop covers the foot of the piece above for a moment.
 
 ## The look, for the batches after this
 - **Cell:** `g.P`, the fruit's own cell (4 px on a 480 wide jar, 3 on a 400). The older diorama's `orQ` is twice that. A piece is 21 to 27 cells wide and up to 28 tall, foot at (0,-1). The cell never shrinks.
@@ -40,17 +58,7 @@ Art only, made on main v1.287 (ed90f3d). No game file is changed. The user appro
 ## Tested
 In Node with the game's own code: each item alone until it really acted, eight at once with a full jar, beside older pieces, Terraces, a 400 wide jar, a boss jar (Cold Snap), reduced motion. About 0.8 ms a frame headless with eight held, the painted wall included. **Not tested:** a browser, a phone, the phone held sideways, The Splice, the shop.
 
-## The 34 left
-- Prickly Pear `ppear` (Holly Bush + Windfall)
-- Pogo Stick `pogo` (Corkscrew Willow + Rubber Tree)
-- Jack-in-the-Box `jackbox` (Corkscrew Willow + Kaleidoscope Rose)
-- Power Line `power` (Silver Birch + Lodestone)
-- Wrecking Ball `wreck` (Sinkhole + Rubber Tree)
-- Lava Lamp `lava` (Will-o'-Wisp + Dandelion Field)
-- Piñata `pinata` (Sugar Glass Pear + Sunflower Row)
-- Bubble Bath `bubble` (Sugar Glass Pear + Dandelion Field)
-- Nesting Dolls `dolls` (Siamese Squash + Sugar Glass Pear)
-- Disco Ball `disco` (Kaleidoscope Rose + Sugar Glass Pear)
+## The 24 left
 - Pufferfish `puffer` (Dandelion Field + Holly Bush)
 - Wine Cellar `wine` (Will-o'-Wisp + Fruit Fly Trap)
 - Soufflé `souffle` (Fruit Fly Trap + Dandelion Field)
