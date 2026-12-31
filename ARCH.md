@@ -69,6 +69,7 @@ Moved out of CLAUDE.md on 7 Dec 2026 to cut token use. Read the part a task need
 | `ends.js` | The end screens' packing shed (v1.221): `endOn(mood)`, `endOff`, `endAt` (the crate's spot), `endUp` (the crate on the floor, upright), `enSky` (clouds, sun, storm). Pictures in `ends/`. Sideways pages opt in with `wuBeg`'s `end` and `mn`. |
 | `shopfront.js` | The sideways shop's pages (v1.220): the storefront art (`sf...`: wall, beams, painted letters, slates, tags, tabs) and what stands on each page (`wuShG`). |
 | `pc.js`, `pc.css` | The jar and the run map on a PC (31 Dec, layout 1): a mouse and a window of at least 426 x 256 cells (`G.pc`, on top of `G.wd`). See "The PC jar" and "A PC between jars". Loads after `wide.js`. |
+| `pcmenu.js` | The main menu and its pages on a PC, one page at a time (`pcMain`, the keys and their mark). See "The PC menus". Loaded after `wide-ui.js`. |
 | `wide-ui.js`, `wide-ui.css` | The sideways screens (v1.209 and v1.214, from the drawings in `docs/pc-layout/mobile-landscape`): shop, map, contract, item card, Jar cleared, You win, crate, skill tree, game over, Your run, Run Info, Almanac, Skins, menu, New run, Daily run, Profile, leaderboard, Options. They read the upright screens and lay them out again. |
 | `lodestone.js` | The Lodestone (rule `lodes`): his sprites `LDS`, scene, arena, sounds and map. Rules in `engine.js` (`lo*`). Loads before `rogue-ui.js`. |
 | `kraken.js` | The Kraken: its sprites `KRK`, scene, arena, defeat, sounds and map. Rules in `engine.js` (`kk*`). Loads before `rogue-ui.js`. |
@@ -278,6 +279,14 @@ Options, Screen: Auto, Vertical, Horizontal (`TNO` 0 to 2, store key `turn`, tou
 - **How:** `pcScr()` (state `rogue` or `over`) with `G.wd` 1, `G.pc` 0 and `.pcs` on `#app`. `wuT` says yes to a mouse then, `pcWC` picks the cell (the biggest whole one with 600 x 300 cells, half steps under 768 px). `--pz` grows what is written in px (the Run map page, a sign's sheet, toasts). Every rule for `.wu` holds here too, so a change to a sideways screen changes a PC's.
 - **The map (`pcMap`):** the bosses of the run in a row over the map (a click opens the Run map), and on the right every rule ahead in full. No room: smaller writing, then the longest rule goes (it is a click or a hover away), then two to a row, then Back to the shop shrinks to Shop beside Start jar.
 - **Mouse and keys:** pointing at an item shows its card, the words Tap turn into Click (`pcTap`). Tab or I Run Info, Esc the menu or back; the map: Enter starts, S twice skips; the shop: arrows or A and D turn the page, Enter buys what is picked, R rerolls, C goes on. A key presses the button on the screen, so what a button may do stays in one place.
+
+## The PC menus (31 Dec, `pcmenu.js`)
+
+The pictures, places and colours: `docs/pc-menus/README.md` on `claude/project-thread-ushww0` (30 screens, read it there). `pcMnu` (`pc.js`) is true in the menu with a mouse and room for 426 x 256 cells; then `wuT` is on too, so every menu page is at least its sideways look (`wuMain` and its kind) at `pcWC`'s cell. A page drawn for a PC takes over at the top of its `wu*` function (`if(pcFine())return pcMain(m)`), starts with `wuBeg({pm:1, c:'... pcmn'})`, which gives the jar's cell (`pcCell`), and reads its texts and actions out of the upright page as the sideways ones do.
+
+- Pieces: `pcBt` (a button with a picture and a small second line; `pcIb` keeps the picture on whole screen pixels), `pcNw` (New! and counts), `pcHint` (the keys in the corner).
+- Keys: only on `.pcmn` pages the arrows move a mark (`pcFo`, seen only after a key was used; `data-fs` is where it starts, `pcF` remembers it by its action until a run is played), Enter presses. A button with `_st` takes left and right itself (the award). Esc is Back on every page.
+- The main menu has Feedback where the picture has Quit: Quit is for the desktop app. Install as app is in Options, Game. F11 is the browser's own.
 
 ## Mobile landscape (v1.205, `wide.js`, `wide.css`)
 

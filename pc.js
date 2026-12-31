@@ -9,6 +9,8 @@ const pcFits=()=>!!pcCell(innerWidth,innerHeight,window.devicePixelRatio||1);/* 
 const pcOn=()=>pcFine()&&G.mode==='rogue'&&(!!G.rs||!!G.g&&!!RUN&&/^(play|pause|rogue|over)$/.test(G.state))&&pcFits();
 /* between jars (pcScr) the screens are the ones of a phone held sideways (wide-ui.js; G.pc is 0, #app has .pcs) with the cell of pcWC */
 const pcScr=()=>!!RUN&&(G.state==='rogue'||G.state==='over');
+/* the main menu and its pages (pcmenu.js) */
+const pcMnu=()=>!RUN&&G.state==='menu'&&pcFine()&&pcFits();
 function pcTick(){if(!G.g||G.mode!=='rogue'||!pcFine())return;if((pcOn()?pcScr()?2:1:0)!==(G.wd?G.pc?1:2:0))fit();}
 /* their cell: the biggest whole one with 600 x 300 cells in the window (half steps under 768 px), so the shop always has its pages. A small window takes what fits */
 function pcWC(w,h,D){const W=w*D,H=h*D,q=H>=768?1:2,f=(a,b)=>Math.floor(Math.min(W/a,H/b)*q)/q;let n=f(600,300);if(UIS<1&&n/D>2)n-=1/q;return n/D>=1.5?n:Math.max(1,Math.min(Math.ceil(1.5*D*2)/2,Math.floor(Math.min(W/440,H/236)*2)/2));}
@@ -24,7 +26,7 @@ function pcBuild(){if(WDE.pcM)return;const E=WDE,mk=(t,id,h)=>{const e=document.
  const s=document.createElement('s');s.innerHTML='<i></i>';E.wdN4.appendChild(s);E.pcb=s.firstChild;
  E.pcP.addEventListener('click',e=>{if(e.target.closest('[data-m]')&&G.state==='play')iGo('op');});}
 /* ---- where things go ---- */
-function pcLay(w,h,DR){pcBuild();const n=pcCell(w,h,DR)||Math.max(1.5,h*DR/PC.H),W=w*DR/n,H=h*DR/n,cw=PC.LW,X=PC.MG,XR=W-PC.MG-cw,E0=X+cw,A=$('#app');WU=n/DR;
+function pcLay(w,h,DR){pcBuild();pcF=null;const n=pcCell(w,h,DR)||Math.max(1.5,h*DR/PC.H),W=w*DR/n,H=h*DR/n,cw=PC.LW,X=PC.MG,XR=W-PC.MG-cw,E0=X+cw,A=$('#app');WU=n/DR;
  /* a 24 px picture at a whole number of screen pixels, about 13 cells wide, and the tile that holds it */
  const k=Math.max(1,Math.round(13*n/24+.15)),T=Math.max(16,Math.ceil(24*k/n)+3);WL={W,H,sf:X,cw,X,XR,E0,T,pc:1};
  const v=document.documentElement.style,o={u:1,wl:0,wr:0,wg:E0+6,wcy:0,wx0:X,wcw:cw,pt:T};for(const q in o)v.setProperty('--'+q,o[q]*WU+'px');v.setProperty('--pi',24*k/DR+'px');v.setProperty('--po',Math.floor((T*n-24*k)/2)/DR+'px');
@@ -89,7 +91,7 @@ addEventListener('click',()=>{if(!G.pc&&!(pcFine()&&pcScr()))return;const a=docu
 /* what stands ahead: [kind, id, name, when, its rule in plain words] */
 function pcAhd(){const R=RUN,id=RG.boss(R),mid=R.jar<2?RG.mid(R):null,[e,o,f]=RG.curse(R,R.depth),L=[];if(mid)L.push(['m',mid,BOSS[mid].n,R.jar===1?'Mini boss, this jar':'Mini boss, jar 2',RG.bossD0(R,mid)]);L.push(['b',id,BOSS[id].n,R.jar===2?'Boss, this jar':'Boss, jar 3',RG.bossD0(R,id)]);
  if(!RG.has(R,'flag')){if(CUR[e])L.push(['e',e,CUR[e].n,'Curse on the boss jar',RG.curD(e,f)]);if(CUR[o])L.push(['o',o,CUR[o].n,R.up.hardy?'Curse, Hardy stops it':'Curse from phase 2',CUR[o].d()]);}return L;}
-function pcMap(J,bk,g){const{W,H,sf,x0,lw}=g,R=RUN,cf=RG.jarCfg(R),q=WU*g.D,n=RG.nd(R),d=R.depth;
+function pcMap(J,bk,g){pcF=null;/* after a run the menu's keys start at Continue */const{W,H,sf,x0,lw}=g,R=RUN,cf=RG.jarCfg(R),q=WU*g.D,n=RG.nd(R),d=R.depth;
  /* the sizes: the map at a whole scale, the row of bosses over it, the right column gets the rest */
  const top=RG.ends(R)?n:Math.max(n,d+1),a0=d<=n?1:d-6,bs=[];for(let i=a0;i<=Math.min(top,a0+7);i++)bs.push(i);const tw=k=>24*k/q+3,aw=W-sf-x0-22/* the map and the right column */;
  let k=Math.max(1,Math.round(14*q/24)),z=Math.max(1,Math.floor((H-8)*q/MH));while(z>1&&(MH*z/q+17+tw(k)>H||aw-MW*z/q<200))z--;wuMpS=Math.max(1,Math.round(z*Math.min(3,g.D)/g.D));const mw=MW*z/q,mh=MH*z/q;while(tw(k+1)<=27&&mh+20+tw(k+1)<=H&&aw-bs.length*(tw(k+1)+2)>=208)k++;
