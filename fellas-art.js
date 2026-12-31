@@ -64,7 +64,7 @@ const FSM={
   if(A){fsS(o,P,-2,-14,['a.a','.a.']);fsS(o,P,-5,-23,['.......cdddcc...','....ccdeeddddcc.','..cdeeeedddddccb','.cdeeeddddddcccb','cddeeddddddcccbb','cddddddddccccbb.','bccddddcccccba..','.bbccccccbbaa...','...aaaaaaa......']);fsS(o,P,5,-15,['.st','.st','sst','stu','tu.'],1);fsS(o,P,-7,-6,['.s','s.','st'],1);}
   else{fsS(o,P,-8,R?-16:-17,cap);if(R)fsS(o,P,5,-10,['.st','sst','stu','tu.'],1);else fsS(o,P,5,-6,['t.','.t','tu'],1);fsS(o,P,-7,-6,['.s','s.','st'],1);}return o.m;}};
 const FLA=[...[['frost','Slushi',[-7,-6,-9]],['blight','Half Pint',[-7,-6,-9]],['uproot','Stumpy',[-7,-6,-9]],['mealy','Fluff',[-8,-7,-1]],['slugs','Dawdle',[-11,-9,2]],['wlog','Wibbit',[-15,-10,-9]],['owat','Dribble',[-8,-7,-9]],['crot','Your Majesty',[-8,-7,-9]],['cross','Dizzy Daisy',[-12,-11,-9]],['prun','Snippa',[-99,-99,0]]].map(([id,n,ey])=>({id,n,ey,mk:p=>CUM[id].mk(p)})),
- ...[['spud','Civil Spud'],['boo','Boo Berry'],['dill','Chilly Dilly'],['beat','Beatroody'],['jam','Jammy'],['butt','Button']].map(([id,n])=>({id,n,mk:FSM[id]})),
+ ...[['spud','Civil Spud'],['boo','Boo Berry'],['dill','Big Dill'],['beat','Beatroody'],['jam','Jammy'],['butt','Button']].map(([id,n])=>({id,n,mk:FSM[id]})),
  ...[['worms','Wriggles',[-12,-11,-9]],['mites','Mitey',[-8,-7,-9]],['cuck','Bludger',[-11,-10,-9]],['crab','Squatter',[-13,-11,0]],['udry','Parched',[-6,-5,-9]]].map(([id,n,ey])=>({id,n,ey,mk:p=>CUM[id].mk(p)}))];
 /* ==== the colours: 0 normal, 1 gold, 2 cursed, 3 Fusion, 4 Fusion II. A colour maps each cell by how light it is, so the drawing keeps its shades; the eyes stay white, or glow green on a cursed one ==== */
 const FLK=['Normal','Gold','Cursed','Fusion','Fusion II'],FLKC=['#fff2d8','#ffd43b','#c98cff','#ff7fb0','#5fe0d2'],

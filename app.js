@@ -206,7 +206,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
- {v:'1.300.3',d:'31 Dec 2026',t:'Chilly Dilly',i:['Cool Cumber is now called Chilly Dilly.']},
+ {v:'1.300.3',d:'31 Dec 2026',t:'Big Dill is back',i:['Cool Cumber is called Big Dill again.']},
  {v:'1.300.2',d:'31 Dec 2026',t:'New names for eleven Fellas',i:['Eleven Fellas have new names: Slushi, Wibbit, Snippa, Civil Spud, Cool Cumber, Beatroody, Count Clovular, Honahlee, Pumpenn Teller, Habibi Juice and What Kraken.']},
  {v:'1.300.1',d:'31 Dec 2026',t:'Fruit slid through the pile',i:['Fixed: a fruit variant made by Chimera, Odd Couple or Monster Mash slid through the other fruit.']},
  {v:'1.300',d:'31 Dec 2026',t:'Twelve more Fellas',i:['Twelve new Fellas to win: Pip, Crumbs, Popper, Toasty, Steep, Chilli Billy, Drago, The Great Pumpkini, Disco Lemon, Piña Rocks, Juice Genie and Krakerry. The last six are rare.','More words in the item texts can be tapped to see what they mean: Coiled, Bridge, Static, black hole, seed, Orchard, fusion, contract, Lap, Spike, High Shot, bank shot, Juiced, Ambrosia, XP, skill point and Cursed charm.']},
