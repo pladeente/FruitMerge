@@ -1599,21 +1599,21 @@ The user (30 Dec): creative, and the hardest ones open a new look from the Duet 
 
 **How often a win earned it with nobody aiming (30 Dec, `nbA` read at the end of each won jar):** Weaver 0 of 16, Grandmaster 1 of 17 (at 10), Lodestone 3 of 16 (at 4), Portrait 1 of 8, Masks 0 of 8 (best 37% against 45%), Maestro 1 of 8 (a bot on the beat 9 times in 10), Slime Mould 1 of 8, Kraken 0 of 8 (at most 1 of 3), Sky Whale 0 of 8 (at most 1 of 4), Anansi 0 of 2 (6 sizes at most), Bleak Night 0 of 6, Orchard Queen 1 of 6, Spawn 1 of 1, Reaper 0 of 4 (13 of 14 drops left once), Melon Queen 0 of 1. **With a build for it:** Mooleywonk 9 of 15 (Prospector, Horseshoe, Gold Leaf), Helix 6 of 15 (Petrify used on what she holds), Negative 3 of 10 (Rock Garden, Heart of Stone). Not shown to be possible by the bot, only by the rules: Weaver, Anansi, Bleak Night, Kraken, Sky Whale, Melon Queen, Reaper. The two furthest off need a big pile carried in: a Rockmelon (Anansi) is 512 Cherries of fruit and a Watermelon (Melon Queen) 1,024, against about 160 dropped in a jar and a carried pile of 124 at depth 5 and 166 at depth 8 in the middle bot run (most seen 637 and 692). So both ask for growth items and a pile saved up. If nobody gets them, Anansi's could stop at size 9.
 
-## Fellas, the profile pets (the user's idea, go for the list 29 Dec, nothing built)
+## Fellas, the profile pets (the user's idea, 29 Dec; go 31 Dec, built v1.295)
 
-Looks only, no power. A Fella is a small animated creature (the class of the minions and boss curses) that stands on your profile card; others see it by tapping your profile, and a tap plays its move. Never called pets: those are the pet charms.
+Looks only, no power. A Fella is a small animated creature that stands on your profile card; others see it by tapping your profile, and a tap plays its move. Never called pets in the game: those are the pet charms. Code: `ARCH.md` "Fellas". Pictures: `docs/fellas`.
 
-- **The scratch card:** every finished daily run gives one card, however deep you got. Nine boxes to scratch, three of the same Fella wins it. The result is decided and saved when the run ends, so closing the game never rolls it again.
-- **Is it a Fella:** 1 in 20 at depth 1, rising with depth to 1 in 4 for a win.
-- **Which colour, of the Fellas won:** 1 in 10 gold or cursed, 1 in 20 Fusion, 1 in 40 Fusion II, the rest normal. (The user's first odds were flat: 1 in 20, 200, 400, 800 a card. One card a day made the rarest over 2 years.)
-- **A losing card** pays a few Buds (proposed 31 Dec: 5).
-- **A duplicate** (same Fella, same colour) is kept or cashed in, the player chooses: 50 Buds normal, 300 gold or cursed, 600 Fusion, 1,200 Fusion II.
-- **5 normal copies of one Fella merge into its gold one.** Cursed, Fusion and Fusion II are drop only.
+- **The scratch card:** every finished daily run gives one card, however deep you got (a run given up before a depth is cleared gives none, as with Buds). Nine boxes, three of the same Fella in the same colour wins it. Decided and saved when the run ends, so closing the game never rolls it again. It counts only once it is scratched, and cards wait as long as you like. Never retroactive.
+- **Is it a Fella:** the daily run has **4 depths** (the list of 31 Dec wrongly gave odds for 8). 1 in 20 at depth 1, 1 in 12 at 2, 1 in 8 at 3, 1 in 6 at 4, 1 in 4 for a win. Measured on 120,000 cards each: 20.1, 12.1, 8.0, 6.0, 4.0.
+- **Which colour, of the Fellas won:** 1 in 20 gold, 1 in 20 cursed, 1 in 20 Fusion, 1 in 40 Fusion II, the rest normal. (The user's first odds were flat: 1 in 20, 200, 400, 800 a card. One card a day made the rarest over 2 years.)
+- **A losing card** pays 5 Buds. It nearly always shows a pair.
+- **A duplicate** (same Fella, same colour) is kept or cashed in: 50 Buds normal, 300 gold or cursed, 600 Fusion, 1,200 Fusion II. The last one of a kind can not be cashed in.
+- **5 normal copies of one Fella make its gold one.** Cursed, Fusion and Fusion II are drop only. **Open, asked 31 Dec:** with 21 Fellas in place of 10, five of the same takes years at about 45 wins a year. Offered: 3 of the same, or any 5 spare normal ones for a random gold one.
 - No trading or gifts for now.
-- **Before building:** pick about 10 from the curse minions (`curses.js`, `curses2.js`) and check how they look at profile size; colours are palette changes, each checked by eye; the odds at each depth between 1 and a win; how a card and the copies are kept in the profile so two devices never double them (as Buds do, `daily.js`); whether friends seeing it needs new database rules (applied by hand). List and mock-ups to the user first.
-- **List and mock-ups, 31 Dec (waiting on the user's go, nothing in the game yet).** First ten, with draft names: Slush (Frost), Half Pint (Blight), Stumpy (Uproot), Fluff (Mealybugs), Dawdle (Slugs and Snails), Croak (Waterlogged), Dribble (Overwatered), Your Majesty (Crown Rot), Dizzy Daisy (Cross-Pollination), Snips (Pruning Goblin). Kept for later: Wriggles (Worms), Mitey (Spider Mites), Bludger (Cuckoo), Squatter (Hermit Crab), Parched (Underwatered). Ten and not fifteen, because five copies of one make its gold. All five colours of all ten read well at 3 to 6 pixels a cell. Pictures and the recolour code: `docs/fellas`.
-- **Proposed odds of a Fella:** depth 1 to 8: 1 in 20, 16, 12, 10, 8, 6, 5, 5, a win 1 in 4.
-- **No new database rules needed:** `pub/<uid>/v` takes any number under a key of 8 letters or fewer, so the Fella shown can go there as one number (`v.fella`).
+- **The 21, all draft names.** From the curse minions: Slush (Frost), Half Pint (Blight), Stumpy (Uproot), Fluff (Mealybugs), Dawdle (Slugs and Snails), Croak (Waterlogged), Dribble (Overwatered), Your Majesty (Crown Rot), Dizzy Daisy (Cross-Pollination), Snips (Pruning Goblin), Wriggles (Worms), Mitey (Spider Mites), Bludger (Cuckoo), Squatter (Hermit Crab), Parched (Underwatered). New: Spud, Boo Berry, Big Dill, Beatroot, Jammy, Button.
+- **The glow (the user, 31 Dec: "add a glow to the other rare ones"):** gold, cursed, Fusion and Fusion II have a dark line and three flat rings of light that breathe, with glints, wisps or sparks. A normal one has none.
+- **Rare characters, finer drawn (the user, 31 Dec: from Duet):** the prompt is `docs/fellas/DUET-PROMPT.md`. When they come: `h:1` (half cells) and `r:1` (rare) in `FLA`; 1 Fella won in 8 is then a rare character (`FLHI`, proposed). Their 13 frames need `flPose` widened.
+- **No new database rules:** the one you show is a number under `pub/<uid>/v/fella`.
 
 ## The first four variant charms (v1.270, 29 Dec, built)
 
