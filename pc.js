@@ -5,6 +5,8 @@
 const PC={W:426,H:256,MG:6,LW:106,HD:13},pcFine=()=>!WDQ[0].matches;
 /* the cell in device px: the biggest whole one with 256 across the window's height, half steps under 768 px, and never so big that the width falls under 426 */
 function pcCell(w,h,D){const H=h*D,W=w*D;let n=H>=768?Math.floor(H/PC.H):Math.floor(H/PC.H*2)/2;if(UIS<1)n-=n>3?1:.5;while(n>1.5&&W/n<PC.W)n-=.5;return n/D>=1.75&&W/n>=PC.W&&H/n>=PC.H-1?n:0;}
+/* the main menu's pages (pckit.js) have a smaller cell than the jar (the user, 31 Dec: a PC's screen is big, keep the menus a reasonable size): 3 px at 1080p, 2 on a small laptop, 4 at 1440p */
+function pcMc(w,h,D){const n0=pcCell(w,h,D),H=h*D;if(!n0||H<768)return n0;let n=Math.max(Math.ceil(1.75*D),Math.floor(H/315));if(UIS<1&&(n-1)/D>=1.75)n--;return Math.min(n0,n);}
 const pcFits=()=>!!pcCell(innerWidth,innerHeight,window.devicePixelRatio||1);/* the window, not #app: that is still narrow on the way out of the menu, and the first map came up narrow */
 const pcOn=()=>pcFine()&&G.mode==='rogue'&&(!!G.rs||!!G.g&&!!RUN&&/^(play|pause|rogue|over)$/.test(G.state))&&pcFits();
 /* between jars (pcScr) the screens are the ones of a phone held sideways (wide-ui.js; G.pc is 0, #app has .pcs) with the cell of pcWC */
