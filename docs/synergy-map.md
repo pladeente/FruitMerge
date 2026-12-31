@@ -9238,7 +9238,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Magpie's Debt: 5 coins as the jar starts, yours to keep if you clear it with 6 drops left.
 - Makes it, Market Jar: The shop is cheaper to reroll, but unused drops pay nothing.
 - Makes it, The Gambler: 777 pays 3 coins.
-- Makes it, Tygar: Lends you up to 999 coins, and wants them back with interest.
+- Makes it, Tygar: Lends you up to 500 coins, and wants them back with interest.
 - Makes it: Golden Goose, The Mint, Gold Digger, Slot Machine, Hedge Fund, Short Day, High Bar, Rush Job, Worms contract, Aphids contract, Spider Mites contract, Mealybugs contract, Citrus Leafminers contract, Cuckoo contract, Gall Wasp contract, Locusts contract, Root Rot contract, Waterlogged contract, Underwatered contract, Crown Rot contract, Pruning Goblin contract, Piggy Bank, Savings Account, Vault, Ledger, Packed Lunch, Cash Out, Money Tree, Tropical Punch, Tip Jar, Scratch Card, Golden Touch, Overtime, Signing Bonus, Truffle Hunt, Gold Scales.
 - Uses it, The Scalper: He charges 1 more for every 15 coins you hold, up to 3.
 - Uses it: Hedge Fund, Golden Hand, Fat Wallet, Compound Interest.
@@ -10262,7 +10262,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Tygar** (Characters): A tiger shark who lends you coins, or sells you something you can not afford yet. He always collects.
 - Rule: At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Spanna or Dodgy, as likely as each other. Never at the first stop of a run.
-- Rule: One deal a visit: a loan of 1 to 999 coins, or one of 5 items.
+- Rule: One deal a visit: a loan of 1 to 500 coins, or one of 5 items.
 - Rule: The 5 are Rare or Legendary charms and Orchard items, one of them a Legendary for sure. Each is Candied (1 in 2), Juiced (about 1 in 3) or Ambrosia (about 1 in 7).
 - Rule: An item costs 1.5 times its shop price, its edition counted in. If you are short he takes the coins you hold and you owe the rest.
 - Rule: What you owe grows by a fifth, rounded up, at every shop after one you left without paying. The first shop after the deal adds nothing.
@@ -10329,9 +10329,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: 4 depths, each about as hard as two normal ones averaged. Every jar pays double. Beating the depth 4 boss ends the run.
 - Rule: The jar and the seed are the same for all players.
 - Rule: Finishing one pays Buds: 10, 2 for each depth cleared and 10 for a win. Each day in a row after the first adds 5, up to 20 from the fifth day. A run given up before a depth is cleared pays nothing.
-- Rule: Three daily missions pay 10, 15 and 20 Buds. They count here and in your own runs, on any jar. The five hardest also give a scratch card.
-- Rule: Every finished daily run gives a scratch card, which can hold a Fella. The further you get, the better the chance.
-- Rule: Buds only buy looks and one scratch card a day, in the Daily shop.
+- Rule: Three daily missions pay 10, 15 and 20 Buds. They count here and in your own runs, on any jar. The five hardest also give a scratchy.
+- Rule: Every finished daily run gives a scratchy, which can hold a Fella. The further you get, the better the chance.
+- Rule: Buds only buy looks and one scratchy a day, in the Daily shop.
 - Rule: Daily all time adds up every finished day: 10 for finishing, 5 a depth, 35 to 50 for a win, 3 for each player beaten (30 at most).
 - Uses it: The normal run.
 

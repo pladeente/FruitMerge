@@ -207,7 +207,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
- {v:'1.301',d:'1 Jan 2027',t:'Tygar, and twelve jars redrawn',i:['Tygar has opened for business. You may meet him between jars.','Twelve jar skins are redrawn: Gum Tree, Cobblestone, Pink Ceramic, Deep Glass, Velvet, Steel, Planks, Golden, Oni, Melon Rind, Specimen Jar and Crystal.','Specimen Jar moves now.']},
+ {v:'1.301',d:'1 Jan 2027',t:'Tygar, and twelve jars redrawn',i:['Tygar has opened for business. You may meet him between jars.','Twelve jar skins are redrawn: Gum Tree, Cobblestone, Pink Ceramic, Deep Glass, Velvet, Steel, Planks, Golden, Oni, Melon Rind, Specimen Jar and Crystal.','Specimen Jar moves now.','Scratch cards are called scratchies now.']},
  {v:'1.300.3',d:'1 Jan 2027',t:'The year on your scores',i:['Dates on the leaderboards show the year.','Cool Cumber is called Big Dill again.']},
  {v:'1.300.2',d:'31 Dec 2026',t:'New names for eleven Fellas',i:['Eleven Fellas have new names: Slushi, Wibbit, Snippa, Civil Spud, Cool Cumber, Beatroody, Count Clovular, Honahlee, Pumpenn Teller, Habibi Juice and What Kraken.']},
  {v:'1.300.1',d:'31 Dec 2026',t:'Fruit slid through the pile',i:['Fixed: a fruit variant made by Chimera, Odd Couple or Monster Mash slid through the other fruit.']},

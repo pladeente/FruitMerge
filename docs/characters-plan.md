@@ -8,7 +8,7 @@ Already taken: fox (Scalper), cane toad (Famine, a boss), Russian Blue cat (the 
 |---|---|---|
 | **Dodgy**, European rabbit | seedy | Three cups. Hand him a charm, follow the cup by eye. Slow: it comes back Candied. Quick: Juiced. Blur: Ambrosia. Wrong cup: he hands back another charm of the same rarity. A baby rabbit more each time you meet, also under the wrong cup |
 | **Spanna**, koala | goofy | Thinks you are his mate Davo and owes you. 3 things in his esky, seen double, names garbled, what they do nearly right. Take one free. One of the three is rubbish. An ibis steals his chips in every scene |
-| **Built (v1.301): Tygar, a tiger shark** | seedy | Lends any amount, or sells one of 5 Rare or Legendary items you can not afford yet. `RULES.md` "Tygar the loan shark" |
+| **Built (v1.301): Tygar, a tiger shark** | seedy | Lends up to 500 coins, or sells one of 5 Rare or Legendary items you can not afford yet. `RULES.md` "Tygar the loan shark" |
 | The Landlord, common myna | seedy | Rents one of your empty charm slots for 3 jars and pays each jar. The slot is his until then |
 | The Forger, black rat | seedy | Copies a charm you hold. The fake falls apart after 3 jars |
 | The General, emu | goofy | Veteran of the Emu War. Tells you both curses of the next boss, and gives a counter for that boss if there is one |

@@ -787,7 +787,7 @@
 + gamble: 777 pays 3 coins.
 * hfund ghand
 * who.scalper: He charges 1 more for every 15 coins you hold, up to 3.
-+ who.tygar: Lends you up to 999 coins, and wants them back with interest.
++ who.tygar: Lends you up to 500 coins, and wants them back with interest.
 - tax: Takes a coin every 4 drops, then every 2.
 - miser: His goblins steal a coin every 6 drops, and in phase 2 only when no tool has a charge to take.
 - rp.2: Every jar pays 2 coins less.
@@ -1026,7 +1026,7 @@
 ## who.tygar | Tygar | Characters | iou
 ~ A tiger shark who lends you coins, or sells you something you can not afford yet. He always collects.
 . At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Spanna or Dodgy, as likely as each other. Never at the first stop of a run.
-. One deal a visit: a loan of 1 to 999 coins, or one of 5 items.
+. One deal a visit: a loan of 1 to 500 coins, or one of 5 items.
 . The 5 are Rare or Legendary charms and Orchard items, one of them a Legendary for sure. Each is Candied (1 in 2), Juiced (about 1 in 3) or Ambrosia (about 1 in 7).
 . An item costs 1.5 times its shop price, its edition counted in. If you are short he takes the coins you hold and you owe the rest.
 . What you owe grows by a fifth, rounded up, at every shop after one you left without paying. The first shop after the deal adds nothing.
@@ -1078,9 +1078,9 @@
 . 4 depths, each about as hard as two normal ones averaged. Every jar pays double. Beating the depth 4 boss ends the run.
 . The jar and the seed are the same for all players.
 . Finishing one pays Buds: 10, 2 for each depth cleared and 10 for a win. Each day in a row after the first adds 5, up to 20 from the fifth day. A run given up before a depth is cleared pays nothing.
-. Three daily missions pay 10, 15 and 20 Buds. They count here and in your own runs, on any jar. The five hardest also give a scratch card.
-. Every finished daily run gives a scratch card, which can hold a Fella. The further you get, the better the chance.
-. Buds only buy looks and one scratch card a day, in the Daily shop.
+. Three daily missions pay 10, 15 and 20 Buds. They count here and in your own runs, on any jar. The five hardest also give a scratchy.
+. Every finished daily run gives a scratchy, which can hold a Fella. The further you get, the better the chance.
+. Buds only buy looks and one scratchy a day, in the Daily shop.
 . Daily all time adds up every finished day: 10 for finishing, 5 a depth, 35 to 50 for a win, 3 for each player beaten (30 at most).
 * mode.normal
 ## mode.challenge | Challenges | Ways to play | trade
