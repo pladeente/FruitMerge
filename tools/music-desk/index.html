@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Overripe music desk</title>
-<meta name="claude:search" content="A composer's desk for a pixel-art fruit-merging game. Every boss fight, crate opening and menu plays as a looping clip with a clock and a timeline, and your own audio file can play along in time. Below are the game's current merge sounds and effects to listen to, with tick lists of the tracks and the boss voices to make.">
+<meta name="claude:search" content="A composer's desk for a pixel-art fruit-merging game. Every boss fight, crate opening and menu plays as a looping clip with a clock and a timeline, and your own audio file can play along in time. Below are the game's current merge sounds and effects to listen to, with a tick list of the tracks to make and one of every sound each boss needs.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="font.css"><style>
 :root{color-scheme:dark;--bg:#1d1030;--pan:#2c1a45;--line:#4a3168;--ink:#fff3dc;--dim:#cbb9dd;--pink:#ff5f86;--lime:#bfe650;--disp:'Jersey 15',ui-monospace,monospace}
@@ -32,8 +32,10 @@ section{padding-block:34px}.alt{background:var(--pan)}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin:16px 0}.tabs button{flex:none}
 #grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(138px,1fr));gap:14px}
 .cd{position:relative}.cd>button{display:block;width:100%;padding:0;background:none;text-align:left}.cd img{display:block;width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 22%;border-radius:4px;image-rendering:pixelated;background:#120a1f}
-.cd.on img{outline:4px solid var(--pink)}.cd>button span,.cd .nc span{display:block;font:400 21px/1.1 var(--disp);padding-top:7px}
+.cd.on img{outline:4px solid var(--pink)}.cd>button span{display:block;font:400 21px/1.1 var(--disp);padding-top:7px}
 .cd label{display:flex;align-items:center;gap:8px;min-height:36px;font-size:14px;color:var(--dim);cursor:pointer}.cd input,.ck input{width:20px;height:20px;accent-color:var(--lime);flex:none}
+.vo{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))!important;gap:26px 28px!important}.vc{display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 14px;align-content:start}.vc>button,.vc>.nc{grid-row:1/3;align-self:start;display:block;width:84px;padding:0;background:none}.vc img{display:block;width:84px;height:84px;object-fit:cover;object-position:50% 22%;border-radius:4px;image-rendering:pixelated;background:#120a1f}.vc.on img{outline:4px solid var(--pink)}.vh{display:flex;flex-wrap:wrap;gap:0 12px;align-items:baseline}.vh span{color:var(--dim);font-size:14px}.vc.all h3,.vc.all .vh span{color:var(--lime)}
+.ch{display:flex;flex-wrap:wrap;gap:8px;align-content:start;margin-top:4px}.ch button{padding:6px 12px;font-size:14px;text-align:left}
 .pts{display:grid;gap:10px;margin-top:18px}.pt{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:4px 22px;padding:10px 0;border-top:2px solid var(--line)}.pt b{font:400 23px/1.1 var(--disp)}.pt span{color:var(--dim)}
 .fr{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;margin:16px 0}.fr button{padding:8px 4px;display:grid;justify-items:center;gap:4px;font:400 19px/1 var(--disp)}.fr span{overflow-wrap:anywhere}.fr img{width:44px;height:44px;object-fit:contain;image-rendering:pixelated;max-width:100%}
 .sg{columns:3 290px;column-gap:28px;margin-top:20px}.sg div{break-inside:avoid;margin-bottom:22px}.sg ul{list-style:none;margin:8px 0 0;padding:0}.sg li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:10px;align-items:center;padding:3px 0;font-size:15px;line-height:1.3}.sg li button{padding:0;width:44px}
@@ -54,12 +56,12 @@ section{padding-block:34px}.alt{background:var(--pan)}
   <ul id="cue"></ul>
  </div>
 </div>
-<section class="alt" id="clips"><div class="w"><h2>Clips</h2><p id="vh" hidden>All 44 bosses in the game. Tick one once its voice is done. Tap a picture to play its clip above. These ticks are separate from the music ones, and like them they are kept on this device.</p><div id="mh"><p>Pick one to load it above. Tick it once its music is done. These are short samples. A real fight lasts as long as the player takes, so full songs are fine as long as they loop.</p><p style="margin-top:8px">Name each file after its clip, with 1 or 2 for the phase, like kraken-1 and kraken-2. WAV or MP3, starting on the first beat with no silence before it.</p></div><div class="tabs" id="tabs" role="toolbar" aria-label="Kind of clip"></div><div id="grid"></div></div></section>
+<section class="alt" id="clips"><div class="w"><h2>Clips</h2><div id="vh" hidden><p>Every sound each boss needs. Tap one when it is done and it turns green. Voice is the noise a boss makes now and then, Setting is the place it lives in. Tap a picture to play its clip above.</p><p style="margin-top:8px">The ticks are kept on this device.</p><p id="vn" style="margin-top:12px;font:400 26px/1.1 var(--disp);color:var(--lime)"></p></div><div id="mh"><p>Pick one to load it above. Tick it once its music is done. These are short samples. A real fight lasts as long as the player takes, so full songs are fine as long as they loop.</p><p style="margin-top:8px">Name each file after its clip, with 1 or 2 for the phase, like kraken-1 and kraken-2. WAV or MP3, starting on the first beat with no silence before it.</p></div><div class="tabs" id="tabs" role="toolbar" aria-label="Kind of clip"></div><div id="grid"></div></div></section>
 <section id="crates"><div class="w"><h2>Crate sounds: make parts, not one long track</h2><p>The game knows when each reel stops and what is on it, so it can play the right sound by itself. You make one sound for each part below. The clips show how they line up.</p><div class="pts" id="pts"></div></div></section>
 <section class="alt" id="merges"><div class="w"><h2>Merge sounds</h2><p>Today each set is one sound, tuned up a five-note scale as the fruit get bigger and one step higher for each merge in a combo. For a new set, send one clean hit and I can tune it for all 11 sizes, or send 11 sounds.</p><div class="tabs" id="sets" role="toolbar" aria-label="Sound set"></div><div class="row"><span>Combo</span><div class="row" id="cmb"></div><button id="run">Play all 11</button></div><div class="fr" id="fr"></div></div></section>
 <section id="sounds"><div class="w"><h2>All the sounds in the game today</h2><p>Tap to hear one. All are made by code, so any of them can be swapped for a file of yours.</p><div class="sg" id="sg"></div></div></section>
 </main>
-<script src="data.js"></script><script src="sounds.js"></script>
+<script src="data.js"></script><script src="voices.js"></script><script src="sounds.js"></script>
 <script>
 {const $=s=>document.querySelector(s),v=$('#v'),E=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const LS={get(k,d){try{return JSON.parse(localStorage.getItem('omd.'+k))??d}catch(e){return d}},set(k,x){try{localStorage.setItem('omd.'+k,JSON.stringify(x))}catch(e){}}};
@@ -67,14 +69,20 @@ let cur=null,tab=LS.get('tab','old'),done=LS.get('done',{}),vox=LS.get('vox',{})
 const fm=t=>Math.floor(t/60)+':'+(t%60<10?'0':'')+(t%60).toFixed(1),tl=$('#tl'),D=()=>cur.dur,pe=i=>i+1<cur.marks.length?cur.marks[i+1][0]:D();
 const TB=[['old','Bosses in the game'],['new','New bosses'],['voice','Boss voices'],['crate','Crates'],['screen','Menus and screens']];
 /* the voices list: every boss in the game once, ticked in its own store (omd.vox). The old Collector is Anansi now, the Chef is shelved, Spawn has a picture but no clip */
-const VC=CL.filter(c=>(c.g==='old'||c.g==='new')&&c.id!=='collect'&&c.id!=='chef').map(c=>c.id==='anansi'?{id:c.id,n:'Anansi'}:c).concat({id:'spawn',n:'Spawn',nc:1}),LI=k=>k==='voice'?VC:CL.filter(c=>c.g===k),TK=k=>k==='voice'?vox:done;
-function tabs(){$('#vh').hidden=tab!=='voice';$('#mh').hidden=tab==='voice';$('#tabs').innerHTML=TB.map(([k,n])=>{const L=LI(k),d=TK(k);return `<button data-k="${k}" aria-pressed="${k===tab}">${n} ${L.filter(c=>d[c.id]).length}/${L.length}</button>`}).join('');}
-function grid(){const d=TK(tab),vo=tab==='voice';$('#grid').innerHTML=LI(tab).map(c=>{const h=`<img loading="lazy" alt="" src="p/${c.id}.jpg"><span>${E(c.n)}</span>`;return `<div class="cd${cur&&c.id===cur.id?' on':''}" data-id="${c.id}">${c.nc?`<div class="nc">${h}</div>`:`<button>${h}</button>`}<label><input type="checkbox" id="d-${c.id}"${d[c.id]?' checked':''} aria-label="${E(c.n)}: ${vo?'voice':'music'} done">${vo?'Voice done':'Done'}${c.nc?' (no clip yet)':''}</label></div>`}).join('');}
+const VC=CL.filter(c=>(c.g==='old'||c.g==='new')&&c.id!=='collect'&&c.id!=='chef').map(c=>c.id==='anansi'?{id:c.id,n:'Anansi'}:c).concat({id:'spawn',n:'Spawn',nc:1}),LI=k=>k==='voice'?VC:CL.filter(c=>c.g===k);
+/* vox[boss] = {sound:1}; a 1 is a tick from before the sounds were listed (31 Dec) and means all of them */
+for(const k in vox)if(vox[k]===1&&VO[k])vox[k]=Object.fromEntries(VO[k].map(x=>[x[0],1]));
+const vn=id=>VO[id].filter(x=>(vox[id]||{})[x[0]]).length,VD={};
+function vcnt(){let n=0,a=0;for(const c of VC){const k=vn(c.id);n+=k;a+=VO[c.id].length;VD[c.id]=k===VO[c.id].length?1:0}$('#vn').textContent=n+' of '+a+' sounds done'}
+const vst=id=>{const k=vn(id),n=VO[id].length;return k===n?'All '+n+' done':k+' of '+n};
+function voices(){$('#grid').innerHTML=VC.map(c=>{const g=`<img loading="lazy" alt="" src="p/${c.id}.jpg">`,o=vox[c.id]||{};return `<div class="vc${cur&&c.id===cur.id?' on':''}${VD[c.id]?' all':''}" data-id="${c.id}">${c.nc?`<div class="nc">${g}</div>`:`<button data-o aria-label="Play the clip of ${E(c.n)}">${g}</button>`}<div class="vh"><h3>${E(c.n)}</h3><span>${vst(c.id)}</span>${c.nc?'<span>No clip yet</span>':''}</div><div class="ch">${VO[c.id].map(x=>`<button data-v="${x[0]}" aria-pressed="${!!o[x[0]]}">${E(x[1])}</button>`).join('')}</div></div>`}).join('');}
+function tabs(){vcnt();$('#vh').hidden=tab!=='voice';$('#mh').hidden=tab==='voice';$('#tabs').innerHTML=TB.map(([k,n])=>{const L=LI(k),d=k==='voice'?VD:done;return `<button data-k="${k}" aria-pressed="${k===tab}">${n} ${L.filter(c=>d[c.id]).length}/${L.length}</button>`}).join('');}
+function grid(){const vo=tab==='voice';$('#grid').classList.toggle('vo',vo);if(vo){voices();return}$('#grid').innerHTML=LI(tab).map(c=>`<div class="cd${c===cur?' on':''}" data-id="${c.id}"><button><img loading="lazy" alt="" src="p/${c.id}.jpg"><span>${E(c.n)}</span></button><label><input type="checkbox" id="d-${c.id}"${done[c.id]?' checked':''}>Done</label></div>`).join('');}
 async function open(id,go){cur=CL.find(c=>c.id===id)||CL[0];LS.set('cur',cur.id);const my=++tk;loop=0;part=0;last=0;off=0;ls=0;$('#lp').setAttribute('aria-pressed',false);$('#nm').textContent=cur.n;$('#rule').textContent=cur.d||'';$('#ln').textContent='of '+fm(D());$('#scr').style.setProperty('--ar',cur.ar);
  $('#f2w').hidden=!cur.marks.some(m=>m[2]===2);
  tl.innerHTML=cur.marks.map((m,i)=>`<button data-i="${i}" title="${E(m[1])}" style="width:calc(${(pe(i)-m[0])/D()*100}% - 3px)">${E(m[1])}</button>`).join('')+'<div id="hd"></div>';
  $('#cue').innerHTML=cur.cues.map(c=>`<li data-t="${c[0]}"><b>${c[0].toFixed(c[0]<100?2:1)}</b><span>${E(c[1])}</span></li>`).join('');
- document.querySelectorAll('.cd').forEach(e=>e.classList.toggle('on',e.dataset.id===cur.id));if(go)$('#desk').scrollIntoView({behavior:RM?'auto':'smooth'});
+ document.querySelectorAll('.cd,.vc').forEach(e=>e.classList.toggle('on',e.dataset.id===cur.id));if(go)$('#desk').scrollIntoView({behavior:RM?'auto':'smooth'});
  v.pause();stopA();v.poster='p/'+cur.id+'.jpg';v.removeAttribute('src');v.load();const ld=$('#load');ld.hidden=false;ld.textContent='Loading';
  const c=cur,alive=()=>my===tk,say=t=>{if(alive())ld.textContent=t},why=[];let bl=null;
  for(const[k,f]of[['download',grab],['second try',grab]]){try{bl=await f(c,say,alive);break}catch(e){if(!alive())return;why.push(k+': '+(e&&e.message||e));say('Trying again');await new Promise(r=>setTimeout(r,500));if(!alive())return}}
@@ -106,8 +114,9 @@ tl.onclick=e=>{const b=e.target.closest('button');if(!b)return;part=+b.dataset.i
 /* phones only let a track start from a tap: the first tap after picking one starts each track once, then sync() pauses the one not in use */
 addEventListener('click',()=>{if(!v.paused||want)au.forEach(a=>{if(a&&!a.ok)a.play().then(()=>{a.ok=1}).catch(()=>{})})});
 $('#fx').onclick=()=>{au.forEach((a,k)=>{if(a){a.pause();URL.revokeObjectURL(a.src)}au[k]=null});$('#f1n').textContent='Play my track with it';$('#f2n').textContent='Add a phase 2 track';$('#fx').hidden=true};
-$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)};const go=k=>{tab=k;LS.set('tab',k);tabs();grid()};$('#nv').onclick=()=>go('voice');
-$('#grid').onclick=e=>{const c=e.target.closest('.cd');if(c&&e.target.closest('button'))open(c.dataset.id,1)};$('#grid').onchange=e=>{const c=e.target.closest('.cd');if(c){TK(tab)[c.dataset.id]=e.target.checked?1:0;LS.set(tab==='voice'?'vox':'done',TK(tab));tabs()}};
+$('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.k)};const see=()=>{const t=$('#tabs'),b=t.querySelector('[aria-pressed=true]');t.scrollLeft+=b.getBoundingClientRect().left-t.getBoundingClientRect().left-16},go=k=>{tab=k;LS.set('tab',k);tabs();grid();see()};$('#nv').onclick=()=>go('voice');
+$('#grid').onclick=e=>{const w=e.target.closest('.vc'),b=e.target.closest('button');if(w){if(!b)return;const id=w.dataset.id;if(!b.dataset.v){open(id,1);return}const o=vox[id]=vox[id]||{},k=b.dataset.v;if(o[k])delete o[k];else o[k]=1;LS.set('vox',vox);b.setAttribute('aria-pressed',!!o[k]);tabs();w.classList.toggle('all',!!VD[id]);w.querySelector('.vh span').textContent=vst(id);return}
+ const c=e.target.closest('.cd');if(c&&e.target.closest('button'))open(c.dataset.id,1)};$('#grid').onchange=e=>{const c=e.target.closest('.cd');if(c){done[c.dataset.id]=e.target.checked?1:0;LS.set('done',done);tabs()}};
 addEventListener('keydown',e=>{if(e.target.matches('input,button,a')||!cur)return;if(e.key===' '){e.preventDefault();$('#pl').click()}else if(e.key==='ArrowLeft')seek(v.currentTime-1);else if(e.key==='ArrowRight')seek(v.currentTime+1)});
 /* sounds */
 $('#pts').innerHTML=PT.map(p=>`<div class="pt"><b>${p[0]}</b><div>${p[1]}<br><span>${p[2]}</span></div></div>`).join('');
@@ -117,5 +126,5 @@ $('#sets').onclick=e=>{const b=e.target.closest('button');if(b){set=b.dataset.k;
 $('#fr').innerHTML=FR.map((n,i)=>`<button data-l="${i}"><img alt="" src="p/f${i}.png"><span>${E(n.replace(/ \(.*/,''))}</span></button>`).join('');const mg=l=>l===10?hear('melon'):hear('merge',l,combo);$('#fr').onclick=e=>{const b=e.target.closest('button');if(b)mg(+b.dataset.l)};
 $('#run').onclick=()=>{for(let l=0;l<11;l++)setTimeout(()=>mg(l),l*330)};
 $('#sg').innerHTML=SL.map(g=>`<div><h3>${g[0]}</h3><ul>${g[1].map(s=>`<li><button data-s='${JSON.stringify(s[1])}' aria-label="Play ${E(s[0])}"><svg width="14" height="16" viewBox="0 0 7 8" shape-rendering="crispEdges" fill="currentColor"><path d="M0 0h2v1h2v1h2v1h1v2H6v1H4v1H2v1H0z"/></svg></button><span>${E(s[0])}</span></li>`).join('')}</ul></div>`).join('');$('#sg').onclick=e=>{const b=e.target.closest('button');if(b)hear(...JSON.parse(b.dataset.s))};
-sr();tabs();grid();open(LS.get('cur','fog'));requestAnimationFrame(frame);}
+sr();tabs();grid();see();open(LS.get('cur','fog'));requestAnimationFrame(frame);}
 </script></body></html>
