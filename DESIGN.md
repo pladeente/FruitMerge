@@ -1608,11 +1608,11 @@ Looks only, no power. A Fella is a small animated creature that stands on your p
 - **Which colour, of the Fellas won:** 1 in 20 gold, 1 in 20 cursed, 1 in 20 Fusion, 1 in 40 Fusion II, the rest normal. (The user's first odds were flat: 1 in 20, 200, 400, 800 a card. One card a day made the rarest over 2 years.)
 - **A losing card** pays 5 Buds. It nearly always shows a pair.
 - **A duplicate** (same Fella, same colour) is kept or cashed in: 50 Buds normal, 300 gold or cursed, 600 Fusion, 1,200 Fusion II. The last one of a kind can not be cashed in.
-- **5 normal copies of one Fella make its gold one.** Cursed, Fusion and Fusion II are drop only. **Open, asked 31 Dec:** with 21 Fellas in place of 10, five of the same takes years at about 45 wins a year. Offered: 3 of the same, or any 5 spare normal ones for a random gold one.
+- **Any 5 spare normal ones make a random gold one** (the user, 31 Dec: "any 5 spares for gold"; five of the same took years with 21). A spare is every normal copy past the first of its kind; the kinds you have most of go first, and one of each always stays. Any of the 21 can come out, each as likely. Cursed, Fusion and Fusion II are drop only.
 - No trading or gifts for now.
 - **The 21, all draft names.** From the curse minions: Slush (Frost), Half Pint (Blight), Stumpy (Uproot), Fluff (Mealybugs), Dawdle (Slugs and Snails), Croak (Waterlogged), Dribble (Overwatered), Your Majesty (Crown Rot), Dizzy Daisy (Cross-Pollination), Snips (Pruning Goblin), Wriggles (Worms), Mitey (Spider Mites), Bludger (Cuckoo), Squatter (Hermit Crab), Parched (Underwatered). New: Spud, Boo Berry, Big Dill, Beatroot, Jammy, Button.
 - **The glow (the user, 31 Dec: "add a glow to the other rare ones"):** gold, cursed, Fusion and Fusion II have a dark line and three flat rings of light that breathe, with glints, wisps or sparks. A normal one has none.
-- **Rare characters, finer drawn (the user, 31 Dec: from Duet):** the prompt is `docs/fellas/DUET-PROMPT.md`. When they come: `h:1` (half cells) and `r:1` (rare) in `FLA`; 1 Fella won in 8 is then a rare character (`FLHI`, proposed). Their 13 frames need `flPose` widened.
+- **Rare characters, finer drawn (the user, 31 Dec: from Duet):** the prompt is `docs/fellas/DUET-PROMPT.md`. When they come: `h:1` (half cells) and `r:1` (rare) in `FLA`; 1 Fella won in 8 is then a rare character (`FLHI`, the user, 31 Dec: "do whatever you recommend"). Their 13 frames need `flPose` widened.
 - **No new database rules:** the one you show is a number under `pub/<uid>/v/fella`.
 
 ## The first four variant charms (v1.270, 29 Dec, built)
