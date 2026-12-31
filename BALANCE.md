@@ -1243,6 +1243,23 @@ One jar, 8 seeds, a bot that keeps its pile at the gold line (most merges happen
 - Alone, stacked high: Egg Hunt ×4.5, Climbing Ivy ×4.4, Disco Ball ×3.3, Northern Lights ×2.8, Jack-in-the-Box ×2.2, High Wire ×1.9.
 - **The high pile is the build:** red Chameleons (×3) and High Wire or Climbing Ivy (×3) reward the same pile, so they multiply. No one number fixes that: each cut takes about an eighth. None built.
 
+### Each Chameleon its own colour (v1.287, 31 Dec), old against new
+
+Whole runs, 30 seeds, the same for both, held from the first jar (average bot, no pets, no tools). Over all seven sets: -0.08 ±0.07 depths. Nothing got clearly weaker or stronger, so no number was changed.
+
+| Held | Wins of 30 | Depths, new against old | New against nothing held |
+|---|---|---|---|
+| Nothing | 5 to 4 | 0 | |
+| Chameleon Plum | 3 to 3 | -0.2 ±0.2 | +0.7 ±0.4 |
+| Kaleidoscope Rose | 3 to 4 | +0.2 ±0.15 | +0.5 ±0.4 |
+| Northern Lights | 5 to 5 | 0 ±0.25 | +0.8 ±0.4 |
+| Disco Ball | 4 to 2 | -0.1 ±0.1 | +0.5 ±0.4 |
+| Chameleon Plum, High Wire | 3 to 2 | -0.1 ±0.2 | +0.7 ±0.3 |
+| Egg Hunt, True Colours | 16 to 11 | -0.2 ±0.2 | +1.8 ±0.4 |
+| Climbing Ivy, Jack-in-the-Box, Northern Lights, True Colours | 21 to 16 | -0.1 ±0.15 | +1.7 ±0.4 |
+
+One jar, stacked high on purpose (as above), score against nothing held: the user's build ×21.4 to ×19.0, Egg Hunt's set ×11.0 to ×9.9, Disco Ball's ×8.6 to ×7.7, Jack-in-the-Box's ×7.5 to ×6.9, Northern Lights' ×6.6 to ×6.4. About a tenth less for the tall Chameleon builds.
+
 To judge by playing, not by this: anything aimed or timed (Venus Flytrap, Rock Candy, Devilled Eggs), and Technically a Berry with more Berry charms (beside Berry Picker and Jam it added nothing). Not covered: Boarding School, higher levels of Hybrid Vigour and Toolshed.
 
 ## The twelve hybrids (v1.279, 30 Dec)
