@@ -197,9 +197,9 @@ JAB.kit=(c,L,Rw,line,bot,H,t,u)=>{const g=jaG(L,Rw,line,bot,H,u),{n,nh}=g,T=RMO?
   jaBand(M,g,-4,-1,(i,j)=>j===-4?'#f5dca0':j===-1?'#a87a3a':((i+600)%20===0)?'#8a5a2e':(j===-3&&(i+600)%2===0)?'#3b2a20':(j===-3&&(i+600)%10===5)?'#3b2a20':(j===-2&&(i+600)%10===0)?'#3b2a20':'#e8c07a');
   for(const s of[-1,1]){const ci=s<0?-1:n+1,cj=Math.round(nh*.45);for(let b=-4;b<=4;b++)M.set((ci+s*3)+','+(cj+b),'#c0392b');for(const b of[-4,4])for(let a=0;a<=3;a++)M.set((ci+s*a)+','+(cj+b),'#c0392b');for(let a=-1;a<=1;a++)M.set((ci+a*s)+','+(cj+5),TKP.s);}
   jaCM(k,g.X,g.Y,g.Q,M,JA.o);});
- const te=JAS.e.tool,ta=jaAg('tool'),hit=te&&ta<1.2?Math.abs([...String(te.id)].reduce((a,ch)=>a*31+ch.charCodeAt(0),7))%2:-1,P=new Map();
+ const te=JAS.e.tool,ta=jaAg('tool'),hit=te&&ta<1.2?Math.abs([...String(te.id)].reduce((a,ch)=>a*31+ch.charCodeAt(0),7))%2:-1;
  const sp=[['.S...S.','SS...SS','SSS.SSs','.SSSSs.','..SSs..','..SSs..','..SSs..','..SSs..','..SSs..','.SSSSs.','SS...Ss','.SSSSs.'],['..YYy..','.YYYYy.','.YyYyy.','.YYYYy.','.YyYyy.','..YYy..','...S...','...S...','...S...','...s...','...k...']];
- for(let q=0;q<2;q++){const pi=q?n-9:9,jb=hit===q&&!RMO?-Math.round(Math.abs(Math.sin(ta*12))*(1-ta/1.2)*4):0;P.set(pi+',-6','#3b3542');P.set(pi+',-7','#6b6476');jS(P,pi-3,-5-12+jb-(q?0:1),sp[q],TKP);}jaD(c,g,P);
+ for(let q=0;q<2;q++){const pi=q?n-9:9,jb=hit===q&&!RMO?-Math.round(Math.abs(Math.sin(ta*12))*(1-ta/1.2)*4):0,dr=k=>{const P=new Map();P.set(pi+',-6','#3b3542');P.set(pi+',-7','#6b6476');jS(P,pi-3,-5-12+jb-(q?0:1),sp[q],TKP);jaD(k,g,P);};if(jb)dr(c);else jaK(c,g,'tks'+q,pi-5,-20,11,17,dr);} /* v1.293: a picture while they hang still */
  if(hit>=0&&ta<.6&&!RMO){const Z=new Map(),pi=hit?n-9:9,f=ta/.6;for(let q=0;q<8;q++){const an=q*.785,r=2+f*6;Z.set(Math.round(pi+Math.cos(an)*r)+','+Math.round(-12+Math.sin(an)*r*.7),q%2?'#ffd43b':'#fff6b8');}jaCM(c,g.X,g.Y,g.Q,Z,null);}};
 
 /* ---------- Crate Jar: the frame is boxed in shipping-crate planks with nails, iron corner brackets, a This Way Up arrow stencilled on each post and straw poking out at the corners, which puffs at a big merge ---------- */

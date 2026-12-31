@@ -4,7 +4,7 @@
 const VLC=new Map(),VLP={
  /* Sticky: a toffee apple. The whole fruit is dipped in thick dark toffee, all the way round, with the fruit showing through it. Not poured on from the top like the Honey Pot's honey: no wavy edge across the fruit and no drips. The coat creeps slowly round it in soft lumps, and air bubbles climb through it */
  sticky({R,put,d,sol,fr}){const TC=['#34100a','#7a2a12','#ac4a1c','#d67a34','#ffc48a'],N=Math.ceil(R)+4,th=Math.max(1.5,Math.min(3.4,R*.15)),w=fr/6*6.2832,m=Math.max(.45,Math.min(1.3,R*.055)),
-   rim=a=>R+.7+m*(.55*Math.sin(a*3+w)+.45*Math.sin(a*5-w+2)),o1=(i,j)=>d(i,j)<=rim(Math.atan2(j+.5,i+.5)),on=(i,j)=>o1(i,j)&&(o1(i+1,j)||o1(i-1,j))&&(o1(i,j+1)||o1(i,j-1))&&o1(i+1,j)+o1(i-1,j)+o1(i,j+1)+o1(i,j-1)>1; /* no lone cells on the edge */
+   rim=a=>R+.7+m*(.55*Math.sin(a*3+w)+.45*Math.sin(a*5-w+2)),W=2*N+7,E=new Int8Array(W*W),o1=(i,j)=>{const k=(j+N+3)*W+i+N+3;return(E[k]||(E[k]=d(i,j)<=rim(Math.atan2(j+.5,i+.5))?1:-1))>0;},on=(i,j)=>o1(i,j)&&(o1(i+1,j)||o1(i-1,j))&&(o1(i,j+1)||o1(i,j-1))&&o1(i+1,j)+o1(i-1,j)+o1(i,j+1)+o1(i,j-1)>1; /* no lone cells on the edge */
   for(let j=-N;j<=N;j++)for(let i=-N;i<=N;i++){const lo=(i+j)/R,e=d(i,j);if(!on(i,j)){if(on(i+1,j)||on(i-1,j)||on(i,j+1)||on(i,j-1))put(i,j,TC[0]);continue;}
    const q=e+(rim(Math.atan2(j+.5,i+.5))-R-.7)*.6;
    if(q>R-th+.6){put(i,j,lo<-1.12?TC[4]:lo<-.45?TC[3]:lo<.8?TC[2]:TC[1]);continue;}
