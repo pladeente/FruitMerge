@@ -120,4 +120,4 @@ function coAct(a,b){if(!TGR)return;if(!coOn())return;
  else if(a==='sogda'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Tap again';return;}coSolo('');}
  else if(a==='sogdg')coGf();
  else if(a==='sogdd')coDrop();
- else if(a==='sogde'){const e=ui.querySelector('.chf [data-a="sogde"],button[data-a="sogde"]:not(.xb)')||b;if(!TGR.es||Date.now()-TGR.es>4000){TGR.es=Date.now();if(e)e.textContent='Tap again to end it';return;}coEnd();}}
+ else if(a==='sogde'){const e=ui.querySelector('.chf [data-a="sogde"],button[data-a="sogde"]:not(.xb)')||b;if(!TGR.es||Date.now()-TGR.es>4000){TGR.es=Date.now();if(e)e.textContent=pcTap('Tap again to end it');return;}coEnd();}}

@@ -103,7 +103,7 @@ function frBoard(el,m,dd){if(!el)return;if(!AU||!AU.name){el.innerHTML='<p class
  .catch(()=>{if(el.isConnected)el.innerHTML='<p class="none">Couldn\'t load your friends.</p>'});}
 /* World / Friends tabs above a board on the score screens and after a game (G.ovB = {m, me}: the board shown) */
 const bdTabs=(s,a)=>AU&&AU.name&&LB?`<div class="tabs"><button data-a="${a}" data-s="world" class="${s!=='fr'?'on':''}">World</button><button data-a="${a}" data-s="fr" class="${s==='fr'?'on':''}">Friends</button></div>`:'';
-function socAct(a,b){if(a.slice(0,4)==='soch')return chAct(a,b);if(a.slice(0,3)==='sog')return tgAct(a,b);const u=b.dataset.u,n=b.dataset.n,sure=t=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=t;return false;};
+function socAct(a,b){if(a.slice(0,4)==='soch')return chAct(a,b);if(a.slice(0,3)==='sog')return tgAct(a,b);const u=b.dataset.u,n=b.dataset.n,sure=t=>{if(b.dataset.sure)return true;b.dataset.sure=1;b.textContent=pcTap(t);return false;};
  if(a==='soprof')prof(b.dataset.f||'opts');
  else if(a==='sopt'){if(b.dataset.t==='fr'&&soOk()&&!RUN)return hub('fr','prof');G.pfT=b.dataset.t;prof();}
  else if(a==='sopb'){if(G.pfF==='menu')menu();else if(G.pfF==='setup')rgSetup();else opts();}
