@@ -1,4 +1,4 @@
-/* the sounds each boss needs: [key, name]. The keys are those of boss-snd.js (the ticks are kept by them: never rename one). From the page "Overripe boss sounds" (23 Dec), and 'new' = the phase 2 move the boss got after it (docs/boss-variants-plan.md). Spawn has no sounds in the game yet: his list is from BOSSES.md */
+/* the sounds each boss needs: [key, name]. The keys are those of boss-snd.js (the ticks are kept by them: never rename one). From the page "Overripe boss sounds" (23 Dec), and 'new' = the phase 2 move the boss got after it (docs/boss-variants-plan.md). All of them are in the game since v1.289 */
 const VO={
 "fog":[["in","Arrives"],["p2","Phase 2"],["end","Beaten"],["id","Voice"],["am","Setting"],["lamp","Lantern smashes"]],
 "glut":[["in","Arrives"],["p2","Phase 2"],["end","Beaten"],["id","Voice"],["am","Setting"],["clack","Rears up"],["dive","Dives"],["crunch","Eating"],["gulp","Takes a fruit"],["burp","Burp"],["hehe","Laugh"],["new","Phase 2: marks his meal"]],
