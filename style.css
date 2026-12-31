@@ -945,3 +945,4 @@ canvas.pxm{display:block;width:100%;height:20px;image-rendering:pixelated}
 @media (max-width:385px){.flcd .flb{width:74px;height:74px}.skp.fls{width:76px}}
 .wuq.flct{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#e2404c;color:#fff;font-family:var(--display);font-weight:700;pointer-events:none}
 .wuq .flgo,.mfb .flgo{border-radius:0}
+.msg0{flex-wrap:wrap;justify-content:flex-end;max-width:76px}.msc{display:flex;margin-left:4px}.msr .flgo{margin:6px 0 0;padding:7px 14px;font-size:16px}.skp.bdcd{align-items:center}.slot .skp.bdcd{width:100%;height:100%;min-height:0;display:flex;align-items:center;justify-content:center}

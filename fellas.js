@@ -2,11 +2,12 @@
    A Fella in a colour is one number: its place in FLA * 5 + colour (0 normal, 1 gold, 2 cursed, 3 Fusion, 4 Fusion II).
    The profile only ever counts up, so two devices merge right (mergeProfile keeps the larger):
    fc.<day>  the card of that day's run: 1 lost, or 2 + the number it won. Written the moment the run ends, so closing the game never rolls it again
+   A card has a key: the day alone for the daily run's, m<day> for a hard mission's (MSC, missions.js), s<day> for the one bought in the Daily shop, g<code><00 on> for a code's (v1.296)
    fs.<day>  1 once it is scratched: only then does it count, and a lost one pays bud.f<day>
    fg.<place> how many gold ones of it were made from spares, fu.<place> how many normal ones of it went into gold ones
    bud.x<number> the Buds its copies were cashed in for (so the count is that over the price)
    LOOK.fl is the one you show. Others read it as pub.v.fella (number + 1), which needs no new database rule. */
-const FLO=[20,12,8,6,4] /* a daily run has 4 depths: 1 in this many by the depth you got to, the last is a win */,FLPR=[50,300,300,600,1200],FLB=5 /* a lost card */,FLM=5 /* spare normal ones, of any kind, for a random gold one (the user, 31 Dec) */,FLHI=8 /* 1 Fella won in this many is one of the rare characters (r:1 in FLA), once there are any */;
+const FLO=[20,12,8,6,4] /* a daily run has 4 depths: 1 in this many by the depth you got to, the last is a win */,FLPR=[50,300,300,600,1200],FLB=5 /* a lost card */,FLM=5 /* spare normal ones, of any kind, for a random gold one (the user, 31 Dec) */,FLSP=40 /* a card in the Daily shop, one a day, as good as one of depth 3: by the prices above a card is worth about 21 Buds, so buying them never makes Buds */,FLHI=8 /* 1 Fella won in this many is one of the rare characters (r:1 in FLA), once there are any */;
 const flS=(k)=>budS()[k]||0,flN=n=>{const f=FLA[Math.floor(n/5)],k=n%5;return(k?FLK[k]+' ':'')+f.n;},flOk=n=>Number.isInteger(n)&&n>=0&&n<FLA.length*5;
 /* what you have: won cards that are scratched, less what was cashed in or made into gold */
 function flWon(){const S=budS(),o={};for(const q in S)if(q.startsWith('fc.')&&S[q]>1&&S['fs.'+q.slice(3)]){const n=S[q]-2;if(flOk(n))o[n]=(o[n]||0)+1;}for(let i=0;i<FLA.length;i++){const g=flS('fg.'+i);if(g)o[i*5+1]=(o[i*5+1]||0)+g;}return o;}
@@ -14,11 +15,13 @@ const flUsed=n=>Math.round(flS('bud.x'+n)/FLPR[n%5])+(n%5?0:flS('fu.'+n/5)),flHa
 /* spares: every normal one past the first of its kind. The kinds you have most of go first */
 const flSp=(W=flWon())=>FLA.reduce((a,f,i)=>a+Math.max(0,flHas(i*5,W)-1),0);
 function flGold(rnd=Math.random){const W=flWon(),H=FLA.map((f,i)=>flHas(i*5,W)),u={};if(flSp(W)<FLM)return -1;for(let k=0;k<FLM;k++){const i=H.indexOf(Math.max(...H));H[i]--;u[i]=(u[i]||0)+1;}const P=FLA.map((f,i)=>i).filter(i=>!FLA[i].off&&!FLA[i].r),g=P[Math.floor(rnd()*P.length)];for(const i in u)PF.max('fu.'+i,flS('fu.'+i)+u[i]);PF.max('fg.'+g,flS('fg.'+g)+1);G.flF='';G.flC={d:0,v:3+g*5,L:null,end:1,u:Object.entries(u).map(([i,n])=>n+' '+FLA[i].n).join(', ')};return g*5+1;}
-const flWait=()=>{const S=budS();return Object.keys(S).filter(q=>q.startsWith('fc.')&&!S['fs.'+q.slice(3)]).map(q=>+q.slice(3)).sort((a,b)=>a-b);};
+const flWait=()=>{const S=budS();return Object.keys(S).filter(q=>q.startsWith('fc.')&&!S['fs.'+q.slice(3)]).map(q=>q.slice(3)).sort((a,b)=>flDy(a)-flDy(b)||a.length-b.length);},flDy=k=>+String(k).replace(/\D/g,''),flKi=k=>/^[msg]/.exec(k)?String(k)[0]:'';
+/* a new card under a key, decided now. at: its odds, a place in FLO */
+function flNew(k,at){if(flS('fc.'+k))return false;PF.max('fc.'+k,flRoll(at));PF.dirty=1;PF.save();cloudPush();return true;}
 /* a daily run is over (rgEnd): its card, once a day. A run given up before a depth is cleared has none */
 function flRoll(at,rnd=Math.random){if(rnd()*FLO[at]>=1)return 1;const hi=FLA.filter(f=>f.r).length&&rnd()*FLHI<1,L=FLA.map((f,i)=>i).filter(i=>!FLA[i].off&&!!FLA[i].r===!!hi),i=L[Math.floor(rnd()*L.length)],c=rnd(),k=c<.025?4:c<.075?3:c<.125?2:c<.175?1:0;return 2+i*5+k;}
-function flEnd(o,R){const b=o.bd,d=R.dly;if(!d||R.dev||!b||b.no||flS('fc.'+d))return;PF.max('fc.'+d,flRoll(b.w===1?4:Math.min(3,b.c)));PF.dirty=1;PF.save();cloudPush();o.fl=d;}
-const flOv=o=>o.fl&&!flS('fs.'+o.fl)?`<button class="go sm flgo" data-a="flsc" data-d="${o.fl}" data-f="over">${ic('felcard')}Scratch card</button>`:'';
+function flEnd(o,R){const b=o.bd,d=R.dly;if(d&&!R.dev&&b&&!b.no)flNew(d,b.w===1?4:Math.min(3,b.c));}
+const flOv=()=>{const n=flWait().length;return n?`<button class="go sm flgo" data-a="flsc" data-f="over">${ic('felcard')}${n>1?n+' scratch cards':'Scratch card'}</button>`:'';};/* any card that waits, a mission's too */
 /* ==== drawing one: a canvas with room for every pose and its glow, z css px a cell. The clock below moves those with .flc ==== */
 const FLBX={},flBox=i=>{if(FLBX[i])return FLBX[i];let a=99,b=-99,c=99;const f=FLA[i],D=f.h?2:1;for(const p of'iblra')for(const q of f.mk(p).keys()){const[x,y]=q.split(',').map(Number);a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);}let u=99,v=-99,w=99;for(const q of f.mk('i').keys()){const[x,y]=q.split(',').map(Number);u=Math.min(u,x);v=Math.max(v,x);w=Math.min(w,y);}
  const M=5*D,h=Math.max(-a,b+1)+M;return FLBX[i]={h,W:2*h,T:-c+M,H:-c+M+1,D,id:[u,v,w,-1]};};
@@ -46,11 +49,11 @@ const FLFO=['#8d93a8','#a9afc2','#c6cbd9','#e4e7ef'],FLQM=['.###.','#...#','...#
 function flFoil(c,S){for(let j=0;j<24;j++)for(let i=0;i<24;i++){if(S[j*24+i])continue;const g=((i-j)%12+12)%12;let q=FLFO[g<2?2:1];if(!j||!i)q=FLFO[3];if(j===23||i===23)q=FLFO[0];const a=(i-7)>>1,b=(j-6)>>1;if(i>6&&j>5&&FLQM[b]&&FLQM[b][a]==='#')q='#6b7189';
   /* a torn edge catches the light */if((i&&S[j*24+i-1])||(j&&S[j*24-24+i]))q=FLFO[3];c.fillStyle=q;c.fillRect((i+1)*2,(j+1)*2,2,2);}}
 /* the card open now: d the day, v its result, L its boxes, S what is scratched off each */
-function flOpen(d){const v=flS('fc.'+d);if(G.flC&&G.flC.d===d)return G.flC;return G.flC={d,v,L:flGrid(d,v),S:Array.from({length:9},()=>new Uint8Array(576)),o:Array(9).fill(0),end:!!flS('fs.'+d)};}
-const flBack=()=>{const f=G.flF;G.flC=null;if(f==='over'&&G.over)ovEnd();else if(f==='setup'){G.suT='dly';rgSetup();}else flPage();};
+function flOpen(d){const v=flS('fc.'+d);if(G.flC&&G.flC.d===d)return G.flC;return G.flC={d,v,L:flGrid(flDy(d)+({m:1e6,s:2e6,g:3e6}[flKi(d)]||0),v),S:Array.from({length:9},()=>new Uint8Array(576)),o:Array(9).fill(0),end:!!flS('fs.'+d)};}
+const flBack=()=>{const f=G.flF;G.flC=null;if(f==='over'&&G.over)ovEnd();else if(f==='setup'||f==='ms'){G.suT=f==='ms'?'ms':'dly';rgSetup();}else if(f==='shop')budShop();else flPage();};
 function flCard(){const C=G.flC;if(!C)return flPage();const w=C.end&&C.v>1?C.v-2:-1,T=w>=0?flN(w)+'!':C.end?'No luck this time':'Scratch card',more=C.L&&C.end&&flWait().length,first=w>=0&&(flWon()[w]||0)<2,
-  tx=w>=0?first?'A new Fella.':`You have ${flHas(w)} now.`:C.end?`Not three the same. +${FLB} Buds.`:'Three the same wins the Fella.',day='Daily run, '+dlyDate(C.d),
-  B=C.end?[...(w>=0&&LOOK.fl!==w?[['Show on my profile',`data-a="flw" data-n="${w}" data-f="c"`,1]]:more?[['Next card','data-a="flsc"',1]]:[]),['Done','data-a="flbk"',0]]:[['Scratch all','data-a="flall"',1],['Later','data-a="flbk"',0]];
+  tx=w>=0?first?'A new Fella.':`You have ${flHas(w)} now.`:C.end?`Not three the same. +${FLB} Buds.`:'Three the same wins the Fella.',day=flKi(C.d)==='g'?'From a code':({m:'Mission, ',s:'Daily shop, '}[flKi(C.d)]||'Daily run, ')+dlyDate(flDy(C.d)),
+  B=C.end?[...(w>=0&&LOOK.fl!==w?[['Show on my profile',`data-a="flw" data-n="${w}" data-f="c"`,1]]:[]),...(more?[[more>1?`Next card, ${more} left`:'Next card','data-a="flsc"',w>=0&&LOOK.fl!==w?0:1]]:[]),['Done','data-a="flbk"',0]]:[['Scratch all','data-a="flall"',1],['Later','data-a="flbk"',0]];
  if(wuOn())shPre();let m=show(`<h3 style="${w>=0?'color:'+FLKC[w%5]:''}">${T}</h3><p class="tg flt">${C.end?tx:`${day}. ${tx}`}</p>${w>=0?`<div class="flwn">${flH(w,C.L?5:7)}</div>`:''}${C.L?`<div class="flcd${w>=0?' sm':''}" id="flcd"></div>`:`<p class="tg flt">Made from ${C.u}.</p>`}<div class="flbt">${B.map(([t,a,g])=>`<button class="go${g?'':' alt'}" ${a}>${t}</button>`).join('')}</div>`);m.classList.add('flm');
  if(wuOn()){const g=wuBeg({c:pcPg()?'pcmn wufl':'wufl',bk:'sky',dim:.5,full:1,mw:560,mh:300}),{W,H,sf,nar}=g,pc=pcPg(),h=Math.min(H-(pc?40:16),250),y0=Math.round((H-h)/2),rw=Math.min(210,W-2*sf-h-12),x0=C.L?Math.round((W-h-8-rw)/2):Math.round((W-rw)/2),x=LFT?x0+rw+8:x0,X=LFT||!C.L?x0:x0+h+8,c=X+rw/2;if(C.L)wuPn(x,y0,h,h,{sh:0,fill:'#5b3f8c',ring:'#8a6bd0'});wuPn(X,y0,rw,h,{sh:0,fill:'#241636'});
   wuTx(T,c,y0+25,wuZ(T,17,rw-14),{al:'c',col:w>=0?FLKC[w%5]:'#f4bb4a'});wuTx(C.end?tx:day,c,y0+41,wuZ(C.end?tx:day,10.5,rw-14),{al:'c',col:C.end?WCR:'#5fe0d2'});if(!C.end)wuTx(tx,c,y0+60,wuZ(tx,10.5,rw-14),{al:'c'});if(!C.L)wuR(`<span style="display:block;text-align:center">Made from ${C.u}.</span>`,X+10,y0+44,rw-18,26,9,{col:WMU});
@@ -70,7 +73,7 @@ function flAll(){const C=G.flC,el=ui.querySelector('#flcd');if(!C||C.end||!el||C
 function flDone(C){if(C.end)return;C.end=1;PF.max('fs.'+C.d,1);if(C.v<2)PF.max('bud.f'+C.d,FLB);PF.dirty=1;PF.save();cloudPush();snd(C.v<2?'ovcl':(C.v-2)%5?'legend':'rare');flCard();}
 /* ==== the Fellas page: every one in every colour, the ones you have to show, cash in or make into gold ==== */
 const FLTB=[['my','Yours','felcard'],...FLK.map((n,k)=>[''+k,n,'fel'+k])];
-function flPage(){const W=flWon(),wt=flWait().length;let t=G.flTb||'my';const all=FLA.length*5,cnt=Object.keys(W).filter(n=>W[n]>0).length,sh=flSh(),hw=`Every daily run you finish gives a scratch card. Three the same wins the Fella: 1 card in ${FLO[0]} at depth 1, 1 in ${FLO[4]} for a win. ${FLM} spare normal ones make a random gold one.`,sp=flSp(W),gt=`You have ${sp} spare${sp===1?'':'s'}. ${FLM} make a random gold one.`,gb=sp>=FLM?[['Make gold','data-a="flg"',1]]:[],
+function flPage(){const W=flWon(),wt=flWait().length;let t=G.flTb||'my';const all=FLA.length*5,cnt=Object.keys(W).filter(n=>W[n]>0).length,sh=flSh(),hw=`Scratch cards come from daily runs, some hard missions and the Daily shop. Three the same wins the Fella: 1 daily run in ${FLO[0]} at depth 1, 1 in ${FLO[4]} for a win. ${FLM} spare normal ones make a random gold one.`,sp=flSp(W),gt=`You have ${sp} spare${sp===1?'':'s'}. ${FLM} make a random gold one.`,gb=sp>=FLM?[['Make gold','data-a="flg"',1]]:[],
   E=n=>{const c=flHas(n,W),k=n%5;return{n,k,c,on:n===sh,sil:!(W[n]>0),nm:flN(n),f:FLA[Math.floor(n/5)].n};},
   L=(t==='my'?Object.keys(W).map(Number).filter(n=>flHas(n,W)).sort((a,b)=>b%5-a%5||a-b):FLA.map((f,i)=>i).filter(i=>!FLA[i].off).map(i=>i*5+ +t)).map(E),T=[...(wt?[['card',wt>1?wt+' cards':'Card','felcard',1]]:[]),...FLTB],
   nn=L.length?'':'None yet. Finish a daily run for a scratch card.',st=e=>e.sil?'Not found yet':e.c?`You have ${e.c}`:'Found, none left',
@@ -89,8 +92,9 @@ function flAct(a,b){const n=+b.dataset.n,S=()=>{PF.dirty=1;PF.save();cloudPush()
  if(a==='flpg'){G.flP=b.dataset.f||'';G.flTb='my';flPage();}
  else if(a==='flx0'){if(G.flP==='setup')rgSetup();else prof();}
  else if(a==='flt'){if(b.dataset.t==='card'){G.flF='';G.flC=null;const w=flWait();if(w.length){flOpen(w[0]);flCard();}return;}G.flTb=b.dataset.t;flPage();}
- else if(a==='flsc'){if(b.dataset.f!=null)G.flF=b.dataset.f;const d=+b.dataset.d||flWait()[0];if(!d)return;G.flC=null;flOpen(d);flCard();}
+ else if(a==='flsc'){if(b.dataset.f!=null)G.flF=b.dataset.f;const d=b.dataset.d||flWait()[0];if(!d)return;G.flC=null;flOpen(d);flCard();}
  else if(a==='flall')flAll();
+ else if(a==='flbuy'){const k='s'+dayN();if(flS('fc.'+k))return;if(budB()<FLSP){snd('nope');tipShow(b,`<p>${budPl(FLSP-budB(),'more Bud')} to go.</p>`);return;}if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Buy it?';return;}PF.max('bsp.card'+k,FLSP);flNew(k,2);snd('legend');G.flF='shop';G.flC=null;flOpen(k);flCard();}
  else if(a==='flbk')flBack();
  else if(a==='flw'){if(n>=0&&!flHas(n))return;LOOK.fl=n;store.set('look',LOOK);cloudPush();if(b.dataset.f==='c')flCard();else flPage();}
  else if(a==='flx'||a==='flg'){const g=a==='flg';if(g?flSp()<FLM:flHas(n)<2)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Sure?';return;}if(g){flGold();S();snd('legend');flCard();return;}PF.max('bud.x'+n,flS('bud.x'+n)+FLPR[n%5]);snd('rare');S();flPage();}}
