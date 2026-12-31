@@ -156,12 +156,12 @@
 /* the sheet of a stop has a cross: the Back under it did not fit */
 #app .wum .mpsh>.go.alt:last-child{display:none}
 /* v1.210: a screen with no sideways drawing yet is a box in the middle too, at the size of the drawn ones (their 11 cells of text are 12.6 px; these pages are 16 px) */
-#app.wuz .msg{zoom:calc(var(--tz,1)*.8);top:50%;bottom:auto;height:min(400px,calc(100% - 12px));transform:translate(-50%,-50%)}
+#app.wuz .msg{zoom:calc(var(--tz,1)*var(--pz,.8));top:50%;bottom:auto;height:min(400px,calc(100% - 12px));transform:translate(-50%,-50%)}
 #app.wuz .mft button{height:32px;font-size:15px;width:126px}#app.wuz .mft button.on{height:34px;width:142px}#app.wuz .mft button .px{width:20px;height:20px}
 #app.wuz .mfq li{height:29px;font-size:15px}#app.wuz .mfq b{font-size:16px}
 /* what came up in a jar or over a screen: smaller than upright, where it is a third of the width */
 #app.wd #toast,#app.wu #toast{zoom:.72;left:50%;right:auto;width:300px;margin-left:-150px}
-.wti{zoom:calc(var(--tz,1)*.8)!important}
+.wti{zoom:calc(var(--tz,1)*var(--pz,.8))!important}
 .wunt{line-height:calc(var(--u)*11.5)}
 /* the boss card in a jar */
 .wubo .wur p{margin:0 0 calc(var(--u)*5);font-size:inherit;line-height:inherit}.wubo .wur p>i{color:#c9a6ff}
@@ -255,7 +255,7 @@ html.rt .wur.sc,html.rt .wusc,html.rt .wuls,html.rt .tip.wuc,html.rt .msg.stall{
 .sfc>em{margin:0;text-align:left}.wucd.sfc>p{color:#e8efe6}.wucd.sfc>p.cut{bottom:auto!important}.sfc .sff{float:left;width:calc(var(--u)*31);height:calc(var(--u)*28)}.sfc.sm>p.cut{display:block}.sfc:active{filter:brightness(1.12)}
 .sfq>.wucg{position:absolute;margin:0}.wupi .sfc>.wuq{pointer-events:none}
 .sftg{display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:0 calc(var(--u)*11) calc(var(--u)*1) calc(var(--u)*4);font:400 calc(var(--u)*12)/1 var(--body);white-space:nowrap;pointer-events:none;z-index:2}.sftg.lf{padding:0 calc(var(--u)*4) calc(var(--u)*1) calc(var(--u)*11)}.sftg .coin{width:calc(var(--u)*10)!important;height:calc(var(--u)*10)!important;margin:0 calc(var(--u)*2) 0 0!important}.sftg s{opacity:.75;margin-right:calc(var(--u)*3)}
-.wub.sfar{background-size:calc(var(--u)*20) calc(var(--u)*32);background-position:center}.wub.sfar{animation:sfar 1.8s steps(1) infinite}@keyframes sfar{0%{filter:none}60%{filter:brightness(1.18) saturate(.85)}70%{filter:brightness(1.4) saturate(.6)}80%{filter:brightness(1.18) saturate(.85)}90%{filter:none}}@media (prefers-reduced-motion:reduce){.wub.sfar{animation:none}}.wub.wutab{padding:0}.wutab>i{position:absolute;background-size:100% 100%;image-rendering:pixelated}.wutab>.fub{position:absolute!important;right:calc(var(--u)*3);top:calc(var(--u)*-4)}
+.wub.sfar{background-size:calc(var(--u)*20) calc(var(--u)*32);background-position:center}.wub.sfar{animation:sfar 1.8s steps(1) infinite}@keyframes sfar{0%{filter:none}60%{filter:brightness(1.18) saturate(.85)}70%{filter:brightness(1.4) saturate(.6)}80%{filter:brightness(1.18) saturate(.85)}90%{filter:none}}@media (prefers-reduced-motion:reduce){.wub.sfar{animation:none}}.wub.wutab{padding:0;color:#24100a;white-space:nowrap;line-height:1}.wutab>.fub{position:absolute!important;right:calc(var(--u)*3);top:calc(var(--u)*-4)}
 .wub.sfbuy:disabled{filter:none}.sfbl{pointer-events:none}.sfbl .sfcn{display:flex;align-items:center}.sfbl .coin{width:calc(var(--u)*11)!important;height:calc(var(--u)*11)!important;margin:0 calc(var(--u)*2) 0 0!important}#app.wudr .sfbuy{filter:brightness(1.3)}#app.wudr .sfbl .wux{visibility:hidden}
 .sfrn{position:absolute;font-weight:400;line-height:1;white-space:nowrap;pointer-events:none}
 /* the list of "A quick gander" */

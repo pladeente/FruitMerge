@@ -5,9 +5,13 @@
 const PC={W:426,H:256,MG:6,LW:106,HD:13},pcFine=()=>!WDQ[0].matches;
 /* the cell in device px: the biggest whole one with 256 across the window's height, half steps under 768 px, and never so big that the width falls under 426 */
 function pcCell(w,h,D){const H=h*D,W=w*D;let n=H>=768?Math.floor(H/PC.H):Math.floor(H/PC.H*2)/2;if(UIS<1)n-=n>3?1:.5;while(n>1.5&&W/n<PC.W)n-=.5;return n/D>=1.75&&W/n>=PC.W&&H/n>=PC.H-1?n:0;}
-const pcFits=()=>{const A=$('#app');return !!pcCell(A.clientWidth,A.clientHeight,window.devicePixelRatio||1);};
-const pcOn=()=>pcFine()&&G.mode==='rogue'&&(!!G.rs||!!G.g&&!!RUN&&(G.state==='play'||G.state==='pause'))&&pcFits();
-function pcTick(){if(!G.g||G.mode!=='rogue'||!pcFine())return;if(pcOn()!==!!G.pc)fit();}
+const pcFits=()=>!!pcCell(innerWidth,innerHeight,window.devicePixelRatio||1);/* the window, not #app: that is still narrow on the way out of the menu, and the first map came up narrow */
+const pcOn=()=>pcFine()&&G.mode==='rogue'&&(!!G.rs||!!G.g&&!!RUN&&/^(play|pause|rogue|over)$/.test(G.state))&&pcFits();
+/* between jars (pcScr) the screens are the ones of a phone held sideways (wide-ui.js; G.pc is 0, #app has .pcs) with the cell of pcWC */
+const pcScr=()=>!!RUN&&(G.state==='rogue'||G.state==='over');
+function pcTick(){if(!G.g||G.mode!=='rogue'||!pcFine())return;if((pcOn()?pcScr()?2:1:0)!==(G.wd?G.pc?1:2:0))fit();}
+/* their cell: the biggest whole one with 600 x 300 cells in the window (half steps under 768 px), so the shop always has its pages. A small window takes what fits */
+function pcWC(w,h,D){const W=w*D,H=h*D,q=H>=768?1:2,f=(a,b)=>Math.floor(Math.min(W/a,H/b)*q)/q;let n=f(600,300);if(UIS<1&&n/D>2)n-=1/q;return n/D>=1.5?n:Math.max(1,Math.min(Math.ceil(1.5*D*2)/2,Math.floor(Math.min(W/440,H/236)*2)/2));}
 /* ---- pieces ---- */
 /* an item's tile at the window's own pixels: half a cell of outline, one of ring, so a 24 px picture always lands on whole pixels */
 function pcTile(S,n,col,bg){return wdImg(['pt',S,n,col,bg].join(),S,S,c=>{const o=Math.max(1,Math.round(n/2)),r=Math.max(1,Math.round(n)),bx=(i,f,q)=>{c.fillStyle=f;c.fillRect(i+q,i,S-2*i-2*q,S-2*i);c.fillRect(i,i+q,S-2*i,S-2*i-2*q);};bx(0,WPC.k,r);if(col==='r4'){bx(o,PXR4[0],o);c.globalCompositeOperation='source-atop';for(let y=o;y<S-o;y+=o)for(let x=o;x<S-o;x+=o){c.fillStyle=PXR4[Math.floor((x+y)/o/3)%3];c.fillRect(x,y,o,o);}c.globalCompositeOperation='source-over';c.fillStyle=WPC.k;c.fillRect(0,0,S,o);c.fillRect(0,S-o,S,o);c.fillRect(0,0,o,S);c.fillRect(S-o,0,o,S);c.clearRect(0,0,o,o);c.clearRect(S-o,0,o,o);c.clearRect(0,S-o,o,o);c.clearRect(S-o,S-o,o,o);}else bx(o,col,o);const q=o+r;c.fillStyle=bg;c.fillRect(q,q,S-2*q,S-2*q);});}
@@ -70,19 +74,64 @@ function pcTip(t,el){const L=WL,z=TZ,cw=128,b=el.getBoundingClientRect(),a=$('#a
  const ch=Math.round(t.offsetHeight*z/WU),y=clampN(b.top-a.top-5*WU,5*WU,Math.max(5*WU,(L.H-ch-5)*WU));st.setProperty('--wf',wdPan(cw,ch,{fill:'#241636',ring:WPC.cy}));st.left=(a.left+(lf?L.E0+6:L.XR-6-cw)*WU)/z+'px';st.top=(a.top+y)/z+'px';}
 let pcHv=null,pcHt=0;
 function pcHvX(){clearTimeout(pcHt);if(pcHv){pcHv=null;const t=$('#tip');if(t&&t.classList.contains('hov'))tipClose();}}
-function pcHvO(el){if(!G.pc||G.state!=='play'||!el.isConnected||$('#tip'))return;const d=el.dataset;if(el.id==='wdR'||el.id==='bossB'){const h=G.g.hs(),id=h.boss||RG.boss(RUN);if(!BOSS[id])return;tipShow(el,`<div class="th">${tile(id,'r3')}<div><b>${BOSS[id].n}</b><br><small class="chip">${h.boss?'Boss':'Boss of depth '+RUN.depth}</small></div></div><p>${dsc(RG.bossD0(RUN,id))}</p>${BOSS[id].d2?`<p><b class="phl">Phase 2</b></p><p>${dsc(RG.bossD0(RUN,id,RUN.depth,1))}</p>`:''}${BOSS[id].d3?`<p><b class="phl">Phase 3</b></p><p>${dsc(BOSS[id].d3)}</p>`:''}`);}
+function pcHvO(el){if(!pcHvY()||!el.isConnected||$('#tip'))return;const d=el.dataset;if(el.id==='wdR'||el.id==='bossB'){const h=G.g.hs(),id=h.boss||RG.boss(RUN);if(!BOSS[id])return;tipShow(el,`<div class="th">${tile(id,'r3')}<div><b>${BOSS[id].n}</b><br><small class="chip">${h.boss?'Boss':'Boss of depth '+RUN.depth}</small></div></div><p>${dsc(RG.bossD0(RUN,id))}</p>${BOSS[id].d2?`<p><b class="phl">Phase 2</b></p><p>${dsc(RG.bossD0(RUN,id,RUN.depth,1))}</p>`:''}${BOSS[id].d3?`<p><b class="phl">Phase 3</b></p><p>${dsc(BOSS[id].d3)}</p>`:''}`);}
  else if(d.k){const u=USB[d.k];if(!u)return;tipShow(el,`<div class="th">${tile('us_'+d.k,'r'+u.r)}<div><b class="nr${u.r}">${u.n}</b><br>${chip(u.r)}</div></div><p>${dsc(u.d)}</p>`);}
- else if(d.l){const i=RUN.ch.findIndex(c=>c.id===d.l);if(i<0)return;tipOpen(el,'ch',i);}else if(d.t!=null)tipOpen(el,'tl',+d.t);else if(d.o!=null)tipOpen(el,'or',+d.o);else if(d.i!=null)tipOpen(el,'ch',+d.i);const t=$('#tip');if(!t)return;t.classList.add('hov');t.querySelectorAll('.tb').forEach(q=>q.remove());pcTip(t,el);pcHv=el;}
-const PCHQ='#hd .slot[data-i],#hd .slot[data-o],#tb .tlb[data-t],#tb .tlb[data-l],#wdB [data-k],#wdR,#bossB';
-addEventListener('pointerover',e=>{if(!G.pc||e.pointerType==='touch')return;const el=e.target.closest&&e.target.closest(PCHQ);if(el===pcHv&&el)return;pcHvX();if(el)pcHt=setTimeout(()=>pcHvO(el),pcHv?0:140);});
+ else if(d.l){const i=RUN.ch.findIndex(c=>c.id===d.l);if(i<0)return;tipOpen(el,'ch',i);}else if(d.t!=null||d.tl!=null)tipOpen(el,'tl',+(d.t||d.tl));else if(d.o!=null)tipOpen(el,'or',+d.o);else if(d.i!=null)tipOpen(el,'ch',+d.i);const t=$('#tip');if(!t)return;t.classList.add('hov');t.querySelectorAll('.tb').forEach(q=>q.remove());(G.pc?pcTip:wuTip)(t,el);pcHv=el;}
+/* under the pointer a card only tells: in a jar being played, and between jars on what you hold */
+const pcHvY=()=>G.pc?G.state==='play':!!(G.wd&&G.wuO&&pcScr()&&pcFine());
+const PCHQ='#hd .slot[data-i],#wdK [data-tl],#hd .slot[data-o],#tb .tlb[data-t],#tb .tlb[data-l],#wdB [data-k],#wdR,#bossB';
+addEventListener('pointerover',e=>{if(!pcHvY()||e.pointerType==='touch')return;const el=e.target.closest&&e.target.closest(PCHQ);if(el===pcHv&&el)return;pcHvX();if(el)pcHt=setTimeout(()=>pcHvO(el),pcHv?0:140);});
 addEventListener('pointerdown',pcHvX,true); /* before the card's own listener, or the press that should act would only close it */
 document.addEventListener('pointerleave',pcHvX);
 /* what the mouse clicked must not keep the keyboard's ring, or Space would press it again */
-addEventListener('click',()=>{if(!G.pc)return;const a=document.activeElement;if(a&&a.closest&&a.closest('#hd,#wd,#tb,#iB,#bossB,#coins'))a.blur();});
+addEventListener('click',()=>{if(!G.pc&&!(pcFine()&&pcScr()))return;const a=document.activeElement;if(a&&a.closest&&a.closest('#hd,#wd,#tb,#iB,#bossB,#coins,.wus'))if(!/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))a.blur();});
+/* ---- the map between jars (docs/pc-layout/pc/4-run-map.png): the sideways screen's left column, the map with the run's bosses over it (a click opens the run map), and on the right the jar, every rule ahead in full, the skip ticket, Start jar ---- */
+/* what stands ahead: [kind, id, name, when, its rule in plain words] */
+function pcAhd(){const R=RUN,id=RG.boss(R),mid=R.jar<2?RG.mid(R):null,[e,o,f]=RG.curse(R,R.depth),L=[];if(mid)L.push(['m',mid,BOSS[mid].n,R.jar===1?'Mini boss, this jar':'Mini boss, jar 2',RG.bossD0(R,mid)]);L.push(['b',id,BOSS[id].n,R.jar===2?'Boss, this jar':'Boss, jar 3',RG.bossD0(R,id)]);
+ if(!RG.has(R,'flag')){if(CUR[e])L.push(['e',e,CUR[e].n,'Curse on the boss jar',RG.curD(e,f)]);if(CUR[o])L.push(['o',o,CUR[o].n,R.up.hardy?'Curse, Hardy stops it':'Curse from phase 2',CUR[o].d()]);}return L;}
+function pcMap(J,bk,g){const{W,H,sf,x0,lw}=g,R=RUN,cf=RG.jarCfg(R),q=WU*g.D,n=RG.nd(R),d=R.depth;
+ /* the sizes: the map at a whole scale, the row of bosses over it, the right column gets the rest */
+ const top=RG.ends(R)?n:Math.max(n,d+1),a0=d<=n?1:d-6,bs=[];for(let i=a0;i<=Math.min(top,a0+7);i++)bs.push(i);const tw=k=>24*k/q+3,aw=W-sf-x0-22/* the map and the right column */;
+ let k=Math.max(1,Math.round(14*q/24)),z=Math.max(1,Math.floor((H-8)*q/MH));while(z>1&&(MH*z/q+17+tw(k)>H||aw-MW*z/q<200))z--;wuMpS=Math.max(1,Math.round(z*Math.min(3,g.D)/g.D));const mw=MW*z/q,mh=MH*z/q;while(tw(k+1)<=27&&mh+20+tw(k+1)<=H&&aw-bs.length*(tw(k+1)+2)>=208)k++;
+ const T=tw(k),rh=T+5,rw=Math.floor(Math.min(240,aw-Math.max(mw,bs.length*(T+2)))),X=W-sf-rw,l=x0-7,x=Math.round((l+X-mw)/2),y=Math.round((H-mh-8-rh)/2)+rh+4,pit=Math.min(T+6,(X-l-8)/bs.length),bw=pit*bs.length;
+ wuA(`<button class="pmr" data-a="rmap" aria-label="Map of the run" title="Map of the run" style="${wuPos(Math.round((l+X-bw)/2),y-4-rh,bw,T)}--mi:${wuPx(24*k/q)}">${bs.map((i,j)=>{const b=RG.boss(R,i),s=i<d?'dn':i===d?'on':'';return`<i class="${s}" style="${wuPos(j*pit+(pit-T)/2,0,T,T)}">${ic(icn(b))}${i<d?`<u>${ic('check')}</u>`:''}</i>`;}).join('')}</button>`);
+ wuPn(x-4,y-4,Math.round(mw)+8,Math.round(mh)+8,{ring:'#a9713a',fill:'#6e4420'});
+ wuA(`<div class="mpv" style="left:${wuPx(x)};top:${wuPx(y)}"><canvas class="mpc" aria-label="Map of this depth"></canvas>${[0,1,2].map(j=>`<button class="mps${j===J?' cur':''}" data-a="rmst" data-j="${j}" aria-label="${rgMsN(j)}"></button>`).join('')}</div>`);
+ /* the jar */let Y=6;wuPn(X,Y,rw,56,{hd:16});wuTx(`Jar ${R.jar+1} of 3`,X+8,Y+13.5,12,{col:'#f4bb4a'});wuTx(jn(),X+rw-8,Y+13,9,{col:WMU,al:'r'});[['Score',wuN(cf.quota),.2,WCR],['Drops',cf.drops,.54,'#5fe0d2'],['Pays',cf.pay,.84,WGO]].forEach(([t,v,u,c],i)=>{const a=X+rw*u;wuTx(t,a,Y+28,9,{col:WMU,al:'c'});if(i>1){const e=wuW(v,18)/2;wuCo(a-e-6,Y+35.5,10);wuTx(v,a+6,Y+47,18,{col:c,al:'c'});}else wuTx(v,a,Y+47,18,{col:c,al:'c'});});Y+=60;
+ /* coins, Run Info, the menu and what is held: under the build, or here when the build is too big */
+ const nt=wuNt(),low=H-g.cy>=44,bx=low?sf:X,bwd=low?lw:rw,by0=low?H-37:Y,cw=48,nw=nt?36:0;let bX=bx;const bw2=bwd-cw-4-nw;wuPn(bX,by0,cw,30,{fill:'#241636',c:'wucn s',h:`<i class="coin"></i>${R.coins}`});bX+=cw+4;if(nt){wuBt('data-a="wunote" aria-label="What you hold"',ic(nt),bX,by0,32,31,'#7a2850',11);bX+=36;}
+ {const kx=!nt,a=Math.round(bw2*.57)-2,b=bw2-a-4;wuBt('data-a="rinfo"','Run Info'+(kx?pcKey('Tab'):''),bX,by0,a,31,'#f4bb4a',kx?10:9.5,'pkb');wuBt('data-a="pcmn"','Menu'+(kx?pcKey('Esc'):''),bX+a+4,by0,b,31,'#523c80',kx?10:9.5,'pkb');}
+ if(!low)Y+=35;
+ /* from the bottom up: Start jar and the contract, the skip ticket, the shop */
+ const by=H-46,ct=R.ct&&!R.tut?R.ct:null;let sx=X,sw=rw,E=by-4;if(ct){const w=58;wuBt('data-a="wuct" aria-label="Contract"',`${ic({short:'hour',high:'sky',thin:'ice'}[ct.id]||icn(CT[ct.id].r||CT[ct.id].cu))}<small>${ct.on?'Signed':'Contract'}</small>`,sx,by,w,40,ct.on?'#7bc950':'#523c80',9,'ic2');sx+=w+4;sw-=w+4;}
+ const sk=!(R.tut||R.jar>1||cf.boss)&&RG.skO(R),hp=RG.hz(R,'hpass'),t2=sk&&sk.length>1?25:0,tt=sk?sk.slice(0,hp?2:1).map(k=>SKR[k].n+': '+SKR[k].d).join(' '):'',h=sk?clampN(21+Math.ceil(wuW(tt,9)*1.12/(rw-44-t2))*9.6,42,70):0;
+ if(bk&&E-(sk?h+4:0)-33-Y<19+31*Math.ceil(pcAhd().length/2)){bk=0;wuBt('data-a="rshop" aria-label="Back to the shop"','Shop',sx,by,52,40,'#b388eb',12);sx+=56;sw-=56;}/* a low window: the shop stands beside Start jar */
+ wuBt('data-a="rgo"','Start jar'+pcKey('Enter'),sx,by,sw,40,'#7bc950',17,'pkb big');
+ if(sk){const tx=rw-44-t2,ns=R.up.road?'3 coins, no shop':'No pay, no shop',tz=wuZ('Tap again: '+ns,11,tx-14);E-=h;
+  wuA(`<button class="tk wutk" data-a="rskip" style="${wuPos(X,E,rw,h)}${wuPnS(rw,h,{fill:'#f1e2c6',ring:'#b08f68'})}">${skP2(sk)}<span style="left:${wuPx(37+t2)};font-size:${wuPx(tz)}">Skip this jar</span><small style="font-size:${wuPx(wuZ(ns,8.5,tx-18-wuW('Skip this jar',tz)))};right:${wuPx(21)}">${ns}</small>${pcKey('S')}</button>`);wuR(tt,X+37+t2,E+17,tx,h-19,9,{col:'#3b2416',c:'nt wutt'});E-=4;}
+ if(bk){wuBt('data-a="rshop"','Back to the shop',X,E-29,rw,29,'#b388eb',12);E-=33;}
+ /* what is ahead, each with its whole rule. No room for them all: smaller writing, then the longest rule is a click away, then they stand two to a row */
+ const L=pcAhd(),av=E-Y-19,ms=pcMsr(),tx=rw-46;let hs=[],s=9.5,cut=new Set(),pr=0;const go=()=>{hs=L.map((a,i)=>cut.has(i)?31:Math.max(31,16+ms(dsc(a[4]),tx,s)+4));return hs.reduce((a,b)=>a+b,0)<=av;};
+ for(s of[...(TZ===1?[]:[9.5*TZ,9*TZ]),9.5,9,8.5,8].filter(q=>q<=9.5*Math.max(1,TZ)))if(go())break;while(!go()&&cut.size<L.length){let m=-1;hs.forEach((h,i)=>{if(!cut.has(i)&&(m<0||h>hs[m]))m=i;});cut.add(m);s=9;}ms.end();
+ let rows=hs.reduce((a,b)=>a+b,0);while(rows>av&&pr<L.length>>1){pr++;rows-=31;}/* two to a row, from the end */
+ const sp=Math.min(6,Math.max(0,(av-rows)/L.length));wuPn(X,Y,rw,19+rows+sp*(L.length-pr),{hd:13});wuTx('Ahead',X+7,Y+11,10,{col:'#ff9a8c'});wuTx('Click for more',X+rw-7,Y+11,8.5,{col:WMU,al:'r'});let yy=Y+16;
+ L.forEach((a,i)=>{const hf=i>=L.length-2*pr,rt=hf&&(i-L.length)%2!==0,w=hf?(rw-8)/2:rw-6,nz=wuZ(a[2],11,hf?w-36:rw-60-wuW(a[3],8.5)),r=cut.has(i)||hf;wuA(`<button class="wuah pca${r?'':' f'}" data-a="rbx" data-k="${a[0]}" data-i="${a[1]}" data-d="${d}" style="${wuPos(X+3+(rt?w+2:0),yy,w,hs[i]+(r?0:sp-1))}">${wuTlS(a[1],'boss tile')}<span><b style="font-size:${wuPx(nz)}">${a[2]}${hf||r?'':`<small>${a[3]}</small>`}</b>${r?`<small>${hf?{o:'Phase 2',e:'Curse',m:'Mini boss',b:'Boss'}[a[0]]:a[3]}</small>`:`<p style="font-size:${wuPx(s)}">${dsc(a[4])}</p>`}</span></button>`);if(!(hf&&!rt))yy+=hs[i]+sp;});
+ const cs=G.mpSh&&G.mpSh.v==='ct';wuA(`<div class="mpsh${G.mpSh&&!cs?' on':''}">${G.mpSh&&!cs?rgMst(G.mpSh.j,G.mpSh.v):''}</div>`);const m=wuEnd();m.wuCx=[l,X];mpMount(m);if(cs)wuCt(m);return m;}
+ui.addEventListener('click',e=>{if(!e.target.closest('[data-a="pcmn"]'))return;e.stopImmediatePropagation();snd('ui');bGo('op');},true);
+/* a mouse clicks: the words of the sideways screens are a phone's */
+const pcTap=h=>pcFine()?h.replace(/\b([Tt])ap\b(?![^<]*>)/g,(m,t)=>t==='T'?'Click':'click'):h;
+/* how tall a rule stands, in cells: its real writing, set out of sight */
+function pcMsr(){const e=document.createElement('p');e.className='pcms';$('#app').appendChild(e);const f=(h,w,z)=>{e.style.width=wuPx(w);e.style.fontSize=wuPx(z);e.innerHTML=h;return Math.ceil(e.offsetHeight/WU);};f.end=()=>e.remove();return f;}
 /* ---- keys: Esc the menu, Tab or I Run Info (the same again goes back to the jar), 1 to 9 the tools, then what a Legendary does ---- */
 addEventListener('keydown',e=>{if(!G.pc||e.ctrlKey||e.altKey||e.metaKey||typeof DM!=='undefined'&&DM)return;const k=e.key,tx=e.target&&/^(INPUT|TEXTAREA)$/.test(e.target.tagName),q=()=>{e.preventDefault();e.stopImmediatePropagation();};pcHvX();
  const inf=k==='Tab'||k==='i'||k==='I';if(G.state==='pause'){if(tx||e.repeat)return;if(G.tipP&&(k==='Escape'||inf)){q();tipClose();}else if(G.bgP&&k==='Escape'){q();bagClose();}else if(iOn()&&!G.tutP&&(k==='Escape'||inf)){q();snd('ui');rsm();}else if(k==='Tab')e.preventDefault();return;}
  if(G.state!=='play'||tx)return;if(k==='Escape'&&!e.repeat){const a=$('#tb .tlb.arm');if(a){q();a.click();a.blur();return;}}if(k==='Escape'||inf){q();if(!e.repeat)iGo(inf?'ri':'op');return;}if(k==='A'||k==='D'){q();G.g.nudge((k==='A'?-1:1)*G.W/24);return;}
  if(G.g.pk&&G.g.pk(k)){q();return;}if(/^[1-9]$/.test(k)){const b=$('#tb').children[+k-1];if(+k>4||b&&b.dataset.l){q();if(!e.repeat&&b&&!b.disabled)b.click();}}},true);
+/* between jars. Everywhere: Tab or I Run Info, Esc the menu, the same again goes back. The map: Enter starts the jar, S the skip ticket (twice, as with a finger). The shop: the arrows (or A and D) turn the page, Enter buys what is picked, R rerolls, C goes on. Each key presses the button that is on the screen */
+addEventListener('keydown',e=>{if(G.pc||!G.wd||!RUN||G.state!=='rogue'||!pcFine()||e.ctrlKey||e.altKey||e.metaKey||typeof DM!=='undefined'&&DM||e.target&&/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const m=ui.querySelector('.msg'),k=e.key.length>1?e.key:e.key.toLowerCase(),$b=q=>m&&[...m.querySelectorAll(q)].find(b=>b.offsetWidth&&!b.disabled),hit=b=>{e.preventDefault();e.stopImmediatePropagation();if(b&&!e.repeat)b.click();};if(!m)return;const inf=k==='Tab'||k==='i';
+ if(k==='Escape'||inf){const t=$('#tip');pcHvX();if(t&&t.isConnected){hit();return tipClose();}if($('#bagP')){hit();return bagClose();}if(bOn()){const b=$b('[data-a="rback"]');return hit(b);}if(m.querySelector('.wupar'))return hit($b('[data-a="wuctx"]'));if(m.querySelector('.mpsh.on'))return hit($b('[data-a="rmsx"]'));if(G.wuSel&&k==='Escape'&&m.classList.contains('wush')){hit();G.wuSel=G.wuSw=null;return void wuShopD();}
+  if(/\b(wush|mapm)\b/.test(m.className)){hit();if(!e.repeat){snd('ui');bGo(inf?'ri':'op');}return;}const b=$b('[data-a="rback"],[data-a="rhub"]');if(b)hit(b);else if(k==='Tab')hit();return;}
+ if(m.classList.contains('mapm')){if(m.querySelector('.wupar'))return;if(k==='Enter'||k===' ')hit($b('.wub[data-a="rgo"]'));else if(k==='s')hit($b('.wutk'));return;}
+ if(m.classList.contains('wush')){if(k==='r')hit($b('[data-a="rroll"]'));else if(k==='c')hit($b('[data-a="rhub"]'));else if(k==='Enter'||k===' ')hit($b('.sfbuy.ok'));else if(/^(ArrowLeft|ArrowRight|a|d)$/.test(k))hit($b(`.sfar[data-d="${/Left|^a$/.test(k)?-1:1}"]`));}},true);
 const PCT=[['Drag to aim, let go to drop.','Move the mouse to aim, click to drop.'],['They sit in the row at the top, 5 at most.','They sit on the left, 5 at most.'],['Your tools are at the bottom.','In a jar your tools are on the right.']];
 WDQ[0].addEventListener&&WDQ[0].addEventListener('change',()=>fit());

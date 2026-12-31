@@ -77,3 +77,22 @@
 #app.pc #hd .slot>.plv{min-width:calc(var(--u)*5.5);height:calc(var(--u)*6);font-size:calc(var(--u)*5.5);line-height:calc(var(--u)*6);border-radius:0;padding:0 calc(var(--u)*1)}
 /* drops to the boss's next move, on its face */
 #app.pc #bossB .bcd{left:calc(var(--u)*-3);bottom:calc(var(--u)*-3);min-width:calc(var(--u)*11);height:calc(var(--u)*11);padding:0 calc(var(--u)*2);border-radius:0;font-size:calc(var(--u)*9);line-height:calc(var(--u)*11);box-shadow:0 0 0 calc(var(--u)*1) #1a1028}
+
+/* ==== between jars: the sideways screens on a PC (.pcs), and its map ==== */
+.pkb{justify-content:center}.pkb kbd,.wutk kbd{display:block;flex:none;height:calc(var(--u)*12);margin-left:calc(var(--u)*4);font:400 calc(var(--u)*7)/calc(var(--u)*10) var(--body);color:#2a1a3a;text-align:center;background:0 0/100% 100% no-repeat;image-rendering:pixelated}
+.pkb.big kbd{margin-left:calc(var(--u)*8)}.wutk kbd{position:absolute;right:calc(var(--u)*6);top:calc(var(--u)*4)}
+.pmr{position:absolute;display:block;padding:0;margin:0;border:0;background:none;box-shadow:none;cursor:pointer;pointer-events:auto;clip-path:none!important}
+.pmr>i{position:absolute;box-sizing:border-box;background:#2f1e47;box-shadow:inset 0 0 0 calc(var(--u)*.5) #1a1028,inset 0 0 0 calc(var(--u)*1.5) #57447a}.pmr>i.dn{background:#1f3a2c;box-shadow:inset 0 0 0 calc(var(--u)*.5) #1a1028,inset 0 0 0 calc(var(--u)*1.5) #3f7a4a}.pmr>i.on{background:#fff3e6;box-shadow:inset 0 0 0 calc(var(--u)*.5) #1a1028,inset 0 0 0 calc(var(--u)*1.5) #f0705f}
+.pmr>i>.px{position:absolute;left:50%;top:50%;width:var(--mi);height:var(--mi);margin:calc(var(--mi)/-2) 0 0 calc(var(--mi)/-2)}.pmr>i.dn>.px{opacity:.55}.pmr>i>u{position:absolute;right:calc(var(--u)*-2);bottom:calc(var(--u)*-2);width:calc(var(--mi)/2);height:calc(var(--mi)/2);text-decoration:none}.pmr>i>u>.px{width:100%;height:100%;display:block}
+.pmr:hover>i:not(.on){filter:brightness(1.25)}
+.wuah.pca{align-items:center}.wuah.pca.f{align-items:flex-start;padding-top:calc(var(--u)*1)}.wuah.pca>span{gap:calc(var(--u)*2);flex:1}.wuah.pca b small{margin-left:calc(var(--u)*6)}.wuah.pca p,.pcms{margin:0;font:400 calc(var(--u)*9)/1.1 var(--body);color:#fff2d8;text-align:left;white-space:normal}.wuah.pca:hover{background:#ffffff14}
+.wuah.pca.f>span{padding-top:calc(var(--u)*1.5)}
+.pcms{position:absolute;left:0;top:0;visibility:hidden;pointer-events:none}.wuah.pca p .dl,.pcms .dl{margin:0;display:inline}.wuah.pca p .dl+.dl::before,.pcms .dl+.dl::before{content:' '}
+/* the badges on what you hold keep a phone's size in cells */
+#app.pcs #hd .plv,#app.pcs .wut .plv,#app.pcs #hd .stq,#app.pcs .wut .stq{min-width:calc(var(--u)*12);height:calc(var(--u)*12);padding:0 calc(var(--u)*2);border-radius:calc(var(--u)*3);font-size:calc(var(--u)*9);line-height:calc(var(--u)*12);box-shadow:0 0 0 calc(var(--u)*1) #1a1028}
+#app.pcs #hd .plv,#app.pcs .wut .plv{left:calc(var(--u)*-4);top:calc(var(--u)*-4)}#app.pcs #hd .stq,#app.pcs .wut .stq{right:calc(var(--u)*-4);top:calc(var(--u)*-4)}#app.pcs .stq .rom{height:calc(var(--u)*6);width:calc(var(--u)*var(--rw)*.86);vertical-align:calc(var(--u)*-.5)}
+#app.pcs #hd .pxp{left:calc(var(--u)*3);right:calc(var(--u)*3);bottom:calc(var(--u)*2);height:calc(var(--u)*3)}
+#app.pcs #hd .ppt{left:calc(var(--u)*-4);top:calc(var(--u)*-6);min-width:calc(var(--u)*12);height:calc(var(--u)*14);padding:0 calc(var(--u)*2);border-radius:calc(var(--u)*2);font-size:calc(var(--u)*11);line-height:calc(var(--u)*14);box-shadow:0 0 0 calc(var(--u)*1.5) #2a1a3a}
+#app.pcs #hd .stw,#app.pcs #hd .tol{right:calc(var(--u)*-4);bottom:calc(var(--u)*-4);min-width:calc(var(--u)*12);height:calc(var(--u)*12);padding:0 calc(var(--u)*2);border-radius:calc(var(--u)*2);font-size:calc(var(--u)*9);line-height:calc(var(--u)*12);box-shadow:0 0 0 calc(var(--u)*1.5) #2a1a3a}
+/* pages and pop-ups written in px (the run map, a sign's sheet, toasts) */
+#app.pcs .wum .mpsh{zoom:var(--pz)}#app.pcs #toast{zoom:calc(var(--pz)*.9)}
