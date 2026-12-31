@@ -68,6 +68,7 @@ Moved out of CLAUDE.md on 7 Dec 2026 to cut token use. Read the part a task need
 | `daily.js` | The dailies' rewards (v1.245): Buds and their icon, the streak, the daily shop, the Daily all time board. |
 | `ends.js` | The end screens' packing shed (v1.221): `endOn(mood)`, `endOff`, `endAt` (the crate's spot), `endUp` (the crate on the floor, upright), `enSky` (clouds, sun, storm). Pictures in `ends/`. Sideways pages opt in with `wuBeg`'s `end` and `mn`. |
 | `shopfront.js` | The sideways shop's pages (v1.220): the storefront art (`sf...`: wall, beams, painted letters, slates, tags, tabs) and what stands on each page (`wuShG`). |
+| `pc.js`, `pc.css` | The jar on a PC (31 Dec, layout 1): a mouse and a window of at least 426 x 256 cells (`G.pc`, on top of `G.wd`). See "The PC jar". Loads after `wide.js`. |
 | `wide-ui.js`, `wide-ui.css` | The sideways screens (v1.209 and v1.214, from the drawings in `docs/pc-layout/mobile-landscape`): shop, map, contract, item card, Jar cleared, You win, crate, skill tree, game over, Your run, Run Info, Almanac, Skins, menu, New run, Daily run, Profile, leaderboard, Options. They read the upright screens and lay them out again. |
 | `lodestone.js` | The Lodestone (rule `lodes`): his sprites `LDS`, scene, arena, sounds and map. Rules in `engine.js` (`lo*`). Loads before `rogue-ui.js`. |
 | `kraken.js` | The Kraken: its sprites `KRK`, scene, arena, defeat, sounds and map. Rules in `engine.js` (`kk*`). Loads before `rogue-ui.js`. |
@@ -262,6 +263,14 @@ Options, Screen: Auto, Vertical, Horizontal (`TNO` 0 to 2, store key `turn`, tou
 - While turned, `clientX`, `clientY`, `getBoundingClientRect`, `innerWidth` and `innerHeight` answer in the game's own coordinates (getters replaced in `turn.js`), so other files use them as always. `trnL()` says whether the game is wide: never ask `matchMedia('(orientation:landscape)')`.
 - CSS: use `var(--vw,1vw)`, `var(--vh,1vh)` and `var(--sat,env(safe-area-inset-top,0px))` (`--sar`, `--sab`, `--sal`), never the bare units. `max-width` and `max-height` queries are swapped by `trnMq` while turned. Other query kinds (`min-`, `orientation`) are not: do not add them.
 - While a text box has focus (`TRT`) the page stands the way the phone does, because the phone's keyboard does not turn. It turns back half a second after.
+
+## The PC jar (31 Dec, `pc.js`, `pc.css`)
+- **What:** layout 1 of `docs/pc-layout/LAYOUT-NOTES.md`, the full version (the user picked it on 31 Dec: charm names, counts, Mult, and the depth's boss on every jar). It uses the wide view of `wide.js`: `G.wd` and `G.pc` are both on, `#app` has `.wd.pc`, and `wdFit`, `wdCols`, `wdSync` and `wdTip` hand over to `pcLay`, `pcCols`, `pcSync` and `pcTip`. Nothing runs on a touch device.
+- **When:** `pcOn`: no coarse pointer, Rogue, and only while a jar is up (`play` or `pause`). Between jars the window is today's upright page until those screens are built; `pcTick` in `loop` sees the change and calls `fit`.
+- **Sizes:** `pcCell` picks the cell. `--pt` an item's tile, `--pi` its 24 px picture at a whole number of screen pixels, `--po` the edge between. News box words follow the cell (`annZ`).
+- **When the build is big:** charm rows with names while they fit, else pictures alone (`.pcg`). Tools a row each, else two to a row without names (`.pc2`). The boss's rule gets smaller, then one paragraph, then "Click for the rule"; the card under the pointer always has all of it.
+- **Mouse and keys:** pointing at an item opens its card without buttons and the jar goes on (`pcHvO`, class `hov`); a click opens the real card and the jar waits. A and D or the arrows aim, Space drops, 1 to 9 the tools then the Legendaries, Tab or I Run Info, Esc lets go of an armed tool, closes a card or opens the menu.
+- **Check:** `node tools/check/play.js dir=pc only=jars` (in the release check too).
 
 ## Mobile landscape (v1.205, `wide.js`, `wide.css`)
 

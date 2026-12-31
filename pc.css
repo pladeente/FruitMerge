@@ -1,0 +1,79 @@
+/* Overripe, the jar on a PC (pc.js puts .pc beside .wd on #app). Lengths: --u one cell, --pt an item's tile, --pi its picture (whole screen pixels), --po the edge between them. Only #app.pc: a touch device never gets here */
+#pcM,#pcP,.pkdp,#wdN4>s{display:none}
+#app.pc #wdD,#app.pc #wdS,#app.pc #wdM,#app.pc #wdA,#app.pc #wdE{display:none!important}
+#app.pc #pcM,#app.pc .pkdp,#app.pc #wdN4>s{display:block}
+#app.pc .wpn>b{font-size:calc(var(--u)*9*var(--tj,1));left:calc(var(--u)*6);top:calc(var(--u)*1)}
+#app.pc .wpn>em{display:block!important;font-size:calc(var(--u)*8*var(--tj,1));right:calc(var(--u)*6);top:calc(var(--u)*1)}
+/* tiles */
+#app.pc .slot,#app.pc #wd .wt{--wt:var(--pt0)}#app.pc .slot.r1,#app.pc #wd .wt.r1{--wt:var(--pt1)}#app.pc .slot.r2,#app.pc #wd .wt.r2{--wt:var(--pt2)}#app.pc .slot.r3,#app.pc #wd .wt.r3{--wt:var(--pt3)}#app.pc .slot.r4,#app.pc #wd .wt.r4{--wt:var(--pt4)}#app.pc .slot.r5,#app.pc #wd .wt.r5{--wt:var(--pt5)}#app.pc .slot.r6,#app.pc #wd .wt.r6{--wt:var(--pt6)}#app.pc .slot.e,#app.pc #wd .wt.e{--wt:var(--pte)}
+#app.pc #hd .t.ch{grid-template-columns:repeat(var(--cl),var(--cp));grid-auto-rows:var(--cr);gap:0}
+#app.pc #hd .slot{width:var(--pt);height:var(--pt);margin:0;display:block;padding:0;background-size:var(--pt) var(--pt)!important;cursor:pointer;touch-action:auto}#app.pc #hd .slot.e{cursor:default}
+#app.pc #hd .slot::after{display:none}
+#app.pc #hd .slot>.px,#app.pc #wd .wt>.px{position:absolute;left:var(--po);top:var(--po);width:var(--pi);height:var(--pi)}
+#app.pc #hd .orc{grid-template-columns:repeat(var(--ol),var(--op));grid-auto-rows:var(--op)}
+#app.pc #wd .wt{width:var(--pt);height:var(--pt);display:block;cursor:pointer}#app.pc #wd .wt.e{cursor:default}
+#app.pc #wdB>span{left:calc(var(--u)*5);top:calc(var(--u)*17)}
+/* a charm on its own row: the tile, its name, and what it has grown to */
+#app.pc:not(.pcg) #hd .t.ch>.slot{width:100%;height:calc(var(--pt) + var(--u)*1);background-position:calc(var(--u)*2) calc(var(--u)*.5)!important}
+#app.pc:not(.pcg) #hd .t.ch>.slot>.px{left:calc(var(--u)*2 + var(--po));top:calc(var(--u)*.5 + var(--po))}
+#app.pc:not(.pcg) #hd .t.ch>.slot:not(.e):hover,#app.pc:not(.pcg) #hd .t.ch>.slot.wsel{background-color:#4a3570!important}
+.pknm{position:absolute;left:calc(var(--pt) + var(--u)*7);right:calc(var(--u)*3);top:0;bottom:0;display:flex;align-items:center;gap:calc(var(--u)*4);pointer-events:none;font-family:var(--body);text-align:left}
+#app.pc .pknm b{flex:1;min-width:0;font:400 calc(var(--u)*var(--nf,8.5))/1 var(--body);color:var(--wn);white-space:nowrap;overflow:hidden;text-transform:none;letter-spacing:0}
+#app.pc .slot.e .pknm b{color:#7d6a99}
+#app.pc .pknm em{flex:none;font:400 calc(var(--u)*8*var(--tj,1))/1 var(--body);color:#ff7fb0;letter-spacing:0}#app.pc .pknm em.x{color:#ffd43b}
+#app.pc .cnt{min-width:calc(var(--u)*8);height:calc(var(--u)*8);font-size:calc(var(--u)*7);line-height:calc(var(--u)*8);padding:0 calc(var(--u)*1.5);right:calc(var(--u)*-2);bottom:calc(var(--u)*-2)}
+#app.pc:not(.pcg) #hd .t.ch>.slot>:is(.cnt,.stw,.tol){right:auto;left:calc(var(--pt) + var(--u)*3);transform:translateX(-60%);bottom:calc(var(--u)*-.5)}
+#app.pc:not(.pcg) #hd .t.ch>.slot.wsel::before{inset:0}#app.pc .wsel::before{--l:calc(var(--u)*5);--t:calc(var(--u)*1.5)}
+/* the board */
+#app.pc #wdT .r1 b{font-size:calc(var(--u)*10*var(--fz,1))}
+#app.pc #wdT .pkdp{flex:none;font:400 calc(var(--u)*8*var(--fz,1))/calc(var(--u)*11) var(--body);color:#c9b8dc}
+#app.pc #wdT .r1 em{font-size:calc(var(--u)*8*var(--fz,1))}#app.pc #wdT.bs{cursor:pointer}#app.pc #bossB{cursor:pointer}
+/* next, drops, Mult */
+#app.pc #wdN4{top:calc(var(--u)*6);bottom:calc(var(--u)*6);width:calc(var(--u)*44)}#app.pc #wdN4 b{font-size:calc(var(--u)*9);top:calc(var(--u)*-3)}#app.pc #wdN1 b{font-size:calc(var(--u)*9)!important}
+#app.pc #wdN4 strong{top:calc(var(--u)*8);font-size:calc(var(--u)*23)}
+#app.pc #wdN4>s{position:absolute;left:calc(var(--u)*6);right:calc(var(--u)*7);bottom:calc(var(--u)*0);height:calc(var(--u)*4);background:#3b2a56;box-shadow:0 0 0 calc(var(--u)*1) #0d0716}
+#app.pc #wdN4>s>i{display:block;height:100%;background:linear-gradient(#ffffff55 0 calc(var(--u)*1),#1f9c90 0)}#app.pc #wdN4.lo>s>i{background:linear-gradient(#ffffff55 0 calc(var(--u)*1),#e63946 0)}
+#app.pc #pcM>b{font-size:calc(var(--u)*11);line-height:calc(var(--u)*25);top:0;left:calc(var(--u)*7);color:#d9c6f5}
+#pcM strong{position:absolute;right:calc(var(--u)*7);top:0;font:400 calc(var(--u)*var(--mz,19))/calc(var(--u)*25) var(--body);color:#fff;--o:calc(var(--u)*1);text-shadow:var(--o) 0 #1a1028,calc(0px - var(--o)) 0 #1a1028,0 var(--o) #1a1028,0 calc(0px - var(--o)) #1a1028,var(--o) var(--o) #1a1028,calc(0px - var(--o)) var(--o) #1a1028,var(--o) calc(0px - var(--o)) #1a1028,calc(0px - var(--o)) calc(0px - var(--o)) #1a1028,0 calc(var(--o)*2) #1a1028}
+/* tools: a row each, its key at the end */
+#app.pc #tb{grid-template-columns:repeat(var(--tn),var(--tc));grid-auto-rows:var(--tr1);gap:0;counter-reset:tk}
+#app.pc #tb .tlb{background:none!important;counter-increment:tk;overflow:visible;cursor:pointer}#app.pc #tb .tlb:disabled{cursor:default}
+#app.pc #tb .tlb.rdy{background:#1f4a5e!important}#app.pc #tb .tlb.arm{background:#35c2b4!important}#app.pc #tb .tlb.ton,#app.pc #tb .tlb.run{background:#2f5a2a!important}#app.pc #tb .tlb.lgd.rdy{background:#5a3a00!important}
+#app.pc #tb .tlb:not(:disabled):hover{box-shadow:inset 0 0 0 calc(var(--u)*1) #4cc9f0!important}
+#app.pc #tb .tlb b{left:calc(var(--u)*2);top:calc(var(--u)*2.5);width:var(--pt);height:var(--pt);background-image:var(--ptt);margin:0!important}#app.pc #tb .tlb b .px{position:absolute;left:var(--po);top:var(--po);width:var(--pi);height:var(--pi)}
+#app.pc #tb .tlb span,#app.pc #tb .tlb span.lg{display:block;left:calc(var(--pt) + var(--u)*7);right:calc(var(--u)*18);top:calc(var(--tr1)/2 - var(--u)*8.5);font-size:calc(var(--u)*var(--tf,8.5));line-height:calc(var(--u)*9)}
+#app.pc #tb .tlb em{display:block;left:calc(var(--pt) + var(--u)*7);right:calc(var(--u)*18);top:calc(var(--tr1)/2 + var(--u)*.5);bottom:auto;width:auto;font-size:calc(var(--u)*7.5);line-height:calc(var(--u)*8);text-align:left;background:none}
+#app.pc #tb .tlb.chg em{font-size:0;top:calc(var(--tr1)/2 + var(--u)*1.5);right:auto;width:calc(var(--u)*48);height:calc(var(--u)*6);background:#3b2a56;box-shadow:inset 0 0 0 calc(var(--u)*1) #0d0716}
+#app.pc #tb .tlb::after{content:counter(tk);position:absolute;right:calc(var(--u)*4);left:auto;top:calc(var(--tr1)/2 - var(--u)*6);width:calc(var(--u)*10);height:calc(var(--u)*12);background:var(--pk0) 0 0/100% 100% no-repeat;image-rendering:pixelated;font:400 calc(var(--u)*7)/calc(var(--u)*10) var(--body);color:#2a1a3a;text-align:center}
+#app.pc #tb .tlb.rdy::after,#app.pc #tb .tlb.arm::after{background-image:var(--pk1)}
+#app.pc #tb .tlb.e::after{display:none}#app.pc #tb .tlb.e{background:var(--pte) calc(var(--u)*2) calc(var(--u)*2.5)/var(--pt) var(--pt) no-repeat!important}
+#app.pc #tb .tlb:disabled:not(.e,.rdy,.arm,.ton,.run),#app.pc #tb .tlb:disabled:not(.e,.rdy,.arm,.ton,.run) em{filter:none}
+#app.pc #tb .tlb .fill{display:none!important}
+/* more tools than rows: two to a row, no names */
+#app.pc2 #tb .tlb span,#app.pc2 #tb .tlb span.lg{display:none}#app.pc2 #tb .tlb::after{right:auto;left:calc(var(--pt) + var(--u)*5);top:calc(var(--u)*1)}#app.pc2 #tb .tlb b{top:calc(var(--u)*2)}#app.pc2 #tb .tlb em,#app.pc2 #tb .tlb.chg em{left:calc(var(--pt) + var(--u)*5);right:calc(var(--u)*1);width:auto;top:auto;bottom:calc(var(--u)*1);font-size:calc(var(--u)*6.5);line-height:calc(var(--u)*7)}#app.pc2 #tb .tlb.chg em{font-size:0;bottom:calc(var(--u)*2)}
+/* coins, Run Info */
+#app.pc #coins{padding:0 calc(var(--u)*6);gap:calc(var(--u)*4);font-size:calc(var(--u)*var(--cz,12)*.75)}#app.pc #coins .coin{width:calc(var(--u)*8);height:calc(var(--u)*8)}
+#app.pc #iB{cursor:pointer;font-size:calc(var(--u)*8);padding-right:calc(var(--pkw) + var(--u)*3)!important}#app.pc #iB::after{content:'Tab';position:absolute;inset:auto;right:calc(var(--u)*4);top:calc(var(--u)*2);width:var(--pkw);height:calc(var(--u)*12);background:var(--pkt) 0 0/100% 100% no-repeat!important;image-rendering:pixelated;opacity:1;z-index:0;font:400 calc(var(--u)*7)/calc(var(--u)*10) var(--body);color:#2a1a3a;text-shadow:none;text-align:center}
+.uof #app.pc #iB{background:var(--bu) 0 0/100% 100% no-repeat!important;color:#1f1430;text-shadow:none}
+/* the boss of the depth */
+#app.pc #wdR{cursor:pointer}#app.pc #wdR>p{top:calc(var(--u)*4);left:calc(var(--u)*5);right:calc(var(--u)*6);line-height:1}
+.pch{position:relative;display:block;height:var(--pt);padding-left:calc(var(--pt) + var(--u)*5);margin-bottom:calc(var(--u)*3)}.pct{position:absolute;left:0;top:0;width:var(--pt);height:var(--pt);background:var(--ptc) 0 0/100% 100% no-repeat;image-rendering:pixelated}#app.pc .pct .px{position:absolute;left:var(--po);top:var(--po);width:var(--pi);height:var(--pi);margin:0}
+.pch small{display:block;font:400 calc(var(--u)*7)/calc(var(--u)*7.5) var(--body);color:#c9b8dc;white-space:nowrap}.on>p .pch small{color:#ffb5aa}#app.pc .pch b{display:block;font:400 calc(var(--u)*var(--bn,9.5))/calc(var(--u)*9) var(--body);color:#fff2d8;white-space:nowrap}#app.pc .on>p .pch b{color:#ff9a8c}
+.pcr{display:block;padding-left:calc(var(--u)*1);font:400 calc(var(--u)*var(--rf,7.5))/calc(var(--u)*(var(--rf,7.5) + .8)) var(--body)}.pcr>i{font-style:normal;opacity:.72}#app.pc .pcr>b{color:#ffd23f;font-weight:400}
+/* the keys */
+#app.pc #pcP{display:flex;align-items:center;padding:0 0 0 calc(var(--u)*4);box-sizing:border-box;background:0 0/100% 100% no-repeat;image-rendering:pixelated;white-space:nowrap}
+#pcP>*{display:flex;align-items:center;gap:calc(var(--u)*1);margin:0 calc(var(--u)*8) 0 0;padding:0;font:inherit;color:#fff2d8}#pcP>button{cursor:pointer}#pcP>button:hover b{color:#4cc9f0}#pcP b{font:400 calc(var(--u)*7)/calc(var(--u)*10) var(--body);margin-left:calc(var(--u)*1)}
+#pcP kbd{display:block;height:calc(var(--u)*12);font:400 calc(var(--u)*7)/calc(var(--u)*10) var(--body);color:#2a1a3a;text-align:center;background:0 0/100% 100% no-repeat;image-rendering:pixelated}
+/* cards */
+.tip.pctp{font-size:calc(var(--v)*8);line-height:calc(var(--v)*8.8)}.pctp .th b{font-size:calc(var(--v)*10)!important;line-height:calc(var(--v)*11)!important}.pctp .chip{font-size:calc(var(--v)*7);line-height:calc(var(--v)*8)}.pctp .tb .go{height:calc(var(--v)*20);font-size:calc(var(--v)*8)}
+.tip.hov{pointer-events:none;animation:none}
+/* a page over the jar (Run Info, the menu) stands in the middle */
+#app.pc #ui{left:0;right:0;clip-path:none}
+/* badges on a charm's row stay on its tile */
+#app.pc:not(.pcg) #hd .t.ch>.slot>.plv{left:0;top:calc(var(--u)*-1)}
+#app.pc:not(.pcg) #hd .t.ch>.slot>.pxp{left:calc(var(--u)*2);right:auto;width:var(--pt);bottom:0}
+#app.pc:not(.pcg) #hd .t.ch>.slot>.stq{right:auto;left:calc(var(--pt) + var(--u)*3);transform:translateX(-70%);top:calc(var(--u)*-1)}
+#app.pc:not(.pcg) #hd .t.ch>.slot>.ppt{right:auto;left:calc(var(--pt) - var(--u)*2)}
+#app.pc #hd .slot>.plv{min-width:calc(var(--u)*5.5);height:calc(var(--u)*6);font-size:calc(var(--u)*5.5);line-height:calc(var(--u)*6);border-radius:0;padding:0 calc(var(--u)*1)}
+/* drops to the boss's next move, on its face */
+#app.pc #bossB .bcd{left:calc(var(--u)*-3);bottom:calc(var(--u)*-3);min-width:calc(var(--u)*11);height:calc(var(--u)*11);padding:0 calc(var(--u)*2);border-radius:0;font-size:calc(var(--u)*9);line-height:calc(var(--u)*11);box-shadow:0 0 0 calc(var(--u)*1) #1a1028}

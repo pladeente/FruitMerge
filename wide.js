@@ -4,7 +4,7 @@
    Loaded after rogue-ui.js; every call into it is made at run time. */
 let LFT=store.get('lefty',0);const lefB=()=>`<button class="go alt sm" data-a="lefty">Left hand: ${LFT?'On':'Off'}</button>`; /* v1.207 (the user): the two sides swap, the slider under the left thumb and Drop under the right */
 const WDQ=[matchMedia('(pointer:coarse)'),matchMedia('(orientation:landscape)')];
-const wdOn=()=>WDQ[0].matches&&trnL()&&G.mode==='rogue'&&(!!G.rs||!!G.g);
+const wdOn=()=>WDQ[0].matches?trnL()&&G.mode==='rogue'&&(!!G.rs||!!G.g):pcOn(); /* a mouse: the PC's own layout on the same view (pc.js, G.pc) */
 let WU=1,WL=null,WDE=null; /* WU: css px a cell. WL: the layout, in cells. WDE: the parts of #wd by id */
 const WPC={k:'#1a1028',rg:'#57447a',pl:'#2f1e47',hd:'#3a2a56',cy:'#4cc9f0',br:'#f4bb4a',co:'#f0705f',cr:'#fff2d8'},WRC=['#8f8a99','#35c2b4','#f4bb4a','#ff4d8d','#ffd43b','#e63946','#b388eb'];
 /* ---- painted pieces, one canvas pixel a cell ---- */
@@ -19,7 +19,7 @@ function wdTile(col,bg){return wdImg('t'+col+bg,28,28,c=>{wdBx(c,0,0,28,28,WPC.k
 const wdTileE=()=>wdImg('te',28,28,c=>{wdBx(c,0,0,28,28,'#4a3a66',1);wdBx(c,1,1,26,26,'#241636',1);});
 const wdBtn=(w,h,rgb,st)=>`url(${pxBtnImg(pxPal(rgb),w,h-2,st)})`; /* the game's own pixel button, h tall with its lip */
 /* ---- on, off and where things go ---- */
-function wdFit(){const on=wdOn(),app=$('#app');if(!on){if(G.wd)wdOff();return false;}if(!G.wd)wdGo();
+function wdFit(){const on=wdOn(),app=$('#app');if(!on){if(G.wd)wdOff();return false;}{const pc=pcFine()?1:0;if(G.wd&&(G.pc||0)!==pc)wdOff();G.pc=pc;}if(!G.wd)wdGo();
  const w=app.clientWidth,h=app.clientHeight;if(w<240||h<140){if(!G.fitR){G.fitR=1;requestAnimationFrame(()=>{G.fitR=0;fit();});}return true;}
  const DR=window.devicePixelRatio||1,dpr=Math.min(2,DR),hd=h*DR,TH=hd*.94*4/Math.max(3,Math.round(hd/216)); /* the jar's height with a width of 480: its cells land on whole pixels */
  if(!G.g){G.W=G.cssW=480;G.H=G.cssH=Math.round(TH);}
@@ -27,13 +27,13 @@ function wdFit(){const on=wdOn(),app=$('#app');if(!on){if(G.wd)wdOff();return fa
  const VH=Math.max(G.H,TH*G.W/480),k=h/VH,ox=(w-G.W*k)/2,oy=(VH-G.H)*k;
  for(const[e,q]of[[st,h],[cv,h]]){e.style.width=w+'px';e.style.height=q+'px';}cv.style.top='0px';cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);
  G.vk=k;G.vox=ox;G.voy=oy;G.ovY=oy/k;G.wx=[-ox/k,G.W+ox/k];const zm=.55;G.wdX0=G.W/2-(ox/k+G.W/2)/zm;G.wdX1=G.W/2+(ox/k+G.W/2)/zm; /* zm: the furthest a boss or a set piece zooms out, for the backdrop */
- G.ctxT=[dpr*k,0,0,dpr*k,dpr*ox,dpr*oy];ctx.setTransform(...G.ctxT);wdLay(w,h,DR);tzSet();return true;}
+ G.ctxT=[dpr*k,0,0,dpr*k,dpr*ox,dpr*oy];ctx.setTransform(...G.ctxT);G.pc?pcLay(w,h,DR):wdLay(w,h,DR);tzSet();return true;}
 /* the wide sky: a boss jar zooms out a touch more, as the target board reaches a little lower than the upright score strip (v1.209: was .12 and .1, the jar got too small) */
 function wdSky(d){BSKY+=.05*d;for(const k in BSKYB)BSKYB[k]+=.04*d;}
 /* the coins and the boss badge drop the pixel frame pxui.js made for the other layout, and are framed anew */
 function wdFrm(){for(const q of['#coins','#bossB']){const e=$(q);if(!e)continue;e._pf=e._pk=null;e.classList.remove('pxf','pxc');pxFrOne(e);}}
-function wdGo(){G.wd=1;wdSky(1);wdBuild();$('#app').classList.add('wd');$('#app').classList.remove('wum'); /* a run continued from the sideways menu: the menu's class hid the charms */ wdFrm();WDE.wd.hidden=false;G.wdK={};G.wdT=1;G.wdG=G.W;G.wdH=58;tipClose();bagClose(1);if(RUN&&G.chKey!=null)rgHead();}
-function wdOff(){if(G.wdE){wdEdX();G.opT='gm';setTimeout(()=>iGo('op'),0);}G.wd=0;wdSky(-1);wdEnd();const a=$('#app');a.classList.remove('wd','wnp','wnar','wlf','wt3','wts'); /* the last two squashed the upright tool buttons (v1.263.2) */WDE.wd.hidden=true;for(const e of [cv,st])e.style.width='';for(const q of ['#bossB','#cuB','#coins','#iB','#tb','#hd .t']){const e=$(q);for(const k of ['left','top','right','width','height','background-image','background-size','--bu','--bd'])if(e)e.style.removeProperty(k);} /* v1.207: what this layout placed goes back to the upright rules (the boss badge sat on the Next panel after a turn) */WL=null;wdFrm();tipClose();if(RUN&&G.chKey!=null)rgHead();}
+function wdGo(){G.wd=1;wdSky(1);wdBuild();$('#app').classList.add('wd');$('#app').classList.toggle('pc',!!G.pc);$('#app').classList.remove('wum'); /* a run continued from the sideways menu: the menu's class hid the charms */ wdFrm();WDE.wd.hidden=false;G.wdK={};G.wdT=1;G.wdG=G.W;G.wdH=58;tipClose();bagClose(1);if(RUN&&G.chKey!=null)rgHead();}
+function wdOff(){if(G.wdE){wdEdX();G.opT='gm';setTimeout(()=>iGo('op'),0);}G.wd=0;wdSky(-1);wdEnd();const a=$('#app');if(G.pc){pcHvX();G.pc=0;a.classList.remove('pc','pcg','pc2');}a.classList.remove('wd','wnp','wnar','wlf','wt3','wts'); /* the last two squashed the upright tool buttons (v1.263.2) */WDE.wd.hidden=true;for(const e of [cv,st])e.style.width='';for(const q of ['#bossB','#cuB','#coins','#iB','#tb','#hd .t']){const e=$(q);for(const k of ['left','top','right','width','height','background-image','background-size','--bu','--bd'])if(e)e.style.removeProperty(k);} /* v1.207: what this layout placed goes back to the upright rules (the boss badge sat on the Next panel after a turn) */WL=null;wdFrm();tipClose();if(RUN&&G.chKey!=null)rgHead();}
 function wdBuild(){if(WDE)return;const e=document.createElement('div');e.id='wd';e.hidden=true;
  e.innerHTML=`<div class="wpn" id="wdC"><b>Charms</b><em></em></div><div class="wpn" id="wdO"><b>Orchard</b><em></em></div><div class="wpn" id="wdB"><b>Bag</b><em></em><span></span></div>
  <button class="wbn" id="wdM">Menu</button><button class="wbn" id="wdD" aria-label="Drop the fruit">Drop</button><div id="wdS" role="button" aria-label="Slingshot: pull back and let go"><canvas></canvas></div>
@@ -60,7 +60,7 @@ function wdSz(n,w,h,DR,in0,jw){const s=Math.max(1,Math.round(n/4));if(UIS<1)retu
  for(let m=n+s;m>n;m-=.5){const W=Math.floor(w*DR/m),H=Math.floor(h*DR/m),sf=Math.ceil(in0*DR/m),cw=Math.floor(Math.min(170,(W-jw*DR/m)/2-sf-6)),nar=cw<170;if(cw<92||W-2*(sf+cw)-10<112)continue;
   if(68+32*Math.ceil(cs/Math.floor((cw-6)/32))+(nar?104:52)>H-8||79+(nar?36:0)+36*Math.ceil(ts/(ts>6&&cw>=134?4:ts>2?3:2))>H-8-(H<240?44:48)-4)continue;return m;}return n;}
 /* the two columns: again when the number of slots, tools or bag places changes */
-function wdCols(){WDE.wdB.hidden=false;if(wuCol())return;const E=WDE,L=WL,{X,XR,cw,nar,low,CT,H,W,PT,E0}=L,A=$('#app'),R=RUN;if(!R)return;const np=A.classList.contains('wnp'),cs=Math.max(1,RG.slots(R)),os=Math.max(RG.os(R),R.or.length),ts=Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;
+function wdCols(){if(G.pc)return pcCols();WDE.wdB.hidden=false;if(wuCol())return;const E=WDE,L=WL,{X,XR,cw,nar,low,CT,H,W,PT,E0}=L,A=$('#app'),R=RUN;if(!R)return;const np=A.classList.contains('wnp'),cs=Math.max(1,RG.slots(R)),os=Math.max(RG.os(R),R.or.length),ts=Math.max(RG.ts(R),R.tl.length)+R.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;
  const bu=wdBag().length,bn=np?RG.bagMx(R):bu;L.key=[cs,os,ts,np].join()+(np?'':'b'+bu);let y=6;
  const tw0=nar&&bn&&Math.max(62,8+os*PT)+12+bn*PT>cw;let cl=Math.max(1,Math.floor((cw-6)/PT));while(124+(tw0?52:0)+Math.ceil(cs/cl)*PT>H&&cl<cs)cl++; /* a big build on a small phone: the charms stand closer, or there was no room left for Drop and the whole layout stopped */const cp=Math.min(PT,Math.floor((cw-34)/Math.max(1,cl-1))),rows=Math.ceil(cs/cl),ch=16+rows*PT+2;wdPb(E.wdC,X,y,cw,ch,{hd:13});const hs=$('#hd .t'),hy=y+17;Object.assign(hs.style,{left:(X+4)*WU+'px',top:(y+17)*WU+'px',width:(cw-6)*WU+'px'});hs.style.setProperty('--cp',cp*WU+'px');hs.style.setProperty('--cl',cl);
  /* the Orchard and the Bag share a row when they fit; in a jar the Bag is as wide as what is in it, and an empty one is not shown */
@@ -100,18 +100,19 @@ const wdBag=()=>{const B=RUN.bag||{};return Object.keys(USB).flatMap(k=>Array(B[
 const wdS=(k,v,fn)=>{if(G.wdK[k]!==v){G.wdK[k]=v;fn(v);}};
 function wdFru(cv,L,z){const n=Math.round(cv.clientWidth*2),h=Math.round(cv.clientHeight*2);if(!n)return;if(cv.width!==n||cv.height!==h){cv.width=n;cv.height=h;}const c=cv.getContext('2d');c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,n,h);const u=WU*2;c.setTransform(u,0,0,u,0,0);for(const[l,sp,x,y,r0,o]of L){const r=Math.min(r0,z?z:99);if(o.fog){T(c,'?',x,y+1,r*1.5,'#fff2d8','center',FD);continue;}if(sp==='stone')drawStone(c,x,y,r);else drawFruit(c,x,y,r,l,'',sp==='gapl'||!!o.g);if(sp)drawSp(c,{sp,seed:1,l,cm:o.cm},x,y,r,o.t);if(o.mg&&sp==='ghost')drawSp(c,{sp:'magnet',seed:1,l},x,y,r,o.t);}}
 const wdRd=l=>Math.min(13,6+l*1.5); /* a fruit's size in the Next panel: grows with its tier, to the panel's height */
-function wdSync(){if(!G.wd||!WL||!RUN||!WDE)return;const E=WDE,L=WL,A=$('#app'),sh=G.state==='play'||G.state==='pause'&&!!(G.tipP||G.bgP||G.tutP||G.wdE),np=!sh;if(G.wdE&&(G.state!=='pause'||ui.firstChild))wdEdX();
+const wdBx1=i=>G.pc?`left:calc(var(--bp)*${i%WL.bper});top:calc(var(--bp)*${Math.floor(i/WL.bper)})`:`left:calc(var(--bp)*${i})`;
+function wdSync(){if(!G.wd||!WL||!RUN||!WDE)return;const E=WDE,L=WL,A=$('#app'),sh=G.state==='play'||G.state==='pause'&&!!(G.pc||G.tipP||G.bgP||G.tutP||G.wdE),np=!sh;if(G.wdE&&(G.state!=='pause'||ui.firstChild))wdEdX();
  if(A.classList.contains('wnp')!==np){A.classList.toggle('wnp',np);if(np)wdEnd();wdCols();}
  {const cs=Math.max(1,RG.slots(RUN)),os=Math.max(RG.os(RUN),RUN.or.length),ts=Math.max(RG.ts(RUN),RUN.tl.length)+RUN.ch.filter(c=>CH[c.id]&&CH[c.id].act).length;if(L.key!==[cs,os,ts,np].join()+(np?'':'b'+wdBag().length))UIS>1?wdLay(A.clientWidth,A.clientHeight,window.devicePixelRatio||1):wdCols();
   wdS('c',RUN.ch.length+' / '+cs,v=>E.wdC.querySelector('em').textContent=v);wdS('o',RUN.or.length+' / '+RG.os(RUN),v=>E.wdO.querySelector('em').textContent=v);
-  const u=wdBag(),mx=RG.bagMx(RUN),bn=np?mx:u.length;wdS('b',u.join()+'|'+bn+'|'+mx,()=>{E.wdB.querySelector('em').textContent=u.length+' / '+mx;E.wdB.querySelector('span').innerHTML=Array.from({length:bn},(_,i)=>u[i]?`<button class="wt r${USB[u[i]].r}" data-k="${u[i]}" data-n="${i}" style="left:calc(var(--bp)*${i})" aria-label="${USB[u[i]].n}">${ic('us_'+u[i])}</button>`:`<i class="wt e" style="left:calc(var(--bp)*${i})"></i>`).join('');});}
+  const u=wdBag(),mx=RG.bagMx(RUN),bn=np?mx:G.pc?Math.max(mx,u.length):u.length;wdS('b',u.join()+'|'+bn+'|'+mx,()=>{E.wdB.querySelector('em').textContent=u.length+' / '+mx;E.wdB.querySelector('span').innerHTML=Array.from({length:bn},(_,i)=>u[i]?`<button class="wt r${USB[u[i]].r}" data-k="${u[i]}" data-n="${i}" style="${wdBx1(i)}" aria-label="${USB[u[i]].n}">${ic('us_'+u[i])}</button>`:`<i class="wt e" style="${wdBx1(i)}"></i>`).join('');});}
  {const n=String(RUN.coins),w=$('#coins').clientWidth;wdS('cz',[n.length,w,TZ].join(),()=>$('#coins').style.setProperty('--cz',TZ>1?Math.max(16,wuZ(n,16*TZ,w/WU-28)):16*TZ));}
  if(np)return;const s=G.g&&G.g.hs?G.g.hs():null;if(!s)return;const bs=s.boss,T0=E.wdT,d1=s.tag.split(' · ')[1];
  /* the board: jar or boss, the bar, what is left */
  wdS('tk',[bs,s.b2&&s.b2.k,L.tw].join(),()=>{const b2=!!s.b2;wdPb(T0,L.tx,4,L.tw,b2?41:28,{fill:'#241636',ring:bs?WPC.co:WPC.rg});T0.classList.toggle('bs',!!bs);T0.classList.toggle('two',b2);T0.dataset.b=b2?s.b2.k:'';E.wdG.style.top=(b2?48:35)*WU+'px';$('#cuB').style.top=(b2?47:34)*WU+'px';G.wdH=((b2?49:36)+(s.tags?0:0))*WU/G.vk-G.ovY;});
  wdS('tn',s.tag,()=>{T0.querySelector('.r1 b').textContent=bs?d1:d1.replace(/^Jar (\d)\/(\d)/,'Jar $1 of $2');});
  const js=Math.floor(s.js),lf=s.q-js;
- wdS('te',s.done||lf<=0&&!s.gold?'Cleared':s.ph>1?'Phase '+s.ph:bs?'':'Depth '+RUN.depth,v=>{const e=T0.querySelector('.r1 em');e.textContent=v;e.className=/^Phase \d$/.test(v)?'on':'';wdTf();});
+ wdS('te',G.pc?pcTe(s,lf):s.done||lf<=0&&!s.gold?'Cleared':s.ph>1?'Phase '+s.ph:bs?'':'Depth '+RUN.depth,v=>{const e=T0.querySelector('.r1 em');e.textContent=v;e.className=/^Phase \d$/.test(v)?'on':'';wdTf();});
  wdS('tp',Math.round((L.tw-(bs?38:14))*clampN(s.js/s.q,0,1))+(s.done?'d':s.gold?'g':''),()=>{const i=T0.querySelector('.wbr>i');i.style.width=100*clampN(s.js/s.q,0,1)+'%';i.className=s.done?'d':s.gold?'g':'';});
  {const t=L.tw-(bs?38:14),a=clampN(s.js/s.q,0,1),b=s.done||!(s.cp>0)||!(s.js>0)?0:clampN(s.cp/s.js,0,1);wdS('tc',Math.round(t*a)+'|'+Math.round(t*a*b),()=>{const e=T0.querySelector('.wbr>.co');e.hidden=!b;e.style.left=100*a*(1-b)+'%';e.style.width=100*a*b+'%';});} /* co-op: the partner's part of the bar */
  wdS('ts',shortN(js)+' / '+shortN(s.q),v=>T0.querySelector('.wbr span').textContent=v);
@@ -125,7 +126,7 @@ function wdSync(){if(!G.wd||!WL||!RUN||!WDE)return;const E=WDE,L=WL,A=$('#app'),
   if(pk){const r=Math.min(7.5,wdRd(s.cur)),r2=Math.min(7.5,wdRd(s.alt[0]));wdFru(c1,[[s.cur,s.curSp,9,10,r,o],[s.alt[0],s.alt[1],22,20,r2,o]]);}else wdFru(c1,[[s.nxt,s.nxtSp,17,15,wdRd(s.nxt),{...o,g:s.nxG,mg:s.nxtMg}]]);
   const f=s.fq.slice(0,3);wdFru(E.wdN2.lastChild,f.map(([l,sp],i)=>[l,sp,s.hasC?5+i*9:f.length>2?5+i*9.5:7+i*12,7,s.hasC||f.length>2?4.4:5.6,o]));if(s.hasC)wdFru(E.wdN3.lastChild,s.cel?[[s.cel[0],s.cel[1],13,12,Math.min(11,wdRd(s.cel[0])),o]]:[]);});
  const d=G.g.dr();if(d){const[dl,dm,fr,dn,ck]=d,q=ck?dl/2.5:dl,lo=q<=5&&!fr&&!dn;wdS('d',dl+'|'+dm+'|'+fr+lo+!!ck,()=>{E.wdN4.classList.toggle('lo',lo);E.wdN4.firstChild.textContent=ck?'Time':'Drops';{const b=E.wdN4.querySelector('strong'),t=(ck?'s':'')+(fr?'+'+fr:''),w=wuW(dl,24)+wuW(t,10);b.innerHTML=dl+(ck?'<small>s</small>':'')+(fr?`<small class="fr">+${fr}</small>`:'');b.style.setProperty('--dz',TZ>1?clampN(40/w,1,TZ):TZ);}});}
- wdBoss(s);wdCtl(s);}
+ if(G.pc)return pcSync(s);wdBoss(s);wdCtl(s);}
 /* the board's name line shrinks to fit beside what is left on the right */
 function wdTf(){const r=WDE.wdT.querySelector('.r1');r.style.setProperty('--fz',1);const over=()=>[...r.children].reduce((a,e)=>a+(getComputedStyle(e).display==='none'?0:e.scrollWidth+3*WU),0)>r.clientWidth;const b=r.firstChild;let z=1;while(over()&&z>.6){z-=.05;r.style.setProperty('--fz',z);}}
 /* on a boss jar only (the user, v1.209): the rule of the boss, whose name and face are on the target board. If it does not fit, "Tap for the rule"; if that does not fit either, nothing (the board opens it too) */
@@ -172,11 +173,11 @@ function wdBind(){const E=WDE,on=(e,t,f)=>e.addEventListener(t,f),cap=(e,ev)=>{t
  on(E.wdN1,'click',()=>{if(play())G.g.pick();});on(E.wdN3,'click',()=>{if(play())G.g.hud(-1e5,0);});
  on(E.wdB,'click',e=>{if(!RUN)return;if(G.tipSkip){G.tipSkip=0;return;}const b=e.target.closest('[data-k]');bagOpen(b?+b.dataset.n:-1);});}
 /* the item card beside the column its item is in, under the target board */
-const wdTipOn=el=>!!(G.wd&&WL&&el&&el.closest('#hd,#wd,.wus'));
-function wdTip(t,el){if(G.wuO)return wuTip(t,el);const L=WL,z=TZ,cw=Math.min(150,Math.round(L.W-L.E0-L.sf-10)),b=el.getBoundingClientRect(),a=$('#app').getBoundingClientRect(),y0=(G.state==='rogue'?5:36)*WU,mh=L.H*WU-y0-5*WU,st=t.style;t.classList.add('wtp');el.classList.add('wsel');st.setProperty('--wu',WU+'px');st.setProperty('--wz',z);st.setProperty('--wn',getComputedStyle(el).getPropertyValue('--wn')||'#fff2d8');st.width=cw*WU/z+'px';st.maxHeight=mh/z+'px';
+const wdTipOn=el=>!!(G.wd&&WL&&el&&el.closest(G.pc?'#hd,#wd,#tb':'#hd,#wd,.wus'));
+function wdTip(t,el){if(G.pc)return pcTip(t,el);if(G.wuO)return wuTip(t,el);const L=WL,z=TZ,cw=Math.min(150,Math.round(L.W-L.E0-L.sf-10)),b=el.getBoundingClientRect(),a=$('#app').getBoundingClientRect(),y0=(G.state==='rogue'?5:36)*WU,mh=L.H*WU-y0-5*WU,st=t.style;t.classList.add('wtp');el.classList.add('wsel');st.setProperty('--wu',WU+'px');st.setProperty('--wz',z);st.setProperty('--wn',getComputedStyle(el).getPropertyValue('--wn')||'#fff2d8');st.width=cw*WU/z+'px';st.maxHeight=mh/z+'px';
  for(const g of t.querySelectorAll('.tb .go')){const gd=!/tipx|sell/.test(g.dataset.a||'')&&!g.disabled,w=Math.max(20,Math.round(g.offsetWidth*z/WU));g.classList.toggle('gd',gd);g.style.setProperty('--bu',wdBtn(w,30,gd?[244,187,74]:[91,63,140],'up'));g.style.setProperty('--bd',wdBtn(w,30,gd?[244,187,74]:[91,63,140],'dn'));}
  const ch=Math.round(t.offsetHeight*z/WU),y=clampN(b.top-a.top-5*WU,y0,Math.max(y0,(L.H-ch-5)*WU));st.setProperty('--wf',wdPan(cw,ch,{fill:'#241636',ring:WPC.cy}));st.left=(a.left+(LFT?L.X-8-cw:L.E0+8)*WU)/z+'px';st.top=(a.top+y)/z+'px';}
 /* the tutorial says and points at where things are in this layout */
 const WDT=[['Tap Shop.','Tap To the shop.'],['Drag to aim, let go to drop.','Slide to aim, then press Drop.'],['They sit in the row at the top, 5 at most.','They sit on the left, 5 at most.'],['Your tools are at the bottom.','In a jar your tools are on the right.']],WDP={'#dr':'#wdN4','#hd':'#wdC'};
-const wdTut=s=>wdTut0(G.wuO?wuTut(s):s),wdTut0=([t,sel,al])=>[G.wd?WDT.reduce((q,[a,b])=>q.replace(a,LFT?b.replace(/on the (left|right)/,(m,d)=>'on the '+(d==='left'?'right':'left')):b),t):t,G.wd&&WDP[sel]||sel,al];
+const wdTut=s=>wdTut0(G.wuO?wuTut(s):s),wdTut0=([t,sel,al])=>[G.pc?PCT.reduce((q,[a,b])=>q.replace(a,b),t):G.wd?WDT.reduce((q,[a,b])=>q.replace(a,LFT?b.replace(/on the (left|right)/,(m,d)=>'on the '+(d==='left'?'right':'left')):b),t):t,G.wd&&WDP[sel]||sel,al];
 WDQ.forEach(q=>q.addEventListener&&q.addEventListener('change',()=>fit()));

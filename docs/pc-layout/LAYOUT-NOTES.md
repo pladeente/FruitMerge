@@ -1,13 +1,13 @@
 # Overripe wide layouts, notes for Claude Code (updated 24 Dec 2026)
 
-Nothing here is built and no game file was changed. Build a layout only when Dee asks for it.
+Built: the PC jar (`pc.js`) and mobile landscape (`wide.js`, `wide-ui.js`). Build another layout only when Dee asks for it.
 
 ## Which layout to use (read this first)
 There are four layouts. Three are in this folder and they are **separate**: do not mix their sizes or prompts.
 
 | Layout | Use it on | Input | Pictures | Status |
 |---|---|---|---|---|
-| **1. PC** | Desktop and laptop windows at least 426 x 256 cells | Mouse and keyboard | `pc/` | Approved by Dee, 23 Dec |
+| **1. PC** | Desktop and laptop windows at least 426 x 256 cells | Mouse and keyboard | `pc/` | Approved by Dee, 23 Dec. The jar is built (31 Dec, `pc.js`) in the full version, picked over the simple one: names, counts, Mult and the next boss stay on a PC |
 | **2. Steam Deck and consoles** | Steam Deck, and the same layout for Xbox, PlayStation and Switch (Dee, 24 Dec) | Controller | `deck-and-consoles/` | Deck jar picture approved by Dee, 23 Dec |
 | **3. Mobile landscape** | A phone or tablet held sideways (Dee, 24 Dec) | Touch | `mobile-landscape/` | Jar, boss jar, item card and thumb controls (pictures 4 and 5) approved by Dee, 24 Dec. Other screens not drawn |
 | **4. Mobile upright** | A phone held upright, and narrow windows | Touch | none, it is today's game | Keep the layout as it is. The quick slice below applies here too |

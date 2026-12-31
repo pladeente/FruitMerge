@@ -1,15 +1,15 @@
 // play.js: plays the real game (its own loop, drawing on) and fails on any error, also the ones the loop catches and hides.
-// node tools/check/play.js [root=DIR] [w=5] [dir=up,side] [boss=fog,web] [only=jars|screens] [v=1]
-// Jars: every boss through phase 1, phase 2, his defeat, Jar cleared and the shop, upright and sideways. The items are dealt out over the jars, so every charm, fusion, Orchard item, tool, bag item, upgrade, contract, curse, starting jar and skill tree is in at least one.
+// node tools/check/play.js [root=DIR] [w=5] [dir=up,side,pc] [boss=fog,web] [only=jars|screens] [v=1]
+// Jars: every boss through phase 1, phase 2, his defeat, Jar cleared and the shop, upright, sideways and on a PC. The items are dealt out over the jars, so every charm, fusion, Orchard item, tool, bag item, upgrade, contract, curse, starting jar and skill tree is in at least one.
 // Screens: opens every page it can reach, two taps deep, from the menu, the map, the shop, every crate, a paused jar and the end screens (from these last two and the Scalper one tap).
 // FAULT: an error, a missing file, "undefined", "NaN" or "[object" on a page, a fruit or score that is not a number, a jar that stops moving, a boss that never reaches phase 2.
 const {A,srv,launch,open}=require('./kit.js'),t0=Date.now();
 (async()=>{const s=await srv(),url='http://localhost:'+s.address().port+'/',b=await launch(),F=new Map(),note=(w,E)=>{for(const[k,m,at]of E){const id=k+' '+m+' '+at,o=F.get(id)||{k,m,at,w:[],n:0};o.n++;if(!o.w.includes(w))o.w.push(w);F.set(id,o);}};
  const page=d=>open(b,url,d,note);
  const p0=await page('up'),L=await p0.evaluate(()=>__list()),RT=await p0.evaluate(()=>__roots());await p0.context().close();
- const jobs=[],D=(A.dir||'up,side').split(',');let B=L.boss;if(A.boss)B=B.filter(x=>A.boss.split(',').includes(x));
+ const jobs=[],D=(A.dir||'up,side,pc').split(',');let B=L.boss;if(A.boss)B=B.filter(x=>A.boss.split(',').includes(x));
  if(A.only!=='screens'){const J=D.flatMap(d=>B.map(x=>({d,boss:x,it:[]})));L.items.filter(x=>x[1]!=='flag').forEach((it,i)=>J[i%J.length].it.push(it));if(!A.boss)J.push({d:D[0],boss:'fog',it:[['ch','flag']],flag:1}); /* White Flag: bosses never reach phase 2, so it has a jar of its own */J.forEach((j,i)=>{j.i=i;j.jt=L.jars[i%L.jars.length];j.st=1+i%8;j.cur=L.cur[i%L.cur.length];j.ct=i%2?0:L.ct[(i>>1)%L.ct.length];jobs.push(j);});}
- if(A.only!=='jars')for(const d of D)for(const r of RT)jobs.push({d,scr:r});
+ if(A.only!=='jars')for(const d of D)if(d!=='pc')/* a PC has only its jar yet */for(const r of RT)jobs.push({d,scr:r});
  const N=jobs.length,ran={jars:0,lost:0,p2:0,scr:0},slow=[];
  await Promise.all(Array.from({length:+A.w||5},async(_,k)=>{let p=null,pd='',n=0;while(1){let i=jobs.findIndex(j=>j.d===pd);if(i<0)i=0;const j=jobs.splice(i,1)[0];if(!j)break;const w=j.d+' '+(j.scr?'screen '+j.scr:j.boss);if(!p||pd!==j.d||n++>11){if(p)await p.context().close();p=await page(pd=j.d);n=0;}let tm=0;const t=Date.now();
    try{let r=await Promise.race([p.evaluate(j=>j.scr?__scr(j.scr):__jar(j),j),new Promise((_,no)=>{tm=setTimeout(()=>no(Error('no answer in 90 s')),9e4);})]);if(j.scr)ran.scr+=r;else{if(r.ph<2&&!j.flag){r=await p.evaluate(j=>__jar(j),{...j,it:[],jt:'classic',st:1,i:j.i+500,ct:0});if(r.ph<2)note(w,[['phase 2','it never came, twice','']]);} /* lost early or held back by an item: once more with none */ran.jars++;if(r.end==='lost')ran.lost++;if(r.ph>1)ran.p2++;}if(A.v)console.log(w,JSON.stringify(r),((Date.now()-t)/1000).toFixed(1)+'s',j.it?j.it.map(x=>x[1]).join(' '):'');}catch(e){note(w,[['test',String(e.message).split('\n')[0].slice(0,200),(String(e.stack).match(/at .{0,80}/)||[''])[0]]]);}clearTimeout(tm);

@@ -3,7 +3,7 @@ const {chromium}=(()=>{try{return require('playwright');}catch(e){return require
 const A=Object.fromEntries(process.argv.slice(2).map(a=>{const i=a.indexOf('=');return i<0?[a,1]:[a.slice(0,i),a.slice(i+1)];})),ROOT=path.resolve(A.root||path.join(__dirname,'../..'));
 const TY={'.js':'text/javascript','.html':'text/html','.css':'text/css','.json':'application/json','.png':'image/png','.webmanifest':'application/manifest+json'};
 const srv=(ROOT0=ROOT)=>new Promise(ok=>{const s=http.createServer((q,r)=>{let f=decodeURIComponent(q.url.split('?')[0]);if(f.endsWith('/'))f+='index.html';fs.readFile(path.join(ROOT0,f),(e,d)=>{r.writeHead(e?404:200,{'Content-Type':TY[path.extname(f)]||'application/octet-stream','Cache-Control':'no-store',Connection:'close'});r.end(e?'':d);});}).listen(0,()=>ok(s));});
-const SIZE={up:{width:412,height:839},side:{width:839,height:412}};
+const SIZE={up:{width:412,height:839},side:{width:839,height:412},pc:{width:1366,height:768}} /* pc: a mouse, no touch */;
 
 /* runs in the page before the game's own files: the errors, and a clock and frame queue the test can turn by hand */
 function early(){const E=window.__E=[],nat=window.requestAnimationFrame.bind(window),nc=window.cancelAnimationFrame.bind(window),pn=performance.now.bind(performance);let H=0,CK=0,id=1e6,Q=new Map();
@@ -55,6 +55,6 @@ function kit(){for(const k of[...Object.keys(LOCK),...Object.keys(DSP)])PF.d.unl
   const L=[[]];while(L.length&&pages<140){const p=L.shift();if(!await open(p))continue;pages++;text(root+' > '+p.join(' > '));if(p.length>=(/^(lost|win|scalper|regular|swindler)/.test(root)?1:2))continue;for(const k of new Set(btn().map(key))){if(NO.has(k.split('.')[0])||seen.has(k))continue;seen.add(k);L.push([...p,k]);}}return pages;};}
 
 const launch=()=>chromium.launch({args:['--disable-frame-rate-limit','--disable-gpu-vsync']});
-async function open(b,url,d,note){const c=await b.newContext({viewport:SIZE[d],hasTouch:true,isMobile:true,serviceWorkers:'block'}),p=await c.newPage();await p.route(u=>!u.href.startsWith(url)&&!u.href.startsWith('data:')&&!u.href.startsWith('blob:'),r=>r.abort());p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(url))note('loading',[['file',r.status()+' '+r.url().slice(url.length),'']]);});await p.addInitScript(early);
+async function open(b,url,d,note){const c=await b.newContext({viewport:SIZE[d],hasTouch:d!=='pc',isMobile:d!=='pc',serviceWorkers:'block'}),p=await c.newPage();await p.route(u=>!u.href.startsWith(url)&&!u.href.startsWith('data:')&&!u.href.startsWith('blob:'),r=>r.abort());p.on('response',r=>{if(r.status()>=400&&r.url().startsWith(url))note('loading',[['file',r.status()+' '+r.url().slice(url.length),'']]);});await p.addInitScript(early);
   for(let i=0;i<4;i++)try{await p.goto(url,{waitUntil:'domcontentloaded'});break;}catch(e){}await p.waitForFunction(()=>typeof G!=='undefined'&&G.raf&&(!SPL||!SPL.on),null,{timeout:30000});await p.evaluate('('+kit+')()');return p;}
 module.exports={A,ROOT,SIZE,srv,launch,open};

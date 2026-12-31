@@ -125,7 +125,7 @@ function ann(s,o){s=s[0].toUpperCase()+s.slice(1).replace(/ x(?=\d)/,' ×');cons
 /* ANI: how much of the jar each side keeps clear of the box, set by the engine: a cursed jar has a twig in each top corner (curses.js), and the box stays between them for the whole jar */
 let ANI=0;
 /* css pixels to this canvas's own units, and the box's width and text size for the jar as it stands on the screen */
-function annZ(c,W){const m=c.getTransform(),q=Math.hypot(m.a,m.b)/((G.cssW&&!G.wd?cv.width/G.cssW:cv.width/cv.clientWidth)||1),z=1/(q||1),gap=G.wd?Math.min(G.wdG,W):W,w=gap/z,f=clampN(w*.06,14,19);return{z,bw:ANI?Math.min(Math.round(w*.9)*z,gap-2*ANI):Math.round(w*.9)*z,f:f*z*TZ,g:Math.max(10.5,f*.72)*z*TZ};}
+function annZ(c,W){const m=c.getTransform(),q=Math.hypot(m.a,m.b)/((G.cssW&&!G.wd?cv.width/G.cssW:cv.width/cv.clientWidth)||1),z=1/(q||1),gap=G.wd?Math.min(G.wdG,W):W,w=gap/z,f=G.pc?Math.max(14,8*WU):clampN(w*.06,14,19)/* PC: with its cells, or it is tiny on a monitor */;return{z,bw:ANI?Math.min(Math.round(w*.9)*z,gap-2*ANI):Math.round(w*.9)*z,f:f*z*TZ,g:Math.max(10.5,f*.72)*z*TZ};}
 function annBg(c,x,y,w,h,z,col){rr(c,x,y,w,h,8*z);c.fillStyle='#201434';c.fill();c.lineWidth=2*z;c.strokeStyle=col;c.stroke();}
 /* the Phase 2 banner in the same look; returns where it ends, so the news box goes under it */
 function banBox(c,b,W,line){const Z=annZ(c,W),z=Z.z,y=line+9*z,p=clampN(b.t*3,0,1),sh=b.s&&G.wd,ls=(sh?[b.s+(WDE.wdR.hidden?' Tap the boss\'s picture for the rule.':'')]:b.b.replace(/([.!?]) +(?=[A-Z0-9])/g,'$1\n').split('\n')).flatMap(t=>wrapL(c,t,Z.g/FS,Z.bw-20*z)), /* 28 Dec: one line a sentence. Sideways the rule stands beside the jar (wdBoss) and ran off the glass here, so only its short line */
