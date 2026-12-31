@@ -14,6 +14,7 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away, as the next plain number where it belongs. **Plain numbers only, never letters, and call a task by its name to the user** (28 Dec: they could not follow 0o and 0k). A ticked line loses its number.
 
+- **v1.300.3 (31 Dec), on `claude/sleepy-galileo-kagizb`, waits for the user's go to merge: Cool Cumber is Chilly Dilly** (`dill`)
 - **v1.300.2 (31 Dec), on main: the user's new names for eleven Fellas** (`DESIGN.md` "Fellas")
 - **v1.300.1 (31 Dec), on main: a variant made by Chimera, Odd Couple or Monster Mash slid through the pile** (its `gs` stayed 0; the bot's older numbers for these three were measured with the bug)
 - **v1.300 (31 Dec), on main: twelve more Fellas from Duet (36 in all, seven rare), 17 more key words can be tapped** (Bridge, Coiled, seed, Orchard and so on, `ARCH.md` "Key words"; the release check fails if a fruit variant has none). To judge on the phone: is the text too colourful now, the names
