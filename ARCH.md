@@ -229,6 +229,8 @@ Headless Chromium draws the canvas on the processor, so a fault of a phone's gra
 
 **A framed piece whose colour changes (v1.255, `glue.js` `syncDr`).** A pixel frame keeps the colours it was first drawn in (`e._pf`). After a colour change set `e._pf=e._pk=0` and call `pxFrOne(e)`, once per change and never every frame. The drops bar did not, so it stayed teal.
 
+**Pictures kept at the canvas's scale, while the zoom moves (v1.292, `draw.js` `ZT`).** The view eases to a new size as a jar starts (a little for each rim piece, far for a boss). `jaCache` (the jars' art) was painted again at every step of .05 in the scale, about 8 times in half a second on a boss jar, and `fxDCv` (strips and dithers of the charm scenes) on every frame. Now both are made at the scale the zoom is heading for (`zSc`), the jar's old picture is stretched meanwhile and redrawn after, one at a time, and only if it is too small or over 8% too large. `jaWarm` (`rogue-ui.js`) paints the art while the map is up (`G.g.warm`). Any new cache with the scale in its key goes through `zSc`. Tool Kit, upright, the CPU slowed 4 times: the first frame 276 to 171 ms, and the second freeze (165 ms, when the zoom crossed a step) gone.
+
 ## The release check (v1.255, `tools/check`)
 
 - `node tools/check/run.js` before every release and before the merge: about 4 minutes, a line per part, exit code 1 on a fault. Run it in the background. Each part also runs alone, and its header lists its options (`boss=`, `dir=`, `v=1`, `root=DIR` for another copy of the game).

@@ -205,6 +205,7 @@ function chain(m,nums){const ch=m.querySelector('#chain'),dpr=Math.min(2,window.
  const gap=w/11;for(let l=0;l<11;l++){drawFruit(c,gap*(l+.5),22,Math.min(gap*.48,7+l*1.4),l);if(nums)T(c,String(l+1),gap*(l+.5),51,12,'#c9b8dc');}}
 /* What's new: newest first. v = version shown, d = date, t = title, i = lines. Add an entry with every change players will notice. The menu marks it New until opened (store key seenLog = newest v) */
 const LOG=[
+ {v:'1.292',d:'31 Dec 2026',t:'Smoother starts',i:['A jar stutters less as it starts: its art was painted again and again while the view moved, most of all on mini boss and boss jars. It looks the same.']},
  {v:'1.291',d:'31 Dec 2026',t:'Sound on the way in',i:['The loading screen has sound: the letters, the fruit, the Watermelon and Cocky. In a browser it starts at your first tap, as browsers allow no sound before it.']},
  {v:'1.290',d:'31 Dec 2026',t:'Room to breathe',i:['On a PC, UI size has Small, Normal and Large. Normal is smaller than before, and everyone starts on it.','Aiming with the keys is smooth now, and the fruit moves the moment you press.','On a PC, each charm shows what it does under its name. With a very big build, point at a charm to read it.']},
  {v:'1.289',d:'31 Dec 2026',t:'Boss voices',i:['Every boss has its own sounds: how it arrives, each of its moves, its second phase and its defeat.','They play only when the boss does something, so you can hear what is coming.','Spawn has a voice.']},
