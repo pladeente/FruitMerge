@@ -1,0 +1,110 @@
+from kit import *
+P=dict(a='#a4541a',b='#e2981c',c='#ffc93c',d='#ffec94',e='#1d6440',f='#46a63e',g='#a8e060',h='#fff3d6',i='#eccf9c',r='#c8323c')
+CX,GY=13.5,24;NAME='popper';SIZE=(28,26);HOLD=[(0,8),(1,1),(0,5),(2,8),(0,4),(3,5),(4,10),(0,1)]
+LH=['g.......','fg......','ffg.....','effg....','.effg...','.eeffg..','..eeffg.','...eefff','....eeff']
+RH=['.......f','......fe','.....gfe','....gffe','...gffe.','..gffee.','.gffee..','fffee...','ffee....']
+def frames():
+    Z=lambda:F(*SIZE,P);o=[]
+    def husk(f,l=0,r=0,L=LH,R=RH): f.st(4+l,15,L,1);f.st(16+r,15,R,1);f.st(9,23,['ff'],1);f.st(17,23,['fe'],1)
+    f=Z().st(8,7,[
+    '...dcdcdc...',
+    '..dccbcbcb..',
+    '.dcdcdcdccb.',
+    '.cbcbcbcbba.',
+    'dcccccccccbb',
+    'ccWKccccWKba',
+    'dcWKccccWKbb',
+    'ccWKccccWKba',
+    'dcccccccccbb',
+    'cccKccccKcba',
+    'dcccKKKKccbb',
+    'cbcccccccbba',
+    'dcdcdcdcdccb',
+    'cbcbcbcbcbba',
+    'dcdcdcdcdccb',
+    '.bcbcbcbcba.'],n=12);husk(f);o.append(f.line())
+    f=Z().st(8,7,[
+    '...dcdcdc...',
+    '..dccbcbcb..',
+    '.dcdcdcdccb.',
+    '.cbcbcbcbba.',
+    'dcccccccccbb',
+    'ccccccccccba',
+    'dcKKccccKKbb',
+    'ccccccccccba',
+    'dcccccccccbb',
+    'cccKccccKcba',
+    'dcccKKKKccbb',
+    'cbcccccccbba',
+    'dcdcdcdcdccb',
+    'cbcbcbcbcbba',
+    'dcdcdcdcdccb',
+    '.bcbcbcbcba.'],n=12);husk(f);o.append(f.line())
+    # 3 leans left, a leaf on his hip
+    f=Z().st(7,7,[
+    '..dcdcdc......',
+    '.dccbcbcb.....',
+    'dcdcdcdccb....',
+    'cbcbcbcbcba...',
+    'dccccccccbb...',
+    'cKWccccKWcba..',
+    'dKWccccKWcbb..',
+    'cKWccccKWcba..',
+    'dcccccccccbb..',
+    '.ccccccccccba.',
+    '.dcKKKccccbbb.',
+    '.cbcccccccbba.',
+    '.dcdcdcdcdccb.',
+    '.cbcbcbcbcbba.',
+    '.dcdcdcdcdccb.',
+    '..bcbcbcbcba..'],n=14);husk(f,R=['........','.....gf.','....gffe','...gffee','..gffee.','..gffe..','.gffee..','fffee...','ffee....']);o.append(f.line())
+    # 4 ready: one kernel at the top swells and glows, he looks up at it
+    f=Z().st(8,8,[
+    '..dcdcdcdc..',
+    '.dccbcbcbcb.',
+    'dccKKccKKccb',
+    'cbKccccccKba',
+    'dcccccccccbb',
+    'ccKWccccKWba',
+    'dcWWccccWWbb',
+    'ccccccccccba',
+    'dccccKKcccbb',
+    'ccccKrrKccba',
+    'dcccKrrKccbb',
+    'cbcccKKccbba',
+    'dcdcdcdcdccb',
+    'cbcbcbcbcbba',
+    '.bcbcbcbcba.'],n=12)
+    f.m.pop((0,0),None)
+    f.st(11,2,['..dd..','.dddc.','ddhdcc','ddddcb','cdccbb','.ccbb.'],1)
+    f.st(8,3,['d'],0);f.st(18,2,['d'],0);husk(f,-1,1);o.append(f.line())
+    # 5 the trick: it has popped and sits on his head like a big white hat
+    f=Z().st(8,9,[
+    '.dcdcdcdccb.',
+    '.cbcbcbcbba.',
+    'dcccccccccbb',
+    'cccKccccKcba',
+    'dcKcKccKcKbb',
+    'cccccccccccb',
+    'dcKKKKKKKKbb',
+    'ccKhhhhhhKba',
+    'dccKrrrrKcbb',
+    'cbccKKKKcbba',
+    'dcdcdcdcdccb',
+    'cbcbcbcbcbba',
+    'dcdcdcdcdccb',
+    '.bcbcbcbcba.'],n=12)
+    f.st(5,0,[
+    '.......hhhh.......',
+    '...hh.hhhhhi......',
+    '..hhhhhhhhhi.hhh..',
+    '.hhhhhihhhiihhhhi.',
+    '.hhhhhhiiiihhhhhi.',
+    '..hhhiihhhhhhhhii.',
+    '.iiiihhhhcchihiii.',
+    'hhhhhihhccbhhihhh.',
+    'hhhhhhihhbhiihhhhi',
+    '.hhhhiiiiiii.hhii.',
+    '..iii........ii...'],1,n=18)
+    husk(f,-1,1,['g........'[:8],'gg......','fgg.....','.fgg....','.effg...','.eeffg..','..eeffg.','...eefff','....eeff'],['.......g','......gf','.....gfe','....gfe.','...gffe.','..gffee.','.gffee..','fffee...','ffee....'])
+    o.append(f.line());return fit(o,CX,GY)

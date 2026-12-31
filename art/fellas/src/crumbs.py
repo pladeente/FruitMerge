@@ -1,0 +1,105 @@
+from kit import *
+P=dict(a='#7c3a2a',b='#b46a2e',c='#dea24e',d='#f8d084',e='#fff0c0',p='#4c2030',q='#7a4038',r='#e8705c')
+CX,GY=15.5,21;NAME='crumbs';SIZE=(32,22);HOLD=[(0,8),(1,1),(0,5),(2,8),(0,4),(3,5),(4,10),(0,1)]
+def frames():
+    Z=lambda:F(*SIZE,P);o=[]
+    arms=lambda f:(f.st(5,13,['.c','cb','b.'],1),f.st(25,13,['b.','ba','.a'],1))
+    # 1 standing: one bite is gone already, he smiles about it
+    f=Z().st(7,4,[
+    '......dddc........',
+    '....ddcccce.......',
+    '...dccqpccce......',
+    '..dcccppcccce.....',
+    '.dccccccccccee.e..',
+    '.dccccccccccccecb.',
+    'dccccWKccccWKccbba',
+    'dcqpcWKccccWKccbba',
+    'dcppcWKccccWKccbba',
+    'dccccccccccccqpbba',
+    'dccrccKccccKrppbba',
+    '.ccccccKKKKcccbba.',
+    '.bccqpcccccccbbba.',
+    '..bcppccccqpcbba..',
+    '...bbcccccppbba...',
+    '.....bbbbbbaa.....',
+    '.....bb....ba.....'],n=18);arms(f);o.append(f.line())
+    # 2 blink
+    f=Z().st(7,4,[
+    '......dddc........',
+    '....ddcccce.......',
+    '...dccqpccce......',
+    '..dcccppcccce.....',
+    '.dccccccccccee.e..',
+    '.dccccccccccccecb.',
+    'dcccccccccccccbbba',
+    'dcqpcccccccccccbba',
+    'dcppcKKccccKKccbba',
+    'dccccccccccccqpbba',
+    'dccrccKccccKrppbba',
+    '.ccccccKKKKcccbba.',
+    '.bccqpcccccccbbba.',
+    '..bcppccccqpcbba..',
+    '...bbcccccppbba...',
+    '.....bbbbbbaa.....',
+    '.....bb....ba.....'],n=18);arms(f);o.append(f.line())
+    # 3 eyes the bite up on his left
+    f=Z().st(7,4,[
+    '.....dddc.........',
+    '...ddcccce........',
+    '..dccqpccce.......',
+    '.dcccppcccce......',
+    '.dcccccccccccee...',
+    'dccccKKccccKKcceb.',
+    'dcccccWKccccWKcbb.',
+    'dcccccWKccccWKcbba',
+    'dqpcccWWccccWWcbba',
+    'dppccccccccccqpbba',
+    'dcccrccccccccrpbba',
+    '.ccccccccKKKccbba.',
+    '.bccqpcccccccbbba.',
+    '..bcppccccqpcbba..',
+    '...bbcccccppbba...',
+    '.....bbbbbbaa.....',
+    '.....bb....ba.....'],n=18);f.st(5,14,['cb','b.'],1);f.st(25,8,['.b','.b','ba','a.'],1);o.append(f.line())
+    # 4 ready: has broken off a piece of his own side, mouth wide open
+    f=Z().st(6,4,[
+    '......dddc........',
+    '....ddcccce.......',
+    '...dccqpccce......',
+    '..dcccppcccce.....',
+    '.dccccccccccee.e..',
+    '.dcccWWccccWWcecb.',
+    'dccccWKccccWKccbb.',
+    'dcqpcWKccccWKccbe.',
+    'dcppccccccccccce..',
+    'dcccccKKKKKKcce...',
+    'dcccrKppppppKce...',
+    '.cccrKppppppKcce..',
+    '.bcccKprrrrpKccbee',
+    '..bcqpKrrrrKccbba.',
+    '...bppcKKKKccbba..',
+    '.....bbbbbbbaa....',
+    '.....bb....ba.....'],n=18);f.st(4,13,['.c','cb','b.'],1)
+    f.st(22,9,['.edc.','edccb','dcqpb','ccppa','.bba.'],1);f.st(25,13,['.bb','bba','ba.'],1);o.append(f.line())
+    # 5 the trick: cheeks full, crumbs everywhere, looks away as if it wasn't him
+    f=Z().st(6,4,[
+    '......dddc........',
+    '....ddcccce.......',
+    '...dccqpccce......',
+    '..dcccppcccce.....',
+    '.dcccKcccccKeee...',
+    '.dcKKcccccccKKeb..',
+    'dcccccccccccccce..',
+    'dccKWWcccKWWcce...',
+    'dccKWWcccKWWce....',
+    'dcccccccccccce....',
+    'dddddcKKKKddddc...',
+    'ddrrddcccKddrrdce.',
+    'cddddcccccddddccee',
+    '.bccqpcccccccbbba.',
+    '..bcppccccqpcbba..',
+    '.....bbbbbbaa.....',
+    '.....bb....ba.....'],n=18)
+    f.st(4,16,['cb','.b'],1)
+    f.st(24,9,['d'],0);f.st(26,12,['ce'],0);f.st(24,14,['.'],0);f.st(27,17,['dc','.b'],0);f.st(2,12,['ce'],0);f.st(1,18,['cd','b.'],0);f.st(28,8,['c'],0)
+    o.append(f.line());return fit(o,CX,GY)

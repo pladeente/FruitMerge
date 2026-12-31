@@ -38,3 +38,15 @@ class F:
         N=((1,0),(-1,0),(0,1),(0,-1),(1,1),(1,-1),(-1,1),(-1,-1))
         for q in [q for q,c in s.m.items() if c==K and not any(s.m.get((q[0]+a,q[1]+b),K)!=K for a,b in N) and any((q[0]+a,q[1]+b) not in s.m for a,b in N)]: del s.m[q]
         return s
+def fit(fs,cx,floor):
+    """one frame size for all: the smallest that holds every pose with the body's middle (cx, like 14.5) in the middle, the line under the feet (row floor) at the bottom"""
+    if floor is None: floor=max(y for _,y in fs[0].m)
+    xs=[x for f in fs for x,_ in f.m];ys=[y for f in fs for _,y in f.m]
+    assert max(ys)<=floor,('below the floor',max(ys),floor,[max(y for _,y in f.m) for f in fs])
+    h=int(max(cx-min(xs),max(xs)-cx)+.5);w=2*h;dx=h-.5-cx;dy=-min(ys)
+    assert dx==int(dx),cx
+    for f in fs: f.m={(x+int(dx),y+dy):c for (x,y),c in f.m.items()};f.w,f.h=w,floor+dy+1
+    return fs
+def ground(f,y):
+    """nothing goes into the floor: y is the last row of feet, the dark line comes under it"""
+    f.m={q:c for q,c in f.m.items() if q[1]<=y};return f

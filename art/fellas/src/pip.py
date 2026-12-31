@@ -1,0 +1,106 @@
+from kit import *
+P=dict(a='#1a3c34',b='#2c6e38',c='#5aa43c',f='#f2f0a0',g='#c6dc64',h='#8fb644',p='#4c1e28',q='#8a4428',r='#bc6e38',s='#f0b474')
+CX,GY=14.5,23;NAME='pip';SIZE=(30,24);HOLD=[(0,8),(1,1),(0,5),(2,8),(0,4),(3,4),(4,10),(3,1)]
+def frames():
+    Z=lambda:F(*SIZE,P);o=[]
+    STAND=lambda f:(f.st(5,14,['.cb','cb.','.b.'],1),f.st(22,14,['ba.','.ba','.a.'],1))
+    # 1 standing: pleased with himself, the stone sits in his belly
+    f=Z().st(7,5,[
+    '......cccb......',
+    '.....cfffgb.....',
+    '....cfffffgb....',
+    '....cfffffgb....',
+    '...cffffffggb...',
+    '...cfWKffWKgb...',
+    '...cfWKffWKgb...',
+    '..cfffffffffgb..',
+    '..cffKffffKfgb..',
+    '.cffffKKKKffggb.',
+    '.cfffffffffgggb.',
+    '.cfffKKKKKKfggb.',
+    '.cffKrrrqqpKggb.',
+    '.cffKrsrqqpKghb.',
+    '.cgfKrrqqqpKghb.',
+    '..bggKqqqpKghb..',
+    '...bbgKKKKhbb...',
+    '....cb....ba....'],n=16);STAND(f);o.append(f.line())
+    # 2 blink
+    f=Z().st(7,5,[
+    '......cccb......',
+    '.....cfffgb.....',
+    '....cfffffgb....',
+    '....cfffffgb....',
+    '...cffffffggb...',
+    '...cffffffggb...',
+    '...cfKKffKKgb...',
+    '..cfffffffffgb..',
+    '..cffKffffKfgb..',
+    '.cffffKKKKffggb.',
+    '.cfffffffffgggb.',
+    '.cfffKKKKKKfggb.',
+    '.cffKrrrqqpKggb.',
+    '.cffKrsrqqpKghb.',
+    '.cgfKrrqqqpKghb.',
+    '..bggKqqqpKghb..',
+    '...bbgKKKKhbb...',
+    '....cb....ba....'],n=16);STAND(f);o.append(f.line())
+    # 3 leans to the left and looks there
+    f=Z().st(7,5,[
+    '....cccb........',
+    '...cfffgb.......',
+    '..cfffffgb......',
+    '..cfffffggb.....',
+    '..cfffffffgb....',
+    '..cfKWffKWfgb...',
+    '..cfKWffKWfgb...',
+    '..cfffffffffgb..',
+    '..cffKKKffffggb.',
+    '.cffffffffffggb.',
+    '.cfffffffffgggb.',
+    '.cfffKKKKKKfggb.',
+    '.cffKrrrqqpKggb.',
+    '.cffKrsrqqpKghb.',
+    '.cgfKrrqqqpKghb.',
+    '..bggKqqqpKghb..',
+    '...bbgKKKKhbb...',
+    '....cb....ba....'],n=16);f.st(5,15,['.cb','cb.'],1);f.st(22,12,['.a','ba','b.'],1);o.append(f.line())
+    # 4 ready: squats, holds his breath, the stone starts to come out
+    f=Z().st(6,7,[
+    '.......cccb.......',
+    '.....ccfffggb.....',
+    '....cfffffffgb....',
+    '...cffKffffKfgb...',
+    '...cfffKffKffgb...',
+    '..cffKKffffKKfgb..',
+    '..cffffffffffggb..',
+    '.cffffffKKffffggb.',
+    '.cfffKKKKKKKKfggb.',
+    'cfffKrrrrrqqqKfggb',
+    'cffKrrsssrqqqpKggb',
+    'cffKrrssrrqqqpKghb',
+    'cgfKrrrrrqqqqpKghb',
+    '.bgfKrrqqqqqpKghb.',
+    '..bbgKKqqqpKKhbb..',
+    '....cb.KKK..ba....'],n=18);f.st(4,14,['cb.','.cb','..b'],1);f.st(23,14,['.ba','ba.','a..'],1);o.append(f.line())
+    # 5 the trick: the stone is in the air over his open hands, the hollow is empty
+    f=Z().st(7,6,[
+    '......cccb......',
+    '....ccfffggb....',
+    '...cfffffffgb...',
+    '...cWKffffWKb...',
+    '...cWKffffWKb...',
+    '..cfWWffffWWgb..',
+    '..cffffKKffffb..',
+    '.cffffKppKffggb.',
+    '.cffffKppKffggb.',
+    '.cfffffKKffgggb.',
+    '.cffKKKKKKKKggb.',
+    'cffKhhhhhhhhKggb',
+    'cffKhhhhhggggKgb'[:16],
+    'cgfKhhhhgggggKhb'[:16],
+    '.bggKhhggggKghb.',
+    '..bbgKKKKKKhbb..',
+    '...cb......ba...'],n=16)
+    f.st(11,-3,['..rrrq..','.rrsrrq.','rrssrrqq','rrsrrqqp','rrrrrqqp','.rrqqqp.','..qqpp..'],1)
+    f.st(3,4,['c..','bc.','.cb','.cb','..cb','...b'],1);f.st(23,4,['...b','..ba','.ba.','.ba.','ba..','a...'],1)
+    o.append(f.line());return fit(o,CX,GY)
