@@ -1606,11 +1606,14 @@ Looks only, no power. A Fella is a small animated creature (the class of the min
 - **The scratch card:** every finished daily run gives one card, however deep you got. Nine boxes to scratch, three of the same Fella wins it. The result is decided and saved when the run ends, so closing the game never rolls it again.
 - **Is it a Fella:** 1 in 20 at depth 1, rising with depth to 1 in 4 for a win.
 - **Which colour, of the Fellas won:** 1 in 10 gold or cursed, 1 in 20 Fusion, 1 in 40 Fusion II, the rest normal. (The user's first odds were flat: 1 in 20, 200, 400, 800 a card. One card a day made the rarest over 2 years.)
-- **A losing card** pays a few Buds (amount not set).
+- **A losing card** pays a few Buds (proposed 31 Dec: 5).
 - **A duplicate** (same Fella, same colour) is kept or cashed in, the player chooses: 50 Buds normal, 300 gold or cursed, 600 Fusion, 1,200 Fusion II.
 - **5 normal copies of one Fella merge into its gold one.** Cursed, Fusion and Fusion II are drop only.
 - No trading or gifts for now.
 - **Before building:** pick about 10 from the curse minions (`curses.js`, `curses2.js`) and check how they look at profile size; colours are palette changes, each checked by eye; the odds at each depth between 1 and a win; how a card and the copies are kept in the profile so two devices never double them (as Buds do, `daily.js`); whether friends seeing it needs new database rules (applied by hand). List and mock-ups to the user first.
+- **List and mock-ups, 31 Dec (waiting on the user's go, nothing in the game yet).** First ten, with draft names: Slush (Frost), Half Pint (Blight), Stumpy (Uproot), Fluff (Mealybugs), Dawdle (Slugs and Snails), Croak (Waterlogged), Dribble (Overwatered), Your Majesty (Crown Rot), Dizzy Daisy (Cross-Pollination), Snips (Pruning Goblin). Kept for later: Wriggles (Worms), Mitey (Spider Mites), Bludger (Cuckoo), Squatter (Hermit Crab), Parched (Underwatered). Ten and not fifteen, because five copies of one make its gold. All five colours of all ten read well at 3 to 6 pixels a cell. Pictures and the recolour code: `docs/fellas`.
+- **Proposed odds of a Fella:** depth 1 to 8: 1 in 20, 16, 12, 10, 8, 6, 5, 5, a win 1 in 4.
+- **No new database rules needed:** `pub/<uid>/v` takes any number under a key of 8 letters or fewer, so the Fella shown can go there as one number (`v.fella`).
 
 ## The first four variant charms (v1.270, 29 Dec, built)
 

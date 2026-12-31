@@ -1474,3 +1474,37 @@ On tall piles (`KITS=high,over`, 10 seeds): Balloon Festival ×1.39 under the li
 - **Full Punnet is strong for an Uncommon**, and 1 in 4 is the user's own number, so it stays. Watch it with Bite Size and Horseshoe.
 - Helium's points are flat: big at Mult ×1, less later.
 - Not measurable with this bot: Trigger Finger (it does not hurry) and Day Off (it does not skip). Prickly Pear gives 1.4 pops a jar and its fruit back, worth more with Cactus Garden, Bonfire or Ashes.
+
+## Daily missions (31 Dec, v1.294)
+
+How often one whole run gets it done, on Ripeness 1 with the Classic Jar: 45 runs of the average bot, 45 of the great bot, 30 of the simple bot (it uses no tools and buys no seeds or upgrades, so those read 0 for it). No bot goes looking for a mission, and a mission's count carries over from run to run in a day, so a player does better than this.
+
+| Tier | Mission, measured as | Simple | Average | Great |
+|---|---|---|---|---|
+| Easy | 15 merges that touched nothing first | 100% | 100% | 100% |
+| Easy | Combo of 5 | 97% | 98% | 87% |
+| Easy | 20 Oranges | 63% | 89% | 93% |
+| Easy | 2 crates | 87% | 98% | 96% |
+| Easy | 2 bosses | 87% | 98% | 96% |
+| Easy | 6 jars | 87% | 98% | 96% |
+| Easy | 10 drops left | 100% | 100% | 100% |
+| Easy | 5 fruit or fewer left | 67% | 100% | 100% |
+| Easy | ×10 Mult | 17% | 96% | 100% |
+| Medium | Combo of 8 | 67% | 80% | 33% |
+| Medium | Boss without a tool | 100% | 40% | 44% |
+| Medium | 20 pet moves | 17% | 47% | 80% |
+| Medium | 5,000 points in one merge | 0% | 31% | 64% |
+| Medium | A fusion | 10% | 29% | 38% |
+| Medium | 3 Pineapples | 10% | 24% | 44% |
+| Medium | 15 merges in the top half | 17% | 36% | 7% |
+| Medium | 3 kinds of variant | 7% | 24% | 22% |
+| Medium | 3 gold fruit | 17% | 18% | 16% |
+| Hard | A win (any jar, Ripeness 1) | 0% | 29% | 51% |
+| Hard | Combo of 12 | 10% | 27% | 4% |
+| Hard | A Watermelon | 0% | 4% | 16% |
+| Hard | A double variant | 3% | 9% | 9% |
+| Hard | Two gold together | 3% | 7% | 4% |
+| Hard | A Coiled fruit in the air | 0% | 7% | 7% |
+| Hard | A gold Apple | 0% | 7% | 4% |
+
+The user's two examples, the Coiled fruit in the air and the gold Apple, are among the hardest there are, so both pay 20.
