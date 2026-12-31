@@ -124,7 +124,7 @@ Foundations (rules in `rogue.js`, profile, `rgEv`, dev panel), Tools, Upgrades a
 
 ## The Scalper (v1.223, the user's design)
 
-- A fox who stands on the map near the next stop, (`RG.scRoll`). How often: "Spanna and Dodgy" below, one roll for all three. Never in the tutorial, and not when he has nothing to sell. The dev panel's Scalper button calls him.
+- A fox who stands on the map near the next stop, (`RG.scRoll`). How often: "Spanna and Dodgy" below, one roll for all four. Never in the tutorial, and not when he has nothing to sell. The dev panel's Scalper button calls him.
 - **What he has (`RG.scGoods`):** up to 4 things you sold this run, the rarest first, with their edition and level. Empty places are filled with the rarest things you were shown and did not take (charms, tools, Orchard, upgrades, bag items). With nothing of yours he shows 4 and sells 3 at most. Never: fusions or counters you only saw, instant upgrades, voided items, anything you have or can not use.
 - **Prices (`RG.scPr`), fixed when he turns up:** the shop's price, plus 1 to 5 by rarity (Common 1, Uncommon and tools 2, Rare 3), plus 1 for every 15 coins you hold (3 at most), plus 1 if the last boss was beaten with 8 or more drops left. Never more than double.
 - A full row offers a swap: sell one of yours, its coins go towards his. Done ends the visit for good.
@@ -133,7 +133,7 @@ Foundations (rules in `rogue.js`, profile, `rgEv`, dev panel), Tools, Upgrades a
 ## Spanna and Dodgy (v1.263, the user's design)
 
 - Two more who stand on the map near the next stop (`RG.npRoll`).
-- **How often (v1.263.3, the user: 1 stop in 12 each lost its magic):** one roll a depth for the three characters together, 1 depth in 12 (`WHOD`, `RG.whoAt`, seeded), then which of its stops and who, all as likely. About 0.66 meetings in a full run of 8 depths, half of full runs meet nobody, and each character comes about once in 4 to 5 full runs. One who can not come (nothing to sell, no charm to take) gives his place to another. A new character joins this roll, he never gets one of his own. Never in the tutorial, never at a run's first stop, never two in one depth.
+- **How often (v1.263.3, the user: 1 stop in 12 each lost its magic):** one roll a depth for the four characters together (Tygar since v1.301), 1 depth in 12 (`WHOD`, `RG.whoAt`, seeded), then which of its stops and who, all as likely. About 0.66 meetings in a full run of 8 depths, half of full runs meet nobody, and each character comes about once in 6 full runs. One who can not come (nothing to sell, no charm to take) gives his place to another. A new character joins this roll, he never gets one of his own. Never in the tutorial, never at a run's first stop, never two in one depth.
 - Kept as `R.npc` `{k, v, m}`: the stop rolled for, the visit, how often each was met this run. The dev panel has a button for each.
 - **Spanna**, a koala on gum leaves (never drinking: PG). He thinks you are his mate Davo and opens his esky: 2 real things of different kinds out of a shop stocked for this run (`RG.regIn`, a copy, the real shop is left alone) and 1 piece of junk. Take one, free (`RG.regTake`), or leave. He sees double: names are muddled (`regNm`) and what he says they do is nearly right (`regDs`), the picture and rarity are true. Once taken, the card says what it was. A full row offers the Scalper's swap.
   - Gum Tree in the Orchard, or a fusion that holds it (Bush Garden, Sanctuary): one of the two real things is a Rare.
@@ -144,6 +144,16 @@ Foundations (rules in `rogue.js`, profile, `rgEv`, dev panel), Tools, Upgrades a
   - The swaps and the replacement are set when Start is pressed and saved, the charm stays in its row until a cup is picked: closing the game in the middle picks up at the cups.
   - Never coins on the cups and nothing that looks like a casino (R 18+ rules, `docs/characters-plan.md`).
   - Each meeting ever (`npm.swin`) brings one more baby rabbit, up to 5: under the wrong cups first, then on the table.
+
+## Tygar the loan shark (v1.301, the user's design)
+
+- A tiger shark under a street lamp. He joins the one roll above. One deal a visit (`RG.tyIn`, `npc.v`): **a loan of any size**, 1 to 999 (`TYL`), or **one of 5 items**: Rare or Legendary charms and Orchard items, each Candied (50%), Juiced (35%) or Ambrosia (15%). One is a Legendary for sure, the others 1 in 4. No fusions, stackable charms, or anything held or voided.
+- **Price:** the shop price with its edition, ×1.5 rounded up (`TYX`). Enough coins: paid, nothing owed. Short: he takes what you hold and you owe the rest. A full row offers the usual swap.
+- **What is owed (`R.ty`)** grows by 20%, rounded up (`TYI`), at every shop after one that was left unpaid, so the first shop costs nothing extra. "Pay back Tygar?" stands at the top of every shop while you owe him: all or a part, and it does not count as spending. One debt at a time.
+- **The deadline is the boss of the next depth.** Beaten with something still owed, he is at the shop that follows (`RG.tyTake`, the visit `tygc`): he takes what is owed, below 0 if you are short, and the item back. An item you no longer have (sold, fused, swapped) costs its shop price as well. A plain loan costs what is owed only. Below 0 you buy nothing until what you earn has paid it off (the game's debt rule).
+- He does not come at the last two depths before the run is won: there would be no shop left to collect at, so the coins would be free.
+- Nest Egg, Retail Therapy, Big Night Out and the most coins held count without what you owe him (`RG.tyNet`).
+- A loan with interest is not gambling (`docs/characters-plan.md`): the coin he flips decides nothing.
 
 ## Pet review: top skills that bend, and pet item gating (v1.177, 16 Dec, the user approved all)
 

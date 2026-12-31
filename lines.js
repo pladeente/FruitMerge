@@ -136,4 +136,58 @@ nothing:[
 bye:[
 ["Count your charms. Go on. All there? Shame."],
 ["Lovely doing tricks. I mean business."],
-["Tell your friends. Bring their charms."]]}};
+["Tell your friends. Bring their charms."]]},
+tyg:{
+hello:[
+["Ey lad.", "Short on coin, are we? I can *help* with that."],
+["Ey lad. Come under the lamp where I can see your pockets."],
+["You look like someone with big plans and small change."]],
+again:[
+["Ey lad. Back again?"],
+["I never forget a face. Or a number."]],
+case:[
+["Go on, have a look. No touching till we've shook on it."],
+["Every coin's clean. I washed them myself."]],
+loan:[
+["Pleasure, lad. I'll be seeing you.", "Hahaha..."],
+["Spend it quick. It's already costing you."]],
+item:[
+["Look after it. It's still half mine.", "Hahaha..."],
+["Pay me when you can. And by that, I mean *soon*."]],
+paid:[
+["All of it? Up front? You're no fun."],
+["Paid in full. I'm nearly disappointed."]],
+nothing:[
+["Suit yourself. I'm always under a lamp somewhere."],
+["No debts? What a sad way to live."]],
+gull:[
+["Don't feed him. He'll only want more."],
+["He does the collecting. I do the talking."],
+["He's not for sale. He found *me*."]],
+bye:[
+["Mind how you go. No, really. Mind it."]],
+owe:[
+["You and me have business, lad. *Next boss.*"],
+["Tick tock, lad. The number only goes one way."]],
+back:[
+["Square. Come see me any time you're desperate."],
+["Every last coin. I'm nearly disappointed."]]},
+tygc:{
+hello:[
+["Ey lad.", "The boss has been and gone. And no money.", "I'm not angry. I'm just disappointed.", "No. Wait. *I'M ANGRY!*"]],
+take:[
+["Empty your pockets. What's mine is mine."]],
+below:[
+["That's not enough. *Keep going.*"]],
+item:[
+["And I'll have *this* back."]],
+sold:[
+["You got rid of it? Then you pay for *that* as well."]],
+gull:[
+["He's counting. Don't interrupt him."],
+["He bites. I taught him that."]],
+end:[
+["Now we're square. You don't look happy about it."],
+["Same time next time, lad?"]],
+bye:[
+["Pay your debts, lad."]]}};

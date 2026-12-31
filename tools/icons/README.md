@@ -1,6 +1,6 @@
 # The icon workshop
 
-Open it with **`/iconeditor`**. The page is "Overripe icon audit" (https://claude.ai/artifact/Rf6iror3dx7u5X7m7H3hLF, private to the user): all the icons (583) with name and text, Good and Fault buttons, notes, and a full pixel editor made for the user's Samsung Tab S6 Lite and pen. The same page also runs from this folder on its own (any static server, or GitHub Pages at `tools/icons/page/` once on main): then it saves on that device only, and More, Copy a backup gives the work as text. **What the user draws there wins over ours.** Rules for drawing: `docs/icon-style.md`. The list: `docs/icon-list.md`.
+Open it with **`/editor`**. The page is "Overripe icon audit" (https://claude.ai/artifact/Rf6iror3dx7u5X7m7H3hLF, private to the user): all the icons (583) with name and text, Good and Fault buttons, notes, and a full pixel editor made for the user's Samsung Tab S6 Lite and pen. The same page also runs from this folder on its own (any static server, or GitHub Pages at `tools/icons/page/` once on main): then it saves on that device only, and More, Copy a backup gives the work as text. **What the user draws there wins over ours.** Rules for drawing: `docs/icon-style.md`. The list: `docs/icon-list.md`.
 
 | Here | What it is |
 |---|---|
@@ -77,4 +77,4 @@ A change to the page: edit the files in `page/`, run `test.js`, look at its pict
 
 ## If the page is lost
 
-Publish every file in `page/` as a new artifact (icon `Checklist`), with the page's database as `describe_capabilities` says (collections `edits`, `marks`, `vers`, `meta`, `talk`, `fuse` and `ideas`, the owner writes). Then write each entry of `saved/edits.json`, `saved/marks.json` `saved/fusions.json` (collection `fuse`) and `saved/ideas.json` (collection `ideas`) back as a document with the same id. Change the link here, in `.claude/commands/iconeditor.md` and in `CLAUDE.md`.
+Publish every file in `page/` as a new artifact (icon `Checklist`), with the page's database as `describe_capabilities` says (collections `edits`, `marks`, `vers`, `meta`, `talk`, `fuse` and `ideas`, the owner writes). Then write each entry of `saved/edits.json`, `saved/marks.json` `saved/fusions.json` (collection `fuse`) and `saved/ideas.json` (collection `ideas`) back as a document with the same id. Change the link here, in `.claude/commands/editor.md` and in `CLAUDE.md`.
