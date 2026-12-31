@@ -4,10 +4,10 @@ To add one: a line in L (the move is the end of HOLD in its drawing on the Duet 
 import sys,os
 from PIL import Image
 # id, name, file, frame width, rare, its move
-L=[('weepy','Weepy','weepy',36,0,'3,3 4,10 3,1'),('clove','Clove','clove',36,0,'3,4 4,10 0,1'),('slice','Sir Slice','sir-slice',80,1,'6,2 7,2 8,1 9,2 10,8 11,4 12,3'),
+L=[('weepy','Weepy','weepy',36,0,'3,3 4,10 3,1'),('clove','Count Clovular','clove',36,0,'3,4 4,10 0,1'),('slice','Sir Slice','sir-slice',80,1,'6,2 7,2 8,1 9,2 10,8 11,4 12,3'),
  # v1.300
  ('pip','Pip','pip',26,0,'3,4 4,10 3,1'),('crumbs','Crumbs','crumbs',32,0,'3,5 4,10 0,1'),('popper','Popper','popper',24,0,'3,5 4,10 0,1'),('toasty','Toasty','toasty',32,0,'3,5 4,10 0,1'),('steep','Steep','steep',40,0,'3,4 4,10 3,1'),('billy','Chilli Billy','chilli-billy',42,0,'3,5 4,10 0,1'),
- ('drago','Drago','drago',70,1,'6,3 7,2 8,1 9,2 10,4 9,1 10,1 11,3 12,4'),('pumpk','The Great Pumpkini','the-great-pumpkini',56,1,'6,2 7,3 8,2 9,3 10,6 9,2 10,4 11,2 12,5'),('disco','Disco Lemon','disco-lemon',60,1,'6,3 7,1 8,1 9,1 10,2 11,8 12,4'),('pina','Piña Rocks','pina-rocks',64,1,'6,3 7,2 8,1 9,2 10,2 11,7 12,4'),('genie','Juice Genie','juice-genie',74,1,'6,3 7,3 8,2 9,3 10,5 11,5 12,4'),('krak','Krakerry','cherry-kraken',64,1,'6,3 7,2 8,2 9,2 8,1 9,2 10,4 11,5 12,5')]
+ ('drago','Honahlee','drago',70,1,'6,3 7,2 8,1 9,2 10,4 9,1 10,1 11,3 12,4'),('pumpk','Pumpenn Teller','the-great-pumpkini',56,1,'6,2 7,3 8,2 9,3 10,6 9,2 10,4 11,2 12,5'),('disco','Disco Lemon','disco-lemon',60,1,'6,3 7,1 8,1 9,1 10,2 11,8 12,4'),('pina','Piña Rocks','pina-rocks',64,1,'6,3 7,2 8,1 9,2 10,2 11,7 12,4'),('genie','Habibi Juice','juice-genie',74,1,'6,3 7,3 8,2 9,3 10,5 11,5 12,4'),('krak','What Kraken','cherry-kraken',64,1,'6,3 7,2 8,2 9,2 8,1 9,2 10,4 11,5 12,5')]
 PS=['iblra','ijkmblrsacdez'] # the frames by letter
 AB='abcdefghijlmnopqrstuvwxyzABCDEFGHIJLMNOPQRSTUVXYZ'
 def one(d,f,w,rare):
