@@ -28,22 +28,25 @@ Written 27 Nov 2026 (v1.88) so that a new context window can find and adjust any
 - **A counter's scene (v1.228, `counters.js`)** plays over the stunned boss for about 2.5 s. Salt and Rust also leave a crust on him until he wakes, on every layer but the arena and `bg0`.
 - **Stunned (v1.224.1):** a counter from the bag sets `lv.B_x.stn` (engine `stL`), and `fxStD` in `fx.js` draws every layer of the scene and its arena in grey. The scene still ticks for `FXST` (1.4 s, or until water, tar and walls are gone: `bz`), then stands still as one kept picture per layer (`s.frz`). Scenes need nothing for this, but any new boss a counter works on needs his leftovers cleared in `stun()` (`engine.js`), and a look at him grey, sideways and upright.
 
-## Sounds (`boss-snd.js`, v1.199, switched off in v1.202)
+## Sounds (`boss-snd.js`, v1.199, on again and dry since v1.289)
 
-**Off since v1.202 (the user, 24 Dec): `BSOFF=1` at the top of the file.** They sounded too often. What the user wants: a sound only when the boss does a move, never at random (no `id` voice, no `am` setting). The user is making the boss sounds. While off, the game sounds as in v1.198: the engine's shared sounds and the 14 newer bosses' own action sounds, unlevelled. The rest of this section describes the set for when it is on.
+**The user's rule (31 Dec): no reverb, and a sound plays only when the boss does what you hear.** The set was off from v1.202 to v1.288 because it sounded too often. Nothing in it runs on a timer of its own now.
 
 Every boss has its own set, drawn from its character, what it does and where it lives. The comment above each `def('<flag>',{...})` says the idea. A set holds:
 
-- `in` arrival, `p2` phase 2 (replaces the shared warning and boom), `end` defeat, `id` its voice now and then (every `it` seconds), `am` its setting now and then (every `at` seconds), `rm` the room it echoes in, and its own actions.
-- `w(s,R,p,dt)` watches the scene state `s` and plays with `p('name')`. `R` remembers per jar: `e` just became true, `k` a countdown was wound up, `d` a clock restarted, `n` a value changed, `o` once a jar, `g` at most every so many seconds. `ev` ties an engine event to a sound.
+- `in` arrival, `p2` phase 2 (replaces the shared warning and boom), `end` defeat, `id` its voice, `am` its setting, and its own actions.
+- `w(s,R,p,dt)` watches the scene state `s`. `p('name')` plays a move. `p.i('name')` plays something he does only to pass the time (Storm's wingbeat, Lid's finger drums, Mirror's clowning, Rot's leap): one of those in 14 s at most (`IDL`), and never within 1.5 s of a move. `R` remembers per jar: `e` just became true, `k` a countdown was wound up, `d` a clock restarted, `n` a value changed, `o` once a jar, `g` at most every so many seconds. `ev` ties an engine event to a sound.
 
 Rules:
 
-- The setting is single quiet sounds, never a loop or a pulse, so a boss song can play over it and The Maestro's beat stays clear. The Kraken has no voice.
-- Where the engine has a shared sound for something a boss does, it asks `bsOn(fx,'<flag>')` first. Contract minions are not the boss and keep the shared sounds. Under the Orchard Queen her pair plays at half volume with no setting of its own.
-- `BSV` holds a measured level for each sound and `VT` one for each pick of a sound that chooses between two or three. A new or changed sound needs measuring: render it in an `OfflineAudioContext`, and judge it above 300 Hz, because phone speakers have nothing below that. Loudness aims at about -22 dB for `in`, `p2` and `end`, -25 for actions, -31 for `id`, -38 for `am`.
+- **The voice (`id`) belongs to a move,** mostly the phase 2 one: Glutton marks his meal, Swarm lays, Taxman tags, Hourglass marks, Twins hook, the goblins are scared off, a rock is lit, Pruner's new family, Storm picks a fruit, Tide turns, Blackout swaps, Portrait paints (once in 16 s), Auditor asks for a receipt, Slime feeds on mould, Reaper reaches for a soul, Spawn's throat swells as his bar goes up (once in 12 s). The voices of Fog, Sticky, Padlock, Cold Snap, Slick, Helix and the Melon Queen have no move to belong to, so they are not played.
+- **The setting (`am`) is never played in the game.** It stays in the file for the page of sounds, and as a guide to what the songs should feel like.
+- Where the engine has a shared sound for something a boss does, it asks `bsOn(fx,'<flag>')` first. Contract minions are not the boss and keep the shared sounds. Under the Orchard Queen her pair plays at half volume.
+- The Negative starts his own jar each time he takes a turn, which must not count as arriving again (`r.bk`).
+- `BSV` holds a measured level for each sound and `VT` one for each pick of a sound that chooses between two or three. A new or changed sound needs measuring: `node tools/sounds/lev.js` (its `README.md`), judged above 300 Hz, because phone speakers have nothing below that. On that meter `in`, `p2` and `end` sit at about -22 dB, actions and voices at -28, the setting at -38.
 - Vibration for the big hits is in `HV`. A phase 2 buzzes 150 ms unless it says otherwise.
-- The sounds inside the 14 newer bosses' own files are kept and pass through the same rooms and levels. Seven weak ones were replaced (`angro`, `anhee`, `anooh`, `mooroar`, `nglaugh`, `whsong`, `whend`).
+- The sounds inside the 14 newer bosses' own files are kept and evened out the same way. Seven weak ones were replaced (`angro`, `anhee`, `anooh`, `mooroar`, `nglaugh`, `whsong`, `whend`).
+- To check when they play: a log of a whole jar (`tools/sounds/log.js`).
 
 ## Boss layer cache (v1.143, off since v1.144.4)
 
@@ -235,7 +238,7 @@ The user: reactions must not make a boss easier. One fruit is the way out, the o
 | Spawn | Glowing: one more toad strikes each drop while one is in the jar (`R.lure`, `Plague.drop`). Candied: the toxin takes 2 sizes at once and pays for both | Every 3 drops (`spE`) he spits on the biggest fruit outside the pool (`spwSpit`, `f.spt`): each turn of the toxin it loses a size and fills his bar by `spV` 5%, `spN` 3 times at most, until it merges |
 
 - **Still safe from Spawn (the user, 27 Dec):** Heavy, bouncy, anchored and frozen fruit, as before.
-- **Drawn in `boss-react5.js`:** a ghost hand on the fruit he wants, the taken fruit in a cold flame (gold if it was gold) in the five keys of his crown, the crown emptying as he falls; Spawn's spit, the coat it leaves with a drop over the fruit for each size to go, pink syrup on melting sugar, three moths round a light. Events `rpreach`, `rpmiss`, `rptake`, `rpback`, `rpglass`, `spspit`, `spcandy`, `spglow`. Sounds are the game's own until the user's are in.
+- **Drawn in `boss-react5.js`:** a ghost hand on the fruit he wants, the taken fruit in a cold flame (gold if it was gold) in the five keys of his crown, the crown emptying as he falls; Spawn's spit, the coat it leaves with a drop over the fruit for each size to go, pink syrup on melting sugar, three moths round a light. Events `rpreach`, `rpmiss`, `rptake`, `rpback`, `rpglass`, `spspit`, `spcandy`, `spglow`. Their sounds: `boss-snd.js`.
 - **Fixed (v1.243):** a drop rewound before it lands no longer counts for Spawn.
 
 ### The Miser
@@ -532,7 +535,7 @@ A fall to the floor of an empty jar takes 0.85 s at 412x839, so a phase 1 fruit 
   - **More than 24 drops (v1.266, the user's go 28 Dec, `RG.spB`):** both losses were a clock of about 30 drops, so in Endless extra drops were worth nothing. For each drop the jar starts with over 24: 2 more toads (`limx`), and every gain of his bar is times 24 / drops. Drops won during the jar do not count. `RG.bt` puts the jar's own numbers in his text (`RG.drN` = the drops). At 24 or fewer nothing changes.
   - **Phase 2:** the pool rises by half (`pool[1]`), and new eggs hatch after 1 drop, so 4 drops from egg to toad. He spits on a fruit every 3 drops (v1.243, "Two finals").
 - **Pairs:** never with Helix, The Grandmaster or The Negative (`CLASH`: one bar at a time, and their own ways to lose). The Orchard Queen brings two normal bosses, so they never meet. At Ripeness 8 the second boss stands in front of him (`fxPass`), his cane field is the only backdrop, and the other's room is left out (`fx.js` `fxQn`, `b0`).
-- **Scene:** he pulls himself up over the rim, and poison runs from his shoulders down the jar (`F.IN` 3.6 s). He croaks and breathes, and lays with his throat out. A green cloud goes up from him and covers the sky as his bar fills. His win: the sky is gone, he croaks over the jar (3.4 s), then the run ends. Beaten: he runs like wax, what is under him is a heap of toads, and they all hop off (6 s, `FXBD.spawn`). No sounds of his own yet. Measured: `BALANCE.md` "Spawn".
+- **Scene:** he pulls himself up over the rim, and poison runs from his shoulders down the jar (`F.IN` 3.6 s). He croaks and breathes, and lays with his throat out. A green cloud goes up from him and covers the sky as his bar fills. His win: the sky is gone, he croaks over the jar (3.4 s), then the run ends. Beaten: he runs like wax, what is under him is a heap of toads, and they all hop off (6 s, `FXBD.spawn`). Sounds (v1.289): the real cane toad's call, a long purr cut up 15 times a second, dropped to his size; `lay`, `hatch`, `jump`, `tox`, `stun`, `spit`, `win`. Measured: `BALANCE.md` "Spawn".
 - **Arena:** a cane field burning at sunset with the mill behind it (`ARENA.B_spawn`, sky zoom `BSKYB.spawn` 1.2).
 - **Code:** drawing kit `CTD`, the plague `PLG` (every egg, tadpole and toad, and what they do each drop), scene and map (`MPF.spawn`) in `boss-spawn.js`. Rule in `engine.js`, `spw*`: `spwDrop` (once a drop, after it lands), `spwTick` (every frame), `spwHit` (one shrink), `spwMg` (a merge stuns). State `spw`: `n` his bar, `pg` the plague, `po` the pool's depth, `won`. Game over reasons `toxin` (bar) and `plague` (toads). Preview card `bspawn`, where the plague runs on its own.
 
