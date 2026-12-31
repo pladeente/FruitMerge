@@ -14,7 +14,6 @@ This file is loaded into every message: keep it under about 20 KB and put refere
 
 The user (22 Dec): one task per context window (token use), a bug scan before anything new is built, and a task is crossed off the moment it is done: tick it (`[x]`, date, version) in the same commit as the work and push, never at the end of the window. Ticked lines go once the next task is done (keep the last two). A new ask goes on this list straight away, as the next plain number where it belongs. **Plain numbers only, never letters, and call a task by its name to the user** (28 Dec: they could not follow 0o and 0k). A ticked line loses its number.
 
-- **v1.284 (30 Dec), scores send themselves:** Sare must open the game before 11 am Sydney on 2 Jan for the 29 Dec daily to be added (28 points; 1 Jan for 28 Dec, if played)
 - **v1.291 (31 Dec), on main: the loading screen has sound** (`load-snd.js`, `ARCH.md` "The splash's sound"). To judge on the phone: the sound itself, and does it start with the film in the installed app (a browser waits for the first tap). A track of the user's own would replace `play`
 - **v1.293 (31 Dec), on main: fps drops with Syrup, Coiled, Static, Lava, Wrecking Ball, Pod and Yolk fruit** (`ARCH.md` "A fruit's look is a kept picture"). To judge on the phone: a Syrup jar while dropping and merging
 - **v1.292 (31 Dec), on main: less stutter as a jar starts** (the user, on the Tool Kit; `ARCH.md` "Pictures kept at the canvas's scale"). To judge on the phone: jar 1, the mini boss and a boss, each as it starts
