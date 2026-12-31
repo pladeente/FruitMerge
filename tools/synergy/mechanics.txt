@@ -787,6 +787,7 @@
 + gamble: 777 pays 3 coins.
 * hfund ghand
 * who.scalper: He charges 1 more for every 15 coins you hold, up to 3.
++ who.tygar: Lends you up to 999 coins, and wants them back with interest.
 - tax: Takes a coin every 4 drops, then every 2.
 - miser: His goblins steal a coin every 6 drops, and in phase 2 only when no tool has a charge to take.
 - rp.2: Every jar pays 2 coins less.
@@ -930,7 +931,7 @@
 . At Ripeness 1 and 2 only the 11 mildest turn up. From Ripeness 3 they get harder through the run: mild at depths 1 and 2, medium at 3 to 5, the hardest from 6.
 . A boss never brings the same curse as the boss before him.
 . At Ripeness 7 and 8, some curses come as a pair on your drops: Aphids and Ants, Mealybugs and Scale, Queensland Fruit Fly and Codling Moth, Spider Mites and Citrus Leafminers, Magpie's Debt and Cuckoo, Slugs and Hermit Crab.
-. Only Magpie's Debt and Goblin Toll can take your coins below 0. While they are, you cannot buy anything.
+. Magpie's Debt, Goblin Toll and Tygar can take your coins below 0. While they are, you cannot buy anything.
 . Many of them can feed a build: rocks from Blight and Gall Wasp, Cherries from Overgrowth, Sticky fruit from Aphids, Glass from Citrus Leafminers, ×2 merges from Worms and Frost.
 . Cursed charms are different: a strong charm with a weak boss rule attached.
 + blight overg worms frost bramble
@@ -985,7 +986,7 @@
 * beckon: Each win on a merge is +0.04 Mult for the run.
 ## who.scalper | The Scalper | Characters | scalp
 ~ A fox on the map who sells back what you sold, at a markup.
-. At 1 depth in 12 one of the map's three characters turns up: him, Spanna or Dodgy, as likely as each other. Never at the first stop of a run.
+. At 1 depth in 12 one of the map's four characters turns up: him, Spanna, Dodgy or Tygar, as likely as each other. Never at the first stop of a run.
 . He offers up to 4 things you sold this run, rarest first, with their edition and level kept.
 . With nothing of yours he shows 4 of the rarest things you passed on, and sells up to 3.
 . Price: the shop's, plus 1 to 5 by rarity, plus 1 for every 15 coins you hold (up to 3), plus 1 if you beat the last boss with 8 or more drops left. Never more than double.
@@ -1000,7 +1001,7 @@
 - wallet: The more you hold, the more he charges.
 ## who.regular | Spanna | Characters | gumt
 ~ A koala who thinks you are his mate Davo, and gives you one thing out of his esky for free.
-. At 1 depth in 12 one of the map's three characters turns up: him, the Scalper or Dodgy, as likely as each other. Never at the first stop of a run.
+. At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Dodgy or Tygar, as likely as each other. Never at the first stop of a run.
 . In the esky: two real things of different kinds and one piece of junk. You take one.
 . He sees double: the names are muddled and what he says they do is only nearly right. The picture and the rarity are true.
 . Each real thing comes out of a shop's stock for your run: charms, Orchard items, tools and bag items.
@@ -1014,7 +1015,7 @@
 - t.bag: 3 pieces of junk fill the bag.
 ## who.swindler | Dodgy | Characters | juggle
 ~ A rabbit with three cups. Lend him a charm, follow the cup, and it comes back better.
-. At 1 depth in 12 one of the map's three characters turns up: him, the Scalper or Spanna, as likely as each other. Never at the first stop of a run.
+. At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Spanna or Tygar, as likely as each other. Never at the first stop of a run.
 . Slow is 5 swaps and gives Candied. Quick is 8 and gives Juiced. Blur is 12 and gives Ambrosia.
 . The wrong cup: he keeps your charm and gives you another of the same rarity, with no edition.
 . He takes Common to Rare charms. Never a fusion, a stack of 2 or more, one you can not sell, or one that is Ambrosia already.
@@ -1022,6 +1023,26 @@
 . Each time you meet him there is one more baby rabbit, first under the other cups, then on his table, up to 5. It counts from run to run.
 * t.ed: You choose which charm gets better, and how much you risk for it.
 * who.scalper: Sells back the charm a wrong cup cost you.
+## who.tygar | Tygar | Characters | iou
+~ A tiger shark who lends you coins, or sells you something you can not afford yet. He always collects.
+. At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Spanna or Dodgy, as likely as each other. Never at the first stop of a run.
+. One deal a visit: a loan of 1 to 999 coins, or one of 5 items.
+. The 5 are Rare or Legendary charms and Orchard items, one of them a Legendary for sure. Each is Candied (1 in 2), Juiced (about 1 in 3) or Ambrosia (about 1 in 7).
+. An item costs 1.5 times its shop price, its edition counted in. If you are short he takes the coins you hold and you owe the rest.
+. What you owe grows by a fifth, rounded up, at every shop after one you left without paying. The first shop after the deal adds nothing.
+. Pay back Tygar? is at the top of every shop while you owe him. You can pay all of it or a part.
+. Beat the boss of the next depth while you still owe him and he is there before the shop: he takes what you owe, below 0 if you are short, and the item.
+. If you no longer have the item, because you sold it, fused it or swapped it, you pay its shop price as well.
+. Below 0 you can not buy anything until what you earn has paid it off.
+. He never comes while you owe him, or at the last two depths before a run is won.
+. He never has fusions, charms that stack, or anything you hold or voided.
+* t.ed: Every item he has comes with an edition.
+* wallet: Borrowed coins are coins you hold, so 40 of them are +4 Mult until you pay.
+* tk.dbl: Doubles borrowed coins too, up to 20 more.
+* spender: Paying him back does not count as coins spent.
+- t.fuse: Fuse his item before it is paid and you owe its price as well.
+- magp: Both can put you below 0 at the same boss.
+- toll: Both can put you below 0 at the same boss.
 ## who.passer | The Passerby | Characters | passer
 ~ A Russian Blue cat who carries your next 6 fruit to their match.
 . He sets each one on a fruit of its size. With none, he ripens it to the nearest bigger size first.

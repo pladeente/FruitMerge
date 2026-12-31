@@ -618,35 +618,16 @@ JSL.mono=(c,x,y,w,h,L,Rw,line,bot,t)=>{const Q=jsQ(w),{X,Y,nx,ny}=jsG(x,y,w,h,Q)
   g.fillStyle=MNP[0];for(const ex of[X+Q,X+(nx-4)*Q])g.fillRect(ex,Y+2*Q,3*Q,Q);
   for(const[bx,s2]of[[X-Q,3.1],[X+(nx-6)*Q,8.2]])mnBlk(g,bx,Y+(ny-4)*Q,Q,7,5,s2); /* base stones */
   for(const bx of[X-Q,X+(nx-6)*Q])for(let i=0;i<7;i++)if(hsh(bx+i)<.6){g.fillStyle=i%2?'#3f6a2a':'#5f8a3a';g.fillRect(bx+i*Q,Y+(ny-5)*Q,Q,Q);}});}; /* moss on the base stones */
-/* the Oni skin's wave tile, 8x10 (two rows of scales), drawn once at 8 times the size */
-let oniC=null;function oniP(c){if(!oniC){oniC=document.createElement('canvas');oniC.width=64;oniC.height=80;const g=oniC.getContext('2d');g.scale(8,8);g.strokeStyle='#c2333a';g.lineWidth=1.2;for(const[q,o]of[[0,0],[5,4],[10,0],[15,4]])for(let p=o-8;p<=16;p+=8){g.beginPath();g.arc(p,q,4,Math.PI,0);g.stroke();}}const P=c.createPattern(oniC,'repeat');P.setTransform(new DOMMatrix([.125,0,0,.125,0,0]));return P;}
 /* the jar: frame, the skin's pattern and edge, then the inside. L, Rw = the walls, line and bot = top and bottom of the inside */
-function drawJar(c,L,Rw,line,bot,t){if(RMO)t=1.2;const j=LK.jk,x=L-6,y=line-10,w=Rw-L+12,h=bot-line+16,P=2*(w+h),hue=(t*40)%360;c.fillStyle=j?(j.k==='prism'?`hsl(${hue},85%,84%)`:j.f):'#f6dcc0';rr(c,x,y,w,h,14);c.fill();
- /* per = the point d pixels along the frame, clockwise from the top left. star = a four-point glint there */
- const per=d=>{d=((d%P)+P)%P;return d<w?[x+d,y+4]:d<w+h?[x+w-3,y+d-w]:d<2*w+h?[x+w-(d-w-h),y+h-3]:[x+3,y+h-(d-2*w-h)];},star=(d,s)=>{const[px,py]=per(d);c.fillRect(px-s,py-1,2*s,2);c.fillRect(px-1,py-s,2,2*s);};
+function drawJar(c,L,Rw,line,bot,t){if(RMO)t=1.2;const j=LK.jk,x=L-6,y=line-10,w=Rw-L+12,h=bot-line+16,hue=(t*40)%360;c.fillStyle=j?(j.k==='crystal'?`hsl(${hue},85%,84%)`:j.f):'#f6dcc0';rr(c,x,y,w,h,14);c.fill();
  if(j&&JSK[j.k])JSK[j.k](c,x,y,w,h,L,Rw,line,bot,t); /* v1.176 the pixel skins draw their own band */
- else if(j){const k=j.k;c.save();rr(c,x,y,w,h,14);c.clip();
-  if(k==='dots'){for(let q=y+14;q<y+h-6;q+=18){dot(c,x+3,q,1.7,j.e);dot(c,x+w-3,q,1.7,j.e);}for(let q=x+16;q<x+w-8;q+=18)dot(c,q,y+5,1.7,j.e);}
-  else if(k==='planks'){c.strokeStyle=j.e;c.lineWidth=1.5;c.beginPath();for(let q=y+26;q<y+h;q+=30){c.moveTo(x,q);c.lineTo(x+w,q);}for(let q=x+40;q<x+w;q+=64){c.moveTo(q,y);c.lineTo(q,y+10);}c.stroke();}
-  else if(k==='stripe'){c.strokeStyle=j.e;c.lineWidth=6;c.beginPath();for(let q=(t*14)%26-26;q<w+h;q+=26){c.moveTo(x+q,y);c.lineTo(x+q-h,y+h);}c.stroke();c.fillStyle='#eaffd0';star(-t*45,3);star(-t*45+P/2,3);} /* the rind's stripes march round, two glints run the other way */
-  else if(k==='spark'){const sx=x+((t*150)%(w*3))-w*.5;c.fillStyle='#ffffff66';c.beginPath();c.moveTo(sx,y);c.lineTo(sx+22,y);c.lineTo(sx+22-h*.4,y+h);c.lineTo(sx-h*.4,y+h);c.fill();c.fillStyle='#fffdf0';for(let s=0;s<5;s++)star(t*60+s*P/5,3+1.6*Math.sin(t*5+s*1.9));} /* a sheen sweeps the gold, five sparkles circle it */
-  else if(k==='oni'){const hs=Math.min(2.2,Math.max(1,w/140));c.save();c.translate(x,y);c.fillStyle=oniP(c);c.fillRect(0,0,w,line-y+1);c.fillRect(0,bot-y-1,w,h-(bot-y)+1);c.fillRect(0,line-y,L-x+1,bot-line);c.fillRect(Rw-x-1,line-y,x+w-Rw+1,bot-line);c.restore(); /* v1.59 Oni: seigaiha waves on red lacquer, three blue spirit flames (hitodama) drift round it. v1.187: the waves are one repeating tile on the band only (thousands of arcs a frame, most under the inside, cost 33 ms) */
-   for(let s=0;s<3;s++){const[px,py]=per(t*38+s*P/3),fl=.65+.35*Math.sin(t*9+s*2.1);c.globalAlpha=fl*.45;dot(c,px,py,5*hs,'#7fd6ff');c.globalAlpha=1;dot(c,px,py,2.4*hs,'#e9fbff');}}
-  else if(k==='cobble'){c.fillStyle=j.e;c.fillRect(x,y,w,h);for(let q=y-3,row=0;q<y+h;q+=9,row++)for(let p=x-hsh(row+3)*10,s=0;p<x+w;s++){const sw=10+hsh(row*31+s)*8;if(q<line-1||q+9>bot+1||p<L+1||p+sw>Rw-1){const g=hsh(row*17+s*7+1);c.fillStyle=g<.35?'#b4afbb':g<.7?j.f:'#8f8a99';rr(c,p+1,q+1,sw-2,7,3);c.fill();c.fillStyle='#ffffff38';c.fillRect(p+3,q+2,Math.max(0,sw-7),1.5);}p+=sw;}} /* v1.65 Cobblestone: cobbles in three greys set in dark mortar */
-  else if(k==='prism'){c.fillStyle='#ffffff';for(let s=0;s<9;s++){const a=Math.sin(t*1.7+s*2.4);if(a>0)star(hsh(s+4)*P,1+a*4);}} /* glints twinkle on a frame that slowly changes colour */
-  c.restore();c.strokeStyle=k==='prism'?`hsl(${(hue+50)%360},70%,58%)`:j.e;c.lineWidth=2;rr(c,x+1,y+1,w-2,h-2,13);c.stroke();}
  c.fillStyle=j?j.i:'#fffaf3';c.fillRect(L,line,Rw-L,bot-line);
- if(j&&JSI[j.k])JSI[j.k](c,L,Rw,line,bot,t);if(j&&JSL[j.k])JSL[j.k](c,x,y,w,h,L,Rw,line,bot,t); /* v1.176 the Fusion II skins' insides and live parts */
- if(j&&j.k==='oni'){const hs=Math.min(2.2,Math.max(1,w/140));c.fillStyle='#fbf3e4';c.strokeStyle=j.e;c.lineWidth=1.5;for(const d of[-1,1]){const hx=d<0?x+16*hs:x+w-16*hs;c.beginPath();c.moveTo(hx-5*hs,y+2);c.quadraticCurveTo(hx-d*2*hs,y-4*hs,hx+d*4*hs,y-10*hs);c.quadraticCurveTo(hx+d*3*hs,y-3*hs,hx+5*hs,y+2);c.closePath();c.fill();c.stroke();}} /* two horns on the frame */
- if(j&&j.k==='trim'){c.strokeStyle=j.e;c.lineWidth=2;c.strokeRect(L-1,line-1,Rw-L+2,bot-line+2);}
- if(j&&j.k==='stripe'){c.strokeStyle=`rgba(255,77,141,${(.2+.14*Math.sin(t*2)).toFixed(3)})`;c.lineWidth=6;c.strokeRect(L+3,line+3,Rw-L-6,bot-line-6);} /* the flesh under the rind glows */
- if(j&&j.k==='prism'){const jw=Rw-L,jh=bot-line,a=((t*.2)%2)-.3;c.save();c.beginPath();c.rect(L,line,jw,jh);c.clip();for(const[o,b2,al]of[[0,.08,.55],[.13,.03,.4]]){c.fillStyle=`hsla(${(hue+180)%360},90%,92%,${al})`;c.beginPath();c.moveTo(L+jw*(a+o),line);c.lineTo(L+jw*(a+o+b2),line);c.lineTo(L+jw*(a+o+b2)-jh*.35,bot);c.lineTo(L+jw*(a+o)-jh*.35,bot);c.fill();}c.restore();} /* a band of light crosses the crystal */
- if(j&&j.k==='shine'){const jw=Rw-L,jh=bot-line;c.save();c.beginPath();c.rect(L,line,jw,jh);c.clip();c.fillStyle='#ffffff8c';for(const[a,b]of[[.3,.07],[.42,.03]]){c.beginPath();c.moveTo(L+jw*a,line);c.lineTo(L+jw*(a+b),line);c.lineTo(L+jw*(a+b)-jh*.35,bot);c.lineTo(L+jw*a-jh*.35,bot);c.fill();}c.restore();}}
+ if(j&&JSI[j.k])JSI[j.k](c,L,Rw,line,bot,t);if(j&&JSL[j.k])JSL[j.k](c,x,y,w,h,L,Rw,line,bot,t); /* v1.176 the Fusion II skins' insides and live parts */}
 /* the Black and White fruit skin plays like old film: scratches and dust flick over the inside of the jar, 10 frames a second */
 /* v1.125 jar art (the user's rule: a jar's shape is part of its art, never shapes added on). JA = materials: wood, brass, stone, sand, darkest first.
    jaF/jaE = the worn skin's frame and edge colours, so the Hourglass Jar's pinched glass matches the rest of the jar. */
 const JA={o:'#3b2346',w:['#5a3220','#8a4f2b','#b5703d','#d9985a','#f0c08a'],b:['#5c3d0e','#a87318','#d9a536','#f5d77a','#fff4c2'],s:['#3b3542','#6b6476','#8f889b','#b4afbb','#d6d2dc'],d:['#a8742e','#d9a64e','#f0cd82']},
- jaF=t=>{const j=LK.jk;if(RMO)t=1.2;return j?(j.k==='prism'?`hsl(${(t*40)%360},85%,84%)`:j.f):'#f6dcc0';},jaE=t=>{const j=LK.jk;if(RMO)t=1.2;return j?(j.k==='prism'?`hsl(${(t*40+50)%360},70%,58%)`:j.e):'#c4935f';};
+ jaF=t=>{const j=LK.jk;if(RMO)t=1.2;return j?(j.k==='crystal'?`hsl(${(t*40)%360},85%,84%)`:j.f):'#f6dcc0';},jaE=t=>{const j=LK.jk;if(RMO)t=1.2;return j?(j.k==='crystal'?`hsl(${(t*40+50)%360},70%,58%)`:j.e):'#c4935f';};
 /* the evenodd clip that leaves the glass out of the neck: everything but the two discs inside the pinched glass */
 function jaHgClip(c,L,Rw,hY,pr,H){c.beginPath();c.rect(-H,-H,4*H,4*H);for(const x of[L,Rw]){c.moveTo(x+pr,hY);c.arc(x,hY,pr,0,7);}c.clip('evenodd');}
 /* the pinched glass: a frame band round each disc (pr = the disc the fruit stop at, b = band width), filleted into the walls with radius rf, then glass shine and a sand trickle */

@@ -1527,6 +1527,17 @@ who.scalper scalp: Sells your bag items, which he can then sell back.
 who.scalper trade: Selling gives a free reroll, and he keeps what you sold.
 who.scalper lchange: Sell for 2 more coins now, buy back later.
 who.scalper void: He never sells a voided item.
+# ---- Tygar (1 Jan) ----
+who.tygar wallet: Borrow 40 coins and it is at +4 Mult at once, for as long as you put off paying.
+who.tygar goose: Borrowed coins earn interest, up to 10 a jar.
+who.tygar bank: Borrowed coins earn interest, up to 8 a jar.
+who.tygar vault: Borrowed coins earn interest, and it raises the most a jar can pay.
+who.tygar cint: The interest on borrowed coins counts for good, even after you pay him back.
+who.tygar tk.dbl: Borrow first and the ticket has more to double, up to 20 more.
+who.tygar void: He never offers a voided item.
+who.tygar x haggle: Sell his item before you have paid it off and he wants its price on top of what you owe.
+who.tygar x who.swindler: A wrong cup loses the item you still owe for, so you pay its price as well.
+who.tygar x who.scalper: What you sold him is gone when Tygar calls, unless you buy it back first.
 # ---- Spanna and Dodgy (28 Dec) ----
 gumt who.regular: With Gum Tree in your Orchard, one of his things is always a Rare.
 bushg who.regular: Gum Tree is inside it, so one of his things is always a Rare.

@@ -1323,6 +1323,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Coins you keep (works against it)
 - The shop and rarity (uses it)
 - The Scalper (uses it): Coins you spend with him count towards nothing in the shop, so buy there first.
+- Tygar (uses it): Paying him back does not count as coins spent.
 
 **Bird of Prey** (Fusion I, 12 coins. Made by fusing Peregrine Falcon and Bullseye): A pet. Every 3 drops a falcon gets a dive (it holds up to 3). When a fruit you drop would land on its twin, it uses a dive to carry it straight down. That merge gets ×3 Mult. A dropped fruit that merges before it touches anything else gets ×2 Mult. If a dive is held, that merge uses it for ×3 more.
 - Picking your moment (uses it)
@@ -1799,6 +1800,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Tip Jar: Coins held earn the interest that it grows on.
 - The Taxman: It counts interest you have earned, not coins you hold.
 - Against Goblin Toll: What you pay him earns no interest.
+- Tygar: The interest on borrowed coins counts for good, even after you pay him back.
 - Against Window Shopping: Rerolls take the coins that earn interest.
 - Coins you keep (uses it)
 - The shop and rarity (works against it)
@@ -2114,12 +2116,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Truffle Hunt: A coin every 6 drops, and each one held is Mult.
 - Money Tree: A coin from every 10th fruit, and each one held is Mult.
 - Double Up: Double your coins and its Mult goes up with them.
+- Tygar: Borrow 40 coins and it is at +4 Mult at once, for as long as you put off paying.
 - Against Window Shopping: Rerolls cost the coins it counts.
 - Rainy Day Fund: Sell it, and each coin you hold is +0.1 Mult.
 - Against Antiques Fair: Coins in charms or coins in hand: the same coin can not do both.
 - Coins you keep (uses it)
 - The shop and rarity (works against it)
 - The Scalper (works against it): The more you hold, the more he charges.
+- Tygar (uses it): Borrowed coins are coins you hold, so 40 of them are +4 Mult until you pay.
 - The Miser's goblins (works against it): Each coin they take is 0.1 Mult.
 
 **Feast** (Fusion I, 12 coins. Made by fusing Well Fed and Doggy Bag): +0.15 Mult for every fruit your pets have eaten this jar. Once they have eaten 3, ×2.5 Mult for the rest of the jar.
@@ -2436,6 +2440,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - "1 in" chances (uses it)
 
 **Golden Goose** (Fusion I, 12 coins. Made by fusing Piggy Bank and Savings Account): +4 coins every time you clear a jar. Interest can pay up to 10 coins per jar. Every 10th fruit is a golden egg. When it merges, it pays half the new fruit's size in coins, rounded up.
+- Tygar: Borrowed coins earn interest, up to 10 a jar.
 - Treats, Charged, Coin, Candy and Brittle fruit (makes it): Every 10th fruit is a golden egg.
 - Coins you keep (makes it)
 - Stacking (uses it): Holds every copy of its stackable half.
@@ -3663,6 +3668,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Compound Interest: More interest, more Mult.
 - Against The Taxman: Fewer coins at the end means less interest.
 - Double Up: More coins held, more interest.
+- Tygar: Borrowed coins earn interest, up to 8 a jar.
 - Window Shopping: More interest, more coins to reroll with.
 - Coins you keep (makes it)
 
@@ -5796,6 +5802,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gobbler: Charms are worth their full price, so each meal is bigger.
 - Hardcore Jar: Selling is not halved, so full price is worth more here.
 - The Scalper: Sell at full price, and buy it back if you change your mind.
+- Against Tygar: Sell his item before you have paid it off and he wants its price on top of what you owe.
 - Rainy Day Fund: Haggler sells the charm itself for full price, and what it saved comes on top.
 - Antiques Fair: Your charms sell for full price, so the total is about twice as high.
 - The shop and rarity (makes it)
@@ -5973,6 +5980,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Spanna (uses it): Sells his junk for 1 coin.
 
 **Vault** (Common, 5 coins, buy up to 2 times, 2 coins more each time. shop 1 in 18.6 (72% of runs)): Interest can pay 2 more coins per jar.
+- Tygar: Borrowed coins earn interest, and it raises the most a jar can pay.
 - Coins you keep (makes it)
 
 **Watering Can** (Common, 3 coins, buy as often as you like, 2 coins more each time. shop 1 in 18.6 (72% of runs)): +2 drops in every jar for the rest of the run.
@@ -6110,6 +6118,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Voided Voucher** (Common, 2 coins, hold 2. shop 1 in 9.9 (91% of runs)): Void one item in the shop or a crate. It never turns up again this run, and a new item takes its place.
 - The Scalper: He never sells a voided item.
+- Tygar: He never offers a voided item.
 - Spanna: He never offers a voided item.
 - Dodgy: A voided charm is never what he hands back.
 - Cookbook: An item with no F can be voided without losing a fusion you could make.
@@ -7487,6 +7496,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Orchardist: No Mult for an item until you have paid for it.
 - Against Compound Interest: What you pay him earns no interest.
 - Curses (makes it)
+- Tygar (works against it): Both can put you below 0 at the same boss.
 
 **Hermit Crab** (On your drops from the start of the boss jar): Every 8 drops a crab moves into a fruit of size 3 to 6. After every drop it walks the fruit one spot sideways. That fruit only merges if you drop its match right on it.
 - Rule: 2 crabs at most. The merge puts one out.
@@ -7513,6 +7523,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Photo Finish: Its bonus is on your last 5 drops, and using them costs you 10 coins.
 - Coins you keep (makes it): 5 coins as the jar starts, yours to keep if you clear it with 6 drops left.
 - Curses (makes it)
+- Tygar (works against it): Both can put you below 0 at the same boss.
 
 **Mealybugs** (On your drops from the start of the boss jar): Every 5th drop is covered in wool for 3 drops. It can't merge. It sticks to what it lands on. Fruit that land on it stick and turn woolly too, until its wool is gone.
 - Rule: A woolly fruit sticks to the floor too. A clump comes loose all at once, when the wool that started it runs out.
@@ -8127,8 +8138,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Double Up** (): Doubles your coins right now, up to 20 more.
 - Fat Wallet: Double your coins and its Mult goes up with them.
 - Savings Account: More coins held, more interest.
+- Tygar: Borrow first and the ticket has more to double, up to 20 more.
 - Coins you keep (makes it): Doubles your coins, up to 20 more.
 - Skipping jars (makes it)
+- Tygar (uses it): Doubles borrowed coins too, up to 20 more.
 
 **Fine Goods** (): Every charm in the next shop is Uncommon or better, rerolls too.
 - Blue Ribbon: Better charms on the shelf for the slots you want full.
@@ -9225,6 +9238,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Magpie's Debt: 5 coins as the jar starts, yours to keep if you clear it with 6 drops left.
 - Makes it, Market Jar: The shop is cheaper to reroll, but unused drops pay nothing.
 - Makes it, The Gambler: 777 pays 3 coins.
+- Makes it, Tygar: Lends you up to 999 coins, and wants them back with interest.
 - Makes it: Golden Goose, The Mint, Gold Digger, Slot Machine, Hedge Fund, Short Day, High Bar, Rush Job, Worms contract, Aphids contract, Spider Mites contract, Mealybugs contract, Citrus Leafminers contract, Cuckoo contract, Gall Wasp contract, Locusts contract, Root Rot contract, Waterlogged contract, Underwatered contract, Crown Rot contract, Pruning Goblin contract, Piggy Bank, Savings Account, Vault, Ledger, Packed Lunch, Cash Out, Money Tree, Tropical Punch, Tip Jar, Scratch Card, Golden Touch, Overtime, Signing Bonus, Truffle Hunt, Gold Scales.
 - Uses it, The Scalper: He charges 1 more for every 15 coins you hold, up to 3.
 - Uses it: Hedge Fund, Golden Hand, Fat Wallet, Compound Interest.
@@ -9288,7 +9302,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: At Ripeness 1 and 2 only the 11 mildest turn up. From Ripeness 3 they get harder through the run: mild at depths 1 and 2, medium at 3 to 5, the hardest from 6.
 - Rule: A boss never brings the same curse as the boss before him.
 - Rule: At Ripeness 7 and 8, some curses come as a pair on your drops: Aphids and Ants, Mealybugs and Scale, Queensland Fruit Fly and Codling Moth, Spider Mites and Citrus Leafminers, Magpie's Debt and Cuckoo, Slugs and Hermit Crab.
-- Rule: Only Magpie's Debt and Goblin Toll can take your coins below 0. While they are, you cannot buy anything.
+- Rule: Magpie's Debt, Goblin Toll and Tygar can take your coins below 0. While they are, you cannot buy anything.
 - Rule: Many of them can feed a build: rocks from Blight and Gall Wasp, Cherries from Overgrowth, Sticky fruit from Aphids, Glass from Citrus Leafminers, ×2 merges from Worms and Frost.
 - Rule: Cursed charms are different: a strong charm with a weak boss rule attached.
 - Makes it: Blight, Overgrowth, Worms, Frost, Bramble, Aphids, Ants, Spider Mites, Slugs and Snails, Mealybugs, Scale, Citrus Leafminers, Earwigs, Queensland Fruit Fly, Codling Moth, Goblin Swap, Cuckoo, Gall Wasp, Magpie's Debt, Locusts, Hermit Crab, Fruit Bat Colony, Uproot, Pest, Sour Graft, Root Rot, Waterlogged, Underwatered, Overwatered, Crown Rot, Mineral Imbalance, Goblin Bookie, Pruning Goblin, Cross-Pollination, Goblin Toll.
@@ -10170,7 +10184,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, White Flag: White Flag stops boss curses, but not a Cursed charm's own rule.
 
 **Dodgy** (Characters): A rabbit with three cups. Lend him a charm, follow the cup, and it comes back better.
-- Rule: At 1 depth in 12 one of the map's three characters turns up: him, the Scalper or Spanna, as likely as each other. Never at the first stop of a run.
+- Rule: At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Spanna or Tygar, as likely as each other. Never at the first stop of a run.
 - Rule: Slow is 5 swaps and gives Candied. Quick is 8 and gives Juiced. Blur is 12 and gives Ambrosia.
 - Rule: The wrong cup: he keeps your charm and gives you another of the same rarity, with no edition.
 - Rule: He takes Common to Rare charms. Never a fusion, a stack of 2 or more, one you can not sell, or one that is Ambrosia already.
@@ -10178,11 +10192,12 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Each time you meet him there is one more baby rabbit, first under the other cups, then on his table, up to 5. It counts from run to run.
 - Uses it, Editions: You choose which charm gets better, and how much you risk for it.
 - Uses it, The Scalper: Sells back the charm a wrong cup cost you.
+- Against Tygar: A wrong cup loses the item you still owe for, so you pay its price as well.
 - The Scalper: The charm you lose to a wrong cup can be bought back.
 - Voided Voucher: A voided charm is never what he hands back.
 
 **Spanna** (Characters): A koala who thinks you are his mate Davo, and gives you one thing out of his esky for free.
-- Rule: At 1 depth in 12 one of the map's three characters turns up: him, the Scalper or Dodgy, as likely as each other. Never at the first stop of a run.
+- Rule: At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Dodgy or Tygar, as likely as each other. Never at the first stop of a run.
 - Rule: In the esky: two real things of different kinds and one piece of junk. You take one.
 - Rule: He sees double: the names are muddled and what he says they do is only nearly right. The picture and the rarity are true.
 - Rule: Each real thing comes out of a shop's stock for your run: charms, Orchard items, tools and bag items.
@@ -10223,7 +10238,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it: Passerby.
 
 **The Scalper** (Characters): A fox on the map who sells back what you sold, at a markup.
-- Rule: At 1 depth in 12 one of the map's three characters turns up: him, Spanna or Dodgy, as likely as each other. Never at the first stop of a run.
+- Rule: At 1 depth in 12 one of the map's four characters turns up: him, Spanna, Dodgy or Tygar, as likely as each other. Never at the first stop of a run.
 - Rule: He offers up to 4 things you sold this run, rarest first, with their edition and level kept.
 - Rule: With nothing of yours he shows 4 of the rarest things you passed on, and sells up to 3.
 - Rule: Price: the shop's, plus 1 to 5 by rarity, plus 1 for every 15 coins you hold (up to 3), plus 1 if you beat the last boss with 8 or more drops left. Never more than double.
@@ -10241,8 +10256,39 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Trade-In: Selling gives a free reroll, and he keeps what you sold.
 - Loose Change: Sell for 2 more coins now, buy back later.
 - Voided Voucher: He never sells a voided item.
+- Against Tygar: What you sold him is gone when Tygar calls, unless you buy it back first.
 - Spanna: What you sell to make room for Spanna's gift can be bought back.
 - Dodgy: The charm you lose to a wrong cup can be bought back.
+
+**Tygar** (Characters): A tiger shark who lends you coins, or sells you something you can not afford yet. He always collects.
+- Rule: At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Spanna or Dodgy, as likely as each other. Never at the first stop of a run.
+- Rule: One deal a visit: a loan of 1 to 999 coins, or one of 5 items.
+- Rule: The 5 are Rare or Legendary charms and Orchard items, one of them a Legendary for sure. Each is Candied (1 in 2), Juiced (about 1 in 3) or Ambrosia (about 1 in 7).
+- Rule: An item costs 1.5 times its shop price, its edition counted in. If you are short he takes the coins you hold and you owe the rest.
+- Rule: What you owe grows by a fifth, rounded up, at every shop after one you left without paying. The first shop after the deal adds nothing.
+- Rule: Pay back Tygar? is at the top of every shop while you owe him. You can pay all of it or a part.
+- Rule: Beat the boss of the next depth while you still owe him and he is there before the shop: he takes what you owe, below 0 if you are short, and the item.
+- Rule: If you no longer have the item, because you sold it, fused it or swapped it, you pay its shop price as well.
+- Rule: Below 0 you can not buy anything until what you earn has paid it off.
+- Rule: He never comes while you owe him, or at the last two depths before a run is won.
+- Rule: He never has fusions, charms that stack, or anything you hold or voided.
+- Uses it, Editions: Every item he has comes with an edition.
+- Uses it, Fat Wallet: Borrowed coins are coins you hold, so 40 of them are +4 Mult until you pay.
+- Uses it, Double Up: Doubles borrowed coins too, up to 20 more.
+- Uses it, Big Spender: Paying him back does not count as coins spent.
+- Works against it, Fusions: Fuse his item before it is paid and you owe its price as well.
+- Works against it, Magpie's Debt: Both can put you below 0 at the same boss.
+- Works against it, Goblin Toll: Both can put you below 0 at the same boss.
+- Fat Wallet: Borrow 40 coins and it is at +4 Mult at once, for as long as you put off paying.
+- Golden Goose: Borrowed coins earn interest, up to 10 a jar.
+- Savings Account: Borrowed coins earn interest, up to 8 a jar.
+- Vault: Borrowed coins earn interest, and it raises the most a jar can pay.
+- Compound Interest: The interest on borrowed coins counts for good, even after you pay him back.
+- Double Up: Borrow first and the ticket has more to double, up to 20 more.
+- Voided Voucher: He never offers a voided item.
+- Against Haggler: Sell his item before you have paid it off and he wants its price on top of what you owe.
+- Against Dodgy: A wrong cup loses the item you still owe for, so you pay its price as well.
+- Against The Scalper: What you sold him is gone when Tygar calls, unless you buy it back first.
 
 ### Ways to play
 
