@@ -6,7 +6,7 @@
 const {A,srv,launch,open}=require('./kit.js'),t0=Date.now();
 (async()=>{const s=await srv(),url='http://localhost:'+s.address().port+'/',b=await launch(),F=new Map(),note=(w,E)=>{for(const[k,m,at]of E){const id=k+' '+m+' '+at,o=F.get(id)||{k,m,at,w:[],n:0};o.n++;if(!o.w.includes(w))o.w.push(w);F.set(id,o);}};
  const page=d=>open(b,url,d,note);
- const p0=await page('up'),L=await p0.evaluate(()=>__list()),RT=await p0.evaluate(()=>__roots());await p0.context().close();
+ const p0=await page('up'),L=await p0.evaluate(()=>__list()),RT=await p0.evaluate(()=>__roots()),KW=await p0.evaluate(()=>[...(KWL.length===KWD.length?[]:['the key words and their meanings are not the same length']),...[...VSPS].filter(k=>kwI(SPN[k])<0).map(k=>SPN[k]+' has no key word (KWL, rogue.js)')]);if(KW.length)note('the key words',KW.map(m=>['word',m,'']));await p0.context().close();
  const jobs=[],D=(A.dir||'up,side,pc').split(',');let B=L.boss;if(A.boss)B=B.filter(x=>A.boss.split(',').includes(x));
  if(A.only!=='screens'){const J=D.flatMap(d=>B.map(x=>({d,boss:x,it:[]})));L.items.filter(x=>x[1]!=='flag').forEach((it,i)=>J[i%J.length].it.push(it));if(!A.boss)J.push({d:D[0],boss:'fog',it:[['ch','flag']],flag:1}); /* White Flag: bosses never reach phase 2, so it has a jar of its own */J.forEach((j,i)=>{j.i=i;j.jt=L.jars[i%L.jars.length];j.st=1+i%8;j.cur=L.cur[i%L.cur.length];j.ct=i%2?0:L.ct[(i>>1)%L.ct.length];jobs.push(j);});}
  if(A.only!=='jars')for(const d of D)for(const r of RT)jobs.push({d,scr:r});
