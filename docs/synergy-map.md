@@ -10329,8 +10329,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: 4 depths, each about as hard as two normal ones averaged. Every jar pays double. Beating the depth 4 boss ends the run.
 - Rule: The jar and the seed are the same for all players.
 - Rule: Finishing one pays Buds: 10, 2 for each depth cleared and 10 for a win. Each day in a row after the first adds 5, up to 20 from the fifth day. A run given up before a depth is cleared pays nothing.
-- Rule: Three daily missions pay 10, 15 and 20 Buds, out of 73. They count here and in your own runs, on any jar. 12 of the 25 hard ones also give a scratchy, and so does doing all three in a day.
-- Rule: Every finished daily run gives a scratchy, which can hold a Fella. The further you get, the better the chance.
+- Rule: Three daily missions pay 10, 15 and 20 Buds, out of 73. They count here and in your own runs, on any jar. 12 of the 25 hard ones also give a scratchy, and so does doing all three in a day. They don't count in a race, co-op or a challenge.
+- Rule: Every finished daily run gives a scratchy, which can hold a Fella. The further you get, the better the chance: 1 in 20 if you go out at depth 1, 1 in 4 for a win. One from a mission, or from all three, is 1 in 4 too. The Daily shop's is 1 in 8.
 - Rule: Buds only buy looks and one scratchy a day, in the Daily shop.
 - Rule: Daily all time adds up every finished day: 10 for finishing, 5 a depth, 35 to 50 for a win, 3 for each player beaten (30 at most).
 - Uses it: The normal run.
