@@ -1,4 +1,4 @@
-/* the Ideas tab: what we propose, for the user to say yes, change or no to (29 Dec). ideas.json has the text, written by hand: g = groups {t, w, i: [{id, n: name, k: kind, s: where it comes from, y: the user's own words, p: [ids it is fused from], d: what it does, h: a note, a: its scene, q: a question}]}. Loaded after fuse.js, shares its fB, fIc and FB.
+/* the Ideas tab: what we propose, for the user to say yes, change or no to (29 Dec). ideas.json has the text, written by hand: g = groups {t, w, i: [{id, n: name, k: kind, s: where it comes from, y: the user's own words, p: [ids it is fused from], b: what it is for (Extends, Bends a rule or Helps), d: what it does, h: a note, a: its scene, q: a question}]}. Loaded after fuse.js, shares its fB, fIc and FB.
    IA['id'] = {v: 'yes' | 'change' | 'no' | '', n: note, t: changed}, and IA.more = {n} for the box at the end. Saved as ideas/<id> and on this device, the newer copy wins. An id is never used again for another idea */
 let IJ=null,IA={},idb=null;const ILS='overripe-ideas-1',IV=[['yes','Build it'],['change','Change it'],['no','No']];
 try{IA=JSON.parse(localStorage.getItem(ILS))||{};}catch(e){}
@@ -12,7 +12,7 @@ const iNote=(id,lab,ph)=>{const t=el('textarea');t.id='i-'+id;t.maxLength=2000;t
 const iCard=x=>{const c=el('article','id'),h=el('div','ih'),t=el('div'),b=el('div','ib'),dress=()=>{const v=(IA[x.id]||{}).v||'';c.dataset.v=v;b.querySelectorAll('button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.i===v));};c.dataset.id=x.id;
  t.append(el('b','n',x.n),el('small','',x.k+(x.s?'. '+x.s:'')));h.append(t);c.append(h);if(x.y){const q=el('blockquote','',x.y);q.prepend(el('small','','You wrote'));c.append(q);}
  if(x.p){const p=el('div','ip');for(const k of x.p){const f=FB[k];if(!f)continue;const d=el('div'),s=el('div');s.append(el('b','n',f.n),el('small','',f.d));d.append(fIc(f),s);p.append(d);}c.append(p);}
- c.append(el('p','iw',x.d));if(x.h)c.append(el('p','in',x.h));if(x.a)c.append(el('p','in','In the jar: '+x.a));if(x.q)c.append(el('p','iq',x.q));
+ if(x.b)c.append(el('p','ir',x.b));c.append(el('p','iw',x.d));if(x.h)c.append(el('p','in',x.h));if(x.a)c.append(el('p','in','In the jar: '+x.a));if(x.q)c.append(el('p','iq',x.q));
  for(const[v,s]of IV){const q=fB(s,()=>{iSet(x.id,{v:(IA[x.id]||{}).v===v?'':v});dress();if(IA[x.id].v==='change')n.focus({preventScroll:true});});q.dataset.i=v;b.append(q);}
  const n=iNote(x.id,'Note on '+x.n,x.q?'Your answer, or what to change':'What to change, or anything else');c.append(n,b);dress();return c;};
 const iShow=()=>{$('im').replaceChildren(...IJ.g.map(g=>{const s=el('section','ig'),l=el('div','il');l.append(...g.i.map(iCard));s.append(el('h2','',g.t),el('p','iu',g.w),l);return s;}),(()=>{const s=el('section','ig');s.append(el('h2','','Anything else'),iNote('more','Your own ideas','Ideas that are not here yet, or a note on all of them.'));return s;})());iCnt();iSize();};
