@@ -4,6 +4,11 @@ Dee, 1 Jan: "1 in 9 in fine, do the animations now", then "I already found fault
 
 **How often (Dee's answer): Lou joins the shared roll (`WHOD`, 1 depth in 12) like the others, with no weight of her own.** That is about 1 full run in 9. Bev the same.
 
+> **Lou is on hold (1 Jan, 3:13 PM).** Dee does not accept her arms below. They are drawn again from nothing in `src/lou_arms.py`: five stills, `lou-arms-1-resting.png` to `lou-arms-5-beside-tygar.png`, waiting for Dee's yes. `lou-art.js`, her clips, her stills and `cast-six.png` still have the REJECTED arms: do not build Lou from them. Bev is not part of this.
+> - The sleeve is the side of her coat, from the collar out and down to a low elbow, as Tygar's. Only the forearm and hand come forward. Long sleeves, a cuff, a wrist, then the hand.
+> - At the bowl both hands lean on the seat and the chain goes by itself. The gold moves to the front of the bowl, clear of her glove, as wide as before: `ZN` in `lou_arms.py` (62 to 116, 69 to 109, 75 to 103 degrees).
+> - After the yes: every pose, the bowl sideways, `W.zone`, the clips and stills again.
+
 | File | What it is |
 |---|---|
 | `lou-art.js`, `bev-art.js` | `LOUA` and `BEVA`: every picture, in the format of `tygar-art.js` (P, R, F, A, S, W). 332 and 283 KB before zipping |
