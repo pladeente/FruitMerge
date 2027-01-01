@@ -1,6 +1,6 @@
-# Orchard scenes inside the jar: batches 1 and 2 of the 44 missing (31 Dec 2026)
+# Orchard scenes inside the jar: batches 1 to 3 of the 44 missing (31 Dec 2026 to 2 Jan 2027)
 
-Art only. Batch 1 was made on main v1.287 (ed90f3d), batch 2 checked on v1.295 (e484e16), both in the one `orchard-scenes.js`. No game file is changed. The user approves each batch before the next is drawn. `orchard-scenes.js` is the art and a working drop-in, `batch-1-clip-1.gif`, `batch-1-clip-2.gif` and `batch-1-whole-jar.gif` show it in the real jar, `batch-1-sheet.png` is the stills (left idle, right acting). The `batch-2-` files are the same for batch 2.
+Art only. Batch 1 was made on main v1.287 (ed90f3d), batch 2 checked on v1.295 (e484e16), batch 3 on v1.304.1 (a09bbcd), all in the one `orchard-scenes.js`. No game file is changed. The user approves each batch before the next is drawn. `orchard-scenes.js` is the art and a working drop-in, `batch-1-clip-1.gif`, `batch-1-clip-2.gif` and `batch-1-whole-jar.gif` show it in the real jar, `batch-1-sheet.png` is the stills (left idle, right acting). The `batch-2-` and `batch-3-` files are the same for those batches.
 
 ## Batch 1
 | Item | id | Scene key | Scene | Acts on |
@@ -34,6 +34,24 @@ All ten scene keys are the item ids and exist already. On the rim too: the first
 
 Tall when they act (pogo, jackbox, dolls): on the lower rows their hop covers the foot of the piece above for a moment.
 
+## Batch 3
+All ten scene keys are the item ids and exist already. On the rim too: Venus Flytrap, Confetti Cannon, Sleepy Hollow, Stunt Double, Spirit Level. The other five only had a burst at the merge.
+
+| Item | id | Scene | Acts on |
+|---|---|---|---|
+| Pufferfish | `puffer` | a yellow pufferfish on a string tied to a low holly bush; it blows up round, spikes out | `puffer`, `vdrop` balloon, thorn, pfr (its share) |
+| Wine Cellar | `wine` | a bottle and a glass on a barrel; the cork pops, the glass fills | `wine`, `vdrop` ghost, ovr, spi (its share) |
+| Soufflé | `souffle` | a soufflé in a white dish on a board; it rises, steam | `souffle`, `vdrop` ovr, balloon, sfl (its share) |
+| Venus Flytrap | `flytrap` | a flytrap in a clay pot; it opens and snaps shut | `flytrap`, `vdrop` ovr, thorn, fly (its share) |
+| Sourdough Starter | `starter` | a jar of dough under a checked cloth; the dough lifts the cloth, a bud drops off | `starter`, `vdrop` ovr, pod, str (its share) |
+| Confetti Cannon | `confetti` | a striped cannon on a wheel; confetti flies | `confetti`, `vdrop` cham, pod, crk (its share) |
+| Devilled Eggs | `eggs` | half an egg with horns and a tail on holly; flames each side | `eggs`, `vdrop` yolk, thorn, dev (its share) |
+| Sleepy Hollow | `hollow` | a jack-o'-lantern asleep in a nightcap on a hollow stump; it wakes, face lit | `hollow`, `vdrop` ghost, thorn, hdl (its share) |
+| Stunt Double | `stunt` | a blue ghost in a crash helmet; a red one slides out from behind | `hyb` dop go, `vdrop` ghost, cham, dop (its share) |
+| Spirit Level | `slevel` | a spirit level on a sawhorse, a ghost for the bubble; it splits into two | `hyb` twn go, `vdrop` ghost, yolk, twn (its share) |
+
+The jack-o'-lantern, the pufferfish and the ghosts have faces, as on their icons.
+
 ## The look, for the batches after this
 - **Cell:** `g.P`, the fruit's own cell (4 px on a 480 wide jar, 3 on a 400). The older diorama's `orQ` is twice that. A piece is 21 to 27 cells wide and up to 28 tall, foot at (0,-1). The cell never shrinks.
 - **The object is the one on the item's 24x24 icon**, drawn again as a thing standing in the orchard. A fusion shows something of both halves. No faces on objects.
@@ -58,17 +76,7 @@ Tall when they act (pogo, jackbox, dolls): on the lower rows their hop covers th
 ## Tested
 In Node with the game's own code: each item alone until it really acted, eight at once with a full jar, beside older pieces, Terraces, a 400 wide jar, a boss jar (Cold Snap), reduced motion. About 0.8 ms a frame headless with eight held, the painted wall included. **Not tested:** a browser, a phone, the phone held sideways, The Splice, the shop.
 
-## The 24 left
-- Pufferfish `puffer` (Dandelion Field + Holly Bush)
-- Wine Cellar `wine` (Will-o'-Wisp + Fruit Fly Trap)
-- Soufflé `souffle` (Fruit Fly Trap + Dandelion Field)
-- Venus Flytrap `flytrap` (Fruit Fly Trap + Holly Bush)
-- Sourdough Starter `starter` (Fruit Fly Trap + Sunflower Row)
-- Confetti Cannon `confetti` (Kaleidoscope Rose + Sunflower Row)
-- Devilled Eggs `eggs` (Siamese Squash + Holly Bush)
-- Sleepy Hollow `hollow` (Will-o'-Wisp + Holly Bush)
-- Stunt Double `stunt` (Will-o'-Wisp + Kaleidoscope Rose)
-- Spirit Level `slevel` (Will-o'-Wisp + Siamese Squash)
+## The 14 left
 - Trail Mix `tmix` (Will-o'-Wisp + Sunflower Row)
 - Rock Candy `rcandy` (Fruit Fly Trap + Sugar Glass Pear)
 - Opera House `ophouse` (Sugar Glass Pear + Holly Bush)

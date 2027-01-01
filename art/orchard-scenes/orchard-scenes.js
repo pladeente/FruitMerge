@@ -1,4 +1,4 @@
-/* Overripe: Orchard scenes inside the jar, batches 1 and 2 (31 Dec 2026). Art only, a drop-in: load it after splash9.js (and after fx.js, engine.js), nothing else changes. NOTES.md has the wiring.
+/* Overripe: Orchard scenes inside the jar, batches 1 to 3 (31 Dec 2026 to 2 Jan 2027). Art only, a drop-in: load it after splash9.js (and after fx.js, engine.js), nothing else changes. NOTES.md has the wiring.
    One cell = g.P, the fruit's own cell (the old diorama's orQ is twice that). Each piece is baked once per state as an image: idle is mixed OSW toward the jar's wall so fruit read in front, a proc shows it in full colour with a yellow ring while it hops. The hop and the ring are the same for every item. */
 const OSW=.36, /* how far an idle piece is mixed toward the jar's wall */
  OSH=[0,2,4,5,4,2,0,1,0], /* the hop, in cells, one step each 1/12 s */
@@ -184,6 +184,79 @@ Object.assign(OSP,{
   o.on(q=>q.r(-2,cy-r-2,5,2,(i)=>i<0?'#fff3a0':i<2?'#ffd43b':'#e09600'));o.on(q=>q.r(-2,cy+r,5,2,(i)=>i<1?L[2]:L[0]));
   if(a)for(const[x,y,c]of[[-1,-.6,0],[1,-.8,1],[-1,.3,2],[1,.2,3],[.1,-1.1,2]]){const n=r+1+a*2,X=x*n,Y=cy+y*n;o.p(X,Y,H[c]).p(X+1,Y,H[c]).p(X,Y+1,H[c]).p(X+1,Y+1,'#ffffff');}}}
 });
+/* ---- batch 3 (2 Jan 2027) ---- */
+Object.assign(OSP,{
+ /* Pufferfish: a yellow pufferfish floating like a balloon, its string tied in a low holly bush. Proc: it blows up round and its spikes stand out */
+ puffer:{w:21,h:27,k:'puffer',d(o,k,a){const Y=['#b86a10','#e09600','#ffd43b','#ffe98a','#fffbe0'],O=['#c9500e','#fb8500','#ffb03a'],L=OSR.bram,rx=a===1?7:a?7.6:7,ry=a===1?6:a?7.4:4.8,cy=-18+(a?0:k),n=a>1?3:1;
+  for(let j=Math.round(cy+ry)+(a>1?3:2);j<=-5;j++)o.p(Math.round(Math.sin(j*.6)),j,'#5f5a6b');
+  o.on(q=>OSC(q,-4,-3,5,2.8,L));o.on(q=>OSC(q,4,-3,5,2.8,L),L[0]);for(const[i,j]of[[-2,-3],[1,-4],[4,-2]])o.on(q=>q.r(i,j,2,2,(x,y)=>x===i&&y===j?'#ffc9a8':y===j?'#e63946':'#a3202c'),L[0]);
+  /* the tail fan */o.on(q=>q.rows(Math.round(rx)-1,cy-4,['...oo','..ooO','.ooO.','ooOO.','ooOO.','.ooO.','..ooO','...oO'],{o:O[2],O:O[1]}));
+  /* the spikes: short and pale at rest, long when it is blown up; none where the face and the tail are */o.on(q=>{for(const t of[-2.5,-1.95,-1.4,-.85,.85,1.4,1.95,2.5]){const c=Math.cos(t),z=Math.sin(t);for(let u=0;u<=n;u++)q.s(Math.round(c*(rx+u)),Math.round(cy+z*(ry+u)),u===n?'#fff2d8':'#b86a10');}});
+  o.on(q=>q.e(0,cy,rx+.2,ry+.2,(i,j)=>j>cy+ry*.3?(i>rx*.4?'#ecd0a6':'#fff8e4'):OSS(0,cy,rx,ry,Y)(i,j)));for(const[i,j]of[[0,-3],[3,-2],[-1,-2]])o.s(i,cy+j-(a>1?1:0),Y[1]).s(i+1,cy+j-(a>1?1:0),Y[1]);
+  o.on(q=>q.rows(1,cy-1,['ooo.','oooO','.oOO'],{o:O[2],O:O[1]}),O[0]);
+  /* eye and lips, facing left */o.r(-5,cy-3,3,3,'#ffffff').r(-5,cy-2,2,2,'#2a1a3a');o.on(q=>q.r(-Math.round(rx)-1,cy,2,2,(i,j)=>j===cy?'#ff8fab':'#d6339a'));}},
+ /* Wine Cellar: a green bottle and a glass of red on an oak cask. Proc: the cork flies and the wine fizzes out, the glass fills to the top */
+ wine:{w:21,h:27,k:'wine',d(o,k,a){const B=['#40242c','#6e4420','#a9713a','#dca064','#ecd0a6'],G=['#133a3c','#1d5a38','#38862a','#5da63a','#b8ec6e'],R=['#6a1236','#a3202c','#e63946','#ff7a55'];
+  o.on(q=>{for(let j=-10;j<=-1;j++){const w=j<-9||j>-2?8:j<-7||j>-4?9:10;for(let i=-w;i<=w;i++)q.s(i,j,(j===-8||j===-3)?(i<-3?'#c4d0e0':i<4?'#8fa3bd':'#5d7189'):(i+40)%5===0?B[1]:i<-5?B[3]:i<4?B[2]:B[1]);}q.r(-8,-11,17,1,B[4]);});o.on(q=>q.r(-1,-7,3,3,(i,j)=>i===0&&j===-6?B[0]:B[3]),B[0]);
+  /* the bottle */o.on(q=>{q.r(-8,-20,7,9,(i)=>i===-8?G[3]:i<-5?G[2]:i<-2?G[1]:G[0]);q.r(-7,-21,5,1,(i)=>i<-5?G[2]:G[1]);q.r(-6,-25,3,4,(i)=>i===-6?G[3]:i===-5?G[2]:G[1]);});o.s(-7,-19,G[4]).s(-7,-18,G[4]);o.r(-8,-17,7,4,(i)=>i<-3?'#fff2d8':'#ecd0a6').r(-6,-16,3,2,(i,j)=>(i+j)%2?'#b388eb':'#6b3fb0');
+  if(!a)o.on(q=>q.r(-6,-27,3,3,(i,j)=>j===-25?'#a3202c':i===-6?'#ff7a55':'#e63946'));
+  /* the glass */const top=a>1?-20:a?-19:-18+k*0;o.on(q=>{for(let j=-21;j<=-16;j++){const w=j>-17?2:3;for(let i=-w;i<=w;i++)q.s(5+i,j,Math.abs(i)===w||j<top?(i<0?'#ffffff':'#c8f4ff'):i<0?R[2]:R[1]);}q.r(4,-15,2,3,(i)=>i===4?'#ffffff':'#8fdcf8');q.r(2,-12,7,1,(i)=>i<5?'#ffffff':'#8fdcf8');});
+  if(a){const n=a*2;o.p(-5,-27-n*1.6,'#dca064').p(-4,-27-n*1.6,'#a9713a').p(-5,-28-n*1.6,'#ecd0a6').p(-4,-28-n*1.6,'#dca064');for(let j=0;j<a+1;j++)o.p(-5,-26-j,j%2?R[3]:R[2]).p(-4+(j&1?-2:0),-26-j,R[2]);for(const[x,y]of[[-2,-1],[2,-1.2],[-1.3,.4],[1.4,.2]])o.p(-5+x*(1+a*.7),-26+y*a,R[2]).p(-5+x*(1+a*.7),-25+y*a,R[1]);}}},
+ /* Souffle: a white ramekin with a golden top, set on a tree stump to cool. Proc: the top rises high over the rim, steam comes off it */
+ souffle:{w:19,h:24,k:'souffle',d(o,k,a){const Y=['#a85a12','#e09600','#ffc53a','#ffe070','#fff3b0'],W=['#8f8a99','#c9c3d4','#ece8f2','#ffffff'],B=OSR.bark,u=a===1?1:a?6:0;
+  o.on(q=>{q.r(-9,-4,19,4,(i,j)=>j===-4?B[4]:i<-3?B[3]:i<4?B[2]:B[1]);q.s(-10,-1,B[2]).s(10,-1,B[1]);});o.l(-5,-3,-5,-1,B[1]).l(4,-3,4,-1,B[1]);
+  /* the top: two soft bulges over one wide one */o.on(q=>{for(let j=0;j<u+2;j++)q.r(-6,-14-j,13,1,(i)=>i<-3?Y[3]:i<3?Y[2]:Y[1]);const t=-16-u;q.e(-3,t,4.6,3.2,OSS(-3,t,4.6,3.2,Y));q.e(4,t+.4,4,2.8,OSS(4,t,4,2.8,Y));q.r(-8,t+1,17,2,(i)=>i<-4?Y[3]:i<4?Y[2]:Y[1]);});for(const[i,j]of[[-4,-16],[2,-16],[5,-15],[-1,-15]])o.s(i,j-u,Y[1]).s(i+1,j-u,Y[1]);
+  /* the dish: a rim and ribs */o.on(q=>q.r(-9,-14,19,2,(i,j)=>j===-14?W[3]:i<4?W[2]:W[1]));o.on(q=>{for(let j=-12;j<=-5;j++){const w=j>-7?7:8;for(let i=-w;i<=w;i++)q.s(i,j,(i+40)%3===0?(i<3?W[1]:W[0]):i<0?W[3]:i<5?W[2]:W[1]);}});
+  const st=(x,y)=>{for(let j=0;j<5;j++)o.p(x+[0,1,1,0,-1][(j+k+(a||0))%5],y-j,j<3?'#ffffff':'#e6eef8').p(x+1+[0,1,1,0,-1][(j+k+(a||0))%5],y-j,'#c9d2e0');};if(a)for(const x of[-5,0,5])st(x,-21-u-(x?0:1));else st(1,-20);}},
+ /* Venus Flytrap: a big green trap with a red mouth and white teeth, in a clay pot. Proc: it gapes, then snaps shut on a fruit */
+ flytrap:{w:21,h:27,k:'flytrap',d(o,k,a){const L=OSR.leaf,P=OSR.terra,M=['#6a1236','#a01e62','#ff4d8d'],g=a===1?6:a?0:3+k*0,cy=-15;
+  o.on(q=>{q.r(-6,-6,13,2,(i,j)=>i<-2?P[4]:i<3?P[3]:P[2]);for(let j=-4;j<=-1;j++){const w=j>-3?4:5;q.r(-w,j,2*w+1,1,(i)=>j===-4?P[0]:i<-1?P[3]:i<3?P[2]:P[1]);}});
+  o.on(q=>q.r(-1,-11,3,5,(i)=>i<0?L[3]:i<1?L[2]:L[1]));o.on(q=>q.rows(-10,-10,['.443...','4433322.','..332222','....2221'],{1:L[0],2:L[1],3:L[3],4:L[4]}));o.on(q=>q.rows(3,-10,['...344.','.2233344','222233..','1222....'],{1:L[0],2:L[1],3:L[3],4:L[4]}));
+  /* the lower jaw, the mouth, the upper jaw, the teeth between */const u=cy-g;o.on(q=>{for(let j=0;j<5;j++){const w=[9,9,8,7,4][j];q.r(-w,cy+j,2*w+1,1,(i)=>i<-w*.4?L[3]:i<w*.4?L[2]:L[1]);}for(let j=1;j<=g;j++)q.r(-8,cy-j,17,1,(i)=>j===1||j===g?M[1]:M[0]);for(let j=0;j<6;j++){const w=[9,9,9,8,6,3][j];q.r(-w,u-1-j,2*w+1,1,(i)=>i<-w*.35?L[4]:i<w*.3?L[3]:i<w*.7?L[2]:L[1]);}});
+  o.r(-9,cy,19,1,a>1?L[0]:M[2]);if(g)o.r(-9,u-1,19,1,M[2]);if(g>1){const n=g>4?2:1;for(let i=-8;i<=8;i+=2){for(let j=0;j<n;j++)o.s(i,u+j,'#ffffff');if(i<8)for(let j=0;j<n;j++)o.s(i+1,cy-1-j,'#ffffff');}}else for(let i=-8;i<=8;i+=2)o.s(i,cy,'#ffffff').s(i,cy+1,'#ffffff').s(i+1,cy-1,'#ffffff');
+  for(const[i,j]of[[-5,-4],[3,-5],[6,-3]])o.s(i,u+j,L[2]).s(i+1,u+j,L[2]);
+  if(a===1)o.on(q=>q.rows(-2,cy-5,['..g..','.rrR.','hrrrR','rrrRR','.rRR.'],{g:'#38862a',h:'#ffc9a8',r:'#e63946',R:'#a3202c'}),M[0]);else if(a===3)o.p(-12,-20,L[3]).p(12,-20,L[3]).p(-12,-15,'#ff7a55').p(12,-15,'#ff7a55');}},
+ /* Sourdough Starter: a glass jar of dough with a checked cloth tied over it. Proc: the dough swells, lifts the cloth and a bud drops off it */
+ starter:{w:25,h:26,k:'starter',d(o,k,a){const D=['#a08662','#dcb884','#f0d8a8','#fff2d8','#ffffff'],u=a===1?1:a?5:0,lv=-13-(a?1:0);
+  /* the jar */o.on(q=>{q.r(-8,-16,17,16,(i,j)=>{if(j===-1)return i<2?'#ffffff':'#8fdcf8';if(i===-8||i===-7)return '#ffffff';if(i>6)return i===8?'#1f7fb0':'#4cc9f0';return j<lv+Math.round(Math.sin(i*.9)*.6)?'#c8f4ff':i<-2?D[3]:i<4?D[2]:D[1];});q.d(-8,-16).d(8,-16).d(-8,-1).d(8,-1);});
+  for(const[i,j,b]of[[-4,-9,1],[1,-11,0],[3,-6,1],[-2,-4,0],[-5,-5,0],[1,-7,0]]){const y=j-(k&&!a?1:0);o.s(i,y,D[1]).s(i+1,y,D[0]);if(b)o.s(i,y-1,D[1]).s(i+1,y-1,D[1]);}o.s(-6,-14,'#ffffff');
+  /* dough pushing out under the cloth */if(a>1)o.on(q=>{q.e(0,-18,8.4,3,OSS(0,-18,8.4,3,D));q.r(-8,-17,17,2,(i)=>i<-2?D[3]:i<4?D[2]:D[1]);q.r(6,-16,3,4,(i)=>i<8?D[2]:D[1]);});
+  /* the cloth: red checks, a string */const y=-17-u;o.on(q=>{for(let j=-5;j<=1;j++){const w=j<-4?4:j<-3?6:j<-1?7:j<0?8:9;for(let i=-w;i<=w;i++){if(j===1&&(i+40)%3===0)continue;const c=((i+40)>>1&1)+((j+40)>>1&1);q.s(i,y+j,j===-1?(i<2?'#ffd43b':'#e09600'):c===0?'#ffffff':c===1?'#ff7a7a':i<3?'#e63946':'#a3202c');}}});
+  /* the bud, the next size down */if(a>1){const X=a===2?10:12,Yy=a===2?-13:-5;o.on(q=>q.e(X,Yy,2.8,2.8,OSS(X,Yy,2.8,2.8,D)),D[0]);}}},
+ /* Confetti Cannon: a striped cannon on a wooden wheel. Proc: it kicks back and fires a burst of paper */
+ confetti:{w:24,h:22,k:'confetti',d(o,k,a){const Y=['#a85a12','#e09600','#ffd43b','#fff3a0'],R=['#6a1236','#a3202c','#e63946','#ff7a55'],B=OSR.bark,kx=a===1?-2:a===2?-1:0,ky=a===1?1:0;
+  /* the trail of the carriage */o.on(q=>{for(let i=0;i<14;i++)q.r(-2+i+kx,-4+Math.round(i*.22),1,3,(x,j)=>j<-3+Math.round(i*.22)?B[3]:B[1]);});
+  /* the barrel, pointing up and right: cells along (u) and across (v) it */o.on(q=>{const c=.72,s=.69;for(let j=-24;j<=2;j++)for(let i=-12;i<=16;i++){const x=i+4,y=j+7,u=x*c-y*s,v=x*s+y*c,W=u>14?4.6:4-u*.02;if(u<-3.4||u>17||Math.abs(v)>W)continue;const t=(v+W)/(2*W),n=t<.22?3:t<.5?2:t<.78?1:0,Q=u>14||u<-.5?R:(Math.floor((u+.5)/3)%2?R:Y);q.s(i+kx,j+ky,u>16?'#40242c':Q[n]);}});
+  /* the wheel */const X=-4+kx,wy=-5;o.on(q=>{q.e(X,wy,5.3,5.3,(i,j)=>{const d=Math.hypot(i-X,j-wy);return d>3.7?(i-X+j-wy<-2?B[3]:i-X+j-wy<3?B[2]:B[1]):(Math.abs(i-X)<1||Math.abs(j-wy)<1)?B[3]:B[0];});});o.on(q=>q.r(X-1,wy-1,3,3,(i,j)=>i===X&&j===wy?'#fff3a0':'#e09600'),B[0]);
+  const C=['#ff4d8d','#35c2b4','#ffd43b','#b388eb','#7bc950','#4cc9f0'];if(a)[[.9,-.9],[1.3,-.3],[.3,-1.2],[1.1,.3],[-.5,-1.1],[.6,-.4],[-.9,-.6],[1.5,-.9],[0,-.7]].forEach(([x,y],i)=>{const n=1+a*2,X=6+x*n,Yy=-21+y*n*.9+(a>2?i%3:0);o.p(X,Yy,C[i%6]).p(X+1,Yy,C[i%6]);if(i%2===0)o.p(X,Yy+1,C[i%6]).p(X+1,Yy+1,C[i%6]);});}},
+ /* Devilled Eggs: half a boiled egg with red horns and a tail, in straw with holly leaves. Proc: flames lick up round it and the tail whips */
+ eggs:{w:21,h:22,k:'eggs',d(o,k,a){const R=OSR.red,G=OSR.gold,L=OSR.bram,Y=['#c9700e','#e09600','#ffc53a','#ffe070','#fff3b0'];
+  if(a){const f=a&1;for(const[x,h]of[[-7,15],[8,14],[-11,10],[11,10]]){const H=h+(f?1:-1)*(x%2?1:-1);o.on(q=>{for(let j=0;j<H;j++){const w=Math.max(0,Math.round(2.3*(1-j/H)+Math.sin(j+f*2)*.3));q.r(x-w,-3-j,2*w+1,1,(i)=>i===x&&j<H*.6?'#ffd43b':j<H*.5?'#fb8500':'#e63946');}});}}
+  /* the tail */const t=a?(a===2?3:0):k;o.on(q=>{for(const[i,j]of[[7,-5],[8,-5],[9,-6],[10,-7],[10,-8],[10,-9]])q.s(i,j-(i>8?t>1?1:0:0),R[1]).s(i+1,j-(i>8?t>1?1:0:0),R[2]);q.rows(8,-13-(t>1?1:0),['..r..','.rrR.','rrrRR','..R..'],{r:R[2],R:R[1]});});
+  /* horns */o.on(q=>q.rows(-9,-20,['r....','rr...','hrr..','.hrrR','..rrR','...rR'],{h:R[3],r:R[2],R:R[1]}));o.on(q=>q.rows(5,-20,['....r','...rr','..rrR','hrrR.','hrR..','hR...'],{h:R[3],r:R[2],R:R[1]}));
+  /* the egg and its yolk */o.on(q=>q.e(0,-10,7.3,8.2,(i,j)=>{const u=(i/7.3+(j+10)/8.2)/2;return u>.42?'#c9c3d4':u>.2?'#e6e2f0':'#ffffff';}));o.on(q=>q.e(0,-9,4,4.3,OSS(0,-9,4,4.3,Y)),'#c9b89a');for(const[i,j]of[[-2,-11],[1,-10],[-1,-8],[2,-8],[0,-6]])o.s(i,j,R[2]);
+  /* straw and holly */o.on(q=>q.r(-9,-3,19,3,(i,j)=>(Math.abs(i)===9&&j===-3)?null:(i*2+j+40)%3===0?G[1]:(i+j)%4===0?G[3]:G[2]));for(const d of[0,1])o.on(q=>q.rows(d?2:-8,-5,['.33.33.','2344332','.22222.'],{2:L[1],3:L[3],4:L[4]},d));o.on(q=>q.r(-1,-5,3,3,(i,j)=>i===-1&&j===-5?'#ffc9a8':i===1||j===-3?'#a3202c':'#e63946'));}},
+ /* Sleepy Hollow: a jack-o'-lantern asleep in a blue nightcap, on a hollow stump. Proc: it wakes, its eyes and mouth blaze */
+ hollow:{w:21,h:27,k:'hollow',d(o,k,a){const O=['#8a3208','#c9500e','#fb8500','#ffb03a','#ffd98a'],C=['#1a2c58','#234a86','#1f7fb0','#4cc9f0','#c8f4ff'],B=['#2a1a24','#4a3030','#6e5048','#94766a','#bda394'],y=a?0:k*0;
+  /* the stump and its hollow */o.on(q=>{for(let j=-9;j<=-1;j++){const w=j>-2?8:j>-4?7:6;for(let i=-w;i<=w;i++)q.s(i,j,(i+j*2+60)%7===0?B[1]:i<-w*.4?B[3]:i<w*.4?B[2]:B[1]);}});o.e(0,-4,2.6,2.8,a?'#5a2a0a':'#1a0f18');if(a)o.s(0,-3,'#fb8500').s(0,-4,'#ffb03a');
+  /* the pumpkin, in ribs */o.on(q=>{q.e(-5,-14,4.4,5,OSS(-5,-14,4.4,5,O));q.e(5,-14,4.4,5,OSS(4,-14,5,5,[O[0],O[0],O[1],O[2],O[3]]));});o.on(q=>q.e(0,-14,4.6,5.4,OSS(0,-14,4.6,5.4,O)),O[1]);
+  const E=a?'#fff3a0':'#5a2408',M=a?'#ffd43b':'#5a2408';if(a){for(const x of[-5,2])o.rows(x,-16,['y...','yyy.','yyyy'],{y:E},x<0?0:1);o.rows(-6,-12,['y.........y.','yyyyyyyyyyy.','.yy.yyy.yy..'],{y:M});}else{for(const x of[-5,2])o.rows(x,-15,['y..y','.yy.'],{y:E});o.r(-2,-11,4,1,M).s(-3,-12,M).s(2,-12,M);}
+  /* the nightcap, its tip hanging to the right */o.on(q=>{for(let j=0;j<7;j++){const w0=-6+j,w1=6+(j<3?0:j-3);q.r(w0,-20-j,w1-w0+1,1,(i)=>i<w0+3?C[4]:i<w0+6?C[3]:i<w1-2?C[2]:C[1]);}q.r(8,-25,3,6,(i)=>i<9?C[2]:C[1]);});o.on(q=>q.r(-8,-20,16,2,(i,j)=>j===-20?'#ffffff':i<2?'#e6eef8':'#c4d0e0'));const s=a?(a===2?1:-1):k;o.on(q=>q.e(10+s,-18,2,2,(i,j)=>i<=9+s&&j<-17?'#ffffff':'#c9c3d4'));
+  /* Z z */if(!a){const z=(x,y,n)=>{for(let i=0;i<n;i++)o.p(x+i,y,'#3a5a9a').p(x+i,y+n-1,'#3a5a9a').p(x+n-1-i,y+i,'#3a5a9a');};z(-10,-26-k,5);z(-13,-20-k,4);}}},
+ /* Stunt Double: a blue wisp in a crash helmet with a star. Proc: a second one just like it, in red, slides out from behind */
+ stunt:{w:23,h:25,k:'stunt',d(o,k,a){const fig=(X,y,F,V)=>{/* F the flame's five shades, V the visor's */
+   const T=['.33333333222..','4444443333322.','44444333333222','.4444333333222','..444333332222','..4443333322.2','..44433333222.','...44.33322...','.......332....'];o.on(q=>q.rows(X-6,y-10,T,{2:F[1],3:F[2],4:F[3]}));o.on(q=>q.rows(X-7,y-8,['.44','443','43.'],{3:F[2],4:F[4]}),F[0]);
+   o.on(q=>{q.e(X,y-16,6.4,6.4,(i,j)=>{const u=(i-X+j-y+16)/12;return u<-.3?'#ffffff':u<.25?'#e6e2f0':'#c9c3d4';});for(let j=y-22;j<=y-10;j++)for(let i=-2;i<=2;i++)if(q.g(X+i,j))q.s(X+i,j,i<1?'#e63946':'#a3202c');});
+   o.on(q=>q.r(X-7,y-16,11,4,(i,j)=>j===y-16?V[2]:i<X-4?V[2]:i<X?V[1]:V[0]));o.s(X-5,y-15,'#ffffff').s(X-4,y-15,'#ffffff').s(X-5,y-14,'#ffffff');
+   o.rows(X-2,y-21,['..y..','yyyyy','.yyy.','.y.y.'],{y:'#ffd43b'});};
+  const n=a===1?3:a?6:0;if(a)fig(n,0,['#6a1236','#a3202c','#e63946','#ff7a55','#ffc9a8'],['#41247c','#6b3fb0','#d9c2ff']);fig(-n,-k*0-(a?0:k),['#1a2c58','#234a86','#1f7fb0','#4cc9f0','#c8f4ff'],['#1a2c58','#1f7fb0','#8fdcf8']);}},
+ /* Spirit Level: a big level laid on a sawhorse, a ghost for its bubble. Proc: the ghost splits in two and they slide apart and back */
+ slevel:{w:25,h:23,k:'slevel',d(o,k,a){const B=OSR.bark,S=OSR.slate,Gl=a?['#b8ec6e','#e2f78a','#fff3a0']:['#7bc950','#b8ec6e','#e2f78a'];
+  /* the sawhorse */for(const d of[-1,1])o.on(q=>{for(let j=0;j<10;j++){const x=d*(6+Math.round(j*.35));q.r(x-1,-10+j,3,1,(i)=>i<x?B[3]:i===x?B[2]:B[1]);}});o.on(q=>q.r(-6,-5,13,2,(i,j)=>j===-5?B[3]:B[1]));
+  /* the level */o.on(q=>{q.r(-12,-22,25,12,(i,j)=>j===-22?'#fff3a0':j===-11?'#a85a12':Math.abs(i)>10?(i<0?S[2]:S[1]):i<2?'#ffd43b':'#e09600');});o.r(-9,-20,19,8,'#2a1a3a');o.r(-8,-19,17,6,(i,j)=>j===-19?Gl[2]:j>-15?Gl[0]:Gl[1]);for(const x of[-4,4])o.r(x,-19,1,6,'#38862a');
+  const gh=(x,y)=>o.on(q=>q.rows(x-2,y,['.www.','wKwKw','wKwKw','wwwww','wwwws','w.w.s'],{w:'#ffffff',s:'#b9b5ff',K:'#2a1a3a'}),'#38862a');
+  if(a){const n=[0,3,5,3][a];gh(-n,-19);gh(n,-19);}else gh(k?1:-1,-19);}}
+});
 /* ---- the shared kit: baking, the proc, who gets the credit, places, drawing ---- */
 const OSB=new Map(),OSX=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),
  osBake=(id,k,a,lit,wash)=>{const key=[id,k,a,lit,wash].join();let e=OSB.get(key);if(e)return e;const o=OSN();OSP[id].d(o,k,a);const m=new Map();for(const[q,c]of o.m)if(c)m.set(q,c);
@@ -205,7 +278,9 @@ const OSB=new Map(),OSX=h=>[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)),
   aurora:(n,o)=>n==='vdrop'&&o.sp==='cham'||n==='aurmg',fbush:n=>n==='bushg',fsanct:n=>n==='bushg'||n==='school',fsporch:(n,o)=>n==='sporch'||n==='vdrop'&&!o.pg&&osMine(o,'hglass','lthick'),
   ppear:(n,o)=>n==='ppear'||n==='vdrop'&&osMine(o,'ppear'),pogo:(n,o)=>n==='vcoil'||n==='vdrop'&&osMine(o,'pogo'),jackbox:(n,o)=>n==='vcoil'||n==='vdrop'&&osMine(o,'jackbox'),power:(n,o)=>n==='vbridge'||n==='vdrop'&&osMine(o,'power'),
   wreck:n=>n==='wreck'||n==='wkhit',lava:(n,o)=>n==='vdrop'&&o.sp==='ghost'&&!o.dv||n==='lavup'||n==='lavmg',pinata:(n,o)=>n==='pinata'||n==='vdrop'&&osMine(o,'pinata'),bubble:(n,o)=>n==='bubble'||n==='vdrop'&&osMine(o,'bubble'),
-  dolls:(n,o)=>n==='dolls'||n==='vdrop'&&osMine(o,'dolls'),disco:(n,o)=>n==='disco'||n==='dscmg'||n==='vdrop'&&osMine(o,'disco')};
+  dolls:(n,o)=>n==='dolls'||n==='vdrop'&&osMine(o,'dolls'),disco:(n,o)=>n==='disco'||n==='dscmg'||n==='vdrop'&&osMine(o,'disco'),
+  puffer:(n,o)=>n==='puffer'||n==='vdrop'&&osMine(o,'puffer'),wine:(n,o)=>n==='wine'||n==='vdrop'&&osMine(o,'wine'),souffle:(n,o)=>n==='souffle'||n==='vdrop'&&osMine(o,'souffle'),flytrap:(n,o)=>n==='flytrap'||n==='vdrop'&&osMine(o,'flytrap'),starter:(n,o)=>n==='starter'||n==='vdrop'&&osMine(o,'starter'),
+  confetti:(n,o)=>n==='confetti'||n==='vdrop'&&osMine(o,'confetti'),eggs:(n,o)=>n==='eggs'||n==='vdrop'&&osMine(o,'eggs'),hollow:(n,o)=>n==='hollow'||n==='vdrop'&&osMine(o,'hollow'),stunt:(n,o)=>n==='hyb'&&o.dv==='dop'&&o.k==='go'||n==='vdrop'&&osMine(o,'stunt'),slevel:(n,o)=>n==='hyb'&&o.dv==='twn'&&o.k==='go'||n==='vdrop'&&osMine(o,'slevel')};
 for(const id in OSP){const S=FXS[id]||(FXS[id]={}),t0=S.tick,e0=S.ev,h0=S.hit;
  S.tick=function(s,g,dt,A){if(t0)t0.call(S,s,g,dt,A);if(s.oa>0&&(s.oa+=dt)>.75)s.oa=0;};
  S.ev=function(s,n,o,A,g){if(e0)e0.call(S,s,n,o,A,g);if(s.p>0&&OSE[id](n,o))osGo(s);};
