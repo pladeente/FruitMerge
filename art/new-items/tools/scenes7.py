@@ -4,7 +4,7 @@ import batch7 as b
 P=b.P;Pic.P=P;pi=math.pi
 ITEMS=dict(propag='Propagator',comb='Combine Harvester',bunch='Party Balloons',lstreak='Lucky Streak',airshow='Air Show',glider='Sugar Glider')
 OPEN={'red','yel','blu'}   # a balloon's string has no line of its own
-AIR={('bunch',k) for k in('red','yel','blu','pop','ribbon1','ribbon2','ribbon3','ribbon4')}|{('airshow',k) for k in('smokered','smokewhite','smokeblue','plane')}|{('comb','dust')}|{('glider',k+s) for k in('leap','glide','carry') for s in 'LR'}
+AIR={('bunch',k) for k in('red','yel','blu','pop','ribbon1','ribbon2','ribbon3','ribbon4')}|{('airshow',k) for k in('smokered','smokewhite','smokeblue','plane')}|{('comb','dust')}|{('glider',k+s) for k in('leap','glide','run','dash','lift','climb') for s in 'LR'}|{('glider','peek')}
 HALVES=dict(propag=['shears','cutting'],comb=['harvest','htrick'],bunch=['helium','dbub'],lstreak=['snake','foot'],airshow=['balc','flyer'],glider=['ffox','stooth']);NEAR=dict(bunch=['heli'],propag=['graft'])
 CL=(0,0,0,0)
 POP=b.BC
@@ -133,31 +133,48 @@ def sticky(p,l,x,y):
         for j in range(ys[0]+1,min(ys[0]+d,ys[-1]-1)):px[i,j]=hx('#ffd43b' if j<ys[0]+2 else '#ffa81a')
     p.im.alpha_composite(c.im,(round(x-w/2),round(y-h/2)))
 def g_gli():
-    F=[];W,H=170,190;fl=H-6;ry=50
-    for t in range(104):
-        p=Pic(W,H);p.floor(ry+1,4,62);p.floor(fl)
-        p.fruit(6,84,fl-19)
-        # its twin waits at the left, the licked fruit falls at the right
-        if t<52:sticky(p,2,36,fl-10)
-        if t<12:
-            p.part('glider','rest',t//4,34,ry);p.fruit(2,142,64)
-        elif t<21:p.part('glider','lick',t-12,34,ry);p.fruit(2,142,64) if t<17 else sticky(p,2,142,64)
-        elif t<26:p.part('glider','lookR',0,34,ry);sticky(p,2,142,64)
-        elif t<38:
-            p.part('glider','rest' if t<32 else 'blink',0 if t<32 else min(2,t-32),34,ry)
-        elif t<41:p.part('glider','crouchR',t-38,34,ry)
-        # down to the left twin, up with it, over to the other
-        elif t<52:
-            k=(t-41)/11;p.part('glider','leapR' if t<43 else 'glideR',0 if t<43 else t//2%3,round(34+10*math.sin(k*pi)+2*k),round(ry-14+(fl-23-ry+14)*k))
-        elif t<78:
-            k=ease((t-52)/25);x=36+(142-36-0)*k;y=fl-23-52*math.sin(k*pi)**.8-18*max(0,k-.5)*2
-            sticky(p,2,round(x),round(y)+13);p.part('glider','carryR',t//2%3,round(x),round(y))
-        elif t<90:
-            k=(t-78)/12;p.part('glider','glideL',t//2%3,round(142-96*k),round(fl-44+(ry-12-fl+44)*k))
-        elif t<93:p.part('glider','landL',t-90,34,ry)
-        else:p.part('glider','rest',0,34,ry)
-        if 26<=t<78:sticky(p,2,142,min(fl-10,64+1.5*(t-26)**2))
-        if t>=78:p.fruit(3,142,fl-12-hop(t,78))
+    """it licks the fruit you hold, glides down to the twin, runs with it over the pile, and climbs the glass back up"""
+    F=[];W,H=190,206;fl=H-6;ry=50;wl=W-5;spot=154
+    PILE=[(6,62),(4,97)];bx=134
+    def ground(x,extra=()):
+        def g1(x):
+            y=fl
+            for l,cx in PILE+list(extra):
+                r=AR[l]/2
+                if abs(x-cx)<r:y=min(y,fl-r-math.sqrt(r*r-(x-cx)**2))
+            return y
+        return sum(g1(x+d) for d in range(-7,8))/15
+    L=39;G_=58;R0=69;R1=97;M=103;C0=117;C1=139
+    for t in range(156):
+        p=Pic(W,H);p.floor(ry+1,116,W);p.floor(fl);p.wall(1,ry+4,fl);p.wall(W-4,ry+4,fl)
+        for l,x in PILE:p.fruit(l,x,fl-AR[l]/2)
+        # the licked fruit falls at the right, its twin waits at the left
+        if t<17:p.fruit(2,bx,66)
+        elif t<M:sticky(p,2,bx,66 if t<24 else min(fl-10,66+1.5*(t-24)**2))
+        else:p.fruit(3,bx,fl-12-hop(t,M))
+        if t<61:sticky(p,2,17,fl-10)
+        gx=29
+        if t<12:p.part('glider','rest',t//4,spot,ry)
+        elif t<21:p.part('glider','lick',t-12,spot,ry)
+        elif t<34:p.part('glider','lookL' if t<27 else 'rest',0,spot,ry)
+        elif t<37:p.part('glider','crouchL',t-34,spot,ry)
+        elif t<G_:
+            k=(t-37)/(G_-37);x=spot+(gx+6-spot)*k;y=ry-14+(fl-26-ry+14)*k**1.25
+            p.part('glider','leapL' if t<L else 'glideL',0 if t<L else t//2%3,round(x),round(y))
+        elif t<61:p.part('glider','landL',t-G_,gx+6-(t-G_)*3,fl)
+        elif t<R0:
+            n=(t-61)//2;hx,hy=[(-12,-10),(-12,-15),(-5,-33),(-3,-36)][n];sticky(p,2,gx+hx,fl+hy);p.part('glider','liftL',n,gx,fl)
+        elif t<R1:
+            k=(t-R0)/(R1-R0);x=gx+(112-gx)*k;y=ground(x);sticky(p,2,round(x)+3,round(y)-36-[0,1,0,0,1,0][t%6]);p.part('glider','runR',t%6,round(x),round(y))
+        elif t<M:
+            k=(t-R1+1)/(M-R1);sticky(p,2,round(115+(bx-115)*k),round(fl-36+(6)*k-10*4*k*(1-k)));p.part('glider','liftR',3 if t<R1+2 else 2,112,fl)
+        elif t<C0:
+            k=(t-M)/(C0-M);x=112+(wl-15-112)*k;p.part('glider','dashR',t%4,round(x),round(ground(x,[(3,bx)])))
+        elif t<C1:
+            k=(t-C0)/(C1-C0);p.part('glider','climbR',t%6,wl,round(fl-22-(fl-22-ry-26)*k))
+        elif t<C1+5:p.part('glider','peek',0,W-20,ry)
+        elif t<C1+8:p.part('glider','crouchL',1,W-26,ry)
+        else:p.part('glider','rest',0,spot,ry)
         F.append(p.im)
     return F
 GIF=dict(propag=g_prop,comb=g_comb,bunch=g_bun,lstreak=g_luck,airshow=g_air,glider=g_gli)
@@ -169,5 +186,5 @@ SH=dict(propag=([('propag','stage',4,40,60)],[('propag','act5',5,40,60)]),
  bunch=([('bunch','blu',0,30,40),('bunch','yel',1,54,40),('bunch','red',2,42,36)],[('bunch','pop',1,30,30),('bunch','ribbon1',0,46,24),('bunch','ribbon2',1,58,34),('bunch','ribbon3',2,42,44)]),
  lstreak=([('lstreak','face',5,40,60)],[('lstreak','win1',10,40,60)]),
  airshow=([('airshow','smoke'+c,3,60,70) for c in('red','blue','white')],[('airshow','plane',0,40,40)]),
- glider=([('glider','rest',0,40,60)],[('glider','glideR',0,50,60)]))
+ glider=([('glider','rest',0,30,60),('glider','climbR',0,80,62)],[('glider','glideR',0,50,40),('glider','runR',0,110,60)]))
 SHEET={k:(lambda f:lambda:[clear(140,120,many(f[0])),clear(140,120,many(f[1]))])(f) for k,f in SH.items()}

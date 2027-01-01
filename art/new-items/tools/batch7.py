@@ -455,9 +455,72 @@ def landd(s,k):
         part(G,lambda:turned(G,s*-2.4,-13.6,s*rad(-72),(-11,-6,11,6),fur(0,s,9,3.6)))
         sidehead(G,s,s*3.6,-25.4,20);return G
     return crouch(s,[0,1.6,.5][k],[0,1.4,.6][k],44)
+def leg(G,s,hip,foot_,far=0,up=0):
+    """a hind leg: a round thigh, a thin shin, a long pink foot; up: its toes point down"""
+    R=[FU[0],FU[1],FU[2]] if far else [FU[1],FU[2],FU[3]];x,y=foot_;kx=(hip[0]+x)/2+1.8;ky=(hip[1]+y)/2
+    part(G,lambda:pipe(G,[(s*hip[0],hip[1],2.5),(s*kx,ky,1.8),(s*x,y-1.2,1.1)],R,None))
+    K=[(0,0),(1,0),(2,0)] if not up else [(0,0),(0,1),(-1,0)]
+    part(G,lambda:[G.put(s*(x+p)-.5,y+q-.5,PK[1] if not far else PK[0]) for p,q in K])
+def run(s,k,sq=0,hh=-27,hx=(-3,9.6),step=None):
+    """up on its hind legs, both hands over its head for the fruit, which the game draws behind it. sq how far it squats, hh how high the hands are"""
+    G=Grid(56,42,28,41);b=[0,-1,-.4,0,-1,-.4][k]+sq
+    A=[(8,-1.6,0),(4,-1,0),(-2,-1,0),(-8,-3,1),(-6.4,-6.4,1),(1.6,-5.6,0)]   # where one foot is: in front, under it, behind, lifted, swung through
+    near,far=(A[k],A[(k+3)%6]) if step is None else step
+    tw=[0,1,1.6,1,0,-.6][k]
+    tail(G,[(s*-4,-9+b,1.7),(s*-9,-8.4+b+tw*.3,2.2),(s*-14,-10+b-tw*.5,2.3),(s*-18,-13.4+b-tw,2),(s*-20,-17+b-tw*1.4,1.4)])
+    hip=(-1.8,-9+b);low=hh>-18
+    leg(G,s,(hip[0]+1,hip[1]),far[:2],1,far[2])
+    el=lambda x,y,o:((x+o[0])/2+(1.4 if low else 0),(y+o[1])/2+(1.6 if low else 0)) if low else (o[0]-.5,(y+o[1])/2)
+    h1,h0=(hx[1],hh+.6),(hx[0],hh+.6);e=el(4.4,-15+b,h1)
+    arm(G,s,[(4.4,-15+b,1.3),(e[0],e[1],1.2),(h1[0],h1[1]+1.2*(not low),1)],h1,1)
+    part(G,lambda:turned(G,s*1,-12.8+b,s*rad(-60),(-10,-7,10,7),fur(0,s,7.2,4.3)))
+    for q in range(6):   # the folded skin along its flank
+        t=q/5;G.put(s*(3.6-3.4*t)-.5,-15+b+5.4*t+(q%2)*.8,CB[1])
+    leg(G,s,hip,near[:2],0,near[2])
+    e=el(1.8,-15+b,h0)
+    def near_arm():arm(G,s,[(1.8,-15+b,1.5),(e[0],e[1],1.3),(h0[0],h0[1]+1.2*(not low),1)],h0)
+    if low:near_arm()
+    sidehead(G,s,s*5.8,-19.6+b,10 if not low else -4)
+    if not low:near_arm()
+    return G
+def dash(s,k):
+    """on all fours with empty hands: gathered, pushing off, stretched, landing on its hands"""
+    G=Grid(60,35,30,34);y,a,nh,nf,fh,ff,tl=[(-7.4,0,(3,-1.6),(1,-1),(6,-1.6),(-2,-1),0),(-8.4,-12,(9,-7),(-7,-1),(12,-8),(-4,-1),1),(-11,-2,(13,-8),(-12,-6.6),(11,-10.6),(-10,-9),2),(-8,10,(9,-1.6),(-9,-6),(6,-1.6),(-11,-4.6),1)][k]
+    tail(G,[(s*-8,y+1+a*-.06,1.7),(s*-13,y+1-tl*.5,2.2),(s*-19,y-1-tl*.6,2.3),(s*-25,y-3+tl*.8,1.6)])
+    leg(G,s,(-4.4,y+2),ff,1,k>1);arm(G,s,[(4.6,y+1.4,1.3),((4.6+fh[0])/2+.6,(y+fh[1])/2+1,1.2)],fh,1)
+    w=[7.6,9,10,8.8][k];part(G,lambda:turned(G,0,y,s*rad(a),(-12,-7,12,7),fur(0,s,w,[5,4.3,3.9,4.4][k])))
+    for q in range(9):
+        t=q/8;X=-5+10*t;G.put(s*X-.5,y+1.6+X*math.tan(rad(a))*.9+(1 if q%4 in(1,2) else 0),CB[1])
+    leg(G,s,(-5,y+1.4),nf,0,k>1);arm(G,s,[(4,y+1,1.5),((4+nh[0])/2,(y+nh[1])/2+1,1.3)],nh)
+    sidehead(G,s,s*(w+2.4),y-3.4+w*math.tan(rad(a))*.8,-a*.7);return G
+def climb(s,k):
+    """straight up the glass, belly to it (s=1: the glass is on its right). Hands and feet take turns"""
+    G=Grid(38,70,19+4*-s,47);g=9   # g: how far the glass is from its back line
+    d=[(0,11),(3,8),(8,3),(11,0),(8,3),(3,8)][k];nh,fh=-12.6-d[0],-12.6-d[1];nf,ff=4-d[1]*.5,4-d[0]*.5;w=[0,.6,1,0,-.6,-1][k]
+    tail(G,[(s*.6,3,1.7),(s*(-.6+w*.3),8,2.2),(s*(-1+w),13.4,2.3),(s*(-3+w*1.6),17.4,1.5)])
+    arm(G,s,[(3,-11.6,1.3),(7,min(-12.4,(fh-11)/2+1),1.3),(g-1.2,fh+1.4,1.2)],(g-.6,fh),1)
+    part(G,lambda:pipe(G,[(s*2.4,0,2.3),(s*6,(ff+1)/2+1.4,1.6),(s*(g-1),ff,1)],[FU[0],FU[1],FU[2]],None));part(G,lambda:[G.put(s*(g-.4)-.5,ff-q,PK[0]) for q in(0,1,2)])
+    part(G,lambda:turned(G,s*1,-5.6,s*rad(-86),(-12,-7,12,7),fur(0,s,9.6,4.6)))
+    for q in range(8):G.put(s*(3.2+(q%4 in(1,2)))-.5,-11+q*1.5,CB[1])
+    part(G,lambda:pipe(G,[(s*1,.4,2.7),(s*5,(nf+1)/2+1.6,1.8),(s*(g-1),nf,1.1)],[FU[1],FU[2],FU[3]],None));part(G,lambda:[G.put(s*(g-.4)-.5,nf-q,PK[1]) for q in(0,1,2)])
+    sidehead(G,s,s*0,-18,76)
+    arm(G,s,[(2,-11,1.5),(6.6,min(-11.6,(nh-10)/2+1),1.4),(g-1.2,nh+1.4,1.3)],(g-.4,nh));return G
+def peek():
+    """its head and both hands come up over the rim"""
+    G=Grid(34,30)
+    for e,x in((EARL,-9),(EARR,4)):part(G,lambda:G.px(e,x,-13,FP))
+    part(G,lambda:G.px(HEAD['front'],-7,-11,FP))
+    for x,m in((-9,0),(5,1)):part(G,lambda:G.px(['gpp','ppq'] if m==0 else ['ppg','qpP'],x+m,-3,FP))
+    return G
 for s,nm in((-1,'L'),(1,'R')):
     add('glider','crouch'+nm,[crouch(s,0),crouch(s,1),crouch(s,2,-1)],False)
     add('glider','leap'+nm,[leapp(s)],False,[32,29])
     add('glider','glide'+nm,[glide(s,k) for k in range(3)],True,[40,29],8)
-    add('glider','carry'+nm,[glide(s,k,1) for k in range(3)],True,[40,29],8)
+    ST2=((2.6,-1,0),(-3,-1,0))
+    add('glider','lift'+nm,[run(s,2,3,-7,(10,12.6),ST2),run(s,2,2.4,-12,(9.6,12.6),ST2),run(s,2,1.2,-23,(-2,10.4),ST2),run(s,2,.4,-27,step=ST2)],False,[28,41])
+    add('glider','run'+nm,[run(s,k) for k in range(6)],True,[28,41])
+    add('glider','dash'+nm,[dash(s,k) for k in range(4)],True,[30,34])
+    add('glider','climb'+nm,[climb(s,k) for k in range(6)],True,[19+4*-s+s*9,46])
     add('glider','land'+nm,[landd(s,k) for k in range(3)],False)
+
+add('glider','peek',[peek()],False,None,1)

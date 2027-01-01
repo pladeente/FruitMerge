@@ -59,21 +59,13 @@ def tesla(G):
     part(G,lambda:rect(G,9,3,6,1,STI[0]))
 @icon
 def hardluck(G):
-    """the lucky cat looks out of a horseshoe, one paw up"""
-    P_=[(4.4,22,2.4),(2.9,16.5,2.6),(3.2,10,2.6),(6.4,5,2.6),(12,3,2.6),(17.6,5,2.6),(20.8,10,2.6),(21.1,16.5,2.6),(19.6,22,2.4)]
-    part(G,lambda:pipe(G,[(x+(.3 if x<12 else -.3),y+.6,r) for x,y,r in P_],[STI[1],STI[2],STI[3]],None))
-    for x,y in((3,16),(4,9),(8,4)):G.put(x,y,OUT)
-    part(G,lambda:ell(G,11.5,21.6,5.4,3.4,lambda i,j,u,v,w:B[3] if u<.4 else B[2]))
-    for x0,x1,x2 in((6,6.4,9.6),(15,14.6,11.4)):part(G,lambda:poly(G,[(x0,7),(x1,13),(x2,9.6)],lambda i,j,u,v:B[3] if x0<12 else B[2]))
-    part(G,lambda:ell(G,10.5,14,5.2,4.4,lambda i,j,u,v,w:B[4] if u+v<-.75 else B[3] if u+v<.6 else B[2]))
-    for x in(8,12):G.put(x,12,OUT);G.put(x,13,OUT);G.put(x,14,OUT)
-    for x in(9,10,11):G.put(x,16,'#fff2d8')
-    G.put(10,15,'#ff8fab');G.put(10,14,'#ff8fab') if 0 else None;G.put(9,15,'#fff2d8');G.put(11,15,'#fff2d8')
-    for x in range(7,14):G.put(x,20,RD[3] if x<9 else RD[2])
-    part(G,lambda:pipe(G,[(15,22,1.7),(17.2,18.6,1.8),(17.2,14.4,2.2)],[B[2],B[3],B[4]],None))
-    G.put(16,12,RD[2]);G.put(18,13,RD[2])
-    for x in range(24):
-        if G.get(x,23):G.put(x,23,OUT)
+    """the lucky cat's raised paw, pads out, in the lap of an upturned horseshoe"""
+    part(G,lambda:rect(G,8,12,8,10,lambda i,j,w,h:RD[3] if i<4 and j<4 else RD[1] if i>6 else RD[2]))
+    P_=[(3.1,8,2.1),(3.2,13,2.2),(5,17.6,2.3),(8.4,20,2.3),(12,20.6,2.3),(15.6,20,2.3),(19,17.6,2.3),(20.8,13,2.2),(20.9,8,2.1)]
+    part(G,lambda:pipe(G,P_,[STI[0],STI[1],STI[2]],None))
+    part(G,lambda:ell(G,12,10,6.6,5.8,lambda i,j,u,v,w:B[4] if u+v<-.6 else B[3] if u+v<.7 else B[2]))
+    for x,y in((7,4.9),(17,4.9),(12,3.9)):part(G,lambda:ell(G,x,y,2.6,2.9,lambda i,j,u,v,w:B[4] if u+v<-.2 and x<15 else B[3] if u+v<.8 else B[2]))
+    G.px(['.rrrr.','rrrrrr','rrrrrr','.r..r.'],9,10,dict(r=RD[2]))
 @icon
 def ptools(G):
     """the drill on its fat battery"""

@@ -42,7 +42,7 @@ for j in J:
     if s!=(j['w']*j['n'],j['h']):bad.append((j,'strip width'))
 for id in sc.ITEMS:
     if ONE and ONE!=id:continue
-    F=[up(f.convert('RGB'),4) for f in sc.GIF[id]()];cols=Image.new('RGB',(F[0].size[0],F[0].size[1]*min(len(F),60)));step=max(1,len(F)//60)
+    F=[up(f.convert('RGB'),4) for f in sc.GIF[id]()];cols=Image.new('RGB',(F[0].size[0],F[0].size[1]*min(len(F),60)));step=max(1,-(-len(F)//60))
     for n,f in enumerate(F[::step][:60]):cols.paste(f,(0,n*F[0].size[1]))
     # the 120 commonest colours go in as they are, so the cream and the dark line stay true, the rest is quantized
     top=[c for _,c in sorted(cols.getcolors(1<<24),reverse=True)[:120]];r_=cols.quantize(256-len(top),dither=0).getpalette()[:3*(256-len(top))];q=Image.new('P',(1,1));q.putpalette([v for c in top for v in c]+r_);F=[f.quantize(palette=q,dither=0) for f in F]

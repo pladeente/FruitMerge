@@ -240,52 +240,54 @@ def arc(k):
 add('tesla','arc',[arc(k) for k in range(4)],True,[2,7])
 # ---------------------------------------------------------------- 8.5 maneki
 def cat(pw=0,eye=0,lamps=0,gl=-1,bob=0):
-    """pw how far the raised paw has tipped forwards, 0 to 3. eye 1: they shine"""
-    G=Grid(40,44);h=-bob
-    # the cushion and its three lamps
+    """a china lucky cat: two front legs and no more, its left one up, its right one down on its belly. The hind legs are tucked in under the body and the tail is behind it.
+    pw how far the raised paw has tipped forwards, 0 to 3. eye 1: they shine"""
+    G=Grid(48,44);h=-bob;CRM_=['#ecd0a6','#fff2d8','#ffffff']
     part(G,lambda:[G.put(i,j,RD[3] if j==-6 and i<4 else RD[1] if j==-1 or i>9 else RD[2]) for j in range(-6,0) for i in range(-12,12) if not(i in(-12,11) and j in(-6,-1))])
-    for i in range(-11,11):G.put(i,-5,B[3] if i%3 else B[2]) if 0 else None
     for n,x in enumerate((-8,-1,6)):lamp(G,x,n<lamps)
-    # body, the tail behind it
-    part(G,lambda:pipe(G,[(6,-8,1.5),(9.4,-9,1.6),(10.4,-12.4,1.5)],B))
-    part(G,lambda:ell(G,0,-12.6,7.8,7,lambda i,j,u,v,w:B[4] if u+v<-.85 else B[3] if u+v<.35 else B[2] if u+v<.95 else B[1]))
-    part(G,lambda:ell(G,0,-10.4,4,4,lambda i,j,u,v,w:'#fff2d8' if u+v<.6 else '#ecd0a6'),ol=None)
-    for x in(-6,2):part(G,lambda:G.px(['.aab','aaab','ararb'[:4]],x,-9,dict(a=B[3],b=B[2],r=RD[1])))
-    # the head: ears, face
-    for s in(-1,1):
-        part(G,lambda:poly(G,[(s*7.6,-30+h),(s*8,-22+h),(s*1.6,-26.6+h)],lambda i,j,u,v:B[3] if s<0 else B[2]))
-        part(G,lambda:poly(G,[(s*6.6,-28+h),(s*6.8,-24+h),(s*3.6,-26+h)],RD[2]),ol=None)
-    part(G,lambda:ell(G,0,-22+h,8.8,6,lambda i,j,u,v,w:B[4] if u+v<-.8 else B[3] if u+v<.55 else B[2]))
-    part(G,lambda:ell(G,0,-19.6+h,3.8,2.5,lambda i,j,u,v,w:'#fff2d8' if u+v<.7 else '#ecd0a6'),ol=None)
-    for s in(-1,1):
-        x=-5 if s<0 else 3
-        if eye==0:G.px(['.k','kk','kk'] if 0 else ['kk','kk','kk'],x,-24+h,dict(k=OUT));G.put(x,-24+h,'#ffffff')
-        elif eye==1:G.px(['.w.','www','.w.'] if 0 else ['cw','ww','wc'],x,-24+h,dict(w='#ffffff',c='#c8f4ff'));[G.put(a,b,OUT) for a,b in((x,-25+h),(x+1,-25+h),(x-1,-24+h),(x-1,-23+h),(x-1,-22+h),(x+2,-24+h),(x+2,-23+h),(x+2,-22+h),(x,-21+h),(x+1,-21+h))]
-        for q in(0,1):G.put(s*7+(q if s<0 else -q)-(s<0),-20+q*0+h,W_[1])
-    G.put(-1,-21+h,'#ff6f91');G.put(0,-21+h,'#ff6f91');G.px(['k..k','.kk.'],-2,-19+h,dict(k=W_[1]))
+    gold=lambda i,j,u,v,w:B[4] if u+v<-.85 else B[3] if u+v<.4 else B[2] if u+v<1 else B[1]
+    # the raised front leg starts behind the chin
+    X,Y=[(12.4,-29),(13.6,-28),(15,-26),(15.4,-23.6)][pw]
+    part(G,lambda:pipe(G,[(5.4,-14,2.6),(9.4,-17,2.6),(11,-21,2.4),(X-.6,Y+2,2.3)],B))
+    # one smooth body, like a bell
+    part(G,lambda:[ell(G,0,-13,7.6,6.4,gold),[G.put(x-.5,y-.5,B[4] if x<-6 and y<-9 else B[3] if x<3.4 else B[2] if x<7 else B[1]) for y in range(-11,-5) for x in range(-8,10) if abs(x-.5)<8.4+min(0,(y+10)*-.2)*0]])
+    part(G,lambda:ell(G,.6,-10,4.4,4.6,lambda i,j,u,v,w:CRM_[1] if u+v<.7 else CRM_[0]) ,ol=None)
     # the red cord, a horseshoe where the bell would hang
-    part(G,lambda:[G.put(i,-17+(1 if abs(i+.5)<4 else 0)+d,RD[3] if d==0 and i<0 else RD[2] if d==0 else RD[1]) for i in range(-7,7) for d in(0,1)])
-    part(G,lambda:G.px(['.aabbb.','aab.bbc','ab...bc','a.....c','a.....c','bb...cc'],-4 if 0 else -3,-15,dict(a=ST[4],b=ST[3],c=ST[2])))
+    part(G,lambda:[G.put(i,-18+d,RD[3] if d==0 and i<1 else RD[2] if d<2 else RD[1]) for i in range(-7,7) for d in(0,1,2)])
+    part(G,lambda:G.px(['.aaab.','aabbbb','ab..bc','ab..bc','aa..bc'],-2,-15,dict(a=ST[4],b=ST[3],c=ST[2])))
+    # the head
+    for s in(-1,1):
+        part(G,lambda:poly(G,[(s*8,-34+h),(s*8.8,-25+h),(s*1.4,-29.6+h)],lambda i,j,u,v:B[3] if s<0 else B[2]))
+        part(G,lambda:poly(G,[(s*6.9,-31.4+h),(s*7.2,-27+h),(s*4,-29+h)],RD[2]),ol=None)
+    part(G,lambda:ell(G,0,-24.4+h,9.2,6.6,lambda i,j,u,v,w:B[4] if u+v<-.85 else B[3] if u+v<.6 else B[2]))
+    part(G,lambda:ell(G,0,-21.4+h,4,2.6,lambda i,j,u,v,w:CRM_[1] if u+v<.8 else CRM_[0]),ol=None)
+    for x in(-6,3):
+        if eye==0:G.px(['wkk','kkk','kkk'],x,-26+h,dict(k=OUT,w='#ffffff'))
+        else:G.px(['.kkk.','kcwwk','kwwwk','kwwck','.kkk.'],x-1,-27+h,dict(k=OUT,w='#ffffff',c='#c8f4ff'))
+    G.px(['pp','.p'] if 0 else ['pp'],-1,-23+h,dict(p='#ff6f91'));G.px(['k..k','.kk.'],-2,-22+h,dict(k=W_[1]))
+    # the front leg that is down: shoulder at its side, the paw on its belly
+    part(G,lambda:pipe(G,[(-7,-14.4,2.1),(-8.2,-11,2.2),(-6.4,-8.8,2.3),(-3.6,-8.6,2.5)],[B[2],B[3],B[4]],None))
+    for x in(-4,-2):
+        for y in(-8,-7):
+            if all(G.get(x+a,y+c) is not None for a,c in((1,0),(-1,0),(0,1),(0,-1))):G.put(x,y,B[1])
     # the raised paw
-    X,Y,X2,Y2=[(10.6,-24,11.6,-27.4),(10.8,-23.6,12.8,-26.4),(10.8,-23,14,-24.8),(10.6,-22.4,14.4,-22.8)][pw]
-    part(G,lambda:pipe(G,[(6.4,-12.6,2.1),(9.6,-17,2.2),(X,Y,2.1)],B))
-    part(G,lambda:ell(G,X2,Y2,2.9,2.7,lambda i,j,u,v,w:B[4] if u+v<-.4 else B[3] if u+v<.6 else B[2]))
+    part(G,lambda:ell(G,X,Y,3.3,3,lambda i,j,u,v,w:B[4] if u+v<-.3 else B[3] if u+v<.8 else B[2]))
     for q in(-1,1):
-        x,y=X2+[q*1.2,q*.9+.8,1.4,1.2][pw]-.5,Y2+[-1.4,-.8+q*.9,q*1.1,q*1.1+.4][pw]-.5
-        if all(G.get(x+a,y+c) for a,c in((1,0),(-1,0),(0,1),(0,-1))) and G.get(x,y)!=OUT:G.put(x,y,RD[1])
+        x,y=[(X+q*1.3-.5,Y-2.4),(X+q*1.2+.2,Y-1.9+q*.5),(X+1.4,Y+q*1.3-.5),(X+1.4,Y+q*1.3-.3)][pw]
+        if all(G.get(x+a,y+c) not in(None,) for a,c in((1,0),(-1,0),(0,1),(0,-1))):G.put(x,y,B[1])
     if gl>=0:
-        for n in range(5):
-            a=rad(200+n*35);d=12.4+gl*1.9;spark(G,d*math.cos(a)*.95-1,-19+d*math.sin(a)*.72,n+gl)
+        for n in range(3):
+            a=rad([178,208,266][n]);d=14.8+gl*1.6;spark(G,d*math.cos(a)*.95-1,-22+d*math.sin(a)*.8,n+gl)
     return G
 def lamp(G,x,on):
     part(G,lambda:G.px(['ab','bc'],x,-4,dict(a='#ffffff',b='#b8ec6e',c='#7bc950') if on else dict(a=SN[2],b=SN[1],c=SN[0])))
 add('hardluck','rest',[cat(0),cat(1),cat(2),cat(1)],True,None,4)
 add('hardluck','win',[cat(0),cat(2,1,bob=-1),cat(3,1,gl=0),cat(1,1,gl=1,bob=1),cat(3,1,gl=2),cat(1,1,gl=3),cat(2,0),cat(0)])
 def lampo(n):
-    G=Grid(40,44)
+    G=Grid(48,44)
     for q,x in enumerate((-8,-1,6)):lamp(G,x,q<n)
     return G
-add('hardluck','lamps',[lampo(n) for n in range(4)],False,[20,43],1)
+add('hardluck','lamps',[lampo(n) for n in range(4)],False,[24,43],1)
 # ---------------------------------------------------------------- 8.6 power tools
 YE=['#a85a12','#e09600','#ffd43b','#fff3a0'];BK=['#2f2a4a','#4a4668','#6f6c90','#a8a6c4']
 def drill(ph=0,dx=0,dy=0,sp=-1,lamps=0,tr=0):
