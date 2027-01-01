@@ -29,7 +29,7 @@ S1={
 'map_psst':[['m_psst',4],['m_psst2',4],['m_psst',3],['m_psst2',5]],'map_tip':[['m_psst',4],['m_wave',5],['m_psst',4],['m_wave',5]],'map_go':[['m_go0',4],['m_go1',4]],'map_gone':[['m_go2',6]],
 'c_farmad':[['wee_mad',9]],'far':[['wee0',9],['wee1',1],['wee2',4],['wee3',2],['wee0',7],['wee1',1],['wee2',4],['wee3',2],['wee4',6],['wee_look',9]],
 'close_talk':[['talk',2],['oh',2],['shut',1],['talk',2],['',2]],'close_blink':[['eye_blink',2]],'close_late':[['eye_dead',14]],
-'close_pal':[['',22],['rem_blink',2],['',10],['rem_look',12],['',6],['rem_blink',2],['rem_left',12],['',10]],'close_poke':[['rem_shock',5],['rem_up',4],['rem_low',2],['rem_duck',16],['rem_low',4],['rem_look',10]]}
+'close_pal':[['',22],['rem_blink',2],['',10],['rem_look',12],['',6],['rem_blink',2],['rem_left',12],['',10]],'close_poke':[['rem_shock',5],['rem_up',4],['rem_low',2],['rem_duck',16],['rem_low',4],['rem_look',10]],'close_stare':[['rem_look',34],['rem_blink',2],['rem_look',20]]}
 def off(q): return [q[0],q[1]]
 W1={'s':{'places':CL.PL[0],'price':[12,34],'pal':[26,84,46,46],'chin':[139,35],'screen':[246,120],'box':[68,83,110,33],'btn':[[184,83,46,14],[184,101,46,14]],'wee':[SC.FEET[0][0]-26,SC.FEET[0][1]-64]},
 'u':{'places':CL.PL[1],'price':[12,34],'pal':[20,246,46,48],'chin':[82,100],'screen':[137,282],'box':[13,204,111,38],'btn':[[66,257,28,16],[99,257,28,16]],'wee':[SC.FEET[1][0]-26,SC.FEET[1][1]-64]},

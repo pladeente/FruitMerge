@@ -34,10 +34,10 @@ NPW.tyg={n:'Tygar',D:TYGA,bub:['aaa.a.a..a','a...a.a..a','aa...a...a','a....a...
   if(on===0&&!dn&&!say){const y=B[1]+B[3]-13,w=[18,14,24,14,18],d=[-10,-1,0,1,10];let x=B[0]+Math.floor((B[2]-w.reduce((a,b)=>a+b,8))/2);d.forEach((k,i)=>{h+=k?el('q',x,y,w[i],10,7.4,(k>0?'+':'−')+Math.abs(k),`data-n="${k}" class="svb" aria-label="${k>0?'Borrow '+k+' more':'Borrow '+-k+' less'}"`):el('q',x,y,w[i],10,9,`<i class="coin"></i><span class="tyN">${n}</span>`,'data-n="0" class="tynm" tabindex="-1" aria-live="polite"');x+=w[i]+2;});}
   const[a,b]=W.btn,ok=on===0||g&&(!no||sw);if(!dn)h+=el('q',...a,8,g?sw?'Swap':'Take it':'Borrow',`data-b="1" class="svb gr${ok?'':' off'}"${ok?'':' disabled'}`);return h+el('q',...b,8,dn?'Done':'Leave','data-d="1" class="svb"');},
  draw(x,P,pt,T){const u=E.U(),W=E.W(),g=got();if(E.say()&&!RMO)pt(scpAt(S.close_talk,Math.min(E.tk(E.lt()),99)));else if(u==='u'&&on>=0&&g<0)pt(on%3===0?'eye_left':on%3===2?'eye_right':'');if(u==='u'&&!RMO&&T%46<2)pt('eye_blink');
-  if(pal.k==='close_poke'&&E.tk(pal.t)>=npLen(TYGA,'close_poke'))pal={k:'close_pal',t:E.now()};if(!RMO)pt(scpAt(S[pal.k],E.tk(pal.t)));
+  if(pal.k!=='close_pal'&&E.tk(pal.t)>=npLen(TYGA,pal.k))pal={k:'close_pal',t:E.now()};if(!RMO)pt(scpAt(S[pal.k],E.tk(pal.t)));
   W.places.forEach(([a,b],i)=>{const q=i&&item(i);if(i&&!q||g===i)return pt('gone'+i);const c=on===i&&g<0;if(c)pt('chosen'+i);const m=i?pxC(icn(q.o.id)):'loan';if(!m)return E.re();P(m,a+2,b+2-(c&&!RMO?[0,1,2,2,1,0][(T>>1)%6]:0));});
   if(g>=0&&V.owe)P('iou',W.places[g][0]-8,W.places[g][1]-6);},
- tap(b){if(!b){if(on>=0||E.say()){on=-1;E.hush();text();}return;}if(b.dataset.n!=null){if(!skp)step(+b.dataset.n);skp=0;return;}if(b.dataset.h){snd('pop');pal={k:'close_poke',t:E.now()};return E.word('gull');}snd('ui');if(b.dataset.d)return E.done();E.hush();if(b.dataset.p!=null){if(got()<0){const i=+b.dataset.p;on=on===i?-1:i;}return text();}
+ tap(b){if(!b){if(on>=0||E.say()){on=-1;E.hush();text();}return;}if(b.dataset.n!=null){if(!skp)step(+b.dataset.n);skp=0;return;}if(b.dataset.h){pal={k:'close_stare',t:E.now()};return;}/* the seagull says nothing, it stares (the user, 1 Jan) */snd('ui');if(b.dataset.d)return E.done();E.hush();if(b.dataset.p!=null){if(got()<0){const i=+b.dataset.p;on=on===i?-1:i;}return text();}
   if(b.dataset.b&&got()<0){if(on===0){if(!RG.tyLoan(RUN,n))return snd('nope');snd('coin');return aft();}const g=item(on);if(!g)return;if(/full\.$/.test(RG.itNo(RUN,g)))return npCard(on-1,b);p._take(on-1);}},
  _t:p._take=i=>{const g=RG.tyBuy(RUN,i);if(!g)return snd('nope');rgEv(RUN,'buy',{id:g.o.id,k:'ch'});snd('rare');aft();}};
  function aft(){on=-1;rgHead();bagSync(1);rgSave();E.hush();text();}}};
@@ -61,12 +61,12 @@ NPW.tygc={n:'Tygar',D:TYGC,bub:NPW.tyg.bub,
   h+=el('i',...W.box,z,say?tyPut('Tygar')+`<p class="say">${scpSay(say,999)}</p>`:over()?tyPut(end<0?'In debt':'Taken')+`<p>He took the ${owe} you owed${val?`, and ${val} for ${nm}, which you no longer have`:V.id?` and your ${nm}`:''}. ${end<0?`You are ${-end} coins in debt. You can not buy until what you earn has paid it off.`:`You have ${end} left.`}</p>`:tyPut('You did not pay')+`<p>You owe him ${owe}.</p>`);if(over())h+=el('q',...W.btn[1],8,'Leave','data-d="1" class="svb"');return h;},
  draw(x,P,pt,T){const u=E.U(),W=E.W(),K=W.take,q=s(),c=left(),G=S.coin,sh=()=>{E.hush();text();};
   if(step<1&&c<0&&had>=0&&q<TI-.7){step=1;snd('nope');E.word('below');pal={k:'close_poke',t:E.now()};}if(step<2&&q>TI-.7){step=2;E.word(val?'sold':'item');}if(step<3&&gone()){step=3;snd('rare');sh();}if(step<4&&over()){step=4;sh();}
-  if(E.say()&&!RMO)pt('t_'+scpAt(S.close_talk,Math.min(E.tk(E.lt()),99)));if(u==='u'&&!RMO&&T%46<2)pt('t_blink');if(pal.k==='close_poke'&&E.tk(pal.t)>=npLen(TYGC,'close_poke'))pal={k:'close_pal',t:E.now()};if(!RMO)pt(scpAt(S[pal.k],E.tk(pal.t)));if(c<0)pt('t_debt');if(gone())pt('t_gone');
+  if(E.say()&&!RMO)pt('t_'+scpAt(S.close_talk,Math.min(E.tk(E.lt()),99)));if(u==='u'&&!RMO&&T%46<2)pt('t_blink');if(pal.k!=='close_pal'&&E.tk(pal.t)>=npLen(TYGC,pal.k))pal={k:'close_pal',t:E.now()};if(!RMO)pt(scpAt(S[pal.k],E.tk(pal.t)));if(c<0)pt('t_debt');if(gone())pt('t_gone');
   const e=p.querySelector('.tyn');if(e&&e.textContent!==''+c)e.outerHTML=num(c);
   /* the coins: out of the plaque in an arc, into the heap */
   const N=26,[a,b]=K.plaque,H=u==='s'?118:270,fl=(t1,td,N)=>{for(let i=0;i<N;i++){const t=(q-t1-i*td/N)/.55;if(t<0||t>1)continue;const r=(i*37%11)/11,x0=a+14+r*46,X=x0+((u==='s'?190+r*46:30+r*110)-x0)*t,Y=b+16-26*t*(1-t)*4*.7+(H-b-16)*t*t;P(scpAt(G,Math.floor(q*12)+i),Math.round(X)-6,Math.round(Y)-6);}};fl(T0,TD,N);if(val)fl(TI+.4,1.3,14);
   const hd=hand();if(!gone()){const m=V.id?val?tyGh(icn(V.id)):pxC(icn(V.id)):'loan';if(m)P(m,K.item[0]+2,K.item[1]+2+(hd?hd[1]:0));else E.re();}if(hd)pt(hd[0]);if(!over())E.re();},
- tap(b){if(!b)return;if(b.dataset.h){snd('pop');pal={k:'close_poke',t:E.now()};return over()?E.word('gull'):0;}if(b.dataset.d){snd('ui');return E.done();}}};}};
+ tap(b){if(!b)return;if(b.dataset.h){pal={k:'close_stare',t:E.now()};return;}if(b.dataset.d){snd('ui');return E.done();}}};}};
 /* ==== the shop's bar and its card ==== */
 let tyFc='';const tyFace=()=>tyFc||(tyFc=npIm(TYGA,'m_stand').toDataURL()),
  tyInf=()=>{const T=RUN.ty,l=T.due>RUN.depth?`the boss of Depth ${T.due}`:"this depth's boss";return{o:T.o,g:Math.ceil(T.o*TYI),l};},
