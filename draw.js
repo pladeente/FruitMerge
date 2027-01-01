@@ -19,6 +19,7 @@ const SFX={
  ui(){tone(700,.06,{vol:.12,slide:1.3})},
  ovtk(i){tone(PENTA[Math.min(10,2+(i||0))],.12,{type:'triangle',vol:.1});}, /* v1.192 game over stats: one lands, a step up each time */
  ovcl(){tone(392,.1,{type:'square',vol:.05});tone(370,.12,{type:'square',vol:.05,at:.12});tone(349,.3,{type:'square',vol:.05,at:.24,slide:.9});}, /* so close */
+ flush(){noise(.2,{vol:.16,type:'bandpass',f:500,f2:1500,q:1});noise(1.1,{vol:.2,type:'bandpass',f:1700,f2:260,q:1.1,at:.14});for(let i=0;i<7;i++)tone(430-i*42,.07,{type:'sine',vol:.06,slide:.7,at:.5+i*.085});}, /* v1.304 Lou's chain: the rush of water, then it gurgles away */
  rare(){[1319,1568,1976,2637].forEach((f,i)=>{tone(f,.2,{type:'triangle',vol:.1,at:i*.07})});noise(.35,{vol:.04,type:'highpass',f:6000,at:.12})}, /* a rare charm turns up in the shop or a crate */
  legend(){[523,659,784,1047,1319,1568,2093].forEach((f,i)=>{tone(f,.5,{type:'triangle',vol:.13,at:i*.09});tone(f*1.5,.4,{vol:.05,at:i*.09+.03})});tone(131,1.1,{type:'sawtooth',vol:.05});noise(.9,{vol:.06,type:'highpass',f:6000,at:.5})}, /* a Legendary charm is on offer */
  crsh(i){tone(240+i*60,.05,{type:'square',vol:.05});noise(.04,{vol:.05,f:900})}, /* crate shake knock, rising */

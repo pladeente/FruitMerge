@@ -1,28 +1,30 @@
 /* npc.js: a visit to a character met on the map (Spanna and Dodgy, and Tygar in tygar.js; the Scalper has his own in scalper.js, which this one follows). NPW[who] = {n name, D pictures (regular.js), L lines (lines.js), and his own part of the visit}.
    A character can also have far() (the street he is seen in first, ph far), near_ pictures (the wall behind him as he talks), back() (what falls behind him) and, in his own part, ln() (a line with its own loop).
    What they have and what it does to the run: RG.np*, RG.reg* and RG.sw* in rogue.js. R.npc.v is who is at this stop.
-   Parts of a visit (ph): talk, coat (he opens up), in (the picture closes in), shop (the close-up), out, end, bye. A tap moves the talk on */
+   Parts of a visit (ph): talk, coat (he opens up), in (the picture closes in), shop (the close-up), out, end, bye. A tap moves the talk on.
+   v1.304, for a visit in another order (lou.js, bev.js), his own part can have: begin() (1: it says what comes first itself; a loop's name: that loop comes before the hello), seen() (no way in, he was here already), gone() (the screen that took his place for a moment is gone), start() (after the hello, in place of opening up), after() (after the close-up, in place of the goodbye), zout() (the picture the close-up closes on), over() (what he holds, drawn on his picture), keys() (what a key does), and the character kin() (who stands behind him, kt() when they move) and shk() (the ground shakes, in cells). E.f holds the parts of the frame they call, E.f.ask puts buttons under his words.
+   npOpen(v) opens a visit that is not the one at this stop (Lou, called back by her ticket) */
 const NPW={};
 const NPIM={},npIm=(D,id)=>{const K=D.id+'|'+id;return NPIM[K]||(NPIM[K]=rlIm(D,id));},
  npLast={},npPick=(w,k)=>{const L=LNS[w][k],q=w+k;let i=rint(L.length);if(L.length>1&&i===npLast[q])i=(i+1)%L.length;npLast[q]=i;return L[i];},npLen=(D,k)=>D.S[k].reduce((a,q)=>a+q[1],0),
  /* the icon of item g, and the same one seen double: a second one, every other cell, dx to the side */
  npIc=g=>g.k==='us'?'us_'+g.o.id:icn(g.o.id),npDb=(g,dx)=>{const id=npIc(g),K='db|'+id+'|'+dx;if(NPIM[K])return NPIM[K];const m=pxC(id);if(!m)return null;const c=document.createElement('canvas');c.width=32;c.height=24;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(m,4+dx,0,24,24);for(let j=0;j<24;j++)for(let i=0;i<32;i++)if(i+j&1)x.clearRect(i,j,1,1);x.drawImage(m,4-dx,0,24,24);return NPIM[K]=c;};
 /* the swap card when a row or the bag is full: pick one of yours to let go */
-const npTk=(R,i)=>R.npc.v.w==='tyg'?RG.tyBuy(R,i):RG.regTake(R,i); /* what taking item i from who is here does */
-function npCard(i,b){const V=RUN.npc.v,g=V.s[i],k=g.k,D=k==='us'?USB:k==='tl'?TL:CH;tipClose();
+const npV=()=>{const p=$('#npcP');return p&&p._V||RUN&&RUN.npc&&RUN.npc.v;},npTk=(R,i)=>{const V=npV(),w=V.w;return w==='lou'?RG.louTake(R,R===RUN?V:JSON.parse(JSON.stringify(V)),V.s[i].o.id):w==='tyg'?RG.tyBuy(R,i):RG.regTake(R,i);}; /* what taking item i from who is here does */
+function npCard(i,b){const V=npV(),g=V.s[i],k=g.k,D=k==='us'?USB:k==='tl'?TL:CH;tipClose();
  const own=k==='us'?Object.keys(RUN.bag).flatMap(q=>Array(RUN.bag[q]).fill({id:q})):k==='ch'?RUN.ch:k==='or'?RUN.or:RUN.tl;
  tipShow(b,`<div class="th"><div><b>Make room</b></div></div><p>${k==='us'?'Pick one to throw away.':'Pick one of yours to sell.'}</p><div class="sw">${own.map((o,j)=>`<button class="swb" data-a="rnps" data-i="${i}" data-j="${j}"${k==='us'||RG.swK(RUN,k,j,C=>npTk(C,i))?'':' disabled'}>${k==='us'?tile('us_'+o.id,'r'+USB[o.id].r):tile(o.id,(k==='tl'?(D[o.id].fu?'r3':'tl'):'r'+CH[o.id].r)+edc(o))}<small>${D[o.id].n}<br>${k==='us'?'':o.ns?"Can't be sold":`+<i class="coin"></i>${RG.sv(RUN,o,k==='tl')}`}</small></button>`).join('')}</div>`);}
-function npSwap(i,j){const V=RUN.npc&&RUN.npc.v,g=V&&V.s&&V.s[i],p=$('#npcP');if(!g||!p)return;const k=g.k;
+function npSwap(i,j){const V=npV(),g=V&&V.s&&V.s[i],p=$('#npcP');if(!g||!p)return;const k=g.k;
  if(k==='us'){const o=Object.keys(RUN.bag).flatMap(q=>Array(RUN.bag[q]).fill(q))[j];if(!o||!RG.usUse(RUN,o))return;snd('pop');tipClose();return p._take(i);}
  const L=k==='ch'?RUN.ch:k==='or'?RUN.or:RUN.tl,o=L[j],m=L.length;if(!o||!RG.swK(RUN,k,j,C=>npTk(C,i)))return;
  if(k==='ch'?RG.sell(RUN,j):k==='or'?RG.sellOr(RUN,j):RG.sellTl(RUN,j)){if(k==='ch'&&RG.has(RUN,'lchange'))shJing('lchange',2);rgEv(RUN,'sell',{id:o.id,k:k==='tl'?'tl':'ch'});tipClose();p._take(i);const N=k==='ch'?RUN.ch:k==='or'?RUN.or:RUN.tl;if(N.length===m&&N[m-1].id===g.o.id&&j<m-1)N.splice(j,0,N.pop());rgHead();rgSave();}}
-function npOpen(){if(!RUN||G.state!=='rogue'||$('#npcP')||$('#scpP'))return;const N=RUN.npc,V=N&&N.v;if(!V||V.dn)return;if(typeof tipClose==='function')tipClose();if(G.mpSh)rgMs('rmsx');
- const w=V.w,C=NPW[w],D=C.D,first=!(N.m[w]>1||V.m)&&!(PF.d&&PF.d.stats['npm.'+w]);RG.npMet(RUN);rgSave();const again=N.m[w]>1;
- const p=document.createElement('div'),cv=document.createElement('canvas'),tx=document.createElement('div');p.id='npcP';p.className='npcP';p.setAttribute('role','dialog');p.setAttribute('aria-label',C.n);tx.className='svx';p.append(cv,tx);$('#app').appendChild(p);
- let u,W,s,n,d,CW,CH_,ox,oy,box,ph='talk',A,line='',lt=0,Q=[],nx=null,lt0=0,sayT=0,zt=0,zf='open',rs=0,lf='',dead=0,bz=0,wide=0,pg=0,shT=0;const now=()=>performance.now(),tk=t=>Math.floor((now()-t)/1000*12);
+function npOpen(v0){if(!RUN||G.state!=='rogue'||$('#npcP')||$('#scpP'))return;const N=RUN.npc,V=v0||N&&N.v;if(!V||V.dn)return;if(typeof tipClose==='function')tipClose();if(G.mpSh)rgMs('rmsx');
+ const w=V.w,C=NPW[w],D=C.D,first=!v0&&!(N.m[w]>1||V.m)&&!(PF.d&&PF.d.stats['npm.'+w]);if(!v0)RG.npMet(RUN);rgSave();const again=N.m[w]>1;
+ const p=document.createElement('div'),cv=document.createElement('canvas'),tx=document.createElement('div');p.id='npcP';p.className='npcP';p.setAttribute('role','dialog');p.setAttribute('aria-label',C.n);tx.className='svx';p.append(cv,tx);$('#app').appendChild(p);p._V=V;
+ let ask=null,u,W,s,n,d,CW,CH_,ox,oy,box,ph='talk',A,line='',lt=0,Q=[],nx=null,lt0=0,sayT=0,zt=0,zf='open',rs=0,lf='',dead=0,bz=0,wide=0,pg=0,shT=0;const now=()=>performance.now(),tk=t=>Math.floor((now()-t)/1000*12);
  const loop=(k,once,then)=>{A={k,t:now(),once,then};},
  /* say the lines one after the other: a = the loop while he talks, b = the one while he waits */
- say=(L,a,b,then)=>{Q=L.slice();pg=0;nx={a,b,then};nxt();},
+ say=(L,a,b,then)=>{ask=null;Q=L.slice();pg=0;nx={a,b,then};nxt();},
  nxt=()=>{if(!Q.length){const f=nx&&nx.then;nx=null;line='';text();if(f)f();return;}line=Q.shift();lt0=now();rs=0;const q9=ph==='talk'&&H.ln&&H.ln(line,!Q.length);if(q9){nx.a=q9[0];nx.b=q9[1];}const z=/^Zzz/i.test(line)&&D.S.nod,la=/^(Haha|Huehue|Hehe)/i.test(line)&&D.S.laugh;loop(z?'nod':la?'laugh':nx.a==='talk'&&D.S.tip&&(pg++||!Q.length&&rint(2))?'tip':nx.a,!!z||!!la||!!(q9&&q9[2]));if(RMO)lt0=0;text();},
  full=()=>[...line].filter(c=>c!=='*').length,typed=()=>Math.floor((now()-lt0)/1000*(/^Zzz/i.test(line)?6:38)),
  lay=()=>{const E=$('#app'),w=E.clientWidth,h=E.clientHeight;d=window.devicePixelRatio||1;u=w>h?'s':'u';W=D.W[u];const[sw,sh]=W.screen;CW=Math.round(w*d);CH_=Math.round(h*d);n=Math.max(1,Math.floor(Math.min(CW/sw,CH_/sh)+.04));s=n/d;ox=Math.floor((CW-sw*n)/2);oy=Math.floor((CH_-sh*n)/2);wide=ox>14*n||oy>24*n;if(!wide)oy=Math.min(oy,12*n);cv.width=CW;cv.height=CH_;cv.style.width=w+'px';cv.style.height=h+'px';p.style.setProperty('--b',s+'px');const x0=wide?Math.max(0,ox-12*n):0,y0=wide?Math.max(0,oy-12*n):0,x1=wide?Math.min(CW,ox+(sw+12)*n):CW,y1=wide?Math.min(CH_,oy+(sh+12)*n):CH_;box={x0,y0,x1,y1};p.classList.toggle('up',u==='u');lf='';text();},
@@ -32,17 +34,17 @@ function npOpen(){if(!RUN||G.state!=='rogue'||$('#npcP')||$('#scpP'))return;cons
  at=()=>u==='s'?[2,(CH_-oy)/n-114]:[0,(CH_-oy)/n-114],/* on the screen's own bottom edge, never on the frame's: a taller screen showed a flat cut with the wall under it (the user, 1 Jan) */
  el=(c,x,y,w,h,z,t,a='')=>`<${c==='q'?'button':'div'} class="sv${c}" style="left:${ox/d+x*s}px;top:${oy/d+y*s}px;width:${w*s}px;height:${h*s}px;font-size:${z*s}px" ${a}>${t}</${c==='q'?'button':'div'}>`,
  text=()=>{if(!W||dead)return;lt=0;let h='';if(ph==='shop')h=H.html(el,u,W);
-  else if(line&&ph!=='in'&&ph!=='out'){const[px,py]=at(),dy=low(),B=u==='s'?[138,26+dy]:[5,py-56],T=u==='s'?[152,37+dy,88,31]:[14,py-46,110,38],N=u==='s'?[151,22+dy]:[13,py-60];h+=el('n',N[0],N[1],46,10,6.2,C.n)+el('t',...T,6.7,`<p>${scpSay(line,RMO?999:typed())}</p>`);h+=typed()>=full()?el('g',B[0]+(u==='s'?95:112),B[1]+(u==='s'?35:38),8,6,6,''):'';}
+  else if(line&&ph!=='in'&&ph!=='out'){const[px,py]=at(),dy=low()-(W.up||0),B=u==='s'?[138,26+dy]:[5,py-56],T=u==='s'?[152,37+dy,88,31]:[14,py-46,110,38],N=u==='s'?[151,22+dy]:[13,py-60];h+=el('n',N[0],N[1],46,10,6.2,C.n)+el('t',...T,6.7,`<p>${scpSay(line,RMO?999:typed())}</p>`);h+=typed()>=full()&&!ask?el('g',B[0]+(u==='s'?95:112),B[1]+(u==='s'?35:38),8,6,6,''):'';if(ask&&typed()>=full()){const y=u==='s'?80+dy:py+94;let x=u==='s'?146:4;const w9=u==='s'?[92,45][ask.length-1]:[128,63][ask.length-1];ask.forEach((q,i)=>{h+=el('q',x,y,w9,15,ask.length>1&&u==='s'?6.7:7.4,q[0],`data-q="${i}" class="svb${q[2]?' gr':''}"`);x+=w9+(u==='s'?4:3);});}}
   tx.innerHTML=h.replace(/class="sv(\w)"([^>]*?) class="([^"]*)"/g,'class="sv$1 $3"$2');for(const e of tx.querySelectorAll('.svi,.svt')){let z=parseFloat(e.style.fontSize)*(TZ>1?1.1:1);const lo=9;e.style.fontSize=z+'px';const H=e.querySelector('.svh');while(z>lo&&(e.scrollHeight>e.clientHeight+1||H&&H.scrollWidth>H.clientWidth)){z-=.5;e.style.fontSize=z+'px';}}},
- go=k=>{ph=k;line='';if(k==='shop')shT=now();text();},
+ go=k=>{ph=k;line='';ask=null;if(k==='shop')shT=now();text();},
  /* a word in the close-up, in the box */
  word=k=>{line=npPick(w,k)[0];sayT=now()+2600+line.length*22;lt0=now();text();},
  coat=()=>{go('coat');loop('opencoat',1,()=>{const f=()=>{loop('openidle');bz=setTimeout(()=>{if(ph==='coat')zin();},RMO?900:700);};if(H.coat&&!first&&!V.st)say(npPick(w,H.coat).slice(0,1),'opentalk','openidle',f);else f();});},
  zin=()=>{clearTimeout(bz);if(RMO){go('shop');if(H.shop)H.shop();return;}zf=A?cur():D.W.open;go('in');zt=now();},
- done=()=>{V.dn=1;rgSave();if(RMO){go('out');end();return;}zf=D.W.open;go('out');zt=now();},
- end=()=>{ph='end';loop('shutcoat',1,()=>{const[k,q]=H.end();say(npPick(w,k),q,q,bye);});},
+ done=k=>{if(!k)V.dn=1;rgSave();if(RMO){go('out');end();return;}zf=H.zout?H.zout():D.W.open;go('out');zt=now();},
+ end=()=>{ph='end';if(H.after&&H.after())return;loop('shutcoat',1,()=>{const[k,q]=H.end();say(npPick(w,k),q,q,bye);});},
  bye=()=>{ph='bye';line='';loop('bye',1,close);text();},
- close=()=>{if(dead)return;dead=1;clearTimeout(bz);if(typeof tipClose==='function')tipClose();p.remove();G.npGo=RUN&&RUN.depth+'.'+RUN.jar;if(RUN&&G.state==='rogue'&&RUN.at==='hub'){rgHead();rgHub();bagSync();}else if(RUN&&G.state==='rogue'&&RUN.at==='shop'){rgHead();rgShop(1);bagSync();}},
+ close=()=>{if(dead)return;dead=1;clearTimeout(bz);if(typeof tipClose==='function')tipClose();p.remove();if(!v0)G.npGo=RUN&&RUN.depth+'.'+RUN.jar;if(RUN&&G.state==='rogue'&&RUN.at==='hub'){rgHead();rgHub();bagSync();}else if(RUN&&G.state==='rogue'&&RUN.at==='shop'){rgHead();rgShop(1);bagSync();}},
  /* the frame he is in, by the loop's own clock */
  cur=()=>RMO?ph==='talk'?'rest':ph==='coat'?D.W.open:ph==='bye'?D.W.bye:scpAt(D.S[A.k],99,1):scpAt(D.S[A.k],tk(A.t),A.once),
  /* how far the close-up goes on the zoom's stage: to its frame, else past the screen's edges as far as it is drawn */
@@ -55,10 +57,10 @@ function npOpen(){if(!RUN||G.state!=='rogue'||$('#npcP')||$('#scpP'))return;cons
  shopD=(x,T)=>{x.imageSmoothingEnabled=false;const P=(id,a,b)=>{const m=typeof id==='string'?D.F[id]?npIm(D,id):scpIm(id):id;x.drawImage(m,Math.round(ox+(a-12)*n),Math.round(oy+(b-12)*n),m.width*n,m.height*n);};x.fillStyle='#120c22';x.fillRect(0,0,CW,CH_);x.save();x.beginPath();if(stg&&!wide)x.rect(-99*n,-99*n,CW+198*n,CH_+198*n);else x.rect(box.x0,box.y0,box.x1-box.x0,box.y1-box.y0);x.clip();P('close_'+u,0,0);if(!wide)edge(x,npIm(D,'close_'+u));
    const pt=k=>{const q=u+'_'+k;if(k&&D.F[q])P(q,...D.A[q]);};H.draw(x,P,pt,T);if(wide){x.strokeStyle='#c8860f';x.lineWidth=2*n;x.strokeRect(box.x0+n,box.y0+n,box.x1-box.x0-2*n,box.y1-box.y0-2*n);}x.restore();},
  /* the wall behind him, and the old bill on it, which keeps its place under his words */
- wall=x=>{bg(x,npIm(D,'near_'+u));const B=W.bill,m=B&&npIm(D,'bill');if(m)x.drawImage(m,ox+(B[0]-12)*n,oy+(B[1]-12+(u==='s'?low():0))*n,m.width*n,m.height*n);},
+ wall=x=>{bg(x,npIm(D,'near_'+u));const B=W.bill,m=B&&npIm(D,'bill');if(m)x.drawImage(m,ox+(B[0]-12)*n,oy+(B[1]-12+(u==='s'?low():0))*n,m.width*n,m.height*n);if(C.kin)C.kin(x,{D,n,ox,oy,W,k:A?A.k:'',t:A?tk(A.t):0});},
  bg=(x,m)=>{const[l,t]=W.pad||[0,0];x.drawImage(m,ox-(12+l)*n,oy-(12+t)*n,m.width*n,m.height*n);edge(x,m,l,t);}, /* a street or a wall, drawn W.pad bigger than the rest */
  edge=(x,m,l=0,t=0)=>{const a=ox-(12+l)*n,b=oy-(12+t)*n,w=m.width*n,h=m.height*n,R=CW-a-w,B=CH_-b-h;if(a>0)x.drawImage(m,0,0,1,m.height,0,b,a,h);if(R>0)x.drawImage(m,m.width-1,0,1,m.height,a+w,b,R,h);if(b>0)x.drawImage(m,0,0,m.width,1,a,0,w,b);if(B>0){x.drawImage(m,0,m.height-1,m.width,1,a,b+h,w,B);if(a>0)x.drawImage(m,0,m.height-1,1,1,0,b+h,a,B);if(R>0)x.drawImage(m,m.width-1,m.height-1,1,1,a+w,b+h,R,B);}},
- fr=()=>{if(dead||!p.isConnected)return;if(!RUN||G.state==='menu'){dead=1;p.remove();return;}if(!RMO||now()-lt>=200||H.fast&&H.fast()){lt=now();try{draw();}catch(e){console.error(e);if(typeof errLog!=='undefined')errLog.e=e;}}requestAnimationFrame(fr);};
+ fr=()=>{if(dead||!p.isConnected)return;if(p.hidden){if(H.gone&&H.gone()){dead=1;p.remove();return;}requestAnimationFrame(fr);return;}if(!RUN||G.state==='menu'){dead=1;p.remove();return;}if(!RMO||now()-lt>=200||H.fast&&H.fast()){lt=now();try{draw();}catch(e){console.error(e);if(typeof errLog!=='undefined')errLog.e=e;}}requestAnimationFrame(fr);};
  let ly=-1,zk={},stg=0;const draw=()=>{const x=cv.getContext('2d'),T=tk(0);
   if(line&&ph!=='shop'){const q=Math.min(typed(),full());if(q!==ly){ly=q;const e=tx.querySelector('.svt p');if(e)e.innerHTML=scpSay(line,RMO?999:q);if(q>=full())text();}
    if(!rs&&q>=full()&&nx&&(!A.once||tk(A.t)>=npLen(D,A.k))){rs=1;const b=nx.b;if(A.k==='tip')loop('tipend',1,()=>loop(b));else if(A.k!==b)loop(b);}}else ly=-1;
@@ -68,18 +70,23 @@ function npOpen(){if(!RUN||G.state!=='rogue'||$('#npcP')||$('#scpP'))return;cons
   if(ph==='far'){x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;if(C.far(x,{D,u,n,ox,oy,W,at,CW,CH:CH_,bg,wall,
    /* the street gives way to him, lv sixteenths through */
    into:lv=>{if(!zk.t)zk.t=npStage(CW,CH_,n,ox,oy,0,[0,0,CW,CH_],[0,0,0,0],y=>{wall(y);const[px,py]=at(),m=npIm(D,'rest');y.drawImage(m,ox+px*n,oy+py*n,m.width*n,m.height*n);});npShow(x,zk.t,lv);}},(now()-ft)/1000*12))hi();return;}
-  const sh=ph==='shop',id=sh||ph==='in'||ph==='out'||!A?'':cur(),key=[ph,id,!!line,sh?H.key(T):'',CW,CH_].join();if(key===lf&&ph!=='in'&&ph!=='out')return;lf=key;x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;x.clearRect(0,0,CW,CH_);
+  const sh=ph==='shop',id=sh||ph==='in'||ph==='out'||!A?'':cur(),sk=!sh&&C.shk&&A?C.shk(A.k,id,tk(A.t)):0,key=[ph,id,!!line,sh?H.key(T):'',!sh&&C.kt&&A?C.kt(A.k,tk(A.t)):'',!sh&&H.ok?H.ok(id,tk(A?A.t:0)):'',sk,CW,CH_].join();if(key===lf&&ph!=='in'&&ph!=='out')return;lf=key;x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;x.clearRect(0,0,CW,CH_);
   if(ph==='in')return zoom(x,0);if(ph==='out')return zoom(x,1);
   if(sh)return shopD(x,T);
   const P=(id,a,b)=>{const m=typeof id==='string'?D.F[id]?npIm(D,id):scpIm(id):id;x.drawImage(m,Math.round(ox+(a-12)*n),Math.round(oy+(b-12)*n),m.width*n,m.height*n);};
-  if(D.F['near_'+u])wall(x);else{x.fillStyle='rgba(18,12,34,.8)';x.fillRect(0,0,CW,CH_);}if(!A)return;if(C.back){C.back(x,{D,n,ox,oy,CW,CH:CH_},T);lf='';}const[px,py]=at();P(id,px+12,py+12);
-  if(line){const dy=low();P(u==='s'?'box_side':'box_up',(u==='s'?138:5)+12,(u==='s'?26+dy:py-56)+12);P('plate',(u==='s'?151:13)+12,(u==='s'?21+dy:py-61)+12);}},
+  if(sk){x.save();x.translate(0,Math.round(sk*n));}if(D.F['near_'+u])wall(x);else{x.fillStyle='rgba(18,12,34,.8)';x.fillRect(0,0,CW,CH_);}if(!A)return;if(C.back){C.back(x,{D,n,ox,oy,CW,CH:CH_},T);lf='';}const[px,py]=at();if(id!=='none')P(id,px+12,py+12);if(H.over)H.over((m,a,b)=>P(m,px+12+a,py+12+b),id,A.k,tk(A.t));if(sk)x.restore();
+  if(line){const dy=low()-(W.up||0);P(u==='s'?'box_side':'box_up',(u==='s'?138:5)+12,(u==='s'?26+dy:py-56)+12);P('plate',(u==='s'?151:13)+12,(u==='s'?21+dy:py-61)+12);}},
  /* a tap in the talk: the whole line at once, then the next one */
- tap=()=>{if(ph==='far')return hi();if(ph==='bye')return close();if(line&&nx){if(typed()<full()){lt0=0;return;}return nxt();}if(ph==='coat'){if(A.k==='opencoat'&&A.then){const f=A.then;A.then=null;f();}else zin();}},
+ tap=()=>{if(ph==='far')return hi();if(ph==='bye')return close();if(line&&(nx||ask)){if(typed()<full()){lt0=0;return;}if(ask)return;return nxt();}if(ph==='coat'){if(A.k==='opencoat'&&A.then){const f=A.then;A.then=null;f();}else zin();}},
  /* what his own part gets to use */
- H=C.mk({V,p,el,text,word,done,now,tk,first,U:()=>u,W:()=>W,say:()=>line&&now()<sayT?line:'',lt:()=>lt0,W0:()=>[ox/d,oy/d,s],hush:()=>{line='';},word1:()=>{line='';},re:()=>{lf='';}});
- p._lay=lay;p._ph=()=>ph;p.addEventListener('click',e=>{e.stopPropagation();if(G.tipSkip){G.tipSkip=0;return;}const b=e.target.closest('button');if(ph!=='shop'){snd('ui');return tap();}if(now()-shT<450)return;H.tap(b&&!b.disabled?b:null,b);});
- const ft=now(),hi=()=>{ph='talk';lf='';say(first?LNS[w].hello[0]:V.st?npPick(w,'pick'):npPick(w,H.hi&&H.hi()||(again?'again':'hello')),'talk','wait',coat);};lay();if(C.far&&!RMO)ph='far';else hi();fr();}
+ H=C.mk({V,p,el,text,word,ph:()=>ph,f:{say,loop,go,coat,zin,bye,close,
+  /* his last words stay, with a button under them for each of L: [words, what it does, green] */
+  ask:(l,a,b,L)=>{say([l],a,b,null);ask=L;text();}},done,now,tk,first,U:()=>u,W:()=>W,say:()=>line&&now()<sayT?line:'',lt:()=>lt0,W0:()=>[ox/d,oy/d,s],hush:()=>{line='';},word1:()=>{line='';},re:()=>{lf='';}});
+ p._lay=lay;p._ph=()=>ph;p._key=()=>H.keys&&H.keys(ph);p.addEventListener('click',e=>{e.stopPropagation();if(G.tipSkip){G.tipSkip=0;return;}const b=e.target.closest('button');if(ph!=='shop'){snd('ui');if(b&&b.dataset.q&&ask){const q=ask[+b.dataset.q];if(!q[3]){ask=null;line='';nx=null;text();}return q[1](b);}return tap();}if(now()-shT<450)return;H.tap(b&&!b.disabled?b:null,b);});
+ const ft=now(),hi=()=>{ph='talk';lf='';const b9=H.begin?H.begin():0,hl=()=>say(first?LNS[w].hello[0]:V.st?npPick(w,'pick'):npPick(w,H.hi&&H.hi()||(again?'again':'hello')),'talk','wait',()=>H.start?H.start():coat());if(b9===1)return;if(b9)loop(b9,1,hl);else hl();};lay();if(C.far&&!RMO&&!v0&&!(H.seen&&H.seen()))ph='far';else hi();fr();}
+/* v1.304 a keyboard in a visit: the keys went to the map behind it. Enter or Space is a tap on what is green (in Lou's close-up it pulls the chain), Escape leaves the close-up */
+addEventListener('keydown',e=>{const p=$('#npcP');if(!p||p.hidden||$('#tip')||e.ctrlKey||e.altKey||e.metaKey||e.key==='Tab'||/^F\d/.test(e.key))return;const go=e.key==='Enter'||e.key===' ',at=document.activeElement;if(go&&at&&at.closest&&at.closest('#npcP button'))return e.stopImmediatePropagation();e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;
+ if(go){const b=p._key&&p._key();if(b===1)return;const q=b||p.querySelector('.svb.gr:not(:disabled)');if(q)q.click();else if(p._ph()!=='shop')p.click();else{const d=p.querySelector('[data-d]');if(d&&!p.querySelector('.svb.gr'))d.click();}}else if(e.key==='Escape'){const d=p.querySelector('[data-d]');if(d)d.click();}},true);
 window.addEventListener('resize',()=>setTimeout(()=>{const p=$('#npcP');if(p&&p._lay)p._lay();},0));
 /* ---- on the map: he stands by the stop that is up next, as the Scalper does ---- */
 const npBub=C=>MPC['npb|'+C.w]||(MPC['npb|'+C.w]=(()=>{const c=document.createElement('canvas');c.width=21;c.height=12;const x=c.getContext('2d'),r=(a,b,w,h,k)=>{x.fillStyle=k;x.fillRect(a,b,w,h);};r(1,0,19,10,'#2a1422');r(0,1,21,8,'#2a1422');r(1,1,19,8,'#fff3df');r(1,8,19,1,'#ecd4ba');r(8,9,5,1,'#2a1422');r(9,9,3,1,'#fff3df');r(9,10,3,1,'#2a1422');r(10,10,1,1,'#fff3df');r(10,11,1,1,'#2a1422');C.bub.forEach((q,j)=>[...q].forEach((v,i)=>{if(v==='a')r(Math.floor((21-C.bub[0].length)/2)+i,2+j,1,1,'#7c2a40');}));return c;})());
