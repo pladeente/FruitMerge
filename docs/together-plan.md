@@ -19,7 +19,7 @@ The Inbox button on the main menu stays, with its count. It opens one page with 
 |---|---|---|
 | Length | 4 depths, 8 depths (the main game, the default), Endless | the same |
 | Jar and Ripeness | what the host has open | the same |
-| Who wins | Furthest (score breaks a tie) or Fastest (first to beat the last boss, else furthest). Endless: Furthest only | |
+| Who wins | Points (the most points, v1.303) or Fastest (first to beat the last boss, else furthest). Endless: Points only | |
 | Sabotage | On or Off | |
 | Rated | Yes or No | never rated |
 | Target | | Easy ×1.6, Normal ×2, Hard ×2.4 of one player's target |
@@ -31,6 +31,8 @@ The Inbox button on the main menu stays, with its count. It opens one page with 
 - Pop-ups over the jar when they clear a jar, beat a boss, fuse, or make a big fruit. In the shop and on the map the panel is a thin strip.
 - Emojis: one tap, over their jar for 3 seconds, one every 2 seconds, with a mute.
 - Out first: you watch the others' panels and can still send emojis, then the winner screen (as in v1.225, plus the rating change and Rematch, which takes everybody back to the lobby).
+- **The end (v1.303, the user: "it should stop you at the jar the person lost and then give you a summary on who won based on the points"):** once everybody else is out, the last one in plays up to and with the furthest jar the others lost (`tgLim`), then the race is over. Already past it: a pop-up, then the result as it stood at that jar (`R.tgs`, a copy kept after each jar; `tgCut`). Points up to there decide (`tgPts`, `chMost`), with or without a length; a Fastest race goes by furthest and stops the same way. Who goes out early with more points can win. Beating the last depth still ends your own race. A room made before v1.303 keeps furthest wins.
+- **The rules while you play (v1.303):** one list (`vsRu`, `challenge.js`) for the card at the start of a race or a challenge, a tap on the rival's bar (sideways the small strip opens first) and the Rules tab of Run Info. The bar says the points ahead or behind, and the last jar once it is known.
 - A phone call or a lost connection does not end it: the run is saved and can be continued. Once everybody else has finished, a player who is away has 30 minutes, then counts as far as they got.
 
 ### Sabotage

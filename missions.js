@@ -127,6 +127,7 @@ function wuMsn(m){if(pcPg())return pcMsn(m);const L=msL(),g=wuBeg({c:'wudy',bk:'
  wuPn(X,y0,rw,h-12-43,{sh:0,fill:'#241636'});const n=msN();wuTx(dlyDate(dayN()),X+7,y0+15,wuZ(dlyDate(dayN()),13,rw-14),{col:'#5fe0d2'});wuTx(`New ones in ${msLeft()}`,X+7,y0+26,wuZ(`New ones in ${msLeft()}`,9,rw-14),{col:WMU});wuBx(X+2,y0+32,rw-4,1,WPC.rg);
  wuA(`<span class="wuq" style="${wuPos(X+6,y0+37,24,24)}">${ic('bud')}</span>`);wuTx(budB(),X+34,y0+54,15,{col:'#ff8fab'});wuBt('data-a="budsh"','Shop',X+rw-57,y0+35,51,30,'#f4bb4a',12);wuR(MSX,X+7,y0+69,rw-12,h-12-43-72,nar?8.5:9.5);
  wuBt('data-a="rsut" data-t="run"','New run',X,Y+h-6-40,rw,40,'#f4bb4a',15);return wuEnd();}
+WUI.vs=()=>`<div class="vsb">${vsH(RUN)}</div>`;/* the rules of a race or a challenge (challenge.js) */
 WUI.ms=(X,y,w,h)=>{const L=msL(),sh=h<150?0:20,ch=Math.min(46,Math.floor((h-9-13-sh)/3)),e=sh?sh+3:0;if(h<100)return msInfo();L.forEach((q,i)=>msCd(q,X,y+i*(ch+3),w,ch,h<130?9.5:11));if(sh)msSt(X,y+3*(ch+3),w,sh,10);const t=`New missions in ${msLeft()}. You have ${budPl(budB(),'Bud')}.`+(sh?'':msN()<3?` ${MSAT}.`:` ${MSAK}.`);wuTx(t,X+2,y+3*(ch+3)+e+9,wuZ(t,9,w-4),{col:WMU});};
 /* on a PC: the third tab of the New run window */
 function pcMsn(m){const F=pcRW('ms','Missions'),L=msL(),[A,R]=pcSpl(F,Math.max(116,Math.floor(F.bw*.32))),sh=28,ch=Math.floor((A.h-12-sh)/3);L.forEach((q,i)=>msCd(q,A.x,A.y+i*(ch+4),A.w,ch,10,1));msSt(A.x,A.y+3*(ch+4),A.w,sh,10,1);

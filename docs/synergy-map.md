@@ -10311,6 +10311,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Races** (Ways to play): The same seeded run, at the same time, on your own phones.
 - Rule: You see a small picture of the other player's jar, and their depth, target and drops.
+- Rule: The most points wins. With Fastest on, the first to beat the last boss wins, and if nobody does, whoever got furthest.
+- Rule: Lose a jar and you are out, but your points count. When everyone else is out, the last player stops after the furthest jar the others lost, and only points up to there count.
 - Rule: No awards. With Rated on, it moves your rank.
 - Rule: Ranks: Pip, Seedling (900), Sapling (1000), Blossom (1100), Ripe (1200), Golden (1350), Overripe (1500).
 - Uses it: Sabotage.
