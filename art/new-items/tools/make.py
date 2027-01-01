@@ -22,7 +22,7 @@ for (id,pt),v in b.P.items():
                     if px[x,y][:3]!=(42,26,58) and not open_:
                         for a,c in((1,0),(-1,0),(0,1),(0,-1)):
                             if not(0<=x+a<w and 0<=y+c<h) or not px[x+a,y+c][3]:bad.append((id,pt,n,'open line',x,y));break
-        if v['foot'][1]==h-1 and not any(px[x,h-1][3] for x in range(w)):bad.append((id,pt,n,'foot off the ground'))
+        if v['foot'][1]==h-1 and (id,pt) not in getattr(sc,'AIR',()) and not any(px[x,h-1][3] for x in range(w)):bad.append((id,pt,n,'foot off the ground'))
     S.save(f'{OUT}/{id}-{pt}.png');J.append(dict(id=id,part=pt,w=w,h=h,n=len(F),fps=v['fps'],loop=v['loop'],foot=v['foot']))
 for id,im in ic.I.items():
     im.save(f'{OUT}/{id}-icon.png');px=im.load()
