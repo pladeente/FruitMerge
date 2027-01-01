@@ -156,7 +156,8 @@ def flush(s,plan,name='Pest',ic='pest',short=0):
             if math.sin(a)<-.86: pin()        # at the back of the bowl it goes behind the thing
             if h>0: m=m.crop((0,0,24,h));s.put(c,m,round(x-12),round(y-17+sink))
             if not lift and h>0: s.put(c,D.im(s.at('foam',t)),round(x-15),round(y))
-            if math.sin(a)>=-.86: pin()
+        s.patch(c,'hands')        # over the water and the thing, under the bead
+        if it and math.sin(a)>=-.86: pin()
         if pull: s.patch(c,'pull%d'%pull)
         for i in range(good): s.put(c,D.im('roll'),W['rolls'][i][0]+11,W['rolls'][i][1]+12)
         s.btn(c,W['btn'][0],'g',down);s.btn(c,W['btn'][1],'c');s.frame(c);b=W['box'];z=6.9;x,y=b[0]+4,b[1]+2.6;X=[]
@@ -198,7 +199,7 @@ def lou(s):
     for t in range(6): s.out(s.big(place(0,0,0,1)),2,'door' if t==4 else None)
     s.rise('rise')
     s.say(LOU['hello'][0][0],'talk','idle',16,mark='hello');s.say(LOU['hello'][0][1],'tip','idle',12,mark='tip');s.play('gag',mark='fly',markat=17);s.play('opencoat');s.play('openidle',to=14);s.zoom('open')
-    flush(s,[-10,-95,-10]);s.zoom('open',1);s.play('shutcoat');s.say(LOU['pick'][0][0],'talk','idle',16)
+    flush(s,[88,-30,90]);s.zoom('open',1);s.play('shutcoat');s.say(LOU['pick'][0][0],'talk','idle',16)
     Q=[('lucky','Lucky Clover',1),('honey','Honey Pot',1),('shoe','Horseshoe',1),('juggle','Juggler',1),('metro','Metronome',1),('crumbs','Crumbs',1),('spark','Spark Plug',1),('abacus','Abacus',0),('oak','Old Oak',0),('snow','Snowball',0),('tarot','Tarot Deck',0),('ribbon','Blue Ribbon',0)]
     s.pick('Almanac','2 good pulls: a Common or an Uncommon',Q,2,mark='almanac')
     sp=D.W['spit'];s.play('hand',item='shoe',at=lambda k,q:sp if k=='spit' else None,mark='hand',markat=36);s.say(LOU['hand'][0][0],'handidle','handidle',18,item='shoe',at=sp,mark='handsay');
@@ -209,7 +210,7 @@ def lou(s):
     s.card('Later, from your bag');
     for t in range(6): s.out(s.big(s.near()),2)
     s.rise('rise');s.play('note',frm=5);s.say(LOU['back'][0][0],'notetalk','noteidle',24,mark='back');s.play('sale',mark='sale')
-    s.card('If all three pulls miss');flush(s,[-95,70,-110],short=1);s.zoom('no3',1);s.play('nosale',mark='nosale',markat=24);s.end()
+    s.card('If all three pulls miss');flush(s,[10,170,-60],short=1);s.zoom('no3',1);s.play('nosale',mark='nosale',markat=24);s.end()
 # ---- Bev
 def bev(s):
     D,W=s.D,s.W;P=D.W['pocket'][s.u]

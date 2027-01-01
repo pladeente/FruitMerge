@@ -4,8 +4,11 @@ from close import *
 import places
 from bev import chick as chick_
 # ---- Lou. C: the middle of the bowl, the seat, the china, the water, the head's zoom, the chain's x, the glove's y
-LC={0:dict(wh=(270,144),c=(98,95),seat=(84,42),z=(1.5,-2,-65),arm=(1.5,0,-66),lean=[(34,82),(24,84),(15.4,87.6),(14,93),(20,94)],web=(36,112),chain=190,gy=22,rolls=[(202,62),(222,62),(242,62)],sp=(1.4,-16,-34)),
-    1:dict(wh=(161,306),c=(80,154),seat=(65,33),z=(1.45,-17,-6),arm=(1.3,0,7),lean=[(34,82),(25,84),(18.6,87.6),(17,93),(21,94)],web=(22,205),chain=136,gy=84,rolls=[(60,203),(80,203),(100,203)],sp=(1.25,0,-77))}
+# arm: the near sleeve and the far one (drawn mirrored about mid), where the sleeve ends, half its width there, the hand's size. pl: how far the chain comes down, half and whole
+LC={0:dict(wh=(270,144),c=(98,95),seat=(84,42),z=(1.5,-2,-65),web=(36,112),chain=168,gy=17,pl=(6,12),rolls=[(202,62),(222,62),(242,62)],sp=(1.4,-16,-34),
+      arm=dict(near=[(66,45),(52,45.6),(38,49.4),(27,57),(22,65),(21.4,71,1),(46,71,1),(48,65),(56,58),(67,54)],far=[(62,36),(50,38.6),(38,47),(27,57),(22,65),(21.4,71,1),(46,71,1),(48,65),(56,58),(67,54)],end=(33.6,68),w=12,k=1.14,mid=98,dai=[(50,51),(33,60)],fold=[[(44,56),(40,62)],[(31,66),(38,67.4)]])),
+    1:dict(wh=(161,306),c=(80,154),seat=(65,33),z=(1.45,-17,-6),web=(22,205),chain=139,gy=78,pl=(7,14),rolls=[(60,203),(80,203),(100,203)],sp=(1.25,0,-77),
+      arm=dict(near=[(46,97.4),(36,100),(26,105.6),(19,114),(16.4,124),(17.4,131,1),(37.6,131,1),(39.6,122),(44,113),(49,106)],far=[(43,92),(35,96.4),(26,105.6),(19,114),(16.4,124),(17.4,131,1),(37.6,131,1),(39.6,122),(44,113),(49,106)],end=(27.4,128),w=10,k=1,mid=80.5,dai=[(36,105),(25,118)],fold=[[(30,112),(27,119)],[(25,125),(31,127)]]))}
 def sc(u,x): return x*LC[u]['seat'][0]/84
 def water(u,ph=0,a=None):
     """the water, going round: ph 0 to 5, a third of a turn in all"""
@@ -14,7 +17,7 @@ def water(u,ph=0,a=None):
     for lo,hi,c in((0,.34,U[2]),(.1,.2,U[3])): a.g[w&(q>lo)&(q<hi)&(R>.16)]=c
     a.g[w&(q>.13)&(q<.17)&(R>.3)&((xx//5+yy//3)%3!=0)]=U[4]
     a.part(a.ell(cx,cy+4,sc(u,9.6),sc(u,4.8)),'#08142c',[(a.ell(cx,cy+5,sc(u,7),sc(u,3)),'#02060f')],ol=U[0]);return a
-ZN=[(-38,16),(-31,9),(-25,3)]          # the gold, in degrees, 0 is to the right: shorter every pull
+ZN=[(62,116),(69,109),(75,103)]          # the gold, in degrees, 0 is to the right, 90 the front: shorter every pull. At the front, clear of both her hands
 def zone(u,z,hit=0):
     """hit 1: caught it, white hot. hit -1: missed, gone dull"""
     C=LC[u];w_,h_=C['wh'];a=Art(w_,h_);cx,cy=C['c'];yy,xx=np.mgrid[0:h_,0:w_];RX,RY=sc(u,58),sc(u,25);X=(xx+.5-cx)/RX;Y=(yy+.5-cy-3)/RY;R=np.sqrt(X*X+Y*Y);d=np.degrees(np.arctan2(Y,X))
@@ -47,44 +50,54 @@ def spout(k):
     a=Art(40,50);h=[16,34,24][k];U=['#123c6c','#1c62a0','#2f92cc','#6cc6e6','#c8f2fa'];a.part([(13,47,1),(15,46-h*.6),(12,46-h,1),(20,42-h),(28,46-h,1),(25,46-h*.6),(27,47,1)],U[2],[([(12,48,1),(14,46-h*.6),(11,44-h,1),(18,42-h,1),(18,48,1)],U[3]),([(23,48,1),(23,44-h,1),(30,44-h,1),(28,48,1)],U[1])],ol=U[0]);a.line([(17,44),(16.6,46-h*.5),(17,48-h)],U[4])
     for x,y in(((8,30),(31,26)),((6,16),(33,12),(9,6),(30,24)),((5,26),(34,22),(8,38),(32,36)))[k]: a.part(a.ell(x,y,1.8,2),U[3],[(a.ell(x-.6,y-.6,.9,.9),U[4])],ol=U[0])
     return a
-CA={0:dict(up=[(136,54),(150,58),(164,66)],el=(173,68),r=9.4,sl=[(128,52),(142,54),(154,60)],sr=13,cu=(155.4,60.6,7,4)),
-    1:dict(up=[(115,107),(122,113),(128.6,121)],el=(133,125),r=7.6,sl=[(108,104),(116,106.6),(123.4,112)],sr=11,cu=(124.6,113,6,5))}
-def chain_arm(a,u,p):
-    """her arm to the chain, one limb: shoulder, short sleeve, the elbow low, and the glove going up to her fist"""
-    C=CA[u];x=LC[u]['chain'];gy=LC[u]['gy']+p;r=C['r'];ex,ey=C['el'];ey+=p*.35;hx,hy=x-6,gy+12
-    m=bev.arm(a,C['up']+[(ex,ey),(ex+(hx-ex)*.3,ey+(hy-ey)*.3),(hx,hy)],[r,r,r,r,r*.95,r*.85],(lou.F[0],lou.F[1],lou.F[2]));lou.strokes(a,m,lou.F[0],[(ex-r*.6,ey-r*.3),(ex-r*.1,ey-r*.1)])
-    qx,qy=ex+(hx-ex)*.34,ey+(hy-ey)*.34;g=bev.arm(a,[(qx,qy),((qx+hx)/2,(qy+hy)/2),(hx,hy)],[r*1.08,r,r*.95],lou.GL);lou.strokes(a,g,lou.Y[1],[(qx-4,qy-6),(qx,qy-5)])
-    bev.cuff(a,qx,qy+1,hx-qx,hy-qy,r*1.36,6,lou.GL)
-    s=bev.arm(a,C['sl'],[C['sr'],C['sr'],C['sr']*.84],(lou.K[0],lou.K[1],lou.K[2]));X,Y=C['sl'][1];lou.daisy(a,X-2,Y-3,s);lou.daisy(a,X+6,Y+4,s)
-    bev.cuff(a,*C['cu'],C['sr']*.92,5,(lou.K[0],lou.K[1],lou.K[2]))
+def seat_arm(a,u,far):
+    """her arm down to the seat: the sleeve out of the collar, its cuff (the glove's on the far side), the wrist. seat_hand is on the end of it"""
+    K=lou.K;A_=LC[u]['arm'];P=A_['far' if far else 'near'];x1,y1=A_['end'];X=(lambda P:[(A_['mid']*2-p[0],p[1])+tuple(p[2:]) for p in P]) if far else (lambda P:P);top,bot=P[0][1],y1+3
+    w=A_['w'];x0=x1-w;x2=x1+w
+    if not far: s=a.part(P,K[2],[([(P[0][0]+2,top-2,1),(P[1][0],top+1),(P[2][0],P[2][1]),(x0-4,P[3][1]),(x0-4,bot,1),(x0+w*.5,bot,1),(x0+w*.7,P[3][1]+5),(P[2][0]+5,P[2][1]+6),(P[0][0]-2,top+5,1)],K[3]),([(P[0][0]+4,top+7,1),(P[2][0]+17,P[2][1]+6),(x2-4,P[3][1]+7),(x2-5,bot,1),(x2+5,bot,1),(x2+9,P[3][1]+4,1),(P[0][0]+6,P[2][1]+2,1)],K[1])])
+    else: s=a.part(X(P),K[1],[(X([(P[0][0]+7,top-2,1),(P[1][0],top+1),(P[1][0]+2,top+10),(P[0][0]+3,top+12,1)]),K[2]),(X([(x0-4,bot,1),(x0-4,P[3][1]-4,1),(x0+5,P[2][1]-2,1),(x0+6,P[3][1]+4),(x0+7,bot,1)]),K[0])])
+    for q in X(A_['dai']): lou.daisy(a,*q[:2],s)
+    for q in A_['fold']: lou.strokes(a,s,K[0 if far else 1],X(q))
+def seat_hand(a,u,far):
+    """wrist, cuff, the back of the hand on the wood, four fingers over the edge of it into the bowl"""
+    A_=LC[u]['arm'];x1,y1=A_['end'];F=lou.F;Y=lou.Y;K=lou.K;c=(F[1],F[2],F[3],F[4]) if not far else (Y[1],Y[2],Y[3],Y[3]);li,da=(c[2],c[0]) if not far else (c[0],c[2]);f=A_['k']
+    X=lambda P:[((A_['mid']*2-(x1+(p[0]-27.4)*f)) if far else x1+(p[0]-27.4)*f,y1+(p[1]-128)*f)+tuple(p[2:]) for p in P]
+    a.part(X([(19.6,129,1),(20,134),(18.6,139),(21,144),(28,146),(37,144.6),(41,140.6),(39,136),(35.6,133.6),(35.4,129,1)]),c[1],[(X([(17,128,1),(25,128,1),(25,136),(22.6,146,1),(16,146,1)]),li),(X([(33.4,128,1),(44,128,1),(44,147,1),(34,147,1),(36.4,140)]),da)])
+    for q in((21.4,142.6,20.6,151),(27.6,144,28.4,153.4),(33.4,143,34.8,151.8),(38.4,140.4,43,146.4)): p=X([q[:2],q[2:]]);lou.toe(a,*p[0],*p[1],r=2.7*f,C=c[:3],hi=c[3] if not far else None)
+    if not far: a.part(X([(15.4,128.4,1),(26,129.4),(38.6,128.4,1),(39,133.6,1),(26,135),(15.2,133.6,1)]),K[3],[(X([(25,127,1),(41,127,1),(41,137,1),(25,137,1)]),K[2]),(X([(34,127,1),(41,127,1),(41,137,1),(34,137,1)]),K[1])])
+    else: a.part(X([(14.6,127,1),(26,128.4),(39.4,127,1),(38.6,134,1),(26,135.6),(15.6,134,1)]),Y[3],[(X([(27,126,1),(12,126,1),(12,137,1),(27,137,1)]),Y[2]),(X([(20,126,1),(12,126,1),(12,137,1),(20,137,1)]),Y[1])])
 def lou_base(u,m='rest',e='rest',pull=0,sp=0,ring=1):
+    """she leans on the seat with both hands, as the others lean on their edge. The chain hangs beside her and goes by itself. pull: how far down it is"""
     C=LC[u];w_,h_=C['wh'];a=Art(w_,h_);a.g[:]=T_[0]
     for r in range(0,h_//10+1):
         for c in range(-1,w_//10+1): a.part(box(c*10+1+(0 if r%2 else 5),r*10+1,c*10+10+(0 if r%2 else 5),r*10+10),T_[1] if (r*3+c*5)%7 else T_[2],ol=None)
     top=43 if not u else 100;a.part(box(0,0,w_,top),'#170f28',[(box(0,top-7,w_,top),'#21183a')],ol=None);K=lou.K;cx,cy=C['c'];x=C['chain']
     if not u: a.part(box(186,48,270,144),'#21183a',[(box(186,48,188,144),'#3a2c58')],ol=L)
     else: a.part(box(-2,193,163,308),'#21183a',[(box(-2,193,163,195),'#3a2c58')],ol=L)
-    a.zoom(*C['z']);lou.body(a);a.zoom();chain_arm(a,u,pull)
+    a.zoom(*C['z']);lou.body(a);a.zoom();seat_arm(a,u,0);seat_arm(a,u,1)
     a.zoom(*C['z']);lou.head(a,rot=1,down=1 if e=='rest' else 0,m=m,e=e);a.zoom()
     # seat, hinges, china
     sx,sy=C['seat'];k=sx/84;a.part(a.ell(cx,cy+3*k,sx+2,sy+2),'#1a1228',ol=None)
     s=a.part(a.ell(cx,cy,sx,sy),lou.B[2],[(a.ell(cx-3*k,cy-3*k,81*k,39*k),lou.B[3]),(a.ell(cx-k,cy-k,78*k,37.6*k),lou.B[2]),(a.ell(cx+4*k,cy+3*k,80*k,39*k)&~a.ell(cx,cy,78*k,37.6*k),lou.B[1])])
     for i,(r1,r2) in enumerate(((75,36.6),(71,34.4))):
-        for t0,t1 in((200,250),(20,64),(110,150),(290,330)): a.line([(cx+math.cos(math.radians(t))*r1*k,cy+math.sin(math.radians(t))*r2*k) for t in range(t0+i*7,t1-i*5,6)],lou.B[1],on=s)
+        for t0,t1 in((20,64),(110,150)): a.line([(cx+math.cos(math.radians(t))*r1*k,cy+math.sin(math.radians(t))*r2*k) for t in range(t0+i*7,t1-i*5,6)],lou.B[1],on=s)
     for q in(-28,28): X=cx+q*k;y=cy-42*k;a.part(box(X-5*k,y,X+5*k,y+6),'#8a94a8',[(box(X-5*k,y,X+5*k,y+2),'#d4dce4')])
     A=['#7c88ac','#b4c4dc','#dfeaf2','#ffffff'];a.part(a.ell(cx,cy,66*k,31.4*k),A[1],[(a.ell(cx,cy+3.2*k,65*k,29.6*k),A[2]),(a.ell(cx,cy+5.6*k,62*k,26.8*k),A[3]),(a.ell(cx,cy+2.4*k,60.4*k,26.6*k),A[0])])
     water(u,0,a)
-    a.zoom(*C['arm']);lou.near_rest(a,C['lean']);lou.sleeve_n(a);a.zoom()
-    # the chain and its pull
+    seat_hand(a,u,0);seat_hand(a,u,1)
+    # the chain, its wooden pull at the end
     gy=C['gy']+pull
-    for y in range(-1+pull%4-4,gy+4,4): a.stamp_raw(x-1,y,[".ll.","l..d","l..d",".dd."] if ((y-pull)//4)%2 else ["....",".ld.",".ld.","...."],{'l':'#d4dce4','d':'#8a94a8'})
-    glove(a,x,gy)
+    for y in range(-1+pull%4-4,gy,4): a.stamp_raw(x-1,y,[".ll.","l..d","l..d",".dd."] if ((y-pull)//4)%2 else ["....",".ld.",".ld.","...."],{'l':'#d4dce4','d':'#8a94a8'})
+    a.part(box(x-2.6,gy-3,x+2.6,gy+1),'#8a94a8',[(box(x-2.6,gy-3,x,gy+1),'#d4dce4')]);a.part([(x-3,gy+1,1),(x+3,gy+1,1),(x+4.6,gy+13),(x+3,gy+17,1),(x-3,gy+17,1),(x-4.6,gy+13)],'#c8362e',[(box(x-7,gy,x-1.8,gy+20),'#ee7650'),(box(x+1.8,gy,x+7,gy+20),'#8a1a24')])
     for q in C['rolls']: loo(a,*q,0)
     if not u: speech(a,190,72,63,35)
     else: speech(a,25,216,111,38)
     a.zoom(*C['sp'])
     lou.spider(a,*C['web'],*SP[sp])
     a.zoom();return a
+def hands(u):
+    """her two hands alone: they go over the water, which moves, and over the thing in it"""
+    a=Art(*LC[u]['wh']);seat_hand(a,u,0);seat_hand(a,u,1);return a
 SP=[(0,0),(0,1),(1,0),(2,0),(-1,0)]
 def frame2(a,u):
     """the gold edge"""

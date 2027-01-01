@@ -12,13 +12,6 @@ def icon(k):
             if c in pal: a.g[y,x]=pal[c]
     return a
 T_=['#2c3c4c','#3c5464','#4e6c78']
-def glove(a,x=190,y=22):
-    """her glove round the handle of the chain, the arm coming from her side of it"""
-    a.part([(x-5,y-4,1),(x+5,y-4,1),(x+6,y+24,1),(x+3,y+28,1),(x-3,y+28,1),(x-6,y+24,1)],'#c8362e',[(box(x-7,y-5,x-2.6,y+30),'#ee7650'),(box(x+2.6,y-5,x+7,y+30),'#8a1a24')])
-    a.part(box(x-3,y-7,x+3,y-3),'#8a94a8',[(box(x-3,y-7,x,y-3),'#d4dce4')])
-    a.part([(x-2,y-3,1),(x-11,y-3),(x-16,y+3),(x-16,y+12),(x-12,y+20),(x-2,y+21,1)],lou.Y[2],[([(x-2,y-4,1),(x-12,y-4,1),(x-18,y+4),(x-17,y+14,1),(x-11,y+8)],lou.Y[3])])
-    for k in range(4):
-        y1=y+1+k*5.6;a.part(limb(a,x-10,y1,x+5,y1+1,2.9,2.9),lou.Y[2],[(limb(a,x-11,y1-1.5,x+4,y1-.5,1.1,1.1),lou.Y[3]),(limb(a,x-10,y1+2.2,x+6,y1+3.2,.8,.8),lou.Y[1])])
 def frame(a):
     """the gold edge every one of their screens has"""
     for d,c in((0,bev.G[1]),(1,bev.G[2]),(2,L)):
@@ -32,7 +25,7 @@ def loo(a,x,y,on):
         a.part([(x-3,y-4),(x-3,y+6,1),(x+3,y+6,1),(x+3,y-4,1)],'#a8845c',[(box(x-4,y-6,x-1,y+8),'#d0ac80'),(box(x+1.4,y-6,x+4,y+8),'#7c5c48')]);a.part(a.ell(x,y-4,3,1.4),'#4a3430',ol='#d0ac80')
 def lou2(out):
     import close2 as C
-    a=C.lou_base(0);over(a,C.zone(0,0));x,y=C.place(0,-62);over(a,icon('pest'),int(x-12),int(y-17));over(a,C.foam(0),int(x-15),int(y));x,y=C.pip(0,-62);over(a,C.pin(),int(x-4),int(y-4));loo(a,202,62,1)
+    a=C.lou_base(0);over(a,C.zone(0,0));x,y=C.place(0,20);over(a,icon('pest'),int(x-12),int(y-17));over(a,C.foam(0),int(x-15),int(y));x,y=C.pip(0,20);over(a,C.pin(),int(x-4),int(y-4));loo(a,202,62,1)
     speech(a,190,72,63,35);button(a,190,111,40,16);button(a,234,111,19,16,CREAM);frame(a)
     return final(a,[(194,73.6,7.4,'#6b3fb0','Curse: Pest'),(194,81.8,7,'#2a1a3a','Pull on the gold.'),(194,90,7,'#2a1a3a','So far you can'),(194,97.4,7,'#2a1a3a','pick a Common.'),(210,119,9,'#102a14','Pull','mm'),(243.5,119,7,'#3a2432','Leave','mm')],out+'/lou-2-flush.png')
 # ---- Bev

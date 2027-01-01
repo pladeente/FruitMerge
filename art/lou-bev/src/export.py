@@ -57,9 +57,9 @@ def jobs(w):
     if w=='lou':
         T=[('p',k) for k in LF]+[('n',k) for k in('near_s','near_u','bare_s','bare_u')]
         for u in(0,1):
-            T+=[('b',u,{},'')]+[('d',u,dict(m=m),n) for n,m in(('talk','a'),('oh','o'),('shut','shut'),('frown','frown'),('grin','grin'))]+[('d',u,dict(pull=7),'pull1'),('d',u,dict(pull=14),'pull2')]+[('d',u,dict(sp=i),n) for i,n in((1,'sp_blink'),(2,'sp_wave1'),(4,'sp_wave2'),(3,'sp_up'))]
+            T+=[('b',u,{},'')]+[('d',u,dict(m=m),n) for n,m in(('talk','a'),('oh','o'),('shut','shut'),('frown','frown'),('grin','grin'))]+[('d',u,dict(pull=C.LC[u]['pl'][0]),'pull1'),('d',u,dict(pull=C.LC[u]['pl'][1]),'pull2')]+[('d',u,dict(sp=i),n) for i,n in((1,'sp_blink'),(2,'sp_wave1'),(4,'sp_wave2'),(3,'sp_up'))]
             if u: T+=[('d',u,dict(e=e),'eye_'+e) for e in('blink','left','right','wide')]
-            T+=[('w',u,i) for i in range(6)]+[('z',u,z,h) for z in range(3) for h in(0,1,-1)]
+            T+=[('h',u)]+[('w',u,i) for i in range(6)]+[('z',u,z,h) for z in range(3) for h in(0,1,-1)]
         return T
     T=[('p',k) for k in BF]+[('n',k) for k in('near_s','near_u')]
     for u in(0,1):
@@ -72,15 +72,17 @@ def one(q):
     if k=='n':
         a=(P.lou_place(0 if t[1][:4]=='bare' else 1) if w=='lou' else P.bev_place(0));return (P.upright(a,w) if t[1][-1]=='u' else a).g
     if k in 'bd': return (C.lou_base if w=='lou' else C.bev_base)(t[1],**t[2]).g
+    if k=='h': return crop(C.hands(t[1]))
     if k=='w': return crop(C.water(t[1],t[2]))
     if k=='z': return crop(C.zone(t[1],t[2],t[3]))
 def build(w,X):
     G={};A={};B={};T=jobs(w)
     for t,g in zip(T,X.map(one,[(w,t) for t in T],chunksize=2)):
-        k=t[0];n='su'[t[1]] if k in 'bdwz' else ''
+        k=t[0];n='su'[t[1]] if k in 'bdwzh' else ''
         if k in 'pn': G[t[1]]=g
         elif k=='b': G['close_'+n]=B[n]=g
         elif k=='d': G[n+'_'+t[3]],A[n+'_'+t[3]]=patch(B[n],g)
+        elif k=='h': G[n+'_hands'],A[n+'_hands']=g
         elif k=='w': G[n+'_water%d'%t[2]],A[n+'_water%d'%t[2]]=g
         else: K=n+'_zone%d%s'%(t[2],{0:'',1:'h',-1:'m'}[t[3]]);G[K],A[K]=g
         if k=='d' and t[3][:3]=='ck_':
