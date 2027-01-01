@@ -148,10 +148,10 @@ def g_gli():
         elif t<41:p.part('glider','crouchR',t-38,34,ry)
         # down to the left twin, up with it, over to the other
         elif t<52:
-            k=(t-41)/11;p.part('glider','leapR' if t<43 else 'glideR',0 if t<43 else t//2%3,round(34+10*math.sin(k*pi)+2*k),round(ry-14+(fl-20-ry+14)*k))
+            k=(t-41)/11;p.part('glider','leapR' if t<43 else 'glideR',0 if t<43 else t//2%3,round(34+10*math.sin(k*pi)+2*k),round(ry-14+(fl-23-ry+14)*k))
         elif t<78:
-            k=ease((t-52)/25);x=36+(142-36-0)*k;y=fl-20-52*math.sin(k*pi)**.8-18*max(0,k-.5)*2
-            sticky(p,2,round(x),round(y)+9);p.part('glider','carryR',t//2%3,round(x),round(y))
+            k=ease((t-52)/25);x=36+(142-36-0)*k;y=fl-23-52*math.sin(k*pi)**.8-18*max(0,k-.5)*2
+            sticky(p,2,round(x),round(y)+13);p.part('glider','carryR',t//2%3,round(x),round(y))
         elif t<90:
             k=(t-78)/12;p.part('glider','glideL',t//2%3,round(142-96*k),round(fl-44+(ry-12-fl+44)*k))
         elif t<93:p.part('glider','landL',t-90,34,ry)

@@ -394,21 +394,53 @@ def leapp(s):
     arm(G,s,[(-7,-4,1.6),(-12,0,1.3)],(-14,1.2));arm(G,s,[(6.5,-9,1.4),(11,-6,1.2)],(12.6,-5.6))
     sidehead(G,s,s*11.5,-14,18);return G
 def glide(s,k,carry=0):
-    """the skin flat between wrist and ankle, seen from a little above. carry: the hands hold a fruit below it"""
-    G=Grid(68,44,34,28);w=[0,1.2,.4][k];y=[0,-1,0][k] if not carry else 0;fl=[0,1,-1][k]
-    tail(G,[(s*-8,-11+y,1.8),(s*-14,-11.5+y+fl*.4,2.2),(s*-20,-12+y+fl,2.2),(s*-26,-12+y+fl*1.8,1.5)])
-    # the far half of the skin peeps out over the back, with its hand and foot
-    for hx_,hy in((10.6,-17.4),(-10.4,-16.8)):part(G,lambda:ell(G,s*hx_,hy+y,1.6,1.2,lambda i,j,u,v,w:PK[1] if u+v<.4 else PK[0]))
-    part(G,lambda:poly(G,[(s*9.6,-16.8+y),(s*2,-16+y),(s*-9.6,-16.2+y),(s*-8,-11+y),(s*8,-11+y)],lambda i,j,u,v:CB[1] if v<.2 else FU[1]))
-    # the near half: a broad sheet of fur with a cream edge; its lower edge bellies up between hand and foot
-    D=-1.6 if carry else 2;hf=(13.4,.2) if not carry else (9.6,-1.4);hb=(-13.6,1) if not carry else (-9.6,-1.4)
-    pts=[(s*7,-12+y),(s*(hf[0]-1),hf[1]+y+(-2 if carry else 0)),(s*6,-2.6+D-w+y),(s*0,-3.4+D-w+y),(s*-6,-2.6+D-w+y),(s*(hb[0]+1),hb[1]+y+(-2 if carry else 0)),(s*-8.4,-12+y)]
-    part(G,lambda:poly(G,pts,lambda i,j,u,v:FU[4] if v<.62 and (u if s>0 else 1-u)>.1 and i*1<5 else FU[3]))
-    rim(G)
-    # the limbs run along the sheet's two sides
-    for (hx_,hy),sh in((hf,7),(hb,-7.6)):arm(G,s,[(sh,-10.6+y,1.5),(hx_*.93,hy-1.4+y,1)],(hx_,hy+y))
-    part(G,lambda:turned(G,s*-.4,-12.2+y,0,(-11,-5,11,5),fur(0,s,9.6,3)))
-    sidehead(G,s,s*11.4,-13.6+y,2);return G
+    """drawn from a photo in mid-air: seen from above its side, nose up, all four limbs out, the skin one broad sheet between them,
+    the tail trailing. carry: the near hand and foot come in round a fruit, which the game draws behind"""
+    G=Grid(80,50,40,30);a=[0,-1,1][k];b=[0,1,.4][k];M=lambda L:[(s*x,y) for x,y in L]
+    if carry:fh,ff,nh,nf=(16,-20.4),(-10,-13),(11.4,3.4),(-10.6,6.6)
+    else:fh,ff,nh,nf=(16.6,-22.4),(-9.4,-12.6),(14.4,-.4),(-12,8)
+    tail(G,[(s*-9,-3,1.6),(s*-15,0+a*.4,2.3),(s*-22,2.6+a*1.2,2.7),(s*-29,2.4+a*2.4,2.4),(s*-34.4,-.4+a*3.4,1.5)])
+    def paw(x,y,d):
+        part(G,lambda:[G.put(s*(x+d*p)-.5,y+q,c) for p,q,c in((-1,0,PK[1]),(0,0,PK[1]),(0,1,PK[1]),(-1,1,PK[0]),(1,-1,PK[2]),(2,0,PK[2]),(1,1,PK[1]),(1,0,PK[1]),(1,2,PK[0]))])
+    paw(fh[0],fh[1],1);paw(ff[0],ff[1]-.6,-1);paw(nh[0],nh[1],1);paw(nf[0],nf[1],-1)
+    # the line of the back: the sheet is lit above it on the far side and below it towards the near edge
+    yb=lambda x:-7.2+(x*-.2 if not carry else x*-.14)
+    lp=lambda A,B,t,d:(A[0]+(B[0]-A[0])*t,A[1]+(B[1]-A[1])*t+d)
+    far=[lp(fh,ff,.2,.5),lp(fh,ff,.3,1.2+b*.3),lp(fh,ff,.5,2+b*.5),lp(fh,ff,.75,1.3+b*.3)];nr=[lp(nf,nh,.25,-1.8-b*.7),lp(nf,nh,.5,-2.6-b),lp(nf,nh,.75,-1.8-b*.7)]
+    if carry:nr=[lp(nf,nh,.2,-3.4),lp(nf,nh,.5,-4.6-b*.5),lp(nf,nh,.8,-3.4)]
+    P_=M([fh]+far+[ff,(-9.6,yb(-9.6)),nf]+nr+[nh,(11.4,yb(11))])
+    def sheet(i,j,u,v):
+        x=s*(i+.5);y=j+.5;d=y-yb(x)
+        if d<-3:return FU[1]
+        return FU[2] if d<3.4 or x<-8 else FU[3]
+    part(G,lambda:poly(G,P_,sheet));me=max(G.id.values());on=lambda i,j:G.id.get((math.floor(i)+G.ox,math.floor(j)+G.oy))==me
+    def band(A,B,w,R,bow=0):
+        n=40
+        for q in range(n+1):
+            t=q/n;x=A[0]+(B[0]-A[0])*t;y=A[1]+(B[1]-A[1])*t;r=w*(1-t*.5)
+            for p in range(-3,4):
+                for o in range(-3,4):
+                    X=math.floor(s*x)+p;Y=math.floor(y)+o;e=math.hypot(X+.5-s*x,Y+.5-y)
+                    if e<=r and on(X,Y):G.c[X+G.ox,Y+G.oy]=R[0] if (X+.5-s*x)+(Y+.5-y)>r*.5 else R[1]
+    # limbs: a soft ridge in the sheet, from shoulder to hand and from hip to foot
+    band((8,yb(8)),nh,1.9,[FU[1],FU[2]]);band((-7,yb(-7)),nf,2.3,[FU[1],FU[2]])
+    hem(G,me)
+    # the back: round and dark along the middle, without a line of its own
+    for X in range(-13,13):
+        x=s*(X+.5)
+        if abs(x)>11.6:continue
+        r=3.5*math.sqrt(max(0,1-(x/12.4)**2));c=yb(x)
+        for Y in range(math.floor(c-r),math.ceil(c+r)):
+            e=(Y+.5-c)/max(r,.1)
+            if abs(e)<=1 and on(X,Y):G.c[X+G.ox,Y+G.oy]=FU[3] if e<-.72 else FU[0] if e<-.12 else FU[3] if e<.5 else FU[2] if e<.8 else FU[1]
+    sidehead(G,s,s*14.6,yb(14)-1.2+(k==1)*-.5,16 if not carry else 12);return G
+def hem(G,me):
+    """the cream hem on the sheet's upper and lower edge"""
+    for (x_,y_) in [q for q,c in G.c.items() if G.id[q]==me]:
+        for d in(-1,1):
+            if G.c.get((x_,y_+d))==OUT and G.id.get((x_,y_+d))!=me:
+                G.c[x_,y_]=CB[2] if d>0 else CB[1]
+                if d>0 and G.id.get((x_,y_-1))==me:G.c[x_,y_-1]=CB[1]
 def landd(s,k):
     G=Grid(56,44,28,44)
     if k==0:
@@ -426,6 +458,6 @@ def landd(s,k):
 for s,nm in((-1,'L'),(1,'R')):
     add('glider','crouch'+nm,[crouch(s,0),crouch(s,1),crouch(s,2,-1)],False)
     add('glider','leap'+nm,[leapp(s)],False,[32,29])
-    add('glider','glide'+nm,[glide(s,k) for k in range(3)],True,[34,27],8)
-    add('glider','carry'+nm,[glide(s,k,1) for k in range(3)],True,[34,27],8)
+    add('glider','glide'+nm,[glide(s,k) for k in range(3)],True,[40,29],8)
+    add('glider','carry'+nm,[glide(s,k,1) for k in range(3)],True,[40,29],8)
     add('glider','land'+nm,[landd(s,k) for k in range(3)],False)

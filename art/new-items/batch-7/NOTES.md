@@ -7,12 +7,12 @@ Art only. Made by `../tools/make.py 7` from `batch7.py` (strips), `icons7.py` an
 - **Party Balloons:** `red`, `yel`, `blu` (4 each, repeat), `pop` (4, in grey: tint it to the balloon), `ribbon1` to `ribbon4` (4 tumbling each). Draw falling ribbons behind the fruit.
 - **Lucky Streak:** `face` (6, one pip to six), `miss6` to `miss2` (8 each, miss n goes from n pips to one less), `win1` to `win6` (14 each, from n pips back to six).
 - **Air Show:** `smokered`, `smokewhite`, `smokeblue` (8 each, all three start at the same foot, on top of the merged fruit), `plane` (6, its nose 60 degrees further round each frame, the first points right). Pick the frame by the way the plane flies. `PATH` in `batch7.py` is the line each trail follows.
-- **Sugar Glider:** front `rest` (4), `blink` (3), `lookL`, `lookR`, `lick` (9). Side, left and right each drawn on its own: `crouch` (3), `leap` (1), `glide` (3, repeat), `carry` (3, repeat), `land` (3). In `carry` the fruit's top sits at the hands, its middle under the foot.
+- **Sugar Glider:** front `rest` (4), `blink` (3), `lookL`, `lookR`, `lick` (9). Side, left and right each drawn on its own: `crouch` (3), `leap` (1), `glide` (3, repeat), `carry` (3, repeat), `land` (3). In `carry` draw the fruit first, its middle 3 cells plus its radius under the foot, so the skin lies over its top and its face stays free.
 
 In the gifs the sticky look, the gold line and the merges are stand-ins for the game's own.
 
-The sugar glider was drawn from photos on the pages of the Australian Museum, Discover Wildlife, Animal Diversity Web and Wikipedia. They show it sitting and climbing. None showed it gliding, so the spread skin follows their written descriptions.
+The sugar glider was drawn from photos on the pages of the Australian Museum, Discover Wildlife, Animal Diversity Web and Wikipedia. Its glide was redrawn on 2 Jan (the user) from a photo in mid-air on A-Z Animals and a drawing of the spread skin in the MSD Veterinary Manual.
 
-Weakest: the gliding pose from the side, and the Combine Harvester icon at 15 pixels.
+Weakest: the Combine Harvester icon at 15 pixels.
 
 Looked at: every frame enlarged, stills of each gif, icons at 48 to 15 pixels beside the nearest icons of the game, the rim pieces beside `rim-pieces.png`. Not looked at: the running game, a phone.
