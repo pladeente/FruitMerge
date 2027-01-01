@@ -20,6 +20,8 @@ The rule to check (the user, 15 Dec): the higher the rarity, the stronger the it
 
 - **Bev is not too strong.** Free levels are the most she could be worth, the real trade is inside the noise.
 - **Lou is strong from two good pulls up, and the third adds nothing.** Choosing is the strength, not rarity: the bot took Glass Blade in 54 of 58 with two, Limbo in 45 with three (both ×3 Mult), Iron Pact every time from the Cursed ones. She is met about once in 9 full runs.
+- **The user, 1 Jan: fine as she is, because she is so rarely met** (about 1.5% a depth). Do not nerf her from these numbers.
+- On 32 of the seeds: Lou with three good pulls but no Glass Blade or Limbo +0.68 (±0.21), 10 wins against 7, so about half of her strength is those two. Bev with all 10 levels on one fruit +0.60 (±0.20) against +0.41 shared out.
 
 ## Earlier measurements (in `DESIGN.md`, oldest first)
 
