@@ -160,10 +160,6 @@ paid:[
 nothing:[
 ["Suit yourself. I'm always under a lamp somewhere."],
 ["No debts? What a sad way to live."]],
-gull:[
-["Don't feed him. He'll only want more."],
-["He does the collecting. I do the talking."],
-["He's not for sale. He found *me*."]],
 bye:[
 ["Mind how you go. No, really. Mind it."]],
 owe:[
@@ -183,9 +179,6 @@ item:[
 ["And I'll have *this* back."]],
 sold:[
 ["You got rid of it? Then you pay for *that* as well."]],
-gull:[
-["He's counting. Don't interrupt him."],
-["He bites. I taught him that."]],
 end:[
 ["Now we're square. You don't look happy about it."],
 ["Same time next time, lad?"]],

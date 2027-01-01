@@ -1508,3 +1508,41 @@ How often one whole run gets it done, on Ripeness 1 with the Classic Jar: 45 run
 | Hard | A gold Apple | 0% | 7% | 4% |
 
 The user's two examples, the Coiled fruit in the air and the gold Apple, are among the hardest there are, so both pay 20.
+
+### The 31 of v1.302 (1 Jan 2027)
+
+Measured by Duet on its design branch, not here: 285 runs, the game in Node with drawing off, 10 to 33 runs a row, Ripeness 1, so 15 points either way mean nothing. The two that need the depth 5 boss can not be done in the daily run. Measure again with the real bot if one looks wrong.
+
+| Tier | Mission | Not aiming, average / great | Going for it | Scratchy |
+|---|---|---|---|---|
+| Easy | Sell 3 charms or tools. | bots never sell | anyone can |  |
+| Easy | Reroll the shop 5 times. | 0% / 65% | anyone can |  |
+| Easy | Skip 2 jars. | bots never skip | anyone can |  |
+| Easy | Leave the shop with 0 coins. | 10% / 40% | anyone can |  |
+| Easy | Start a jar with 15 coins or more. | 20% / 0% (the simple bot, which spends little, 90%) | anyone can |  |
+| Easy | Make 6 merges with the first 6 drops of a jar. | 82% / 91% |  |  |
+| Easy | Clear 3 jars holding 2 Orchard items or more. | 100% / 90% |  |  |
+| Easy | Drop 10 fruit in 10 seconds. | not a fair test, a bot drops at its own pace | anyone can: the wait after a drop is 0.55 s |  |
+| Medium | Beat a boss holding 3 pets. | 37% / 67% | 100% |  |
+| Medium | Beat the depth 3 boss holding 3 charms or fewer. | 0% / 0% | 58% (2 charms at most) |  |
+| Medium | Beat the depth 2 boss without making an Apple (6) or bigger. | 45% / 48% |  |  |
+| Medium | Make 6 merges in a row, each a size bigger than the last. | 20% / 43% |  |  |
+| Medium | Score 500 points with one merge at less than ×5 Mult. | 25% / 33% |  |  |
+| Medium | Clear a jar with 12 fruit or more in it. | 30% / 6% |  |  |
+| Medium | Skip 4 jars in one run, then beat a boss. | 0% / 0% | 90% |  |
+| Medium | Merge 3 Overripe fruit, Seedpods or Double Yolks (by the day). | Overripe 9% / 9%, Seedpod 3% / 0%, Double Yolk 20% / 15% | Overripe 42%, Seedpod 25%, Double Yolk 42% (Terrarium Jar: 36%, 55%, 27%) |  |
+| Medium | Destroy 8 fruit in one jar. | 0% / 6% | 42% |  |
+| Medium | Use your tools 10 times in one jar. | 50% / 40% | 50% |  |
+| Medium | Merge 3 fruit you threw off a wall. | an estimate: the bots can not throw. Slingshot is in the shop in 82% of runs (the wiki), the Moon Jar starts with it |  |  |
+| Medium | Clear a jar at depth 2 or deeper without a combo. | 12% / 58% |  |  |
+| Medium | Let the pile go over the line, then clear that jar. | 15% / 0% | up to 42% (a build that piles high) |  |
+| Hard | Beat the depth 5 boss with nothing but pets as your charms. | 0% / 0% | 75% (buys nothing but pets), 50% (pets first) | yes |
+| Hard | Beat the depth 3 boss holding more Orchard items than charms. | 0% / 0% | 67% at depth 3 (1 charm at most) | yes |
+| Hard | Beat the depth 5 boss holding only Common charms. | 8% / 0% | 50% | yes |
+| Hard | Clear a jar where half the fruit you dropped were variants. | 9% / 12% | 75% (Terrarium Jar: 55%) | yes |
+| Hard | Win a run with 4 jars skipped. | 0% / 0% | 20% | yes |
+| Hard | Clear a jar with 3 rocks in it. | 0% / 0% | 33% (Quarry Jar: 18%, merges break the rocks there) | yes |
+| Hard | Clear a jar with 2 gold fruit still in it. | 0% / 0% | 33% | yes |
+| Hard | Score a depth 3 boss's whole target with one merge. | 9% / 31% |  |  |
+| Hard | Beat the depth 3 boss with 5 drops or fewer. | 12% / 54% |  |  |
+| Hard | Win a run without using a tool. | bots use their tools | 58% (the great bot with no tools) |  |
