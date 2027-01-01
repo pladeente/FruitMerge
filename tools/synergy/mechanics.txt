@@ -865,6 +865,7 @@
 + ct.lid ct.sticky ct.cbramble ct.cslugs ct.cearw ct.ccrab ct.ccross
 + cat.Sower: Every 3rd meal gives a level.
 + pancake: One level a jar, for the size your first merge makes.
++ who.bev: 3 to 10 levels for an Orchard item.
 + cr.wood cr.gold cr.melon
 * green hfest eden svault
 * cat.Harvest_Feast: Meals of a seeded size score double.
@@ -986,7 +987,7 @@
 * beckon: Each win on a merge is +0.04 Mult for the run.
 ## who.scalper | The Scalper | Characters | scalp
 ~ A fox on the map who sells back what you sold, at a markup.
-. At 1 depth in 12 one of the map's four characters turns up: him, Spanna, Dodgy or Tygar, as likely as each other. Never at the first stop of a run.
+. At 1 depth in 12 one of the map's six characters turns up: him, Spanna, Dodgy, Tygar, Lou or Big Bev, as likely as each other. Never at the first stop of a run.
 . He offers up to 4 things you sold this run, rarest first, with their edition and level kept.
 . With nothing of yours he shows 4 of the rarest things you passed on, and sells up to 3.
 . Price: the shop's, plus 1 to 5 by rarity, plus 1 for every 15 coins you hold (up to 3), plus 1 if you beat the last boss with 8 or more drops left. Never more than double.
@@ -1001,7 +1002,7 @@
 - wallet: The more you hold, the more he charges.
 ## who.regular | Spanna | Characters | gumt
 ~ A koala who thinks you are his mate Davo, and gives you one thing out of his esky for free.
-. At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Dodgy or Tygar, as likely as each other. Never at the first stop of a run.
+. At 1 depth in 12 one of the map's six characters turns up: him, the Scalper, Dodgy, Tygar, Lou or Big Bev, as likely as each other. Never at the first stop of a run.
 . In the esky: two real things of different kinds and one piece of junk. You take one.
 . He sees double: the names are muddled and what he says they do is only nearly right. The picture and the rarity are true.
 . Each real thing comes out of a shop's stock for your run: charms, Orchard items, tools and bag items.
@@ -1015,7 +1016,7 @@
 - t.bag: 3 pieces of junk fill the bag.
 ## who.swindler | Dodgy | Characters | juggle
 ~ A rabbit with three cups. Lend him a charm, follow the cup, and it comes back better.
-. At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Spanna or Tygar, as likely as each other. Never at the first stop of a run.
+. At 1 depth in 12 one of the map's six characters turns up: him, the Scalper, Spanna, Tygar, Lou or Big Bev, as likely as each other. Never at the first stop of a run.
 . Slow is 5 swaps and gives Candied. Quick is 8 and gives Juiced. Blur is 12 and gives Ambrosia.
 . The wrong cup: he keeps your charm and gives you another of the same rarity, with no edition.
 . He takes Common to Rare charms. Never a fusion, a stack of 2 or more, one you can not sell, or one that is Ambrosia already.
@@ -1025,7 +1026,7 @@
 * who.scalper: Sells back the charm a wrong cup cost you.
 ## who.tygar | Tygar | Characters | iou
 ~ A tiger shark who lends you coins, or sells you something you can not afford yet. He always collects.
-. At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Spanna or Dodgy, as likely as each other. Never at the first stop of a run.
+. At 1 depth in 12 one of the map's six characters turns up: him, the Scalper, Spanna, Dodgy, Lou or Big Bev, as likely as each other. Never at the first stop of a run.
 . One deal a visit: a loan of 1 to 500 coins, or one of 5 items.
 . The 5 are Rare or Legendary charms and Orchard items, one of them a Legendary for sure. Each is Candied (1 in 2), Juiced (about 1 in 3) or Ambrosia (about 1 in 7).
 . An item costs 1.5 times its shop price, its edition counted in. If you are short he takes the coins you hold and you owe the rest.
@@ -1043,6 +1044,30 @@
 - t.fuse: Fuse his item before it is paid and you owe its price as well.
 - magp: Both can put you below 0 at the same boss.
 - toll: Both can put you below 0 at the same boss.
+## who.lou | Lou | Characters | lou
+~ A green tree frog who runs the dunny. Pull her chain three times, and the good pulls set how good a charm you choose, for free.
+. At 1 depth in 12 one of the map's six characters turns up: her, the Scalper, Spanna, Dodgy, Tygar or Big Bev, as likely as each other. Never at the first stop of a run.
+. A beetle goes round the bowl, faster with each pull, and the gold part gets shorter. A pull is good if the red bead is on the gold.
+. 1 good pull: choose any Common charm. 2: Common or Uncommon. 3: Common, Uncommon, Rare or Cursed.
+. You choose from every charm you have unlocked. Never a Legendary, a fusion or an Orchard item.
+. No good pulls: you get nothing and lose nothing.
+. With a full row you swap one of yours, or take her ticket, Lou O's U, if the bag has room.
+* lou: She gives it when you have no free charm slot.
+* tote: Room for her ticket.
+* t.fuse: Choose the other half of a fusion.
+* ipact: The surest way to a Cursed charm: all three pulls good.
+- void: A voided charm can not be chosen.
+## who.bev | Big Bev | Characters | seedbag
+~ A cassowary who eats one of your Orchard items for good, and leaves you its seeds.
+. At 1 depth in 12 one of the map's six characters turns up: her, the Scalper, Spanna, Dodgy, Tygar or Lou, as likely as each other. Never at the first stop of a run, and never when you hold no Orchard item.
+. Seed levels for what she eats: Common 3, Uncommon 4, Rare 6, Fusion I 8, Fusion II 10.
+. You share the levels out over the ten fruit from Strawberry to Watermelon, as you like.
+. She pays no coins, and the item is not sold, so the Scalper never has it.
+. She can not eat a Nursery School or a Sanctuary while a pet is in it.
+* abacus: 3 to 10 seed levels at once, each +0.2 Mult.
+* poly: One level on each of many fruit is +0.1 a fruit.
+* hmoon: 3 levels on one fruit is enough for its ×3.
+* t.seed: The most levels you can get in one go.
 ## who.passer | The Passerby | Characters | passer
 ~ A Russian Blue cat who carries your next 6 fruit to their match.
 . He sets each one on a fruit of its size. With none, he ripens it to the nearest bigger size first.

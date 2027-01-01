@@ -1099,9 +1099,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gardener: A level from every boss.
 - Bleak Night: It still counts your real seed levels.
 - Seed Sale: 3 free levels are +0.6 Mult.
+- Big Bev: 3 to 10 seed levels at once, each +0.2 Mult.
 - First Pancake: A seed level every jar is +0.2 Mult every jar.
 - Breathing Room: One charm with a lot of Mult, and the slots beside it stay empty.
 - Seeds (uses it)
+- Big Bev (uses it): 3 to 10 seed levels at once, each +0.2 Mult.
 
 **Alchemy** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): 1 in 3 times a gold fruit merges, the fruit it makes is gold too.
 - Midas: 1 in 3 gold merges leave a gold fruit, so one use can pay twice.
@@ -2477,6 +2479,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Combos (uses it)
 
 **Greenhouse** (Fusion I, 12 coins. Made by fusing Gardener and Abacus): Every boss you beat (mini bosses too) gives +1 level to the seeds of 2 random fruit sizes. +0.2 Mult for every seed level you hold (up to +5).
+- Big Bev: Levels on top of the ones each boss gives, each +0.2 Mult, up to +5.
 - First Pancake: Seed levels from the first merge as well as from the bosses, +0.2 Mult each.
 - Seeds (makes it)
 - Seeds (uses it)
@@ -2526,6 +2529,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The walls (uses it)
 
 **Harvest Festival** (Fusion I, 12 coins. Made by fusing Harvest Moon and Seed Bank): In each jar, the first time you make a size with a seed of level 3 or higher, that merge gets ×3 Mult and pays 1 coin. Seed prices stop rising once a seed reaches level 2.
+- Big Bev: Takes a fruit to level 3, where its first merge in a jar gets ×3.
 - Seeds (makes it)
 - Seeds (uses it)
 
@@ -2536,9 +2540,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Seed Bank: Level 3 seeds stay cheap.
 - Against Bleak Night: A seed only counts as level 3 if your lowest one is.
 - Seed Sale: 3 free levels on one size reach level 3 at once.
+- Big Bev: 3 levels on one fruit is enough for its ×3.
 - First Pancake: One level a jar gets a size to level 3 sooner.
 - Scoring a merge again (uses it)
 - Seeds (uses it)
+- Big Bev (uses it): 3 levels on one fruit is enough for its ×3.
 
 **Hat Trick** (Rare, 8 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): When two fruit merge and another fruit of that size is close by, it joins in. The three make one fruit 2 sizes bigger. That counts as two merges, and both score.
 - Twin: Copy the size that has two together. Drop it in and all three go.
@@ -2823,6 +2829,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Tool Kit: ×1.5 for each of 3 tools.
 - Using tools (uses it)
 - Tools held ready (uses it)
+- Lou (uses it): The surest way to a Cursed charm: all three pulls good.
 
 **Jam** (Fusion I, 12 coins. Made by fusing Berry Picker and Berry Patch): Strawberries (2) and Grapes (3) drop twice as often. Berry merges score +25 points and get ×1.5 Mult. A Strawberry and a Grape that touch merge into a Lemon (4).
 - Technically a Berry: Lemon, Orange and Rockmelon pairs get its 25 points and ×1.5.
@@ -3491,8 +3498,10 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Polyculture** (Uncommon, 7 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): Starts at ×1 Mult, +0.1 for every fruit size you hold a seed for.
 - Bloom: The free seed level can be for a size you hold no seed for yet.
 - Bleak Night: It counts sizes, not levels, so spread your seeds and he does nothing.
+- Big Bev: Spread the levels out: each fruit with a seed is +0.1.
 - First Pancake: Start each jar with a different size and it plants the seeds you lack.
 - Seeds (uses it)
+- Big Bev (uses it): One level on each of many fruit is +0.1 a fruit.
 
 **Powder Keg** (Fusion II, 15 coins. Made by fusing Cluster Bomb and Citrus Blast): Does everything Cluster Bomb and Citrus Blast do, but Boom fruit hit every fruit, not only Citrus. Also, every 4th drop is a Boom fruit. If it touches a fruit of its size, it grows one size, blasts 50% further and hits 2 more. Each fruit a Boom destroys scores 60 more points, not 20, and gives +0.2 Mult for the rest of the run.
 - The Lid: Each blast keeps his hand off the line for 2 drops.
@@ -3704,6 +3713,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Seeds (makes it)
 
 **Seed Vault** (Fusion I, 12 coins. Made by fusing Sprout and Seed Packet): Seeds cost 2 coins less. The first time you make each fruit size in a jar, that merge gets its seed bonus three times. Once a jar, the first merge that makes a size with no seed plants it (level 1). Opened by Orchard.
+- Big Bev: The first time a jar makes a size, its seed bonus counts three times, so high levels pay.
 - Seeds (makes it)
 - Seeds (uses it)
 
@@ -5955,9 +5965,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Slots (makes it)
 
 **Tote Bag** (Uncommon, 6 coins, buy once. shop 1 in 52 (36% of runs)): Your bag holds 1 more item, and 1 more of each kind. Opened by Bags Packed.
+- Lou O's U: One more place for her ticket.
 - Spanna: A 4th place in the bag, so 3 pieces of junk leave room for something useful.
 - The bag (makes it): 1 more in the bag, and 1 more of each kind.
 - Spanna (uses it): Room for junk and a useful bag item.
+- Lou (uses it): Room for her ticket.
 - Slots (makes it)
 
 **Trade-In** (Uncommon, 6 coins, buy once. shop 1 in 52 (36% of runs)): Selling a charm also gives you a free reroll.
@@ -6055,6 +6067,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **IOU** (Common, 2 coins, hold 2. shop 1 in 9.9 (91% of runs)): Buy a shop item you can't afford. The rest comes out of your next pay. Opened by Stony Broke.
 - The shop and rarity (makes it)
 
+**Lou O's U** (Legendary, 8 coins, hold 3. ): A note from Lou. Use it on the map or in the shop: she comes back and you choose a charm.
+- Tote Bag: One more place for her ticket.
+- Lou: She writes one when your charm row is full.
+- Lou (uses it): She gives it when you have no free charm slot.
+
 **Picker's Choice** (Uncommon, 3 coins, hold 1. shop 1 in 31 (53% of runs)): In the shop, choose which crate it sells: charms, tools or seeds.
 - The shop and rarity (makes it)
 - Crates (uses it): Choose which crate the shop sells.
@@ -6119,11 +6136,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Voided Voucher** (Common, 2 coins, hold 2. shop 1 in 9.9 (91% of runs)): Void one item in the shop or a crate. It never turns up again this run, and a new item takes its place.
 - The Scalper: He never sells a voided item.
 - Tygar: He never offers a voided item.
+- Lou: A voided charm can not be chosen from her Almanac.
 - Spanna: He never offers a voided item.
 - Dodgy: A voided charm is never what he hands back.
 - Cookbook: An item with no F can be voided without losing a fusion you could make.
 - The shop and rarity (makes it)
 - The Scalper (works against it): A voided item never turns up again, not even here.
+- Lou (works against it): A voided charm can not be chosen.
 
 ### Bosses
 
@@ -9847,6 +9866,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Seed Sale: 3 free seeds.
 - Makes it, Sower: Every 3rd meal gives a level.
 - Makes it, First Pancake: One level a jar, for the size your first merge makes.
+- Makes it, Big Bev: 3 to 10 levels for an Orchard item.
 - Makes it: Seed Vault, Greenhouse, Harvest Festival, Bloom, Eden, Honeycomb, Low Ceiling, Sticky Fingers, Bramble contract, Slugs and Snails contract, Earwigs contract, Hermit Crab contract, Cross-Pollination contract, Wooden crate, Gold crate, Melon crate, Seed Packet, Gardener, Rootstock, Cross-Pollination, Seed Bank, Late Bloomer, Seed Bag, Potting Shed.
 - Uses it, Harvest Feast: Meals of a seeded size score double.
 - Uses it: Greenhouse, Harvest Festival, Eden, Seed Vault, Abacus, Harvest Moon, Sprout, Volunteer Seedlings, Polyculture, Family Tree.
@@ -10177,6 +10197,23 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 ### Characters
 
+**Big Bev** (Characters): A cassowary who eats one of your Orchard items for good, and leaves you its seeds.
+- Rule: At 1 depth in 12 one of the map's six characters turns up: her, the Scalper, Spanna, Dodgy, Tygar or Lou, as likely as each other. Never at the first stop of a run, and never when you hold no Orchard item.
+- Rule: Seed levels for what she eats: Common 3, Uncommon 4, Rare 6, Fusion I 8, Fusion II 10.
+- Rule: You share the levels out over the ten fruit from Strawberry to Watermelon, as you like.
+- Rule: She pays no coins, and the item is not sold, so the Scalper never has it.
+- Rule: She can not eat a Nursery School or a Sanctuary while a pet is in it.
+- Uses it, Abacus: 3 to 10 seed levels at once, each +0.2 Mult.
+- Uses it, Polyculture: One level on each of many fruit is +0.1 a fruit.
+- Uses it, Harvest Moon: 3 levels on one fruit is enough for its ×3.
+- Uses it, Seeds: The most levels you can get in one go.
+- Abacus: 3 to 10 seed levels at once, each +0.2 Mult.
+- Polyculture: Spread the levels out: each fruit with a seed is +0.1.
+- Harvest Moon: 3 levels on one fruit is enough for its ×3.
+- Harvest Festival: Takes a fruit to level 3, where its first merge in a jar gets ×3.
+- Seed Vault: The first time a jar makes a size, its seed bonus counts three times, so high levels pay.
+- Greenhouse: Levels on top of the ones each boss gives, each +0.2 Mult, up to +5.
+
 **Boss minions** (Characters): Small helpers who act out a boss's rule when the boss is not there.
 - Rule: A contract or a Cursed charm brings one. It stays at the boss's first phase.
 - Rule: Every Cursed charm has one: Lights Out has The Blackout's imp, and so on.
@@ -10184,7 +10221,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Works against it, White Flag: White Flag stops boss curses, but not a Cursed charm's own rule.
 
 **Dodgy** (Characters): A rabbit with three cups. Lend him a charm, follow the cup, and it comes back better.
-- Rule: At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Spanna or Tygar, as likely as each other. Never at the first stop of a run.
+- Rule: At 1 depth in 12 one of the map's six characters turns up: him, the Scalper, Spanna, Tygar, Lou or Big Bev, as likely as each other. Never at the first stop of a run.
 - Rule: Slow is 5 swaps and gives Candied. Quick is 8 and gives Juiced. Blur is 12 and gives Ambrosia.
 - Rule: The wrong cup: he keeps your charm and gives you another of the same rarity, with no edition.
 - Rule: He takes Common to Rare charms. Never a fusion, a stack of 2 or more, one you can not sell, or one that is Ambrosia already.
@@ -10196,8 +10233,23 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Scalper: The charm you lose to a wrong cup can be bought back.
 - Voided Voucher: A voided charm is never what he hands back.
 
+**Lou** (Characters): A green tree frog who runs the dunny. Pull her chain three times, and the good pulls set how good a charm you choose, for free.
+- Rule: At 1 depth in 12 one of the map's six characters turns up: her, the Scalper, Spanna, Dodgy, Tygar or Big Bev, as likely as each other. Never at the first stop of a run.
+- Rule: A beetle goes round the bowl, faster with each pull, and the gold part gets shorter. A pull is good if the red bead is on the gold.
+- Rule: 1 good pull: choose any Common charm. 2: Common or Uncommon. 3: Common, Uncommon, Rare or Cursed.
+- Rule: You choose from every charm you have unlocked. Never a Legendary, a fusion or an Orchard item.
+- Rule: No good pulls: you get nothing and lose nothing.
+- Rule: With a full row you swap one of yours, or take her ticket, Lou O's U, if the bag has room.
+- Uses it, Lou O's U: She gives it when you have no free charm slot.
+- Uses it, Tote Bag: Room for her ticket.
+- Uses it, Fusions: Choose the other half of a fusion.
+- Uses it, Iron Pact: The surest way to a Cursed charm: all three pulls good.
+- Works against it, Voided Voucher: A voided charm can not be chosen.
+- Voided Voucher: A voided charm can not be chosen from her Almanac.
+- Lou O's U: She writes one when your charm row is full.
+
 **Spanna** (Characters): A koala who thinks you are his mate Davo, and gives you one thing out of his esky for free.
-- Rule: At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Dodgy or Tygar, as likely as each other. Never at the first stop of a run.
+- Rule: At 1 depth in 12 one of the map's six characters turns up: him, the Scalper, Dodgy, Tygar, Lou or Big Bev, as likely as each other. Never at the first stop of a run.
 - Rule: In the esky: two real things of different kinds and one piece of junk. You take one.
 - Rule: He sees double: the names are muddled and what he says they do is only nearly right. The picture and the rarity are true.
 - Rule: Each real thing comes out of a shop's stock for your run: charms, Orchard items, tools and bag items.
@@ -10238,7 +10290,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Uses it: Passerby.
 
 **The Scalper** (Characters): A fox on the map who sells back what you sold, at a markup.
-- Rule: At 1 depth in 12 one of the map's four characters turns up: him, Spanna, Dodgy or Tygar, as likely as each other. Never at the first stop of a run.
+- Rule: At 1 depth in 12 one of the map's six characters turns up: him, Spanna, Dodgy, Tygar, Lou or Big Bev, as likely as each other. Never at the first stop of a run.
 - Rule: He offers up to 4 things you sold this run, rarest first, with their edition and level kept.
 - Rule: With nothing of yours he shows 4 of the rarest things you passed on, and sells up to 3.
 - Rule: Price: the shop's, plus 1 to 5 by rarity, plus 1 for every 15 coins you hold (up to 3), plus 1 if you beat the last boss with 8 or more drops left. Never more than double.
@@ -10261,7 +10313,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Dodgy: The charm you lose to a wrong cup can be bought back.
 
 **Tygar** (Characters): A tiger shark who lends you coins, or sells you something you can not afford yet. He always collects.
-- Rule: At 1 depth in 12 one of the map's four characters turns up: him, the Scalper, Spanna or Dodgy, as likely as each other. Never at the first stop of a run.
+- Rule: At 1 depth in 12 one of the map's six characters turns up: him, the Scalper, Spanna, Dodgy, Lou or Big Bev, as likely as each other. Never at the first stop of a run.
 - Rule: One deal a visit: a loan of 1 to 500 coins, or one of 5 items.
 - Rule: The 5 are Rare or Legendary charms and Orchard items, one of them a Legendary for sure. Each is Candied (1 in 2), Juiced (about 1 in 3) or Ambrosia (about 1 in 7).
 - Rule: An item costs 1.5 times its shop price, its edition counted in. If you are short he takes the coins you hold and you owe the rest.

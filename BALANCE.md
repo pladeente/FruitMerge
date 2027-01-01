@@ -4,6 +4,23 @@ Measured with `tools/bot` (how it plays: `DESIGN.md` "Whole-run bot"). Keep the 
 
 The rule to check (the user, 15 Dec): the higher the rarity, the stronger the item: Common < Uncommon < Rare < Fusion I < Legendary, and Fusion II stronger than Fusion I without breaking the game.
 
+## Lou and Big Bev (1 Jan 2027, v1.304)
+
+64 seeds each, Ripeness 1, the same seeds with and without one visit at depth 3 (58 runs got that far). Base: depth 6.08, 13 wins of 58. The bot always makes its good pulls: on a phone the third is hard.
+
+| Visit | Depth against base | Wins of 58 |
+|---|---|---|
+| Lou, 1 good pull | +0.54 (±0.18) | 17 |
+| Lou, 2 good | +1.10 (±0.18) | 34 |
+| Lou, 3 good, no Cursed | +1.10 (±0.21) | 32 |
+| Lou, 3 good, Cursed only | +1.19 (±0.20) | 34 |
+| A random Uncommon instead | -0.26 (±0.20) | 12 |
+| Bev, 3 / 6 / 10 levels for free | +0.14 / +0.32 / +0.49 (±0.17) | 17 / 18 / 14 (of 57) |
+| Bev eats the rarest Orchard item | +0.13 (±0.17) | 14 |
+
+- **Bev is not too strong.** Free levels are the most she could be worth, the real trade is inside the noise.
+- **Lou is strong from two good pulls up, and the third adds nothing.** Choosing is the strength, not rarity: the bot took Glass Blade in 54 of 58 with two, Limbo in 45 with three (both ×3 Mult), Iron Pact every time from the Cursed ones. She is met about once in 9 full runs.
+
 ## Earlier measurements (in `DESIGN.md`, oldest first)
 
 Different bots and older item rules, so only the last one compares with the sweep below. The rest record what was decided and why.
