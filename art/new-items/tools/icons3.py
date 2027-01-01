@@ -3,31 +3,29 @@ from icons2 import icon,I as _I,fill,B,W_,RD,BL,GR,TE,STI,DK,OR,WH,PU
 import icons2
 from kit import *
 I={};icons2.I=I;pi=math.pi
+def bulb(G,x,y):part(G,lambda:G.px(['.cb.','wcbb','cbba','.ba.'],x,y,dict(a=B[2],b=B[3],c=B[4],w='#ffffff')))
 @icon
 def flip(G):
-    for s in(-1,1):
-        m=lambda x:x if s<0 else 24-x
+    """one from each side, set at two heights so that both are long enough to be flippers, a lit lamp on each pivot"""
+    def fl(x,y,x1,y1):
         def col(i,j,t,n,d):
-            lt=-n   # the left side is lit
-            if .3<t and abs(n)<.34:return '#ffffff'
-            return RD[3] if lt>.3 else RD[2] if lt>-.55 else RD[1]
-        part(G,lambda:cap(G,m(5),7.5,4,m(8),17.8,2,col))
-        part(G,lambda:ell(G,m(5),7.5,2.2,2.2,lambda i,j,u,v,w:B[4] if u+v<.2 else B[3] if u+v<.9 else B[2]))
-        G.put(m(5)-1.5,6.5,'#ffffff')
+            q=-n if x1>x else n   # + is the lower side
+            if .3<t<.96 and abs(q)<.36:return '#ffffff'
+            return RD[3] if q<-.3 else RD[2] if q<.5 else RD[1]
+        part(G,lambda:cap(G,x,y,3.9,x1,y1,2.1,col))
+    fl(5,5,15,8);bulb(G,3,3)
+    fl(19,16,9,19);bulb(G,17,14)
 @icon
 def pinm(G):
-    part(G,lambda:poly(G,[(3,17),(21,17),(22,23),(2,23)],lambda i,j,u,v:PU[1] if j==22 or i<4 or i>19 else TE[0]))
-    for s in(-1,1):
-        m=lambda x:x if s<0 else 24-x
-        part(G,lambda:cap(G,m(6),19,1.6,m(10),21,1.1,lambda i,j,t,n,d:RD[3] if j<20 else RD[2]))
-    part(G,lambda:rect(G,1,1,22,17,lambda i,j,w,h:PU[2] if (j==0 or i==0) and i+j<20 else PU[0] if j==16 or i==21 else PU[1]))
-    part(G,lambda:rect(G,5,5,14,9,lambda i,j,w,h:BL[3] if (i+j)//3%3==0 else BL[2]))
-    for x in(2,6,10,14,18):
-        for y in(2,15):rect(G,x+1,y,2,2,lambda i,j,w,h:('#ffffff' if i+j==0 else '#ffd43b' if i+j<2 else B[2]) if (x//4+y)%2==0 or 1 else B[1])
-    for y in(6,10):
-        for x in(2,20):rect(G,x,y+0,2,2,lambda i,j,w,h:'#ffffff' if i+j==0 else '#ffd43b' if i+j<2 else B[2])
-    part(G,lambda:ell(G,12,9.8,4.4,4,lambda i,j,u,v,w:RD[3] if u+v<-.7 else RD[2] if u+v<.55 else RD[1]))
-    G.put(10,8,'#ffffff');G.put(12,6,GR[1]);G.put(13,5,GR[3]);G.put(14,5,GR[3])
+    """three big bulbs, the picture, two flippers: few shapes, so that it holds at 15 pixels"""
+    for x in(5,12,19):part(G,lambda:G.px(['.ccb.','cwbba','cbbba','cbbaa','bbbaa'],x-2,1,dict(a=B[2],b=B[3],c=B[4],w='#ffffff')))
+    part(G,lambda:poly(G,[(3,18),(21,18),(22,23),(2,23)],lambda i,j,u,v:TE[0]))
+    part(G,lambda:G.px(['.hh.....','hhrrrr..','rrrrrrrr','...RRRRR'],3,18,dict(h=RD[3],r=RD[2],R=RD[1])))
+    part(G,lambda:G.px(['.....hh.','..rrrrhr','rrrrrrrr','RRRRR...'],13,18,dict(h=RD[3],r=RD[2],R=RD[1])))
+    part(G,lambda:rect(G,1,6,22,12,lambda i,j,w,h:PU[2] if (j==0 or i==0) and i+j<20 else PU[0] if j==11 or i==21 else PU[1]))
+    part(G,lambda:rect(G,4,8,16,8,lambda i,j,w,h:BL[4] if i+j<6 else BL[3]))
+    part(G,lambda:ell(G,12,12.2,4.2,3.9,lambda i,j,u,v,w:RD[3] if u+v<-.7 else RD[2] if u+v<.55 else RD[1]))
+    G.put(10,10,'#ffffff');G.put(12,8,GR[1]);G.put(13,8,GR[3]);G.put(14,8,GR[3])
 @icon
 def ping(G):
     def b(s):

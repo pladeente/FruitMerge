@@ -117,3 +117,22 @@ def pipe(G,P,R,f=None,hi=.5):
                 d,t,l=best;c=shade(R,hi+.52*l);G.put(i,j,f(t,l,d,i,j,c) if f else c)
 def hs(a,b=0):
     h=math.sin(a*127.1+b*311.7)*43758.5453;return h-math.floor(h)
+def solid(G,fn):
+    """a part without nubs: cells that hang on by one side only are left out before the line goes round"""
+    def f():
+        me=G.cur;old=(dict(G.c),dict(G.id));fn()
+        for _ in(0,1):
+            for (x,y) in [q for q,v in G.id.items() if v==me]:
+                if sum(G.id.get((x+a,y+b))==me for a,b in((1,0),(-1,0),(0,1),(0,-1)))<2:
+                    if (x,y) in old[0]:G.c[x,y]=old[0][x,y];G.id[x,y]=old[1][x,y]
+                    else:del G.c[x,y];del G.id[x,y]
+    part(G,f)
+def turned(G,cx,cy,a,box,f):
+    """a shape given by f(u,v) in its own cells (colour or None), turned by a round its own 0,0 at cx,cy. Every cell of the picture is asked for, so nothing tears"""
+    ca,sa=math.cos(a),math.sin(a);R=max(abs(q) for q in box)*1.5+2
+    for j in range(math.floor(cy-R),math.ceil(cy+R)):
+        for i in range(math.floor(cx-R),math.ceil(cx+R)):
+            x,y=i+.5-cx,j+.5-cy;u,v=x*ca+y*sa,-x*sa+y*ca
+            if box[0]<=u<box[2] and box[1]<=v<box[3]:
+                c=f(u,v)
+                if c:G.put(i,j,c)

@@ -11,4 +11,4 @@ One pixel is one cell. `scenes.json` has the size, the number of frames and the 
 
 Looked at: every strip at three to six times its size, on cream, and the flippers, the table, the bats, the plank and the stick again on dark; icons at 240, 72, 48, 24 and 15 pixels beside their halves and look-alikes; every third to seventh frame of the gifs, as stills. By script: sizes, palette, no half see-through cells, closed lines, nothing on the picture's edge, foot row, each `act` ends on `rest`. Not looked at: the running game, or a phone.
 
-Weakest: the Flippers' and the Pinball Machine's icons at 15 pixels.
+Icons of Flippers and Pinball Machine redrawn on 2 Jan (the user): flatter, longer flippers set at two heights, and a table of fewer, bigger shapes, so that both hold at 15 pixels.

@@ -7,16 +7,6 @@ B,W_,ST,RD,CR,OR,GR,TE,PL,BL=(C[k] for k in('brass','wood','steel','red','cream'
 BK=['#1c1030','#2f2a4a','#4a4668','#6f6c90','#a8a6c4'];WH=['#a8a6c4','#d2dcea','#ffffff']
 BULB=['#a85a12','#e09600','#ffd43b','#fff3a0','#ffffff']
 def puff(G,x,y,r):part(G,lambda:ell(G,x,y,r,r,lambda i,j,u,v,w:'#ffffff' if u+v<.35 else '#d6cee4'))
-def solid(G,fn):
-    """a part without nubs: cells that hang on by one side only are left out before the line goes round"""
-    def f():
-        me=G.cur;old=(dict(G.c),dict(G.id));fn()
-        for _ in(0,1):
-            for (x,y) in [q for q,v in G.id.items() if v==me]:
-                if sum(G.id.get((x+a,y+b))==me for a,b in((1,0),(-1,0),(0,1),(0,-1)))<2:
-                    if (x,y) in old[0]:G.c[x,y]=old[0][x,y];G.id[x,y]=old[1][x,y]
-                    else:del G.c[x,y];del G.id[x,y]
-    part(G,f)
 # ---------------------------------------------------------------- 3.1 flippers
 def flipper(s,a,py=-19,w=116,h=62,hid=False):
     """s 1 the left one (its tip points right), -1 the right one; a its angle in degrees, + is tip down; the pivot stands py over the floor"""
