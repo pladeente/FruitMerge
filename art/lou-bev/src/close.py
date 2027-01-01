@@ -21,12 +21,14 @@ def bowl(hit=2,ang=-62):
         for c in range(-1,28): a.part(box(c*10+1+(0 if r%2 else 5),r*10+1,c*10+10+(0 if r%2 else 5),r*10+10),T_[1] if (r*3+c*5)%7 else T_[2],ol=None)
     a.part(box(0,0,270,43),'#170f28',[(box(0,36,270,43),'#21183a')],ol=None)
     # Lou, leaning over the back of it: her throat, her wide mouth
-    a.zoom(1,32,-24);lou.body(a);lou.head(a,rot=-1,down=1);a.zoom()
-    # her sleeve, down to the hand on the seat; the other one up to the chain
-    s=a.part([(74,50),(62,52),(48,57),(36,66,1),(44,76,1),(60,72),(76,64)],lou.K[2],[([(74,48,1),(60,51),(46,57),(38,66,1),(30,62,1),(44,48,1)],lou.K[3]),([(78,58,1),(62,68),(44,74,1),(46,80,1),(80,76,1)],lou.K[1])])
-    for x,y in((60,58),(50,65)): lou.daisy(a,x,y,s)
-    s=a.part([(130,50),(140,50),(152,52),(164,46,1),(170,55,1),(158,64),(144,68),(132,64)],lou.K[1],[([(130,48,1),(142,49),(152,51),(163,45,1),(166,50,1),(152,57),(130,58,1)],lou.K[2])])
-    for x,y in((144,57),(157,54)): lou.daisy(a,x,y,s)
+    a.zoom(1.5,-2,-65);lou.body(a);lou.head(a,rot=1,down=1);a.zoom()
+    # her sleeves: one to the hand on the seat, one up to the chain
+    s=a.part([(60,46),(46,46),(32,53),(22,64,1),(34,74,1),(50,68),(66,60)],lou.K[2],[([(62,44,1),(44,45),(30,53),(24,64,1),(16,60,1),(30,44,1)],lou.K[3]),([(66,54,1),(50,64),(34,72,1),(36,78,1),(70,70,1)],lou.K[1])])
+    for x,y in((46,53),(35,62)): lou.daisy(a,x,y,s)
+    a.line([(52,58),(44,62)],lou.K[1],on=s)
+    s=a.part([(134,46),(146,46),(156,47),(166,42,1),(172,51,1),(161,61),(146,67),(132,62)],lou.K[1],[([(132,44,1),(146,45),(155,46),(165,41,1),(168,46,1),(154,54),(132,56,1)],lou.K[2])])
+    for x,y in((147,54),(159,50)): lou.daisy(a,x,y,s)
+    a.line([(150,60),(158,56)],lou.K[0],on=s)
     # the seat: old varnished timber, then the china
     cx,cy=98,95
     a.part(a.ell(cx,cy+3,86,44),'#1a1228',ol=None)
@@ -56,7 +58,7 @@ def bowl(hit=2,ang=-62):
         x,y=px+math.cos(math.radians(t))*12,py+5+math.sin(math.radians(t))*3.6
         if math.sin(math.radians(t))>-.2: a.put('#ffffff' if t%2 else U[4],(int(x),int(y)),(int(x+1),int(y)))
     # the hands: a bare one on the seat, four round toes
-    a.zoom(1.3,8,-44);lou.near_hand(a);a.zoom()
+    a.zoom(1.6,3,-86);lou.near_hand(a);a.zoom()
     # the redback, on the rim where it lives
     a.zoom(1.4,-16,-34);lou.spider(a,36,112);a.zoom()
     # the chain, and the glove on its wooden pull
@@ -72,6 +74,10 @@ def glove(a,x=190,y=22):
     a.part([(x-2,y-3,1),(x-11,y-3),(x-16,y+3),(x-16,y+12),(x-12,y+20),(x-2,y+21,1)],lou.Y[2],[([(x-2,y-4,1),(x-12,y-4,1),(x-18,y+4),(x-17,y+14,1),(x-11,y+8)],lou.Y[3])])
     for k in range(4):
         y1=y+1+k*5.6;a.part(limb(a,x-10,y1,x+5,y1+1,2.9,2.9),lou.Y[2],[(limb(a,x-11,y1-1.5,x+4,y1-.5,1.1,1.1),lou.Y[3]),(limb(a,x-10,y1+2.2,x+6,y1+3.2,.8,.8),lou.Y[1])])
+def frame(a):
+    """the gold edge every one of their screens has"""
+    for d,c in((0,bev.G[1]),(1,bev.G[2]),(2,L)):
+        a.g[12+d,12+d:258-d]=c;a.g[131-d,12+d:258-d]=c if d!=1 else bev.G[1];a.g[12+d:132-d,12+d]=c;a.g[12+d:132-d,257-d]=c if d!=1 else bev.G[1]
 def loo(a,x,y,on):
     """a pull that was good: a full roll. One still to come: the bare tube"""
     W=lou.W
@@ -81,21 +87,23 @@ def loo(a,x,y,on):
         a.part([(x-3,y-4),(x-3,y+6,1),(x+3,y+6,1),(x+3,y-4,1)],'#a8845c',[(box(x-4,y-6,x-1,y+8),'#d0ac80'),(box(x+1.4,y-6,x+4,y+8),'#7c5c48')]);a.part(a.ell(x,y-4,3,1.4),'#4a3430',ol='#d0ac80')
 def lou2(out):
     a=bowl();a.part(box(186,48,270,144),'#21183a',[(box(186,48,188,144),'#3a2c58')],ol=L);glove(a)
-    for i in range(3): loo(a,202+i*20,66,i<1)
-    speech(a,192,77,62,31);button(a,192,112,40,16);button(a,236,112,18,16,CREAM)
-    return final(a,[(196,79,7.4,'#6b3fb0','Curse: Pest'),(196,87,7,'#2a1a3a','Pull when it is'),(196,95.4,7,'#2a1a3a','on the gold.'),(212,120,9,'#102a14','Pull','mm'),(245,120,7,'#3a2432','Leave','mm')],out+'/lou-2-flush.png')
+    for i in range(3): loo(a,202+i*20,62,i<1)
+    speech(a,190,72,63,35);button(a,190,111,40,16);button(a,234,111,19,16,CREAM);frame(a)
+    return final(a,[(194,73.6,7.4,'#6b3fb0','Curse: Pest'),(194,81.8,7,'#2a1a3a','Pull on the gold.'),(194,90,7,'#2a1a3a','So far you can'),(194,97.4,7,'#2a1a3a','pick a Common.'),(210,119,9,'#102a14','Pull','mm'),(243.5,119,7,'#3a2432','Leave','mm')],out+'/lou-2-flush.png')
 # ---- Bev
 WD=['#2a1820','#4a2c28','#74462f','#a06a40','#cc9860']
-def foot(a,x,y,s=1):
-    """three toes and the dagger: a cassowary's foot, gripping. x, y: where the toes come over the edge"""
-    F_=['#2c2a34','#524e5c','#827c84','#b8b0ac'];X=lambda P:[(x+p[0]*s,y+p[1])+tuple(p[2:]) for p in P]
-    g=a.part(X([(-9,-40,1),(5,-40,1),(8,-20),(14,-8),(10,2,1),(-12,2,1),(-15,-8),(-10,-20)]),F_[2],[(X([(-16,-42,1),(-5,-42,1),(-5,-20),(-9,2,1),(-18,2,1)]),F_[3] if s>0 else F_[1]),(X([(2,-42,1),(16,-42,1),(18,2,1),(7,2,1),(6,-16)]),F_[1] if s>0 else F_[3])])
-    for yy in range(-38,-6,5): a.line(X([(-9,yy),(-1,yy+2.4),(8,yy)]),F_[0],on=g)
-    for dx,l,c in((-12,15,0),(0,18,0),(12,13,0)):
-        t=a.part(X([(dx*.8-4.4,-7),(dx*.9-5,2),(dx-4,l*.6),(dx,l*.75),(dx+4,l*.6),(dx*.9+5,2),(dx*.8+4.4,-7)]),F_[2],[(X([(dx-7,-9,1),(dx*.9-1.6,-9,1),(dx-1.6,l,1),(dx-7,l,1)]),F_[3]),(X([(dx*.9+2.4,-9,1),(dx+8,-9,1),(dx+8,l,1),(dx+2,l,1)]),F_[1])])
-        for yy in(-3,1,5): a.line(X([(dx*.92-4,yy),(dx*.92,yy+1.4),(dx*.92+4,yy)]),F_[0],on=t)
-        n=7 if dx!=12 else 15          # the inner toe carries the dagger
-        a.part(X([(dx-3.2,l*.56,1),(dx,l*.5),(dx+3.2,l*.56,1),(dx+2.4,l*.56+n*.55),(dx-.4 if n<9 else dx-3,l*.56+n,1),(dx-2.6,l*.56+n*.5)]),'#2c2430',[(X([(dx-4,l*.4,1),(dx-.8,l*.4,1),(dx-1,l*.56+n,1),(dx-5,l*.56+n,1)]),'#8a7c88')])
+def grip(a,x,y,s=1):
+    """her hand over the edge: three thick toes, the dagger on the inside one, a ring, the feathers of her sleeve"""
+    c=bev.A;X=lambda P:[(x+p[0]*s,y+p[1])+tuple(p[2:]) for p in P];li,da=(c[3],c[1]) if s>0 else (c[1],c[3])
+    for dx,l,ln in((-15,20,-3),(-8,22,-1),(0,22,1),(8,21,3)): bev.lock(a,x+dx*s,y-26,l,ln*s,5.6,3 if s>0 else 2)
+    h=a.part(X([(-13,3),(-14,-5),(-9,-11),(2,-12),(11,-8),(13,0),(11,4,1),(-11,5,1)]),c[2],[(X([(-17,-14,1),(-3,-14,1),(-8,-4),(-9,6,1),(-17,6,1)]),li),(X([(6,-14,1),(17,-14,1),(17,6,1),(5,6,1),(8,-3)]),da)])
+    for q in([(-6,-8),(-5,-4)],[(1,-8),(1.6,-4)],[(7,-6),(7.4,-2)]): a.line(X(q),c[1],on=h)
+    for dx,l in((-9.6,9),(0,11),(9.6,9)):
+        t=a.part(X([(dx-4,-3,1),(dx-4.8,3),(dx-3.6,l),(dx+3.6,l),(dx+4.8,3),(dx+4,-3,1)]),c[2],[(X([(dx-6,-4,1),(dx-1.4,-4,1),(dx-1.4,l+2,1),(dx-6,l+2,1)]),li),(X([(dx+2,-4,1),(dx+6,-4,1),(dx+6,l+2,1),(dx+2,l+2,1)]),da)])
+        for yy in(0,3.4,6.8): a.line(X([(dx-4,yy),(dx,yy+1.2),(dx+4,yy)]),c[1],on=t)
+        n=5 if dx<5 else 11
+        a.part(X([(dx-3,l-1,1),(dx,l-2),(dx+3,l-1,1),(dx+2.2,l+n*.5),(dx+(0 if n<9 else 2.4),l+n,1),(dx-2,l+n*.45)]),'#2a2230',[(X([(dx-4,l-3,1),(dx-.6,l-3,1),(dx-.4,l+n,1),(dx-4,l+n,1)]),'#8a7c88')])
+    a.part([(x-4.4,y+1.4,1),(x+4.4,y+1.4,1),(x+4.4,y+4.8,1),(x-4.4,y+4.8,1)],bev.G[2],[(box(x-6,y,x-1,y+6),bev.G[3]),(box(x+2,y,x+6,y+6),bev.G[1])])
 GX=[18+i*47 for i in range(5)];GY=[50,82]
 LV=[1,2,0,1,0,0,0,0,0,0];ADD=[0,2,1,0,0,0,0,0,0,0];ALL=6      # levels held, levels given so far, how many she left (a Rare)
 def sign(a,x,y,plus,on=1):
@@ -107,8 +115,8 @@ def tray():
     import places
     V=places.V;a=Art(270,144);a.g[:]=V[1];a.part([(120,-2,1),(214,-2,1),(224,60,1),(110,60,1)],V[2],ol=None);a.part([(146,-2,1),(196,-2,1),(204,60,1),(138,60,1)],V[3],ol=None)
     for x,y,r,d in((16,36,40,-80),(262,8,34,150),(132,52,30,-70)): places.fan(a,x,y,r,d,(V[2],V[3],V[1]))
-    # Bev behind it, her bill over the edge
-    a.zoom(1,14,-27);bev.coat(a);bev.neck(a);bev.pearls(a);bev.wattles(a);bev.head(a,rot=6);a.zoom()
+    # Bev leans over the back of it: the grin, the towel, a hand each side
+    a.zoom(1.35,16,-66);bev.coat(a);bev.neck(a);bev.bib(a);bev.wattles(a);bev.head(a);a.zoom()
     # the tray: old planks, ten pockets of dirt
     a.part([(13,41,1),(257,41,1),(260,146,1),(10,146,1)],WD[2],[(box(8,40,262,43.6),WD[4]),(box(8,43.6,14.6,148),WD[3]),(box(255,45.6,262,148),WD[1])])
     for i in range(10):
@@ -117,15 +125,15 @@ def tray():
         for k in range(9): a.put('#5c3c30',(x+3+(k*13+i*7)%40,y+3+(k*7+i*5)%24));a.put('#24161a',(x+4+(k*11+i*3)%38,y+4+(k*9+i*4)%23))
         sign(a,x+2,y+17,0,g>0);sign(a,x+29,y+17,1,sum(ADD)<ALL)
     a.line([(13,113.5),(257,113.5)],WD[0],smooth=False)
-    foot(a,170,33,-1)
+    grip(a,34,36);grip(a,176,36,-1)
     return a
 def fruit(im,l,cx,cy,d,k=6,m=12):
     """the game's own fruit, made smaller the way its menus do"""
     W_=[12,16,20,24,28,34,38,44,46,52,60];f=Image.open(ROOT+'fruits.png').convert('RGBA');o=sum(W_[:l]);f=f.crop((o,0,o+W_[l],W_[l]));n=int(d*k);f=f.resize((W_[l]*8,)*2,0).resize((n,n),Image.LANCZOS);im.paste(f,(int((cx-m)*k-n/2),int((cy-m)*k-n/2)),f)
 def bev2(out):
     a=tray();left=ALL-sum(ADD)
-    speech(a,194,15,62,20);speech(a,18,117,160,13);button(a,184,117,71,13,GREY if left else GREEN)
-    T=[(225,25.6,10,'#2a1a3a','%d levels left'%left,'mm'),(22,119.6,7.4,'#b06a00','Gourd Vine'),(22+font(44).getlength('Gourd Vine ')/6,119.6,7.4,'#2a1a3a','was Rare. She left you 6 seed levels.'),(219.5,123.6,8.4,'#f4f0f8','Plant them','mm')]
+    speech(a,195,17,58,18);speech(a,18,115,160,13);button(a,182,115,70,13,GREY if left else GREEN);frame(a)
+    T=[(224,26,9.4,'#2a1a3a','%d levels left'%left,'mm'),(22,117.4,7.4,'#b06a00','Gourd Vine'),(22+font(44).getlength('Gourd Vine ')/6,117.4,7.4,'#2a1a3a','was Rare. She left you 6 seed levels.'),(217,121.4,8.4,'#f4f0f8','Plant them','mm')]
     for i in range(10):
         x,y=GX[i%5],GY[i//5];g=ADD[i];T+=[(x+32,y+9.4,8,'#c6ee84' if g else '#fff3df','Lv %d'%(LV[i]+g),'mm')]
         if g: T.append((x+22.6,y+23,8,'#c6ee84','+%d'%g,'mm'))
