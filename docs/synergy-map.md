@@ -1800,7 +1800,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Destroyed fruit (uses it)
 - Fruit variants (uses it)
 
-**Brinkmanship** (Rare, 9 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): Merges made while the pile is over the line get ×3 Mult. Every time it was over for half a second and you get it back under, this gains ×0.25 Mult, up to twice a jar. Starts at ×1. Opened by On the Brink.
+**Brinkmanship** (Rare, 9 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): Merges made while the pile is over the line get ×3 Mult. Every time the pile is over for half a second and you get it back under, this gains ×0.25 Mult, up to twice a jar. Starts at ×1. Opened by On the Brink.
 - Whirl: It resets the clock while the pile is over the line, so you can stay up there longer.
 - Petrify: Stone never counts as over the line, so a tall pile is safer.
 - Shears: Shrinks the one fruit that is about to end the run.

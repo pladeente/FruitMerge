@@ -88,7 +88,7 @@ function coCat(){const R=RUN,z=R.tgz=R.tgz||{},u=tgOne(),S=((TGR.R.z||{})[u]||{}
 function coBox(){const R=RUN,L=R.tgi;if(!L||!L.length)return;const nm=coNm();for(let i=0;i<L.length;i++){const[k,v]=L[i],u=tgOne();
   if(k==='drop'){if(G.state!=='play'||!G.g.coGet(1))continue;L.splice(i,1);snd('hi');tgPop(u,`${nm} sent you a drop`);return coSave();}
   if(k==='coin'){if(G.state!=='rogue')continue;L.splice(i,1);R.coins+=v;snd('coin');tgPop(u,`${nm} gave you ${v} coin${v===1?'':'s'}`,1);coSave();return coRe();}
-  if(k==='ch'){if(G.state!=='rogue'||R.at==='crate'||TGR.gt)continue;const n=CH[v.id].n;if(RG.full(R,v.id)){L.splice(i,1);const c=RG.sv(R,v);R.coins+=c;snd('coin');tgPop(u,`${nm} gave you ${n}. You have it already, so it sold for ${c}.`,1);coSave();return coRe();}
+  if(k==='ch'){if(G.state!=='rogue'||R.at==='crate'||TGR.gt)continue;const n=CH[v.id].n;if(RG.full(R,v.id)){L.splice(i,1);const c=RG.svC(R,v);R.coins+=c;snd('coin');tgPop(u,`${nm} gave you ${n}. You have it already, so it sold for ${c}.`,1);coSave();return coRe();}
    if(RG.blocked(R,{k:'ch',id:v.id})){if(R.tgnr!==coK()){R.tgnr=coK();tgPop(u,`${nm} gave you ${n}. Make room for it: it waits here.`,1,icn(v.id));}continue;}
    L.splice(i,1);RG.chAdd(R,v);snd('hi');tgPop(u,`${nm} gave you ${n}!`,1,icn(v.id));coSave();return coRe();}}}
 /* the charms or coins changed under an open page */
