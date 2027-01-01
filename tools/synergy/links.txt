@@ -1538,6 +1538,16 @@ who.tygar void: He never offers a voided item.
 who.tygar x haggle: Sell his item before you have paid it off and he wants its price on top of what you owe.
 who.tygar x who.swindler: A wrong cup loses the item you still owe for, so you pay its price as well.
 who.tygar x who.scalper: What you sold him is gone when Tygar calls, unless you buy it back first.
+# ---- Lou and Big Bev (1 Jan) ----
+who.lou void: A voided charm can not be chosen from her Almanac.
+lou tote: One more place for her ticket.
+who.lou lou: She writes one when your charm row is full.
+who.bev abacus: 3 to 10 seed levels at once, each +0.2 Mult.
+who.bev poly: Spread the levels out: each fruit with a seed is +0.1.
+who.bev hmoon: 3 levels on one fruit is enough for its ×3.
+who.bev hfest: Takes a fruit to level 3, where its first merge in a jar gets ×3.
+who.bev svault: The first time a jar makes a size, its seed bonus counts three times, so high levels pay.
+who.bev green: Levels on top of the ones each boss gives, each +0.2 Mult, up to +5.
 # ---- Spanna and Dodgy (28 Dec) ----
 gumt who.regular: With Gum Tree in your Orchard, one of his things is always a Rare.
 bushg who.regular: Gum Tree is inside it, so one of his things is always a Rare.

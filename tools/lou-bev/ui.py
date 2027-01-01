@@ -16,7 +16,7 @@ GREEN=('#2c7a30','#58b848','#a0e070');CREAM=('#c8a592','#ecd4ba','#fff3df');GREY
 _f={}
 def font(px):
     if px not in _f:
-        t=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../font.css')).read();open('/tmp/j15.woff2','wb').write(base64.b64decode(re.search(r'base64,([^)]+)\)',t).group(1)));_f[px]=ImageFont.truetype('/tmp/j15.woff2',px)
+        t=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../font.css')).read();open('/tmp/j15.woff2','wb').write(base64.b64decode(re.search(r'base64,([^)]+)\)',t).group(1)));_f[px]=ImageFont.truetype('/tmp/j15.woff2',px)
     return _f[px]
 def final(a,T,name,k=6,m=12):
     """crop the spare cells, k times as big, then the words: (x, y in cells of the whole picture, size in cells, colour, text, anchor)"""

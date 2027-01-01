@@ -124,7 +124,7 @@ Foundations (rules in `rogue.js`, profile, `rgEv`, dev panel), Tools, Upgrades a
 
 ## The Scalper (v1.223, the user's design)
 
-- A fox who stands on the map near the next stop, (`RG.scRoll`). How often: "Spanna and Dodgy" below, one roll for all four. Never in the tutorial, and not when he has nothing to sell. The dev panel's Scalper button calls him.
+- A fox who stands on the map near the next stop, (`RG.scRoll`). How often: "Spanna and Dodgy" below, one roll for all six. Never in the tutorial, and not when he has nothing to sell. The dev panel's Scalper button calls him.
 - **What he has (`RG.scGoods`):** up to 4 things you sold this run, the rarest first, with their edition and level. Empty places are filled with the rarest things you were shown and did not take (charms, tools, Orchard, upgrades, bag items). With nothing of yours he shows 4 and sells 3 at most. Never: fusions or counters you only saw, instant upgrades, voided items, anything you have or can not use.
 - **Prices (`RG.scPr`), fixed when he turns up:** the shop's price, plus 1 to 5 by rarity (Common 1, Uncommon and tools 2, Rare 3), plus 1 for every 15 coins you hold (3 at most), plus 1 if the last boss was beaten with 8 or more drops left. Never more than double.
 - A full row offers a swap: sell one of yours, its coins go towards his. Done ends the visit for good.
@@ -133,7 +133,7 @@ Foundations (rules in `rogue.js`, profile, `rgEv`, dev panel), Tools, Upgrades a
 ## Spanna and Dodgy (v1.263, the user's design)
 
 - Two more who stand on the map near the next stop (`RG.npRoll`).
-- **How often (v1.263.3, the user: 1 stop in 12 each lost its magic):** one roll a depth for the four characters together (Tygar since v1.301), 1 depth in 12 (`WHOD`, `RG.whoAt`, seeded), then which of its stops and who, all as likely. About 0.66 meetings in a full run of 8 depths, half of full runs meet nobody, and each character comes about once in 6 full runs. One who can not come (nothing to sell, no charm to take) gives his place to another. A new character joins this roll, he never gets one of his own. Never in the tutorial, never at a run's first stop, never two in one depth.
+- **How often (v1.263.3, the user: 1 stop in 12 each lost its magic):** one roll a depth for the six characters together (Tygar since v1.301, Lou and Big Bev since v1.304), 1 depth in 12 (`WHOD`, `RG.whoAt`, seeded), then which of its stops and who, all as likely. About 0.66 meetings in a full run of 8 depths, half of full runs meet nobody, and each character comes about once in 9 full runs. One who can not come (nothing to sell, no charm to take) gives his place to another. A new character joins this roll, he never gets one of his own. Never in the tutorial, never at a run's first stop, never two in one depth.
 - Kept as `R.npc` `{k, v, m}`: the stop rolled for, the visit, how often each was met this run. The dev panel has a button for each.
 - **Spanna**, a koala on gum leaves (never drinking: PG). He thinks you are his mate Davo and opens his esky: 2 real things of different kinds out of a shop stocked for this run (`RG.regIn`, a copy, the real shop is left alone) and 1 piece of junk. Take one, free (`RG.regTake`), or leave. He sees double: names are muddled (`regNm`) and what he says they do is nearly right (`regDs`), the picture and rarity are true. Once taken, the card says what it was. A full row offers the Scalper's swap.
   - Gum Tree in the Orchard, or a fusion that holds it (Bush Garden, Sanctuary): one of the two real things is a Rare.
@@ -154,6 +154,22 @@ Foundations (rules in `rogue.js`, profile, `rgEv`, dev panel), Tools, Upgrades a
 - He does not come at the last two depths before the run is won: there would be no shop left to collect at, so the coins would be free.
 - Nest Egg, Retail Therapy, Big Night Out and the most coins held count without what you owe him (`RG.tyNet`).
 - A loan with interest is not gambling (`docs/characters-plan.md`): the coin he flips decides nothing.
+
+## Lou and the chain (v1.304, the user's design)
+
+- A green tree frog with a dunny. She joins the one roll above (`npc.v` = `{w, p pulls, g good ones, got}`). Nothing of yours goes in the loo (the user, 1 Jan): the flush is only a minigame for a charm, the beetle in the bowl is a prop.
+- **Three pulls.** The beetle and a red bead go round the bowl, 9, 12 then 15 degrees a tick (12 a second, `LOUV`), and the gold part (`W.zone`) gets shorter: 54, 40 then 28 degrees. Good if the bead is on the gold as the finger touches (`RG.louPull`, saved at once, so closing the game wins nothing back). Done stops early and keeps what you have.
+- **The prize:** 1 good pull any Common charm, 2 up to Uncommon, 3 up to Rare, or Cursed (`LOUR`, `RG.louL`). Every charm that is not locked behind an award, met before or not. No fusion, Orchard item or Legendary. Greyed out, with why (`RG.louNo`): held already, in a fusion, voided, a level of Hybrid Vigour or Toolshed without the one before. 0 good: nothing won, nothing lost.
+- It is chosen in the Almanac (`louPkS`). Going back leaves Lou on the map, still waiting.
+- **No free slot:** swap one (its coins are paid, as with the Scalper), or her ticket. Bag full too: only the swap.
+- **Lou O's U** (`USB.lou`, Legendary, hold 3, `lo:1`): kept out of the shop (`usPick`), of Picker's Choice and the Scalper (`scOk`, `scSold`). `R.lou` holds the good pulls of each one, in the order of the bag (save version 21). Used on the map or in the shop it brings her back (`louBack`) with the Almanac at that level, and it is gone only once the charm is taken. Its card says "Lou's ticket: you can choose up to Uncommon": never "owe" or "pay", those are IOU's words.
+
+## Big Bev and the seed tray (v1.304, the user's design)
+
+- A cassowary with a knife and fork. She joins the one roll above, and never comes when you hold no Orchard item she can eat (`RG.bevIn`).
+- She eats one Orchard item for good (`RG.bevEat`): no coins, not sold, so the Scalper never has it. Not a school or Sanctuary with a pet in it. Saying no is free.
+- **Seed levels (`BEVN`):** Common 3, Uncommon 4, Rare 6, Fusion I 8, Fusion II 10. Shared out with + and - over the ten fruit from Strawberry to Watermelon (hold to repeat), nothing counts until Plant them, which waits for all of them (`RG.bevPlant`). The Late upgrade does not double them.
+- What is left to plant is in the run (`V.n`): closed at the tray, she opens by herself when the map comes up.
 
 ## Pet review: top skills that bend, and pet item gating (v1.177, 16 Dec, the user approved all)
 

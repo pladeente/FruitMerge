@@ -39,7 +39,7 @@ def icon(k):
 INK='#2a1a3a'
 class Clip:
     def __init__(s,who,u,out,keep=None):
-        s.D=Pack(HERE+'/../'+who+'-art.js');s.B=Box();s.who,s.u=who,u;s.n='su'[u];s.W=s.D.W[s.n];s.k=5 if not u else 4;s.sw,s.sh=s.W['screen'];s.fw,s.fh=s.sw+24,s.sh+24;s.px,s.py=(2,s.sh-114) if not u else (0,s.sh-114)
+        s.D=Pack(HERE+'/../../'+who+'-art.js');s.B=Box();s.who,s.u=who,u;s.n='su'[u];s.W=s.D.W[s.n];s.k=5 if not u else 4;s.sw,s.sh=s.W['screen'];s.fw,s.fh=s.sw+24,s.sh+24;s.px,s.py=(2,s.sh-114) if not u else (0,s.sh-114)
         W_,H_=s.sw*s.k,s.sh*s.k;s.size=(W_+W_%2,H_+H_%2);s.keep=keep;s.N=0;s.marks=[]
         s.ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s','%dx%d'%s.size,'-r','24','-i','-','-c:v','libx264','-crf','16','-preset','medium','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
     def at(s,S,t):
