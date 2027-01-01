@@ -1,5 +1,6 @@
 /* tygar.js: Tygar the loan shark (v1.301), a visit in the frame of npc.js. Pictures tygar-art.js (TYGA), lines LNS.tyg and LNS.tygc (lines.js), rules RG.ty* (rogue.js).
    NPW.tyg: the offer, met on the map. Six windows: 0 the loan, 1 to 5 the items (V.s[i-1]). NPW.tygc: he collects, over the shop after the boss he was to be paid by (rgShop opens it, RG.tyTake has done it already).
+   No goodbye in either (the user, 1 Jan): he sinks, the seagull comes up and stares, no words.
    The "Pay back Tygar?" bar of the shop and its card are at the end */
 TYGA.id='tyg';TYGA.S.wait=[...TYGA.S.idle,...TYGA.S.gag];
 const tyPut=(a,b)=>`<div class="svh"><b>${a}</b>${b||''}</div>`,tyPc=Math.round(TYI*100),
@@ -9,18 +10,18 @@ const tyPut=(a,b)=>`<div class="svh"><b>${a}</b>${b||''}</div>`,tyPc=Math.round(
  tyGh=id=>{const K='tygh|'+id;if(NPIM[K])return NPIM[K];const m=pxC(id);if(!m)return null;const c=document.createElement('canvas');c.width=c.height=24;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(m,0,0,24,24);for(let j=0;j<24;j++)for(let i=0;i<24;i++)if(i+j&1)x.clearRect(i,j,1,1);return NPIM[K]=c;};
 NPW.tyg={n:'Tygar',D:TYGA,bub:['aaa.a.a..a','a...a.a..a','aa...a...a','a....a....','aaa..a...a'],
  /* the way in: the lamp comes on, he flips his coin, he sees you, the picture runs in on his face. t in ticks (12 a second). True when it is over */
- far(x,{D,u,n,ox,oy,W,at,CW,CH,edge},t){const fl=D.W.flicker,[Z,F]=D.W.zoom,loop=npLen(D,'far');let k=0,on=1;for(const[a,b]of fl){if(t>=k&&t<k+b)on=a;k+=b;}
-  const lit=im=>{const id=(on?'far_':'faroff_')+u,K='tyfar|'+id+'|'+im;return NPIM[K]||(NPIM[K]=(()=>{const m=npIm(D,id),c=document.createElement('canvas');c.width=m.width;c.height=m.height;const y=c.getContext('2d');y.drawImage(m,0,0);y.drawImage(npIm(D,im),...W.wee);return c;})());};
+ far(x,{D,u,n,ox,oy,W,at,CW,CH,bg,into},t){const[pl,pt]=W.pad;const fl=D.W.flicker,[Z,F]=D.W.zoom,loop=npLen(D,'far');let k=0,on=1;for(const[a,b]of fl){if(t>=k&&t<k+b)on=a;k+=b;}
+  const lit=im=>{const id=(on?'far_':'faroff_')+u,K='tyfar|'+id+'|'+im;return NPIM[K]||(NPIM[K]=(()=>{const m=npIm(D,id),c=document.createElement('canvas');c.width=m.width;c.height=m.height;const y=c.getContext('2d');y.drawImage(m,0,0);y.drawImage(npIm(D,im),W.wee[0]+pl,W.wee[1]+pt);return c;})());};
   x.fillStyle='#120e24';x.fillRect(0,0,CW,CH);const z=t-k-loop;
-  if(z<0){const m=lit(t<k?'wee0':scpAt(D.S.far,Math.floor(t-k),1));x.drawImage(m,ox-12*n,oy-12*n,m.width*n,m.height*n);edge(x,m);return 0;}
-  if(z>=Z)return 1;const q=z/Z,e=q*q*(3-2*q),f=1+(F-1)*e,hx=W.wee[0]+D.W.head[0]-12,hy=W.wee[1]+D.W.head[1]-12,[px,py]=at(),X=ox+(hx+(px+68-hx)*e)*n,Y=oy+(hy+(py+46-hy)*e)*n,m=lit('wee_look');
-  x.drawImage(m,Math.round(X-(hx+12)*n*f),Math.round(Y-(hy+12)*n*f),Math.round(m.width*n*f),Math.round(m.height*n*f));return 0;},
+  if(z<0){const m=lit(t<k?'wee0':scpAt(D.S.far,Math.floor(t-k),1));bg(x,m);return 0;}
+  if(z>=Z+2)return 1;const q=Math.min(1,z/Z),e=q*q*(3-2*q),f=1+(F-1)*e,hx=W.wee[0]+D.W.head[0]-12,hy=W.wee[1]+D.W.head[1]-12,[px,py]=at(),X=ox+(hx+(px+68-hx)*e)*n,Y=oy+(hy+(py+46-hy)*e)*n,m=lit('wee_look');
+  x.drawImage(m,X-(hx+12+pl)*n*f,Y-(hy+12+pt)*n*f,m.width*n*f,m.height*n*f);into((z-Z+2)*4);return 0;},
  mk(E){const{V,p,text}=E,S=TYGA.S;let on=-1,n=10,pal={k:'close_pal',t:E.now()},hd=0,skp=0;const got=()=>V.got,item=i=>V.s[i-1],
   /* the loan's size: a tap is one step, held it runs on, faster after a second. The numbers are changed where they stand, so the button that is held stays */
   step=d=>{const m=clampN(n+d,1,TYL);if(m===n)return;n=m;for(const e of p.querySelectorAll('.tyN'))e.textContent=n;snd('ui');},stop=()=>{clearTimeout(hd);hd=0;};
   p.addEventListener('pointerdown',e=>{const b=e.target.closest('[data-n]');if(!b||!+b.dataset.n)return;skp=1;stop();const d=+b.dataset.n,t0=E.now();step(d);const go=()=>{if(!p.isConnected)return stop();step(E.now()-t0>1400&&Math.abs(d)>1?d*5:d);hd=setTimeout(go,E.now()-t0>1000?50:90);};hd=setTimeout(go,420);});
   for(const k of['pointerup','pointercancel','pointerleave'])p.addEventListener(k,stop);p.addEventListener('contextmenu',e=>e.preventDefault());
- return{hi:()=>'',coat:'case',byeT:75,bye:()=>npPick('tyg','bye')[0],shop(){pal={k:'close_pal',t:E.now()};},end:()=>got()<0?['nothing','nosale']:got()===0?['loan','sale']:[V.owe?'item':'paid','sale'],
+ return{hi:()=>'',coat:'case',shop(){pal={k:'close_pal',t:E.now()};},end:()=>got()<0?['nothing','nosale']:got()===0?['loan','sale']:[V.owe?'item':'paid','sale'],
  key:T=>[on,got(),E.say()?scpAt(S.close_talk,Math.min(E.tk(E.lt()),99)):'',RMO?0:scpAt(S[pal.k],E.tk(pal.t)),E.U()==='u'&&T%46<2,on>=0&&!RMO?(T>>1)%6:0].join(),
  html(el,u,W){let h='';const z=u==='s'?6.7:6.9,say=E.say(),g=on>0?item(on):null,dn=got()>=0;
   W.places.forEach(([x,y],i)=>{const q=i&&item(i);if(i&&!q)return;if(!dn)h+=el('q',x-13,y-13,32,46,6,'',`data-p="${i}" aria-label="${i?RG.scX(q).n.replace(/"/g,'')+', '+q.p+' coins':'The loan'}"`);
@@ -46,16 +47,16 @@ NPW.tygc={n:'Tygar',D:TYGC,bub:NPW.tyg.bub,
  /* the rain falls behind him: one 64x64 tile, moved */
  back(x,{D,n,ox,oy,CW,CH},t){if(RMO)t=0;const m=npIm(D,'rain'),q=Math.floor(t),w=64*n,X=((-q*3%64)*n+ox%w)-w,Y=((q*9%64)*n+oy%w)-w;for(let a=X-w;a<CW+w;a+=w)for(let b=Y-w;b<CH;b+=w)x.drawImage(m,Math.round(a),Math.round(b),w,w);},
  /* the way in, in ticks: [until, lamp, he is there]. An empty street, the lamp goes, he is under it; it goes again, two eyes, he is in your face */
- far(x,o,t){const{D,u,n,ox,oy,W,at,CW,CH,edge}=o,Q=[[14,1,0],[15,0,0],[17,1,0],[21,0,0],[35,1,1],[36,0,1],[38,1,1],[44,0,0]],z=Q.find(q=>t<q[0]);
-  if(z){const m=npIm(D,(z[1]?'far_':'faroff_')+u);x.drawImage(m,ox-12*n,oy-12*n,m.width*n,m.height*n);edge(x,m);if(z[2]){const w=npIm(D,'wee_mad');x.drawImage(w,ox+(W.wee[0]-12)*n,oy+(W.wee[1]-12)*n,w.width*n,w.height*n);}if(!z[1]){x.fillStyle='rgba(10,6,24,.55)';x.fillRect(0,0,CW,CH);}this.back(x,o,t);return 0;}
-  const k=t-44;if(k>=npLen(D,'dark'))return 1;const m=npIm(D,'near_'+u),[px,py]=at(),e=npIm(D,scpAt(D.S.dark,Math.floor(k),1));x.drawImage(m,ox-12*n,oy-12*n,m.width*n,m.height*n);edge(x,m);x.fillStyle='rgba(10,6,24,.86)';x.fillRect(0,0,CW,CH);this.back(x,o,t);x.drawImage(e,Math.round(ox+px*n),Math.round(oy+py*n),e.width*n,e.height*n);return 0;},
+ far(x,o,t){const{D,u,n,ox,oy,W,at,CW,CH,bg,wall}=o,Q=[[14,1,0],[15,0,0],[17,1,0],[21,0,0],[35,1,1],[36,0,1],[38,1,1],[44,0,0]],z=Q.find(q=>t<q[0]);
+  if(z){bg(x,npIm(D,(z[1]?'far_':'faroff_')+u));if(z[2]){const w=npIm(D,'wee_mad');x.drawImage(w,ox+(W.wee[0]-12)*n,oy+(W.wee[1]-12)*n,w.width*n,w.height*n);}if(!z[1]){x.fillStyle='rgba(10,6,24,.55)';x.fillRect(0,0,CW,CH);}this.back(x,o,t);return 0;}
+  const k=t-44;if(k>=npLen(D,'dark'))return 1;const[px,py]=at(),e=npIm(D,scpAt(D.S.dark,Math.floor(k),1));wall(x);x.fillStyle='rgba(10,6,24,.86)';x.fillRect(0,0,CW,CH);this.back(x,o,t);x.drawImage(e,Math.round(ox+px*n),Math.round(oy+py*n),e.width*n,e.height*n);return 0;},
  mk(E){const{V,p,text}=E,S=TYGC.S,had=V.had,owe=V.owe,val=V.val||0,nm=V.id?CH[V.id].n:'',end=had-owe-val;let t0=0,step=0,pal={k:'close_pal',t:E.now()};
  /* s = seconds in. T0 the coins start to go, TI the hand comes for the item (or, for one that is gone, its value starts to go), TE it is over */
  const T0=1.5,TD=2.4,TI=T0+TD+1.1,TG=TI+14/12,TE=val?TI+2.8:TI+2.2,s=()=>RMO?99:t0?(E.now()-t0)/1000:0,ez=q=>q<=0?0:q>=1?1:q<.5?q*q*2:1-(1-q)*(1-q)*2,left=()=>had-Math.round(owe*ez((s()-T0)/TD))-(val?Math.round(val*ez((s()-TI-.4)/1.3)):0),
  num=c=>`<i class="tyn" style="color:${c<0?'#ff8a6a':'#ffe680'}">${c}</i>`,
  /* his hand: which picture, and how far what he takes has gone up with it */
  hand=()=>{if(val)return null;const k=Math.floor((s()-TI)*12);return k<0||k>=14?null:k<1?['t_grab1',0]:k<8?['t_grab2',0]:k<9?['t_grab1',-14]:['t_grab3',-30];},gone=()=>!val&&s()>=TG,over=()=>s()>=TE;
- return{hi:()=>'hello',ln:(l,z)=>z?['rage','mad',1]:['talk','wait'],byeT:75,bye:()=>npPick('tygc','bye')[0],shop(){t0=E.now();step=RMO?9:0;if(!RMO)E.word('take');else text();},end:()=>['end','madtalk'],
+ return{hi:()=>'hello',ln:(l,z)=>z?['rage','mad',1]:['talk','wait'],shop(){t0=E.now();step=RMO?9:0;if(!RMO)E.word('take');else text();},end:()=>['end','madtalk'],
  key:T=>[left(),over()?'':T,(hand()||[]).join(),gone(),E.say()?scpAt(S.close_talk,Math.min(E.tk(E.lt()),99)):'',RMO?0:scpAt(S[pal.k],E.tk(pal.t)),E.U()==='u'&&T%46<2].join(),
  html(el,u,W){const z=u==='s'?6.7:6.9,say=E.say(),K=W.take,c=left();let h=el('p',K.plaque[0]-12+K.num[0],K.plaque[1]-12+K.num[1],K.num[2],K.num[3],Math.abs(c)>999?12:16,num(c));const P=W.pal;h+=el('q',P[0]-12,P[1]-12,P[2],P[3],6,'','data-h="1" aria-label="The seagull"');
   h+=el('i',...W.box,z,say?tyPut('Tygar')+`<p class="say">${scpSay(say,999)}</p>`:over()?tyPut(end<0?'In debt':'Taken')+`<p>He took the ${owe} you owed${val?`, and ${val} for ${nm}, which you no longer have`:V.id?` and your ${nm}`:''}. ${end<0?`You are ${-end} coins in debt. You can not buy until what you earn has paid it off.`:`You have ${end} left.`}</p>`:tyPut('You did not pay')+`<p>You owe him ${owe}.</p>`);if(over())h+=el('q',...W.btn[1],8,'Leave','data-d="1" class="svb"');return h;},

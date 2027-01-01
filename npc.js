@@ -3,7 +3,7 @@
    What they have and what it does to the run: RG.np*, RG.reg* and RG.sw* in rogue.js. R.npc.v is who is at this stop.
    Parts of a visit (ph): talk, coat (he opens up), in (the picture closes in), shop (the close-up), out, end, bye. A tap moves the talk on */
 const NPW={};
-const NPIM={},npIm=(D,id)=>{const K=D.id+'|'+id;return NPIM[K]||(NPIM[K]=(()=>{const[w,h,R]=D.F[id],c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');R.forEach((n,y)=>{let i=0;for(const m of D.R[n].matchAll(/(\d*)(\D)/gu)){const k=+m[1]||1;if(D.P[m[2]]){x.fillStyle=D.P[m[2]];x.fillRect(i,y,k,1);}i+=k;}});return c;})());},
+const NPIM={},npIm=(D,id)=>{const K=D.id+'|'+id;return NPIM[K]||(NPIM[K]=rlIm(D,id));},
  npLast={},npPick=(w,k)=>{const L=LNS[w][k],q=w+k;let i=rint(L.length);if(L.length>1&&i===npLast[q])i=(i+1)%L.length;npLast[q]=i;return L[i];},npLen=(D,k)=>D.S[k].reduce((a,q)=>a+q[1],0),
  /* the icon of item g, and the same one seen double: a second one, every other cell, dx to the side */
  npIc=g=>g.k==='us'?'us_'+g.o.id:icn(g.o.id),npDb=(g,dx)=>{const id=npIc(g),K='db|'+id+'|'+dx;if(NPIM[K])return NPIM[K];const m=pxC(id);if(!m)return null;const c=document.createElement('canvas');c.width=32;c.height=24;const x=c.getContext('2d');x.imageSmoothingEnabled=false;x.drawImage(m,4+dx,0,24,24);for(let j=0;j<24;j++)for(let i=0;i<32;i++)if(i+j&1)x.clearRect(i,j,1,1);x.drawImage(m,4-dx,0,24,24);return NPIM[K]=c;};
@@ -26,11 +26,13 @@ function npOpen(){if(!RUN||G.state!=='rogue'||$('#npcP')||$('#scpP'))return;cons
  nxt=()=>{if(!Q.length){const f=nx&&nx.then;nx=null;line='';text();if(f)f();return;}line=Q.shift();lt0=now();rs=0;const q9=ph==='talk'&&H.ln&&H.ln(line,!Q.length);if(q9){nx.a=q9[0];nx.b=q9[1];}const z=/^Zzz/i.test(line)&&D.S.nod,la=/^(Haha|Huehue|Hehe)/i.test(line)&&D.S.laugh;loop(z?'nod':la?'laugh':nx.a==='talk'&&D.S.tip&&(pg++||!Q.length&&rint(2))?'tip':nx.a,!!z||!!la||!!(q9&&q9[2]));if(RMO)lt0=0;text();},
  full=()=>[...line].filter(c=>c!=='*').length,typed=()=>Math.floor((now()-lt0)/1000*(/^Zzz/i.test(line)?6:38)),
  lay=()=>{const E=$('#app'),w=E.clientWidth,h=E.clientHeight;d=window.devicePixelRatio||1;u=w>h?'s':'u';W=D.W[u];const[sw,sh]=W.screen;CW=Math.round(w*d);CH_=Math.round(h*d);n=Math.max(1,Math.floor(Math.min(CW/sw,CH_/sh)+.04));s=n/d;ox=Math.floor((CW-sw*n)/2);oy=Math.floor((CH_-sh*n)/2);wide=ox>14*n||oy>24*n;if(!wide)oy=Math.min(oy,12*n);cv.width=CW;cv.height=CH_;cv.style.width=w+'px';cv.style.height=h+'px';p.style.setProperty('--b',s+'px');const x0=wide?Math.max(0,ox-12*n):0,y0=wide?Math.max(0,oy-12*n):0,x1=wide?Math.min(CW,ox+(sw+12)*n):CW,y1=wide?Math.min(CH_,oy+(sh+12)*n):CH_;box={x0,y0,x1,y1};p.classList.toggle('up',u==='u');lf='';text();},
+ /* how far a taller screen lets him down, in cells: his box goes with him */
+ low=()=>(CH_-box.y1)/n,
  /* where he stands in the talk: his picture's top left corner, in cells of the screen */
- at=()=>u==='s'?[2,(box.y1-oy)/n-114]:[0,(box.y1-oy)/n-114],
+ at=()=>u==='s'?[2,(CH_-oy)/n-114]:[0,(CH_-oy)/n-114],/* on the screen's own bottom edge, never on the frame's: a taller screen showed a flat cut with the wall under it (the user, 1 Jan) */
  el=(c,x,y,w,h,z,t,a='')=>`<${c==='q'?'button':'div'} class="sv${c}" style="left:${ox/d+x*s}px;top:${oy/d+y*s}px;width:${w*s}px;height:${h*s}px;font-size:${z*s}px" ${a}>${t}</${c==='q'?'button':'div'}>`,
  text=()=>{if(!W||dead)return;lt=0;let h='';if(ph==='shop')h=H.html(el,u,W);
-  else if(line&&ph!=='in'&&ph!=='out'){const[px,py]=at(),B=u==='s'?[138,26]:[5,py-56],T=u==='s'?[152,37,88,31]:[14,py-46,110,38],N=u==='s'?[151,22]:[13,py-60];h+=el('n',N[0],N[1],46,10,6.2,C.n)+el('t',...T,6.7,`<p>${scpSay(line,RMO?999:typed())}</p>`);h+=typed()>=full()?el('g',B[0]+(u==='s'?95:112),B[1]+(u==='s'?35:38),8,6,6,''):'';}
+  else if(line&&ph!=='in'&&ph!=='out'){const[px,py]=at(),dy=low(),B=u==='s'?[138,26+dy]:[5,py-56],T=u==='s'?[152,37+dy,88,31]:[14,py-46,110,38],N=u==='s'?[151,22+dy]:[13,py-60];h+=el('n',N[0],N[1],46,10,6.2,C.n)+el('t',...T,6.7,`<p>${scpSay(line,RMO?999:typed())}</p>`);h+=typed()>=full()?el('g',B[0]+(u==='s'?95:112),B[1]+(u==='s'?35:38),8,6,6,''):'';}
   tx.innerHTML=h.replace(/class="sv(\w)"([^>]*?) class="([^"]*)"/g,'class="sv$1 $3"$2');for(const e of tx.querySelectorAll('.svi,.svt')){let z=parseFloat(e.style.fontSize)*(TZ>1?1.1:1);const lo=9;e.style.fontSize=z+'px';const H=e.querySelector('.svh');while(z>lo&&(e.scrollHeight>e.clientHeight+1||H&&H.scrollWidth>H.clientWidth)){z-=.5;e.style.fontSize=z+'px';}}},
  go=k=>{ph=k;line='';if(k==='shop')shT=now();text();},
  /* a word in the close-up, in the box */
@@ -43,24 +45,35 @@ function npOpen(){if(!RUN||G.state!=='rogue'||$('#npcP')||$('#scpP'))return;cons
  close=()=>{if(dead)return;dead=1;clearTimeout(bz);if(typeof tipClose==='function')tipClose();p.remove();G.npGo=RUN&&RUN.depth+'.'+RUN.jar;if(RUN&&G.state==='rogue'&&RUN.at==='hub'){rgHead();rgHub();bagSync();}else if(RUN&&G.state==='rogue'&&RUN.at==='shop'){rgHead();rgShop(1);bagSync();}},
  /* the frame he is in, by the loop's own clock */
  cur=()=>RMO?ph==='talk'?'rest':ph==='coat'?D.W.open:ph==='bye'?D.W.bye:scpAt(D.S[A.k],99,1):scpAt(D.S[A.k],tk(A.t),A.once),
- /* the picture closes in and out again, .55 s, as the Scalper's */
- zoom=(x,back)=>{const q=Math.min(1,(now()-zt)/550);if(q>=1){if(back)end();else{go('shop');if(H.shop)H.shop();}lf='';return draw();}const e=back?1-q:q,t=e*e*(3-2*e),f=1+t,[px,py]=at(),X0=ox+(px+68)*n,Y0=oy+(py+66)*n,X1=ox+(W.chin[0]-12)*n,Y1=oy+(W.chin[1]-12)*n,X=X0+(X1-X0)*t,Y=Y0+(Y1-Y0)*t;if(D.F['near_'+u]){const m=npIm(D,'near_'+u);x.drawImage(m,ox-12*n,oy-12*n,m.width*n,m.height*n);edge(x,m);}x.fillStyle=`rgba(18,12,34,${D.F['near_'+u]?t:.8+.2*t})`;x.fillRect(0,0,CW,CH_);const m=npIm(D,zf),a=Math.round(X-68*n*f),b=Math.round(Y-66*n*f),w=Math.round(136*n*f),h=Math.round(114*n*f);x.drawImage(m,a,b,w,h);if(b+h<CH_)x.drawImage(m,0,113,136,1,a,b+h,w,CH_-b-h);},
+ /* how far the close-up goes on the zoom's stage: to its frame, else past the screen's edges as far as it is drawn */
+ reach=m=>wide?[box.x0,box.y0,box.x1,box.y1]:[Math.min(0,ox-12*n),Math.min(0,oy-12*n),Math.max(CW,ox+(m.width-12)*n),Math.max(CH_,oy+(m.height-12)*n)],
+ /* the picture closes in and out again, .65 s (npZoom, scalper.js). The wall comes nearer with him, half as much, from the bottom up */
+ zoom=(x,back)=>{const q=Math.min(1,(now()-zt)/650);if(q>=1){zk={};if(back)end();else{go('shop');if(H.shop)H.shop();npIn(tx);}lf='';return draw();}const[px,py]=at(),nr=D.F['near_'+u];npZoom(x,back?1-q:q,{CW,CH:CH_,n,ox,oy,px,py,im:npIm(D,zf),fc:W.face||[68,66],cut:!!W.face,r:reach(npIm(D,'close_'+u)),ax:ox+(W.chin[0]-12)*n,ay:oy+(W.chin[1]-12)*n,wide,k:zk,mk:y=>{stg=1;shopD(y,tk(0));stg=0;},
+  bg:(t,X)=>{if(nr){const k=1+.5*t;x.setTransform(k,0,0,k,X*(1-k),CH_*(1-k));wall(x);x.setTransform(1,0,0,1,0,0);}x.fillStyle=`rgba(18,12,34,${nr?t:.8+.2*t})`;x.fillRect(0,0,CW,CH_);}});},
  /* a screen a little bigger than the drawing: its last row and columns go on to the edge */
- edge=(x,m)=>{const a=ox-12*n,b=oy-12*n,w=m.width*n,h=m.height*n,R=CW-a-w,B=CH_-b-h;if(a>0)x.drawImage(m,0,0,1,m.height,0,b,a,h);if(R>0)x.drawImage(m,m.width-1,0,1,m.height,a+w,b,R,h);if(b>0)x.drawImage(m,0,0,m.width,1,a,0,w,b);if(B>0){x.drawImage(m,0,m.height-1,m.width,1,a,b+h,w,B);if(a>0)x.drawImage(m,0,m.height-1,1,1,0,b+h,a,B);if(R>0)x.drawImage(m,m.width-1,m.height-1,1,1,a+w,b+h,R,B);}},
+ /* the close-up, on the screen or on the zoom's stage */
+ shopD=(x,T)=>{x.imageSmoothingEnabled=false;const P=(id,a,b)=>{const m=typeof id==='string'?D.F[id]?npIm(D,id):scpIm(id):id;x.drawImage(m,Math.round(ox+(a-12)*n),Math.round(oy+(b-12)*n),m.width*n,m.height*n);};x.fillStyle='#120c22';x.fillRect(0,0,CW,CH_);x.save();x.beginPath();if(stg&&!wide)x.rect(-99*n,-99*n,CW+198*n,CH_+198*n);else x.rect(box.x0,box.y0,box.x1-box.x0,box.y1-box.y0);x.clip();P('close_'+u,0,0);if(!wide)edge(x,npIm(D,'close_'+u));
+   const pt=k=>{const q=u+'_'+k;if(k&&D.F[q])P(q,...D.A[q]);};H.draw(x,P,pt,T);if(wide){x.strokeStyle='#c8860f';x.lineWidth=2*n;x.strokeRect(box.x0+n,box.y0+n,box.x1-box.x0-2*n,box.y1-box.y0-2*n);}x.restore();},
+ /* the wall behind him, and the old bill on it, which keeps its place under his words */
+ wall=x=>{bg(x,npIm(D,'near_'+u));const B=W.bill,m=B&&npIm(D,'bill');if(m)x.drawImage(m,ox+(B[0]-12)*n,oy+(B[1]-12+(u==='s'?low():0))*n,m.width*n,m.height*n);},
+ bg=(x,m)=>{const[l,t]=W.pad||[0,0];x.drawImage(m,ox-(12+l)*n,oy-(12+t)*n,m.width*n,m.height*n);edge(x,m,l,t);}, /* a street or a wall, drawn W.pad bigger than the rest */
+ edge=(x,m,l=0,t=0)=>{const a=ox-(12+l)*n,b=oy-(12+t)*n,w=m.width*n,h=m.height*n,R=CW-a-w,B=CH_-b-h;if(a>0)x.drawImage(m,0,0,1,m.height,0,b,a,h);if(R>0)x.drawImage(m,m.width-1,0,1,m.height,a+w,b,R,h);if(b>0)x.drawImage(m,0,0,m.width,1,a,0,w,b);if(B>0){x.drawImage(m,0,m.height-1,m.width,1,a,b+h,w,B);if(a>0)x.drawImage(m,0,m.height-1,1,1,0,b+h,a,B);if(R>0)x.drawImage(m,m.width-1,m.height-1,1,1,a+w,b+h,R,B);}},
  fr=()=>{if(dead||!p.isConnected)return;if(!RUN||G.state==='menu'){dead=1;p.remove();return;}if(!RMO||now()-lt>=200||H.fast&&H.fast()){lt=now();try{draw();}catch(e){console.error(e);if(typeof errLog!=='undefined')errLog.e=e;}}requestAnimationFrame(fr);};
- let ly=-1;const draw=()=>{const x=cv.getContext('2d'),T=tk(0);
+ let ly=-1,zk={},stg=0;const draw=()=>{const x=cv.getContext('2d'),T=tk(0);
   if(line&&ph!=='shop'){const q=Math.min(typed(),full());if(q!==ly){ly=q;const e=tx.querySelector('.svt p');if(e)e.innerHTML=scpSay(line,RMO?999:q);if(q>=full())text();}
    if(!rs&&q>=full()&&nx&&(!A.once||tk(A.t)>=npLen(D,A.k))){rs=1;const b=nx.b;if(A.k==='tip')loop('tipend',1,()=>loop(b));else if(A.k!==b)loop(b);}}else ly=-1;
   if(ph==='shop'&&line&&now()>=sayT){line='';text();}
   if(A&&A.once&&(RMO||tk(A.t)>=npLen(D,A.k))&&A.then){const f=A.then;A.then=null;if(RMO&&ph==='bye')setTimeout(f,1400);else f();if(dead||!A)return;}
-  if(ph==='bye'&&!line&&(RMO||tk(A.t)>=H.byeT)){line=H.bye();lt0=now();text();}
-  if(ph==='far'){x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;if(C.far(x,{D,u,n,ox,oy,W,at,CW,CH:CH_,edge},(now()-ft)/1000*12))hi();return;}
+  if(ph==='bye'&&H.bye&&!line&&(RMO||tk(A.t)>=H.byeT)){line=H.bye();lt0=now();text();}
+  if(ph==='far'){x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;if(C.far(x,{D,u,n,ox,oy,W,at,CW,CH:CH_,bg,wall,
+   /* the street gives way to him, lv sixteenths through */
+   into:lv=>{if(!zk.t)zk.t=npStage(CW,CH_,n,ox,oy,0,[0,0,CW,CH_],[0,0,0,0],y=>{wall(y);const[px,py]=at(),m=npIm(D,'rest');y.drawImage(m,ox+px*n,oy+py*n,m.width*n,m.height*n);});npShow(x,zk.t,lv);}},(now()-ft)/1000*12))hi();return;}
   const sh=ph==='shop',id=sh||ph==='in'||ph==='out'||!A?'':cur(),key=[ph,id,!!line,sh?H.key(T):'',CW,CH_].join();if(key===lf&&ph!=='in'&&ph!=='out')return;lf=key;x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;x.clearRect(0,0,CW,CH_);
-  if(ph==='in')return zoom(x,0);if(ph==='out')return zoom(x,1);const P=(id,a,b)=>{const m=typeof id==='string'?D.F[id]?npIm(D,id):scpIm(id):id;x.drawImage(m,Math.round(ox+(a-12)*n),Math.round(oy+(b-12)*n),m.width*n,m.height*n);};
-  if(sh){x.fillStyle='#120c22';x.fillRect(0,0,CW,CH_);x.save();x.beginPath();x.rect(box.x0,box.y0,box.x1-box.x0,box.y1-box.y0);x.clip();P('close_'+u,0,0);if(!wide)edge(x,npIm(D,'close_'+u));
-   const pt=k=>{const q=u+'_'+k;if(k&&D.F[q])P(q,...D.A[q]);};H.draw(x,P,pt,T);if(wide){x.strokeStyle='#c8860f';x.lineWidth=2*n;x.strokeRect(box.x0+n,box.y0+n,box.x1-box.x0-2*n,box.y1-box.y0-2*n);}x.restore();return;}
-  if(D.F['near_'+u]){P('near_'+u,0,0);edge(x,npIm(D,'near_'+u));}else{x.fillStyle='rgba(18,12,34,.8)';x.fillRect(0,0,CW,CH_);}if(!A)return;if(C.back){C.back(x,{D,n,ox,oy,CW,CH:CH_},T);lf='';}const[px,py]=at();P(id,px+12,py+12);
-  if(line){P(u==='s'?'box_side':'box_up',(u==='s'?138:5)+12,(u==='s'?26:py-56)+12);P('plate',(u==='s'?151:13)+12,(u==='s'?21:py-61)+12);}},
+  if(ph==='in')return zoom(x,0);if(ph==='out')return zoom(x,1);
+  if(sh)return shopD(x,T);
+  const P=(id,a,b)=>{const m=typeof id==='string'?D.F[id]?npIm(D,id):scpIm(id):id;x.drawImage(m,Math.round(ox+(a-12)*n),Math.round(oy+(b-12)*n),m.width*n,m.height*n);};
+  if(D.F['near_'+u])wall(x);else{x.fillStyle='rgba(18,12,34,.8)';x.fillRect(0,0,CW,CH_);}if(!A)return;if(C.back){C.back(x,{D,n,ox,oy,CW,CH:CH_},T);lf='';}const[px,py]=at();P(id,px+12,py+12);
+  if(line){const dy=low();P(u==='s'?'box_side':'box_up',(u==='s'?138:5)+12,(u==='s'?26+dy:py-56)+12);P('plate',(u==='s'?151:13)+12,(u==='s'?21+dy:py-61)+12);}},
  /* a tap in the talk: the whole line at once, then the next one */
  tap=()=>{if(ph==='far')return hi();if(ph==='bye')return close();if(line&&nx){if(typed()<full()){lt0=0;return;}return nxt();}if(ph==='coat'){if(A.k==='opencoat'&&A.then){const f=A.then;A.then=null;f();}else zin();}},
  /* what his own part gets to use */
@@ -108,25 +121,27 @@ NPW.reg={n:'Spanna',D:REGA,bub:['.aaa..aaa..a','a...a..a...a','a...a..a...a','a.
    st (step): ask, speed, hide (the charm goes under), shuf, pick, show. Places are cells of the screen, the pictures are drawn 12 further in. A cup's rim is W.rim, SWD how long a swap takes at each speed (s) */
 SWNA.id='swin';SWNA.W.open='o0';SWNA.S.wait=[...SWNA.S.idle,...SWNA.S.gag];SWNA.S.won=SWNA.S.sale;
 const SWD=[.62,.38,.24],SWL=[['c','Slow'],['j','Quick'],['a','Blur']];
-NPW.swin={n:'Dodgy',D:SWNA,bub:['aaa.a.aaa.a.a','a.a.a.a...a.a','aaa.a.a...aa.','a...a.a...a.a','a...a.aaa.a.a'],mk(E){const{V,p,text}=E,S=SWNA.S;let st=V.st===2?'show':V.st===1?'pick':'ask',on=-1,sp=-1,t0=E.now(),kp=-9e9,said='',pr=null,sc=null;
+NPW.swin={n:'Dodgy',D:SWNA,bub:['aaa.a.aaa.a.a','a.a.a.a...a.a','aaa.a.a...aa.','a...a.a...a.a','a...a.aaa.a.a'],mk(E){const{V,p,text}=E,S=SWNA.S;let st=V.st===2?'show':V.st===1?'pick':'ask',on=-1,sp=-1,t0=E.now(),kp=-9e9,said='',pr=null,sc={};
  const L=()=>RG.swCh(RUN),kids=Math.max(RUN.npc.m.swin||1,PF.d&&PF.d.stats['npm.swin']||0),s=()=>(E.now()-t0)/1000,ease=q=>q<=0?0:q>=1?1:q*q*(3-2*q),lerp=(a,b,q)=>a+(b-a)*q,
  /* the line he says at this step stays in the box until the next one */
  go=(k,w)=>{st=k;t0=E.now();said=w?npPick('swin',w)[0]:'';E.word1(said);text();},ed=()=>ED['cja'[st==='speed'?sp:V.sp]],per=()=>{const n=L().length,W=E.W();return E.U()==='s'?[W.row[0],W.row[1],Math.min(34,190/n),n]:n>8?[4,W.row[1]+6,26,5]:[W.row[0],W.row[1]+6,31,4];},
  at=i=>{const[x,y,d,k]=per();return[Math.round(x+i%k*d),y+Math.floor(i/k)*31];},
  /* where the cups are: [x, how far up, how far to the front, whose cup] for each, and the paws */
  cups=()=>{const W=E.W(),X=W.cups,C=[0,1,2].map(i=>({x:X[i],u:0,f:0,i})),R=E.U()==='s'?{l:[27,W.edge+2],r:[219,W.edge+2]}:{l:[20,W.edge+2],r:[117,W.edge+2]},P={l:R.l.slice(),r:R.r.slice()},top=c=>[c.x,W.rim-43-c.u+c.f];
-  if(st==='ask'&&E.U()==='s'){P.l=[28,14];return{C:[],P};}
+  let O={}; /* O: whose cup each paw is on while two are being swapped, so the arm goes before and behind the others with it */
+  if(st==='ask'&&E.U()==='s'){P.l=[28,14];return{C:[],P,O};}
   if(st==='hide'){const t=s(),u=Math.round(30*(t<.9?ease(t/.3):1-ease((t-1)/.25))),c=C[V.a],k=V.a===2?'r':'l',q=ease(Math.min(t/.15,(1.6-t)/.2));c.u=u;P[k]=[0,1].map(i=>lerp(R[k][i],top(c)[i],q));}
   if(st==='shuf'){const D=SWD[V.sp],G=D*.3,t=s(),n=Math.min(V.sw.length,Math.floor(t/(D+G))),o=[0,1,2];let l=0,r=2;for(let i=0;i<n;i++){const[a,b]=V.sw[i];[o[a],o[b]]=[o[b],o[a]];l=Math.max(a,b);r=Math.min(a,b);}
-   o.forEach((i,j)=>{C[i].x=X[j];C[i].j=j;});const w=V.sw[n];if(w){const q=t-n*(D+G),e=ease((q-G)/D),lo=Math.min(...w),hi=Math.max(...w),fr=w[0],A=C[o[lo]],B=C[o[hi]],bow=Math.sin(Math.PI*e);A.x=lerp(X[lo],X[hi],e);B.x=lerp(X[hi],X[lo],e);const F=fr===lo?A:B,K=F===A?B:A;F.f=Math.round(7*bow);K.f=-Math.round(6*bow);
+   o.forEach((i,j)=>{C[i].x=X[j];C[i].j=j;});const w=V.sw[n];if(w){const q=t-n*(D+G),e=ease((q-G)/D),lo=Math.min(...w),hi=Math.max(...w),fr=w[0],A=C[o[lo]],B=C[o[hi]],bow=Math.sin(Math.PI*e);A.x=lerp(X[lo],X[hi],e);B.x=lerp(X[hi],X[lo],e);const F=fr===lo?A:B,K=F===A?B:A;F.f=Math.round(7*bow);K.f=-Math.round(6*bow);if(q>=G)O={[A.i]:'l',[B.i]:'r'};
      const h=ease(q/G),pl=n?X[l]:R.l[0],pr_=n?X[r]:R.r[0],y=W.rim-43;P.l=[lerp(pl,A.x,h),n?y+A.f:lerp(R.l[1],y,h)];P.r=[lerp(pr_,B.x,h),n?y+B.f:lerp(R.r[1],y,h)];}}
   if(st==='show'){const t=s(),c=C[V.p],k=V.p===2?'r':'l',lift=(c,k,a)=>{const q=ease((t-a)/.25);c.u=Math.round(30*q);const h=ease((t-a+.2)/.2);P[k]=[0,1].map(i=>lerp(R[k][i],top(c)[i],h));};lift(c,k,.2);const z=V.win?-1:V.c;if(z>=0)lift(C[z],k==='l'?'r':'l',1);C.forEach((q,i)=>{if(i!==V.p&&i!==z&&bab(i))q.u=Math.round(17*ease((t-1.3)/.2));});}
-  return{C,P};},
+  return{C,P,O};},
  /* which cups have a baby under them: the wrong one that was picked first, one more from the second meeting on */
  bab=i=>{if(i===V.c)return 0;const O=[0,1,2].filter(j=>j!==V.c).sort((a,b)=>(b===V.p)-(a===V.p));return O.indexOf(i)<kids?1:0;},
- /* the two sleeves, cell by cell: from the side of the screen to the cuff */
- slv=P=>{const W=E.W(),w=W.screen[0]+24,h=W.edge+90;if(!sc||sc.width!==w||sc.height!==h){sc=document.createElement('canvas');sc.width=w;sc.height=h;}const x=sc.getContext('2d');x.clearRect(0,0,w,h);const dot=(a,b,r,c)=>{x.fillStyle=c;for(let j=-Math.ceil(r);j<=r;j++){const q=Math.sqrt(Math.max(0,r*r-j*j));if(q>0)x.fillRect(Math.round(a-q),Math.round(b+j),Math.round(a+q)-Math.round(a-q),1);}};
-  for(const k of['l','r']){const l=k==='l',ex=P[k][0]+12+(l?-22:22),ey=P[k][1]+15+12,sx=l?-10:w+10,sy=W.edge+30,N=Math.max(8,Math.ceil(Math.abs(ex-sx)/2)),pt=[];for(let i=0;i<=N;i++){const q=i/N;pt.push([lerp(sx,ex,q),lerp(sy,ey,q)-Math.sin(Math.PI*q)*4]);}for(const[a,b]of pt)dot(a,b,11,'#2a1422');for(const[a,b]of pt)dot(a,b,10,l?'#b4acc8':'#7a7096');for(const[a,b]of pt)dot(a,b-1.6,8.4,l?'#dcd6e6':'#b4acc8');for(const[a,b]of pt)dot(a,b-4,5,l?'#faf6fc':'#dcd6e6');}return sc;},
+ /* a sleeve, cell by cell, from the side of the screen to the cuff. It keeps above the cups (v1.302.1, the user: his arm went through one) and comes down to the paw from there */
+ slv=(P,k)=>{const W=E.W(),w=W.screen[0]+24,h=W.edge+90;if(!sc[k]||sc[k].width!==w||sc[k].height!==h){const c=sc[k]=document.createElement('canvas');c.width=w;c.height=h;}const c=sc[k],x=c.getContext('2d'),l=k==='l',d=l?-1:1,key=P[k].map(Math.round).join();if(c.key===key)return c;c.key=key;x.clearRect(0,0,w,h);const dot=(a,b,r,c)=>{x.fillStyle=c;for(let j=-Math.ceil(r);j<=r;j++){const q=Math.sqrt(Math.max(0,r*r-j*j));if(q>0)x.fillRect(Math.round(a-q),Math.round(b+j),Math.round(a+q)-Math.round(a-q),1);}};
+  const ex=P[k][0]+12+d*22,ey=P[k][1]+27,sx=l?-10:w+10,L=Math.abs(ex-sx),hi=Math.min(ey,W.rim-32),y0=Math.min(hi+3,W.edge+42),B=[[sx,y0],[ex+d*L*.5,hi-2],[ex+d*Math.min(30,L*.35),hi-3],[ex,ey]],N=Math.max(8,Math.ceil(L*.6)),pt=[];for(let i=0;i<=N;i++){const q=i/N,u=1-q,m=[u*u*u,3*u*u*q,3*u*q*q,q*q*q];pt.push([0,1].map(a=>m.reduce((t,v,j)=>t+v*B[j][a],0)));}
+  for(const[a,b]of pt)dot(a,b,11,'#2a1422');for(const[a,b]of pt)dot(a,b,10,l?'#b4acc8':'#7a7096');for(const[a,b]of pt)dot(a,b-1.6,8.4,l?'#dcd6e6':'#b4acc8');for(const[a,b]of pt)dot(a,b-4,5,l?'#faf6fc':'#dcd6e6');return c;},
  icon=(P,id,x,y)=>{const m=pxC(icn(id));if(m)P(m,Math.round(x)+12,Math.round(y)+12);else E.re();},anim=()=>st==='hide'||st==='shuf'||st==='show'&&s()<2.4||E.now()-kp<700;
  if(st==='show')t0-=9e3;
  return{coat:'ask',byeT:16,bye:()=>npPick('swin','bye')[0],hi:()=>'',shop(){if(st==='pick'){said=npPick('swin','pick')[0];}t0=E.now()-(st==='show'?9e3:0);text();},fast:anim,
@@ -140,15 +155,15 @@ NPW.swin={n:'Dodgy',D:SWNA,bub:['aaa.a.aaa.a.a','a.a.a.a...a.a','aaa.a.a...aa.',
   if(st==='pick'){W.cups.forEach((x,i)=>{h+=el('q',x-(u==='s'?24:19),W.rim-38,u==='s'?48:38,44,6,'',`data-c="${i}" aria-label="Cup ${i+1}"`);});t=ti('Which cup?')+say+`<p>Where is ${CH[V.id].n}?</p>`;}
   if(st==='show'){const q=s();if(V.win)t=q<.45?ti('Which cup?'):ti(CH[V.id].n,`<i class="yo">${ed().n}</i>`)+`<p>You found it. It is ${ed().n} now: ${ed().d}.</p>`;else t=q<.45?ti('Which cup?'):q<1.9?ti('Not that one'):ti(CH[V.n].n,rr(V.n))+`<p><i class="yo">He keeps ${CH[V.id].n}. You get this.</i><br>${fvD(V.n).replace(/<\/?u\b[^>]*>/g,'')}</p>`;if(q>=(V.win?1:1.9))h+=b(a2,'data-d="1"','Done');}
   return h+el('i',...W.box,z,t);},
- draw(x,P,pt,T){const u=E.U(),W=E.W(),q=s(),{C,P:H}=cups(),tk=said&&q<1.5;
+ draw(x,P,pt,T){const u=E.U(),W=E.W(),q=s(),{C,P:H,O}=cups(),tk=said&&q<1.5;
   if(tk&&!RMO&&st!=='shuf')pt(scpAt(S.close_talk,Math.floor(q*12)));else if(st==='shuf'||st==='show'&&!V.win&&q>.5)pt('grin');else if(st==='show'&&V.win&&q>.5)pt(q<1.4?'oh':'frown');
   if(u==='u'){if(!RMO&&T%53<2)pt('eye_blink');else if(st==='show'&&V.win&&q>.5&&q<1.6)pt('eye_wide');else if(st==='hide'||st==='shuf')pt('eye_down');}
-  P(slv(H),0,0);const bb=i=>'baby'+(!RMO&&(T+i*17)%71<3?1:0),cup=(c,y=0)=>{if(!c.u)P('shade',Math.round(c.x)-20+12,W.rim+c.f-4+12);P('cup',Math.round(c.x)-20+12,W.rim-34-c.u+c.f-y+12);};
+  const AR={l:1,r:1},arm=k=>{if(!AR[k])return;AR[k]=0;P(slv(H,k),0,0);if(k==='r')P('pawr',Math.round(H.r[0])-20+12,Math.round(H.r[1])+12);else if(u!=='s'||st!=='ask')P('pawl',Math.round(H.l[0])-28+12,Math.round(H.l[1])+12);else P('pawl',28-28+12,W.rim-56-9+14);},bb=i=>'baby'+(!RMO&&(T+i*17)%71<3?1:0),cup=(c,y=0)=>{if(!c.u)P('shade',Math.round(c.x)-20+12,W.rim+c.f-4+12);P('cup',Math.round(c.x)-20+12,W.rim-34-c.u+c.f-y+12);};
   if(st==='ask'){if(u==='s')P('stack',28-20+12,W.rim-56+14);else for(const c of C)P('cup',c.x-20+12,W.edge+27-34+12);}
-  else for(const c of C.slice().sort((a,b)=>a.f-b.f)){const up=st==='show'||st==='hide';if(up&&c.u>3){P('shade',c.x-20+12,W.rim-4+12);if(st==='hide')icon(P,V.id,c.x-12,W.rim-25);else if(c.i===V.c){if(V.win||q<1.8)icon(P,V.id,c.x-12,W.rim-25);}else if(bab(c.i))P(c.i===V.p&&q<.9?'baby2':bb(c.i),c.x-21+12,W.rim-39+12-(c.i===V.p&&!V.win&&q>=1.9?16:0));}cup(c,st==='speed'&&sp===c.i?3:0);if(st==='speed')P('sign'+c.i,c.x-14+12,W.rim-19-(sp===c.i?3:0)+12);}
+  else for(const c of C.slice().sort((a,b)=>a.f-b.f)){const up=st==='show'||st==='hide';if(up&&c.u>3){P('shade',c.x-20+12,W.rim-4+12);if(st==='hide')icon(P,V.id,c.x-12,W.rim-25);else if(c.i===V.c){if(V.win||q<1.8)icon(P,V.id,c.x-12,W.rim-25);}else if(bab(c.i))P(c.i===V.p&&q<.9?'baby2':bb(c.i),c.x-21+12,W.rim-39+12-(c.i===V.p&&!V.win&&q>=1.9?16:0));}cup(c,st==='speed'&&sp===c.i?3:0);if(O[c.i]&&Math.abs(c.f)>1)arm(O[c.i]);if(st==='speed')P('sign'+c.i,c.x-14+12,W.rim-19-(sp===c.i?3:0)+12);}
   if(st==='show'&&!V.win&&q>=1.9){const c=C[V.p];P('matc',c.x-15+12,W.rim-24+12);icon(P,V.n,c.x-12,W.rim-21);}
   if(st==='show'&&V.win&&q>.45&&!RMO){const c=C[V.p],k=Math.floor(q*12);x.save();for(const[a,b,d]of[[-19,-22,0],[17,-26,3],[-15,-4,5],[19,-8,2]])if((k+d)%8<4)P(npStar((k+d)%8<2),c.x+a-2+12,W.rim+b+12);x.restore();}
-  if(u!=='s'||st!=='ask')P('pawl',Math.round(H.l[0])-28+12,Math.round(H.l[1])+12);else P('pawl',28-28+12,W.rim-56-9+14);P('pawr',Math.round(H.r[0])-20+12,Math.round(H.r[1])+12);
+  arm('l');arm('r');
   if(st==='ask')L().forEach((c,i)=>{const[a,b]=at(i),k=i===on?2:0;P(i===on?'matc':'mat',a+12,b-k+12);icon(P,c.id,a+3,b+3-k);});
   const nk=Math.min(3,kids-2),j=(E.now()-kp)/1000;for(let i=0;i<nk;i++){const J=j<.7&&!RMO?Math.round(Math.abs(Math.sin(j*9+i))*7*(1-j/.7)):0;P(j<.9?'baby2':bb(i+4),[16,34,52][i]-21+12,W.kids[1]-39-(i&1)*3-J+12);}
   if(st==='hide'&&q>1.65)go('shuf','shuffle');else if(st==='shuf'&&q>V.sw.length*SWD[V.sp]*1.3+.25)go('pick','pick');else if(st==='show'){const m=q<.45?0:q<1?1:q<1.9?2:3;if(m!==E.m){E.m=m;text();}}},

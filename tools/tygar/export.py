@@ -65,9 +65,9 @@ if __name__=='__main__':
             else: G[n+'_'+o[0]],A[n+'_'+o[0]]=patch(B_[n],g)
             if kind=='c' and o and o[0][:4]=='rem_':     # see through where nothing changed: they lie on both close-ups
                 q=n+'_'+o[0];X_,Y_=A[q];p=G[q].copy();h,w=p.shape;p[p==B_[n][Y_:Y_+h,X_:X_+w]]=None;G[q]=p
-    G['loan']=CL.loan().g;G['iou']=CL.iou().g;G['rain']=SC.rain().g
+    G['loan']=CL.loan().g;G['iou']=CL.iou().g;G['rain']=SC.rain().g;G['bill']=SC.bill().g
     for k in range(4): a=Art(12,12);coin(a,6,6,k,4.4);G['tc%d'%k]=a.g
-    for s in 'su': W1[s]['take']=TW1[s]
+    for s in 'su': W1[s]['take']=TW1[s];W1[s]['face']=[70,76];W1[s]['pad']=SC.PAD[int(s=='u')];W1[s]['bill']=[v-1 for v in SC.BILL[int(s=='u')]]
     for k in mapspr.F: G[k]=mapspr.spr(k).g
     js=pack('TYGA',G,A,S1,'{}',W1);open(sys.argv[1],'w').write("/* tygar-art.js: Tygar, the loan shark (a tiger shark): his pictures as data, in the Scalper\'s format (scalper.js says what P, R, F, A, S and W are). Drawn in Python: tools/tygar, never edit by hand. far_, faroff_, near_ and wee are his way in, the c_ loops, take_, t_, rip, roar, sad, mad and rain the second visit. W.places = the six windows of the close-up, the loan first */\n"+js);print(len(js.encode()))
     # every frame against the canvas edge

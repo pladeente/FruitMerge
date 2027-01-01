@@ -1,4 +1,4 @@
-"""The street: the far shot under the lamp, and the wall behind him once we are close. Sideways 270x144, upright 161x306, 12 spare cells every side"""
+"""The street: the far shot under the lamp, and the wall behind him once we are close. Sideways 270x144, upright 161x306, 12 spare cells every side, and PAD more at the sides and at the top and bottom: a phone's browser or a PC shows more than the 246x120 or 137x282 it is laid out on"""
 from tygar import *
 import random,mapspr as MS
 N=['#120e24','#1a1534','#251d46','#332858','#46366a']            # the night, walls in the dark
@@ -6,6 +6,7 @@ Y=['#5a4056','#86604e','#b8894e','#e4bc62','#fff0a8']            # where the lam
 IR=['#0f1420','#1f2a3a','#34465a','#54708a']                      # iron
 FEET=([148,126],[94,234])                                          # the soles of his shoes
 LX=([128,25],[74,122])                                            # the lamp's glass, its middle
+PAD=([24,36],[42,24])                                            # goes to the game as W.s.pad, W.u.pad
 def band(a,m,c): a.g[m]=c
 def light(a,cx,top,floor,w0,w1,mp,one=0):
     """the cone of the lamp: every colour under it goes one step up by mp, a checker along its two edges"""
@@ -38,16 +39,16 @@ def bricks(a,m,x0,y0,w,h,c,c2,c3,seed=1):
         for q in range(int(x.min())-w-(x.min()%w)+o,x.max()+1,w):
             b=np.zeros_like(m);b[r:r+h-1,max(0,q):max(0,q+w-1)]=1;a.g[b&m]=c3 if R_.random()<.16 else c2
 def far(up=0,lit=1):
-    a=Art(161,306) if up else Art(270,144);w,h=a.w,a.h;fx,fy=FEET[up];lx,ly=LX[up];pv=fy-14;R_=random.Random(4)
+    l,t0=PAD[up];a=Art(161+2*l,306+2*t0) if up else Art(270+2*l,144+2*t0);w,h=a.w,a.h;fx,fy=FEET[up][0]+l,FEET[up][1]+t0;lx,ly=LX[up][0]+l,LX[up][1]+t0;pv=fy-14;R_=random.Random(4)
     a.g[:,:]=N[1];a.g[:max(0,pv-(150 if up else 92))]=N[0]
     # sky, stars, moon
-    for _ in range(46 if up else 24):
+    for _ in range(78 if up else 58):
         x,y=R_.randrange(w),R_.randrange(6,int(pv-78));a.put(N[4] if R_.random()<.7 else '#a89cc4',(x,y))
-    mx,my=(122,62) if up else (240,17);a.part(a.ell(mx,my,9.4,9.4),'#d8d0e4',[(a.ell(mx+3,my+2,9,9),'#a89cc4'),(a.ell(mx-3,my-2,2,1.6),'#a89cc4'),(a.ell(mx+2,my+3,2.4,2),'#8676b2'),(a.ell(mx-4,my+4,1.4,1.2),'#a89cc4')],ol=None)
+    mx,my=(122+l,62+t0) if up else (240+l,17+t0);a.part(a.ell(mx,my,9.4,9.4),'#d8d0e4',[(a.ell(mx+3,my+2,9,9),'#a89cc4'),(a.ell(mx-3,my-2,2,1.6),'#a89cc4'),(a.ell(mx+2,my+3,2.4,2),'#8676b2'),(a.ell(mx-4,my+4,1.4,1.2),'#a89cc4')],ol=None)
     # a terrace of shut shops
-    X=[-6,48,104,166,222,280] if not up else [-14,40,102,170];T_=[82,90,76,88,80] if not up else [84,96,80]
-    for i,(x0,x1) in enumerate(zip(X,X[1:])):
-        t=pv-T_[i];a.part([(x0,t+6,1),(x1,t+6,1),(x1,t-2,1),(x0+4,t-2,1)],N[3],[([(x0,t+3,1),(x1,t+3,1),(x1,t+7,1),(x0,t+7,1)],N[2])],ol=N[0])
+    X=[-64,-6,48,104,166,222,280,340] if not up else [-72,-14,40,102,170,232];T_=[86,82,90,76,88,80,92] if not up else [90,84,96,80,88];X=[x+l for x in X]      # the first and the last only where the screen is wider
+    for i,(x0,x1) in enumerate(zip(X,X[1:]),-1):
+        t=pv-T_[i+1];a.part([(x0,t+6,1),(x1,t+6,1),(x1,t-2,1),(x0+4,t-2,1)],N[3],[([(x0,t+3,1),(x1,t+3,1),(x1,t+7,1),(x0,t+7,1)],N[2])],ol=N[0])
         c=x0+(12 if i%2 else 34);a.part([(c,t-12,1),(c+11,t-12,1),(c+11,t-2,1),(c,t-2,1)],N[2],[([(c-1,t-13,1),(c+12,t-13,1),(c+12,t-10,1),(c-1,t-10,1)],N[3])],ol=N[0])
         for q in(2,7): a.part([(c+q,t-15,1),(c+q+2.4,t-15,1),(c+q+2.4,t-12,1),(c+q,t-12,1)],N[3],ol=N[0])
         m=a.mask([(x0+.5,t+7,1),(x1-.5,t+7,1),(x1-.5,pv,1),(x0+.5,pv,1)]);bricks(a,m,x0,t,8,4,N[1],N[2],N[3],i+3);a.line([(x0,t+6),(x0,pv)],N[0],smooth=False)
@@ -56,21 +57,21 @@ def far(up=0,lit=1):
             on=(i,k) in((1,0),(3,1)) if not up else (i,k) in((0,1),(2,0));a.part([(wx,t+14,1),(wx+13,t+14,1),(wx+13,t+30,1),(wx,t+30,1)],'#c8860f' if on else N[1],[([(wx,t+14,1),(wx+13,t+14,1),(wx+13,t+17,1),(wx,t+17,1)],'#8c4a1c' if on else N[0]),([(wx+1,t+18,1),(wx+4,t+18,1),(wx+4,t+30,1),(wx+1,t+30,1)],'#f2bd2c' if on else N[2])],ol=N[0]);a.line([(wx+6,t+14),(wx+6,t+29)],N[0],smooth=False);a.line([(wx,t+22),(wx+12,t+22)],N[0],smooth=False)
             a.part([(wx-1.6,t+31,1),(wx+14.6,t+31,1),(wx+14.6,t+33,1),(wx-1.6,t+33,1)],N[3],ol=N[0])
         # the shop: a sign board, a striped awning rolled out, a shutter
-        s=t+38;a.part([(x0+3,s,1),(x1-4,s,1),(x1-4,s+6,1),(x0+3,s+6,1)],[ '#3c1830','#1d3a48','#3a2a5c','#3c1830','#1d3a48'][i],[([(x0+3,s,1),(x1-4,s,1),(x1-4,s+1.4,1),(x0+3,s+1.4,1)],N[4])],ol=N[0])
+        s=t+38;a.part([(x0+3,s,1),(x1-4,s,1),(x1-4,s+6,1),(x0+3,s+6,1)],[ '#3c1830','#1d3a48','#3a2a5c','#3c1830','#1d3a48'][i%5],[([(x0+3,s,1),(x1-4,s,1),(x1-4,s+1.4,1),(x0+3,s+1.4,1)],N[4])],ol=N[0])
         m=a.part([(x0+6,s+8,1),(x1-7,s+8,1),(x1-7,pv,1),(x0+6,pv,1)],N[2],ol=N[0])
         for y in range(int(s+10),pv,3): a.line([(x0+6,y),(x1-7,y)],N[1],on=m,smooth=False)
         for j in range(int(W_-8)//6+1):
-            q=x0+4+j*6;a.part([(q,s+7,1),(min(q+6,x1-4),s+7,1),(min(q+6,x1-4)-.5,s+14),(min(q+3,x1-5),s+16),(q+.5,s+14)],[N[4],['#6a2440','#24565c','#7a4a30','#6a2440','#24565c'][i]][j%2],ol=None)
+            q=x0+4+j*6;a.part([(q,s+7,1),(min(q+6,x1-4),s+7,1),(min(q+6,x1-4)-.5,s+14),(min(q+3,x1-5),s+16),(q+.5,s+14)],[N[4],['#6a2440','#24565c','#7a4a30','#6a2440','#24565c'][i%5]][j%2],ol=None)
         a.line([(x0+4,s+6.5),(x1-4,s+6.5)],N[0],smooth=False)
     # crates and a bin left out for the morning
     def crate(x,y,f):
         a.part([(x,y-9,1),(x+17,y-9,1),(x+16,y,1),(x+1,y,1)],'#4a3040',[([(x,y-5,1),(x+17,y-5,1),(x+17,y-3.6,1),(x,y-3.6,1)],N[1]),([(x-1,y-10,1),(x+18,y-10,1),(x+18,y-7.6,1),(x-1,y-7.6,1)],'#6a4850')],ol=N[0])
         for i in range(4): a.part(a.ell(x+3+i*3.7,y-10.4,2.3,2.2),f[0],[(a.ell(x+2.4+i*3.7,y-11,1,1),f[1])],ol=N[0]) if f else None
         a.line([(x,y-9),(x+17,y-9)],N[0],smooth=False)
-    q=(18,pv+4) if up else (62,pv+4);crate(q[0],q[1],None);crate(q[0]+2,q[1]-10,('#8c3a14','#d8641a'));q=(134,pv+3) if up else (212,pv+3);crate(q[0],q[1],('#5a1a34','#98263a'))
+    q=(18+l,pv+4) if up else (62+l,pv+4);crate(q[0],q[1],None);crate(q[0]+2,q[1]-10,('#8c3a14','#d8641a'));q=(134+l,pv+3) if up else (212+l,pv+3);crate(q[0],q[1],('#5a1a34','#98263a'))
     # pavement, kerb, cobbles that run to us
     m=a.part([(-3,pv,1),(w+3,pv,1),(w+3,fy+5,1),(-3,fy+5,1)],N[3],[([(-3,pv,1),(w+3,pv,1),(w+3,pv+2,1),(-3,pv+2,1)],N[1])],ol=None)
-    for i in range(-3,16): a.line([(lx+(i-6)*22,pv+2),(lx+(i-6)*27,fy+5)],N[2],on=m,smooth=False)
+    for i in range(-6,20): a.line([(lx+(i-6)*22,pv+2),(lx+(i-6)*27,fy+5)],N[2],on=m,smooth=False)
     a.line([(-3,pv+8),(w+3,pv+8)],N[2],on=m,smooth=False)
     a.part([(-3,fy+5,1),(w+3,fy+5,1),(w+3,fy+9,1),(-3,fy+9,1)],N[2],[([(-3,fy+5,1),(w+3,fy+5,1),(w+3,fy+6,1),(-3,fy+6,1)],N[4])],ol=N[0])
     y=fy+10;k=0
@@ -91,16 +92,12 @@ def far(up=0,lit=1):
     return a
 def near(up=0):
     """the wall behind him when he talks: bricks, the lamp post at his back, its light from above"""
-    a=Art(161,306) if up else Art(270,144);w,h=a.w,a.h;px=22 if up else 24
+    l,t0=PAD[up];a=Art(161+2*l,306+2*t0) if up else Art(270+2*l,144+2*t0);w,h=a.w,a.h;px=(22 if up else 24)+l
     m=np.ones((h,w),bool);bricks(a,m,0,0,18,8,N[0],N[1],N[2],8)
     B1={N[0]:'#1c1430',N[1]:'#2a2046',N[2]:'#362a54'};B2={'#1c1430':'#2a1c38','#2a2046':'#40304e','#362a54':'#50405c'};B3={'#2a1c38':'#40283e','#40304e':'#5e4654','#50405c':'#74585e'}
-    ly=44 if up else -26;cx=px+4
+    ly=(44 if up else -26)+t0;cx=px+4;y0=ly if up else -4;h0=h-t0      # the cone keeps its slope above and below what is laid out
     for q,mp in enumerate((B1,B2,B3)):
-        light(a,cx,ly,h,[34,20,10][q],[150,104,66][q] if up else [190,130,80][q],mp,not up)
-    # an old bill on the wall, half torn, no words that matter
-    x,y=(112,70) if up else (208,92)
-    a.part([(x,y,1),(x+27,y+1,1),(x+26,y+22,1),(x+20,y+26,1),(x+15,y+22,1),(x+9,y+30,1),(x+1,y+31,1)],'#8c7480',[([(x+18,y,1),(x+30,y,1),(x+30,y+32,1),(x+16,y+32,1)],'#6e5a6c')],ol=N[0])
-    for i,l in enumerate((18,14,16)): a.line([(x+4,y+5+i*5),(x+4+l,y+5.6+i*5)],'#4c3a50',smooth=False)
+        w0,w1=[34,20,10][q],[150,104,66][q] if up else [190,130,80][q];k=(w1-w0)/(h0-ly);light(a,cx,y0,h,w0+k*(y0-ly),w0+k*(h-ly),mp,not up)
     # the post, big
     for x0,x1,c in((px-4,px+6,IR[1]),(px-3,px+1,IR[2]),(px-3,px-1.6,IR[3])): a.part([(x0,ly+20 if up else -3,1),(x1,ly+20 if up else -3,1),(x1,h+3,1),(x0,h+3,1)],c,ol=L if x0==px-4 else None)
     if up:
@@ -109,7 +106,14 @@ def near(up=0):
         for yy,xx in zip(*np.nonzero(z)):
             c=a.g[yy,xx]
             if c in B3.values() or c in B2.values() or c in B1.values() or c in N: a.g[yy,xx]='#8c6858' if e[yy,xx]<.5 else '#5e4654'
-    else: a.part([(px-7,30,1),(px+9,30,1),(px+9,36,1),(px-7,36,1)],IR[2],[([(px-8,29,1),(px-2,29,1),(px-2,37,1),(px-8,37,1)],IR[3]),([(px+4,29,1),(px+10,29,1),(px+10,37,1),(px+4,37,1)],IR[1])])
+    else: a.part([(px-7,t0+30,1),(px+9,t0+30,1),(px+9,t0+36,1),(px-7,t0+36,1)],IR[2],[([(px-8,t0+29,1),(px-2,t0+29,1),(px-2,t0+37,1),(px-8,t0+37,1)],IR[3]),([(px+4,t0+29,1),(px+10,t0+29,1),(px+10,t0+37,1),(px+4,t0+37,1)],IR[1])])
+    return a
+BILL=([208,92],[112,70])                                           # where it hangs: W.s.bill, W.u.bill
+def bill():
+    """an old bill on the wall, half torn, no words that matter. Its own picture: on a taller screen it goes down with his speech box"""
+    a=Art(31,35);x=y=1
+    a.part([(x,y,1),(x+27,y+1,1),(x+26,y+22,1),(x+20,y+26,1),(x+15,y+22,1),(x+9,y+30,1),(x+1,y+31,1)],'#8c7480',[([(x+18,y,1),(x+30,y,1),(x+30,y+32,1),(x+16,y+32,1)],'#6e5a6c')],ol=N[0])
+    for i,l in enumerate((18,14,16)): a.line([(x+4,y+5+i*5),(x+4+l,y+5.6+i*5)],'#4c3a50',smooth=False)
     return a
 # ---- the small one: head to foot, 68x86, his soles on row 82, the lamp post behind his shoulder at x 10
 # his head in letters: at this size every cell counts
@@ -188,7 +192,7 @@ def rain():
         for k in range(n): a.g[(y+k)%64,(x-k//3)%64]=c
     return a
 def compose(up,k='wee0',lit=1):
-    a=far(up,lit);s_=wee(*WEE[k]).g;x,y=FEET[up][0]-26,FEET[up][1]-64;m=s_!=None;a.g[y:y+68,x:x+54][m]=s_[m];return a
+    a=far(up,lit);s_=wee(*WEE[k]).g;x,y=FEET[up][0]+PAD[up][0]-26,FEET[up][1]+PAD[up][1]-64;m=s_!=None;a.g[y:y+68,x:x+54][m]=s_[m];return a
 if __name__=='__main__':
     import sys
     if len(sys.argv)>1:

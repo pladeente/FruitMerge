@@ -160,8 +160,6 @@ paid:[
 nothing:[
 ["Suit yourself. I'm always under a lamp somewhere."],
 ["No debts? What a sad way to live."]],
-bye:[
-["Mind how you go. No, really. Mind it."]],
 owe:[
 ["You and me have business, lad. *Next boss.*"],
 ["Tick tock, lad. The number only goes one way."]],
@@ -181,6 +179,4 @@ sold:[
 ["You got rid of it? Then you pay for *that* as well."]],
 end:[
 ["Now we're square. You don't look happy about it."],
-["Same time next time, lad?"]],
-bye:[
-["Pay your debts, lad."]]}};
+["Same time next time, lad?"]]}};
