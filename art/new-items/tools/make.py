@@ -14,7 +14,7 @@ for (id,pt),v in b.P.items():
         if f.size!=(w,h):bad.append((id,pt,n,'size'))
         S.paste(f,(n*w,0));px=f.load();A={px[x,y][3] for x in range(w) for y in range(h)}
         if A-{0,255}:bad.append((id,pt,n,'half see-through'))
-        open_=pt in sc.OPEN
+        open_=pt in sc.OPEN or (id,pt) in sc.OPEN
         for x in range(w):
             for y in range(h):
                 if px[x,y][3]:

@@ -1,0 +1,14 @@
+# New items, batch 3 (2 Jan 2027): art only, waiting on the user's yes
+
+One pixel is one cell. `scenes.json` has the size, the number of frames and the anchor (`foot`) of every strip. Made by `../tools/make.py 3`.
+
+- **Flippers (`flip`)**: `left` and `right` (8: down, three in between, up, held, back, a dip below rest, then frame 1 again), 46 long, 9 thick at the pivot. The anchor is the floor under the post: put it about 9 cells from the wall, the tips then leave a gap of about 34. `leftout` and `rightout` (6, up through the floor), play them backwards to go in, the last frame is frame 1 of the flick. They are cut off at the floor line on purpose. `bar` (58 wide) with six sockets 9 apart, the first 22 left of its middle: place `lampon`, `lampoff` or `lampout` (3, then `lampoff`) 5 cells above the bar's anchor. In the gif the bar hangs at the top of the jar, because the gap between the flippers is too narrow for it.
+- **Pinball Machine (`pinm`)**: `rest` (4, the bulbs run, 4 a second), `act` (14, the drums stop one after another, the cherry winks), 44 by 34. The drums hold a cherry, a lemon and a lime, no numbers. `bump40`, `bump46`, `bump52`, `bump60` (4), anchor the fruit's middle: the ring lies outside the fruit, 5 cells wide at its widest.
+- **Ping Pong (`ping`)**: `left` and `right` (4, a shine slides over the rubber, 3 a second), `leftact` and `rightact` (8, each swings towards the middle), 16 by 24. `net` (1), 24 by 9. `ball` (4, with its star), anchor the middle; its first frame is the plain ball.
+- **Plank (`plank`)**: while it is swiped use `left`, `mid` (16 long, repeats) and `right`, anchors on the plank's middle line, 2 cells in from the end. `stage` (6, 80 long, 1 a step) and `break` (8), anchor the middle of the straight plank. For another length than 80, start and break with the nearest: the nails are 35 cells from the middle. The fruit's weight sits on `stage` at a depth of 0, 2, 4, 6, 8 and 11 cells in the middle.
+- **Boomerang (`boomer`)**: `spin` (8, one full turn, 19 at its widest), anchor the middle. `trail` (3: three dashes, two, one), anchor its front end, drawn for a flight to the upper right: flip or turn it. `catch` (4).
+- **Joystick (`joyst`)**: `rest` (4), `lean` (5: straight, left, far left, right, far right), `press` (2: left button, right button), `act` (8), 20 by 22, rays up to 28.
+
+Looked at: every strip at three to six times its size, on cream, and the flippers, the table, the bats, the plank and the stick again on dark; icons at 240, 72, 48, 24 and 15 pixels beside their halves and look-alikes; every third to seventh frame of the gifs, as stills. By script: sizes, palette, no half see-through cells, closed lines, nothing on the picture's edge, foot row, each `act` ends on `rest`. Not looked at: the running game, or a phone.
+
+Weakest: the Flippers' and the Pinball Machine's icons at 15 pixels.

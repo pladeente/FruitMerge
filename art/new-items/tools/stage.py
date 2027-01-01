@@ -27,6 +27,7 @@ class Pic:
         if rot:f=f.rotate(rot,0)
         x,y=round(cx-w/2),round(cy-w/2)
         if clipy is not None:f=f.crop((0,0,w,max(1,min(w,clipy-y))))
+        if y+f.size[1]<=0 or x+w<=0 or x>=s.im.size[0]:return s
         if y<0:f=f.crop((0,-y,w,f.size[1]));y=0
         if x<0:f=f.crop((-x,0,f.size[0],f.size[1]));x=0
         s.im.alpha_composite(f,(x,y));return s
