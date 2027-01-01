@@ -18,6 +18,7 @@ class Pic:
     def __init__(s,w,h,bg=CREAM):s.im=Image.new('RGBA',(w,h),bg)
     def part(s,id,pt,n,x,y,crop=None,col=None):
         v=s.P[id,pt];f=v['f'][n%len(v['f'])];x-=v['foot'][0];y-=v['foot'][1]
+        if x+f.size[0]<=0 or y+f.size[1]<=0:return s
         if col:f=tint(f,col)
         s.im.alpha_composite(f,(x,y)) if x>=0 and y>=0 else s.im.alpha_composite(f.crop((max(0,-x),max(0,-y),f.size[0],f.size[1])),(max(0,x),max(0,y)))
         return s
