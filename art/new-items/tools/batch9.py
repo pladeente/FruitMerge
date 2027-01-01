@@ -89,14 +89,41 @@ for h in range(1,5):
     a=HT[h];m=(a-8)/2
     add('raise','down%d'%h,[jump(h),jump(h,shake=-1),jump(h,((-21.5,a),(18,a+6))),jump(h,((-20,m-2),(19,m+5))),jump(0,((-20,-9.4),(20,-7.6)),mat=2),jump(0,((-20.6,-12),(20,-15))),jump(0,((-21.5,-13),(20.5,-13))),jump(0)])
 # ---------------------------------------------------------------- 9.3 night shift
+ZS=None;_K=dict(ell=ell,pipe=pipe,poly=poly,turned=turned,rect=rect)
+def zx(x):return x if not ZS else ZS[0]+(x-ZS[0])*ZS[2]
+def zy(y):return y if not ZS else ZS[1]+(y-ZS[1])*ZS[2]
+def zr(r):return r if not ZS else r*ZS[2]
+def ell(G,cx,cy,rx,ry,f):_K['ell'](G,zx(cx),zy(cy),zr(rx),zr(ry),f)
+def pipe(G,P,R,f=None,hi=.5):_K['pipe'](G,[(zx(x),zy(y),max(.9,zr(r)) if ZS else r) for x,y,r in P],R,f,hi)
+def poly(G,P,f):_K['poly'](G,[(zx(x),zy(y)) for x,y in P],f)
+def rect(G,x,y,w,h,f):_K['rect'](G,x if not ZS else round(zx(x)),y if not ZS else round(zy(y)),w,h,f)
+def turned(G,cx,cy,a,box,f):_K['turned'](G,zx(cx),zy(cy),a,box,(lambda u,v:f(u/ZS[2],v/ZS[2])) if ZS else f)
+SM=.86   # the ringtail is this much smaller than the brushtail
+zi=lambda x:x if not ZS else ZS[0]+(x-ZS[0])/ZS[2]   # a place given in cells of the picture
+zj=lambda y:y if not ZS else ZS[1]+(y-ZS[1])/ZS[2]
+def small(k,x,y):
+    global ZS
+    ZS=(x,y,SM) if k=='r' else None
 CRE=['#d9b98a','#f0d9b0','#fff2d8','#ffffff'];PK=['#c0506a','#ff8fa3','#ffc4cd']
 KIND=dict(r=dict(f=['#4a2c14','#6b431c','#9a6a3a','#c48a52','#e0ac74'],in_=PK[1]),b=dict(f=['#3a3650','#5f5a72','#8f8a9f','#b9b5c6','#dcd9e6'],in_='#ff8a1f'))
+CURL=['..wwwww..','.wwwwwwc.','www...wwc','ww.....wc','ww.ww..wc','ww.w..wwc','ww.wwwwc.','ww..wwc..']
+def rtail(G,P_,mx=1,my=1,wt=.72):
+    """the ringtail's tail: a brown stem through P_, then the curl, drawn by hand so that it keeps its shape in every frame. mx -1: it curls to the left, my -1: it hangs"""
+    F=KIND['r']['f'];ex,ey=round(zx(P_[-1][0])),round(zy(P_[-1][1]));Q=P_[:-1]+[(zi(ex),zj(ey),P_[-1][2])]
+    def f(t,l,d,i,j,c):
+        if t>wt:return CRE[3] if l>-.25 else CRE[1]
+        return F[3] if l>.38 else F[2] if l>-.35 else F[1]
+    def g():
+        pipe(G,Q,F,f)
+        for b,R in enumerate(CURL):
+            for a,c in enumerate(R):
+                if c!='.':
+                    x=ex-1+a if mx>0 else ex-a;y=ey-8+b if my>0 else ey+7-b
+                    G.put(x,y,CRE[3] if (c=='w' if mx*my>0 or my<0 else a>0) else CRE[1])
+    part(G,g)
 def ptail(G,k,P_):
     F=KIND[k]['f']
     def f(t,l,d,i,j,c):
-        if k=='r':
-            if t>.56 and int((t-.56)*9)%2==0:return CRE[3] if l>-.2 else CRE[1]
-            return F[3] if l>.38 else F[2] if l>-.35 else F[1]
         R=[F[1],F[2],F[3]] if t<.3 else ['#1f1b30','#2f2a44','#4a4560'];return R[2] if l>.4 else R[1] if l>-.35 else R[0]
     part(G,lambda:pipe(G,P_,F,f))
 def phead(G,k,x,y,look=0,shut=0,wide=0):
@@ -111,7 +138,8 @@ def phead(G,k,x,y,look=0,shut=0,wide=0):
     l=look
     part(G,lambda:ell(G,x+l*1.2,y+2.1,3.4,2.4,lambda i,j,u,v,w:CRE[3] if u+v<.5 else CRE[1]),ol=None)
     X=math.floor(x+.5)
-    for q in(-5,2):
+    y=zy(y)
+    for q in((-5,2) if k=='b' else(-4,1)):
         e=X+q+l
         if shut:G.px(['k.k','.k.'],e,round(y)-1,dict(k=OUT))
         else:G.px(['wkk','kkk','kkk'] if not wide else ['wyk','kky','kkk'],e,round(y)-2,dict(k='#1a1026',w='#ffffff',y=B[3]))
@@ -119,14 +147,14 @@ def phead(G,k,x,y,look=0,shut=0,wide=0):
 def psit(G,k,x,y,look=0,shut=0,br=0,tw=0,wide=0):
     """sitting up, looking at you: two hands held at its chest, two hind feet on the branch. y the branch's top"""
     F=KIND[k]['f'];o=-1 if k=='r' else 1;h=-br
-    if k=='r':ptail(G,k,[(x+o*3,y-2.4,1.7),(x+o*7,y-2.6,1.8),(x+o*9.4,y-6,1.7),(x+o*9+tw,y-10.4,1.7),(x+o*6.4+tw,y-13,1.5)])
+    if k=='r':rtail(G,[(x-3,y-2.4,1.9),(x-8,y-2.2,1.9),(x-13.4,y-3.6,1.7),(x-15.4+tw,y-7.4,1.3)])
     else:ptail(G,k,[(x+o*3,y-2.8,2),(x+o*7,y-3,2.6),(x+o*9.4,y-7,2.8),(x+o*9.6+tw,y-11,2.7),(x+o*9+tw*1.5,y-14,1.9)])
     part(G,lambda:ell(G,x,y-5.4,5.2,5.6,lambda i,j,u,v,w:F[3] if u+v<-.5 else F[2] if u+v<.6 else F[1]))
     part(G,lambda:ell(G,x,y-4.6,2.9,4.4,lambda i,j,u,v,w:CRE[2] if u+v<.5 else CRE[1]),ol=None)
-    for s in(-1,1):part(G,lambda:rect(G,round(x+s*3.4)-2+(s<0)*0,y-2,3,2,lambda i,j,w,hh:PK[2] if i+j==0 else PK[1] if j==0 else PK[0]))
+    for s in(-1,1):part(G,lambda:rect(G,(round(x+s*3.4)-2) if k=='b' else zi(x+(1 if s>0 else -4)),(y-2) if k=='b' else zj(y-2),3,2,lambda i,j,w,hh:PK[2] if i+j==0 else PK[1] if j==0 else PK[0]))
     for s in(-1,1):
         part(G,lambda:pipe(G,[(x+s*4.4,y-8.4+h,1.4),(x+s*4.8,y-5.4+h*.5,1.4)],[F[1],F[2],F[3]],None))
-        part(G,lambda:[G.put(math.floor(x+.5)+(3 if s>0 else -5)+q,round(y-4.6+h*.5),PK[1]) for q in(0,1)])
+        part(G,lambda:[G.put(math.floor(x+.5)+((3 if s>0 else -5) if k=='b' else (2 if s>0 else -4))+q,round(zy(y-4.6+h*.5)),PK[1]) for q in(0,1)])
     phead(G,k,x,y-13+h,look,shut,wide)
 def pside(G,k,s,x,y,mode,q=0):
     """from the side, facing s. mode crouch: low, ready. leap: stretched out in the air. Two hands, two hind feet, the far ones darker"""
@@ -135,18 +163,18 @@ def pside(G,k,s,x,y,mode,q=0):
     X=lambda v:x+s*v
     def lg(P_,ft,R,pk,air=0):
         part(G,lambda:pipe(G,[(X(a),y+b,r) for a,b,r in P_],R,None));a,b=ft
-        part(G,lambda:[G.put(X(a+m)-.5,y+b-.5-(air*m*.6),pk) for m in(0,1,2)])
+        part(G,lambda:[G.put(zx(X(a))+s*m-.5,zy(y+b)-.5-(air*m*.6),pk) for m in(0,1,2)])
     def hd(P_,h,R,pk):
         part(G,lambda:pipe(G,[(X(a),y+b,r) for a,b,r in P_],R,None));part(G,lambda:ell(G,X(h[0]),y+h[1],1.3,1.2,pk))
     if mode=='crouch':
-        T_=[(-4,-4,1.8),(-7,-5,1.9),(-9,-9,1.9),(-8.4,-13.4,1.8),(-5.6,-14.6,1.5)] if k=='r' else [(-4,-4,2.1),(-7,-6,2.5),(-8.4,-11,2.7),(-7.6,-15.6,1.9)]
-        ptail(G,k,[(X(a),y+b,r) for a,b,r in T_])
+        T_=[(-4,-4,1.9),(-8,-4.2,1.8),(-10.8,-6,1.6),(-11.4,-8.4,1.3)] if k=='r' else [(-4,-4,2.1),(-7,-6,2.5),(-8.4,-11,2.7),(-7.6,-15.6,1.9)]
+        (rtail(G,[(X(a),y+b,r) for a,b,r in T_],s) if k=='r' else ptail(G,k,[(X(a),y+b,r) for a,b,r in T_]))
         hd([(4,-5,1.4),(6,-2.4,1.2)],(6.8,-1.4),f,PK[0])
         part(G,lambda:turned(G,X(-.6),y-5.6,s*rad(-8),(-9,-6,9,6),lambda u,v:None if (u/7.4)**2+(v/4.6)**2>1 else CRE[2] if v>2.9 else F[3] if v<-1.4 else F[2] if v<1.6 else F[1]))
         lg([(-3.4,-4,2.8),(-3.6,-1.8,1.4)],(-4,-1),n,PK[1]);hd([(2.6,-5,1.5),(3.8,-2.2,1.2)],(4.4,-1.4),n,PK[1]);hx_,hy,a=7.4,-9.6,-4
     else:
-        T_=[(-7,-3,1.8),(-11,-2.4,2),(-15,-3.4,1.9),(-18,-6,1.8),(-18,-9,1.5)] if k=='r' else [(-7,-3,2.1),(-11,-2.6,2.7),(-16,-3.4,2.8),(-20,-5,2)]
-        ptail(G,k,[(X(a),y+b,r) for a,b,r in T_])
+        T_=[(-7,-3,1.9),(-13,-2,1.8),(-17.6,-3.4,1.6),(-18.6,-6,1.3)] if k=='r' else [(-7,-3,2.1),(-11,-2.6,2.7),(-16,-3.4,2.8),(-20,-5,2)]
+        (rtail(G,[(X(a),y+b,r) for a,b,r in T_],s) if k=='r' else ptail(G,k,[(X(a),y+b,r) for a,b,r in T_]))
         hd([(5,-6,1.4),(9,-8,1.2)],(11,-8.6),f,PK[0]);lg([(-5,-4,2.2),(-9,-1,1.2)],(-11,0),f,PK[0],1)
         part(G,lambda:turned(G,x,y-5.4,s*rad(-14),(-10,-6,10,6),lambda u,v:None if (u/8.6)**2+(v/3.9)**2>1 else CRE[2] if v>2.3 else F[3] if v<-1.2 else F[2] if v<1.3 else F[1]))
         lg([(-5,-3.4,2.6),(-8.4,.4,1.4)],(-10.4,1.4),n,PK[1],1);hd([(4,-5,1.5),(8,-4.6,1.3)],(10,-4.8),n,PK[1]);hx_,hy,a=9.6,-10.6,10
@@ -164,7 +192,7 @@ def pshead(G,k,s,x,y,a=0,shut=0):
         if v>1.6 or u>3 and v>.4:return CRE[2] if v<2.8 else CRE[1]
         return F[4] if v<-2.6 and u<0 else F[3] if v<-.4 else F[2] if u>-3 else F[1]
     part(G,lambda:turned(G,x,y,-s*rad(a),(-6,-6,7,6),f))
-    ex,ey=Q(1.6,-.6);ex=math.floor(ex);ey=math.floor(ey)
+    ex,ey=Q(1.6,-.6);ex=math.floor(zx(ex));ey=math.floor(zy(ey))
     if shut:[G.put(ex+q,ey,OUT) for q in(-1,0,1)]
     else:[G.put(ex+p,ey+q,'#1a1026') for p in(-1,0,1) for q in(-1,0,1)];G.put(ex-1,ey-1,'#ffffff')
 def lant(G,sw=0,fl=0,ph=0):
@@ -187,24 +215,30 @@ def branch(G):
     for s in(-1,1):part(G,lambda:G.px(['.gg.','gggd','.gd.'] if s<0 else ['.gg.','gggd','.gd.'],s*23-2,-6 if s>0 else -5,dict(g=GR[3],d=GR[1])))
 def night(r=(0,0,0,0,0),b=(0,0,0,0,0),sw=0,fl=0,ph=0,act=None):
     """r and b: look, shut, br, tw, wide of the ringtail (left) and the brushtail (right), None: it is out"""
-    G=Grid(112,42);branch(G);lant(G,sw,fl,ph)
+    G=Grid(124,42);branch(G);lant(G,sw,fl,ph)
     for k,v,x in(('r',r,-13),('b',b,13)):
         if v is None:continue
-        if isinstance(v,tuple) and isinstance(v[0],str):pside(G,k,-1 if k=='r' else 1,x+(-1 if k=='r' else 1)*v[1],-5+v[2],v[0])
+        o=-1 if k=='r' else 1;small(k,x+(o*v[1] if isinstance(v[0],str) else 0),-5+(v[2] if isinstance(v[0],str) else 0))
+        if isinstance(v,tuple) and isinstance(v[0],str):pside(G,k,(-1 if k=='r' else 1)*(-1 if len(v)>3 else 1),x+(-1 if k=='r' else 1)*v[1],-5+v[2],v[0])
         else:psit(G,k,x,-5,*v)
+        small('b',0,0)
     return G
 add('nshift','rest',[night(sw=-1),night(b=(0,1,0,0,0)),night(r=(1,0,1,0,0),b=(-1,0,1,0,0),sw=1),night(r=(-1,0,0,1,0),b=(1,0,0,1,0)),night(r=(0,1,0,0,0),sw=-1),night()],True,None,4)
 add('nshift','act',[night(),night((1,0,0,0,0),(-1,0,0,0,0),0,.4),night((1,0,1,0,1),(-1,0,1,0,1),0,1,1),night((1,0,1,0,1),(-1,0,1,0,1),0,1.7,2),night((1,0,0,0,1),(-1,0,0,0,1),1,1.2,3),night(('crouch',0,0),('crouch',0,0),0,.6),night(('crouch',2,1),('crouch',2,1),-1,.3),night(('leap',12,-6),('leap',12,-6)),night(('leap',22,-3),('leap',22,-3),1),night(None,None,-1),night(None,None,1),night(None,None)])
+IN=lambda m,a,b:(m,a,b,1)
+add('nshift','home',[night(IN('leap',24,-2),IN('leap',24,-2)),night(IN('leap',12,-6),IN('leap',12,-6),1),night(IN('crouch',6,1),IN('crouch',6,1),-1),night(IN('crouch',5,0),IN('crouch',5,0),1),night((0,0,-1,0,0),(0,0,-1,0,0)),night()])
 add('nshift','empty',[night(None,None),night(None,None,1),night(None,None),night(None,None,-1)],True,None,4)
 def pwalk(k,s,n,hh=-26,free=0):
     """upright on its hind legs, both hands over its head for the fruit, which the game draws behind it. free: no fruit, its arms swing"""
     F=KIND[k]['f'];G=Grid(56,42,28,41);b=[0,-1,-.4,0,-1,-.4][n];N=[F[1],F[2],F[3]];D=[F[0],F[1],F[2]]
     A=[(6,-1.4,0),(3,-1,0),(-1.6,-1,0),(-5.4,-2.4,1),(-4,-4.6,1),(2,-4,0)];near,far=A[n],A[(n+3)%6];tw=[0,1,1.6,1,0,-.6][n]
-    T_=[(-4,-7,1.8),(-9,-5.6,2),(-14,-7,2),(-17,-11,1.9),(-15.4,-15,1.8),(-12.4,-15.6,1.5)] if k=='r' else [(-4,-7,2.2),(-9,-5.6,2.9),(-14,-6.4,3.1),(-18,-9.4,2.9),(-20,-13,1.9)]
-    ptail(G,k,[(s*a,c+b+(tw*.5 if q%2 else -tw*.4)*(q>0),r) for q,(a,c,r) in enumerate(T_)])
+    T_=[(-4,-7,1.9),(-9,-5.2,1.9),(-14,-6,1.7),(-16,-9.4,1.3)] if k=='r' else [(-4,-7,2.2),(-9,-5.6,2.9),(-14,-6.4,3.1),(-18,-9.4,2.9),(-20,-13,1.9)]
+    small(k,0,0)
+    if k=='r':rtail(G,[(s*a,c+b+tw*.4*(q>1),r) for q,(a,c,r) in enumerate(T_)],s)
+    else:ptail(G,k,[(s*a,c+b+(tw*.5 if q%2 else -tw*.4)*(q>0),r) for q,(a,c,r) in enumerate(T_)])
     def lg(h,ft,R,pk):
         x,y,u=ft;part(G,lambda:pipe(G,[(s*h[0],h[1],2.6),(s*((h[0]+x)/2+1.2),(h[1]+y)/2,1.9),(s*x,y-1.2,1.2)],R,None))
-        part(G,lambda:[G.put(s*(x+p)-.5,y+q-.5,pk) for p,q in([(0,0),(1,0),(2,0)] if not u else [(0,0),(0,1),(-1,0)])])
+        part(G,lambda:[G.put(zx(s*x)+s*p-.5,min(-1,zy(y)+q-.5),pk) for p,q in([(0,0),(1,0),(2,0)] if not u else [(0,0),(0,1),(-1,0)])])
     sw=[5,3,-1,-4,-2,2][n]
     def am(x0,y0,h,R,pk):
         if free:
@@ -213,9 +247,29 @@ def pwalk(k,s,n,hh=-26,free=0):
         part(G,lambda:pipe(G,[(s*x0,y0,1.6),(s*(h-.4),(y0+hh)/2,1.4),(s*h,hh+1.6,1.1)],R,None));part(G,lambda:ell(G,s*h,hh+.5,1.5,1.3,pk))
     lg((.2,-8+b),far,D,PK[0]);am(4,-14+b,9.4,D,PK[0])
     part(G,lambda:turned(G,s*.8,-11.6+b,s*rad(-64),(-10,-7,10,7),lambda u,v:None if (u/7)**2+(v/5)**2>1 else CRE[2] if v>2.4 else F[3] if v<-1.6 else F[2] if v<1 else F[1]))
-    lg((-1.4,-8+b),near,N,PK[1]);pshead(G,k,s,s*5,-19+b,6);am(1.4,-14+b,-3.6,N,PK[1]);return G
+    lg((-1.4,-8+b),near,N,PK[1]);pshead(G,k,s,s*5,-19+b,6);am(1.4,-14+b,-3.6,N,PK[1]);small('b',0,0);return G
+def pclimb(k,s,n):
+    """straight up the glass like the glider, belly to it (s=1: the glass is on its right). Hands and feet take turns"""
+    F=KIND[k]['f'];g=9;gx=s*g;G=Grid(44,74,22+4*-s,48);N=[F[1],F[2],F[3]];D=[F[0],F[1],F[2]];small(k,gx,0)
+    d=[(0,11),(3,8),(8,3),(11,0),(8,3),(3,8)][n];nh,fh=-12.6-d[0],-12.6-d[1];nf,ff=4-d[1]*.5,4-d[0]*.5;w=[0,.6,1,0,-.6,-1][n]
+    if k=='r':rtail(G,[(s*.6,3,1.9),(s*(-.2+w*.3),8,1.8),(s*(-1.2+w*.8),12.6,1.6),(s*(-1.6+w*1.2),15.4,1.3)],-s,-1)
+    else:ptail(G,k,[(s*.6,3,2.1),(s*(-.8+w*.3),8,2.8),(s*(-1.4+w*.8),14,3),(s*(-2.6+w*1.4),20,2.2)])
+    def am(P_,h,R,pk):part(G,lambda:pipe(G,[(s*x,y,r) for x,y,r in P_],R,None));part(G,lambda:ell(G,s*h[0],h[1],1.5,1.3,pk))
+    def lg(P_,y,R,pk):part(G,lambda:pipe(G,[(s*a,b,r) for a,b,r in P_],R,None));part(G,lambda:[G.put(s*(g-.4)-.5,zy(y)-q,pk) for q in(0,1,2)])
+    am([(3,-11.6,1.4),(7,min(-12.4,(fh-11)/2+1),1.3),(g-1.2,fh+1.4,1.2)],(g-.6,fh),D,PK[0])
+    lg([(2.4,0,2.4),(6,(ff+1)/2+1.4,1.7),(g-1,ff,1.1)],ff,D,PK[0])
+    part(G,lambda:turned(G,s*1,-5.6,s*rad(-86),(-12,-7,12,7),lambda u,v:None if (u/9.4)**2+(v/4.9)**2>1 else CRE[2] if v>2.6 else F[3] if v<-1.6 else F[2] if v<1.2 else F[1]))
+    lg([(1,.4,2.9),(5,(nf+1)/2+1.6,1.9),(g-1,nf,1.2)],nf,N,PK[1])
+    pshead(G,k,s,0,-18,76)
+    am([(2,-11,1.6),(6.6,min(-11.6,(nh-10)/2+1),1.4),(g-1.2,nh+1.4,1.3)],(g-.4,nh),N,PK[1]);small('b',0,0);return G
+def ppeek(k):
+    """its head and both hands come up over the rim"""
+    G=Grid(34,30);small(k,0,0);phead(G,k,0,-5.4);small('b',0,0)
+    for x in((-8,6) if k=='b' else(-7,5)):part(G,lambda:G.px(['pq','Pp'],x,-2,dict(p=PK[1],q=PK[2],P=PK[0])))
+    return G
 for s,nm in((-1,'L'),(1,'R')):
-    for k,id_ in(('r','ring'),('b','brush')):add('nshift',id_+nm,[pwalk(k,s,n) for n in range(6)],True,[28,41]);add('nshift',id_+'free'+nm,[pwalk(k,s,n,free=1) for n in range(6)],True,[28,41])
+    for k,id_ in(('r','ring'),('b','brush')):add('nshift',id_+nm,[pwalk(k,s,n) for n in range(6)],True,[28,41]);add('nshift',id_+'free'+nm,[pwalk(k,s,n,free=1) for n in range(6)],True,[28,41]);add('nshift',id_+'climb'+nm,[pclimb(k,s,n) for n in range(6)],True,[22+4*-s+s*9,47])
+for k,id_ in(('r','ring'),('b','brush')):add('nshift',id_+'peek',[ppeek(k)])
 # ---------------------------------------------------------------- 9.4 extra time
 SHL=['#c7b08b','#ecd0a6','#fff2d8','#ffffff'];EG=['#a8683c','#d98f5c','#f6c79b','#ffe4c8'];CX,CY=0,-15
 LP=[(round(CX+7.7*math.sin(rad(36*n+18))-1),round(CY-7.7*math.cos(rad(36*n+18))-1)) for n in range(10)]

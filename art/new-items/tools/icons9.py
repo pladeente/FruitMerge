@@ -25,15 +25,20 @@ def raise_(G):
     part(G,lambda:G.px(['...g....','.Ggg.gg.','GGgggggg','.G.gg.g.'],8,1,dict(G=GR[3],g=GR[2])))
 @icon
 def nshift(G):
-    """a brass lantern, a ringed possum tail curled round its foot"""
-    part(G,lambda:[G.put(x,y,B[2]) for x,y in((8,3),(8,2),(9,1),(10,1),(11,1),(12,1),(13,2),(13,3))])
-    part(G,lambda:poly(G,[(7.4,4),(14.6,4),(18,8),(4,8)],lambda i,j,u,v:B[3] if u<.45 else B[2] if u<.8 else B[1]))
-    part(G,lambda:rect(G,6,8,10,9,lambda i,j,w,h:'#ffffff' if (i-4.5)**2+(j-4)**2*.6<4 else '#fff3a0' if (i-4.5)**2+(j-4)**2*.6<14 else '#ffd43b'))
-    part(G,lambda:rect(G,4,17,14,5,lambda i,j,w,h:B[3] if j==0 and i<9 else B[2] if i<10 else B[1]))
+    """a brass lantern, a ringtail's tail round its foot: brown, then white to its curled tip"""
+    part(G,lambda:[G.put(x,y,B[2]) for x,y in((6,3),(6,2),(7,1),(8,1),(9,1),(10,1),(11,2),(11,3))])
+    part(G,lambda:poly(G,[(5.4,4),(12.6,4),(16,8),(2,8)],lambda i,j,u,v:B[3] if u<.45 else B[2] if u<.8 else B[1]))
+    part(G,lambda:rect(G,4,8,10,9,lambda i,j,w,h:'#ffffff' if (i-4.5)**2+(j-4)**2*.6<4 else '#fff3a0' if (i-4.5)**2+(j-4)**2*.6<14 else '#ffd43b'))
+    part(G,lambda:rect(G,2,17,14,5,lambda i,j,w,h:B[3] if j==0 and i<9 else B[2] if i<10 else B[1]))
     def f(t,l,d,i,j,c):
-        if t>.16 and int((t-.16)*11)%2==0 or t>.95:return CRM[3] if l>-.3 else CRM[1]
+        if t>.6:return CRM[3] if l>-.35 else CRM[1]
         return W_[3] if l>.4 else W_[2] if l>-.4 else W_[1]
-    part(G,lambda:pipe(G,[(1.9,17.6,1.4),(3.4,20.4,1.7),(9,21.2,1.8),(15,21.2,1.8),(19.8,19.6,2),(21.2,15,1.8),(20.8,10.4,1.8),(19.6,8,1.5)],W_,f))
+    def g():
+        pipe(G,[(1.9,18.4,1.4),(4,20.8,1.8),(10,21,2),(15.6,21,2),(20,19.6,1.9),(22,16,1.2)],W_,f)
+        for b,R in enumerate(['..wwww..','.wwwwww.','ww...www','ww.w..ww','ww.ww.ww','cwwww.ww','.cww..ww','......ww']):
+            for a,c in enumerate(R):
+                if c!='.':G.put(15+a,9+b,CRM[3] if c=='w' else CRM[1])
+    part(G,g)
 @icon
 def extra(G):
     """a stopwatch in an egg cup, half an eggshell for its cap"""

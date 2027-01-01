@@ -5,7 +5,7 @@ P=b.P;Pic.P=P;pi=math.pi
 ITEMS=dict(muscle='Muscle Memory',raise_='',nshift='Night Shift',extra='Extra Time',cabinet='Cabinet of Curiosities',campfire='Campfire Stories')
 ITEMS={('raise' if k=='raise_' else k):('Raise the Bar' if k=='raise_' else v) for k,v in ITEMS.items()}
 OPEN={('extra','lamps')}
-AIR={('nshift',k+s) for k in('ring','brush','ringfree','brushfree') for s in 'LR'}|{('extra','lamps')}
+AIR={('nshift',k+s) for k in('ring','brush','ringfree','brushfree','ringclimb','brushclimb') for s in 'LR'}|{('extra','lamps')}
 HALVES={'muscle':['lowp','practice'],'raise':['weed','under'],'nshift':['rpos','bpos'],'extra':['stopw','timer'],'cabinet':['spec','herb'],'campfire':['stories','seance']};NEAR=dict(campfire=['bonfire'],cabinet=['abacus'])
 CL=(0,0,0,0)
 hop=lambda t,t0:[3,4,3,1][int(t-t0)] if 0<=t-t0<4 else 0
@@ -39,32 +39,34 @@ def g_ra():
         if t>=56:p.fruit(0,76,min(fl-6,58+1.5*(t-56)**2))
         F.append(p.im)
     return F
-# ---- night shift: the lantern flares, both go out, each carries a fruit to its twin, and they come home
+# ---- night shift: the lantern flares, both go out, each carries a fruit to its twin, runs to the glass and climbs home
 def g_ni():
-    F=[];W,H=190,206;fl=H-6;ry=52;C=95
-    for t in range(104):
-        p=Pic(W,H);p.floor(ry+1,40,150);p.floor(fl);p.wall(1,ry+4,fl);p.wall(W-4,ry+4,fl)
-        out=18
-        q=('rest',t//3) if t<18 else ('act',t-18) if t<30 else ('empty',(t-30)//3) if t<86 else ('act',94-t) if t<94 else ('rest',0)
-        # ringtail: a small one from the left wall to its twin; brushtail: a big one from the right
-        m1,m2=62,70
-        k1=(t-36)/(m1-4-36);k2=(t-36)/(m2-4-36)
+    F=[];W,H=190,206;fl=H-6;ry=52;C=95;TC,TP,TR,TH=84,106,110,122
+    for t in range(142):
+        p=Pic(W,H);p.floor(ry+1,0,W);p.floor(fl);p.wall(1,ry+4,fl);p.wall(W-4,ry+4,fl)
+        q=('rest',t//3) if t<18 else ('act',t-18) if t<30 else ('empty',(t-30)//3) if t<TH else ('home',t-TH) if t<TH+6 else ('rest',(t-TH-6)//3+2)
+        p.part('nshift',q[0],q[1],C,ry)
         for left in(1,0):
-            l,x0,x1,m,nm,s=(1,22,74,m1,'ringR',1) if left else (4,164,112,m2,'brushL',-1)
-            k=k1 if left else k2;r=AR[l]/2;tw=x1+s*6
+            l,x0,x1,m,nm,s,up=(1,24,74,62,'ring',1,23) if left else (4,164,112,70,'brush',-1,27)
+            out,inn=('L','R') if left else ('R','L')
+            k=(t-36)/(m-4-36);r=AR[l]/2;tw=x1+s*6;wl=4 if left else W-5
             if t<36:
                 p.fruit(l,x0,fl-r)
                 if t>=28:   # down from the rim to its fruit
-                    f=(t-27)/9;p.part('nshift','ringfreeL' if left else 'brushfreeR',2,round(C-s*(42+(abs(x0-C)-42)*f)),round(ry-4+(fl-ry+4)*f*f))
+                    f=(t-27)/9;p.part('nshift',nm+'free'+out,2,round(C-s*(42+(abs(x0-C)-42)*f)),round(ry-4+(fl-ry+4)*f*f))
             elif k<1:
-                x=round(x0+(x1-s*16-x0)*k);p.fruit(l,x+s*3,fl-27-r-[0,1,0,0,1,0][t//2%6]);p.part('nshift',nm,t//2%6,x,fl)
+                x=round(x0+(x1-s*16-x0)*k);p.fruit(l,x+s*3,fl-up-r-[0,1,0,0,1,0][t//2%6]);p.part('nshift',nm+inn,t//2%6,x,fl)
             elif t<m:
-                f=(t-(m-4))/4;p.fruit(l,round(x1-s*13+(tw-x1+s*13)*f),round(fl-27-r+(27-r)*f));p.part('nshift',nm,0,x1-s*16,fl)
-            elif t<86:   # back up the way the game's own possums go
-                f=max(0,(t-m-2)/(86-m-2));x=x1-s*16+(C-s*33-x1+s*16)*f;y=fl+(ry-3-fl)*f-34*4*f*(1-f);p.part('nshift',('ringfreeL' if left else 'brushfreeR'),t//2%6,round(x),round(y))
+                f=(t-(m-4))/4;p.fruit(l,round(x1-s*13+(tw-x1+s*13)*f),round(fl-up-r+up*f));p.part('nshift',nm+inn,0,x1-s*16,fl)
+            elif t<TC:
+                f=(t-m)/(TC-m);p.part('nshift',nm+'free'+out,t%6,round(x1-s*16+(wl+s*12-x1+s*16)*f),fl)
+            elif t<TP:
+                f=(t-TC)/(TP-TC);p.part('nshift',nm+'climb'+out,t%6,wl,round(fl-22-(fl-22-ry-26)*f))
+            elif t<TR:p.part('nshift',nm+'peek',0,wl+s*14,ry)
+            elif t<TH:
+                f=(t-TR)/(TH-TR);p.part('nshift',nm+'free'+inn,t%6,round(wl+s*14+(C-s*44-wl-s*14)*f),ry)
             if t<m:p.fruit(l,tw,fl-r)
             else:p.fruit(l+1,tw,fl-AR[l+1]/2-hop(t,m))
-        p.part('nshift',q[0],q[1],C,ry)
         F.append(p.im)
     return F
 # ---- extra time: it runs, a merge puts time back, then it rings
@@ -126,7 +128,7 @@ def clear(w,h,f):
 def many(L):return lambda p:[p.part(*a) for a in L]
 SH={'muscle':([('muscle','stage',5,60,60)],[('muscle','act5',5,60,60)]),
  'raise':([('raise','stage',2,60,60)],[('raise','up3',4,60,60)]),
- 'nshift':([('nshift','rest',0,60,60)],[('nshift','ringL',0,34,60),('nshift','brushR',0,86,60)]),
+ 'nshift':([('nshift','rest',0,60,60)],[('nshift','ringL',0,34,60),('nshift','brushclimbR',0,86,40)]),
  'extra':([('extra','rest',0,60,60),('extra','lamps',7,60,60)],[('extra','ring',5,60,60)]),
  'cabinet':([('cabinet','rest',0,60,60)],[('cabinet','all',5,60,60)]),
  'campfire':([('campfire','rest',0,60,60)],[('campfire','leanL',3,60,60)])}
