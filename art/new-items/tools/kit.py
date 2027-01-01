@@ -91,5 +91,29 @@ def limb(G,x0,y0,r0,x1,y1,r1,R,b=0):
     d=math.hypot(x1-x0,y1-y0) or 1;k=((y1-y0)*-.55+(x1-x0)*.68)/d;cap(G,x0,y0,r0,x1,y1,r1,lambda i,j,s,n,q:shade(R,b+.5+.62*k*n+.2*(1-q)))
 def T(P,a,x=0,y=0,k=1):
     c,s=math.cos(a),math.sin(a);return [(x+k*(u*c-v*s),y+k*(u*s+v*c)) for u,v in P]
+GREY=['#404040','#707070','#a0a0a0','#d0d0d0','#ffffff']   # "in grey": the game gives it the colour of the fruit
+def tint(im,col):
+    """what the game does with a grey part: the grey times the colour, the dark line stays"""
+    r,g,b,_=hx(col);o=im.copy();px=o.load()
+    for x in range(o.size[0]):
+        for y in range(o.size[1]):
+            p=px[x,y]
+            if p[3] and p[0]==p[1]==p[2]:v=p[0];px[x,y]=tuple(min(255,int(c*v/190) if v<190 else int(c+(255-c)*(v-190)/90)) for c in(r,g,b))+(255,)
+    return o
+def pipe(G,P,R,f=None,hi=.5):
+    """a bent round tube through points (x,y,r), lit from the upper left all along. f(t,l,d,i,j,base) may change a cell: t along it 0..1, l how lit, d how far from its middle"""
+    S_=[];L=0
+    for a,b in zip(P,P[1:]):
+        l=math.hypot(b[0]-a[0],b[1]-a[1]);S_.append((a,b,L,l));L+=l
+    X=[p[0] for p in P];Y=[p[1] for p in P];M=max(p[2] for p in P)+1
+    for j in range(math.floor(min(Y)-M),math.ceil(max(Y)+M)):
+        for i in range(math.floor(min(X)-M),math.ceil(max(X)+M)):
+            best=None
+            for a,b,l0,l in S_:
+                dx,dy=b[0]-a[0],b[1]-a[1];t=max(0,min(1,((i+.5-a[0])*dx+(j+.5-a[1])*dy)/(l*l or 1)))
+                qx,qy=i+.5-a[0]-t*dx,j+.5-a[1]-t*dy;r=a[2]+(b[2]-a[2])*t;d=math.hypot(qx,qy)/max(.01,r)
+                if d<=1 and (best is None or d<best[0]):best=(d,(l0+t*l)/(L or 1),-(qx*.6+qy*.72)/max(.01,r))
+            if best:
+                d,t,l=best;c=shade(R,hi+.52*l);G.put(i,j,f(t,l,d,i,j,c) if f else c)
 def hs(a,b=0):
     h=math.sin(a*127.1+b*311.7)*43758.5453;return h-math.floor(h)

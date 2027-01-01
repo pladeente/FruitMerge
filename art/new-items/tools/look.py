@@ -2,7 +2,8 @@
 import sys
 from PIL import Image,ImageDraw
 import importlib
-b=importlib.import_module('batch1');id=sys.argv[1];pt=sys.argv[2] if len(sys.argv)>2 else '';k=int(sys.argv[3]) if len(sys.argv)>3 else 5;bg=sys.argv[4] if len(sys.argv)>4 else '#f4ead2'
+import os
+b=importlib.import_module('batch'+os.environ.get('B','1'));id=sys.argv[1];pt=sys.argv[2] if len(sys.argv)>2 else '';k=int(sys.argv[3]) if len(sys.argv)>3 else 5;bg=sys.argv[4] if len(sys.argv)>4 else '#f4ead2'
 rows=[(a,v) for a,v in b.P.items() if a[0]==id and (not pt or a[1] in pt.split(','))]
 MAXW=1900;cells=[]
 x=y=0;rh=0;pos=[]

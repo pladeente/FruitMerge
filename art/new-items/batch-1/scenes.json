@@ -7,7 +7,7 @@
 {"id": "scales2", "part": "glint", "w": 17, "h": 17, "n": 4, "fps": 12, "loop": true, "foot": [8, 8]},
 {"id": "skewer", "part": "tip", "w": 34, "h": 15, "n": 1, "fps": 12, "loop": false, "foot": [30, 6]},
 {"id": "skewer", "part": "shoot", "w": 34, "h": 15, "n": 3, "fps": 12, "loop": true, "foot": [30, 6]},
-{"id": "skewer", "part": "out", "w": 34, "h": 15, "n": 4, "fps": 12, "loop": false, "foot": [30, 6]},
+{"id": "skewer", "part": "wet", "w": 34, "h": 15, "n": 4, "fps": 12, "loop": false, "foot": [30, 6]},
 {"id": "skewer", "part": "mid", "w": 16, "h": 5, "n": 1, "fps": 12, "loop": false, "foot": [0, 2]},
 {"id": "skewer", "part": "handle", "w": 28, "h": 21, "n": 1, "fps": 12, "loop": false, "foot": [24, 10]},
 {"id": "skewer", "part": "quiver", "w": 28, "h": 21, "n": 6, "fps": 12, "loop": false, "foot": [24, 10]},

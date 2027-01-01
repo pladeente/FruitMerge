@@ -62,9 +62,9 @@ RD=C['red']
 def grain(i):return W_[[4,4,4,3,3,4,4,4,4,2,3,4,4,4,3,4][i%16]]   # light, so that it still shows as a line on a dark jar
 def splash(G,x,y,r,t=0):
     """one drop of juice"""
-    part(G,lambda:ell(G,x,y,r,r,lambda i,j,u,v,w:RD[3] if u+v<-.5 else RD[2] if u+v<.7 else RD[1]))
-def tip(k=0,wet=0):
-    """the sharp end, its point at the anchor, flying right. k = the speed marks, wet = it comes out of a fruit, dripping"""
+    part(G,lambda:ell(G,x,y,r,r,lambda i,j,u,v,w:GREY[4] if u+v<-.8 else GREY[3] if u+v<-.1 else GREY[2] if u+v<.8 else GREY[1]))
+def tip(k=0):
+    """the sharp end, its point at the anchor, flying right. k = the speed marks"""
     G=Grid(34,15,30,6)
     part(G,lambda:[G.put(i,0,W_[4] if i>-6 else grain(i+48)) for i in range(-18,0)])
     for i in range(3):G.erase(lambda a,b:a==-1 and b!=0)
@@ -73,15 +73,17 @@ def tip(k=0,wet=0):
     if k:
         for y,x0,l in((-4,[-27,-25,-23][k-1],[10,8,5][k-1]),(4,[-22,-21,-20][k-1],[9,6,4][k-1])):
             part(G,lambda:[G.put(x0+i,y,W_[4] if i<l*.5 else '#ffffff') for i in range(l)])
-    if wet:
-        for i in range(-10+wet,-2):G.put(i,0,RD[2] if i%3 else RD[3])
-        if wet==1:splash(G,-5,2.5,1.2)
-        if wet==2:splash(G,-5,4,1.6)
-        if wet==3:splash(G,-7,4.4,1.1)
+    return G
+def wet(k):
+    """the juice on the point as it comes out, in grey, laid over the tip: one drop gathers and falls"""
+    G=Grid(34,15,30,6)
+    if k:splash(G,-5,[0,2.5,4][k],[0,1.6,1.1][k]) if k<3 else None
+    for i in range(-10+k,-2):G.put(i,0,GREY[2] if i%3 else GREY[3])
+    if k==0:splash(G,-5,1.6,1.2);[G.put(i,0,GREY[2] if i%3 else GREY[3]) for i in range(-10,-2)]
     return G
 add('skewer','tip',[tip()],False,[30,6])
 add('skewer','shoot',[tip(k) for k in(1,2,3)],True,[30,6])
-add('skewer','out',[tip(0,k) for k in(1,2,3,4)],False,[30,6])
+add('skewer','wet',[wet(k) for k in range(4)],False,[30,6])
 def mid():
     G=Grid(16,5,0,2)
     for i in range(16):G.put(i,0,grain(i));G.put(i,-1,OUT);G.put(i,1,OUT)

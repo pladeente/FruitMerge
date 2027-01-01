@@ -44,7 +44,8 @@ for id in sc.ITEMS:
     if ONE and ONE!=id:continue
     F=[up(f.convert('RGB'),4) for f in sc.GIF[id]()];cols=Image.new('RGB',(F[0].size[0],F[0].size[1]*min(len(F),60)));step=max(1,len(F)//60)
     for n,f in enumerate(F[::step][:60]):cols.paste(f,(0,n*F[0].size[1]))
-    q=cols.quantize(256,dither=0);F=[f.quantize(palette=q,dither=0) for f in F]
+    # the 120 commonest colours go in as they are, so the cream and the dark line stay true, the rest is quantized
+    top=[c for _,c in sorted(cols.getcolors(1<<24),reverse=True)[:120]];r_=cols.quantize(256-len(top),dither=0).getpalette()[:3*(256-len(top))];q=Image.new('P',(1,1));q.putpalette([v for c in top for v in c]+r_);F=[f.quantize(palette=q,dither=0) for f in F]
     # 12 a second: 80 and 90 ms in turn, because a gif counts in hundredths
     F[0].save(f'{OUT}/{id}.gif',save_all=True,append_images=F[1:],duration=[80 if n%3 else 90 for n in range(len(F))],loop=0,optimize=False)
 # icons.png
