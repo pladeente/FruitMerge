@@ -216,6 +216,7 @@ The ladder now falls evenly (4.9 to 3.3 depths) and no level loses more than 4% 
 
 - Golden Rain, Passerby, Limelight and Supernova are strong once used (19 to 45% wins): no buff.
 - The bot can't judge Gobbler (it never sells), Hall Pass (never skips), Brinkmanship (doesn't stay over the line on purpose), the Boom items (it can't aim a Boom fruit, `DESIGN.md`) or The Splice alone (it needs Orchard variants).
+- **Brinkmanship, v1.305 (escapes pay), old against new on the same 40 seeds (1 Jan 2027):** alone, average bot: depth 5.83 to 5.87, wins 4 to 5. With Harvest, great bot: no run changed, 5.92 and 12 wins. Only 4 of 80 runs changed at all, since the bot does not go over the line on purpose, so its strength in the hands of a player is not measured: two escapes in each jar would be +×0.5 a jar.
 - Rows with two items include the partner's own effect. The partners alone are being measured before any buff.
 
 ## Item sweep, all 352 items (night of 22 to 23 Dec, v1.191 rules, fixed bot, Ripeness 1, tools and active charms used, Booms aimed)
