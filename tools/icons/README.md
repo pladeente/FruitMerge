@@ -45,7 +45,7 @@ Where the user suggests fusions (28 Dec): how many charms, Orchard items and too
 What we propose, for the user to answer (29 Dec: it is easier for them to read there than in the chat). `page/ideas.js`, `ideas.css` and `ideas.json`, which is written by hand: how is at the top of `ideas.js`. Each idea has Build it, Change it, No and a note.
 
 - **Read the answers:** `db_list` of `ideas` (`limit: 500`, `as_file: true`), then `node tools/icons/ideas.js read <file> --save`
-- **A new list:** add it to `ideas.json` and publish that file alone. An id is never used again for another idea. The ids already used are in `old` at the top of the file (1 Jan: 74 new tools, charms and fusions took the place of the 64 ideas, all built). `b` is what an idea is for: Extends, Bends a rule or Helps. What the user passes moves to `ideas-go.json` (the build list: take an idea out once it is in the game), what they turn down goes
+- **A new list:** add it to `ideas.json` and publish that file alone. An id is never used again for another idea. The ids already used are in `old` at the top of the file (1 Jan: the user passed 73 new tools, charms and fusions, they are in `ideas-go.json`). `b` is what an idea is for: Extends, Bends a rule or Helps. What the user passes moves to `ideas-go.json` (the build list: take an idea out once it is in the game), what they turn down goes
 - Test: `NODE_PATH=$(npm root -g) node tools/icons/ideas-test.js [folder for pictures]`
 
 ## The Fellas tab

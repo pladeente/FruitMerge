@@ -1111,6 +1111,18 @@ R3 against today: strong +0.68 (0.42 either way), average +0.46 (0.35), beginner
 
 The user (28 Dec): a fusion's power should follow how hard it is to get, so one from two Commons sits lowest. Both halves offered in the shop at least once in a run (the wiki's odds for one charm multiplied, no crates, no steering): two Commons 66%, Common and Uncommon 28%, two Uncommons 12%, Common and Rare 7%, Uncommon and Rare 3%.
 
+**Three and four items (the user, 1 Jan 2027): no step of their own. Weaker or stronger by the rarity of the parts and how likely it is to get them all.** Same odds, every part multiplied (two Rares 0.8%, a Legendary only comes from crates, so those stay above):
+
+| Fusion | Parts | All offered in a run | Strength to aim for |
+|---|---|---|---|
+| Auction House | C, C, U | 23% | between Common and Uncommon, and two Uncommons |
+| Fruit Platter | C, C, U, U | 8% | as Common and Rare |
+| Growing Season | U, U, U | 4% | as Uncommon and Rare |
+| Pinball Machine | C, U, R, and Slingshot held | 2% | between Uncommon and Rare, and two Rares |
+| Happy Hour | C, U from the Orchard, R | 2% | the same |
+
+The parts also take 3 or 4 slots until they are fused, so at equal odds the one with more parts gets a little more.
+
 ## The first four variant charms (v1.270, 29 Dec)
 
 `tools/bot/jar.js`, one jar at depth 3, 30 to 40 shared seeds. For Glass and Balloons the bot was made to aim (drops a bigger fruit on a Glass, sends a Balloon up beside its twin). Growth is Mult gained in one jar, kept for the run.
