@@ -14,7 +14,7 @@ def tick(x,y):
     """held up by its corner, over the hand, two toes on it"""
     def f(a):
         over(a,sheet(),x,y)
-        for q in((x+8,y+26,x+7,y+20),(x+15,y+26,x+16,y+20.5)): a.part(limb(a,*q,2,1.6)|a.ell(q[2],q[3],3,2.7),F[2],[(a.ell(q[2]-.9,q[3]-.9,1.5,1.3),F[3])]);a.put(F[4],(int(q[2]-1.4),int(q[3]-1.4)))
+        for q in((x+9,y+24.6,x+7,y+21.6),(x+14.4,y+24.6,x+16.4,y+21.8)): a.part(limb(a,*q,2.2,1.7)|a.ell(q[2],q[3],3,2.7),F[2],[(a.ell(q[2]-.9,q[3]-.9,1.5,1.3),F[3])]);a.put(F[4],(int(q[2]-1.4),int(q[3]-1.4)))
     return f
 def zap(x,y):
     return lambda a:(tongue(a,[(49,62),((41+x)/2-1,(50+y)/2-3),(x,y)],3,2.2),fly(a,x,y-1))
@@ -48,10 +48,10 @@ FR={
 'no1':lambda:S_('frown','left',rot=-1,dy=1),'no2':lambda:S_('frown','right',rot=6,dy=1),'no3':lambda:S_('frown','rest',rot=3,dy=3,fy=3),'no4':lambda:S_('frown','blink',rot=3,dy=3,fy=3),
 'hup1':lambda:S_('puff','wide',rot=4,dy=2),'hup2':lambda:S_('puff','blink',rot=-4,dy=-1),'hup3':lambda:S_('puff','wide',rot=5,dy=3),
 'spit1':lambda:S_('spit','blink',rot=5,dy=1,extra=lick(0)),'spit2':lambda:S_('spit','wide',rot=3,extra=lick(1)),'spit':lambda:S_('spit','rest',rot=3,extra=lick(2)),'spitb':lambda:S_('spit','blink',rot=3,extra=lick(2)),
-'tick1':lambda:S_('shut','left',rot=0,near='hold',hp=(0,10),extra=tick(4,62)),'tick2':lambda:S_('grin','rest',rot=1,near='hold',hp=(0,0),extra=tick(4,50)),'tickb':lambda:S_('grin','blink',rot=1,near='hold',hp=(0,0),extra=tick(4,50)),
-'ticks1':lambda:S_('a','rest',rot=-2,near='hold',hp=(0,-1),extra=tick(4,49)),'ticks2':lambda:S_('o','rest',rot=0,near='hold',hp=(0,0),extra=tick(4,50)),'ticks3':lambda:S_('shut','rest',rot=1,near='hold',hp=(0,0),extra=tick(4,50)),
+'tick1':lambda:S_('shut','left',rot=0,near='hold',hp=(1,15),extra=tick(4,58)),'tick2':lambda:S_('grin','rest',rot=1,near='hold',hp=(1,8),extra=tick(4,50)),'tickb':lambda:S_('grin','blink',rot=1,near='hold',hp=(1,8),extra=tick(4,50)),
+'ticks1':lambda:S_('a','rest',rot=-2,near='hold',hp=(1,7),extra=tick(4,49)),'ticks2':lambda:S_('o','rest',rot=0,near='hold',hp=(1,8),extra=tick(4,50)),'ticks3':lambda:S_('shut','rest',rot=1,near='hold',hp=(1,8),extra=tick(4,50)),
 'rise1':lambda:S_('puff','wide',sink=70),'rise2':lambda:S_('shut','wide',sink=26),'rise3':lambda:S_('a','happy',rot=1,dy=-1,fy=-3),
-'bye1':lambda:S_('a','happy',rot=-1,near='open',hp=(2,0,-8)),'bye2':lambda:S_('grin','happy',rot=2,near='open',hp=(1,-1,10)),'bye3':lambda:S_('shut','rest',keep=1,sink=30,pl=1,near='open',hp=(0,0,0)),'bye4':lambda:S_('shut','blink',keep=1,sink=74,pl=1,near='open'),
+'bye1':lambda:S_('a','happy',rot=-1,near='open',hp=(2,0,-8)),'bye2':lambda:S_('grin','happy',rot=2,near='open',hp=(1,-1,10)),'let1':lambda:S_('shut','right',rot=4,let=1,near='open',hp=(1,0,0)),'let2':lambda:S_('grin','blink',rot=3,dy=1,let=1,near='open',hp=(1,0,0)),'bye3':lambda:S_('shut','rest',keep=1,sink=30,pl=1,near='open',hp=(0,0,0),let=1),'bye4':lambda:S_('shut','blink',keep=1,sink=74,pl=1,near='open',let=1),
 'gone1':lambda:left(),'gone2':lambda:left(sp=(1,0)),'yank1':lambda:left(extra=yank(0),sp=(2,0)),'yank2':lambda:tug(-38,-10,26,1),'yank3':lambda:tug(-62,-26,62,2),
 'web1':lambda:left(pl=0),'web2':lambda:left(pl=0,sp=(1,0)),'web3':lambda:left(pl=0,sp=(1,1)),'webb':lambda:left(pl=0,sp=(0,1)),
 }

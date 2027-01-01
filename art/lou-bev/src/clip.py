@@ -152,8 +152,11 @@ def flush(s,plan,name='Pest',ic='pest',short=0):
         if spout: s.put(c,D.im(spout),cx-20,cy+4-46)
         if it:
             a=math.radians(ang);x,y=cx+math.cos(a)*RX*r,cy+3+math.sin(a)*RY*r-lift;m=icon(ic);h=24-sink
+            q=W['rim'];pin=lambda:zn is not None and s.put(c,D.im('pin'),round(q[0]+12+math.cos(a)*q[2]-4),round(q[1]+12+math.sin(a)*q[3]-4))
+            if math.sin(a)<-.86: pin()        # at the back of the bowl it goes behind the thing
             if h>0: m=m.crop((0,0,24,h));s.put(c,m,round(x-12),round(y-17+sink))
             if not lift and h>0: s.put(c,D.im(s.at('foam',t)),round(x-15),round(y))
+            if math.sin(a)>=-.86: pin()
         if pull: s.patch(c,'pull%d'%pull)
         for i in range(good): s.put(c,D.im('roll'),W['rolls'][i][0]+11,W['rolls'][i][1]+12)
         s.btn(c,W['btn'][0],'g',down);s.btn(c,W['btn'][1],'c');s.frame(c);b=W['box'];z=6.9;x,y=b[0]+4,b[1]+2.6;X=[]
@@ -167,12 +170,12 @@ def flush(s,plan,name='Pest',ic='pest',short=0):
         sinks=good*6
         while ang<target:
             draw(t,ang,zn=i,sink=sinks,eye='blink' if s.u and t%50<2 else '',mark='round' if i==0 and abs(ang-target+60)<5 else None);ang+=sp;t+=1;st['ph']+=1+i*.5
-        ok=ZN[i][0]-4<((stop+180)%360-180)<ZN[i][1]+4;a0=ang
+        ok=ZN[i][0]<=((stop+180)%360-180)<=ZN[i][1];a0=ang
         if ok: good+=1
         L='close_good' if ok else 'close_bad';w=(LOU['good%d'%good] if ok else LOU['miss'])[0][0]
         for q in range(34):
-            p=[1,2,2,2,2,1,1][q] if q<7 else 0;k='h' if ok else 'm';draw(t,a0+(q*1.5 if q>7 else 0),zn=i,zk=k if q<16 else '',sink=sinks+(min(6,q) if ok else 0),face='' if q<3 else s.at(L,min(q-3,s.len(L)-1)),pull=p,word=w if q>3 else None,eye=('wide' if q<8 and s.u and not ok else ''),down=q<4,mark=('good' if ok else 'miss') if q==9 else None);t+=1;st['ph']+=2.4 if q<16 else 1
-        ang=a0+40
+            p=[1,2,2,2,2,1,1][q] if q<7 else 0;k='h' if ok else 'm';draw(t,a0,zn=i,zk=k if q<16 else '',sink=sinks+(min(6,q) if ok else 0),face='' if q<3 else s.at(L,min(q-3,s.len(L)-1)),pull=p,word=w if q>3 else None,eye=('wide' if q<8 and s.u and not ok else ''),down=q<4,mark=('good' if ok else 'miss') if q==9 else None);t+=1;st['ph']+=2.4 if q<16 else 1
+        ang=a0
     if good:
         for q in range(14): draw(t,ang,r=.72*(1-q/14),sink=good*6,face='grin');ang+=24;t+=1;st['ph']+=3
         for q in range(17):
@@ -195,7 +198,7 @@ def lou(s):
     for t in range(6): s.out(s.big(place(0,0,0,1)),2,'door' if t==4 else None)
     s.rise('rise')
     s.say(LOU['hello'][0][0],'talk','idle',16,mark='hello');s.say(LOU['hello'][0][1],'tip','idle',12,mark='tip');s.play('gag',mark='fly',markat=17);s.play('opencoat');s.play('openidle',to=14);s.zoom('open')
-    flush(s,[-10,-75,-8]);s.zoom('open',1);s.play('shutcoat');s.say(LOU['pick'][0][0],'talk','idle',16)
+    flush(s,[-10,-95,-10]);s.zoom('open',1);s.play('shutcoat');s.say(LOU['pick'][0][0],'talk','idle',16)
     Q=[('lucky','Lucky Clover',1),('honey','Honey Pot',1),('shoe','Horseshoe',1),('juggle','Juggler',1),('metro','Metronome',1),('crumbs','Crumbs',1),('spark','Spark Plug',1),('abacus','Abacus',0),('oak','Old Oak',0),('snow','Snowball',0),('tarot','Tarot Deck',0),('ribbon','Blue Ribbon',0)]
     s.pick('Almanac','2 good pulls: a Common or an Uncommon',Q,2,mark='almanac')
     sp=D.W['spit'];s.play('hand',item='shoe',at=lambda k,q:sp if k=='spit' else None,mark='hand',markat=36);s.say(LOU['hand'][0][0],'handidle','handidle',18,item='shoe',at=sp,mark='handsay');
@@ -206,7 +209,7 @@ def lou(s):
     s.card('Later, from your bag');
     for t in range(6): s.out(s.big(s.near()),2)
     s.rise('rise');s.play('note',frm=5);s.say(LOU['back'][0][0],'notetalk','noteidle',24,mark='back');s.play('sale',mark='sale')
-    s.card('If all three pulls miss');flush(s,[-80,60,-90],short=1);s.zoom('no3',1);s.play('nosale',mark='nosale',markat=24);s.end()
+    s.card('If all three pulls miss');flush(s,[-95,70,-110],short=1);s.zoom('no3',1);s.play('nosale',mark='nosale',markat=24);s.end()
 # ---- Bev
 def bev(s):
     D,W=s.D,s.W;P=D.W['pocket'][s.u]

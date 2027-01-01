@@ -19,7 +19,7 @@ LS={
 'sale':[['yes1',4],['yes2',3],['yes1',3],['yes2',3],['laugh1',3],['laugh2',3],['laugh1',4]],'nosale':[['no1',7],['no2',7],['no1',6],['no3',10],['no4',3],['no3',10]],
 'hand':[['gulp2',5],['hup1',5],['hup2',3],['hup1',2],['hup3',3],['hup2',3],['hup1',2],['hup3',6],['spit1',2],['spit2',2],['spit',10]],'handidle':[['spit',16],['spitb',2],['spit',10]],'handend':[['spit2',2],['spit1',2],['gulp1',4],['gulp2',8]],
 'note':[['lookl',5],['tick1',4],['tick2',10]],'notetalk':[['ticks1',2],['ticks2',2],['ticks3',2],['ticks1',2],['ticks2',1],['ticks3',2]],'noteidle':[['tick2',18],['tickb',2],['tick2',12]],
-'bye':[['bye1',4],['bye2',4],['bye1',4],['bye2',5],['bye3',2],['bye4',2],['gone1',10],['gone2',6],['yank1',4],['yank2',2],['yank3',2],['web1',12],['web2',4],['web1',3],['web2',4],['web1',10],['webb',2],['web1',16]],
+'bye':[['bye1',4],['bye2',4],['bye1',4],['bye2',5],['let1',7],['let2',5],['bye3',2],['bye4',2],['gone1',10],['gone2',6],['yank1',4],['yank2',2],['yank3',2],['web1',12],['web2',4],['web1',3],['web2',4],['web1',10],['webb',2],['web1',16]],
 **MAP,'map_gag':[['m_left',6],['m_zap1',2],['m_zap',5],['m_zap2',3],['m_stand',8]],
 'close_talk':[['talk',2],['oh',2],['shut',1],['talk',2],['',2]],'close_good':[['talk',3],['grin',3],['talk',3],['grin',12]],'close_bad':[['oh',4],['frown',18]],'close_pull':[['pull1',1],['pull2',4],['pull1',2]],'close_blink':[['eye_blink',2]],
 'close_pal':[['',30],['sp_blink',2],['',16],['sp_wave1',3],['sp_wave2',3],['sp_wave1',3],['',20]],'close_poke':[['sp_up',16],['sp_blink',2]],
@@ -42,7 +42,7 @@ def W_lou():
     o={'open':'open','bye':'bye2','spit':LP_.SPIT,'zone':C.ZN}
     for u,k in enumerate('su'):
         L=C.LC[u];o[k]={'screen':[246,120] if not u else [137,282],'chin':[86,32] if not u else [67,80],'box':[178,60,63,35] if not u else [13,204,111,38],'btn':[[178,99,40,16],[222,99,19,16]] if not u else [[66,257,28,16],[99,257,28,16]],
-        'bowl':SC(L['c'])+[round(C.sc(u,58),1),round(C.sc(u,25),1)],'rolls':[[x-20,y-19] for x,y in L['rolls']],'pal':[2,92,30,26] if not u else [20,246,42,34],'hut':[178-12,125-12] if not u else [69-12,118-12]}
+        'bowl':SC(L['c'])+[round(C.sc(u,58),1),round(C.sc(u,25),1)],'rim':[L['c'][0]-12,L['c'][1]-10,round(C.sc(u,61.5),1),round(C.sc(u,27.6),1)],'rolls':[[x-20,y-19] for x,y in L['rolls']],'pal':[2,92,30,26] if not u else [0,150,32,28],'hut':[178-12,125-12] if not u else [69-12,118-12]}
     return o
 def W_bev():
     o={'open':'open','bye':'bye2','toss':BP_.TOSS,'pocket':[{k:v for k,v in C.PK(u).items()} for u in(0,1)]}
@@ -90,7 +90,7 @@ def build(w,X):
         for i in(0,1): G['foam%d'%i]=C.foam(i).g
         for i in range(4): G['hole%d'%i]=C.hole(i).g
         for i in range(3): G['spout%d'%i]=C.spout(i).g
-        G['roll']=C.roll().g;G['ticket']=LP_.sheet().g
+        G['roll']=C.roll().g;G['pin']=C.pin().g;G['ticket']=LP_.sheet().g
         for n,s in(('hut',0),('hut_shut',1)): a=Art(270,144);P.dunny(a,178,125,s);G[n],A[n]=crop(a)
         G['glow'],A['glow']=crop(P.glow())
     else:

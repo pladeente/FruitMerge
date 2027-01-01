@@ -1,18 +1,19 @@
 # Lou and Big Bev (1 Jan 2027, animated)
 
-Dee, 1 Jan: "1 in 9 in fine, do the animations now". **Art only: nothing in the game uses it and no game file is changed.** Never merge this branch: `art/` on main would be published by Pages. Copy the files over instead. Drawn against v1.302 with the kit of the other four (`tools/tygar/kit.py`).
+Dee, 1 Jan: "1 in 9 in fine, do the animations now", then "I already found faults. Look at the arms and hands": **every arm is redrawn** (see "The arms"). **Art only: nothing in the game uses it and no game file is changed.** Never merge this branch: `art/` on main would be published by Pages. Copy the files over instead. Drawn against v1.302 with the kit of the other four (`tools/tygar/kit.py`).
 
 **How often (Dee's answer): Lou joins the shared roll (`WHOD`, 1 depth in 12) like the others, with no weight of her own.** That is about 1 full run in 9. Bev the same.
 
 | File | What it is |
 |---|---|
-| `lou-art.js`, `bev-art.js` | `LOUA` and `BEVA`: every picture, in the format of `tygar-art.js` (P, R, F, A, S, W). 326 and 278 KB before zipping |
+| `lou-art.js`, `bev-art.js` | `LOUA` and `BEVA`: every picture, in the format of `tygar-art.js` (P, R, F, A, S, W). 332 and 283 KB before zipping |
 | `lou-bev-lines.js` | `LOUL` and `BEVL`: the lines, laid out as in `lines.js` |
 | `clip-*.mp4` | The whole visit of each, sideways and upright. Lou 100 s, Bev 58 s |
 | `shots-*.png`, `moods-*.png`, `map.png` | Stills out of the clips, every pose by name, the map figures |
 | `lou-ticket.png`, `lou-ticket-24.png` | "Lou O's U" as a bag icon. The grid for `PXD24` is `ICON` in `src/ticket.py` |
-| `cast-six.png`, `lou-1-meeting.png` to `bev-2-seeds.png` | The stills Dee said yes to |
-| `src/` | The Python. `python3 export.py ..` (75 s) draws the two art files, `python3 clip.py lou s out.mp4` a clip (`bev`, `u`), `python3 ../../../tools/tygar/audit.py ../lou-art.js` the edge check |
+| `cast-six.png`, `lou-1-meeting.png` to `bev-2-seeds.png` | The stills Dee said yes to, with the new arms |
+| `arms-before-after.png` | Five poses before and after the arms were redrawn |
+| `src/` | The Python. `python3 export.py ..` (75 s) draws the two art files, `python3 clip.py lou s out.mp4` a clip (`bev`, `u`), `python3 moods.py ..` the pose sheets, `python3 ../../../tools/tygar/audit.py ../lou-art.js` the edge check |
 
 **Dee's own:** the minigame idea, what 1, 2 and 3 good pulls let you choose, no locked charms, swap or ticket, the name "Lou O's U", her coming back by ticket, the rhymes on Lou, Bev's trade and the + and -. **Suggestions:** both names, every line but the one marked, all numbers and timings, the gags, and what is marked below.
 
@@ -31,12 +32,13 @@ Sizes as Tygar's: portraits 136x114, close-ups 270x144 and 161x306 with 12 spare
 | 7. The charm | The Almanac as a picker, then `hand` (43): cheeks fill, out comes her tongue with it. The icon sits at `W.spit` in the portrait on the pictures `spit` and `spitb`. `handidle` while she talks, `handend` | |
 | 8. The ticket | `note`, `notetalk`, `noteidle` | |
 | 9. Back by ticket | `near_`, `rise`, then `note` from tick 5, `notetalk` with the line `back`, then the picker | |
-| 10. Goodbye | The line `bye`, then `S.bye`: waves, sinks, her tongue comes back for the plunger, the redback waves. No line over it: set `byeT` past the end | 96 |
+| 10. Goodbye | The line `bye`, then `S.bye`: waves, lets go of the plunger (`let1`, `let2`, the glove wide open), sinks, her tongue comes back for the plunger, the redback waves. No line over it: set `byeT` past the end | 108 |
 
 Moods: `sale`, `nosale`. After no good pull, zoom out on `no3`, not on `open`: she is not smiling.
 
-**The flush.** `W.s.bowl` and `W.u.bowl`: middle of the bowl x, y, and how wide and high the water is (half of each). From the back: `close_`, the face patch, `waterN` (the loop `swirl`), `zoneN` (the gold, N = 0, 1, 2 for the three pulls, shorter each time; `h` caught, `m` missed), the 24 icon of what you flush, `foam`, `pull1` and `pull2` (`close_pull`), `roll` at `W.rolls` for each good pull.
-- The thing goes round at .72 of the water's size. Its speed in the clip: 9, 12, 15 degrees a tick. `W.zone`: where the gold starts and ends, in degrees, 0 to the right. The clip lets 4 degrees either side count.
+**The flush.** `W.s.bowl` and `W.u.bowl`: middle of the bowl x, y, and how wide and high the water is (half of each). From the back: `close_`, the face patch, `waterN` (the loop `swirl`), `zoneN` (the gold, N = 0, 1, 2 for the three pulls, shorter each time; `h` caught, `m` missed), the 24 icon of what you flush, `foam`, `pin`, `pull1` and `pull2` (`close_pull`), `roll` at `W.rolls` for each good pull.
+- The thing goes round at .72 of the water's size. Its speed in the clip: 9, 12, 15 degrees a tick. `W.zone`: where the gold starts and ends, in degrees, 0 to the right.
+- **Hit or miss: the red bead (`pin`, 9x9, its middle at 4, 4).** It runs round the china level with the thing, at `W.rim` (middle x, y, and half its width and height), and the gold runs out over the china to meet it. The middle of the bead on the gold is a good pull, off it is a miss, with nothing either side. At the back of the bowl (sine under -.86) it is drawn behind the thing.
 - Each good pull sinks it 6 rows (draw the icon cut short at the bottom). At the end, with 1 or more: in to the middle, `gulp` (`hole0` to `hole3`, 64x26, middle at 32, 13). With none: `spout` (40x50, foot at 20, 46) throws it back up.
 - Faces: `close_talk`, `close_good`, `close_bad`, upright also `eye_blink`, `eye_wide`, `eye_left`, `eye_right`. The redback: `close_pal`, `close_poke`, tap at `W.pal`.
 
@@ -59,6 +61,12 @@ Moods: `sale`, `nosale`. After no good pull, zoom out on `no3`, not on `open`: s
 
 ### The map
 `map_idle`, `map_psst`, `map_tip`, `map_go`, `map_gone`, as `npMap` wants them, and `map_gag`. Bubbles, in the letters of `npBub`: LOO is `['a...aaa.aaa','a...a.a.a.a','a...a.a.a.a','a...a.a.a.a','aaa.aaa.aaa']`, YUM is `['a.a.a.a.a...a','a.a.a.a.aa.aa','.a..a.a.a.a.a','.a..a.a.a...a','.a..aaa.a...a']`.
+
+## The arms
+Each arm is one shape from the shoulder to the wrist, shaded as one, as Spanna's and Tygar's are: `path`, `tube`, `arm` and `cuff` in `src/base.py`. Never put a forearm, a sleeve and a hand together from loose parts again.
+- **Lou:** a short sleeve pushed up, a bare elbow, the forearm out of the cuff. The glove starts halfway up the far forearm. Resting, pointing, waving, holding the ticket, and both arms at the bowl. She points with the toe beside her thumb, the others curled.
+- **Bev:** feathers to the elbow, elbows on the cloth, a scaly forearm, a fist with three toes and a thumb round the handle, whose end comes out below. On the tray her sleeves come out of her coat to the claws.
+- The redback sits on the edge of the seat in the close-up, both ways up. Its cut-off roll is gone.
 
 ## Lou, a green tree frog
 1. You pick what goes in: one of the next boss's two curses, or a piece of Spanna's junk (suggested). It goes round the bowl. Pull as it crosses the gold. Three pulls, each faster and the gold shorter, about 12 seconds. One button: tap, click or A.
@@ -123,12 +131,13 @@ Rests on `rogue.js`: a first seed level costs 3 coins (`SDC`), an Orchard item 4
 In `lou-bev-lines.js`, all suggestions. In the clip: hello, seeds, plant, bye, no.
 
 ## Checked
-- All four clips watched as strips of frames, first shot to last, both ways up. Put right: the seed tray's buttons were green before the seeds had landed, Lou smiled as the picture pulled back from a bad flush, Bev's family walked off backwards, her knife went across her cheek, the blue showed through her shut bill.
+- **All 121 poses (65 of Lou, 56 of Bev) looked at large, five times size,** each arm followed from shoulder to fingertip. Also put right on the way: her pointing toe read as a rude finger, the knife went across Bev's flower as she threw her head back, blue showed in her shut bill.
+- The close-ups looked at large both ways up. The clips watched as stills and as strips of 2 to 12 pictures a second over the parts where arms move, not every frame.
 - The clips are played from `lou-art.js` and `bev-art.js` themselves, so the files open and every loop has its pictures. Both are valid JavaScript (`node --check`).
 - `audit.py`: no open outlines but the fly and the paper ticket (meant), and Bev's feathers, whose outline is another dark colour.
 - **Not checked: the real game** (no browser here to run it in), a phone, speed, a full-screen PC, Reduce motion, sounds (there are none), the strength of anything.
 - The two pickers and the cards with words in the clips are stand-ins.
-- Weakest: upright, the zoom stretches the last row of Bev's table into stripes for a quarter of a second (the game's own zoom does that to all of them), and the map figure of Bev is busy at 18 cells.
+- Weakest: upright, the chain arm is short and mostly behind her fist, the zoom stretches the last row of Bev's table into stripes for a quarter of a second (the game's own zoom does that to all of them), and the map figure of Bev is busy at 18 cells.
 
 ## The prompt for Claude Code
 ```

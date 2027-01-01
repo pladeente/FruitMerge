@@ -1,4 +1,5 @@
 """Big Bev, the southern cassowary: her portrait, 136x114, back to front. Second look (1 Jan): built like the other four, a hunched bust at three quarters, a sly grin, two hands that want their dinner"""
+import math
 from base import *
 Q=['#14101f','#2a2440','#443a5e','#6a5c84','#9a8cae']    # her feathers, worn as a fur coat
 N=['#1a2650','#2c4a86','#4678b0','#78aaca','#b4d4d8']    # bare skin: dusty blue
@@ -82,6 +83,7 @@ def head(a,rot=0,dx=0,dy=0,m='rest',e='rest'):
     a.part(a.ell(43,53.4,1.7,1.9),N[0],ol=N[1])
     o=a.ell(41.4,60.4,3.6,4)&~a.ell(41.4,60.2,2.1,2.5);a.g[grow(o)&~o&a.ell(41.4,60.4,5,5.4)]=L;a.g[o]=G[2];yy=np.mgrid[0:a.h,0:a.w][0];a.g[o&(yy<59)]=G[3]
     # the grin: from up the near cheek right along under the bill, the bottom half of the bill slung under it
+    if m in('shut','frown'): a.part([(52,58),(66,60),(92,60),(100,61.6,1)]+dr([(94,73),(82,76.6),(66,76),(55,71.6)]),'#1a1020',ol=None)
     d=a.part(dr([(46,57,1),(50,64),(58,69.6),(70,72.6),(83,72),(94,68.6),(101,64.4,1),(99,70),(91,76.6),(78,79.4),(64,78.6),(54,74),(47.6,66)]),K[2],[(dr([(44,56,1),(52,64),(62,72),(66,80,1),(46,78,1)]),K[3]),(dr([(82,70,1),(104,60,1),(100,80,1),(80,82,1)]),K[1]),(dr([(50,72,1),(62,76.6),(78,77.6),(92,73,1),(92,82,1),(50,82,1)]),K[1])])
     if m in('shut','frown'):
         g=None;a.part([(50,57.4),(58,61),(66,62.4),(80,62.6),(92,61),(101,61.6,1)]+dr([(95,67.4),(84,70.6),(70,70.8),(58,67.6)]),'#1a1020',ol=None)
@@ -121,36 +123,50 @@ def fruit(a,x,y,r=8.6):
     a.part(a.ell(x,y,r,r*.96),'#3a5cae',[(a.ell(x-2,y-2,r*.74,r*.7),'#6a92d8'),(a.mask([(x+3,y-10,1),(x+12,y-10,1),(x+12,y+12,1),(x-4,y+12,1),(x+3,y+4)]),'#26397c'),(a.ell(x-3.4,y-3.8,2,1.6),'#cfe2f6')]);a.put('#26397c',(int(x-1),int(y+3)),(int(x-4),int(y+2)))
     a.part([(x+1,y-r+1,1),(x+4,y-r-3),(x+11,y-r-3.6,1),(x+7,y-r+.6)],'#3a6b4a',[([(x+1,y-r,1),(x+5,y-r-4),(x+12,y-r-4,1),(x+6,y-r-1)],'#7ea860')])
 def fist(a,x,y,far=0):
-    """a scaly fist round the handle: three thick toes, a dagger on the inside one"""
-    c=A if not far else [A[0],A[0],A[1],A[2],A[3]];s=-1 if far else 1;X=lambda P:[(x+p[0]*s,y+p[1])+tuple(p[2:]) for p in P]
-    w=a.part(X([(-14,17,1),(-12,6),(-7,0),(2,0),(5,7),(3,19,1)]),c[2],[(X([(-16,20,1),(-14,2,1),(-5,-2,1),(-8,8),(-9,20,1)]),c[3] if not far else c[1]),(X([(1,0,1),(8,0,1),(6,20,1),(-2,20,1),(1,10)]),c[1] if not far else c[3])])
-    for yy in(7,11,15): a.line(X([(-11,yy),(-5,yy+1.4),(2,yy)]),c[1] if yy!=11 else c[0],on=w)
-    a.part(X([(-9,1),(-10.6,-6),(-7,-12),(-1,-13.4),(4,-11),(6,-5),(4.6,1.6),(-2,3)]),c[2],[(X([(-13,-15,1),(-2,-15,1),(-5,-7),(-8,2,1),(-13,2,1)]),c[3] if not far else c[1]),(X([(2,-15,1),(9,-15,1),(9,4,1),(0,4,1),(3.4,-4)]),c[1] if not far else c[3])])
-    for k,yy in enumerate((-10,-5,0)):
-        a.part(limb(a,x-4*s,y+yy,x+5*s,y+yy+.6,2.7,2.3),c[2],[(limb(a,x-4*s-.6,y+yy-1.4,x+5*s-.6,y+yy-.8,1,.9),c[3] if not far else c[2]),(limb(a,x-4*s,y+yy+1.8,x+5*s,y+yy+2.4,.7,.7),c[1])])
-        for q in(-2.4,1.4): a.line([(x+q*s,y+yy-1.8),(x+(q+.8)*s,y+yy+2)],c[1])
-        n=3.6 if k else 7.5
-        a.part(X([(6.4,yy-1.6,1),(9.4,yy-1),(9.6+n*.3,yy+n,1),(7.6,yy+2.6),(6,yy+2.4,1)]),'#2a2230',[(X([(6,yy-2,1),(10,yy-2,1),(8.4,yy+1.4),(6,yy+1,1)]),'#8a7c88')])
-    # a ring
-    a.part(box(*(sorted((x-3*s,x+.4*s))[0],y-7.4,sorted((x-3*s,x+.4*s))[1],y-2.8)),G[2],[(box(min(x-3*s,x+.4*s)-1,y-8,max(x-3*s,x+.4*s)+1,y-5.6),G[3])])
-def sleeve(a,far=0):
+    """a scaly fist round the handle: three thick toes laid across it, each with its claw, and the thumb over the top two"""
+    c=A if not far else [A[0],A[0],A[1],A[2],A[3]];s=-1 if far else 1;X=lambda P:[(x+p[0]*s,y+p[1])+tuple(p[2:]) for p in P];li,da=(c[3],c[1]) if s>0 else (c[1],c[3]);CL='#1c1424';CH='#9a8c9c'
+    a.part(X([(-9.6,2),(-10.4,-4),(-6,-9),(-1,-11),(4,-11),(6,-5),(4.6,3),(-3,5)]),c[2],[(X([(-14,-16,1),(-3,-16,1),(-6,-7),(-8.4,5,1),(-14,5,1)]),li),(X([(2,-16,1),(9,-16,1),(9,6,1),(0,6,1),(3.4,-4)]),da)])
+    for k,yy in enumerate((-10.4,-4.6,1.2)):
+        # the claw first, hooked down off the end of the toe
+        a.part(X([(6,yy-2,1),(9.4,yy-1.6),(12,yy+.8),(12.4,yy+3.8,1),(9,yy+2.4),(6,yy+2.4,1)]),'#54465c',[(X([(6,yy-3,1),(13,yy-3,1),(12,yy+.9,1),(6,yy-.1,1)]),'#a898aa')])
+        a.part(limb(a,x-4*s,y+yy,x+5*s,y+yy+.5,3,2.8),c[2],[(limb(a,x-4*s-.6,y+yy-1.5,x+5*s-.6,y+yy-1,1.1,1),c[3] if not far else c[2]),(limb(a,x-4*s,y+yy+1.9,x+5*s,y+yy+2.4,.8,.8),c[1])])
+    a.part(box(min(x-.6*s,x+3.4*s),y-1.8,max(x-.6*s,x+3.4*s),y+3.8),G[2],[(box(min(x-.6*s,x+3.4*s)-1,y-3,max(x-.6*s,x+3.4*s)+1,y+.4),G[3])])
+    P=[(x-8.4*s,y+.6),(x-7.8*s,y-5.6),(x-2.6*s,y-9.6)];r=[3.6,3.4,2.8]
+    a.part(X([(-2,-12,1),(1.4,-11.6),(4,-8.6,1),(3.6,-7.2,1),(-1,-7.6,1)]),'#54465c',[(X([(-2,-13,1),(2,-13,1),(4.6,-9,1),(-2,-10,1)]),'#a898aa')])
+    a.part(tube(a,P,r),c[2],[(tube(a,P,r)&~tube(a,P,r,-.3,-.34,.96),c[1]),(tube(a,P,r,-.36,-.42,.36),c[3] if not far else c[2])])
+def sleeve(a,far=0,up=0):
     """the arm in its feathers, elbow out on the table"""
+    o=a.tf;a.tf=lambda x,y:(x,y+up*min(1,max(0,(y-74)/26)))
     s=-1 if far else 1;X=lambda q:q if not far else 136-q
     P=[(34,74),(22,78),(12,88),(5,100),(7,106.6,1),(22,109,1),(30,104),(37,95),(42,84)];a.part([(X(p[0]),p[1])+tuple(p[2:]) for p in P],Q[2 if not far else 1])
     # ragged rows, the top ones over the edge of her shoulder
     for i,(x,y,l,ln,c) in enumerate(((8,100,9,-4,3),(14,101,8,-3,3),(22,102,7,-3,2),(30,100,8,-3,2),(11,94,12,-6,3),(18,94,12,-5,3),(26,94,11,-4,2),(34,93,11,-4,1),(15,87,13,-7,3),(23,86,14,-6,3),(31,86,13,-4,2),(38,86,12,-3,1),(21,80,13,-7,3),(29,78,14,-5,3),(36,79,13,-3,2),(28,73,12,-6,3),(36,73,12,-4,3))): lock(a,X(x),y,l,ln*s,4.4,c if not far else max(1,c-1))
-def forearm(a,x,y,far,ex):
-    """scaly, from the elbow in the feathers to the wrist"""
-    c=A if not far else [A[0],A[0],A[1],A[2],A[3]]
-    a.part(limb(a,ex,118,x+(4 if far else -4),y+12,8.6,7.6),c[2],[(limb(a,ex-3,118,x+(4 if far else -4)-3,y+12,3.4,2.8),c[3] if not far else c[1])])
+    a.tf=o
+FX,FY=24,85          # her near fist, and the far one the same from the other side (FX2)
+FX2=117
+def elbow(x,y,far): return ((x-FX)*.25+15.4 if not far else (x-FX2)*.25+121.6),107+min(0,y-FY)*.5
+def forearm(a,x,y,far,kind='knife'):
+    """scaly, one shape from the elbow on the table to the wrist; the handle comes out below the fist; then the feathers round the elbow"""
+    c=(A[1],A[2],A[3]) if not far else (A[0],A[1],A[2]);s=-1 if far else 1;ex,ey=elbow(x,y,far);P=[(ex,ey),(ex+(x-5*s-ex)*.45-.6*s,(ey+y)/2+3),(x-4*s,y+2)];m=arm(a,P,[7.6,6.6,5.8],c)
+    q=path(P,[7.6,6.6,5.8]);N_=max(3,int((ey-y)/4.4))
+    for i in range(1,N_):
+        t=q[int(i*(len(q)-1)/N_)];u=min(len(q)-1,int(i*(len(q)-1)/N_)+1);dx,dy=q[u][0]-t[0]+1e-6,q[u][1]-t[1];l=math.hypot(dx,dy) or 1;nx,ny=-dy/l,dx/l;r=t[2]
+        a.line([(t[0]-nx*r*.9,t[1]-ny*r*.9),(t[0]+dx/l*-1.6,t[1]-dy/l*1.6),(t[0]+nx*r*.9,t[1]+ny*r*.9)],c[0] if i%2 else A[0],on=m)
+def elbows(a,x,y,far):
+    """the feathers of the sleeve hang round the forearm where it comes out"""
+    ex,ey=elbow(x,y,far);s=-1 if far else 1
+    for dx,dy,l,ln,c in((-7.4,-1.4,8,-2.6,3),(7.4,-1.4,8,2.6,1),(-3.6,-.6,8.6,-1,2),(3.8,-.6,8.6,1.2,2),(0,-.8,9,.3,3)): lock(a,ex+dx*s,ey+dy,l,ln*s,4.2,c if not far else max(1,c-1))
+def butt(a,x,y):
+    """the end of the handle, under the little toe"""
+    a.part([(x-2.2,y+1,1),(x+2.2,y+1,1),(x+2.8,y+10.6),(x,y+13.4),(x-2.8,y+10.6)],'#b0bccc',[(box(x-4,y,x-.7,y+14),'#eef4f4'),(box(x+1,y,x+4,y+14),'#7c88a0')])
 def spoon(a,x,y,rot,kind,load,far=0,fh=0):
-    """a fist with a knife or a fork in it, turned about the fist. load: what is on the fork"""
-    o=sub(a,rot,x,y)
-    if kind=='knife': cutlery(a,x+2,y-30,y+20,'knife')
+    """an arm from the elbow up, the fist, and a knife or a fork in it, turned about the fist. load: what is on the fork"""
+    forearm(a,x,y,far);o=sub(a,rot,x,y)
+    if kind=='knife': cutlery(a,x+2,y-30,y+2,'knife');butt(a,x+2,y)
     else:
-        cutlery(a,x,y-38,y+20,'fork')
+        cutlery(a,x,y-38,y+2,'fork');butt(a,x-1,y)
         if load=='fruit': fruit(a,x,y-40)
-    a.tf=o;fist(a,x,y,far)
+    a.tf=o;fist(a,x,y,far);elbows(a,x,y,far)
 def bulge(a,x,y,rx,ry,c=None):
     """something on its way down"""
     a.part(a.ell(x,y,rx,ry),N[1],[(a.ell(x-rx*.25,y-ry*.2,rx*.66,ry*.7),N[2]),(a.ell(x-rx*.4,y-ry*.45,rx*.26,ry*.24),N[3])],ol=N[0])
@@ -178,17 +194,14 @@ def rest(m='rest',e='rest',rot=0,dx=0,dy=0,sw=0,sp=0,n=(0,0,0),f=(0,0,0),load='f
     if bodyon:
         coat(b);neck(b)
         if mid: mid(b)
-        bib(b);pearls(b);wattles(b,sw,sp);head(b,rot,dx,dy,m,e);sleeve(b,0);sleeve(b,1)
+        bib(b);pearls(b);wattles(b,sw,sp);head(b,rot,dx,dy,m,e)
+        if keep: sleeve(b,0);sleeve(b,1)
     if keep and sink: over(a,b,0,sink)
     t=a if keep else b
     o=sub(t,0,0,0,0,tab);table(t);t.tf=o
     if bodyon and not keep:
-        if n!=(0,0,0): forearm(b,24+n[0],92+n[1],0,17)
-        if f!=(0,0,0): forearm(b,117+f[0],92+f[1],1,121)
-        if n==(0,0,0): cutlery(b,26,62,112,'knife');fist(b,24,92)
-        else: spoon(b,24+n[0],92+n[1],n[2],'knife',0)
-        if f==(0,0,0) and load=='fruit': cutlery(b,117,54,112,'fork');fruit(b,117,52);fist(b,117,92,1)
-        else: spoon(b,117+f[0],92+f[1],f[2],'fork',load,1)
+        for (q,far) in((n,0),(f,1)):
+            x,y=(FX2 if far else FX)+q[0],FY+q[1];sleeve(b,far,min(0,q[1])*.5);spoon(b,x,y,q[2],'fork' if far else 'knife',load if far else 0,far)
     if extra: extra(a if keep else b)
     if b is not a and not keep: over(a,b,0,sink)
     return a

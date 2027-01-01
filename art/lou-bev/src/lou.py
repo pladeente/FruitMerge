@@ -50,21 +50,29 @@ def body(a):
     a.part([(46,67,1),(40,72),(41,80),(50,87),(62,93,1),(57,82)],W[2],[([(42,68,1),(50,70,1),(56,82),(61,92,1),(48,82)],W[3]),([(44,79,1),(54,85),(62,93,1),(48,90,1),(40,83,1)],W[1])]);a.part([(91,67,1),(97,69),(99,77),(91,85),(77,92.6,1),(83,81)],W[1],[([(97,68,1),(101,78,1),(78,95,1),(90,82)],W[0]),([(90,66,1),(94,68,1),(84,82),(79,91,1)],W[2])])
     # her badge, pinned on crooked
     o=sub(a,-7,88,99);a.part(box(80,95,97,104),'#f2e6c8',[(box(80,102,97,104),'#c8b08c')]);a.stamp(82,97,["d...ddd.d.d","d...d.d.d.d","d...d.d.d.d","ddd.ddd.ddd"],{'d':'#84283a'});a.tf=o
-def near_arm(a):
-    """the elbow out, the sleeve pushed up, the forearm bare"""
-    f=a.part([(18,92),(11,92),(7,97),(9,103),(16,106,1),(26,100,1),(30,93,1)],F[2],[([(4,90,1),(20,90,1),(13,97),(11,104,1),(4,104,1)],F[3]),([(20,97,1),(32,92,1),(28,108,1),(14,108,1)],F[1])])
-    s=a.part([(40,71),(31,73),(22,79),(14,87),(10.6,94,1),(17,97.6),(27,98.6,1),(35,91),(41,82)],K[2],[([(39,69,1),(30,71.6),(21,79),(14,88),(13,95,1),(8,95,1),(10,80,1),(26,69,1)],K[3]),([(43,76,1),(37,86),(28,95,1),(28,101,1),(42,98,1),(46,84,1)],K[1])])
-    a.part([(9.4,91.4,1),(18,95),(28.4,96,1),(27.4,100.4,1),(17,99.4),(8,95.6,1)],K[3],[([(20,94,1),(30,94,1),(29,102,1),(18,102,1)],K[2])])
-    strokes(a,s,K[1],[(33,79),(28,84)],[(27,85),(22,90)]);daisy(a,31,76,s);daisy(a,21,85,s);daisy(a,33,89,s)
-def near_hand(a):
-    """on the back of the roll: knuckles, and four toes with round pads over its edge"""
-    o=sub(a,0,0,0,0,-5)
-    a.part([(9,98),(9.6,92),(14,88),(22,86.6),(30,88),(35,92.4),(35.6,97.6,1),(29,100),(16,100)],F[2],[([(6,86,1),(26,84,1),(21,90),(13,94),(10,101,1),(5,101,1)],F[3]),([(31,87,1),(39,92,1),(38,102,1),(24,102,1),(31,96)],F[1])])
-    strokes(a,None,F[1],[(16,92),(15,95)],[(22,91),(21.6,94)],[(28,92),(28.4,95)]) if 0 else None
-    for x0,y0,x1,y1 in((13,94.6,9.6,100.4),(19.4,95,17.8,103),(26.4,95,27.6,102.8),(32.4,94,36,100)):
-        a.part(limb(a,x0,y0,x1,y1,2.2,1.6)|a.ell(x1,y1+.4,3.1,2.7),F[2],[(limb(a,x0-.9,y0-1,x1-.9,y1-1,.9,.7)|a.ell(x1-1,y1-.5,1.5,1.1),F[3]),(limb(a,x0+1.6,y0,x1+1.6,y1+1,.6,.6)|a.ell(x1+1.5,y1+1.7,1.6,1.3),F[1])])
-        a.put(F[4],*[(int(v[0]),int(v[1])) for v in [(x1-1.4,y1-1)]]);a.line([(x0-1,(y0+y1)/2-.4),(x0+.6,(y0+y1)/2)],F[1])
-    a.tf=o
+SL=(K[1],K[2],K[3]);SK=(F[1],F[2],F[3]);GL=(Y[1],Y[2],Y[3])
+def toe(a,x0,y0,x1,y1,r=2.2,C=SK,hi=F[4]):
+    """a toe, its round pad at x1, y1"""
+    a.part(limb(a,x0,y0,x1,y1,r,r*.75)|a.ell(x1,y1+.3,r*1.4,r*1.25),C[1],[(limb(a,x0+r*.7,y0,x1+r*.7,y1+1,.6,.6)|a.ell(x1+r*.65,y1+r*.75,r*.75,r*.6),C[0]),(limb(a,x0-r*.4,y0-.6,x1-r*.4,y1-.6,r*.42,r*.34)|a.ell(x1-r*.45,y1-.4,r*.7,r*.55),C[2])])
+    if hi: a.put(hi,(int(x1-r*.6),int(y1-r*.4)))
+def sleeve_n(a):
+    """the near sleeve, short, pushed up: from the shoulder to its cuff above the elbow"""
+    m=arm(a,[(46,79),(39,79.6),(31.4,83)],[9.4,9.8,8.4],SL);strokes(a,m,K[1],[(43,87),(39,84),(37,86)],[(36,76),(33,79)]);daisy(a,39,75,m);daisy(a,35,85,m)
+    # no line where it grows out of the coat
+    yy,xx=np.mgrid[0:a.h,0:a.w];x0,_=a.at(44.6,0);q=(a.g==L)&grow(m)&(xx>x0);a.g[q]=K[2]
+    cuff(a,30.2,83.6,-7,4,8.8,3.6,SL)
+def near_rest(a,P=None):
+    """leaning on the roll: out of the cuff, round the elbow, back in to the wrist, and the hand flat on top. One shape"""
+    h=a.mask([(12,95),(13,90.4),(18,87.6),(26,87.4),(32.6,90),(36,94.6),(35,99),(28,101),(17,101),(12.4,98.6)])
+    std=P is None;P=P or [(34,82),(20,84),(8.6,87.6),(9.6,93),(18,94)];m=arm(a,P,[6.4,6,5.8,5.2,5],SK,extra=h)
+    a.g[h&m]=F[2];a.part([(13,92),(18,88),(27,87.4),(31,89.4,1),(24,91),(17,94),(13,97,1)],F[3],ol=None,cut=~m);a.part([(31,90,1),(38,94,1),(38,103,1),(22,103,1),(30,98)],F[1],ol=None,cut=~m)
+    d=P[2][0]-8.6;strokes(a,m,F[1],[(13+d,84.6),(14.4+d,88),(13.6+d,90.6)],[(7.6+d,90),(8.6+d,93)]);strokes(a,m,F[0],[(15.6+d,87),(15+d,89.6)]);a.put(F[4],(10,84),(20,80)) if std else None
+    for q in((15,97.6,12.4,102.6),(21,98.4,19.8,105),(27.6,98.2,28.6,104.6),(33,96.6,36,101.4)): toe(a,*q)
+def up_arm(a,kind,hx=15,hy=66,rot=0):
+    """put up, the elbow down by the roll: open (waving), point (one toe up), hold (round the edge of something). One shape from the cuff to the wrist"""
+    ex,ey=10.6,92.4;P=[(34,82),(21,87.6),(ex,ey),(ex+(hx-ex)*.5-1.4,(ey+hy)/2+2),(hx,hy+5)];m=arm(a,P,[6.4,6.2,6,5,4.3],SK)
+    strokes(a,m,F[1],[(15.6,84.6),(16.4,88)],[(hx-2.6,hy+10),(hx+1.4,hy+11)]);strokes(a,m,F[0],[(17,83.6),(17.4,86)]);a.put(F[4],(int(ex-3),int(ey-6)))
+    hand(a,kind,hx,hy,rot)
 def plunger(a,x=119,poly=0):
     """held up like a sceptre, the red cup at the top, chewed at the lip"""
     import math
@@ -72,12 +80,19 @@ def plunger(a,x=119,poly=0):
     m=a.part([(x-2,40,1),(x+2,40,1),(x+2,135,1),(x-2,135,1)],B[2],[(box(x-3,30,x-.6,130),B[3]),(box(x+1,30,x+3,130),B[1])]);strokes(a,m,B[1],[(x-1,52),(x-1,58)],[(x,63),(x,67)])
     c=a.part([(x-3.6,42,1),(x-4.4,38.6),(x-8.6,35.6),(x-11.6,29),(x-12,23,1),(x+12,23,1),(x+11.6,29),(x+8.6,35.6),(x+4.4,38.6),(x+3.6,42,1)],RB[2],[([(x-14,20,1),(x-5,20,1),(x-4.6,30),(x-2,43,1),(x-10,43,1),(x-14,30,1)],RB[3]),([(x+4.4,20,1),(x+14,20,1),(x+12,34,1),(x+4,44,1),(x+1,44,1),(x+5,32)],RB[1])])
     a.part(E(x,23,12,3.5),RB[2],[(E(x-3,22.3,7.6,2.2),RB[3]),(E(x+.4,23.4,9.2,2.2),RB[0])]);a.line([(x-8.6,29),(x-7.6,33)],'#ffc8a8',on=c);strokes(a,c,RB[0],[(x+7,28),(x+5.6,33)],[(x-1,33),(x,36)])
-def far_arm(a,f=0):
-    """out at the elbow and up again, the glove to the elbow"""
-    s=a.part([(93,72),(101,74),(109,80),(115,88),(118,95.6,1),(110,101,1),(103,97),(97,90)],K[1],[([(92,70,1),(102,74),(109,80.6),(112,88,1),(103,90),(94,84,1)],K[2]),([(104,96,1),(120,93,1),(120,104,1),(104,104,1)],K[0])]);daisy(a,103,81,s);strokes(a,s,K[0],[(106,88),(110,92)])
-    a.part([(106,99,1),(109,91+f*.5),(111.4,82+f,1),(124.6,81+f,1),(126,91+f*.5),(122,101),(115,106),(108.6,104)],Y[2],[([(104,100,1),(110,82+f,1),(116,82+f,1),(114,93+f*.5),(110,104,1)],Y[3]),([(121,80+f,1),(130,80+f,1),(126,100,1),(114,109,1),(112,105,1),(119,96)],Y[1])])
-    a.line([(112,94),(116,96)],Y[1]);a.line([(112,88),(115,89)],Y[1])
-def far_hand(a):
+def far_arm(a,f=0,x=119,open_=0):
+    """shoulder, short sleeve, the elbow out at the side, and up into the glove. f: how far the fist has gone, x: where it is"""
+    ex,ey=122.4,101.4+f*.25;hx,hy=x+.4,82+f
+    m=arm(a,[(97,80),(108,86),(117.4,94+f*.15),(ex,ey),(ex+.4,ey-7),(hx,hy+4)],[6.4,6.2,6.2,6.2,5.8,5.2],(F[0],F[1],F[2]));strokes(a,m,F[0],[(115.6,98),(118.6,97.4)])
+    # the glove, to the middle of the forearm, its rim turned over
+    gx,gy=ex+.2,ey-9;g=arm(a,[(gx,gy),((gx+hx)/2+.4,(gy+hy)/2),(hx,hy)],[6.8,6.2,6],GL);strokes(a,g,Y[1],[(gx-3,gy-3),(gx,gy-2)])
+    cuff(a,gx+.2,gy+3.4,hx-gx-.2,hy-gy-1,8.2,4.6,GL)
+    s=arm(a,[(90,78),(97,79),(104.6,83.6)],[9,9.4,8],(K[0],K[1],K[2]));daisy(a,100,76,s);strokes(a,s,K[0],[(95,84),(99,86.4)]);yy,xx=np.mgrid[0:a.h,0:a.w];x0,_=a.at(94,0);q=(a.g==L)&grow(s)&(xx<x0);a.g[q]=K[1]
+    cuff(a,105.8,84.4,7,4.6,8.4,3.4,(K[0],K[1],K[2]))
+def far_hand(a,open_=0,x=119):
+    if open_:        # let go of it: the glove wide open, in front of the stick
+        for q in((120,73,113.4,67.4),(121.6,70,119.4,61.6),(125.6,69.6,126,60.4),(128.6,72,130.4,64)): toe(a,*q,r=2.3,C=GL,hi=None)
+        a.part(a.ell(124.4,76.4,6.4,6.6),Y[2],[(a.ell(122.6,74.6,4,4),Y[3]),(a.ell(128,80,3.4,3.6),Y[1])],ol=Y[0]);return
     a.part([(111.4,83,1),(110,76),(113,69),(119.6,67.4),(126,70.6),(127.6,77.6),(126,84,1)],Y[2],[([(122.6,66,1),(130,68,1),(130,86,1),(122,86,1)],Y[1])])
     for yy in(70.6,75.4,80.4): a.part(limb(a,123,yy,113.4,yy+.4,2.2,2.2),Y[2],[(limb(a,122,yy-1.2,113,yy-.8,.9,.9),Y[3]),(limb(a,123,yy+1.5,113.6,yy+1.9,.7,.7),Y[1])])
 def scarf(a):
@@ -192,44 +207,41 @@ def tongue(a,P,r0,r1,tip=1):
     if tip: m=m|a.ell(x,y,r1*1.5,r1*1.35)
     a.part(m,PK[1],[(Z((-.8,-.8),.62),PK[2]),(Z((-r1*.5,-r1*.5),.22),PK[3])],ol=L)
     if tip: a.part(a.ell(x-.6,y-.8,r1*.9,r1*.7),PK[2],ol=None)
-def up_arm(a,kind,hx=15,hy=66,rot=0):
-    """the bare arm put up: open (waving), point (one toe up), hold (round the edge of something)"""
-    a.part(limb(a,14,96,hx,hy+5,6,4.4),F[2],[(limb(a,12,96,hx-1.8,hy+5,2.6,1.8),F[3]),(limb(a,18,97,hx+3,hy+6,1.8,1.3),F[1])]);strokes(a,None,F[1],[(hx-2,hy+14),(hx+2,hy+15)])
-    s=a.part([(40,71),(31,73),(22,79),(13,86),(6.6,90,1),(10,98),(18,103,1),(28,99),(35,91),(41,82)],K[2],[([(39,69,1),(30,71.6),(21,79),(12,86),(10,92,1),(4,92,1),(4,80,1),(26,69,1)],K[3]),([(43,76,1),(37,86),(28,95,1),(20,105,1),(42,104,1),(46,84,1)],K[1])])
-    a.part([(5.4,89.6,1),(12,90),(20,96),(23,101.6,1),(18.6,105,1),(13,99),(4,94,1)],K[3],[([(14,92,1),(24,98,1),(22,107,1),(10,100,1)],K[2])]);strokes(a,s,K[1],[(33,79),(28,84)]);daisy(a,31,76,s);daisy(a,22,86,s)
-    hand(a,kind,hx,hy,rot)
 def hand(a,kind,hx,hy,rot=0):
     o=sub(a,rot,hx,hy+5);tip=lambda x0,y0,x1,y1:(a.part(limb(a,x0,y0,x1,y1,2,1.5)|a.ell(x1,y1,3,2.8),F[2],[(limb(a,x0-.8,y0-.4,x1-.8,y1-.4,.8,.6)|a.ell(x1-.9,y1-.9,1.5,1.3),F[3])]),a.put(F[4],(int(x1-1.4),int(y1-1.4))))
     if kind=='open':
         for q in((-3,-1,-10,-5),(-2,-3,-5.4,-12),(2,-3,3,-13),(4,0,10.6,-7)): tip(hx+q[0],hy+q[1],hx+q[2],hy+q[3])
-    if kind=='point': tip(hx+.5,hy-3,hx+1,hy-13)
+    if kind=='point': tip(hx+4,hy-1,hx+7.4,hy-11.6)
     a.part(a.ell(hx,hy+1,6.6,6),F[2],[(a.ell(hx-2,hy-.6,4.4,4),F[3]),(a.ell(hx+4.6,hy+4,3,3),F[1])])
-    if kind=='point':
-        for i,x in enumerate((-4.4,0,4.4)): a.part(a.ell(hx+x,hy+2.6,2.5,2.9),F[2],[(a.ell(hx+x-.7,hy+1.8,1.3,1.5),F[3])])
+    if kind=='point':        # the one next to the thumb is up, the other two curled, the thumb laid across them
+        for x,y in((-4.6,-1.6),(-.4,-2.6)): a.part(a.ell(hx+x,hy+y,2.7,3.3),F[2],[(a.ell(hx+x-.7,hy+y-1,1.4,1.6),F[3])])
+        a.part(limb(a,hx+5.4,hy+3.4,hx-1.6,hy+1.8,2.3,1.8)|a.ell(hx-2.4,hy+1.6,2.9,2.6),F[2],[(limb(a,hx+5,hy+2.6,hx-1.6,hy+1,.9,.7)|a.ell(hx-3.2,hy+.9,1.4,1.1),F[3])]);a.put(F[4],(int(hx-3.6),int(hy+.4)))
     a.tf=o
 def fly(a,x,y,w=0):
     x,y=int(x),int(y);a.stamp(x-2,y-2,[["g...g",".gkg.",".kkk.","..k.."],[".....","gk.kg",".kkk.","..k.."]][w],{'g':'#dcd6e6','k':'#120a1c'})
-def rest(m='rest',e='rest',rot=3,dx=0,dy=0,down=0,near='roll',hp=(0,0,0),fy=0,sink=0,keep=0,pl=1,sp=(0,0),extra=None,bodyon=1,plr=0,top=None):
-    """sink: how far she has gone down. keep: the plunger and the roll stay where they are. plr: the plunger leans"""
+def rest(m='rest',e='rest',rot=3,dx=0,dy=0,down=0,near='roll',hp=(0,0,0),fy=0,sink=0,keep=0,pl=1,sp=(0,0),extra=None,bodyon=1,plr=0,top=None,let=0):
+    """sink: how far she has gone down. keep: the plunger and the roll stay where they are. let: her glove is off the plunger. plr: the plunger leans"""
     a=Art(136,114);b=Art(136,114) if sink else a;c=a if keep else b
     def plg(a):
-        o=sub(a,plr,119,112,0,fy);plunger(a);a.tf=o
+        o=sub(a,plr,119,112,0,fy);plunger(a,poly=plr!=0);a.tf=o
     if bodyon:
-        body(b);far_arm(b,fy)
-        if pl and c is b: plg(b)
-        if pl!=2: o=sub(b,0,0,0,0,fy);far_hand(b);b.tf=o
-        if near=='roll': near_arm(b)
+        body(b)
+        if let and pl and not keep: plg(b)
+        far_arm(b,fy if not let else -2,119 if not let else 123)
+        if pl and not keep and not let: plg(b)
+        o=sub(b,0,0,0,0,fy if not let else -2);far_hand(b,let);b.tf=o
         head(b,rot,down,dx,dy,m,e)
-        if near!='roll': up_arm(b,near,15+hp[0],66+hp[1],(hp+(0,))[2])
+        if near!='roll':
+            up_arm(b,near,15+hp[0],66+hp[1],(hp+(0,))[2]);sleeve_n(b)
         if extra: extra(b)
         if top: top(b)
     if not keep:
         rolls(b)
-        if near=='roll' and bodyon: near_hand(b)
+        if near=='roll' and bodyon: o=sub(b,0,0,0,0,-3);near_rest(b);b.tf=o;sleeve_n(b)
         spider(b,24,109,*sp)
+    if keep and pl: plg(a)
     if b is not a: over(a,b,0,sink)
     if keep:
-        if pl: plg(a)
         rolls(a);spider(a,24,109,*sp)
         if extra and not bodyon: extra(a)
     return a
