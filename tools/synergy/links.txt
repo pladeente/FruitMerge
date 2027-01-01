@@ -2251,3 +2251,214 @@ jackbox wire: While it hangs at the line the pile counts as reaching the gold li
 pogo wire: Each time it springs up to the line, the pile counts as reaching the gold line until it falls.
 cwill wire: Each time it springs up to the line, the pile counts as reaching the gold line until it falls.
 aurora wire: A Chameleon that floats up there counts as the pile reaching the gold line, and up there it is red.
+# More links for the quieter items (1 Jan 2027), each checked in the code
+tstem ladder: Its second merge is one size up from its first, so a Double Yolk takes two steps by itself.
+squash ladder: Its second merge is one size up from its first, so a Double Yolk takes two steps by itself.
+tyolk ladder: Every merge it pulls in is a size up from the last, step after step.
+marm gdel: A Lemon and an Orange make an Apple, and that Apple is gold.
+valen gdel: 1 fruit in 10 is an Orange, and two of them make a gold Apple.
+oblos gdel: Three times the Oranges, and two of them make a gold Apple.
+brom tpunch: Two Pineapples from the bed pay 3 coins.
+brom fever: Two Pineapples make a Peach, for +1.5 Mult.
+tbrz fever: Two Pineapples make a Peach, for +1.5 Mult.
+gourd fever: Two Pears make a Pineapple, for +1.5 Mult.
+espal fever: Two Pears make a Pineapple, for +1.5 Mult.
+gourd lslide: Two Pears make a Pineapple, which shakes the pile and gives +2 Mult.
+brom lslide: Two Pineapples make a Peach, which shakes the pile and gives +2 Mult.
+scrump bbrk: Two Apples make a Pear, and the first one of the jar gets ×3.
+espal bbrk: Two Pears make a Pineapple, and the first merge that big gets ×3.
+gold oak: Every Pear or bigger is a coin and +×0.06 Mult.
+gold heavy: Every Apple or bigger you make is a coin, at ×2.5 Mult.
+runner bbowl: Strawberries twice as often, and a pair in a combo is 20 points.
+chain bbowl: A Berry pair in a combo scores 20 points on top of its Mult.
+vineyd fry: Two Grapes make a Lemon, the biggest fruit it doubles.
+srain nurs: 1 fruit in 6 is a Cherry or a Strawberry, and each one in the jar is +0.25 Mult.
+srain pip: More small pairs, and each one grows it.
+srain punnet: Cherries and Strawberries can always be free.
+rpos lowp: It never makes anything bigger than an Orange, so the row goes on.
+bpos heavy: It carries an Orange or bigger, so its merge makes an Apple or bigger, for ×2.5 on top.
+bpos cider: It brings Apples and Pears to their twins, for ×3 on top.
+bpos tiki: It carries a Pineapple to its twin.
+sink low: Heavy fruit sink to the bottom third, where merges get ×2.
+sink fshow: Heavy fruit sink to the floor, where merges score 15 more.
+boom shortf: Every 6th drop is up to +0.6 Mult.
+boom shrap: 5 fruit in a blast, and each one counts as a merge.
+boom compost: Every fruit it blows up is +0.05 Mult for the run.
+gtree cblast: Half of what it hits explodes as well, and each one still counts as a merge.
+piggy bank: 3 more coins a jar to earn interest on, and the most a jar can pay is 8.
+piggy cint: More coins held, more interest, more Mult.
+mole cbin: Each fruit it eats takes a coin off your next seeds, up to 3.
+pet cbin: Each fruit it eats takes a coin off your next seeds, up to 3.
+boom cbin: One blast is 3 fruit, all it needs.
+sbank abacus: Cheap levels on a seed that is level 3 already, each +0.2 Mult.
+packet sbank: A coin off, on a price that has stopped rising.
+pet dbag: +0.1 Mult a meal.
+mole dbag: +0.1 Mult a meal.
+mole treats: 30 more points a meal.
+pet treats: 30 more points a meal.
+bowl dbag: Each meal is +0.3 and +0.1 Mult.
+dbag wfed: Each meal is Mult, and the 3rd is ×2 as well.
+appetite chrys: More fruit it can eat, so the 4th meal comes sooner.
+treat collar: A Treat is 1 XP, and a Collar makes it 2.
+sharp sbirch: Every 4th drop is a Magnet to lay beside a Bridge.
+second sbirch: 1 fruit in 5 is the same as the last, so there is a pair to lay on a Bridge.
+hotbed sbirch: A combo gives you the Magnet a Bridge wants beside it.
+polar bull: Static pushes the rest aside, so its twin can fall straight onto it.
+mutag polar: Some of its fruit are Static, and the tool turns those into Magnets.
+tsmith tether: It needs 2 less charge.
+elbow tether: Every string you tie is +0.04 Mult.
+metro hotbed: Combos stay alive longer, so more of them reach 3.
+chain hotbed: Both want a combo of 3.
+metro droll: Combos stay alive longer, so more of them reach the 3rd merge.
+tstem droll: A Double Yolk is two merges by itself, one short of the roll.
+tyolk droll: A Double Yolk that finds two more matches is the 3rd merge.
+syrup ffox: A syrupy fruit is Sticky, so its merge gets ×2.
+balc pcook: A merge above the gold line is in the top half too: 40 points and ×3.
+lode lout: A Magnet finds its match in the dark.
+lodestar lout: Makes a Magnet, which finds its match in the dark.
+glade lout: Glowing fruit stay lit in the dark.
+mono practice: The size you start with drops twice as often, and its count climbs.
+bmin practice: The size that rings is the size you keep making.
+# Fusions and who they go with (1 Jan 2027)
+stopw wildfire: Combos stay alive longer in a Lap, and every merge in one is worth more than the last.
+glade wildfire: A Glow merge is always in a combo, so it always gets the combo's Mult.
+hothouse mania: Apples to pair, and the Pear they make gets ×3.
+horn mania: Big merges get ×3 and give the drop back.
+shoe mint: 1 in 2 merges pays a coin, not 1 in 4.
+mint beckon: Every coin it wins on a merge is +0.04 Mult for the run.
+mint wallet: Coins all jar long, and each one you hold is +0.1 Mult.
+whistle bfly: One more meal towards the 3 that make a butterfly.
+bbrush bfly: The bee comes 1 drop sooner.
+hive bfly: 1 fruit in 6 arrives pollinated, and it scores ×4.
+hive nectar: More pollinated fruit in the jar for your pets to eat first.
+pet nectar: It eats the pollinated fruit first, and that meal scores ×3.
+bbrush nectar: The bee comes 1 drop sooner.
+pet zoo: Every meal is +0.5 Mult, and every 5th calls all your pets.
+wfed zoo: Three meals are +1.5 Mult and ×2.
+dbag zoo: Each meal is +0.6 Mult with both.
+bbrush circus: The lorikeets come 1 drop sooner, so there are more Wildcards.
+cider circus: A Wildcard merge counts as a Pome merge too, for ×3.
+zest circus: A Wildcard merge counts as Citrus too, +0.3 Mult each.
+fore bprey: See which twin to leave open for the next dive.
+cellar bprey: Hold a fruit back until its twin is open and a dive is ready.
+dew dawn: Your first 6 drops are Cherries, and they hop to each other at ×2.
+ckt dawn: It bites on each of your first 6 drops.
+curr dawn: It calls on each of your first 6 drops, and your last merge scores again each time.
+crit mockb: Both pay on the 5th merge: ×5, and scored three times.
+swoop mockb: Each call makes your next merge ×2.
+reach rottn: Put the fruit down in the middle third yourself.
+amph rottn: The middle third pays twice, ×2.5 for each.
+ckt dbomb: Every bite makes your next merge ×6.
+bbath dbomb: Birds come 1 drop sooner, so ×6 comes round sooner.
+swap dbomb: Only 3 charge, and each use is ×3 and 2 drops off your birds' wait.
+bbath bseed: A bite every 3 drops instead of 4.
+swoop bseed: Each bite makes your next merge ×2.
+ripen cring: Line up the size it likes.
+twin cring: Copy a fruit to make the same size twice in a row.
+mono cring: The first size you merge drops about twice as often, so you make the same size again and again.
+stopw scell: More merges in a combo, and the whole of it is scored again at full points.
+glade scell: A Glow merge keeps the combo going, so there is more of it to score again.
+beckon wfort: The first merge of every combo is a sure win.
+snake wfort: Its 1 in 6 comes twice as often, and always on the first merge of a combo.
+cider mball: A Wildcard merge counts as a Pome merge too, for ×3.
+vine mball: More Wildcards, and each merge makes a fruit two sizes up.
+dew tmach: Your first 6 drops are Cherries, so your last 6 are Cherries too.
+clutch tmach: Your last 5 drops are ×2.5 on top of ×2.
+shoe slotm: Its coins and its ×4 both come twice as often.
+beckon slotm: A coin or a ×4 on a merge is +0.04 Mult for the run.
+low picnic: A merge on the floor is in the bottom third as well, ×2 for each.
+sink picnic: Heavy fruit sink to the floor, where merges get ×2.
+tstem orchs: A Double Yolk is two merges for one drop, on the way to the whole tune.
+stopw orchs: You drop faster in a Lap, and a combo of 8 comes within reach.
+hunter hall: 1 fruit in 6 is gold, and each gold merge is +×0.5.
+hunter gstd: Every gold fruit pays coins, and those coins become Mult.
+bee alpha: When she pollinates, the next pet comes too.
+mole alpha: When it eats, the next pet comes too.
+treat alpha: The XP of a Treat counts three times.
+mole feast: Each meal is +0.15 Mult, and the 3rd is ×2.5.
+bonfire feast: Every meal lights the next 3 merges, and after 3 meals they get ×2.5 as well.
+bowl feast: Each meal is +0.45 Mult with both.
+bee hcomb: She brings the pollinated fruit, each +0.6 Mult while it waits.
+hive hcomb: 1 fruit in 6 arrives pollinated, +0.6 Mult while it waits.
+hcomb abacus: 2 seed levels a jar, each +0.2 Mult.
+boom cluster: Every 6th drop is a Boom fruit, and everything it hits explodes too.
+cluster compost: Every fruit it destroys is +0.05 Mult for the run.
+cluster demo: Every fruit it destroys is 3 points on every later merge of the jar.
+vine fdeck: More Wildcards, at full points and ×1.5.
+masq fdeck: Each of its Wildcards counts as all six families.
+vine carnival: Each Wildcard can set off the ×4 by itself in a combo.
+carnival cider: A Wildcard merge counts as a Pome merge too, for ×3.
+gtree citblast: Every 7th fruit is a Boom fruit to throw at your Citrus.
+lterr citblast: Twice the Lemons for it to hit.
+shake gfin: One throw can set off a long combo, and all of it is scored again at half.
+tstem gfin: A Double Yolk is a combo of 2 by itself.
+prosp fknox: More gold fruit, more coins, more Mult.
+fknox wire: Gold fruit can stand over the line, so it is safe to stack up to the gold line.
+mole gdig: Each fruit it eats is 2 coins and turns a neighbour gold.
+gdig hall: The fruit it turns gold are +×0.5 each when they merge.
+ripen wshop: It needs 2 less charge, and every 3rd use of a tool is free.
+drive wshop: The free use still counts, +0.3 Mult.
+wshop elbow: The free use still counts, +0.04 Mult for the run.
+reach amph: Put the fruit down on the floor in the middle yourself.
+sink amph: Heavy fruit sink to the floor, where the middle third scores twice.
+bank hfund: More interest, and each coin of it is +0.08 Mult.
+vault hfund: More interest, and each coin of it is +0.08 Mult.
+piggy hfund: More coins held, more interest.
+sling cpult: You need the Slingshot for it to do anything.
+cpult trick: The throw bends towards its twin, so a bank shot is easier to finish.
+goose cint: Up to 10 coins of interest a jar, each +0.05 Mult for good.
+goose wallet: Coins every jar, and each one you hold is +0.1 Mult.
+swap headline: Only 3 charge, so +0.5 Mult and ×3 come round quickly.
+headline drive: Every tool use is +0.8 Mult with both.
+smoothie compost: Each fruit it blends counts as destroyed, +0.05 Mult for the run.
+smoothie ash: Each fruit it blends counts as destroyed, for 15 points more.
+svault sbank: 2 coins off, on prices that stop rising at level 3.
+corch keep: Two Cherries make a Strawberry, and every one you make is +0.04 Mult.
+whistle frenzy: A feeding round on call, up to 3 fruit at 90 points each.
+frenzy bonfire: Every meal lights the next 3 merges.
+midas gage: One gold fruit is enough to start: every merge it goes through stays gold.
+gage hall: Every merge in the gold line is +×0.5, up to ×3.
+hot sing: Every pair a black hole merges is +0.15 Mult.
+hoard hgard: The line is 15% of the jar higher, so more fruit fit in.
+compost pkeg: Every fruit it blows up is +0.05 Mult for the run.
+pkeg demo: Every fruit it blows up is 3 points on every later merge of the jar.
+gapple mill: 1 fruit in 12 is a gold Apple, and two of them are ×4.
+mill ash: The fruit it crushes counts as destroyed, for 15 points more.
+runner jam: More Strawberries, for Berry merges at 25 points and ×1.5.
+vineyd jam: More Grapes, for Berry merges at 25 points and ×1.5.
+stopw aval: More combos in a Lap reach the 3rd, 4th and 5th merge.
+aval x still2: The 5th merge of a combo shakes the jar, and every fruit has to settle again.
+boom bigbang: Every 6th drop grows what it hits by two sizes.
+wcard bigbang: The Boom turns into a Wildcard, which scores full points.
+pancake hfest: One free level a jar gets a size to level 3 sooner.
+hglass stories: Its Ghosts sink through the pile as well.
+hglass smash: 1 fruit in 8 is Glass, +0.25 Mult each time one shatters.
+hhen spurt: Its Overripe fruit grow by themselves, +0.06 Mult each.
+hhen second2: The merge a Double Yolk pulls in is +0.1 Mult.
+lthick cactus: Every fruit its thorns pop is +0.1 Mult.
+lthick colours: Every Chameleon that merges adds Mult by its colour.
+sporch stories: Its Ghosts sink through the pile as well.
+pet bushg: It eats 1 drop sooner and gets a skill point, and each meal grows your smallest fruit.
+lori bushg: They come 1 drop sooner and get a skill point.
+ckt sanct: It bites 1 drop sooner and gets 2 skill points.
+fortune dtake: Every 4th fruit is a repeat, so the same merge twice in a row is easier to line up.
+# The quieter charms again
+bbath ckt: A bite every 5 drops instead of 6.
+bbath curr: A call every 7 drops instead of 8.
+bbath whip: A crack every 6 drops instead of 7.
+bbath flock: Birds act sooner, and small fruit hop each time.
+hive xpol: There is a pollinated merge in every jar to level a seed.
+boom zbomb: Every 6th drop is a Boom fruit to throw at your Citrus.
+lterr zbomb: Twice the Lemons for the Boom fruit to hit.
+ricochet pinball: Each wall bounce is +0.2 Mult for the jar and ×1.25 for that fruit.
+curve trick: After the wall it bends towards its twin, so a bank shot is easier to finish.
+lob ricochet: A faster throw reaches more walls.
+hvig2 couple: Each kind can be up to 55% of your drops, so two different ones meet more often.
+hvig3 para: Always another variant in the jar to drink.
+hvig4 herb: Nearly every drop can be a variant.
+tsh2 elbow: Three copies of a tool are three uses.
+tsh3 elbow: Four copies of a tool are four uses.
+heir vintage: Both grow every time you clear a jar.
+terr slist: Make the fruit you hold a size smaller or bigger, so it fits the list.
+second mono: Repeats and a size that drops twice as often, so the same pair comes again and again.
+psq nurs: A Strawberry made pushes its neighbours apart, which gives small fruit room.

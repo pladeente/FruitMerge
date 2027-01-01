@@ -212,6 +212,9 @@
 . Its own size is never pushed, so its match has a clear way in.
 . Polarity turns every Magnet Static and every Static fruit into a Magnet.
 + polar
++ mutag: Static is one of its 11 kinds.
++ chim: With nothing in your Orchard that makes variants, the new fruit can be Static.
+* bull: Its twin has a clear way down, so the hit is clean.
 * lode: Its Magnets are what Polarity turns.
 ## t.sticky | Sticky fruit | Fruit you can get | mtap | sticky
 ~ Stays exactly where it lands, but still merges.
@@ -372,7 +375,7 @@
 . Devilled Egg: the new fruit pops the smallest fruit on the way to its match, which counts as a merge, then pulls the match in.
 . Headless: a Ghost that sinks to the floor, pops the smallest fruit it passed and grows a size. If it passed none, it turns Thorny.
 . Flytrap: every 4 drops it eats the smallest fruit touching it, up to an Orange (5), and grows a size, up to a Pineapple (8).
-. Party Popper: merged, it drops a Cherry that is a Chameleon.
+. Party Popper: a Seedpod whose Cherry is a Chameleon half the time.
 . The twelve hybrids each have an Orchard fusion. The Splice and Odd Couple can make them too.
 . Every fruit a Headless, Flytrap, Devilled Egg, Conker, Chandelier half, Barbed Wire or Mousetrap pops counts as a merge. A plain Thorny fruit needs Briar Patch for that.
 . Doppelgänger: a Ghost that sinks to the floor, turns into the size of the last fruit it passed, then is a Chameleon.
