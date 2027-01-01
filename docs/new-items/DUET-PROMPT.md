@@ -1,6 +1,6 @@
 # New items: icons and animations, for Duet
 
-73 items the user passed on 1 Jan 2027: 14 tools, 9 charms that help a tool, 50 fusions. 12 batches of 6, then 1. **Draw one batch, stop, show it, and wait for the user's yes before the next.**
+74 items the user passed on 1 Jan 2027: 14 tools, 9 charms that help a tool, 51 fusions. 12 batches of 6, then 2. **Draw one batch, stop, show it, and wait for the user's yes before the next.**
 
 **Each item gets an icon and its animation. Art only.** Do not write or change any game code, and do not change what an item does: Claude Code builds it in. The line in italics under each name is only there so you know what the picture has to tell.
 
@@ -35,7 +35,7 @@ One image pixel is one cell of the game, the same cell the fruit are drawn in. N
 **Rim piece.** A solid object that stands on the jar's rim for as long as the item is held, and acts in place when the item does something.
 - Its foot is on the bottom row, its middle on the middle column, in every frame.
 - The sizes in the list are at rest. **Nothing goes higher than 40 cells, flying parts and the top of a jump included.** A plain charm stays under 30.
-- Sideways the score bar hides the top of a tall piece. So the part that moves, or that shows a count, sits as low as it can.
+- Sideways the view zooms out to show a tall piece, and on a small phone the score bar still covers its top. So the part that moves, or that shows a count, sits as low as it can.
 - No see-through parts but real glass. No ground, no shadow under it.
 
 **Bits.** Small things that come out of a merge, fall, fly up or run down the glass, and are gone. Nothing bigger than the sizes in the list, never a set piece over the fruit. The game throws them: draw each bit by itself with its frames, and show them thrown in the preview.
@@ -164,9 +164,9 @@ An arcade claw: a steel hub with a red band and three prongs, rubber tips. **Pos
 
 ### 3.1 Flippers (`flip`), in the jar
 
-*6 coins, 10 charge. Two flippers come out at the floor for 10 seconds. Tap the left or the right half of the jar to flick. Fruit they hit count as thrown.*
+*6 coins, 10 charge. Gives you 6 flicks. Two flippers come out at the floor. Tap the left or the right half of the jar to flick, and they go back in after the 6th. Fruit they hit count as thrown.*
 
-Two pinball flippers for the jar's floor, red rubber with a white stripe and a steel pivot, each 46 long and 9 thick. Left and right drawn each on its own. **Poses:** down, 3 in between, up, and the spring back. A round lamp above each pivot, off and on. They come up out of the floor, 6 frames. **Icon:** two red flippers with a gap of four cells between them, unlike the Pinball icon: with their lamps, no ball.
+Two pinball flippers for the jar's floor, red rubber with a white stripe and a steel pivot, each 46 long and 9 thick. Left and right drawn each on its own. **Poses:** down, 3 in between, up, and the spring back. A strip of 6 small round lamps for the flicks left, one goes out with each flick: a lamp on, off, and going out (3 frames). They come up out of the floor, 6 frames. **Icon:** two red flippers with a gap of four cells between them, unlike the Pinball icon: with a lamp on each, no ball.
 
 ### 3.2 Pinball Machine (`pinm`), rim piece
 
@@ -548,4 +548,8 @@ A fairground hall of mirrors: three bent mirrors in gold frames with bulbs, one 
 
 A mine cart on a short track coming out of a vault door, 62 wide, 36 tall. The cart in 5 stages, from empty to a heap of gold that spills. **Act:** the door turns and swings open, the cart rolls out, a coin jumps from the heap, 16 frames. **In the jar:** gold that spreads over a fruit from one side, in 4 sizes (16, 30, 42, 56 across), 6 frames.
 
-Tightrope and a new Brinkmanship join batch 13 once their rules are settled.
+### 13.2 Tightrope (`tight`), rim piece
+
+*Rare + Rare. ×3 Mult while the pile reaches the gold line. ×3 more while it is over the line. You have 2 more seconds over the line before the jar is lost. Every time you get back under, this gains ×0.25 Mult for the run, up to twice a jar.*
+
+A rope across the whole jar between two short striped poles, one on each corner of the rim, 30 tall. A cheeky cherry, 14 across, stands on the rope and holds a long balancing pole. **Rest:** it takes small steps on the spot and the pole tips, 4 frames. **Over the line:** the rope sags and it wobbles hard, arms out, 6 frames of a loop. **Act (back under the line):** it finds its balance and bows, 12 frames. The rope runs at the front, thin, one fruit wide of free room in the middle below it. **Icon:** a cherry with a pole on a rope.

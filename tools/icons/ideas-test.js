@@ -1,5 +1,6 @@
 /* NODE_PATH=$(npm root -g) node tools/icons/ideas-test.js [folder]: drives the Ideas tab in a browser with a pretend database, at the tablet's and a phone's size, both ways. Every line should say ok */
 const {chromium}=require('playwright'),http=require('http'),fs=require('fs'),path=require('path'),OUT=process.argv[2],PG=path.join(__dirname,'page'),J0=JSON.parse(fs.readFileSync(PG+'/ideas.json','utf8')),ALL=J0.g.flatMap(g=>g.i),ITEMS=new Set(JSON.parse(fs.readFileSync(PG+'/fuse.json','utf8')).i.map(x=>x.id));
+if(ALL.length<2){console.log('The list has under 2 ideas: nothing to test');process.exit(0);}
 const T={html:'text/html',js:'text/javascript',css:'text/css',json:'application/json',png:'image/png'};
 const srv=http.createServer((q,r)=>{const f=q.url.split('?')[0].slice(1)||'index.html';fs.readFile(path.join(PG,f),(e,b)=>{r.writeHead(e?404:200,{'Content-Type':T[f.split('.').pop()]||'text/html','Cache-Control':'no-store',Connection:'close'});r.end(b);});}).listen(0,async()=>{
 let bad=0;const ok=(n,v,x='')=>{if(!v)bad++;console.log((v?'ok    ':'WRONG ')+n,v?'':x);},b=await chromium.launch(),U='http://localhost:'+srv.address().port+'/';

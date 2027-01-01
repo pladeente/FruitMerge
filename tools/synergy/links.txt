@@ -322,7 +322,7 @@ knife x tidy: It turns one fruit into two.
 hibachi wsock: Longer flights give you more time to cut.
 hibachi moon: Fruit hang in the air for all 3 swipes.
 # Harvest
-harvest brink: Merge at ×3 over the line, then remove the danger and start the clock again.
+harvest brink: Merge at ×3 over the line, then take away what is over it. That counts as getting back under, so it grows.
 harvest wire: Keep the pile at the gold line and trim only what goes over.
 harvest ash: 15 points for each fruit, on top of its size.
 harvest bonfire: Removes fruit, so your next 3 merges are ×2.
@@ -391,9 +391,9 @@ rgard hstone: More rocks, each ×1.2.
 garg wire: Rocks fill the jar safely up to the gold line.
 hstone geode: The curse's rocks turn into gold fruit.
 geode hall: Rocks become gold, and gold merges are +0.5 Mult.
-brink fuse: One more second over the line.
+brink fuse: One more second over the line, to merge at ×3 and get back under.
 brink wind: The line moves up just as you cross it.
-brink phoenix: Going too far costs half the jar, not the run.
+brink phoenix: Going too far costs half the jar, not the run. Being saved does not make Brinkmanship grow.
 glass x brink: Going over the line breaks it.
 glass tidy: A short pile never breaks it.
 wire x tidy: One wants a tall pile, the other 6 fruit.

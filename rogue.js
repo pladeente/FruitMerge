@@ -291,7 +291,7 @@ gapple:{n:'Golden Apple Tree',r:2,c:9,o:1,rv:'Every 12th fruit is a Cherry (1).'
  hall:{n:'Hallmark',r:1,c:6,d:'Starts at ×1 Mult, +0.5 for every gold fruit merged this jar (up to ×3).',x:c=>Math.min(3,1+.5*(c.gm||0))},
  fright:{n:'Stage Fright',r:2,c:9,d:'×2 Mult while every tool you hold is fully charged.',x:c=>c.tf?2:1},
  foot:{n:"Rabbit's Foot",r:0,c:5,req:['lucky','snake','fourleaf'],d:'+0.15 Mult for the rest of the jar every time Lucky Clover, Snake Eyes or Four-Leaf Clover misses on a merge.',add:c=>(c.ms0||0)*.15},
- brink:{n:'Brinkmanship',r:2,c:9,d:'Merges made while the pile is over the line get ×3 Mult.',x:c=>c.ov&&c.l>=0?3:1},
+ brink:{n:'Brinkmanship',r:2,c:9,d:'Merges made while the pile is over the line get ×3 Mult. Every time it was over for half a second and you get it back under, this gains ×0.25 Mult, up to twice a jar. Starts at ×1.',x:c=>(1+(c.ch.v||0))*(c.ov&&c.l>=0?3:1),live:'x'}, /* v1.305 (the user: the pay-off was poor for a near loss): the escape pays too, see bkO in the engine */
  ftree:{n:'Family Tree',r:1,c:6,d:'These fruit come in pairs: Strawberry and Grape, Lemon and Orange, Apple and Pear, Rockmelon and Watermelon. Each one adds half of its partner\'s seed levels to its own. Peach and Pineapple have no partner.'},
  /* v1.148 variant payoffs, each opened by a Variety award: Specimen Board (+Mult per variant kind this jar, c.vn), Chimera (a merge with a variant makes a variant) */
  spec:{n:'Specimen Board',r:0,c:4,d:'+0.5 Mult for each different fruit variant dropped in this jar.',add:c=>(c.vn||0)*.5},

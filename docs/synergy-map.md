@@ -941,7 +941,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Harvest** (no rarity, 6 coins, 12 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Every fruit over the line is removed and scores the points of its size.
 - Whirl: Whirl stops the over-the-line clock for a few seconds, Harvest takes what is left up there.
-- Brinkmanship: Merge at ×3 over the line, then remove the danger and start the clock again.
+- Brinkmanship: Merge at ×3 over the line, then take away what is over it. That counts as getting back under, so it grows.
 - High Wire: Keep the pile at the gold line and trim only what goes over.
 - Ashes: 15 points for each fruit, on top of its size.
 - Bonfire: Removes fruit, so your next 3 merges are ×2.
@@ -1800,14 +1800,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Destroyed fruit (uses it)
 - Fruit variants (uses it)
 
-**Brinkmanship** (Rare, 9 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): Merges made while the pile is over the line get ×3 Mult. Opened by On the Brink.
+**Brinkmanship** (Rare, 9 coins. shop 1 in 250 (8.8% of runs), Charm Crate 1 in 200, gold crate 1 in 180, melon crate 1 in 63, wooden crate 1 in 470): Merges made while the pile is over the line get ×3 Mult. Every time it was over for half a second and you get it back under, this gains ×0.25 Mult, up to twice a jar. Starts at ×1. Opened by On the Brink.
 - Whirl: It resets the clock while the pile is over the line, so you can stay up there longer.
 - Petrify: Stone never counts as over the line, so a tall pile is safer.
 - Shears: Shrinks the one fruit that is about to end the run.
-- Harvest: Merge at ×3 over the line, then remove the danger and start the clock again.
-- Slow Fuse: One more second over the line.
+- Harvest: Merge at ×3 over the line, then take away what is over it. That counts as getting back under, so it grows.
+- Slow Fuse: One more second over the line, to merge at ×3 and get back under.
 - Second Wind: The line moves up just as you cross it.
-- Phoenix: Going too far costs half the jar, not the run.
+- Phoenix: Going too far costs half the jar, not the run. Being saved does not make Brinkmanship grow.
 - Against Glass Blade: Going over the line breaks it.
 - The Tide: When the line drops, more merges happen over it.
 - The Lid: A lower line puts more of your merges over it.
@@ -3950,7 +3950,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Gold fruit (makes it)
 
 **Phoenix** (Legendary, 15 coins. Charm Crate 1 in 94, melon crate 1 in 180): Starts at ×1 Mult. Once in every jar, if the pile overflows, the top half of the jar is cleared instead. Each fruit cleared scores twice its size's base points. Then Phoenix gains ×0.5 Mult. Takes no charm slot.
-- Brinkmanship: Going too far costs half the jar, not the run.
+- Brinkmanship: Going too far costs half the jar, not the run. Being saved does not make Brinkmanship grow.
 - Heirloom: Saves the run in every jar, and Heirloom needs a long run.
 - Against The Grandmaster: It does not stop his win.
 - Against Helix: It does not stop her bar.
@@ -6628,7 +6628,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **Slow Fuse** (Common, 4 coins, buy up to 2 times, 2 coins more each time. shop 1 in 18.6 (72% of runs)): The pile can sit over the line 1 second longer before the run ends.
 - Harvest: A second longer over the line to let more pile up first.
-- Brinkmanship: One more second over the line.
+- Brinkmanship: One more second over the line, to merge at ×3 and get back under.
 - The Masks: One more second before either jar ends the run.
 - The Storm: Floating fruit bob over the line, and this buys a second.
 - The Tide: The line comes back up, so a second more is often enough.
