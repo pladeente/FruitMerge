@@ -25,10 +25,12 @@ kwwwwwwwwwwwwwwwwwwwssk.
 kwwwwwwwwwwwwwwwkCk.....
 kswkswwkswwkswwkkk......
 .kk.kkk.kkk.kkk.k......."""
+def pal():
+    s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../icons24.js'),encoding='utf8').read();return dict(re.findall(r"(\w):'(#[0-9a-f]{6})'",re.search(r'PXP24=\{([^}]*)\}',s).group(1)))
+PAL=pal()
 if __name__=='__main__':
-    import json
     R_=ICON.split('\n');assert len(R_)==24 and all(len(r)==24 for r in R_),[len(r) for r in R_]
-    s=open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../icons24.js'),encoding='utf8').read();pal=dict(re.findall(r"(\w):'(#[0-9a-f]{6})'",re.search(r'PXP24=\{([^}]*)\}',s).group(1)))
+    pal=PAL
     a=Art(24,24)
     for y,r in enumerate(R_):
         for x,c in enumerate(r):

@@ -1,26 +1,64 @@
-# Lou and Big Bev, second drafts (1 Jan 2027)
+# Lou and Big Bev (1 Jan 2027, animated)
 
-Stills for Dee to judge. **Art only, nothing in the game uses it, nothing is animated. Waiting on Dee's yes to the look.** Never merge this branch: `art/` on main would be published by Pages. Checked against v1.302. Drawn with the kit of the other four (`tools/tygar/kit.py`).
+Dee, 1 Jan: "1 in 9 in fine, do the animations now". **Art only: nothing in the game uses it and no game file is changed.** Never merge this branch: `art/` on main would be published by Pages. Copy the files over instead. Drawn against v1.302 with the kit of the other four (`tools/tygar/kit.py`).
+
+**How often (Dee's answer): Lou joins the shared roll (`WHOD`, 1 depth in 12) like the others, with no weight of her own.** That is about 1 full run in 9. Bev the same.
 
 | File | What it is |
 |---|---|
-| `cast-six.png` | All six map characters at one scale, the other four out of the game's own files |
-| `lou-1-meeting.png`, `lou-2-flush.png` | Lou: met outside her dunny, then the flush |
-| `bev-1-meeting.png`, `bev-2-seeds.png` | Big Bev: met in the rainforest, then the seed tray |
-| `lou-ticket.png`, `lou-ticket-24.png` | Her ticket "Lou O's U" as a bag icon, big beside two of the game's bag icons, and at 24x24. The grid is `ICON` in `src/ticket.py`, in `PXP24` letters |
-| `src/` | `python3 stills.py <folder>` draws the four stills. `lou.py`, `bev.py` the portraits (136x114, the size of the other four), `places.py`, `close.py`, `ui.py` mock-up boxes in the game's font |
+| `lou-art.js`, `bev-art.js` | `LOUA` and `BEVA`: every picture, in the format of `tygar-art.js` (P, R, F, A, S, W). 326 and 278 KB before zipping |
+| `lou-bev-lines.js` | `LOUL` and `BEVL`: the lines, laid out as in `lines.js` |
+| `clip-*.mp4` | The whole visit of each, sideways and upright. Lou 100 s, Bev 58 s |
+| `shots-*.png`, `moods-*.png`, `map.png` | Stills out of the clips, every pose by name, the map figures |
+| `lou-ticket.png`, `lou-ticket-24.png` | "Lou O's U" as a bag icon. The grid for `PXD24` is `ICON` in `src/ticket.py` |
+| `cast-six.png`, `lou-1-meeting.png` to `bev-2-seeds.png` | The stills Dee said yes to |
+| `src/` | The Python. `python3 export.py ..` (75 s) draws the two art files, `python3 clip.py lou s out.mp4` a clip (`bev`, `u`), `python3 ../../../tools/tygar/audit.py ../lou-art.js` the edge check |
 
-Stills are sideways only, 246x120 cells seen (270x144 with the 12 spare), 6 times as big. Upright comes with the animation.
+**Dee's own:** the minigame idea, what 1, 2 and 3 good pulls let you choose, no locked charms, swap or ticket, the name "Lou O's U", her coming back by ticket, the rhymes on Lou, Bev's trade and the + and -. **Suggestions:** both names, every line but the one marked, all numbers and timings, the gags, and what is marked below.
 
-## From Dee
-- Round 1: Lou "maybe something behind a minigame". Bev: the rarer the item, the more seed levels, given out with + and - in any order.
-- Round 2: "They both look a little different from the standard of the other 4 characters." Bev's trade is fine.
-- Lou, round 2: you choose a charm from your Almanac and she hands it over. 1 good flush a Common, 2 Common to Uncommon, 3 Common to Rare, or Cursed. Nothing locked behind an award. No space: swap, or a handwritten Legendary ticket for the bag, "Lou O's U", used later the way Tygar is repaid, and she pops up again: "You want to use Lou's O U, go and choose!" She talks in rhymes on Lou.
+## The pictures, in order (12 ticks a second)
+Sizes as Tygar's: portraits 136x114, close-ups 270x144 and 161x306 with 12 spare cells every side, map 18x17. `near_s/u` is what stands behind them as they talk.
 
-**Suggestions, not Dee's: both names, every other line, the timing of the flush, all of Bev's numbers, and what is marked (suggested) below.**
+### Lou
+| Shot | Pictures | Ticks |
+|---|---|---|
+| 1. The dunny, shut | `bare_s/u` with `hut_shut` on top at its `A` (upright: 109 less across, 7 less down) | 14, then 18 of shaking: 1 cell left and right |
+| 2. The door opens | `hut` and `glow` in place of `hut_shut` | 6 |
+| 3. Up she pops | `near_s/u` (the same place, drawn in one), `S.rise` | 9 |
+| 4. The talk | `talk`, `tip`, `idle`, `gag` (she takes a fly off the air), `laugh` | The talk, as the others |
+| 5. Leans in | `opencoat`, `openidle`, then the game's own zoom | As the others |
+| 6. The flush | `close_s/u`, below | Three pulls |
+| 7. The charm | The Almanac as a picker, then `hand` (43): cheeks fill, out comes her tongue with it. The icon sits at `W.spit` in the portrait on the pictures `spit` and `spitb`. `handidle` while she talks, `handend` | |
+| 8. The ticket | `note`, `notetalk`, `noteidle` | |
+| 9. Back by ticket | `near_`, `rise`, then `note` from tick 5, `notetalk` with the line `back`, then the picker | |
+| 10. Goodbye | The line `bye`, then `S.bye`: waves, sinks, her tongue comes back for the plunger, the redback waves. No line over it: set `byeT` past the end | 96 |
 
-## What changed in the look
-Both now share what the other four share: a hunched bust, a sly open grin with bad teeth (one gold), heavy lids, two working hands, hard shading with strokes of texture, worn clothes, a prop, and a close-up leaning in over the top inside the gold frame. Lou: duller skin, patched scarf, taped glasses, false teeth, plunger, loo roll with her redback. Bev: turned to three-quarter, three stray teeth, scaly fists with rings, knife and fork, tea towel for a bib. Her husband and the chicks stay.
+Moods: `sale`, `nosale`. After no good pull, zoom out on `no3`, not on `open`: she is not smiling.
+
+**The flush.** `W.s.bowl` and `W.u.bowl`: middle of the bowl x, y, and how wide and high the water is (half of each). From the back: `close_`, the face patch, `waterN` (the loop `swirl`), `zoneN` (the gold, N = 0, 1, 2 for the three pulls, shorter each time; `h` caught, `m` missed), the 24 icon of what you flush, `foam`, `pull1` and `pull2` (`close_pull`), `roll` at `W.rolls` for each good pull.
+- The thing goes round at .72 of the water's size. Its speed in the clip: 9, 12, 15 degrees a tick. `W.zone`: where the gold starts and ends, in degrees, 0 to the right. The clip lets 4 degrees either side count.
+- Each good pull sinks it 6 rows (draw the icon cut short at the bottom). At the end, with 1 or more: in to the middle, `gulp` (`hole0` to `hole3`, 64x26, middle at 32, 13). With none: `spout` (40x50, foot at 20, 46) throws it back up.
+- Faces: `close_talk`, `close_good`, `close_bad`, upright also `eye_blink`, `eye_wide`, `eye_left`, `eye_right`. The redback: `close_pal`, `close_poke`, tap at `W.pal`.
+
+### Bev
+| Shot | Pictures | Ticks |
+|---|---|---|
+| 1. Her family runs in | `near_s/u` with `dad` and three `chick` at `W.kin`, coming from the right, hopping | 28 |
+| 2. The ground shakes | The whole picture 3, -2, 2, -1 cells down, three times. They jump | 27 |
+| 3. Up she comes | `S.rise`, a last shake on `thump2` | 13 |
+| 4. The talk | As Lou's. `gag`: she flicks up a quandong and swallows it | |
+| 5. She eats it | A picker of your Orchard items, then `eat` (52). The item's 24 icon goes at `W.toss` 0 to 3 in the portrait on `eat1` to `eat4` (1 tick on `eat4`, then it is down) | |
+| 6. The tray | `opencoat`, zoom, `close_s/u`, below | |
+| 7. Goodbye | The line `bye`, then `S.bye`: she sinks, her family turn round and go, one chick stays for the last quandong. `byeT` past the end | 99 |
+
+**The tray.** `W.pockets`: ten corners, Strawberry to Watermelon. `W.pocket[0]` sideways and `[1]` upright say where each thing goes inside one: the fruit, the level, `minus`, `plus`, the +2.
+- `plus`, `minus`: also `d` (pressed) and `g` (nothing to do), 16x14, drawn 1 cell up and left of the place.
+- She spits the seeds out one by one (`close_spit`, `seed` at `W.seeds`, 9 apart). One is gone for every + and back for every -.
+- Plant: the buttons go, `grow` (`sprout0` to `sprout3`, 11x14) for each level given.
+- Faces: `close_talk`, `close_good`, `close_bad`, `close_tap` (her claws), upright eyes as Lou's. The chick behind the tray: `close_pal`, `close_poke`.
+
+### The map
+`map_idle`, `map_psst`, `map_tip`, `map_go`, `map_gone`, as `npMap` wants them, and `map_gag`. Bubbles, in the letters of `npBub`: LOO is `['a...aaa.aaa','a...a.a.a.a','a...a.a.a.a','a...a.a.a.a','aaa.aaa.aaa']`, YUM is `['a.a.a.a.a...a','a.a.a.a.aa.aa','.a..a.a.a.a.a','.a..a.a.a...a','.a..aaa.a...a']`.
 
 ## Lou, a green tree frog
 1. You pick what goes in: one of the next boss's two curses, or a piece of Spanna's junk (suggested). It goes round the bowl. Pull as it crosses the gold. Three pulls, each faster and the gold shorter, about 12 seconds. One button: tap, click or A.
@@ -81,5 +119,27 @@ Rests on `rogue.js`: a first seed level costs 3 coins (`SDC`), an Orchard item 4
 - Ten fruit, Strawberry to Watermelon (Cherry has no seed). Nothing counts until Plant is pressed, and it waits until every level is given out.
 - She can not come when you hold no Orchard item: her turn goes to another, as the others do.
 
+## Bev's lines
+In `lou-bev-lines.js`, all suggestions. In the clip: hello, seeds, plant, bye, no.
+
 ## Checked
-Each picture looked at whole, by eye, and the six side by side. Not checked: a phone, the game itself, upright, the balance of anything.
+- All four clips watched as strips of frames, first shot to last, both ways up. Put right: the seed tray's buttons were green before the seeds had landed, Lou smiled as the picture pulled back from a bad flush, Bev's family walked off backwards, her knife went across her cheek, the blue showed through her shut bill.
+- The clips are played from `lou-art.js` and `bev-art.js` themselves, so the files open and every loop has its pictures. Both are valid JavaScript (`node --check`).
+- `audit.py`: no open outlines but the fly and the paper ticket (meant), and Bev's feathers, whose outline is another dark colour.
+- **Not checked: the real game** (no browser here to run it in), a phone, speed, a full-screen PC, Reduce motion, sounds (there are none), the strength of anything.
+- The two pickers and the cards with words in the clips are stand-ins.
+- Weakest: upright, the zoom stretches the last row of Bev's table into stripes for a quarter of a second (the game's own zoom does that to all of them), and the map figure of Bev is busy at 18 cells.
+
+## The prompt for Claude Code
+```
+Add two map characters, Lou (a green tree frog) and Big Bev (a cassowary), from the branch claude/project-thread-hxuned, folder art/lou-bev. Read its NOTES.md first: it has the order of the shots, where each picture goes, the rules, the lines and the code clashes. Copy the files you need, never merge that branch.
+
+- Follow npc.js and tygar.js. Both join the shared 1 in 12 roll with no weight of their own. Bev can't come when I hold no Orchard item.
+- Lou: three pulls. 1 good lets me choose a Common charm from the Almanac, 2 up to Uncommon, 3 up to Rare, or Cursed. Nothing locked (PF.lk), no Legendary, no fusions, no Orchard items.
+- No free slot: swap, or her Legendary bag ticket "Lou O's U". It must remember 1, 2 or 3 good pulls in the run save (bump RV, add a migration). Using it from the bag brings her back to choose. If the bag is full too, only swap.
+- Only Lou gives the ticket: keep it out of the shop and the Scalper. There is already a bag item called IOU, so make sure the two can't be mixed up in the text.
+- Bev: she eats one Orchard item for good and I share out seed levels with + and -: Common 3, Uncommon 4, Rare 6, Fusion I 8, Fusion II 10. Run the bot on these and on Lou's 3 pulls, and tell me if either is too strong.
+- Ask me before you build: does one good flush also get rid of the curse or junk I put in?
+
+Test both upright and sideways, and show me before anything goes to main.
+```
