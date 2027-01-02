@@ -232,75 +232,92 @@ add('ctop','rest',[topsy(a) for a in WB],True)
 AC=[(0,0,0),(-7,0,0),(9,0,0),(30,0,1.8),(75,0,1.8),(125,0,1.6),(180,0,.4),(235,0,1.6),(290,0,1.8),(335,0,1.6),(360,0,0),(367,0,0),(355,0,0),(360,0,0)]
 add('ctop','act',[topsy(a if a<360 else a-360,dx,h,t-10 if 10<=t<13 else t-3 if 3<=t<6 else None) for t,(a,dx,h) in enumerate(AC)])
 # ---------------------------------------------------------------- 11.5 from the ashes
-def flame(G,x,y,w,h,k,R=('#e63946','#fb8500','#ffd43b'),d=0):
-    """one tongue of fire, foot at x,y"""
-    b_=[.3,-.4,.1,-.2][k%4]*w
-    for q,c in enumerate(R):
-        s=1-q*.3;part(G,lambda:poly(G,[(x-w*s/2,y),(x+w*s/2,y),(x+w*s*.45,y-h*s*.45),(x+b_*s+d*h*s,y-h*s),(x-w*s*.45,y-h*s*.4)],lambda *a:c),ol=OUT if q==0 else None)
-def netp(G):
-    for s in(-1,1):
-        part(G,lambda:rect(G,s*18-1,-12,3,12,lambda i,j,w,h:(RD[2] if i<2 else RD[1]) if (j//3)%2==0 else ('#ffffff' if i<2 else '#c9c3d4')));part(G,lambda:rect(G,s*18-1,-14,3,2,lambda i,j,w,h:B[3] if i<2 else B[2]))
-    def n():
-        for i in range(-16,17):
-            t=-10+3.4*(1-(i/16.5)**2);b_=-3+2*(1-(i/16.5)**2)
-            for j in range(round(t),round(b_)+1):
-                G.put(i,j,'#ffffff' if j==round(t) else BL[1] if (i+j)%3==0 or (i-j)%3==0 else '#c8e4f4')
-    part(G,n)
-def feather(G,s,k,c=None,cut=0):
-    """a long tail feather, s its side, c a ramp when it turns to ash, cut how many cells of its end have fallen off"""
-    P_=[(s*1.8,-15,1.2),(s*5,-11.5,1.4),(s*8.6,-8,1.6),(s*(11+[0,.5,0,-.5][k%4]),-4.4,2.1)];R=c or ['#a3202c','#e63946','#fb8500','#ffd43b','#fff3a0']
-    part(G,lambda:pipe(G,P_,R,lambda t,l,d,i,j,q:None if t>1-cut else (R[4] if d<.5 else R[3]) if t>.8 else R[2] if d<.45 else R[1] if l>-.3 else R[0]))
-def phoenix(k=0,fe=2,s=0,hot=0,ash=None,dust=-1,blink=0):
-    """k the flicker, fe long feathers left, s how far the wings are out, hot how much it burns, ash the feather that turns (0..1), dust its crumbs"""
-    G=Grid(52,46);netp(G)
-    part(G,lambda:rect(G,-3,-15,6,15,lambda i,j,w,h:'#fb8500' if (i*3+j*7)%23==0 and j>1 else '#5a4a52' if i<1 else '#3a3040' if i<4 else '#2a2030'))
-    part(G,lambda:rect(G,-4,-16,8,2,lambda i,j,w,h:'#857a86' if i<3 else '#5a4f5e'))
-    if fe>1 and not(ash is not None and fe==2):feather(G,-1,k)
-    if fe>0 and not(ash is not None and fe==1):feather(G,1,k)
-    if ash is not None and ash<1:feather(G,-1 if fe==2 else 1,k,['#3a3040','#5a4f5e','#857a86','#b3a9b0','#ddd5d6'] if ash>.25 else ['#fb8500','#ffd43b','#fff3a0','#ffffff','#ffffff'],max(0,ash-.45)*1.6)
-    for q,x in enumerate((-2.6,2.6,0)):flame(G,x,-14,3.6,-5.4-[0,1,0,-1][(k+q)%4],k+q,d=0)
-    RB=['#6a1236','#a3202c','#e63946','#ff7a55'] if hot<1 else ['#e63946','#fb8500','#ffd43b','#fff3a0'];WG=['#a85a12','#e09600','#ffd43b','#fff3a0'] if hot<1 else ['#fb8500','#ffd43b','#fff3a0','#ffffff']
-    if hot:
-        for q,(x,y,w,h) in enumerate(((-7,-22,5,11),(7,-22,5,11),(-3,-28,5,8),(4,-28,5,8.6))):flame(G,x,y,w,h-[0,2,1,3][(k+q)%4],k+q)
-    def folded(sd):
-        """a closed wing: one smooth shape along the body, its flight feathers meet below"""
-        d=1.5*max(0,s)/.3
-        def f(u,v):
-            e=(u/3.1)**2+(v/7)**2
-            if e>1:return None
-            return '#fb8500' if v>3.4 or v>1 and int(u+9)%2==0 else WG[3] if u*sd<-.2 and v<0 or v<-3.6 else WG[2] if v<1.4 or int(v)%3 else WG[1]
-        part(G,lambda:turned(G,sd*(5+d),-21+.2,rad(-sd*(8+d*9)),(-4,-8,4,8),f))
-    def wing(sd):
-        """an open wing: five feathers, the longest on top"""
-        for n in range(4,-1,-1):
-            a0=86-n*4;a1=-74+n*22;q=(s-.3)/.7;a=rad(a0+(a1-a0)*max(0,min(1.06,s)));L=[13,13.6,12.6,11,8.5][n]*(.66+.34*s);x0,y0=sd*(3.4+n*.2),-25.4+n*1.5
-            P_=[(x0+sd*math.cos(a)*L*z,y0+math.sin(a)*L*z,w) for z,w in((0,1.3),(.35,1.8),(.7,1.9),(1,.8))]
-            part(G,lambda:pipe(G,P_,WG,lambda t,l,d,i,j,c:'#e63946' if t>.93 else '#fb8500' if t>.66 else (WG[3] if l>.1 else WG[2]) if t>.2 else WG[1]))
-    op=s>=.4
-    if op:wing(-1);wing(1)
-    part(G,lambda:ell(G,0,-20.8,5.6,6.6,lambda i,j,u,v,w:RB[3] if u+v<-.7 else RB[2] if u+v<.45 else RB[1]))
-    part(G,lambda:G.px(['.b.b.','b.b.b','.b.b.','..b..'],-2,-22,dict(b='#ffb03a' if hot<1 else '#ffffff')),ol=None)
-    if not op:folded(-1);folded(1)
-    # the crest swept back, the head from the side, one eye, the beak
-    for q,(x,y,dx,h) in enumerate(((-1.6,-30.6,-5,2.4),(-.6,-31.8,-3.4,4.6),(1,-32.2,-1,5.4))):
-        w=[.6,-.5,.3,-.4][(k+q)%4];part(G,lambda:poly(G,[(x-1.3,y+1),(x+1.5,y+.4),(x+dx+w,y-h)],lambda i,j,u,v:'#ffd43b' if v>.45 else '#fb8500'))
-    part(G,lambda:ell(G,.6,-29.4,4,3.7,lambda i,j,u,v,w:RB[3] if u+v<-.6 else RB[2] if u+v<.6 else RB[1]))
-    part(G,lambda:G.px(['aa..','aaab','.ab.'],4,-31,dict(a='#ffd43b',b='#e09600')))
-    if blink:G.px(['kkk'],0,-29,dict(k=OUT))
-    else:G.px(['wkk','kkk','.k.'],0,-31,dict(w='#ffffff',k='#1a1026'))
-    for x in(-3,1):part(G,lambda:G.px(['aa'],x,-16,dict(a='#ffd43b')))
-    if dust>=0:
-        sd=-1 if fe==2 else 1
-        for n in range(6):
-            x=sd*(4+n*1.7)+(n%2)*dust*.5*sd;y=-12+n*1.4+dust*(1+n%3*.5)
-            if y<-1:G.px([['ab'],['a'],['b']][n%3],round(x),round(y),dict(a='#b3a9b0',b='#857a86'))
+SN_=['#2c2836','#4a4558','#6d687c','#948fa2','#bdb8c8'];HOT=['#6a1236','#a3202c','#e63946','#fb8500','#ffb03a','#ffd43b','#fff3a0','#ffffff']
+class Stone:
+    """carved stone that can glow: every cell keeps its shade, and the heat spreads from the heart of the bird outwards"""
+    def __init__(s,g,k):s.g=g;s.k=k
+    def __call__(s,i,j,v,cool=0):
+        v=max(0,min(.999,v));q=math.hypot((i+.5)*1.05,(j+.5+21)*.95)/25+cool+.03*math.sin(i*1.7+j*1.1+s.k*pi/2);t=s.g-q
+        if t<=0:return SN_[int(v*5)]
+        n=(1.9+t*3.6)+(v-.5)*3.4;return HOT[max(1,min(7,int(min(n,4.6+v*3.6))))]
+mix_=lambda a,b,q:a+(b-a)*q
+def statue(g,k=0,spk=-1):
+    """the phoenix in stone on its block, wings up. g how far the glow reaches: 0 none, .42 the heart only, 1.3 all of it"""
+    G=Grid(52,46);M=Stone(g,k)
+    def block(x,y,w,h,c):part(G,lambda:rect(G,x,y,w,h,lambda i,j,W,H:M(x+i,y+j,(.95 if j==0 else .68 if i<W*.3 else .48 if i<W*.72 else .25),c)))
+    block(-12,-3,24,3,.16);block(-9,-10,18,7,.1)
+    # the wings: five carved feathers each, the longest on top
+    for sd in(-1,1):
+        wx,wy=9.4,-27.4;F=[(mix_(3.5,wx,q),mix_(-23,wy,q),a,L) for q,a,L in((.1,64,6.5),(.38,52,8),(.66,38,9.4),(.9,22,10.6))]+[(wx,wy,a,L) for a,L in((2,10.4),(-19,11),(-41,11.6),(-64,11.4),(-88,10.4))]
+        for x0,y0,a,L in F:
+            a=rad(a);P_=[(sd*(x0+math.cos(a)*L*z),y0+math.sin(a)*L*z,w) for z,w in((0,1.5),(.4,1.9),(.75,1.9),(1,.8))]
+            part(G,lambda:pipe(G,P_,SN_,lambda t,l,d,i,j,c:M(i,j,.52+.42*l-(0 if d>.25 or t<.15 else .22))))
+        part(G,lambda:pipe(G,[(sd*3,-22.4,2.4),(sd*6.6,-25.6,2.3),(sd*wx,wy,1.8)],SN_,lambda t,l,d,i,j,c:M(i,j,.58+.4*l)))
+    # the tail falls over the front of the block, three feathers that end in an eye
+    def tail():
+        for j in range(-16,-2):
+            w=2+(j+16)*.42
+            for i in range(-8,8):
+                u=(i+.5)/w
+                if abs(u)>1 or j>[-5,-4,-3,-4,-5][min(4,int((u+1)*2.5))]:continue
+                groove=abs(abs(u)-.42)<.5/w and j>-14
+                G.put(i,j,SN_[0] if groove and g<.5 else HOT[1] if groove and g<.9 else HOT[3] if groove else M(i,j,.62-.3*u-(.25 if (j+abs(i))%4==0 else 0),-.06))
+    part(G,tail)
+    def b(i,j,u,v,w):return M(i,j,.55-.3*u-.34*v-(.16 if (i+2*(j%2))%4==0 and j%2==0 and v>-.5 else 0),-.05)
+    part(G,lambda:ell(G,0,-19.4,4.9,6.4,b))
+    # crest, neck and head, from the side
+    for x,y,dx,h in((-2,-33,-4.4,1),(-1,-34,-3,2.6),(.6,-34.4,-1.2,3.6)):part(G,lambda:poly(G,[(x-1.2,y+1.6),(x+1.4,y+1),(x+dx,y-h)],lambda i,j,u,v:M(i,j,.72-.3*u)))
+    part(G,lambda:[pipe(G,[(0,-23,2.6),(-.4,-28,2.2)],SN_,lambda t,l,d,i,j,c:M(i,j,.52+.36*l)),ell(G,.4,-31.6,3.7,3.2,lambda i,j,u,v,w:M(i,j,.56-.32*u-.36*v))])
+    part(G,lambda:poly(G,[(3.4,-33),(8,-31),(3.4,-29.8)],lambda i,j,u,v:M(i,j,.8 if v<.5 else .4)))
+    G.px(['kk','.k'],0,-33,dict(k=SN_[0] if g<.25 else HOT[0]))
+    if spk>=0:
+        for n in range(5):
+            x=[-15,-7,3,11,17][n];y=-24-((spk*1.5+n*5)%14)-[0,8,10,7,1][n]*.6
+            if y>-38:G.put(x+[0,1,0,-1][(spk+n)%4],y,HOT[[6,4,5][n%3]])
     return G
-for f in(2,1,0):add('ashes2','rest%d'%f,[phoenix(k,f,blink=k==2) for k in range(4)],True,fps=8)
-SW=[0,-.06,.25,.65,1.06,1,.96,1,1,.95,.7,.35,.1,0];HT_=[0,0,0,0,1,1,1,1,1,0,0,0,0,0]
-def rise(f):
-    A=[None,None,None,None,.1,.2,.4,.6,.8,1,1,1,1,1]
-    return [phoenix(t%4 if t<13 else 0,f if t<9 else f-1,SW[t],HT_[t],A[t] if t<9 else None,t-6 if 6<=t<9 else -1) for t in range(13)]+[phoenix(0,f-1)]
-add('ashes2','act2',rise(2));add('ashes2','act1',rise(1))
+add('ashes2','rest2',[statue([1.22,1.27,1.32,1.27][k],k,k) for k in range(4)],True,fps=6)
+add('ashes2','rest1',[statue([.4,.43,.46,.43][k],k) for k in range(4)],True,fps=6)
+add('ashes2','rest0',[statue(0)])
+def fade(a,b,last):return [statue(g,t%4,t if g>1 else -1) for t,g in enumerate((a,a+.5,a+1.3,a+1.9,a+1.5,a+.8,a+.2,(a+b)/2+.12,b+.14,b-.04 if b else .08,b+.02 if b else 0))]+[last]
+add('ashes2','dim2',fade(1.22,.4,statue(.4,0)));add('ashes2','dim1',fade(.4,0,statue(0)))
+# the living bird. sd 1 flies to the right, -1 to the left: each is drawn for itself, so the light stays upper left
+FEA=['#a85a12','#e09600','#ffd43b','#fff3a0'];FED=['#6a3018','#a85a12','#d98a00','#f0b429']
+BEAT=[(1,0),(.72,-1),(.1,-2.4),(-.6,-3),(-1,-2),(-.66,-.4),(.05,1),(.66,1)]
+def bird(sd,t):
+    """a phoenix in full flight, t its place in the wing beat: two wings, feet tucked away, three tail streamers behind it"""
+    G=Grid(118,92,59+sd*10,46);f,dy=BEAT[t];X=lambda x:sd*x;Y=lambda y:y+dy
+    mix=lambda a,b,q:a+(b-a)*q
+    def wing(x0,y0,C_,k,ld=0):
+        S_=(x0,y0);al=mix(-58,72,(f+1)/2);A=rad(al);wx,wy=x0+2+9*math.cos(A)*.75,y0-12*math.sin(A)
+        N=6;F=[]
+        for i in range(N):
+            up,mid,dn=84-ld+i*16,156+i*5,276+ld-i*16;th=rad(mix(mid,up,f) if f>0 else mix(mid,dn,-f))
+            F.append((wx,wy,th,[25,26,24,21,18,15][i]*(.72+.28*abs(f))*k))
+        for i in range(4):
+            q=(i+1)/5;th=rad(mix(178,158+i*4,f) if f>0 else mix(178,202-i*4,-f));F.append((mix(wx,x0-3,q),mix(wy,y0,q),th,(14-i*1.6)*k))
+        for bx,by,th,L in F[::-1]:
+            P_=[(X(bx+math.cos(th)*L*z),Y(by-math.sin(th)*L*z),w) for z,w in((0,1.6),(.4,2.3),(.78,2.1),(1,.8))]
+            part(G,lambda:pipe(G,P_,C_,lambda t_,l,d,i,j,c:('#e63946' if C_ is FEA else '#a3202c') if t_>.9 else ('#fb8500' if C_ is FEA else '#d85a08') if t_>.66 else C_[3] if l>.35 else C_[2] if l>-.45 else C_[1]))
+        R=RD if C_ is FEA else ['#40102a','#6a1236','#a3202c','#e63946']
+        part(G,lambda:pipe(G,[(X(x0-2),Y(y0+1),3.4),(X(mix(x0,wx,.55)),Y(mix(y0,wy,.55)),3.1),(X(wx),Y(wy),2.1)],R,lambda t_,l,d,i,j,c:R[3] if l>.3 else R[2] if l>-.5 else R[1]))
+    wing(8,-5.4,FED,.92,26)
+    # the tail: three streamers, each a wave that runs to its end
+    for n,(ay,L,r) in enumerate(((-2.5,34,1.7),(3,35,1.7),(0,42,2.1))):
+        P_=[]
+        for q in range(9):
+            z=q/8;P_.append((X(-10-L*z),Y(ay*(1+z*3.4)+1+math.sin(z*6-t*pi/4+n*.7)*3.4*z),r*(1.25-.45*z) if q<7 else r*1.55 if q==7 else r*.9))
+        part(G,lambda:pipe(G,P_,RD,lambda t_,l,d,i,j,c:('#fff3a0' if d<.45 else '#ffd43b') if t_>.84 else '#ffd43b' if t_>.76 else ('#ffb03a' if l>.2 else '#fb8500') if t_>.4 or d<.35 else RD[3] if l>.2 else RD[2]))
+    # the body, the neck and the head
+    part(G,lambda:pipe(G,[(X(-13),Y(1.6),2),(X(-7),Y(1),4.6),(X(1),Y(0),6.2),(X(8),Y(-2),5),(X(14),Y(-6),3.4),(X(18),Y(-8.4),3.2)],RD,lambda t_,l,d,i,j,c:RD[3] if l>.42 else RD[2] if l>-.5 else RD[1]))
+    for n in range(7):G.put(X(-3+n*2),Y(2.4-(n>4)*(n-4)*1.2+(n%2)*1.3),'#fb8500')
+    for n,(x,y,dx,h) in enumerate(((15.5,-9.6,-9,2),(17,-11,-7,5.6),(19,-11.4,-3.6,7))):
+        w=[.8,-.6,.3,-.5][(t+n)%4];part(G,lambda:poly(G,[(X(x-1.6),Y(y+1)),(X(x+1.6),Y(y+.6)),(X(x+dx),Y(y-h+w))],lambda i,j,u,v:'#ffd43b' if v>.4 else '#fb8500'))
+    part(G,lambda:ell(G,X(19),Y(-8.8),4.4,3.9,lambda i,j,u,v,w:RD[3] if u+v<-.5 else RD[2] if u+v<.6 else RD[1]))
+    part(G,lambda:poly(G,[(X(22.6),Y(-10.6)),(X(28.4),Y(-7.6)),(X(22.4),Y(-6.4))],lambda i,j,u,v:'#ffd43b' if v<.55 else '#e09600'))
+    G.px(['wk','kk'] if sd>0 else ['kw' if 0 else 'wk','kk'],round(X(20.4))-1,round(Y(-10.6)),dict(w='#ffffff',k='#1a1026'))
+    wing(1,-3,FEA,1)
+    return G
+for nm,sd in(('flyR',1),('flyL',-1)):add('ashes2',nm,[bird(sd,t) for t in range(8)],True,[59+sd*10,46])
 def wave(t):
     """a wall of fire that comes down: a bright front below, its tongues trail up behind it"""
     G=Grid(130,20,0,20);p=2*pi*t/8
@@ -313,22 +330,23 @@ def wave(t):
     return G
 add('ashes2','wave',[wave(t) for t in range(8)],True,[65,19])
 def heap(k):
-    """what is left of a fruit: its round shape in ash, slumping at the foot, a stub of a stalk, an ember where its heart was"""
-    G=Grid(28,26,14,26);e=[('#fb8500','#ffd43b','#a3202c'),('#ffd43b','#ffffff','#e63946'),('#fb8500','#fff3a0','#e63946'),('#e63946','#fb8500','#6a1236')][k]
-    part(G,lambda:[rect(G,-1,-22,2,4,AS[1]),G.px(['.ab','abb'],1,-22,dict(a=AS[3],b=AS[2]))])
-    def f():
-        for j in range(-19,0):
-            for i in range(-12,12):
-                a=math.atan2(j+10.5,i+.5);rr=9+.3*math.sin(a*9+1)
-                if math.hypot(i+.5,j+10.5)<=rr or j>=-3 and abs(i+.5)<8.6+(j+3)*1.1:
-                    u=(i+(j+10)*.95)/9;n=hs(i,j)
-                    G.put(i,j,AS[1] if n>.93 else (AS[4] if n<.8 else AS[3]) if u<-.55 else (AS[3] if n<.75 else AS[2]) if u<.45 else AS[2] if n<.7 else AS[1])
-    part(G,f)
-    G.px(['....b','...cb','..bc.','..ca.','.bac.','..cab','.baac','bcaab','caacb','bcab.'],0,-14,dict(a=e[1],b=e[2],c=e[0]))   # one crack that runs up from the foot, so it is no mouth and no eye
-    for a in((-7,-3),(6,-2),(3,-4),(-3,-2)):G.px(['ab'],*a,dict(a=AS[4],b=AS[1]))
-    if k in(1,2):G.put([0,4,-3][k],-22-k,'#fb8500')
+    """what is left of a fruit: a low pile of ash, a few sparks going out in it"""
+    G=Grid(26,13,13,13);H=[1,2,3,3,4,5,5,6,6,7,7,7,6,6,6,5,4,4,3,2,2,1]
+    part(G,lambda:[G.put(i-11,-1-j,AS[4] if j>=h-2 and i<12 and hs(i,j)>.15 else AS[3] if i+(h-j)<13 or hs(i,j)>.8 else AS[2] if i<17 or hs(i,j)>.6 else AS[1]) for i,h in enumerate(H) for j in range(h)])
+    for n,(x,y) in enumerate(((-6,-2),(-1,-4),(3,-2),(6,-3),(1,-6))):
+        c=(k+n)%4
+        if c<3:G.put(x,y,['#ffd43b','#fb8500','#a3202c'][c])
     return G
 add('ashes2','ash',[heap(k) for k in range(4)],True,fps=8)
+def flakes(k):
+    """a burnt fruit as it comes down: loose flakes of ash and a spark or two"""
+    G=Grid(28,28,14,14)
+    for n in range(17):
+        a=n*2.4;r=2+9.5*math.sqrt(n/17);x=r*math.cos(a)+math.sin(k*pi/2+n)*1.2;y=r*math.sin(a)*.9+math.cos(k*pi/2+n*2)*.9
+        R=[['ab','bb'],['a'],['aab','.b.'],['ab']][(n+k//2)%4];c=dict(a=AS[4],b=AS[2]) if n%5 else dict(a='#ffd43b',b='#fb8500')
+        part(G,lambda:G.px(R,round(x)-1,round(y)-1,c)) if len(R)>1 else G.px(R,round(x),round(y),c)
+    return G
+add('ashes2','flakes',[flakes(k) for k in range(4)],True,[14,14])
 # ---------------------------------------------------------------- 11.6 red giant
 DM=['#1d1a2c','#3a3552','#5a5478','#8f88ad','#c9c3dc'];RR=[4.8,6.8,8.8,10.8,12.8]
 def cup(G):

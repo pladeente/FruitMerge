@@ -3,8 +3,8 @@ from stage import *
 import batch11 as b
 P=b.P;Pic.P=P;pi=math.pi
 ITEMS=dict(happy='Happy Hour',auction='Auction House',platter='Fruit Platter',ctop='Topsy Turvy',ashes2='From the Ashes',rgiant='Red Giant')
-OPEN={('ashes2','wave'),('ashes2','ash'),('rgiant','burst'),('rgiant','after'),('auction','sold')}|{('happy','hour%d'%n) for n in(1,2,3)}|{('ashes2','act%d'%n) for n in(1,2)}
-AIR={('ashes2','wave'),('ashes2','ash'),('platter','fill')}|{('platter','act%d'%n) for n in(1,2,3,4)}
+OPEN={('ashes2','wave'),('ashes2','ash'),('rgiant','burst'),('rgiant','after'),('auction','sold')}|{('happy','hour%d'%n) for n in(1,2,3)}|{('ashes2',k) for k in('flakes','rest2','dim2','dim1')}
+AIR={('ashes2','wave'),('ashes2','ash'),('ashes2','flakes'),('ashes2','flyR'),('ashes2','flyL'),('platter','fill')}|{('platter','act%d'%n) for n in(1,2,3,4)}
 HALVES=dict(happy=['tpunch','tbrz','tiki'],auction=['rainy','lchange','antique'],platter=['picker','zest','cider','pit'],ctop=['corch','cake'],ashes2=['net','phoenix'],rgiant=['timer','nova']);NEAR=dict(auction=['smash'])
 CL=(0,0,0,0)
 hop=lambda t,t0:[3,4,3,1][int(t-t0)] if 0<=t-t0<4 else 0
@@ -66,23 +66,46 @@ def g_ct():
             for n,x1 in enumerate((28,40,53)):p.fruit(0,40+(x1-40)*min(1,k/6),fl-6-(9*math.sin(pi*min(1,k/6))*(1 if n!=1 else 1.3)))
         fall(p,3,84,fl-12,t,27);p.fruit(5,110,fl-17);F.append(p.im)
     return F
-# ---- from the ashes: the pile is over the line. Fire comes down on its top half, what it takes turns to ash, and a feather is gone
+# ---- from the ashes: the pile is over the line. The phoenix flies across, fire falls behind it, and the statue has lost some of its glow. The second time it comes from the right
 def g_as():
-    F=[];W,H=150,226;fl=H-6;ry=54;x0=10;top=ry+12
-    PI=[(6,30,fl-19),(5,66,fl-17),(6,103,fl-19),(3,133,fl-12),(4,47,fl-47),(5,84,fl-50),(3,118,fl-46),(3,24,fl-49)]
-    UP=[(4,60,fl-77),(3,32,fl-73),(4,98,fl-80),(3,122,fl-71),(3,78,fl-99),(3,46,fl-97),(2,112,fl-102),(2,64,fl-118)]
-    for t in range(92):
-        p=Pic(W,H);p.floor(ry,6,144);p.floor(fl)
-        for x in range(8,142,6):p.im.paste((230,57,70,255),(x,fl-112,x+3,fl-111))
-        p.part('ashes2','act2' if 14<=t<28 else 'rest2' if t<14 else 'rest1',t-14 if 14<=t<28 else (t//2)%4,75,ry-1)
-        y=top+4+(t-22)*5.2
+    F=[];W,H=210,226;fl=H-6;ry=54;L,R=40,170;line=fl-112
+    PI=[(6,60,fl-19),(5,96,fl-17),(6,133,fl-19),(3,158,fl-12),(4,77,fl-47),(5,114,fl-50),(3,148,fl-46),(3,54,fl-49)]
+    UP=[(4,90,fl-77),(3,62,fl-73),(4,128,fl-80),(3,152,fl-71),(3,108,fl-99),(3,76,fl-97),(2,142,fl-102),(2,94,fl-118)]
+    def land(x,K=()):
+        # the ash lies on top of the fruit it falls on, so no face is covered
+        return min([(cy-math.sqrt(max(0,(AR[l]/2)**2-(x-cx)**2)),cx,cy-AR[l]/2+3) for l,cx,cy in PI+list(K) if abs(x-cx)<AR[l]/2]+[(fl,x,fl)])[1:]
+    A,B,C_=12,58,100;V=11
+    def over(Y,l):return Y-AR[l]/2<line+6
+    for t in range(150):
+        p=Pic(W,H);p.floor(ry,L-4,R+4);p.floor(fl,L-4,R+4)
+        for x in(L-3,R+1):p.im.paste((230,180,142,255),(x,ry+3,x+2,fl))
+        for x in range(L+2,R,6):p.im.paste((230,57,70,255),(x,line,x+3,line+1))
+        st=('rest2',t//2%4) if t<A else ('dim2',t-A) if t<A+12 else ('rest1',t//2%4) if t<C_ else ('dim1',t-C_) if t<C_+12 else ('rest0',0)
+        p.part('ashes2',st[0],st[1],105,ry-1)
         for l,x,Y in PI:p.fruit(l,x,Y)
+        late=[]
         for n,(l,x,Y) in enumerate(UP):
-            d=22+(Y-top-4)/5.2
-            if t<d:p.fruit(l,x,Y)
-            elif t<d+10+n%3:p.part('ashes2','ash',int(t-d)//2%4,x,round(Y+10))
-        if 22<=t<39:
-            p.im.alpha_composite(P['ashes2','wave']['f'][t%8],(x0,round(y)-19))
+            b0=A+2+(x+50)/V;d1=b0+max(0,(Y-88)/7.5)
+            e0=C_+2+(W+50-x)/V;d2=e0+max(0,(Y-88)/7.5)
+            g=B+n*3;y2=min(Y,62+1.9*max(0,t-g)**2)
+            def burn(d,lo):
+                k=t-d;ax,lo=lo;yy=min(lo-4,Y+.9*k*k)
+                if yy<lo-5:late.append(('flakes',int(k)%4,x,yy))
+                elif k<22:late.append(('ash',int(k)//2%4,ax,lo))
+            if t<d1:p.fruit(l,x,Y)
+            elif t<g:burn(d1,land(x))
+            elif t<d2 or not over(Y,l):p.fruit(l,x,y2)
+            else:burn(d2,land(x,[u for u in UP if not over(u[2],u[0])]))
+        for k,i,x,y in late:p.part('ashes2',k,i,round(x),round(y))
+        # fire falls where the bird has passed, in strips five cells wide
+        for t0,sd,stop in((A+2,1,fl-62),(C_+2,-1,line+12)):
+            if t0<=t<t0+50:
+                f=P['ashes2','wave']['f'][t%8]
+                for q in range(26):
+                    x=L+q*5;tp=t0+((x+50) if sd>0 else (W+50-x))/V;y=88+(t-tp)*7.5
+                    if t>=tp and y<stop:p.im.alpha_composite(f.crop((q*5,0,q*5+5,20)),(x,round(y)-18))
+                bx=(-50+(t-t0)*V) if sd>0 else (W+50-(t-t0)*V)
+                if -75<bx<W+75:p.part('ashes2','flyR' if sd>0 else 'flyL',(t-t0)%8,round(bx),84)
         F.append(p.im)
     return F
 # ---- red giant: pressed, every pair merges at once. Each merge swells it until it bursts
@@ -104,6 +127,6 @@ SH=dict(happy=([('happy','stage',1,60,60)],[('happy','hour3',0,60,60)]),
  auction=([('auction','rest',0,60,60)],[('auction','sold',6,60,60)]),
  platter=([('platter','rest',0,60,60)],[('platter','turn',11,60,60)]),
  ctop=([('ctop','rest',0,60,60)],[('ctop','act',5,60,60)]),
- ashes2=([('ashes2','rest2',0,60,60)],[('ashes2','act2',5,60,60),('ashes2','ash',0,112,60)]),
+ ashes2=([('ashes2','rest2',0,24,60),('ashes2','rest1',0,72,60),('ashes2','rest0',0,120,60)],[('ashes2','flyR',0,64,60)]),
  rgiant=([('rgiant','size1',0,30,60),('rgiant','size5',0,80,60)],[('rgiant','burst',6,60,60)]))
-SHEET={k:(lambda f:lambda:[clear(140,120,many(f[0])),clear(140,120,many(f[1]))])(f) for k,f in SH.items()}
+SHEET={k:(lambda f:lambda:[clear(150,120,many(f[0])),clear(140,120,many(f[1]))])(f) for k,f in SH.items()}
