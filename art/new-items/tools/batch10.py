@@ -196,31 +196,33 @@ for n in range(1,7):
     add('stair','act%d'%n,[stairs(k=-1 if t in(0,9) else (t-1)*n*1.2/7,lit=n if t>7 else n-1 if t<6 else n,flash=n-1 if t in(6,7) else -1) for t in range(10)])
 add('stair','top',[stairs(lit=6,top=q) for q in(0,-.1,.15,.5,.8,1,.84,.9,.9,.9)])
 # ---------------------------------------------------------------- 10.4 good as gold
+CRACK=[(.02,-1),(-.13,-.74),(.1,-.5),(-.1,-.26),(.12,.02),(-.1,.3),(.1,.56),(-.08,.78),(.04,1)]   # the line every mended fruit breaks along, in parts of its radius
+def crack(y):
+    for a,b in zip(CRACK,CRACK[1:]):
+        if a[1]<=y<=b[1]:return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])
+    return 0
+def gap(d):return (-.5,.72) if d<20 else (-.34,.7) if d<50 else (-.3,.72)   # where the face is: no gold there
 def seam(d):
-    """the veins of gold for a fruit d across: one long seam down its left, and short ones from the rim. The face stays free"""
-    r=d/2-1.5;L=[[(-.16,-.97),(-.42,-.8),(-.48,-.64),(-.76,-.46),(-.8,-.2),(-.88,.04),(-.76,.3),(-.72,.48),(-.42,.72),(-.3,.93)]]
-    if d>=30:L+=[[(.98,-.06),(.84,-.24),(.84,-.44),(.66,-.66)],[(-.72,.48),(-.88,.42)],[(-.42,.72),(-.2,.76),(-.04,.9)]]
-    if d>=42:L+=[[(.66,-.66),(.46,-.74),(.4,-.88)],[(.86,.46),(.7,.58),(.56,.8)]]
-    if d>=56:L+=[[(-.48,-.64),(-.66,-.72)],[(.84,-.24),(.72,-.16)],[(.7,.58),(.78,.66)]]
+    """the gold that stays: the crack itself, above the face and below it, on the big ones with a splinter or two"""
+    r=d/2-1.2;a,b=gap(d);p=lambda y:(crack(y),y)
+    top=[p(-1),p(-.74)]+([p(-.5)] if a>-.5 else [])+[p(a)];L=[top,[p(1)]+([p(.78)] if b<.78 else [])+[p(b)]]
+    if d>=42:L+=[[p(-.5),(.24,-.56)]]
+    if d>=56:L+=[[p(-.74),(-.24,-.68)],[p(.78),(-.18,.84)]]
     return [[(x*r,y*r) for x,y in l] for l in L]
-def veins(d,k):
-    w=d+2;G=Grid(w,w,w//2,w//2);S_=seam(d);
+def veins(d,k,G=None):
+    w=d+2;G=G or Grid(w,w,w//2,w//2);S_=seam(d);w2=1 if d<40 else 2
     def cells(f):
         for n,l in enumerate(S_):
-            m=0
-            for a,b in zip(l,l[1:]):
-                L=math.hypot(b[0]-a[0],b[1]-a[1]);N=max(2,round(L*3))
+            for m,(a,b) in enumerate(zip(l,l[1:])):
+                N=max(2,round(math.hypot(b[0]-a[0],b[1]-a[1])*3))
                 for q in range(N+1):f(n,a[0]+(b[0]-a[0])*q/N,a[1]+(b[1]-a[1])*q/N,(m+q/N)/(len(l)-1))
-                m+=1
-    R=d/2-.6
     def put(x,y,c):
-        if math.hypot(math.floor(x)+.5,math.floor(y)+.5)<R:G.put(x,y,c)
-    w2=1 if d<40 else 2
-    cells(lambda n,x,y,q:[put(x+a,y+b_,B[0]) for a in range(w2+1) for b_ in range(w2+1)])
-    cells(lambda n,x,y,q:[put(x+a,y+b_,B[3] if a+b_==0 else B[2]) for a in range(w2) for b_ in range(w2)])
-    cells(lambda n,x,y,q:put(x,y,B[3]))
-    # the glint: a short white run that moves down each vein
-    cells(lambda n,x,y,q:put(x,y,'#ffffff') if abs(q-[.15,.5,.85][k])<(.11 if n==0 else .2) else None)
+        if math.hypot(math.floor(x)+.5,math.floor(y)+.5)<d/2-.6:G.put(x,y,c)
+    wd=lambda n:w2 if n<2 else max(1,w2-1)
+    cells(lambda n,x,y,q:[put(x+a,y+b_,B[0]) for a in range(wd(n)+1) for b_ in range(wd(n)+1)])
+    cells(lambda n,x,y,q:[put(x+a,y+b_,B[3] if a==0 else B[2]) for a in range(wd(n)) for b_ in range(wd(n))])
+    # the glint: a short white run that moves along
+    cells(lambda n,x,y,q:put(x,y,'#ffffff') if k is not None and n<2 and abs(q-[.15,.5,.85][k])<.13 else None)
     return G
 for d in(16,30,42,56):add('repair','veins%d'%d,[veins(d,k) for k in range(3)],True,[(d+2)//2,(d+2)//2])
 DUST=[['..y..','..w..','ywwwy','..w..','..y..'],['y.y','.w.','y.y'],['.y.','ywy','.y.'],['oy','yo']]
@@ -234,27 +236,27 @@ def shard(n,k):
     (x0,y0),(x1,y1)=Q[0],Q[1];cx=sum(p[0] for p in Q)/3;cy=sum(p[1] for p in Q)/3;m=.84
     line(G,cx+(x0-cx)*m,cy+(y0-cy)*m,cx+(x1-cx)*m,cy+(y1-cy)*m,lambda i,j,q:(B[3] if q<5 else B[2]) if G.get(i,j) not in(None,OUT) else None);return G
 for n in range(3):add('repair','shard%d'%(n+1),[shard(n,k) for k in range(4)],True,[7,7])
-ZIG=[(0,-17),(-3,-11),(2,-6),(-2,0),(3,5),(-1,11),(1,17)]
-def join(k):
-    """the flash where the halves meet: it opens from the middle, flares, and leaves the seam"""
-    G=Grid(27,42,13,21);L=[6,13,17,17,17,17][k];W=[1,2,3.4,2.2,1.2,.6][k]
-    def at(y):
-        for a,b in zip(ZIG,ZIG[1:]):
-            if a[1]<=y<=b[1]:return a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])
-        return 0
-    for w,c in((W+1.4,B[2]),(W,B[3]),(W*.5,'#ffffff')):
-        if k==5 and c=='#ffffff':continue
-        for j in range(-L,L+1):
-            f=w*(1-(abs(j)/(L+1))**2*.7)
-            for i in range(-10,11):
-                if abs(i+.5-at(j)-.5)<=f:G.put(i,j,c)
+def join(d,k):
+    """the flash where the halves meet: it opens from the middle of the crack, flares, then draws back off the face and leaves the gold"""
+    w=d+10;G=Grid(w,w,w//2,w//2);r=d/2-1.2;m=(d/42)**.6
+    L=[.38,.8,1.04,1,1,0][k];W=[.8,1.5,2.7,1.9,1.1,0][k]*m
+    for wd,c in((W+1.1*m,B[2]),(W,B[3]),(W*.5,'#ffffff')):
+        for j in range(-round(r*L),round(r*L)+1):
+            y=(j+.5)/r;f=wd*(1-(abs(y)/(L+.05))**2*.6)
+            for i in range(-w//2+1,w//2):
+                if L and abs(i+.5-crack(max(-1,min(1,y)))*r-.5)<=f:G.put(i,j,c)
+    if k>=4:veins(d,0 if k==5 else None,G)
+    if k==5:
+        a,b=gap(d)
+        for q in range(5):
+            y=a+(b-a)*(q+.5)/5;G.put(crack(y)*r+.5,y*r,B[3])
     if k in(2,3,4):
-        d=[0,0,6,8.5,10.5][k]
+        R=[0,0,.34,.5,.62][k]*d
         for q in range(8):
-            a=rad(q*45+12);x,y=d*math.cos(a),d*1.5*math.sin(a)
+            a=rad(q*45+22);x,y=R*math.cos(a)*.7,R*math.sin(a)
             G.px([['.y.','ywy','.y.'],['y'],['y']][k-2],round(x)-(k==2),round(y)-(k==2),dict(y=B[3],w='#ffffff'))
     return G
-add('repair','join',[join(k) for k in range(6)],False,[13,21])
+for d in(16,30,42,56):add('repair','join%d'%d,[join(d,k) for k in range(6)],False,[(d+10)//2,(d+10)//2])
 # ---------------------------------------------------------------- 10.5 mendel's garden
 PX_=[-20,-14,-8,-2,4,10];Y0=-14
 GN=['#1d5a38','#38862a','#5fb83e','#a8e070'];FW=dict(w=('#ffffff','#e6e2ee','#b8b2cc'),v=('#c49bff','#8f5fe0','#5a2fa0'))

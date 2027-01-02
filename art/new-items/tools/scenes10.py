@@ -4,7 +4,7 @@ from kit import tint
 import batch10 as b
 P=b.P;Pic.P=P;pi=math.pi
 ITEMS=dict(english='Full English',mood='Mood Ring',stair='Grand Staircase',repair='Good as Gold',mendel="Mendel's Garden",grow='Growing Season')
-OPEN={('english','flame'),('mood','change'),('repair','dust'),('repair','join')}|{('repair','veins%d'%d) for d in(16,30,42,56)}|{('mendel','plant'),('mendel','act')}|{('grow','act%d'%n) for n in(1,2,3,4)}|{('stair','act%d'%n) for n in range(1,7)}
+OPEN={('english','flame'),('mood','change'),('repair','dust')}|{('repair','join%d'%d) for d in(16,30,42,56)}|{('repair','veins%d'%d) for d in(16,30,42,56)}|{('mendel','plant'),('mendel','act')}|{('grow','act%d'%n) for n in(1,2,3,4)}|{('stair','act%d'%n) for n in range(1,7)}
 AIR=set(k for k in P if k[0]=='repair')|{('mood','change'),('english','flame'),('mendel','plant'),('mendel','act'),('grow','drop')}
 HALVES=dict(english=['second2','tyolk'],mood=['colours','mimic'],stair=['cresc','ladder'],repair=['smash','kintsugi'],mendel=['couple','breeder'],grow=['fertile','spurt','compote']);NEAR=dict(repair=['sglass'],grow=['can'])
 CL=(0,0,0,0)
@@ -71,7 +71,7 @@ def half(im,s):
     o=im.copy();px=o.load();h=o.height
     for y in range(h):
         for x in range(o.width):
-            z=o.width/2+[0,2,3,1,-1,-2,-1,1][y//3%8]
+            z=o.width/2+b.crack(max(-1,min(1,(y+.5)/(h/2)-1)))*h/2
             if (x+.5<z)!=(s<0):px[x,y]=CL
             elif px[x,y][3] and abs(x+.5-z)<1:px[x,y]=(42,26,58,255)
     return o
@@ -93,8 +93,8 @@ def g_re():
             put(half(s,-1),X-d,fl-r);put(half(s,1),X+d,fl-r)
             p.fruit(3,min(128,X+4+k*7),min(fl-10,fl-2*r-8-10*k+2.3*k*k))
         else:put(go,X,round(fl-r))
-        if t>=34:p.part('repair','veins42',(t//3)%3,X,round(fl-r))
-        if 32<=t<38:p.part('repair','join',t-32,X,round(fl-r))
+        if t>=38:p.part('repair','veins42',(t//3)%3,X,round(fl-r))
+        if 32<=t<38:p.part('repair','join42',t-32,X,round(fl-r))
         if t>=34:p.fruit(3,128,fl-10)
         if T<=t<T+14:
             k=t-T
@@ -147,7 +147,7 @@ def garden(act=0):
 SH=dict(english=([('english','stage',6,60,60),('english','flame',0,60,60)],[('english','act6',5,60,60),('english','flame',1,60,60)]),
  mood=([('mood','stage',0,60,60)],[('mood','red',4,60,60)]),
  stair=([('stair','stage',3,60,60)],[('stair','top',5,60,60)]),
- repair=([('repair','veins42',1,24,60),('repair','join',2,66,60)],[('repair','shard1',0,20,30),('repair','shard2',1,40,30),('repair','shard3',0,58,30),('repair','flake',0,24,50),('repair','dust',0,40,50)]),
+ repair=([('repair','veins42',1,24,60),('repair','join42',2,72,60)],[('repair','shard1',0,20,30),('repair','shard2',1,40,30),('repair','shard3',0,58,30),('repair','flake',0,24,50),('repair','dust',0,40,50)]),
  mendel=(garden(),garden(1)),
  grow=([('grow','stage',3,60,60)],[('grow','act3',6,60,60)]))
 SHEET={k:(lambda f:lambda:[clear(140,120,many(f[0])),clear(140,120,many(f[1]))])(f) for k,f in SH.items()}

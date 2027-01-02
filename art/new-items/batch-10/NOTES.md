@@ -13,7 +13,8 @@ Art only. Made by `../tools/make.py 10` from `batch10.py` (strips), `icons10.py`
   - Step 5: -1, -23
   - Step 6: -2, -27
   - The stairs are seen from the front and bend a little to the left, so the whole carpet shows and no step hides the next.
-- **Good as Gold:** `veins16`, `veins30`, `veins42`, `veins56` (3 each, repeat, laid over the fruit's middle, they keep to the sides so the face stays free), `dust`, `flake`, `shard1` to `shard3` (4 each), `join` (6, over the seam as the halves meet).
+- **Good as Gold:** `veins16`, `veins30`, `veins42`, `veins56` (3 each, repeat, laid over the fruit's middle), `join16`, `join30`, `join42`, `join56` (6 each, same middle, ends on the veins), `dust`, `flake`, `shard1` to `shard3` (4 each).
+  - The gold stays on the crack, above and below the face. The crack is the line `CRACK` in `batch10.py`, in parts of the radius: cut the two halves along it and gold, flash and break all match. Use the size nearest under the fruit's own, and 30 for the 34 wide fruit, whose eyes sit high.
 - **Mendel's Garden:** `rest` (the box with 6 pots and the spectacles), `plant` (6 single frames: soil, sprout, plant, white, violet, half and half), `act` (14, a white and a violet plant side by side lean together and a pod opens).
   - Draw the plants first and the box on top. A plant's foot goes 14 cells over the box's foot, at -20, -14, -8, -2, 4, 10 from its middle. `act` stands in for two neighbours and its foot is the left one's.
 - **Growing Season:** `stage` (5 single frames, no shoot and its 4 heights), `act1` to `act4` (14 each, from one height to the next), `drop` (3, the last is the splash).
