@@ -1,0 +1,17 @@
+[
+{"id": "vaultr", "part": "stage", "w": 70, "h": 46, "n": 5, "fps": 12, "loop": false, "foot": [35, 45]},
+{"id": "vaultr", "part": "act1", "w": 70, "h": 46, "n": 16, "fps": 12, "loop": false, "foot": [35, 45]},
+{"id": "vaultr", "part": "act2", "w": 70, "h": 46, "n": 16, "fps": 12, "loop": false, "foot": [35, 45]},
+{"id": "vaultr", "part": "act3", "w": 70, "h": 46, "n": 16, "fps": 12, "loop": false, "foot": [35, 45]},
+{"id": "vaultr", "part": "act4", "w": 70, "h": 46, "n": 16, "fps": 12, "loop": false, "foot": [35, 45]},
+{"id": "vaultr", "part": "act5", "w": 70, "h": 46, "n": 16, "fps": 12, "loop": false, "foot": [35, 45]},
+{"id": "vaultr", "part": "gild16", "w": 20, "h": 20, "n": 6, "fps": 12, "loop": false, "foot": [10, 10]},
+{"id": "vaultr", "part": "gild30", "w": 34, "h": 34, "n": 6, "fps": 12, "loop": false, "foot": [17, 17]},
+{"id": "vaultr", "part": "gild42", "w": 46, "h": 46, "n": 6, "fps": 12, "loop": false, "foot": [23, 23]},
+{"id": "vaultr", "part": "gild56", "w": 60, "h": 60, "n": 6, "fps": 12, "loop": false, "foot": [30, 30]},
+{"id": "tight", "part": "rest", "w": 140, "h": 46, "n": 4, "fps": 5, "loop": true, "foot": [70, 45]},
+{"id": "tight", "part": "over", "w": 140, "h": 46, "n": 6, "fps": 10, "loop": true, "foot": [70, 45]},
+{"id": "tight", "part": "act", "w": 140, "h": 46, "n": 12, "fps": 12, "loop": false, "foot": [70, 45]},
+{"id": "vaultr", "part": "icon", "w": 24, "h": 24, "n": 1, "fps": 12, "loop": false, "foot": [12, 23]},
+{"id": "tight", "part": "icon", "w": 24, "h": 24, "n": 1, "fps": 12, "loop": false, "foot": [12, 23]}
+]
