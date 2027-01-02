@@ -8,6 +8,8 @@ The rule to check (the user, 15 Dec): the higher the rarity, the stronger the it
 
 Whole runs, average bot, same 12 seeds, one tool held from the start (`bot/sT.json`), depth reached. No tool 5.39, Ripen 5.21 (24 runs). Snow Globe 5.61, Kitchen Scales 5.47, Claw Machine 5.28, Burning Glass 5.25, Freeze Frame 5.25, Skewer 5.22, U-Bend 5.22, Time Capsule 5.14, Bowling Ball 5.08, Trapdoor 4.83. 0 to 2 wins each, so 12 runs only show that none is broken or far too strong. The bot plays them plainly (`NEWT` in `rbot.js`): it does not build a line for the Skewer, and a strike pays only with other tools held. Judge them in play. Two jars that stood still came out of this sweep (Freeze Frame with no free spot found), fixed before release.
 
+**The user (2 Jan): these ten tools might be a little overpowered.** Nothing is changed for it yet. The bot does not show it (every tool within 0.6 depth of none, on 12 runs), but it plays them plainly and a person aims far better, so its numbers can not settle it. When balance comes back, look at these first: charge (8 to 10 now), Skewer's 5 fruit, Burning Glass's two sizes, Time Capsule's two sizes, Freeze Frame's 3 fruit, and a strike that fills every other tool. Measure with a build and other tools held, not alone.
+
 ## Lou and Big Bev (1 Jan 2027, v1.304)
 
 64 seeds each, Ripeness 1, the same seeds with and without one visit at depth 3 (58 runs got that far). Base: depth 6.08, 13 wins of 58. The bot always makes its good pulls: on a phone the third is hard.
