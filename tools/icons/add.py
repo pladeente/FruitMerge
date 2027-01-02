@@ -6,7 +6,7 @@ L=json.load(open(S+'list.json'))['I'];J=json.load(open(H+'page/icons.json'));by=
 # locked: every icon the user has passed (saved/passed.json, all of them on 26 Dec 2026), what they marked good since, and what they drew. Never replaced, whatever a batch holds, until the user marks it a fault in the check going on
 M=json.load(open(H+'saved/marks.json'));E=json.load(open(H+'saved/edits.json'));W=int(os.environ.get('W',0));A=json.load(open(H+'page/pal.json')).get('audit',1);A=max([A]+[v.get('a',1) for v in M.values()]);rv=lambda k:by[k].get('rv',1)
 now=lambda k:M[k]['v'] if k in M and M[k].get('a',1)>=A and M[k]['rv']>=rv(k) else ''
-mine=lambda k:k in E and E[k]['g'] and E[k].get('rv',0)>=rv(k)
+mine=lambda k:k in E and len(E[k]['g'])==576 and E[k].get('rv',0)>=rv(k)
 LOCK={k for k in by if now(k)!='fault' and (k in json.load(open(H+'saved/passed.json')) or mine(k) or now(k)=='ok')}
 # the user's own drawings win over ours
 for k in by:
