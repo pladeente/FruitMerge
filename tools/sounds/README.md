@@ -13,6 +13,7 @@ https://claude.ai/artifact/Whc84Z15PmWNRpK5Ec2LRm#music (`/musicdesk`; `#music-f
 
 - `voices.js` (`VO`): the 44 bosses, each with its clip and its sounds. A new boss or move goes here, with the sound it plays or 0
 - `songs.js` (`SG`): key, BPM, feel and plugins for each boss's song. Every plugin named is on the user's own list: never name one that is not without asking
+- `j6.js` (`J6`): the user's Roland J-6, used as a MIDI keyboard: for each song a chord set, the KEY value, the pads in order with their chords and notes, and why. Made by `node tools/sounds/page/j6.js` (the picks are in it, it stops on a fault) from `j6-sets.json`, all 100 of Roland's chord sets (manual 1.02). **A change of a song's key in `songs.js` needs a new pick there.** Not known: whether the J-6 sends KEY over MIDI (the manual does not say, the page has a check for it under "How to build them")
 - `recipes.js`: how each sound is built, made by the steps below
 - `clips.js` (`CL` the 63 clips, `PT` the crate's parts, `FR` the fruit, `SL` the other sounds), `synth.js` (the game's synth and its sounds outside `boss-snd.js`), `p/` the pictures
 - `boss-snd.js` is the game's own file from the root, published to `music/boss-snd.js`
