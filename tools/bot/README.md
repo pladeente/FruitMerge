@@ -23,6 +23,8 @@ Overnight sweep: `python3 tools/bot/night.py 2026-12-22T21:00` (stop time in UTC
 
 Old against new, step by step: put the same setups with `seeded:1` in one JSON file, unpack each version into its own folder (`git archive <commit> | tar -x -C <folder>`), serve each on its own port (`srv.js`), run `rbot.js` once per version with `PORT` set to it, then compare run i with run i (same seed). Both versions must have the same bosses: v1.197 added 14, so older runs do not compare with newer ones, even on the same seeds.
 
+`node newtools.js` (v1.307) tests every rule of the new tools in a real jar, drawing on, on six bosses too: run it after a change to them.
+
 ## Three bots (24 Dec, the user) and one-jar tests
 
 `skill` in a setup picks the player. **1 simple:** a new player, aims loosely, misses pairs, buys on a whim, no tools. **2 average** (the default): the bot of every result before 24 Dec. **3 great:** plans each drop (the merge, the chain it could start, the next fruit, the height), swaps its weakest charm for a better one, rerolls, takes the best charm of a crate. Put the same setup in three times with a different `skill` and `seeded:1`: all three play the same seeds, in one run of `rbot.js`. They get the same shops, crates, bosses and fruit order, then their choices part ways. `skills.json` is the three with no start item. First check, no start item, Ripeness 1: simple 2.3 depths and 0 wins of 20, average 5.3 and 5 of 40, great 5.7 and 11 of 40. Great against average on the same 40 seeds: +0.36 ±0.72 depths, so its lead is not proven yet: it needs more seeds, and probably a better shop. All three on 20 seeds take about 4 minutes with 4 workers.

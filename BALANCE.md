@@ -4,6 +4,10 @@ Measured with `tools/bot` (how it plays: `DESIGN.md` "Whole-run bot"). Keep the 
 
 The rule to check (the user, 15 Dec): the higher the rarity, the stronger the item: Common < Uncommon < Rare < Fusion I < Legendary, and Fusion II stronger than Fusion I without breaking the game.
 
+## The new tools (v1.307, 2 Jan)
+
+Whole runs, average bot, same 12 seeds, one tool held from the start (`bot/sT.json`), depth reached. No tool 5.39, Ripen 5.21 (24 runs). Snow Globe 5.61, Kitchen Scales 5.47, Claw Machine 5.28, Burning Glass 5.25, Freeze Frame 5.25, Skewer 5.22, U-Bend 5.22, Time Capsule 5.14, Bowling Ball 5.08, Trapdoor 4.83. 0 to 2 wins each, so 12 runs only show that none is broken or far too strong. The bot plays them plainly (`NEWT` in `rbot.js`): it does not build a line for the Skewer, and a strike pays only with other tools held. Judge them in play. Two jars that stood still came out of this sweep (Freeze Frame with no free spot found), fixed before release.
+
 ## Lou and Big Bev (1 Jan 2027, v1.304)
 
 64 seeds each, Ripeness 1, the same seeds with and without one visit at depth 3 (58 runs got that far). Base: depth 6.08, 13 wins of 58. The bot always makes its good pulls: on a phone the third is hard.
