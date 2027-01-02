@@ -1,22 +1,22 @@
 ---
-description: Open the Overripe music desk (a clip, timings and sound list for every boss, crate and screen, and tick lists for the music and the boss voices), or change it
+description: Open the Music page of the Overripe wiki (for every boss a clip, a song with key, BPM and plugins, and its sounds with settings and ticks, then crates, menus and merges), or change it
 argument-hint: "[a boss, a question or what to change] (empty: just the link)"
 ---
 ## State gathered for you
 
 - Branch: !`git rev-parse --abbrev-ref HEAD`
-- Desk last changed in the repo: !`git log -1 --format='%h %cs' -- tools/music-desk`
+- Music page last changed in the repo: !`git log -1 --format='%h %cs' -- tools/synergy/page/music tools/synergy/page/music.js`
 
 ## Your job
 
 Focus: $ARGUMENTS
 
-The page is **Overripe music desk**, https://claude.ai/artifact/KAdAWmCKcevXJMumnjS486 (`931c7a07-9e82-479e-8cb4-3f45bb59fbaf`), private to the user.
+The page is **Music in the Overripe wiki**, https://claude.ai/artifact/Whc84Z15PmWNRpK5Ec2LRm#music (`f0846a9e-b834-40ac-bac0-d952d5d26cc0`), private to the user. A boss has its own address: `#music-fog`.
 
 1. **Give the user the link straight away**, in one line. With no focus, stop there.
-2. **A question about a boss or a timing:** each clip is one entry of `CL` in `tools/music-desk/data.js` (`id`, `n` name, `dur` seconds, `marks` the phases, `cues` what happens when). Grep the id, never print the file whole. Check a rule in the code before you say it.
-3. **The boss voices:** the tab "Boss voices" lists the 44 bosses in the game (`VC` in `index.html`) with every sound each needs, one tick a sound (`VO` in `voices.js`: Arrives, Phase 2, Beaten, Voice, Setting, its moves). A new boss needs a line in both and a picture `p/<id>.jpg`; a boss that gets a new move needs it added to `VO`. All ticks are kept in the user's browser (`omd.done` music, `omd.vox` voices): you can not read them, so ask which are done.
-4. **A change to the page:** edit the copy in `tools/music-desk`, test it upright, sideways and on a PC, then update the same page (never a second one) with only the files that changed, and commit. If the page is newer than the copy (`list_files` gives each file's sha256), bring the page's file in first.
-5. **It does not open, or a clip does not load:** `tools/music-desk/README.md` says when a downloaded copy plays and what is only on the page.
+2. **A question about a boss, a timing, a song or a sound:** the files and what each holds are in `tools/sounds/README.md` "The Music page of the wiki". Grep the boss's id, never print a file whole. Check a rule in the code before you say it.
+3. **A new boss or a new move:** a line in `voices.js`, a song in `songs.js` (plugins from the user's own list only), a picture `p/<id>.jpg`, then the recipes.
+4. **A change to the page:** edit `tools/synergy/page`, test it upright, sideways and on a PC, then update the same page (never a second one) with only the files that changed, and commit. If the page is newer than the copy (`list_files` gives each file's sha256), bring the page's file in first. Never remove `music/v/`: the clips are not in the repo.
+5. The ticks are kept in the user's browser: you can not read them, so ask which are done.
 
-The songs themselves and what is still to make: task 9 in `CLAUDE.md`.
+The songs themselves and what is still to make: "Music and sounds" in `CLAUDE.md`. The two old pages (Overripe music desk, Overripe boss sounds) only point here now.

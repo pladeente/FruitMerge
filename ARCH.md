@@ -347,4 +347,5 @@ Every item, boss, curse, contract, jar, skill, ticket, character, way to play an
 - the curse creatures' pictures (`curses.json`) come out of the running game with `node tools/synergy/curses.js`: run it after a new curse.
 - links in `links.txt`, mechanics, characters, modes and each boss's exact rules in `mechanics.txt`, then `themes.json`, `builds.json`, and chances from `odds.js`.
 - the page is `tools/synergy/page` (`index.html`, `map.json`, `fruit.png`, `looks.png`, the two pictures made by `tools/synergy/looks.js`), published only by `/updatewiki`. Its Balance page (charts of the bot runs) is `balance.js` and `balance.json`, which `python3 tools/bot/graph.py <folder of raw results>` writes.
+- its Music page (the user, 2 Jan: the music desk and the boss sounds in one, in the wiki) is `music.js`, `music.css` and the folder `music`: `tools/sounds/README.md` "The Music page of the wiki". Plain addresses, `#music` and `#music-fog`, can be bookmarked.
 - the web stays a main view (the user, 27 Dec: "a really good visualizer"): the Web button, and on every page, with a Full screen button (`bigGo`). Each page has a note box, and "Your notes" copies them.

@@ -11,7 +11,7 @@ argument-hint: "[an item, boss or question, notes copied from the wiki, or what 
 
 Focus: $ARGUMENTS
 
-The page is **Overripe wiki**, https://claude.ai/artifact/Whc84Z15PmWNRpK5Ec2LRm, private to the user. A page can be linked to directly: add `#/web` for the whole web, `#/web/<id>` for an item with its web, `#<id>` for its entry.
+The page is **Overripe wiki**, https://claude.ai/artifact/Whc84Z15PmWNRpK5Ec2LRm, private to the user. A page can be linked to directly: add `#/web` for the whole web, `#/web/<id>` for an item with its web, `#<id>` for its entry, `#music` for the Music page (`/musicdesk`), `#music-<boss id>` for a boss's music.
 
 1. **Give the user the link straight away**, in one line. With no focus, stop there.
 2. **A question or an item:** look it up in `docs/synergy-map.md` (very large: grep the name, never print it whole). Check anything doubtful in the code before you say it. Answer in a few lines.
