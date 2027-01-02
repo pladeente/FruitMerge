@@ -2462,3 +2462,65 @@ heir vintage: Both grow every time you clear a jar.
 terr slist: Make the fruit you hold a size smaller or bigger, so it fits the list.
 second mono: Repeats and a size that drops twice as often, so the same pair comes again and again.
 psq nurs: A Strawberry made pushes its neighbours apart, which gives small fruit room.
+# The new tools, first ten (v1.307)
+scales2 tether: Tie two fruit that are two sizes apart, then level them. Now they are twins on a string, and it pulls them in.
+scales2 under: It makes your smallest fruit a size bigger.
+scales2 chain: Level two fruit that touch and they merge at once, which can start the combo.
+skewer chain: Every merge along it counts as one combo.
+skewer cresc: Every merge along it counts as one combo, so the 2nd and later ones are ×2.
+skewer dom: Two Cherries, then a 2, a 3 and a 4 on one line are 4 merges, so a drop comes back.
+skewer ladder: Fruit in order of size on the line climb one size with every merge.
+skewer low: Swipe along the floor and every merge is in the bottom third.
+skewer encore: The first merge on the line is the ×3 one.
+trapd bull: Small fruit from under the pile come back to your hand, to drop straight on their twins.
+trapd tidy: Up to 3 fruit leave the jar at once.
+trapd under: Small fruit lie at the bottom, and this takes them out.
+trapd kindl: Small fruit from the floor are yours to merge again.
+trapd rot: Fruit on the floor is what goes mouldy. Three of them leave.
+trapd x hoard: Up to 3 fewer fruit in the jar until you drop them again.
+bowl2 drive: A strike has every other tool ready again, so you use more of them.
+bowl2 crowd: A strike has every other tool ready again, and each use is 25 points.
+hoard bowl2: A full jar is an easy strike.
+bowl2 encore: The ball uses no drop, and your next merge is ×3.
+sunglass bonfire: Hold it for 4 seconds to burn a fruit, and your next 3 merges are ×2.
+sunglass compost: A fruit it burns up is a destroyed fruit.
+sunglass volcano: A fruit it burns up is a destroyed fruit.
+sunglass tidy: Burn the one fruit that is in the way.
+sunglass heavy: Two sizes in 3 seconds brings a fruit up to size 6 or more sooner.
+capsule heavy: It comes back 2 sizes bigger, so its next merge is a big one.
+capsule tidy: The fruit is out of the jar for 10 drops.
+capsule glut: He can not eat what is buried.
+capsule wilt: A buried fruit does not shrink.
+bag capsule: More drops in the jar, so it is back before the end.
+globe bull: The big fruit from the bottom are on top, with nothing above them.
+globe rot: Nothing stays on the floor for long.
+globe x still2: The whole pile moves, so the wait starts again.
+freeze2 chain: Put 3 fruit beside their twins, and they all merge within a moment of each other.
+freeze2 cresc: Put 3 fruit beside their twins, and the 2nd and 3rd merge are ×2.
+freeze2 bull: A fruit placed in the air has touched nothing yet.
+freeze2 balc: Put a fruit right beside its twin above the gold line.
+freeze2 clock: No time passes while you place 3 fruit.
+claw bull: The fruit it drops has touched nothing yet, so a straight hit on its twin counts.
+claw rot: It lifts a fruit off the floor before it goes mouldy.
+ubend bull: A fruit that comes out of the pipe before it touched anything still counts.
+ubend kindl: Only small fruit fit, and they come out next to their twins at the bottom.
+linger ubend: The pipe stays for 2 more drops.
+linger globe: The jar stays turned over for 2 more drops.
+battery capsule: 10 charge in 5 merges.
+battery globe: 10 charge in 5 merges.
+tsmith scales2: It needs 2 less charge.
+tsmith skewer: It needs 2 less charge.
+tsmith trapd: It needs 2 less charge.
+tsmith sunglass: It needs 2 less charge.
+tsmith capsule: It needs 2 less charge.
+tsmith claw: It needs 2 less charge.
+tsmith ubend: It needs 2 less charge.
+scales2 cresc: Level two fruit that touch and they merge at once, which can start the combo.
+elbow scales2: Every use is +0.04 Mult for the rest of the run.
+bowl2 juggle: Each use hands 1 charge to every other tool.
+battery bowl2: Ready twice as often.
+claw encore: Let it go over its twin, and that merge is ×3.
+claw crit: Hang a big fruit over its twin and let go for the 5th merge.
+claw ladder: Pick the size you need next out of the pile.
+ubend low: A small fruit dropped in at the top merges down at the bottom.
+vol ubend: The Cherries fit through the pipe, down to their twins.

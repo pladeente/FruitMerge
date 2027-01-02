@@ -749,6 +749,20 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Watch out: Stage Fright wants every tool full, so it never goes with this.
 - Bot: not played.
 
+**On a stick**: Skewer (tool), Chain Reaction (Common), Stepladder (Rare).
+- Why: Up to 5 fruit are pushed together along the line. A Cherry, a Cherry, a 2, a 3 and a 4 are 4 merges in one combo, each one size bigger than the last.
+- How to play it: Sort the pile so that a twin pair and the next sizes up lie in a row, then swipe along them.
+- Add: Domino, Crescendo, Metronome, Encore, Toolsmith, Burning Glass.
+- Watch out: The line only takes 5 fruit, and one wrong size in between stops the climb.
+- Bot: not played.
+
+**Bowling night**: Bowling Ball (tool), Hoarder (Uncommon), Crowd Pleaser (Uncommon).
+- Why: 10 fruit hit fills every other tool, and each of those uses is paid again. A full jar makes that easy and has Hoarder high.
+- How to play it: Keep the jar full of small fruit and roll the ball through it.
+- Add: Overdrive, Juggler, Encore, Battery, Nursery.
+- Watch out: A tidy jar never gives a strike.
+- Bot: not played.
+
 ## Every item and what it connects to
 
 ### Tools
@@ -817,6 +831,25 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Volunteer Seedlings: Raises your highest seed, which decides what the Volunteers are.
 - Seeds (makes it)
 
+**Bowling Ball** (no rarity, 5 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Your next drop is a bowling ball and uses no drop. It crashes through the pile, rolls along the floor and out through a gutter. If it hits 10 fruit it is a strike: your other tools are full.
+- Overdrive: A strike has every other tool ready again, so you use more of them.
+- Crowd Pleaser: A strike has every other tool ready again, and each use is 25 points.
+- Hoarder: A full jar is an easy strike.
+- Encore: The ball uses no drop, and your next merge is ×3.
+- Juggler: Each use hands 1 charge to every other tool.
+- Battery: Ready twice as often.
+- Using tools (makes it): A strike, 10 fruit hit, fills every other tool.
+
+**Burning Glass** (no rarity, 5 coins, 9 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Hold it over a fruit. It grows one size after 1 second and another after 3. Hold for 4 seconds and it burns up.
+- Bonfire: Hold it for 4 seconds to burn a fruit, and your next 3 merges are ×2.
+- Compost: A fruit it burns up is a destroyed fruit.
+- Volcano: A fruit it burns up is a destroyed fruit.
+- Clean Plate: Burn the one fruit that is in the way.
+- Heavyweight: Two sizes in 3 seconds brings a fruit up to size 6 or more sooner.
+- Toolsmith: It needs 2 less charge.
+- Big fruit (makes it): Up to 2 sizes in 3 seconds.
+- Destroyed fruit (makes it): A fruit it is held on for 4 seconds burns up.
+
 **Cash Out** (no rarity, 5 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Pays 2 coins. Opened by Nest Egg.
 - Fat Wallet: 2 coins is +0.2 Mult, over and over.
 - Savings Account: Coins held earn interest, up to 8 a jar.
@@ -855,6 +888,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rocks (works against it)
 - Boom fruit (makes it)
 - Destroyed fruit (makes it)
+
+**Claw Machine** (no rarity, 6 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a fruit. A claw lifts it out of the pile and swings it over the jar. Tap again to let go. A fruit of size 8 or bigger slips out after 2 seconds.
+- Bullseye: The fruit it drops has touched nothing yet, so a straight hit on its twin counts.
+- The Rot: It lifts a fruit off the floor before it goes mouldy.
+- Toolsmith: It needs 2 less charge.
+- Encore: Let it go over its twin, and that merge is ×3.
+- Sweet Spot: Hang a big fruit over its twin and let go for the 5th merge.
+- Stepladder: Pick the size you need next out of the pile.
+- Picking your moment (makes it): Picks a fruit out of the pile and drops it again where you want.
 
 **Cyclone** (Fusion I, 12 coins, 9 charge. Made by fusing Whirl and Metronome): Swirl the whole pile around the jar. Every merge scores ×2 for 6 seconds. While it lasts, every merge keeps the combo going. Opened by Master Blender.
 - Supernova: Every merge is ×2 for 6 seconds. Fire Supernova inside it.
@@ -931,6 +973,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Clockwork Jar: It does nothing on this jar, because there is no drop count.
 - Drops (makes it)
 
+**Freeze Frame** (no rarity, 6 coins, 10 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Everything in the jar stops. Put your next 3 fruit anywhere in the air, by tapping where they go. Then it all moves at once.
+- Chain Reaction: Put 3 fruit beside their twins, and they all merge within a moment of each other.
+- Crescendo: Put 3 fruit beside their twins, and the 2nd and 3rd merge are ×2.
+- Bullseye: A fruit placed in the air has touched nothing yet.
+- Balcony: Put a fruit right beside its twin above the gold line.
+- The Clock: No time passes while you place 3 fruit.
+- Combos (makes it): 3 fruit placed in the air, then everything moves at once.
+- Picking your moment (makes it): You place 3 fruit anywhere in the jar.
+
 **Golden Hand** (Fusion I, 12 coins, 8 charge. Made by fusing Midas and Fat Wallet): Tap a fruit. It turns gold. When it merges it scores ×3 and pays 4 coins. +0.1 Mult for every coin you hold (up to +4). Opened by Alchemist.
 - Golden Rain: With Golden Rain, everything is gold and Golden Hand's coins feed its own Mult.
 - Hallmark: Gold spreads to other fruit in both of its forms, and Hallmark counts each one.
@@ -965,6 +1016,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Bonuses The Auditor cannot touch (makes it)
 - Slingshot throws (makes it)
 - Slingshot throws (uses it)
+
+**Kitchen Scales** (no rarity, 5 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap two fruit. The bigger one gives a size to the smaller one. A 6 and a 4 become two 5s.
+- Tether: Tie two fruit that are two sizes apart, then level them. Now they are twins on a string, and it pulls them in.
+- Underdog: It makes your smallest fruit a size bigger.
+- Chain Reaction: Level two fruit that touch and they merge at once, which can start the combo.
+- Toolsmith: It needs 2 less charge.
+- Crescendo: Level two fruit that touch and they merge at once, which can start the combo.
+- Elbow Grease: Every use is +0.04 Mult for the rest of the run.
+- Picking your moment (makes it): Two fruit two sizes apart become twins.
 
 **Lead Weight** (no rarity, 5 coins, 5 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a fruit, or the one you hold. It becomes 8 times heavier until it merges or the jar ends. It pushes lighter fruit aside and sinks.
 - Low Tide: Sinks a fruit to the bottom third, where merges are ×2.
@@ -1245,6 +1305,16 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Destroyed fruit (makes it)
 - A tidy jar (makes it)
 
+**Skewer** (no rarity, 5 coins, 9 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Swipe a line through the pile. Up to 5 fruit on it are pushed together along the skewer, and neighbours of the same size merge.
+- Chain Reaction: Every merge along it counts as one combo.
+- Crescendo: Every merge along it counts as one combo, so the 2nd and later ones are ×2.
+- Domino: Two Cherries, then a 2, a 3 and a 4 on one line are 4 merges, so a drop comes back.
+- Stepladder: Fruit in order of size on the line climb one size with every merge.
+- Low Tide: Swipe along the floor and every merge is in the bottom third.
+- Encore: The first merge on the line is the ×3 one.
+- Toolsmith: It needs 2 less charge.
+- Combos (makes it): Every merge along the line is one combo.
+
 **Sleight of Hand** (Fusion I, 12 coins, 2 charge. Made by fusing Swap and Juggler): Swap the fruit you are holding with the next one. Your other tools each gain 2 charge (once per drop). 1 in 3 times, the fruit you swap in becomes a Wildcard.
 - Masquerade: 1 swap in 3 is a Wildcard, which counts as every family.
 - Wild Card: 1 swap in 3 is a Wildcard, and they score in full.
@@ -1278,6 +1348,14 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Catapult: You need the Slingshot for it to do anything.
 - The walls (makes it)
 - Slingshot throws (makes it)
+
+**Snow Globe** (no rarity, 6 coins, 10 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): The jar turns over for your next 4 drops. What was at the bottom is now on top, and you drop straight onto it. Then it turns back.
+- Bullseye: The big fruit from the bottom are on top, with nothing above them.
+- The Rot: Nothing stays on the floor for long.
+- Against Still Life: The whole pile moves, so the wait starts again.
+- Lingering: The jar stays turned over for 2 more drops.
+- Battery: 10 charge in 5 merges.
+- The bottom of the jar (makes it): What was on top is at the bottom.
 
 **Stopwatch** (no rarity, 5 coins, 7 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Starts a Lap of 6 seconds or 8 drops. During a Lap you can drop sooner. Combos stay alive 1.5 seconds between merges. Every combo merge gets +0.5 Mult. Combo merges in a Lap give it XP for its skill tree.
 - Quick Hands: Both let you drop sooner.
@@ -1335,6 +1413,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Juggler: Each use hands 1 charge to every other tool.
 - Toolsmith: It needs 2 less charge.
 - Elbow Grease: Every string you tie is +0.04 Mult.
+- Kitchen Scales: Tie two fruit that are two sizes apart, then level them. Now they are twins on a string, and it pulls them in.
 - Picking your moment (makes it)
 
 **Tilt** (no rarity, 6 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): For your next 3 drops the jar tips towards the side your fruit is on. The pile slides that way.
@@ -1347,6 +1426,29 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against The Syrup: A stuck fruit does not move.
 - Seesaw Jar: You choose the lean.
 - The walls (makes it)
+
+**Time Capsule** (no rarity, 5 coins, 10 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a fruit of size 7 or smaller. It is buried and leaves the jar. After 10 drops it comes back up through the floor there, 2 sizes bigger, and pushes everything aside. It can come back in the next jar.
+- Heavyweight: It comes back 2 sizes bigger, so its next merge is a big one.
+- Clean Plate: The fruit is out of the jar for 10 drops.
+- The Glutton: He can not eat what is buried.
+- The Wilt: A buried fruit does not shrink.
+- Big Basket: More drops in the jar, so it is back before the end.
+- Battery: 10 charge in 5 merges.
+- Toolsmith: It needs 2 less charge.
+- Big fruit (makes it): Back after 10 drops, 2 sizes bigger.
+- A tidy jar (makes it): The fruit is out of the jar for 10 drops.
+
+**Trapdoor** (no rarity, 5 coins, 9 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a place on the floor. A hatch opens there for a second. Up to 3 fruit of size 7 or smaller fall through and become your next fruit, in the order they fell.
+- Bullseye: Small fruit from under the pile come back to your hand, to drop straight on their twins.
+- Clean Plate: Up to 3 fruit leave the jar at once.
+- Underdog: Small fruit lie at the bottom, and this takes them out.
+- Kindling: Small fruit from the floor are yours to merge again.
+- The Rot: Fruit on the floor is what goes mouldy. Three of them leave.
+- Against Hoarder: Up to 3 fewer fruit in the jar until you drop them again.
+- Toolsmith: It needs 2 less charge.
+- A tidy jar (makes it): Up to 3 small fruit go back to your hand.
+- The bottom of the jar (uses it): It takes fruit from the floor.
+- Picking your moment (makes it): Up to 3 fruit from the jar are your next ones.
 
 **Twin** (no rarity, 5 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap a fruit of size 6 or smaller. The fruit you are holding becomes a copy of it. Opened by First Harvest.
 - Doubles: Copy your biggest fruit under size 7, then drop two of it. Three together.
@@ -1368,6 +1470,15 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Recess: Copy a Cherry or a Strawberry. Two of either are ×2.
 - Change Ringing: Copy a fruit to make the same size twice in a row.
 - Drops (makes it)
+
+**U-Bend** (no rarity, 5 coins, 8 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Tap two places. A pipe end opens at each for 6 drops. A fruit of size 5 or smaller that touches one comes out of the other at the same speed.
+- Bullseye: A fruit that comes out of the pipe before it touched anything still counts.
+- Kindling: Only small fruit fit, and they come out next to their twins at the bottom.
+- Lingering: The pipe stays for 2 more drops.
+- Toolsmith: It needs 2 less charge.
+- Low Tide: A small fruit dropped in at the top merges down at the bottom.
+- Volunteer Seedlings: The Cherries fit through the pipe, down to their twins.
+- Picking your moment (makes it): Small fruit go in at one end and come out at the other.
 
 **Whirl** (no rarity, 5 coins, 10 charge. shop 1 in 14 (82% of runs), Tool Crate 1 in 9.3, gold crate 1 in 46, melon crate 1 in 46, wooden crate 1 in 46): Swirl the whole pile around the jar.
 - Metronome: The pile goes round and touches everything, and slow combos stay alive.
@@ -1511,6 +1622,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Cheese Board: It springs up to the line, where merges score 40 more points.
 - Still Life: Merge at the top and leave the big fruit at the bottom.
 - Pressure Cooker: A merge above the gold line is in the top half too: 40 points and ×3.
+- Freeze Frame: Put a fruit right beside its twin above the gold line.
 - Coiled fruit (uses it): Its match dropped on it as it springs merges above the gold line.
 - Pile height (uses it)
 
@@ -1548,6 +1660,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - The Miser: Double of half is normal speed, until phase 2.
 - Tether: Ready twice as often.
 - Elbow Grease: Twice the charge is twice the uses.
+- Time Capsule: 10 charge in 5 merges.
+- Snow Globe: 10 charge in 5 merges.
+- Bowling Ball: Ready twice as often.
 - Treats, Charged, Coin, Candy and Brittle fruit (uses it): Charged fruit give double.
 - Using tools (makes it)
 - Tools held ready (makes it)
@@ -1635,6 +1750,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Tether: The string gets shorter with every drop.
 - Bubble Bath: Three drops a pop, so more drops see it through to the last split.
 - Breeder's Licence: More drops after the licence is full.
+- Time Capsule: More drops in the jar, so it is back before the end.
 - Lots of merges (makes it)
 - Leaving fruit alone (makes it)
 - Drops (makes it)
@@ -1753,6 +1869,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Venus Flytrap: Every meal makes your next 3 merges ×2.
 - Feast: Every meal lights the next 3 merges, and after 3 meals they get ×2.5 as well.
 - Feeding Frenzy: Every meal lights the next 3 merges.
+- Burning Glass: Hold it for 4 seconds to burn a fruit, and your next 3 merges are ×2.
 - Thorny fruit (uses it): Each pop lights the next 3 merges.
 - Boom fruit (uses it): Each blast lights the next 3 merges.
 - Destroyed fruit (uses it)
@@ -1856,6 +1973,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Northern Lights: Drop its match straight onto it while it floats.
 - Egg Timer: The fruit you drop can get ×2 on top, if it lands clean on its twin.
 - Polarity: Static pushes the rest aside, so its twin can fall straight onto it.
+- Trapdoor: Small fruit from under the pile come back to your hand, to drop straight on their twins.
+- Snow Globe: The big fruit from the bottom are on top, with nothing above them.
+- Freeze Frame: A fruit placed in the air has touched nothing yet.
+- Claw Machine: The fruit it drops has touched nothing yet, so a straight hit on its twin counts.
+- U-Bend: A fruit that comes out of the pipe before it touched anything still counts.
 - Static fruit (uses it): Its twin has a clear way down, so the hit is clean.
 - Freezing (works against it): A fruit that freezes as it lands cannot merge on impact.
 - Picking your moment (uses it)
@@ -1947,6 +2069,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Egg Timer: A combo while it runs counts every merge of it.
 - Berry Bowl: A Berry pair in a combo scores 20 points on top of its Mult.
 - Hot Bed: Both want a combo of 3.
+- Kitchen Scales: Level two fruit that touch and they merge at once, which can start the combo.
+- Skewer: Every merge along it counts as one combo.
+- Freeze Frame: Put 3 fruit beside their twins, and they all merge within a moment of each other.
 - Magnets (uses it): Several of a size arrive together.
 - Glowing fruit (uses it): You never have to hurry to keep a combo.
 - Mould (works against it): A mouldy fruit breaks up your pairs.
@@ -2094,6 +2219,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Horse Chestnut: The Conker and its Cherry can both take out a small fruit.
 - On the Fence: Pairs joined and small fruit popped keep the jar low.
 - Cheese Board: Up to 3 small fruit gone from one Mousetrap.
+- Trapdoor: Up to 3 fruit leave the jar at once.
+- Burning Glass: Burn the one fruit that is in the way.
+- Time Capsule: The fruit is out of the jar for 10 drops.
 - Rocks (works against it): Each rock takes one of your 6 places.
 - Chameleons (works against it): A low pile keeps it green.
 - Seedpods (works against it): Every merge leaves one more fruit behind.
@@ -2160,6 +2288,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Cluster Bomb: Every fruit it destroys is +0.05 Mult for the run.
 - Smoothie: Each fruit it blends counts as destroyed, +0.05 Mult for the run.
 - Powder Keg: Every fruit it blows up is +0.05 Mult for the run.
+- Burning Glass: A fruit it burns up is a destroyed fruit.
 - Boom fruit (uses it): Each fruit it destroys is +0.05 Mult.
 - Destroyed fruit (uses it)
 - Growing all run (uses it)
@@ -2252,6 +2381,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Egg Hunt: The 2nd merge comes at once at ×2, and it scores as the biggest fruit too.
 - Grenadine: Its own merge sets off two more, each at ×2.
 - Cuttings: ×2 twice on every merge of a combo after the first.
+- Skewer: Every merge along it counts as one combo, so the 2nd and later ones are ×2.
+- Freeze Frame: Put 3 fruit beside their twins, and the 2nd and 3rd merge are ×2.
+- Kitchen Scales: Level two fruit that touch and they merge at once, which can start the combo.
 - Double Yolks (uses it): The second merge is already ×2.
 - Glowing fruit (uses it): The combo ×2 without the rush.
 - Combos (uses it)
@@ -2269,6 +2401,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Moon Boots: Each time you switch it on is 25 points, for only 1 charge.
 - Against The Padlock: No tool uses, no points.
 - Elbow Grease: Two rewards for every tool you use.
+- Bowling Ball: A strike has every other tool ready again, and each use is 25 points.
 - Using tools (uses it)
 - Tools held ready (works against it)
 
@@ -2380,6 +2513,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Drumroll: The 3rd merge gives Mult, the 4th a drop.
 - The Hourglass: Every 4-merge combo wins a drop back.
 - The Reaper: Another way to win drops back.
+- Skewer: Two Cherries, then a 2, a 3 and a 4 on one line are 4 merges, so a drop comes back.
 - Double Yolks (uses it)
 - Combos (uses it)
 - Drops (makes it)
@@ -2507,6 +2641,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Workshop: The free use still counts, +0.04 Mult for the run.
 - Toolshed II: Three copies of a tool are three uses.
 - Toolshed III: Four copies of a tool are four uses.
+- Kitchen Scales: Every use is +0.04 Mult for the rest of the run.
 - Using tools (uses it): +0.04 Mult for every use, all run.
 - Growing all run (uses it)
 
@@ -2519,6 +2654,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Moon Boots: Switch it on and off for 1 charge, and the next merge is ×3.
 - Supernova: The first merge of the burst gets ×3 as well as ×10.
 - Against The Padlock: No tool uses, no ×3.
+- Skewer: The first merge on the line is the ×3 one.
+- Bowling Ball: The ball uses no drop, and your next merge is ×3.
+- Claw Machine: Let it go over its twin, and that merge is ×3.
 - Scoring a merge again (uses it)
 - Picking your moment (uses it)
 - Using tools (uses it)
@@ -3074,6 +3212,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Still Life: One pays for making an Apple or bigger, the other for leaving it there.
 - Golden Touch: Every Apple or bigger you make is a coin, at ×2.5 Mult.
 - Brushtail Possum: It carries an Orange or bigger, so its merge makes an Apple or bigger, for ×2.5 on top.
+- Burning Glass: Two sizes in 3 seconds brings a fruit up to size 6 or more sooner.
+- Time Capsule: It comes back 2 sizes bigger, so its next merge is a big one.
 - Wildcards (uses it)
 - Big fruit (uses it)
 
@@ -3215,6 +3355,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Scale: A shelled fruit waits in the jar, and each one is Mult.
 - Sourdough Starter: One fruit can leave three more in the jar.
 - Hanging Gardens: The line is 15% of the jar higher, so more fruit fit in.
+- Against Trapdoor: Up to 3 fewer fruit in the jar until you drop them again.
+- Bowling Ball: A full jar is an easy strike.
 - Rocks (uses it): Rocks count as fruit in the jar, +0.15 Mult each.
 - A tidy jar (works against it)
 - Leaving fruit alone (uses it)
@@ -3341,6 +3483,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Moon Boots: Switching it on gives the others 1 charge, once a drop.
 - Tool Kit: Each tool charges two others.
 - Tether: Each use hands 1 charge to every other tool.
+- Bowling Ball: Each use hands 1 charge to every other tool.
 - Using tools (makes it)
 - Using tools (uses it)
 
@@ -3374,6 +3517,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Elbow Grease: Small merges charge the tools, and the tools are used more often.
 - Trail Mix: Its Cherries make Strawberries, which charge your tools.
 - Grenadine: Its two Cherries always make a Strawberry, which charges your tools.
+- Trapdoor: Small fruit from the floor are yours to merge again.
+- U-Bend: Only small fruit fit, and they come out next to their twins at the bottom.
 - Small fruit (uses it)
 - Using tools (makes it)
 
@@ -3466,6 +3611,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Tilt: 5 drops instead of 3.
 - Doubles: 4 drops of two instead of 2.
 - Stopwatch: A longer Lap.
+- U-Bend: The pipe stays for 2 more drops.
+- Snow Globe: The jar stays turned over for 2 more drops.
 - Slingshot throws (makes it)
 - Using tools (makes it)
 
@@ -3532,6 +3679,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Musical Chairs: The big fruit goes to the bottom, where its merges get ×2.
 - Sinkhole: Heavy fruit sink to the bottom third, where merges get ×2.
 - Picnic: A merge on the floor is in the bottom third as well, ×2 for each.
+- Skewer: Swipe along the floor and every merge is in the bottom third.
+- U-Bend: A small fruit dropped in at the top merges down at the bottom.
 - Ghosts (uses it): They sink to the bottom third, where merges are ×2.
 - Heavy and bouncy fruit (uses it): It sinks into the bottom third.
 - A tidy jar (uses it)
@@ -3809,6 +3958,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Elbow Grease: Both grow with each tool you use.
 - Workshop: The free use still counts, +0.3 Mult.
 - Headliner: Every tool use is +0.8 Mult with both.
+- Bowling Ball: A strike has every other tool ready again, so you use more of them.
 - Using tools (uses it)
 - Tools held ready (works against it)
 
@@ -4513,6 +4663,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Twin Stem: Its second merge is one size up from its first, so a Double Yolk takes two steps by itself.
 - Siamese Squash: Its second merge is one size up from its first, so a Double Yolk takes two steps by itself.
 - Triple Yolk: Every merge it pulls in is a size up from the last, step after step.
+- Skewer: Fruit in order of size on the line climb one size with every merge.
+- Claw Machine: Pick the size you need next out of the pile.
 - Combos (uses it): Up to ×4 for climbing one size at a time, across drops too.
 
 **Still Life** (Uncommon, 6 coins. shop 1 in 55 (34% of runs), Charm Crate 1 in 130, gold crate 1 in 180, melon crate 1 in 130, wooden crate 1 in 310): +0.4 Mult for every fruit of size 6 or bigger that has not moved for 6 drops.
@@ -4532,6 +4684,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Knockout: The punches push the big fruit about.
 - Against Ballast: Big fruit push the others harder.
 - Against Avalanche: The 5th merge of a combo shakes the jar, and every fruit has to settle again.
+- Against Snow Globe: The whole pile moves, so the wait starts again.
 - Big fruit (uses it): +0.4 Mult for every Apple (6) or bigger that stays put for 6 drops.
 - Leaving fruit alone (uses it): Big fruit that have not moved for 6 drops pay +0.4 Mult each.
 
@@ -4607,6 +4760,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Pufferfish: 3 pops bring the 5th merge closer.
 - On the Fence: Up to 6 merges from one fruit bring the 5th round fast.
 - Mockingbird: Both pay on the 5th merge: ×5, and scored three times.
+- Claw Machine: Hang a big fruit over its twin and let go for the 5th merge.
 - Lots of merges (uses it)
 - Scoring a merge again (uses it)
 - Picking your moment (uses it)
@@ -4741,6 +4895,13 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Ripen: 8 charge instead of 10.
 - Elbow Grease: Aimed tools need 2 less charge, so you use them more often.
 - Tether: It needs 2 less charge.
+- Kitchen Scales: It needs 2 less charge.
+- Skewer: It needs 2 less charge.
+- Trapdoor: It needs 2 less charge.
+- Burning Glass: It needs 2 less charge.
+- Time Capsule: It needs 2 less charge.
+- Claw Machine: It needs 2 less charge.
+- U-Bend: It needs 2 less charge.
 - Using tools (makes it)
 
 **Treasure Hunter** (Fusion I, 12 coins. Made by fusing Prospector and Magpie): 1 in 6 fruit you drop is gold. +0.5 Mult for every gold fruit in the jar. Its magpie turns a fruit of size 3 or less gold every 9 drops.
@@ -4843,6 +5004,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Horse Chestnut: The Conker pops the smallest fruit it lands on.
 - On the Fence: It pops the smallest fruit touching it.
 - Cuttings: +1 Mult a size.
+- Kitchen Scales: It makes your smallest fruit a size bigger.
+- Trapdoor: Small fruit lie at the bottom, and this takes them out.
 - Small fruit (works against it): Every Cherry in the jar takes its Mult away.
 - A tidy jar (uses it): +0.5 Mult for every size the smallest fruit is above a Cherry.
 
@@ -4874,6 +5037,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Volcano** (Fusion I, 12 coins. Made by fusing Fireworks and Compost): Every 5th drop is a Boom fruit. Every fruit it blows up counts as a merge and scores 40 more points. Gains +0.1 Mult every time a fruit is destroyed (removed without merging).
 - The Glutton: It grows with every fruit he eats.
 - The Lid: Each blast keeps his hand off the line for 2 drops.
+- Burning Glass: A fruit it burns up is a destroyed fruit.
 - Boom fruit (makes it)
 - Destroyed fruit (makes it)
 - Destroyed fruit (uses it)
@@ -6361,6 +6525,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 **Volunteer Seedlings** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Finds the fruit size where your seed has the most levels. Every 8th fruit is one size below it, up to an Orange (5), so two of them merge into that size.
 - Bloom: Raises your highest seed, which decides what the Volunteers are.
 - Practice Makes Perfect: Two of its fruit make the size you grow, over and over.
+- U-Bend: The Cherries fit through the pipe, down to their twins.
 - Seeds (uses it)
 
 **Weeding** (Uncommon, 6 coins. shop 1 in 87 (23% of runs), Charm Crate 1 in 160, gold crate 1 in 370, melon crate 1 in 390, wooden crate 1 in 370): Cherries (1) never drop.
@@ -7206,6 +7371,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Lead Weight: A Heavy fruit in the jar takes half a second off every drop.
 - Trigger Finger: He wants you fast, and so does this.
 - Against Wrecking Ball: A Heavy fruit in the jar takes half a second off every drop.
+- Freeze Frame: No time passes while you place 3 fruit.
 - Earplugs: Used in this boss's jar, it stuns the boss for 5 drops.
 - Magnets (uses it): Its merge stops his works: no timer for 2 drops.
 - Treats, Charged, Coin, Candy and Brittle fruit (works against it): A Charged merge winds him up: your next 2 fruit get 1 second less.
@@ -7293,6 +7459,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Siamese Squash: Eating a Double Yolk, he eats a second fruit of that size too.
 - Against Twin Stem: Eating a Double Yolk, he eats a second fruit of that size too.
 - Maple Syrup: He cannot eat a syrupy fruit.
+- Time Capsule: He can not eat what is buried.
 - Bug Spray: Used in this boss's jar, it stuns the boss for 5 drops.
 - Sticky fruit (uses it): He cannot eat it.
 - Freezing (uses it): He cannot eat a frozen fruit.
@@ -7726,6 +7893,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Wine Cellar: Overripe fruit go mouldy on the floor, where a Spirit would age.
 - Against Venus Flytrap: Overripe fruit go mouldy on the floor, where they would have grown.
 - Lemonade: Each time he spreads mould, your Next is a gold Apple.
+- Trapdoor: Fruit on the floor is what goes mouldy. Three of them leave.
+- Snow Globe: Nothing stays on the floor for long.
+- Claw Machine: It lifts a fruit off the floor before it goes mouldy.
 - Ghosts (works against it): They end up on the floor, where fruit go mouldy.
 - Overripe (works against it): It goes mouldy the moment it rests on the floor.
 - Treats, Charged, Coin, Candy and Brittle fruit (works against it): Candied fruit go mouldy anywhere in the pile.
@@ -8062,6 +8232,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Against Monstera: Overripe fruit shrink here where they would have grown.
 - Against Fruit Fly Trap: Overripe fruit shrink here where they would have grown.
 - Lemonade: Every fruit he shrinks is a gold Apple next.
+- Time Capsule: A buried fruit does not shrink.
 - Balloons (uses it): A parasol: it takes his next beam. In phase 2 he fires again a drop later.
 - Glass (works against it): A lens: when he fires, the fruit touching it are Parched too.
 - Overripe (works against it): It shrinks a size where it would have grown.
@@ -9824,6 +9995,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, The Glutton: He eats a fruit every 3 drops for you.
 - Makes it, The Masks: Your fruit are split between two jars, and only the one on screen is counted.
 - Makes it, Mooleywonk: He takes fruit away as they fall.
+- Makes it, Trapdoor: Up to 3 small fruit go back to your hand.
+- Makes it, Time Capsule: The fruit is out of the jar for 10 drops.
 - Makes it: Blender, Sieve, Pet Caterpillar, Mole, Hedgehog, Harvest, Spring Clean, Scrub, Clean Slate, Supernova, Hat Trick.
 - Uses it, Helix: With nothing to hold she loses 5% a drop.
 - Uses it, Underdog: +0.5 Mult for every size the smallest fruit is above a Cherry.
@@ -9858,6 +10031,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: An Apple is worth 32 Cherries, so bigger drops save a lot of time.
 - Rule: A Watermelon leaves the jar when you make it. Melon Mania keeps the first one for 3 merges.
 - Makes it, Giant Jar: Drops are Grapes, Lemons and Oranges.
+- Makes it, Burning Glass: Up to 2 sizes in 3 seconds.
+- Makes it, Time Capsule: Back after 10 drops, 2 sizes bigger.
 - Makes it: Rich Soil, Weeding, Hothouse, Scrumping, Gourd Vine, Pear Espalier, Tropical Breeze, Bromeliad Bed, Orange Blossom, Valencia Grove, Golden Apple Tree, Rich Mulch, Fertile Ground, Ripen, Monstera, Brushtail Possum.
 - Uses it, The Vise: Making a size 6 or bigger opens the walls.
 - Uses it, Anansi: He wants a Pear, then a Pineapple.
@@ -9984,6 +10159,8 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Relay: One gap of up to 2 seconds is forgiven in each combo.
 - Makes it, Fastest Bird: One dive becomes two merges.
 - Makes it, Joeys: Up to 3 carries in a row.
+- Makes it, Skewer: Every merge along the line is one combo.
+- Makes it, Freeze Frame: 3 fruit placed in the air, then everything moves at once.
 - Makes it: Cyclone, Wildfire, Orchestra, Supercell, Metronome, Tambourine, Firefly Glade, Twin Stem, Siamese Squash, Triple Yolk, Compote, Blender, Whirl, Shake, Rumble, Quick Hands, Stopwatch, Hat Trick, Supernova, Moon Boots, Flock, New Year's Eve.
 - Uses it, Stepladder: Up to ×4 for climbing one size at a time, across drops too.
 - Uses it, Fruit Bat Colony: A combo of 4 scares them off for the rest of the jar.
@@ -10047,6 +10224,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Counts: Boom blasts, pet meals, Thorny pops, Sieve, Harvest, Fine Mesh, Smoothie, Safety Net, Phoenix, crumbled fruit, broken rocks.
 - Rule: Does not count: fruit Mooleywonk takes, fruit the toxin dissolves, and Cherries that vanish when Cold Snap's ice thaws.
 - Rule: Petrified fruit count when they crumble at the start of the next jar.
+- Rule: A fruit buried in a Time Capsule or fallen through a Trapdoor is not destroyed.
 - Makes it, The Glutton: Every fruit he eats counts as destroyed.
 - Makes it, The Sky Whale: Every Cloud that bursts counts as destroyed.
 - Makes it, Ants: A fruit they carry off counts as destroyed.
@@ -10061,6 +10239,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Top Dog: Throws the smallest fruit out after every carry.
 - Makes it, Pinch: Takes the smallest fruit every visit.
 - Makes it, Mole King: Digs out the highest fruit to save the jar.
+- Makes it, Burning Glass: A fruit it is held on for 4 seconds burns up.
 - Makes it: Smoothie, Fine Mesh, Cider Mill, Snack Pack, Volcano, Petrify, Bramble Hedge, Holly Bush, Termite Mound, Fireworks, Gunpowder Tree, Cherry Bomb, Pet Caterpillar, Mole, Hedgehog, Whistle, Sieve, Harvest, Scrub, Safety Net, Phoenix, Spring Clean, Apple Crumble.
 - Uses it: Volcano, Powder Keg, Ashes, Bonfire, Demolition, Compost, Compost Bin, Windfall, Briar Patch.
 - Works against it, Mooleywonk: Fruit he takes do not count.
@@ -10120,6 +10299,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Rule: Free drops (Free Sample, Doubles, Passerby, Double Blossom) and Boom fruit do not use one up.
 - Rule: A skipped jar with Day Off gives the next one 3 more.
 - Rule: The least you can ever get is 8.
+- Rule: The Bowling Ball and a fruit let go by the Claw Machine do not use one up.
 - Makes it, Seesaw Jar: +3 drops.
 - Makes it, Hourglass Jar: +3 drops.
 - Makes it, The Reaper: Merges give drops back.
@@ -10432,6 +10612,11 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, High Shot: You pick the exact spot, and it lands a second later.
 - Makes it, Ringleader: Takes your Next fruit to its twin.
 - Makes it, Island Life: Your Next becomes a copy of the fruit you just made.
+- Makes it, Trapdoor: Up to 3 fruit from the jar are your next ones.
+- Makes it, Freeze Frame: You place 3 fruit anywhere in the jar.
+- Makes it, Claw Machine: Picks a fruit out of the pile and drops it again where you want.
+- Makes it, U-Bend: Small fruit go in at one end and come out at the other.
+- Makes it, Kitchen Scales: Two fruit two sizes apart become twins.
 - Makes it: Fortune Teller, Sharpshooter, Sleight of Hand, Time Machine, Lodestone, Lodestar, Polarity, Tether, Silver Birch, Power Line, Forecast, Magnifying Glass, Swap, Root Cellar, Pick Your Own, Long Arm, Dandelion Clock, Terraces, Companion Planting, Bumper Crop, Second Helping, Rewind, Hot Bed, Close Enough, Monoculture, Seed Drill.
 - Uses it, The Kraken: Drop height decides the size it lands as.
 - Uses it, The Maestro: Being ready early lets you wait for his beat.
@@ -10761,7 +10946,9 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 
 **The bottom of the jar** (The jar): Fruit that sink, and charms that pay for merges down there.
 - Rule: "The bottom third" is measured from the line, so a lower line makes it smaller.
+- Makes it, Snow Globe: What was on top is at the bottom.
 - Makes it: Mole, Haunted Orchard, Will-o'-Wisp, Ghost Bat, Séance, Lead Weight, Sinkhole, Clean Plate.
+- Uses it, Trapdoor: It takes fruit from the floor.
 - Uses it: Still Water, Amphitheatre, Picnic, Rottnest, Low Tide, Floor Show, Quokka, Mole, Fertile Ground, Centre Stage.
 - Works against it, The Storm: Fruit float off the floor.
 - Works against it, Spawn: The bottom is his toxin.
@@ -10881,6 +11068,7 @@ Chances are for one shop or crate, in a run on the Classic Jar that holds nothin
 - Makes it, Blossom Run: Every visit gives every tool a charge.
 - Makes it, Lucky Charm: Every visit gives every tool a charge.
 - Makes it, Tool Kit: You start with 3 tools and 3 slots.
+- Makes it, Bowling Ball: A strike, 10 fruit hit, fills every other tool.
 - Makes it: Workshop, Headliner, Playground, Sleight of Hand, Citrus Blast, Tremor, Battery, Dynamo, Jump Start, Spark Plug, Kindling, Citrus Squeeze, Spark Bush, Juggler, Recycler, Whetstone, Toolsmith, Toolshed, Tool Belt, Shake, Swap, Rumble, Lingering.
 - Uses it, Elbow Grease: +0.04 Mult for every use, all run.
 - Uses it: Headliner, Dive Bomb, Showman, Overdrive, Crowd Pleaser, Encore, Iron Pact, Tremor, Juggler.

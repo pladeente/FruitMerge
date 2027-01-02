@@ -1755,6 +1755,23 @@ Five fusions whose fruit is two variants in one (doubles: `DVP`, `DVS`, 1 in 12 
 | Loose Seeds `loose` | +0.08 when a Cherry with `f.sd` merges | Rim: seeds hop into the packet, the heap grows |
 | True Colours `colours` | +0.03, +0.04 or +0.06 by the Chameleon's colour (`chMd`; red was +0.12 and yellow +0.06, lowered by the user, 29 Dec) | Rim: a paint box, the brush paints a rainbow on its lid |
 
+## The new items, first ten (v1.307, 2 Jan, built)
+
+Ten tools. Their code is one block in `engine.js` (`NW` = what is running, `NWT`, `nwUse` after the tap, `nwTap` for a place or a swipe, `nwTk` each frame, `nwDrop` after each drop, `nwBz` = the end of the jar waits for it). `f.nwh` = a tool holds the fruit: it does not fall, merge or push. Scenes `splash10.js`, art `new-art.js`. Rules in a real jar: `node tools/bot/newtools.js`. Numbers: `BALANCE.md` "The new tools".
+
+| Tool | How it works in the code | Scene |
+|---|---|---|
+| Kitchen Scales `scales2`, 8 charge | Two taps (`nwA`, then `NW.sc`). Two of one size are refused, the charge is kept | Rim: brass scales, a pan goes down |
+| Skewer `skewer`, 9 | A swipe. The first 5 fruit on the line are packed along it round their middle, then neighbours merge one at a time from the start of the swipe (`nwSkT`), one combo | The stick goes in with the juice of the first fruit |
+| Trapdoor `trapd`, 9 | `NW.td`, open from 0.4 to 1.4 s. Size 7 or smaller, 3 at most. They go to Next and the queue `fq` with their variant and gold, the old Next comes behind them | A hatch in the jar's own colours |
+| Bowling Ball `bowl2`, 8 | `NW.bb` balls in hand, `NW.bo` the one rolling. Not a fruit: no drop used, it ends nothing. The 10th fruit hit fills every other tool | Gutter in the wall it leaves by. Rim: skittles |
+| Burning Glass `sunglass`, 9 | Hold (`NW.su`). Spent at the first growth, so letting go before 1 second costs nothing. At 4 seconds `died(1)` | A lens, a beam, ash |
+| Time Capsule `capsule`, 10 | `R.cap` = `{x,l,sp,g,p,b2,n}`, `n` drops left. Keeps its variant. Comes up through the floor and pushes what is there aside | The can, a flag with the drops left, earth |
+| Snow Globe `globe`, 10 | `NW.gl`. The picture turns (`nwTu`), then every fruit's place is mirrored both ways and falls. After 4 drops and a second it turns back | A stand, snow |
+| Freeze Frame `freeze2`, 10 | `NW.fz`. `nwHold` stops the physics and the clock. A tap puts the fruit there or in the nearest free place (`nwFp`) | Camera corners, a flash |
+| Claw Machine `claw`, 8 | `NW.cl`. The fruit leaves the pile while it hangs (`airF` keeps it in saves), let go it counts as dropped but uses no drop. Size 8 and up slips after 2 seconds | Claw, rail and trolley, three sizes |
+| U-Bend `ubend`, 8 | `NW.ub`, two mouths for 6 drops. Size 5 or smaller, keeps its speed | Two pipe ends. Rim: the pipe |
+
 ## Batch 2 of the 64 ideas (v1.272, 29 Dec, built)
 
 Seven ideas of the user's and three that share their code (Northern Lights, Wrecking Ball, Lava Lamp). Coiled, Bridge and Static are fruit variants like the other eight and count everywhere, old awards included (the user, 29 Dec: two players only). Scenes in `splash3.js`, looks of the fruit in `drawVar` (`draw.js`), icons in `tools/icons/draw/g5.py`. Numbers: `BALANCE.md` "Batch 2".

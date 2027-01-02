@@ -687,9 +687,21 @@ const TL={
  mesh:{n:'Fine Mesh',c:12,ch:7,fu:['sieve','pip'],d:'Clears every Cherry (1) and Strawberry (2) out of the jar. Each one cleared scores 15 points. Gains +0.03 Mult every time you make a size 3 fruit or smaller.'},
  hibachi:{n:'Hibachi',c:12,ch:7,fu:['knife','trick'],d:'Tap it, then swipe through a falling fruit (size 2 or bigger) to cut it into two fruit one size smaller. 3 swipes a charge. A half that merges with another fruit before your next drop scores ×3. A thrown fruit that bounces off a wall and merges before it touches anything else gets ×3 Mult. Halves cut from a thrown fruit count as bounced, so they can score ×9.'}, /* v1.68, the user's pick: Paring Knife + Trick Shot */
  medusa:{n:'Medusa',c:12,ch:8,tg:1,fu:['petrify','wire'],d:'Tap a fruit. It and every fruit touching it turn to stone. They can\'t move or merge, and never count as over the line. They crumble away when the next jar starts. ×3 Mult while the pile reaches the gold line near the top of the jar.'},
+ /* v1.307 the first ten of the new tools. pl = it wants a place, a swipe or a hold (nwTap in makeGame), h = what the tool bar says while it is ready */
+ scales2:{n:'Kitchen Scales',s:'Scales',c:5,ch:8,tg:1,h:'tap two fruit',d:'Tap two fruit. The bigger one gives a size to the smaller one. A 6 and a 4 become two 5s.'},
+ skewer:{n:'Skewer',c:5,ch:9,tg:1,pl:1,h:'swipe a line',d:'Swipe a line through the pile. Up to 5 fruit on it are pushed together along the skewer, and neighbours of the same size merge.'},
+ trapd:{n:'Trapdoor',c:5,ch:9,tg:1,pl:1,h:'tap the floor',d:'Tap a place on the floor. A hatch opens there for a second. Up to 3 fruit of size 7 or smaller fall through and become your next fruit, in the order they fell.'},
+ bowl2:{n:'Bowling Ball',s:'Bowling',c:5,ch:8,d:'Your next drop is a bowling ball and uses no drop. It crashes through the pile, rolls along the floor and out through a gutter. If it hits 10 fruit it is a strike: your other tools are full.'},
+ sunglass:{n:'Burning Glass',s:'Glass',c:5,ch:9,tg:1,pl:1,h:'hold on a fruit',d:'Hold it over a fruit. It grows one size after 1 second and another after 3. Hold for 4 seconds and it burns up.'},
+ capsule:{n:'Time Capsule',s:'Capsule',c:5,ch:10,tg:1,d:'Tap a fruit of size 7 or smaller. It is buried and leaves the jar. After 10 drops it comes back up through the floor there, 2 sizes bigger, and pushes everything aside. It can come back in the next jar.'},
+ globe:{n:'Snow Globe',s:'Globe',c:6,ch:10,d:'The jar turns over for your next 4 drops. What was at the bottom is now on top, and you drop straight onto it. Then it turns back.'},
+ freeze2:{n:'Freeze Frame',s:'Freeze',c:6,ch:10,h:'tap where it goes',d:'Everything in the jar stops. Put your next 3 fruit anywhere in the air, by tapping where they go. Then it all moves at once.'},
+ claw:{n:'Claw Machine',s:'Claw',c:6,ch:8,tg:1,d:'Tap a fruit. A claw lifts it out of the pile and swings it over the jar. Tap again to let go. A fruit of size 8 or bigger slips out after 2 seconds.'},
+ ubend:{n:'U-Bend',c:5,ch:8,tg:1,pl:1,h:'tap two places',d:'Tap two places. A pipe end opens at each for 6 drops. A fruit of size 5 or smaller that touches one comes out of the other at the same speed.'},
  whistle:{n:'Whistle',c:5,ch:6,tg:1,req:CAT,d:'Tap a fruit (size 3 or less). Your caterpillar comes out now and eats it.'},
  ghand:{n:'Golden Hand',s:'Gold Hand',c:12,ch:8,tg:1,fu:['midas','wallet'],d:'Tap a fruit. It turns gold. When it merges it scores ×3 and pays 4 coins. +0.1 Mult for every coin you hold (up to +4).'}
 };
+const tlH=id=>id==='lead'?'tap a fruit or yours':TL[id]&&TL[id].h||'tap a fruit'; /* what a readied tool wants */
 /* Crates: pick one thing out of a few, for free. r = charm rarity odds, sd = seed levels in one pick, coin = the coin pick, out = coins for leaving it.
    Bosses drop gold (melon every 4th depth), skipping a jar gives wood, the shop sells wood crates of one kind (CRP = price). */
 const CRT={wood:{n:'Wooden crate',r:[.7,.26,.04],sd:1,coin:5,out:2},rare:{n:'Rare Find',r:[0,0,1],sd:1,coin:5,out:2,sk:1},curse:{n:'Cursed Crate',r:[0,0,0],sd:1,coin:5,out:2,sk:1},gold:{n:'Gold crate',r:[.45,.45,.1],sd:2,coin:9,out:3},melon:{n:'Melon crate',r:[0,.65,.3],lg:.05,sd:3,coin:14,out:4}};

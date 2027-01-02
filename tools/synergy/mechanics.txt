@@ -500,6 +500,8 @@
 - lodes: A Slam stops all your landed fruit from merging.
 - beat: He sets your pace, not you.
 - moo: Drop fast and he takes more fruit.
++ skewer: Every merge along the line is one combo.
++ freeze2: 3 fruit placed in the air, then everything moves at once.
 ## t.many | Lots of merges | How scoring works | hot
 ~ Charms that count merges, and ways to get more of them in a jar.
 . A combo, a Boom blast and a Double Yolk all add merges without using drops.
@@ -566,6 +568,8 @@
 - rival: Big drops give him big Black fruit.
 - jar.hour: A Pineapple or bigger cannot fit through the neck.
 * still2: +0.4 Mult for every Apple (6) or bigger that stays put for 6 drops.
++ sunglass: Up to 2 sizes in 3 seconds.
++ capsule: Back after 10 drops, 2 sizes bigger.
 ## t.kill | Destroyed fruit | How scoring works | bonfire
 ~ Fruit taken out of the jar without merging.
 . Counts: Boom blasts, pet meals, Thorny pops, Sieve, Harvest, Fine Mesh, Smoothie, Safety Net, Phoenix, crumbled fruit, broken rocks.
@@ -588,6 +592,8 @@
 + mole.Mole_King: Digs out the highest fruit to save the jar.
 * volcano pkeg
 - moo: Fruit he takes do not count.
++ sunglass: A fruit it is held on for 4 seconds burns up.
+. A fruit buried in a Time Capsule or fallen through a Trapdoor is not destroyed.
 ## t.high | Pile height | The jar | wire
 ~ The pile's top, the gold line and the line that ends the run.
 . The gold line is 30% of the jar below the line, and it moves whenever the line does.
@@ -627,6 +633,8 @@
 - stone: A rock every 5th drop.
 - melon: Her Watermelon takes up a lot of the jar.
 - jar.quarry: Every 6th drop is a rock until a merge breaks it.
++ trapd: Up to 3 small fruit go back to your hand.
++ capsule: The fruit is out of the jar for 10 drops.
 ## t.floor | The bottom of the jar | The jar | low
 ~ Fruit that sink, and charms that pay for merges down there.
 . "The bottom third" is measured from the line, so a lower line makes it smaller.
@@ -635,6 +643,8 @@
 - storm: Fruit float off the floor.
 - spawn: The bottom is his toxin.
 - rot: Fruit go mouldy after 12 seconds on the floor.
++ globe: What was on top is at the bottom.
+* trapd: It takes fruit from the floor.
 ## t.wall | The walls | The jar | wall
 ~ Fruit kept or thrown against the sides.
 + vise: The walls come to your fruit.
@@ -673,6 +683,7 @@
 - rp.5: 2 fewer in every jar.
 - gamble: Bust takes 2 drops.
 - ddown: Costs 2 drops.
+. The Bowling Ball and a fruit let go by the Claw Machine do not use one up.
 ## t.aim | Picking your moment | Playing the jar | fore
 ~ Knowing or choosing what drops, and charms that reward one exact merge.
 . The Next box is hidden by The Fog, Bramble, the Jester Jar, The Mirror's phase 2 and a Blindfold.
@@ -694,6 +705,11 @@
 - gamble: Every fruit is a random size.
 - kraken: Every 4th fruit changes size as it falls.
 * timer: The first dropped fruit that merges after it rings gets all it saved up.
++ trapd: Up to 3 fruit from the jar are your next ones.
++ freeze2: You place 3 fruit anywhere in the jar.
++ claw: Picks a fruit out of the pile and drops it again where you want.
++ ubend: Small fruit go in at one end and come out at the other.
++ scales2: Two fruit two sizes apart become twins.
 ## t.throw | Slingshot throws | Playing the jar | sling
 ~ Switch the Slingshot on, pull back and let go.
 . A bank shot bounces off a wall and merges before touching anything else, for ×1.5.
@@ -735,6 +751,7 @@
 - miser: Tools charge at half speed, then not at all.
 - jar.hard: You start with none.
 * elbow: +0.04 Mult for every use, all run.
++ bowl2: A strike, 10 fruit hit, fills every other tool.
 ## t.ready | Tools held ready | Tools | fright
 ~ Keep tools charged and unused, and get paid for it.
 . A locked tool can still be full, so Stage Fright works under The Padlock until phase 2 empties them.

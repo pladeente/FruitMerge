@@ -19,11 +19,11 @@ const GR={
 'Combos and many merges':'chain hot metro fin dom droll echo htrick cresc moment knock glade hotbed shake whirl rumble blend stopw practice slist ladder timer',
 'Where a merge happens':'hoard tidy wire limbo net wall low fshow balc cstage glass brink stooth phoenix pcook mtap sink dand lead anchor chairs',
 'Throws and speed':'lob trick ricochet curve pinball quick rfire wsock rubber sling moon tilt',
-'Tools':'juggle spark show drive crowd encore battery dynamo jstart tremor recyc tsmith linger fright tsh ipact sbush elbow',
+'Tools':'bowl2 juggle spark show drive crowd encore battery dynamo jstart tremor recyc tsmith linger fright tsh ipact sbush elbow',
 '"1 in" chances':'lucky snake shoe dnoth foot beckon',
 'Coins and shop':'scratch piggy coupon wallet bank crew ribbon orch tjar lchange cint spender gobble mtree cash window rainy antique',
 'Seeds':'abacus gard packet sprout hmoon sbank poly root vol pancake',
-'Drops and timing':'bull early clutch bag tnote hpass snow slow ripe fertile close passer dblos lode cellar pyo terr comp bump mono drill second fore swap twin sample punnet lodestar polar tether rewind ddown reach tdrop',
+'Drops and timing':'bull early clutch bag tnote hpass snow slow ripe fertile close passer dblos lode cellar pyo terr comp bump mono drill second fore swap twin sample punnet lodestar polar tether rewind ddown reach tdrop scales2 skewer trapd capsule globe freeze2 claw ubend sunglass',
 'One big merge':'crit dtake cmir lime nova lout smaple',
 'Plain and growing Mult':'juicer honey vintage heir flag stow graft room cutting'};
 const at={};for(const g in GR)for(const k of GR[g].split(' ')){if(at[k]||!CH[k]&&!TL[k]){console.log('GR: wrong or twice',k);process.exit(1);}at[k]=g;}

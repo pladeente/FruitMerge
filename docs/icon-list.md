@@ -359,7 +359,7 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `cwill` | Corkscrew Willow | Uncommon | 1 in 10 fruit is Coiled. On your next drop it springs up to the line, then falls again. It goes up through the pile and merges with its size on the way. It never counts as over the line in the air. |
 | `sbirch` | Silver Birch | Uncommon | 1 in 12 fruit is a Bridge. Two matching fruit that both touch it merge, 3 times. Then it is a plain fruit. While it touches a Magnet, it pulls in the match of any fruit touching it. While it touches a Static fruit, it is Static too. |
 
-## Batch 5: tools (35)
+## Batch 5: tools (45)
 
 | grid | name | what it does |
 |---|---|---|
@@ -398,6 +398,16 @@ The new bag items have no grid yet: their names, scenes and ids are in `docs/sho
 | `ghand` | Golden Hand | Tap a fruit. It turns gold. When it merges it scores ×3 and pays 4 coins. |
 | `polar` | Polarity | Every Magnet in the jar turns Static, and every Static fruit turns into a Magnet. Static pushes away every fruit that is not its size. With neither in the jar, the fruit you are holding becomes Static. |
 | `tether` | Tether | Tap two fruit. A string ties them together and gets shorter with every drop. When one merges, the string moves to the new fruit. Two of the same size are pulled in until they merge. |
+| `scales2` | Kitchen Scales | Tap two fruit. The bigger one gives a size to the smaller one. A 6 and a 4 become two 5s. |
+| `skewer` | Skewer | Swipe a line through the pile. Up to 5 fruit on it are pushed together along the skewer, and neighbours of the same size merge. |
+| `trapd` | Trapdoor | Tap a place on the floor. A hatch opens there for a second. Up to 3 fruit of size 7 or smaller fall through and become your next fruit, in the order they fell. |
+| `bowl2` | Bowling Ball | Your next drop is a bowling ball and uses no drop. It crashes through the pile, rolls along the floor and out through a gutter. If it hits 10 fruit it is a strike: your other tools are full. |
+| `sunglass` | Burning Glass | Hold it over a fruit. It grows one size after 1 second and another after 3. Hold for 4 seconds and it burns up. |
+| `capsule` | Time Capsule | Tap a fruit of size 7 or smaller. It is buried and leaves the jar. After 10 drops it comes back up through the floor there, 2 sizes bigger, and pushes everything aside. It can come back in the next jar. |
+| `globe` | Snow Globe | The jar turns over for your next 4 drops. What was at the bottom is now on top, and you drop straight onto it. Then it turns back. |
+| `freeze2` | Freeze Frame | Everything in the jar stops. Put your next 3 fruit anywhere in the air, by tapping where they go. Then it all moves at once. |
+| `claw` | Claw Machine | Tap a fruit. A claw lifts it out of the pile and swings it over the jar. Tap again to let go. A fruit of size 8 or bigger slips out after 2 seconds. |
+| `ubend` | U-Bend | Tap two places. A pipe end opens at each for 6 drops. A fruit of size 5 or smaller that touches one comes out of the other at the same speed. |
 
 ## Batch 6: upgrades (48)
 
